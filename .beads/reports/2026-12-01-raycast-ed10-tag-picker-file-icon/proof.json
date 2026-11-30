@@ -1,0 +1,56 @@
+{
+  "schema": "tockteam-current-signed-tag-picker-file-icon-evidence/v1",
+  "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/signed-package.json",
+    "sha256": "999dc461dd878150bfd512e638b8197c76f8c810b48bdb903c2e0d90cba8bcf9"
+  },
+  "observations": {
+    "path": ".beads/reports/2026-12-01-raycast-ed10-tag-picker-file-icon/observations.json",
+    "bytes": 8335,
+    "sha256": "eaef58417d0f487f3fcbbbfa49596eb2cb5f08b9b2dc568bd4cbfbe6d24a422a"
+  },
+  "originalObservations": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-tag-picker-file-icon-ed10.noindex-tKnIXAIG/tag-picker-file-icon.json",
+    "bytes": 8335,
+    "sha256": "eaef58417d0f487f3fcbbbfa49596eb2cb5f08b9b2dc568bd4cbfbe6d24a422a"
+  },
+  "originalTerminal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-tag-picker-file-icon-ed10.noindex-tKnIXAIG/watch-LQtAnj/watch.json",
+    "bytes": 1027,
+    "sha256": "99574907233a2d76bd1fb5083803aa788dbbd63ac7f06c5705f0777d1d40532f"
+  },
+  "runner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-tag-picker-file-icon-ed10.noindex-tKnIXAIG/check-tag-picker-file-icons.mjs",
+    "bytes": 23749,
+    "sha256": "45f397de581e78d3da3f7124937f4472e47ce38a8943b87c4b0cf75fede43e2b"
+  },
+  "log": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-tag-picker-file-icon-ed10.noindex-tKnIXAIG/watch-LQtAnj/stdout.log",
+    "bytes": 499,
+    "sha256": "75034a779afb4e4df0452879ec18bf26abe8f6bc56af89f6b7dae4f4e5e1b4c3"
+  },
+  "captures": [
+    {
+      "path": ".beads/reports/2026-12-01-raycast-ed10-tag-picker-file-icon/light.png",
+      "bytes": 664563,
+      "sha256": "d76619bb397d35a9f48ed809b9468722df92299e4f37e4cb7ccf7ba654748635"
+    },
+    {
+      "path": ".beads/reports/2026-12-01-raycast-ed10-tag-picker-file-icon/dark.png",
+      "bytes": 544006,
+      "sha256": "a7c4ae030eb02d231b4b52b1135d0a2044c854009207f553fe5a683079b01de5"
+    }
+  ],
+  "controlledFileIconProvider": true,
+  "themeBridgeEvents": true,
+  "physicalInput": false,
+  "fullScopeAccepted": false,
+  "iconPlacements": 2,
+  "pixelChecks": 6,
+  "providerCalls": 2,
+  "workerRetired": true,
+  "ownedProcessesRetired": 6,
+  "exactRestoredPixels": true,
+  "wholeGoalComplete": false
+}

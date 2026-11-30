@@ -1,0 +1,352 @@
+{
+  "schema": "tockteam-signed-tag-picker-file-icon/v1",
+  "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "source": {
+    "count": 493,
+    "sha256": "3de84843a0167923b00216b400e701f1409e60e542341be9cdc850ef8ad9cb6f"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37356939,
+    "sha256": "09ff80d9671d9d49e1a1e6bad37cb6b73787e9877b44b5c885407ba65cfe6fbb",
+    "headerSha256": "52bb06e7ecfb8156952f67c3efe8216da281e63123f3cf77bb8d0df33653b4bf"
+  },
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/signed-package.json",
+    "sha256": "999dc461dd878150bfd512e638b8197c76f8c810b48bdb903c2e0d90cba8bcf9"
+  },
+  "workerMembers": [
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "sha256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  ],
+  "candidate": {
+    "archivePath": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "member": "dist/launcher.js",
+    "bytes": 1185109,
+    "sha256": "d442ce63ea7ac60dc8fff155767804d6903e2f69eb07a4744ee54eaea9fa9bdf",
+    "unpacked": false
+  },
+  "exactSignedRenderer": true,
+  "simulatedPreloadBridge": true,
+  "controlledFileIconProvider": true,
+  "nativeMacFileIconLookup": false,
+  "projection": {
+    "type": "raycast-form-dropdown-item",
+    "light": "63adb0ef8fe25606ae2bb5d4590eb80d181118ccd2c99da48b89f35bafe82b2b",
+    "dark": "6a15e8198796699e8150a9f81d01175a29806834963cab55203de519f1bd2a74",
+    "pathsExposed": false
+  },
+  "providerRequests": [
+    "light",
+    "dark"
+  ],
+  "privatePathsInBrowser": false,
+  "phases": [
+    {
+      "phase": "light",
+      "mode": "light",
+      "pixels": [
+        {
+          "crop": "33342ca8059a25c05eeffed853e103bc514cd1ee6c876d7b2bafb176051ed792",
+          "center": [
+            [
+              45,
+              81,
+              198
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "top": [
+            [
+              45,
+              81,
+              198
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "corner": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "crop": "fbcc4d3d614f96f863b0bd7387b9749c8ea33a3c332ce7cdc5c22d49efd7ca95",
+          "center": [
+            [
+              45,
+              81,
+              198
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "top": [
+            [
+              45,
+              81,
+              198
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "corner": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        }
+      ],
+      "focusRetained": true,
+      "samePickerNodes": true,
+      "selected": true
+    },
+    {
+      "phase": "dark",
+      "mode": "dark",
+      "pixels": [
+        {
+          "crop": "44cbdd45b887e8d3d557af752ceb258b9b3fc5472f09c856cbf26608a377481e",
+          "center": [
+            [
+              237,
+              119,
+              84
+            ],
+            [
+              27,
+              27,
+              27
+            ]
+          ],
+          "top": [
+            [
+              27,
+              27,
+              27
+            ],
+            [
+              27,
+              27,
+              27
+            ]
+          ],
+          "corner": [
+            [
+              27,
+              27,
+              27
+            ],
+            [
+              27,
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "crop": "77b7c6ded60069fb6d783594a6141555cd202a567bb4c6d0fcd9a2862125d103",
+          "center": [
+            [
+              237,
+              119,
+              84
+            ],
+            [
+              27,
+              27,
+              27
+            ]
+          ],
+          "top": [
+            [
+              27,
+              27,
+              27
+            ],
+            [
+              27,
+              27,
+              27
+            ]
+          ],
+          "corner": [
+            [
+              27,
+              27,
+              27
+            ],
+            [
+              27,
+              27,
+              27
+            ]
+          ]
+        }
+      ],
+      "focusRetained": true,
+      "samePickerNodes": true,
+      "selected": true
+    },
+    {
+      "phase": "restored",
+      "mode": "light",
+      "pixels": [
+        {
+          "crop": "33342ca8059a25c05eeffed853e103bc514cd1ee6c876d7b2bafb176051ed792",
+          "center": [
+            [
+              45,
+              81,
+              198
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "top": [
+            [
+              45,
+              81,
+              198
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "corner": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "crop": "fbcc4d3d614f96f863b0bd7387b9749c8ea33a3c332ce7cdc5c22d49efd7ca95",
+          "center": [
+            [
+              45,
+              81,
+              198
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "top": [
+            [
+              45,
+              81,
+              198
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "corner": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        }
+      ],
+      "focusRetained": true,
+      "samePickerNodes": true,
+      "selected": true
+    }
+  ],
+  "placements": 2,
+  "exactRestoredPixels": true,
+  "themeBridgeEvents": true,
+  "editEvents": 0,
+  "fixtureSha256": "9e1641e8df5ed10b56e4f2ff0fb9e491df6cab389570e49ce5bbc556f4723417",
+  "deniedBrowserRequests": 0,
+  "captures": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-tag-picker-file-icon-ed10.noindex-tKnIXAIG/light.png",
+      "bytes": 664563,
+      "sha256": "d76619bb397d35a9f48ed809b9468722df92299e4f37e4cb7ccf7ba654748635",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-tag-picker-file-icon-ed10.noindex-tKnIXAIG/dark.png",
+      "bytes": 544006,
+      "sha256": "a7c4ae030eb02d231b4b52b1135d0a2044c854009207f553fe5a683079b01de5",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "browserClosed": true,
+  "retired": true,
+  "privateFixtureRemoved": true,
+  "physicalInput": false,
+  "wholeGoalComplete": false
+}

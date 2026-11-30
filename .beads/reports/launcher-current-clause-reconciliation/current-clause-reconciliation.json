@@ -6591,6 +6591,22 @@
       },
       "observation": "Both answers waited for presenter cleanup and invoked only their own callback. Host and worker expiry rejected startup, discarded late positive answers, saved no choice and retired the worker.",
       "limit": "Simulated presentation. Native and human acceptance remain pending."
+    },
+    "signed-ed10-tag-picker-file-icon": {
+      "tier": "signed-renderer-and-worker-controlled-file-icon",
+      "status": "verified-for-tag-picker-file-icon-and-theme",
+      "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "clauses": [
+        110,
+        111
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ed10-tag-picker-file-icon/proof.json",
+        "bytes": 2357,
+        "sha256": "a3b3e0fdfb85e47b97f9e02b61c65b10713bc3270d548f0945f89e46394f91f8"
+      },
+      "observation": "The signed worker resolved both FileIcon variants and the signed renderer painted both picker placements. The real theme handler restored exact light pixels and preserved focus and selection.",
+      "limit": "Controlled file icon provider, simulated preload and headless Chromium. Native lookup for this case and human acceptance remain pending."
     }
   },
   "clauses": [
@@ -14904,7 +14920,8 @@
         "current-shared-menu-artwork-appkit-78aa9a81",
         "current-installed-raster-mounted-theme-6c2a",
         "current-signed-image-palettes-ca191eed",
-        "current-signed-tag-picker-remote-ca191eed"
+        "current-signed-tag-picker-remote-ca191eed",
+        "signed-ed10-tag-picker-file-icon"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15010,7 +15027,8 @@
         "current-shared-menu-artwork-appkit-78aa9a81",
         "current-installed-raster-mounted-theme-6c2a",
         "current-signed-image-palettes-ca191eed",
-        "current-signed-tag-picker-remote-ca191eed"
+        "current-signed-tag-picker-remote-ca191eed",
+        "signed-ed10-tag-picker-file-icon"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20334,6 +20352,18 @@
       "workerDeadlineMs": 60002.724665999995,
       "nativePresentation": false,
       "humanAnswer": false
+    },
+    "signedTagPickerFileIcon": {
+      "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ed10-tag-picker-file-icon/proof.json",
+        "bytes": 2357,
+        "sha256": "a3b3e0fdfb85e47b97f9e02b61c65b10713bc3270d548f0945f89e46394f91f8"
+      },
+      "placements": 2,
+      "appearances": 2,
+      "exactRestoredPixels": true,
+      "nativeMacFileIconLookup": false
     }
   },
   "currentSignedSourceVerification": {

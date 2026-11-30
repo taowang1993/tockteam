@@ -36,6 +36,8 @@ The signed renderer and packaged worker passed eight typed date phrases and the 
 
 The packaged worker passed both confirmation answers and both timeout paths at startup. The worker’s timer canceled at 60 seconds. The simulated presenter closed once per case and late answers saved no choice. [Startup Confirmation](../2026-12-01-raycast-ed10-startup-confirmation/report.md)
 
+The signed Tag Picker painted controlled file icons on the selected tag and picker row in light and dark. The launcher theme handler restored exact light pixels and kept focus and selection. [Tag Picker File Icons](../2026-12-01-raycast-ed10-tag-picker-file-icon/report.md)
+
 ## Earlier Checkpoints
 
 The VS Code fixture’s application-list warning is produced by the installed-first-use guard. The exact signed Main route rejected the fixture request before invoking the application reader’s helper. The same route accepted an injected result for an ordinary current owner and refused retired and unrelated owners. Ordinary installed VS Code lookup remains outside this check. [Lookup Scope](../2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json)
