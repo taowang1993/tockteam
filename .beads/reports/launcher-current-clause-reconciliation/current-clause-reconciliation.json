@@ -6186,6 +6186,72 @@
       },
       "observation": "Seven fake-provider and local-page checks passed with the signed 6c2a1de1 extension worker. The prior API bundle and dependency archive were byte-identical.",
       "limit": "Original September warning, live revocation, and actual Keychain acceptance remain unverified."
+    },
+    "sidecar-operator-picker-actions-and-dismissal-6c2a1de1": {
+      "tier": "signed-installed-operator",
+      "status": "verified-partial-callbacks",
+      "signedProduct": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "proofHead": "57bc2b1ea84e40be01bbe11d12039645795a1bca",
+      "clauses": [
+        25,
+        26,
+        49,
+        69,
+        71
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-28-raycast-current-operator-preparation/sidecar-live-results.json",
+        "bytes": 2230,
+        "sha256": "1e1d5c01dda13f356108d270571e47651beedb14223bf5fcb398cc59f44d09fe"
+      },
+      "rawRecorder": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-ready.noindex-fvcmo7xh/run-operator-keyboard-voiceover-JY3ugj/verified-final-recorder.json",
+        "sha256": "bc8304918cea9a0486d76e5379f5ae579eba16ecec09db31956e6318704cc207",
+        "bytes": 2942
+      },
+      "observation": "Color search, Green selection and retention, Blue retained after removing Red, a search choice, both toast actions and the saved initial dismissal are recorded.",
+      "limit": "The timer expired. Independent snapshots preserved the two command visits. The evidence covers the recorded callbacks and values."
+    },
+    "sidecar-operator-confirmation-and-date-6c2a1de1": {
+      "tier": "signed-installed-operator",
+      "status": "verified-partial-callbacks",
+      "signedProduct": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "proofHead": "a29035fd2c833bad7b7b89dbd29068a4a5642330",
+      "clauses": [
+        28,
+        29,
+        30,
+        42,
+        71
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-28-raycast-current-operator-preparation/sidecar-continuation-retry-live.json",
+        "bytes": 2611,
+        "sha256": "ca9383df9b57ae2acbfafbfc1a98d919d94a35245a26f04cecc7df29e5c93f72"
+      },
+      "rawRecorder": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-retry.noindex-jnb6wcjz/run-operator-keyboard-voiceover-2dTb4t/verified-final-recorder.json",
+        "bytes": 1916,
+        "sha256": "ee9d119cacf2c1e4e18332b3dc7827294c56208a4374268a33e2d2ec04a1a53c"
+      },
+      "observation": "The app verified the repeat confirmation, all-day Form Date submission and an all-day Action Date.",
+      "limit": "The timed Action Date, the confirmation’s visual presentation and focus after dismissal are unverified in this run."
+    },
+    "sidecar-voiceover-user-acceptance-6c2a1de1": {
+      "tier": "user-acceptance",
+      "status": "passed-by-user-acceptance",
+      "signedProduct": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "proofHead": "91a70d4a46f2c227a958df3183fe4283b5c65333",
+      "clauses": [
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-28-raycast-current-operator-preparation/sidecar-voiceover-acceptance.json",
+        "bytes": 1145,
+        "sha256": "458196c980583728ce2017a07150bb61e7aad908179ee7da61255c85fe68cb87"
+      },
+      "observation": "The user accepted the spoken VoiceOver portion of the iPad check as passed. macOS reported VoiceOver on.",
+      "limit": "The spoken announcements are unavailable. Physical key routing and wider release acceptance remain open."
     }
   },
   "clauses": [
@@ -7899,7 +7965,8 @@
         ]
       },
       "otherReceipts": [
-        "signed-extension-form-choice-defaults"
+        "signed-extension-form-choice-defaults",
+        "sidecar-operator-picker-actions-and-dismissal-6c2a1de1"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -7966,7 +8033,9 @@
           "current-installed-accessible-form-choices-2026-11-22"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "sidecar-operator-picker-actions-and-dismissal-6c2a1de1"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -8109,7 +8178,8 @@
         "public-date-phrases-without-a-preposition",
         "date-field-popup-placement",
         "signed-date-popup-placement",
-        "signed-date-accessibility-c709d381"
+        "signed-date-accessibility-c709d381",
+        "sidecar-operator-confirmation-and-date-6c2a1de1"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8183,7 +8253,8 @@
         "current-date-parser-and-browser",
         "retained-date-appearances-light-jade",
         "public-date-phrases-without-a-preposition",
-        "signed-date-accessibility-c709d381"
+        "signed-date-accessibility-c709d381",
+        "sidecar-operator-confirmation-and-date-6c2a1de1"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8259,7 +8330,8 @@
         "public-date-phrases-without-a-preposition",
         "date-field-popup-placement",
         "signed-date-popup-placement",
-        "signed-date-accessibility-c709d381"
+        "signed-date-accessibility-c709d381",
+        "sidecar-operator-confirmation-and-date-6c2a1de1"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9094,7 +9166,8 @@
         "current-date-parser-and-browser",
         "retained-eight-action-finite-acceptances",
         "public-date-phrases-without-a-preposition",
-        "signed-date-accessibility-c709d381"
+        "signed-date-accessibility-c709d381",
+        "sidecar-operator-confirmation-and-date-6c2a1de1"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9571,7 +9644,8 @@
         ]
       },
       "otherReceipts": [
-        "finder-component-pixels"
+        "finder-component-pixels",
+        "sidecar-operator-picker-actions-and-dismissal-6c2a1de1"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10971,7 +11045,8 @@
       },
       "otherReceipts": [
         "current-mounted-no-view-toast-navigation",
-        "form-tab-reaches-current-notification-keyboard-actions"
+        "form-tab-reaches-current-notification-keyboard-actions",
+        "sidecar-operator-picker-actions-and-dismissal-6c2a1de1"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -11123,7 +11198,9 @@
       "otherReceipts": [
         "current-installed-confirmation-cancel-session",
         "current-installed-confirmation-primary-session",
-        "confirmation-computed-accessibility-and-recall"
+        "confirmation-computed-accessibility-and-recall",
+        "sidecar-operator-picker-actions-and-dismissal-6c2a1de1",
+        "sidecar-operator-confirmation-and-date-6c2a1de1"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15925,7 +16002,8 @@
         "current-release-package-78aa9a81",
         "signed-date-accessibility-c709d381",
         "current-release-source-c709d381",
-        "current-signed-notice-provenance-6c2a"
+        "current-signed-notice-provenance-6c2a",
+        "sidecar-voiceover-user-acceptance-6c2a1de1"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -19690,6 +19768,34 @@
       "receipt": "current-signed-linear-offline-fixture-6c2a1de1",
       "testsPassed": 7,
       "liveRunnerEnabled": false
+    },
+    "sidecarOperatorResults6C2A": {
+      "signedProduct": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "receipts": [
+        "sidecar-operator-picker-actions-and-dismissal-6c2a1de1",
+        "sidecar-operator-confirmation-and-date-6c2a1de1",
+        "sidecar-voiceover-user-acceptance-6c2a1de1"
+      ],
+      "coveredClauses": [
+        25,
+        26,
+        28,
+        29,
+        30,
+        42,
+        49,
+        69,
+        71,
+        130
+      ],
+      "timedActionDateVerified": false,
+      "physicalKeyRoutingIndependentlyVerified": false,
+      "voiceOverDecision": {
+        "result": "passed",
+        "basis": "user-acceptance",
+        "spokenAnnouncements": "unavailable"
+      },
+      "broaderReleaseHumanAcceptanceComplete": false
     }
   },
   "currentSignedSourceVerification": {

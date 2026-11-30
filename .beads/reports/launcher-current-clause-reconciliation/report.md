@@ -253,3 +253,9 @@ The November 13 issue snapshot recorded **26 of 39 broad families closed, 12 in 
 Scope remains **37 groups, 131 clauses, exactly three exclusions and six adjacent controls**. Full requirement acceptance and whole-goal completion remain false. Wider native operation, physical input, accessibility, provider and human acceptance remain open. The November 13 review identified zero new product defects.
 
 Signed 78aa9a81 has 7650 current passing source cases, 629 resolved Tinycast links, 250 current cited test passes, and a Detail Tag appearance check. [Signed source checks](../2026-11-25-raycast-signed-source-checks/report.md)
+
+## November 30 iPad Evidence
+
+Two signed 6c2a1de1 sessions recorded Color and Tags, action search, both toast actions, the saved and repeated confirmation dismissal, the all-day Form Date submission and the all-day Action Date. The two runs and the VoiceOver decision are linked across ten clauses. [Picker, Actions and Dismissal](../2026-11-28-raycast-current-operator-preparation/sidecar-live-results.json) · [Confirmation and Dates](../2026-11-28-raycast-current-operator-preparation/sidecar-continuation-retry-live.json)
+
+The spoken VoiceOver portion passed by user acceptance. The announcements are unavailable. The live timed Action Date, physical key routing, and wider release acceptance remain open. [VoiceOver Decision](../2026-11-28-raycast-current-operator-preparation/sidecar-voiceover-acceptance.json)
