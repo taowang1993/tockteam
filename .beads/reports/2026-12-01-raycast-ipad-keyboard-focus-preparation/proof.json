@@ -1,0 +1,155 @@
+{
+  "schema": "tockteam-signed-ipad-date-keyboard-focus-preparation/v2",
+  "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "verification": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/focus-operator-verification.json",
+    "bytes": 1603,
+    "sha256": "c90d9927a6fb3676eb7fec98a7003fbea2a6542471a310024517d3ee08162780"
+  },
+  "verificationMonitor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/run-verify-sidecar-keyboard-focus-stage-mwkhVA/session.json",
+    "bytes": 2837,
+    "sha256": "be4bbd0dc909ff71e1121d7818f743335a7cf4a06756fa5b5af5ea0c3c5bdd61"
+  },
+  "stage": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/verified-stage.json",
+    "bytes": 6379,
+    "sha256": "612984db5c31d24461e69cf59fd678a6f96ab09f535932835835a700fd9fae4e"
+  },
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/keyboard-live-config-verified-guide.json",
+    "bytes": 5400,
+    "sha256": "cfe5f0e99a5afdc457995eae4ae56536e9e80cbf2d1d36c2325c7fb30170be01"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/supervise-keyboard-with-verified-guide.mjs",
+    "bytes": 16674,
+    "sha256": "455e0b98e62fe4f8330da91b38d31b5fcca7c52a607c1a98afc53e91b100b141"
+  },
+  "fileOnly": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/focus-file-only.json",
+    "bytes": 2572,
+    "sha256": "091cfc640e1c9c8f125e35665a775c746436bee66c16af8f0df253703bdfbc69"
+  },
+  "successfulStage": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/run-prepare-sidecar-keyboard-focus-stage-Db20Mu/session.json",
+    "bytes": 3363,
+    "sha256": "92204233b54b6ffbc9bd03279f7070c8bf47f023c9edd295bf184b897ba42136"
+  },
+  "missingApprovalRejected": true,
+  "priorApprovalScopeRejected": true,
+  "priorApprovalExpired": true,
+  "appLaunched": false,
+  "copyClaimed": false,
+  "liveFocusVerified": false,
+  "requiresFreshApproval": true,
+  "privateScratchRemoved": true,
+  "manifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ozHsgJ/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "0afa77687eb4d215f41476b4694d7bc33bff3b43c91a90ce9279856bcec0afdf"
+  },
+  "guide": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/keyboard-focus-on-ipad.md",
+    "bytes": 787,
+    "sha256": "3d8d5e55f669ee5638bb324c9fa53f6c08f02cf475f076e81ee0e85299e6133e"
+  },
+  "observer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/date-focus-observer.mjs",
+    "bytes": 7782,
+    "sha256": "42957b8207f0d00dfffc4220fc42b642645937c79362300c1cb801d535fed454"
+  },
+  "packageDerivation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/run-prepare-sidecar-keyboard-focus-package-LCWIfH/session.json",
+    "bytes": 2306,
+    "sha256": "2cbf6ae8292cfcc6677af6e7e62bf19f10428aff975161c261a7bdab5814e64a"
+  },
+  "isolatedPackage": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/verification-package.noindex-er8gOc/package-result.json",
+    "bytes": 3209,
+    "sha256": "8bbb0edd7c6134eed1eb08394d3f05f2bc8cd26b6af23d959ff1f240a2c37538"
+  },
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/signed-package.json",
+    "bytes": 3092,
+    "sha256": "999dc461dd878150bfd512e638b8197c76f8c810b48bdb903c2e0d90cba8bcf9"
+  },
+  "previousTimedSelection": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/run-operator-keyboard-voiceover-hHRYw7/timed-date-result.json",
+    "bytes": 3697,
+    "sha256": "0fb817fe2c75e34a3e4a1043d2356068ad6d5b732c68e12faec902ba699b4f9a"
+  },
+  "previousSpokenVoiceOverAcceptance": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-retry.noindex-jnb6wcjz/run-operator-keyboard-voiceover-2dTb4t/voiceover-user-acceptance.json",
+    "bytes": 1145,
+    "sha256": "458196c980583728ce2017a07150bb61e7aad908179ee7da61255c85fe68cb87"
+  },
+  "carriedForward": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "protectedFiles": 17846,
+  "preparationActors": 7,
+  "fixture": {
+    "passing": 13,
+    "tests": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/observer-regressions.tap",
+      "bytes": 1073,
+      "sha256": "1e810af248b37d0457ca76a3f6de1afdc1bd3acbce337d57b378034fcb023935"
+    }
+  },
+  "headless": {
+    "observerProcessReceipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/headless/watch-OdgtAy/watch.json",
+      "bytes": 1017,
+      "sha256": "9b32e6ef298caa2a3a20fed4bab30599e97625bc33208227e75464fa7720dbba"
+    },
+    "observerResult": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/headless/watch-OdgtAy/stdout.log",
+      "bytes": 352,
+      "sha256": "cd244297bd4eafe878afd4aa1c893b496d02584e76ed0349c0fa21c144aca036"
+    },
+    "observations": [
+      "formCalendarOpenedWithReturn",
+      "formCalendarEscapeRestoredFocus",
+      "actionSearchFocusedWithShortcut",
+      "actionDateOpenedFromSearch",
+      "actionDateCancelRestoredFocus",
+      "inlineActionDateEscapeReturnedToSearch"
+    ],
+    "signedRuntime": {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/browser-r2/calendar-key-routing.json",
+      "bytes": 6707,
+      "sha256": "1c53d07620d501bfdf3b154a099ee25c507e9b127fa5df7d6bc21c7e947a3726"
+    },
+    "physicalKeyDeviceObserved": false
+  },
+  "expectedNewCallbacks": {
+    "formDateChanges": 0,
+    "formDateSubmissions": 0,
+    "actionDateChanges": 1
+  },
+  "supersededPreparationRetirement": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/superseded-ca191eed-stage-retired.json",
+    "bytes": 1149,
+    "sha256": "113ecff6ce0dca0db704e19b1e34bd96803b8252174ec18f6a220456d5f1370e"
+  },
+  "retirementMonitor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/run-retire-superseded-ipad-stage-ZrfACq/session.json",
+    "bytes": 2022,
+    "sha256": "ef3e4f9b7035aae050131d4b270b6b1f8c91d607be9ee1e97cb0d9fdfea8cb44"
+  },
+  "nativeCalendarPopoverVerified": false,
+  "wholeGoalComplete": false
+}
