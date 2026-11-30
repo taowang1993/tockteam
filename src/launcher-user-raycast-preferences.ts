@@ -211,7 +211,10 @@ export function createUserRaycastPreferencesDialog(document: Document, bridge: L
   editor.element.classList.remove('rounded-md', 'border', 'border-border', 'p-4'); editor.element.classList.add('mt-4')
   element.append(heading, editor.element)
   element.addEventListener('cancel', event => { event.preventDefault(); if (!saving) close() })
-  element.addEventListener('close', () => close())
+  element.addEventListener('close', () => {
+    // An earlier close event can arrive after the next editor opens.
+    if (!element.open) close()
+  })
   // Native dialog focus containment and Escape remain in charge; root shortcuts must not close the underlying command.
   element.addEventListener('keydown', event => event.stopPropagation())
   const receive = async (raw: unknown): Promise<void> => {

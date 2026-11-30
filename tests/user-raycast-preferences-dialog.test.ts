@@ -108,6 +108,39 @@ test('foreign and stale close tokens cannot close the active editor', async t =>
   assert.deepEqual(f.receipts, [{ editorId: first.editorId, applied: true }, { editorId: second.editorId, applied: true }])
 })
 
+test('a queued native close event cannot dismiss the replacement editor', async t => {
+  const f = dialogFixture(t)
+  const dialog = f.dialog.element
+  const opener = f.document.querySelector<HTMLButtonElement>('#launcher')!
+  const closeEvents: Array<() => void> = []
+  f.dom.window.HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute('open')
+    closeEvents.push(() => this.dispatchEvent(new f.dom.window.Event('close')))
+  }
+  const first = presentation
+  const second = { ...presentation, editorId: 'd'.repeat(32), title: 'Replacement Command' }
+  opener.focus()
+  await f.emit(first)
+  await f.emit({ type: 'close', editorId: first.editorId })
+  await f.emit(second)
+  assert.equal(dialog.open, true)
+  assert.equal(closeEvents.length, 1)
+  const replacementFocus = f.document.activeElement
+  assert.ok(dialog.contains(replacementFocus))
+
+  closeEvents.shift()!()
+  assert.equal(dialog.open, true)
+  assert.equal(f.document.activeElement, replacementFocus)
+  assert.deepEqual(f.receipts, [{ editorId: first.editorId, applied: true }, { editorId: second.editorId, applied: true }])
+  assert.deepEqual(f.dismissed, [])
+
+  dialog.close()
+  closeEvents.shift()!()
+  assert.equal(dialog.open, false)
+  assert.equal(f.document.activeElement, opener)
+  assert.deepEqual(f.dismissed, [{ editorId: second.editorId }])
+})
+
 test('a competing editor gets a negative receipt without losing current drafts', async t => {
   const f = dialogFixture(t), first = presentation, second = { ...presentation, editorId: 'd'.repeat(32), title: 'Other Extension' }
   await f.emit(first)
