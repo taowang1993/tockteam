@@ -1,0 +1,92 @@
+{
+  "schema": "tockteam-timed-ipad-launch-readiness/v1",
+  "product": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "phase": "file-verified-unclaimed",
+  "stage": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/verified-stage.json",
+    "bytes": 6344,
+    "sha256": "75b34e2c1132ab4912bd8d7d0000e736eacf7bdd1957c1579bd45f037ae72572"
+  },
+  "priorConfig": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/keyboard-live-config-verified-guide.json",
+    "bytes": 4759,
+    "sha256": "c34e4f843ac1fa154a5072141915f0751d55d2a37d74dc83acc08851af3fedae"
+  },
+  "config": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/keyboard-live-config-verified-guide.json",
+    "bytes": 4749,
+    "sha256": "69b07cd8f8e9dc98db03b95e36a38a6926c42a284d989dc2bbc01ed66895be6e"
+  },
+  "supervisor": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/supervise-keyboard-with-verified-guide.mjs",
+    "bytes": 16572,
+    "sha256": "b652b186c868fe853367b6ad32c6e3a2da8c7863d1839e8d3ff7b8d5f9dc6d30"
+  },
+  "binding": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/binding.json",
+    "bytes": 2262,
+    "sha256": "ba54becfdb36c8f80ec08501c0fea2341932e98a11343d2c5eafdfcae9879b47"
+  },
+  "approvalModule": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/keyboard-operator-approval.mjs",
+    "bytes": 1989,
+    "sha256": "4e0705dccb6182009c630444f5c076554a70c89aac11686f3af8a518d6d33f55"
+  },
+  "hardwareReadiness": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/remaining-ipad-readiness.py",
+    "bytes": 1232,
+    "sha256": "e82a55d7d00be6c7ddb63eee2e2f72d18e18b654d0e855c725151fe4b9d7f08b"
+  },
+  "guide": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-action-date.noindex-44HRjA6d/finish-pick-action-date.md",
+    "bytes": 416,
+    "sha256": "942e4729dd0fd60fca7426473d68d8187864ad76365a9a8f9dbd3bed906b927d"
+  },
+  "voiceOverAcceptance": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-retry.noindex-jnb6wcjz/run-operator-keyboard-voiceover-2dTb4t/voiceover-user-acceptance.json",
+    "bytes": 1145,
+    "sha256": "458196c980583728ce2017a07150bb61e7aad908179ee7da61255c85fe68cb87"
+  },
+  "requiredCurrentCallback": "timedActionDateChosen",
+  "checks": {
+    "red": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/date-readiness-red.tap",
+      "bytes": 2155,
+      "sha256": "c4451f75df8a553657769188e63001651f3a38987b0edf3f838648a02656dfb0"
+    },
+    "green": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/date-readiness-green.tap",
+      "bytes": 454,
+      "sha256": "f9338b76f8cda8e1e77be0212fbefa3c4911d46c798749a0f5faa52d2dbb4e08"
+    },
+    "test": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/timed-date-readiness.test.mjs",
+      "bytes": 983,
+      "sha256": "afadb87ca11a8ae166f7342e4353dd89490d20db202f444e5b19ec05f7b24839"
+    },
+    "passes": 4,
+    "fileOnly": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/file-only.json",
+      "bytes": 2196,
+      "sha256": "ce56b6418a70009689c323c864d59223c798c01e0b383b6c28aff0b2c8b8abe6"
+    },
+    "launchRefusals": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/launch-refusals.json",
+      "bytes": 345,
+      "sha256": "cbf02da6a1ae083795659222086eda644d8033170ef4f2e1850be0eb9504292e"
+    }
+  },
+  "hardwareObservedDuringFileChecks": {
+    "macUnlocked": true,
+    "sidecarExtended": true,
+    "readyForLiveCheck": true
+  },
+  "unlockedMacRequired": true,
+  "sidecarRequired": true,
+  "voiceOverRequired": false,
+  "freshApprovalRequired": true,
+  "appSpawned": false,
+  "copyClaimed": false,
+  "timedChoiceVerified": false,
+  "wholeGoalComplete": false
+}

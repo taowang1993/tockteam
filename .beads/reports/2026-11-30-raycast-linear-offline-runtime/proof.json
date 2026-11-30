@@ -1,0 +1,148 @@
+{
+  "schema": "tockteam-linear-offline-signed-runtime-continuity/v1",
+  "product": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "earlierProduct": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "candidate": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/accepted-package.json",
+    "bytes": 34610,
+    "sha256": "7b4fddabee85244b5ec343d47e9bfe43b2f1af872150fa3a42d6d6837c5f01a8"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/package/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37353681,
+    "sha256": "e2b017cf0cb594b9ede1d28a8b0f8079ad71204664c2d4fb89eb4bc85b1a9417"
+  },
+  "firstPartyFiles": [
+    {
+      "member": "dist/user-raycast/api.mjs",
+      "previous": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/verification-package.noindex-m5Gbks/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+        "bytes": 204187,
+        "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+      },
+      "current": {
+        "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/package/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+        "bytes": 204187,
+        "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+      }
+    },
+    {
+      "member": "dist/user-raycast/child.mjs",
+      "previous": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/verification-package.noindex-m5Gbks/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+        "bytes": 785653,
+        "sha256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+      },
+      "current": {
+        "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/package/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+        "bytes": 785653,
+        "sha256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+      }
+    },
+    {
+      "member": "dist/trusted-raycast/artifact.tar",
+      "previous": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/verification-package.noindex-m5Gbks/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+        "bytes": 9031680,
+        "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+      },
+      "current": {
+        "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/package/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+        "bytes": 9031680,
+        "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+      }
+    }
+  ],
+  "bundledNode": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/package/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "changedProductSourcePaths": [
+    "src/user-raycast-date-renderer.ts",
+    "src/user-raycast-renderer.ts"
+  ],
+  "earlierEvidence": {
+    "commit": "465cb0644c139b9d423ff53703d68d9645d3d3ea",
+    "path": ".beads/reports/2026-11-25-raycast-current-linear-offline/signed-6c2a1de1/proof.json",
+    "bytes": 2869,
+    "sha256": "313c8ad35e61fb612254abf49e9cce8665923c0a847419397eb4130fa8e076f7",
+    "binding": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-signed-current-offline.noindex-fRxIuS/preflight.json",
+      "bytes": 3724,
+      "sha256": "9a037db4c7d883f1240e9481727ac4bbdab7c1ff9b8bd82b75ec1edc9f0605e3"
+    }
+  },
+  "passingOfflineChecksReused": [
+    {
+      "name": "current-linear-manager-offline",
+      "passed": 4,
+      "test": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-signed-current-offline.noindex-fRxIuS/green-harness.test.mjs",
+        "bytes": 21735,
+        "sha256": "4fa96558e5c20d54253cb98dff00040c0dd89efe673bb42f3bf1c8c87b54d63d"
+      },
+      "output": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-signed-current-offline.noindex-fRxIuS/current-linear-manager-offline.tap",
+        "bytes": 1305,
+        "sha256": "be2518fa7713ebe25eb43815b01370e3356847a2b34816191f6b004397d5cc75"
+      }
+    },
+    {
+      "name": "current-linear-one-use-page",
+      "passed": 3,
+      "test": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-signed-current-offline.noindex-fRxIuS/page-current-owner.test.mjs",
+        "bytes": 2455,
+        "sha256": "204b2a2725f61afde0cc3ec879eb612084632138128e7104d7d263eb59814ed9"
+      },
+      "output": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-signed-current-offline.noindex-fRxIuS/current-linear-one-use-page.tap",
+        "bytes": 745,
+        "sha256": "8dd6039ebbb02e3d7278a8daceb2754370177ec417e5d86c3e1a2d08c8c5aa74"
+      }
+    }
+  ],
+  "passed": 7,
+  "newTestRun": false,
+  "september30": {
+    "receipt": {
+      "commit": "03cb6d4ceaea60ad45b513f2c63e0f9e9cf87b11",
+      "path": ".beads/reports/2026-09-30-linear-readonly-ready-now.md",
+      "bytes": 4697,
+      "sha256": "e8eb777c81870cad3bb18a80d11a3d951b9c50da429555c66eeccba374251ad7"
+    },
+    "temporaryRecordPath": "/tmp/tockteam-linear-ready-now.1ftOt2",
+    "temporaryRecordPresent": false,
+    "issueRows": 4,
+    "cleanupWarning": true,
+    "originalCauseKnown": false,
+    "perRequestOutcomeRetained": false,
+    "genericOnlySource": [
+      {
+        "revision": "8f3bed6955fa3be209a14d0c4000c871439ebaeb",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 152,
+        "sha256": "f822338dee4362d7e66cd2bfbbb2cfb39931ac23fbb8fc5153bb21feef7ac7b5"
+      },
+      {
+        "revision": "8f3bed6955fa3be209a14d0c4000c871439ebaeb",
+        "path": "src/user-raycast-child.ts",
+        "line": 65,
+        "sha256": "1b623f8c02af8c201ecce145eaee93d46814c8ce66a0e18e97eb744bec3338ba"
+      }
+    ]
+  },
+  "october1": {
+    "commit": "9a05ace8e060be66213ac348bee3a97f7b06bd9c",
+    "path": ".beads/reports/2026-10-01-linear-readonly-cleanup-status.md",
+    "sha256": "ae8fceee9b63b11f54f24422fb2a3a2860819b294209149781fdfda9eb238e03",
+    "byteLength": 6455,
+    "observedHTTP401": true
+  },
+  "appLaunched": false,
+  "realProviderContact": false,
+  "liveRevocationConfirmed": false,
+  "runAllowed": false,
+  "wholeGoalComplete": false
+}

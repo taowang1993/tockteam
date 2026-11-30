@@ -6302,6 +6302,21 @@
       },
       "observation": "All 510 citations and 629 links resolve. All 250 cited tests and the new PickDate Cancel regression have passing source records.",
       "limit": "Live timed Action Date, broader native and human checks and final signing remain open."
+    },
+    "current-signed-linear-offline-continuity-ca191eed": {
+      "tier": "signed-runtime-byte-verification",
+      "status": "existing-offline-tests-match-this-signed-runtime",
+      "sourceRevision": "ca191eed16a16ede94571a8e86d8207de3748f96",
+      "clauses": [
+        106
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-30-raycast-linear-offline-runtime/proof.json",
+        "bytes": 6820,
+        "sha256": "2644ca555061c9da929ec6ab72589c9d45428e712c6106d9173a4eb8df01b48d"
+      },
+      "observation": "The SDK API, extension worker, dependency archive and bundled Node matched byte for byte. The seven already passing offline results apply to these inputs.",
+      "limit": "The original September warning cause and live revocation remain unverified."
     }
   },
   "clauses": [
@@ -14195,7 +14210,8 @@
         "signed-current-oauth-state-verifier-and-token-exchange",
         "historical-linear-pkce-read-2026-09-30",
         "current-signed-linear-offline-fixture-78aa9a81",
-        "current-signed-linear-offline-fixture-6c2a1de1"
+        "current-signed-linear-offline-fixture-6c2a1de1",
+        "current-signed-linear-offline-continuity-ca191eed"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
