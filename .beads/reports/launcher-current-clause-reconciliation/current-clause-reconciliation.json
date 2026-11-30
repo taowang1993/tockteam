@@ -6439,6 +6439,22 @@
       },
       "observation": "The signed renderer returned focus to the current Form action after a timed PickDate. Plain Escape returned to search. The same application archive and packaged worker accepted both date callbacks and refused a disabled calendar day.",
       "limit": "Chromium used a simulated preload bridge. Native window focus, physical-key and coordinated release acceptance remain open."
+    },
+    "current-ed10-coordinated-build-and-source": {
+      "tier": "current-coordinated-build-and-source",
+      "status": "verified-for-the-listed-build-and-source-checks",
+      "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "clauses": [
+        128,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ed10-current-build-and-source/proof.json",
+        "bytes": 5986,
+        "sha256": "62d7e18ef798bbeb714685525f08badede4dceb09d2ca6ce8c4f245e713abeb3"
+      },
+      "observation": "Both 208-output current builds matched, TypeScript passed, and 7,628 admitted default cases passed including two checkout rechecks. The signed package matches 149 build files, the normalized notice inventory, four extra resources and both root notices.",
+      "limit": "Forty-nine default cases skipped and three files were held. The current installed matrix, physical keyboard, other native evidence and coordinated release acceptance remain open."
     }
   },
   "clauses": [
@@ -16084,7 +16100,8 @@
         "current-release-source-c709d381",
         "signed-c709-kaomoji-isolated-opt-in",
         "signed-current-date-cancel-source-review-ca191eed",
-        "signed-candidate-release-records-ca191eed"
+        "signed-candidate-release-records-ca191eed",
+        "current-ed10-coordinated-build-and-source"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16249,7 +16266,8 @@
         "sidecar-voiceover-user-acceptance-6c2a1de1",
         "sidecar-operator-timed-action-date-ca191eed",
         "signed-candidate-release-records-ca191eed",
-        "signed-current-notice-provenance-ca191eed"
+        "signed-current-notice-provenance-ca191eed",
+        "current-ed10-coordinated-build-and-source"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

@@ -1,0 +1,158 @@
+{
+  "schema": "tockteam-ed10-current-build-and-source-proof/v1",
+  "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "relatedCandidate": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/signed-package.json",
+    "bytes": 3092,
+    "sha256": "999dc461dd878150bfd512e638b8197c76f8c810b48bdb903c2e0d90cba8bcf9"
+  },
+  "build": {
+    "receipt": {
+      "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/accepted-build.json",
+      "bytes": 42575,
+      "sha256": "db6e01c6614a006c105944a032b4d1e59d38b4601d3d0296674e4a1d4cebe9c5"
+    },
+    "monitor": {
+      "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/run-launcher-ed10-current-build-and-types-vN6y0v/session.json",
+      "bytes": 10229,
+      "sha256": "757cafdf90d110e1b77d0fbbc9ee3c62b011f0da4978263d66c98f491e831801"
+    },
+    "identicalOutputs": 208,
+    "typecheck": {
+      "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/accepted-types.json",
+      "bytes": 409,
+      "sha256": "b1bc674be167d2835b41130db5dd8c8ceac3c70cad1d89da5b38404e51e310e6"
+    },
+    "verifiedGitFiles": 19217,
+    "correctedInheritedReports": 219
+  },
+  "package": {
+    "receipt": {
+      "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/build-to-signed-package.json",
+      "bytes": 47445,
+      "sha256": "bae332b7bc604a82db9a7727e95aa22beea3c6e8ec2baccf6df7e6c5a899a552"
+    },
+    "matchingBuildFiles": 149,
+    "noticeInventoryPathRebase": 1,
+    "extraResources": 4,
+    "rootNotices": 2
+  },
+  "sourceTests": {
+    "originalSuite": {
+      "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/suite/evidence/suite-2026-11-30T18-02-03-480Z.json",
+      "bytes": 6015,
+      "sha256": "58112c5c9463702298d5971b6f6c31871da6be5ca56c5915077224cd30cbadc7"
+    },
+    "originalTap": {
+      "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/suite/evidence/suite-2026-11-30T18-02-03-480Z.tap",
+      "bytes": 2222009,
+      "sha256": "672dd602f3a4bb0cf4751a23cf49d9a9a61177e2601a84cc74bb354292c6ad0a"
+    },
+    "originalMonitor": {
+      "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/run-launcher-ed10-current-source-suite-UPjpnI/session.json",
+      "bytes": 728285,
+      "sha256": "796bc6dd80e63d439a14c2ed6ea787ee06aa64d9d778cde1e489ebb1fad5ead5"
+    },
+    "originalCounts": {
+      "tests": 7677,
+      "pass": 7626,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "checkoutControls": {
+      "path": "/private/var/tmp/tt-checkout-controls-evidence-WPwtjN/checkout-controls-2026-11-30T18-10-11-772Z.json",
+      "bytes": 33230,
+      "sha256": "f2eef82d30583f7537f5db573e9d362906e21970dc3bafb05830ea3563943923"
+    },
+    "checkoutTap": {
+      "path": "/private/var/tmp/tt-checkout-controls-evidence-WPwtjN/checkout-controls-2026-11-30T18-10-11-772Z.tap",
+      "bytes": 626,
+      "sha256": "d9e1db73b2bd139dfeb7c3a2ac4b9b1a17df99baa962901f8439fcac1cd008d1"
+    },
+    "checkoutMonitor": {
+      "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/run-launcher-ed10-checkout-controls-kaJvKy/session.json",
+      "bytes": 5382,
+      "sha256": "4aeaf46d4990b87beea5984f2877cf4f4628673eb034c5abe0483302c21cf5fc"
+    },
+    "matchingInputs": 120,
+    "total": 7677,
+    "passed": 7628,
+    "skipped": 49,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "admittedFiles": 1084,
+    "remainingAdmittedDefaultFailures": 0,
+    "newFocusRegressions": [
+      {
+        "name": "a Form keeps keyboard focus on the current PickDate action after its callback",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "settling a Form date action respects a changed action or newer focus",
+        "occurrences": 1,
+        "status": "passed"
+      }
+    ],
+    "optInsReplayedForThisCommit": false
+  },
+  "earlierPreparation": {
+    "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/run-launcher-ed10-coordinated-build-and-types-14KcjU/session.json",
+    "bytes": 2249,
+    "sha256": "f7739a2d1429e049f0d8b907a5f4430112a685f6c8619364c5e3ec37157135d3"
+  },
+  "cleanup": [
+    {
+      "path": "/private/tmp/tockteam-78-LXkR6c",
+      "dev": 16777234,
+      "ino": 724735640,
+      "uid": 501,
+      "originalMonitor": {
+        "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/run-launcher-ed10-coordinated-build-and-types-14KcjU/session.json",
+        "bytes": 2249,
+        "sha256": "f7739a2d1429e049f0d8b907a5f4430112a685f6c8619364c5e3ec37157135d3"
+      },
+      "removed": true,
+      "empty": true
+    },
+    {
+      "path": "/private/tmp/tockteam-78-cXalVL",
+      "dev": 16777234,
+      "ino": 725177411,
+      "uid": 501,
+      "originalMonitor": {
+        "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/run-launcher-ed10-current-source-suite-UPjpnI/session.json",
+        "bytes": 728285,
+        "sha256": "796bc6dd80e63d439a14c2ed6ea787ee06aa64d9d778cde1e489ebb1fad5ead5"
+      },
+      "removed": true,
+      "empty": true
+    },
+    {
+      "path": "/private/var/tmp/tt-root.noindex-He0rq8",
+      "dev": 16777234,
+      "ino": 725177416,
+      "uid": 501,
+      "originalMonitor": {
+        "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/run-launcher-ed10-current-source-suite-UPjpnI/session.json",
+        "bytes": 728285,
+        "sha256": "796bc6dd80e63d439a14c2ed6ea787ee06aa64d9d778cde1e489ebb1fad5ead5"
+      },
+      "removed": true,
+      "topEntries": 219,
+      "entries": 1491,
+      "allocatedBytes": 25100288,
+      "inventorySha256": "c37cdd68c8c9d9581cd9d7deb3b681ad31371b90f3bfd8e026751fdaf8ef64d3"
+    }
+  ],
+  "sourceCopyRetainedForFollowup": true,
+  "installedMatrixRunForThisCommit": false,
+  "physicalKeyboardAccepted": false,
+  "fullReleaseAccepted": false,
+  "wholeGoalComplete": false
+}
