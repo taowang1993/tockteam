@@ -46,6 +46,8 @@ The private ad hoc candidate includes the Linear redirect fix. Its signed worker
 
 Source revision 53b6e224 passed 7,667 cases across the reconciled source runs, with 11 skips and three held files. Two full builds matched across 208 outputs, and the signed candidate retained 51 checked notice paths. Its inactive 15-scenario installed verification copy is prepared. [Current Source and Build](../2026-12-01-raycast-53b6-source-verification/report.md)
 
+The same 53b6e224 application archive passed all 15 controlled installed scenarios. Five visits quit normally. The private test data and separate verification copy were removed and both link handler identities matched. [Inactive Installed Results](../2026-12-01-raycast-53b6-installed-matrix/report.md)
+
 ## Earlier Checkpoints
 
 The VS Code fixture’s application-list warning is produced by the installed-first-use guard. The exact signed Main route rejected the fixture request before invoking the application reader’s helper. The same route accepted an injected result for an ordinary current owner and refused retired and unrelated owners. Ordinary installed VS Code lookup remains outside this check. [Lookup Scope](../2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json)

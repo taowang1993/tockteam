@@ -6670,6 +6670,21 @@
       },
       "observation": "The admitted suite and TypeScript passed across the reconciled runs. Two full builds matched the ad hoc package and 51 notice paths passed readback. A separately signed inactive matrix is prepared.",
       "limit": "Eleven skipped cases, three held files, the current installed run, human acceptance and normal release signing remain open."
+    },
+    "current-53b6-inactive-installed-command-scenarios": {
+      "tier": "inactive-installed-verified-test-data",
+      "status": "controlled-installed-matrix-passed",
+      "sourceRevision": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+      "clauses": [
+        129
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-installed-matrix/proof.json",
+        "bytes": 6302,
+        "sha256": "f7ab005a576e22b7c5fbdbe28f5105daaa3a8609a7899463ab2c35710d9ae906"
+      },
+      "observation": "The same application archive passed 15 scenarios across four isolated profiles. All five visits quit normally and cleanup and default handlers were verified.",
+      "limit": "Review-defined test data and separate signing identity. Native effects, live providers, human acceptance and normal release signing remain open."
     }
   },
   "clauses": [
@@ -16433,7 +16448,8 @@
         "current-release-source-c709d381",
         "signed-candidate-release-records-ca191eed",
         "signed-ed10-current-installed-matrix",
-        "current-signed-release-records-ed10e7fb"
+        "current-signed-release-records-ed10e7fb",
+        "current-53b6-inactive-installed-command-scenarios"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20481,8 +20497,15 @@
       "outputs": 208,
       "noticePaths": 51,
       "isolatedScenariosPrepared": 15,
-      "installedAtThisSource": false,
-      "wholeGoalComplete": false
+      "installedAtThisSource": true,
+      "wholeGoalComplete": false,
+      "installedScope": "controlled inactive verification copy using approved private test data and a separate identity",
+      "installedReceipt": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-installed-matrix/proof.json",
+        "bytes": 6302,
+        "sha256": "f7ab005a576e22b7c5fbdbe28f5105daaa3a8609a7899463ab2c35710d9ae906"
+      },
+      "normalReleaseIdentityExercised": false
     }
   },
   "currentSignedSourceVerification": {
