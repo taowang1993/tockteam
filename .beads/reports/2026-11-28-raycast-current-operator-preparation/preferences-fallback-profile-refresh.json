@@ -1,0 +1,80 @@
+{
+  "schema": "tockteam-combined-preferences-and-search-fallback-fixture-renewal/v1",
+  "product": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "correspondingCurrentProduct": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "originalPreparation": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/current-operator-preparation.json",
+    "bytes": 11704,
+    "sha256": "33e56323d55615397b52f8c828941150274b98f62694e84feae2ff4dcaaaca7e"
+  },
+  "profile": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-mRgFDe/operator-profile-prepared.json",
+    "bytes": 7777,
+    "sha256": "4b81059894025cb7cd414b9524e056bf79607b5d9fabac88ba0962c74d8e0919"
+  },
+  "capture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/preferences-fallback-fixture-refresh.noindex-MnPRTxln/operator-root-capture.json",
+    "bytes": 147,
+    "sha256": "432ca04bf7af830831871ac39617312653efd217ae42413ea4a6bb7ba5f1a052"
+  },
+  "inspection": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/preferences-fallback-fixture-refresh.noindex-MnPRTxln/operator-profile-inspection.json",
+    "bytes": 33050,
+    "sha256": "970f14d3a74102b6241750245f55938f2f0b2ce9b1096102a1430557c0596336"
+  },
+  "fixtureCount": 6,
+  "profilePreflight": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/preferences-fallback-fixture-refresh.noindex-MnPRTxln/profile-preflight.stdout",
+    "bytes": 1478,
+    "sha256": "ed30ed9b0f34aa85e3d70e64c98630ba1a1fc306d3709579db717c9652fedc0a"
+  },
+  "packageAndProfilePreflight": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/preferences-fallback-fixture-refresh.noindex-MnPRTxln/combined-file-preflight.stdout",
+    "bytes": 3358,
+    "sha256": "3964c8d76888c4997ba9da83d1113f717de95fb3460f170b3dde59cc81cf060d"
+  },
+  "launchRefusal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/preferences-fallback-fixture-refresh.noindex-MnPRTxln/launch-without-tty.stderr",
+    "bytes": 120,
+    "sha256": "6b35c085b10df8416ef8506721b91060dfd1000469c686badf17cd2393186e11"
+  },
+  "runner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/run-current-preferences-and-fallback.mjs",
+    "bytes": 67984,
+    "sha256": "3321e2947fa26daf3d283086321feaf0fb5c2facbb8ae0a190f1adcb5a814acc"
+  },
+  "guide": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/keyboard-preferences-fallback-current.noindex-FbaLzG/operator-guide.md",
+    "bytes": 1197,
+    "sha256": "3e677a207d06b0fcf68a68e4798041877d193754d210acc8a4d4836ad55717f3"
+  },
+  "commandWithFreshInteractiveApproval": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--experimental-strip-types",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/run-current-preferences-and-fallback.mjs",
+    "--run-owned-combined-session",
+    "--package-acceptance",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-signed-source-reconciliation.noindex-yibNnQ/verification-package.noindex-m5Gbks/package-result.json",
+    "--package-acceptance-sha256",
+    "bb3da70d1d89c1cf7b2d76008aabe14e7da1847e556dba8fe1ec08dbcf649de1",
+    "--playwright-module",
+    "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "--profile-prepared",
+    "/private/tmp/raycast-packaged-desktop.noindex-mRgFDe/operator-profile-prepared.json",
+    "--profile-prepared-sha256",
+    "4b81059894025cb7cd414b9524e056bf79607b5d9fabac88ba0962c74d8e0919",
+    "--profile-capture",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/preferences-fallback-fixture-refresh.noindex-MnPRTxln/operator-root-capture.json",
+    "--profile-capture-sha256",
+    "432ca04bf7af830831871ac39617312653efd217ae42413ea4a6bb7ba5f1a052",
+    "--profile-inspection",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/preferences-fallback-fixture-refresh.noindex-MnPRTxln/operator-profile-inspection.json",
+    "--profile-inspection-sha256",
+    "970f14d3a74102b6241750245f55938f2f0b2ce9b1096102a1430557c0596336"
+  ],
+  "appLaunched": false,
+  "copyStaged": false,
+  "choiceSelected": false,
+  "requiresFreshForegroundApproval": true,
+  "wholeGoalComplete": false
+}
