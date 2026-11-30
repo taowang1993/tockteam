@@ -6607,6 +6607,23 @@
       },
       "observation": "The signed worker resolved both FileIcon variants and the signed renderer painted both picker placements. The real theme handler restored exact light pixels and preserved focus and selection.",
       "limit": "Controlled file icon provider, simulated preload and headless Chromium. Native lookup for this case and human acceptance remain pending."
+    },
+    "signed-ed10-picker-keyboard-persistence": {
+      "tier": "signed-renderer-and-worker-headless-chromium",
+      "status": "verified-for-picker-search-keyboard-and-persistence",
+      "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "clauses": [
+        25,
+        26,
+        27
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ed10-picker-keyboard/proof.json",
+        "bytes": 2428,
+        "sha256": "684ca0691a2ac864b923e5ca37705c1d55cb8cc28f853bdd4512a029cb46db83"
+      },
+      "observation": "Chromium composed input reached the extension search handler. Keyboard edits submitted one ordered tag array, the next sessions restored saved choices, and unsaved edits and unrelated installations stayed isolated.",
+      "limit": "Simulated preload and Chromium input. Physical keyboard routing, placement, accessibility and human acceptance remain open."
     }
   },
   "clauses": [
@@ -8321,7 +8338,8 @@
       },
       "otherReceipts": [
         "signed-extension-form-choice-defaults",
-        "sidecar-operator-picker-actions-and-dismissal-6c2a1de1"
+        "sidecar-operator-picker-actions-and-dismissal-6c2a1de1",
+        "signed-ed10-picker-keyboard-persistence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8389,7 +8407,8 @@
         ]
       },
       "otherReceipts": [
-        "sidecar-operator-picker-actions-and-dismissal-6c2a1de1"
+        "sidecar-operator-picker-actions-and-dismissal-6c2a1de1",
+        "signed-ed10-picker-keyboard-persistence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8457,7 +8476,8 @@
         ]
       },
       "otherReceipts": [
-        "signed-form-picker-placement-39cc"
+        "signed-form-picker-placement-39cc",
+        "signed-ed10-picker-keyboard-persistence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20364,6 +20384,16 @@
       "appearances": 2,
       "exactRestoredPixels": true,
       "nativeMacFileIconLookup": false
+    },
+    "signedPickerKeyboardPersistence": {
+      "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ed10-picker-keyboard/proof.json",
+        "bytes": 2428,
+        "sha256": "684ca0691a2ac864b923e5ca37705c1d55cb8cc28f853bdd4512a029cb46db83"
+      },
+      "workerSessions": 4,
+      "physicalKeyboardObserved": false
     }
   },
   "currentSignedSourceVerification": {

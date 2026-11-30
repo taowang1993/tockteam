@@ -38,6 +38,8 @@ The packaged worker passed both confirmation answers and both timeout paths at s
 
 The signed Tag Picker painted controlled file icons on the selected tag and picker row in light and dark. The launcher theme handler restored exact light pixels and kept focus and selection. [Tag Picker File Icons](../2026-12-01-raycast-ed10-tag-picker-file-icon/report.md)
 
+The signed Dropdown and Tag Picker passed composed search, keyboard submission and saved-choice restoration in four Chromium visits. Physical keyboard routing, placement and accessibility remain open. [Picker Keyboard and Persistence](../2026-12-01-raycast-ed10-picker-keyboard/report.md)
+
 ## Earlier Checkpoints
 
 The VS Code fixture’s application-list warning is produced by the installed-first-use guard. The exact signed Main route rejected the fixture request before invoking the application reader’s helper. The same route accepted an injected result for an ordinary current owner and refused retired and unrelated owners. Ordinary installed VS Code lookup remains outside this check. [Lookup Scope](../2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json)

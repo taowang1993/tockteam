@@ -1,0 +1,54 @@
+{
+  "schema": "tockteam-current-signed-picker-keyboard-proof/v1",
+  "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/signed-package.json",
+    "sha256": "999dc461dd878150bfd512e638b8197c76f8c810b48bdb903c2e0d90cba8bcf9"
+  },
+  "observations": {
+    "path": ".beads/reports/2026-12-01-raycast-ed10-picker-keyboard/observations.json",
+    "bytes": 8245,
+    "sha256": "8081821f20c2696473d78a7766df8734d68d8877e0603e9cdf93010509c0220c"
+  },
+  "originalObservations": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-picker-keyboard-ed10.noindex-Itvf9u/picker-keyboard-and-persistence.json",
+    "bytes": 8245,
+    "sha256": "8081821f20c2696473d78a7766df8734d68d8877e0603e9cdf93010509c0220c"
+  },
+  "terminal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-picker-keyboard-ed10.noindex-Itvf9u/watch-myyfPJ/watch.json",
+    "bytes": 996,
+    "sha256": "97736bee39b8744b30a886e5ec4a55e9c32b5d4f07e2aac5141469ec8d15fc6e"
+  },
+  "runner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-picker-keyboard-ed10.noindex-Itvf9u/check-picker-keyboard.mjs",
+    "bytes": 26773,
+    "sha256": "6e8904af8cf493a8301b9e2e3b1735e03f2f72e7a362696fefb9b8a83379eab7"
+  },
+  "testLog": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-picker-keyboard-ed10.noindex-Itvf9u/watch-myyfPJ/stdout.log",
+    "bytes": 2019,
+    "sha256": "51f5d2bc9ea78df467ad14776f139144c3ba437e01173119a0669b7ceb76dc86"
+  },
+  "earlierHarnessFailure": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-picker-keyboard-ed10.noindex-DCcwz7/watch-wHVogF/stdout.log",
+    "bytes": 3604,
+    "sha256": "42036d983f759c04475a6b255820b5254425578cbf969f76d741aed63f8f0726"
+  },
+  "signedRendererAndWorker": true,
+  "simulatedPreloadBridge": true,
+  "chromiumSessions": 4,
+  "keyboardSaveAccepted": true,
+  "committedComposingInputReachedWorkerOnce": true,
+  "savedOrderRestored": true,
+  "unsubmittedEditsDiscarded": true,
+  "unrelatedInstallationKeptDefaults": true,
+  "transientValueReset": true,
+  "nativeKeyAndAssistiveTechnologyObserved": false,
+  "nativePopupPlacementObserved": false,
+  "humanAcceptanceComplete": false,
+  "onlyPrivateFixtureUsed": true,
+  "privateFixtureRemoved": true,
+  "ownedProcessesRetired": 17,
+  "wholeGoalComplete": false
+}

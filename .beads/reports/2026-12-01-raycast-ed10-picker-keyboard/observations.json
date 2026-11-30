@@ -1,0 +1,319 @@
+{
+  "schema": "tockteam-current-signed-picker-keyboard-and-persistence/v1",
+  "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/signed-package.json",
+    "sha256": "999dc461dd878150bfd512e638b8197c76f8c810b48bdb903c2e0d90cba8bcf9"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37356939,
+    "sha256": "09ff80d9671d9d49e1a1e6bad37cb6b73787e9877b44b5c885407ba65cfe6fbb",
+    "headerSha256": "52bb06e7ecfb8156952f67c3efe8216da281e63123f3cf77bb8d0df33653b4bf"
+  },
+  "workerMembers": [
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "sha256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  ],
+  "exactSignedRenderer": true,
+  "simulatedPreloadBridge": true,
+  "ownedChromiumInput": true,
+  "browserClosed": true,
+  "privateFixtureRemoved": true,
+  "source": {
+    "count": 493,
+    "sha256": "3de84843a0167923b00216b400e701f1409e60e542341be9cdc850ef8ad9cb6f"
+  },
+  "fixtureSha256": "3a6b5fccfae144cdeb1cd24423e4a28865ee67898c8e1f69d0f85f305969bf21",
+  "nativeKeyboardOrVoiceOver": false,
+  "visits": [
+    {
+      "visit": "initial-accepted-submission",
+      "sessionId": "44dd7f28-7eef-4f58-b4fb-5c9d519130d1",
+      "initial": {
+        "mode": "basic",
+        "tags": [
+          "alpha"
+        ],
+        "temporary": "cold"
+      },
+      "final": {
+        "mode": "advanced",
+        "tags": [
+          "alpha",
+          "bravo",
+          "gamma"
+        ],
+        "temporary": "warm"
+      },
+      "traces": {
+        "ime": [
+          {
+            "type": "keydown",
+            "data": null,
+            "composing": false,
+            "trusted": true,
+            "key": "Enter",
+            "value": "Basic"
+          },
+          {
+            "type": "compositionstart",
+            "data": "",
+            "composing": null,
+            "trusted": true,
+            "key": null,
+            "value": ""
+          },
+          {
+            "type": "compositionupdate",
+            "data": "かな",
+            "composing": null,
+            "trusted": true,
+            "key": null,
+            "value": ""
+          },
+          {
+            "type": "input",
+            "data": "かな",
+            "composing": true,
+            "trusted": true,
+            "key": null,
+            "value": "かな"
+          },
+          {
+            "type": "keydown",
+            "data": null,
+            "composing": true,
+            "trusted": true,
+            "key": "Enter",
+            "value": "かな"
+          },
+          {
+            "type": "compositionupdate",
+            "data": "かな",
+            "composing": null,
+            "trusted": true,
+            "key": null,
+            "value": "かな"
+          },
+          {
+            "type": "input",
+            "data": "かな",
+            "composing": true,
+            "trusted": true,
+            "key": null,
+            "value": "かな"
+          },
+          {
+            "type": "compositionend",
+            "data": "かな",
+            "composing": null,
+            "trusted": false,
+            "key": null,
+            "value": "かな"
+          }
+        ],
+        "ownerSearchResults": [
+          "Advanced"
+        ],
+        "keyboardTagOrder": [
+          "Remove Alpha",
+          "Remove Bravo",
+          "Remove Gamma"
+        ],
+        "saved": {
+          "mode": "advanced",
+          "tags": [
+            "alpha",
+            "bravo",
+            "gamma"
+          ],
+          "temporary": "warm"
+        },
+        "submitTrace": [
+          {
+            "type": "keydown",
+            "trusted": true,
+            "key": "Enter",
+            "target": "BUTTON",
+            "label": "Save Picker Choices⌘ ↵",
+            "disabled": false,
+            "focused": true,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "target": "BUTTON",
+            "label": "Save Picker Choices⌘ ↵",
+            "disabled": false,
+            "focused": true,
+            "defaultPrevented": false
+          }
+        ],
+        "focusAfterBlurAcknowledgment": true
+      },
+      "edits": [
+        {
+          "kind": "fieldSearchChanged",
+          "value": "かな"
+        },
+        {
+          "kind": "fieldChanged",
+          "value": "advanced"
+        },
+        {
+          "kind": "fieldSearchChanged",
+          "value": ""
+        },
+        {
+          "kind": "fieldChanged",
+          "value": [
+            "alpha",
+            "gamma"
+          ]
+        },
+        {
+          "kind": "fieldChanged",
+          "value": [
+            "alpha",
+            "gamma",
+            "bravo"
+          ]
+        },
+        {
+          "kind": "fieldChanged",
+          "value": [
+            "alpha",
+            "bravo"
+          ]
+        },
+        {
+          "kind": "fieldChanged",
+          "value": [
+            "alpha",
+            "bravo",
+            "gamma"
+          ]
+        },
+        {
+          "kind": "fieldChanged",
+          "value": "warm"
+        },
+        {
+          "kind": "action",
+          "value": null
+        }
+      ],
+      "noUnexpectedClose": true,
+      "guiControls": 3,
+      "workerRetired": true
+    },
+    {
+      "visit": "cold-reopen-and-unsubmitted-edits",
+      "sessionId": "fe0fb43c-9b2d-4f11-86ac-a9e2a0fedd1e",
+      "initial": {
+        "mode": "advanced",
+        "tags": [
+          "alpha",
+          "bravo",
+          "gamma"
+        ],
+        "temporary": "cold"
+      },
+      "final": {
+        "mode": "basic",
+        "tags": [
+          "alpha",
+          "bravo"
+        ],
+        "temporary": "cold"
+      },
+      "traces": {
+        "draftOnly": true
+      },
+      "edits": [
+        {
+          "kind": "fieldChanged",
+          "value": "basic"
+        },
+        {
+          "kind": "fieldChanged",
+          "value": [
+            "alpha",
+            "bravo"
+          ]
+        }
+      ],
+      "noUnexpectedClose": true,
+      "guiControls": 3,
+      "workerRetired": true
+    },
+    {
+      "visit": "cold-reopen-after-unsaved-draft",
+      "sessionId": "d4c7ee23-2140-456a-bbfd-4b19809913e1",
+      "initial": {
+        "mode": "advanced",
+        "tags": [
+          "alpha",
+          "bravo",
+          "gamma"
+        ],
+        "temporary": "cold"
+      },
+      "final": {
+        "mode": "advanced",
+        "tags": [
+          "alpha",
+          "bravo",
+          "gamma"
+        ],
+        "temporary": "cold"
+      },
+      "traces": null,
+      "edits": [],
+      "noUnexpectedClose": true,
+      "guiControls": 3,
+      "workerRetired": true
+    },
+    {
+      "visit": "independent-extension-defaults",
+      "sessionId": "0bcb80eb-9612-4740-a9ce-92dbbaf95a5f",
+      "initial": {
+        "mode": "basic",
+        "tags": [
+          "alpha"
+        ],
+        "temporary": "cold"
+      },
+      "final": {
+        "mode": "basic",
+        "tags": [
+          "alpha"
+        ],
+        "temporary": "cold"
+      },
+      "traces": null,
+      "edits": [],
+      "noUnexpectedClose": true,
+      "guiControls": 3,
+      "workerRetired": true
+    }
+  ],
+  "wholeGoalComplete": false
+}
