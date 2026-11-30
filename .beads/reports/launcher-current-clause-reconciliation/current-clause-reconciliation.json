@@ -6576,6 +6576,21 @@
       },
       "observation": "Eight expressions and both preset lists passed under a fixed clock. An invalid date, out-of-range date and misspelled phrase produced no callback. The worker verified the full-day, timed and two No Date values.",
       "limit": "Headless Chromium used the exact signed renderer with a simulated preload connection. Physical keyboard, native macOS popover and release acceptance remain open."
+    },
+    "signed-ed10-startup-confirmation": {
+      "tier": "signed-worker-controlled-confirmation",
+      "status": "verified-for-startup-answer-and-expiry-cases",
+      "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "clauses": [
+        71
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ed10-startup-confirmation/proof.json",
+        "bytes": 1967,
+        "sha256": "fa3a54377739b4e17b4deee12041aba87ebaac8ba7fb8a67ce64d8f49bad70b6"
+      },
+      "observation": "Both answers waited for presenter cleanup and invoked only their own callback. Host and worker expiry rejected startup, discarded late positive answers, saved no choice and retired the worker.",
+      "limit": "Simulated presentation. Native and human acceptance remain pending."
     }
   },
   "clauses": [
@@ -11551,7 +11566,8 @@
         "current-installed-confirmation-primary-session",
         "confirmation-computed-accessibility-and-recall",
         "sidecar-operator-picker-actions-and-dismissal-6c2a1de1",
-        "sidecar-operator-confirmation-and-date-6c2a1de1"
+        "sidecar-operator-confirmation-and-date-6c2a1de1",
+        "signed-ed10-startup-confirmation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20306,6 +20322,18 @@
       "noMatchPhrases": 3,
       "callbacks": 4,
       "nativePopoverVerified": false
+    },
+    "signedStartupConfirmation": {
+      "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ed10-startup-confirmation/proof.json",
+        "bytes": 1967,
+        "sha256": "fa3a54377739b4e17b4deee12041aba87ebaac8ba7fb8a67ce64d8f49bad70b6"
+      },
+      "cases": 4,
+      "workerDeadlineMs": 60002.724665999995,
+      "nativePresentation": false,
+      "humanAnswer": false
     }
   },
   "currentSignedSourceVerification": {

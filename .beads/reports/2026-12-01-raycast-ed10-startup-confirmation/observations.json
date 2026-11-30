@@ -1,0 +1,233 @@
+{
+  "schema": "tockteam-signed-worker-startup-confirmation/v1",
+  "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/signed-package.json",
+    "bytes": 3092,
+    "sha256": "999dc461dd878150bfd512e638b8197c76f8c810b48bdb903c2e0d90cba8bcf9"
+  },
+  "signedArchive": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37356939,
+    "sha256": "09ff80d9671d9d49e1a1e6bad37cb6b73787e9877b44b5c885407ba65cfe6fbb"
+  },
+  "signedWorkerMembers": [
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "bytes": 204187,
+      "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "bytes": 785653,
+      "sha256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  ],
+  "managerSourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "cases": [
+    {
+      "case": "primary-answer",
+      "origin": {
+        "extensionId": "confirmation-startup-check",
+        "command": "verify",
+        "digest": "676420caa44d68b595cece8c112b4484bbb89e0db59db3f927b90780a80d499a",
+        "sessionId": "d7fca324-ed2c-434a-85d7-47a29711655e",
+        "revision": 0,
+        "requestId": "alert-1"
+      },
+      "fixtureSHA256": "9732cfd372bc3386b9f2c31e58ab8fa699dacd75236790620b39ac8a2f57d257",
+      "outcome": {
+        "ready": true
+      },
+      "readyLabel": "Primary 1, Dismiss 0",
+      "pendingCleanupBlockedReady": true,
+      "steps": [
+        "presented",
+        "close-requested",
+        "closed"
+      ],
+      "presented": 1,
+      "closes": 1,
+      "reply": {
+        "type": "alert-result",
+        "extensionId": "confirmation-startup-check",
+        "sessionId": "d7fca324-ed2c-434a-85d7-47a29711655e",
+        "revision": 0,
+        "requestId": "alert-1",
+        "succeeded": true,
+        "result": true
+      },
+      "remembered": true,
+      "expectedDeadlineMs": 60000,
+      "hostTimerFired": false,
+      "cancellation": null,
+      "terminal": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "retired": true,
+      "workerWorkspaceRemoved": true,
+      "lateAnswerDiscarded": false,
+      "unsafeRequests": 0
+    },
+    {
+      "case": "dismiss-answer",
+      "origin": {
+        "extensionId": "confirmation-startup-check",
+        "command": "verify",
+        "digest": "82b54ad5260222016af2eacd00817270e055d0acea9ce5ac3b683e18ede133c4",
+        "sessionId": "de1f2bdd-435a-45ce-b02e-6f1abc91606f",
+        "revision": 0,
+        "requestId": "alert-1"
+      },
+      "fixtureSHA256": "f261374e7ce700f6fbe4405c773c1cefdaae61f4d2b8523253841b427399f6c8",
+      "outcome": {
+        "ready": true
+      },
+      "readyLabel": "Primary 0, Dismiss 1",
+      "pendingCleanupBlockedReady": true,
+      "steps": [
+        "presented",
+        "close-requested",
+        "closed"
+      ],
+      "presented": 1,
+      "closes": 1,
+      "reply": {
+        "type": "alert-result",
+        "extensionId": "confirmation-startup-check",
+        "sessionId": "de1f2bdd-435a-45ce-b02e-6f1abc91606f",
+        "revision": 0,
+        "requestId": "alert-1",
+        "succeeded": true,
+        "result": false
+      },
+      "remembered": null,
+      "expectedDeadlineMs": 60000,
+      "hostTimerFired": false,
+      "cancellation": null,
+      "terminal": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "retired": true,
+      "workerWorkspaceRemoved": true,
+      "lateAnswerDiscarded": false,
+      "unsafeRequests": 0
+    },
+    {
+      "case": "host-expiry",
+      "origin": {
+        "extensionId": "confirmation-startup-check",
+        "command": "verify",
+        "digest": "8d95f7f53f5dbfea81952ee486ae0a5beb85d98b697c9c63a580b179391a4748",
+        "sessionId": "cb63756a-de1e-4713-a57a-f76ef0571a0f",
+        "revision": 0,
+        "requestId": "alert-1"
+      },
+      "fixtureSHA256": "7af2092c513a485bb3c4a79139b4cbe7160fbd36038f3caae5b929e15f1d4bb7",
+      "outcome": {
+        "ready": false,
+        "error": "Extension exited"
+      },
+      "readyLabel": null,
+      "pendingCleanupBlockedReady": null,
+      "steps": [
+        "presented",
+        "close-requested",
+        "closed"
+      ],
+      "presented": 1,
+      "closes": 1,
+      "reply": {
+        "type": "alert-result",
+        "extensionId": "confirmation-startup-check",
+        "sessionId": "cb63756a-de1e-4713-a57a-f76ef0571a0f",
+        "revision": 0,
+        "requestId": "alert-1",
+        "succeeded": false,
+        "message": "Confirmation timed out"
+      },
+      "remembered": null,
+      "expectedDeadlineMs": 60000,
+      "hostTimerFired": true,
+      "cancellation": null,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "retired": true,
+      "workerWorkspaceRemoved": true,
+      "lateAnswerDiscarded": true,
+      "unsafeRequests": 0
+    },
+    {
+      "case": "worker-expiry",
+      "origin": {
+        "extensionId": "confirmation-startup-check",
+        "command": "verify",
+        "digest": "8d95f7f53f5dbfea81952ee486ae0a5beb85d98b697c9c63a580b179391a4748",
+        "sessionId": "34487190-c989-44d7-ba22-893dee284fca",
+        "revision": 0,
+        "requestId": "alert-1"
+      },
+      "fixtureSHA256": "7af2092c513a485bb3c4a79139b4cbe7160fbd36038f3caae5b929e15f1d4bb7",
+      "outcome": {
+        "ready": false,
+        "error": "Extension exited"
+      },
+      "readyLabel": null,
+      "pendingCleanupBlockedReady": null,
+      "steps": [
+        "presented",
+        "close-requested",
+        "closed"
+      ],
+      "presented": 1,
+      "closes": 1,
+      "reply": {
+        "type": "alert-result",
+        "extensionId": "confirmation-startup-check",
+        "sessionId": "34487190-c989-44d7-ba22-893dee284fca",
+        "revision": 0,
+        "requestId": "alert-1",
+        "succeeded": false,
+        "message": "Confirmation cancelled"
+      },
+      "remembered": null,
+      "expectedDeadlineMs": 60000,
+      "hostTimerFired": false,
+      "cancellation": {
+        "elapsedMs": 60002.724665999995,
+        "type": "alert-cancel",
+        "extensionId": "confirmation-startup-check",
+        "sessionId": "34487190-c989-44d7-ba22-893dee284fca",
+        "revision": 0,
+        "requestId": "alert-1"
+      },
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "retired": true,
+      "workerWorkspaceRemoved": true,
+      "lateAnswerDiscarded": true,
+      "unsafeRequests": 0
+    }
+  ],
+  "privateFixtureRemoved": true,
+  "nativePresentation": false,
+  "humanAnswer": false,
+  "appLaunched": false,
+  "wholeGoalComplete": false
+}

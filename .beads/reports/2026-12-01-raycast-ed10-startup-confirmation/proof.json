@@ -1,0 +1,43 @@
+{
+  "schema": "tockteam-current-signed-startup-confirmation-evidence/v1",
+  "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-pick-date-focus.noindex-73mGdymq/signed-package.json",
+    "bytes": 3092,
+    "sha256": "999dc461dd878150bfd512e638b8197c76f8c810b48bdb903c2e0d90cba8bcf9"
+  },
+  "observations": {
+    "path": ".beads/reports/2026-12-01-raycast-ed10-startup-confirmation/observations.json",
+    "bytes": 7524,
+    "sha256": "048a6ec6fec5eddf188d3cd6fc92945ac3af3d68349356b24f81603cb15ea03f"
+  },
+  "originalObservations": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-startup-confirmation-ed10.noindex-TCCU6Hfy/startup-confirmation.json",
+    "bytes": 7524,
+    "sha256": "048a6ec6fec5eddf188d3cd6fc92945ac3af3d68349356b24f81603cb15ea03f"
+  },
+  "originalTerminal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-startup-confirmation-ed10.noindex-TCCU6Hfy/run-verify-signed-startup-confirmation-iLAkoJ/session.json",
+    "bytes": 2728,
+    "sha256": "d333d60d2315942b6f6e365d78e1cc67296e8c1da1982fa256e60bc58292ad85"
+  },
+  "runner": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-startup-confirmation-ed10.noindex-TCCU6Hfy/verify-startup-confirmation.mjs",
+    "bytes": 18540,
+    "sha256": "d7b8263aac213d49ef86b4503a833e0bd023260e64c6c4711fb65592fd8c2935"
+  },
+  "log": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-startup-confirmation-ed10.noindex-TCCU6Hfy/run-verify-signed-startup-confirmation-iLAkoJ/stdout.log",
+    "bytes": 5534,
+    "sha256": "8cc4c2721ef80d6e81ea292f450a6e34081883a5d7bdf230e58d8146ed9a7784"
+  },
+  "completedCases": 4,
+  "retiredWorkers": 4,
+  "ownedProcessesRetired": 6,
+  "workerDeadlineMs": 60002.724665999995,
+  "simulatedPresenter": true,
+  "appLaunched": false,
+  "nativePresentation": false,
+  "humanAnswer": false,
+  "wholeGoalComplete": false
+}
