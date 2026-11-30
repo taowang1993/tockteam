@@ -1,0 +1,71 @@
+{
+  "schema": "tockteam-raycast-preferences-dialog-close-order/v1",
+  "sourceCommit": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "signedBaseline": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "source": {
+    "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/source/src/launcher-user-raycast-preferences.ts",
+    "bytes": 20824,
+    "sha256": "79fc4852f97ce267b61b4fed20f2f4defe5a3523eeb8c45066e81c32fe017457"
+  },
+  "test": {
+    "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/source/tests/user-raycast-preferences-dialog.test.ts",
+    "bytes": 14968,
+    "sha256": "1f435f9ec8f188c88ba0c764678a2fc8a3823db4e0f2cd06a0e427cd73d88e5d"
+  },
+  "testBefore": {
+    "path": ".beads/reports/2026-12-01-raycast-preferences-close-order/evidence/regression-before.json",
+    "bytes": 1204,
+    "sha256": "ed8e285cdf6768baf639c830b3776d15d98fbc3eccb169555458e346fdbacf8d"
+  },
+  "testAfter": {
+    "path": ".beads/reports/2026-12-01-raycast-preferences-close-order/evidence/focused-after.txt",
+    "bytes": 16195,
+    "sha256": "47e2f11614e0e5f1406117ab2564461dc9bf8e99ae915219c71e2a0886615e43"
+  },
+  "focusedTestsPassed": 146,
+  "typecheck": {
+    "exit": 0,
+    "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/types-final.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "before": {
+    "path": ".beads/reports/2026-12-01-raycast-preferences-close-order/evidence/browser-before.json",
+    "bytes": 1175,
+    "sha256": "5f5f80e24aef4428685d72fa6c76b63c0df164a8faf23a4897bce7c803acc31d"
+  },
+  "after": {
+    "path": ".beads/reports/2026-12-01-raycast-preferences-close-order/evidence/browser-after.json",
+    "bytes": 1314,
+    "sha256": "86bf5a04e03152b412c515ff557a5212ee198dbe1ac70f2f0dcb2b19e8297707"
+  },
+  "monitors": [
+    {
+      "path": ".beads/reports/2026-12-01-raycast-preferences-close-order/evidence/browser-before-supervisor.json",
+      "bytes": 894,
+      "sha256": "f2758df97e10e4a7483ae8de06122f3bdbf71a861177d8ed188bd1c66fe7548b"
+    },
+    {
+      "path": ".beads/reports/2026-12-01-raycast-preferences-close-order/evidence/browser-after-supervisor.json",
+      "bytes": 894,
+      "sha256": "5c2ac89335c9bfa956dbc0109b6b2204cf211c7619c1151956bb50be629c492c"
+    }
+  ],
+  "screen": {
+    "path": ".beads/reports/2026-12-01-raycast-preferences-close-order/replacement-preferences.png",
+    "bytes": 562101,
+    "sha256": "d131d53c4f903f45fb383103ff07eb293a5b9a48ebe564ec40ad5f711a79dd98"
+  },
+  "compiled": {
+    "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/rebuilt-launcher.js",
+    "bytes": 1190448,
+    "sha256": "8c50cdd9facde7efb805f9554b5f2c387ede01de83eeaf05c896c4322cc00759"
+  },
+  "independentReview": {
+    "confirmedFindings": 0,
+    "scope": "close order, Host token ownership, focus and draft cleanup"
+  },
+  "packagedFixVerified": false,
+  "actualElectronIngressVerified": false,
+  "wholeGoalComplete": false
+}

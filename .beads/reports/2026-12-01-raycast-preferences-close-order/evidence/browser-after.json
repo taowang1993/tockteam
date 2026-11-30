@@ -1,0 +1,55 @@
+{
+  "phase": "corrected",
+  "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "launcherSHA256": "8c50cdd9facde7efb805f9554b5f2c387ede01de83eeaf05c896c4322cc00759",
+  "viewport": {
+    "width": 1512,
+    "height": 949,
+    "deviceScaleFactor": 2
+  },
+  "initial": {
+    "open": true,
+    "heading": "First Command Preferences",
+    "applied": [
+      {
+        "editorId": "cccccccccccccccccccccccccccccccc",
+        "applied": true
+      }
+    ]
+  },
+  "replaced": {
+    "replacementWasOpenBeforeEvent": true,
+    "browserCloseEventDelivered": true,
+    "open": true,
+    "heading": "Replacement Command Preferences",
+    "focusInside": true,
+    "priorDraftCleared": true,
+    "applied": [
+      {
+        "editorId": "cccccccccccccccccccccccccccccccc",
+        "applied": true
+      },
+      {
+        "editorId": "dddddddddddddddddddddddddddddddd",
+        "applied": true
+      }
+    ],
+    "dismissed": []
+  },
+  "genuineClose": {
+    "browserCloseEventDelivered": true,
+    "open": false,
+    "focused": "launcher-search",
+    "dismissed": [
+      {
+        "editorId": "dddddddddddddddddddddddddddddddd"
+      }
+    ]
+  },
+  "errors": [],
+  "blocked": [],
+  "simulatedPreloadBridge": true,
+  "ordinaryElectronIngressVerified": false,
+  "actualHumanAcceptance": false,
+  "ownedProfileRemoved": true
+}

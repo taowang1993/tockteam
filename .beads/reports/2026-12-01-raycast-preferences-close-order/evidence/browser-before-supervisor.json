@@ -1,0 +1,29 @@
+{
+  "schema": "owned-signed-picker-keyboard-headless-watch/v1",
+  "runner": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/browser-close-replacement.mjs",
+  "runnerSHA256": "cc5f949638615ace1e61f7f2d0602fe55b0de4f82f25f25596ff3dcb17797561",
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "spawnError": null,
+  "stopReason": null,
+  "stopFailure": null,
+  "actorCount": 5,
+  "observedMockKeychainHeadlessBrowser": true,
+  "observedBrowser": {
+    "pid": 62290,
+    "ppid": 62282,
+    "pgid": 62290
+  },
+  "remaining": [],
+  "securityAgentAtEnd": false,
+  "logs": {
+    "stdout": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/watch-voh9GP/stdout.log",
+    "stderr": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/watch-voh9GP/stderr.log"
+  },
+  "cleanup": {
+    "originalChildClosed": true,
+    "ownedGroupRetirementCallCompleted": true
+  }
+}

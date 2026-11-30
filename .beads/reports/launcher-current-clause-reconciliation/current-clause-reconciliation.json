@@ -6783,6 +6783,20 @@
         "sha256": "d6caae4562cd5a796ecd6b9e8c34292a6d715846dc27745a8455372e800c2cc0"
       },
       "limit": "Actual macOS cold and warm delivery and live handler comparison remain open."
+    },
+    "source-preferences-dialog-close-order": {
+      "tier": "source-regression-and-chromium",
+      "status": "reproduced-and-corrected",
+      "sourceRevision": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+      "clauses": [
+        67
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-preferences-close-order/proof.json",
+        "bytes": 2987,
+        "sha256": "f6a3e982bbc567769e7d66bcbe3ad96de73c19c8eed08666755a4f9f6343e99d"
+      },
+      "limit": "Signed and live Electron acceptance remain open."
     }
   },
   "clauses": [
@@ -11478,7 +11492,8 @@
         "current-6f6d-source-package-and-private-install",
         "native-preference-picker-partial-outcomes",
         "packaged-application-preferences-across-command-restarts",
-        "browser-preference-chooser-keyboard-focus"
+        "browser-preference-chooser-keyboard-focus",
+        "source-preferences-dialog-close-order"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20846,6 +20861,16 @@
       "isolatedSignedWorkerVerified": true,
       "actualColdDeliveryVerified": false,
       "actualWarmDeliveryVerified": false
+    },
+    "preferencesDialogCloseOrderSource": {
+      "sourceCommit": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+      "previousSignedProduct": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-preferences-close-order/proof.json",
+        "bytes": 2987,
+        "sha256": "f6a3e982bbc567769e7d66bcbe3ad96de73c19c8eed08666755a4f9f6343e99d"
+      },
+      "candidatePackagePending": true
     }
   },
   "currentSignedSourceVerification": {

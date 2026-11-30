@@ -1,0 +1,49 @@
+{
+  "phase": "signed",
+  "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "launcherSHA256": "d442ce63ea7ac60dc8fff155767804d6903e2f69eb07a4744ee54eaea9fa9bdf",
+  "viewport": {
+    "width": 1512,
+    "height": 949,
+    "deviceScaleFactor": 2
+  },
+  "initial": {
+    "open": true,
+    "heading": "First Command Preferences",
+    "applied": [
+      {
+        "editorId": "cccccccccccccccccccccccccccccccc",
+        "applied": true
+      }
+    ]
+  },
+  "replaced": {
+    "replacementWasOpenBeforeEvent": true,
+    "browserCloseEventDelivered": true,
+    "open": false,
+    "heading": "Replacement Command Preferences",
+    "focusInside": false,
+    "priorDraftCleared": true,
+    "applied": [
+      {
+        "editorId": "cccccccccccccccccccccccccccccccc",
+        "applied": true
+      },
+      {
+        "editorId": "dddddddddddddddddddddddddddddddd",
+        "applied": true
+      }
+    ],
+    "dismissed": [
+      {
+        "editorId": "dddddddddddddddddddddddddddddddd"
+      }
+    ]
+  },
+  "errors": [],
+  "blocked": [],
+  "simulatedPreloadBridge": true,
+  "ordinaryElectronIngressVerified": false,
+  "actualHumanAcceptance": false,
+  "ownedProfileRemoved": true
+}

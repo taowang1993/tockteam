@@ -1,0 +1,182 @@
+✔ launcher preload forwards validated theme events and ignores stale revisions (1.320792ms)
+✔ launcher preload exposes refresh search as a payload-free notification (0.173875ms)
+✔ launcher preload exposes only the finite renderer operations still used by the launcher (1.657875ms)
+✔ Desktop state exposes independent approved/disabled entries and a separate pending review without executing code (198.50275ms)
+✔ selection state waits for its event-loop heartbeat and remains a read-only snapshot (180.165917ms)
+✔ selection state rejects an owner that is already stale without changing installation data (108.34ms)
+✔ selection state cancels when its owner becomes stale during the read (117.42875ms)
+✔ selection state refuses a selected installation changed during its read (161.136417ms)
+✔ selection waits for complete command/menu/background teardown, then selects without enabling or running (181.830291ms)
+✔ failed teardown retains the selected installation and allows an explicit safe retry (216.77225ms)
+✔ unknown, stale or changed selections fail before retiring a valid current command (210.580209ms)
+✔ a owner change during teardown cannot publish a late selection (201.279417ms)
+✔ a bytes change during teardown cannot publish a late selection (211.422458ms)
+✔ a blocked change during teardown cannot publish a late selection (194.280333ms)
+✔ a foreign previous namespace is rejected before teardown or consuming recovery data (216.337708ms)
+✔ valid recovery stays scoped to its installation and remains disabled until explicit enablement (266.188375ms)
+✔ management mutations keep exact selected identity and recheck it after teardown (270.5165ms)
+✔ openCommandPreferences returns a Promise and awaits the captured no-argument provider (1.117833ms)
+✔ openCommandPreferences rejects extra arguments before provider use (0.247333ms)
+✔ openCommandPreferences explicitly refuses when no preferences provider is configured (0.137625ms)
+✔ openCommandPreferences preserves a current provider rejection (0.095666ms)
+✔ openCommandPreferences rejects a late success from a replaced compatibility owner (0.137125ms)
+✔ openCommandPreferences refuses a late provider error from a replaced owner (0.142959ms)
+✔ approved command preferences preserve supported defaults in the child API (1108.142625ms)
+ℹ Retired preference fixture child: 62666
+ℹ Removed preference fixture root: tockteam-raycast-preferences-child-NSNAoK
+✔ saved command preferences reach the child after a cold reopen (1589.766834ms)
+ℹ Retired preference fixture child: 62699
+ℹ Removed preference fixture root: tockteam-raycast-preferences-child-pk4yKO
+✔ required preferences block import until saved and then allow a child launch (778.169833ms)
+ℹ Retired preference fixture child: 62714
+ℹ Removed preference fixture root: tockteam-raycast-preferences-child-y4mQ9L
+✔ saved values made invalid by an update block import until their settings are reset (831.809584ms)
+ℹ Retired preference fixture child: 62731
+ℹ Removed preference fixture root: tockteam-raycast-preferences-child-h0d19g
+✔ the command owner derives preferences from its live source installation and waits for the launcher (39.831125ms)
+✔ the preference opener rejects mismatched command origins before reaching the provider (22.392959ms)
+✔ preference opening rechecks source liveness after foreground-owner and provider awaits (22.751708ms)
+✔ the preferences provider targets the exact source installation after the primary owner changes (35.891583ms)
+✔ source retirement and destination loss while foreground ownership is pending prevent preference publication (65.207375ms)
+✔ missing settings provider is rejected before resolving a foreground owner (21.946917ms)
+✔ menu source owner -1 can open preferences through a live positive launcher owner (41.24ms)
+✔ concurrent preference requests reserve one opener before any foregrounding await (36.902084ms)
+✔ cancelling a stalled foreground wait promptly releases the preference opener (21.089708ms)
+✔ the caller preferences dialog waits for the actual form, preserves its command and revokes on close (57.803125ms)
+✔ a failed settings load closes the editor and sends a negative presentation receipt (6.892625ms)
+✔ closing during a pending load dismisses once and ignores the late view (6.488792ms)
+✔ foreign and stale close tokens cannot close the active editor (7.30125ms)
+✔ a queued native close event cannot dismiss the replacement editor (6.460542ms)
+✔ a competing editor gets a negative receipt without losing current drafts (5.666875ms)
+✔ a repeated active token only focuses the existing editor and keeps its draft (5.390167ms)
+✔ a failed presentation acknowledgement closes and revokes the editor (4.57175ms)
+✔ Escape closes the dialog and key events stop before launcher root handlers (5.150792ms)
+✔ save reports success only after the update and clears password drafts without closing the launcher (7.997917ms)
+✔ dispose unsubscribes once and suppresses late presentation publication (4.344ms)
+✔ two dialogs in one document use distinct labelled heading identifiers (3.395041ms)
+✔ guarded preferences IPC permits only the exact Host-opened caller target outside the management selection (2.497667ms)
+✔ target authorization failures do not disclose private Host diagnostics (0.258208ms)
+✔ a revoked editor cannot return a late update result (0.290375ms)
+✔ a revoked editor cannot return a late pick result (0.209084ms)
+✔ retiring the owner during get authorization cannot enter the preference callback (0.25775ms)
+✔ retiring the owner during update authorization cannot enter the preference callback (0.175916ms)
+✔ retiring the owner during pick authorization cannot enter the preference callback (0.102375ms)
+✔ a caller opens its own settings without selecting it, then saves after its runtime is stopped (232.502125ms)
+✔ only the selected owner and token can acknowledge; unknown and late acknowledgements are ignored (188.72925ms)
+✔ a false presentation acknowledgement revokes the editor and rejects its open promise (209.979084ms)
+✔ source or signal loss before acknowledgement rejects the pending open and closes its token (409.518042ms)
+✔ failed publication releases the reservation and makes a late acknowledgement inert (212.876583ms)
+✔ a concurrent open is rejected without replacing the first pending editor (211.468084ms)
+✔ pre-ack editors cannot save or pick, but acknowledged authority survives source loss (196.309208ms)
+✔ dismissal during a save or pick revokes the post-await write and result (360.079125ms)
+✔ ordinary selection or mutation retires an acknowledged editor (282.486209ms)
+✔ unknown, disabled and unapproved installations cannot publish an editor (153.505166ms)
+✔ opening caller preferences lets other work run between admitted installations (148.548375ms)
+✔ preparing preferences reserve admission without granting command or acknowledgement authority (126.294791ms)
+✔ preference preparation stops after source retirement between installations (123.688167ms)
+✔ preference preparation stops after blocked retirement between installations (129.354125ms)
+✔ preference preparation stops after signal retirement between installations (133.208959ms)
+✔ preference preparation stops after dismiss retirement between installations (120.543792ms)
+✔ a retired preference preparation cannot dismiss a replacement with the same owner and token (140.990458ms)
+✔ the target must remain enabled and approved through preparation (304.067042ms)
+✔ settings report loaded success only after their exact response has been drawn (42.52875ms)
+✔ failed and closed loads cannot acknowledge a shown settings form (8.874875ms)
+✔ cold preferences expose validated metadata and defaults without creating state (67.866459ms)
+✔ saved values survive cold reopen and are shared across commands while command defaults win last (74.691625ms)
+✔ false, zero, empty strings, and null resets keep their distinct meanings (72.9525ms)
+✔ preference updates leave extension LocalStorage bytes unchanged (71.163917ms)
+✔ stale revisions and mismatched or unapproved identities cannot save preferences (100.118834ms)
+✔ invalid patch shapes and values fail without changing saved bytes (77.167958ms)
+✔ preference state is private and a replaced file or symlink is rejected without touching its target (71.708042ms)
+✔ corrupt preference state is preserved and source modules are never loaded to read settings (59.940791ms)
+✔ preference overrides follow a recovered install and uninstall clears them (161.102917ms)
+✔ changed declarations expose invalid saved fields so they can be reset without discarding other settings (97.786709ms)
+✔ unavailable state directories are reported instead of silently substituting defaults (65.136625ms)
+✔ openExtensionPreferences returns a promise that waits for the captured Host provider (0.543916ms)
+✔ openExtensionPreferences rejects absent providers and extra arguments before dispatch (0.262625ms)
+✔ provider rejection is preserved while its configuration remains current (0.096916ms)
+✔ invalid provider descriptors never run getters or replace the active owner (0.152166ms)
+✔ accepted providers are captured, and replaced owners cannot publish completion (0.4015ms)
+✔ preferences open awaits its exact owned null acknowledgement (1.417792ms)
+✔ preferences requests accept only empty plain data records without getters (0.233375ms)
+✔ preferences open has eight pending slots, monotonic IDs, timeout cancellation, and close drains late replies (0.594458ms)
+✔ preference results enforce the sanitized wire-size limit (0.48125ms)
+✔ openExtensionPreferences waits for the Host-owned settings provider before continuing (918.346208ms)
+ℹ Retired preference fixture child: 62707
+ℹ Removed preference fixture root: tockteam-raycast-preferences-open-child-4YJW6s
+✔ openCommandPreferences waits for the Host-owned settings provider before continuing (779.788917ms)
+ℹ Retired preference fixture child: 62722
+ℹ Removed preference fixture root: tockteam-raycast-preferences-open-child-jejAnI
+✔ an unavailable or failed settings provider rejects inside the child API (1042.987292ms)
+ℹ Retired preference fixture child: 62740
+ℹ Removed preference fixture root: tockteam-raycast-preferences-open-child-NvnHiE
+ℹ Retired preference fixture child: 62747
+ℹ Removed preference fixture root: tockteam-raycast-preferences-open-child-NfrJ63
+✔ disabling the caller while its preferences are pending rejects a late successful provider result (395.606ms)
+ℹ Retired preference fixture child: 62760
+ℹ Removed preference fixture root: tockteam-raycast-preferences-open-child-CabFoF
+✔ closing the owning surface aborts a held settings request and suppresses late continuation (360.250959ms)
+ℹ Retired preference fixture child: 62769
+ℹ Removed preference fixture root: tockteam-raycast-preferences-open-child-MCSLXx
+✔ background no-view work rejects preferences before reaching the provider or presenting UI (345.044959ms)
+ℹ Retired preference fixture child: 62780
+ℹ Removed preference fixture root: tockteam-raycast-preferences-open-child-XoRQvH
+✔ the approved settings provider is captured before app-picker metadata lookup awaits (353.384833ms)
+ℹ Retired preference fixture child: 62787
+ℹ Removed preference fixture root: tockteam-raycast-preferences-open-child-A8a0Ko
+✔ Main wires a command-owned preferences opener into the Host (84.614292ms)
+✔ Main binds the selection wait and renderer presentation to the live launcher owner (45.351875ms)
+✔ Main refuses preference publication for stale source, denied native effects, or a non-launcher owner (120.751791ms)
+✔ inactive Main permits only the exact owned extension preferences fixture to open its editor (29.459541ms)
+✔ inactive Main permits only the exact owned command preferences fixture to open its editor (32.234334ms)
+✔ Main forwards the live opener guard to launcher show and rechecks after it waits (30.944375ms)
+✔ command-preferences scene prepares a second exact API fixture without replacing the original install (281.855791ms)
+✔ saved caller settings flow through the real menu child, Host, IPC, preload and dialog after caller teardown via openExtensionPreferences (799.486958ms)
+ℹ Retired preference fixture child: 62748
+ℹ Removed preference fixture root: tockteam-preferences-open-proof-2yzn9c
+✔ saved caller settings flow through the real menu child, Host, IPC, preload and dialog after caller teardown via openCommandPreferences (648.627292ms)
+ℹ Retired preference fixture child: 62768
+ℹ Removed preference fixture root: tockteam-preferences-open-proof-OVhcvk
+✔ preference presentation exposes dedicated owned view and acknowledgement channels (0.881ms)
+✔ a preferences request arriving before launcher setup is replayed once its listener is mounted (1.452666ms)
+✔ presentation and dismissal snapshots copy only bounded editor payloads (0.444291ms)
+✔ preload subscribes safely and sends only editor acknowledgement tokens (0.364291ms)
+✔ owned presentation IPC admits only the owner token and returns fixed acknowledgements (0.792916ms)
+✔ dismissal rechecks the launcher owner after its asynchronous callback settles (0.097667ms)
+✔ presentation IPC rejects explicitly when its owner callback is unavailable (0.152ms)
+✔ a preference chooser returns a draft that is saved only by Save Preferences (89.991334ms)
+✔ a pending preference dialog blocks editing and management, and cancel preserves every draft (20.85575ms)
+✔ a failed or retargeted preference choice keeps the current fields, drafts and focus (39.500792ms)
+✔ disposing preferences clears passwords and discards a late chooser result (11.197209ms)
+✔ an installed disabled extension exposes Edit Preferences without enabling, running or switching it (9.094834ms)
+✔ the editor renders all preference kinds as text and never reveals saved password contents (11.819834ms)
+✔ saving sends only changed values with their exact types and keeps an untouched saved password (16.758292ms)
+✔ Reset to Default submits a null patch for that preference (11.193333ms)
+✔ a pending save blocks editor and management controls, then clears drafts after success (10.689375ms)
+✔ saving preferences retires the active view and clears its live password input (14.395167ms)
+✔ a failed save keeps the exact editor fields, values and focus for retry (9.710334ms)
+✔ closing preferences clears a password draft (12.60875ms)
+✔ disposal ignores a late preferences load (9.937584ms)
+✔ disposal clears a password draft and ignores a late save response (10.812708ms)
+✔ switching installations while preferences load ignores the old result (12.596167ms)
+✔ application preferences use a chooser instead of typed paths and can be reset (11.936ms)
+✔ an empty dropdown value keeps the declared option title (11.685ms)
+✔ Escape closes preferences before clearing the hidden command search (12.189458ms)
+✔ preference schema exposes supported kinds, labels, options, and safe fallbacks (1.040917ms)
+✔ command preferences replace extension preferences with the same literal name (0.171708ms)
+✔ defaults resolve only macOS values and preserve scalar false, zero, and empty values (0.145209ms)
+✔ resolved values preserve explicit falsy edits and leave an unselected app unset (0.182291ms)
+✔ saved values that no longer fit a changed definition are reported and fall back (0.679833ms)
+✔ patch null removes a saved edit and resolves back to the definition default (0.109417ms)
+✔ special preference names remain ordinary own fields in schemas, values, and patches (0.065041ms)
+✔ schema and patch limits reject oversized or unsafe inputs without running getters (1.035083ms)
+✔ large language dropdowns admit 250 options while retaining per-dropdown and aggregate bounds (0.633708ms)
+✔ schema metadata and nested options are frozen before callers receive them (0.105208ms)
+ℹ tests 146
+ℹ suites 0
+ℹ pass 146
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6566.229875
