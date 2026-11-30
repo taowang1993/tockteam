@@ -1,0 +1,105 @@
+{
+  "schema": "tockteam-53b6-ipad-keyboard-focus-preparation/v1",
+  "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "receipts": {
+    "stage.json": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/evidence/stage.json",
+      "bytes": 6205,
+      "sha256": "e37745f19c72e8e8f20702da29471487c1b865b4fde1d7ad6da5dbb39410ed07"
+    },
+    "file-only.json": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/evidence/file-only.json",
+      "bytes": 2405,
+      "sha256": "9e9e001ddd4f282dd236998e0d06db902cf11e8a22b21e713cd1feb4e89efcd9"
+    },
+    "launch-config.json": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/evidence/launch-config.json",
+      "bytes": 5147,
+      "sha256": "9b99cccd8bd83ed5134aabb3446fb7cc31fb2b6aadb897a943cdaaf37c220d60"
+    },
+    "operator-verification.json": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/evidence/operator-verification.json",
+      "bytes": 1388,
+      "sha256": "8e7347b9e7bbdebfd3b14dff0195c4e8557a6ec86a0885c219bfa9d73bba1916"
+    },
+    "stage-binding.json": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/evidence/stage-binding.json",
+      "bytes": 3690,
+      "sha256": "1fa6640c4055e54dab08a194ff1815e0d56d452230b07a76ca8cbe4bbcd4a5f6"
+    },
+    "stage-supervisor.json": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/evidence/stage-supervisor.json",
+      "bytes": 3296,
+      "sha256": "acd6ed18208ea841ea66ebd55877f24fe5cf96503cb7c3438513a1f5364d47bc"
+    },
+    "verification-supervisor.json": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/evidence/verification-supervisor.json",
+      "bytes": 2839,
+      "sha256": "0aee9c632cf8288bcc09142294bb48399ea051022f167b02698c96bef697dcbd"
+    },
+    "verification-package.json": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/evidence/verification-package.json",
+      "bytes": 3036,
+      "sha256": "952ca64f2e062726c8630dcf76ee1e3f16aab69b3c02ecc4e97c706e991bd12e"
+    },
+    "package-supervisor.json": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/evidence/package-supervisor.json",
+      "bytes": 2136,
+      "sha256": "de679da6549cae60bb937b983c0a11be9abc98e9071caa17c38069c926702b8d"
+    },
+    "old-package-refusal.json": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/evidence/old-package-refusal.json",
+      "bytes": 2174,
+      "sha256": "f57ac2eddf3fd4f5c966f6b936fd38476c15fd5df3e80f569d0bdf11a164665c"
+    },
+    "old-package-refusal.txt": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/evidence/old-package-refusal.txt",
+      "bytes": 1444,
+      "sha256": "db1d62246a22d2dca27eb254500348a751161927af454cc065781ee2dd3defe4"
+    },
+    "previous-stage-cleanup.json": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/evidence/previous-stage-cleanup.json",
+      "bytes": 1154,
+      "sha256": "9e188a8ebd6aa502185d19ee102b36eb75e307e0dfddd769f206e45cf3cf789f"
+    },
+    "previous-stage-cleanup-supervisor.json": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/evidence/previous-stage-cleanup-supervisor.json",
+      "bytes": 1801,
+      "sha256": "723b899bf7f18e8d65d28061133ff1954d01ee21cb59a5aff76ca9072276ab1d"
+    }
+  },
+  "guide": {
+    "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/guide.md",
+    "bytes": 787,
+    "sha256": "3d8d5e55f669ee5638bb324c9fa53f6c08f02cf475f076e81ee0e85299e6133e"
+  },
+  "stagedApplication": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-AGZJJj/transition.noindex/Applications/TockTeam Desktop.app",
+  "manifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-AGZJJj/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "f17b486a0c52805880dc0b27f95c09ae8bfa33fb034c8ce4115f52b14d3702c3"
+  },
+  "passedProtectedFileChecks": 17846,
+  "appLaunched": false,
+  "copyClaimed": false,
+  "freshForegroundApprovalRequired": true,
+  "physicalFocusVerified": false,
+  "nativeCalendarPopoverVerified": false,
+  "priorTimedSelection": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/run-operator-keyboard-voiceover-hHRYw7/timed-date-result.json",
+    "bytes": 3697,
+    "sha256": "0fb817fe2c75e34a3e4a1043d2356068ad6d5b732c68e12faec902ba699b4f9a"
+  },
+  "spokenVoiceOver": "passed-by-user-acceptance",
+  "carriedForward": [
+    "Color",
+    "Tags",
+    "Record Search Choice",
+    "Record Primary",
+    "Record Secondary",
+    "initial saved dismissal",
+    "repeat confirmation",
+    "all-day Form Date",
+    "timed Action Date"
+  ],
+  "wholeGoalComplete": false
+}

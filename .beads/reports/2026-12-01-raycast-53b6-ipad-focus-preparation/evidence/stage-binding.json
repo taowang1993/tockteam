@@ -1,0 +1,84 @@
+{
+  "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "earlierConfig": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/keyboard-live-config-verified-guide.json",
+    "bytes": 5400,
+    "sha256": "cfe5f0e99a5afdc457995eae4ae56536e9e80cbf2d1d36c2325c7fb30170be01"
+  },
+  "stagedPackage": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/verification-package.noindex-yrIRRy/package-result.json",
+    "bytes": 3036,
+    "sha256": "952ca64f2e062726c8630dcf76ee1e3f16aab69b3c02ecc4e97c706e991bd12e"
+  },
+  "clone": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-prepare-sidecar-53b6-package-HULqvx/session.json",
+    "bytes": 2136,
+    "sha256": "de679da6549cae60bb937b983c0a11be9abc98e9071caa17c38069c926702b8d"
+  },
+  "guide": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/keyboard-focus-on-ipad.md",
+    "bytes": 787,
+    "sha256": "3d8d5e55f669ee5638bb324c9fa53f6c08f02cf475f076e81ee0e85299e6133e"
+  },
+  "readiness": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/remaining-ipad-readiness.py",
+    "bytes": 1232,
+    "sha256": "e82a55d7d00be6c7ddb63eee2e2f72d18e18b654d0e855c725151fe4b9d7f08b"
+  },
+  "approval": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/keyboard-operator-approval.mjs",
+    "bytes": 1989,
+    "sha256": "4e0705dccb6182009c630444f5c076554a70c89aac11686f3af8a518d6d33f55"
+  },
+  "helperBinding": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/bind-macos-process-and-package.mjs",
+    "bytes": 1638,
+    "sha256": "4898fa8fe6c77dc23c1252160cf149cf0f394824f519b9c9ca20612ef5592ec7"
+  },
+  "reboundConfig": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/replacement-stage-config-v2.json",
+    "bytes": 1189,
+    "sha256": "15ba077e22caf5b75ff9d37a871169d20188d870681237a37e6df340240ba194"
+  },
+  "reboundSupervisor": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/supervise-replacement-stage-v2.mjs",
+    "bytes": 6923,
+    "sha256": "c605bd98cd66139cdbf734f3e7ced7962fb9a22324f0e9e95bc1cf55d701e317"
+  },
+  "stageVerifier": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/verify-replacement-stage-v3.mjs",
+    "bytes": 7752,
+    "sha256": "28c1d90f890b0b9c20c9929fdf5b3f51840f9a77af581dd372f3de88ea799346"
+  },
+  "operatorVerifier": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/verify-focus-operator-v2.mjs",
+    "bytes": 4386,
+    "sha256": "8bd7f49e779a2e115eeee7c553778c02a26ce057364e4cfb6c883bd341ec7ca7"
+  },
+  "fixtureBoundToPreviousActions": true,
+  "appLaunched": false,
+  "packageVerifier": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/raycast-archived-package-53b6.mjs",
+    "bytes": 4161,
+    "sha256": "ff09c057463811b2dd59acdc1742c0cdac8f0e294e9f39487bdb8bda738de5c9"
+  },
+  "earlierRejection": {
+    "receipt": {
+      "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-prepare-sidecar-keyboard-focus-stage-VrjaXa/session.json",
+      "bytes": 2174,
+      "sha256": "f57ac2eddf3fd4f5c966f6b936fd38476c15fd5df3e80f569d0bdf11a164665c"
+    },
+    "stderr": {
+      "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-prepare-sidecar-keyboard-focus-stage-VrjaXa/stderr.log",
+      "bytes": 1444,
+      "sha256": "db1d62246a22d2dca27eb254500348a751161927af454cc065781ee2dd3defe4"
+    },
+    "cause": "previous package proof pin refused the current candidate",
+    "noAppStarted": true,
+    "emptyScratchRetired": {
+      "path": "/private/tmp/tockteam-78-gULifO",
+      "device": 16777234,
+      "inode": 732675493
+    }
+  }
+}

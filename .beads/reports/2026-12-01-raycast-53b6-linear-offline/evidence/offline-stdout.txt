@@ -1,0 +1,20 @@
+✔ the pinned Manager runtime completes one offline Linear read and clears local tokens (673.959042ms)
+ℹ Removed the exact private fixture root after original-child retirement or proven no-spawn.
+✔ HTTP 401 remains unconfirmed after the SDK clears local tokens (354.2535ms)
+ℹ Removed the exact private fixture root after original-child retirement or proven no-spawn.
+✔ Manager shutdown after token storage revokes both fake tokens while query is held (342.967334ms)
+ℹ Removed the exact private fixture root after original-child retirement or proven no-spawn.
+✔ the live runner retains its private root when original-handle retirement proof fails (6.542125ms)
+✔ a one-use local page redirects only while its original owner is current (6.668125ms)
+✔ explicit invalidation fences the page before child shutdown (2.650333ms)
+✔ a current owner retains the one-use redirect and the second request is refused (1.166125ms)
+✔ signed Linear cleanup keeps a 307 private and sends no redirected request (386.537541ms)
+ℹ {"product":"53b6e224b5b2f355d41db5632484ed6e9f446844","packageSHA256":"7304ea6015377ecd6732821822c7f98fbf11b0ebc90cd0aef4dd0ca4a1e8b848","launcherLaunched":false,"actualProviderContact":false,"signedAPI":{"bytes":204219,"sha256":"0a408812b7a29a740460fd77b004b7ad8d3b4bf95ddfcdd3d404b90eccbbe6f9"},"signedChildSHA256":"5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e","signedBundledNodeSHA256":"9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a","requests":[["POST","/revoke"]],"warnings":[{"message":"Linear OAuth cleanup could not be confirmed; revoke access in Linear settings","reasons":["http-307"],"counts":{"attempted":1,"confirmed":0,"failed":1}}],"privateDiagnosticExcludedFromRenderer":true,"workerRetired":true,"scratchRemoved":true}
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1778.02

@@ -1,0 +1,68 @@
+{
+  "phase": "keyboard-current-file-only",
+  "config": "9b99cccd8bd83ed5134aabb3446fb7cc31fb2b6aadb897a943cdaaf37c220d60",
+  "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "stage": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/verified-stage.json",
+    "bytes": 6205,
+    "sha256": "e37745f19c72e8e8f20702da29471487c1b865b4fde1d7ad6da5dbb39410ed07"
+  },
+  "manifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-AGZJJj/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "f17b486a0c52805880dc0b27f95c09ae8bfa33fb034c8ce4115f52b14d3702c3"
+  },
+  "guide": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/keyboard-focus-on-ipad.md",
+    "bytes": 787,
+    "sha256": "3d8d5e55f669ee5638bb324c9fa53f6c08f02cf475f076e81ee0e85299e6133e"
+  },
+  "originalGuide": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/keyboard-focus-on-ipad.md",
+    "bytes": 787,
+    "sha256": "3d8d5e55f669ee5638bb324c9fa53f6c08f02cf475f076e81ee0e85299e6133e"
+  },
+  "guideMatchesDateKeyboardFocus": true,
+  "carriedForward": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "requiredObservation": "date-keyboard-focus-and-inline-callback",
+  "display": "Sidecar Display",
+  "originalStageSignatureVerified": true,
+  "protectedFiles": 17846,
+  "fixtureIdentityPreserved": true,
+  "appSpawned": false,
+  "copyClaimed": false,
+  "voiceOverRequired": false,
+  "foregroundApprovalClaimed": false,
+  "physicalKeyboardObserved": false,
+  "spokenVoiceOverObserved": false,
+  "sidecar": {
+    "name": "Sidecar Display",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  },
+  "helperBinding": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/bind-macos-process-and-package.mjs",
+    "bytes": 1638,
+    "sha256": "4898fa8fe6c77dc23c1252160cf149cf0f394824f519b9c9ca20612ef5592ec7"
+  },
+  "restoredDismissal": {
+    "bytes": 286,
+    "sha256": "495c60c21bf8993cd75ef87a67c3032cc19515701a26cc95f9940bd1d3095a69",
+    "exactPreviousChoice": true
+  },
+  "operatorWindowMs": 2700000
+}

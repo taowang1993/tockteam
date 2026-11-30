@@ -1,0 +1,82 @@
+{
+  "schema": "tockteam-53b6-signed-offline-linear-verification/v1",
+  "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "candidate": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/signed-runtime-package.json",
+    "bytes": 5326,
+    "sha256": "7304ea6015377ecd6732821822c7f98fbf11b0ebc90cd0aef4dd0ca4a1e8b848"
+  },
+  "signedRuntime": [
+    {
+      "name": "api.mjs",
+      "bytes": 204219,
+      "sha256": "0a408812b7a29a740460fd77b004b7ad8d3b4bf95ddfcdd3d404b90eccbbe6f9"
+    },
+    {
+      "name": "child.mjs",
+      "bytes": 785653,
+      "sha256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+    }
+  ],
+  "bundledNode": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "dependencyArchive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+    "bytes": 9031680,
+    "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+  },
+  "inputs": {
+    "path": "/private/var/tmp/tockteam-linear-53b6.noindex-GdhR4D5L/offline-preflight.json",
+    "bytes": 6957,
+    "sha256": "08cc727a7cfc278937092d8a7eb8e30558d53e819a1fdb2eedd44a73b2d7b718"
+  },
+  "actual": {
+    "path": "/private/var/tmp/tockteam-linear-53b6.noindex-GdhR4D5L/run-linear-53b6-signed-offline-glWt6m/session.json",
+    "bytes": 2532,
+    "sha256": "a04360aa194d927359d8850db66a74ce4b6b9e1b813323decde4ddf649729b2d"
+  },
+  "stdout": {
+    "path": "/private/var/tmp/tockteam-linear-53b6.noindex-GdhR4D5L/run-linear-53b6-signed-offline-glWt6m/stdout.log",
+    "bytes": 1919,
+    "sha256": "c9c1ec1b3004651f7291eb9481e31492315465398425ef286cfb70f8c8338735"
+  },
+  "stderr": {
+    "path": "/private/var/tmp/tockteam-linear-53b6.noindex-GdhR4D5L/run-linear-53b6-signed-offline-glWt6m/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "redirect": {
+    "path": "/private/var/tmp/tockteam-linear-53b6.noindex-GdhR4D5L/signed-loopback-verification.json",
+    "bytes": 957,
+    "sha256": "308940ada79d9a84ed8c76ac87e2887c39510362a74eb061674dde5b364160d4"
+  },
+  "originalTerminal": {
+    "chunk": "ff5561",
+    "consumed": true,
+    "code": 0
+  },
+  "cases": [
+    "the pinned Manager runtime completes one offline Linear read and clears local tokens",
+    "HTTP 401 remains unconfirmed after the SDK clears local tokens",
+    "Manager shutdown after token storage revokes both fake tokens while query is held",
+    "the live runner retains its private root when original-handle retirement proof fails",
+    "a one-use local page redirects only while its original owner is current",
+    "explicit invalidation fences the page before child shutdown",
+    "a current owner retains the one-use redirect and the second request is refused",
+    "signed Linear cleanup keeps a 307 private and sends no redirected request"
+  ],
+  "pass": 8,
+  "observedProcessesRetired": 6,
+  "privateTmpRemoved": true,
+  "usedOnlySyntheticProviderAndLocalLoopback": true,
+  "liveRunnerEnabled": false,
+  "actualProviderContact": false,
+  "appLaunched": false,
+  "keychainAccess": false,
+  "historicalWarningCauseKnown": false,
+  "liveRevocationConfirmed": false,
+  "wholeGoalComplete": false
+}

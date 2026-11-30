@@ -1,0 +1,52 @@
+{
+  "phase": "prepare-sidecar-keyboard-focus-stage",
+  "configDigest": "4e61621ec1b2d683469b26c9911d4ce7dd717d7d4d00f62f8a1cdc927e79945c",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/host/scripts/raycast-packaged-desktop-proof.mjs",
+  "workerSha256": "f051a2bf94dc88ec5b3f5948feec08ca0358812d3b40a4298a8ec5520c1a1994",
+  "arguments": [
+    "--package-proof",
+    "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/verification-package.noindex-yrIRRy/package-result.json",
+    "--package-proof-sha256",
+    "952ca64f2e062726c8630dcf76ee1e3f16aab69b3c02ecc4e97c706e991bd12e",
+    "--playwright-module",
+    "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "--disposable-installed",
+    "--single-install",
+    "--keyboard-session-only",
+    "--prepare-keyboard-session"
+  ],
+  "helperBinding": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/bind-macos-process-helper.mjs",
+    "bytes": 1016,
+    "sha256": "5e89cf515b284f6f0ba32a7532d086cc40d82800a249104c56d9f3b74c43494b"
+  },
+  "started": "2026-11-30T22:28:46.690Z",
+  "ended": "2026-11-30T22:28:47.723Z",
+  "folder": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-prepare-sidecar-keyboard-focus-stage-VrjaXa",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-gULifO",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 53497,
+      "ppid": 53488,
+      "pgid": 53497,
+      "start": "Tue Dec  1 06:28:46 2026",
+      "program": "(node)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-prepare-sidecar-keyboard-focus-stage-VrjaXa/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-prepare-sidecar-keyboard-focus-stage-VrjaXa/stderr.log"
+}

@@ -1,0 +1,73 @@
+{
+  "phase": "linear-53b6-signed-offline",
+  "configDigest": "4ee7139339895ab49103a71c8220592f656d0c25ec7c993f0592019775a419b1",
+  "worker": "/private/var/tmp/tockteam-linear-53b6.noindex-GdhR4D5L/run-offline-checks.mjs",
+  "workerSha256": "c2025e3ae5839b636f1d3bfc11baa3ef22f8c328e9d709f9d071e9145b36426e",
+  "arguments": [
+    "7304ea6015377ecd6732821822c7f98fbf11b0ebc90cd0aef4dd0ca4a1e8b848"
+  ],
+  "started": "2026-11-30T22:20:09.014Z",
+  "ended": "2026-11-30T22:20:11.096Z",
+  "folder": "/private/var/tmp/tockteam-linear-53b6.noindex-GdhR4D5L/run-linear-53b6-signed-offline-glWt6m",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-53b6-phase.noindex-6HyKej",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 51364,
+      "ppid": 51340,
+      "pgid": 51364,
+      "start": "Tue Dec  1 06:20:09 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 51370,
+      "ppid": 51364,
+      "pgid": 51370,
+      "start": "Tue Dec  1 06:20:09 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 51384,
+      "ppid": 51364,
+      "pgid": 51384,
+      "start": "Tue Dec  1 06:20:09 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 51385,
+      "ppid": 51364,
+      "pgid": 51364,
+      "start": "Tue Dec  1 06:20:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 51392,
+      "ppid": 51364,
+      "pgid": 51392,
+      "start": "Tue Dec  1 06:20:10 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 51401,
+      "ppid": 51364,
+      "pgid": 51364,
+      "start": "Tue Dec  1 06:20:10 2026",
+      "program": "/usr/bin/tar"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-linear-53b6.noindex-GdhR4D5L/run-linear-53b6-signed-offline-glWt6m/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-linear-53b6.noindex-GdhR4D5L/run-linear-53b6-signed-offline-glWt6m/stderr.log"
+}

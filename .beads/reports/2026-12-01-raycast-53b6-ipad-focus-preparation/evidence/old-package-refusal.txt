@@ -1,0 +1,21 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   '/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/verification-package.noindex-yrIRRy/package-result.json',
++   '952ca64f2e062726c8630dcf76ee1e3f16aab69b3c02ecc4e97c706e991bd12e'
+-   '/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/verification-package.noindex-er8gOc/package-result.json',
+-   '8bbb0edd7c6134eed1eb08394d3f05f2bc8cd26b6af23d959ff1f240a2c37538'
+  ]
+
+    at readIsolatedOperatorPackage (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/host/scripts/raycast-archived-form-notification-package.mjs:30:10)
+    at readArchivedFormNotificationPackage (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/host/scripts/raycast-archived-form-notification-package.mjs:73:27)
+    at readPrivateMacProof (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/host/scripts/raycast-packaged-desktop-proof.mjs:448:11)
+    at main (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/host/scripts/raycast-packaged-desktop-proof.mjs:763:13) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [Array],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

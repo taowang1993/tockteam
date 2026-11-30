@@ -1,0 +1,95 @@
+{
+  "phase": "verify-sidecar-53b6-keyboard-focus-stage",
+  "configDigest": "da47a6ba36db6b31c9cadd13c1ae63abb0885e35430055ec1e920509e9ae7865",
+  "worker": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/verify-focus-operator-v2.mjs",
+  "workerSha256": "8bd7f49e779a2e115eeee7c553778c02a26ce057364e4cfb6c883bd341ec7ca7",
+  "arguments": [
+    "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-prepare-sidecar-keyboard-focus-stage-JTtwDV/session.json",
+    "acd6ed18208ea841ea66ebd55877f24fe5cf96503cb7c3438513a1f5364d47bc"
+  ],
+  "started": "2026-11-30T22:40:25.390Z",
+  "ended": "2026-11-30T22:41:00.120Z",
+  "folder": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-verify-sidecar-53b6-keyboard-focus-stage-TfzbTZ",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-53b6-phase.noindex-ltn9jF",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 9,
+  "actors": [
+    {
+      "pid": 57449,
+      "ppid": 57440,
+      "pgid": 57449,
+      "start": "Tue Dec  1 06:40:25 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 57452,
+      "ppid": 57449,
+      "pgid": 57449,
+      "start": "Tue Dec  1 06:40:25 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 57458,
+      "ppid": 57452,
+      "pgid": 57449,
+      "start": "Tue Dec  1 06:40:26 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 57483,
+      "ppid": 57452,
+      "pgid": 57449,
+      "start": "Tue Dec  1 06:40:28 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 57723,
+      "ppid": 57449,
+      "pgid": 57449,
+      "start": "Tue Dec  1 06:40:55 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 57725,
+      "ppid": 57723,
+      "pgid": 57449,
+      "start": "Tue Dec  1 06:40:55 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 57729,
+      "ppid": 57723,
+      "pgid": 57449,
+      "start": "Tue Dec  1 06:40:55 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 57738,
+      "ppid": 57723,
+      "pgid": 57449,
+      "start": "Tue Dec  1 06:40:55 2026",
+      "program": "/usr/sbin/system_profiler"
+    },
+    {
+      "pid": 57739,
+      "ppid": 57738,
+      "pgid": 57739,
+      "start": "Tue Dec  1 06:40:55 2026",
+      "program": "(system_profiler)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-verify-sidecar-53b6-keyboard-focus-stage-TfzbTZ/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-verify-sidecar-53b6-keyboard-focus-stage-TfzbTZ/stderr.log"
+}

@@ -1,0 +1,101 @@
+{
+  "phase": "prepare-sidecar-keyboard-focus-stage",
+  "configDigest": "15ba077e22caf5b75ff9d37a871169d20188d870681237a37e6df340240ba194",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/host/scripts/raycast-packaged-desktop-proof.mjs",
+  "workerSha256": "f051a2bf94dc88ec5b3f5948feec08ca0358812d3b40a4298a8ec5520c1a1994",
+  "arguments": [
+    "--package-proof",
+    "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/verification-package.noindex-yrIRRy/package-result.json",
+    "--package-proof-sha256",
+    "952ca64f2e062726c8630dcf76ee1e3f16aab69b3c02ecc4e97c706e991bd12e",
+    "--playwright-module",
+    "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "--disposable-installed",
+    "--single-install",
+    "--keyboard-session-only",
+    "--prepare-keyboard-session"
+  ],
+  "helperBinding": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/bind-macos-process-and-package.mjs",
+    "bytes": 1638,
+    "sha256": "4898fa8fe6c77dc23c1252160cf149cf0f394824f519b9c9ca20612ef5592ec7"
+  },
+  "started": "2026-11-30T22:32:34.554Z",
+  "ended": "2026-11-30T22:39:37.649Z",
+  "folder": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-prepare-sidecar-keyboard-focus-stage-JTtwDV",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-Fcwr73",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 8,
+  "actors": [
+    {
+      "pid": 53647,
+      "ppid": 53638,
+      "pgid": 53647,
+      "start": "Tue Dec  1 06:32:34 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 54245,
+      "ppid": 53647,
+      "pgid": 53647,
+      "start": "Tue Dec  1 06:33:43 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 54532,
+      "ppid": 53647,
+      "pgid": 53647,
+      "start": "Tue Dec  1 06:34:09 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54787,
+      "ppid": 53647,
+      "pgid": 53647,
+      "start": "Tue Dec  1 06:34:39 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 55105,
+      "ppid": 53647,
+      "pgid": 53647,
+      "start": "Tue Dec  1 06:35:16 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 55568,
+      "ppid": 53647,
+      "pgid": 53647,
+      "start": "Tue Dec  1 06:36:10 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 56052,
+      "ppid": 53647,
+      "pgid": 53647,
+      "start": "Tue Dec  1 06:37:04 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 56836,
+      "ppid": 53647,
+      "pgid": 53647,
+      "start": "Tue Dec  1 06:38:31 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-prepare-sidecar-keyboard-focus-stage-JTtwDV/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-prepare-sidecar-keyboard-focus-stage-JTtwDV/stderr.log"
+}

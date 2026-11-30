@@ -1,0 +1,53 @@
+{
+  "phase": "retire-superseded-ed10-keyboard-stage",
+  "configDigest": "29660b0c904607cdbea4695a5f81831629100e00701524c509a78430538200bf",
+  "worker": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/retire-superseded-stage.mjs",
+  "workerSha256": "29b5add3508eae97b0a5e13b9c98df6c49adafb6d3c86774c0eca1b90497056c",
+  "arguments": [
+    "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/focus-operator-verification.json",
+    "8e7347b9e7bbdebfd3b14dff0195c4e8557a6ec86a0885c219bfa9d73bba1916"
+  ],
+  "started": "2026-11-30T22:41:56.269Z",
+  "ended": "2026-11-30T22:44:57.005Z",
+  "folder": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-retire-superseded-ed10-keyboard-stage-VDFO2F",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-53b6-phase.noindex-KOS670",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 57851,
+      "ppid": 57842,
+      "pgid": 57851,
+      "start": "Tue Dec  1 06:41:56 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 58479,
+      "ppid": 57851,
+      "pgid": 57851,
+      "start": "Tue Dec  1 06:43:07 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 58944,
+      "ppid": 57851,
+      "pgid": 57851,
+      "start": "Tue Dec  1 06:44:02 2026",
+      "program": "(codesign)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-retire-superseded-ed10-keyboard-stage-VDFO2F/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-retire-superseded-ed10-keyboard-stage-VDFO2F/stderr.log"
+}

@@ -6719,6 +6719,40 @@
       ],
       "observation": "Matches the current citation, build, archive, notice and controlled installed evidence on one product revision.",
       "limit": "The verification used an ad hoc package and separate inactive test identity. Live provider and operator acceptance and official signing remain open."
+    },
+    "current-53b6-signed-offline-linear": {
+      "tier": "signed-worker-synthetic-provider",
+      "status": "eight-offline-checks-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-linear-offline/proof.json",
+        "bytes": 3591,
+        "sha256": "995771e089cc0b97d100985fe384983c48602e5c416f3acddb96f3d8b8af37a4"
+      },
+      "observation": "The current signed SDK verified HTTP 200, 401 and 307 outcomes, worker shutdown, and one-use local-page ownership.",
+      "limit": "The historical warning’s cause and live provider revocation remain open.",
+      "sourceRevision": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+      "clauses": [
+        108
+      ]
+    },
+    "current-53b6-ipad-focus-preparation": {
+      "tier": "file-only-signed-operator-preparation",
+      "status": "verified-current-stage-awaiting-approval",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/proof.json",
+        "bytes": 4888,
+        "sha256": "1c61c7fbe2cbe674ab0f21473f48c296fcc9abad6d6cfea5f9e3756a1959eb7a"
+      },
+      "observation": "The current stage carries forward the accepted choices and has strict signature, file and approval refusal evidence.",
+      "limit": "Physical key and native focus verification require a live Sidecar visit.",
+      "sourceRevision": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+      "clauses": [
+        29,
+        30,
+        42,
+        49,
+        130
+      ]
     }
   },
   "clauses": [
@@ -8732,7 +8766,8 @@
         "signed-form-pick-date-focus-ed10e7fb",
         "current-ed10-source-citations",
         "current-ed10-ipad-keyboard-focus-preparation",
-        "current-signed-date-phrases-ed10e7fb"
+        "current-signed-date-phrases-ed10e7fb",
+        "current-53b6-ipad-focus-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8816,7 +8851,8 @@
         "signed-form-pick-date-focus-ed10e7fb",
         "current-ed10-source-citations",
         "current-ed10-ipad-keyboard-focus-preparation",
-        "current-signed-date-phrases-ed10e7fb"
+        "current-signed-date-phrases-ed10e7fb",
+        "current-53b6-ipad-focus-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9663,7 +9699,8 @@
         "signed-form-pick-date-focus-ed10e7fb",
         "current-ed10-source-citations",
         "current-ed10-ipad-keyboard-focus-preparation",
-        "current-signed-date-phrases-ed10e7fb"
+        "current-signed-date-phrases-ed10e7fb",
+        "current-53b6-ipad-focus-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10142,7 +10179,8 @@
       "otherReceipts": [
         "finder-component-pixels",
         "sidecar-operator-picker-actions-and-dismissal-6c2a1de1",
-        "current-ed10-ipad-keyboard-focus-preparation"
+        "current-ed10-ipad-keyboard-focus-preparation",
+        "current-53b6-ipad-focus-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14838,7 +14876,8 @@
         "current-signed-linear-offline-fixture-6c2a1de1",
         "linear-cleanup-redirect-source-regression",
         "signed-linear-cleanup-redirect-loopback",
-        "current-53b6-source-citations"
+        "current-53b6-source-citations",
+        "current-53b6-signed-offline-linear"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16571,7 +16610,8 @@
         "current-ed10-ipad-keyboard-focus-preparation",
         "current-53b6-source-build-notices-and-matrix-preparation",
         "current-53b6-source-citations",
-        "current-signed-release-records-53b6e224"
+        "current-signed-release-records-53b6e224",
+        "current-53b6-ipad-focus-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20383,11 +20423,25 @@
       }
     },
     "currentIpadKeyboardFocus": {
-      "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
       "proof": {
-        "path": ".beads/reports/2026-12-01-raycast-ipad-keyboard-focus-preparation/proof.json",
-        "bytes": 7214,
-        "sha256": "9f1fbdd81eb51f671e472dc96fd4c356cbcbb04257013cda8d619d88431fed3b"
+        "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/proof.json",
+        "bytes": 4888,
+        "sha256": "1c61c7fbe2cbe674ab0f21473f48c296fcc9abad6d6cfea5f9e3756a1959eb7a"
+      },
+      "spentStage": {
+        "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+        "proof": {
+          "path": ".beads/reports/2026-12-01-raycast-ipad-keyboard-focus-preparation/proof.json",
+          "bytes": 7214,
+          "sha256": "9f1fbdd81eb51f671e472dc96fd4c356cbcbb04257013cda8d619d88431fed3b"
+        },
+        "previousTimedSelectionVerified": true,
+        "spokenVoiceOverBasis": "user-acceptance",
+        "currentCopyStaged": true,
+        "currentCopyLaunched": false,
+        "livePhysicalFocusVerified": false,
+        "freshApprovalRequired": true
       },
       "previousTimedSelectionVerified": true,
       "spokenVoiceOverBasis": "user-acceptance",
@@ -20720,6 +20774,17 @@
           }
         }
       ]
+    },
+    "currentLinearSignedOffline53B6": {
+      "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+      "proof": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-linear-offline/proof.json",
+        "bytes": 3591,
+        "sha256": "995771e089cc0b97d100985fe384983c48602e5c416f3acddb96f3d8b8af37a4"
+      },
+      "syntheticCasesPassed": 8,
+      "historicalWarningCauseKnown": false,
+      "liveRevocationConfirmed": false
     }
   },
   "currentSignedSourceVerification": {

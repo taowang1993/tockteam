@@ -1,0 +1,30 @@
+{
+  "original": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/run-prepare-sidecar-keyboard-focus-stage-Db20Mu/session.json",
+    "bytes": 3363,
+    "sha256": "92204233b54b6ffbc9bd03279f7070c8bf47f023c9edd295bf184b897ba42136"
+  },
+  "manifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ozHsgJ/transition.noindex/prepared-keyboard-session.json",
+    "bytes": 9443,
+    "sha256": "0afa77687eb4d215f41476b4694d7bc33bff3b43c91a90ce9279856bcec0afdf"
+  },
+  "retirement": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ozHsgJ/transition.noindex/keyboard-session-prelaunch-failure.json",
+    "bytes": 571,
+    "sha256": "86077e9484776fe7bc4e793f4c299196f9e0b37dee982998d78535da7fb7dee1",
+    "identity": {
+      "dev": 16777234,
+      "ino": 732969818,
+      "uid": 501,
+      "mode": 33152,
+      "size": 571,
+      "mtimeMs": 1796078696609.6704,
+      "ctimeMs": 1796078696609.6704
+    }
+  },
+  "appLaunched": false,
+  "profileRemoved": true,
+  "privateSourcePreserved": true,
+  "protectedFileCount": 17846
+}

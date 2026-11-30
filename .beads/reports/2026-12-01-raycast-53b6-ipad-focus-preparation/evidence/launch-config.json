@@ -1,0 +1,104 @@
+{
+  "schema": "tockteam-keyboard-operator-current-config/v1",
+  "phase": "operator-keyboard-voiceover",
+  "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "cwd": "/Users/taowang/projects/tockteam",
+  "worker": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/host/scripts/raycast-packaged-desktop-proof.mjs",
+  "workerSha256": "f051a2bf94dc88ec5b3f5948feec08ca0358812d3b40a4298a8ec5520c1a1994",
+  "args": [
+    "--package-proof",
+    "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/verification-package.noindex-yrIRRy/package-result.json",
+    "--package-proof-sha256",
+    "952ca64f2e062726c8630dcf76ee1e3f16aab69b3c02ecc4e97c706e991bd12e",
+    "--playwright-module",
+    "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "--disposable-installed",
+    "--single-install",
+    "--keyboard-session-only",
+    "--main-display-authorized",
+    "--keyboard-session-extended-display",
+    "--keyboard-session-stage-and-wait",
+    "--prepared-keyboard-session",
+    "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-AGZJJj/transition.noindex/prepared-keyboard-session.json",
+    "--prepared-keyboard-session-sha256",
+    "f17b486a0c52805880dc0b27f95c09ae8bfa33fb034c8ce4115f52b14d3702c3"
+  ],
+  "timeoutMs": 3900000,
+  "stage": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/verified-stage.json",
+    "bytes": 6205,
+    "sha256": "e37745f19c72e8e8f20702da29471487c1b865b4fde1d7ad6da5dbb39410ed07"
+  },
+  "guide": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/keyboard-focus-on-ipad.md",
+    "bytes": 787,
+    "sha256": "3d8d5e55f669ee5638bb324c9fa53f6c08f02cf475f076e81ee0e85299e6133e"
+  },
+  "display": "Sidecar Display",
+  "approvedAnswer": "Open the iPad Keyboard Focus Check",
+  "handlerObserver": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/scheme-handler-receipts.noindex-Gpfnox/scheme-handlers",
+    "bytes": 96064,
+    "sha256": "22e63708c39b60612c71d2ac9d7252b9c9fadfc8044f463b4c1ff9ecf6dd45c7"
+  },
+  "originalGuide": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/keyboard-focus-on-ipad.md",
+    "bytes": 787,
+    "sha256": "3d8d5e55f669ee5638bb324c9fa53f6c08f02cf475f076e81ee0e85299e6133e"
+  },
+  "helperBinding": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/bind-macos-process-and-package.mjs",
+    "bytes": 1638,
+    "sha256": "4898fa8fe6c77dc23c1252160cf149cf0f394824f519b9c9ca20612ef5592ec7"
+  },
+  "continuation": {
+    "module": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/host/scripts/remaining-keyboard-session.mjs",
+      "bytes": 6470,
+      "sha256": "223f01b711949464730027db387f55acede32f81c4bcd9a68648015a8e4c4001"
+    },
+    "operatorWindowMs": 2700000,
+    "priorResult": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-retry.noindex-jnb6wcjz/run-operator-keyboard-voiceover-2dTb4t/verified-operator-result.json",
+      "bytes": 2422,
+      "sha256": "2732146515e2c88cc0a396a0e2c472e7bc365e149a9d7fab8d2e6af62fea79c1"
+    },
+    "voiceOverAcceptance": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-retry.noindex-jnb6wcjz/run-operator-keyboard-voiceover-2dTb4t/voiceover-user-acceptance.json",
+      "bytes": 1145,
+      "sha256": "458196c980583728ce2017a07150bb61e7aad908179ee7da61255c85fe68cb87"
+    },
+    "carriedForward": {
+      "choices": [
+        "Color",
+        "Tags",
+        "Record Search Choice",
+        "Record Primary",
+        "Record Secondary",
+        "initial saved dismissal",
+        "repeat confirmation",
+        "all-day Form Date",
+        "timed Action Date"
+      ],
+      "spokenVoiceOver": "passed-by-user-acceptance",
+      "spokenAnnouncementsVerified": false
+    },
+    "previousTimedResult": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/run-operator-keyboard-voiceover-hHRYw7/timed-date-result.json",
+      "bytes": 3697,
+      "sha256": "0fb817fe2c75e34a3e4a1043d2356068ad6d5b732c68e12faec902ba699b4f9a"
+    },
+    "keyboardObserver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-date-focus-current.noindex-6fI1Igu7/date-focus-observer.mjs",
+      "bytes": 7782,
+      "sha256": "42957b8207f0d00dfffc4220fc42b642645937c79362300c1cb801d535fed454"
+    },
+    "requiredObservation": "date-keyboard-focus-and-inline-callback"
+  },
+  "hardwareReadiness": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/remaining-ipad-readiness.py",
+    "bytes": 1232,
+    "sha256": "e82a55d7d00be6c7ddb63eee2e2f72d18e18b654d0e855c725151fe4b9d7f08b"
+  }
+}

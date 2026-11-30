@@ -1,0 +1,34 @@
+{
+  "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "packageSHA256": "7304ea6015377ecd6732821822c7f98fbf11b0ebc90cd0aef4dd0ca4a1e8b848",
+  "launcherLaunched": false,
+  "actualProviderContact": false,
+  "signedAPI": {
+    "bytes": 204219,
+    "sha256": "0a408812b7a29a740460fd77b004b7ad8d3b4bf95ddfcdd3d404b90eccbbe6f9"
+  },
+  "signedChildSHA256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e",
+  "signedBundledNodeSHA256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+  "requests": [
+    [
+      "POST",
+      "/revoke"
+    ]
+  ],
+  "warnings": [
+    {
+      "message": "Linear OAuth cleanup could not be confirmed; revoke access in Linear settings",
+      "reasons": [
+        "http-307"
+      ],
+      "counts": {
+        "attempted": 1,
+        "confirmed": 0,
+        "failed": 1
+      }
+    }
+  ],
+  "privateDiagnosticExcludedFromRenderer": true,
+  "workerRetired": true,
+  "scratchRemoved": true
+}

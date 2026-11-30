@@ -1,0 +1,35 @@
+{
+  "stage": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/verified-stage.json",
+    "bytes": 6205,
+    "sha256": "e37745f19c72e8e8f20702da29471487c1b865b4fde1d7ad6da5dbb39410ed07"
+  },
+  "config": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/keyboard-live-config-verified-guide.json",
+    "bytes": 5147,
+    "sha256": "9b99cccd8bd83ed5134aabb3446fb7cc31fb2b6aadb897a943cdaaf37c220d60"
+  },
+  "supervisor": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/supervise-keyboard-with-verified-guide.mjs",
+    "bytes": 16679,
+    "sha256": "09a0718274626fe3071692425c2e6584936e56f0b1e9e7b6fd4241bb549324cd"
+  },
+  "fileOnly": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/focus-file-only.json",
+    "bytes": 2405,
+    "sha256": "9e9e001ddd4f282dd236998e0d06db902cf11e8a22b21e713cd1feb4e89efcd9"
+  },
+  "successfulStage": {
+    "path": "/private/var/tmp/tockteam-ipad-53b6.noindex-DD1SBpVJ/run-prepare-sidecar-keyboard-focus-stage-JTtwDV/session.json",
+    "bytes": 3296,
+    "sha256": "acd6ed18208ea841ea66ebd55877f24fe5cf96503cb7c3438513a1f5364d47bc"
+  },
+  "missingApprovalRejected": true,
+  "priorApprovalScopeRejected": true,
+  "priorApprovalExpired": true,
+  "appLaunched": false,
+  "copyClaimed": false,
+  "liveFocusVerified": false,
+  "requiresFreshApproval": true,
+  "privateScratchRemoved": true
+}
