@@ -1,0 +1,71 @@
+{
+  "schema": "tockteam-linear-cleanup-redirect-proof/v1",
+  "sourceCommit": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "previousSignedProduct": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "officialContract": "https://linear.app/developers/oauth-2-0-authentication#revoke-an-access-token",
+  "source": {
+    "path": "src/user-raycast-oauth-client.ts",
+    "previousSHA256": "bf420980a2e232d698c5f24801a98c9676215d198ebe33bb9d869cad155484d3",
+    "sha256": "8ccb18d92cbf2f2941c4463eb422bbeb6c09be21b0e32711ef2ba94870248468"
+  },
+  "regression": {
+    "path": "tests/user-raycast-oauth-cleanup.test.ts",
+    "previousSHA256": "390472bc14428a6720991b2256fc3b5dc848a64138e07e1deb6c9ba66925f690",
+    "sha256": "f47de1b7d56bb248c6b536f7c42df109f3fd79284935e39fefaecbb6ef0207f7"
+  },
+  "negative": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/red-OQyV0Z/run.json",
+      "bytes": 1085,
+      "sha256": "4880e73445747c352fc3d77826ffb0b6688a889fe2d9ff315f47a1d3ac753f1b"
+    },
+    "exitCode": 1,
+    "reason": "Missing expected rejection for redirected HTTP 307",
+    "log": {
+      "path": ".beads/reports/2026-12-01-raycast-linear-cleanup-redirect/red.tap",
+      "bytes": 4197,
+      "sha256": "6429852bbf6cd7064284434a958eca6859c6ed8506ace2ba1d202a4ce2f86bfc"
+    }
+  },
+  "focused": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/focused-wsbgkc/run.json",
+      "bytes": 1145,
+      "sha256": "f00cca73da5608a692865d5416abe2a5efade1c025d80a679e59ad7757794d8c"
+    },
+    "exitCode": 0,
+    "testsPassed": 21,
+    "testsFailed": 0,
+    "log": {
+      "path": ".beads/reports/2026-12-01-raycast-linear-cleanup-redirect/focused.tap",
+      "bytes": 3763,
+      "sha256": "b1e88f992848b73e42febdb3250915a8b8909c215fe3fe517525f8cd9d553c20"
+    }
+  },
+  "compiler": {
+    "receipt": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/types-Myz40j/run.json",
+      "bytes": 1016,
+      "sha256": "809c6257063fc5f1e363ecbb2740cdfa151533ae3f65d6bd4c9488689a3202e5"
+    },
+    "exitCode": 0,
+    "setupFailure": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/types-YXjerl/run.json",
+      "bytes": 1016,
+      "sha256": "3e5c0d42d3fdb705695cd6770b0608dc32fc3aa88d19774698ec93b11f6c87a2"
+    }
+  },
+  "verification": {
+    "node": "24.20.0",
+    "originalRequestOnly": true,
+    "confirmationCount": 0,
+    "safeReason": "http-307",
+    "allLaunchGroupsRetired": true,
+    "allRunTemporaryRootsRemoved": true,
+    "firstPartyAndLoopbackOnly": true
+  },
+  "originalSeptemberWarningCauseKnown": false,
+  "liveRevocationVerified": false,
+  "signedFixVerified": false,
+  "wholeGoalComplete": false
+}
