@@ -6753,6 +6753,36 @@
         49,
         130
       ]
+    },
+    "current-53b6-signed-picker-placement": {
+      "sourceRevision": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+      "clauses": [
+        25,
+        26,
+        27
+      ],
+      "tier": "signed-renderer-and-worker-headless-chromium",
+      "status": "eight-headless-geometry-and-accessibility-cases-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-picker-placement/observations.json",
+        "bytes": 14936,
+        "sha256": "61cbfafd7fe11ecfc9a18f7be21f69e9abdb47ea46debf1c235c978b8f030298"
+      },
+      "limit": "Physical keys, spoken VoiceOver and native Mac placement remain open."
+    },
+    "current-53b6-command-link-route-continuity": {
+      "sourceRevision": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+      "clauses": [
+        93
+      ],
+      "tier": "signed-package-file-comparison-and-isolated-worker",
+      "status": "route-continuity-and-exact-target-verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-command-link-continuity/inspection.json",
+        "bytes": 8553,
+        "sha256": "d6caae4562cd5a796ecd6b9e8c34292a6d715846dc27745a8455372e800c2cc0"
+      },
+      "limit": "Actual macOS cold and warm delivery and live handler comparison remain open."
     }
   },
   "clauses": [
@@ -8468,7 +8498,8 @@
       "otherReceipts": [
         "signed-extension-form-choice-defaults",
         "sidecar-operator-picker-actions-and-dismissal-6c2a1de1",
-        "signed-ed10-picker-keyboard-persistence"
+        "signed-ed10-picker-keyboard-persistence",
+        "current-53b6-signed-picker-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8537,7 +8568,8 @@
       },
       "otherReceipts": [
         "sidecar-operator-picker-actions-and-dismissal-6c2a1de1",
-        "signed-ed10-picker-keyboard-persistence"
+        "signed-ed10-picker-keyboard-persistence",
+        "current-53b6-signed-picker-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8606,7 +8638,8 @@
       },
       "otherReceipts": [
         "signed-form-picker-placement-39cc",
-        "signed-ed10-picker-keyboard-persistence"
+        "signed-ed10-picker-keyboard-persistence",
+        "current-53b6-signed-picker-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13482,7 +13515,9 @@
           "current-installed-warm-command-link"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "current-53b6-command-link-route-continuity"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],
@@ -20785,6 +20820,32 @@
       "syntheticCasesPassed": 8,
       "historicalWarningCauseKnown": false,
       "liveRevocationConfirmed": false
+    },
+    "currentSignedPickerPlacement53B6": {
+      "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+      "proof": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-picker-placement/observations.json",
+        "bytes": 14936,
+        "sha256": "61cbfafd7fe11ecfc9a18f7be21f69e9abdb47ea46debf1c235c978b8f030298"
+      },
+      "headlessCases": 8,
+      "browserAccessibilityVerified": true,
+      "spokenVoiceOverVerified": false,
+      "actualMacPlacementVerified": false,
+      "physicalKeyboardVerified": false
+    },
+    "currentCommandLinkContinuity53B6": {
+      "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+      "priorPreparedProduct": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+      "proof": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-command-link-continuity/inspection.json",
+        "bytes": 8553,
+        "sha256": "d6caae4562cd5a796ecd6b9e8c34292a6d715846dc27745a8455372e800c2cc0"
+      },
+      "packagedMainAndWorkerRouteContinuityVerified": true,
+      "isolatedSignedWorkerVerified": true,
+      "actualColdDeliveryVerified": false,
+      "actualWarmDeliveryVerified": false
     }
   },
   "currentSignedSourceVerification": {

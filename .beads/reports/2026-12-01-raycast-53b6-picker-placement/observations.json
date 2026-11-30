@@ -1,0 +1,505 @@
+{
+  "schema": "tockteam-signed-picker-placement-browser-accessibility/v1",
+  "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "signedPackage": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/signed-runtime-package.json",
+    "bytes": 5326,
+    "sha256": "7304ea6015377ecd6732821822c7f98fbf11b0ebc90cd0aef4dd0ca4a1e8b848"
+  },
+  "archive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37356939,
+    "sha256": "f7d01637375f67c3464afcfa7ef09cfeb5624d7edf02fba7d0ccba8c158606ff",
+    "headerSha256": "0a3cae386542a59ffe85a41b34ea57c5c4fa390081c2bd11aac48e8c3e6a024a"
+  },
+  "workerFiles": [
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "bytes": 204219,
+      "sha256": "0a408812b7a29a740460fd77b004b7ad8d3b4bf95ddfcdd3d404b90eccbbe6f9"
+    },
+    {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "bytes": 785653,
+      "sha256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+    }
+  ],
+  "bundledNode": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "artifact": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+    "bytes": 9031680,
+    "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+  },
+  "browser": {
+    "path": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "bytes": 175268320,
+    "sha256": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36"
+  },
+  "source": {
+    "count": 493,
+    "sha256": "83d5ed16137ed6e055efdc528f07a30e2ad4ca75fec088d2c97783f5e1e6d5e8"
+  },
+  "servedAssets": [
+    {
+      "name": "launcher.html",
+      "member": "dist/launcher.html",
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 4232,
+      "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768"
+    },
+    {
+      "name": "launcher.css",
+      "member": "dist/launcher.css",
+      "contentType": "text/css; charset=utf-8",
+      "bytes": 1569346,
+      "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+    },
+    {
+      "name": "launcher.js",
+      "member": "dist/launcher.js",
+      "contentType": "text/javascript; charset=utf-8",
+      "bytes": 1185109,
+      "sha256": "d442ce63ea7ac60dc8fff155767804d6903e2f69eb07a4744ee54eaea9fa9bdf"
+    }
+  ],
+  "fixtureSha256": "ae3179b6f20979a6baba54cb2f3ebf5b5510c1958410d2947d5db0a73f876589",
+  "optionsPerPicker": 130,
+  "observations": [
+    {
+      "name": "Language",
+      "block": "start",
+      "direction": "down",
+      "viewport": {
+        "width": 750,
+        "height": 475
+      },
+      "input": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-query",
+      "list": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options",
+      "active": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options-1",
+      "activeLabel": "Language 002",
+      "rel": {
+        "role": "listbox",
+        "label": "Language",
+        "multi": null
+      },
+      "anchor": {
+        "top": 115,
+        "right": 733,
+        "bottom": 153,
+        "left": 17,
+        "width": 716,
+        "height": 38
+      },
+      "panel": {
+        "top": 157,
+        "right": 733,
+        "bottom": 467,
+        "left": 373,
+        "width": 360,
+        "height": 310
+      },
+      "scrollHeight": 1833,
+      "clientHeight": 308,
+      "selected": [
+        "Language 002"
+      ],
+      "optionsShown": 64,
+      "countLabel": "1–64 of 130",
+      "browserAccessibility": {
+        "expanded": true,
+        "focused": true,
+        "controls": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options",
+        "activeDescendant": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options-1",
+        "options": 64,
+        "selected": [
+          "Language 002"
+        ],
+        "closedWithFocusRetained": true
+      }
+    },
+    {
+      "name": "Language",
+      "block": "end",
+      "direction": "up",
+      "viewport": {
+        "width": 750,
+        "height": 475
+      },
+      "input": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-query",
+      "list": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options",
+      "active": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options-1",
+      "activeLabel": "Language 002",
+      "rel": {
+        "role": "listbox",
+        "label": "Language",
+        "multi": null
+      },
+      "anchor": {
+        "top": 420,
+        "right": 733,
+        "bottom": 458,
+        "left": 17,
+        "width": 716,
+        "height": 38
+      },
+      "panel": {
+        "top": 96,
+        "right": 733,
+        "bottom": 416,
+        "left": 373,
+        "width": 360,
+        "height": 320
+      },
+      "scrollHeight": 1833,
+      "clientHeight": 318,
+      "selected": [
+        "Language 002"
+      ],
+      "optionsShown": 64,
+      "countLabel": "1–64 of 130",
+      "browserAccessibility": {
+        "expanded": true,
+        "focused": true,
+        "controls": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options",
+        "activeDescendant": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options-1",
+        "options": 64,
+        "selected": [
+          "Language 002"
+        ],
+        "closedWithFocusRetained": true
+      }
+    },
+    {
+      "name": "Categories",
+      "block": "start",
+      "direction": "down",
+      "viewport": {
+        "width": 750,
+        "height": 475
+      },
+      "input": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-query",
+      "list": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options",
+      "active": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options-0",
+      "activeLabel": "Category 001",
+      "rel": {
+        "role": "listbox",
+        "label": "Categories",
+        "multi": "true"
+      },
+      "anchor": {
+        "top": 115,
+        "right": 733,
+        "bottom": 155,
+        "left": 17,
+        "width": 716,
+        "height": 40
+      },
+      "panel": {
+        "top": 159,
+        "right": 733,
+        "bottom": 467,
+        "left": 373,
+        "width": 360,
+        "height": 308
+      },
+      "scrollHeight": 1833,
+      "clientHeight": 306,
+      "selected": [
+        "Category 001",
+        "Category 002"
+      ],
+      "optionsShown": 64,
+      "countLabel": "1–64 of 130",
+      "browserAccessibility": {
+        "expanded": true,
+        "focused": true,
+        "controls": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options",
+        "activeDescendant": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options-0",
+        "options": 64,
+        "selected": [
+          "Category 001",
+          "Category 002"
+        ],
+        "closedWithFocusRetained": true
+      }
+    },
+    {
+      "name": "Categories",
+      "block": "end",
+      "direction": "up",
+      "viewport": {
+        "width": 750,
+        "height": 475
+      },
+      "input": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-query",
+      "list": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options",
+      "active": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options-0",
+      "activeLabel": "Category 001",
+      "rel": {
+        "role": "listbox",
+        "label": "Categories",
+        "multi": "true"
+      },
+      "anchor": {
+        "top": 418,
+        "right": 733,
+        "bottom": 458,
+        "left": 17,
+        "width": 716,
+        "height": 40
+      },
+      "panel": {
+        "top": 94,
+        "right": 733,
+        "bottom": 414,
+        "left": 373,
+        "width": 360,
+        "height": 320
+      },
+      "scrollHeight": 1833,
+      "clientHeight": 318,
+      "selected": [
+        "Category 001",
+        "Category 002"
+      ],
+      "optionsShown": 64,
+      "countLabel": "1–64 of 130",
+      "browserAccessibility": {
+        "expanded": true,
+        "focused": true,
+        "controls": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options",
+        "activeDescendant": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options-0",
+        "options": 64,
+        "selected": [
+          "Category 001",
+          "Category 002"
+        ],
+        "closedWithFocusRetained": true
+      }
+    },
+    {
+      "name": "Language",
+      "block": "start",
+      "direction": "down",
+      "viewport": {
+        "width": 1512,
+        "height": 949
+      },
+      "input": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-query",
+      "list": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options",
+      "active": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options-1",
+      "activeLabel": "Language 002",
+      "rel": {
+        "role": "listbox",
+        "label": "Language",
+        "multi": null
+      },
+      "anchor": {
+        "top": 115,
+        "right": 1495,
+        "bottom": 153,
+        "left": 17,
+        "width": 1478,
+        "height": 38
+      },
+      "panel": {
+        "top": 157,
+        "right": 1495,
+        "bottom": 477,
+        "left": 1135,
+        "width": 360,
+        "height": 320
+      },
+      "scrollHeight": 1833,
+      "clientHeight": 318,
+      "selected": [
+        "Language 002"
+      ],
+      "optionsShown": 64,
+      "countLabel": "1–64 of 130",
+      "browserAccessibility": {
+        "expanded": true,
+        "focused": true,
+        "controls": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options",
+        "activeDescendant": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options-1",
+        "options": 64,
+        "selected": [
+          "Language 002"
+        ],
+        "closedWithFocusRetained": true
+      }
+    },
+    {
+      "name": "Language",
+      "block": "end",
+      "direction": "up",
+      "viewport": {
+        "width": 1512,
+        "height": 949
+      },
+      "input": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-query",
+      "list": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options",
+      "active": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options-1",
+      "activeLabel": "Language 002",
+      "rel": {
+        "role": "listbox",
+        "label": "Language",
+        "multi": null
+      },
+      "anchor": {
+        "top": 894,
+        "right": 1495,
+        "bottom": 932,
+        "left": 17,
+        "width": 1478,
+        "height": 38
+      },
+      "panel": {
+        "top": 570,
+        "right": 1495,
+        "bottom": 890,
+        "left": 1135,
+        "width": 360,
+        "height": 320
+      },
+      "scrollHeight": 1833,
+      "clientHeight": 318,
+      "selected": [
+        "Language 002"
+      ],
+      "optionsShown": 64,
+      "countLabel": "1–64 of 130",
+      "browserAccessibility": {
+        "expanded": true,
+        "focused": true,
+        "controls": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options",
+        "activeDescendant": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-1-options-1",
+        "options": 64,
+        "selected": [
+          "Language 002"
+        ],
+        "closedWithFocusRetained": true
+      }
+    },
+    {
+      "name": "Categories",
+      "block": "start",
+      "direction": "down",
+      "viewport": {
+        "width": 1512,
+        "height": 949
+      },
+      "input": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-query",
+      "list": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options",
+      "active": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options-0",
+      "activeLabel": "Category 001",
+      "rel": {
+        "role": "listbox",
+        "label": "Categories",
+        "multi": "true"
+      },
+      "anchor": {
+        "top": 115,
+        "right": 1495,
+        "bottom": 155,
+        "left": 17,
+        "width": 1478,
+        "height": 40
+      },
+      "panel": {
+        "top": 159,
+        "right": 1495,
+        "bottom": 479,
+        "left": 1135,
+        "width": 360,
+        "height": 320
+      },
+      "scrollHeight": 1833,
+      "clientHeight": 318,
+      "selected": [
+        "Category 001",
+        "Category 002"
+      ],
+      "optionsShown": 64,
+      "countLabel": "1–64 of 130",
+      "browserAccessibility": {
+        "expanded": true,
+        "focused": true,
+        "controls": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options",
+        "activeDescendant": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options-0",
+        "options": 64,
+        "selected": [
+          "Category 001",
+          "Category 002"
+        ],
+        "closedWithFocusRetained": true
+      }
+    },
+    {
+      "name": "Categories",
+      "block": "end",
+      "direction": "up",
+      "viewport": {
+        "width": 1512,
+        "height": 949
+      },
+      "input": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-query",
+      "list": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options",
+      "active": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options-0",
+      "activeLabel": "Category 001",
+      "rel": {
+        "role": "listbox",
+        "label": "Categories",
+        "multi": "true"
+      },
+      "anchor": {
+        "top": 892,
+        "right": 1495,
+        "bottom": 932,
+        "left": 17,
+        "width": 1478,
+        "height": 40
+      },
+      "panel": {
+        "top": 568,
+        "right": 1495,
+        "bottom": 888,
+        "left": 1135,
+        "width": 360,
+        "height": 320
+      },
+      "scrollHeight": 1833,
+      "clientHeight": 318,
+      "selected": [
+        "Category 001",
+        "Category 002"
+      ],
+      "optionsShown": 64,
+      "countLabel": "1–64 of 130",
+      "browserAccessibility": {
+        "expanded": true,
+        "focused": true,
+        "controls": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options",
+        "activeDescendant": "user-323d5668-21ad-47b7-83f5-0917e6b8a5f5-field-2-options-0",
+        "options": 64,
+        "selected": [
+          "Category 001",
+          "Category 002"
+        ],
+        "closedWithFocusRetained": true
+      }
+    }
+  ],
+  "browserClosed": true,
+  "workerRetired": true,
+  "privateFixtureRemoved": true,
+  "simulatedPreloadBridge": true,
+  "actualPhysicalKeysObserved": false,
+  "voiceOverObserved": false,
+  "macWindowPlacementObserved": false,
+  "wholeGoalComplete": false
+}

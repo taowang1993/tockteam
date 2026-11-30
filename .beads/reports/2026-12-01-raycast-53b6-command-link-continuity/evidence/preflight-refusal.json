@@ -1,0 +1,36 @@
+{
+  "phase": "signed-command-link-offline",
+  "configDigest": "2c2517fa186ea60358f756122c52ac4158f5f0fa5fdd28950838f27960430e37",
+  "worker": "/private/var/tmp/tockteam-link-53b6.noindex-KTDAZuQ2/check-command-link.mjs",
+  "workerSha256": "b52fafad1d3691a5b9af11a4c6b99b723e9cbfb590d2fac9ae3b89441a83e01a",
+  "arguments": [],
+  "started": "2026-11-30T23:02:42.428Z",
+  "ended": "2026-11-30T23:02:43.000Z",
+  "folder": "/private/var/tmp/tockteam-link-53b6.noindex-KTDAZuQ2/run-signed-command-link-offline-0x80LV",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-53b6-phase.noindex-xTyxQn",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 60845,
+      "ppid": 60836,
+      "pgid": 60845,
+      "start": "Tue Dec  1 07:02:42 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-link-53b6.noindex-KTDAZuQ2/run-signed-command-link-offline-0x80LV/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-link-53b6.noindex-KTDAZuQ2/run-signed-command-link-offline-0x80LV/stderr.log"
+}

@@ -1,0 +1,190 @@
+{
+  "schema": "signed-command-link-route-and-worker/v1",
+  "prior": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963",
+  "current": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "oldPackage": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/verified-signed-release.json",
+    "bytes": 4223,
+    "sha256": "1062848e2e999304dbef32911f7aec8c72958892ef697b1684775cd3ce3fa1c5"
+  },
+  "newPackage": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/signed-runtime-package.json",
+    "bytes": 5326,
+    "sha256": "7304ea6015377ecd6732821822c7f98fbf11b0ebc90cd0aef4dd0ca4a1e8b848"
+  },
+  "oldArchive": {
+    "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37353457,
+    "sha256": "1fe2816382c3210889dab336332e03fe4cf2d7107d3396692230d6b7adbb2061"
+  },
+  "newArchive": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37356939,
+    "sha256": "f7d01637375f67c3464afcfa7ef09cfeb5624d7edf02fba7d0ccba8c158606ff"
+  },
+  "packed": [
+    {
+      "member": "dist/main.js",
+      "bytes": 4540140,
+      "sha256": "4d344757505641f636cb3dca73b0663ecdf693b00ab43d3a2b7edcc082f187bd"
+    }
+  ],
+  "runtime": {
+    "node": {
+      "before": {
+        "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+        "bytes": 121911744,
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      },
+      "after": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+        "bytes": 121911744,
+        "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      },
+      "sameBytes": true
+    },
+    "child": {
+      "before": {
+        "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+        "bytes": 785653,
+        "sha256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+      },
+      "after": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+        "bytes": 785653,
+        "sha256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+      },
+      "sameBytes": true
+    },
+    "artifact": {
+      "before": {
+        "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+        "bytes": 9031680,
+        "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+      },
+      "after": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+        "bytes": 9031680,
+        "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+      },
+      "sameBytes": true
+    },
+    "sdk": {
+      "before": {
+        "path": "/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/package-staged/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+        "bytes": 204187,
+        "sha256": "cfdc1240caeab345c344314924c0860d680b4f39941c00040764102fd45419d8"
+      },
+      "after": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/linear-cleanup-redirect.noindex-4tdp8t2X/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+        "bytes": 204219,
+        "sha256": "0a408812b7a29a740460fd77b004b7ad8d3b4bf95ddfcdd3d404b90eccbbe6f9"
+      },
+      "sameBytes": false
+    }
+  },
+  "exactSdkDelta": "Insert redirect: manual in Linear token revocation",
+  "bundle": "ai.deepseek.tockteam-desktop",
+  "declaredUrlTypes": [
+    {
+      "CFBundleTypeRole": "Viewer",
+      "CFBundleURLName": "TockTutor Link",
+      "CFBundleURLSchemes": [
+        "tocktutor"
+      ]
+    },
+    {
+      "CFBundleTypeRole": "Viewer",
+      "CFBundleURLName": "TockTeam Command Link",
+      "CFBundleURLSchemes": [
+        "tockteam"
+      ]
+    }
+  ],
+  "productSourceChanges": [
+    "src/user-raycast-date-renderer.ts",
+    "src/user-raycast-oauth-client.ts",
+    "src/user-raycast-renderer.ts"
+  ],
+  "unchangedSources": [
+    {
+      "path": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/src/user-raycast-manager.ts",
+      "bytes": 107222,
+      "sha256": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/src/user-raycast-install.ts",
+      "bytes": 62172,
+      "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/src/user-raycast-launch.ts",
+      "bytes": 10806,
+      "sha256": "9adbdb123ae262301eb024de765fd3d5a4eb550ee1daf46eaa11853b10895c8e"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/src/user-raycast-catalog.ts",
+      "bytes": 25957,
+      "sha256": "a838b2f5d9e6a9dfe09bcb4204936cf0fe90f11b8a52e60d9db30a01091307cd"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/src/user-raycast-deep-link.ts",
+      "bytes": 3690,
+      "sha256": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/src/user-raycast-deep-link-target.ts",
+      "bytes": 2803,
+      "sha256": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/src/user-raycast-storage.ts",
+      "bytes": 9014,
+      "sha256": "2702be8819a6357bdd367dfb3193285498124f28879bfaaf759cc0b3e1a46dd2"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/src/launcher-proof-mode.ts",
+      "bytes": 32621,
+      "sha256": "164d4d8783d9f2a222f81b9525d180eb5bb68c6dd05bfa2d6d28a64620e89802"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/scripts/user-raycast-command-owner-proof.mjs",
+      "bytes": 37160,
+      "sha256": "436f757df6d143c068a67ebfab3be0687827ec1f453ea33324f81d900ea253d3"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/tests/fixtures/user-raycast-child-retirement.ts",
+      "bytes": 3982,
+      "sha256": "f7bf3f1b558f35481565b0e56e7d1e98c2bed427264785bde81853b25ab952f5"
+    }
+  ],
+  "earlierPreparedReceipt": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-macos-command-link-readiness.noindex-5xkQw1/cold-current/runs/cold-url-lc4RpQ/prepared.json",
+    "bytes": 1682,
+    "sha256": "04ff2e5cf86a1a7c63ede1ac79941687e9702fd567535543dbbf5ea9046d3c7c"
+  },
+  "originalFixture": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/cold-url-target-v2.noindex-I8fZXW/ordinary-url-target.mjs",
+    "bytes": 9087,
+    "sha256": "fb8614c7a3d9c5e5fb31ad075d58563183e939518643d9c77351c129562020ff"
+  },
+  "isolatedFixtureSHA256": "798a437b9812a2860b1530743ac06f0df017e9a8545f4181f34e9a850f8567fc",
+  "worker": {
+    "readyForExactOwner": true,
+    "exactChildGroupRetired": true,
+    "marker": "exact-match",
+    "target": "target",
+    "installationId": "legacy",
+    "primary": "show",
+    "requestedLaunchType": "background",
+    "normalizedLaunchType": "userInitiated",
+    "launchContextPresent": false
+  },
+  "mainStarted": false,
+  "registered": false,
+  "urlDelivered": false,
+  "actualColdDeliveryVerified": false,
+  "actualWarmDeliveryVerified": false,
+  "earlierStageRemainsBoundToPriorRevision": true,
+  "wholeGoalComplete": false
+}
