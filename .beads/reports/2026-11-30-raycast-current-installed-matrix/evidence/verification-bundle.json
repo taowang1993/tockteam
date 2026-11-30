@@ -1,0 +1,71 @@
+{
+  "schema": "tockteam-isolated-archived-matrix-mac-package/v1",
+  "target": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "built": true,
+  "homePreserved": true,
+  "launched": false,
+  "installed": false,
+  "published": false,
+  "notarized": false,
+  "keychainAccessRequested": false,
+  "release": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/accepted-package.json",
+    "bytes": 34610,
+    "sha256": "7b4fddabee85244b5ec343d47e9bfe43b2f1af872150fa3a42d6d6837c5f01a8"
+  },
+  "verificationBundle": {
+    "bundleId": "dev.tockteam.launcher.matrix.d93368c6c87d",
+    "originalBundleId": "ai.deepseek.tockteam-desktop",
+    "detachedClaims": [
+      "CFBundleURLTypes"
+    ],
+    "exactArchive": true,
+    "outerSignatureOnly": true,
+    "executablePayloadSha256": "6646c8592c51635c4b47455c4270c2f882ea1c2750adfef51671d2be113278ae",
+    "unchangedEntries": 293013,
+    "changedEntries": [
+      {
+        "path": "Contents/Info.plist",
+        "sourceSha256": "d64c2d17e0a2ff8325f03d31d924bb02e1def0d211fca7dedacc18d9402ac86a",
+        "verificationSha256": "2d52c9a976d41f1c9d6f4e6552d54fb8c13919655ad5a8c1998a2e0f4505c0a8"
+      },
+      {
+        "path": "Contents/MacOS/TockTeam Desktop",
+        "sourceSha256": "5fd8e97d49b28de2c431db8c3ca7d53611016e3cade27e0d84a31fa2553ffaf8",
+        "verificationSha256": "69cf4807af0e48a27d1289ee71a4e6ab0a9f4fe174706fb3f88601453786fd1b"
+      }
+    ]
+  },
+  "package": {
+    "work": "/private/var/tmp/tockteam-inactive-ca19.noindex-jnxykahu/verification-package.noindex-Dgq9sE",
+    "executable": "/private/var/tmp/tockteam-inactive-ca19.noindex-jnxykahu/verification-package.noindex-Dgq9sE/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "privateApp": "/private/var/tmp/tockteam-inactive-ca19.noindex-jnxykahu/verification-package.noindex-Dgq9sE/output/mac-arm64/TockTeam Desktop.app",
+    "asarPath": "/private/var/tmp/tockteam-inactive-ca19.noindex-jnxykahu/verification-package.noindex-Dgq9sE/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "e2b017cf0cb594b9ede1d28a8b0f8079ad71204664c2d4fb89eb4bc85b1a9417",
+    "inspection": {
+      "appPath": "/private/var/tmp/tockteam-inactive-ca19.noindex-jnxykahu/verification-package.noindex-Dgq9sE/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "appId": "dev.tockteam.launcher.matrix.d93368c6c87d",
+      "version": "0.1.14",
+      "productName": "TockTeam Desktop",
+      "electron": {
+        "architecture": "arm64",
+        "version": "42.3.0"
+      },
+      "assetCount": 66,
+      "assetsVerified": true,
+      "noticesVerified": true,
+      "appPathUsesAsar": true
+    },
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "ec089c28b8fec1a393145d0e2d3483f9587789f70692cd44c7840bbefff71094",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102496095
+    },
+    "signatureVerified": true,
+    "codesignOutput": "(no output)",
+    "adHoc": true
+  }
+}

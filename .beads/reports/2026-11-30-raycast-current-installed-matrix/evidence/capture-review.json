@@ -1,0 +1,53 @@
+{
+  "scope": "inspected-each-app-capture",
+  "product": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "cssViewport": [
+    1512,
+    949
+  ],
+  "deviceScaleFactor": 2,
+  "pixels": [
+    3024,
+    1898
+  ],
+  "emulated": true,
+  "colorScheme": "dark",
+  "skin": null,
+  "images": [
+    {
+      "path": "images/packaged-bundled-google-translate.png",
+      "sha256": "c69c5f89daf4e0b47cbaed95e09db2a821138eb14fdd3138183f6852f89d36c4",
+      "observation": "Saved Auto-Detect to French and showed the empty translation view."
+    },
+    {
+      "path": "images/packaged-bundled-kaomoji.png",
+      "sha256": "7f765cf7ca54b6c8a2c92c058a8d9788f42fd6e314c654526030f857bb8b8fe7",
+      "observation": "Upside Down Lenny result and the expected Copy refusal."
+    },
+    {
+      "path": "images/packaged-bundled-can-i-use.png",
+      "sha256": "1687ca5db107ca1b7702a3fb0a6ea12bcdd1bead3c91c9a19d9a81f488a900c5",
+      "observation": "Node.textContent detail lists 14 browsers."
+    },
+    {
+      "path": "images/reviewed-google-chrome.png",
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14",
+      "observation": "Fixture Tab and its visible tab actions."
+    },
+    {
+      "path": "images/reviewed-google-translate.png",
+      "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f",
+      "observation": "The fixture returned 你好 for hello."
+    },
+    {
+      "path": "images/reviewed-kill-process.png",
+      "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f",
+      "observation": "FixtureProcess and its visible actions."
+    },
+    {
+      "path": "images/reviewed-visual-studio-code-recent-projects.png",
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5",
+      "observation": "Fixture Project with both application lookup warnings."
+    }
+  ]
+}

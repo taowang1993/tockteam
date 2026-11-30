@@ -1,0 +1,152 @@
+{
+  "schema": "tockteam-controlled-installed-matrix-current-code/v1",
+  "product": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "signedRelease": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/accepted-package.json",
+    "bytes": 34610,
+    "sha256": "7b4fddabee85244b5ec343d47e9bfe43b2f1af872150fa3a42d6d6837c5f01a8"
+  },
+  "verificationPackage": {
+    "path": "/private/var/tmp/tockteam-inactive-ca19.noindex-jnxykahu/verification-package.noindex-Dgq9sE/package-result.json",
+    "bytes": 3016,
+    "sha256": "f90f3cfc35e3ce616878eb959b28886ebe684554df89937a6223a31a1bf78467"
+  },
+  "archive": "e2b017cf0cb594b9ede1d28a8b0f8079ad71204664c2d4fb89eb4bc85b1a9417",
+  "bundle": "ec089c28b8fec1a393145d0e2d3483f9587789f70692cd44c7840bbefff71094",
+  "separatelySignedVerificationBundle": true,
+  "releaseIdentityExercised": false,
+  "bundledCommands": 3,
+  "reviewedCommands": 12,
+  "reviewedBuilds": 9,
+  "caseCount": 15,
+  "installations": 4,
+  "normalQuits": 5,
+  "processesRetired": 870,
+  "profilesRemoved": 4,
+  "testAppRemoved": true,
+  "defaultHandlersMatchedAtRecordedChecks": true,
+  "whileRunningObservations": 5,
+  "clauses": [
+    126,
+    127,
+    129
+  ],
+  "visualReadback": {
+    "verifiedImages": 7,
+    "geometry": [
+      1512,
+      949,
+      2
+    ],
+    "dark": true,
+    "emulated": true
+  },
+  "knownQualifiedResult": {
+    "command": "visual-studio-code-recent-projects/index",
+    "rendered": "Fixture Project",
+    "warning": "Application lookup is no longer current"
+  },
+  "coldAndWarmSystemLinksVerified": false,
+  "liveProviderVerified": false,
+  "physicalKeyboardAndVoiceOverVerified": false,
+  "finalReleaseAcceptance": false,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "evidence/verified-matrix.json": {
+      "bytes": 12388,
+      "sha256": "4745cb18f40a31c6817766867eb7ce36a6e263678f463e2093c72185ddd5724f"
+    },
+    "evidence/installed-sequence.json": {
+      "bytes": 6377,
+      "sha256": "65bd14d3102e5c624b9bdda8cb7a0d27cd274f768c6899af9783d6bd2280e06d"
+    },
+    "evidence/admission.json": {
+      "bytes": 10665,
+      "sha256": "5e07566fda0804f4dfbafd511371e9beb9c6320164d667ba7c29dee7c40b373b"
+    },
+    "evidence/verification-bundle.json": {
+      "bytes": 3016,
+      "sha256": "f90f3cfc35e3ce616878eb959b28886ebe684554df89937a6223a31a1bf78467"
+    },
+    "images/packaged-bundled-google-translate.png": {
+      "bytes": 458853,
+      "sha256": "c69c5f89daf4e0b47cbaed95e09db2a821138eb14fdd3138183f6852f89d36c4"
+    },
+    "images/packaged-bundled-kaomoji.png": {
+      "bytes": 460290,
+      "sha256": "7f765cf7ca54b6c8a2c92c058a8d9788f42fd6e314c654526030f857bb8b8fe7"
+    },
+    "images/packaged-bundled-can-i-use.png": {
+      "bytes": 706693,
+      "sha256": "1687ca5db107ca1b7702a3fb0a6ea12bcdd1bead3c91c9a19d9a81f488a900c5"
+    },
+    "evidence/bundled-result.json": {
+      "bytes": 77051,
+      "sha256": "b831e408cecc7fd577d5bbaef224a1d1aba328501a34fb3423b480149436529b"
+    },
+    "evidence/bundled-supervisor.json": {
+      "bytes": 45304,
+      "sha256": "b824e84aa7e0653185e159e34d09940d5799ec86842a8c5df1d7fc2a7d0612ef"
+    },
+    "images/reviewed-google-chrome.png": {
+      "bytes": 440543,
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14"
+    },
+    "images/reviewed-google-translate.png": {
+      "bytes": 478336,
+      "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f"
+    },
+    "images/reviewed-kill-process.png": {
+      "bytes": 444190,
+      "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f"
+    },
+    "images/reviewed-visual-studio-code-recent-projects.png": {
+      "bytes": 471432,
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5"
+    },
+    "evidence/views-result.json": {
+      "bytes": 56926,
+      "sha256": "c6b454ff4630e346086f24411e70f5f9baf8d7bd8f5e4575f268aa68ca11693e"
+    },
+    "evidence/views-supervisor.json": {
+      "bytes": 33755,
+      "sha256": "ab472748396a445c819d7637c087d6fe90341250c5e4783b83891669df54f72a"
+    },
+    "evidence/guards-result.json": {
+      "bytes": 73459,
+      "sha256": "fe65f6153b7b5e2e8328f3b300da6a089c8d6b0d860984eb3e4a0a5f12fca85f"
+    },
+    "evidence/guards-supervisor.json": {
+      "bytes": 33805,
+      "sha256": "d305a33b1305776bfff3244d48eab9e0b85464cc3afede2f4bb60a3b7cd3b4cb"
+    },
+    "evidence/color-result.json": {
+      "bytes": 43544,
+      "sha256": "b04f15d8d45bf52c97711666ffa50121882ea1ba71a50fd705e89387fafd1fa7"
+    },
+    "evidence/color-supervisor.json": {
+      "bytes": 30300,
+      "sha256": "16a699ff7843e359fbbaa93369891e329ddc2c23ad4a469c6ca93a8882925200"
+    },
+    "evidence/verified-preparation.json": {
+      "bytes": 2114,
+      "sha256": "37c03e35a5c2f8afcfdff5b8cdff298e49043fc23da64d9c3ffe692e0f75cf01"
+    },
+    "evidence/binding-supervisor.json": {
+      "bytes": 2095,
+      "sha256": "4ab627b4b2f6c93eae4afdd3bdf3081860a56311feb1c4b12ea183d8f6095119"
+    },
+    "evidence/capture-review.json": {
+      "bytes": 1864,
+      "sha256": "29468562538a4ad9055dccf34ecb1403ba772b52583128a3c8bba7de3af65238"
+    },
+    "evidence/cleanup-recheck.json": {
+      "bytes": 337,
+      "sha256": "55b37e47f790c96a5b9be51a8ec3e9506a001507dcb38fc927b836796f5bfb8f"
+    },
+    "report.md": {
+      "bytes": 4120,
+      "sha256": "ed91054522bce5305aa8541aa3fb6439903e761e07f7094faa837ca663f10865"
+    }
+  }
+}

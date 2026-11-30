@@ -1,0 +1,10 @@
+{
+  "requestedStage": "post-test cleanup",
+  "firstWrapperExit": 1,
+  "firstError": "Node crypto.hash returned a string before the cleanup wrapper called digest",
+  "firstFailureBeforeAnyCleanup": true,
+  "correctedWrapperVerifiedSameReceipts": true,
+  "removedProfiles": 4,
+  "removedTestApp": true,
+  "installedSuiteReplayed": false
+}

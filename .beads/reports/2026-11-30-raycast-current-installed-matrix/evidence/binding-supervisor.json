@@ -1,0 +1,61 @@
+{
+  "phase": "bind-isolated-current-matrix",
+  "configDigest": "b605d1c841282f88ed063beafe4ae8ee5a3dc2959b95b1d9d5f0bb894f5dacaf",
+  "worker": "/private/var/tmp/tockteam-inactive-ca19.noindex-jnxykahu/bind-current-inactive-matrix.mjs",
+  "workerSha256": "aa16af20d1fb10c77bf081550b2b75aceb78c70d6b79e8b7bbf46c025890caac",
+  "arguments": [
+    "/private/var/tmp/tockteam-inactive-ca19.noindex-jnxykahu/run-prepare-isolated-current-matrix-6bjKmY/session.json",
+    "37c03e35a5c2f8afcfdff5b8cdff298e49043fc23da64d9c3ffe692e0f75cf01",
+    "6005bf136f4fda2a954ad11dc8d9db97f47cb74967350c15047646108a710b77"
+  ],
+  "started": "2026-11-30T04:18:07.215Z",
+  "ended": "2026-11-30T04:18:42.181Z",
+  "folder": "/private/var/tmp/tockteam-inactive-ca19.noindex-jnxykahu/run-bind-isolated-current-matrix-TXXbod",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-j9oImA",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 4,
+  "actors": [
+    {
+      "pid": 69028,
+      "ppid": 69019,
+      "pgid": 69028,
+      "start": "Mon Nov 30 12:18:07 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 69033,
+      "ppid": 69028,
+      "pgid": 69028,
+      "start": "Mon Nov 30 12:18:07 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 69035,
+      "ppid": 69033,
+      "pgid": 69028,
+      "start": "Mon Nov 30 12:18:07 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 69039,
+      "ppid": 69035,
+      "pgid": 69028,
+      "start": "Mon Nov 30 12:18:07 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-inactive-ca19.noindex-jnxykahu/run-bind-isolated-current-matrix-TXXbod/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-inactive-ca19.noindex-jnxykahu/run-bind-isolated-current-matrix-TXXbod/stderr.log"
+}
