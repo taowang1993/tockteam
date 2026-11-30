@@ -1,0 +1,93 @@
+{
+  "product": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "cleanup": [
+    {
+      "path": "/private/var/tmp/tockteam-2a716-phase.noindex-4D0I2c",
+      "dev": 16777234,
+      "ino": 735412908,
+      "uid": 501,
+      "originalMonitor": {
+        "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-current-source-suite-gIvlcY/session.json",
+        "bytes": 764674,
+        "sha256": "d885ae3adb2278e02ab7566839e66aa699e50eac03184d669f98442fa9c03fb6"
+      },
+      "removed": true,
+      "empty": true
+    },
+    {
+      "path": "/private/var/tmp/tt-root.noindex-8UtrzI",
+      "dev": 16777234,
+      "ino": 735412913,
+      "uid": 501,
+      "originalMonitor": {
+        "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-current-source-suite-gIvlcY/session.json",
+        "bytes": 764674,
+        "sha256": "d885ae3adb2278e02ab7566839e66aa699e50eac03184d669f98442fa9c03fb6"
+      },
+      "removed": true,
+      "topEntries": 219,
+      "allocatedBytes": 24526848,
+      "entries": 1491,
+      "inventorySha256": "6544612811fcff27d95525e20284d0de641f552ed10a8cc76edb5e570ea79f0d"
+    }
+  ],
+  "sourceTests": {
+    "originalSuite": {
+      "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/suite/evidence/suite-2026-11-30T23-41-58-900Z.json",
+      "bytes": 6139,
+      "sha256": "fee91bbb6a12d3c3be7e6252f337acfdef28d43d5f868294cd4404c88fa8073d"
+    },
+    "originalTap": {
+      "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/suite/evidence/suite-2026-11-30T23-41-58-900Z.tap",
+      "bytes": 2221785,
+      "sha256": "396495cfdfd33579fdebc9804df68edfc6cc9cb4cc8c0620041d513a977b48e0"
+    },
+    "originalMonitor": {
+      "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-current-source-suite-gIvlcY/session.json",
+      "bytes": 764674,
+      "sha256": "d885ae3adb2278e02ab7566839e66aa699e50eac03184d669f98442fa9c03fb6"
+    },
+    "originalCounts": {
+      "tests": 7679,
+      "pass": 7628,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "actualDefaultFailures": [
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "accounts for every gallery and supplemental capture without stale links"
+    ],
+    "checkout": {
+      "result": {
+        "path": "/private/var/tmp/tt-checkout-controls-evidence-glInri/checkout-controls-2026-11-30T23-50-32-419Z.json",
+        "bytes": 33261,
+        "sha256": "940dc63e46481f0e1615f02899d06f9a4290ad65fc0f89e6f4e271c3f916adf7"
+      },
+      "tap": {
+        "path": "/private/var/tmp/tt-checkout-controls-evidence-glInri/checkout-controls-2026-11-30T23-50-32-419Z.tap",
+        "bytes": 626,
+        "sha256": "88f4d17fb27f0343f57c842cfc4a8363ef5e8c7dbe08b486f0a8355b872df9ab"
+      },
+      "monitor": {
+        "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-checkout-controls-o1YayK/session.json",
+        "bytes": 5281,
+        "sha256": "3be5c305749a9e338876511b3988622a8b0c557e717eeaca39176ecec7da2fce"
+      },
+      "matchingInputs": 120,
+      "recheckedPasses": 2
+    },
+    "passed": 7630,
+    "total": 7679,
+    "skipped": 49,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "remainingAdmittedDefaultFailures": 0,
+    "linearRedirectPassed": true
+  },
+  "wholeGoalComplete": false
+}

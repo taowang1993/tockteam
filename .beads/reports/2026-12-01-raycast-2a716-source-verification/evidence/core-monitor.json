@@ -1,0 +1,648 @@
+{
+  "phase": "launcher-2a716-opt-in-core",
+  "configDigest": "6f9a3592e07621a2fca2c90ec2ce179cf363ba01faf9c925735e48cf34a3186a",
+  "worker": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/opt-ins/run-current-source-opt-ins.mjs",
+  "workerSha256": "fc3ee82203d9ced3265681ed65108aaa1eee5170485da062818e23b2bb946504",
+  "arguments": [
+    "core",
+    "fa2d5315e4649257dc59614308f2554b1e3354c816b2d2be862bf338ef2a3834"
+  ],
+  "started": "2026-11-30T23:50:55.655Z",
+  "ended": "2026-11-30T23:51:23.096Z",
+  "folder": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-opt-in-core-kZKe2u",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-2a716-phase.noindex-qDMVOE",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 88,
+  "actors": [
+    {
+      "pid": 15006,
+      "ppid": 14958,
+      "pgid": 15006,
+      "start": "Tue Dec  1 07:50:55 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15025,
+      "ppid": 15006,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:55 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15032,
+      "ppid": 15025,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15033,
+      "ppid": 15025,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15035,
+      "ppid": 15025,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15036,
+      "ppid": 15025,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15065,
+      "ppid": 15033,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 15069,
+      "ppid": 15032,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 15072,
+      "ppid": 15035,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 15075,
+      "ppid": 15033,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 15076,
+      "ppid": 15032,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 15085,
+      "ppid": 15035,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 15097,
+      "ppid": 15033,
+      "pgid": 15097,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15102,
+      "ppid": 15032,
+      "pgid": 15102,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15107,
+      "ppid": 15035,
+      "pgid": 15107,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15134,
+      "ppid": 15036,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:57 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 15135,
+      "ppid": 15036,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:57 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 15149,
+      "ppid": 15036,
+      "pgid": 15149,
+      "start": "Tue Dec  1 07:50:57 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15225,
+      "ppid": 15033,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:58 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 15227,
+      "ppid": 15032,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:58 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 15236,
+      "ppid": 15033,
+      "pgid": 15236,
+      "start": "Tue Dec  1 07:50:58 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 15237,
+      "ppid": 15032,
+      "pgid": 15237,
+      "start": "Tue Dec  1 07:50:58 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15238,
+      "ppid": 15035,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:58 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 15247,
+      "ppid": 15035,
+      "pgid": 15247,
+      "start": "Tue Dec  1 07:50:58 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15258,
+      "ppid": 15036,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:58 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15272,
+      "ppid": 15036,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:50:59 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 15286,
+      "ppid": 15036,
+      "pgid": 15286,
+      "start": "Tue Dec  1 07:50:59 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15395,
+      "ppid": 15035,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:00 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 15396,
+      "ppid": 15032,
+      "pgid": 15396,
+      "start": "Tue Dec  1 07:51:00 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15397,
+      "ppid": 15033,
+      "pgid": 15397,
+      "start": "Tue Dec  1 07:51:00 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15404,
+      "ppid": 15035,
+      "pgid": 15404,
+      "start": "Tue Dec  1 07:51:00 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15428,
+      "ppid": 15036,
+      "pgid": 15428,
+      "start": "Tue Dec  1 07:51:01 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15514,
+      "ppid": 15033,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:02 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 15515,
+      "ppid": 15032,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:02 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 15517,
+      "ppid": 15035,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:02 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15529,
+      "ppid": 15032,
+      "pgid": 15529,
+      "start": "Tue Dec  1 07:51:02 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15530,
+      "ppid": 15033,
+      "pgid": 15530,
+      "start": "Tue Dec  1 07:51:02 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 15531,
+      "ppid": 15035,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:02 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 15536,
+      "ppid": 15035,
+      "pgid": 15536,
+      "start": "Tue Dec  1 07:51:02 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15562,
+      "ppid": 15036,
+      "pgid": 15562,
+      "start": "Tue Dec  1 07:51:03 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15643,
+      "ppid": 15035,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15656,
+      "ppid": 15035,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:04 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 15658,
+      "ppid": 15033,
+      "pgid": 15658,
+      "start": "Tue Dec  1 07:51:04 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15659,
+      "ppid": 15032,
+      "pgid": 15659,
+      "start": "Tue Dec  1 07:51:04 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15664,
+      "ppid": 15035,
+      "pgid": 15664,
+      "start": "Tue Dec  1 07:51:04 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15678,
+      "ppid": 15036,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:04 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 15682,
+      "ppid": 15036,
+      "pgid": 15682,
+      "start": "Tue Dec  1 07:51:04 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 15725,
+      "ppid": 15006,
+      "pgid": 15006,
+      "start": "Tue Dec  1 07:51:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15753,
+      "ppid": 15035,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:06 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15774,
+      "ppid": 15033,
+      "pgid": 15774,
+      "start": "Tue Dec  1 07:51:06 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15775,
+      "ppid": 15032,
+      "pgid": 15775,
+      "start": "Tue Dec  1 07:51:06 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15777,
+      "ppid": 15035,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:06 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 15778,
+      "ppid": 15036,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:06 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15793,
+      "ppid": 15035,
+      "pgid": 15793,
+      "start": "Tue Dec  1 07:51:06 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15799,
+      "ppid": 15036,
+      "pgid": 15799,
+      "start": "Tue Dec  1 07:51:06 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15881,
+      "ppid": 15035,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:08 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15895,
+      "ppid": 15033,
+      "pgid": 15895,
+      "start": "Tue Dec  1 07:51:08 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15896,
+      "ppid": 15032,
+      "pgid": 15896,
+      "start": "Tue Dec  1 07:51:08 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15900,
+      "ppid": 15035,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:08 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 15907,
+      "ppid": 15035,
+      "pgid": 15907,
+      "start": "Tue Dec  1 07:51:08 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 15912,
+      "ppid": 15036,
+      "pgid": 15912,
+      "start": "Tue Dec  1 07:51:08 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15957,
+      "ppid": 15035,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15960,
+      "ppid": 15032,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:10 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 15970,
+      "ppid": 15032,
+      "pgid": 15970,
+      "start": "Tue Dec  1 07:51:10 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15975,
+      "ppid": 15033,
+      "pgid": 15975,
+      "start": "Tue Dec  1 07:51:10 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15979,
+      "ppid": 15036,
+      "pgid": 15979,
+      "start": "Tue Dec  1 07:51:10 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15996,
+      "ppid": 15006,
+      "pgid": 15006,
+      "start": "Tue Dec  1 07:51:11 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16044,
+      "ppid": 15033,
+      "pgid": 16044,
+      "start": "Tue Dec  1 07:51:12 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 16046,
+      "ppid": 15036,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:12 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 16049,
+      "ppid": 15036,
+      "pgid": 16049,
+      "start": "Tue Dec  1 07:51:12 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 16086,
+      "ppid": 15033,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16096,
+      "ppid": 15033,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:13 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 16098,
+      "ppid": 15036,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16103,
+      "ppid": 15033,
+      "pgid": 16103,
+      "start": "Tue Dec  1 07:51:13 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 16109,
+      "ppid": 15036,
+      "pgid": 16109,
+      "start": "Tue Dec  1 07:51:14 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 16147,
+      "ppid": 15033,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:15 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16153,
+      "ppid": 15033,
+      "pgid": 16153,
+      "start": "Tue Dec  1 07:51:15 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 16158,
+      "ppid": 15006,
+      "pgid": 15006,
+      "start": "Tue Dec  1 07:51:15 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16164,
+      "ppid": 15036,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:16 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 16168,
+      "ppid": 15036,
+      "pgid": 16168,
+      "start": "Tue Dec  1 07:51:16 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 16195,
+      "ppid": 15036,
+      "pgid": 16195,
+      "start": "Tue Dec  1 07:51:17 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 16203,
+      "ppid": 15036,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:17 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16216,
+      "ppid": 15033,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:17 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 16219,
+      "ppid": 15033,
+      "pgid": 16219,
+      "start": "Tue Dec  1 07:51:17 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 16259,
+      "ppid": 15033,
+      "pgid": 15025,
+      "start": "Tue Dec  1 07:51:19 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16267,
+      "ppid": 15033,
+      "pgid": 16267,
+      "start": "Tue Dec  1 07:51:19 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 16280,
+      "ppid": 15006,
+      "pgid": 15006,
+      "start": "Tue Dec  1 07:51:19 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16319,
+      "ppid": 15033,
+      "pgid": 16319,
+      "start": "Tue Dec  1 07:51:21 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-opt-in-core-kZKe2u/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-opt-in-core-kZKe2u/stderr.log"
+}

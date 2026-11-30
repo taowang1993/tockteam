@@ -1,0 +1,68 @@
+{
+  "phase": "bind-current-matrix",
+  "configDigest": "69815226e382f6a07eb6a045204973aa4dfeb0266448c4d8c90ef8eb94b76104",
+  "worker": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/bind-current-inactive-matrix.mjs",
+  "workerSha256": "36f454cfc22b32f1e8e80e6c7db81f9b574bf6b2e30a3c539642ea6ce4e2ea87",
+  "arguments": [
+    "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/run-prepare-isolated-current-matrix-82l8bT/session.json",
+    "639376014272875f991f79496f997dfc651f16417d02125d1fd9d0c204476eb7",
+    "bc50c778b443eb9c27c159169ef667fcc944ff4e16a42819949c708aa270b0a0"
+  ],
+  "started": "2026-11-30T23:41:15.516Z",
+  "ended": "2026-11-30T23:41:52.869Z",
+  "folder": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/run-bind-current-matrix-C5fTP3",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-2a716-phase.noindex-9QmmUa",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 92141,
+      "ppid": 92130,
+      "pgid": 92141,
+      "start": "Tue Dec  1 07:41:15 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 92146,
+      "ppid": 92141,
+      "pgid": 92141,
+      "start": "Tue Dec  1 07:41:15 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 92152,
+      "ppid": 92146,
+      "pgid": 92141,
+      "start": "Tue Dec  1 07:41:15 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 92154,
+      "ppid": 92152,
+      "pgid": 92141,
+      "start": "Tue Dec  1 07:41:15 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 92155,
+      "ppid": 92154,
+      "pgid": 92141,
+      "start": "Tue Dec  1 07:41:15 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/run-bind-current-matrix-C5fTP3/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/run-bind-current-matrix-C5fTP3/stderr.log"
+}

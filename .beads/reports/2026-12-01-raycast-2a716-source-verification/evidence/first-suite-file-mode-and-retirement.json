@@ -1,0 +1,53 @@
+{
+  "mode": "077",
+  "originalMonitor": {
+    "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-current-source-suite-WLPtG9/session.json",
+    "bytes": 826685,
+    "sha256": "9b4081f7c6c3044f94b5eee2f6f1856560214f2404cb8bd591941e2a2243c001"
+  },
+  "originalResult": {
+    "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/suite/evidence/suite-2026-11-30T23-32-58-520Z.json",
+    "bytes": 6139,
+    "sha256": "ecf9ae670e5149e31c2778ac4be639c4a2f8153e678b1ea91ea5785dabded9a9"
+  },
+  "rawTests": {
+    "tests": 7679,
+    "pass": 7627,
+    "fail": 3,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "cleanup": [
+    {
+      "path": "/private/var/tmp/tockteam-2a716-phase.noindex-snoeai",
+      "dev": 16777234,
+      "ino": 733741550,
+      "uid": 501,
+      "originalMonitor": {
+        "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-current-source-suite-WLPtG9/session.json",
+        "bytes": 826685,
+        "sha256": "9b4081f7c6c3044f94b5eee2f6f1856560214f2404cb8bd591941e2a2243c001"
+      },
+      "removed": true,
+      "empty": true
+    },
+    {
+      "path": "/private/var/tmp/tt-root.noindex-v1U7s8",
+      "dev": 16777234,
+      "ino": 733741555,
+      "uid": 501,
+      "originalMonitor": {
+        "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-current-source-suite-WLPtG9/session.json",
+        "bytes": 826685,
+        "sha256": "9b4081f7c6c3044f94b5eee2f6f1856560214f2404cb8bd591941e2a2243c001"
+      },
+      "removed": true,
+      "topEntries": 219,
+      "allocatedBytes": 24526848,
+      "entries": 1491,
+      "inventorySha256": "94bb6effca4b597717fd43932a6adba028a68e3b55e21597344c33c2ed295b2a"
+    }
+  ],
+  "removed": 2
+}

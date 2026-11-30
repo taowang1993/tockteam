@@ -1,0 +1,30 @@
+{
+  "core": {
+    "receipt": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-opt-in-core-kZKe2u/session.json",
+    "originalExit": 0,
+    "terminalChunk": "9659d2",
+    "receiptSha": "1395d5425221277bd7beb0a1d892a0d8bf77a38d1c90eceab0b61b98f6e2d780",
+    "actors": 88
+  },
+  "local": {
+    "receipt": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-opt-in-local-w3QaH2/session.json",
+    "originalExit": 0,
+    "terminalChunk": "5aa9a1",
+    "receiptSha": "2ddd366cded3864650ccdeab1ad6a4f1dd0846724bcb401a1a535b37b1e9e00f",
+    "actors": 100
+  },
+  "artwork": {
+    "receipt": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-opt-in-artwork-T7DnV0/session.json",
+    "originalExit": 0,
+    "terminalChunk": "b90ceb",
+    "receiptSha": "8ed026cb27fd51982db9a936361d9a112d8f80572a991806c47c1b7864f8c6d2",
+    "actors": 38
+  },
+  "bundled": {
+    "receipt": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-opt-in-bundled-EKpJXF/session.json",
+    "originalExit": 0,
+    "terminalChunk": "414559",
+    "receiptSha": "386a9e0155d9c67f649334cc2a3fb08b98bccc1e2d4d304109a059a826818746",
+    "actors": 14
+  }
+}

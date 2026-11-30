@@ -6811,6 +6811,21 @@
         "sha256": "ae61bda51da3ff7bc9bbc219b9847626ded18cc6cba7ff65ebee6f08b80ff396"
       },
       "limit": "Integrated Electron ingress, coordinated installed check and live macOS acceptance remain open."
+    },
+    "current-2a716-source-build-notices-and-matrix-preparation": {
+      "sourceRevision": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+      "clauses": [
+        128,
+        130
+      ],
+      "tier": "full-admitted-source-build-and-file-only-package",
+      "status": "verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/proof.json",
+        "bytes": 4159,
+        "sha256": "0e368f1a46ecdcc6e66ab7cc3613bc552efccd70d8f6a9cb8f4af5891d100854"
+      },
+      "limit": "The prepared current installed matrix and live release checks remain open."
     }
   },
   "clauses": [
@@ -16499,7 +16514,8 @@
         "current-ed10-source-citations",
         "current-53b6-source-build-notices-and-matrix-preparation",
         "current-53b6-source-citations",
-        "current-signed-release-records-53b6e224"
+        "current-signed-release-records-53b6e224",
+        "current-2a716-source-build-notices-and-matrix-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16676,7 +16692,8 @@
         "current-53b6-source-build-notices-and-matrix-preparation",
         "current-53b6-source-citations",
         "current-signed-release-records-53b6e224",
-        "current-53b6-ipad-focus-preparation"
+        "current-53b6-ipad-focus-preparation",
+        "current-2a716-source-build-notices-and-matrix-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20896,6 +20913,27 @@
         "sha256": "ae61bda51da3ff7bc9bbc219b9847626ded18cc6cba7ff65ebee6f08b80ff396"
       },
       "signedChromiumPassed": true,
+      "fullCurrentReleaseGate": false
+    },
+    "currentSourceBuild2A716": {
+      "product": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+      "proof": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/proof.json",
+        "bytes": 4159,
+        "sha256": "0e368f1a46ecdcc6e66ab7cc3613bc552efccd70d8f6a9cb8f4af5891d100854"
+      },
+      "tally": {
+        "total": 7679,
+        "pass": 7668,
+        "skip": 11,
+        "fail": 0,
+        "held": [
+          "tests/tocktutor-graph-validation-contrast.test.ts",
+          "tests/trusted-raycast-native-effects.test.ts",
+          "tests/user-raycast-menu-build.test.ts"
+        ]
+      },
+      "pendingInstalledMatrix": true,
       "fullCurrentReleaseGate": false
     }
   },

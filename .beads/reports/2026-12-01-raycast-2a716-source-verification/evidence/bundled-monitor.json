@@ -1,0 +1,130 @@
+{
+  "phase": "launcher-2a716-opt-in-bundled",
+  "configDigest": "ad4b5fc92de0a772996ca56a28c8ee5ca1eb3514b530d3d70d6bf4f135507972",
+  "worker": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/opt-ins/run-current-source-opt-ins.mjs",
+  "workerSha256": "fc3ee82203d9ced3265681ed65108aaa1eee5170485da062818e23b2bb946504",
+  "arguments": [
+    "bundled",
+    "fa2d5315e4649257dc59614308f2554b1e3354c816b2d2be862bf338ef2a3834"
+  ],
+  "started": "2026-11-30T23:50:55.655Z",
+  "ended": "2026-11-30T23:51:08.478Z",
+  "folder": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-opt-in-bundled-EKpJXF",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-2a716-phase.noindex-oP8Q66",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 14,
+  "actors": [
+    {
+      "pid": 15005,
+      "ppid": 14960,
+      "pgid": 15005,
+      "start": "Tue Dec  1 07:50:55 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15030,
+      "ppid": 15005,
+      "pgid": 15030,
+      "start": "Tue Dec  1 07:50:55 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15042,
+      "ppid": 15030,
+      "pgid": 15030,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15045,
+      "ppid": 15030,
+      "pgid": 15030,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15055,
+      "ppid": 15045,
+      "pgid": 15030,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 15071,
+      "ppid": 15042,
+      "pgid": 15030,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 15074,
+      "ppid": 15042,
+      "pgid": 15030,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 15087,
+      "ppid": 15045,
+      "pgid": 15030,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 15096,
+      "ppid": 15045,
+      "pgid": 15030,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 15113,
+      "ppid": 15042,
+      "pgid": 15113,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15123,
+      "ppid": 15045,
+      "pgid": 15030,
+      "start": "Tue Dec  1 07:50:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15702,
+      "ppid": 15005,
+      "pgid": 15005,
+      "start": "Tue Dec  1 07:51:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15857,
+      "ppid": 15042,
+      "pgid": 15030,
+      "start": "Tue Dec  1 07:51:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15877,
+      "ppid": 15005,
+      "pgid": 15005,
+      "start": "Tue Dec  1 07:51:08 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-opt-in-bundled-EKpJXF/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-opt-in-bundled-EKpJXF/stderr.log"
+}

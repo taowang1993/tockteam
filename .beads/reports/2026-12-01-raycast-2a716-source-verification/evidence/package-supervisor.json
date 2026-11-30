@@ -1,0 +1,50 @@
+{
+  "phase": "launcher-2a716-current-package-readback",
+  "configDigest": "f4eac2522b20508ca470404d505d839d6aa02d85d1012ee2065c2ff03c068470",
+  "worker": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-file-release-checks.mjs",
+  "workerSha256": "a557e5108b1f64d804ea2fbf75e9c4e70405d562e7b3d8d1a86f00dbdd27626b",
+  "arguments": [],
+  "started": "2026-11-30T23:32:49.969Z",
+  "ended": "2026-11-30T23:32:52.394Z",
+  "folder": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-current-package-readback-UWUIth",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-2a716-phase.noindex-vdqvYt",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 66918,
+      "ppid": 66901,
+      "pgid": 66918,
+      "start": "Tue Dec  1 07:32:49 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 66922,
+      "ppid": 66918,
+      "pgid": 66918,
+      "start": "Tue Dec  1 07:32:50 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 66933,
+      "ppid": 66922,
+      "pgid": 66918,
+      "start": "Tue Dec  1 07:32:50 2026",
+      "program": "(Python)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-current-package-readback-UWUIth/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-current-package-readback-UWUIth/stderr.log"
+}

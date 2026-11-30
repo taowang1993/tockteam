@@ -1,0 +1,56 @@
+{
+  "product": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "previousProduct": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "previous": {
+    "path": "/private/var/tmp/tockteam-inactive-53b6.noindex-6usGzG/signed-bundled-worker-rebind.json",
+    "bytes": 2192,
+    "sha256": "9cf441d3f91b520b050429e6011aa981cf31f11f4b74e794db89cc11d6373984"
+  },
+  "sourcePackage": {
+    "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/signed-package.json",
+    "bytes": 2914,
+    "sha256": "a7011dd0aa2a73c51f9d75daef917a8bc6eaf427fd27d2ccac56f75fcfa29ddc"
+  },
+  "archive": "9a9ebc7a71b96d7fe7e359f70c1b6d52c7af88402a022f67a8bfc9813422a914",
+  "runtimeMembers": [
+    {
+      "command": "google-translate",
+      "worker": {
+        "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/verification-package.noindex-08B1Lt/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/child.mjs",
+        "bytes": 428079,
+        "sha256": "a9ba4868337feebc409c52f86a5b1c163880665071a8fa0c9e452e58058dacb4"
+      },
+      "artifact": {
+        "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/verification-package.noindex-08B1Lt/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+        "bytes": 9031680,
+        "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+      }
+    },
+    {
+      "command": "kaomoji-search",
+      "worker": {
+        "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/verification-package.noindex-08B1Lt/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast-kaomoji/child.mjs",
+        "bytes": 342276,
+        "sha256": "b75d6dcac1882146b3bdbd7f2b7004ce2c243b945f3e4857aec96325a0fa5fd9"
+      },
+      "artifact": {
+        "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/verification-package.noindex-08B1Lt/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast-kaomoji/artifact.tar",
+        "bytes": 5118976,
+        "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f"
+      }
+    },
+    {
+      "command": "can-i-use",
+      "worker": {
+        "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/verification-package.noindex-08B1Lt/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast-can-i-use/child.mjs",
+        "bytes": 269632,
+        "sha256": "4fea1c5d7c96f95a6b63f2bca997297db478eab565af3faee75dc115d206d46f"
+      },
+      "artifact": {
+        "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/verification-package.noindex-08B1Lt/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast-can-i-use/artifact.tar",
+        "bytes": 5954048,
+        "sha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858"
+      }
+    }
+  ]
+}

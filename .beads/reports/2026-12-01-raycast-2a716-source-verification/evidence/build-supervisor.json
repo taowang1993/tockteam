@@ -1,0 +1,372 @@
+{
+  "phase": "launcher-2a716-current-build-and-types",
+  "configDigest": "c4b1c00c805e771bc0cc62fa422f511a44682d045e03a33256e954e8ba17340d",
+  "worker": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/prepare-and-build.mjs",
+  "workerSha256": "80f350a7ccfb666a01df3f3ae4a438ef5fe651b2010573da4b3025f9d55fde17",
+  "arguments": [],
+  "started": "2026-11-30T23:29:56.132Z",
+  "ended": "2026-11-30T23:31:52.179Z",
+  "folder": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-current-build-and-types-fTX1Vf",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-2a716-phase.noindex-1eXZNC",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 49,
+  "actors": [
+    {
+      "pid": 65634,
+      "ppid": 65625,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:29:56 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 65639,
+      "ppid": 65634,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:29:56 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 66253,
+      "ppid": 65634,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:07 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 66268,
+      "ppid": 65634,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:07 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 66285,
+      "ppid": 65634,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:07 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 66309,
+      "ppid": 65634,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:07 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 66329,
+      "ppid": 65634,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:08 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 66351,
+      "ppid": 65634,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:08 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 66373,
+      "ppid": 65634,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:08 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 66417,
+      "ppid": 65634,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:11 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 66443,
+      "ppid": 66417,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:14 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 66451,
+      "ppid": 66417,
+      "pgid": 66451,
+      "start": "Tue Dec  1 07:31:14 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66453,
+      "ppid": 66451,
+      "pgid": 66451,
+      "start": "Tue Dec  1 07:31:14 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66459,
+      "ppid": 66451,
+      "pgid": 66451,
+      "start": "Tue Dec  1 07:31:15 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 66461,
+      "ppid": 66451,
+      "pgid": 66451,
+      "start": "Tue Dec  1 07:31:15 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66477,
+      "ppid": 66417,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:16 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 66479,
+      "ppid": 66477,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:16 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 66514,
+      "ppid": 66477,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:20 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66548,
+      "ppid": 66417,
+      "pgid": 66548,
+      "start": "Tue Dec  1 07:31:23 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 66549,
+      "ppid": 66548,
+      "pgid": 66548,
+      "start": "Tue Dec  1 07:31:23 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66555,
+      "ppid": 66548,
+      "pgid": 66548,
+      "start": "Tue Dec  1 07:31:24 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66568,
+      "ppid": 66417,
+      "pgid": 66568,
+      "start": "Tue Dec  1 07:31:25 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 66570,
+      "ppid": 66568,
+      "pgid": 66568,
+      "start": "Tue Dec  1 07:31:25 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66576,
+      "ppid": 66417,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:25 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 66580,
+      "ppid": 66568,
+      "pgid": 66568,
+      "start": "Tue Dec  1 07:31:25 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66587,
+      "ppid": 66568,
+      "pgid": 66568,
+      "start": "Tue Dec  1 07:31:26 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 66601,
+      "ppid": 66417,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:27 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 66613,
+      "ppid": 65634,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:28 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 66619,
+      "ppid": 66613,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:28 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 66621,
+      "ppid": 66613,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:28 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 66624,
+      "ppid": 66613,
+      "pgid": 66624,
+      "start": "Tue Dec  1 07:31:29 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66625,
+      "ppid": 66624,
+      "pgid": 66624,
+      "start": "Tue Dec  1 07:31:29 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 66630,
+      "ppid": 66624,
+      "pgid": 66624,
+      "start": "Tue Dec  1 07:31:29 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66634,
+      "ppid": 66624,
+      "pgid": 66624,
+      "start": "Tue Dec  1 07:31:29 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 66642,
+      "ppid": 66613,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:29 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 66643,
+      "ppid": 66642,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:29 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66673,
+      "ppid": 66642,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:33 2026",
+      "program": "(ld)"
+    },
+    {
+      "pid": 66676,
+      "ppid": 66642,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:33 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66716,
+      "ppid": 66613,
+      "pgid": 66716,
+      "start": "Tue Dec  1 07:31:37 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 66717,
+      "ppid": 66716,
+      "pgid": 66716,
+      "start": "Tue Dec  1 07:31:37 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 66725,
+      "ppid": 66716,
+      "pgid": 66716,
+      "start": "Tue Dec  1 07:31:37 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66731,
+      "ppid": 66716,
+      "pgid": 66716,
+      "start": "Tue Dec  1 07:31:38 2026",
+      "program": "(ld)"
+    },
+    {
+      "pid": 66738,
+      "ppid": 66613,
+      "pgid": 66738,
+      "start": "Tue Dec  1 07:31:38 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 66740,
+      "ppid": 66738,
+      "pgid": 66738,
+      "start": "Tue Dec  1 07:31:38 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66748,
+      "ppid": 66738,
+      "pgid": 66738,
+      "start": "Tue Dec  1 07:31:39 2026",
+      "program": "(ld)"
+    },
+    {
+      "pid": 66750,
+      "ppid": 66738,
+      "pgid": 66738,
+      "start": "Tue Dec  1 07:31:39 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 66761,
+      "ppid": 66613,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 66770,
+      "ppid": 66613,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:40 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 66781,
+      "ppid": 65634,
+      "pgid": 65634,
+      "start": "Tue Dec  1 07:31:41 2026",
+      "program": "(node)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-current-build-and-types-fTX1Vf/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/run-launcher-2a716-current-build-and-types-fTX1Vf/stderr.log"
+}

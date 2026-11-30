@@ -1,0 +1,109 @@
+{
+  "schema": "tockteam-current-2a716-source-and-build/v1",
+  "product": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "previousProduct": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+  "sourceTests": {
+    "tally": {
+      "total": 7679,
+      "pass": 7668,
+      "skip": 11,
+      "fail": 0,
+      "held": [
+        "tests/tocktutor-graph-validation-contrast.test.ts",
+        "tests/trusted-raycast-native-effects.test.ts",
+        "tests/user-raycast-menu-build.test.ts"
+      ]
+    },
+    "rawDefaultCases": {
+      "tests": 7679,
+      "pass": 7628,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "rechecked": 2,
+    "matchingCheckoutInputs": 120,
+    "earlierModeFailure": {
+      "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/evidence/first-suite-file-mode-and-retirement.json",
+      "bytes": 1780,
+      "sha256": "6e56e462812e5fba6b5e7e4a367776bdf6014b9214d0a500303f2c225937fbba"
+    },
+    "verifiedRunMode": "022"
+  },
+  "build": {
+    "result": {
+      "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/evidence/reproducible-build.json",
+      "bytes": 42581,
+      "sha256": "3acff31fc02353e96b249654cc44c938156bf88710b5c908a52b427e108d8eb5"
+    },
+    "typecheck": {
+      "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/evidence/typescript.json",
+      "bytes": 410,
+      "sha256": "b02f783b741bd19c6d9534d343a9c070d77f099c0235aeba926180fad27332ba"
+    },
+    "supervisor": {
+      "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/evidence/build-supervisor.json",
+      "bytes": 10021,
+      "sha256": "b6fdebf1ee0d1de47acb930f787287160af84b0ce6659e77e3c739116bb63b53"
+    },
+    "outputCount": 208,
+    "identical": true
+  },
+  "package": {
+    "receipt": {
+      "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/signed-package.json",
+      "bytes": 2914,
+      "sha256": "a7011dd0aa2a73c51f9d75daef917a8bc6eaf427fd27d2ccac56f75fcfa29ddc"
+    },
+    "bridge": {
+      "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/evidence/build-to-signed-package.json",
+      "bytes": 47465,
+      "sha256": "7ff01e6177be9b25b24c1f40ab3db006c6d2c3ae0c05503690e47946b0bc37de"
+    },
+    "notices": {
+      "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/evidence/notices.json",
+      "bytes": 34092,
+      "sha256": "fcb6bfd340c57f05ef11a5c028a513cd20f232a447e17d1e8e1d19b95ef9f1a9"
+    },
+    "supervisor": {
+      "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/evidence/package-supervisor.json",
+      "bytes": 1646,
+      "sha256": "780236a65d694a01afa537b61f3247ded4ff7e525bb2e37622a02b489d0e2a9c"
+    },
+    "noticePaths": 51,
+    "adHoc": true
+  },
+  "matrix": {
+    "candidate": {
+      "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/evidence/matrix-package.json",
+      "bytes": 3068,
+      "sha256": "a823ac4c0dc3733f59e088230140eeddc2e6d89d92fb7b351e48d9a248b7c347"
+    },
+    "prepare": {
+      "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/evidence/matrix-prepare-supervisor.json",
+      "bytes": 2199,
+      "sha256": "639376014272875f991f79496f997dfc651f16417d02125d1fd9d0c204476eb7"
+    },
+    "bind": {
+      "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/evidence/matrix-binding-supervisor.json",
+      "bytes": 2203,
+      "sha256": "5039d0392a62f65c1a2bbf6f9c6ba3a7dfa341f1fc07b0bc28830882e636e0b4"
+    },
+    "plan": {
+      "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/evidence/matrix-prepared-plan.json",
+      "bytes": 10997,
+      "sha256": "acda332ffb078367be30204482f522ca702dce41521d76e8e4d6e5ea72875522"
+    },
+    "workerContinuity": {
+      "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/evidence/matrix-worker-continuity.json",
+      "bytes": 3060,
+      "sha256": "41c656267fe7608998b34e7c5876e3b748713ccc1126566918e88d674ed14f69"
+    },
+    "scenarios": 15,
+    "appLaunched": false
+  },
+  "installedGatePassed": false,
+  "fullCurrentReleaseGate": false,
+  "wholeGoalComplete": false
+}
