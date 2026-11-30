@@ -1,0 +1,140 @@
+{
+  "schema": "tockteam-current-signed-image-palettes/v1",
+  "product": "ca191eed16a16ede94571a8e86d8207de3748f96",
+  "clauses": [
+    110,
+    111
+  ],
+  "archive": {
+    "path": "/private/var/tmp/tockteam-cancel-release.noindex-jm1891x1/package/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37353681,
+    "sha256": "e2b017cf0cb594b9ede1d28a8b0f8079ad71204664c2d4fb89eb4bc85b1a9417"
+  },
+  "exactRenderer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-image-palettes.noindex-qOZrWOCN/launcher.js",
+    "bytes": 1183932,
+    "sha256": "3f58d68edf700a5f741b3e2613ed11b3f7d88697b4e4bfaa0cef4f1433b9eb9f"
+  },
+  "exactCss": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-image-palettes.noindex-qOZrWOCN/launcher.css",
+    "bytes": 1569346,
+    "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+  },
+  "raw": {
+    "path": ".beads/reports/2026-11-30-raycast-signed-image-palettes/palette-result.json",
+    "bytes": 63411,
+    "sha256": "7b6bcdb59f9cdb30d1cf4a07892eed73a30f3532a77094dc12056e1c549fd473"
+  },
+  "collector": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-image-palettes.noindex-qOZrWOCN/run-collect-ca19-image-theme-packets-HM47dL/session.json",
+    "bytes": 2552,
+    "sha256": "221ed266265ae59736ecd437065ffce60c0beea9df6f8444f028413ed175ba06"
+  },
+  "workerPackets": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-image-palettes.noindex-qOZrWOCN/signed-packet-collection.json",
+    "bytes": 5382,
+    "sha256": "17e636b7fc413dbac2a3dc7f09b57a5f8bb3fdfc4f6f17e798f4572fb1492cb2"
+  },
+  "browserOriginalTerminal": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/signed-image-palettes.noindex-qOZrWOCN/watch-kNuZQS/watch.json",
+    "bytes": 979,
+    "sha256": "a272061ec005e530be102834e3d103c67e6474d16be1b655db72d934b885b0a3"
+  },
+  "appearances": [
+    {
+      "mode": "light",
+      "skinId": null,
+      "phase": "initial",
+      "tint": "#0000ffff"
+    },
+    {
+      "mode": "dark",
+      "skinId": null,
+      "phase": "default-dark",
+      "tint": "#ff0000ff"
+    },
+    {
+      "mode": "dark",
+      "skinId": "tockteam-skin-navy",
+      "phase": "navy-dark",
+      "tint": "#ff2525ff"
+    },
+    {
+      "mode": "dark",
+      "skinId": "tockteam-skin-jade",
+      "phase": "jade-dark",
+      "tint": "#ff4545ff"
+    },
+    {
+      "mode": "dark",
+      "skinId": "tockteam-skin-ember",
+      "phase": "ember-dark",
+      "tint": "#ff0000ff"
+    },
+    {
+      "mode": "light",
+      "skinId": "tockteam-skin-navy",
+      "phase": "navy-light",
+      "tint": "#0000ffff"
+    },
+    {
+      "mode": "light",
+      "skinId": "tockteam-skin-jade",
+      "phase": "jade-light",
+      "tint": "#0000ffff"
+    },
+    {
+      "mode": "light",
+      "skinId": "tockteam-skin-ember",
+      "phase": "ember-light",
+      "tint": "#0000ffff"
+    },
+    {
+      "mode": "light",
+      "skinId": null,
+      "phase": "restored",
+      "tint": "#0000ffff"
+    }
+  ],
+  "placements": [
+    "List Item",
+    "Action",
+    "Grid Item",
+    "Detail Label",
+    "Detail Tag",
+    "Form Dropdown",
+    "Form Tag Picker"
+  ],
+  "distinctChecks": 56,
+  "returnToDefaultChecks": 7,
+  "exactRestoredLightPixelCrops": 7,
+  "detailTagFocusPasses": 9,
+  "geometry": {
+    "css": [
+      1512,
+      949
+    ],
+    "device": [
+      3024,
+      1898
+    ],
+    "scale": 2,
+    "emulated": true
+  },
+  "inspectedCaptures": [
+    {
+      "path": ".beads/reports/2026-11-30-raycast-signed-image-palettes/images/signed-image-detail-ember-dark.png",
+      "bytes": 54462,
+      "sha256": "96e1062f86c9385a79b5dc674629bf8ff81165cacab8b2275aec234140aa416a"
+    },
+    {
+      "path": ".beads/reports/2026-11-30-raycast-signed-image-palettes/images/signed-image-form-jade-light.png",
+      "bytes": 65968,
+      "sha256": "00766b3d9865543308c910f6a9431be2ac34afebb4e41a70745548ab7ebc66e2"
+    }
+  ],
+  "appLaunched": false,
+  "nativeRendering": false,
+  "physicalAccessibility": false,
+  "wholeGoalComplete": false
+}

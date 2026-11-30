@@ -6368,6 +6368,22 @@
       },
       "observation": "All 51 archive paths, the build and upstream license bytes, 50 seal entries, and the artwork provenance records matched.",
       "limit": "The signed-package resource verification is complete for this candidate. Wider release acceptance remains open."
+    },
+    "current-signed-image-palettes-ca191eed": {
+      "tier": "signed-renderer-and-worker-headless-pixels",
+      "status": "verified-in-listed-palettes-and-placements",
+      "sourceRevision": "ca191eed16a16ede94571a8e86d8207de3748f96",
+      "clauses": [
+        110,
+        111
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-11-30-raycast-signed-image-palettes/proof.json",
+        "bytes": 4092,
+        "sha256": "a7a198291f6b51df48d378a2724bdb0e478bcaca5c1c477e30198bd8c6788720"
+      },
+      "observation": "Seven placements across eight built-in palettes and the return to Default Light passed all 63 pixel observations. Detail tag focus persisted.",
+      "limit": "The fixture exercised decoded local PNG and fallback SVG pixels in the signed renderer. Remaining native and hands-on acceptance is open."
     }
   },
   "clauses": [
@@ -14656,7 +14672,8 @@
         "current-shared-image-fallback-78aa9a81",
         "current-shared-image-fallback-chromium-78aa9a81",
         "current-shared-menu-artwork-appkit-78aa9a81",
-        "current-installed-raster-mounted-theme-6c2a"
+        "current-installed-raster-mounted-theme-6c2a",
+        "current-signed-image-palettes-ca191eed"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14760,7 +14777,8 @@
         "current-shared-image-fallback-78aa9a81",
         "current-shared-image-fallback-chromium-78aa9a81",
         "current-shared-menu-artwork-appkit-78aa9a81",
-        "current-installed-raster-mounted-theme-6c2a"
+        "current-installed-raster-mounted-theme-6c2a",
+        "current-signed-image-palettes-ca191eed"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
