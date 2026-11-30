@@ -1,0 +1,70 @@
+{
+  "core": {
+    "phase": "launcher-ed10-opt-in-core",
+    "receipt": "/private/var/tmp/tockteam-optins-ed10.noindex-uiBPdZm3/run-launcher-ed10-opt-in-core-rXhj9F/session.json",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "stopReason": null,
+    "cleanupError": null,
+    "actors": 80,
+    "remaining": 0,
+    "securityAtEnd": false,
+    "privateTmpRemoved": true,
+    "originalExit": 0,
+    "originalChunk": "739046",
+    "handle": 81134
+  },
+  "local": {
+    "phase": "launcher-ed10-opt-in-local",
+    "receipt": "/private/var/tmp/tockteam-optins-ed10.noindex-uiBPdZm3/run-launcher-ed10-opt-in-local-q0qJZT/session.json",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "stopReason": null,
+    "cleanupError": null,
+    "actors": 100,
+    "remaining": 0,
+    "securityAtEnd": false,
+    "privateTmpRemoved": true,
+    "originalExit": 0,
+    "originalChunk": "028ac0",
+    "handle": 35284
+  },
+  "artwork": {
+    "phase": "launcher-ed10-opt-in-artwork",
+    "receipt": "/private/var/tmp/tockteam-optins-ed10.noindex-uiBPdZm3/run-launcher-ed10-opt-in-artwork-MUuGOA/session.json",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "stopReason": null,
+    "cleanupError": null,
+    "actors": 37,
+    "remaining": 0,
+    "securityAtEnd": false,
+    "privateTmpRemoved": true,
+    "originalExit": 0,
+    "originalChunk": "85a49e",
+    "handle": 76471
+  },
+  "bundled": {
+    "phase": "launcher-ed10-opt-in-bundled",
+    "receipt": "/private/var/tmp/tockteam-optins-ed10.noindex-uiBPdZm3/run-launcher-ed10-opt-in-bundled-cyH86f/session.json",
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "stopReason": null,
+    "cleanupError": null,
+    "actors": 13,
+    "remaining": 0,
+    "securityAtEnd": false,
+    "privateTmpRemoved": true,
+    "originalExit": 0,
+    "originalChunk": "27910a",
+    "handle": 54553
+  }
+}

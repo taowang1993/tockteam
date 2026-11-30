@@ -26,6 +26,8 @@ Two builds at ed10e7fb matched all 208 outputs, including the signed launcher. T
 
 The current ed10e7fb installed matrix passed all 15 controlled scenarios in four inactive private copies. All five sessions quit and the default link handlers matched. The wider live and release acceptance stays open. [Current Installed Compatibility Checks](../2026-12-01-raycast-ed10-installed-matrix/report.md)
 
+All 38 admitted opt-in cases passed at ed10e7fb. The current source results account for 7,666 passes, 11 skips and three held files. [Current Source Opt-In Checks](../2026-12-01-raycast-ed10-source-opt-ins/report.md)
+
 ## Earlier Checkpoints
 
 The VS Code fixture’s application-list warning is produced by the installed-first-use guard. The exact signed Main route rejected the fixture request before invoking the application reader’s helper. The same route accepted an injected result for an ordinary current owner and refused retired and unrelated owners. Ordinary installed VS Code lookup remains outside this check. [Lookup Scope](../2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json)

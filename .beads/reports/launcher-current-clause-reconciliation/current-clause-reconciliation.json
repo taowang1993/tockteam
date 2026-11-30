@@ -6472,6 +6472,21 @@
       },
       "observation": "Three bundled extensions and twelve reviewed commands passed in four disposable installations. Five app sessions quit and 867 observed processes retired. The package and default link handler checks passed.",
       "limit": "The isolated identity does not claim the two production URL schemes. Live behavior, human acceptance and release signing remain open."
+    },
+    "current-ed10-source-opt-in-checks": {
+      "tier": "current-source-and-opt-in-reconciliation",
+      "status": "verified-for-the-current-admitted-suite",
+      "sourceRevision": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+      "clauses": [
+        128
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-ed10-source-opt-ins/proof.json",
+        "bytes": 17408,
+        "sha256": "ea053bb4804fa16b2ca66a34ac866f8f3f761f8a8c6db58372958c48c0500504"
+      },
+      "observation": "All 38 admitted opt-in cases passed at ed10e7fb, for 7,666 current passes and 11 remaining skips. Three files remained held. The test groups and private data were retired.",
+      "limit": "The remaining live, physical, provider and release-identity checks remain open."
     }
   },
   "clauses": [
@@ -16120,7 +16135,8 @@
         "signed-c709-kaomoji-isolated-opt-in",
         "signed-current-date-cancel-source-review-ca191eed",
         "signed-candidate-release-records-ca191eed",
-        "current-ed10-coordinated-build-and-source"
+        "current-ed10-coordinated-build-and-source",
+        "current-ed10-source-opt-in-checks"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

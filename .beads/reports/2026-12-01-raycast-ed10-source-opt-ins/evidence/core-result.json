@@ -1,0 +1,264 @@
+{
+  "schema": "tockteam-ed10-opt-in-suite-run/v1",
+  "target": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+  "group": "core",
+  "passed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "childGroupRetired": true,
+  "counts": {
+    "tests": 27,
+    "pass": 27,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "name": "view captures app appearance before import and a later launch gets the new snapshot",
+      "priorGroup": "core",
+      "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90"
+    },
+    {
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "name": "no-view captures app appearance before import and a later launch gets the new snapshot",
+      "priorGroup": "core",
+      "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90"
+    },
+    {
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "name": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+      "priorGroup": "core",
+      "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "selected view manual commands receive matching truthful SDK and top-level launch information",
+      "priorGroup": "core",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+      "priorGroup": "core",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+      "priorGroup": "core",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+      "priorGroup": "core",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+      "priorGroup": "core",
+      "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+      "priorGroup": "core",
+      "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+      "priorGroup": "core",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "child-only delayed choices initialize once and explicit defaults are used only when present",
+      "priorGroup": "core",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+      "priorGroup": "core",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+      "priorGroup": "core",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "name": "an unavailable appearance remains explicit and malformed provider data never spawns a command",
+      "priorGroup": "core",
+      "sourceSha256": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "priorGroup": "core",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "priorGroup": "core",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "priorGroup": "core",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "name": "rejected launch inputs never import a command or create support data and do not prevent a valid next launch",
+      "priorGroup": "core",
+      "sourceSha256": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "Open With looks up web applications privately and opens only after an application is chosen",
+      "priorGroup": "core",
+      "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "empty and malformed app lists remain honest empty/error states without any native request",
+      "priorGroup": "core",
+      "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "large app lists page within the action limit and search the entire admitted collection",
+      "priorGroup": "core",
+      "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "Back discards a late lookup instead of reopening the chooser over the original screen",
+      "priorGroup": "core",
+      "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "name": "owner close aborts pending chooser reads and refuses late application data",
+      "priorGroup": "core",
+      "sourceSha256": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "controlled values override defaults and async edits/searches retain ownership without native authority",
+      "priorGroup": "core",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+      "priorGroup": "core",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+      "priorGroup": "core",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "name": "the approved collection choices scene flows through its child, Manager, and actual renderer",
+      "priorGroup": "core",
+      "sourceSha256": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    }
+  ],
+  "missing": [],
+  "command": {
+    "executable": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/source/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-timeout=90000",
+      "--test-concurrency=4",
+      "--test-reporter=tap",
+      "--test-name-pattern=^(?:view captures app appearance before import and a later launch gets the new snapshot|no-view captures app appearance before import and a later launch gets the new snapshot|menu-bar captures app appearance before import and a later launch gets the new snapshot|selected view manual commands receive matching truthful SDK and top-level launch information|selected no-view manual commands receive matching truthful SDK and top-level launch information|selected menu-bar manual commands receive matching truthful SDK and top-level launch information|SDK launch metadata rejects unsupported and malformed providers without replacing active capability state|modern and legacy choosers wait for selection and native acceptance before invoking onOpen|lookup refusal, opening refusal and callback errors stay retryable without effect replay|List and Grid share a directly called, section-aware default and a single owned initialization callback|child-only delayed choices initialize once and explicit defaults are used only when present|opt-in remembered values survive cold starts and remain isolated by extension and command|owner close rejects a pending dropdown search and never transfers it to a replacement command|an unavailable appearance remains explicit and malformed provider data never spawns a command|view launch inputs survive the approved snapshot and reach import-time context and immutable command props|no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props|menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props|rejected launch inputs never import a command or create support data and do not prevent a valid next launch|Open With looks up web applications privately and opens only after an application is chosen|empty and malformed app lists remain honest empty/error states without any native request|large app lists page within the action limit and search the entire admitted collection|Back discards a late lookup instead of reopening the chooser over the original screen|owner close aborts pending chooser reads and refuses late application data|controlled values override defaults and async edits/searches retain ownership without native authority|failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority|leaving the screen retires old dropdown handles and Back keeps the mounted selection|the approved collection choices scene flows through its child, Manager, and actual renderer)$",
+      "tests/user-raycast-appearance-runtime.test.ts",
+      "tests/user-raycast-launch.test.ts",
+      "tests/user-raycast-open-with-runtime.test.ts",
+      "tests/user-raycast-search-dropdown-runtime.test.ts"
+    ],
+    "cwd": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/source",
+    "homePreserved": true,
+    "networkMode": "offline configuration; selected tests only"
+  },
+  "priorRuns": [
+    {
+      "group": "core",
+      "config": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/cited-cohort.json",
+        "sha256": "866244ed3fd0952f74af394f4d00d0fbed09a65722fd782a1d9029df7879b673"
+      },
+      "result": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-cohort-vslGqK/result.json",
+        "sha256": "a8beb839e01c0b099804cc8ee18c67374c8f1745bfdec6b77780467782e9eafe"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-cohort-vslGqK/suite.tap",
+        "sha256": "6f26572d2ab1428570d0f763be8aaa82ab63efd778d395f400416161ac89b722"
+      },
+      "count": 13
+    },
+    {
+      "group": "core",
+      "config": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/remaining-runtime-cases.json",
+        "sha256": "4e8a6dec427619d5cd31e41bb5aeb885a88a7dd508873d38fb2974104498b65b"
+      },
+      "result": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-cohort-XYanfA/result.json",
+        "sha256": "73ff2a224f26f4e6e1240936c065fd3aa59d6c5c22170c226aa86122b0a71da9"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-cohort-XYanfA/suite.tap",
+        "sha256": "9338684ddeafb113116011e90499b129d88faf116335f617db40322f2b0d0610"
+      },
+      "count": 14
+    }
+  ],
+  "currentDefault": {
+    "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/suite/evidence/suite-2026-11-30T18-02-03-480Z.json",
+    "sha256": "58112c5c9463702298d5971b6f6c31871da6be5ca56c5915077224cd30cbadc7",
+    "knownUnrelatedFailures": [
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "accounts for every gallery and supplemental capture without stale links"
+    ]
+  },
+  "tap": {
+    "path": "/private/var/tmp/tockteam-optins-ed10.noindex-uiBPdZm3/run-core-DtFh7b/suite.tap",
+    "sha256": "637832352194caf21ad45604cd8fbdd117e3262a1b612a5cd08066bbc111f83a"
+  },
+  "stderr": {
+    "path": "/private/var/tmp/tockteam-optins-ed10.noindex-uiBPdZm3/run-core-DtFh7b/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tmp": {
+    "path": "/private/var/tmp/tt-root.noindex-fN3uqy",
+    "device": 16777234,
+    "inode": 728051868,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16832,
+    "entries": 24,
+    "disposition": "Retain for outer owned cleanup after its process observation"
+  }
+}
