@@ -1,0 +1,192 @@
+{
+  "schema": "tockteam-current-signed-64-menu-ordinary-startup/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "authorization": "owned inactive test on a locked Mac",
+  "sourceRelease": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/signed-package.json",
+    "bytes": 3775,
+    "sha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613"
+  },
+  "packageArchive": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37362498,
+    "sha256": "e29c231dc696764604fcebebb6a09f9a68fb5ccce2dd7f17cb513d57260ed661",
+    "headerSha256": "bee4e9eb695281d3a1778f513319cf3fd79b7faf803cee5229b2193ef3c38f37"
+  },
+  "originalTerminal": {
+    "sessionId": 40559,
+    "chunkId": "18858a",
+    "exitCode": 0,
+    "consumed": true
+  },
+  "actualStartupSchedulingVerified": true,
+  "explicitRestoreInvocation": false,
+  "menusRestored": 64,
+  "observedRunningExtensionWorkers": 0,
+  "clickCallbacks": 0,
+  "trackingCallbacks": 0,
+  "noGlobalInput": true,
+  "physicalShortcutsVerified": false,
+  "physicalMenuTrackingVerified": false,
+  "screenLockedBeforeAndAfter": true,
+  "focusObservations": [
+    0,
+    0
+  ],
+  "restored": {
+    "readyToFirstCreateMs": 2671,
+    "readyToLastButtonMs": 2801,
+    "firstCreateToLastButtonMs": 130,
+    "maximumEventLoopGapMs": 378.94166700000005,
+    "observationWallMs": 3448.861458,
+    "sampleIntervalMs": 8,
+    "tailMs": 500,
+    "cpuMicros": {
+      "user": 2247042,
+      "system": 1896577
+    }
+  },
+  "normalQuit": true,
+  "nativeHandlesClosed": 64,
+  "observedActors": 75,
+  "ownedGroupRetired": true,
+  "roster": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "687f0f70d24e15b579cd8ba6a4c0696c818323b3311d57e67bffbece13e3ebb6",
+    "files": 25415,
+    "directories": 329,
+    "bytes": 3292041188,
+    "symlinks": 0
+  },
+  "identityPreservingRelocation": true,
+  "rosterFileContentsUnchanged": true,
+  "privateProfileRemoved": true,
+  "detachedCopyRemoved": true,
+  "signedSourcePreserved": true,
+  "defaultHandlersMatched": true,
+  "evidence": {
+    "startup-timing.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/startup-timing.json",
+      "bytes": 24970,
+      "sha256": "7666ccf895e73375b106c55e946faf5c48f1605b172afadbb378acfd8f6002c0"
+    },
+    "startup-host.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/startup-host.json",
+      "bytes": 12922,
+      "sha256": "6d26e18897815a24ca7aa69b9e98c790053af3c5a87ea5372a20273f19a8267b"
+    },
+    "placement.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/placement.json",
+      "bytes": 442,
+      "sha256": "41c51402718f708824f0b2608223db04385ff06b19c5f368641f4b1a5e1ebf95"
+    },
+    "normal-quit.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/normal-quit.json",
+      "bytes": 46292,
+      "sha256": "69c6b132e14f4ddf74e743011cf36dbae7829f8013123dcac37ae1064e729ef8"
+    },
+    "normal-quit-arm.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/normal-quit-arm.json",
+      "bytes": 911,
+      "sha256": "9028c4835249dbbcc47863c7c704b8572be9d1ee744b112d91015c996b418ca9"
+    },
+    "processes.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/processes.json",
+      "bytes": 13685,
+      "sha256": "d36e2e406ec8a1a8acb99d87ed3ad925304ed538f264d06fe34a3e4c592153da"
+    },
+    "admission.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/admission.json",
+      "bytes": 3777,
+      "sha256": "ef9978e9ce69b642c93b1ecdc4e0e00b4e2ac094e4a4e29255edc2814fde6b70"
+    },
+    "profile-setup.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/profile-setup.json",
+      "bytes": 25915,
+      "sha256": "a15fd592794a63016b7298f62e3cd6a441feef7a0f119e7a0c901c02cdac48d6"
+    },
+    "detached-package.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/detached-package.json",
+      "bytes": 2966,
+      "sha256": "6f33af48fe72286f5b6deee3167adbb8b014373d67134f0326652977f7bad684"
+    },
+    "prelaunch-roster-processes.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/prelaunch-roster-processes.json",
+      "bytes": 1359,
+      "sha256": "6e210cae18fcf036bcf99e0effc63b2bbf9508641c9aefec93732c5d48cc6f9f"
+    },
+    "prelaunch-copy-processes.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/prelaunch-copy-processes.json",
+      "bytes": 9385,
+      "sha256": "42c8a85619651b1f0337a4c14ccb4b972df68b45803e1f15d970f27ffe3e3c54"
+    },
+    "prelaunch-profile-processes.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/prelaunch-profile-processes.json",
+      "bytes": 1688,
+      "sha256": "8b5f31dbd514d57199615a6c08ca65a8784723128dae18d8327ca7358921dea1"
+    },
+    "profile-precheck-recovery.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/profile-precheck-recovery.json",
+      "bytes": 619,
+      "sha256": "997864972a3cb40e8a3a267f3bffebed82c086cfd144eee5ef350cffccfa70b8"
+    },
+    "profile-precheck-failed-processes.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/profile-precheck-failed-processes.json",
+      "bytes": 1688,
+      "sha256": "a7f76298573e4f42fb080c539f4f3d9b2b9d19410521fb804eb1c6e53427a168"
+    },
+    "detached-readback.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/detached-readback.json",
+      "bytes": 19764,
+      "sha256": "2db4812559e577fbea4d8fc33d06a0bc0c6bba92f09263e51f321463c06b53a2"
+    },
+    "native-close-receipts.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/native-close-receipts.json",
+      "bytes": 204410,
+      "sha256": "4866a1d67327170e40e69e39bd201e30cf4318acbb808c13e4e6f2a57d07aaa1"
+    },
+    "detached-output-custody.json": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/detached-output-custody.json",
+      "bytes": 1276,
+      "sha256": "5183da7f5f44a7743bdbe70f2e4e67fb205fea88dcc7cd3d614bfc0e24310898"
+    },
+    "profile-precheck.stderr.gz": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/profile-precheck.stderr.gz",
+      "bytes": 401,
+      "sha256": "ff06ff79b2f884ac39cf7c4767cba3e8d0b7bff426d674566c11f3bf998f46f2",
+      "original": {
+        "path": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/run-stage-adopt-startup-profile-F3rtrN/stderr.log",
+        "bytes": 610,
+        "sha256": "83e8fbb791cdcebf4a00f12d6c5de5ae06182c92ce0e60a9bc1341a1037c6d2a"
+      }
+    }
+  },
+  "wholeGoalComplete": false,
+  "archivedOriginalProofSha256": "fd0f3f9c3463a42cf99c24d00ef8a15390c949390d56645399a0585ae565fb9c",
+  "preparationFailureArchived": {
+    "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/evidence/profile-precheck.stderr.gz",
+    "bytes": 401,
+    "sha256": "ff06ff79b2f884ac39cf7c4767cba3e8d0b7bff426d674566c11f3bf998f46f2",
+    "original": {
+      "path": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/run-stage-adopt-startup-profile-F3rtrN/stderr.log",
+      "bytes": 610,
+      "sha256": "83e8fbb791cdcebf4a00f12d6c5de5ae06182c92ce0e60a9bc1341a1037c6d2a"
+    }
+  },
+  "earlierOrdinaryStartup": {
+    "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+    "commit": "e4cea399f6539f6d67a9707830e136facdc5b640",
+    "proof": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/proof.json",
+      "bytes": 6064,
+      "sha256": "98eb59dcd14c2c834e90a865a89f2d90f99c365c02b7e84ad3c792ecbd8208b6"
+    }
+  },
+  "historicalControllerReceipt": "dadfb8ba",
+  "historicalStandaloneGapMs": 735.324,
+  "separateScheduledRefreshReceipt": "908f539a",
+  "normalReleaseSigningVerified": false,
+  "itemsClosed": 0
+}

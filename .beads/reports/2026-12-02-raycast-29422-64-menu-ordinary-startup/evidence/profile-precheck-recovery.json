@@ -1,0 +1,17 @@
+{
+  "attempt": {
+    "path": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/run-stage-adopt-startup-profile-F3rtrN/session.json",
+    "bytes": 1688,
+    "sha256": "a7f76298573e4f42fb080c539f4f3d9b2b9d19410521fb804eb1c6e53427a168"
+  },
+  "failureLog": {
+    "path": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/run-stage-adopt-startup-profile-F3rtrN/stderr.log",
+    "bytes": 610,
+    "sha256": "83e8fbb791cdcebf4a00f12d6c5de5ae06182c92ce0e60a9bc1341a1037c6d2a"
+  },
+  "temporaryRemoved": true,
+  "appLaunched": false,
+  "profilePreservedForReadback": true,
+  "retiredActors": 1,
+  "remaining": []
+}

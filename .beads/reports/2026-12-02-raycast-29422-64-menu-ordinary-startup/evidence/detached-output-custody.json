@@ -1,0 +1,40 @@
+{
+  "package": {
+    "path": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/detached/package-result.json",
+    "bytes": 2966,
+    "sha256": "6f33af48fe72286f5b6deee3167adbb8b014373d67134f0326652977f7bad684"
+  },
+  "readback": {
+    "path": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/detached/detached-readback.json",
+    "bytes": 19764,
+    "sha256": "2db4812559e577fbea4d8fc33d06a0bc0c6bba92f09263e51f321463c06b53a2"
+  },
+  "directories": [
+    {
+      "path": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/detached",
+      "dev": 16777234,
+      "ino": 768269658,
+      "uid": 501,
+      "mode": 16832
+    },
+    {
+      "path": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/detached/output",
+      "dev": 16777234,
+      "ino": 768320839,
+      "uid": 501,
+      "mode": 16832
+    },
+    {
+      "path": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/detached/output/mac-arm64",
+      "dev": 16777234,
+      "ino": 768320840,
+      "uid": 501,
+      "mode": 16832
+    }
+  ],
+  "copyTerminal": {
+    "path": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/run-sign-isolated-startup-copy-wbJmLS/session.json",
+    "bytes": 9385,
+    "sha256": "42c8a85619651b1f0337a4c14ccb4b972df68b45803e1f15d970f27ffe3e3c54"
+  }
+}

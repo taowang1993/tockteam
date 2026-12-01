@@ -7628,6 +7628,21 @@
       ],
       "observation": "The ordinary signed package and two test receivers matched. Four invalid launches were refused, and all 14 checks on permission, observation, consent and reservation passed.",
       "limit": "Live selected text, Paste and Accessibility denial remain open."
+    },
+    "current-29422-saved-menus-at-startup": {
+      "tier": "desktop",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "clauses": [
+        98
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/proof.json",
+        "bytes": 8324,
+        "sha256": "288c120bd7e7d580a86085798836eb02d109dfc61a46e50767c000579c300491"
+      },
+      "observation": "The current signed Mac app restored all 64 saved menus during ordinary startup, with the last button at 2.801 seconds. Zero extension workers were observed. Normal quit closed all 64 native buttons.",
+      "limit": "Locked Mac with a private app copy and refreshes scheduled for the next day. Physical menu opening, live handlers, keyboard, spoken VoiceOver and normal release signing remain open."
     }
   },
   "clauses": [
@@ -14813,7 +14828,8 @@
           "saved-menu-earlier-appkit",
           "installed-saved-menu-cold-handle-and-disable",
           "installed-current-scheduled-menu-startup",
-          "current-signed-64-saved-menus-at-startup"
+          "current-signed-64-saved-menus-at-startup",
+          "current-29422-saved-menus-at-startup"
         ]
       },
       "installed": {
@@ -22708,6 +22724,17 @@
       },
       "fileChecksPassed": true,
       "liveAcceptance": false,
+      "wholeGoalComplete": false
+    },
+    "currentOrdinaryMenuStartup29422": {
+      "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "proof": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-64-menu-ordinary-startup/proof.json",
+        "bytes": 8324,
+        "sha256": "288c120bd7e7d580a86085798836eb02d109dfc61a46e50767c000579c300491"
+      },
+      "ordinaryStartupVerified": true,
+      "nativeMenuTrackingVerified": false,
       "wholeGoalComplete": false
     }
   },

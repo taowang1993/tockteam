@@ -1,0 +1,16 @@
+{
+  "schema": "installed-menu-normal-quit-arm/v1",
+  "nonce": "56683cfb5e2ed293b00bb2afd6c6240df55588af9d011115",
+  "source": "supervisor-default-shutdown",
+  "armedAt": 1796166787549,
+  "process": {
+    "pid": 68839,
+    "executable": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/detached/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop"
+  },
+  "package": {
+    "asar": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/detached/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "e29c231dc696764604fcebebb6a09f9a68fb5ccce2dd7f17cb513d57260ed661",
+    "nativePath": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/detached/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742"
+  }
+}

@@ -1,0 +1,1146 @@
+{
+  "schema": "tockteam-saved-menu-normal-startup-observation/v1",
+  "successful": true,
+  "nonce": "56683cfb5e2ed293b00bb2afd6c6240df55588af9d011115",
+  "pid": 68839,
+  "executable": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/detached/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+  "userData": "/private/var/tmp/tockteam-64-menu-29422.noindex-cOHmKD/startup-profile-yuABf7/user-data",
+  "archiveSha256": "e29c231dc696764604fcebebb6a09f9a68fb5ccce2dd7f17cb513d57260ed661",
+  "nativeAddonSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+  "readyWall": 1796166784100,
+  "firstCreation": 1796166786771,
+  "lastPublication": 1796166786901,
+  "timing": {
+    "readyToFirstCreateMs": 2671,
+    "readyToLastButtonMs": 2801,
+    "firstCreateToLastButtonMs": 130,
+    "maximumEventLoopGapMs": 378.94166700000005,
+    "observationWallMs": 3448.861458,
+    "sampleIntervalMs": 8,
+    "tailMs": 500,
+    "cpuMicros": {
+      "user": 2247042,
+      "system": 1896577
+    }
+  },
+  "points": [
+    {
+      "elapsedMs": 8.083707999999888,
+      "gapMs": 8.083707999999888,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 318.075458,
+      "gapMs": 309.99175000000014,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 411.72533299999986,
+      "gapMs": 93.64987499999984,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 439.26466600000003,
+      "gapMs": 27.53933300000017,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 466.58408299999996,
+      "gapMs": 27.31941699999993,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 492.96129099999985,
+      "gapMs": 26.377207999999882,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 515.1934999999999,
+      "gapMs": 22.23220900000001,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 540.9619579999999,
+      "gapMs": 25.76845800000001,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 564.0048749999999,
+      "gapMs": 23.04291699999999,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 585.622791,
+      "gapMs": 21.61791600000015,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 609.8789999999999,
+      "gapMs": 24.2562089999999,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 632.332083,
+      "gapMs": 22.453083000000106,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 656.5813329999999,
+      "gapMs": 24.249249999999847,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 845.2268329999999,
+      "gapMs": 188.64550000000008,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 870.658625,
+      "gapMs": 25.431792000000087,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 895.429333,
+      "gapMs": 24.770708000000013,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 921.7867079999999,
+      "gapMs": 26.35737499999982,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 951.8117910000001,
+      "gapMs": 30.025083000000222,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 987.0171249999999,
+      "gapMs": 35.205333999999766,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1009.7224999999999,
+      "gapMs": 22.705375000000004,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1031.9102910000001,
+      "gapMs": 22.18779100000029,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1052.6308749999998,
+      "gapMs": 20.72058399999969,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1075.8947910000002,
+      "gapMs": 23.263916000000336,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1099.0967500000002,
+      "gapMs": 23.201958999999988,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1123.687125,
+      "gapMs": 24.590374999999767,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1148.7539579999998,
+      "gapMs": 25.06683299999986,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1167.7448329999997,
+      "gapMs": 18.99087499999996,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1192.0559159999998,
+      "gapMs": 24.311083000000053,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1519.23675,
+      "gapMs": 327.18083400000023,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1544.819458,
+      "gapMs": 25.58270799999991,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1568.4169160000001,
+      "gapMs": 23.597458000000188,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1593.1072909999998,
+      "gapMs": 24.690374999999676,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1617.8788329999998,
+      "gapMs": 24.771541999999954,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1639.8465,
+      "gapMs": 21.967667000000347,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1663.199916,
+      "gapMs": 23.353415999999925,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1684.3192909999998,
+      "gapMs": 21.119374999999764,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1706.1323750000001,
+      "gapMs": 21.813084000000345,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1729.457125,
+      "gapMs": 23.324749999999767,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1751.5709160000001,
+      "gapMs": 22.11379100000022,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1772.521166,
+      "gapMs": 20.95024999999987,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1796.3089999999997,
+      "gapMs": 23.787833999999748,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1820.699916,
+      "gapMs": 24.39091600000029,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1842.2200830000002,
+      "gapMs": 21.52016700000013,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1922.2479159999998,
+      "gapMs": 80.02783299999965,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1940.84875,
+      "gapMs": 18.600834000000305,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1962.951083,
+      "gapMs": 22.102332999999817,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 1985.1733329999997,
+      "gapMs": 22.222249999999804,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2008.5552910000001,
+      "gapMs": 23.381958000000395,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2031.180625,
+      "gapMs": 22.62533399999984,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2054.557083,
+      "gapMs": 23.376458000000184,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2076.212541,
+      "gapMs": 21.655457999999726,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2097.7447079999997,
+      "gapMs": 21.532166999999845,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2119.921833,
+      "gapMs": 22.17712500000016,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2142.97375,
+      "gapMs": 23.05191700000023,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2165.407416,
+      "gapMs": 22.433665999999903,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2187.282166,
+      "gapMs": 21.87474999999995,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2209.536125,
+      "gapMs": 22.253959000000123,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2233.16075,
+      "gapMs": 23.624624999999924,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2255.648,
+      "gapMs": 22.48725000000013,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2279.044291,
+      "gapMs": 23.39629100000002,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2300.888541,
+      "gapMs": 21.844249999999647,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2321.727916,
+      "gapMs": 20.839375000000018,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2343.505666,
+      "gapMs": 21.777750000000196,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2365.952208,
+      "gapMs": 22.446542000000136,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2387.394125,
+      "gapMs": 21.44191699999965,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2409.695583,
+      "gapMs": 22.301458000000366,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2438.37475,
+      "gapMs": 28.67916699999978,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2447.5912909999997,
+      "gapMs": 9.21654099999978,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2455.394708,
+      "gapMs": 7.803417000000081,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2464.317583,
+      "gapMs": 8.922875000000204,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2472.435541,
+      "gapMs": 8.117957999999817,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2481.51375,
+      "gapMs": 9.078209000000243,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2489.9569579999998,
+      "gapMs": 8.443207999999686,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2499.031375,
+      "gapMs": 9.074417000000267,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2508.025541,
+      "gapMs": 8.99416599999995,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2517.748541,
+      "gapMs": 9.722999999999956,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2526.768833,
+      "gapMs": 9.020292000000154,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2535.284791,
+      "gapMs": 8.515957999999955,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2543.676,
+      "gapMs": 8.39120899999989,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2551.552083,
+      "gapMs": 7.876083000000108,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2560.275666,
+      "gapMs": 8.723582999999962,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2569.40025,
+      "gapMs": 9.12458400000014,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2578.394708,
+      "gapMs": 8.994457999999668,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2586.8849999999998,
+      "gapMs": 8.490291999999954,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2596.467083,
+      "gapMs": 9.582083000000239,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2605.152208,
+      "gapMs": 8.685124999999971,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2614.3212909999997,
+      "gapMs": 9.169082999999773,
+      "placeholderCount": 0
+    },
+    {
+      "elapsedMs": 2993.262958,
+      "gapMs": 378.94166700000005,
+      "placeholderCount": 64
+    },
+    {
+      "elapsedMs": 3115.0764999999997,
+      "gapMs": 121.81354199999987,
+      "placeholderCount": 64
+    },
+    {
+      "elapsedMs": 3184.578916,
+      "gapMs": 69.50241600000027,
+      "placeholderCount": 64
+    },
+    {
+      "elapsedMs": 3448.861458,
+      "gapMs": 264.2825419999999,
+      "placeholderCount": 64
+    }
+  ],
+  "updates": [
+    {
+      "id": 1,
+      "startedAt": 1796166786771,
+      "completedAt": 1796166786775,
+      "title": "Saved benchmark-005",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 2,
+      "startedAt": 1796166786775,
+      "completedAt": 1796166786777,
+      "title": "Saved benchmark-062",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 3,
+      "startedAt": 1796166786777,
+      "completedAt": 1796166786779,
+      "title": "Saved benchmark-027",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 4,
+      "startedAt": 1796166786779,
+      "completedAt": 1796166786781,
+      "title": "Saved benchmark-006",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 5,
+      "startedAt": 1796166786781,
+      "completedAt": 1796166786783,
+      "title": "Saved benchmark-016",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 6,
+      "startedAt": 1796166786783,
+      "completedAt": 1796166786785,
+      "title": "Saved benchmark-034",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 7,
+      "startedAt": 1796166786785,
+      "completedAt": 1796166786787,
+      "title": "Saved benchmark-059",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 8,
+      "startedAt": 1796166786787,
+      "completedAt": 1796166786788,
+      "title": "Saved benchmark-057",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 9,
+      "startedAt": 1796166786788,
+      "completedAt": 1796166786790,
+      "title": "Saved benchmark-047",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 10,
+      "startedAt": 1796166786790,
+      "completedAt": 1796166786792,
+      "title": "Saved benchmark-051",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 11,
+      "startedAt": 1796166786792,
+      "completedAt": 1796166786794,
+      "title": "Saved benchmark-003",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 12,
+      "startedAt": 1796166786794,
+      "completedAt": 1796166786796,
+      "title": "Saved benchmark-040",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 13,
+      "startedAt": 1796166786796,
+      "completedAt": 1796166786797,
+      "title": "Saved benchmark-028",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 14,
+      "startedAt": 1796166786797,
+      "completedAt": 1796166786799,
+      "title": "Saved benchmark-036",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 15,
+      "startedAt": 1796166786799,
+      "completedAt": 1796166786801,
+      "title": "Saved benchmark-007",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 16,
+      "startedAt": 1796166786801,
+      "completedAt": 1796166786802,
+      "title": "Saved benchmark-063",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 17,
+      "startedAt": 1796166786802,
+      "completedAt": 1796166786804,
+      "title": "Saved benchmark-046",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 18,
+      "startedAt": 1796166786804,
+      "completedAt": 1796166786805,
+      "title": "Saved benchmark-043",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 19,
+      "startedAt": 1796166786805,
+      "completedAt": 1796166786807,
+      "title": "Saved benchmark-018",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 20,
+      "startedAt": 1796166786807,
+      "completedAt": 1796166786809,
+      "title": "Saved benchmark-041",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 21,
+      "startedAt": 1796166786809,
+      "completedAt": 1796166786811,
+      "title": "Saved benchmark-030",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 22,
+      "startedAt": 1796166786811,
+      "completedAt": 1796166786813,
+      "title": "Saved benchmark-035",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 23,
+      "startedAt": 1796166786813,
+      "completedAt": 1796166786815,
+      "title": "Saved benchmark-009",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 24,
+      "startedAt": 1796166786815,
+      "completedAt": 1796166786817,
+      "title": "Saved benchmark-021",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 25,
+      "startedAt": 1796166786817,
+      "completedAt": 1796166786819,
+      "title": "Saved benchmark-012",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 26,
+      "startedAt": 1796166786819,
+      "completedAt": 1796166786821,
+      "title": "Saved benchmark-017",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 27,
+      "startedAt": 1796166786821,
+      "completedAt": 1796166786823,
+      "title": "Saved benchmark-058",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 28,
+      "startedAt": 1796166786824,
+      "completedAt": 1796166786826,
+      "title": "Saved benchmark-037",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 29,
+      "startedAt": 1796166786826,
+      "completedAt": 1796166786828,
+      "title": "Saved benchmark-026",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 30,
+      "startedAt": 1796166786828,
+      "completedAt": 1796166786830,
+      "title": "Saved benchmark-008",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 31,
+      "startedAt": 1796166786831,
+      "completedAt": 1796166786832,
+      "title": "Saved benchmark-000",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 32,
+      "startedAt": 1796166786833,
+      "completedAt": 1796166786835,
+      "title": "Saved benchmark-049",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 33,
+      "startedAt": 1796166786835,
+      "completedAt": 1796166786837,
+      "title": "Saved benchmark-045",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 34,
+      "startedAt": 1796166786837,
+      "completedAt": 1796166786839,
+      "title": "Saved benchmark-056",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 35,
+      "startedAt": 1796166786839,
+      "completedAt": 1796166786841,
+      "title": "Saved benchmark-038",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 36,
+      "startedAt": 1796166786841,
+      "completedAt": 1796166786843,
+      "title": "Saved benchmark-004",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 37,
+      "startedAt": 1796166786843,
+      "completedAt": 1796166786845,
+      "title": "Saved benchmark-032",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 38,
+      "startedAt": 1796166786845,
+      "completedAt": 1796166786847,
+      "title": "Saved benchmark-033",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 39,
+      "startedAt": 1796166786847,
+      "completedAt": 1796166786849,
+      "title": "Saved benchmark-019",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 40,
+      "startedAt": 1796166786849,
+      "completedAt": 1796166786851,
+      "title": "Saved benchmark-023",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 41,
+      "startedAt": 1796166786851,
+      "completedAt": 1796166786852,
+      "title": "Saved benchmark-029",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 42,
+      "startedAt": 1796166786853,
+      "completedAt": 1796166786855,
+      "title": "Saved benchmark-048",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 43,
+      "startedAt": 1796166786855,
+      "completedAt": 1796166786857,
+      "title": "Saved benchmark-050",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 44,
+      "startedAt": 1796166786858,
+      "completedAt": 1796166786860,
+      "title": "Saved benchmark-001",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 45,
+      "startedAt": 1796166786860,
+      "completedAt": 1796166786863,
+      "title": "Saved benchmark-025",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 46,
+      "startedAt": 1796166786863,
+      "completedAt": 1796166786865,
+      "title": "Saved benchmark-011",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 47,
+      "startedAt": 1796166786865,
+      "completedAt": 1796166786868,
+      "title": "Saved benchmark-054",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 48,
+      "startedAt": 1796166786868,
+      "completedAt": 1796166786870,
+      "title": "Saved benchmark-060",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 49,
+      "startedAt": 1796166786870,
+      "completedAt": 1796166786872,
+      "title": "Saved benchmark-061",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 50,
+      "startedAt": 1796166786872,
+      "completedAt": 1796166786874,
+      "title": "Saved benchmark-022",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 51,
+      "startedAt": 1796166786874,
+      "completedAt": 1796166786875,
+      "title": "Saved benchmark-042",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 52,
+      "startedAt": 1796166786875,
+      "completedAt": 1796166786877,
+      "title": "Saved benchmark-055",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 53,
+      "startedAt": 1796166786877,
+      "completedAt": 1796166786879,
+      "title": "Saved benchmark-010",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 54,
+      "startedAt": 1796166786879,
+      "completedAt": 1796166786881,
+      "title": "Saved benchmark-020",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 55,
+      "startedAt": 1796166786881,
+      "completedAt": 1796166786882,
+      "title": "Saved benchmark-015",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 56,
+      "startedAt": 1796166786883,
+      "completedAt": 1796166786884,
+      "title": "Saved benchmark-044",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 57,
+      "startedAt": 1796166786885,
+      "completedAt": 1796166786887,
+      "title": "Saved benchmark-053",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 58,
+      "startedAt": 1796166786887,
+      "completedAt": 1796166786889,
+      "title": "Saved benchmark-024",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 59,
+      "startedAt": 1796166786889,
+      "completedAt": 1796166786891,
+      "title": "Saved benchmark-013",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 60,
+      "startedAt": 1796166786891,
+      "completedAt": 1796166786893,
+      "title": "Saved benchmark-052",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 61,
+      "startedAt": 1796166786894,
+      "completedAt": 1796166786895,
+      "title": "Saved benchmark-039",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 62,
+      "startedAt": 1796166786896,
+      "completedAt": 1796166786897,
+      "title": "Saved benchmark-014",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 63,
+      "startedAt": 1796166786897,
+      "completedAt": 1796166786899,
+      "title": "Saved benchmark-002",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    },
+    {
+      "id": 64,
+      "startedAt": 1796166786899,
+      "completedAt": 1796166786901,
+      "title": "Saved benchmark-031",
+      "placeholder": true,
+      "rows": [
+        "Loading…"
+      ]
+    }
+  ],
+  "callbackCounts": {
+    "click": 0,
+    "tracking": 0
+  },
+  "abiVersion": 6,
+  "nativeModuleLoads": 1,
+  "removedNothingDuringObservation": true,
+  "nativeHandles": 64,
+  "policy": {
+    "useMockKeychain": true,
+    "mockKeychainIsFirstArgument": true,
+    "userDataIsolated": true,
+    "homePreserved": true,
+    "inactiveVisualProof": true,
+    "denyEffects": true,
+    "packagedSmoke": true,
+    "installedFirstUse": true,
+    "noToggle": true
+  },
+  "explicitRestoreInvocation": false,
+  "failure": null
+}
