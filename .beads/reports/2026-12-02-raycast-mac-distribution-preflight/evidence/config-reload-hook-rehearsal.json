@@ -1,0 +1,124 @@
+{
+  "schema": "tockteam-mac-release-hook-rehearsal/v1",
+  "source": "d767cf590baab73e345828cbf9dfd96b4b34f05a",
+  "electronBuilder": "26.15.3",
+  "buildInputs": [
+    {
+      "path": "package.json",
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "ca9ecc08ce6c7982db74a69987fa25a30e7cadfdd285400a1fe35466509c2da4"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha256": "7255e7d42f3e5b3f9406ba7f5eddfec91523d96ccc56aea9274cb322c0c90eb0"
+    },
+    {
+      "path": "scripts/electron-builder-mac-distribution.cjs",
+      "sha256": "fe8d4e9aa84cff5013f82efeb7259c1e9ec010ff7ab68c2fbec9af8b7cf7773d"
+    },
+    {
+      "path": "assets/entitlements.mac-distribution.plist",
+      "sha256": "b01068a99e546de6e49c02521cc942febfa0941fe076e0acbedce397ee1fac81"
+    },
+    {
+      "path": "assets/entitlements.mac-finder-helper.plist",
+      "sha256": "e91ee0ac7a6a43fbb90df0c670a7f12243e6e66b51e9620ce0bdf7b9008b499b"
+    },
+    {
+      "path": "src/version.ts",
+      "sha256": "21228097f10a42c8ba0ed81d458569df9352ee1fc224ddc456c96cf0df4ad788"
+    }
+  ],
+  "ordinaryDefaultPreserved": true,
+  "credentials": "synthetic-only",
+  "blockedWorkspaceQueries": [
+    "release",
+    "missing-helper-entitlement",
+    "reject-disk-image"
+  ],
+  "childProcessesFromFixture": 0,
+  "networkCallsFromFixture": 0,
+  "developerIDSigned": false,
+  "appleNotarized": false,
+  "publishingDisabled": true,
+  "scenarios": [
+    {
+      "mode": "release",
+      "outcome": "returned-after-ticket-validation",
+      "calls": [
+        "fixture.packager",
+        "app.identity",
+        "app.sign",
+        "app.notarize",
+        "app.signature",
+        "app.strict",
+        "app.requirement",
+        "app.entitlements",
+        "helper.signature",
+        "helper.strict",
+        "helper.requirement",
+        "helper.entitlements",
+        "app.validate",
+        "fixture.dmg",
+        "fixture.zip",
+        "dmg.signature",
+        "dmg.strict",
+        "dmg.requirement",
+        "dmg.submit",
+        "dmg.staple",
+        "dmg.validate"
+      ]
+    },
+    {
+      "mode": "missing-helper-entitlement",
+      "outcome": "refused",
+      "calls": [
+        "fixture.packager",
+        "app.identity",
+        "app.sign",
+        "app.notarize",
+        "app.signature",
+        "app.strict",
+        "app.requirement",
+        "app.entitlements",
+        "helper.signature",
+        "helper.strict",
+        "helper.requirement",
+        "helper.entitlements"
+      ]
+    },
+    {
+      "mode": "reject-disk-image",
+      "outcome": "refused",
+      "calls": [
+        "fixture.packager",
+        "app.identity",
+        "app.sign",
+        "app.notarize",
+        "app.signature",
+        "app.strict",
+        "app.requirement",
+        "app.entitlements",
+        "helper.signature",
+        "helper.strict",
+        "helper.requirement",
+        "helper.entitlements",
+        "app.validate",
+        "fixture.dmg",
+        "fixture.zip",
+        "dmg.signature",
+        "dmg.strict",
+        "dmg.requirement",
+        "dmg.submit"
+      ]
+    },
+    {
+      "mode": "missing-credentials",
+      "outcome": "refused",
+      "calls": []
+    }
+  ]
+}

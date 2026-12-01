@@ -39,8 +39,10 @@ test('Developer ID mode resolves the existing macOS package with mandatory signi
   assert.equal(options.publish, 'never')
   if (existsSync(configPath)) assert.equal(options.config, configPath)
   const release = await getConfig(root, options.config ?? null)
+  const repeatedRelease = await getConfig(root, options.config ?? null)
   const local = await getConfig(root, null)
   await validateConfiguration(release, { isEnabled: false })
+  await validateConfiguration(repeatedRelease, { isEnabled: false })
 
   assert.equal(release.forceCodeSigning, true)
   assert.equal(release.afterPack, undefined)
@@ -58,6 +60,7 @@ test('Developer ID mode resolves the existing macOS package with mandatory signi
   assert.equal(release.extraMetadata.version, resolveProductVersion(root))
   for (const key of ['appId', 'productName', 'files', 'asarUnpack', 'extraResources', 'artifactName']) {
     assert.deepEqual(release[key], local[key], key)
+    assert.deepEqual(repeatedRelease[key], release[key], key)
   }
   assert.equal(local.afterPack, 'scripts/after-pack.cjs')
   assert.equal(local.mac.identity, null)

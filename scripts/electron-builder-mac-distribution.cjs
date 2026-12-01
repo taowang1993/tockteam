@@ -121,7 +121,8 @@ module.exports = (_context, env = process.env, command = runCommand) => {
     throw new Error('Mac distribution uses the Apple API key. Remove the Apple ID credentials from the signing runner environment.')
   }
 
-  const config = { ...build }
+  // Electron Builder normalizes file lists in place. Give each load its own settings.
+  const config = structuredClone(build)
   // The local afterPack hook supplies an ad hoc signature. Electron Builder signs
   // the distribution bundle and its nested code in this mode.
   delete config.afterPack
@@ -129,9 +130,9 @@ module.exports = (_context, env = process.env, command = runCommand) => {
   return {
     ...config,
     forceCodeSigning: true,
-    extraMetadata: { ...build.extraMetadata, version: resolveProductVersion(root) },
+    extraMetadata: { ...config.extraMetadata, version: resolveProductVersion(root) },
     mac: {
-      ...build.mac,
+      ...config.mac,
       identity: `(${env.APPLE_TEAM_ID})`,
       type: 'distribution',
       hardenedRuntime: true,
@@ -141,7 +142,7 @@ module.exports = (_context, env = process.env, command = runCommand) => {
     },
     // The updater uses the ZIP. Stapling the disk image changes its bytes after
     // Electron Builder would have generated the DMG block map.
-    dmg: { ...build.dmg, sign: true, writeUpdateInfo: false },
+    dmg: { ...config.dmg, sign: true, writeUpdateInfo: false },
     async afterSign(context) {
       verifiedApp = false
       const app = join(context.appOutDir, `${context.packager.appInfo.productFilename}.app`)

@@ -1,0 +1,103 @@
+{
+  "schema": "tockteam-mac-distribution-config-reload/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "parent": "d767cf590baab73e345828cbf9dfd96b4b34f05a",
+  "updatedSources": [
+    {
+      "path": "scripts/electron-builder-mac-distribution.cjs",
+      "sha256": "fe8d4e9aa84cff5013f82efeb7259c1e9ec010ff7ab68c2fbec9af8b7cf7773d",
+      "bytes": 7481
+    },
+    {
+      "path": "tests/mac-distribution.test.ts",
+      "sha256": "02fbc24bfbd82ca7813c17203fe8713f890e30106c27d58c6547829ac7a4fe46",
+      "bytes": 11512
+    }
+  ],
+  "red": {
+    "repeatedConfigLoadFailed": true,
+    "processesRetired": 3,
+    "scratchRemovedAfterExit": true,
+    "output": {
+      "original": {
+        "path": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-release-config-red-Gq7Fyk/stdout.log",
+        "sha256": "e9aa7b3668574dea0faa9dbfb71aebb5234311f5540779b2a9d24d7e18df3177",
+        "bytes": 1919
+      },
+      "compressed": {
+        "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/config-reload-red.tap.gz",
+        "sha256": "30fe75ab98a7f43f948d39891602e32891677e35466b1c062ef3d03bf06b4152",
+        "bytes": 681
+      }
+    },
+    "process": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/config-reload-red-processes.json",
+      "sha256": "d73be61f5a182f8bb39ef6a872a68866c11bf5cf98dc274d1ed1420a593f29cd",
+      "bytes": 1624
+    }
+  },
+  "green": {
+    "testsPassed": 18,
+    "scenariosPassed": 4,
+    "observedProcessesRetired": 4,
+    "scratchRemoved": true,
+    "output": {
+      "original": {
+        "path": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-release-hook-final-verification-fDLJWN/stdout.log",
+        "sha256": "b4f7497f5638cca379562fd16d7f20de6c59dc2382b5554a249301ce42b39967",
+        "bytes": 6232
+      },
+      "compressed": {
+        "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/config-reload-and-hooks.tap.gz",
+        "sha256": "a49e0352daaafebf38ec8b3167a738c9d0e6a3a9faedc533026a6ad24a0b7bf9",
+        "bytes": 1446
+      }
+    },
+    "process": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/config-reload-and-hooks-processes.json",
+      "sha256": "4c12a434265f8e0c6cb3f581e62e2cecb75f033d24c31a41be84c5bd3686615d",
+      "bytes": 2069
+    },
+    "rehearsal": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/config-reload-hook-rehearsal.json",
+      "sha256": "d5e7a8ead7c105e88e48e28b36c74ae7a17af0000129ceff0c4c049e8d89c3e7",
+      "bytes": 3243
+    },
+    "runner": {
+      "path": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-hook-checks.mjs",
+      "sha256": "c3c66c8f5f45d4ceb9000778a2ac4ad7f76d21794fda0e8051a3507f85e59a31",
+      "bytes": 1209
+    },
+    "harness": {
+      "path": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/check-mac-release-hooks.mjs",
+      "sha256": "20017465555dc386596882486a3a2d5ad98f4f66d733d2472012995fb2d2a2e5",
+      "bytes": 14325
+    }
+  },
+  "provisional": [
+    {
+      "path": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-release-hook-rehearsal-f3h9Nv/session.json",
+      "sha256": "923adc233faa03cd58ea4054d4612740b2f779ca1eff75a67d0ab28191ec6ccd",
+      "bytes": 1467
+    },
+    {
+      "path": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-release-hook-rehearsal-uM0MSB/session.json",
+      "sha256": "97f70705543894165ba6cf5a7fcb0c8c383ffb156383cb2dad28bbb523eafa9c",
+      "bytes": 1467
+    },
+    {
+      "path": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-release-config-green-xhvDbn/session.json",
+      "sha256": "3e93c9843c86ee7ede32c32dab8ad21c1dc5fc1f8b3217e9f911ea96e5c30423",
+      "bytes": 2274
+    },
+    {
+      "path": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-release-probe-check-f1tJRK/session.json",
+      "sha256": "736568c8156fe37ada15342bba37219552c4fcf0ee98b55dc37000e2f7b1f642",
+      "bytes": 2270
+    }
+  ],
+  "developerIDSigned": false,
+  "appleNotarized": false,
+  "liveAcceptance": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,59 @@
+{
+  "phase": "mac-release-hook-final-verification",
+  "configDigest": "cb9eb6ea93f7d5e41561d98c548e18b46b72180e6ec516f974c609bc6eddeb90",
+  "worker": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-hook-checks.mjs",
+  "workerSha256": "c3c66c8f5f45d4ceb9000778a2ac4ad7f76d21794fda0e8051a3507f85e59a31",
+  "arguments": [
+    "green"
+  ],
+  "started": "2026-12-01T19:36:05.340Z",
+  "ended": "2026-12-01T19:36:06.378Z",
+  "folder": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-release-hook-final-verification-fDLJWN",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-KmTSBy",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 4,
+  "actors": [
+    {
+      "pid": 49289,
+      "ppid": 49277,
+      "pgid": 49289,
+      "start": "Wed Dec  2 03:36:05 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 49292,
+      "ppid": 49289,
+      "pgid": 49289,
+      "start": "Wed Dec  2 03:36:05 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 49293,
+      "ppid": 49292,
+      "pgid": 49289,
+      "start": "Wed Dec  2 03:36:05 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 49298,
+      "ppid": 49289,
+      "pgid": 49289,
+      "start": "Wed Dec  2 03:36:05 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-release-hook-final-verification-fDLJWN/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-release-hook-final-verification-fDLJWN/stderr.log"
+}

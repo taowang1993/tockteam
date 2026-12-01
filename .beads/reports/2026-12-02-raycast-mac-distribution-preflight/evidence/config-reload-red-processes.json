@@ -1,0 +1,52 @@
+{
+  "phase": "mac-release-config-red",
+  "configDigest": "108f1b0112353b1156ef11383dc9c21d9953a298551d3a8cf5a49c11a06c4423",
+  "worker": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-hook-checks.mjs",
+  "workerSha256": "c3c66c8f5f45d4ceb9000778a2ac4ad7f76d21794fda0e8051a3507f85e59a31",
+  "arguments": [
+    "red"
+  ],
+  "started": "2026-12-01T19:34:18.438Z",
+  "ended": "2026-12-01T19:34:18.999Z",
+  "folder": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-release-config-red-Gq7Fyk",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-Dr0axt",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 48913,
+      "ppid": 48904,
+      "pgid": 48913,
+      "start": "Wed Dec  2 03:34:18 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 48916,
+      "ppid": 48913,
+      "pgid": 48913,
+      "start": "Wed Dec  2 03:34:18 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 48917,
+      "ppid": 48916,
+      "pgid": 48913,
+      "start": "Wed Dec  2 03:34:18 2026",
+      "program": "(node)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-release-config-red-Gq7Fyk/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-distribution-builder.noindex-7SlFIqwp/run-mac-release-config-red-Gq7Fyk/stderr.log"
+}
