@@ -7544,6 +7544,22 @@
       },
       "observation": "The first-party worker replaced the focused action. Back received focus, Escape restored More Tools, and only the current callback ran.",
       "limit": "Physical keyboard and hands-on acceptance remain open."
+    },
+    "current-29422-mac-preferences-fallback-readiness": {
+      "sourceRevision": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "clauses": [
+        67,
+        90
+      ],
+      "tier": "verified-file-preparation",
+      "status": "ready-for-live-acceptance",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/proof.json",
+        "bytes": 4411,
+        "sha256": "998ddc4c0549536a74baf79928b3ab2e8839996459ae011a9f6d3e5a0e144795"
+      },
+      "observation": "The current unopened app and six saved fixture entries passed readback, three regression checks and two import integrity controls.",
+      "limit": "Physical keys, native focus and spoken VoiceOver remain open."
     }
   },
   "clauses": [
@@ -12278,7 +12294,8 @@
         "browser-preference-chooser-keyboard-focus",
         "source-preferences-dialog-close-order",
         "signed-2a716ecf-preferences-dialog-close-order",
-        "current-2a716-inactive-installed-preferences-close-order"
+        "current-2a716-inactive-installed-preferences-close-order",
+        "current-29422-mac-preferences-fallback-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14071,7 +14088,8 @@
       "otherReceipts": [
         "root-search-committed-composition",
         "installed-search-composition-and-detail-bf68",
-        "fallback-pointer-during-search-composition"
+        "fallback-pointer-during-search-composition",
+        "current-29422-mac-preferences-fallback-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -22559,6 +22577,19 @@
         "dark",
         "light"
       ]
+    },
+    "currentMacPreferencesFallback29422": {
+      "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "proof": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/proof.json",
+        "bytes": 4411,
+        "sha256": "998ddc4c0549536a74baf79928b3ab2e8839996459ae011a9f6d3e5a0e144795"
+      },
+      "staged": true,
+      "appOpened": false,
+      "nativeChecked": false,
+      "physicalKeyboardChecked": false,
+      "wholeGoalComplete": false
     }
   },
   "currentSignedSourceVerification": {

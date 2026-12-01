@@ -1,0 +1,102 @@
+{
+  "schema": "tockteam-current-mac-preferences-fallback-readiness/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/report.md",
+    "bytes": 1088,
+    "sha256": "b3f20c414712e92e8204c29721f1a3c359442c9d038abe11cee64487a4525254"
+  },
+  "guide": {
+    "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/operator-guide.md",
+    "bytes": 1197,
+    "sha256": "3e677a207d06b0fcf68a68e4798041877d193754d210acc8a4d4836ad55717f3"
+  },
+  "archiveSha256": "e29c231dc696764604fcebebb6a09f9a68fb5ccce2dd7f17cb513d57260ed661",
+  "sixSavedFixtures": true,
+  "separatePreferenceDialogs": 2,
+  "keyboardFallbackActivationPrepared": true,
+  "oldSelectionsCarriedForward": true,
+  "evidence": {
+    "ready": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/evidence/verified-stage.json",
+      "bytes": 7424,
+      "sha256": "7def754b91980d4db86e30ebf47db11579b06c5bc795bac308815f9ec3b77d7d"
+    },
+    "stage": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/evidence/prepared-copy.json",
+      "bytes": 2374,
+      "sha256": "7ac84ac476d6ab737e6e8476041060fc3281fb2d2d23cec95f0f27ef51a6aada"
+    },
+    "readback": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/evidence/package-and-profile-readback.json",
+      "bytes": 3224,
+      "sha256": "ad76bb44b4d0acf81dbfed123c68b4b6112517cd57c37be898146299b841293f"
+    },
+    "binding": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/evidence/runner-binding.json",
+      "bytes": 3566,
+      "sha256": "db6f6bbe20fe75e4c97d3a4b65046c79c3f87f66e40c177e2c4ec416ddcd8061"
+    },
+    "runner": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/evidence/run-current-preferences-and-fallback.mjs",
+      "bytes": 72410,
+      "sha256": "f40de1454874df20e2aad16c7431dd5602cc3e0620fc66c3425cde5bd2b774e1"
+    },
+    "launcher": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/evidence/run-reviewed-mac-preferences.mjs",
+      "bytes": 2953,
+      "sha256": "d15be64982ba20a57d409314e9df07c4d8ddecedb75bd4857cee7a93ad5d38d9"
+    },
+    "noninteractive": {
+      "archived": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/evidence/noninteractive-refusal.txt.gz",
+        "bytes": 113,
+        "sha256": "086f327c8f8f518249db5751aacff520e6e32fe1a6229bbe3d292b482c3f18b4"
+      },
+      "originalSha256": "6b35c085b10df8416ef8506721b91060dfd1000469c686badf17cd2393186e11"
+    },
+    "stalePackage": {
+      "archived": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/evidence/old-package-refusal.txt.gz",
+        "bytes": 308,
+        "sha256": "6dcb426cb922933c038498e7a011690d0bb75b2b20f42c321ab593298e59317f"
+      },
+      "originalSha256": "8a81fa5b527fa221930d7e52a8a6432764fa619807973041e83ed7475e4233bd"
+    },
+    "tests": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/evidence/regressions.tap",
+      "bytes": 799,
+      "sha256": "d99278086fd4021ce6149bd477b5173d29d8f3ab8a582acc76fe6b2b37e27058"
+    },
+    "obsoleteCopy": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/evidence/superseded-copy-removed.json",
+      "bytes": 2436,
+      "sha256": "cab0d3795f8bc703b3e892e4aa86613faaa310f2f3b6dbbc1d5bdd21afaf19c4"
+    },
+    "processes": {
+      "preparation": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/evidence/preparation-processes.json",
+        "bytes": 2380,
+        "sha256": "86a0dbfc644221b70ea45144990f8a8d0dd311fb6c5141995eec50f9a5ffc36b"
+      },
+      "verification": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/evidence/verification-processes.json",
+        "bytes": 4348,
+        "sha256": "b72f17dc8aa1743fa28a1025bb72bc335afc4bdc14151fcf529ea425780613ca"
+      },
+      "retirement": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-mac-preferences/evidence/retirement-processes.json",
+        "bytes": 2047,
+        "sha256": "b8d1fb304287c6d210181e6e017e949e9f70b3b09176f1e6fd9f67ec846740cd"
+      }
+    }
+  },
+  "qualification": {
+    "appLaunched": false,
+    "approvalUsed": false,
+    "physicalKeysObserved": false,
+    "nativeFocusObserved": false,
+    "voiceOverObserved": false,
+    "wholeGoalComplete": false
+  }
+}

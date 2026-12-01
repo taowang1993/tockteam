@@ -1,0 +1,54 @@
+{
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "source": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/detached/package-result.json",
+    "sha256": "91be4d596dad7d159b523a720cca635546b46d19f1c4756972b30da3dae0dcda",
+    "bytes": 3011
+  },
+  "sourceApp": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/detached/output/mac-arm64/TockTeam Desktop.app",
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-vm83U0",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-vm83U0/transition.noindex/Applications/TockTeam Desktop.app",
+  "installation": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences-29422.noindex-MaWPaOXK/installation-reference.json",
+    "bytes": 469,
+    "sha256": "572a026f29b72cb83277c56ff799ad6b94010744a31b31e34b51fcbb0ebef486"
+  },
+  "prepared": {
+    "schema": "private-mac-installation-prepared-reference/v1",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-vm83U0/transition.noindex/prepared-installation.json",
+    "sha256": "6fd3e3bda77665c48312b8cf138c4354ff688c069b960eb9f0235e62e3cdd865",
+    "identity": {
+      "dev": 16777234,
+      "ino": 768262838,
+      "uid": 501,
+      "mode": 33152,
+      "size": 1536,
+      "mtimeMs": 1796163413750.2913,
+      "ctimeMs": 1796163413750.2913
+    }
+  },
+  "asar": "e29c231dc696764604fcebebb6a09f9a68fb5ccce2dd7f17cb513d57260ed661",
+  "bundle": "64ce6353a9016adc366faa932280caf9014f0b838bae0758827e91ba82cb35d5",
+  "deepStrictSignature": true,
+  "profile": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-mRgFDe/operator-profile-prepared.json",
+    "bytes": 7777,
+    "sha256": "4b81059894025cb7cd414b9524e056bf79607b5d9fabac88ba0962c74d8e0919",
+    "inode": "722738108"
+  },
+  "existingPreparations": [
+    {
+      "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/verified-stage.json",
+      "sha256": "e7e17cd4b35893ee6a7c234a2d28eb49d1ab23fe83cbf2b588ce072b877f6b51",
+      "bytes": 6176
+    },
+    {
+      "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/staged-menu-copy.json",
+      "bytes": 2330,
+      "sha256": "14707223c24283929b3fb2046211e0a4c6c2375258760f4c6acf23876d8578a8"
+    }
+  ],
+  "appLaunched": false,
+  "copyClaimed": false,
+  "approvalUsed": false
+}

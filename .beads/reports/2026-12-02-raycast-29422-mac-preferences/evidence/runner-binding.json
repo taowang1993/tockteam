@@ -1,0 +1,80 @@
+{
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "runner": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences-29422.noindex-MaWPaOXK/run-current-preferences-and-fallback.mjs",
+    "bytes": 72410,
+    "sha256": "f40de1454874df20e2aad16c7431dd5602cc3e0620fc66c3425cde5bd2b774e1"
+  },
+  "scene": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences-29422.noindex-MaWPaOXK/run-operator-search-fallback.mjs",
+    "bytes": 17823,
+    "sha256": "4234e4e9ae69f29287d97cc1fc2230223247cbd578b215db2fc3df7df70f4541"
+  },
+  "guard": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences-29422.noindex-MaWPaOXK/run-reviewed-mac-preferences.mjs",
+    "bytes": 2953,
+    "sha256": "d15be64982ba20a57d409314e9df07c4d8ddecedb75bd4857cee7a93ad5d38d9"
+  },
+  "reader": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/read-current-ipad-package.mjs",
+    "bytes": 4111,
+    "sha256": "c136908569bf203da0561e2623cfd4dcd83c52a6b3ba4cdc1dd9f9973e0d92c7"
+  },
+  "tests": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences-29422.noindex-MaWPaOXK/preference-operator-evidence.test.mjs",
+    "bytes": 2201,
+    "sha256": "ddaa891a2bbe7f1a0d4bbc7efbaea455e2264d7cac2cfffa6b4f2e577c9eed36"
+  },
+  "reviewedModules": [
+    {
+      "path": "/private/var/tmp/tockteam-current-mac-preferences-29422.noindex-MaWPaOXK/run-current-preferences-and-fallback.mjs",
+      "bytes": 72410,
+      "sha256": "f40de1454874df20e2aad16c7431dd5602cc3e0620fc66c3425cde5bd2b774e1"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-current-mac-preferences-29422.noindex-MaWPaOXK/run-operator-search-fallback.mjs",
+      "bytes": 17823,
+      "sha256": "4234e4e9ae69f29287d97cc1fc2230223247cbd578b215db2fc3df7df70f4541"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/read-current-ipad-package.mjs",
+      "bytes": 4111,
+      "sha256": "c136908569bf203da0561e2623cfd4dcd83c52a6b3ba4cdc1dd9f9973e0d92c7"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/source/scripts/trusted-raycast-process.mjs",
+      "bytes": 14563,
+      "sha256": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/source/scripts/raycast-private-bundle.mjs",
+      "bytes": 13735,
+      "sha256": "b8a5f4e6e8f897061863cb53c0e0fb06eb891160b5029c551b487c117f2c5f3b"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-bundle.mjs",
+      "bytes": 13735,
+      "sha256": "b8a5f4e6e8f897061863cb53c0e0fb06eb891160b5029c551b487c117f2c5f3b"
+    }
+  ],
+  "signedBuild": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/signed-build-proof.json",
+    "bytes": 2137,
+    "sha256": "c79785c77db07d55584cde6a1a6ab8947ede726fa25d6bc792dd547502799fb4"
+  },
+  "prior": {
+    "path": "/private/var/tmp/tockteam-preferences-module-bindings.noindex-yG8JTrnc/run-reviewed-mac-preferences.mjs",
+    "bytes": 2941,
+    "sha256": "a7a149c2c0cc9de7fe80794df1899373835627199072609ac728aa6ed4c3dc21"
+  },
+  "release": {
+    "path": ".beads/reports/2026-12-02-raycast-current-source-release/proof.json",
+    "bytes": 5818,
+    "sha256": "f7c701ab517af17e5d39ffab56a2b4bd678d3a9c452752a938e0ce5f8e3ca228"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/detached/package-result.json",
+    "sha256": "91be4d596dad7d159b523a720cca635546b46d19f1c4756972b30da3dae0dcda",
+    "bytes": 3011
+  }
+}

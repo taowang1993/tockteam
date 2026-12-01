@@ -1,0 +1,54 @@
+{
+  "phase": "retire-superseded-mac-preferences",
+  "configDigest": "b9ff403c1cade61ff02e4af303945238a49308b353a53a6d5805e23c2d0c17d2",
+  "worker": "/private/var/tmp/tockteam-current-mac-preferences-29422.noindex-MaWPaOXK/retire-superseded-preferences.mjs",
+  "workerSha256": "ff094db95dcce27f5fc52827b5219401cdcaa24589d7646256eab44976f301aa",
+  "arguments": [
+    "7def754b91980d4db86e30ebf47db11579b06c5bc795bac308815f9ec3b77d7d",
+    "/private/var/tmp/tockteam-current-mac-preferences-29422.noindex-MaWPaOXK/run-verify-current-preferences-fydFjJ/session.json",
+    "b72f17dc8aa1743fa28a1025bb72bc335afc4bdc14151fcf529ea425780613ca"
+  ],
+  "started": "2026-12-01T22:21:50.037Z",
+  "ended": "2026-12-01T22:24:31.564Z",
+  "folder": "/private/var/tmp/tockteam-current-mac-preferences-29422.noindex-MaWPaOXK/run-retire-superseded-mac-preferences-fbyrxY",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-iUL96b",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 55776,
+      "ppid": 55767,
+      "pgid": 55776,
+      "start": "Wed Dec  2 06:21:50 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 56349,
+      "ppid": 55776,
+      "pgid": 55776,
+      "start": "Wed Dec  2 06:22:56 2026",
+      "program": "(codesign)"
+    },
+    {
+      "pid": 56747,
+      "ppid": 55776,
+      "pgid": 55776,
+      "start": "Wed Dec  2 06:23:43 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-current-mac-preferences-29422.noindex-MaWPaOXK/run-retire-superseded-mac-preferences-fbyrxY/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-current-mac-preferences-29422.noindex-MaWPaOXK/run-retire-superseded-mac-preferences-fbyrxY/stderr.log"
+}
