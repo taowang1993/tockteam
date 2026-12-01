@@ -393,6 +393,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const actionShortcuts = new WeakMap<HTMLButtonElement, ActionShortcut>()
   const setActionPresentation = (control: HTMLButtonElement, props: Node['props'], formPrimary = false): void => {
     const label = control.textContent ?? ''
+    const warningColor = props.style === 'destructive' ? 'var(--dsw-alias-state-error-primary)' : undefined
     if (hasUserRaycastItemIcon(props)) {
       const icon = document.createElement('span'), sessionId = active?.sessionId
       icon.dataset.slot = 'action-icon'; icon.setAttribute('aria-hidden', 'true')
@@ -405,12 +406,12 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         icon.append(createUserRaycastGridImage(document, { ...userRaycastItemIconContent(props), title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, {
           failed: fail,
           recovered: () => { delete icon.dataset.actionIconError; clearActionIconFeedback() },
-        }, 'span'))
+        }, 'span', warningColor ? { templateColor: warningColor } : undefined))
       } catch { icon.textContent = '?'; fail() }
       control.classList.add('inline-flex', 'items-center', 'gap-2'); control.prepend(icon); control.setAttribute('aria-label', label)
     }
-    if (props.style === 'destructive') {
-      control.style.color = 'var(--dsw-alias-state-error-primary)'
+    if (warningColor) {
+      control.style.color = warningColor
       control.setAttribute('aria-description', 'Destructive Action')
     }
     const windows = /^win/i.test(document.defaultView!.navigator.platform)
@@ -1301,7 +1302,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         frame = createUserRaycastGridImage(document, { contentLight: source, contentDark: source }, 'contain',
           () => !disposed && active?.sessionId === sessionId && active.revision === revision && navigationKey === screen,
           () => { if (frame?.isConnected) { const notice = document.createElement('span'); notice.dataset.slot = 'detail-image-unavailable'; notice.textContent = `${alt}${alt ? ' ' : ''}Image Unavailable`; frame.replaceWith(notice) } },
-          'span', { ...size, alt, ...(typeof title === 'string' ? { title } : {}) })
+          'span', { natural: { ...size, alt, ...(typeof title === 'string' ? { title } : {}) } })
         frame.dataset.slot = 'detail-markdown-image'
         return frame
       },

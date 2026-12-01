@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 import { test } from 'node:test'
+import { launcherOriginalThemeTokens } from '../src/launcher-theme.ts'
 import { action, actionPanelFixture, detail, flush, panel, section } from './fixtures/user-raycast-action-panel.ts'
 
 test('Cmd+K opens current actions with fuzzy title search, sections and all actions beyond the old footer limit', async t => {
@@ -355,6 +356,46 @@ test('panel results keep action artwork, destructive styling and shortcut hints 
   assert.equal(f.document.activeElement, focused)
   f.search('no-match'); icon.dispatchEvent(new f.dom.window.Event('error')); await flush()
   assert.equal(userRaycastUnhiddenAlert(f.document), null, 'a retired result image cannot publish late failure feedback')
+})
+
+
+test('untinted destructive action symbols use the themed warning color', async t => {
+  const source = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect x="2" y="2" width="12" height="12" fill="#18a8c8"/></svg>').toString('base64')
+  const image = { iconLight: source, iconDark: source }
+  const symbol = { ...image, iconRenderingLight: 'template', iconRenderingDark: 'template' }
+  const destructive = { style: 'destructive' }
+  const f = await actionPanelFixture(t, detail(
+    action('default-warning', 'Remove Draft', { ...symbol, ...destructive }),
+    action('explicit-tint', 'Remove Template', {
+      ...symbol, ...destructive, iconTintLight: '#28a0d0', iconTintDark: '#78d0ff', iconTintAdjustContrast: false,
+    }),
+    action('regular', 'Open Draft', symbol),
+    action('original', 'Remove Thumbnail', { ...image, ...destructive }),
+  ))
+  const root = f.document.documentElement
+  const applyTheme = (mode: 'dark' | 'light') => {
+    root.style.colorScheme = mode
+    for (const [key, value] of Object.entries(launcherOriginalThemeTokens(mode))) root.style.setProperty(key, value)
+  }
+  applyTheme('dark')
+  f.open()
+  const focused = f.query()
+  const paint = (row: HTMLElement) => row.querySelector<HTMLElement>('[data-grid-image-tint]')?.style.backgroundColor
+  for (const mode of ['dark', 'light'] as const) {
+    applyTheme(mode)
+    await flush()
+    const [warning, tinted, regular, original] = f.rows()
+    assert.ok(warning && tinted && regular && original)
+    assert.equal(warning.getAttribute('aria-description'), 'Destructive Action')
+    assert.equal(paint(warning), warning.style.color, mode + ': default warning icon matches the action label')
+    const expectedTint = f.document.createElement('span')
+    expectedTint.style.backgroundColor = mode === 'light' ? '#28a0d0' : '#78d0ff'
+    assert.equal(paint(tinted), expectedTint.style.backgroundColor, mode + ': explicit tint takes precedence')
+    assert.equal(paint(regular), 'var(--dsw-alias-label-primary)', mode + ': regular symbol uses the normal label color')
+    assert.equal(paint(original), undefined, mode + ': original artwork keeps its own color')
+    assert.equal(original.querySelector('img')?.src, source)
+    assert.equal(f.document.activeElement, focused)
+  }
 })
 
 test('changing action search retires its open date picker and its old Apply control', async t => {
