@@ -1,0 +1,235 @@
+{
+  "schema": "tockteam-dd11-on-demand-finder-preflight/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "package": {
+    "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/signed-package.json",
+    "bytes": 3341,
+    "sha256": "95edc9b287e7031c8de3f4c359f35e8d3c0651517eeb0129799f89b5456b0006"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-finder-dd11-on-demand.noindex-PUhzPNeX/run-owned-finder-check-dd11.mjs",
+    "bytes": 43513,
+    "sha256": "e870b5134eb6a24aed8f2339644eaf6b61ad1121200b637a671af39948d5f028"
+  },
+  "previousPreparedCheck": {
+    "path": ".beads/reports/2026-11-28-raycast-current-native-live-readiness/proof.json",
+    "bytes": 9577,
+    "sha256": "22ce2b868e08b91dcb686813c8f2486076f823602d9d7b604856dc1e131fc6e8"
+  },
+  "verifiedNativeSources": [
+    {
+      "path": "src/user-raycast-applications.m",
+      "sha256": "ae5b4b57d9b58ce7541fccc645ddaf72427320fbab494eb22ceeba62b7ed6136"
+    },
+    {
+      "path": "src/user-raycast-finder-selection.h",
+      "sha256": "9adc1d5e790840ca99a5db529b4a8f3cb0b8c310055d6d0f24354ab30eed91b0"
+    },
+    {
+      "path": "src/user-raycast-finder.ts",
+      "sha256": "aa47cc3ede7bab9bf920726418e3d0033dafe0a5dffe61f1996a20c550b29138"
+    },
+    {
+      "path": "src/user-raycast-application-helper.ts",
+      "sha256": "4b56eff96c03fdcc1cc72151da81de1df7e75f30a523b622f0e2f48766a3d559"
+    },
+    {
+      "path": "src/user-raycast-process-target.h",
+      "sha256": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6"
+    },
+    {
+      "path": "src/main.ts",
+      "sha256": "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b"
+    },
+    {
+      "path": "src/preload.ts",
+      "sha256": "4e0dd1eac345bbf562a9cc28744c925c812b68d90008ab42edfcd26a49816577"
+    },
+    {
+      "path": "src/launcher-proof-mode.ts",
+      "sha256": "164d4d8783d9f2a222f81b9525d180eb5bb68c6dd05bfa2d6d28a64620e89802"
+    }
+  ],
+  "nativeHelper": {
+    "member": "Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+    "sha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+    "bytes": 164944,
+    "matchedPrevious": true
+  },
+  "preparation": {
+    "phase": "finder-preflight-only",
+    "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+    "sourceProof": {
+      "commit": "5c8ca8d0340ac20dbbda227aca76415e47be1332",
+      "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/proof.json",
+      "sha256": "a39361ca851b2bdfd6d504f26870182afaf9aa666a4629b9a1898355df1dfb57"
+    },
+    "signedCandidate": {
+      "commit": "5c8ca8d0340ac20dbbda227aca76415e47be1332",
+      "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/proof.json",
+      "sha256": "a39361ca851b2bdfd6d504f26870182afaf9aa666a4629b9a1898355df1dfb57",
+      "signatureVerified": true,
+      "appId": "ai.deepseek.tockteam-desktop"
+    },
+    "packageDigest": "95edc9b287e7031c8de3f4c359f35e8d3c0651517eeb0129799f89b5456b0006",
+    "fixtureDigest": "971e563388ece6967685758779c203119e5fb06e2699a5f99a75ea178dbe58b4",
+    "sampleCount": 3,
+    "privateCopyStaged": false,
+    "preparationMode": "copy-on-live-start-with-immediate-approval-before-launch",
+    "applicationsHelper": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+    "approvalAsserted": false,
+    "appLaunched": false,
+    "finderAccessed": false
+  },
+  "oldRequirementRed": {
+    "path": "/private/var/tmp/tockteam-finder-dd11-on-demand.noindex-PUhzPNeX/requires-copy-before-readback.stderr",
+    "bytes": 57,
+    "sha256": "12a6f87203b922e85a0dc46a410753e0f4ef33ec54c515fb2113f9f8f9bcb12e"
+  },
+  "fileVerification": {
+    "path": "/private/var/tmp/tockteam-finder-dd11-on-demand.noindex-PUhzPNeX/on-demand-preflight.stdout",
+    "bytes": 1042,
+    "sha256": "de70b2fcecf5a9a3144d6e58891b899aa423675dc985e72c1051f1fdc331f494"
+  },
+  "noninteractiveRefusal": {
+    "path": "/private/var/tmp/tockteam-finder-dd11-on-demand.noindex-PUhzPNeX/without-interactive-approval.stderr",
+    "bytes": 57,
+    "sha256": "732dc3e275b68fdf8d9bb7b27a4b6db6e16e68624e1ccb6052df191d453e147c"
+  },
+  "oldInstallationReferenceRejected": {
+    "path": "/private/var/tmp/tockteam-finder-dd11-on-demand.noindex-PUhzPNeX/legacy-installation-refusal.stderr",
+    "bytes": 47,
+    "sha256": "e51a27f76f0675663ba804898b92d1588cd9df066ff505c2501b2fc998723e66"
+  },
+  "commandWithFreshInteractiveApproval": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--experimental-strip-types",
+    "/private/var/tmp/tockteam-finder-dd11-on-demand.noindex-PUhzPNeX/run-owned-finder-check-dd11.mjs",
+    "--run-owned-finder-check",
+    "--package-proof",
+    "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/signed-package.json",
+    "--package-proof-sha256",
+    "95edc9b287e7031c8de3f4c359f35e8d3c0651517eeb0129799f89b5456b0006",
+    "--source-head",
+    "dd11354723cf4b282018cb9ebcc55b3812a851d5"
+  ],
+  "sourceFullAppCopyCreated": false,
+  "installedCopyCreated": false,
+  "approvalAsserted": false,
+  "appLaunched": false,
+  "finderAccessed": false,
+  "externalAppUnchanged": true,
+  "actualAutomationOutcome": false,
+  "actualFinderSelection": false,
+  "revealVisualsVerified": false,
+  "wholeGoalComplete": false,
+  "retiredSupersededFinderCopy": {
+    "path": "/private/var/tmp/tockteam-finder-dd11-on-demand.noindex-PUhzPNeX/old-finder-copy-retired.json",
+    "bytes": 1377,
+    "sha256": "9e48b611855a0a256b1b431bc047879870bd274d48e3557aac41132e7905b6bb"
+  },
+  "previousFinderStagedBuildRemoved": true,
+  "archivedExternalWitnesses": {
+    "schema": "tockteam-original-external-effects-witnesses/v1",
+    "summary": {
+      "commit": "64a9b472f6bf0a8cd862232a8f74c37164630050",
+      "path": ".beads/reports/2026-11-19-raycast-external-selection-paste/proof.json",
+      "bytes": 20259,
+      "sha256": "e32e925dfb7f867d45bc40b0ae6a822e3e8a8794935bd5098525c42de6691444"
+    },
+    "selection": {
+      "source": "ea86c9788ad1b6eb7c82d13f09c99d6e35461ed5",
+      "terminal": {
+        "commit": "64a9b472f6bf0a8cd862232a8f74c37164630050",
+        "path": ".beads/reports/2026-11-19-raycast-external-selection-paste/evidence/p8-terminal.json",
+        "bytes": 1107,
+        "sha256": "0d33a31cda38b8ae7add84a642f83b34af6922a13fac90a59c6d109655948525"
+      },
+      "manager": {
+        "commit": "64a9b472f6bf0a8cd862232a8f74c37164630050",
+        "path": ".beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p8-manager-proof.json.gz",
+        "bytes": 893,
+        "sha256": "38ffce956b8df85ce84ab1bd720d950877f924a2b6568da20a1dba6fc6d50866",
+        "uncompressedSha256": "7f0ac914a3b12b5562065dfe71c1301279973aaa550e861d05ad1ba266e34978"
+      },
+      "retainedFieldMatched": true,
+      "acknowledged": true,
+      "commandSessionRetired": true,
+      "normalAppExitVerified": false,
+      "overallPassed": false,
+      "pasteAttempted": false
+    },
+    "paste": {
+      "source": "268b9520b3b7c5401d72e241231b8989610f57e7",
+      "terminal": {
+        "commit": "64a9b472f6bf0a8cd862232a8f74c37164630050",
+        "path": ".beads/reports/2026-11-19-raycast-external-selection-paste/evidence/p9-terminal.json",
+        "bytes": 1529,
+        "sha256": "07f7377f03ddd29b126660a48fae194deb37d1daaabbf5c5cf9dd1f9cad4ddbf"
+      },
+      "manager": {
+        "commit": "64a9b472f6bf0a8cd862232a8f74c37164630050",
+        "path": ".beads/reports/2026-11-19-raycast-external-selection-paste/receipts/p9-manager-proof.json.gz",
+        "bytes": 823,
+        "sha256": "a6a81d0101c1c99fd17c02259b258b2e40a93a17a7d5339810de8edd4be77602",
+        "uncompressedSha256": "14f3bfd0ba5a743c9775b8f0a21f4c67f1b9adfdfa61f7568fbb694229c6b221"
+      },
+      "receiverReadbackMatched": true,
+      "acknowledged": true,
+      "launcherHiddenAtCompletion": true,
+      "normalAppExitVerified": true,
+      "selectionRepeated": false
+    },
+    "earlierPermissionRefusal": {
+      "ref": {
+        "commit": "5c8ca8d0340ac20dbbda227aca76415e47be1332",
+        "path": ".beads/reports/2026-11-19-raycast-external-permission-refusal/proof.json",
+        "bytes": 12648,
+        "sha256": "2ee51a161efbd04ec6e9a3b40a5ac173ae17f4b8e6c2790e777bad28edf66417"
+      },
+      "permissionCheckAttributionKnown": false,
+      "selectedTextRequests": 0,
+      "pasteRequests": 0,
+      "clipboardWrites": 0
+    },
+    "ordinaryInstalledAcceptance": false,
+    "currentAppLaunched": false,
+    "promptsRequested": false,
+    "wholeGoalComplete": false
+  },
+  "archivedExternalReadback": {
+    "path": "/private/var/tmp/tockteam-finder-dd11-on-demand.noindex-PUhzPNeX/external-witnesses-verified.json",
+    "bytes": 2778,
+    "sha256": "99755c54383695c4b90c0dcc0f9af4efb40dad693b85f2399d903203fc5b8938"
+  },
+  "authoritativeReadback": {
+    "path": "/private/var/tmp/tockteam-finder-dd11-on-demand.noindex-PUhzPNeX/verified-finder-readiness.json",
+    "bytes": 5310,
+    "sha256": "2e5f6a216d15666e9d2d317ada0e1ac3c4efe9260b38d125f00378fb863cc8d2"
+  },
+  "completedOriginalTools": {
+    "verification": {
+      "sessionId": 5692,
+      "chunk": "367c4c",
+      "exitCode": 0,
+      "consumed": true
+    },
+    "retirement": {
+      "sessionId": 79391,
+      "chunk": "a9c9b9",
+      "exitCode": 0,
+      "consumed": true
+    },
+    "archivalReadback": {
+      "chunk": "4fa9df",
+      "exitCode": 0,
+      "consumed": true
+    }
+  },
+  "independentRunnerReviewMaterialFindings": 0,
+  "issues": [
+    "tockteam-qwzg.8.34",
+    "tockteam-qwzg.8.33",
+    "tockteam-qwzg.8.35"
+  ]
+}
