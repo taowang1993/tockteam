@@ -1,0 +1,94 @@
+{
+  "schema": "tockteam-numeric-date-escape-signed-refresh/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "baseProduct": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "scope": "production launcher renderer and source map on the previously accepted Mac bundle",
+  "baseReceipt": {
+    "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/signed-package.json",
+    "bytes": 2914,
+    "sha256": "a7011dd0aa2a73c51f9d75daef917a8bc6eaf427fd27d2ccac56f75fcfa29ddc"
+  },
+  "app": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/TockTeam Desktop.app",
+  "appIdentity": {
+    "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/TockTeam Desktop.app",
+    "dev": "16777234",
+    "ino": "738726732",
+    "uid": "501",
+    "mode": 493
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "67ffe8aad8e48de24e3966f0b04abd5f3182129e944ac19a457a01c6dd2925b0",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102500810
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37357785,
+    "sha256": "1a476272f030f811db6d8de133a7044a77d91f51088b3f79a2d8386a1a88602f",
+    "headerSha256": "598e1249abfe575c9e36747dd4f11fbfc11fcf9418a11a0b0237540591b332ae"
+  },
+  "infoPlist": {
+    "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/TockTeam Desktop.app/Contents/Info.plist",
+    "bytes": 4697,
+    "sha256": "fa540141a8f55ae2cde957532822f7636ff93d641590fd8ea5157f7ad82c3d69"
+  },
+  "physicalChanges": [
+    "Contents/Info.plist",
+    "Contents/MacOS/TockTeam Desktop",
+    "Contents/Resources/app.asar",
+    "Contents/_CodeSignature/CodeResources"
+  ],
+  "members": [
+    {
+      "name": "dist/launcher.js",
+      "from": {
+        "bytes": 1185140,
+        "sha256": "d29e2f6b3b1929dd7210ab4ab826065c9e741681790f7248683ad48e6c893e1e"
+      },
+      "to": {
+        "bytes": 1185391,
+        "sha256": "4b8472032092c6cb2cd51e05b1546ce9a85c6b709e324378ea21f7788c1d4df9"
+      }
+    },
+    {
+      "name": "dist/launcher.js.map",
+      "from": {
+        "bytes": 2264418,
+        "sha256": "5b4d13cbc428fbb1c5c50a8c81ac697de3010924735172f8f8b9467887aa875f"
+      },
+      "to": {
+        "bytes": 2264843,
+        "sha256": "97bea1cc21dab465af229346bd7619db070673c22951ca8b53a4283753c9396f"
+      }
+    }
+  ],
+  "buildReadback": {
+    "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/compiled/build-readback.json",
+    "bytes": 1779,
+    "sha256": "b37a8ffdff2aa8d6fc194813f0a3810b05c735b1216ab61198e0f3044cc5721d"
+  },
+  "browserRendererProof": {
+    "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/browser/calendar-key-routing.json",
+    "bytes": 7832,
+    "sha256": "ea121aa8d43abbda72d2a5951fbe897660be2a26c63ca9b630c28899226cd58b"
+  },
+  "archiveMembersChecked": 3896,
+  "declaredSchemes": [
+    "tocktutor",
+    "tockteam"
+  ],
+  "architecture": "arm64",
+  "byteIdenticalNoticeAndStagePayloads": true,
+  "cssCompared": true,
+  "originalBundlePreserved": true,
+  "adHoc": true,
+  "signatureVerified": true,
+  "installed": false,
+  "launched": false,
+  "notarized": false,
+  "published": false,
+  "fullReleaseAccepted": false
+}

@@ -319,3 +319,5 @@ Two signed 6c2a1de1 sessions recorded Color and Tags, action search, both toast 
 The spoken VoiceOver portion passed by user acceptance. The announcements are unavailable. The live timed Action Date, physical key routing, and wider release acceptance remain open. [VoiceOver Decision](../2026-11-28-raycast-current-operator-preparation/sidecar-voiceover-acceptance.json)
 
 Escape on the numeric Form or Pick Date field now closes the calendar and restores focus to the date text box. Holding Escape keeps the current view. Three regressions, 229 related cases, TypeScript and the compiled browser check passed. Native popup and physical keyboard remain open. [Numeric Date Escape](../2026-12-01-raycast-numeric-date-escape/report.md)
+
+The private signed `dd113547` Mac build matches both rebuilt launcher files. The archive and ad hoc signature passed readback. Physical keyboard, native popover and current installed release verification remain open. [Signed Mac Build](../2026-12-01-raycast-signed-numeric-date-escape/report.md)

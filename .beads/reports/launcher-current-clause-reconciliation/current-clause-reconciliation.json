@@ -6907,6 +6907,22 @@
       },
       "observation": "Focused numeric fields close the calendar first, repeats keep the current view, and a fresh Escape can leave the outer view.",
       "limit": "Chromium fixture preload and private first-party worker. Native popup, physical iPad keys and current installed release remain open."
+    },
+    "numeric-date-escape-current-private-signed-package": {
+      "sourceRevision": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "clauses": [
+        30,
+        42
+      ],
+      "tier": "exact-ad-hoc-package-and-browser-renderer-bridge",
+      "status": "verified-within-scope",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-signed-numeric-date-escape/proof.json",
+        "bytes": 1915,
+        "sha256": "d5bd7486f1a4865bd43d3702185e0e179b3fceaa30818483c4378f25dce11cea"
+      },
+      "observation": "The two renderer outputs match the prior compiled browser verification and the new strictly verified archive.",
+      "limit": "The new Mac package is an unopened private candidate. Native and physical acceptance and coordinated release remain open."
     }
   },
   "clauses": [
@@ -9011,7 +9027,8 @@
         "current-ed10-ipad-keyboard-focus-preparation",
         "current-signed-date-phrases-ed10e7fb",
         "current-53b6-ipad-focus-preparation",
-        "numeric-date-escape-current-source-and-headless"
+        "numeric-date-escape-current-source-and-headless",
+        "numeric-date-escape-current-private-signed-package"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9860,7 +9877,8 @@
         "current-ed10-ipad-keyboard-focus-preparation",
         "current-signed-date-phrases-ed10e7fb",
         "current-53b6-ipad-focus-preparation",
-        "numeric-date-escape-current-source-and-headless"
+        "numeric-date-escape-current-source-and-headless",
+        "numeric-date-escape-current-private-signed-package"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21238,8 +21256,18 @@
         "bytes": 1511,
         "sha256": "ebac8506dde9459ec167f6097ccc525750b567cd8ab896d54cd2b4e60cb1c5ac"
       },
-      "candidateNeedsSigning": true,
-      "physicalInputPending": true
+      "candidateNeedsSigning": false,
+      "physicalInputPending": true,
+      "signedCandidate": {
+        "path": ".beads/reports/2026-12-01-raycast-signed-numeric-date-escape/proof.json",
+        "bytes": 1915,
+        "sha256": "d5bd7486f1a4865bd43d3702185e0e179b3fceaa30818483c4378f25dce11cea"
+      },
+      "signedReport": {
+        "path": ".beads/reports/2026-12-01-raycast-signed-numeric-date-escape/report.md",
+        "bytes": 1064,
+        "sha256": "bd58a1e86bd0ba18f8ca32120793c408d237e6aa3b3a573991966a19ad039be8"
+      }
     }
   },
   "currentSignedSourceVerification": {

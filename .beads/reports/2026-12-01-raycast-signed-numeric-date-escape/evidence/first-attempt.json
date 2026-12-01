@@ -1,0 +1,12 @@
+{
+  "receipt": {
+    "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/run-package-numeric-date-escape-iFDhnr/session.json",
+    "bytes": 1474,
+    "sha256": "9fe9aac46dcee97541cd95ec8de164e781f02dd3aa69a229e7d086c858c8a8ff"
+  },
+  "unexpectedPath": ".agents/references/tocklauncher.md",
+  "unownedChanges": false,
+  "copyCreated": false,
+  "ownedTmpRemoved": true,
+  "retiredActors": 1
+}

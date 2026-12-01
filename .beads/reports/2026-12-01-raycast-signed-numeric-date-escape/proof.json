@@ -1,0 +1,44 @@
+{
+  "schema": "tockteam-signed-numeric-date-escape-verification/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "sourceProof": {
+    "path": ".beads/reports/2026-12-01-raycast-numeric-date-escape/proof.json",
+    "bytes": 2711,
+    "sha256": "916ec4d728429dfd061efc7b30ff7abe5f5b5a66837cb0db2faa0ebf5c8b6158"
+  },
+  "packageReceipt": {
+    "path": ".beads/reports/2026-12-01-raycast-signed-numeric-date-escape/evidence/signed-package.json",
+    "bytes": 3341,
+    "sha256": "95edc9b287e7031c8de3f4c359f35e8d3c0651517eeb0129799f89b5456b0006"
+  },
+  "packageMonitor": {
+    "path": ".beads/reports/2026-12-01-raycast-signed-numeric-date-escape/evidence/package-supervisor.json",
+    "bytes": 2086,
+    "sha256": "0e76b9170c161b67c404f920e9be492554e1dc92837f67c029595d6b9f7014d1"
+  },
+  "firstAttempt": {
+    "path": ".beads/reports/2026-12-01-raycast-signed-numeric-date-escape/evidence/first-attempt.json",
+    "bytes": 422,
+    "sha256": "820b53fc471d25e651efd756cfaa47ff99dca65380cd7793dfff16c99ff4aeb0"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37357785,
+    "sha256": "1a476272f030f811db6d8de133a7044a77d91f51088b3f79a2d8386a1a88602f",
+    "headerSha256": "598e1249abfe575c9e36747dd4f11fbfc11fcf9418a11a0b0237540591b332ae"
+  },
+  "oldPackage": {
+    "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/signed-package.json",
+    "bytes": 2914,
+    "sha256": "a7011dd0aa2a73c51f9d75daef917a8bc6eaf427fd27d2ccac56f75fcfa29ddc"
+  },
+  "compiledBrowserRendererMatched": true,
+  "matchingRendererBuilds": 2,
+  "filesReadBack": 3896,
+  "strictAdHocSignatureVerified": true,
+  "retiredPackagingProcesses": 5,
+  "physicalKeysVerified": false,
+  "nativeMacPopupVerified": false,
+  "fullReleaseAccepted": false,
+  "wholeGoalComplete": false
+}
