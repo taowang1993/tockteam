@@ -1,0 +1,78 @@
+{
+  "phase": "mac-distribution-preflight",
+  "configDigest": "80f087b85cf88970816c910d8d1adc2e11cfa48b179a1b8cd095ae732bf2d256",
+  "worker": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/verify-distribution.mjs",
+  "workerSha256": "e4e0cdf0dc04c47f64f5175c23924017078bb81794bc007ea2b72ea78d249c1f",
+  "arguments": [],
+  "started": "2026-12-01T18:33:06.756Z",
+  "ended": "2026-12-01T18:33:09.437Z",
+  "folder": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/run-mac-distribution-preflight-QagFrY",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-f0gBPI",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 7,
+  "actors": [
+    {
+      "pid": 41085,
+      "ppid": 41076,
+      "pgid": 41085,
+      "start": "Wed Dec  2 02:33:06 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 41089,
+      "ppid": 41085,
+      "pgid": 41085,
+      "start": "Wed Dec  2 02:33:06 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 41090,
+      "ppid": 41089,
+      "pgid": 41085,
+      "start": "Wed Dec  2 02:33:06 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 41101,
+      "ppid": 41085,
+      "pgid": 41085,
+      "start": "Wed Dec  2 02:33:07 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 41110,
+      "ppid": 41085,
+      "pgid": 41085,
+      "start": "Wed Dec  2 02:33:08 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 41111,
+      "ppid": 41110,
+      "pgid": 41085,
+      "start": "Wed Dec  2 02:33:08 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 41112,
+      "ppid": 41110,
+      "pgid": 41085,
+      "start": "Wed Dec  2 02:33:08 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/run-mac-distribution-preflight-QagFrY/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/run-mac-distribution-preflight-QagFrY/stderr.log"
+}

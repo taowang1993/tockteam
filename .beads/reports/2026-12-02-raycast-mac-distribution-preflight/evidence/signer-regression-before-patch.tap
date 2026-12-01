@@ -1,0 +1,15 @@
+✖ signing finds real executable files without following dependency symlink cycles (11.216458ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 300.109458
+
+✖ failing tests:
+
+test at tests/mac-distribution.test.ts:147:1
+✖ signing finds real executable files without following dependency symlink cycles (11.216458ms)
+  [Error: ELOOP: too many symbolic links encountered, stat '/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/tockteam-signing-links-lp9PNq/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency'] { errno: -62, code: 'ELOOP', syscall: 'stat', path: '/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/tockteam-signing-links-lp9PNq/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency/.tockteam-store/dependency' }

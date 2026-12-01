@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { resolveMacPackageArchitecture } from '../src/node-platform.ts'
@@ -9,6 +10,13 @@ import { ensureElectronInstalled } from './electron-runtime.mjs'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const version = resolveProductVersion(root)
 const arch = resolveMacPackageArchitecture(process.argv[2])
+const distributionConfig = process.env.TOCKTEAM_MAC_DISTRIBUTION === '1'
+  ? join(root, 'scripts', 'electron-builder-mac-distribution.cjs')
+  : undefined
+if (distributionConfig) {
+  // Reject an incomplete signing configuration before preparing Electron.
+  createRequire(import.meta.url)(distributionConfig)()
+}
 ensureElectronInstalled()
 
 const icon = join(root, 'assets', 'TockTeam-Desktop.icns')
@@ -29,7 +37,9 @@ const result = spawnSync(builder, [
   `--${arch}`,
   '--publish',
   'never',
-  `--config.extraMetadata.version=${version}`,
+  ...(distributionConfig
+    ? ['--config', distributionConfig]
+    : [`--config.extraMetadata.version=${version}`]),
 ], {
   cwd: root,
   env: {

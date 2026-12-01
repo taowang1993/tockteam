@@ -1,0 +1,71 @@
+{
+  "phase": "mac-distribution-preflight",
+  "configDigest": "80f087b85cf88970816c910d8d1adc2e11cfa48b179a1b8cd095ae732bf2d256",
+  "worker": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/verify-distribution.mjs",
+  "workerSha256": "e4e0cdf0dc04c47f64f5175c23924017078bb81794bc007ea2b72ea78d249c1f",
+  "arguments": [],
+  "started": "2026-12-01T18:33:58.861Z",
+  "ended": "2026-12-01T18:34:13.430Z",
+  "folder": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/run-mac-distribution-preflight-JI3iZY",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-Ya5cAO",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 41203,
+      "ppid": 41194,
+      "pgid": 41203,
+      "start": "Wed Dec  2 02:33:58 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 41207,
+      "ppid": 41203,
+      "pgid": 41203,
+      "start": "Wed Dec  2 02:33:58 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 41208,
+      "ppid": 41207,
+      "pgid": 41203,
+      "start": "Wed Dec  2 02:33:58 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 41213,
+      "ppid": 41203,
+      "pgid": 41203,
+      "start": "Wed Dec  2 02:33:59 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 41223,
+      "ppid": 41203,
+      "pgid": 41203,
+      "start": "Wed Dec  2 02:34:00 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 41224,
+      "ppid": 41223,
+      "pgid": 41203,
+      "start": "Wed Dec  2 02:34:00 2026",
+      "program": "(node)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/run-mac-distribution-preflight-JI3iZY/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/run-mac-distribution-preflight-JI3iZY/stderr.log"
+}

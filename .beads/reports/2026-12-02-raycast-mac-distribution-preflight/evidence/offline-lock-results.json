@@ -1,0 +1,16 @@
+{
+  "unfrozen": {
+    "chunk_id": "487df8",
+    "wall_time_seconds": 0.245176541,
+    "exit_code": 1,
+    "original_token_count": 109,
+    "output": "Scope: all 18 workspace projects\n✓ Lockfile passes supply-chain policies (verified 33d ago)\n[ERR_PNPM_NO_OFFLINE_META] Failed to resolve @deepseek-ai/dsh-client-store@0.1.2-rc.1 in package mirror /Users/taowang/Library/Caches/pnpm/v11/metadata/registry.npmjs.org/@deepseek-ai/dsh-client-store.jsonl\n\nThis error happened while installing a direct dependency of /private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot\n"
+  },
+  "frozen": {
+    "chunk_id": "a83f72",
+    "wall_time_seconds": 0.174707125,
+    "exit_code": 1,
+    "original_token_count": 91,
+    "output": "Scope: all 18 workspace projects\n? Verifying lockfile against supply-chain policies (1204 entries)...\n✗ Lockfile failed supply-chain policy check (1204 entries in 56ms)\n[ERR_PNPM_NO_OFFLINE_META] Failed to resolve @alcalzone/ansi-tokenize in package mirror /Users/taowang/Library/Caches/pnpm/v11/metadata-full/registry.npmjs.org/@alcalzone/ansi-tokenize.jsonl\n"
+  }
+}

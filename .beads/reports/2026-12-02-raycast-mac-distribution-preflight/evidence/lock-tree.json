@@ -1,0 +1,156 @@
+[
+  {
+    "name": "@tockteam/desktop",
+    "version": "0.1.14",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot",
+    "private": true,
+    "devDependencies": {
+      "electron-builder": {
+        "from": "electron-builder",
+        "version": "26.15.3",
+        "resolved": "https://registry.npmjs.org/electron-builder/-/electron-builder-26.15.3.tgz",
+        "path": ".pnpm/electron-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/electron-builder",
+        "dependencies": {
+          "app-builder-lib": {
+            "from": "app-builder-lib",
+            "version": "26.15.3",
+            "resolved": "https://registry.npmjs.org/app-builder-lib/-/app-builder-lib-26.15.3.tgz",
+            "path": ".pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib",
+            "dependencies": {
+              "@electron/osx-sign": {
+                "from": "@electron/osx-sign",
+                "version": "1.3.3",
+                "resolved": "https://registry.npmjs.org/@electron/osx-sign/-/osx-sign-1.3.3.tgz",
+                "path": ".pnpm/@electron+osx-sign@1.3.3_patch_hash=719d95d25ac188cdd8d6e65432cdf944eff59e4e71150d80556_a081fcd40f57477e9f3a4ce6c7f074f4/node_modules/@electron/osx-sign"
+              }
+            }
+          },
+          "dmg-builder": {
+            "from": "dmg-builder",
+            "version": "26.15.3",
+            "resolved": "https://registry.npmjs.org/dmg-builder/-/dmg-builder-26.15.3.tgz",
+            "path": ".pnpm/dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/dmg-builder",
+            "dependencies": {
+              "app-builder-lib": {
+                "from": "app-builder-lib",
+                "version": "26.15.3",
+                "resolved": "https://registry.npmjs.org/app-builder-lib/-/app-builder-lib-26.15.3.tgz",
+                "path": ".pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib",
+                "dependencies": {
+                  "@electron/osx-sign": {
+                    "from": "@electron/osx-sign",
+                    "version": "1.3.3",
+                    "resolved": "https://registry.npmjs.org/@electron/osx-sign/-/osx-sign-1.3.3.tgz",
+                    "path": ".pnpm/@electron+osx-sign@1.3.3_patch_hash=719d95d25ac188cdd8d6e65432cdf944eff59e4e71150d80556_a081fcd40f57477e9f3a4ce6c7f074f4/node_modules/@electron/osx-sign"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "@tockteam/better-sidebar-runtime",
+    "version": "0.1.5",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/plugins/better-sidebar-runtime",
+    "private": true
+  },
+  {
+    "name": "@tockteam/panel-controls",
+    "version": "0.1.5",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/plugins/panel-controls",
+    "private": true
+  },
+  {
+    "name": "@tockteam/pinned-summary",
+    "version": "0.1.5",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/plugins/pinned-summary",
+    "private": true
+  },
+  {
+    "name": "@tockteam/plugin-marketplace",
+    "version": "0.1.5",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/plugins/plugin-marketplace",
+    "private": true
+  },
+  {
+    "name": "@tockteam/save-as-image",
+    "version": "0.1.5",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/plugins/save-as-image",
+    "private": true
+  },
+  {
+    "name": "@tockteam/shared",
+    "version": "0.1.5",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/plugins/shared",
+    "private": true
+  },
+  {
+    "name": "@tockteam/sidebar",
+    "version": "0.1.5",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/plugins/sidebar",
+    "private": true
+  },
+  {
+    "name": "@tockteam/skins",
+    "version": "0.1.5",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/plugins/skins",
+    "private": true
+  },
+  {
+    "name": "@tockteam/ui",
+    "version": "0.1.0",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/plugins/ui",
+    "private": false
+  },
+  {
+    "name": "@deepseek-harness-tui/dsh-tui",
+    "version": "0.10.0-beta.5",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/upstream/dsh-TUI",
+    "private": false
+  },
+  {
+    "name": "@deepseek-harness-tui/dsh-auth",
+    "version": "0.1.0",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/upstream/dsh-TUI/dsh-auth",
+    "private": false
+  },
+  {
+    "name": "@dsh-std/command",
+    "version": "0.1.0",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/upstream/dsh-TUI/vendor/dsh-std/packages/command",
+    "private": false
+  },
+  {
+    "name": "@dsh-std/connection",
+    "version": "0.1.0",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/upstream/dsh-TUI/vendor/dsh-std/packages/connection",
+    "private": false
+  },
+  {
+    "name": "@dsh-std/manifest",
+    "version": "0.1.0",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/upstream/dsh-TUI/vendor/dsh-std/packages/manifest",
+    "private": false
+  },
+  {
+    "name": "@dsh-std/messages",
+    "version": "0.1.0",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/upstream/dsh-TUI/vendor/dsh-std/packages/messages",
+    "private": false
+  },
+  {
+    "name": "@dsh-std/presentation",
+    "version": "0.1.0",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/upstream/dsh-TUI/vendor/dsh-std/packages/presentation",
+    "private": false
+  },
+  {
+    "name": "@dsh-std/storage",
+    "version": "0.1.0",
+    "path": "/private/var/tmp/tockteam-mac-distribution.noindex-zoAUEUxO/lock-snapshot/upstream/dsh-TUI/vendor/dsh-std/packages/storage",
+    "private": false
+  }
+]
