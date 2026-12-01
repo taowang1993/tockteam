@@ -7042,6 +7042,22 @@
         "sha256": "6a22e6c0cbd99ababf5b61df4abb6b2a8fe361cb563b93a76416ff6aa157256b"
       },
       "limit": "Application-scoped keys and Chromium accessibility tree. Physical keys, spoken VoiceOver and full acceptance remain open."
+    },
+    "signed-dd11-vscode-private-projects-runtime": {
+      "sourceRevision": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "clauses": [
+        82,
+        83,
+        127
+      ],
+      "tier": "signed-worker-and-bounded-macos-metadata-helper",
+      "status": "guarded-warning-ordinary-lookup-and-retired-owner-refusal-verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-vscode-private-projects/proof.json",
+        "bytes": 3754,
+        "sha256": "bd94c0c3a4c462815b90b41e8a123d161a4fb188fdaf76c3e763c5292491df55"
+      },
+      "limit": "Private fixture, simulated window ownership and a test Copy Path callback. Actual editor opening and normal release acceptance remain open."
     }
   },
   "clauses": [
@@ -12912,7 +12928,8 @@
         "retained-macos-readonly-application-lookups",
         "native-open-with-two-chooser-deliveries",
         "signed-c709-vscode-one-app-metadata",
-        "signed-c709-vscode-private-projects-runtime"
+        "signed-c709-vscode-private-projects-runtime",
+        "signed-dd11-vscode-private-projects-runtime"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -12988,7 +13005,8 @@
         "signed-application-modes",
         "installed-controlled-matrix-78aa",
         "signed-c709-vscode-one-app-metadata",
-        "signed-c709-vscode-private-projects-runtime"
+        "signed-c709-vscode-private-projects-runtime",
+        "signed-dd11-vscode-private-projects-runtime"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16664,7 +16682,8 @@
         "signed-c709-vscode-private-projects-runtime",
         "signed-candidate-release-records-ca191eed",
         "signed-ed10-current-installed-matrix",
-        "current-signed-release-records-ed10e7fb"
+        "current-signed-release-records-ed10e7fb",
+        "signed-dd11-vscode-private-projects-runtime"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21643,6 +21662,27 @@
       "retiredProcesses": 203,
       "physicalKeysVerified": false,
       "spokenVoiceOverVerified": false
+    },
+    "currentVSCodePrivateProjectsDD11": {
+      "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "proof": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-vscode-private-projects/proof.json",
+        "bytes": 3754,
+        "sha256": "bd94c0c3a4c462815b90b41e8a123d161a4fb188fdaf76c3e763c5292491df55"
+      },
+      "release": {
+        "commit": "526f6569",
+        "path": ".beads/reports/2026-12-01-raycast-dd11-release-index/proof.json",
+        "bytes": 3618,
+        "sha256": "a5c07b5dfc78e8924db98ee6a6ac0c517ce7b17aa83964de9fc0198b9be91a81"
+      },
+      "guardedWarningReproduced": true,
+      "guardedNativeReads": 0,
+      "ordinaryMetadataAndProjectVerified": true,
+      "ordinaryNativeReads": 1,
+      "fixtureCopyPathCallbackVerified": true,
+      "retiredOwnerRefusedBeforeNativeRead": true,
+      "actualEditorOpenVerified": false
     }
   },
   "currentSignedSourceVerification": {

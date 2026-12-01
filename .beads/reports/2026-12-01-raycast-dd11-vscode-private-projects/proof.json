@@ -1,0 +1,95 @@
+{
+  "schema": "tockteam-dd11-vscode-private-project-report/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "sourceProof": {
+    "commit": "526f6569",
+    "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/proof.json",
+    "bytes": 4550,
+    "sha256": "a39361ca851b2bdfd6d504f26870182afaf9aa666a4629b9a1898355df1dfb57"
+  },
+  "release": {
+    "commit": "526f6569",
+    "path": ".beads/reports/2026-12-01-raycast-dd11-release-index/proof.json",
+    "bytes": 3618,
+    "sha256": "a5c07b5dfc78e8924db98ee6a6ac0c517ce7b17aa83964de9fc0198b9be91a81"
+  },
+  "earlierMatrix": {
+    "matrix": {
+      "commit": "437d41cc",
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/proof.json",
+      "bytes": 6362,
+      "sha256": "becce65c624e00d8709b9315dfe593a69185f2f23db1a0fad9bcbdc64ac64b2a"
+    },
+    "views": {
+      "commit": "437d41cc",
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/views-result.json",
+      "bytes": 56735,
+      "sha256": "0e6846850e97f6feb6fbfe800179cf3c3c294635dbae9839189ea1d342603925"
+    },
+    "warning": "Application lookup is no longer current"
+  },
+  "clauses": [
+    82,
+    83,
+    127
+  ],
+  "command": "visual-studio-code/index",
+  "reviewedCommandDigest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+  "package": {
+    "receipt": {
+      "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/signed-package.json",
+      "bytes": 3341,
+      "sha256": "95edc9b287e7031c8de3f4c359f35e8d3c0651517eeb0129799f89b5456b0006"
+    },
+    "archiveSha256": "1a476272f030f811db6d8de133a7044a77d91f51088b3f79a2d8386a1a88602f",
+    "mainSha256": "4d344757505641f636cb3dca73b0663ecdf693b00ab43d3a2b7edcc082f187bd",
+    "mainLookupFactorySha256": "8e0ad2a1d75b6187dfb350023fe70f16e4522541fae23f6ba0b8a223537cac76",
+    "sdkMembers": {
+      "api": "0a408812b7a29a740460fd77b004b7ad8d3b4bf95ddfcdd3d404b90eccbbe6f9",
+      "child": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+    },
+    "applicationHelperSha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2"
+  },
+  "worker": {
+    "path": "/private/var/tmp/tockteam-vscode-dd11.noindex-AssN5ZAg/check-vscode-private-projects.mjs",
+    "bytes": 20012,
+    "sha256": "696d4e00ed321cf911c4b2ec91473b09e860688036df36b4b44e37f8b3de264d"
+  },
+  "result": {
+    "path": ".beads/reports/2026-12-01-raycast-dd11-vscode-private-projects/evidence/result.json",
+    "bytes": 8294,
+    "sha256": "7e17a8e246079e88d6424af93f25f28f162bb233ec57ff1e9c7f0df1abbb36ab"
+  },
+  "outcomes": {
+    "guardedWarningReproduced": true,
+    "guardedNativeReads": 0,
+    "ordinaryMetadataAndProjectVerified": true,
+    "ordinaryNativeReads": 1,
+    "fixtureCopyPathCallbackVerified": true,
+    "retiredOwnerRefusedBeforeNativeRead": true
+  },
+  "cleanup": {
+    "ownedGroupRetired": true,
+    "observedProcesses": 5,
+    "privateTempRemoved": true,
+    "fixtureWorkspaceRemoved": true,
+    "session": {
+      "path": "/private/var/tmp/tockteam-vscode-dd11.noindex-AssN5ZAg/run-current-vscode-project-fixture-n8Ds8y/session.json",
+      "bytes": 2152,
+      "sha256": "df0f7bc5d122119674d860a8e1b521379714344e221f4bba5497b60fc7db5d9f"
+    },
+    "workerOutput": {
+      "path": "/private/var/tmp/tockteam-vscode-dd11.noindex-AssN5ZAg/run-current-vscode-project-fixture-n8Ds8y/stdout.log",
+      "bytes": 3896,
+      "sha256": "d1ad122c4028e69d0ae79a109e7098af9b35e726e80c7c3e8c01a5fd7a60dbed"
+    }
+  },
+  "limits": {
+    "actualEditorOpenVerified": false,
+    "actualClipboardVerified": false,
+    "installedVSCodeUsed": false,
+    "actualUserHistoryUsed": false,
+    "normalReleaseAcceptance": false
+  },
+  "wholeGoalComplete": false
+}
