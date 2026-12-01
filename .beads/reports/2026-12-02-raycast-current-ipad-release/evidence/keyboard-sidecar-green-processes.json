@@ -1,0 +1,66 @@
+{
+  "phase": "ipad-display-readiness-green",
+  "configDigest": "81c37b06579e8186b1dff9a0c8607fb565b0e9c271124c9e783603c0ef5af358",
+  "worker": "/private/var/tmp/tockteam-ipad-readiness.noindex-PdaM5CEk/run-keyboard-sidecar-checks.mjs",
+  "workerSha256": "055eb0c988e3c68a22dc7dddf307286fb0a79fbf27824d24fd7dd2a92485538f",
+  "arguments": [
+    "green"
+  ],
+  "started": "2026-12-01T19:48:26.696Z",
+  "ended": "2026-12-01T19:48:31.656Z",
+  "folder": "/private/var/tmp/tockteam-ipad-readiness.noindex-PdaM5CEk/run-ipad-display-readiness-green-0zsxnk",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-rEPUwH",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 50630,
+      "ppid": 50621,
+      "pgid": 50630,
+      "start": "Wed Dec  2 03:48:26 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 50635,
+      "ppid": 50630,
+      "pgid": 50630,
+      "start": "Wed Dec  2 03:48:26 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 50637,
+      "ppid": 50635,
+      "pgid": 50630,
+      "start": "Wed Dec  2 03:48:26 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 50647,
+      "ppid": 50635,
+      "pgid": 50630,
+      "start": "Wed Dec  2 03:48:27 2026",
+      "program": "(system_profiler)"
+    },
+    {
+      "pid": 50684,
+      "ppid": 50630,
+      "pgid": 50630,
+      "start": "Wed Dec  2 03:48:31 2026",
+      "program": "(node)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-ipad-readiness.noindex-PdaM5CEk/run-ipad-display-readiness-green-0zsxnk/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-ipad-readiness.noindex-PdaM5CEk/run-ipad-display-readiness-green-0zsxnk/stderr.log"
+}

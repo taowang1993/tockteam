@@ -1,0 +1,91 @@
+{
+  "schema": "tockteam-ipad-keyboard-sidecar-extension/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "originalPreparation": {
+    "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/proof.json",
+    "bytes": 5937,
+    "sha256": "7712d9f7a65bfa7af683daf72cbf373f298e4b463bf7a6fd598182f8e12ed0f0"
+  },
+  "stage": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/verified-stage.json",
+    "sha256": "29261d49b89764491154086541c181bca0687de103dd36c64a7e134c9d438b53",
+    "bytes": 6176
+  },
+  "guide": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/keyboard-focus-on-ipad.md",
+    "sha256": "d05dd69a9e1f1cbf67193d8db3f80cf1c04f94ab05884721b019822304b51fe2",
+    "bytes": 2280
+  },
+  "testLabels": [
+    "Sidecar Display",
+    "Sidecar Display (AirPlay)"
+  ],
+  "observedLabel": "Sidecar Display",
+  "actualFileChecks": 17846,
+  "originalAppAndProfileReused": true,
+  "previousLauncher": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/supervise-combined-ipad-check.mjs",
+    "bytes": 16946,
+    "sha256": "fdb9eb2aa2a296d8e732979c857a3518eb657100ed43e0a327753160d5e4cc6f"
+  },
+  "previousConfig": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/keyboard-live-config-verified-guide.json",
+    "bytes": 5598,
+    "sha256": "93ab1465489de848c11634033127174d8a651ca373a426313306eea0ffc89c83"
+  },
+  "launcher": {
+    "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/supervise-combined-ipad-extended-display.mjs",
+    "sha256": "8841cb85f979ad3acc28a64375e2547b45b8af44efe173b65909f6f41b8eaf78",
+    "bytes": 16440
+  },
+  "currentConfig": {
+    "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/keyboard-live-config-extended-display.json",
+    "sha256": "02c183b39d815a8191e746003f91c617c2da8a70de484c52022899f7d78026d2",
+    "bytes": 5601
+  },
+  "sharedGuard": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/keyboard-sidecar-readiness.mjs",
+    "bytes": 1099,
+    "sha256": "c7845eb6cbc7659068352f0b45a612a91224ea34a451f48dd37c7de550c7b22c",
+    "fromCommit": "337331fe"
+  },
+  "test": {
+    "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/keyboard-sidecar-readiness.test.mjs.gz",
+    "sha256": "ec0401fead6bc1cc15e23a129d9d4534e7409c8814e88e6c77d20b5cdb8a4075",
+    "bytes": 1273
+  },
+  "fileCheck": {
+    "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/keyboard-sidecar-ready.json",
+    "sha256": "9ef5f87900652f99e6c3ae2aead87b18497c2bf5b8e36235e237435d8d258748",
+    "bytes": 5073
+  },
+  "red": {
+    "output": {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/keyboard-sidecar-red.tap.gz",
+      "sha256": "471cd29346098940b27437aae4420c2ccbff17bfbd0325b9ef6251ddf013c3d7",
+      "bytes": 597
+    },
+    "process": {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/keyboard-sidecar-red-processes.json",
+      "sha256": "19e03b5250eff51b9d29348a4927fb5ad5338b8b3e5f78c14e1fe8bbb4beef32",
+      "bytes": 1460
+    },
+    "emptyScratchRemovedAfterExit": true
+  },
+  "green": {
+    "output": {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/keyboard-sidecar-green.tap.gz",
+      "sha256": "629408e352b2b2ea54504a39be2172fd54c8fed1b9d4439470d1c4183669fd20",
+      "bytes": 414
+    },
+    "process": {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/keyboard-sidecar-green-processes.json",
+      "sha256": "e3163016655a78f3bb5465aab2b46167e94a899a04676103d38cb65802f21a2c",
+      "bytes": 2159
+    }
+  },
+  "requiresFreshApproval": true,
+  "appLaunched": false,
+  "physicalInputObserved": false,
+  "wholeGoalComplete": false
+}

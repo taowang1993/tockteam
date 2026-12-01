@@ -1,0 +1,38 @@
+{
+  "phase": "ipad-display-readiness-red",
+  "configDigest": "e73078eafbd9d92c94a337dd287162f32edde2886f0a3a41b8a80bff5eecbe4f",
+  "worker": "/private/var/tmp/tockteam-ipad-readiness.noindex-PdaM5CEk/run-keyboard-sidecar-checks.mjs",
+  "workerSha256": "055eb0c988e3c68a22dc7dddf307286fb0a79fbf27824d24fd7dd2a92485538f",
+  "arguments": [
+    "red"
+  ],
+  "started": "2026-12-01T19:47:39.257Z",
+  "ended": "2026-12-01T19:47:39.584Z",
+  "folder": "/private/var/tmp/tockteam-ipad-readiness.noindex-PdaM5CEk/run-ipad-display-readiness-red-YSVqGk",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-Q6emMV",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 50570,
+      "ppid": 50561,
+      "pgid": 50570,
+      "start": "Wed Dec  2 03:47:39 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-ipad-readiness.noindex-PdaM5CEk/run-ipad-display-readiness-red-YSVqGk/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-ipad-readiness.noindex-PdaM5CEk/run-ipad-display-readiness-red-YSVqGk/stderr.log"
+}
