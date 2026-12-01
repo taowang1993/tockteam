@@ -7228,6 +7228,23 @@
       },
       "observation": "On inactive installed startup, two saved buttons restored and received their serial overdue refreshes. Each worker got its own saved inputs. Both native handles closed on normal quit and all 208 observed processes retired.",
       "limit": "Two automatically scheduled closed menus. Physical opening and tracking, keyboard input, spoken VoiceOver, and 64-menu startup timing remain pending."
+    },
+    "current-signed-date-phrases-and-numeric-escape-d9fd": {
+      "tier": "signed-renderer-and-worker-in-headless-browser",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "clauses": [
+        28,
+        30,
+        42
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-date-controls/proof.json",
+        "bytes": 6208,
+        "sha256": "5d2fca84ea5c055ed053c24ef1f8067dc07eb0c3504db4a285d519924af073cb"
+      },
+      "observation": "Eight date expressions, both preset lists, four exact worker callbacks and both numeric Return and Escape routes passed with the exact current signed files.",
+      "limit": "Scoped Chromium input and simulated preload. Physical iPad keys, macOS Calendar popover, live confirmation focus and final release acceptance remain pending."
     }
   },
   "clauses": [
@@ -9170,7 +9187,8 @@
         "signed-form-pick-date-focus-ed10e7fb",
         "current-signed-date-phrases-ed10e7fb",
         "numeric-date-escape-current-source-and-headless",
-        "numeric-date-escape-current-installed-electron"
+        "numeric-date-escape-current-installed-electron",
+        "current-signed-date-phrases-and-numeric-escape-d9fd"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9342,7 +9360,8 @@
         "numeric-date-escape-current-source-and-headless",
         "numeric-date-escape-current-private-signed-package",
         "current-dd11-ipad-focus-preparation",
-        "numeric-date-escape-current-installed-electron"
+        "numeric-date-escape-current-installed-electron",
+        "current-signed-date-phrases-and-numeric-escape-d9fd"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10194,7 +10213,8 @@
         "numeric-date-escape-current-source-and-headless",
         "numeric-date-escape-current-private-signed-package",
         "current-dd11-ipad-focus-preparation",
-        "numeric-date-escape-current-installed-electron"
+        "numeric-date-escape-current-installed-electron",
+        "current-signed-date-phrases-and-numeric-escape-d9fd"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

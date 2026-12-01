@@ -1,0 +1,279 @@
+{
+  "phase": "current-signed-date-phrases-and-escape",
+  "workerProduct": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "managerSourceRevision": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "candidate": {
+    "archivePath": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "member": "dist/launcher.js",
+    "bytes": 1186019,
+    "sha256": "49c68340a2a6f72bf9a45551604e3dd7e3b12c7411dd8b2cd2ee412dc2c4b8db",
+    "unpacked": false
+  },
+  "browserTimeZone": "Asia/Shanghai",
+  "clock": "2028-01-31T02:35:15.123Z",
+  "signedReferenceMembers": [
+    {
+      "member": "dist/launcher.html",
+      "bytes": 4232,
+      "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+      "unpacked": false
+    },
+    {
+      "member": "dist/launcher.css",
+      "bytes": 1569346,
+      "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+      "unpacked": false
+    },
+    {
+      "member": "dist/launcher.js",
+      "bytes": 1186019,
+      "sha256": "49c68340a2a6f72bf9a45551604e3dd7e3b12c7411dd8b2cd2ee412dc2c4b8db",
+      "unpacked": false
+    }
+  ],
+  "signedArchive": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37361910,
+    "sha256": "5456a63e8df4d934de238df8aeb7405441fc6fa782dfb80baedad0a80b03a3d4",
+    "headerSha256": "f0ae7627c2af9f573a8891aba62e51611444451321d2e42ed04c9a9556d52ca3"
+  },
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/signed-package.json",
+    "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+  },
+  "workerMembers": [
+    {
+      "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "bytes": 205056,
+      "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "bytes": 788224,
+      "sha256": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  ],
+  "source": {
+    "count": 493,
+    "sha256": "8d5cfada4e60c389d1edb2085e16e73b61da628e7e8dc36deec0042502c78613"
+  },
+  "fixture": "global.fetch=()=>{throw Error('Network is outside this fixture')}\nconst React=require('react')\nconst {Form,Action,ActionPanel}=require('@raycast/api')\nconst h=React.createElement\nconst first=new Date(2028,0,28),last=new Date(2028,11,31,23,59,59,999)\nexports.default=()=>{\n const [records,setRecords]=React.useState([]),[value,setValue]=React.useState(first)\n const record=(source,date,fullDay)=>setRecords(previous=>[...previous,{source,iso:date===null?null:Date.prototype.toISOString.call(date),fullDay:date===null?null:fullDay,local:date===null?null:[date.getFullYear(),date.getMonth()+1,date.getDate(),date.getHours(),date.getMinutes(),date.getSeconds(),date.getMilliseconds()],timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone}])\n const actions=h(ActionPanel,null,h(Action.PickDate,{title:'Pick Proof Date',min:first,max:last,onChange:date=>record('Action',date,date!==null&&Action.PickDate.isFullDay(date))}))\n return h(Form,{actions},h(Form.DatePicker,{id:'when',title:'Proof Date',type:Form.DatePicker.Type.Date,min:first,max:last,value,\n onChange:date=>{setValue(date);record('Form',date,date!==null&&Form.DatePicker.isFullDay(date))}}),h(Form.Description,{title:'Receipt',text:'Calendar Receipt '+JSON.stringify(records)}))\n}\n",
+  "fixtureSha256": "b37c35511563bf89935efc73c813ee786bdf667aa95ecdd1924585d96dfce5fd",
+  "numericEscapes": [
+    {
+      "label": "Proof Date",
+      "type": "date",
+      "keys": [
+        {
+          "label": "Proof Date",
+          "trusted": true,
+          "repeat": false
+        },
+        {
+          "label": "Proof Date Date Expression",
+          "trusted": true,
+          "repeat": true
+        }
+      ],
+      "calendarClosed": true,
+      "viewStayedOpen": true,
+      "focusRestored": true,
+      "valueRetained": true,
+      "callbackUnchanged": true
+    },
+    {
+      "label": "Date and Time",
+      "type": "datetime-local",
+      "keys": [
+        {
+          "label": "Date and Time",
+          "trusted": true,
+          "repeat": false
+        },
+        {
+          "label": "Date and Time Date Expression",
+          "trusted": true,
+          "repeat": true
+        }
+      ],
+      "calendarClosed": true,
+      "viewStayedOpen": true,
+      "focusRestored": true,
+      "valueRetained": true,
+      "callbackUnchanged": true
+    }
+  ],
+  "provisional": [
+    {
+      "phrase": "tomorrow",
+      "labels": [
+        "TomorrowTue, Feb 1, 2028"
+      ]
+    },
+    {
+      "phrase": "in3days",
+      "labels": [
+        "Thu, Feb 3, 2028"
+      ]
+    },
+    {
+      "phrase": "next friday",
+      "labels": [
+        "Fri, Feb 4, 2028"
+      ]
+    },
+    {
+      "phrase": "25dec",
+      "labels": [
+        "Mon, Dec 25, 2028"
+      ]
+    },
+    {
+      "phrase": "in1h and10min",
+      "labels": [
+        "Mon, Jan 31, 2028, 11:45 AM"
+      ]
+    },
+    {
+      "phrase": "8am",
+      "labels": [
+        "Tue, Feb 1, 2028, 8:00 AM"
+      ]
+    },
+    {
+      "phrase": "tomorrow at10am",
+      "labels": [
+        "Tue, Feb 1, 2028, 10:00 AM"
+      ]
+    },
+    {
+      "phrase": "tomorrow at 10am",
+      "labels": [
+        "Tue, Feb 1, 2028, 10:00 AM"
+      ]
+    }
+  ],
+  "noMatches": [
+    {
+      "phrase": "2029-01-01",
+      "suggestions": 0,
+      "callbackAfterEnter": false
+    },
+    {
+      "phrase": "tomorrow at 25:00",
+      "suggestions": 0,
+      "callbackAfterEnter": false
+    },
+    {
+      "phrase": "tomorow at 10am",
+      "suggestions": 0,
+      "callbackAfterEnter": false
+    }
+  ],
+  "formPresets": [
+    "none",
+    "today",
+    "tomorrow",
+    "yesterday",
+    "weekday-2",
+    "weekday-3",
+    "weekday-4",
+    "weekday-5"
+  ],
+  "actionPresets": [
+    "none",
+    "now",
+    "today",
+    "tomorrow",
+    "yesterday",
+    "weekday-2",
+    "weekday-3",
+    "weekday-4",
+    "weekday-5"
+  ],
+  "formResult": {
+    "source": "Form",
+    "iso": "2028-01-31T16:00:00.000Z",
+    "fullDay": true,
+    "local": [
+      2028,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "timeZone": "Asia/Shanghai"
+  },
+  "formClear": {
+    "source": "Form",
+    "iso": null,
+    "fullDay": null,
+    "local": null,
+    "timeZone": "Asia/Shanghai"
+  },
+  "actionResult": {
+    "source": "Action",
+    "iso": "2028-02-01T02:00:00.000Z",
+    "fullDay": false,
+    "local": [
+      2028,
+      2,
+      1,
+      10,
+      0,
+      0,
+      0
+    ],
+    "timeZone": "Asia/Shanghai"
+  },
+  "actionClear": {
+    "source": "Action",
+    "iso": null,
+    "fullDay": null,
+    "local": null,
+    "timeZone": "Asia/Shanghai"
+  },
+  "wire": [
+    {
+      "kind": "fieldChanged",
+      "value": "2028-02-01"
+    },
+    {
+      "kind": "fieldChanged",
+      "value": null
+    },
+    {
+      "kind": "datePicked",
+      "value": "2028-02-01T02:00:00.000Z"
+    },
+    {
+      "kind": "datePicked",
+      "value": null
+    }
+  ],
+  "timedSuggestionSelectedWithReturn": true,
+  "inlineActionFocusRestored": true,
+  "runRemoved": true,
+  "workerRetired": true,
+  "workerWorkspaceRemoved": true,
+  "browserClosed": true,
+  "rootBootstrapObserved": true,
+  "exactSignedRenderer": true,
+  "simulatedPreloadBridge": true,
+  "physicalKeyboardObserved": false,
+  "nativeMacPopoverObserved": false,
+  "spokenVoiceOverObserved": false,
+  "wholeGoalComplete": false
+}

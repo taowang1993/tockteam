@@ -1,0 +1,167 @@
+{
+  "schema": "tockteam-current-signed-date-controls-and-ipad-readiness/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "package": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/signed-package.json",
+    "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37361910,
+    "sha256": "5456a63e8df4d934de238df8aeb7405441fc6fa782dfb80baedad0a80b03a3d4",
+    "headerSha256": "f0ae7627c2af9f573a8891aba62e51611444451321d2e42ed04c9a9556d52ca3"
+  },
+  "evidence": {
+    "observations.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-date-controls/evidence/observations.json",
+      "bytes": 8363,
+      "sha256": "51a8f7fa842f9fb3a89d624c6899e62d49ad84ab00b726ad93e3779f9d701db6"
+    },
+    "owned-headless-processes.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-date-controls/evidence/owned-headless-processes.json",
+      "bytes": 908,
+      "sha256": "0eb84cb4393117eb3e47f45926909ea3564673b96e0da056ca3d993aa3b9ff68"
+    },
+    "input-bindings.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-date-controls/evidence/input-bindings.json",
+      "bytes": 3178,
+      "sha256": "4dcb3e4246d2db509d0d7e9683106b8bb42df74025b155d94c15608362dae0b5"
+    },
+    "ipad-file-check.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-date-controls/evidence/ipad-file-check.json",
+      "bytes": 2041,
+      "sha256": "2ffadac729a4a22338963b43a9cee959ecb85838ac8d2e503b9f781572b88fdd"
+    }
+  },
+  "provisionalPhrases": 8,
+  "invalidPhrases": 3,
+  "workerCallbacks": 4,
+  "numericEscapeTypes": [
+    "date",
+    "datetime-local"
+  ],
+  "processesRetired": 7,
+  "browserAndProfileRemoved": true,
+  "exactSignedRendererAndWorker": true,
+  "simulatedPreloadBridge": true,
+  "physicalKeysVerified": false,
+  "nativeCalendarVerified": false,
+  "currentDateSourceContinuity": [
+    {
+      "path": "src/launcher.ts",
+      "sha256": "f08275596ae0183edcc703d5490042a4a5642d4f61151959a43346ad8ad231bf",
+      "bytes": 87349
+    },
+    {
+      "path": "src/user-raycast-date-expression.ts",
+      "sha256": "efbd86338ccdbed4d92c3d97ea96a7ec84abc6bfd5e62de5d2a397d971fe4d8e",
+      "bytes": 18316
+    },
+    {
+      "path": "src/user-raycast-date-renderer.ts",
+      "sha256": "6feee60f0948515cfcba8269086afb05af6c4c6f4838cd84d6c48b741ffcfc13",
+      "bytes": 16174
+    },
+    {
+      "path": "src/user-raycast-date.ts",
+      "sha256": "bf462edfca110ca58b1cafcd3dfa1eb272519445adffb57afecae2ae33565cae",
+      "bytes": 1797
+    }
+  ],
+  "changedSourcePathsSinceIpadStage": [
+    "src/user-raycast-alert-artwork.ts",
+    "src/user-raycast-child.ts",
+    "src/user-raycast-grid-content.ts",
+    "src/user-raycast-image-assets.ts",
+    "src/user-raycast-image-resource-target.ts",
+    "src/user-raycast-item-icon.ts",
+    "src/user-raycast-markdown-image-resources.ts"
+  ],
+  "originalTerminals": {
+    "headless": {
+      "id": 30197,
+      "chunk": "e53a82",
+      "exitCode": 0,
+      "consumed": true
+    },
+    "ipadFileCheck": {
+      "chunk": "9321c2",
+      "exitCode": 0,
+      "consumed": true
+    }
+  },
+  "ipadStage": {
+    "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+    "stage": {
+      "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/verified-stage.json",
+      "bytes": 6204,
+      "sha256": "ed2553c2421259dab6a85f8a585d72a716c496dc869f33dc4c9783b2a47be295"
+    },
+    "guide": {
+      "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/keyboard-focus-on-ipad.md",
+      "bytes": 1832,
+      "sha256": "ba9c0f1a7304a36987be90e34a9d899a9f1d124b0b3985fe0fb89e628cfb0886"
+    },
+    "config": "7172269f70c2b3dc4a40928250c89210b5c09ae6f28d02518af38284cc5e1b6a",
+    "protectedFiles": 17846,
+    "appLaunched": false,
+    "copyClaimed": false,
+    "sidecarObservedAtFileCheck": {
+      "name": "Sidecar Display",
+      "displayCount": 2,
+      "mirrored": false,
+      "primary": false
+    },
+    "priorChoicesCarriedForward": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "startedNewConfirmationEvidence": false,
+    "liveApprovalRequired": true,
+    "remaining": [
+      "Calendar Return and Escape",
+      "physical Escape and repeat from numeric fields",
+      "Actions search and Cancel focus",
+      "one keyboard confirmation and return focus",
+      "focus after choosing one enabled Calendar day",
+      "macOS Calendar popover behavior",
+      "normal quit and cleanup of the live session"
+    ]
+  },
+  "historical": {
+    "allDayAndRepeatConfirmation": {
+      "commit": "a29035fd2c833bad7b7b89dbd29068a4a5642330",
+      "path": ".beads/reports/2026-11-28-raycast-current-operator-preparation/sidecar-continuation-retry-live.json",
+      "bytes": 2611,
+      "sha256": "ca9383df9b57ae2acbfafbfc1a98d919d94a35245a26f04cecc7df29e5c93f72"
+    },
+    "timedActionDate": {
+      "commit": "75a7496c7c0c9ed2da16e2cea20df13259f29a56",
+      "path": ".beads/reports/2026-11-30-raycast-timed-ipad-result/proof.json",
+      "bytes": 3697,
+      "sha256": "0fb817fe2c75e34a3e4a1043d2356068ad6d5b732c68e12faec902ba699b4f9a"
+    },
+    "spokenVoiceOver": {
+      "commit": "91a70d4a46f2c227a958df3183fe4283b5c65333",
+      "path": ".beads/reports/2026-11-28-raycast-current-operator-preparation/sidecar-voiceover-acceptance.json",
+      "bytes": 1145,
+      "sha256": "458196c980583728ce2017a07150bb61e7aad908179ee7da61255c85fe68cb87"
+    },
+    "installedMacDates": {
+      "commit": "9b2897a7a57d7dfeae1fdb510c8f60e57bcb895f",
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-date-controls/proof.json",
+      "bytes": 4308,
+      "sha256": "272acef87299a62c314dfbaa9a189a5fc68cfcabb5026ad63697f594aac01c4b"
+    }
+  },
+  "itemsClosed": 0,
+  "wholeGoalComplete": false
+}

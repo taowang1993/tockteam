@@ -1,0 +1,29 @@
+{
+  "schema": "owned-signed-date-suggestions-headless-watch/v1",
+  "runner": "/private/var/tmp/tockteam-current-date-controls.noindex-5V4fks/check-signed-date-suggestions.mjs",
+  "runnerSHA256": "f5b5a64f26fca361043a74c6729bb3255f61f88bf6780298676044977e81e431",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "spawnError": null,
+  "stopReason": null,
+  "stopFailure": null,
+  "actorCount": 7,
+  "observedMockKeychainHeadlessBrowser": true,
+  "observedBrowser": {
+    "pid": 18327,
+    "ppid": 18310,
+    "pgid": 18327
+  },
+  "remaining": [],
+  "securityAgentAtEnd": false,
+  "logs": {
+    "stdout": "/private/var/tmp/tockteam-current-date-controls.noindex-5V4fks/watch-ZsJQ9V/stdout.log",
+    "stderr": "/private/var/tmp/tockteam-current-date-controls.noindex-5V4fks/watch-ZsJQ9V/stderr.log"
+  },
+  "cleanup": {
+    "originalChildClosed": true,
+    "ownedGroupRetirementCallCompleted": true
+  }
+}
