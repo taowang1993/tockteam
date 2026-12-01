@@ -1,0 +1,110 @@
+{
+  "schema": "tockteam-ed10-opt-in-suite-run/v1",
+  "target": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "group": "local",
+  "passed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "childGroupRetired": true,
+  "counts": {
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "path": "tests/raycast-compatibility-matrix.test.ts",
+      "name": "optional local research samples match pinned source and command blobs without executing them",
+      "priorGroup": "local",
+      "sourceSha256": "e5dd0a592901e35eae2a8a26c319b88b1add758a74364b453d614cb4ddbef6a7"
+    },
+    {
+      "path": "tests/tocktutor-graph-capture-handoff.test.ts",
+      "name": "the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts",
+      "priorGroup": "local",
+      "sourceSha256": "cab8e17b306384214d226056e1c5b27b85e8f58c295bb874a48f652e870c8172"
+    },
+    {
+      "path": "tests/trusted-raycast-activation.test.ts",
+      "name": "Host activation remains live beyond fetch body timeout and disposal revokes it",
+      "priorGroup": "local",
+      "sourceSha256": "4353628f74a304ce64be5bc0ef2631b74ebc826fb431d767f8820568f3c1b099"
+    },
+    {
+      "path": "tests/trusted-raycast-package-contract.test.ts",
+      "name": "configured archive preserves all 35 source files and notice/dependency inventory",
+      "priorGroup": "local",
+      "sourceSha256": "cc3bf4423e1c4052ca992a1dce96fad2981a900eafd99a43cbe34a2f5c8b07e6"
+    }
+  ],
+  "missing": [],
+  "command": {
+    "executable": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-timeout=345000",
+      "--test-concurrency=4",
+      "--test-reporter=tap",
+      "--test-name-pattern=^(?:optional local research samples match pinned source and command blobs without executing them|the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts|Host activation remains live beyond fetch body timeout and disposal revokes it|configured archive preserves all 35 source files and notice/dependency inventory)$",
+      "tests/raycast-compatibility-matrix.test.ts",
+      "tests/tocktutor-graph-capture-handoff.test.ts",
+      "tests/trusted-raycast-activation.test.ts",
+      "tests/trusted-raycast-package-contract.test.ts"
+    ],
+    "cwd": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/source",
+    "homePreserved": true,
+    "networkMode": "offline configuration; selected tests only"
+  },
+  "priorRuns": [
+    {
+      "group": "local",
+      "config": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/current-optional-local.json",
+        "sha256": "ef45f06250c2dcd56f5e3b24dd702c5c3ab2248c4488909006a392e590c29e17"
+      },
+      "result": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-local-mNGHu9/result.json",
+        "sha256": "59b0bec017e956eac3a98f225725e2c5abe2a9cc78de3575a26a795cf8c4f8a7"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-local-mNGHu9/suite.tap",
+        "sha256": "489a5b53d440a7fa3cf1d7aaf877f2754073014fdfb008f255748a4b0f6aa17e"
+      },
+      "count": 4
+    }
+  ],
+  "currentDefault": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/suite/evidence/suite-2026-12-01T14-24-43-017Z.json",
+    "sha256": "6df214c374e7cc8133c4b07df96fe605c8c096285eaa0cd93633648bcb887ee5",
+    "knownUnrelatedFailures": [
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "accounts for every gallery and supplemental capture without stale links"
+    ]
+  },
+  "tap": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/opt-ins/run-local-6ihHMn/suite.tap",
+    "sha256": "7e13a127f153581c9723066afcd4302a66b0e3a0d149b702ebe35963f9199909"
+  },
+  "stderr": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/opt-ins/run-local-6ihHMn/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tmp": {
+    "path": "/private/var/tmp/tt-root.noindex-VT1CrK",
+    "device": 16777234,
+    "inode": 760212137,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16832,
+    "entries": 0,
+    "disposition": "Retain for outer owned cleanup after its process observation"
+  }
+}

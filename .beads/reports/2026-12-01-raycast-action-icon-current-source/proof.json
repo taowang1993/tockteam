@@ -1,0 +1,122 @@
+{
+  "schema": "tockteam-current-action-icon-release-verification/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "source": {
+    "tally": {
+      "total": 7687,
+      "pass": 7676,
+      "skip": 11,
+      "fail": 0,
+      "held": [
+        "tests/tocktutor-graph-validation-contrast.test.ts",
+        "tests/trusted-raycast-native-effects.test.ts",
+        "tests/user-raycast-menu-build.test.ts"
+      ]
+    },
+    "selectedFiles": 1084,
+    "checkoutInputs": 120,
+    "citedPassingCases": 250,
+    "releaseTests": 38,
+    "observedOptInProcessesRetired": 256,
+    "artifacts": {
+      "reconciled": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/default-suite-reconciliation.json",
+        "bytes": 3622,
+        "sha256": "01b4df6eb2c58c34492d567326efcb60dcd5c32774decfbe75425320265d3b2a"
+      },
+      "suite": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/default-suite-result.json",
+        "bytes": 7840,
+        "sha256": "6df214c374e7cc8133c4b07df96fe605c8c096285eaa0cd93633648bcb887ee5"
+      },
+      "suiteMonitor": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/default-suite-monitor.json.gz",
+        "bytes": 32512,
+        "sha256": "1d91232814a8e534321352a3a5da14e3d3c0663445d7862b02e59d659162736e"
+      },
+      "defaultTap": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/default-suite.tap.gz",
+        "bytes": 367212,
+        "sha256": "a38a4c600ee750a93481cd4892b4ec4c36052af6a07ee17e1659a998e2fd93d0"
+      },
+      "checkoutTap": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/checkout-controls.tap.gz",
+        "bytes": 293,
+        "sha256": "a290a29a92b8d06a4ed4bce20ad9cd08ab5247be8ac5c8e83ae597e757934d3c"
+      },
+      "checkoutResult": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/checkout-controls-result.json",
+        "bytes": 33275,
+        "sha256": "d2ce1da7c5c90057d1b66f06a66a3bd0b483aaa70c49ee0861d9a821d759a67e"
+      },
+      "checkoutMonitor": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/checkout-controls-monitor.json",
+        "bytes": 5460,
+        "sha256": "10327324ac98c337bb9e0769d853503d548d0aba70fcfbb289db63d16b02cbb0"
+      },
+      "plan": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/opt-in-plan.json",
+        "bytes": 20420,
+        "sha256": "f9eabc046498111cb9c1aded94a323d467251061ef66822201b98c2eef97ac9b"
+      },
+      "optIn": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/opt-in-proof.json",
+        "bytes": 17706,
+        "sha256": "25dd3091206bd0dc65f2ff8301400d923cf6ab4986467a7cd14bd289b2f206dd"
+      },
+      "coordinates": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/current-citation-coordinates.json",
+        "bytes": 221480,
+        "sha256": "e1fff617424b7e05c44b7eff9188e74c854926ec9418c853b30fdf0a0d9f001b"
+      },
+      "cited": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/current-cited-tests.json",
+        "bytes": 95670,
+        "sha256": "410ea8d541b71bee01e91d9fc5ea71f64e7acf91a9ca4e1e2e9160373eaab639"
+      },
+      "replacementTests": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/current-image-renderer-replacement-tests.json",
+        "bytes": 972,
+        "sha256": "fa8bcc6f92b58016072344642980e6de8feea5b7d4b9477b8f84d8b46471e1ec"
+      },
+      "cache": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/test-cache-cleanup.json",
+        "bytes": 191,
+        "sha256": "21b05592ea06df038fc8b0d3b3c21a7aed131c7d07cbe93ce185476dc97ad5ac"
+      }
+    }
+  },
+  "installed": {
+    "proof": {
+      "path": ".beads/reports/2026-12-01-raycast-current-action-icon-signed-installed/proof.json",
+      "bytes": 15092,
+      "sha256": "b139c2a99b4d3ba8b7e0de36c1710cf4aeae94df2f2801c4a5be95097c389547",
+      "revision": "7c2825ea6942abe38fd835674d23811a94e553d3"
+    },
+    "scope": "inactive private app and reviewed fixtures",
+    "commands": {
+      "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/command-outcomes.json",
+      "bytes": 40458,
+      "sha256": "02939ff8a008a5735ad22acb41212bde2cb28a2d73900116fc5fa94eb29da02c"
+    },
+    "scenarios": 15,
+    "quits": 5,
+    "retiredProcesses": 838
+  },
+  "citations": {
+    "links": 629,
+    "anchors": 510,
+    "files": 217,
+    "exactTextAnchors": 505,
+    "reviewedReplacements": 5,
+    "shiftedSince8D": 20
+  },
+  "normalDistributionSigning": false,
+  "humanAcceptance": false,
+  "wholeGoalComplete": false,
+  "report": {
+    "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/report.md",
+    "bytes": 1809,
+    "sha256": "5375de19bd6ea3ddce7ed6d9319b10540839e26bea5b86ff7f1a89c118da6c07"
+  }
+}

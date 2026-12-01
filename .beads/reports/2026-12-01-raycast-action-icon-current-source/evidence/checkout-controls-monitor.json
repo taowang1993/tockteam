@@ -1,0 +1,198 @@
+{
+  "phase": "current-action-icon-checkout-controls",
+  "configDigest": "190716aa3c26d48822a9cc003725831aaa7111e5d250265efa5512b471890e38",
+  "worker": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/suite/verify-current-checkout-controls.mjs",
+  "workerSha256": "8162f4ef16e5d2235f72a2cbcb4e48a7e1f9ee175f16bd98856616ca96f07f91",
+  "arguments": [
+    "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/suite/suite-preparation.json",
+    "5906279329d45c3c5da4ad9ec7952275d1e3414384fab8c2689645a87c4b9ff8",
+    "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/suite/evidence/suite-2026-12-01T14-24-43-017Z.json",
+    "6df214c374e7cc8133c4b07df96fe605c8c096285eaa0cd93633648bcb887ee5",
+    "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/suite/evidence/suite-2026-12-01T14-24-43-017Z.tap",
+    "ca9f54c36b6fd379989bec4d88bb214a0317106671ca64ee70f46446028ef9c1",
+    "--run"
+  ],
+  "started": "2026-12-01T14:32:36.079Z",
+  "ended": "2026-12-01T14:32:45.124Z",
+  "folder": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-checkout-controls-wWuJdb",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-LQ9LhH",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 23,
+  "actors": [
+    {
+      "pid": 80871,
+      "ppid": 80862,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:36 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 80875,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:36 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 80893,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:36 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 80916,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:36 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 80936,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:37 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 80956,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:37 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 80978,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:37 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 81004,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:37 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 81025,
+      "ppid": 80871,
+      "pgid": 81025,
+      "start": "Tue Dec  1 22:32:37 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 81027,
+      "ppid": 81025,
+      "pgid": 81025,
+      "start": "Tue Dec  1 22:32:37 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 81028,
+      "ppid": 81025,
+      "pgid": 81025,
+      "start": "Tue Dec  1 22:32:37 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 81032,
+      "ppid": 81027,
+      "pgid": 81032,
+      "start": "Tue Dec  1 22:32:38 2026",
+      "program": "/private/var/tmp/tt-checkout-controls-tmp-1xO7DR/tockteam-historical-IfKFsd/node"
+    },
+    {
+      "pid": 81037,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:38 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 81045,
+      "ppid": 81032,
+      "pgid": 81032,
+      "start": "Tue Dec  1 22:32:39 2026",
+      "program": "/private/var/tmp/tt-checkout-controls-tmp-1xO7DR/tockteam-historical-IfKFsd/node"
+    },
+    {
+      "pid": 81046,
+      "ppid": 81045,
+      "pgid": 81032,
+      "start": "Tue Dec  1 22:32:39 2026",
+      "program": "/private/var/tmp/tt-checkout-controls-tmp-1xO7DR/tockteam-historical-IfKFsd/node"
+    },
+    {
+      "pid": 81089,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 81103,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:43 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 81127,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:43 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 81153,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:43 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 81176,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:44 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 81201,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:44 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 81227,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:44 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 81245,
+      "ppid": 80871,
+      "pgid": 80871,
+      "start": "Tue Dec  1 22:32:44 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-checkout-controls-wWuJdb/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-checkout-controls-wWuJdb/stderr.log"
+}

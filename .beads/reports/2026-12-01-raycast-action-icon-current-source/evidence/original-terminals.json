@@ -1,0 +1,26 @@
+{
+  "core": {
+    "receipt": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-opt-in-core-wKuq1B/session.json",
+    "receiptSha": "6c5f5a34d3293e7d189232451b981b177ae1a192f530398756246888c74162f5",
+    "originalExit": 0,
+    "actors": 94
+  },
+  "local": {
+    "receipt": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-opt-in-local-nAMMpC/session.json",
+    "receiptSha": "e9e68c2ab06f43d79378c8cd6ebb784fdbcb3e45de38d6a58ba210e37c8f388f",
+    "originalExit": 0,
+    "actors": 107
+  },
+  "artwork": {
+    "receipt": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-opt-in-artwork-YZB9Xu/session.json",
+    "receiptSha": "7a027772c42892936ad6002e70be4fe79aa9b7a47f0628c8b2b8c6908e0160ba",
+    "originalExit": 0,
+    "actors": 36
+  },
+  "bundled": {
+    "receipt": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-opt-in-bundled-upjmng/session.json",
+    "receiptSha": "9121dd375e5f168ac60530e86355f352a0c4794ee9b04c1091009e04093763c5",
+    "originalExit": 0,
+    "actors": 19
+  }
+}

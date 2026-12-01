@@ -7447,6 +7447,28 @@
       },
       "observation": "Exact signed renderer in light and dark and all 15 inactive installed cases passed. Both builds matched. Strict ad hoc signature and archive readback passed.",
       "limit": "Full source suite for this revision, normal distribution signing, live integrations and hands-on release acceptance remain open."
+    },
+    "current-c6c4-source-and-citation-release-evidence": {
+      "sourceRevision": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+      "clauses": [
+        15,
+        50,
+        111,
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "tier": "current-source-signed-inactive-and-citation-readback",
+      "status": "verified-bounded-release-evidence",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/proof.json",
+        "bytes": 5051,
+        "sha256": "8ab8d9e2d7f87214b17c67e002371d8e03ea9b5ff5dbfc5aadb87fdc6fa2819e"
+      },
+      "observation": "7,676 source passes, 250 cited cases and 629 mapped citations. Both reproducible builds and all 15 inactive installations match this revision.",
+      "limit": "Normal distribution signing, live integrations and hands-on acceptance remain open."
     }
   },
   "clauses": [
@@ -8479,7 +8501,8 @@
       "otherReceipts": [
         "finder-component-pixels",
         "dark-artwork-projection-regression-corrected",
-        "current-d9fd-source-citations"
+        "current-d9fd-source-citations",
+        "current-c6c4-source-and-citation-release-evidence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10968,7 +10991,8 @@
         "retained-eight-action-finite-acceptances",
         "signed-bundled-translate-copy-78aa",
         "destructive-action-symbol-warning-color",
-        "current-c6c4-signed-action-icon-and-inactive-installed"
+        "current-c6c4-signed-action-icon-and-inactive-installed",
+        "current-c6c4-source-and-citation-release-evidence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15943,7 +15967,8 @@
         "signed-3083-installed-tag-picker-dark-artwork",
         "dark-artwork-projection-regression-corrected",
         "destructive-action-symbol-warning-color",
-        "current-c6c4-signed-action-icon-and-inactive-installed"
+        "current-c6c4-signed-action-icon-and-inactive-installed",
+        "current-c6c4-source-and-citation-release-evidence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17030,7 +17055,8 @@
         "current-signed-release-records-ed10e7fb",
         "current-dd11-pinned-command-coverage",
         "current-8d52-measured-release-reference-index",
-        "current-c6c4-signed-action-icon-and-inactive-installed"
+        "current-c6c4-signed-action-icon-and-inactive-installed",
+        "current-c6c4-source-and-citation-release-evidence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17116,7 +17142,8 @@
         "signed-dd11-vscode-private-projects-runtime",
         "current-dd11-pinned-command-coverage",
         "current-8d52-measured-release-reference-index",
-        "current-c6c4-signed-action-icon-and-inactive-installed"
+        "current-c6c4-signed-action-icon-and-inactive-installed",
+        "current-c6c4-source-and-citation-release-evidence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17215,7 +17242,8 @@
         "selected-text-current-source-and-reproducible-build",
         "current-8d52-signed-controlled-install-and-citations",
         "current-8d52-measured-release-reference-index",
-        "current-c6c4-signed-action-icon-and-inactive-installed"
+        "current-c6c4-signed-action-icon-and-inactive-installed",
+        "current-c6c4-source-and-citation-release-evidence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17318,7 +17346,8 @@
         "corrected-artwork-release-reference-index",
         "current-8d52-signed-controlled-install-and-citations",
         "current-8d52-measured-release-reference-index",
-        "current-c6c4-signed-action-icon-and-inactive-installed"
+        "current-c6c4-signed-action-icon-and-inactive-installed",
+        "current-c6c4-source-and-citation-release-evidence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17417,7 +17446,8 @@
         "current-d9fd-source-citations",
         "current-8d52-signed-controlled-install-and-citations",
         "current-8d52-measured-release-reference-index",
-        "current-c6c4-signed-action-icon-and-inactive-installed"
+        "current-c6c4-signed-action-icon-and-inactive-installed",
+        "current-c6c4-source-and-citation-release-evidence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20093,13 +20123,20 @@
       "source": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
       "receipts": [
         "destructive-action-symbol-warning-color",
-        "current-c6c4-signed-action-icon-and-inactive-installed"
+        "current-c6c4-signed-action-icon-and-inactive-installed",
+        "current-c6c4-source-and-citation-release-evidence"
       ],
       "signedMacPackageAt": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
       "installedAtThisSource": true,
-      "fullSuiteAtThisSource": false,
+      "fullSuiteAtThisSource": true,
       "normalReleaseIdentityExercised": false,
-      "wholeGoalComplete": false
+      "wholeGoalComplete": false,
+      "citationsBoundToThisSource": true,
+      "releaseEvidenceAtThisSource": {
+        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/proof.json",
+        "bytes": 5051,
+        "sha256": "8ab8d9e2d7f87214b17c67e002371d8e03ea9b5ff5dbfc5aadb87fdc6fa2819e"
+      }
     },
     "previousSignedVerification": {
       "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",

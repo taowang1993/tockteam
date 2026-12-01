@@ -1,0 +1,117 @@
+{
+  "schema": "tockteam-ed10-opt-in-suite-run/v1",
+  "target": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "group": "artwork",
+  "passed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "childGroupRetired": true,
+  "counts": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "path": "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+      "name": "native menu artwork decodes and paints bounded pixels by appearance",
+      "priorGroup": "artwork",
+      "sourceSha256": "7f4e71e3ba798b5a66e2b3ced5b8d16ced664c3e6eb37c15f3b91dabca091483"
+    },
+    {
+      "path": "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+      "name": "fixed first-party SVG arcs Sink pixel coverage",
+      "priorGroup": "artwork",
+      "sourceSha256": "1ab0ba0675e9c141f5ec3241c83f4279ea03e406ad0f1a97948efd2d74fc9808"
+    },
+    {
+      "path": "tests/user-raycast-svg-curved-outline-native.test.ts",
+      "name": "opt-in fixed CoreGraphics path geometry is captured without rendering",
+      "priorGroup": "artwork",
+      "sourceSha256": "541dc1adb57e92a3daf8404cdf816e099f793134021005954ccef3d643f29a42"
+    },
+    {
+      "path": "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "name": "opt-in fixed first-party CoreGraphics fill coverage characterization",
+      "priorGroup": "artwork",
+      "sourceSha256": "8f497f80c701c2123ba7f4cf039c40144d86f48d91b24d68dafa89fa2eb9ef84"
+    },
+    {
+      "path": "tests/user-raycast-svg-text-render-native.test.ts",
+      "name": "first-party SVG text produces native pixels through the Host walker",
+      "priorGroup": "artwork",
+      "sourceSha256": "f06c566922b6aa2285b72dde0449d9395480f003da9f9ed88157a66d32206955"
+    }
+  ],
+  "missing": [],
+  "command": {
+    "executable": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-timeout=90000",
+      "--test-concurrency=4",
+      "--test-reporter=tap",
+      "--test-name-pattern=^(?:native menu artwork decodes and paints bounded pixels by appearance|fixed first-party SVG arcs Sink pixel coverage|opt-in fixed CoreGraphics path geometry is captured without rendering|opt-in fixed first-party CoreGraphics fill coverage characterization|first-party SVG text produces native pixels through the Host walker)$",
+      "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+      "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+      "tests/user-raycast-svg-curved-outline-native.test.ts",
+      "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+      "tests/user-raycast-svg-text-render-native.test.ts"
+    ],
+    "cwd": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/source",
+    "homePreserved": true,
+    "networkMode": "offline configuration; selected tests only"
+  },
+  "priorRuns": [
+    {
+      "group": "artwork",
+      "config": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/current-optional-artwork.json",
+        "sha256": "4eff4b3064c0b1f9416760306e2a6de54beeb670fe9d0ef4ed4451e54885f836"
+      },
+      "result": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-artwork-7e22Xv/result.json",
+        "sha256": "dbc1bdf13eaae16133ef4ea0146bab95ff2b3cbadc265dcb61d3ff7071cb054f"
+      },
+      "tap": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/raycast-picker-compatibility.noindex-zJ1HXx/run-artwork-7e22Xv/suite.tap",
+        "sha256": "1a87e9847f0b45d9ca066f0affc4260427ebd00e45e25d072513f0cf6d087b9a"
+      },
+      "count": 5
+    }
+  ],
+  "currentDefault": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/suite/evidence/suite-2026-12-01T14-24-43-017Z.json",
+    "sha256": "6df214c374e7cc8133c4b07df96fe605c8c096285eaa0cd93633648bcb887ee5",
+    "knownUnrelatedFailures": [
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "accounts for every gallery and supplemental capture without stale links"
+    ]
+  },
+  "tap": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/opt-ins/run-artwork-J2JYzg/suite.tap",
+    "sha256": "40efd194faab4fb036d72e15b9591f2667a5c762868c4d8cbaf309784890cdec"
+  },
+  "stderr": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/opt-ins/run-artwork-J2JYzg/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tmp": {
+    "path": "/private/var/tmp/tt-root.noindex-h4Opbf",
+    "device": 16777234,
+    "inode": 760212125,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16832,
+    "entries": 0,
+    "disposition": "Retain for outer owned cleanup after its process observation"
+  }
+}

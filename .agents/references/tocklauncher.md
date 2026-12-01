@@ -15,9 +15,9 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 The current compatibility ledger covers 37 Tinycast groups and 131 clauses. Desktop and installed observations each cover 124 clauses. The tracker has 15 unfinished compatibility items and 18 unfinished items overall. [Compatibility Ledger](../../.beads/reports/launcher-current-clause-reconciliation/report.md)
 
-The current macOS arm64 candidate 8d526576 has 7,675 passing source cases, 11 skips and three held test files. All 629 Tinycast links resolve and all 250 cited cases passed. [Current Release Evidence](../../.beads/reports/2026-12-01-raycast-8d52-release-index/report.md)
+The current macOS arm64 candidate c6c4b2d3 has 7,676 passing source cases, 11 skips and three held test files. All 629 Tinycast references map to current source and all 250 cited cases passed. [Current Release Evidence](../../.beads/reports/2026-12-01-raycast-action-icon-current-source/report.md)
 
-All 15 controlled installed scenarios met their expected outcomes across four disposable installations. Five app sessions quit normally, all 853 observed processes retired, and both default link handlers matched. [Per-Command Results](../../.beads/reports/2026-12-01-raycast-8d52-release-index/command-outcomes.json)
+All 15 controlled installed scenarios met their expected outcomes across four disposable installations. Five app sessions quit normally, all 838 observed processes retired, and both default link handlers matched. [Per-Command Results](../../.beads/reports/2026-12-01-raycast-action-icon-current-source/command-outcomes.json)
 
 Sidecar recorded one **Date and Time** callback from **Pick Action Date** and cleaned up after normal quit. The user accepted the spoken portion of the earlier iPad VoiceOver check. The keyboard focus check, combined Preferences and Search Fallback check, and command-link checks are prepared. [Timed Date Result](../../.beads/reports/2026-11-30-raycast-timed-ipad-result/report.md) · [Keyboard Focus Check](../../.beads/reports/2026-12-01-raycast-combined-ipad-focus/report.md) · [Preferences and Fallback](../../.beads/reports/2026-12-01-raycast-dd11-preferences-fallback-preparation/proof.json) · [Command-Link Readiness](../../.beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/command-link-proof.json)
 
@@ -274,7 +274,7 @@ On `39ccba43`, the default browser received the current Open, legacy Open, and D
 
 ### Measured Installed Raycast Commands
 
-The current matrix records boot, rendering, actions and effects for three bundled commands and 12 pinned commands from nine reviewed builds. Nine reviewed commands reached Ready and produced the recorded fixture or guard result. Slack, Notion and Spotify stopped before Ready at the credential check. The separate Linear build exceeded the installed file and payload limits. [Pinned Command Coverage](../../.beads/reports/2026-12-01-raycast-dd11-release-index/pinned-command-coverage.json) · [Per-Command Evidence](../../.beads/reports/2026-12-01-raycast-dd11-installed-matrix/report.md)
+The c6c4b2d3 matrix records the controlled results for three bundled commands and 12 commands from nine reviewed builds. Their records show fixture responses or the expected guard result. The separate Linear build exceeded the installed file and payload limits. [Per-Command Evidence](../../.beads/reports/2026-12-01-raycast-action-icon-current-source/command-outcomes.json)
 
 The earlier `ed10e7fb` matrix passed 15 controlled scenarios across four disposable installations. It records boot, rendering, action and effect for each of the three bundled commands and 12 reviewed commands. The fixtures supplied their own data and recorded when native actions or credentials were refused. Physical keyboard, live Mac integration, provider authorization and normal release signing remain open. [Earlier Installed Compatibility Checks](../../.beads/reports/2026-12-01-raycast-ed10-installed-matrix/report.md)
 

@@ -2,7 +2,7 @@
 
 ## Current macOS Candidate
 
-The 8d526576 release reference links the current source results, two matching builds, package and notice checks, and 15 installed command outcomes. The command records include fixture effects and expected refusals. Live, provider and signing acceptance remain open. [Current Release Evidence](../2026-12-01-raycast-8d52-release-index/report.md)
+The c6c4b2d3 release index connects 7,676 source passes, two matching builds, 51 carried-forward notice files, 629 citation links and 15 installed command outcomes. It records 11 skips, three held files, and the remaining live and hands-on acceptance. [Current Release Evidence](../2026-12-01-raycast-action-icon-current-source/report.md)
 
 ## December 1 Corrected Candidate
 
