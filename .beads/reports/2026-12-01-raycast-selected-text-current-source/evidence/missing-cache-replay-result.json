@@ -1,0 +1,1539 @@
+{
+  "target": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "scope": "Preserved default failures with one missing scratch parent directory, rechecked against the same current-source files after the original tests retired.",
+  "originalDefault": {
+    "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/suite/evidence/suite-2026-12-01T10-54-56-292Z.json",
+    "bytes": 7710,
+    "sha256": "44a872701ee40731510c96b07ab9be9b5af74faf83d7cb70257d3ef0a776ea0f"
+  },
+  "originalTap": {
+    "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/suite/evidence/suite-2026-12-01T10-54-56-292Z.tap",
+    "bytes": 2350288,
+    "sha256": "5715e364c137682d0bdda32d0ffd8a6dfc00f69cde75931a7fb3f3a5f29b350a"
+  },
+  "failures": [
+    {
+      "name": "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "path": "tests/historical-runner.test.ts",
+      "line": 1533,
+      "kind": "checkout"
+    },
+    {
+      "name": "Build Storage proof fixtures expose safe public activity and refuse profile reuse",
+      "path": "tests/raycast-build-storage-proof-scene.test.ts",
+      "line": 12482,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "packaged image fixture admits its command and resolves its approved asset",
+      "path": "tests/raycast-image-proof-scene.test.ts",
+      "line": 12687,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "packaged image fixture rejects outside URLs before creating any files",
+      "path": "tests/raycast-image-proof-scene.test.ts",
+      "line": 12704,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "the packaged Action Panel fixture supplies distinct image sources and its own callback",
+      "path": "tests/raycast-image-proof-scene.test.ts",
+      "line": 12723,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "packaged image server serves only the declared PNG and closes its own connections",
+      "path": "tests/raycast-image-proof-scene.test.ts",
+      "line": 12742,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "the wider raster proof uses an owned JPEG, inline GIF, and a fixed WebP endpoint",
+      "path": "tests/raycast-image-proof-scene.test.ts",
+      "line": 12761,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "a failure after real prepared adoption retires the claimed copy before runtime supervision",
+      "path": "tests/raycast-owned-application-open-installation.test.ts",
+      "line": 13224,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "prelaunch cleanup preserves a changed adopted copy and records its cleanup failure",
+      "path": "tests/raycast-owned-application-open-installation.test.ts",
+      "line": 13244,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "writer and repeatable reader round-trip the inert prepared installation without claiming or recopying",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14093,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "native timeout preparation bindings round-trip the inert observer file",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14114,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "owner-close",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14136,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "replacement",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14157,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "both",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14178,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "native interruption preparation bindings round-trip all inert observer variants",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14199,
+      "kind": "parent"
+    },
+    {
+      "name": "native interruption with omitted observer",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14210,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "observer without native interruption",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14231,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "false native interruption marker",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14252,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "empty native interruption marker",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14273,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "unknown native interruption marker",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14294,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "timeout and interruption markers together",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14315,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "unexpected interruption binding field",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14336,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "native interruption reuses strict observer digest validation",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14357,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "writer rejects incomplete, malformed, conflicting, or stray native interruption bindings",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14378,
+      "kind": "parent"
+    },
+    {
+      "name": "native timeout with omitted observer",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14389,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "observer without native timeout",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14410,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "false timeout marker",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14431,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "unexpected binding field",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14452,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "observer with a different basename",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14473,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "observer path is not absolute",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14494,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "observer byte count is zero",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14515,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "observer byte count exceeds eight MiB",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14536,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "observer digest is not lowercase hexadecimal SHA-256",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14557,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "observer identity is missing a required key",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14578,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "observer identity contains a non-unsigned decimal value",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14599,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "observer identity value is not a string",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14620,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "observer identity byte size differs from the byte count",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14641,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "writer rejects incomplete, malformed, false, or stray native timeout preparation bindings",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14662,
+      "kind": "parent"
+    },
+    {
+      "name": "reader rejects changed native observer bindings after preparation",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14672,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "reader rejects a wrong digest, binding, input root, or source snapshot",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14693,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "reader rejects a changed protected path inventory and a changed protected file",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14714,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "profile bytes changed",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14736,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "fixture bytes changed",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14757,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "reader detects profile and first-party fixture byte changes",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14778,
+      "kind": "parent"
+    },
+    {
+      "name": "profile replacement",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14789,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "fixture replacement",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14810,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "reader detects byte-identical profile or fixture replacement by inode",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14831,
+      "kind": "parent"
+    },
+    {
+      "name": "reader refuses a foreign output entry and preserves its sentinel",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14841,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "manifest replaced with different bytes",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14863,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "byte-identical manifest replacement",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14884,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "manifest symlink",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14905,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "manifest hard link",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14926,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "manifest mode changed to non-private",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14947,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "oversized manifest",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14968,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "reader rejects a replaced, symlinked, hard-linked, or oversized manifest",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14989,
+      "kind": "parent"
+    },
+    {
+      "name": "reader rejects an unknown manifest field even when the caller refreshes its digest",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14999,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "preference-picker preparation publishes a sealed profile, exact fixture identity, and handoff reference",
+      "path": "tests/raycast-owned-preference-picker-preparation.test.ts",
+      "line": 15068,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "preference-picker preparation rejects extra inputs and changed capability identity",
+      "path": "tests/raycast-owned-preference-picker-preparation.test.ts",
+      "line": 15086,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "preference-picker reader rejects changed profile, source bindings, or a consumed installation handoff",
+      "path": "tests/raycast-owned-preference-picker-preparation.test.ts",
+      "line": 15106,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "preference-picker staging rejects symlinks, hard links, and a claimed install reference",
+      "path": "tests/raycast-owned-preference-picker-preparation.test.ts",
+      "line": 15126,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "packaged icon editor proof admits a direct signed app or one disposable installation",
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "line": 15446,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "packaged owned window close admits a direct signed app or one disposable installation",
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "line": 15489,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "packaged command nicknames admit a direct signed app or one disposable installation",
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "line": 15562,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "packaged command visibility and order admit a direct signed app or one disposable installation",
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "line": 15581,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "packaged bundled inputs read identities only for reviewed archive digests",
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "line": 15630,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "only the four installed command scenes accept the archived matrix receipt location",
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "line": 15703,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "actual preference-picker CLI census failure after prepared install adoption retires only the app",
+      "path": "tests/raycast-preference-picker-prelaunch.test.ts",
+      "line": 16203,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "actual preference-picker CLI first phase failure after prepared install adoption records cleanup",
+      "path": "tests/raycast-preference-picker-prelaunch.test.ts",
+      "line": 16222,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "file-only staging seals a real private-install handoff without starting an app",
+      "path": "tests/raycast-preference-picker-stage-lifecycle.test.ts",
+      "line": 16339,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "a fixture-preparation failure removes its installed copy and retains a durable profile receipt",
+      "path": "tests/raycast-preference-picker-stage-lifecycle.test.ts",
+      "line": 16357,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "a publication failure adopts its sealed handoff for cleanup and preserves the colliding file",
+      "path": "tests/raycast-preference-picker-stage-lifecycle.test.ts",
+      "line": 16377,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "a failure before runtime supervision retires the adopted copy and keeps the prepared profile",
+      "path": "tests/raycast-preference-picker-stage-lifecycle.test.ts",
+      "line": 16397,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "a changed preparation root is held without deletion or writes into its replacement",
+      "path": "tests/raycast-preference-picker-stage-lifecycle.test.ts",
+      "line": 16417,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "private bundle fingerprint gives a stable sorted inventory for an independent copy",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16449,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "private bundle digest covers executable bytes, modes, and symlink targets independently of ASAR",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16467,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "private bundle fingerprint rejects noncanonical roots, escaping links, and special files",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16487,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "private bundle fingerprint rejects a file changed while sealing and closes its descriptor",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16507,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "private bundle fingerprint rejects a directory changed while sealing",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16527,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "private bundle fingerprint preserves its legacy format while bounding large-file reads",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16547,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "private bundle cache reuses unchanged bytes while retaining tree custody checks",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16567,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "private bundle snapshots retain full modes and metadata from the sealed walk",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16587,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "a cached bundle still rejects an ancestor replaced during its metadata walk",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16607,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "private installation handoff APIs are present without a missing named-export import failure",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16627,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "prepared installation survives JSON round-trip, adoption, and owned cleanup without recopying",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16645,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "preparation requires a successful installed copy",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16665,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "preparation requires the full producer bundle seal",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16685,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "preparation refuses backups after a second install",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16705,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "producer handoff seal invalidates install, rollback, removal, and repeat-seal methods",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16725,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "prepared state can be claimed only once, including concurrent adoption attempts",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16746,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "non-private owner root",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16768,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "replaced owner root",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16789,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "symlinked owner root",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16810,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "adoption rejects a non-private, replaced, or symlinked owner root without deleting its contents",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16831,
+      "kind": "parent"
+    },
+    {
+      "name": "adoption validates reference hash, identity, schema, and closed fields",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16841,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "modified bytes",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16863,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "non-private state mode",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16884,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "symlinked state file",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16905,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "hard-linked state file",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16926,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "oversized state file",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16947,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "unknown field in state document",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16968,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "adoption rejects modified, non-private, symlinked, hard-linked, oversized, or open-shape prepared state",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16989,
+      "kind": "parent"
+    },
+    {
+      "name": "Contents/Resources/app.asar",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17000,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "Contents/MacOS/TockTeam Desktop",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17021,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "adoption rejects full-bundle changes in installed ASAR or another installed file",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17042,
+      "kind": "parent"
+    },
+    {
+      "name": "adoption rejects a changed source package without changing the installed copy",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17052,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "Applications sentinel",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17074,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "Backups sentinel",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17095,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "adoption refuses foreign Applications and Backups entries and preserves each sentinel",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17116,
+      "kind": "parent"
+    },
+    {
+      "name": "an aborted handoff keeps producer custody available for owned cleanup",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17126,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "cancellation during handoff validation preserves producer cleanup custody",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17146,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "adoption rejects a byte-identical replacement of the installed directory",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17166,
+      "kind": "missing-scratch"
+    },
+    {
+      "name": "accounts for every gallery and supplemental capture without stale links",
+      "path": "tests/tocktutor-gallery.test.ts",
+      "line": 18870,
+      "kind": "checkout"
+    }
+  ],
+  "verified": [
+    {
+      "name": "Build Storage proof fixtures expose safe public activity and refuse profile reuse",
+      "path": "tests/raycast-build-storage-proof-scene.test.ts",
+      "line": 12482,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "packaged image fixture admits its command and resolves its approved asset",
+      "path": "tests/raycast-image-proof-scene.test.ts",
+      "line": 12687,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "packaged image fixture rejects outside URLs before creating any files",
+      "path": "tests/raycast-image-proof-scene.test.ts",
+      "line": 12704,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "the packaged Action Panel fixture supplies distinct image sources and its own callback",
+      "path": "tests/raycast-image-proof-scene.test.ts",
+      "line": 12723,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "packaged image server serves only the declared PNG and closes its own connections",
+      "path": "tests/raycast-image-proof-scene.test.ts",
+      "line": 12742,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "the wider raster proof uses an owned JPEG, inline GIF, and a fixed WebP endpoint",
+      "path": "tests/raycast-image-proof-scene.test.ts",
+      "line": 12761,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "a failure after real prepared adoption retires the claimed copy before runtime supervision",
+      "path": "tests/raycast-owned-application-open-installation.test.ts",
+      "line": 13224,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "prelaunch cleanup preserves a changed adopted copy and records its cleanup failure",
+      "path": "tests/raycast-owned-application-open-installation.test.ts",
+      "line": 13244,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "writer and repeatable reader round-trip the inert prepared installation without claiming or recopying",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14093,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "native timeout preparation bindings round-trip the inert observer file",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14114,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "owner-close",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14136,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "replacement",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14157,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "both",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14178,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "native interruption preparation bindings round-trip all inert observer variants",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14199,
+      "kind": "parent",
+      "passed": true
+    },
+    {
+      "name": "native interruption with omitted observer",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14210,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "observer without native interruption",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14231,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "false native interruption marker",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14252,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "empty native interruption marker",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14273,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "unknown native interruption marker",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14294,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "timeout and interruption markers together",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14315,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "unexpected interruption binding field",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14336,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "native interruption reuses strict observer digest validation",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14357,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "writer rejects incomplete, malformed, conflicting, or stray native interruption bindings",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14378,
+      "kind": "parent",
+      "passed": true
+    },
+    {
+      "name": "native timeout with omitted observer",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14389,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "observer without native timeout",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14410,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "false timeout marker",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14431,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "unexpected binding field",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14452,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "observer with a different basename",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14473,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "observer path is not absolute",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14494,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "observer byte count is zero",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14515,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "observer byte count exceeds eight MiB",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14536,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "observer digest is not lowercase hexadecimal SHA-256",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14557,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "observer identity is missing a required key",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14578,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "observer identity contains a non-unsigned decimal value",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14599,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "observer identity value is not a string",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14620,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "observer identity byte size differs from the byte count",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14641,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "writer rejects incomplete, malformed, false, or stray native timeout preparation bindings",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14662,
+      "kind": "parent",
+      "passed": true
+    },
+    {
+      "name": "reader rejects changed native observer bindings after preparation",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14672,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "reader rejects a wrong digest, binding, input root, or source snapshot",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14693,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "reader rejects a changed protected path inventory and a changed protected file",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14714,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "profile bytes changed",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14736,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "fixture bytes changed",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14757,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "reader detects profile and first-party fixture byte changes",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14778,
+      "kind": "parent",
+      "passed": true
+    },
+    {
+      "name": "profile replacement",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14789,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "fixture replacement",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14810,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "reader detects byte-identical profile or fixture replacement by inode",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14831,
+      "kind": "parent",
+      "passed": true
+    },
+    {
+      "name": "reader refuses a foreign output entry and preserves its sentinel",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14841,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "manifest replaced with different bytes",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14863,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "byte-identical manifest replacement",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14884,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "manifest symlink",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14905,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "manifest hard link",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14926,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "manifest mode changed to non-private",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14947,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "oversized manifest",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14968,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "reader rejects a replaced, symlinked, hard-linked, or oversized manifest",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14989,
+      "kind": "parent",
+      "passed": true
+    },
+    {
+      "name": "reader rejects an unknown manifest field even when the caller refreshes its digest",
+      "path": "tests/raycast-owned-file-picker-preparation.test.ts",
+      "line": 14999,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "preference-picker preparation publishes a sealed profile, exact fixture identity, and handoff reference",
+      "path": "tests/raycast-owned-preference-picker-preparation.test.ts",
+      "line": 15068,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "preference-picker preparation rejects extra inputs and changed capability identity",
+      "path": "tests/raycast-owned-preference-picker-preparation.test.ts",
+      "line": 15086,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "preference-picker reader rejects changed profile, source bindings, or a consumed installation handoff",
+      "path": "tests/raycast-owned-preference-picker-preparation.test.ts",
+      "line": 15106,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "preference-picker staging rejects symlinks, hard links, and a claimed install reference",
+      "path": "tests/raycast-owned-preference-picker-preparation.test.ts",
+      "line": 15126,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "packaged icon editor proof admits a direct signed app or one disposable installation",
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "line": 15446,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "packaged owned window close admits a direct signed app or one disposable installation",
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "line": 15489,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "packaged command nicknames admit a direct signed app or one disposable installation",
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "line": 15562,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "packaged command visibility and order admit a direct signed app or one disposable installation",
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "line": 15581,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "packaged bundled inputs read identities only for reviewed archive digests",
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "line": 15630,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "only the four installed command scenes accept the archived matrix receipt location",
+      "path": "tests/raycast-packaged-desktop-proof.test.ts",
+      "line": 15703,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "actual preference-picker CLI census failure after prepared install adoption retires only the app",
+      "path": "tests/raycast-preference-picker-prelaunch.test.ts",
+      "line": 16203,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "actual preference-picker CLI first phase failure after prepared install adoption records cleanup",
+      "path": "tests/raycast-preference-picker-prelaunch.test.ts",
+      "line": 16222,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "file-only staging seals a real private-install handoff without starting an app",
+      "path": "tests/raycast-preference-picker-stage-lifecycle.test.ts",
+      "line": 16339,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "a fixture-preparation failure removes its installed copy and retains a durable profile receipt",
+      "path": "tests/raycast-preference-picker-stage-lifecycle.test.ts",
+      "line": 16357,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "a publication failure adopts its sealed handoff for cleanup and preserves the colliding file",
+      "path": "tests/raycast-preference-picker-stage-lifecycle.test.ts",
+      "line": 16377,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "a failure before runtime supervision retires the adopted copy and keeps the prepared profile",
+      "path": "tests/raycast-preference-picker-stage-lifecycle.test.ts",
+      "line": 16397,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "a changed preparation root is held without deletion or writes into its replacement",
+      "path": "tests/raycast-preference-picker-stage-lifecycle.test.ts",
+      "line": 16417,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "private bundle fingerprint gives a stable sorted inventory for an independent copy",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16449,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "private bundle digest covers executable bytes, modes, and symlink targets independently of ASAR",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16467,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "private bundle fingerprint rejects noncanonical roots, escaping links, and special files",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16487,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "private bundle fingerprint rejects a file changed while sealing and closes its descriptor",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16507,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "private bundle fingerprint rejects a directory changed while sealing",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16527,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "private bundle fingerprint preserves its legacy format while bounding large-file reads",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16547,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "private bundle cache reuses unchanged bytes while retaining tree custody checks",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16567,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "private bundle snapshots retain full modes and metadata from the sealed walk",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16587,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "a cached bundle still rejects an ancestor replaced during its metadata walk",
+      "path": "tests/raycast-private-bundle.test.ts",
+      "line": 16607,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "private installation handoff APIs are present without a missing named-export import failure",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16627,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "prepared installation survives JSON round-trip, adoption, and owned cleanup without recopying",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16645,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "preparation requires a successful installed copy",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16665,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "preparation requires the full producer bundle seal",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16685,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "preparation refuses backups after a second install",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16705,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "producer handoff seal invalidates install, rollback, removal, and repeat-seal methods",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16725,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "prepared state can be claimed only once, including concurrent adoption attempts",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16746,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "non-private owner root",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16768,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "replaced owner root",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16789,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "symlinked owner root",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16810,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "adoption rejects a non-private, replaced, or symlinked owner root without deleting its contents",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16831,
+      "kind": "parent",
+      "passed": true
+    },
+    {
+      "name": "adoption validates reference hash, identity, schema, and closed fields",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16841,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "modified bytes",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16863,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "non-private state mode",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16884,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "symlinked state file",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16905,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "hard-linked state file",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16926,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "oversized state file",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16947,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "unknown field in state document",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16968,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "adoption rejects modified, non-private, symlinked, hard-linked, oversized, or open-shape prepared state",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 16989,
+      "kind": "parent",
+      "passed": true
+    },
+    {
+      "name": "Contents/Resources/app.asar",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17000,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "Contents/MacOS/TockTeam Desktop",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17021,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "adoption rejects full-bundle changes in installed ASAR or another installed file",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17042,
+      "kind": "parent",
+      "passed": true
+    },
+    {
+      "name": "adoption rejects a changed source package without changing the installed copy",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17052,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "Applications sentinel",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17074,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "Backups sentinel",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17095,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "adoption refuses foreign Applications and Backups entries and preserves each sentinel",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17116,
+      "kind": "parent",
+      "passed": true
+    },
+    {
+      "name": "an aborted handoff keeps producer custody available for owned cleanup",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17126,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "cancellation during handoff validation preserves producer cleanup custody",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17146,
+      "kind": "missing-scratch",
+      "passed": true
+    },
+    {
+      "name": "adoption rejects a byte-identical replacement of the installed directory",
+      "path": "tests/raycast-private-installation-stage.test.ts",
+      "line": 17166,
+      "kind": "missing-scratch",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "missingScratchAndParents": 110,
+    "passed": 110,
+    "checkout": 2
+  },
+  "inputs": [
+    {
+      "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/source/tests/raycast-build-storage-proof-scene.test.ts",
+      "bytes": 4358,
+      "sha256": "90c4e0e94ed85b37030c639547df046b9245268b11d15204a481e00a6636ce0e"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/source/tests/raycast-image-proof-scene.test.ts",
+      "bytes": 10222,
+      "sha256": "3b1076ba5581f71b9aacf8da6795a9049403ecaaa4323ae1d29da11af9673b3d"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/source/tests/raycast-owned-application-open-installation.test.ts",
+      "bytes": 12587,
+      "sha256": "805f32fe1ec00cfd22d0133a3d1ce3c254af00e6c629e52cb1c746420de784ad"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/source/tests/raycast-owned-file-picker-preparation.test.ts",
+      "bytes": 27747,
+      "sha256": "d136517981e81eb78c1e7cd47d69cfcc18efcbc562e0b6a1c468ac42763b6f68"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/source/tests/raycast-owned-preference-picker-preparation.test.ts",
+      "bytes": 8427,
+      "sha256": "393b46768da65e5dfd8c7b693c8657c99a093e952cd50e5842dfc1671a1edffb"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/source/tests/raycast-packaged-desktop-proof.test.ts",
+      "bytes": 167414,
+      "sha256": "fbd1e07f42f5d80a0dbf34b726103f5d7a6e933d080abff3e9b18cf7b75d1fbd"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/source/tests/raycast-preference-picker-prelaunch.test.ts",
+      "bytes": 12564,
+      "sha256": "69235c758cc8d13e9794b7c30898d4dfee0bd45c17b512f7cc09417c658ae622"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/source/tests/raycast-preference-picker-stage-lifecycle.test.ts",
+      "bytes": 8174,
+      "sha256": "593cf12e2f96281346b6450af570b2182e91a16dabfe1957f3103b78c0be8320"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/source/tests/raycast-private-bundle.test.ts",
+      "bytes": 14381,
+      "sha256": "76582647698616389df36eebb29dd64b896300313c551260a29aac6d93a63fed"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/source/tests/raycast-private-installation-stage.test.ts",
+      "bytes": 22450,
+      "sha256": "826a45ae5d29a57e6a0b514b8182e1a5d233557d315772d2016f9b8d0ce2f342"
+    }
+  ],
+  "tap": {
+    "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/cache-replay-rsOs4S/cache-replay.tap",
+    "bytes": 22192,
+    "sha256": "806564ba540aef9a1ae26c333ff21cebf5cb9500662581417129a2fb7dd778b0"
+  },
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "ownedGroupRetired": true,
+  "privateTmp": {
+    "path": "/private/var/tmp/tt-root.noindex-jLC6hC",
+    "dev": 16777234,
+    "ino": 754730201,
+    "removed": false,
+    "remaining": [
+      "jiti"
+    ]
+  },
+  "passed": true
+}

@@ -7310,6 +7310,21 @@
       },
       "observation": "The native helper returns the oversized-value refusal and then delivers later selected-text replies. Both universal builds match and the disposable signed package passed strict verification.",
       "limit": "Fixed Accessibility inputs and file-only package verification. Live ordinary selection and actual macOS permission denial remain open."
+    },
+    "selected-text-current-source-and-reproducible-build": {
+      "sourceRevision": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+      "clauses": [
+        128
+      ],
+      "tier": "admitted-source-rechecks-and-reproducible-build",
+      "status": "verified-source-and-build",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/proof.json",
+        "bytes": 6278,
+        "sha256": "d69e4bc991bb176383b8fae661c8f464186e54f4bead4b0afd05783b0a8b992e"
+      },
+      "observation": "7,675 source cases passed, including 38 approved opt-in cases. Both production builds matched across 208 files.",
+      "limit": "The controlled installed matrix still applies to d9fd4fd5. Physical acceptance and normal release signing remain open."
     }
   },
   "clauses": [
@@ -17059,7 +17074,8 @@
         "corrected-artwork-current-source-and-signed-package",
         "corrected-artwork-current-controlled-installed-matrix",
         "corrected-artwork-release-reference-index",
-        "current-d9fd-source-citations"
+        "current-d9fd-source-citations",
+        "selected-text-current-source-and-reproducible-build"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -22138,6 +22154,29 @@
       "source": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
       "fileOnlyPackageVerified": true,
       "coordinatedInstalledAcceptance": false
+    },
+    "currentSourceGate8D52": {
+      "source": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/proof.json",
+        "bytes": 6278,
+        "sha256": "d69e4bc991bb176383b8fae661c8f464186e54f4bead4b0afd05783b0a8b992e"
+      },
+      "tally": {
+        "total": 7686,
+        "pass": 7675,
+        "skip": 11,
+        "fail": 0,
+        "held": [
+          "tests/tocktutor-graph-validation-contrast.test.ts",
+          "tests/trusted-raycast-native-effects.test.ts",
+          "tests/user-raycast-menu-build.test.ts"
+        ]
+      },
+      "buildOutputs": 208,
+      "citedCaseMatches": 250,
+      "installedMatrixProduct": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "wholeGoalComplete": false
     }
   },
   "currentSignedSourceVerification": {

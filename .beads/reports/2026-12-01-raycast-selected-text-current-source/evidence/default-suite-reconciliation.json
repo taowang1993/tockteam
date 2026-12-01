@@ -1,0 +1,237 @@
+{
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "cleanup": [
+    {
+      "path": "/private/var/tmp/tockteam-artwork-release-phase.noindex-Wyzs4P",
+      "dev": 16777234,
+      "ino": 753355218,
+      "uid": 501,
+      "originalMonitor": {
+        "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-source-suite-EyJ4qW/session.json",
+        "bytes": 758410,
+        "sha256": "11f8e57769ef7fed568e0f6cb22990e1560ecd8a5495b7d3141ae6f861dca4bb"
+      },
+      "removed": true,
+      "empty": true
+    },
+    {
+      "path": "/private/var/tmp/tt-root.noindex-mHRzWu",
+      "dev": 16777234,
+      "ino": 753355223,
+      "uid": 501,
+      "originalMonitor": {
+        "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-source-suite-EyJ4qW/session.json",
+        "bytes": 758410,
+        "sha256": "11f8e57769ef7fed568e0f6cb22990e1560ecd8a5495b7d3141ae6f861dca4bb"
+      },
+      "removed": true,
+      "topEntries": 219,
+      "allocatedBytes": 25214976,
+      "entries": 1491,
+      "inventorySha256": "9c58dbed0e27274b241e1426e0d519f546b05eafd627433d388d675f1667c4d8"
+    }
+  ],
+  "sourceTests": {
+    "originalSuite": {
+      "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/suite/evidence/suite-2026-12-01T10-54-56-292Z.json",
+      "bytes": 7710,
+      "sha256": "44a872701ee40731510c96b07ab9be9b5af74faf83d7cb70257d3ef0a776ea0f"
+    },
+    "originalTap": {
+      "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/suite/evidence/suite-2026-12-01T10-54-56-292Z.tap",
+      "bytes": 2350288,
+      "sha256": "5715e364c137682d0bdda32d0ffd8a6dfc00f69cde75931a7fb3f3a5f29b350a"
+    },
+    "originalMonitor": {
+      "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-source-suite-EyJ4qW/session.json",
+      "bytes": 758410,
+      "sha256": "11f8e57769ef7fed568e0f6cb22990e1560ecd8a5495b7d3141ae6f861dca4bb"
+    },
+    "originalCounts": {
+      "tests": 7686,
+      "pass": 7525,
+      "fail": 112,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "actualDefaultFailures": [
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "Build Storage proof fixtures expose safe public activity and refuse profile reuse",
+      "packaged image fixture admits its command and resolves its approved asset",
+      "packaged image fixture rejects outside URLs before creating any files",
+      "the packaged Action Panel fixture supplies distinct image sources and its own callback",
+      "packaged image server serves only the declared PNG and closes its own connections",
+      "the wider raster proof uses an owned JPEG, inline GIF, and a fixed WebP endpoint",
+      "a failure after real prepared adoption retires the claimed copy before runtime supervision",
+      "prelaunch cleanup preserves a changed adopted copy and records its cleanup failure",
+      "writer and repeatable reader round-trip the inert prepared installation without claiming or recopying",
+      "native timeout preparation bindings round-trip the inert observer file",
+      "owner-close",
+      "replacement",
+      "both",
+      "native interruption preparation bindings round-trip all inert observer variants",
+      "native interruption with omitted observer",
+      "observer without native interruption",
+      "false native interruption marker",
+      "empty native interruption marker",
+      "unknown native interruption marker",
+      "timeout and interruption markers together",
+      "unexpected interruption binding field",
+      "native interruption reuses strict observer digest validation",
+      "writer rejects incomplete, malformed, conflicting, or stray native interruption bindings",
+      "native timeout with omitted observer",
+      "observer without native timeout",
+      "false timeout marker",
+      "unexpected binding field",
+      "observer with a different basename",
+      "observer path is not absolute",
+      "observer byte count is zero",
+      "observer byte count exceeds eight MiB",
+      "observer digest is not lowercase hexadecimal SHA-256",
+      "observer identity is missing a required key",
+      "observer identity contains a non-unsigned decimal value",
+      "observer identity value is not a string",
+      "observer identity byte size differs from the byte count",
+      "writer rejects incomplete, malformed, false, or stray native timeout preparation bindings",
+      "reader rejects changed native observer bindings after preparation",
+      "reader rejects a wrong digest, binding, input root, or source snapshot",
+      "reader rejects a changed protected path inventory and a changed protected file",
+      "profile bytes changed",
+      "fixture bytes changed",
+      "reader detects profile and first-party fixture byte changes",
+      "profile replacement",
+      "fixture replacement",
+      "reader detects byte-identical profile or fixture replacement by inode",
+      "reader refuses a foreign output entry and preserves its sentinel",
+      "manifest replaced with different bytes",
+      "byte-identical manifest replacement",
+      "manifest symlink",
+      "manifest hard link",
+      "manifest mode changed to non-private",
+      "oversized manifest",
+      "reader rejects a replaced, symlinked, hard-linked, or oversized manifest",
+      "reader rejects an unknown manifest field even when the caller refreshes its digest",
+      "preference-picker preparation publishes a sealed profile, exact fixture identity, and handoff reference",
+      "preference-picker preparation rejects extra inputs and changed capability identity",
+      "preference-picker reader rejects changed profile, source bindings, or a consumed installation handoff",
+      "preference-picker staging rejects symlinks, hard links, and a claimed install reference",
+      "packaged icon editor proof admits a direct signed app or one disposable installation",
+      "packaged owned window close admits a direct signed app or one disposable installation",
+      "packaged command nicknames admit a direct signed app or one disposable installation",
+      "packaged command visibility and order admit a direct signed app or one disposable installation",
+      "packaged bundled inputs read identities only for reviewed archive digests",
+      "only the four installed command scenes accept the archived matrix receipt location",
+      "actual preference-picker CLI census failure after prepared install adoption retires only the app",
+      "actual preference-picker CLI first phase failure after prepared install adoption records cleanup",
+      "file-only staging seals a real private-install handoff without starting an app",
+      "a fixture-preparation failure removes its installed copy and retains a durable profile receipt",
+      "a publication failure adopts its sealed handoff for cleanup and preserves the colliding file",
+      "a failure before runtime supervision retires the adopted copy and keeps the prepared profile",
+      "a changed preparation root is held without deletion or writes into its replacement",
+      "private bundle fingerprint gives a stable sorted inventory for an independent copy",
+      "private bundle digest covers executable bytes, modes, and symlink targets independently of ASAR",
+      "private bundle fingerprint rejects noncanonical roots, escaping links, and special files",
+      "private bundle fingerprint rejects a file changed while sealing and closes its descriptor",
+      "private bundle fingerprint rejects a directory changed while sealing",
+      "private bundle fingerprint preserves its legacy format while bounding large-file reads",
+      "private bundle cache reuses unchanged bytes while retaining tree custody checks",
+      "private bundle snapshots retain full modes and metadata from the sealed walk",
+      "a cached bundle still rejects an ancestor replaced during its metadata walk",
+      "private installation handoff APIs are present without a missing named-export import failure",
+      "prepared installation survives JSON round-trip, adoption, and owned cleanup without recopying",
+      "preparation requires a successful installed copy",
+      "preparation requires the full producer bundle seal",
+      "preparation refuses backups after a second install",
+      "producer handoff seal invalidates install, rollback, removal, and repeat-seal methods",
+      "prepared state can be claimed only once, including concurrent adoption attempts",
+      "non-private owner root",
+      "replaced owner root",
+      "symlinked owner root",
+      "adoption rejects a non-private, replaced, or symlinked owner root without deleting its contents",
+      "adoption validates reference hash, identity, schema, and closed fields",
+      "modified bytes",
+      "non-private state mode",
+      "symlinked state file",
+      "hard-linked state file",
+      "oversized state file",
+      "unknown field in state document",
+      "adoption rejects modified, non-private, symlinked, hard-linked, oversized, or open-shape prepared state",
+      "Contents/Resources/app.asar",
+      "Contents/MacOS/TockTeam Desktop",
+      "adoption rejects full-bundle changes in installed ASAR or another installed file",
+      "adoption rejects a changed source package without changing the installed copy",
+      "Applications sentinel",
+      "Backups sentinel",
+      "adoption refuses foreign Applications and Backups entries and preserves each sentinel",
+      "an aborted handoff keeps producer custody available for owned cleanup",
+      "cancellation during handoff validation preserves producer cleanup custody",
+      "adoption rejects a byte-identical replacement of the installed directory",
+      "accounts for every gallery and supplemental capture without stale links"
+    ],
+    "checkout": {
+      "result": {
+        "path": "/private/var/tmp/tt-checkout-controls-evidence-9FWHzT/checkout-controls-2026-12-01T11-02-45-700Z.json",
+        "bytes": 33284,
+        "sha256": "1440d3d8fc10caf8d18a62408e8d2af717990418706139f5a87779028ff662d6"
+      },
+      "tap": {
+        "path": "/private/var/tmp/tt-checkout-controls-evidence-9FWHzT/checkout-controls-2026-12-01T11-02-45-700Z.tap",
+        "bytes": 624,
+        "sha256": "01c4286cec747df2791ccdd3d22011d592054f152add9b25174677dd46b79a8f"
+      },
+      "monitor": {
+        "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-checkout-controls-Z5k8SS/session.json",
+        "bytes": 5501,
+        "sha256": "60cfd28dc70d6a13a1f68dc2f2798d3f28d5832a08c0315cb6fc0f1169d44464"
+      },
+      "matchingInputs": 120,
+      "recheckedPasses": 2
+    },
+    "cacheReplay": {
+      "result": {
+        "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/cache-replay-rsOs4S/result.json",
+        "bytes": 52654,
+        "sha256": "a708b3917fa78db32202451b007661d77eba20ad84c13292982417deca3b76a8"
+      },
+      "tap": {
+        "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/cache-replay-rsOs4S/cache-replay.tap",
+        "bytes": 22192,
+        "sha256": "806564ba540aef9a1ae26c333ff21cebf5cb9500662581417129a2fb7dd778b0"
+      },
+      "monitor": {
+        "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-cache-replay-OEX1jp/session.json",
+        "bytes": 10549,
+        "sha256": "2f490863f441d9ae5b86f4c28b0e79ca1f0aa10a3731c673a2b7c8fac4bfa76a"
+      },
+      "recheckedPasses": 110,
+      "cleanup": {
+        "path": "/private/var/tmp/tt-root.noindex-jLC6hC",
+        "dev": 16777234,
+        "ino": 754730201,
+        "uid": 501,
+        "jiti": {
+          "ino": 754730488,
+          "empty": true
+        },
+        "removed": true,
+        "originalReport": {
+          "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/cache-replay-rsOs4S/result.json",
+          "bytes": 52654,
+          "sha256": "a708b3917fa78db32202451b007661d77eba20ad84c13292982417deca3b76a8"
+        }
+      }
+    },
+    "passed": 7637,
+    "total": 7686,
+    "skipped": 49,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "remainingAdmittedDefaultFailures": 0,
+    "linearRedirectPassed": true
+  },
+  "wholeGoalComplete": false
+}

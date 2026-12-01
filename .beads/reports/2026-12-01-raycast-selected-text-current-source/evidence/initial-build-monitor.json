@@ -1,0 +1,92 @@
+{
+  "phase": "current-selection-build",
+  "configDigest": "6e440d8716b28d420a866ee18faf9ec2c1a04dd52de1a04951fbb3e645a45266",
+  "worker": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/build-current-selection.mjs",
+  "workerSha256": "7dd9d78a51046945290ddb4874fd1a0a2d213c056e1ad8ab6ce34c3bd9f77c4b",
+  "arguments": [],
+  "started": "2026-12-01T10:51:31.661Z",
+  "ended": "2026-12-01T10:52:43.676Z",
+  "folder": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-build-fc5HU1",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-5Fso2z",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 9,
+  "actors": [
+    {
+      "pid": 33228,
+      "ppid": 33219,
+      "pgid": 33228,
+      "start": "Tue Dec  1 18:51:31 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 33232,
+      "ppid": 33228,
+      "pgid": 33228,
+      "start": "Tue Dec  1 18:51:31 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 33243,
+      "ppid": 33228,
+      "pgid": 33228,
+      "start": "Tue Dec  1 18:51:32 2026",
+      "program": "(cp)"
+    },
+    {
+      "pid": 33896,
+      "ppid": 33228,
+      "pgid": 33228,
+      "start": "Tue Dec  1 18:52:42 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 33918,
+      "ppid": 33228,
+      "pgid": 33228,
+      "start": "Tue Dec  1 18:52:42 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 33941,
+      "ppid": 33228,
+      "pgid": 33228,
+      "start": "Tue Dec  1 18:52:42 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 33967,
+      "ppid": 33228,
+      "pgid": 33228,
+      "start": "Tue Dec  1 18:52:42 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 33991,
+      "ppid": 33228,
+      "pgid": 33228,
+      "start": "Tue Dec  1 18:52:43 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34017,
+      "ppid": 33228,
+      "pgid": 33228,
+      "start": "Tue Dec  1 18:52:43 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-build-fc5HU1/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-build-fc5HU1/stderr.log"
+}

@@ -1,0 +1,149 @@
+{
+  "schema": "tockteam-current-selection-release-source/v1",
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "previousIntegratedInstalledProduct": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "tally": {
+    "total": 7686,
+    "pass": 7675,
+    "skip": 11,
+    "fail": 0,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "tests": {
+    "reconciled": {
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/default-suite-reconciliation.json",
+      "bytes": 12514,
+      "sha256": "94d215ac2abe1b3ef0af8ded7edc9c76e5d708f70448eda9fb9b32b743411b21"
+    },
+    "default": {
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/default-suite-result.json",
+        "bytes": 7710,
+        "sha256": "44a872701ee40731510c96b07ab9be9b5af74faf83d7cb70257d3ef0a776ea0f"
+      },
+      "monitor": {
+        "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/default-suite-monitor.json.gz",
+        "bytes": 32937,
+        "sha256": "94042f1210027353b832b9fc19dc555644b95e0bfdaff187a8ef9c2bf44c7671"
+      },
+      "tap": {
+        "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/default-suite.tap.gz",
+        "bytes": 371802,
+        "sha256": "b28383a3fa8e8acccf087b4215532bf38e700eda3c9c7cadaa0b780199704bbe"
+      },
+      "original": {
+        "tests": 7686,
+        "pass": 7525,
+        "fail": 112,
+        "cancelled": 0,
+        "skipped": 49,
+        "todo": 0
+      }
+    },
+    "rechecks": {
+      "checkout": {
+        "count": 2,
+        "result": {
+          "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/checkout-controls-result.json",
+          "bytes": 33284,
+          "sha256": "1440d3d8fc10caf8d18a62408e8d2af717990418706139f5a87779028ff662d6"
+        },
+        "monitor": {
+          "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/checkout-controls-monitor.json",
+          "bytes": 5501,
+          "sha256": "60cfd28dc70d6a13a1f68dc2f2798d3f28d5832a08c0315cb6fc0f1169d44464"
+        },
+        "tap": {
+          "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/checkout-controls.tap.gz",
+          "bytes": 293,
+          "sha256": "eaab7baa9b4731519bee91c839b17dc31e0ee8311f7e3c3ce47d72e051fc82be"
+        }
+      },
+      "missingCache": {
+        "count": 110,
+        "result": {
+          "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/missing-cache-replay-result.json",
+          "bytes": 52654,
+          "sha256": "a708b3917fa78db32202451b007661d77eba20ad84c13292982417deca3b76a8"
+        },
+        "monitor": {
+          "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/missing-cache-replay-monitor.json",
+          "bytes": 10549,
+          "sha256": "2f490863f441d9ae5b86f4c28b0e79ca1f0aa10a3731c673a2b7c8fac4bfa76a"
+        },
+        "tap": {
+          "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/missing-cache-replay.tap.gz",
+          "bytes": 4240,
+          "sha256": "f4122b759ef19a7dd1fad5558ffe8e14277592354d4154fbe8f63961722d4ce4"
+        }
+      }
+    },
+    "optIn": {
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/opt-in-proof.json",
+      "bytes": 17775,
+      "sha256": "7bd09bc98ca4b663238b73028d7955cf0a150e3ee777c62da0775ac97229df61"
+    },
+    "plan": {
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/opt-in-plan.json",
+      "bytes": 27987,
+      "sha256": "af74cce127410883ee4dba1099c046f3a8ff3f701bf2be8cd5514b0f5617099f"
+    },
+    "cited": {
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/current-cited-tests.json",
+      "bytes": 96164,
+      "sha256": "874eebb9ead87b867317128a2be2136ce244dd1ef267317c1a52d156adc1d0b0"
+    }
+  },
+  "builds": {
+    "inputs": {
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/build-inputs.json",
+      "bytes": 16809,
+      "sha256": "a6401920b6266d924cefb8b94795e86db1a8109f617ac66a8d8b3a8149072506"
+    },
+    "first": {
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/build-one.json",
+      "bytes": 40783,
+      "sha256": "356b932ab5d858446f29f259d662b18bef2aa82db6ecee37aac8c12b6cc6ec17"
+    },
+    "second": {
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/build-two.json",
+      "bytes": 40783,
+      "sha256": "a2f63c2636acdedd0b2f0fa427cf7ccdba4a2f362a1fd19ce7329f67a156525c"
+    },
+    "comparison": {
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/reproducible-build.json",
+      "bytes": 41953,
+      "sha256": "8022954de9d1706054ba926e1f431475d87a6675d5d142c7ba3c7c4046e83d15"
+    },
+    "typescript": {
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/typescript.json",
+      "bytes": 171,
+      "sha256": "7f14c74cc38ea98f0b94da62639b283af52b56a1d8056fa5c7718694e06f3437"
+    },
+    "processMonitor": {
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/build-monitor.json",
+      "bytes": 10173,
+      "sha256": "7ffc51979bf0e35a06a4a60a47a9edaf85c2baa2133af72c342dce8ece3e506d"
+    },
+    "initialSetupRefusal": {
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/initial-build-monitor.json",
+      "bytes": 2608,
+      "sha256": "c242442cc1cba9082d7d9bd2b43f940c9448d1f74fcb4094d4a5c96fc615f0f5"
+    },
+    "relevantSignedPackage": {
+      "commit": "b41b098d485391fce935d1d683c005086bf64194",
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-retry/evidence/signed-package-verification.json",
+      "bytes": 6776,
+      "sha256": "3109ea4c1db42ec9c325db9eba87a133a5f12004ef64bdaf153698648bb4319f",
+      "fileOnly": true
+    }
+  },
+  "physicalAcceptanceVerified": false,
+  "liveProviderVerified": false,
+  "normalReleaseIdentityVerified": false,
+  "wholeGoalComplete": false
+}

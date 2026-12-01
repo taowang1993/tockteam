@@ -1,0 +1,732 @@
+{
+  "phase": "current-selection-opt-in-local",
+  "configDigest": "b00884e4cee29258f94221ab2bcf727345b6c0de873ae9239a8d3ef7fb6d4d5c",
+  "worker": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/opt-ins/run-current-source-opt-ins.mjs",
+  "workerSha256": "5726710da048cbec89ccefd62ebfb4373e4913afd8dcbcd2c821a7abadebd4c8",
+  "arguments": [
+    "local",
+    "af74cce127410883ee4dba1099c046f3a8ff3f701bf2be8cd5514b0f5617099f"
+  ],
+  "started": "2026-12-01T11:03:55.945Z",
+  "ended": "2026-12-01T11:09:02.203Z",
+  "folder": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-opt-in-local-cFw3EA",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-wVBCD2",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 100,
+  "actors": [
+    {
+      "pid": 57156,
+      "ppid": 57120,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:03:55 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 57178,
+      "ppid": 57156,
+      "pgid": 57178,
+      "start": "Tue Dec  1 19:03:56 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 57193,
+      "ppid": 57178,
+      "pgid": 57178,
+      "start": "Tue Dec  1 19:03:56 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 57194,
+      "ppid": 57178,
+      "pgid": 57178,
+      "start": "Tue Dec  1 19:03:56 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 57195,
+      "ppid": 57178,
+      "pgid": 57178,
+      "start": "Tue Dec  1 19:03:56 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 57198,
+      "ppid": 57195,
+      "pgid": 57178,
+      "start": "Tue Dec  1 19:03:56 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 57690,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57723,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57738,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58090,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58274,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58280,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58440,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:18 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58632,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:23 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58689,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:28 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58693,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:29 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58783,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:33 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58860,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58863,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58867,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:40 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58962,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:45 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59029,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:50 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59032,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:50 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59086,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:54 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59143,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:04:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59222,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59225,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59262,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59266,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59307,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:11 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59348,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:14 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59389,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:17 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59428,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:20 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59478,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:24 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59528,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:28 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59594,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:33 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59667,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59758,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:44 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59761,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:44 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59813,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59816,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59882,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:54 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59933,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:05:58 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60004,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60084,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60088,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60090,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60094,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60159,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:15 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60162,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:16 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60166,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:16 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60226,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60230,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60294,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:26 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60334,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:30 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60376,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:33 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60412,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:36 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60449,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60489,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60529,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:46 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60566,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:49 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60603,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:52 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60641,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:55 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60681,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:58 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60684,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:58 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60688,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:06:58 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60739,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60790,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60793,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60847,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:11 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60905,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:16 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61009,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:22 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61071,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:27 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61138,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:33 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61188,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:37 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61191,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:37 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61304,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:46 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61307,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:46 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61368,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61444,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61447,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:58 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61451,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:07:58 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61506,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:02 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61546,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61550,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:06 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61586,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61623,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:12 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61694,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:15 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61740,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:18 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61779,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61906,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:27 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61943,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:30 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 61947,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:31 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 62009,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:36 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 62067,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:40 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 62070,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:41 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 62125,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:45 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 62177,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:08:49 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 62320,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:09:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 62323,
+      "ppid": 57156,
+      "pgid": 57156,
+      "start": "Tue Dec  1 19:09:01 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-opt-in-local-cFw3EA/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-opt-in-local-cFw3EA/stderr.log"
+}

@@ -1,0 +1,26 @@
+{
+  "core": {
+    "receipt": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-opt-in-core-ECtfP6/session.json",
+    "receiptSha": "bddac4e803a60b0503a7f01ef2159a9bac8b9b03dd00944bab34c933ca44e49d",
+    "originalExit": 0,
+    "actors": 94
+  },
+  "local": {
+    "receipt": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-opt-in-local-cFw3EA/session.json",
+    "receiptSha": "dad99165f1900b1df67ae3527f81c9006cf0b5022988b351a8e85e6ff463cf57",
+    "originalExit": 0,
+    "actors": 100
+  },
+  "artwork": {
+    "receipt": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-opt-in-artwork-9L15v2/session.json",
+    "receiptSha": "d229ef315d464dd3c488f7135a2348b4dbc4d4bdb169130ad19b286ab803a135",
+    "originalExit": 0,
+    "actors": 30
+  },
+  "bundled": {
+    "receipt": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/run-current-selection-opt-in-bundled-cRuk97/session.json",
+    "receiptSha": "e4cea48811cb1e0d73f28850381bd781c1cdee75d04d36635d33da37470d6565",
+    "originalExit": 0,
+    "actors": 19
+  }
+}
