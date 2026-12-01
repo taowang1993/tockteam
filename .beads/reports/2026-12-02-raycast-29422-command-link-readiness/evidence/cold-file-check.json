@@ -1,0 +1,214 @@
+{
+  "schema": "tockteam-cold-url-preflight/v1",
+  "source": {
+    "head": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+    "checkoutHead": "e1d769e2272787424498f895c0530846eecdad81",
+    "reportOnlyFiles": 2581,
+    "otherChanges": [
+      ".agents/references/tocklauncher.md",
+      "assets/entitlements.mac-distribution.plist",
+      "assets/entitlements.mac-finder-helper.plist",
+      "patches/@electron__osx-sign@1.3.3.patch",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "scripts/build-mac.mjs",
+      "scripts/electron-builder-mac-distribution.cjs",
+      "scripts/launcher-extension-settings-proof.mts",
+      "scripts/raycast-archived-matrix-package.mjs",
+      "scripts/raycast-bundled-installed-proof-scene.mjs",
+      "scripts/raycast-owned-keyboard-session-proof-scene.mjs",
+      "scripts/raycast-packaged-desktop-proof.mjs",
+      "scripts/raycast-reviewed-installed-proof-scene.mjs",
+      "scripts/trusted-raycast-process.mjs",
+      "scripts/user-raycast-open-action-proof.mjs",
+      "scripts/user-raycast-open-with-proof.mjs",
+      "scripts/user-raycast-roster-benchmark.mjs",
+      "scripts/user-raycast-roster-fixture.d.mts",
+      "scripts/user-raycast-roster-fixture.mjs",
+      "scripts/user-raycast-roster-saved-state.d.mts",
+      "src/launcher-user-raycast-fields.ts",
+      "src/launcher-user-raycast-preferences.ts",
+      "src/launcher.ts",
+      "src/trusted-raycast-child.ts",
+      "src/user-raycast-action-panel.ts",
+      "src/user-raycast-alert-artwork.ts",
+      "src/user-raycast-applications.m",
+      "src/user-raycast-calendar-renderer.ts",
+      "src/user-raycast-child.ts",
+      "src/user-raycast-date-renderer.ts",
+      "src/user-raycast-detail-markdown.ts",
+      "src/user-raycast-field-popup.ts",
+      "src/user-raycast-grid-content.ts",
+      "src/user-raycast-grid-image-renderer.ts",
+      "src/user-raycast-image-assets.ts",
+      "src/user-raycast-image-resource-target.ts",
+      "src/user-raycast-item-icon.ts",
+      "src/user-raycast-markdown-image-resources.ts",
+      "src/user-raycast-oauth-client.ts",
+      "src/user-raycast-renderer.ts",
+      "tests/fixtures/user-raycast-process-ownership.mjs",
+      "tests/keyboard-session-launch-contract.test.ts",
+      "tests/launcher-installed-command-renderer.test.ts",
+      "tests/mac-distribution.test.ts",
+      "tests/raycast-packaged-desktop-proof.test.ts",
+      "tests/raycast-proof-waits.test.ts",
+      "tests/trusted-raycast-kaomoji-runtime.test.ts",
+      "tests/trusted-raycast-manager.test.ts",
+      "tests/trusted-raycast-paste-compat.test.ts",
+      "tests/user-raycast-action-panel-renderer.test.ts",
+      "tests/user-raycast-action-panel-submenus.test.ts",
+      "tests/user-raycast-alert-image-sources.test.ts",
+      "tests/user-raycast-applications-build.test.ts",
+      "tests/user-raycast-calendar-renderer.test.ts",
+      "tests/user-raycast-date-controls-renderer.test.ts",
+      "tests/user-raycast-date-expression-renderer.test.ts",
+      "tests/user-raycast-date-suggestions.test.ts",
+      "tests/user-raycast-detail-markdown.test.ts",
+      "tests/user-raycast-detail-renderer.test.ts",
+      "tests/user-raycast-form-navigation.test.ts",
+      "tests/user-raycast-form-persistence.test.ts",
+      "tests/user-raycast-grid-content.test.ts",
+      "tests/user-raycast-grid-images.test.ts",
+      "tests/user-raycast-image-resource-fallback-core.test.ts",
+      "tests/user-raycast-navigation-renderer.test.ts",
+      "tests/user-raycast-oauth-cleanup.test.ts",
+      "tests/user-raycast-pick-date-renderer.test.ts",
+      "tests/user-raycast-preferences-dialog.test.ts",
+      "tests/user-raycast-process-ownership.test.ts",
+      "tests/user-raycast-remote-images-child.test.ts",
+      "tests/user-raycast-roster-benchmark.test.ts",
+      "tests/user-raycast-runtime.test.ts"
+    ],
+    "files": [
+      {
+        "path": "scripts/user-raycast-command-owner-proof.mjs",
+        "sha256": "436f757df6d143c068a67ebfab3be0687827ec1f453ea33324f81d900ea253d3",
+        "bytes": 37160
+      },
+      {
+        "path": "src/user-raycast-install.ts",
+        "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+        "bytes": 62172
+      },
+      {
+        "path": "src/user-raycast-catalog.ts",
+        "sha256": "a838b2f5d9e6a9dfe09bcb4204936cf0fe90f11b8a52e60d9db30a01091307cd",
+        "bytes": 25957
+      },
+      {
+        "path": "src/user-raycast-deep-link.ts",
+        "sha256": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275",
+        "bytes": 3690
+      },
+      {
+        "path": "src/user-raycast-deep-link-target.ts",
+        "sha256": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f",
+        "bytes": 2803
+      },
+      {
+        "path": "src/launcher-proof-mode.ts",
+        "sha256": "164d4d8783d9f2a222f81b9525d180eb5bb68c6dd05bfa2d6d28a64620e89802",
+        "bytes": 32621
+      },
+      {
+        "path": "src/user-raycast-storage.ts",
+        "sha256": "2702be8819a6357bdd367dfb3193285498124f28879bfaaf759cc0b3e1a46dd2",
+        "bytes": 9014
+      },
+      {
+        "path": "src/user-raycast-process-target.h",
+        "sha256": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6",
+        "bytes": 3928
+      },
+      {
+        "path": "scripts/raycast-private-installation.mjs",
+        "sha256": "940f12ec4b019598fb09f12802b7569adf9b2c4c83d73b692ca639f8cfffd722",
+        "bytes": 16177
+      },
+      {
+        "path": "scripts/raycast-private-bundle.mjs",
+        "sha256": "b8a5f4e6e8f897061863cb53c0e0fb06eb891160b5029c551b487c117f2c5f3b",
+        "bytes": 13735
+      },
+      {
+        "path": "scripts/install-mac.mjs",
+        "sha256": "a178629e0da316fd2ecc3afcee223f8d20812dd876868326ee0bb6a3a09c29f3",
+        "bytes": 5627
+      },
+      {
+        "path": "scripts/trusted-raycast-process.mjs",
+        "sha256": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd",
+        "bytes": 14563
+      }
+    ]
+  },
+  "plan": {
+    "path": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/cold-current/plan-macos-uid.json",
+    "sha256": "c2a2b4e4d7bc18618186083660f77385e8ea893dbb7955f5b8dde75cb06e79bd",
+    "requiresFreshApproval": true
+  },
+  "package": {
+    "acceptancePath": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/accepted-current-source.json",
+    "acceptanceSha256": "8e392fcc794dfb01c16e4c280ee10f6b833e3103f65bec417a2880112bf25fba",
+    "resultPath": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/signed-package.json",
+    "resultSha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613",
+    "app": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app",
+    "bundleId": "ai.deepseek.tockteam-desktop",
+    "bundleSha256": "903743760fd35694aec79427e1ba835d6d7bbccfc29495e2b317b612ed56ef94",
+    "version": "0.1.14",
+    "signed": true,
+    "installed": false,
+    "launched": false
+  },
+  "target": {
+    "url": "tockteam://extensions/Fixture%20Author/command-owner-proof/target?arguments=%7B%22query%22%3A%22%20%20Target%20%E6%9D%8E%20%20%22%7D&fallbackText=Fallback%20%E6%96%87&launchType=background",
+    "targetUrlSha256": "5ff581527052f1f55934ddae7f61045600d6bb8cd6d97691bed2629f52485f63",
+    "fixturePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/cold-url-target-v2.noindex-I8fZXW/ordinary-url-target.mjs",
+    "fixtureSha256": "fb8614c7a3d9c5e5fb31ad075d58563183e939518643d9c77351c129562020ff",
+    "legacyRootSuffix": "/launcher/user-raycast-install",
+    "catalogRootSuffix": "/launcher/user-raycast-catalog",
+    "query": "  Target 李  ",
+    "fallbackText": "Fallback 文",
+    "requestedLaunchType": "background",
+    "resolvedLaunchType": "userInitiated",
+    "context": "absent"
+  },
+  "helper": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/cold-lifecycle-ready.noindex-20261122/cold-helper-fixed-v1.noindex/cold-helper-v3-fixed.noindex/cold-url-helper",
+    "sha256": "1bd55b682a3ca57df1071ad47f41dd1ec85a10cb99f0b84c934b6386f1f794c2",
+    "proofPath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/cold-lifecycle-ready.noindex-20261122/cold-helper-fixed-v1.noindex/cold-helper-v3-fixed.noindex/helper-proof.json",
+    "proofSha256": "c0784effca6163c727a2cfa8700ecbd07aa990d41216cc9fb7820bfbfbf08e21",
+    "method": "NSWorkspace.openURLs.withApplicationAtURL",
+    "approvedDeliveryRequired": true,
+    "approvedNormalQuitRequired": true,
+    "acceptedByMain": "must be proven by exact fixture marker after launch, not by NSWorkspace callback"
+  },
+  "processTreeObserver": {
+    "files": [
+      {
+        "path": "app-process-tree-macos-uid.mjs",
+        "sha256": "60a35e73c5291ddfa220a4d2924eb860375d80ec28977c5249aaa7cb409f9e0e"
+      },
+      {
+        "path": "open-path-observer.mjs",
+        "sha256": "98fa8d0bb645acad9d7ac8ac9e2ea8a0e631a21121db72124e942a29ec103c50"
+      }
+    ],
+    "persistOnlyReturnedAppDescendants": true,
+    "openHandleCheckBoundedMs": 10000
+  },
+  "existingEvidence": {
+    "offlineCheckSha256": "675b427860179d23363a73bf29c61df5c9c51bcc74a6e60f3137b938d1021f61",
+    "signedChildCheckSha256": "53ec991180c5010ab4861124a80b1e573ce44a844a4b93315d589f537905e680",
+    "signedChildMainStarted": false,
+    "signedChildUrlOpened": false,
+    "signedChildNativeEffects": false
+  },
+  "sideEffects": {
+    "stageCopied": false,
+    "appLaunched": false,
+    "urlDelivered": false,
+    "processQueried": false,
+    "systemSettingsRead": false
+  }
+}

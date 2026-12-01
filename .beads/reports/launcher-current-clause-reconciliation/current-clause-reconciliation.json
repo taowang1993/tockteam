@@ -7577,6 +7577,21 @@
       },
       "observation": "The first-use guard refused lookup before a native read. The ordinary owned test project used one native app read and a fixed Copy Path callback.",
       "limit": "Real editor launch, system clipboard and full release acceptance remain open."
+    },
+    "current-29422-resumable-command-link-readiness": {
+      "sourceRevision": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "clauses": [
+        93
+      ],
+      "tier": "verified-file-preparation",
+      "status": "ready-for-live-acceptance",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/proof.json",
+        "bytes": 6927,
+        "sha256": "b5d0c215b25959a96d85f725b1cb36342b1825ad07a773ae8672a205c4dc1718"
+      },
+      "observation": "The current signed package passed both file checks, six dependency comparisons and the exact cold-receipt and previous-digest refusals.",
+      "limit": "Both actual macOS deliveries and the live handler comparison remain open."
     }
   },
   "clauses": [
@@ -14364,7 +14379,8 @@
       },
       "otherReceipts": [
         "current-53b6-command-link-route-continuity",
-        "current-8d52-signed-command-link-readiness"
+        "current-8d52-signed-command-link-readiness",
+        "current-29422-resumable-command-link-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -22627,6 +22643,17 @@
         "retiredOwnerRefusedBeforeNativeRead": true
       },
       "liveInstalledViewVerified": false
+    },
+    "currentCommandLinks29422": {
+      "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "proof": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/proof.json",
+        "bytes": 6927,
+        "sha256": "b5d0c215b25959a96d85f725b1cb36342b1825ad07a773ae8672a205c4dc1718"
+      },
+      "fileChecksPassed": true,
+      "actualDeliveryVerified": false,
+      "wholeGoalComplete": false
     }
   },
   "currentSignedSourceVerification": {

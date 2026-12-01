@@ -1,0 +1,21 @@
+{
+  "receipt": {
+    "path": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/run-verify-current-command-links-HA60i0/session.json",
+    "bytes": 4305,
+    "sha256": "90532a406dc0a0788d8f5f276bcfbd7765ffe9c5f6496869981ddebf3970e91b"
+  },
+  "failure": {
+    "path": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/file-check-PWL9hc/cold.stderr",
+    "bytes": 163,
+    "sha256": "57a0f0fd95d0e679a44c0c729ea9bed0378b14f3be995e039e37b482a672070e"
+  },
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-Ed8Agc",
+  "privateTmpRemoved": true,
+  "appsLaunched": false,
+  "linksDelivered": false,
+  "missingReceiptRestored": {
+    "path": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/command-link-inspection.json",
+    "bytes": 8704,
+    "sha256": "53ec991180c5010ab4861124a80b1e573ce44a844a4b93315d589f537905e680"
+  }
+}

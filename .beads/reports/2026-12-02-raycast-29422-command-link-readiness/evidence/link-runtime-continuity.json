@@ -1,0 +1,52 @@
+{
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "previous": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "current": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/signed-package.json",
+    "bytes": 3775,
+    "sha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613"
+  },
+  "base": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "bytes": 3795,
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  },
+  "unchanged": [
+    {
+      "name": "dist/main.js",
+      "bytes": 4540770,
+      "sha256": "700d9094bf0b86d27971f1ef11829bd8d72e775d061fcf053c7b37ac3877eabe"
+    },
+    {
+      "name": "dist/preload.cjs",
+      "bytes": 169054,
+      "sha256": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a"
+    },
+    {
+      "name": "dist/launcher-preload.cjs",
+      "bytes": 250180,
+      "sha256": "9e2997a31845790e7a52fe478b610cdbdf7d31e8d45bad954390c4911cde6971"
+    },
+    {
+      "name": "dist/launcher.html",
+      "bytes": 4232,
+      "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768"
+    },
+    {
+      "name": "dist/user-raycast/api.mjs",
+      "bytes": 205056,
+      "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af"
+    },
+    {
+      "name": "dist/user-raycast/child.mjs",
+      "bytes": 788224,
+      "sha256": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6"
+    }
+  ],
+  "bundledNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+  "schemeDeclarationEqual": true,
+  "changedArchiveMembers": [
+    "dist/launcher.js",
+    "dist/launcher.js.map"
+  ]
+}

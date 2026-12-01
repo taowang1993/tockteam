@@ -1,0 +1,165 @@
+{
+  "schema": "tockteam-29422-command-link-readiness/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/report.md",
+    "bytes": 986,
+    "sha256": "2180bcc4ed07d5c838c5e4c6bd0cc4fa4944edb806d6fa881c1bdbedd43efa6e"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/signed-package.json",
+    "bytes": 3775,
+    "sha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613"
+  },
+  "previous": {
+    "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/proof.json",
+    "bytes": 5296,
+    "sha256": "e5fb33b1130939f473b79e567531494a710d78d835b48289b0af32b89950711e",
+    "commit": "0f876f4fb14d2d66d13df5acf835e7b000580225"
+  },
+  "warmRequiresVerifiedCold": true,
+  "freshApprovalRequired": true,
+  "results": {
+    "bothFileChecksPassed": true,
+    "handlerRecordsCompared": 2,
+    "focusedChecksPassed": 11,
+    "unchangedArchiveMembers": 6,
+    "firstAttemptExited": 1,
+    "missingHistoricalReceiptRestored": true,
+    "acceptedAttemptExited": 0,
+    "actorsRetired": [
+      21,
+      38
+    ]
+  },
+  "evidence": {
+    "readiness": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/readiness.json",
+      "bytes": 2872,
+      "sha256": "3caebfa5ac629426ce42747189f6ef07a1c81cd72d3884f39b17be802456c4b7"
+    },
+    "binding": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/binding.json",
+      "bytes": 3259,
+      "sha256": "ec21480952ae24fa8919de1701df5d79b6f4399766fe188f08afba513f045984"
+    },
+    "fileCheck": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/file-check.json",
+      "bytes": 1609,
+      "sha256": "2a6e2b72dd13f1d2f805ac945ad50bc10705b9a80e1db23ced28082f28178e9b"
+    },
+    "continuity": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/link-runtime-continuity.json",
+      "bytes": 1736,
+      "sha256": "c32d53f0fe5e1fbe976e494a2319db52e74207af1740ee36548c0229673b8eab"
+    },
+    "cold": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/cold-file-check.json",
+      "bytes": 10092,
+      "sha256": "951b1fa15f5522ba01a577c84045b996b86deaf02cb77747f43e54c734709f00"
+    },
+    "warm": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/warm-file-check.json",
+      "bytes": 515,
+      "sha256": "dfee18611041e0f6fecd82b32ea08915661b009c7ae403bae288abbb47ae2d98"
+    },
+    "pair": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/pair-inputs.json",
+      "bytes": 3389,
+      "sha256": "f93799b0d14bb0d4809f96f41ae9aa03dc0f6a15847d046ba2dc22220654748b"
+    },
+    "historicalReceipt": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/earlier-worker-receipt.json",
+      "bytes": 8704,
+      "sha256": "53ec991180c5010ab4861124a80b1e573ce44a844a4b93315d589f537905e680"
+    },
+    "runner": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/run-command-link-pair.mjs.gz",
+        "bytes": 6595,
+        "sha256": "f70eaa482c9e1bd2ede260b08825f06f049dc65c8a2cfa9062a8a7d6d04648ad"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/run-command-link-pair-resumable.mjs",
+        "bytes": 22498,
+        "sha256": "d8a77d91f5f3765a854e800ad26ea8cde8c517ba055ba09d2811df9e1a63df67"
+      }
+    },
+    "packageReader": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/read-current-package.mjs",
+      "bytes": 6225,
+      "sha256": "93e5bc8633da0e7f19d4cbe04f54f8572ac044b3d98de3229b92f11fed82cce7"
+    },
+    "missingCold": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/missing-cold-result.txt.gz",
+        "bytes": 231,
+        "sha256": "89191aece2210d39c7379fef392ab01d70e4fa17c67793accbea1d2b7e23e42a"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/missing-cold-result-refusal.txt",
+        "bytes": 551,
+        "sha256": "5f65f1d62ef067b3cff35806691f9f5a813779720e7e2a4767f62ae58d3b7204"
+      }
+    },
+    "previousPair": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/previous-pair.txt.gz",
+        "bytes": 429,
+        "sha256": "c4766cc57c35eb77ed871558214a598d0e89809d847d8cc60156cb2b887743dc"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/previous-pair-refusal.txt",
+        "bytes": 943,
+        "sha256": "d1d6aa9253fd3f6590f16f27f5d4a9093fb480b18b4082c77416c999d76c2251"
+      }
+    },
+    "coldFailure": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/first-attempt-cold-refusal.txt.gz",
+        "bytes": 155,
+        "sha256": "3a21d7338a1ffdec784baae7fe1b5bbf5f9a86bd6eb5895b2498a3b85c53f709"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/file-check-PWL9hc/cold.stderr",
+        "bytes": 163,
+        "sha256": "57a0f0fd95d0e679a44c0c729ea9bed0378b14f3be995e039e37b482a672070e"
+      }
+    },
+    "failures": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/first-attempt-cleanup.json",
+      "bytes": 886,
+      "sha256": "695308d456b901bf7ee4c515d3fbc6e4212db7242339d6409dabea05b764243a"
+    },
+    "firstMonitor": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/first-attempt-processes.json",
+      "bytes": 4305,
+      "sha256": "90532a406dc0a0788d8f5f276bcfbd7765ffe9c5f6496869981ddebf3970e91b"
+    },
+    "passMonitor": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/verified-processes.json",
+      "bytes": 6967,
+      "sha256": "e1b97680c0898f895e313831cdaaec2476869df7cbba4af81d0420d1e8664dba"
+    },
+    "tests": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/focused-tests.tap.gz",
+        "bytes": 780,
+        "sha256": "73f1b0534ab027cd7ebf970b7448e3a5e6f300a6d7de8bbc9efbb589f64e3b26"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/command-link-guards.tap",
+        "bytes": 2697,
+        "sha256": "29bb16c7a8fccd42e66ce924f52f85f21256cbb19c4800694e62aa5e38f530ff"
+      }
+    }
+  },
+  "qualification": {
+    "appLaunched": false,
+    "linkDelivered": false,
+    "approvalConsumed": false,
+    "copyCreated": false,
+    "actualHandlerComparisonAcrossDelivery": false,
+    "wholeGoalComplete": false
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "phase": "verify-current-command-links",
+  "configDigest": "e8b80a981173897816a7e8b67d14be825ee59dcb67a346655a6f2621b74a1d02",
+  "worker": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/verify-current-command-links.mjs",
+  "workerSha256": "93a5fee9f8b1787037e87d644be461c4975c6d71d6152cdbf800c78622b2b875",
+  "arguments": [],
+  "started": "2026-12-01T22:37:31.620Z",
+  "ended": "2026-12-01T22:38:16.709Z",
+  "folder": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/run-verify-current-command-links-HA60i0",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-Ed8Agc",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 21,
+  "actors": [
+    {
+      "pid": 58667,
+      "ppid": 58658,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:37:31 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 58679,
+      "ppid": 58667,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:37:31 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 58690,
+      "ppid": 58667,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:37:32 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 58701,
+      "ppid": 58690,
+      "pgid": 58701,
+      "start": "Wed Dec  2 06:37:32 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 58713,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:37:32 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58715,
+      "ppid": 58701,
+      "pgid": 58701,
+      "start": "Wed Dec  2 06:37:32 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 58764,
+      "ppid": 58701,
+      "pgid": 58701,
+      "start": "Wed Dec  2 06:37:32 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 58830,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:37:35 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58868,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:37:38 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58939,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:37:44 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58976,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:37:47 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59013,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:37:50 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59051,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:37:53 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59084,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:37:55 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59120,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:37:58 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59154,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:38:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59191,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:38:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59228,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:38:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59300,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:38:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59335,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:38:16 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59340,
+      "ppid": 58690,
+      "pgid": 58667,
+      "start": "Wed Dec  2 06:38:16 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/run-verify-current-command-links-HA60i0/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/run-verify-current-command-links-HA60i0/stderr.log"
+}

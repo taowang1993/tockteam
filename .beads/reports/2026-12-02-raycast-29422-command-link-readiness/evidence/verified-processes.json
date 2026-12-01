@@ -1,0 +1,295 @@
+{
+  "phase": "verify-current-command-links-retry",
+  "configDigest": "3b3bed7377c4303fe810e0ca171447496132b3d962d9cdebb4abdb5dac231e3c",
+  "worker": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/verify-current-command-links-retry.mjs",
+  "workerSha256": "87e344c464ae923656294f99f6df92f518ae73dfec9a2d29a57e94b63010ed54",
+  "arguments": [],
+  "started": "2026-12-01T22:39:23.994Z",
+  "ended": "2026-12-01T22:41:14.243Z",
+  "folder": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/run-verify-current-command-links-retry-MPIPzb",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-qjUW6o",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 38,
+  "actors": [
+    {
+      "pid": 59435,
+      "ppid": 59426,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:39:23 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 59447,
+      "ppid": 59435,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:39:24 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 59449,
+      "ppid": 59447,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:39:24 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 59459,
+      "ppid": 59435,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:39:24 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 59471,
+      "ppid": 59459,
+      "pgid": 59471,
+      "start": "Wed Dec  2 06:39:24 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 59478,
+      "ppid": 59471,
+      "pgid": 59471,
+      "start": "Wed Dec  2 06:39:25 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 59513,
+      "ppid": 59471,
+      "pgid": 59471,
+      "start": "Wed Dec  2 06:39:25 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 59545,
+      "ppid": 59471,
+      "pgid": 59471,
+      "start": "Wed Dec  2 06:39:25 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 59644,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:39:31 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59724,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:39:37 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59758,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:39:40 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59791,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:39:43 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59862,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:39:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59896,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:39:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 59940,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:39:54 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60014,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:00 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60051,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60085,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60119,
+      "ppid": 59459,
+      "pgid": 60119,
+      "start": "Wed Dec  2 06:40:08 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 60123,
+      "ppid": 60119,
+      "pgid": 60119,
+      "start": "Wed Dec  2 06:40:08 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 60146,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60182,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:12 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60220,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:15 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60253,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:18 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60287,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60323,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:23 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60397,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:29 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60437,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:32 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60470,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:35 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60504,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:38 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60544,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:41 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60579,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:44 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60616,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:47 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60657,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:50 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60734,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:40:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60807,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:41:02 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60846,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:41:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 60880,
+      "ppid": 59459,
+      "pgid": 59435,
+      "start": "Wed Dec  2 06:41:08 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/run-verify-current-command-links-retry-MPIPzb/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/run-verify-current-command-links-retry-MPIPzb/stderr.log"
+}
