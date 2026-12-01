@@ -7089,6 +7089,21 @@
         "sha256": "f867ba6c1071d6465c7e44d80cb0a1407ca76962051bd508db677c0efb2acf2f"
       },
       "limit": "Three measured credential refusals and one separate capacity refusal. Live authorization and release acceptance remain open."
+    },
+    "implicit-dark-asset-source-and-browser": {
+      "sourceRevision": "30833faa2449dc5dfafb2a38e19595bab839051b",
+      "clauses": [
+        110,
+        111
+      ],
+      "tier": "source-actual-worker-and-headless-renderer",
+      "status": "implicit-dark-sibling-explicit-pair-and-shared-fallback-checks-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-implicit-dark-assets/proof.json",
+        "bytes": 10116,
+        "sha256": "f0d5ca97d53fb88d93b5789ca5caba4d490215abe742667ffc8af087e7508149"
+      },
+      "limit": "Compiled source and private Chromium. The signed candidate and live Mac window checks remain open."
     }
   },
   "clauses": [
@@ -15443,7 +15458,8 @@
         "current-signed-image-palettes-ca191eed",
         "current-signed-tag-picker-remote-ca191eed",
         "signed-ed10-tag-picker-file-icon",
-        "signed-dd11-native-tag-picker-file-icon"
+        "signed-dd11-native-tag-picker-file-icon",
+        "implicit-dark-asset-source-and-browser"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15551,7 +15567,8 @@
         "current-signed-image-palettes-ca191eed",
         "current-signed-tag-picker-remote-ca191eed",
         "signed-ed10-tag-picker-file-icon",
-        "signed-dd11-native-tag-picker-file-icon"
+        "signed-dd11-native-tag-picker-file-icon",
+        "implicit-dark-asset-source-and-browser"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21750,6 +21767,18 @@
       "capacityRefusals": 1,
       "controlledCountAndOutcomeRecordVerified": true,
       "fullReleaseAcceptance": false
+    },
+    "currentImplicitDarkAssets": {
+      "product": "30833faa2449dc5dfafb2a38e19595bab839051b",
+      "priorSignedProduct": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "proof": {
+        "path": ".beads/reports/2026-12-01-raycast-implicit-dark-assets/proof.json",
+        "bytes": 10116,
+        "sha256": "f0d5ca97d53fb88d93b5789ca5caba4d490215abe742667ffc8af087e7508149"
+      },
+      "sourceCases": 200,
+      "themePhases": 3,
+      "installedMacAppVerified": false
     }
   },
   "currentSignedSourceVerification": {

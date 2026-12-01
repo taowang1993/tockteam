@@ -1,0 +1,1321 @@
+TAP version 13
+# Subtest: the real first-party child projects sanitized Action Panel image icons without invoking clipboard actions
+ok 1 - the real first-party child projects sanitized Action Panel image icons without invoking clipboard actions
+  ---
+  duration_ms: 1956.150916
+  type: 'test'
+  ...
+# Removed Action Panel projection fixture root: tockteam-action-panel-image-manager-cynEh2
+# Subtest: Action icon capture rejects an unrelated top overlay
+ok 2 - Action icon capture rejects an unrelated top overlay
+  ---
+  duration_ms: 39.308792
+  type: 'test'
+  ...
+# Subtest: approved public List action icons arrive as normalized inert image projections
+ok 3 - approved public List action icons arrive as normalized inert image projections
+  ---
+  duration_ms: 418.665041
+  type: 'test'
+  ...
+# Owned action-image fixture process group: 83636
+# Retired SDK fixture child: 83636
+# Removed SDK fixture root: tockteam-action-images-child-TSnfZy
+# Subtest: collection, Detail, and Form action icons render as decorative contained artwork without changing action semantics
+ok 4 - collection, Detail, and Form action icons render as decorative contained artwork without changing action semantics
+  ---
+  duration_ms: 114.892625
+  type: 'test'
+  ...
+# Subtest: action icon template and tint follow all eight theme palettes while the focused action stays in place
+ok 5 - action icon template and tint follow all eight theme palettes while the focused action stays in place
+  ---
+  duration_ms: 54.149583
+  type: 'test'
+  ...
+# Subtest: an action icon shows its healthy appearance after an image error in the same command
+ok 6 - an action icon shows its healthy appearance after an image error in the same command
+  ---
+  duration_ms: 17.042917
+  type: 'test'
+  ...
+# Subtest: action icon fallback survives palette changes and stale decode errors after appearance, patch, and disposal
+ok 7 - action icon fallback survives palette changes and stale decode errors after appearance, patch, and disposal
+  ---
+  duration_ms: 18.267416
+  type: 'test'
+  ...
+# Subtest: malformed action image packets fail locally, recover on a valid patch, and preserve separately owned feedback
+ok 8 - malformed action image packets fail locally, recover on a valid patch, and preserve separately owned feedback
+  ---
+  duration_ms: 26.689292
+  type: 'test'
+  ...
+# Subtest: the permitted template rendering mode accepts valid raster image resources
+ok 9 - the permitted template rendering mode accepts valid raster image resources
+  ---
+  duration_ms: 13.229
+  type: 'test'
+  ...
+# Subtest: valid icon recovery does not clear identical feedback owned by an unrelated action outcome
+ok 10 - valid icon recovery does not clear identical feedback owned by an unrelated action outcome
+  ---
+  duration_ms: 10.530375
+  type: 'test'
+  ...
+# Subtest: action icons work with toolbar and selected Detail buttons, click and shortcut outcomes, and pending recovery
+ok 11 - action icons work with toolbar and selected Detail buttons, click and shortcut outcomes, and pending recovery
+  ---
+  duration_ms: 24.79325
+  type: 'test'
+  ...
+# Subtest: alert artwork requests resolve through the same pending alert read without settling it
+ok 12 - alert artwork requests resolve through the same pending alert read without settling it
+  ---
+  duration_ms: 2.894333
+  type: 'test'
+  ...
+# Subtest: artwork uses the exact displayed theme and cannot switch that theme within one question
+ok 13 - artwork uses the exact displayed theme and cannot switch that theme within one question
+  ---
+  duration_ms: 1.0945
+  type: 'test'
+  ...
+# Subtest: artwork frames validate full ownership and shape before calling the resolver
+ok 14 - artwork frames validate full ownership and shape before calling the resolver
+  ---
+  duration_ms: 0.623584
+  type: 'test'
+  ...
+# Subtest: alert retirement aborts active artwork work and suppresses late resolution
+ok 15 - alert retirement aborts active artwork work and suppresses late resolution
+  ---
+  duration_ms: 0.405209
+  type: 'test'
+  ...
+# Subtest: closing a read aborts artwork work and ignores its late rejection
+ok 16 - closing a read aborts artwork work and ignores its late rejection
+  ---
+  duration_ms: 0.506958
+  type: 'test'
+  ...
+# Subtest: late artwork requests for a retired well-formed alert are ignored
+ok 17 - late artwork requests for a retired well-formed alert are ignored
+  ---
+  duration_ms: 0.125125
+  type: 'test'
+  ...
+# Subtest: artwork failures and unbounded payloads return only the fixed safe error
+ok 18 - artwork failures and unbounded payloads return only the fixed safe error
+  ---
+  duration_ms: 1.077583
+  type: 'test'
+  ...
+# Subtest: the artwork hook is refused on a non-alert read channel
+ok 19 - the artwork hook is refused on a non-alert read channel
+  ---
+  duration_ms: 0.133917
+  type: 'test'
+  ...
+# Subtest: the original alert deadline still aborts artwork work and does not renew on artwork requests
+ok 20 - the original alert deadline still aborts artwork work and does not renew on artwork requests
+  ---
+  duration_ms: 0.692417
+  type: 'test'
+  ...
+# Subtest: artwork requests share the existing eight pending alert reads and do not create another slot
+ok 21 - artwork requests share the existing eight pending alert reads and do not create another slot
+  ---
+  duration_ms: 0.631625
+  type: 'test'
+  ...
+# Subtest: alert artwork snapshots strict data-only icon structure and preserves display transforms
+ok 22 - alert artwork snapshots strict data-only icon structure and preserves display transforms
+  ---
+  duration_ms: 4.329417
+  type: 'test'
+  ...
+# Subtest: source and fallback rendering markers are independently optional and preserve explicit null fields
+ok 23 - source and fallback rendering markers are independently optional and preserve explicit null fields
+  ---
+  duration_ms: 0.644583
+  type: 'test'
+  ...
+# Subtest: alert artwork snapshots reject file icons, named icons, paths, URLs, and malformed projections
+ok 24 - alert artwork snapshots reject file icons, named icons, paths, URLs, and malformed projections
+  ---
+  duration_ms: 0.755792
+  type: 'test'
+  ...
+# Subtest: theme selection ignores the unused asset variant and keeps a valid primary when fallback is missing
+ok 25 - theme selection ignores the unused asset variant and keeps a valid primary when fallback is missing
+  ---
+  duration_ms: 1.907417
+  type: 'test'
+  ...
+# Subtest: a valid selected fallback replaces a missing primary and is not repeated as a fallback
+ok 26 - a valid selected fallback replaces a missing primary and is not repeated as a fallback
+  ---
+  duration_ms: 0.864958
+  type: 'test'
+  ...
+# Subtest: only built-in classification creates rendering markers, independently for primary and fallback
+ok 27 - only built-in classification creates rendering markers, independently for primary and fallback
+  ---
+  duration_ms: 1.869708
+  type: 'test'
+  ...
+# Subtest: selected primary and selected fallback both failing rejects the artwork
+ok 28 - selected primary and selected fallback both failing rejects the artwork
+  ---
+  duration_ms: 0.435
+  type: 'test'
+  ...
+# Subtest: alert artwork resolution rejects traversal, symlinks, unsupported data, and aborted work
+ok 29 - alert artwork resolution rejects traversal, symlinks, unsupported data, and aborted work
+  ---
+  duration_ms: 1.303542
+  type: 'test'
+  ...
+# Subtest: artwork selects the active theme variant and exposes a data-only fallback only after primary failure
+ok 30 - artwork selects the active theme variant and exposes a data-only fallback only after primary failure
+  ---
+  duration_ms: 65.502709
+  type: 'test'
+  ...
+# Subtest: tinted masked artwork stays within the hashed stylesheet and survives a fallback switch
+ok 31 - tinted masked artwork stays within the hashed stylesheet and survives a fallback switch
+  ---
+  duration_ms: 11.294084
+  type: 'test'
+  ...
+# Subtest: template rendering follows the captured text color independently from a full-color fallback
+ok 32 - template rendering follows the captured text color independently from a full-color fallback
+  ---
+  duration_ms: 55.807709
+  type: 'test'
+  ...
+# Subtest: embedded SVG paint names use the captured confirmation palette across all eight appearances
+ok 33 - embedded SVG paint names use the captured confirmation palette across all eight appearances
+  ---
+  duration_ms: 43.846042
+  type: 'test'
+  ...
+# Subtest: passive SVG is canonicalized before entering CSS and malformed browser artwork cannot start loading
+ok 34 - passive SVG is canonicalized before entering CSS and malformed browser artwork cannot start loading
+  ---
+  duration_ms: 8.979791
+  type: 'test'
+  ...
+# Subtest: artwork inputs reject paths, remote URLs, and malformed projections without external resources
+ok 35 - artwork inputs reject paths, remote URLs, and malformed projections without external resources
+  ---
+  duration_ms: 4.545708
+  type: 'test'
+  ...
+# Subtest: disposing the image binding fences late primary and fallback failures
+ok 36 - disposing the image binding fences late primary and fallback failures
+  ---
+  duration_ms: 4.784125
+  type: 'test'
+  ...
+# Subtest: an already-broken complete primary is replaced on bind and submitted dialogs ignore late image failures
+ok 37 - an already-broken complete primary is replaced on bind and submitted dialogs ignore late image failures
+  ---
+  duration_ms: 9.117667
+  type: 'test'
+  ...
+# Subtest: startup confirmation resolves a private Finder icon before rendering or answering
+ok 38 - startup confirmation resolves a private Finder icon before rendering or answering
+  ---
+  duration_ms: 496.739875
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-command-owner-rz0GZH dev=16777234 ino=744272451
+# Stopped command-owner groups: 83654
+# Removed owned command-owner fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-command-owner-rz0GZH dev=16777234 ino=744272451
+# Subtest: confirmation fetches only the selected remote appearance and uses its local fallback
+ok 39 - confirmation fetches only the selected remote appearance and uses its local fallback
+  ---
+  duration_ms: 516.352334
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-command-owner-At4oRE dev=16777234 ino=744274282
+# Stopped command-owner groups: 83667
+# Removed owned command-owner fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-command-owner-At4oRE dev=16777234 ino=744274282
+# Subtest: unavailable remote artwork leaves the confirmation and its answer usable
+ok 40 - unavailable remote artwork leaves the confirmation and its answer usable
+  ---
+  duration_ms: 478.819416
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-command-owner-nXb8k0 dev=16777234 ino=744276111
+# Stopped command-owner groups: 83686
+# Removed owned command-owner fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-command-owner-nXb8k0 dev=16777234 ino=744276111
+# Subtest: closing a command while its confirmation artwork is pending makes a late reply inert
+ok 41 - closing a command while its confirmation artwork is pending makes a late reply inert
+  ---
+  duration_ms: 396.2795
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-command-owner-iv4TZy dev=16777234 ino=744277558
+# Stopped command-owner groups: 83697
+# Removed owned command-owner fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-command-owner-iv4TZy dev=16777234 ino=744277558
+# Subtest: a live document and confirmation share one in-flight read for the same remote image
+ok 42 - a live document and confirmation share one in-flight read for the same remote image
+  ---
+  duration_ms: 446.575584
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-command-owner-Ayt1lK dev=16777234 ino=744278853
+# Stopped command-owner groups: 83711
+# Removed owned command-owner fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-command-owner-Ayt1lK dev=16777234 ino=744278853
+# Subtest: confirmation icons accept Finder sources and a single appearance with ordinary fallback
+ok 43 - confirmation icons accept Finder sources and a single appearance with ordinary fallback
+  ---
+  duration_ms: 0.758708
+  type: 'test'
+  ...
+# Subtest: unavailable private artwork keeps the confirmation question and actions without a resource
+ok 44 - unavailable private artwork keeps the confirmation question and actions without a resource
+  ---
+  duration_ms: 0.712542
+  type: 'test'
+  ...
+# Subtest: confirmation artwork resolves only its selected remote and Finder appearance through the shared collection
+ok 45 - confirmation artwork resolves only its selected remote and Finder appearance through the shared collection
+  ---
+  duration_ms: 9.570166
+  type: 'test'
+  ...
+# Subtest: Finder confirmation inputs are closed data and never invoke source accessors
+ok 46 - Finder confirmation inputs are closed data and never invoke source accessors
+  ---
+  duration_ms: 0.195625
+  type: 'test'
+  ...
+# Subtest: operational image failure remains optional while cancellation rejects the artwork wait
+ok 47 - operational image failure remains optional while cancellation rejects the artwork wait
+  ---
+  duration_ms: 1.251084
+  type: 'test'
+  ...
+# Subtest: unsupported sources remain invalid when their admitted counterpart is unavailable
+ok 48 - unsupported sources remain invalid when their admitted counterpart is unavailable
+  ---
+  duration_ms: 1.680833
+  type: 'test'
+  ...
+# Subtest: confirmation artwork follows a bundled dark variant and keeps an explicit fallback source
+ok 49 - confirmation artwork follows a bundled dark variant and keeps an explicit fallback source
+  ---
+  duration_ms: 6.10325
+  type: 'test'
+  ...
+# Subtest: public Detail.Metadata.Label projects text colors and real image icons
+ok 50 - public Detail.Metadata.Label projects text colors and real image icons
+  ---
+  duration_ms: 396.987125
+  type: 'test'
+  ...
+# Owned label detail image fixture process group: 83659
+# Retired SDK fixture child: 83659
+# Removed SDK fixture root: tockteam-raycast-detail-images-public-red-95mBj8
+# Subtest: public Detail.Metadata.TagList.Item projects icon/color and preserves actionable refresh
+ok 51 - public Detail.Metadata.TagList.Item projects icon/color and preserves actionable refresh
+  ---
+  duration_ms: 435.271959
+  type: 'test'
+  ...
+# Owned tag detail image fixture process group: 83669
+# Retired SDK fixture child: 83669
+# Removed SDK fixture root: tockteam-raycast-detail-images-public-red-ufiRoX
+# Subtest: Detail metadata Label and Tag icon packets retain their text and actions while rendering bounded artwork
+ok 52 - Detail metadata Label and Tag icon packets retain their text and actions while rendering bounded artwork
+  ---
+  duration_ms: 142.968208
+  type: 'test'
+  ...
+# Subtest: Detail metadata icons repaint through all eight palettes while preserving focused controls and icon containers
+ok 53 - Detail metadata icons repaint through all eight palettes while preserving focused controls and icon containers
+  ---
+  duration_ms: 67.877208
+  type: 'test'
+  ...
+# Subtest: a metadata tag shows its healthy appearance after an image error in the same command
+ok 54 - a metadata tag shows its healthy appearance after an image error in the same command
+  ---
+  duration_ms: 17.610667
+  type: 'test'
+  ...
+# Subtest: Detail metadata fallback survives palette-only repaint and stale image errors cannot change replaced, reopened, or disposed views
+ok 55 - Detail metadata fallback survives palette-only repaint and stale image errors cannot change replaced, reopened, or disposed views
+  ---
+  duration_ms: 20.813625
+  type: 'test'
+  ...
+# Subtest: malformed Detail Label and Tag icon packets never load and valid patches recover only their own feedback
+ok 56 - malformed Detail Label and Tag icon packets never load and valid patches recover only their own feedback
+  ---
+  duration_ms: 45.549125
+  type: 'test'
+  ...
+# Subtest: icon-only Detail Tag actions keep their accessible name, focus, and action behavior through pending and outcome states
+ok 57 - icon-only Detail Tag actions keep their accessible name, focus, and action behavior through pending and outcome states
+  ---
+  duration_ms: 18.679917
+  type: 'test'
+  ...
+# Subtest: selected-item Detail Tag icons follow the selected row and retire old controls
+ok 58 - selected-item Detail Tag icons follow the selected row and retire old controls
+  ---
+  duration_ms: 17.61825
+  type: 'test'
+  ...
+# Subtest: Detail labels snapshot title, wrapped text color, and the shared ImageLike packet
+ok 59 - Detail labels snapshot title, wrapped text color, and the shared ImageLike packet
+  ---
+  duration_ms: 1.219666
+  type: 'test'
+  ...
+# Subtest: Detail labels preserve existing plain string grammar and default missing text to empty
+ok 60 - Detail labels preserve existing plain string grammar and default missing text to empty
+  ---
+  duration_ms: 0.412208
+  type: 'test'
+  ...
+# Subtest: Detail label wrappers accept only exact plain data records and enum text colors
+ok 61 - Detail label wrappers accept only exact plain data records and enum text colors
+  ---
+  duration_ms: 0.384375
+  type: 'test'
+  ...
+# Subtest: the metadata browser helper excludes icon metadata and Host image/resource code
+ok 62 - the metadata browser helper excludes icon metadata and Host image/resource code
+  ---
+  duration_ms: 17.69825
+  type: 'test'
+  ...
+# Subtest: Detail tags snapshot optional text, icon, ColorLike, and no callback data
+ok 63 - Detail tags snapshot optional text, icon, ColorLike, and no callback data
+  ---
+  duration_ms: 0.440125
+  type: 'test'
+  ...
+# Subtest: Detail tag records enforce exact data fields, optional text/icon requirement, and safe colors
+ok 64 - Detail tag records enforce exact data fields, optional text/icon requirement, and safe colors
+  ---
+  duration_ms: 0.624042
+  type: 'test'
+  ...
+# Subtest: Detail metadata validator accepts closed label/tag packets including a current action handle
+ok 65 - Detail metadata validator accepts closed label/tag packets including a current action handle
+  ---
+  duration_ms: 0.761958
+  type: 'test'
+  ...
+# Subtest: public List and Grid dropdown items preserve their image icons in the child projection
+ok 66 - public List and Grid dropdown items preserve their image icons in the child projection
+  ---
+  duration_ms: 463.982667
+  type: 'test'
+  ...
+# Owned public List/Grid dropdown image fixture process group: 83693
+# Retired SDK fixture child: 83693
+# Removed SDK fixture root: tockteam-raycast-dropdown-images-public-red-efXBtC
+# Subtest: List and Grid filter choices render optional icons beside unchanged labels
+ok 67 - List and Grid filter choices render optional icons beside unchanged labels
+  ---
+  duration_ms: 108.814375
+  type: 'test'
+  ...
+# Subtest: dropdown template and tint icons follow all eight palettes without disturbing focused filter controls
+ok 68 - dropdown template and tint icons follow all eight palettes without disturbing focused filter controls
+  ---
+  duration_ms: 76.136291
+  type: 'test'
+  ...
+# Subtest: fallback dropdown icons promote on failure and stale decodes cannot change patches, queries, paging, reopen, or disposal
+ok 69 - fallback dropdown icons promote on failure and stale decodes cannot change patches, queries, paging, reopen, or disposal
+  ---
+  duration_ms: 59.974708
+  type: 'test'
+  ...
+# Subtest: invalid dropdown icon pairs never load, and a corrected patch clears only its own error revision
+ok 70 - invalid dropdown icon pairs never load, and a corrected patch clears only its own error revision
+  ---
+  duration_ms: 35.202458
+  type: 'test'
+  ...
+# Subtest: dropdown icon updates preserve pending field acknowledgement, search ownership, and accessible choice names
+ok 71 - dropdown icon updates preserve pending field acknowledgement, search ownership, and accessible choice names
+  ---
+  duration_ms: 27.988417
+  type: 'test'
+  ...
+# Subtest: collection choice packets retain existing labels, search terms and shared image grammar
+ok 72 - collection choice packets retain existing labels, search terms and shared image grammar
+  ---
+  duration_ms: 0.849625
+  type: 'test'
+  ...
+# Subtest: collection choice packets reject incomplete, executable or open-ended fields
+ok 73 - collection choice packets reject incomplete, executable or open-ended fields
+  ---
+  duration_ms: 0.856708
+  type: 'test'
+  ...
+# Subtest: the collection icon renderer excludes Host resources and icon metadata
+ok 74 - the collection icon renderer excludes Host resources and icon metadata
+  ---
+  duration_ms: 18.64825
+  type: 'test'
+  ...
+# Subtest: public List and Grid EmptyView icons project safely and retain owned actions
+ok 75 - public List and Grid EmptyView icons project safely and retain owned actions
+  ---
+  duration_ms: 2191.298833
+  type: 'test'
+  ...
+# Owned custom EmptyView process group: 83712
+# Stopped custom EmptyView process group: 83712
+# Owned grid-emoji EmptyView process group: 83725
+# Stopped emoji Grid EmptyView process group: 83725
+# Owned grid-builtin EmptyView process group: 83735
+# Stopped built-in Grid EmptyView process group: 83735
+# Owned list-default EmptyView process group: 83745
+# Stopped default List EmptyView process group: 83745
+# Owned grid-explicit EmptyView process group: 83759
+# Stopped explicit Grid EmptyView process group: 83759
+# Owned grid-null EmptyView process group: 83775
+# Stopped null Grid EmptyView process group: 83775
+# Removed EmptyView fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-raycast-empty-images-public-HAiWpd
+# Subtest: List and Grid EmptyView show centered artwork and their child action
+ok 76 - List and Grid EmptyView show centered artwork and their child action
+  ---
+  duration_ms: 105.266333
+  type: 'test'
+  ...
+# Subtest: EmptyView artwork is decorative, contained, masked, tinted and stable across all eight palettes
+ok 77 - EmptyView artwork is decorative, contained, masked, tinted and stable across all eight palettes
+  ---
+  duration_ms: 63.865333
+  type: 'test'
+  ...
+# Subtest: EmptyView fallback artwork survives palette changes and stale decodes cannot affect patches, reopen, or disposal
+ok 78 - EmptyView fallback artwork survives palette changes and stale decodes cannot affect patches, reopen, or disposal
+  ---
+  duration_ms: 22.040125
+  type: 'test'
+  ...
+# Subtest: EmptyView keeps title fallbacks, emoji artwork, and explicit null artwork semantics
+ok 79 - EmptyView keeps title fallbacks, emoji artwork, and explicit null artwork semantics
+  ---
+  duration_ms: 12.781
+  type: 'test'
+  ...
+# Subtest: query and loading transitions retire stale EmptyView image callbacks
+ok 80 - query and loading transitions retire stale EmptyView image callbacks
+  ---
+  duration_ms: 13.947542
+  type: 'test'
+  ...
+# Subtest: EmptyView malformed icon packets never load and corrected patches clear only owned artwork feedback
+ok 81 - EmptyView malformed icon packets never load and corrected patches clear only owned artwork feedback
+  ---
+  duration_ms: 26.543667
+  type: 'test'
+  ...
+# Subtest: malformed EmptyView metadata cannot expose its child actions in the browser
+ok 82 - malformed EmptyView metadata cannot expose its child actions in the browser
+  ---
+  duration_ms: 19.370708
+  type: 'test'
+  ...
+# Subtest: List and Grid show EmptyView only for zero filtered rows while not loading
+ok 83 - List and Grid show EmptyView only for zero filtered rows while not loading
+  ---
+  duration_ms: 23.492292
+  type: 'test'
+  ...
+# Subtest: EmptyView child actions retain click, keyboard shortcut, pending, outcome and retry behavior
+ok 84 - EmptyView child actions retain click, keyboard shortcut, pending, outcome and retry behavior
+  ---
+  duration_ms: 14.195917
+  type: 'test'
+  ...
+# Subtest: a pending EmptyView action cannot be reused after rows replace the empty projection
+ok 85 - a pending EmptyView action cannot be reused after rows replace the empty projection
+  ---
+  duration_ms: 9.625125
+  type: 'test'
+  ...
+# Subtest: EmptyView actions restore focus to the current handle after an owning patch
+ok 86 - EmptyView actions restore focus to the current handle after an owning patch
+  ---
+  duration_ms: 14.193083
+  type: 'test'
+  ...
+# Subtest: Enter activates the first EmptyView action from collection search and leaves secondary buttons native
+ok 87 - Enter activates the first EmptyView action from collection search and leaves secondary buttons native
+  ---
+  duration_ms: 15.4925
+  type: 'test'
+  ...
+# Subtest: EmptyView projects only literal metadata and a snapshot of shared artwork
+ok 88 - EmptyView projects only literal metadata and a snapshot of shared artwork
+  ---
+  duration_ms: 1.51425
+  type: 'test'
+  ...
+# Subtest: EmptyView packets reject extra capabilities and accessor metadata without reading it
+ok 89 - EmptyView packets reject extra capabilities and accessor metadata without reading it
+  ---
+  duration_ms: 0.464958
+  type: 'test'
+  ...
+# Subtest: the browser EmptyView contract excludes Host readers and artwork metadata
+ok 90 - the browser EmptyView contract excludes Host readers and artwork metadata
+  ---
+  duration_ms: 19.814542
+  type: 'test'
+  ...
+# Subtest: system artwork uses the same private request identity and validated PNG result
+ok 91 - system artwork uses the same private request identity and validated PNG result
+  ---
+  duration_ms: 1.467833
+  type: 'test'
+  ...
+# Subtest: file icon requests return an owned PNG data source through the private lookup channel
+ok 92 - file icon requests return an owned PNG data source through the private lookup channel
+  ---
+  duration_ms: 0.315833
+  type: 'test'
+  ...
+# Subtest: file icon requests snapshot canonical paths and reject accessors or extra authority before sending
+ok 93 - file icon requests snapshot canonical paths and reject accessors or extra authority before sending
+  ---
+  duration_ms: 0.574667
+  type: 'test'
+  ...
+# Subtest: file icon results remain bound to their channel identity and captured revision
+ok 94 - file icon results remain bound to their channel identity and captured revision
+  ---
+  duration_ms: 0.585417
+  type: 'test'
+  ...
+# Subtest: file icon results accept only the validated PNG source string
+ok 95 - file icon results accept only the validated PNG source string
+  ---
+  duration_ms: 0.583833
+  type: 'test'
+  ...
+# Subtest: pre-aborted file icon requests do not consume IDs; abort cancels one read and ignores late results
+ok 96 - pre-aborted file icon requests do not consume IDs; abort cancels one read and ignores late results
+  ---
+  duration_ms: 0.338125
+  type: 'test'
+  ...
+# Subtest: an abort during synchronous send emits cancellation after admission
+ok 97 - an abort during synchronous send emits cancellation after admission
+  ---
+  duration_ms: 0.261625
+  type: 'test'
+  ...
+# Subtest: a synchronous file icon reply settles the admitted request once
+ok 98 - a synchronous file icon reply settles the admitted request once
+  ---
+  duration_ms: 0.220791
+  type: 'test'
+  ...
+# Subtest: file icon reads share the eight-request application channel limit and release it on close
+ok 99 - file icon reads share the eight-request application channel limit and release it on close
+  ---
+  duration_ms: 0.407542
+  type: 'test'
+  ...
+# Subtest: timeout and send failure cancel or close file icon reads without reviving crossed replies
+ok 100 - timeout and send failure cancel or close file icon reads without reviving crossed replies
+  ---
+  duration_ms: 0.502041
+  type: 'test'
+  ...
+# Subtest: public Mac system artwork uses a private asynchronous image target
+ok 101 - public Mac system artwork uses a private asynchronous image target
+  ---
+  duration_ms: 0.707375
+  type: 'test'
+  ...
+# Subtest: system artwork URL spelling cannot normalize traversal or broaden its fixed root
+ok 102 - system artwork URL spelling cannot normalize traversal or broaden its fixed root
+  ---
+  duration_ms: 0.1525
+  type: 'test'
+  ...
+# Subtest: public Finder artwork preserves its distinct source with tint, mask and a literal tooltip
+ok 103 - public Finder artwork preserves its distinct source with tint, mask and a literal tooltip
+  ---
+  duration_ms: 0.482833
+  type: 'test'
+  ...
+# Subtest: file icons stand in for a missing appearance and compose with ordinary primary and fallback sources
+ok 104 - file icons stand in for a missing appearance and compose with ordinary primary and fallback sources
+  ---
+  duration_ms: 0.119125
+  type: 'test'
+  ...
+# Subtest: Grid and List accessories retain their file-icon source before private child resolution
+ok 105 - Grid and List accessories retain their file-icon source before private child resolution
+  ---
+  duration_ms: 0.218667
+  type: 'test'
+  ...
+# Subtest: private file-icon inputs never enter the Host/browser image allowlist or a ready image packet
+ok 106 - private file-icon inputs never enter the Host/browser image allowlist or a ready image packet
+  ---
+  duration_ms: 0.333208
+  type: 'test'
+  ...
+# Subtest: file-icon normalization and private resource targets reject malformed paths and caller descriptors
+ok 107 - file-icon normalization and private resource targets reject malformed paths and caller descriptors
+  ---
+  duration_ms: 0.316541
+  type: 'test'
+  ...
+# Subtest: Desktop application reader exposes its bounded private file icon query
+ok 108 - Desktop application reader exposes its bounded private file icon query
+  ---
+  duration_ms: 1.841792
+  type: 'test'
+  ...
+# Subtest: invalid file icon paths reject before the injected native boundary is called
+ok 109 - invalid file icon paths reject before the injected native boundary is called
+  ---
+  duration_ms: 0.548208
+  type: 'test'
+  ...
+# Subtest: file icon paths preserve root and exact Unicode spelling
+ok 110 - file icon paths preserve root and exact Unicode spelling
+  ---
+  duration_ms: 0.584042
+  type: 'test'
+  ...
+# Subtest: malformed PNG framing and non-data results are refused without evaluating getters
+ok 111 - malformed PNG framing and non-data results are refused without evaluating getters
+  ---
+  duration_ms: 2.146584
+  type: 'test'
+  ...
+# Subtest: complete PNG chunks admit split image data, ancillary metadata and the exact byte allowance
+ok 112 - complete PNG chunks admit split image data, ancillary metadata and the exact byte allowance
+  ---
+  duration_ms: 4.22225
+  type: 'test'
+  ...
+# Subtest: owner loss or abort before queued native dispatch prevents the query
+ok 113 - owner loss or abort before queued native dispatch prevents the query
+  ---
+  duration_ms: 0.277208
+  type: 'test'
+  ...
+# Subtest: the file icon reader converts provider failures to bounded generic diagnostics
+ok 114 - the file icon reader converts provider failures to bounded generic diagnostics
+  ---
+  duration_ms: 0.233292
+  type: 'test'
+  ...
+# Subtest: stale and aborted results cannot publish after the native read resolves
+ok 115 - stale and aborted results cannot publish after the native read resolves
+  ---
+  duration_ms: 0.4035
+  type: 'test'
+  ...
+# Subtest: close aborts its lifetime, waits for an in-flight file icon query, and rejects future reads
+ok 116 - close aborts its lifetime, waits for an in-flight file icon query, and rejects future reads
+  ---
+  duration_ms: 2.247
+  type: 'test'
+  ...
+# Subtest: unsupported platforms reject before file icon queries
+ok 117 - unsupported platforms reject before file icon queries
+  ---
+  duration_ms: 0.177416
+  type: 'test'
+  ...
+# Subtest: system artwork shares image ownership and has no file-icon or network fallback
+ok 118 - system artwork shares image ownership and has no file-icon or network fallback
+  ---
+  duration_ms: 3.195833
+  type: 'test'
+  ...
+# Subtest: missing system artwork becomes unavailable and retired reads cannot replace its owner
+ok 119 - missing system artwork becomes unavailable and retired reads cannot replace its owner
+  ---
+  duration_ms: 1.45825
+  type: 'test'
+  ...
+# Subtest: Finder resources deduplicate paths and start only after the owning packet commits
+ok 120 - Finder resources deduplicate paths and start only after the owning packet commits
+  ---
+  duration_ms: 0.822333
+  type: 'test'
+  ...
+# Subtest: removing a queued Finder resource before dispatch starts no private read
+ok 121 - removing a queued Finder resource before dispatch starts no private read
+  ---
+  duration_ms: 0.562084
+  type: 'test'
+  ...
+# Subtest: Finder and HTTP image resources share the same four-flight queue
+ok 122 - Finder and HTTP image resources share the same four-flight queue
+  ---
+  duration_ms: 10.102792
+  type: 'test'
+  ...
+# Subtest: retiring and reinserting the same path ignores a late reply from its previous owner
+ok 123 - retiring and reinserting the same path ignores a late reply from its previous owner
+  ---
+  duration_ms: 0.643625
+  type: 'test'
+  ...
+# Subtest: queued Finder work expires at its original deadline even when an adapter ignores abort
+ok 124 - queued Finder work expires at its original deadline even when an adapter ignores abort
+  ---
+  duration_ms: 0.741833
+  type: 'test'
+  ...
+# Subtest: missing or malformed Finder providers become unavailable image resources
+ok 125 - missing or malformed Finder providers become unavailable image resources
+  ---
+  duration_ms: 0.490792
+  type: 'test'
+  ...
+# Subtest: Finder PNGs share the encoded work and retained byte allowance and recover after retirement
+ok 126 - Finder PNGs share the encoded work and retained byte allowance and recover after retirement
+  ---
+  duration_ms: 0.907
+  type: 'test'
+  ...
+# Subtest: public Form dropdown and tag picker items preserve image icons in the child projection
+ok 127 - public Form dropdown and tag picker items preserve image icons in the child projection
+  ---
+  duration_ms: 902.021708
+  type: 'test'
+  ...
+# Owned public Form choice image fixture process group: 83746
+# Stopped public Form choice image fixture process group: 83746
+# Removed public Form choice image fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-raycast-form-choice-images-public-red-H3vXpM
+# Owned public Form choice aliases process group: 83762
+# Stopped public Form choice aliases process group: 83762
+# Removed public Form choice alias fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-raycast-form-choice-aliases-UiZut2
+# Subtest: approved raster assets resolve without browser paths and reject traversal, links, oversized files and wrong formats
+ok 128 - approved raster assets resolve without browser paths and reject traversal, links, oversized files and wrong formats
+  ---
+  duration_ms: 10.468083
+  type: 'test'
+  ...
+# Subtest: a selected approved command sends inert artwork from snapshot assets through the real child and Host admission
+ok 129 - a selected approved command sends inert artwork from snapshot assets through the real child and Host admission
+  ---
+  duration_ms: 616.405625
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83761
+# Removed SDK fixture root: tockteam-grid-command-c3i9BW
+# Subtest: browser SVG palette resolution preserves passive text and references without inserting XML in the UI
+ok 130 - browser SVG palette resolution preserves passive text and references without inserting XML in the UI
+  ---
+  duration_ms: 55.204
+  type: 'test'
+  ...
+# Subtest: browser preparation retains its independent passive-SVG and resource bounds
+ok 131 - browser preparation retains its independent passive-SVG and resource bounds
+  ---
+  duration_ms: 7.825166
+  type: 'test'
+  ...
+# Subtest: browser admission and palette rewriting preserve semicolons inside quoted font names
+ok 132 - browser admission and palette rewriting preserve semicolons inside quoted font names
+  ---
+  duration_ms: 6.105834
+  type: 'test'
+  ...
+# Subtest: browser palette cache follows the real root tokens and keeps documents independent
+ok 133 - browser palette cache follows the real root tokens and keeps documents independent
+  ---
+  duration_ms: 40.125875
+  type: 'test'
+  ...
+# Subtest: image pair resolver promotes one valid raster or built-in template when primary is missing
+ok 134 - image pair resolver promotes one valid raster or built-in template when primary is missing
+  ---
+  duration_ms: 3.090792
+  type: 'test'
+  ...
+# Subtest: valid primary survives an unavailable optional fallback, and two valid sources keep independent template flags
+ok 135 - valid primary survives an unavailable optional fallback, and two valid sources keep independent template flags
+  ---
+  duration_ms: 1.258083
+  type: 'test'
+  ...
+# Subtest: pair resolver preserves primary failure when neither resource is available
+ok 136 - pair resolver preserves primary failure when neither resource is available
+  ---
+  duration_ms: 0.7225
+  type: 'test'
+  ...
+# Subtest: forbidden paths and unsafe sources never reach a promoted fallback result
+ok 137 - forbidden paths and unsafe sources never reach a promoted fallback result
+  ---
+  duration_ms: 2.594375
+  type: 'test'
+  ...
+# Subtest: assets without a dark sibling share bounded image work across appearances
+ok 138 - assets without a dark sibling share bounded image work across appearances
+  ---
+  duration_ms: 13.674583
+  type: 'test'
+  ...
+# Subtest: Grid uses an approved fallback when the primary asset cannot resolve
+ok 139 - Grid uses an approved fallback when the primary asset cannot resolve
+  ---
+  duration_ms: 848.033375
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83802
+# Retired SDK fixture child: 83790
+# Removed SDK fixture root: tockteam-image-resource-fallback-A5Q8nZ
+# Subtest: List uses an approved fallback when the primary asset cannot resolve
+ok 140 - List uses an approved fallback when the primary asset cannot resolve
+  ---
+  duration_ms: 725.133875
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83836
+# Retired SDK fixture child: 83822
+# Removed SDK fixture root: tockteam-image-resource-fallback-W41LrD
+# Subtest: automatic tint contrast stays at least 3:1 on the selected card surface across all eight palettes
+ok 141 - automatic tint contrast stays at least 3:1 on the selected card surface across all eight palettes
+  ---
+  duration_ms: 2.149583
+  type: 'test'
+  ...
+# Subtest: dynamic theme selection, built-in text aliases, and explicit no-adjust colors canonicalize
+ok 142 - dynamic theme selection, built-in text aliases, and explicit no-adjust colors canonicalize
+  ---
+  duration_ms: 3.029417
+  type: 'test'
+  ...
+# Subtest: transparent tint stays transparent and alpha is not reduced while automatic contrast adjusts
+ok 143 - transparent tint stays transparent and alpha is not reduced while automatic contrast adjusts
+  ---
+  duration_ms: 0.514916
+  type: 'test'
+  ...
+# Subtest: raw CSS keywords and function names accept ASCII case without changing canonical colors
+ok 144 - raw CSS keywords and function names accept ASCII case without changing canonical colors
+  ---
+  duration_ms: 0.183584
+  type: 'test'
+  ...
+# Subtest: tint parsing rejects resource expressions, declarations, markup, malformed and oversized values
+ok 145 - tint parsing rejects resource expressions, declarations, markup, malformed and oversized values
+  ---
+  duration_ms: 0.503
+  type: 'test'
+  ...
+# Subtest: approved List item icons cross the child and Host as inert image packets and reach the shared renderer
+ok 146 - approved List item icons cross the child and Host as inert image packets and reach the shared renderer
+  ---
+  duration_ms: 512.749792
+  type: 'test'
+  ...
+# Owned List fixture process group: 83791
+# Stopped List fixture process group: 83791
+# Subtest: direct List host icon packets are rejected by the child serializer or Host projection guard
+ok 147 - direct List host icon packets are rejected by the child serializer or Host projection guard
+  ---
+  duration_ms: 1025.50125
+  type: 'test'
+  ...
+# Stopped direct-valid fixture process group: 83810
+# forged-rendering start rejection: Error: Error: Invalid caller-supplied item icon image rendering mode
+# Stopped forged-rendering fixture process group: 83823
+# orphan-tint start rejection: Error: Invalid extension projection
+# Stopped orphan-tint fixture process group: 83837
+# Subtest: public List item icons use bounded leading artwork and literal tooltips without replacing row text
+ok 148 - public List item icons use bounded leading artwork and literal tooltips without replacing row text
+  ---
+  duration_ms: 91.593083
+  type: 'test'
+  ...
+# Subtest: List icons retain the same focused row while tint and inline SVG palettes follow every appearance
+ok 149 - List icons retain the same focused row while tint and inline SVG palettes follow every appearance
+  ---
+  duration_ms: 66.23675
+  type: 'test'
+  ...
+# Subtest: a bad live List tint palette reports owned feedback and recovers on a fresh valid render
+ok 150 - a bad live List tint palette reports owned feedback and recovers on a fresh valid render
+  ---
+  duration_ms: 22.111667
+  type: 'test'
+  ...
+# Subtest: List fallback icons survive palette-only changes and ignore stale decode failures after theme replacement or disposal
+ok 151 - List fallback icons survive palette-only changes and ignore stale decode failures after theme replacement or disposal
+  ---
+  duration_ms: 16.405875
+  type: 'test'
+  ...
+# Subtest: malformed private List icon packets fail locally and a corrected patch clears only its own feedback
+ok 152 - malformed private List icon packets fail locally and a corrected patch clears only its own feedback
+  ---
+  duration_ms: 21.259667
+  type: 'test'
+  ...
+# Subtest: optional List icon wrappers admit null values and bound their own tooltip descriptors
+ok 153 - optional List icon wrappers admit null values and bound their own tooltip descriptors
+  ---
+  duration_ms: 41.744667
+  type: 'test'
+  ...
+# Subtest: Detail Markdown projects local, data and reference images in source order; invalid and surplus destinations stay unavailable
+ok 154 - Detail Markdown projects local, data and reference images in source order; invalid and surplus destinations stay unavailable
+  ---
+  duration_ms: 448.584917
+  type: 'test'
+  ...
+# Stopped Markdown-image child groups: 83812
+# Removed Markdown-image child root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-raycast-markdown-images-child-BzddsS
+# Subtest: a source update aborts an obsolete remote image and admits only the offline fetch response
+ok 155 - a source update aborts an obsolete remote image and admits only the offline fetch response
+  ---
+  duration_ms: 847.697458
+  type: 'test'
+  ...
+# Stopped Markdown-image child groups: 83834
+# Removed Markdown-image child root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-raycast-markdown-images-child-GjnGYX
+# Subtest: the public Detail caller cannot forge a private Markdown-image projection row
+ok 156 - the public Detail caller cannot forge a private Markdown-image projection row
+  ---
+  duration_ms: 420.966792
+  type: 'test'
+  ...
+# Stopped Markdown-image child groups: 83855
+# Removed Markdown-image child root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-raycast-markdown-images-child-txIm7p
+# Subtest: optional Markdown image payloads preserve the document and actions within shared projection budgets
+ok 157 - optional Markdown image payloads preserve the document and actions within shared projection budgets
+  ---
+  duration_ms: 449.817375
+  type: 'test'
+  ...
+# Stopped Markdown-image child groups: 83869
+# Removed Markdown-image child root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-raycast-markdown-images-child-Bvso5E
+# Subtest: image parsing shares the displayed tree, first definition and visible source order with links
+ok 158 - image parsing shares the displayed tree, first definition and visible source order with links
+  ---
+  duration_ms: 6.426583
+  type: 'test'
+  ...
+# Subtest: positive finite pixel hints support fractions, exponents and the last valid duplicate
+ok 159 - positive finite pixel hints support fractions, exponents and the last valid duplicate
+  ---
+  duration_ms: 0.765083
+  type: 'test'
+  ...
+# Subtest: unsafe URLs and unadmitted data remain inert instead of gaining a private resource occurrence
+ok 160 - unsafe URLs and unadmitted data remain inert instead of gaining a private resource occurrence
+  ---
+  duration_ms: 0.445375
+  type: 'test'
+  ...
+# Subtest: private image rows are complete indexed data leaves, without getters or hidden fields
+ok 161 - private image rows are complete indexed data leaves, without getters or hidden fields
+  ---
+  duration_ms: 0.267459
+  type: 'test'
+  ...
+# Subtest: Markdown asset resolution stays within approved assets and does not recognize icon names as file data
+ok 162 - Markdown asset resolution stays within approved assets and does not recognize icon names as file data
+  ---
+  duration_ms: 1.855542
+  type: 'test'
+  ...
+# Subtest: SVG artwork preserves leading BOM text through bounded private character units
+ok 163 - SVG artwork preserves leading BOM text through bounded private character units
+  ---
+  duration_ms: 4.021625
+  type: 'test'
+  ...
+# Subtest: private SVG character units distinguish literal escape text and preserve every appearance
+ok 164 - private SVG character units distinguish literal escape text and preserve every appearance
+  ---
+  duration_ms: 1.270125
+  type: 'test'
+  ...
+# Subtest: private SVG wire checks the exact byte limit after character-unit encoding
+ok 165 - private SVG wire checks the exact byte limit after character-unit encoding
+  ---
+  duration_ms: 10.171958
+  type: 'test'
+  ...
+# Subtest: menu artwork returns MIME-bearing static PNGs and canonical tint, mask, and template metadata
+ok 166 - menu artwork returns MIME-bearing static PNGs and canonical tint, mask, and template metadata
+  ---
+  duration_ms: 0.827458
+  type: 'test'
+  ...
+# Subtest: menu artwork strips ancillary metadata and animation chunks before native decoding
+ok 167 - menu artwork strips ancillary metadata and animation chunks before native decoding
+  ---
+  duration_ms: 0.3535
+  type: 'test'
+  ...
+# Subtest: bad PNG resources fail independently while valid siblings keep their artwork
+ok 168 - bad PNG resources fail independently while valid siblings keep their artwork
+  ---
+  duration_ms: 0.395917
+  type: 'test'
+  ...
+# Subtest: a PNG-shaped container without its header cannot reach native artwork
+ok 169 - a PNG-shaped container without its header cannot reach native artwork
+  ---
+  duration_ms: 0.377416
+  type: 'test'
+  ...
+# Subtest: transparency metadata is retained only in its valid single pre-IDAT form
+ok 170 - transparency metadata is retained only in its valid single pre-IDAT form
+  ---
+  duration_ms: 0.247958
+  type: 'test'
+  ...
+# Subtest: one projector counts duplicate appearances against both bounded image budgets across calls
+ok 171 - one projector counts duplicate appearances against both bounded image budgets across calls
+  ---
+  duration_ms: 2.78
+  type: 'test'
+  ...
+# Subtest: animated raster work counts every logical canvas before choosing optional menu artwork
+ok 172 - animated raster work counts every logical canvas before choosing optional menu artwork
+  ---
+  duration_ms: 0.685041
+  type: 'test'
+  ...
+# Subtest: menu SVG artwork preserves all four themed drawing models and outer image policy
+ok 173 - menu SVG artwork preserves all four themed drawing models and outer image policy
+  ---
+  duration_ms: 3.741875
+  type: 'test'
+  ...
+# Subtest: SVG failures and expanded work budgets preserve independently admitted siblings
+ok 174 - SVG failures and expanded work budgets preserve independently admitted siblings
+  ---
+  duration_ms: 12.165042
+  type: 'test'
+  ...
+# Subtest: SVG derived bytes share the existing cumulative artwork allowance with raster data
+ok 175 - SVG derived bytes share the existing cumulative artwork allowance with raster data
+  ---
+  duration_ms: 20.025375
+  type: 'test'
+  ...
+# Subtest: JPEG, GIF, and WebP menu artwork retain MIME and orientation through the owned runtime
+ok 176 - JPEG, GIF, and WebP menu artwork retain MIME and orientation through the owned runtime
+  ---
+  duration_ms: 706.242291
+  type: 'test'
+  ...
+# Owned command-owner fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-command-owner-zw43jZ dev=16777234 ino=744296631
+# Stopped command-owner groups: 83864
+# Removed owned command-owner fixture root: /private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/tmp/tockteam-command-owner-zw43jZ dev=16777234 ino=744296631
+# Subtest: Host accepts a ready light image with a dark image still loading
+ok 177 - Host accepts a ready light image with a dark image still loading
+  ---
+  duration_ms: 0.606
+  type: 'test'
+  ...
+# Subtest: image packets require one ready source or a recognized state per appearance
+ok 178 - image packets require one ready source or a recognized state per appearance
+  ---
+  duration_ms: 0.38475
+  type: 'test'
+  ...
+# Subtest: pending and unavailable images are accessible inert placeholders and repaint by appearance
+ok 179 - pending and unavailable images are accessible inert placeholders and repaint by appearance
+  ---
+  duration_ms: 49.947083
+  type: 'test'
+  ...
+# Subtest: fallback data is used for unavailable primaries, while loading primaries stay inert
+ok 180 - fallback data is used for unavailable primaries, while loading primaries stay inert
+  ---
+  duration_ms: 5.879666
+  type: 'test'
+  ...
+# Subtest: item-icon packets preserve per-appearance pending states
+ok 181 - item-icon packets preserve per-appearance pending states
+  ---
+  duration_ms: 0.41775
+  type: 'test'
+  ...
+# Subtest: stale and detached image failures cannot report or replace artwork
+ok 182 - stale and detached image failures cannot report or replace artwork
+  ---
+  duration_ms: 5.276083
+  type: 'test'
+  ...
+# Subtest: Grid and List FileIcon sources resolve through the injected Desktop reader
+ok 183 - Grid and List FileIcon sources resolve through the injected Desktop reader
+  ---
+  duration_ms: 474.707125
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83867
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-8ydCfP
+# Subtest: replacing a FileIcon source cancels its old lookup and publishes only the current icon
+ok 184 - replacing a FileIcon source cancels its old lookup and publishes only the current icon
+  ---
+  duration_ms: 363.293625
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83882
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-wQCfdZ
+# Subtest: closing the selected owner aborts an in-flight FileIcon lookup
+ok 185 - closing the selected owner aborts an in-flight FileIcon lookup
+  ---
+  duration_ms: 342.372666
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83888
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-y4yCSD
+# Subtest: an invalid FileIcon reply falls back locally while preserving ordinary content and actions
+ok 186 - an invalid FileIcon reply falls back locally while preserving ordinary content and actions
+  ---
+  duration_ms: 343.747583
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83894
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-J9LlgC
+# Subtest: a FileIcon packet omitted by the presentation budget starts no Desktop read
+ok 187 - a FileIcon packet omitted by the presentation budget starts no Desktop read
+  ---
+  duration_ms: 348.058375
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83900
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-ZDnLCk
+# Subtest: a normal Grid ImageLike URL resolves through the selected first-party child
+ok 188 - a normal Grid ImageLike URL resolves through the selected first-party child
+  ---
+  duration_ms: 346.11575
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83906
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-m0Vpha
+# Subtest: a shared icon fallback resolves the dark asset without changing explicit choices or the network request
+ok 189 - a shared icon fallback resolves the dark asset without changing explicit choices or the network request
+  ---
+  duration_ms: 339.292083
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83912
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-fUHLUK
+# Subtest: a loopback Grid SVG resolves as passive data without publishing its URL
+ok 190 - a loopback Grid SVG resolves as passive data without publishing its URL
+  ---
+  duration_ms: 346.692792
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83918
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-Xyl5DB
+# Subtest: JPEG, GIF and WebP ImageLike targets become inert bytes shared across appearances and consumers
+ok 191 - JPEG, GIF and WebP ImageLike targets become inert bytes shared across appearances and consumers
+  ---
+  duration_ms: 349.070458
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83924
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-YyQvVL
+# Subtest: one private pool deduplicates ImageLike URLs across collection icons, actions, Detail metadata and Markdown
+ok 192 - one private pool deduplicates ImageLike URLs across collection icons, actions, Detail metadata and Markdown
+  ---
+  duration_ms: 344.954042
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83930
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-nyFfnq
+# Subtest: replacing a selected URL aborts its old request and publishes only the current image
+ok 193 - replacing a selected URL aborts its old request and publishes only the current image
+  ---
+  duration_ms: 335.646083
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83936
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-DH60ZF
+# Subtest: closing the selected image owner aborts its outstanding loopback request
+ok 194 - closing the selected image owner aborts its outstanding loopback request
+  ---
+  duration_ms: 322.827041
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83942
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-OvaQyX
+# Subtest: remote target count and aggregate URL byte limits leave over-budget images unavailable
+ok 195 - remote target count and aggregate URL byte limits leave over-budget images unavailable
+  ---
+  duration_ms: 2085.668042
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83948
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-WWNSdM
+# Retired SDK fixture child: 83950
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-1vUVzF
+# Subtest: mixed remote and local fallback images remain pending independently by appearance
+ok 196 - mixed remote and local fallback images remain pending independently by appearance
+  ---
+  duration_ms: 349.0775
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83960
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-erkjt4
+# Subtest: optional image data that exceeds the shared presentation allowance preserves text and actions
+ok 197 - optional image data that exceeds the shared presentation allowance preserves text and actions
+  ---
+  duration_ms: 378.676042
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83966
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-zl5VYB
+# Subtest: a generic image packet omitted for text-budget pressure never starts its optional download
+ok 198 - a generic image packet omitted for text-budget pressure never starts its optional download
+  ---
+  duration_ms: 360.53675
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83972
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-GNsK9M
+# Subtest: bounded cross-origin redirects resolve; HTTP errors and credential redirects fail closed
+ok 199 - bounded cross-origin redirects resolve; HTTP errors and credential redirects fail closed
+  ---
+  duration_ms: 348.170917
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83978
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-WsMaUd
+# Subtest: caller-forged private remote-image status fields are rejected by the selected child
+ok 200 - caller-forged private remote-image status fields are rejected by the selected child
+  ---
+  duration_ms: 331.795833
+  type: 'test'
+  ...
+# Retired SDK fixture child: 83984
+# Removed SDK fixture root: tockteam-raycast-remote-images-child-woaxxr
+1..200
+# tests 200
+# suites 0
+# pass 200
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16502.236667

@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: assets without a dark sibling share bounded image work across appearances
+not ok 1 - assets without a dark sibling share bounded image work across appearances
+  ---
+  duration_ms: 17.7945
+  type: 'test'
+  location: '/private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/source/tests/user-raycast-image-resource-fallback-core.test.ts:105:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+        'ready',
+        'ready',
+        'ready',
+        'ready',
+        'ready',
+        'ready',
+    +   'unavailable',
+    +   'unavailable'
+    -   'ready',
+    -   'ready'
+      ]
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'ready'
+    1: 'ready'
+    2: 'ready'
+    3: 'ready'
+    4: 'ready'
+    5: 'ready'
+    6: 'ready'
+    7: 'ready'
+  actual:
+    0: 'ready'
+    1: 'ready'
+    2: 'ready'
+    3: 'ready'
+    4: 'ready'
+    5: 'ready'
+    6: 'unavailable'
+    7: 'unavailable'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/source/tests/user-raycast-image-resource-fallback-core.test.ts:115:10)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109.079834

@@ -1,0 +1,37 @@
+TAP version 13
+# Subtest: a selected approved command sends inert artwork from snapshot assets through the real child and Host admission
+not ok 1 - a selected approved command sends inert artwork from snapshot assets through the real child and Host admission
+  ---
+  duration_ms: 412.811458
+  type: 'test'
+  location: '/private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/source/tests/user-raycast-grid-images.test.ts:58:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    A bundled asset uses its @dark sibling in the dark appearance
+    + actual - expected
+
+    + 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZmFkZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNjQ3ZWU1Ij48L3N0b3A+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjU4NzU0Ij48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48cGF0aCBpZD0ic2hhcGUiIGQ9Ik0xMCAxMEgxMTBWNzBIMTBaIj48L3BhdGg+PC9kZWZzPjx1c2UgaHJlZj0iI3NoYXBlIiBmaWxsPSJ1cmwoI2ZhZGUpIj48L3VzZT48L3N2Zz4='
+    - 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZmFkZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjA4MTQzIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjU4NzU0Ij48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48cGF0aCBpZD0ic2hhcGUiIGQ9Ik0xMCAxMEgxMTBWNzBIMTBaIj48L3BhdGg+PC9kZWZzPjx1c2UgaHJlZj0iI3NoYXBlIiBmaWxsPSJ1cmwoI2ZhZGUpIj48L3VzZT48L3N2Zz4='
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZmFkZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjA4MTQzIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjU4NzU0Ij48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48cGF0aCBpZD0ic2hhcGUiIGQ9Ik0xMCAxMEgxMTBWNzBIMTBaIj48L3BhdGg+PC9kZWZzPjx1c2UgaHJlZj0iI3NoYXBlIiBmaWxsPSJ1cmwoI2ZhZGUpIj48L3VzZT48L3N2Zz4='
+  actual: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZmFkZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNjQ3ZWU1Ij48L3N0b3A+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjU4NzU0Ij48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48cGF0aCBpZD0ic2hhcGUiIGQ9Ik0xMCAxMEgxMTBWNzBIMTBaIj48L3BhdGg+PC9kZWZzPjx1c2UgaHJlZj0iI3NoYXBlIiBmaWxsPSJ1cmwoI2ZhZGUpIj48L3VzZT48L3N2Zz4='
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/source/tests/user-raycast-grid-images.test.ts:111:14)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1404:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Retired SDK fixture child: 81718
+# Removed SDK fixture root: tockteam-grid-command-1EIjp1
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 997.2505

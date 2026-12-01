@@ -1,0 +1,65 @@
+{
+  "built": {
+    "launcher": "e7f792361260c8915ac6c391f9dd886079b7d4cfe311b725df3ec65386ca193f",
+    "child": "c1739c94daf3e81fd37ecd1c76ab8e0a593d22bdfe7eb0ca9bff984a2623a774",
+    "api": "6fd799365fc7a06adba25b389607329ad54a7ccc9d4e24a324a69ede6f0113cc"
+  },
+  "phases": [
+    {
+      "mode": "light",
+      "automatic": "c97ab4a30b0f811c0cbee547191068efe9b21de18d2211ff3d3581a888404b0c",
+      "explicit": "c97ab4a30b0f811c0cbee547191068efe9b21de18d2211ff3d3581a888404b0c",
+      "samePicker": true,
+      "selected": [
+        "Automatic",
+        "Explicit"
+      ]
+    },
+    {
+      "mode": "dark",
+      "automatic": "e09ef085dc54c3eef6803c062aa577a28f65cd4f9a854b0c30155dae9c31eff9",
+      "explicit": "c97ab4a30b0f811c0cbee547191068efe9b21de18d2211ff3d3581a888404b0c",
+      "samePicker": true,
+      "selected": [
+        "Automatic",
+        "Explicit"
+      ]
+    },
+    {
+      "mode": "light",
+      "automatic": "c97ab4a30b0f811c0cbee547191068efe9b21de18d2211ff3d3581a888404b0c",
+      "explicit": "c97ab4a30b0f811c0cbee547191068efe9b21de18d2211ff3d3581a888404b0c",
+      "samePicker": true,
+      "selected": [
+        "Automatic",
+        "Explicit"
+      ]
+    }
+  ],
+  "archiveSha256": "1a476272f030f811db6d8de133a7044a77d91f51088b3f79a2d8386a1a88602f",
+  "appLaunched": false,
+  "physicalInput": false,
+  "captures": [
+    {
+      "path": "/private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/browser-final/light.png",
+      "bytes": 660728,
+      "sha256": "bb2b2ccc6c9cd344464748add4b26cb92178ec1d82aeef9959fba8efbf1aa2f1",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "path": "/private/var/tmp/tockteam-dark-assets.noindex-wPqDFSPR/browser-final/dark.png",
+      "bytes": 541157,
+      "sha256": "eaf1c0c2709e92f4c4a85a547ce1a1137ba192549d1fecdfd1e73530fba705e6",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "browserClosed": true,
+  "workerRetired": true,
+  "privateFilesRemoved": true
+}
