@@ -1,0 +1,51 @@
+{
+  "schema": "tockteam-action-submenu-signed-verification/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "baseline": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "sourceProof": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/proof.json",
+    "sha256": "8e392fcc794dfb01c16e4c280ee10f6b833e3103f65bec417a2880112bf25fba",
+    "bytes": 3441
+  },
+  "productBuilds": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/reproducible-build.json",
+    "sha256": "7fc79fec09f770f5115d7e9dc8fc4cd903c03030ca0ce6485f317ba993df10a7",
+    "bytes": 41923
+  },
+  "types": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/package-types.json",
+    "sha256": "1b3cc38e99b8df655e45c3b94c4b022827fcd6be14cb14d41cc4916b48e841f8",
+    "bytes": 171
+  },
+  "package": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/signed-package.json",
+    "sha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613",
+    "bytes": 3775
+  },
+  "renderer": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/renderer-readback.json",
+    "sha256": "cd0bd45dac6c8942998010a4cf8310509f11bc5bc17f60b9f92243bd8901328c",
+    "bytes": 1079
+  },
+  "processes": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/build-and-package-processes.json",
+    "sha256": "51fdbf7d9880abba7936a968e843d2789af0d14c5a48bf67d6adec7fe478f5e3",
+    "bytes": 12766
+  },
+  "stdout": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/build-and-package.stdout.gz",
+    "sha256": "2291f035bb4cb296c2f8b2fc701e449bd84df864fc8a204b90ec11bf42ad41b8",
+    "bytes": 750
+  },
+  "stderr": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/build-and-package.stderr.gz",
+    "sha256": "70ae3a73029d257c46452a4a5a48621da4f675c53c5b56c2efdbd81dc90b5cf7",
+    "bytes": 870
+  },
+  "sourceBuildsMatched": 208,
+  "archiveMembersVerified": 3896,
+  "testAppInstalled": false,
+  "testAppLaunched": false,
+  "nativeAcceptance": false,
+  "wholeGoalComplete": false
+}

@@ -4,4 +4,6 @@ When a focused action disappeared from a submenu without search, focus returned 
 
 The regression failed on the original source. All 53 focused tests passed after the change, including the first-party worker and production CSS checks. The first TypeScript run exposed a missing checked-in test dependency in the disposable source copy. The complete retry passed TypeScript and retired all ten observed processes. The private scratch directories were removed. [Regression](evidence/red.tap.gz) · [Final Checks](evidence/verified.tap.gz)
 
-The signed c6c4b2d3 build predates this source fix. The current package and live acceptance gates remain open.
+Two production builds of 29422c83 matched all 208 outputs. The private ad hoc signed app contains the new launcher script and source map. Only the action panel source changed in the map. All 3,896 archive members, the stylesheet and the strict app signature passed readback. All 65 observed processes retired and the run scratch directory was removed. [Signed Build Proof](signed-build-proof.json)
+
+The rebuilt app remains unopened. Installed acceptance, physical input and Developer ID signing remain open.
