@@ -7325,6 +7325,23 @@
       },
       "observation": "7,675 source cases passed, including 38 approved opt-in cases. Both production builds matched across 208 files.",
       "limit": "The controlled installed matrix still applies to d9fd4fd5. Physical acceptance and normal release signing remain open."
+    },
+    "current-8d52-signed-controlled-install-and-citations": {
+      "sourceRevision": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+      "clauses": [
+        128,
+        129,
+        130
+      ],
+      "tier": "source-signed-package-and-inactive-installed-readback",
+      "status": "verified-controlled-install-current-package",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/proof.json",
+        "sha256": "21a19a334cb05443bbfbf7962a217ec68a700a518a7141f96730c29e84d73dec",
+        "bytes": 14556
+      },
+      "observation": "Current signed archive, notices, 15 inactive installed scenarios, 629 citation links and 250 passing cited tests are bound to the same source.",
+      "limit": "Live selected text, physical and spoken input acceptance, actual provider evidence and normal release signing remain open."
     }
   },
   "clauses": [
@@ -17075,7 +17092,8 @@
         "corrected-artwork-current-controlled-installed-matrix",
         "corrected-artwork-release-reference-index",
         "current-d9fd-source-citations",
-        "selected-text-current-source-and-reproducible-build"
+        "selected-text-current-source-and-reproducible-build",
+        "current-8d52-signed-controlled-install-and-citations"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17175,7 +17193,8 @@
         "current-signed-release-records-dd113547",
         "corrected-artwork-current-source-and-signed-package",
         "corrected-artwork-current-controlled-installed-matrix",
-        "corrected-artwork-release-reference-index"
+        "corrected-artwork-release-reference-index",
+        "current-8d52-signed-controlled-install-and-citations"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17271,7 +17290,8 @@
         "corrected-artwork-current-source-and-signed-package",
         "corrected-artwork-current-controlled-installed-matrix",
         "corrected-artwork-release-reference-index",
-        "current-d9fd-source-citations"
+        "current-d9fd-source-citations",
+        "current-8d52-signed-controlled-install-and-citations"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -19944,12 +19964,12 @@
     "physicalKeyboardAndSpokenVoiceOverComplete": false,
     "fullGoalAccepted": false,
     "latestProductSource": {
-      "source": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "source": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
       "receipts": [
-        "corrected-artwork-release-reference-index",
-        "current-d9fd-source-citations"
+        "current-8d52-signed-controlled-install-and-citations",
+        "selected-text-current-source-and-reproducible-build"
       ],
-      "signedMacPackageAt": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "signedMacPackageAt": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
       "installedAtThisSource": true,
       "installedScope": "inactive disposable verification bundle and reviewed fixture data",
       "normalReleaseIdentityExercised": false,
@@ -22175,8 +22195,14 @@
       },
       "buildOutputs": 208,
       "citedCaseMatches": 250,
-      "installedMatrixProduct": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
-      "wholeGoalComplete": false
+      "installedMatrixProduct": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+      "wholeGoalComplete": false,
+      "controlledInstalledProof": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/proof.json",
+        "sha256": "21a19a334cb05443bbfbf7962a217ec68a700a518a7141f96730c29e84d73dec",
+        "bytes": 14556
+      },
+      "normalReleaseIdentityExercised": false
     }
   },
   "currentSignedSourceVerification": {

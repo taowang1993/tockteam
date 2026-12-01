@@ -1,0 +1,324 @@
+{
+  "schema": "tockteam-current-selected-text-release-evidence/v1",
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "predecessor": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "approvedSource": {
+    "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/proof.json",
+    "sha256": "d69e4bc991bb176383b8fae661c8f464186e54f4bead4b0afd05783b0a8b992e",
+    "bytes": 6278
+  },
+  "exactSignedPackage": {
+    "path": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/signed-package-check/signed-package-verification.json",
+    "bytes": 6776,
+    "sha256": "3109ea4c1db42ec9c325db9eba87a133a5f12004ef64bdaf153698648bb4319f"
+  },
+  "sourceCounts": {
+    "total": 7686,
+    "pass": 7675,
+    "skip": 11,
+    "fail": 0,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "buildFiles": 208,
+  "archiveFilesChecked": 3896,
+  "observations": {
+    "appSessions": 5,
+    "installedCommands": 15,
+    "processRetirements": 853,
+    "profilesRemoved": 4,
+    "temporaryAppRemoved": true,
+    "handlersMatched": true,
+    "failureQualification": "The Visual Studio Code fixture retained its known application lookup warning."
+  },
+  "notices": {
+    "unchangedComparedToPredecessor": true,
+    "previousCandidateCount": 51,
+    "previousReadback": {
+      "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/current-signed-release-member-readback.json",
+      "bytes": 76397,
+      "sha256": "ec3927be8bfd558339afac08aed2528d29e67800c8c27b7b91be18fe1b74c3c0"
+    }
+  },
+  "details": {
+    "installed": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/verified-installed-run.json",
+      "sha256": "4955f647ef2d1b4f1bb551613bfb441edb0fde1f07ad91060bdd064409624839",
+      "bytes": 9276
+    },
+    "packageAdmission": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/package-admission.json",
+      "sha256": "c8c014de4ed205a2489c72b4f82eecae3da35fb42410a06b82e5691693a2720b",
+      "bytes": 2344
+    },
+    "packageReadback": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/package-readback.json",
+      "sha256": "60ff02fb3a5b1b7061888ec8d80aa69fd649ae85c189ad0a90477b564452d86c",
+      "bytes": 3567
+    },
+    "preparation": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/package-monitor.json",
+      "sha256": "0b17526438070f5eed3cdfb3529730d8fdf7063d820e8a4ce3343f8bc59fe335",
+      "bytes": 2991
+    },
+    "citations": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/citation-coordinates.json",
+      "sha256": "5335fb33f965d1c3928de2330075898fbcbe18e42c99eab682c7cad955a5d2e7",
+      "bytes": 595
+    }
+  },
+  "captures": [
+    {
+      "name": "packaged-bundled-google-translate.png",
+      "matchPrevious": false,
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/packaged-bundled-google-translate.png",
+        "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67",
+        "bytes": 458856
+      },
+      "observation": "The saved Auto-Detect → French notification is visible. The empty query shows No Results. The two session records verify persistence."
+    },
+    {
+      "name": "packaged-bundled-kaomoji.png",
+      "matchPrevious": false,
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/packaged-bundled-kaomoji.png",
+        "sha256": "17233381e5d0ffa93b6c8f288619f6aff43fb60cbab13989ca6977b24c6f3d93",
+        "bytes": 460291
+      },
+      "observation": "The Upside Down Lenny query shows one selected result and the expected Clipboard Copy refusal from the test profile."
+    },
+    {
+      "name": "packaged-bundled-can-i-use.png",
+      "matchPrevious": false,
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/packaged-bundled-can-i-use.png",
+        "sha256": "4beb26dcc3fa8e20dea2f7d34b9b80e88527f84924cb1366f8937f2dfbc247fe",
+        "bytes": 706692
+      },
+      "observation": "The Node.textContent result lists 14 of 14 browsers with the detail actions visible. The run recorded the expected browser-open refusal."
+    },
+    {
+      "name": "reviewed-google-chrome.png",
+      "matchPrevious": true,
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/reviewed-google-chrome.png",
+        "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14",
+        "bytes": 440543
+      },
+      "observation": "The capture matches the prior reviewed file byte for byte."
+    },
+    {
+      "name": "reviewed-google-translate.png",
+      "matchPrevious": true,
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/reviewed-google-translate.png",
+        "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f",
+        "bytes": 478336
+      },
+      "observation": "The capture matches the prior reviewed file byte for byte."
+    },
+    {
+      "name": "reviewed-kill-process.png",
+      "matchPrevious": true,
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/reviewed-kill-process.png",
+        "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f",
+        "bytes": 444190
+      },
+      "observation": "The capture matches the prior reviewed file byte for byte."
+    },
+    {
+      "name": "reviewed-visual-studio-code-recent-projects.png",
+      "matchPrevious": true,
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/reviewed-visual-studio-code-recent-projects.png",
+        "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5",
+        "bytes": 471432
+      },
+      "observation": "The capture matches the prior reviewed file byte for byte."
+    }
+  ],
+  "setupAttempts": [
+    {
+      "name": "initial-helper-path",
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "supervisor": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/initial-helper-path-monitor.json",
+        "sha256": "fabad2171fad91947c074f8cf4f52abef1f0ddd612366130bada4026d34d995b",
+        "bytes": 1467
+      },
+      "stdout": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/initial-helper-path.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/initial-helper-path.stderr",
+        "sha256": "a8900fc627bcf2c9cdf2e654e2c97dd12ae341c1c5d7d4b7f3470a25b9d20317",
+        "bytes": 1210
+      },
+      "usableRuntimeProof": false
+    },
+    {
+      "name": "isolated-package-comparison",
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "supervisor": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/isolated-package-comparison-monitor.json",
+        "sha256": "29ee1045f8fdee5bf54c53c92f33b29e625342a6c18437683fe6fb14706ae6d0",
+        "bytes": 12077
+      },
+      "stdout": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/isolated-package-comparison.stdout",
+        "sha256": "402c1faa4f22812050e9d47f6dc5e84f47959210e028c933942288f0a72fbc10",
+        "bytes": 941
+      },
+      "stderr": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/isolated-package-comparison.stderr",
+        "sha256": "50bc4e4ddb80de135be2005c515b5e3bb5164ff07f844bcd88df4bf553c63478",
+        "bytes": 864
+      },
+      "usableRuntimeProof": false
+    },
+    {
+      "name": "empty-readback-launch",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "supervisor": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/empty-readback-launch-monitor.json",
+        "sha256": "2035e055c5782855b0c7d35191b68b53f624694e3b831003d81bcf6bebb7881b",
+        "bytes": 1396
+      },
+      "stdout": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/empty-readback-launch.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/empty-readback-launch.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "usableRuntimeProof": false
+    }
+  ],
+  "artifacts": {
+    "installed-sequence.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/installed-sequence.json",
+      "sha256": "5e499af0a9782d5eacf142ad6e12a6281e0db8baf830c77796c5ca245e365983",
+      "bytes": 6473
+    },
+    "admission.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/admission.json",
+      "sha256": "f7db1a200efec708bf6c7da59ea0adb13b3017dd28eccfc77799d29ae36da790",
+      "bytes": 14588
+    },
+    "detached-package.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/detached-package.json",
+      "sha256": "21196ed0b350f9eea52590e21514bd92ba88b39df5d5189d3810d01bdb175e6b",
+      "bytes": 3354
+    },
+    "preparation.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/preparation.json",
+      "sha256": "0b17526438070f5eed3cdfb3529730d8fdf7063d820e8a4ce3343f8bc59fe335",
+      "bytes": 2991
+    },
+    "package-readback.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/package-readback.json",
+      "sha256": "60ff02fb3a5b1b7061888ec8d80aa69fd649ae85c189ad0a90477b564452d86c",
+      "bytes": 3567
+    },
+    "packaged-bundled-google-translate.png": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/packaged-bundled-google-translate.png",
+      "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67",
+      "bytes": 458856
+    },
+    "packaged-bundled-kaomoji.png": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/packaged-bundled-kaomoji.png",
+      "sha256": "17233381e5d0ffa93b6c8f288619f6aff43fb60cbab13989ca6977b24c6f3d93",
+      "bytes": 460291
+    },
+    "packaged-bundled-can-i-use.png": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/packaged-bundled-can-i-use.png",
+      "sha256": "4beb26dcc3fa8e20dea2f7d34b9b80e88527f84924cb1366f8937f2dfbc247fe",
+      "bytes": 706692
+    },
+    "bundled-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/bundled-result.json",
+      "sha256": "7e8e640700ca8fddcd839b75af23dc7d404945e89d53e34a118ce282d9054b3b",
+      "bytes": 73467
+    },
+    "bundled-processes.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/bundled-processes.json",
+      "sha256": "c8614e227809f050d98af5f39c019ffb2b3d664ad3edec6320c2e8374d7d00e0",
+      "bytes": 44359
+    },
+    "reviewed-google-chrome.png": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/reviewed-google-chrome.png",
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14",
+      "bytes": 440543
+    },
+    "reviewed-google-translate.png": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/reviewed-google-translate.png",
+      "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f",
+      "bytes": 478336
+    },
+    "reviewed-kill-process.png": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/reviewed-kill-process.png",
+      "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f",
+      "bytes": 444190
+    },
+    "reviewed-visual-studio-code-recent-projects.png": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/reviewed-visual-studio-code-recent-projects.png",
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5",
+      "bytes": 471432
+    },
+    "views-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/views-result.json",
+      "sha256": "93f987ef0d9f131eb19c4530a40731600fa061fcad6e55b342b47b6a6f1c69d0",
+      "bytes": 54320
+    },
+    "views-processes.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/views-processes.json",
+      "sha256": "0a0b3d12d9eab0c5ce52e5808835c302c953fa5a6f8dbbe9ff10998154751eeb",
+      "bytes": 32731
+    },
+    "guards-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-result.json",
+      "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95",
+      "bytes": 80077
+    },
+    "guards-processes.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-processes.json",
+      "sha256": "b838ef4b93c6ccfe41aad03329ea0081a41ba60d50bcdf6b8f3a042fb675adbc",
+      "bytes": 31995
+    },
+    "color-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/color-result.json",
+      "sha256": "222494352b0628f1d6cea62e0fe61b79c195a371333e543125b01d52691d1e7a",
+      "bytes": 38054
+    },
+    "color-processes.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/color-processes.json",
+      "sha256": "412f0d2e932baf41e08ae31dc714616b2efc511cdd4c17361b286abfaa9917df",
+      "bytes": 32702
+    }
+  },
+  "nativeSelectionVerified": false,
+  "handsOnAcceptanceVerified": false,
+  "liveProviderVerified": false,
+  "normalReleaseSigningVerified": false,
+  "requirementAcceptanceComplete": false,
+  "wholeGoalComplete": false
+}

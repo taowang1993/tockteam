@@ -1,0 +1,15 @@
+{
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "priorProduct": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "unchangedFiles": 217,
+  "checkedDirectLines": 506,
+  "checkedReplacementAnchors": 4,
+  "citedLines": 510,
+  "links": 629,
+  "treeRowsSha256": "db014ec16b4bdc6e0cba01bdff0967e6fb9259b0e0602e7f9029190d3cb01d9a",
+  "priorEvidence": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/citation-source-readback/citation-source-readback.json",
+    "bytes": 199706,
+    "sha256": "f5421bbe75fc224ba129e8486b41aa3a777029abeceb0a02b01475f5c2979c0e"
+  }
+}

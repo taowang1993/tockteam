@@ -1,0 +1,59 @@
+{
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "plan": {
+    "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/isolated-selection-matrix.json",
+    "bytes": 14588,
+    "sha256": "f7db1a200efec708bf6c7da59ea0adb13b3017dd28eccfc77799d29ae36da790"
+  },
+  "sequence": {
+    "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/run-current-selection-matrix.mjs",
+    "bytes": 7915,
+    "sha256": "1b6f8471a7bfa3fa2e5bcd6ea6d2ef9f5dcfefbfad630bb84189be3fd29cefb8"
+  },
+  "stateInput": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "bytes": 1239805,
+    "sha256": "45ea657e238f7eae2bb92ce165ba4f31695431ab064dbb7cb80faa56b6e08e25"
+  },
+  "stateInputIno": 754772983,
+  "handoff": {
+    "path": "/Users/taowang/research/handoff.md",
+    "bytes": 65470,
+    "sha256": "bc79a07c23092a94789a1bf8a10173a6de525d3a383437b40f5c4460254ca35b"
+  },
+  "preparedAppIdentity": {
+    "dev": 16777234,
+    "ino": 754774034,
+    "uid": 501
+  },
+  "priorAuthority": {
+    "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/test-data-scope.json",
+    "sha256": "3c5e47438eb780ef3b8e63cbeec3a0f749c751b077187408d8001997e0d2926c",
+    "date": "2026-10-29",
+    "exactBuilds": 9,
+    "exactCommands": 12
+  },
+  "allowedMode": "inactive disposable; no focus",
+  "package": {
+    "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verification-package/package-result.json",
+    "bytes": 3354,
+    "sha256": "21196ed0b350f9eea52590e21514bd92ba88b39df5d5189d3810d01bdb175e6b"
+  },
+  "packageReadback": {
+    "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verification-package/current-package-readback.json",
+    "bytes": 3567,
+    "sha256": "60ff02fb3a5b1b7061888ec8d80aa69fd649ae85c189ad0a90477b564452d86c"
+  },
+  "receipt": {
+    "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/run-current-selection-isolated-package-verified-bzHMPT/session.json",
+    "bytes": 2991,
+    "sha256": "0b17526438070f5eed3cdfb3529730d8fdf7063d820e8a4ce3343f8bc59fe335"
+  },
+  "serialScenes": [
+    "bundled",
+    "views",
+    "guards",
+    "color"
+  ],
+  "recordedSourceGate": "6fb49b20d133e2c2aa55bf0705d7c5c9db88b357"
+}

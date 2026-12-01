@@ -1,0 +1,100 @@
+{
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "artifactPaths": [
+    "Contents/Info.plist",
+    "Contents/MacOS/TockTeam Desktop",
+    "Contents/Resources/app.asar",
+    "Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+    "Contents/_CodeSignature/CodeResources"
+  ],
+  "release": {
+    "path": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/signed-package-check/signed-package-verification.json",
+    "bytes": 6776,
+    "sha256": "3109ea4c1db42ec9c325db9eba87a133a5f12004ef64bdaf153698648bb4319f"
+  },
+  "baseProduct": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "directAndNoticeInputs": {
+    "verifiedCurrentBuild": {
+      "path": "/private/var/tmp/tockteam-selection-current-gate.noindex-3KbaLB/accepted-build.json",
+      "bytes": 41953,
+      "sha256": "8022954de9d1706054ba926e1f431475d87a6675d5d142c7ba3c7c4046e83d15"
+    },
+    "verifiedPriorNotices": {
+      "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/current-signed-release-member-readback.json",
+      "bytes": 76397,
+      "sha256": "ec3927be8bfd558339afac08aed2528d29e67800c8c27b7b91be18fe1b74c3c0"
+    },
+    "nonSelectionBundlePayloadsMatch": true
+  },
+  "reproducedFullBundle": {
+    "schemaVersion": 1,
+    "sha256": "8a91e2fd508a132eee4d83a7640ff1d3490e3f13b9d7a5eb105bf87a4e29ad6a",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102561190
+  },
+  "exactArchive": {
+    "bytes": 37361910,
+    "sha256": "2306cb33748b9a7bf31feeaee91e5fb356409c8e48d781390482e1028e92fe6d",
+    "headerSha256": "6db35091470590fa7a2c35376a7c9d1ccf4016474e3090c315c2e26fbd329ea0"
+  },
+  "installedVerification": {
+    "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verification-package/package-result.json",
+    "bytes": 3354,
+    "sha256": "21196ed0b350f9eea52590e21514bd92ba88b39df5d5189d3810d01bdb175e6b"
+  },
+  "observedSignatureVerified": true,
+  "executablePayloadSha256": "6646c8592c51635c4b47455c4270c2f882ea1c2750adfef51671d2be113278ae",
+  "ordinaryReleaseSigningVerified": false,
+  "stagedCopyReused": true,
+  "earlierSigner": {
+    "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/run-current-selection-isolated-package-retry-OVzpCT/session.json",
+    "bytes": 12077,
+    "sha256": "29ee1045f8fdee5bf54c53c92f33b29e625342a6c18437683fe6fb14706ae6d0"
+  },
+  "earlierSignerError": {
+    "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/run-current-selection-isolated-package-retry-OVzpCT/stderr.log",
+    "bytes": 864,
+    "sha256": "50bc4e4ddb80de135be2005c515b5e3bb5164ff07f844bcd88df4bf553c63478"
+  },
+  "initialReadbackScratchRemoved": true,
+  "processResults": [
+    {
+      "label": "read application property list",
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    },
+    {
+      "label": "read application property list",
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    },
+    {
+      "label": "verify isolated app before binding",
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    },
+    {
+      "label": "verify the isolated signature identity",
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    },
+    {
+      "label": "read unsigned executable payload in scratch",
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    },
+    {
+      "label": "read unsigned executable payload in scratch",
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    }
+  ]
+}

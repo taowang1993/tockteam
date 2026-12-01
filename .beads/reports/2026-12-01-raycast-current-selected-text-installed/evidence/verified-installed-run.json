@@ -1,0 +1,239 @@
+{
+  "schema": "tockteam-selected-text-current-installed-verification/v1",
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "signedCandidate": {
+    "path": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/signed-package-check/signed-package-verification.json",
+    "bytes": 6776,
+    "sha256": "3109ea4c1db42ec9c325db9eba87a133a5f12004ef64bdaf153698648bb4319f"
+  },
+  "sourceSha256": "2306cb33748b9a7bf31feeaee91e5fb356409c8e48d781390482e1028e92fe6d",
+  "detachedPackage": {
+    "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verification-package/package-result.json",
+    "bytes": 3354,
+    "sha256": "21196ed0b350f9eea52590e21514bd92ba88b39df5d5189d3810d01bdb175e6b"
+  },
+  "detachedPackageRemoved": true,
+  "commands": 15,
+  "artwork": false,
+  "observed": [
+    {
+      "scene": "bundled",
+      "commands": [
+        "can-i-use",
+        "google-translate",
+        "kaomoji-search"
+      ],
+      "sessions": 2,
+      "observedProcesses": 266,
+      "sourceArchiveMatched": true,
+      "installRemoved": true,
+      "observedChecks": null
+    },
+    {
+      "scene": "views",
+      "commands": [
+        "google-chrome/search-tab",
+        "google-translate/translate",
+        "kill-process/index",
+        "visual-studio-code-recent-projects/index"
+      ],
+      "sessions": 1,
+      "observedProcesses": 196,
+      "sourceArchiveMatched": true,
+      "installRemoved": true,
+      "observedChecks": null
+    },
+    {
+      "scene": "guards",
+      "commands": [
+        "brew/services-menu",
+        "color-picker/pick-color",
+        "google-chrome/new-window",
+        "google-translate/instant-translate-copy",
+        "notion/search-page",
+        "slack/search",
+        "spotify-player/nowPlayingMenuBar"
+      ],
+      "sessions": 1,
+      "observedProcesses": 192,
+      "sourceArchiveMatched": true,
+      "installRemoved": true,
+      "observedChecks": null
+    },
+    {
+      "scene": "color",
+      "commands": [
+        "color-picker/menu-bar"
+      ],
+      "sessions": 1,
+      "observedProcesses": 199,
+      "sourceArchiveMatched": true,
+      "installRemoved": true,
+      "observedChecks": null
+    }
+  ],
+  "observations": 5,
+  "processRetirements": 853,
+  "profilesRemoved": 4,
+  "temporaryAppRemoved": true,
+  "preparedIpadPreserved": true,
+  "signedSourcePreserved": true,
+  "handlersMatched": true,
+  "physicalAccepted": false,
+  "nativeAccepted": false,
+  "releaseIdentityAccepted": false,
+  "wholeGoalComplete": false,
+  "captures": [
+    {
+      "file": "packaged-bundled-google-translate.png",
+      "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67",
+      "bytes": 458856,
+      "priorBytesMatched": false,
+      "scene": "bundled"
+    },
+    {
+      "file": "packaged-bundled-kaomoji.png",
+      "sha256": "17233381e5d0ffa93b6c8f288619f6aff43fb60cbab13989ca6977b24c6f3d93",
+      "bytes": 460291,
+      "priorBytesMatched": false,
+      "scene": "bundled"
+    },
+    {
+      "file": "packaged-bundled-can-i-use.png",
+      "sha256": "4beb26dcc3fa8e20dea2f7d34b9b80e88527f84924cb1366f8937f2dfbc247fe",
+      "bytes": 706692,
+      "priorBytesMatched": false,
+      "scene": "bundled"
+    },
+    {
+      "file": "reviewed-google-chrome.png",
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14",
+      "bytes": 440543,
+      "priorBytesMatched": true,
+      "scene": "views"
+    },
+    {
+      "file": "reviewed-google-translate.png",
+      "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f",
+      "bytes": 478336,
+      "priorBytesMatched": true,
+      "scene": "views"
+    },
+    {
+      "file": "reviewed-kill-process.png",
+      "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f",
+      "bytes": 444190,
+      "priorBytesMatched": true,
+      "scene": "views"
+    },
+    {
+      "file": "reviewed-visual-studio-code-recent-projects.png",
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5",
+      "bytes": 471432,
+      "priorBytesMatched": true,
+      "scene": "views"
+    }
+  ],
+  "artifacts": {
+    "installed-sequence.json": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/installed-sequence.json",
+      "bytes": 6473,
+      "sha256": "5e499af0a9782d5eacf142ad6e12a6281e0db8baf830c77796c5ca245e365983"
+    },
+    "admission.json": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/admission.json",
+      "bytes": 14588,
+      "sha256": "f7db1a200efec708bf6c7da59ea0adb13b3017dd28eccfc77799d29ae36da790"
+    },
+    "detached-package.json": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/detached-package.json",
+      "bytes": 3354,
+      "sha256": "21196ed0b350f9eea52590e21514bd92ba88b39df5d5189d3810d01bdb175e6b"
+    },
+    "preparation.json": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/preparation.json",
+      "bytes": 2991,
+      "sha256": "0b17526438070f5eed3cdfb3529730d8fdf7063d820e8a4ce3343f8bc59fe335"
+    },
+    "package-readback.json": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/package-readback.json",
+      "bytes": 3567,
+      "sha256": "60ff02fb3a5b1b7061888ec8d80aa69fd649ae85c189ad0a90477b564452d86c"
+    },
+    "packaged-bundled-google-translate.png": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/packaged-bundled-google-translate.png",
+      "bytes": 458856,
+      "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67"
+    },
+    "packaged-bundled-kaomoji.png": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/packaged-bundled-kaomoji.png",
+      "bytes": 460291,
+      "sha256": "17233381e5d0ffa93b6c8f288619f6aff43fb60cbab13989ca6977b24c6f3d93"
+    },
+    "packaged-bundled-can-i-use.png": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/packaged-bundled-can-i-use.png",
+      "bytes": 706692,
+      "sha256": "4beb26dcc3fa8e20dea2f7d34b9b80e88527f84924cb1366f8937f2dfbc247fe"
+    },
+    "bundled-result.json": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/bundled-result.json",
+      "bytes": 73467,
+      "sha256": "7e8e640700ca8fddcd839b75af23dc7d404945e89d53e34a118ce282d9054b3b"
+    },
+    "bundled-processes.json": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/bundled-processes.json",
+      "bytes": 44359,
+      "sha256": "c8614e227809f050d98af5f39c019ffb2b3d664ad3edec6320c2e8374d7d00e0"
+    },
+    "reviewed-google-chrome.png": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/reviewed-google-chrome.png",
+      "bytes": 440543,
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14"
+    },
+    "reviewed-google-translate.png": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/reviewed-google-translate.png",
+      "bytes": 478336,
+      "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f"
+    },
+    "reviewed-kill-process.png": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/reviewed-kill-process.png",
+      "bytes": 444190,
+      "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f"
+    },
+    "reviewed-visual-studio-code-recent-projects.png": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/reviewed-visual-studio-code-recent-projects.png",
+      "bytes": 471432,
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5"
+    },
+    "views-result.json": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/views-result.json",
+      "bytes": 54320,
+      "sha256": "93f987ef0d9f131eb19c4530a40731600fa061fcad6e55b342b47b6a6f1c69d0"
+    },
+    "views-processes.json": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/views-processes.json",
+      "bytes": 32731,
+      "sha256": "0a0b3d12d9eab0c5ce52e5808835c302c953fa5a6f8dbbe9ff10998154751eeb"
+    },
+    "guards-result.json": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/guards-result.json",
+      "bytes": 80077,
+      "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95"
+    },
+    "guards-processes.json": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/guards-processes.json",
+      "bytes": 31995,
+      "sha256": "b838ef4b93c6ccfe41aad03329ea0081a41ba60d50bcdf6b8f3a042fb675adbc"
+    },
+    "color-result.json": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/color-result.json",
+      "bytes": 38054,
+      "sha256": "222494352b0628f1d6cea62e0fe61b79c195a371333e543125b01d52691d1e7a"
+    },
+    "color-processes.json": {
+      "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verified/color-processes.json",
+      "bytes": 32702,
+      "sha256": "412f0d2e932baf41e08ae31dc714616b2efc511cdd4c17361b286abfaa9917df"
+    }
+  }
+}

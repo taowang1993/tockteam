@@ -1,0 +1,36 @@
+{
+  "phase": "current-selection-isolated-package-readback",
+  "configDigest": "c78c04b69c1050293d31cf9ab55e86af8011d12cbeb2da42857d77d42645fbeb",
+  "worker": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verify-staged-package.mjs",
+  "workerSha256": "d06139030683af7454694c6aec187ef269465f51014ade504ec87b6c501ba43b",
+  "arguments": [],
+  "started": "2026-12-01T11:22:43.384Z",
+  "ended": "2026-12-01T11:22:43.713Z",
+  "folder": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/run-current-selection-isolated-package-readback-AiNaG6",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-nrpKDH",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 68733,
+      "ppid": 68724,
+      "pgid": 68733,
+      "start": "Tue Dec  1 19:22:43 2026",
+      "program": "(node)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/run-current-selection-isolated-package-readback-AiNaG6/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/run-current-selection-isolated-package-readback-AiNaG6/stderr.log"
+}

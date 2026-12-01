@@ -1,0 +1,11 @@
+file:///Users/taowang/Documents/Codex/2026-10-31/read/work/bundle-snapshot-diff.noindex-VBLL7q/bundle-snapshot-changes.mjs:4
+  if (!condition) throw new Error(message)
+                        ^
+
+Error: Base and copied file share the same inode identity at Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
+    at assert (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/bundle-snapshot-diff.noindex-VBLL7q/bundle-snapshot-changes.mjs:4:25)
+    at bundleSnapshotChanges (file:///Users/taowang/Documents/Codex/2026-10-31/read/work/bundle-snapshot-diff.noindex-VBLL7q/bundle-snapshot-changes.mjs:42:5)
+    at file:///private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/prepare-current-isolated-package-bound.mjs:213:23
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.20.0

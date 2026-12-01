@@ -1,0 +1,36 @@
+{
+  "phase": "current-selection-isolated-package",
+  "configDigest": "b84f3c2c0fb33e7e9d33fd0e4ade729ce504dc00d6a922c0ac5d38744898275d",
+  "worker": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/prepare-current-isolated-package-corrected.mjs",
+  "workerSha256": "2026e2418a31582bec2ed33f0aad7aa1f2d7a310524426083024939c827ce10b",
+  "arguments": [],
+  "started": "2026-12-01T11:15:34.292Z",
+  "ended": "2026-12-01T11:15:34.629Z",
+  "folder": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/run-current-selection-isolated-package-MohtEh",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-Fe1WW0",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 64132,
+      "ppid": 64123,
+      "pgid": 64132,
+      "start": "Tue Dec  1 19:15:34 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/run-current-selection-isolated-package-MohtEh/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/run-current-selection-isolated-package-MohtEh/stderr.log"
+}

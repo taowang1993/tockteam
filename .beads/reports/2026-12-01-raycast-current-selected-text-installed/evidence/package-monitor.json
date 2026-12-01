@@ -1,0 +1,113 @@
+{
+  "phase": "current-selection-isolated-package-verified",
+  "configDigest": "13b014a7c20d652488cbc68aa4c96c0745f0909177466ffa825f26fc54a73158",
+  "worker": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/verify-staged-package-bound.mjs",
+  "workerSha256": "7e9179a087e55447c9bbefc659ba317a41182933883e386b2c401e3e93de47fb",
+  "arguments": [],
+  "started": "2026-12-01T11:23:36.388Z",
+  "ended": "2026-12-01T11:25:10.883Z",
+  "folder": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/run-current-selection-isolated-package-verified-bzHMPT",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-uUyutl",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 12,
+  "actors": [
+    {
+      "pid": 68771,
+      "ppid": 68762,
+      "pgid": 68771,
+      "start": "Tue Dec  1 19:23:36 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 68784,
+      "ppid": 68771,
+      "pgid": 68771,
+      "start": "Tue Dec  1 19:23:36 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 68789,
+      "ppid": 68771,
+      "pgid": 68789,
+      "start": "Tue Dec  1 19:23:36 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 68821,
+      "ppid": 68771,
+      "pgid": 68771,
+      "start": "Tue Dec  1 19:23:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 68824,
+      "ppid": 68771,
+      "pgid": 68771,
+      "start": "Tue Dec  1 19:23:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 68869,
+      "ppid": 68771,
+      "pgid": 68771,
+      "start": "Tue Dec  1 19:23:43 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 68927,
+      "ppid": 68771,
+      "pgid": 68771,
+      "start": "Tue Dec  1 19:23:47 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 68975,
+      "ppid": 68771,
+      "pgid": 68771,
+      "start": "Tue Dec  1 19:23:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 69024,
+      "ppid": 68771,
+      "pgid": 68771,
+      "start": "Tue Dec  1 19:23:55 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 69076,
+      "ppid": 68771,
+      "pgid": 68771,
+      "start": "Tue Dec  1 19:23:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 69123,
+      "ppid": 68771,
+      "pgid": 69123,
+      "start": "Tue Dec  1 19:24:02 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 69150,
+      "ppid": 68771,
+      "pgid": 68771,
+      "start": "Tue Dec  1 19:24:03 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/run-current-selection-isolated-package-verified-bzHMPT/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/run-current-selection-isolated-package-verified-bzHMPT/stderr.log"
+}
