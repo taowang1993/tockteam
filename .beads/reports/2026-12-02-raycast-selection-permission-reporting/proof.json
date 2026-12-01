@@ -1,0 +1,117 @@
+{
+  "schema": "tockteam-selection-permission-reporting-publication/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "package": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "bytes": 3795,
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  },
+  "previous": {
+    "path": ".beads/reports/2026-12-02-raycast-c6-ordinary-native-readiness/proof.json",
+    "bytes": 3751,
+    "sha256": "6d4ee11a09c2a27c6454bfc22370d9fc39421f46597558757d4d476f0c5af75c"
+  },
+  "verifiedResult": {
+    "path": "/private/var/tmp/tockteam-selection-permission-verified.noindex-LTYDthKr/verified-selection-permission-reporting.json",
+    "bytes": 4836,
+    "sha256": "efe357086987c9e6e873eb166389064b3568e18658d906edf1778ef7978cce9a"
+  },
+  "fileReadiness": {
+    "path": "/private/var/tmp/tockteam-selection-permission-verified.noindex-LTYDthKr/verified-external-readiness.json",
+    "bytes": 5658,
+    "sha256": "c35a2eaf77cd323730af22faf57f2fced60fa1324c2aaa268da66e47513fc922"
+  },
+  "terminal": {
+    "path": "/private/var/tmp/tockteam-selection-permission-verified.noindex-LTYDthKr/run-verify-selection-permission-reporting-FOiBfe/session.json",
+    "bytes": 3831,
+    "sha256": "8edd4920a032d723612c7252731657b1f4dca51bd5fdcb4eed91836eb8b00149"
+  },
+  "tests": {
+    "failedBefore": 3,
+    "focusedPassed": 9,
+    "inheritedPassed": 5
+  },
+  "denialStopsBeforePaste": true,
+  "liveSelectionPermissionDenial": false,
+  "liveSelectionRead": false,
+  "livePaste": false,
+  "approvalsConsumed": 0,
+  "itemsClosed": 0,
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/report.md",
+    "bytes": 976,
+    "sha256": "79e2e0be44db3e3f3fef2327a511627dc8f62497ece2ad3c6fbca759478b904c"
+  },
+  "attachments": [
+    {
+      "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/evidence/verification-processes.json",
+      "bytes": 3831,
+      "sha256": "8edd4920a032d723612c7252731657b1f4dca51bd5fdcb4eed91836eb8b00149"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/evidence/verified-reporting.json",
+      "bytes": 4836,
+      "sha256": "efe357086987c9e6e873eb166389064b3568e18658d906edf1778ef7978cce9a"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/evidence/verified-file-readback.json",
+      "bytes": 5658,
+      "sha256": "c35a2eaf77cd323730af22faf57f2fced60fa1324c2aaa268da66e47513fc922"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/evidence/original-file-stdout.json",
+      "bytes": 8137,
+      "sha256": "7d61c3407105f071b9758a2aa008a881b3d8b656a8651a92491f153befc3963a"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/evidence/regression-before.tap.gz",
+      "bytes": 850,
+      "sha256": "c347fb284c203426945bd9c5e1eedef799ed843bcac8b95f23ac812b31ca4c6e"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/evidence/duplicate-alert-before.tap.gz",
+      "bytes": 935,
+      "sha256": "94415682bdc31f4f532e8db9c2f7a56d5bae77f19f235f0da9e33ec212d5ec7b"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/evidence/focused-results.tap.gz",
+      "bytes": 677,
+      "sha256": "f0354f5ee4d1bbaddc869b5b76384eef3a3014b16a538a3882666f624ac6679d"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/evidence/approval-and-reservation.tap.gz",
+      "bytes": 437,
+      "sha256": "3d28dd22a69edd6b1ff7c2632d8c8b390a67a3ef9bc5c27d5b14f73f780e2fa4"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/evidence/external-bindings.json",
+      "bytes": 4937,
+      "sha256": "2b01da83808b5870e7e8f9ee4f2cc8f41a6e532a29082ac9617325b7c494cad5"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/evidence/supervise-selection-paste.mjs",
+      "bytes": 41194,
+      "sha256": "20d2f180c6409e297133c3724cb972eabacb4e5bacfb10dc4f44b5000bd19900"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/evidence/external/run-approved-check.mjs",
+      "bytes": 28251,
+      "sha256": "823ba46e425769ee2250e4170f8e4cd69c0b8411be2ae6227d2db97078e9b992"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/evidence/external/observe-external-action.mjs",
+      "bytes": 2155,
+      "sha256": "a571f24e5e180cd5f191e67ca7ac07bcf28e467635c40a0f72edbace8f11e109"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/evidence/selection-permission-proof.test.mjs",
+      "bytes": 4625,
+      "sha256": "86639219996f2125e19874afceac811ec9c373746574c0c5f20d743b30421738"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/evidence/external-action-observation.test.mjs",
+      "bytes": 6119,
+      "sha256": "dde78165947ad70802d8437059d13d9893c7a00165b807e81e2682b67a879970"
+    }
+  ]
+}

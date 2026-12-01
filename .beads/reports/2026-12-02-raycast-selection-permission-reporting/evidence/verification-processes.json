@@ -1,0 +1,120 @@
+{
+  "phase": "verify-selection-permission-reporting",
+  "configDigest": "263ec319b936cf4fefdd9e5c3084702c2bf3a1cffa7ada36c061bdcf2bfcd6a1",
+  "worker": "/private/var/tmp/tockteam-selection-permission-verified.noindex-LTYDthKr/verify-matching-permission-alert.mjs",
+  "workerSha256": "915debf99592492f3b517d84235f7f6e2794e6cc95b966c7b6ce7d21c73b19cd",
+  "arguments": [],
+  "started": "2026-12-01T17:38:17.788Z",
+  "ended": "2026-12-01T17:39:13.572Z",
+  "folder": "/private/var/tmp/tockteam-selection-permission-verified.noindex-LTYDthKr/run-verify-selection-permission-reporting-FOiBfe",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-sMpQGq",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 13,
+  "actors": [
+    {
+      "pid": 23918,
+      "ppid": 23908,
+      "pgid": 23918,
+      "start": "Wed Dec  2 01:38:17 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 23921,
+      "ppid": 23918,
+      "pgid": 23918,
+      "start": "Wed Dec  2 01:38:17 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 23922,
+      "ppid": 23921,
+      "pgid": 23918,
+      "start": "Wed Dec  2 01:38:17 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 23923,
+      "ppid": 23921,
+      "pgid": 23918,
+      "start": "Wed Dec  2 01:38:17 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 23928,
+      "ppid": 23918,
+      "pgid": 23918,
+      "start": "Wed Dec  2 01:38:18 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 23930,
+      "ppid": 23928,
+      "pgid": 23918,
+      "start": "Wed Dec  2 01:38:18 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 23934,
+      "ppid": 23918,
+      "pgid": 23918,
+      "start": "Wed Dec  2 01:38:18 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 23935,
+      "ppid": 23934,
+      "pgid": 23918,
+      "start": "Wed Dec  2 01:38:18 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 23938,
+      "ppid": 23934,
+      "pgid": 23918,
+      "start": "Wed Dec  2 01:38:19 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 23942,
+      "ppid": 23934,
+      "pgid": 23918,
+      "start": "Wed Dec  2 01:38:19 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 23947,
+      "ppid": 23934,
+      "pgid": 23918,
+      "start": "Wed Dec  2 01:38:19 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 23951,
+      "ppid": 23947,
+      "pgid": 23918,
+      "start": "Wed Dec  2 01:38:20 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 24219,
+      "ppid": 23951,
+      "pgid": 23918,
+      "start": "Wed Dec  2 01:38:46 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-selection-permission-verified.noindex-LTYDthKr/run-verify-selection-permission-reporting-FOiBfe/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-selection-permission-verified.noindex-LTYDthKr/run-verify-selection-permission-reporting-FOiBfe/stderr.log"
+}
