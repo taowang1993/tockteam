@@ -1,0 +1,30 @@
+{
+  "schema": "tockteam-distribution-apple-events-v1",
+  "sourceBase": "5bc30e94e63e5ae02d2eb415a0082017a2ff8f8a",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "helperSha256": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7",
+  "hosts": {
+    "application": {
+      "com.apple.security.automation.apple-events": true,
+      "com.apple.security.cs.allow-jit": true,
+      "com.apple.security.cs.allow-unsigned-executable-memory": true,
+      "com.apple.security.cs.disable-library-validation": true
+    },
+    "finderHelper": {
+      "com.apple.security.automation.apple-events": true
+    },
+    "inheritedControl": {
+      "com.apple.security.cs.allow-jit": true,
+      "com.apple.security.cs.allow-unsigned-executable-memory": true,
+      "com.apple.security.cs.disable-library-validation": true
+    }
+  },
+  "fixtureAdHocSignature": true,
+  "hardenedRuntimeVerified": true,
+  "strictSignatureVerified": true,
+  "testsPassed": 18,
+  "developerIdVerified": false,
+  "userAutomationConsentVerified": false,
+  "nativeFinderReadVerified": false,
+  "releaseNotarized": false
+}

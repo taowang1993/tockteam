@@ -1,0 +1,36 @@
+{
+  "phase": "mac-automation-entitlements",
+  "configDigest": "ae607e37c664a0c4550f571558c3ff9910ae52a0110aa950466dd24b99dfd9da",
+  "worker": "/private/var/tmp/tockteam-distribution-automation.noindex-L4VtsWip/verify-mac-automation.mjs",
+  "workerSha256": "8a9af0036a6f03047d50c428780b966f067b29b94a40c22d5adb399f2ba48bc7",
+  "arguments": [],
+  "started": "2026-12-01T18:53:53.762Z",
+  "ended": "2026-12-01T18:53:54.350Z",
+  "folder": "/private/var/tmp/tockteam-distribution-automation.noindex-L4VtsWip/run-mac-automation-entitlements-MS4Thg",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-o4dzCu",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 43969,
+      "ppid": 43960,
+      "pgid": 43969,
+      "start": "Wed Dec  2 02:53:53 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-distribution-automation.noindex-L4VtsWip/run-mac-automation-entitlements-MS4Thg/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-distribution-automation.noindex-L4VtsWip/run-mac-automation-entitlements-MS4Thg/stderr.log"
+}

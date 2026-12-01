@@ -159,5 +159,64 @@
       "sha256": "ddcde14056a2d7a745b8f930a0b51cc63a5785763e39890628009b2be9544a41",
       "bytes": 2050
     }
+  },
+  "scopedAppleEventsEntitlements": {
+    "evidence": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/apple-events-entitlements.json",
+      "sha256": "e2cb27bf941f300ab4c5cc376541b7c0e9d5c39f8a5a6df7e568f2b11c8f4ce5",
+      "bytes": 1105
+    },
+    "tests": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/apple-events-tests.tap.gz",
+      "sha256": "6bf518a95f8e8cdf41e8b77a0821007d1096ef9c47e5d5c078eba93dc846c926",
+      "bytes": 1160
+    },
+    "initialRegression": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/apple-events-red.tap.gz",
+      "sha256": "9a1157beddb0edcefd164baf15c7b6a2c750dfe3ee0f8ff3522edb434f3f463a",
+      "bytes": 555
+    },
+    "refusalRegression": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/apple-events-refusal-red.tap.gz",
+      "sha256": "cff7d6946a07c5a41b8f56c92aa7a52593dca0a6212aad2af8b1979c543686ca",
+      "bytes": 531
+    },
+    "processes": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/apple-events-processes.json",
+      "sha256": "3bf033b23d21a2746806cfc13214b14063b0e71327db2e48c82b2ca1c4e2e7bb",
+      "bytes": 1825
+    },
+    "initialFixtureProcesses": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/apple-events-initial-fixture-processes.json",
+      "sha256": "da921f023714c05ddf5b9ac8a1e13a04a3f41a65ab18912de82229eaec2a48b4",
+      "bytes": 1412
+    },
+    "initialFixtureRetirement": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/apple-events-initial-fixture-retirement.json",
+      "sha256": "23e3380378528a46c1db10b0b2fea48cc09982070c3d5e7475ccdc5c13965afa",
+      "bytes": 99
+    },
+    "code": [
+      {
+        "path": "assets/entitlements.mac-distribution.plist",
+        "sha256": "b01068a99e546de6e49c02521cc942febfa0941fe076e0acbedce397ee1fac81",
+        "bytes": 479
+      },
+      {
+        "path": "assets/entitlements.mac-finder-helper.plist",
+        "sha256": "e91ee0ac7a6a43fbb90df0c670a7f12243e6e66b51e9620ce0bdf7b9008b499b",
+        "bytes": 262
+      },
+      {
+        "path": "scripts/electron-builder-mac-distribution.cjs",
+        "sha256": "aeb22150b5ee59d3fa26e7e94bbf15295ff68595c2253277d52eec4baa2b8374",
+        "bytes": 7381
+      },
+      {
+        "path": "tests/mac-distribution.test.ts",
+        "sha256": "d488d74ccd49fd70a32af24a1dae294a4d4f24b0cf970c489a824d0575b94a40",
+        "bytes": 11309
+      }
+    ]
   }
 }

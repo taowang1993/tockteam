@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -44,7 +44,10 @@ test('Developer ID mode resolves the existing macOS package with mandatory signi
 
   assert.equal(release.forceCodeSigning, true)
   assert.equal(release.afterPack, undefined)
-  assert.deepEqual(release.mac, {
+  const { sign, entitlements, ...mac } = release.mac
+  assert.equal(typeof sign, 'function')
+  assert.equal(entitlements, join(root, 'assets', 'entitlements.mac-distribution.plist'))
+  assert.deepEqual(mac, {
     ...local.mac,
     identity: '(TESTTEAM01)',
     type: 'distribution',
@@ -75,6 +78,51 @@ const signedDisplay = [
 ].join('\n')
 const submissionId = '00000000-0000-0000-0000-000000000002'
 
+const automationEntitlement = 'com.apple.security.automation.apple-events'
+const finderHelper = join(app, 'Contents', 'Resources', 'app.asar.unpacked', 'dist', 'user-raycast', 'applications-helper')
+const appBuilder = createRequire(builder.resolve('app-builder-lib/package.json'))
+const { parse, build: buildPlist } = createRequire(appBuilder.resolve('@electron/osx-sign/package.json'))('plist')
+const automationPlist = buildPlist({ [automationEntitlement]: true })
+
+test('Developer ID gives Apple Events only to the launcher and the native Finder helper', async t => {
+  const config = require(configPath)
+  const release = config(undefined, fixture)
+  assert.equal(typeof release.mac.entitlements, 'string')
+  const { MacTargetHelper } = appBuilder('app-builder-lib/out/mac/MacTargetHelper.js')
+  const target = new MacTargetHelper({
+    resourceList: Promise.resolve([]),
+    platformSpecificBuildOptions: release.mac,
+  })
+  const optionsForFile = await target.getOptionsForFile(app, false, release.mac)
+  const sign = t.mock.method(appBuilder('app-builder-lib/out/codeSign/macCodeSign.js'), 'sign', async () => {})
+
+  assert.throws(() => release.mac.sign({ app, identity: '-', optionsForFile }), /Developer ID signing identity/u)
+  await release.mac.sign({ app, identity: 'fixture-identity', optionsForFile })
+  const options = sign.mock.calls[0]?.arguments[0]
+  assert.equal(options.identity, 'fixture-identity')
+  const entitlementFile = (file: string) => parse(readFileSync(options.optionsForFile(file).entitlements, 'utf8'))
+  const runtimeNode = join(app, 'Contents', 'Resources', 'node-runtime', 'bin', 'node')
+  const otherNamedHelper = join(app, 'Contents', 'Resources', 'dsh-runtime', 'applications-helper')
+  const inherited = entitlementFile(runtimeNode)
+  assert.equal(inherited[automationEntitlement], undefined)
+  assert.deepEqual(entitlementFile(app), { ...inherited, [automationEntitlement]: true })
+  assert.deepEqual(entitlementFile(finderHelper), { [automationEntitlement]: true })
+  assert.deepEqual(entitlementFile(otherNamedHelper), inherited)
+  assert.equal(options.optionsForFile(finderHelper).hardenedRuntime, true)
+})
+
+test('a release refuses a signed Finder helper without the Apple Events entitlement', async () => {
+  const config = require(configPath)
+  const calls: string[][] = []
+  const release = config(undefined, fixture, async (file: string, args: string[]) => {
+    calls.push([file, ...args])
+    const entitlements = args.at(-1) === app ? { [automationEntitlement]: true } : {}
+    return { stderr: signedDisplay, stdout: buildPlist(entitlements) }
+  })
+  await assert.rejects(() => release.afterSign(appContext), /Finder helper.*Apple Events/u)
+  assert.equal(calls.some(call => call[0] === '/usr/bin/xcrun'), false)
+})
+
 test('the signing configuration rejects missing credentials and the wrong auth mode', () => {
   const config = require(configPath)
   assert.throws(() => config(undefined, {}), /requires .*CSC_LINK.*APPLE_API_KEY/u)
@@ -99,13 +147,16 @@ test('a signed app must pass strict signature and stapled ticket verification', 
   const calls: string[][] = []
   const release = config(undefined, fixture, async (file: string, args: string[]) => {
     calls.push([file, ...args])
-    return { stderr: signedDisplay }
+    return { stderr: signedDisplay, stdout: automationPlist }
   })
   await release.afterSign(appContext)
   assert.deepEqual(calls[1], ['/usr/bin/codesign', '--verify', '--strict', '--deep', app])
   assert.equal(calls[2]?.[1], '--verify')
   assert.match(calls[2]?.[2] ?? '', /anchor apple generic.*certificate leaf\[subject\.OU\] = "TESTTEAM01"/u)
-  assert.deepEqual(calls[3], ['/usr/bin/xcrun', 'stapler', 'validate', app])
+  assert.deepEqual(calls[3], ['/usr/bin/codesign', '--display', '--xml', '--entitlements', '-', app])
+  assert.deepEqual(calls[5], ['/usr/bin/codesign', '--verify', '--strict', '--deep', finderHelper])
+  assert.deepEqual(calls[7], ['/usr/bin/codesign', '--display', '--xml', '--entitlements', '-', finderHelper])
+  assert.deepEqual(calls[8], ['/usr/bin/xcrun', 'stapler', 'validate', app])
 })
 
 test('the distributed DMG is notarized, stapled and validated after signing', async t => {
@@ -114,8 +165,11 @@ test('the distributed DMG is notarized, stapled and validated after signing', as
   const calls: string[][] = []
   const release = config(undefined, fixture, async (file: string, args: string[]) => {
     calls.push([file, ...args])
-    return { stderr: signedDisplay, stdout: JSON.stringify({ status: 'Accepted', id: submissionId }) }
+    const stdout = args.includes('--entitlements') ? automationPlist : JSON.stringify({ status: 'Accepted', id: submissionId })
+    return { stderr: signedDisplay, stdout }
   })
+  await release.afterSign(appContext)
+  calls.length = 0
   assert.deepEqual(await release.afterAllArtifactBuild({ artifactPaths: [image, zip, zip + '.blockmap'] }), [])
   assert.equal(calls[0]?.at(-1), image)
   assert.deepEqual(calls[3], [
@@ -135,10 +189,14 @@ test('a missing artifact or an unsuccessful notarization fails the build', async
   const calls: string[][] = []
   const release = config(undefined, fixture, async (file: string, args: string[]) => {
     calls.push([file, ...args])
-    return { stderr: signedDisplay, stdout: JSON.stringify({ status: 'Invalid', id: submissionId }) }
+    const stdout = args.includes('--entitlements') ? automationPlist : JSON.stringify({ status: 'Invalid', id: submissionId })
+    return { stderr: signedDisplay, stdout }
   })
   await assert.rejects(() => release.afterAllArtifactBuild({ artifactPaths: [image] }), /one DMG and one ZIP/u)
+  await assert.rejects(() => release.afterAllArtifactBuild({ artifactPaths: [image, zip] }), /application must pass signature and entitlement/u)
   assert.equal(calls.length, 0)
+  await release.afterSign(appContext)
+  calls.length = 0
   await assert.rejects(() => release.afterAllArtifactBuild({ artifactPaths: [image, zip] }), /Apple did not accept the disk image/u)
   assert.equal(calls.length, 4)
   assert.equal(calls.at(-1)?.[1], 'notarytool')
@@ -153,7 +211,6 @@ test('signing finds real executable files without following dependency symlink c
   writeFileSync(binary, Buffer.from([0xcf, 0xfa, 0xed, 0xfe, 0, 0, 0, 0]))
   symlinkSync(embeddedRuntime, join(store, 'dependency'), 'junction')
 
-  const appBuilder = createRequire(builder.resolve('app-builder-lib/package.json'))
   const { walkAsync } = appBuilder('@electron/osx-sign/dist/cjs/util.js')
   assert.deepEqual(await walkAsync(embeddedRuntime), [binary])
 })
