@@ -17,3 +17,11 @@ All 15 controlled scenarios passed in four disposable installs of signed 29422c8
 Five captures matched the preceding run byte for byte. The Google Translate and Kaomoji captures changed. The Kaomoji capture retained the expected clipboard refusal. The VS Code fixture retained its known application lookup warning.
 
 The last full source run is recorded at c6c4b2d3. Physical keyboard and live integration checks, Developer ID signing, and notarization remain open.
+
+## Installed Submenu Replacement
+
+The signed 29422c83 archive ran a first-party Detail command in a disposable Mac installation. The command opened **More Tools** without a search field and waited for **Original Action** to gain focus. When the extension worker replaced that row, focus moved to **Back**. Escape returned focus to **More Tools** in the open Actions panel. A click on the detached row produced zero original callbacks. The replacement action ran once after reopening the submenu.
+
+The first attempt looked for the parent dialog’s accessible name after the submenu had taken its own name. It stopped before releasing the replacement. The second attempt followed the same panel through both names and passed. The first attempt retired 193 observed processes. The second quit normally and retired 189. Both temporary installs, their profiles, and the detached test bundle were removed. Both default link handlers matched through the runs.
+
+The two Default Dark captures use an emulated 1512 × 949 viewport at 2×. Focus assertions read the renderer of the inactive app. Physical key routing, native Calendar and hands-on acceptance remain open. [Installed Submenu Evidence](installed-submenu-focus-proof.json)

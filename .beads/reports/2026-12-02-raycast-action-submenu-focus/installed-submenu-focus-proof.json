@@ -1,0 +1,131 @@
+{
+  "schema": "tockteam-installed-submenu-replacement-focus/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "exactArchive": "e29c231dc696764604fcebebb6a09f9a68fb5ccce2dd7f17cb513d57260ed661",
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/report.md",
+    "bytes": 4073,
+    "sha256": "516581693b1ea83bdb65aaf6f54642eda81d2ededa88dbb988389a040c318b43"
+  },
+  "browser": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/signed-browser-proof.json",
+    "bytes": 3278,
+    "sha256": "dcbc774afb6b6d02502577e2f99e3f226cfa9a08cd313de267c11cb3039fb1c1"
+  },
+  "captures": [
+    {
+      "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/packaged-submenu-replacement-back.png",
+      "bytes": 474850,
+      "sha256": "4957f46bc2dce16862e9c6bfb233b3780c06c11f713e60aebc8a3ba57767cad0"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/packaged-submenu-replacement-escape.png",
+      "bytes": 474189,
+      "sha256": "f614641577a93b9874e764ff71e2de44fca03a1d0af7777d01361f6b4b4a5d3d"
+    }
+  ],
+  "inputs": {
+    "detachment": {
+      "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/detached-package.json",
+      "bytes": 3026,
+      "sha256": "b1a3554276504a54eb9bff38a7ac21e759eeb9c4eb28e5f96b28f74f3a9eb821"
+    },
+    "detachmentTerminal": {
+      "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/detached-processes.json",
+      "bytes": 8522,
+      "sha256": "1be7b06e9fd4485ee6aeafd38027036c685c75de0284065a88483df741f6fb62"
+    },
+    "detachedRetirement": {
+      "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/detached-retirement.json",
+      "bytes": 1285,
+      "sha256": "7ac97db6c4c2d166630ac02b20ad5a1ca1bfdad1a99e644ea9557e9adbcbd35a"
+    },
+    "attempt1": {
+      "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/attempt-1-cleanup.json",
+      "bytes": 2923,
+      "sha256": "ddf13b0b5827afdd1549b590529db35950027b43c4540a9db8a83f0fbebd4f08"
+    },
+    "attempt2": {
+      "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/attempt-2-cleanup.json",
+      "bytes": 3039,
+      "sha256": "a9911f12114ac5b9ce60cc951255e90e9f6f760a849eca6e99ca58e22255d7ae"
+    },
+    "attempts": [
+      {
+        "plan": {
+          "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/attempt-1-plan.json",
+          "bytes": 4675,
+          "sha256": "a586395a37a34a3eafa5f89ca2f3274094c84f12b8d16d444508cfc80cee56fc"
+        },
+        "report": {
+          "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/attempt-1-application.json",
+          "bytes": 29596,
+          "sha256": "d98fb5962b813fc6dfe753f396f472855777b52c87974f2ab929e74e8e0f355d"
+        },
+        "monitor": {
+          "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/attempt-1-processes.json",
+          "bytes": 31474,
+          "sha256": "ee0ce11f518b37a81d31b410e4bba5d7235f5fb087d66e9d2fac19f52b9d29ff"
+        },
+        "scene": {
+          "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/attempt-1-scene.mjs",
+          "bytes": 6933,
+          "sha256": "a4f10b053597ac81755806113348b3380664b8962af64332a0323237db7868db"
+        }
+      },
+      {
+        "plan": {
+          "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/attempt-2-plan.json",
+          "bytes": 4931,
+          "sha256": "40a3304df48fc0a618a0679f25780a6399443af3f3ca42e2c31682cc127d277f"
+        },
+        "report": {
+          "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/attempt-2-application.json",
+          "bytes": 32350,
+          "sha256": "2df0b0af5b11093da2a983c106c02c4d8bc4feaf9f053fae6a2363749c9832fa"
+        },
+        "monitor": {
+          "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/attempt-2-processes.json",
+          "bytes": 30074,
+          "sha256": "3517663e3f5d6f9a79fb8df6f027cd74c51d1b27f6774d7adc8c146558e7acf8"
+        },
+        "scene": {
+          "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed-submenu-focus/attempt-2-scene.mjs",
+          "bytes": 7054,
+          "sha256": "cd0227c4e90397bbcf23893b20679e74a6ec83342d9e3e6b87f94ee8628ed7cb"
+        }
+      }
+    ]
+  },
+  "observations": {
+    "initialFocus": "Original Action",
+    "replacementFocus": "Back",
+    "escapeFocus": "More Tools",
+    "searchHidden": true,
+    "panelStayedOpen": true,
+    "originalRowDetached": true,
+    "openedCallbacks": 2,
+    "originalActionCallbacks": 0,
+    "replacementActionCallbacks": 1,
+    "childRetired": true
+  },
+  "firstAttempt": {
+    "status": "fixture-selector-timeout",
+    "retired": 193
+  },
+  "correctedAttempt": {
+    "status": "passed",
+    "normalQuit": true,
+    "retired": 189
+  },
+  "authority": {
+    "ownedAppCdpOnly": true,
+    "appTookFocus": false,
+    "schemesDetached": true
+  },
+  "qualification": {
+    "physicalKeyboardObserved": false,
+    "nativeCalendarObserved": false,
+    "wholeGoalComplete": false
+  }
+}

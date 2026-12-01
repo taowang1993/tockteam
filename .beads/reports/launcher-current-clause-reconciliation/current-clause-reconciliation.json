@@ -7529,6 +7529,21 @@
       },
       "observation": "Signed candidate passed 17 guide observations and 17,846 file and profile checks. The iPad visit awaits fresh permission. Date choices and accepted VoiceOver carry forward.",
       "limit": "Physical keys, native Calendar popover behavior and final human release acceptance remain open."
+    },
+    "current-29422-installed-submenu-replacement-focus": {
+      "sourceRevision": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "clauses": [
+        47
+      ],
+      "tier": "signed-inactive-disposable-installed",
+      "status": "verified-bounded-release-evidence",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/installed-submenu-focus-proof.json",
+        "bytes": 5513,
+        "sha256": "634ca679f1aca7c39f6ee468a3c37d679e94d1310c3cf92b13d25d76ad800a28"
+      },
+      "observation": "The first-party worker replaced the focused action. Back received focus, Escape restored More Tools, and only the current callback ran.",
+      "limit": "Physical keyboard and hands-on acceptance remain open."
     }
   },
   "clauses": [
@@ -10833,7 +10848,8 @@
         "receipts": [
           "current-installed-extension-actions",
           "current-installed-extension-action-highlight",
-          "current-installed-extension-action-scopes"
+          "current-installed-extension-action-scopes",
+          "current-29422-installed-submenu-replacement-focus"
         ]
       },
       "installed": {
@@ -10841,7 +10857,8 @@
         "receipts": [
           "current-installed-extension-actions",
           "current-installed-extension-action-highlight",
-          "current-installed-extension-action-scopes"
+          "current-installed-extension-action-scopes",
+          "current-29422-installed-submenu-replacement-focus"
         ]
       },
       "otherReceipts": [
@@ -20201,7 +20218,8 @@
       "source": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
       "receipts": [
         "current-29422-signed-submenu-and-inactive-installed",
-        "current-29422-source-notices-and-release-evidence"
+        "current-29422-source-notices-and-release-evidence",
+        "current-29422-installed-submenu-replacement-focus"
       ],
       "signedMacPackageAt": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
       "installedAtThisSource": true,

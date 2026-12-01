@@ -1,0 +1,52 @@
+{
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "attempt": "attempt-1",
+  "plan": {
+    "path": "/private/var/tmp/tockteam-installed-submenu-focus.noindex-NVQ84Cc1/installed-plan.json",
+    "bytes": 4675,
+    "sha256": "a586395a37a34a3eafa5f89ca2f3274094c84f12b8d16d444508cfc80cee56fc"
+  },
+  "source": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/signed-package.json",
+    "bytes": 3775,
+    "sha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613"
+  },
+  "wrapper": {
+    "path": "/private/var/tmp/tockteam-installed-submenu-focus.noindex-NVQ84Cc1/run-installed-submenu-focus-fUu9fW/session.json",
+    "bytes": 31474,
+    "sha256": "ee0ce11f518b37a81d31b410e4bba5d7235f5fb087d66e9d2fac19f52b9d29ff"
+  },
+  "application": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-sllRSC/transition.noindex/result.json",
+    "bytes": 29596,
+    "sha256": "d98fb5962b813fc6dfe753f396f472855777b52c87974f2ab929e74e8e0f355d"
+  },
+  "stdout": {
+    "path": "/private/var/tmp/tockteam-installed-submenu-focus.noindex-NVQ84Cc1/run-installed-submenu-focus-fUu9fW/stdout.log",
+    "bytes": 1470,
+    "sha256": "6123713b29c62ab618abfa57e3453e022367340f81ed509fc3d1d8856e5e6c59"
+  },
+  "started": "2026-12-01T21:46:47.166Z",
+  "ended": "2026-12-01T21:54:08.921Z",
+  "originalExitCode": 1,
+  "liveWorkerVerified": false,
+  "observedProcessesRetired": 193,
+  "securityPromptObserved": false,
+  "installedCopyRemoved": true,
+  "isolatedProfileRemoved": true,
+  "privateTmpRemoved": true,
+  "profileSeal": {
+    "entries": 1369,
+    "sha256": "d374473e908e5742684efc38af05081f6c357b4bbd3d2f49c3a07948a3e478bd"
+  },
+  "profileBytes": 43868529,
+  "linkHandlersMatchedBeforeDuringAndAfter": true,
+  "protectedFilesMatched": true,
+  "preservedIpad": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/verified-stage.json",
+    "bytes": 6176,
+    "sha256": "e7e17cd4b35893ee6a7c234a2d28eb49d1ab23fe83cbf2b588ce072b877f6b51"
+  },
+  "captures": [],
+  "failure": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Extension Actions', exact: true }).getByRole('option', { name: 'Original Action', exact: true }) to be visible\u001b[22m\n\n    at Object.runExtensionActionsProof (/private/var/tmp/tockteam-installed-submenu-focus.noindex-NVQ84Cc1/driver/scripts/raycast-installed-submenu-replacement-scene.mjs:97:18)\n    at capture (/private/var/tmp/tockteam-installed-submenu-focus.noindex-NVQ84Cc1/driver/scripts/raycast-packaged-desktop-proof.mjs:1623:32)\n    at superviseMainDisplayCapture (/private/var/tmp/tockteam-installed-submenu-focus.noindex-NVQ84Cc1/driver/scripts/tocktutor-main-display-proof.mjs:47:12)\n    at main (/private/var/tmp/tockteam-installed-submenu-focus.noindex-NVQ84Cc1/driver/scripts/raycast-packaged-desktop-proof.mjs:1247:5)"
+}

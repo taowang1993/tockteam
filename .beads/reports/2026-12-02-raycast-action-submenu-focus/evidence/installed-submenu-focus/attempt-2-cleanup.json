@@ -1,0 +1,77 @@
+{
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "attempt": "attempt-2",
+  "plan": {
+    "path": "/private/var/tmp/tockteam-installed-submenu-focus.noindex-NVQ84Cc1/installed-plan-retry.json",
+    "bytes": 4931,
+    "sha256": "40a3304df48fc0a618a0679f25780a6399443af3f3ca42e2c31682cc127d277f"
+  },
+  "source": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/signed-package.json",
+    "bytes": 3775,
+    "sha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613"
+  },
+  "wrapper": {
+    "path": "/private/var/tmp/tockteam-installed-submenu-focus.noindex-NVQ84Cc1/run-installed-submenu-focus-retry-EumTY8/session.json",
+    "bytes": 30074,
+    "sha256": "3517663e3f5d6f9a79fb8df6f027cd74c51d1b27f6774d7adc8c146558e7acf8"
+  },
+  "application": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xrpRUT/transition.noindex/result.json",
+    "bytes": 32350,
+    "sha256": "2df0b0af5b11093da2a983c106c02c4d8bc4feaf9f053fae6a2363749c9832fa"
+  },
+  "stdout": {
+    "path": "/private/var/tmp/tockteam-installed-submenu-focus.noindex-NVQ84Cc1/run-installed-submenu-focus-retry-EumTY8/stdout.log",
+    "bytes": 606,
+    "sha256": "7a87f54eab833ec4d368fcfb12b3014a6a87b18e25abe549ce93861330c6f332"
+  },
+  "started": "2026-12-01T21:56:40.012Z",
+  "ended": "2026-12-01T22:03:57.037Z",
+  "originalExitCode": 0,
+  "liveWorkerVerified": true,
+  "observedProcessesRetired": 189,
+  "securityPromptObserved": false,
+  "installedCopyRemoved": true,
+  "isolatedProfileRemoved": true,
+  "privateTmpRemoved": true,
+  "profileSeal": {
+    "entries": 1369,
+    "sha256": "7b465bf8fdd83ece0d309a920a4c90c4ba06cec6195612ebdab527adfeb6a5e0"
+  },
+  "profileBytes": 43868825,
+  "linkHandlersMatchedBeforeDuringAndAfter": true,
+  "protectedFilesMatched": true,
+  "preservedIpad": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/verified-stage.json",
+    "bytes": 6176,
+    "sha256": "e7e17cd4b35893ee6a7c234a2d28eb49d1ab23fe83cbf2b588ce072b877f6b51"
+  },
+  "captures": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xrpRUT/transition.noindex/unpublished/packaged-submenu-replacement-back.png",
+      "bytes": 474850,
+      "sha256": "4957f46bc2dce16862e9c6bfb233b3780c06c11f713e60aebc8a3ba57767cad0"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xrpRUT/transition.noindex/unpublished/packaged-submenu-replacement-escape.png",
+      "bytes": 474189,
+      "sha256": "f614641577a93b9874e764ff71e2de44fca03a1d0af7777d01361f6b4b4a5d3d"
+    }
+  ],
+  "flow": {
+    "children": [
+      "49553:Wed Dec  2 06:02:11 2026"
+    ],
+    "initialFocus": "Original Action",
+    "replacementFocus": "Back",
+    "escapeFocus": "More Tools",
+    "searchHidden": true,
+    "panelStayedOpen": true,
+    "originalRowDetached": true,
+    "openedCallbacks": 2,
+    "originalActionCallbacks": 0,
+    "replacementActionCallbacks": 1,
+    "childRetired": true
+  }
+}
