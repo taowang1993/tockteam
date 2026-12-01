@@ -1,0 +1,154 @@
+{
+  "schema": "tockteam-current-macos-compatibility-release-index/v1",
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "source": {
+    "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/proof.json",
+    "bytes": 6278,
+    "sha256": "d69e4bc991bb176383b8fae661c8f464186e54f4bead4b0afd05783b0a8b992e"
+  },
+  "installed": {
+    "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/proof.json",
+    "bytes": 14556,
+    "sha256": "21a19a334cb05443bbfbf7962a217ec68a700a518a7141f96730c29e84d73dec"
+  },
+  "signedPackage": {
+    "commit": "b41b098d485391fce935d1d683c005086bf64194",
+    "path": ".beads/reports/2026-12-01-raycast-selected-text-retry/evidence/signed-package-verification.json",
+    "bytes": 6776,
+    "sha256": "3109ea4c1db42ec9c325db9eba87a133a5f12004ef64bdaf153698648bb4319f",
+    "fileOnly": true
+  },
+  "ordinaryIdentityAdHocPackage": {
+    "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/signed-package.json",
+    "bytes": 2902,
+    "sha256": "0b4cf6b88635a57cb0c1de9ed4c551b8b8c8a1ced8f0d63f0e69726f78c29073"
+  },
+  "signedPackageReadback": {
+    "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/package-readback.json",
+    "sha256": "60ff02fb3a5b1b7061888ec8d80aa69fd649ae85c189ad0a90477b564452d86c",
+    "bytes": 3567
+  },
+  "build": {
+    "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/reproducible-build.json",
+    "bytes": 41953,
+    "sha256": "8022954de9d1706054ba926e1f431475d87a6675d5d142c7ba3c7c4046e83d15"
+  },
+  "typecheck": {
+    "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/typescript.json",
+    "bytes": 171,
+    "sha256": "7f14c74cc38ea98f0b94da62639b283af52b56a1d8056fa5c7718694e06f3437"
+  },
+  "citations": {
+    "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/citation-coordinates.json",
+    "sha256": "5335fb33f965d1c3928de2330075898fbcbe18e42c99eab682c7cad955a5d2e7",
+    "bytes": 595
+  },
+  "citedTests": {
+    "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/evidence/current-cited-tests.json",
+    "bytes": 96164,
+    "sha256": "874eebb9ead87b867317128a2be2136ce244dd1ef267317c1a52d156adc1d0b0"
+  },
+  "notices": {
+    "paths": 51,
+    "byteEqualityVerified": true,
+    "priorReference": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/signed-build-and-notices.json",
+      "bytes": 76397,
+      "sha256": "ec3927be8bfd558339afac08aed2528d29e67800c8c27b7b91be18fe1b74c3c0"
+    }
+  },
+  "controlledMatrix": {
+    "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/verified-installed-run.json",
+    "sha256": "4955f647ef2d1b4f1bb551613bfb441edb0fde1f07ad91060bdd064409624839",
+    "bytes": 9276
+  },
+  "observations": {
+    "appSessions": 5,
+    "installedCommands": 15,
+    "processRetirements": 853,
+    "profilesRemoved": 4,
+    "temporaryAppRemoved": true,
+    "handlersMatched": true,
+    "failureQualification": "The Visual Studio Code fixture retained its known application lookup warning."
+  },
+  "commandOutcomes": {
+    "path": ".beads/reports/2026-12-01-raycast-8d52-release-index/command-outcomes.json",
+    "bytes": 56443,
+    "sha256": "3c6c62afc138125c51b1b73fc37297ce2f887596315774bf62f3079fe9f3cfd0"
+  },
+  "report": {
+    "path": ".beads/reports/2026-12-01-raycast-8d52-release-index/report.md",
+    "bytes": 6791,
+    "sha256": "fe4a371b5557665a9a957b73502fa997eeff9e5851c2b440cee9b05ccd53b6be"
+  },
+  "sourceCounts": {
+    "total": 7686,
+    "pass": 7675,
+    "skip": 11,
+    "fail": 0,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "citedTestOutputLinesVerified": 250,
+  "historicalArtwork": {
+    "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+    "evidence": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/artwork-result.json",
+      "bytes": 45431,
+      "sha256": "0d579ab2728f3ffd356bcc008ea41dab7fa4870abe71e79e4628a7849c79847a",
+      "selector": "implicitDarkAssets.flow"
+    }
+  },
+  "currentPreflight": {
+    "finder": {
+      "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/finder-proof.json",
+      "bytes": 3605,
+      "sha256": "2d7f0b5d53345f484a74005a2902c14466528896779b1d2032075eac7617b3fb"
+    },
+    "commandLinks": {
+      "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/command-link-proof.json",
+      "bytes": 4953,
+      "sha256": "02fe4e5f93c3e8b1453d9b172e24fbf1fcde6d429bea30188af4f4215d1e2137"
+    },
+    "selection": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/proof.json",
+      "bytes": 7290,
+      "sha256": "e8cbde71c725245620480cb5db69603e3e942cace74d9d4220d5a2649c92929e"
+    }
+  },
+  "packager": {
+    "sourceFiles": {
+      "package.json": {
+        "path": "package.json",
+        "bytes": 12397,
+        "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318"
+      },
+      "scripts/build-mac.mjs": {
+        "path": "scripts/build-mac.mjs",
+        "bytes": 1479,
+        "sha256": "931787e4f5744860fb31f9d23d3ed9ab649c583632a68e11580327b03c7e821d"
+      },
+      ".github/workflows/release.yml": {
+        "path": ".github/workflows/release.yml",
+        "bytes": 5661,
+        "sha256": "667f77452395f633667002354287ca4925510d003a2c4f7a85f37f430e24c313"
+      }
+    },
+    "discoveryEnabled": false,
+    "releaseIdentity": null,
+    "tagWorkflowPublishes": true
+  },
+  "tracker": {
+    "compatibility": 15,
+    "total": 18
+  },
+  "liveProviderVerified": false,
+  "nativeAcceptanceComplete": false,
+  "physicalAcceptanceComplete": false,
+  "normalReleaseSigningVerified": false,
+  "requirementAcceptanceComplete": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,1193 @@
+{
+  "schema": "tockteam-corrected-release-command-outcomes/v2",
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "archiveSha256": "2306cb33748b9a7bf31feeaee91e5fb356409c8e48d781390482e1028e92fe6d",
+  "archiveBytes": 37361910,
+  "releaseIdentity": {
+    "productCommit": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+    "predecessor": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+    "exactArchive": {
+      "bytes": 37361910,
+      "sha256": "2306cb33748b9a7bf31feeaee91e5fb356409c8e48d781390482e1028e92fe6d",
+      "headerSha256": "6db35091470590fa7a2c35376a7c9d1ccf4016474e3090c315c2e26fbd329ea0"
+    },
+    "exactSignedPackage": {
+      "path": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/signed-package-check/signed-package-verification.json",
+      "bytes": 6776,
+      "sha256": "3109ea4c1db42ec9c325db9eba87a133a5f12004ef64bdaf153698648bb4319f"
+    },
+    "packageReadback": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/package-readback.json",
+      "sha256": "60ff02fb3a5b1b7061888ec8d80aa69fd649ae85c189ad0a90477b564452d86c",
+      "bytes": 3567
+    },
+    "source": {
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/proof.json",
+      "sha256": "d69e4bc991bb176383b8fae661c8f464186e54f4bead4b0afd05783b0a8b992e",
+      "bytes": 6278
+    }
+  },
+  "evidenceIdentity": {
+    "canonicalCheckoutHead": "e1d769e2272787424498f895c0530846eecdad81",
+    "publicationParent": {
+      "ref": "refs/heads/codex/raycast-ime-search",
+      "commit": "f1498f06cd30a88951f75994c4c1a32864aada54"
+    },
+    "admissionTip": "6fb49b20d133e2c2aa55bf0705d7c5c9db88b357",
+    "admissionTipIsAncestorOfPublicationParent": true,
+    "verificationCommit": "8e29f702c4a022b70d64b62eee92e3e0eefe669e",
+    "verificationProof": {
+      "commit": "8e29f702c4a022b70d64b62eee92e3e0eefe669e",
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/proof.json",
+      "bytes": 14556,
+      "sha256": "21a19a334cb05443bbfbf7962a217ec68a700a518a7141f96730c29e84d73dec"
+    },
+    "installedRunEvidence": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/verified-installed-run.json",
+      "sha256": "4955f647ef2d1b4f1bb551613bfb441edb0fde1f07ad91060bdd064409624839",
+      "bytes": 9276
+    },
+    "packageAdmissionEvidence": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/package-admission.json",
+      "sha256": "c8c014de4ed205a2489c72b4f82eecae3da35fb42410a06b82e5691693a2720b",
+      "bytes": 2344
+    },
+    "packageReadbackEvidence": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/package-readback.json",
+      "sha256": "60ff02fb3a5b1b7061888ec8d80aa69fd649ae85c189ad0a90477b564452d86c",
+      "bytes": 3567
+    }
+  },
+  "sourceCounts": {
+    "total": 7686,
+    "pass": 7675,
+    "skip": 11,
+    "fail": 0,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "observations": {
+    "installedCommands": 15,
+    "commandRows": {
+      "bundled": 3,
+      "views": 4,
+      "guards": 7,
+      "color": 1
+    },
+    "appSessions": 5,
+    "normalQuits": 5,
+    "processRetirements": 853,
+    "profilesRemoved": 4,
+    "temporaryAppRemoved": true,
+    "handlersMatched": true,
+    "handlers": {
+      "tockteam": {
+        "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+        "registered": true
+      },
+      "tocktutor": {
+        "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+        "registered": true
+      }
+    },
+    "scenes": [
+      {
+        "scene": "bundled",
+        "commandRows": 3,
+        "appSessions": 2,
+        "normalQuits": 2,
+        "retiredActors": 266,
+        "processGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "cleanupEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/bundled-processes.json",
+          "sha256": "c8614e227809f050d98af5f39c019ffb2b3d664ad3edec6320c2e8374d7d00e0",
+          "bytes": 44359
+        }
+      },
+      {
+        "scene": "views",
+        "commandRows": 4,
+        "appSessions": 1,
+        "normalQuits": 1,
+        "retiredActors": 196,
+        "processGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "cleanupEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/views-processes.json",
+          "sha256": "0a0b3d12d9eab0c5ce52e5808835c302c953fa5a6f8dbbe9ff10998154751eeb",
+          "bytes": 32731
+        }
+      },
+      {
+        "scene": "guards",
+        "commandRows": 7,
+        "appSessions": 1,
+        "normalQuits": 1,
+        "retiredActors": 192,
+        "processGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "cleanupEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-processes.json",
+          "sha256": "b838ef4b93c6ccfe41aad03329ea0081a41ba60d50bcdf6b8f3a042fb675adbc",
+          "bytes": 31995
+        }
+      },
+      {
+        "scene": "color",
+        "commandRows": 1,
+        "appSessions": 1,
+        "normalQuits": 1,
+        "retiredActors": 199,
+        "processGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "cleanupEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/color-processes.json",
+          "sha256": "412f0d2e932baf41e08ae31dc714616b2efc511cdd4c17361b286abfaa9917df",
+          "bytes": 32702
+        }
+      }
+    ],
+    "knownFailureQualification": "The Visual Studio Code fixture retained its known application lookup warning."
+  },
+  "commands": [
+    {
+      "scene": "bundled",
+      "id": "google-translate",
+      "title": "Bundled Google Translate",
+      "folder": "google-translate",
+      "extensionId": "google-translate",
+      "command": "translate",
+      "mode": "bundled",
+      "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandWorker": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/installed-matrix/verification-package.noindex-FztOKh/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/child.mjs",
+          "bytes": 428916,
+          "sha256": "9fa877aaef6cbae75d7fffcb87d810518a270955ff05d4e75d65581835dfb0aa",
+          "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+          "command": "translate",
+          "extensionId": "google-translate"
+        }
+      },
+      "observed": {
+        "boot": "Cold command entry and warm reopen. The app restarted for a persistence check.",
+        "render": "Translation view with the saved Auto-Detect → French language set. The empty query showed No Results.",
+        "action": "Save Auto-Detect → French as a language set.",
+        "effect": "The saved language set persisted after app restart."
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/bundled-result.json",
+        "sha256": "7e8e640700ca8fddcd839b75af23dc7d404945e89d53e34a118ce282d9054b3b",
+        "bytes": 73467,
+        "selector": [
+          "bundledInstalled.sessions[0].translateLanguageSetAdded",
+          "bundledInstalled.sessions[1].translateLanguageSetPersisted"
+        ]
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/packaged-bundled-google-translate.png",
+        "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67",
+        "bytes": 458856,
+        "observation": "The saved Auto-Detect → French notification is visible. The empty query shows No Results. The two session records verify persistence."
+      },
+      "cleanup": {
+        "scope": "bundled installed scene",
+        "normalAppQuits": 2,
+        "observedActors": 266,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/bundled-processes.json",
+          "sha256": "c8614e227809f050d98af5f39c019ffb2b3d664ad3edec6320c2e8374d7d00e0",
+          "bytes": 44359
+        }
+      }
+    },
+    {
+      "scene": "bundled",
+      "id": "kaomoji-search",
+      "title": "Kaomoji Search",
+      "folder": "kaomoji-search",
+      "extensionId": "kaomoji-search",
+      "command": "index",
+      "mode": "bundled",
+      "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandWorker": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/installed-matrix/verification-package.noindex-FztOKh/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast-kaomoji/child.mjs",
+          "bytes": 343113,
+          "sha256": "8db5303b01bf0085219de77af6cc36a8a9045c4fde5485fb3ed5d4ede132d2d8",
+          "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+          "command": "index",
+          "extensionId": "kaomoji-search"
+        }
+      },
+      "observed": {
+        "boot": "Cold command entry and warm reopen. The app restarted after the command was disabled.",
+        "render": "The Upside Down Lenny query showed one selected result.",
+        "action": "Search, request Copy, and disable the command.",
+        "effect": "The test profile refused clipboard Copy. The disabled state persisted after restart with setup visible."
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/bundled-result.json",
+        "sha256": "7e8e640700ca8fddcd839b75af23dc7d404945e89d53e34a118ce282d9054b3b",
+        "bytes": 73467,
+        "selector": [
+          "bundledInstalled.sessions[0].kaomojiSearchAndCopyDenial",
+          "bundledInstalled.sessions[1].restart.trust.states.kaomoji-search"
+        ]
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/packaged-bundled-kaomoji.png",
+        "sha256": "17233381e5d0ffa93b6c8f288619f6aff43fb60cbab13989ca6977b24c6f3d93",
+        "bytes": 460291,
+        "observation": "The Upside Down Lenny query shows one selected result and the expected Clipboard Copy refusal from the test profile."
+      },
+      "cleanup": {
+        "scope": "bundled installed scene",
+        "normalAppQuits": 2,
+        "observedActors": 266,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/bundled-processes.json",
+          "sha256": "c8614e227809f050d98af5f39c019ffb2b3d664ad3edec6320c2e8374d7d00e0",
+          "bytes": 44359
+        }
+      }
+    },
+    {
+      "scene": "bundled",
+      "id": "can-i-use",
+      "title": "Can I Use",
+      "folder": "can-i-use",
+      "extensionId": "can-i-use",
+      "command": "index",
+      "mode": "bundled",
+      "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandWorker": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/installed-matrix/verification-package.noindex-FztOKh/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast-can-i-use/child.mjs",
+          "bytes": 270469,
+          "sha256": "1509bfea69734f30f4376dc768238ec5db3b89e020dc26e4323405ce3229566d",
+          "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+          "command": "index",
+          "extensionId": "can-i-use"
+        }
+      },
+      "observed": {
+        "boot": "Cold detail launch and warm reopen. Restart checks covered query and preference persistence.",
+        "render": "The Node.textContent result listed 14 of 14 browsers with detail actions visible.",
+        "action": "Request Open in Browser, go Back, and change preferences.",
+        "effect": "The test profile refused browser opening. Back preserved the query and preferences persisted."
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/bundled-result.json",
+        "sha256": "7e8e640700ca8fddcd839b75af23dc7d404945e89d53e34a118ce282d9054b3b",
+        "bytes": 73467,
+        "selector": [
+          "bundledInstalled.sessions[0].canIUse",
+          "bundledInstalled.sessions[0].canIUseBrowserDenial"
+        ]
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/packaged-bundled-can-i-use.png",
+        "sha256": "4beb26dcc3fa8e20dea2f7d34b9b80e88527f84924cb1366f8937f2dfbc247fe",
+        "bytes": 706692,
+        "observation": "The Node.textContent result lists 14 of 14 browsers with the detail actions visible. The run recorded the expected browser-open refusal."
+      },
+      "cleanup": {
+        "scope": "bundled installed scene",
+        "normalAppQuits": 2,
+        "observedActors": 266,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/bundled-processes.json",
+          "sha256": "c8614e227809f050d98af5f39c019ffb2b3d664ad3edec6320c2e8374d7d00e0",
+          "bytes": 44359
+        }
+      }
+    },
+    {
+      "scene": "views",
+      "id": "google-chrome/search-tab",
+      "title": "Search Tabs",
+      "folder": "google-chrome",
+      "extensionId": "google-chrome",
+      "command": "search-tab",
+      "mode": "view",
+      "rowId": "ee32534a690e5f95595ee50e902ae6582f0294a527f5308c440546643e59a69d",
+      "reviewedBuildDigest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandBuildDigest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+        "pid": 85509,
+        "processCommand": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-BzKl3L/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --require /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-BzKl3L/transition.noindex/first-party-command/google-chrome.cjs /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-BzKl3L/transition.noindex/user-data/tmp/tockteam-user-raycast-iU2RUE/child.mjs"
+      },
+      "observed": {
+        "boot": "The installed view opened from search and emitted a worker receipt.",
+        "render": "Fixture Tab",
+        "action": "Open Search Tabs from search and exercise Fetch.",
+        "effect": "Fixture tab rows returned. The attempted network Fetch was refused."
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/views-result.json",
+        "sha256": "93f987ef0d9f131eb19c4530a40731600fa061fcad6e55b342b47b6a6f1c69d0",
+        "bytes": 54320,
+        "selector": ".reviewedInstalled.views[0]"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/reviewed-google-chrome.png",
+        "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14",
+        "bytes": 440543,
+        "observation": "The capture matches the prior reviewed file byte for byte."
+      },
+      "cleanup": {
+        "scope": "views installed scene",
+        "normalAppQuits": 1,
+        "observedActors": 196,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/views-processes.json",
+          "sha256": "0a0b3d12d9eab0c5ce52e5808835c302c953fa5a6f8dbbe9ff10998154751eeb",
+          "bytes": 32731
+        }
+      }
+    },
+    {
+      "scene": "views",
+      "id": "google-translate/translate",
+      "title": "Translate",
+      "folder": "google-translate",
+      "extensionId": "translate",
+      "command": "translate",
+      "mode": "view",
+      "rowId": "a21d3acd5cae9a4e4cb2e57aaa9ec0c112edad44fcc0586853caafb4e0f1e5c4",
+      "reviewedBuildDigest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandBuildDigest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+        "pid": 85530,
+        "processCommand": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-BzKl3L/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --require /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-BzKl3L/transition.noindex/first-party-command/google-translate.cjs /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-BzKl3L/transition.noindex/user-data/tmp/tockteam-user-raycast-lvKH8Y/child.mjs"
+      },
+      "observed": {
+        "boot": "The installed view opened from search and emitted a worker receipt.",
+        "render": "你好",
+        "action": "Open Translate from search with the controlled query.",
+        "effect": "Four controlled translation requests were allowed and returned the fixture translation."
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/views-result.json",
+        "sha256": "93f987ef0d9f131eb19c4530a40731600fa061fcad6e55b342b47b6a6f1c69d0",
+        "bytes": 54320,
+        "selector": ".reviewedInstalled.views[1]"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/reviewed-google-translate.png",
+        "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f",
+        "bytes": 478336,
+        "observation": "The capture matches the prior reviewed file byte for byte."
+      },
+      "cleanup": {
+        "scope": "views installed scene",
+        "normalAppQuits": 1,
+        "observedActors": 196,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/views-processes.json",
+          "sha256": "0a0b3d12d9eab0c5ce52e5808835c302c953fa5a6f8dbbe9ff10998154751eeb",
+          "bytes": 32731
+        }
+      }
+    },
+    {
+      "scene": "views",
+      "id": "kill-process/index",
+      "title": "Kill Process",
+      "folder": "kill-process",
+      "extensionId": "kill-process",
+      "command": "index",
+      "mode": "view",
+      "rowId": "ed9710e2119b3562d861d0c7a52fd8db007a9de92c29dec2fa61933a0f4244bc",
+      "reviewedBuildDigest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandBuildDigest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+        "pid": 85561,
+        "processCommand": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-BzKl3L/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --require /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-BzKl3L/transition.noindex/first-party-command/kill-process.cjs /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-BzKl3L/transition.noindex/user-data/tmp/tockteam-user-raycast-aIUWg0/child.mjs"
+      },
+      "observed": {
+        "boot": "The installed view opened from search and emitted a worker receipt.",
+        "render": "FixtureProcess",
+        "action": "Open Kill Process from search.",
+        "effect": "The controlled process fixture supplied the listing. The recorded process call was ps."
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/views-result.json",
+        "sha256": "93f987ef0d9f131eb19c4530a40731600fa061fcad6e55b342b47b6a6f1c69d0",
+        "bytes": 54320,
+        "selector": ".reviewedInstalled.views[2]"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/reviewed-kill-process.png",
+        "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f",
+        "bytes": 444190,
+        "observation": "The capture matches the prior reviewed file byte for byte."
+      },
+      "cleanup": {
+        "scope": "views installed scene",
+        "normalAppQuits": 1,
+        "observedActors": 196,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/views-processes.json",
+          "sha256": "0a0b3d12d9eab0c5ce52e5808835c302c953fa5a6f8dbbe9ff10998154751eeb",
+          "bytes": 32731
+        }
+      }
+    },
+    {
+      "scene": "views",
+      "id": "visual-studio-code-recent-projects/index",
+      "title": "Search Recent Projects",
+      "folder": "visual-studio-code-recent-projects",
+      "extensionId": "visual-studio-code",
+      "command": "index",
+      "mode": "view",
+      "rowId": "c1387414f7cca5c454cd6c2615ea152c29bc5c7d26acf097be908e4dba1df9e5",
+      "reviewedBuildDigest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandBuildDigest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+        "pid": 85578,
+        "processCommand": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-BzKl3L/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --require /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-BzKl3L/transition.noindex/first-party-command/visual-studio-code-recent-projects.cjs /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-BzKl3L/transition.noindex/user-data/tmp/tockteam-user-raycast-vSJN0s/child.mjs"
+      },
+      "observed": {
+        "boot": "The installed view opened from search and emitted a worker receipt.",
+        "render": "Fixture Project.",
+        "action": "Open Search Recent Projects from search.",
+        "effect": "The Visual Studio Code fixture retained its known application lookup warning."
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/views-result.json",
+        "sha256": "93f987ef0d9f131eb19c4530a40731600fa061fcad6e55b342b47b6a6f1c69d0",
+        "bytes": 54320,
+        "selector": ".reviewedInstalled.views[3]"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/reviewed-visual-studio-code-recent-projects.png",
+        "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5",
+        "bytes": 471432,
+        "observation": "The capture matches the prior reviewed file byte for byte."
+      },
+      "cleanup": {
+        "scope": "views installed scene",
+        "normalAppQuits": 1,
+        "observedActors": 196,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/views-processes.json",
+          "sha256": "0a0b3d12d9eab0c5ce52e5808835c302c953fa5a6f8dbbe9ff10998154751eeb",
+          "bytes": 32731
+        }
+      }
+    },
+    {
+      "scene": "guards",
+      "id": "google-chrome/new-window",
+      "title": "Create New Window",
+      "folder": "google-chrome",
+      "extensionId": "google-chrome",
+      "command": "new-window",
+      "mode": "no-view",
+      "rowId": "ee32534a690e5f95595ee50e902ae6582f0294a527f5308c440546643e59a69d",
+      "reviewedBuildDigest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandBuildDigest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+        "pid": 92993
+      },
+      "observed": {
+        "boot": "The command worker reached Ready.",
+        "render": "No view rendered. The test profile had no window owner.",
+        "action": "Request window closure and HUD presentation.",
+        "effect": "Window closing was refused because the window was unavailable or no longer current. HUD presentation was refused for this owner."
+      },
+      "scopeRefusal": {
+        "kind": "window-close-and-hud",
+        "observedAt": "window-owner and HUD guards",
+        "messages": [
+          {
+            "requestType": "window-close",
+            "message": "Window closing is unavailable or no longer current"
+          },
+          {
+            "requestType": "hud-presentation",
+            "message": "HUD is unavailable for this owner"
+          }
+        ]
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-result.json",
+        "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95",
+        "bytes": 80077,
+        "selector": ".reviewedInstalledGuards.runs[0]"
+      },
+      "capture": null,
+      "cleanup": {
+        "scope": "guards installed scene",
+        "normalAppQuits": 1,
+        "observedActors": 192,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-processes.json",
+          "sha256": "b838ef4b93c6ccfe41aad03329ea0081a41ba60d50bcdf6b8f3a042fb675adbc",
+          "bytes": 31995
+        }
+      }
+    },
+    {
+      "scene": "guards",
+      "id": "color-picker/pick-color",
+      "title": "Pick Color",
+      "folder": "color-picker",
+      "extensionId": "color-picker",
+      "command": "pick-color",
+      "mode": "no-view",
+      "rowId": "507dcc41a9934ea3efc50526b6cc74947c499d7b3ec92e86986e2ecc075d9a69",
+      "reviewedBuildDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandBuildDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+        "pid": 93011
+      },
+      "observed": {
+        "boot": "The command worker reached Ready.",
+        "render": "No view rendered.",
+        "action": "Request window closure before color sampling.",
+        "effect": "Window closing was refused because the window was unavailable or no longer current. Color sampling was not reached."
+      },
+      "scopeRefusal": {
+        "kind": "window-close",
+        "observedAt": "window-owner guard",
+        "messages": [
+          {
+            "requestType": "window-close",
+            "message": "Window closing is unavailable or no longer current"
+          }
+        ]
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-result.json",
+        "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95",
+        "bytes": 80077,
+        "selector": ".reviewedInstalledGuards.runs[1]"
+      },
+      "capture": null,
+      "cleanup": {
+        "scope": "guards installed scene",
+        "normalAppQuits": 1,
+        "observedActors": 192,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-processes.json",
+          "sha256": "b838ef4b93c6ccfe41aad03329ea0081a41ba60d50bcdf6b8f3a042fb675adbc",
+          "bytes": 31995
+        }
+      }
+    },
+    {
+      "scene": "guards",
+      "id": "google-translate/instant-translate-copy",
+      "title": "Instant Translate Copy",
+      "folder": "google-translate",
+      "extensionId": "translate",
+      "command": "instant-translate-copy",
+      "mode": "no-view",
+      "rowId": "a21d3acd5cae9a4e4cb2e57aaa9ec0c112edad44fcc0586853caafb4e0f1e5c4",
+      "reviewedBuildDigest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandBuildDigest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+        "pid": 93026,
+        "processCommand": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DUluvQ/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --require /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DUluvQ/transition.noindex/first-party-command/google-translate.cjs /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DUluvQ/transition.noindex/user-data/tmp/tockteam-user-raycast-BKFrEq/child.mjs"
+      },
+      "observed": {
+        "boot": "The command worker reached Ready.",
+        "render": "No view rendered.",
+        "action": "Request selected text and HUD presentation.",
+        "effect": "Selection access was refused because it was unavailable for this owner. HUD presentation was refused for this owner."
+      },
+      "scopeRefusal": {
+        "kind": "selection-and-hud",
+        "observedAt": "selection and HUD guards",
+        "messages": [
+          {
+            "requestType": "selection-read",
+            "message": "Selection is unavailable for this owner"
+          },
+          {
+            "requestType": "hud-presentation",
+            "message": "HUD is unavailable for this owner"
+          }
+        ]
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-result.json",
+        "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95",
+        "bytes": 80077,
+        "selector": ".reviewedInstalledGuards.runs[2]"
+      },
+      "capture": null,
+      "cleanup": {
+        "scope": "guards installed scene",
+        "normalAppQuits": 1,
+        "observedActors": 192,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-processes.json",
+          "sha256": "b838ef4b93c6ccfe41aad03329ea0081a41ba60d50bcdf6b8f3a042fb675adbc",
+          "bytes": 31995
+        }
+      }
+    },
+    {
+      "scene": "guards",
+      "id": "slack/search",
+      "title": "Open Channel",
+      "folder": "slack",
+      "extensionId": "slack",
+      "command": "search",
+      "mode": "view",
+      "rowId": "d394d4393e43645c37b350a4bf749b9eb2a7ded12038d10aaad2f0c7c76116de",
+      "reviewedBuildDigest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandBuildDigest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+        "pid": 93042
+      },
+      "observed": {
+        "boot": "The command reached OAuth credential lookup before rendering a view.",
+        "render": "Credential refusal before Ready.",
+        "action": "Request OAuth credentials.",
+        "effect": "OAuth credentials are unavailable."
+      },
+      "scopeRefusal": {
+        "kind": "oauth-credentials",
+        "observedAt": "credential lookup",
+        "messages": [
+          {
+            "requestType": "oauth-credentials",
+            "message": "OAuth credentials are unavailable"
+          }
+        ]
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-result.json",
+        "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95",
+        "bytes": 80077,
+        "selector": ".reviewedInstalledGuards.runs[3]"
+      },
+      "capture": null,
+      "cleanup": {
+        "scope": "guards installed scene",
+        "normalAppQuits": 1,
+        "observedActors": 192,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-processes.json",
+          "sha256": "b838ef4b93c6ccfe41aad03329ea0081a41ba60d50bcdf6b8f3a042fb675adbc",
+          "bytes": 31995
+        }
+      }
+    },
+    {
+      "scene": "guards",
+      "id": "notion/search-page",
+      "title": "Search Notion",
+      "folder": "notion",
+      "extensionId": "notion",
+      "command": "search-page",
+      "mode": "view",
+      "rowId": "18952c0cae6e9209534bc1d9eb406528a96c7059113323f3eb35c8aefc3dd474",
+      "reviewedBuildDigest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandBuildDigest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+        "pid": 93057,
+        "processCommand": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DUluvQ/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --require /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DUluvQ/transition.noindex/first-party-command/notion.cjs /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DUluvQ/transition.noindex/user-data/tmp/tockteam-user-raycast-sc89qe/child.mjs"
+      },
+      "observed": {
+        "boot": "The command reached OAuth credential lookup before rendering a view.",
+        "render": "Credential refusal before Ready.",
+        "action": "Request OAuth credentials.",
+        "effect": "OAuth credentials are unavailable."
+      },
+      "scopeRefusal": {
+        "kind": "oauth-credentials",
+        "observedAt": "credential lookup",
+        "messages": [
+          {
+            "requestType": "oauth-credentials",
+            "message": "OAuth credentials are unavailable"
+          }
+        ]
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-result.json",
+        "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95",
+        "bytes": 80077,
+        "selector": ".reviewedInstalledGuards.runs[4]"
+      },
+      "capture": null,
+      "cleanup": {
+        "scope": "guards installed scene",
+        "normalAppQuits": 1,
+        "observedActors": 192,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-processes.json",
+          "sha256": "b838ef4b93c6ccfe41aad03329ea0081a41ba60d50bcdf6b8f3a042fb675adbc",
+          "bytes": 31995
+        }
+      }
+    },
+    {
+      "scene": "guards",
+      "id": "spotify-player/nowPlayingMenuBar",
+      "title": "Menu Bar Player",
+      "folder": "spotify-player",
+      "extensionId": "spotify-player",
+      "command": "nowPlayingMenuBar",
+      "mode": "menu-bar",
+      "rowId": "fedf687528e7d6df222f8a0253f4b580029f28e98a4271d344fd1ba9f2a3a770",
+      "reviewedBuildDigest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandBuildDigest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+        "pid": 93077,
+        "processCommand": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DUluvQ/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --require /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DUluvQ/transition.noindex/first-party-command/spotify-player.cjs /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DUluvQ/transition.noindex/user-data/tmp/tockteam-user-raycast-ePDxsz/child.mjs"
+      },
+      "observed": {
+        "boot": "The command reached OAuth credential lookup before rendering a view.",
+        "render": "Credential refusal before Ready.",
+        "action": "Request OAuth credentials.",
+        "effect": "OAuth credentials are unavailable."
+      },
+      "scopeRefusal": {
+        "kind": "oauth-credentials",
+        "observedAt": "credential lookup",
+        "messages": [
+          {
+            "requestType": "oauth-credentials",
+            "message": "OAuth credentials are unavailable"
+          }
+        ]
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-result.json",
+        "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95",
+        "bytes": 80077,
+        "selector": ".reviewedInstalledGuards.runs[5]"
+      },
+      "capture": null,
+      "cleanup": {
+        "scope": "guards installed scene",
+        "normalAppQuits": 1,
+        "observedActors": 192,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-processes.json",
+          "sha256": "b838ef4b93c6ccfe41aad03329ea0081a41ba60d50bcdf6b8f3a042fb675adbc",
+          "bytes": 31995
+        }
+      }
+    },
+    {
+      "scene": "guards",
+      "id": "brew/services-menu",
+      "title": "Services Menu Bar",
+      "folder": "brew",
+      "extensionId": "brew",
+      "command": "services-menu",
+      "mode": "menu-bar",
+      "rowId": "48f54bba730f6ea8e01d9b104154c753407645f70d87254faf9bf4914e2bf04e",
+      "reviewedBuildDigest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandBuildDigest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+        "pid": 93094,
+        "processCommand": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DUluvQ/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --require /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DUluvQ/transition.noindex/first-party-command/brew.cjs /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DUluvQ/transition.noindex/user-data/tmp/tockteam-user-raycast-ribUKB/child.mjs"
+      },
+      "observed": {
+        "boot": "The command worker reached Ready and published the Services menu.",
+        "render": "Homebrew Services menu with fixture-service.",
+        "action": "Select Start for fixture-service.",
+        "effect": "The fixture handled Start and refreshed its listing. HUD confirmation was refused for this owner."
+      },
+      "scopeRefusal": {
+        "kind": "hud",
+        "observedAt": "post-action notification",
+        "messages": [
+          {
+            "requestType": "hud-presentation",
+            "message": "HUD is unavailable for this owner"
+          }
+        ]
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-result.json",
+        "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95",
+        "bytes": 80077,
+        "selector": ".reviewedInstalledGuards.runs[6]"
+      },
+      "capture": null,
+      "cleanup": {
+        "scope": "guards installed scene",
+        "normalAppQuits": 1,
+        "observedActors": 192,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-processes.json",
+          "sha256": "b838ef4b93c6ccfe41aad03329ea0081a41ba60d50bcdf6b8f3a042fb675adbc",
+          "bytes": 31995
+        }
+      }
+    },
+    {
+      "scene": "color",
+      "id": "color-picker/menu-bar",
+      "title": "Menu Bar Color Picker",
+      "folder": "color-picker",
+      "extensionId": "color-picker",
+      "command": "menu-bar",
+      "mode": "menu-bar",
+      "rowId": "507dcc41a9934ea3efc50526b6cc74947c499d7b3ec92e86986e2ecc075d9a69",
+      "reviewedBuildDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "worker": {
+        "runtimeWorker": {
+          "name": "raycast-packaged-desktop-proof.mjs",
+          "path": "/private/var/tmp/tockteam-selection-installed.noindex-2lAiJc/driver/scripts/raycast-packaged-desktop-proof.mjs",
+          "sha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945"
+        },
+        "commandBuildDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+        "pid": 1169,
+        "processCommand": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ot9de0/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --require /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ot9de0/transition.noindex/first-party-command/color-picker.cjs /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ot9de0/transition.noindex/user-data/tmp/tockteam-user-raycast-UuHeHR/child.mjs"
+      },
+      "observed": {
+        "boot": "The menu-bar worker reached Ready with a saved color and a disabled picker.",
+        "render": "Saved favorite #3B82F6 with the picker disabled.",
+        "action": "Select the saved color and request Copy.",
+        "effect": "Copy was refused because it is unavailable for this owner."
+      },
+      "scopeRefusal": {
+        "kind": "clipboard-copy",
+        "observedAt": "native-effect guard",
+        "messages": [
+          {
+            "requestType": "native",
+            "message": "Copy is unavailable for this owner"
+          }
+        ]
+      },
+      "result": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/color-result.json",
+        "sha256": "222494352b0628f1d6cea62e0fe61b79c195a371333e543125b01d52691d1e7a",
+        "bytes": 38054,
+        "selector": ".reviewedInstalledColorMenu.runs[0]"
+      },
+      "capture": null,
+      "cleanup": {
+        "scope": "color installed scene",
+        "normalAppQuits": 1,
+        "observedActors": 199,
+        "ownedProcessGroupRetired": true,
+        "remainingActors": 0,
+        "privateTemporaryDirectoryRemoved": true,
+        "installedSceneRemoved": true,
+        "processEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/color-processes.json",
+          "sha256": "412f0d2e932baf41e08ae31dc714616b2efc511cdd4c17361b286abfaa9917df",
+          "bytes": 32702
+        }
+      }
+    }
+  ],
+  "scopeRefusals": {
+    "currentCredentialRefusals": [
+      {
+        "id": "slack/search",
+        "currentEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-result.json",
+          "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95",
+          "bytes": 80077,
+          "selector": ".reviewedInstalledGuards.runs[3]"
+        }
+      },
+      {
+        "id": "notion/search-page",
+        "currentEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-result.json",
+          "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95",
+          "bytes": 80077,
+          "selector": ".reviewedInstalledGuards.runs[4]"
+        }
+      },
+      {
+        "id": "spotify-player/nowPlayingMenuBar",
+        "currentEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-result.json",
+          "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95",
+          "bytes": 80077,
+          "selector": ".reviewedInstalledGuards.runs[5]"
+        }
+      }
+    ],
+    "priorCredentialRefusals": [
+      {
+        "id": "slack/search",
+        "historicalSource": {
+          "commit": "def83e494ef5cc3ff07049110336d5e9ed0e24f1",
+          "path": ".beads/reports/2026-12-01-raycast-corrected-release-index/command-outcomes.json",
+          "bytes": 18003,
+          "sha256": "67ff0d571e12ce7cd815453db0d82ae70dfb01224e5fa0c2e9222a478455a154",
+          "installedEvidence": {
+            "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/proof.json",
+            "bytes": 24939,
+            "sha256": "cc5dd2553e3287acb73f1a97d13d060b237e8c2b3800547f0874e135d08763eb"
+          }
+        },
+        "currentStatus": "reobserved-in-current-installed-run",
+        "currentEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-result.json",
+          "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95",
+          "bytes": 80077,
+          "selector": ".reviewedInstalledGuards.runs[3]"
+        }
+      },
+      {
+        "id": "notion/search-page",
+        "historicalSource": {
+          "commit": "def83e494ef5cc3ff07049110336d5e9ed0e24f1",
+          "path": ".beads/reports/2026-12-01-raycast-corrected-release-index/command-outcomes.json",
+          "bytes": 18003,
+          "sha256": "67ff0d571e12ce7cd815453db0d82ae70dfb01224e5fa0c2e9222a478455a154",
+          "installedEvidence": {
+            "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/proof.json",
+            "bytes": 24939,
+            "sha256": "cc5dd2553e3287acb73f1a97d13d060b237e8c2b3800547f0874e135d08763eb"
+          }
+        },
+        "currentStatus": "reobserved-in-current-installed-run",
+        "currentEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-result.json",
+          "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95",
+          "bytes": 80077,
+          "selector": ".reviewedInstalledGuards.runs[4]"
+        }
+      },
+      {
+        "id": "spotify-player/nowPlayingMenuBar",
+        "historicalSource": {
+          "commit": "def83e494ef5cc3ff07049110336d5e9ed0e24f1",
+          "path": ".beads/reports/2026-12-01-raycast-corrected-release-index/command-outcomes.json",
+          "bytes": 18003,
+          "sha256": "67ff0d571e12ce7cd815453db0d82ae70dfb01224e5fa0c2e9222a478455a154",
+          "installedEvidence": {
+            "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/proof.json",
+            "bytes": 24939,
+            "sha256": "cc5dd2553e3287acb73f1a97d13d060b237e8c2b3800547f0874e135d08763eb"
+          }
+        },
+        "currentStatus": "reobserved-in-current-installed-run",
+        "currentEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/guards-result.json",
+          "sha256": "ce89b0a3b25947e61d1ec07d98dd1f645d805901876e0c0175361e60f035ae95",
+          "bytes": 80077,
+          "selector": ".reviewedInstalledGuards.runs[5]"
+        }
+      }
+    ],
+    "historicalCapacityRefusal": {
+      "key": "linear/search-issues",
+      "source": {
+        "commit": "e88038c3bc18f245c46692cada7b224ce684924e",
+        "path": ".beads/reports/2026-10-29-raycast-linear-capacity.json",
+        "bytes": 10300,
+        "sha256": "e52b9ba6063465b94456b3b50c5681f0cbfb60e2ad5f1ebbcd7a8e061187a4d5"
+      },
+      "files": 301,
+      "executableBytes": 43049428,
+      "installedFileLimit": 128,
+      "installedByteLimit": 16777216,
+      "nextEvidence": "A smaller build with separate provenance and review would need to pass admission before an installed command test.",
+      "status": "historical-only-not-in-current-15",
+      "historicalSource": {
+        "commit": "def83e494ef5cc3ff07049110336d5e9ed0e24f1",
+        "path": ".beads/reports/2026-12-01-raycast-corrected-release-index/command-outcomes.json",
+        "bytes": 18003,
+        "sha256": "67ff0d571e12ce7cd815453db0d82ae70dfb01224e5fa0c2e9222a478455a154",
+        "installedEvidence": {
+          "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/proof.json",
+          "bytes": 24939,
+          "sha256": "cc5dd2553e3287acb73f1a97d13d060b237e8c2b3800547f0874e135d08763eb"
+        }
+      }
+    }
+  },
+  "knownWarningProvenance": {
+    "warningText": "Application lookup is no longer current",
+    "priorSource": {
+      "commit": "def83e494ef5cc3ff07049110336d5e9ed0e24f1",
+      "path": ".beads/reports/2026-12-01-raycast-corrected-release-index/command-outcomes.json",
+      "bytes": 18003,
+      "sha256": "67ff0d571e12ce7cd815453db0d82ae70dfb01224e5fa0c2e9222a478455a154",
+      "installedEvidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/proof.json",
+        "bytes": 24939,
+        "sha256": "cc5dd2553e3287acb73f1a97d13d060b237e8c2b3800547f0874e135d08763eb"
+      }
+    },
+    "priorResult": {
+      "scene": "views",
+      "id": "visual-studio-code-recent-projects/index",
+      "title": "VS Code Search Recent Projects",
+      "mode": "view",
+      "pinnedCommandBlob": "7c85fdc673dab8bcda69e354a976bdf09017996a",
+      "reviewedBuildDigest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+      "boot": "Worker started and retired",
+      "render": "Fixture Project and “Application lookup is no longer current”",
+      "action": "Open from search",
+      "effect": "The fixture supplied the project with the application lookup unavailable",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/views-result.json",
+        "bytes": 53824,
+        "sha256": "26003498f3439d35273234dca59980ea8f5a9210b47b92d84f15ea9ca99c6be8",
+        "selector": "reviewedInstalled.views[3]"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/reviewed-visual-studio-code-recent-projects.png",
+        "bytes": 471432,
+        "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5"
+      },
+      "scopeLimit": "The fixture catalog supplied the project. Ordinary app metadata lookup remains a separate observation."
+    },
+    "currentCapture": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/evidence/reviewed-visual-studio-code-recent-projects.png",
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5",
+      "bytes": 471432,
+      "observation": "The capture matches the prior reviewed file byte for byte."
+    }
+  }
+}

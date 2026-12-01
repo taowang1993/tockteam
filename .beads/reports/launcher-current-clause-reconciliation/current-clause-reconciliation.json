@@ -7391,6 +7391,25 @@
       },
       "observation": "Cold and warm file checks, two unchanged handler records, four guarded launch refusals and the exact signed worker passed.",
       "limit": "Actual cold and warm delivery and live handler comparison are pending."
+    },
+    "current-8d52-measured-release-reference-index": {
+      "sourceRevision": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+      "clauses": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "tier": "current-source-and-controlled-installed-release-index",
+      "status": "measured-source-build-signature-and-controlled-installed-linked",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-8d52-release-index/proof.json",
+        "bytes": 6016,
+        "sha256": "b34ff72160001061c5240415421268f02b6f9abdd560d518483ff427b7f49ba7"
+      },
+      "observation": "The published reference links 15 controlled command outcomes and exact current source, build, notices and installed evidence.",
+      "limit": "Live macOS and iPad, accessibility, provider, normal release signing and human acceptance remain open."
     }
   },
   "clauses": [
@@ -16968,7 +16987,8 @@
         "signed-candidate-release-records-ca191eed",
         "signed-ed10-current-installed-matrix",
         "current-signed-release-records-ed10e7fb",
-        "current-dd11-pinned-command-coverage"
+        "current-dd11-pinned-command-coverage",
+        "current-8d52-measured-release-reference-index"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17052,7 +17072,8 @@
         "signed-ed10-current-installed-matrix",
         "current-signed-release-records-ed10e7fb",
         "signed-dd11-vscode-private-projects-runtime",
-        "current-dd11-pinned-command-coverage"
+        "current-dd11-pinned-command-coverage",
+        "current-8d52-measured-release-reference-index"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17149,7 +17170,8 @@
         "corrected-artwork-release-reference-index",
         "current-d9fd-source-citations",
         "selected-text-current-source-and-reproducible-build",
-        "current-8d52-signed-controlled-install-and-citations"
+        "current-8d52-signed-controlled-install-and-citations",
+        "current-8d52-measured-release-reference-index"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17250,7 +17272,8 @@
         "corrected-artwork-current-source-and-signed-package",
         "corrected-artwork-current-controlled-installed-matrix",
         "corrected-artwork-release-reference-index",
-        "current-8d52-signed-controlled-install-and-citations"
+        "current-8d52-signed-controlled-install-and-citations",
+        "current-8d52-measured-release-reference-index"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17347,7 +17370,8 @@
         "corrected-artwork-current-controlled-installed-matrix",
         "corrected-artwork-release-reference-index",
         "current-d9fd-source-citations",
-        "current-8d52-signed-controlled-install-and-citations"
+        "current-8d52-signed-controlled-install-and-citations",
+        "current-8d52-measured-release-reference-index"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20023,7 +20047,8 @@
       "source": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
       "receipts": [
         "current-8d52-signed-controlled-install-and-citations",
-        "selected-text-current-source-and-reproducible-build"
+        "selected-text-current-source-and-reproducible-build",
+        "current-8d52-measured-release-reference-index"
       ],
       "signedMacPackageAt": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
       "installedAtThisSource": true,
@@ -22288,6 +22313,37 @@
       },
       "source": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
       "liveVerified": false,
+      "wholeGoalComplete": false
+    },
+    "currentReleaseReference8D52": {
+      "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+      "proof": {
+        "path": ".beads/reports/2026-12-01-raycast-8d52-release-index/proof.json",
+        "bytes": 6016,
+        "sha256": "b34ff72160001061c5240415421268f02b6f9abdd560d518483ff427b7f49ba7"
+      },
+      "report": {
+        "path": ".beads/reports/2026-12-01-raycast-8d52-release-index/report.md",
+        "bytes": 6791,
+        "sha256": "fe4a371b5557665a9a957b73502fa997eeff9e5851c2b440cee9b05ccd53b6be"
+      },
+      "commandOutcomes": {
+        "path": ".beads/reports/2026-12-01-raycast-8d52-release-index/command-outcomes.json",
+        "bytes": 56443,
+        "sha256": "3c6c62afc138125c51b1b73fc37297ce2f887596315774bf62f3079fe9f3cfd0"
+      },
+      "source": {
+        "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/proof.json",
+        "bytes": 6278,
+        "sha256": "d69e4bc991bb176383b8fae661c8f464186e54f4bead4b0afd05783b0a8b992e"
+      },
+      "installed": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/proof.json",
+        "bytes": 14556,
+        "sha256": "21a19a334cb05443bbfbf7962a217ec68a700a518a7141f96730c29e84d73dec"
+      },
+      "liveProviderVerified": false,
+      "normalReleaseSigningVerified": false,
       "wholeGoalComplete": false
     }
   },

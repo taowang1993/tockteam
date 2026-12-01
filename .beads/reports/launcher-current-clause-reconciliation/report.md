@@ -1,5 +1,9 @@
 # Current Clause Reconciliation
 
+## Current macOS Candidate
+
+The 8d526576 release reference links the current source results, two matching builds, package and notice checks, and 15 installed command outcomes. The command records include fixture effects and expected refusals. Live, provider and signing acceptance remain open. [Current Release Evidence](../2026-12-01-raycast-8d52-release-index/report.md)
+
 ## December 1 Corrected Candidate
 
 The macOS arm64 candidate `d9fd4fd5` passed 7,674 source cases, all 15 controlled installed scenarios and the separate Tag Picker artwork check. The command record distinguishes expected refusals from observed action results. Live native, physical key, provider and normal release signing acceptance remain open. [Current Release Evidence](../2026-12-01-raycast-corrected-release-index/report.md)
