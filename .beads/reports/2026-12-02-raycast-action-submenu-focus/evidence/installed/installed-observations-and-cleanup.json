@@ -1,0 +1,156 @@
+{
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "sequence": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/matrix/run-isolated-current-matrix-S3kPng/suite-result.json",
+    "sha256": "bae7d4899d1147e079837529c6625b05752e27791850c179ec725ea00065439f",
+    "bytes": 6593
+  },
+  "entries": [
+    {
+      "scene": "bundled",
+      "commands": [
+        "can-i-use",
+        "google-translate",
+        "kaomoji-search"
+      ],
+      "supervisor": {
+        "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/matrix/run-isolated-current-installed-bundled-FZ5WN1/session.json",
+        "sha256": "c810526be251832d6b7e48eb9398c161e57dc12bb1093b694998201775059d4e",
+        "bytes": 39595
+      },
+      "app": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-v1tCwT/transition.noindex/result.json",
+        "sha256": "5ef7132638579c00b836cac19ff3d9da3ce1630c5256da6ffad446d62caf9169",
+        "bytes": 78376
+      },
+      "processes": 233,
+      "sessions": [
+        {
+          "normalExit": {
+            "code": 0,
+            "signal": null
+          },
+          "focusableWindows": 0,
+          "focusedWindows": 0,
+          "handlersMatched": true
+        },
+        {
+          "normalExit": {
+            "code": 0,
+            "signal": null
+          },
+          "focusableWindows": 0,
+          "focusedWindows": 0,
+          "handlersMatched": true
+        }
+      ]
+    },
+    {
+      "scene": "views",
+      "commands": [
+        "google-chrome/search-tab",
+        "google-translate/translate",
+        "kill-process/index",
+        "visual-studio-code-recent-projects/index"
+      ],
+      "supervisor": {
+        "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/matrix/run-isolated-current-installed-views-JrNH1I/session.json",
+        "sha256": "8ae1e05688f3136ea0abd05114d23956fe5619a81f7533e633198dc589af5378",
+        "bytes": 33392
+      },
+      "app": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Y6Ef5d/transition.noindex/result.json",
+        "sha256": "08215e31675cbcd23114ea4d0565ca07e408fda43e5d2452b1a20bc1b439611a",
+        "bytes": 55192
+      },
+      "processes": 201,
+      "sessions": [
+        {
+          "normalExit": {
+            "code": 0,
+            "signal": null
+          },
+          "focusableWindows": 0,
+          "focusedWindows": 0,
+          "handlersMatched": true
+        }
+      ]
+    },
+    {
+      "scene": "guards",
+      "commands": [
+        "brew/services-menu",
+        "color-picker/pick-color",
+        "google-chrome/new-window",
+        "google-translate/instant-translate-copy",
+        "notion/search-page",
+        "slack/search",
+        "spotify-player/nowPlayingMenuBar"
+      ],
+      "supervisor": {
+        "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/matrix/run-isolated-current-installed-guards-omtpi1/session.json",
+        "sha256": "616176288d8777d8721235ceaac77d9e2a4ce186f079bace07153f52465a9081",
+        "bytes": 34752
+      },
+      "app": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-T57gCM/transition.noindex/result.json",
+        "sha256": "e9f041e79c8b2ead74fa53e62369b8ddc72a9cd7a67da1164aefeaf881c6cc60",
+        "bytes": 75724
+      },
+      "processes": 210,
+      "sessions": [
+        {
+          "normalExit": {
+            "code": 0,
+            "signal": null
+          },
+          "focusableWindows": 0,
+          "focusedWindows": 0,
+          "handlersMatched": true
+        }
+      ]
+    },
+    {
+      "scene": "color",
+      "commands": [
+        "color-picker/menu-bar"
+      ],
+      "supervisor": {
+        "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/matrix/run-isolated-current-installed-color-rOlfGC/session.json",
+        "sha256": "70784d4115655079c5ef915fb1a2903e304a4774d47e87b5135bb6854c5e753c",
+        "bytes": 28723
+      },
+      "app": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-I26C6H/transition.noindex/result.json",
+        "sha256": "65d7572847cade80bf24a635fac389f154550e60f1dc3b963ab728b8c9233e7f",
+        "bytes": 35922
+      },
+      "processes": 171,
+      "sessions": [
+        {
+          "normalExit": {
+            "code": 0,
+            "signal": null
+          },
+          "focusableWindows": 0,
+          "focusedWindows": 0,
+          "handlersMatched": true
+        }
+      ]
+    }
+  ],
+  "appsQuit": 5,
+  "scenarios": 15,
+  "ownedProcessesRetired": 815,
+  "linkHandlersMatched": true,
+  "detached": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/detached/output/mac-arm64/TockTeam Desktop.app",
+    "archiveSha256": "e29c231dc696764604fcebebb6a09f9a68fb5ccce2dd7f17cb513d57260ed661",
+    "dev": 16777234,
+    "ino": 763129632,
+    "uid": 501,
+    "removed": true
+  },
+  "ordinaryAppRetained": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app",
+  "preservedIpadIntact": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-AXr4W4/transition.noindex/Applications/TockTeam Desktop.app"
+}

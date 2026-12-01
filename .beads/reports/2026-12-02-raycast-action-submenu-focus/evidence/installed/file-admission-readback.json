@@ -1,0 +1,19 @@
+{
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "proof": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/detached/package-result.json",
+    "bytes": 2986,
+    "sha256": "2ebe7d03a1654d479bb6673fb5ac307072f62b79535656fae1e22bfaac8f34d4"
+  },
+  "sceneCount": 4,
+  "commandCount": 15,
+  "appLaunched": false,
+  "approvalClaimed": false,
+  "packagedMainMatched": true,
+  "bundledWorkersMatched": true,
+  "plan": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/matrix/isolated-selection-matrix.json",
+    "bytes": 14473,
+    "sha256": "289d7e94a871e10b77c4e56ae52031432300617246fdce50a66a1d531db4fa9e"
+  }
+}

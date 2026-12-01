@@ -7469,6 +7469,25 @@
       },
       "observation": "7,676 source passes, 250 cited cases and 629 mapped citations. Both reproducible builds and all 15 inactive installations match this revision.",
       "limit": "Normal distribution signing, live integrations and hands-on acceptance remain open."
+    },
+    "current-29422-signed-submenu-and-inactive-installed": {
+      "sourceRevision": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "clauses": [
+        47,
+        126,
+        127,
+        128,
+        129
+      ],
+      "tier": "signed-renderer-and-inactive-disposable-installed",
+      "status": "verified-bounded-release-evidence",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/installed-mac-proof.json",
+        "bytes": 11416,
+        "sha256": "b250da567a2b5bac946c8f3593aad288eb7c6e04232b9b315ff673a2e74c72bd"
+      },
+      "observation": "The signed renderer restored focus after a submenu action was replaced. The same signed archive passed 15 controlled inactive macOS scenarios.",
+      "limit": "Full source gates for this revision, physical keyboard, live integrations, normal signing and hands-on release acceptance remain open."
     }
   },
   "clauses": [
@@ -10780,7 +10799,8 @@
         ]
       },
       "otherReceipts": [
-        "retained-eight-action-finite-acceptances"
+        "retained-eight-action-finite-acceptances",
+        "current-29422-signed-submenu-and-inactive-installed"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17056,7 +17076,8 @@
         "current-dd11-pinned-command-coverage",
         "current-8d52-measured-release-reference-index",
         "current-c6c4-signed-action-icon-and-inactive-installed",
-        "current-c6c4-source-and-citation-release-evidence"
+        "current-c6c4-source-and-citation-release-evidence",
+        "current-29422-signed-submenu-and-inactive-installed"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17143,7 +17164,8 @@
         "current-dd11-pinned-command-coverage",
         "current-8d52-measured-release-reference-index",
         "current-c6c4-signed-action-icon-and-inactive-installed",
-        "current-c6c4-source-and-citation-release-evidence"
+        "current-c6c4-source-and-citation-release-evidence",
+        "current-29422-signed-submenu-and-inactive-installed"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17243,7 +17265,8 @@
         "current-8d52-signed-controlled-install-and-citations",
         "current-8d52-measured-release-reference-index",
         "current-c6c4-signed-action-icon-and-inactive-installed",
-        "current-c6c4-source-and-citation-release-evidence"
+        "current-c6c4-source-and-citation-release-evidence",
+        "current-29422-signed-submenu-and-inactive-installed"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17347,7 +17370,8 @@
         "current-8d52-signed-controlled-install-and-citations",
         "current-8d52-measured-release-reference-index",
         "current-c6c4-signed-action-icon-and-inactive-installed",
-        "current-c6c4-source-and-citation-release-evidence"
+        "current-c6c4-source-and-citation-release-evidence",
+        "current-29422-signed-submenu-and-inactive-installed"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20120,23 +20144,15 @@
     "physicalKeyboardAndSpokenVoiceOverComplete": false,
     "fullGoalAccepted": false,
     "latestProductSource": {
-      "source": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+      "source": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
       "receipts": [
-        "destructive-action-symbol-warning-color",
-        "current-c6c4-signed-action-icon-and-inactive-installed",
-        "current-c6c4-source-and-citation-release-evidence"
+        "current-29422-signed-submenu-and-inactive-installed"
       ],
-      "signedMacPackageAt": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+      "signedMacPackageAt": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
       "installedAtThisSource": true,
-      "fullSuiteAtThisSource": true,
+      "fullSuiteAtThisSource": false,
       "normalReleaseIdentityExercised": false,
-      "wholeGoalComplete": false,
-      "citationsBoundToThisSource": true,
-      "releaseEvidenceAtThisSource": {
-        "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/proof.json",
-        "bytes": 5051,
-        "sha256": "8ab8d9e2d7f87214b17c67e002371d8e03ea9b5ff5dbfc5aadb87fdc6fa2819e"
-      }
+      "wholeGoalComplete": false
     },
     "previousSignedVerification": {
       "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",

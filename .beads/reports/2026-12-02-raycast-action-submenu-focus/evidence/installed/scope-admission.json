@@ -1,0 +1,60 @@
+{
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "allowedMode": "owned-inactive-only",
+  "plan": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/matrix/isolated-selection-matrix.json",
+    "bytes": 14473,
+    "sha256": "289d7e94a871e10b77c4e56ae52031432300617246fdce50a66a1d531db4fa9e"
+  },
+  "sequence": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/matrix/run-current-matrix.mjs",
+    "bytes": 7904,
+    "sha256": "acd03a0e1ac28cdda7deee0b9625d2c571057cfe0a9d3ddd2208f3cbe4f1d065"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/detached/package-result.json",
+    "bytes": 2986,
+    "sha256": "2ebe7d03a1654d479bb6673fb5ac307072f62b79535656fae1e22bfaac8f34d4"
+  },
+  "packageReadback": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/detached/detached-readback.json",
+    "bytes": 19824,
+    "sha256": "de513e6db71d4187037f2c06220518d1470ebb93df12940f30147e2bb78d2aad"
+  },
+  "stateInput": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "bytes": 1350843,
+    "sha256": "c92bf43815905a8db3800745a5fbcfbdeeef66eaa2ecf941ae18fb444b79712e"
+  },
+  "stateInputIno": 763129417,
+  "handoff": {
+    "path": "/Users/taowang/research/handoff.md",
+    "bytes": 65494,
+    "sha256": "8c4bdf99bce8a0fe35f558c5d5a42d122b915d8828f6a5cbde7fdadf651db352"
+  },
+  "priorAuthority": {
+    "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/test-data-scope.json",
+    "sha256": "3c5e47438eb780ef3b8e63cbeec3a0f749c751b077187408d8001997e0d2926c",
+    "date": "2026-10-29",
+    "exactBuilds": 9,
+    "exactCommands": 12
+  },
+  "preparedAppIdentity": {
+    "dev": 16777234,
+    "ino": 763129632,
+    "uid": 501
+  },
+  "authorityReadback": {
+    "sameExtensionWorkerPins": true,
+    "sameMain": true,
+    "priorMainDisplayScope": "October 26 owned inactive app-scoped permission",
+    "noForegroundPermissionAsserted": true,
+    "verifiedAt": "2026-12-01T20:17:26.228Z"
+  },
+  "serialScenes": [
+    "bundled",
+    "views",
+    "guards",
+    "color"
+  ]
+}

@@ -1,0 +1,388 @@
+{
+  "phase": "submenu-detach-mac-candidate",
+  "configDigest": "1a78999eedd5881c310fbf2208ac820ee292d4847f0b63bcc026de9629126772",
+  "worker": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/detached/prepare-isolated-package.mjs",
+  "workerSha256": "ba7004b6d4344f5f42779aff24c1ca58d6065e4fa63d14ecd0d144833224ebe6",
+  "arguments": [
+    "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613"
+  ],
+  "started": "2026-12-01T20:13:17.473Z",
+  "ended": "2026-12-01T20:16:24.441Z",
+  "folder": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/run-submenu-detach-mac-candidate-EJpdAs",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-NSrzpX",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 51,
+  "actors": [
+    {
+      "pid": 56417,
+      "ppid": 56408,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:13:17 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 56694,
+      "ppid": 56417,
+      "pgid": 56694,
+      "start": "Wed Dec  2 04:13:49 2026",
+      "program": "(cp)"
+    },
+    {
+      "pid": 56711,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:13:50 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 56745,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:13:53 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 56778,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:13:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 56846,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 56880,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 56914,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 56948,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 56982,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:12 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57016,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:15 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57051,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:18 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57119,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:24 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57152,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:26 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57186,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:29 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57216,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:32 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57250,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57301,
+      "ppid": 56417,
+      "pgid": 57301,
+      "start": "Wed Dec  2 04:14:36 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 57345,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57400,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:44 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57403,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:44 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57459,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:49 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57463,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:49 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57518,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:53 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57521,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:54 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57583,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:14:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57622,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:00 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57666,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57702,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:06 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57789,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57826,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:12 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57860,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:14 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57912,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:17 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 57955,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:20 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58022,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:25 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58089,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:28 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58124,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:31 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58145,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:32 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58151,
+      "ppid": 56417,
+      "pgid": 58151,
+      "start": "Wed Dec  2 04:15:32 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 58182,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:35 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58185,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:35 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58234,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58320,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:43 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58323,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:43 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58366,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:47 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58369,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:47 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58415,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58461,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:55 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58533,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:15:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 58536,
+      "ppid": 56417,
+      "pgid": 58536,
+      "start": "Wed Dec  2 04:15:59 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 58558,
+      "ppid": 56417,
+      "pgid": 56417,
+      "start": "Wed Dec  2 04:16:00 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/run-submenu-detach-mac-candidate-EJpdAs/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/run-submenu-detach-mac-candidate-EJpdAs/stderr.log"
+}
