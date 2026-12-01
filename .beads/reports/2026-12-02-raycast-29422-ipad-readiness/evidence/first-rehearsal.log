@@ -1,0 +1,20 @@
+✖ combined iPad guide runs on the signed renderer and exact first-party fixture (15324.584583ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15327.840625
+
+✖ failing tests:
+
+test at ../../tockteam-ipad-candidate-29422.noindex-LGGX7uMz/check-combined-guide.mjs:162:1
+✖ combined iPad guide runs on the signed renderer and exact first-party fixture (15324.584583ms)
+  Error: Extension readiness timed out
+      at file:///private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/source/src/user-raycast-manager.ts:329:71
+      at schedule (file:///private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/source/src/user-raycast-readiness-deadline.ts:16:49)
+      at Timeout.<anonymous> (file:///private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/source/src/user-raycast-readiness-deadline.ts:18:85)
+      at listOnTimeout (node:internal/timers:685:17)
+      at process.processTimers (node:internal/timers:618:7)

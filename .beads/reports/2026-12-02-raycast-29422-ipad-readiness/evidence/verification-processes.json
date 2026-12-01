@@ -1,0 +1,105 @@
+{
+  "phase": "verify-current-ipad-release",
+  "configDigest": "f1dc02d5601d9cf669aac51f45160b11b10b04aee92c04bc711ba2066517c9df",
+  "worker": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/verify-and-bind-current-ipad.mjs",
+  "workerSha256": "ca305045c8aa35c817cbf1d65a142db18d439623e434da4116cf9fa62fa15576",
+  "arguments": [
+    "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/run-prepare-ipad-current-release-stage-nuUQql/session.json",
+    "c6484d92db3f9fc0144d76cd47a32b7664edfe7d56e15fd09c91e184285e3a97",
+    "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/watch-S8ZGJ5/watch.json",
+    "67f88c8422c2dca4b00d7c6d55bcbd5afe4fbdd414a65c246e287e89ca4bb2b0",
+    "def5f31b54e1ddda2da011d25f39b640afdec436ad0b490e11d071e9cac0726a"
+  ],
+  "started": "2026-12-01T21:30:29.823Z",
+  "ended": "2026-12-01T21:31:03.420Z",
+  "folder": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/run-verify-current-ipad-release-pp8Muy",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-Gb6ymn",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 10,
+  "actors": [
+    {
+      "pid": 33620,
+      "ppid": 33607,
+      "pgid": 33620,
+      "start": "Wed Dec  2 05:30:29 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 33623,
+      "ppid": 33620,
+      "pgid": 33620,
+      "start": "Wed Dec  2 05:30:29 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 33651,
+      "ppid": 33623,
+      "pgid": 33620,
+      "start": "Wed Dec  2 05:30:33 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 33870,
+      "ppid": 33620,
+      "pgid": 33620,
+      "start": "Wed Dec  2 05:30:58 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 33872,
+      "ppid": 33870,
+      "pgid": 33620,
+      "start": "Wed Dec  2 05:30:58 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 33875,
+      "ppid": 33872,
+      "pgid": 33620,
+      "start": "Wed Dec  2 05:30:58 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git"
+    },
+    {
+      "pid": 33876,
+      "ppid": 33875,
+      "pgid": 33620,
+      "start": "Wed Dec  2 05:30:58 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 33881,
+      "ppid": 33870,
+      "pgid": 33620,
+      "start": "Wed Dec  2 05:30:58 2026",
+      "program": "/usr/sbin/system_profiler"
+    },
+    {
+      "pid": 33882,
+      "ppid": 33881,
+      "pgid": 33882,
+      "start": "Wed Dec  2 05:30:59 2026",
+      "program": "/usr/sbin/system_profiler"
+    },
+    {
+      "pid": 33890,
+      "ppid": 33870,
+      "pgid": 33620,
+      "start": "Wed Dec  2 05:30:59 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/run-verify-current-ipad-release-pp8Muy/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/run-verify-current-ipad-release-pp8Muy/stderr.log"
+}

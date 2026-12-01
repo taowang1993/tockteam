@@ -1,0 +1,150 @@
+{
+  "schema": "tockteam-current-signed-ipad-keyboard-preparation/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/report.md",
+    "bytes": 1276,
+    "sha256": "f2cb126a2622b3f72cbf43cbf29e7f7b82257ba7eca3e1576558786aa96d0b3d"
+  },
+  "guide": {
+    "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/keyboard-focus-on-ipad.md",
+    "bytes": 2280,
+    "sha256": "d05dd69a9e1f1cbf67193d8db3f80cf1c04f94ab05884721b019822304b51fe2"
+  },
+  "config": {
+    "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/live-config.json",
+    "bytes": 5601,
+    "sha256": "d75375fde95fe5271b81470b8663b2162568622cc2b68838667189a23ec4705c"
+  },
+  "launcher": {
+    "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/live-supervisor.mjs",
+    "bytes": 16440,
+    "sha256": "ad585103b4e791f5c43bd62b0f103ee460c60e83a5508adb959271c8b0aa1cc5"
+  },
+  "evidence": {
+    "preparation": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/readiness.json",
+      "bytes": 5145,
+      "sha256": "8bdf2b90ae04ad882336b29f1f4e662ab799189514669b1feb9dbc67c576fb17"
+    },
+    "stage": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/verified-stage.json",
+      "bytes": 6176,
+      "sha256": "e7e17cd4b35893ee6a7c234a2d28eb49d1ab23fe83cbf2b588ce072b877f6b51"
+    },
+    "package": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/test-package.json",
+      "bytes": 3011,
+      "sha256": "91be4d596dad7d159b523a720cca635546b46d19f1c4756972b30da3dae0dcda"
+    },
+    "detachment": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/detachment-readback.json",
+      "bytes": 19899,
+      "sha256": "7ceec696a7d955e9c43a0228aab0de3dbac0d0a0ef4750aebe122dc267e9e048"
+    },
+    "headless": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/guide-rehearsal.json",
+      "bytes": 4996,
+      "sha256": "b74b0091182cec69d9c54132cb8fc579711a9b047ebf04e5403ba63b9915556a"
+    },
+    "headlessProcesses": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/headless-processes.json",
+      "bytes": 898,
+      "sha256": "67f88c8422c2dca4b00d7c6d55bcbd5afe4fbdd414a65c246e287e89ca4bb2b0"
+    },
+    "fileCheck": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/file-only.json",
+      "bytes": 2121,
+      "sha256": "75606b065b65e1823d405ee226c4807287192fd38dfd02f14b0cb576e80cb2b2"
+    },
+    "guardRefusals": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/approval-refusals.json",
+      "bytes": 1675,
+      "sha256": "add97d83a70abdd05dd96a29a67be00c8e388e613ac187690e90b42c69e1e4ca"
+    },
+    "superseded": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/superseded-copy-retirement.json",
+      "bytes": 1332,
+      "sha256": "ba451bd0124393bce025030d04ab52b21daf91220c65898752cdcdc7664c4dea"
+    },
+    "carriedMacPreparation": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/paired-signed-archive-readback.json",
+      "bytes": 2522,
+      "sha256": "9c3e1af39b3b70b5321b49feb96b1390c6d4d84e3da7a9521410ceed685a919a"
+    }
+  },
+  "processPhases": {
+    "detachment": {
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/detachment-processes.json",
+        "bytes": 7558,
+        "sha256": "5286095911eb5e09c45534b10b487c6eb29edec21df0f7776d3f13109ece7a0a"
+      },
+      "observedRetired": 43
+    },
+    "stage": {
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/stage-processes.json",
+        "bytes": 3084,
+        "sha256": "c6484d92db3f9fc0144d76cd47a32b7664edfe7d56e15fd09c91e184285e3a97"
+      },
+      "observedRetired": 7
+    },
+    "verification": {
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/verification-processes.json",
+        "bytes": 3426,
+        "sha256": "7da713f68d367d9a996ffee58dee5088a6e33bc7b1340e82a6a5ad6c5592425f"
+      },
+      "observedRetired": 10
+    },
+    "retirement": {
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/retirement-processes.json",
+        "bytes": 1856,
+        "sha256": "969704778b9f6afb9e8099a6e22548ef2992c3b2b86d7a609e034f9d1e595f3c"
+      },
+      "observedRetired": 3
+    },
+    "firstRehearsal": {
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/first-rehearsal-processes.json",
+        "bytes": 816,
+        "sha256": "0dea38be0f7d1eb2d4c856d22c1ab801d497b023b5327569b6979adb531598b4"
+      },
+      "stdout": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/first-rehearsal.log",
+        "bytes": 984,
+        "sha256": "58b58f3da10a5bbb237e3b25501fb9c85f73c2aaacf737bf408a1751a14752ea"
+      },
+      "observations": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/evidence/first-rehearsal-observations.json",
+        "bytes": 466,
+        "sha256": "6216cf1a2fcda20aef258bd1eba2dd86707e8ae1fff54bcf1d967e1f1da27bed"
+      }
+    }
+  },
+  "observationsInHeadless": 17,
+  "protectedFiles": 17846,
+  "strictAdHocSignature": true,
+  "carriedForward": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "liveApprovalRequired": true,
+  "physicalKeyboardVerified": false,
+  "nativeCalendarVerified": false,
+  "normalDistributionSigning": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,52 @@
+{
+  "phase": "retire-superseded-ipad-stage",
+  "configDigest": "c9479ea0e14a6a269f541571ace674b1cdadd73c61eb9f1b91f77e8e487eb633",
+  "worker": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/retire-superseded-ipad-stage.mjs",
+  "workerSha256": "9f0b36ad1a49ff75a4ad7f5710cda1099cc4ab6bf0fc1b34cfb7a4e86acdda9d",
+  "arguments": [
+    "8bdf2b90ae04ad882336b29f1f4e662ab799189514669b1feb9dbc67c576fb17"
+  ],
+  "started": "2026-12-01T21:31:24.012Z",
+  "ended": "2026-12-01T21:34:16.316Z",
+  "folder": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/run-retire-superseded-ipad-stage-qk3PJk",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-idY7Sz",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 33939,
+      "ppid": 33926,
+      "pgid": 33939,
+      "start": "Wed Dec  2 05:31:24 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 34565,
+      "ppid": 33939,
+      "pgid": 33939,
+      "start": "Wed Dec  2 05:32:31 2026",
+      "program": "(codesign)"
+    },
+    {
+      "pid": 35015,
+      "ppid": 33939,
+      "pgid": 33939,
+      "start": "Wed Dec  2 05:33:23 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/run-retire-superseded-ipad-stage-qk3PJk/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/run-retire-superseded-ipad-stage-qk3PJk/stderr.log"
+}

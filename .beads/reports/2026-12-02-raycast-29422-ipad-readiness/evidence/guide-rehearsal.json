@@ -1,0 +1,150 @@
+{
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/detached/package-result.json",
+    "sha256": "91be4d596dad7d159b523a720cca635546b46d19f1c4756972b30da3dae0dcda",
+    "bytes": 3011
+  },
+  "originalGuide": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/keyboard-focus-on-ipad.md",
+    "sha256": "d05dd69a9e1f1cbf67193d8db3f80cf1c04f94ab05884721b019822304b51fe2",
+    "bytes": 2280
+  },
+  "guide": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/keyboard-focus-on-ipad.md",
+    "sha256": "d05dd69a9e1f1cbf67193d8db3f80cf1c04f94ab05884721b019822304b51fe2",
+    "bytes": 2280
+  },
+  "originalPicker": {
+    "path": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/picker-keyboard-observer.mjs",
+    "bytes": 6351,
+    "sha256": "31044c1f46bb5c3edc83b1bd299efe43e10c631a49d3c5cb088e5e5d6530b410"
+  },
+  "pickerWitness": {
+    "path": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/picker-keyboard-observer.mjs",
+    "bytes": 6351,
+    "sha256": "31044c1f46bb5c3edc83b1bd299efe43e10c631a49d3c5cb088e5e5d6530b410"
+  },
+  "source": {
+    "files": 492,
+    "sha256": "c7a2665709a2ca6dc694d04ee278a2d15e65c7909635f504a0d579c4ca1b6be5"
+  },
+  "bundle": [
+    {
+      "member": "dist/launcher.html",
+      "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768",
+      "bytes": 4232
+    },
+    {
+      "member": "dist/launcher.css",
+      "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+      "bytes": 1569346
+    },
+    {
+      "member": "dist/launcher.js",
+      "sha256": "4d0525faf6ce50ba7f9df16b99599df379ed5c0c641ec83abbc8c94892559bb1",
+      "bytes": 1186224
+    },
+    {
+      "member": "dist/user-raycast/api.mjs",
+      "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af",
+      "bytes": 205056
+    },
+    {
+      "member": "dist/user-raycast/child.mjs",
+      "sha256": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6",
+      "bytes": 788224
+    },
+    {
+      "member": "dist/trusted-raycast/artifact.tar",
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "bytes": 9031680
+    }
+  ],
+  "workerNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+  "fixture": [
+    {
+      "name": "package.json",
+      "sha256": "97b60e7934aa09fa6aa3165e0c2fe5bc82e45c851c384ad45f8d46850f9458cc"
+    },
+    {
+      "name": "session.js",
+      "sha256": "3a9280f0b99d23d3d96300d09ec72c498cc726bc2227d244264b25438c35183c"
+    }
+  ],
+  "checkpoints": [
+    "Packaged worker ready",
+    "Step 1 Form Calendar Return and Escape",
+    "Step 2 Form numeric date Escape and held key",
+    "Step 3 Actions search and date Cancel",
+    "Step 4 confirmation checkbox, dismissal and launcher focus",
+    "Step 5 Color and Tags keyboard callbacks",
+    "Step 6 calendar Return, one timed callback and inline focus",
+    "Step 7 Escape to launcher search"
+  ],
+  "recorded": [
+    "formCalendarOpenedWithReturn",
+    "formCalendarEscapeRestoredFocus",
+    "formNumericEscapeRestoredFocus",
+    "formNumericEscapeRepeatStayedInForm",
+    "actionSearchFocusedWithShortcut",
+    "actionDateOpenedFromSearch",
+    "actionNumericEscapeRestoredFocus",
+    "actionDateCancelRestoredFocus",
+    "confirmationInitialFocus",
+    "confirmationCheckboxCheckedWithSpace",
+    "confirmationDismissedWithReturn",
+    "confirmationLauncherFocusRestored",
+    "colorOpenedWithReturn",
+    "colorRedChosenWithReturn",
+    "tagsGreenAddedWithReturn",
+    "tagsGreenRemovedWithBackspace",
+    "inlineActionDateEscapeReturnedToSearch"
+  ],
+  "progress": {
+    "counts": {
+      "searchChoices": 0,
+      "toastRequests": 0,
+      "toastCallsReturned": 0,
+      "toastPrimary": 0,
+      "toastSecondary": 0,
+      "confirmationRequests": 1,
+      "confirmationResponses": 1,
+      "confirmationConfirmed": 0,
+      "confirmationDismissed": 1,
+      "formDateChanges": 0,
+      "formDateSubmissions": 0,
+      "actionDateChanges": 1,
+      "dropdownSearches": 4,
+      "dropdownChanges": 1,
+      "tagChanges": 2
+    },
+    "flags": {
+      "formDateKindKnown": false,
+      "formDateFullDay": false,
+      "actionDateKindKnown": true,
+      "actionDateFullDay": false,
+      "dropdownGreenSearchSeen": false,
+      "dropdownSelectionKnown": true,
+      "dropdownGreenSelected": false,
+      "tagSelectionKnown": true,
+      "tagHasRed": true,
+      "tagHasBlue": false
+    }
+  },
+  "confirmationAnswer": {
+    "confirmed": false,
+    "remember": true
+  },
+  "actionsClosedAfterCancel": true,
+  "cancelTabCount": 4,
+  "workerRetired": true,
+  "browserClosed": true,
+  "runRemoved": true,
+  "stagedAppClaimed": false,
+  "stagedAppLaunched": false,
+  "simulatedDesktopBridge": true,
+  "physicalKeysObserved": false,
+  "nativeCalendarObserved": false,
+  "spokenVoiceOverObserved": false
+}

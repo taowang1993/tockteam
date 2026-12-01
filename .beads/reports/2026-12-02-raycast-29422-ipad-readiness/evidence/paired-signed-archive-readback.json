@@ -1,0 +1,76 @@
+{
+  "schema": "tockteam-operator-preparation-signed-archive-delta/v1",
+  "previous": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "packages": [
+    {
+      "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+      "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe",
+      "bytes": 3795
+    },
+    {
+      "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/signed-package.json",
+      "sha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613",
+      "bytes": 3775
+    }
+  ],
+  "identicalLayoutFiles": 3896,
+  "changedPayloads": [
+    {
+      "path": "dist/launcher.js",
+      "prior": {
+        "size": 1186219,
+        "unpacked": false,
+        "sha256": "e78a3a705395386a2c1e4c048adc065f0f2bf11da359b22315f9fdfc7ea537ea"
+      },
+      "now": {
+        "size": 1186224,
+        "unpacked": false,
+        "sha256": "4d0525faf6ce50ba7f9df16b99599df379ed5c0c641ec83abbc8c94892559bb1"
+      }
+    },
+    {
+      "path": "dist/launcher.js.map",
+      "prior": {
+        "size": 2266976,
+        "unpacked": false,
+        "sha256": "0776c96c9c9ef458e7612b38ab0de9ad14b65386f033d5c9e20c163e3e12d5e2"
+      },
+      "now": {
+        "size": 2266977,
+        "unpacked": false,
+        "sha256": "f87afb1b3d286ae46dc68dd4e45441ca3155e58c6d9a85812ddca76d8d0369ad"
+      }
+    }
+  ],
+  "unchangedPayloads": 3894,
+  "readbackEqual": [
+    {
+      "path": "dist/main.js",
+      "sha256": "700d9094bf0b86d27971f1ef11829bd8d72e775d061fcf053c7b37ac3877eabe",
+      "bytes": 4540770
+    },
+    {
+      "path": "dist/user-raycast/api.mjs",
+      "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af",
+      "bytes": 205056
+    },
+    {
+      "path": "dist/user-raycast/child.mjs",
+      "sha256": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6",
+      "bytes": 788224
+    },
+    {
+      "path": "dist/user-raycast/applications-helper",
+      "sha256": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7",
+      "bytes": 215280
+    }
+  ],
+  "linkDeclarationsEqual": true,
+  "scope": "Signed package comparison for separately staged macOS checks",
+  "formerNativeMenuAndPreferencesCopiesUseOwnOriginalRevision": true,
+  "formerFinderSelectionAndLinkEvidenceKeepsOriginalRevision": true,
+  "productFocusedIpadStagePreparedSeparately": true,
+  "liveReleaseAcceptance": false,
+  "wholeGoalComplete": false
+}
