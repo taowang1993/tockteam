@@ -7198,6 +7198,20 @@
         "sha256": "1bc244e63e7134faeab8e96029fa3bc898d18dc72a5f94ccde6ec1a050bf34eb"
       },
       "limit": "Ordinary selection, Paste and the actual selection-specific permission denial remain open."
+    },
+    "corrected-signed-finder-and-reveal-file-check": {
+      "sourceRevision": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "clauses": [
+        81
+      ],
+      "tier": "current-signed-finder-file-preflight",
+      "status": "current-signed-finder-fixture-and-approval-guards-verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-finder-on-demand/proof.json",
+        "bytes": 2531,
+        "sha256": "37ca48f32eca6d7815fb1f7476db11c8295b5ea891a50d62597c0dac4c923b21"
+      },
+      "limit": "The native Finder selection, Reveal and Automation acceptance remain open."
     }
   },
   "clauses": [
@@ -12995,7 +13009,8 @@
         "owned-external-selection-paste-native-permission-refusal",
         "owned-external-selection-and-paste-native-results",
         "signed-selection-target-0ec",
-        "corrected-native-selection-preflight-and-readiness"
+        "corrected-native-selection-preflight-and-readiness",
+        "corrected-signed-finder-and-reveal-file-check"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21962,6 +21977,17 @@
       },
       "liveAcceptanceVerified": false,
       "selectionSpecificPermissionDenialVerified": false
+    },
+    "currentFinderReadinessD9FD": {
+      "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "readiness": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-finder-on-demand/proof.json",
+        "bytes": 2531,
+        "sha256": "37ca48f32eca6d7815fb1f7476db11c8295b5ea891a50d62597c0dac4c923b21"
+      },
+      "liveFinderSelectionVerified": false,
+      "liveRevealVerified": false,
+      "actualAutomationOutcomeVerified": false
     }
   },
   "currentSignedSourceVerification": {

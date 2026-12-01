@@ -1,0 +1,126 @@
+{
+  "schema": "tockteam-current-on-demand-finder-preflight/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "package": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/signed-package.json",
+    "bytes": 7140,
+    "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-finder-current-on-demand.noindex-gmDXgaOz/run-owned-finder-check-current.mjs",
+    "bytes": 43684,
+    "sha256": "b4496bab6b9be678d5e76d5c8ad174b7ef4c1bd8b76580d0bb596fcd774a2428"
+  },
+  "previousPreparedCheck": {
+    "path": ".beads/reports/2026-11-28-raycast-current-native-live-readiness/proof.json",
+    "bytes": 9577,
+    "sha256": "22ce2b868e08b91dcb686813c8f2486076f823602d9d7b604856dc1e131fc6e8"
+  },
+  "verifiedNativeSources": [
+    {
+      "path": "src/user-raycast-applications.m",
+      "sha256": "ae5b4b57d9b58ce7541fccc645ddaf72427320fbab494eb22ceeba62b7ed6136"
+    },
+    {
+      "path": "src/user-raycast-finder-selection.h",
+      "sha256": "9adc1d5e790840ca99a5db529b4a8f3cb0b8c310055d6d0f24354ab30eed91b0"
+    },
+    {
+      "path": "src/user-raycast-finder.ts",
+      "sha256": "aa47cc3ede7bab9bf920726418e3d0033dafe0a5dffe61f1996a20c550b29138"
+    },
+    {
+      "path": "src/user-raycast-application-helper.ts",
+      "sha256": "4b56eff96c03fdcc1cc72151da81de1df7e75f30a523b622f0e2f48766a3d559"
+    },
+    {
+      "path": "src/user-raycast-process-target.h",
+      "sha256": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6"
+    },
+    {
+      "path": "src/main.ts",
+      "sha256": "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b"
+    },
+    {
+      "path": "src/preload.ts",
+      "sha256": "4e0dd1eac345bbf562a9cc28744c925c812b68d90008ab42edfcd26a49816577"
+    },
+    {
+      "path": "src/launcher-proof-mode.ts",
+      "sha256": "164d4d8783d9f2a222f81b9525d180eb5bb68c6dd05bfa2d6d28a64620e89802"
+    }
+  ],
+  "nativeHelper": {
+    "member": "Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+    "sha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+    "bytes": 164944,
+    "matchedPrevious": true
+  },
+  "preparation": {
+    "phase": "finder-preflight-only",
+    "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+    "sourceProof": {
+      "commit": "56fdbfdd2fe2a327517e970187efeb0f0bb38a0e",
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/proof.json",
+      "sha256": "ea4701523b0bf1b506c598006e68dd738b601a1876899de6269a4897cfc3fc10"
+    },
+    "signedCandidate": {
+      "commit": "56fdbfdd2fe2a327517e970187efeb0f0bb38a0e",
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/proof.json",
+      "sha256": "ea4701523b0bf1b506c598006e68dd738b601a1876899de6269a4897cfc3fc10",
+      "signatureVerified": true,
+      "appId": "ai.deepseek.tockteam-desktop"
+    },
+    "packageDigest": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677",
+    "fixtureDigest": "971e563388ece6967685758779c203119e5fb06e2699a5f99a75ea178dbe58b4",
+    "sampleCount": 3,
+    "privateCopyStaged": false,
+    "preparationMode": "copy-on-live-start-with-immediate-approval-before-launch",
+    "applicationsHelper": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+    "approvalAsserted": false,
+    "appLaunched": false,
+    "finderAccessed": false
+  },
+  "oldRequirementRed": {
+    "path": "/private/var/tmp/tockteam-finder-current-on-demand.noindex-gmDXgaOz/requires-copy-before-readback.stderr",
+    "bytes": 57,
+    "sha256": "12a6f87203b922e85a0dc46a410753e0f4ef33ec54c515fb2113f9f8f9bcb12e"
+  },
+  "fileVerification": {
+    "path": "/private/var/tmp/tockteam-finder-current-on-demand.noindex-gmDXgaOz/on-demand-preflight.stdout",
+    "bytes": 1044,
+    "sha256": "52473433d51e104478c4a39211ae9cb9f647d22e2656334bf7b4a53aa05051cf"
+  },
+  "noninteractiveRefusal": {
+    "path": "/private/var/tmp/tockteam-finder-current-on-demand.noindex-gmDXgaOz/without-interactive-approval.stderr",
+    "bytes": 57,
+    "sha256": "732dc3e275b68fdf8d9bb7b27a4b6db6e16e68624e1ccb6052df191d453e147c"
+  },
+  "oldInstallationReferenceRejected": {
+    "path": "/private/var/tmp/tockteam-finder-current-on-demand.noindex-gmDXgaOz/legacy-installation-refusal.stderr",
+    "bytes": 47,
+    "sha256": "e51a27f76f0675663ba804898b92d1588cd9df066ff505c2501b2fc998723e66"
+  },
+  "commandWithFreshInteractiveApproval": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--experimental-strip-types",
+    "/private/var/tmp/tockteam-finder-current-on-demand.noindex-gmDXgaOz/run-owned-finder-check-current.mjs",
+    "--run-owned-finder-check",
+    "--package-proof",
+    "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/signed-package.json",
+    "--package-proof-sha256",
+    "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677",
+    "--source-head",
+    "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c"
+  ],
+  "sourceFullAppCopyCreated": false,
+  "installedCopyCreated": false,
+  "approvalAsserted": false,
+  "appLaunched": false,
+  "finderAccessed": false,
+  "externalAppUnchanged": true,
+  "actualAutomationOutcome": false,
+  "actualFinderSelection": false,
+  "revealVisualsVerified": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,57 @@
+{
+  "phase": "current-finder-file-only",
+  "configDigest": "5c1f89309b0579cd1497b45cdfa43337b3b749fabc7ae0688766786df0c28187",
+  "worker": "/private/var/tmp/tockteam-finder-current-on-demand.noindex-gmDXgaOz/verify-current-finder-retired-history.mjs",
+  "workerSha256": "fc78141492a57f87b70106df3bcc49c144b755b960ea8181c29ae7e807e3c8c8",
+  "arguments": [],
+  "started": "2026-12-01T08:58:43.882Z",
+  "ended": "2026-12-01T08:59:15.451Z",
+  "folder": "/private/var/tmp/tockteam-finder-current-on-demand.noindex-gmDXgaOz/run-current-finder-file-only-W9AVtd",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-w2MvFC",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 4,
+  "actors": [
+    {
+      "pid": 97801,
+      "ppid": 97792,
+      "pgid": 97801,
+      "start": "Tue Dec  1 16:58:43 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 97805,
+      "ppid": 97801,
+      "pgid": 97801,
+      "start": "Tue Dec  1 16:58:43 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 98059,
+      "ppid": 97801,
+      "pgid": 97801,
+      "start": "Tue Dec  1 16:59:14 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 98066,
+      "ppid": 97801,
+      "pgid": 97801,
+      "start": "Tue Dec  1 16:59:14 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-finder-current-on-demand.noindex-gmDXgaOz/run-current-finder-file-only-W9AVtd/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-finder-current-on-demand.noindex-gmDXgaOz/run-current-finder-file-only-W9AVtd/stderr.log"
+}
