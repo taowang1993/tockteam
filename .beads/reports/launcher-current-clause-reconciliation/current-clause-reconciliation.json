@@ -6977,6 +6977,21 @@
       },
       "observation": "Current source tests, two reproducible builds, the private signed archive and 51 notice paths are verified.",
       "limit": "The 15 installed scenarios are prepared. Native, human and normal release signing requirements stay open."
+    },
+    "current-dd11-inactive-installed-command-scenarios": {
+      "tier": "inactive-installed-verified-test-data",
+      "status": "controlled-installed-matrix-passed",
+      "sourceRevision": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "clauses": [
+        129
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/proof.json",
+        "bytes": 6362,
+        "sha256": "becce65c624e00d8709b9315dfe593a69185f2f23db1a0fad9bcbdc64ac64b2a"
+      },
+      "observation": "The candidate application archive passed 15 scenarios in four private profiles. Five sessions quit normally and the default link handlers matched.",
+      "limit": "Test data and a separate verification identity were used. Native effects, live providers, human acceptance and normal release signing remain open."
     }
   },
   "clauses": [
@@ -16779,7 +16794,8 @@
         "current-signed-release-records-53b6e224",
         "current-2a716-inactive-installed-command-scenarios",
         "current-signed-release-records-2a716ecf",
-        "current-dd11-coordinated-source-build-and-notices"
+        "current-dd11-coordinated-source-build-and-notices",
+        "current-dd11-inactive-installed-command-scenarios"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21368,7 +21384,14 @@
       "approvedOptIns": 38,
       "archiveNoticePaths": 51,
       "installedPlanVerified": true,
-      "installedMatrixPassed": false
+      "installedMatrixPassed": true,
+      "installedAtThisSource": true,
+      "installedReceipt": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/proof.json",
+        "bytes": 6362,
+        "sha256": "becce65c624e00d8709b9315dfe593a69185f2f23db1a0fad9bcbdc64ac64b2a"
+      },
+      "normalReleaseIdentityExercised": false
     }
   },
   "currentSignedSourceVerification": {

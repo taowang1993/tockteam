@@ -1,0 +1,71 @@
+{
+  "phase": "prepare-sidecar-dd11-package",
+  "configDigest": "a083e954e1565186a3ff82a95451353cab4f3e478f1acdbe5ddfd16f8bd956fb",
+  "worker": "/private/var/tmp/tockteam-ipad-dd11.noindex-qyXt2a/prepare-isolated-package.mjs",
+  "workerSha256": "c537646ce9c2b7902d06615e611cff828f5e334b447b0f0e35d07507f38a2fc5",
+  "arguments": [],
+  "started": "2026-12-01T01:42:05.186Z",
+  "ended": "2026-12-01T01:45:26.898Z",
+  "folder": "/private/var/tmp/tockteam-ipad-dd11.noindex-qyXt2a/run-prepare-sidecar-dd11-package-8YEcLC",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-ipad-dd11-phase.noindex-XfE3tO",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 70863,
+      "ppid": 70852,
+      "pgid": 70863,
+      "start": "Tue Dec  1 09:42:05 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 70867,
+      "ppid": 70863,
+      "pgid": 70863,
+      "start": "Tue Dec  1 09:42:05 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 71285,
+      "ppid": 70863,
+      "pgid": 70863,
+      "start": "Tue Dec  1 09:42:53 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 71795,
+      "ppid": 70863,
+      "pgid": 70863,
+      "start": "Tue Dec  1 09:43:50 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 72049,
+      "ppid": 70863,
+      "pgid": 70863,
+      "start": "Tue Dec  1 09:44:19 2026",
+      "program": "/bin/sh"
+    },
+    {
+      "pid": 72050,
+      "ppid": 72049,
+      "pgid": 70863,
+      "start": "Tue Dec  1 09:44:19 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-ipad-dd11.noindex-qyXt2a/run-prepare-sidecar-dd11-package-8YEcLC/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-ipad-dd11.noindex-qyXt2a/run-prepare-sidecar-dd11-package-8YEcLC/stderr.log"
+}

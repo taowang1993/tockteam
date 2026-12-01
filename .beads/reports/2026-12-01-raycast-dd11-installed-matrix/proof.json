@@ -1,0 +1,137 @@
+{
+  "schema": "tockteam-current-dd11-inactive-installed-evidence/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "sourceEvidence": {
+    "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/proof.json",
+    "bytes": 4550,
+    "sha256": "a39361ca851b2bdfd6d504f26870182afaf9aa666a4629b9a1898355df1dfb57"
+  },
+  "observation": {
+    "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/verified-matrix.json",
+    "bytes": 12788,
+    "sha256": "a3a7d4aa0cad83dea7d2aee04c75c2ae74de7d4cfabb5b6621d8bc6082da3dd7"
+  },
+  "artifacts": {
+    "installed-sequence.json": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/installed-sequence.json",
+      "bytes": 6521,
+      "sha256": "d51286bb89ce07542ef52553bb49ec4c637ecaeb0e5629fcdb84a037fe0d809c"
+    },
+    "admission.json": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/admission.json",
+      "bytes": 13751,
+      "sha256": "453da3e261eadf7f207678fe0ae0c966e946232129fe9cfddb8a09dad5d9d3b3"
+    },
+    "verification-bundle.json": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/verification-bundle.json",
+      "bytes": 2999,
+      "sha256": "201f5b5d27b075ea28f5536a3d9171101847a9a01b559d04bae16c221c7a40d9"
+    },
+    "packaged-bundled-google-translate.png": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/packaged-bundled-google-translate.png",
+      "bytes": 458856,
+      "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67"
+    },
+    "packaged-bundled-kaomoji.png": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/packaged-bundled-kaomoji.png",
+      "bytes": 460298,
+      "sha256": "7616404b0b46a0b134ee5ce90a252dc79b38bce5c7b1612f2144588b7e71b88a"
+    },
+    "packaged-bundled-can-i-use.png": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/packaged-bundled-can-i-use.png",
+      "bytes": 706692,
+      "sha256": "4beb26dcc3fa8e20dea2f7d34b9b80e88527f84924cb1366f8937f2dfbc247fe"
+    },
+    "bundled-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/bundled-result.json",
+      "bytes": 83970,
+      "sha256": "d0335876fb360232594f3dc58c2063900cde568f0a4657705c13d6a1d127f684"
+    },
+    "bundled-supervisor.json": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/bundled-supervisor.json",
+      "bytes": 42321,
+      "sha256": "cab46512614d5da794430b40a7fcd457956b441415f5ebaf8d0a162c2faee20c"
+    },
+    "reviewed-google-chrome.png": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/reviewed-google-chrome.png",
+      "bytes": 440543,
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14"
+    },
+    "reviewed-google-translate.png": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/reviewed-google-translate.png",
+      "bytes": 478350,
+      "sha256": "b384c4c1a7750ed78bf8db3d64875ed9a4faa7d619f0e440743c0b1d599e1a5b"
+    },
+    "reviewed-kill-process.png": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/reviewed-kill-process.png",
+      "bytes": 444190,
+      "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f"
+    },
+    "reviewed-visual-studio-code-recent-projects.png": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/reviewed-visual-studio-code-recent-projects.png",
+      "bytes": 471432,
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5"
+    },
+    "views-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/views-result.json",
+      "bytes": 56735,
+      "sha256": "0e6846850e97f6feb6fbfe800179cf3c3c294635dbae9839189ea1d342603925"
+    },
+    "views-supervisor.json": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/views-supervisor.json",
+      "bytes": 34067,
+      "sha256": "eaab3dbd876b94eb8c969409381677d7aa0c6a90c936ed741f24edf6e9de8c35"
+    },
+    "guards-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/guards-result.json",
+      "bytes": 71928,
+      "sha256": "0e0990983b0effdb7db56f709b7e613583eeb291d2a0d7e5273bd534dde10dd2"
+    },
+    "guards-supervisor.json": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/guards-supervisor.json",
+      "bytes": 37285,
+      "sha256": "24915f2905fe715f3d9e29eb3f18de4d552f3fd37da2bb653493fca042b5b06a"
+    },
+    "color-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/color-result.json",
+      "bytes": 34610,
+      "sha256": "d8b9bbae951279b7c925e7dbe34fa5bb41af606b9eda0431d9e47c810f4997a1"
+    },
+    "color-supervisor.json": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/color-supervisor.json",
+      "bytes": 30542,
+      "sha256": "61fa5bee9d49827df74b39b6925edf05b787ff2af6a9a9141b549ce991e39b0e"
+    },
+    "verified-preparation.json": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/verified-preparation.json",
+      "bytes": 2134,
+      "sha256": "f9d37c3958a37b7e8ed51765e3c84f22559177586cd88bb80a96e50b6b4fd481"
+    },
+    "binding-supervisor.json": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/binding-supervisor.json",
+      "bytes": 1924,
+      "sha256": "2ae09dcfc4189431139c9975f96aef21ac204c973c8c98fb7cdf6c9136af3aa8"
+    }
+  },
+  "captureReview": {
+    "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/capture-review.json",
+    "bytes": 2337,
+    "sha256": "7f188a10bec221364272d8daec3ff8c019ec9155232b788211afdb7b879eee4e"
+  },
+  "summary": {
+    "scenarios": 15,
+    "scenes": 4,
+    "normalExits": 5,
+    "retiredProcesses": 870,
+    "removedPrivateProfiles": 4,
+    "verificationCopyRemoved": false,
+    "sharedDetachedPackagePreserved": true,
+    "iPadCopyPreserved": true,
+    "matchedHandlers": true
+  },
+  "normalReleaseIdentityVerified": false,
+  "providerActionsVerified": false,
+  "physicalKeyboardVerified": false,
+  "spokenAccessibilityVerified": false,
+  "wholeGoalComplete": false
+}

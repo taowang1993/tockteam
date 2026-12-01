@@ -1,0 +1,65 @@
+{
+  "emulatedCssPixels": [
+    1512,
+    949
+  ],
+  "deviceScale": 2,
+  "pixels": [
+    3024,
+    1898
+  ],
+  "defaultDarkNoSkin": true,
+  "reviewedDifferences": [
+    "packaged-bundled-kaomoji.png",
+    "packaged-bundled-can-i-use.png",
+    "reviewed-google-translate.png",
+    "reviewed-visual-studio-code-recent-projects.png"
+  ],
+  "comparison": [
+    {
+      "name": "packaged-bundled-google-translate.png",
+      "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67",
+      "previousSha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67",
+      "byteIdentical": true
+    },
+    {
+      "name": "packaged-bundled-kaomoji.png",
+      "sha256": "7616404b0b46a0b134ee5ce90a252dc79b38bce5c7b1612f2144588b7e71b88a",
+      "previousSha256": "61df163aa7826b4551dd67666724a8b6f31055ab97005a5b2d7d86479a238807",
+      "byteIdentical": false
+    },
+    {
+      "name": "packaged-bundled-can-i-use.png",
+      "sha256": "4beb26dcc3fa8e20dea2f7d34b9b80e88527f84924cb1366f8937f2dfbc247fe",
+      "previousSha256": "e268acc96f68328060b8c38918be657495041e9688e06bdde024b3288e35a4da",
+      "byteIdentical": false
+    },
+    {
+      "name": "reviewed-google-chrome.png",
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14",
+      "previousSha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14",
+      "byteIdentical": true
+    },
+    {
+      "name": "reviewed-google-translate.png",
+      "sha256": "b384c4c1a7750ed78bf8db3d64875ed9a4faa7d619f0e440743c0b1d599e1a5b",
+      "previousSha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f",
+      "byteIdentical": false
+    },
+    {
+      "name": "reviewed-kill-process.png",
+      "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f",
+      "previousSha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f",
+      "byteIdentical": true
+    },
+    {
+      "name": "reviewed-visual-studio-code-recent-projects.png",
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5",
+      "previousSha256": "c3c984c0d519ff5ecd4bb8edb6d97cf5b8b0cc6e3c01f0f6903a8d46fb690eea",
+      "byteIdentical": false
+    }
+  ],
+  "knownWarnings": [
+    "Visual Studio Code fixture reported Application lookup is no longer current."
+  ]
+}

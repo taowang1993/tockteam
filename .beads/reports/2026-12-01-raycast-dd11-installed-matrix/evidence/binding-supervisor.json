@@ -1,0 +1,47 @@
+{
+  "phase": "prepare-dd11-installed-matrix-file-only",
+  "configDigest": "555d0a37ef372ebd4784aa1359ee9ccbcd2d8846e66292b404d2681e9f81bbf6",
+  "worker": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/matrix/bind-current-matrix.mjs",
+  "workerSha256": "ba4a3bd4bbc603a1092a1ffc5d0f7e78cc66924bcf3669629bbd3e4c0f43c379",
+  "arguments": [
+    "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "/private/var/tmp/tockteam-ipad-dd11.noindex-qyXt2a"
+  ],
+  "started": "2026-12-01T02:42:33.357Z",
+  "ended": "2026-12-01T02:43:19.114Z",
+  "folder": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-prepare-dd11-installed-matrix-file-only-emR9oa",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-dd11-release-phase.noindex-d2jL97",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 6613,
+      "ppid": 6597,
+      "pgid": 6613,
+      "start": "Tue Dec  1 10:42:33 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 6623,
+      "ppid": 6613,
+      "pgid": 6613,
+      "start": "Tue Dec  1 10:42:33 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-prepare-dd11-installed-matrix-file-only-emR9oa/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-prepare-dd11-installed-matrix-file-only-emR9oa/stderr.log"
+}
