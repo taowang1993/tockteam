@@ -1,0 +1,45 @@
+{
+  "schema": "tockteam-numeric-date-escape-renderer-readback/v1",
+  "base": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "baseReference": {
+    "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/signed-package.json",
+    "bytes": 2914,
+    "sha256": "a7011dd0aa2a73c51f9d75daef917a8bc6eaf427fd27d2ccac56f75fcfa29ddc"
+  },
+  "inputs": {
+    "src/launcher.ts": {
+      "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/source/src/launcher.ts",
+      "bytes": 87349,
+      "sha256": "f08275596ae0183edcc703d5490042a4a5642d4f61151959a43346ad8ad231bf"
+    },
+    "src/user-raycast-date-renderer.ts": {
+      "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/source/src/user-raycast-date-renderer.ts",
+      "bytes": 16174,
+      "sha256": "6feee60f0948515cfcba8269086afb05af6c4c6f4838cd84d6c48b741ffcfc13"
+    }
+  },
+  "members": {
+    "dist/launcher.js.map": {
+      "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/compiled/launcher.js.map",
+      "bytes": 2264843,
+      "sha256": "97bea1cc21dab465af229346bd7619db070673c22951ca8b53a4283753c9396f"
+    },
+    "dist/launcher.js": {
+      "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/compiled/launcher.js",
+      "bytes": 1185391,
+      "sha256": "4b8472032092c6cb2cd51e05b1546ce9a85c6b709e324378ea21f7788c1d4df9"
+    }
+  },
+  "matchedBaselineArchive": true,
+  "matchingCandidateBuilds": 2,
+  "changedSources": [
+    "../src/launcher.ts",
+    "../src/user-raycast-date-renderer.ts"
+  ],
+  "stylesheets": {
+    "launcher": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+    "default": "51d448d9f1e06ee37c31265c2812c65f4dc635bd6142955083a3afdcbcdc640c",
+    "unchanged": true
+  },
+  "signedCandidate": false
+}

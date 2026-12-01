@@ -1,0 +1,24 @@
+{
+  "schema": "owned-compiled-numeric-date-headless-watch/v1",
+  "runner": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/browser/check-numeric-date.mjs",
+  "runnerSHA256": "043eadea9080199a571f9b61b37820b248a090e90fb6ec938dd30a76a2ec9d47",
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "spawnError": null,
+  "stopReason": null,
+  "stopFailure": null,
+  "actorCount": 2,
+  "observedMockKeychainHeadlessBrowser": false,
+  "remaining": [],
+  "securityAgentAtEnd": false,
+  "logs": {
+    "stdout": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/browser/watch-NkLKOu/stdout.log",
+    "stderr": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/browser/watch-NkLKOu/stderr.log"
+  },
+  "cleanup": {
+    "originalChildClosed": true,
+    "ownedGroupRetirementCallCompleted": true
+  }
+}

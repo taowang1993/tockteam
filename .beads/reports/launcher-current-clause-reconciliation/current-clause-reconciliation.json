@@ -6890,6 +6890,23 @@
       },
       "observation": "Both command-owned preference editors used the real SDK, Main and preload. The delayed close replay kept the replacement open and focused, and a genuine close cleared the editor and restored search focus.",
       "limit": "The fixture controlled event ordering inside its own window. Physical keys, spoken accessibility and live preference and fallback interactions remain open."
+    },
+    "numeric-date-escape-current-source-and-headless": {
+      "sourceRevision": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "clauses": [
+        28,
+        30,
+        42
+      ],
+      "tier": "current-source-and-production-renderer-with-signed-worker",
+      "status": "verified-within-scope",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-numeric-date-escape/proof.json",
+        "bytes": 2711,
+        "sha256": "916ec4d728429dfd061efc7b30ff7abe5f5b5a66837cb0db2faa0ebf5c8b6158"
+      },
+      "observation": "Focused numeric fields close the calendar first, repeats keep the current view, and a fresh Escape can leave the outer view.",
+      "limit": "Chromium fixture preload and private first-party worker. Native popup, physical iPad keys and current installed release remain open."
     }
   },
   "clauses": [
@@ -8826,7 +8843,8 @@
         "sidecar-operator-confirmation-and-date-6c2a1de1",
         "current-source-form-pick-date-focus",
         "signed-form-pick-date-focus-ed10e7fb",
-        "current-signed-date-phrases-ed10e7fb"
+        "current-signed-date-phrases-ed10e7fb",
+        "numeric-date-escape-current-source-and-headless"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8992,7 +9010,8 @@
         "current-ed10-source-citations",
         "current-ed10-ipad-keyboard-focus-preparation",
         "current-signed-date-phrases-ed10e7fb",
-        "current-53b6-ipad-focus-preparation"
+        "current-53b6-ipad-focus-preparation",
+        "numeric-date-escape-current-source-and-headless"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9840,7 +9859,8 @@
         "current-ed10-source-citations",
         "current-ed10-ipad-keyboard-focus-preparation",
         "current-signed-date-phrases-ed10e7fb",
-        "current-53b6-ipad-focus-preparation"
+        "current-53b6-ipad-focus-preparation",
+        "numeric-date-escape-current-source-and-headless"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21205,6 +21225,21 @@
       "exactPackage": true,
       "controlledEventReplay": true,
       "wholeGoalComplete": false
+    },
+    "currentNumericDateEscape": {
+      "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-numeric-date-escape/proof.json",
+        "bytes": 2711,
+        "sha256": "916ec4d728429dfd061efc7b30ff7abe5f5b5a66837cb0db2faa0ebf5c8b6158"
+      },
+      "report": {
+        "path": ".beads/reports/2026-12-01-raycast-numeric-date-escape/report.md",
+        "bytes": 1511,
+        "sha256": "ebac8506dde9459ec167f6097ccc525750b567cd8ab896d54cd2b4e60cb1c5ac"
+      },
+      "candidateNeedsSigning": true,
+      "physicalInputPending": true
     }
   },
   "currentSignedSourceVerification": {

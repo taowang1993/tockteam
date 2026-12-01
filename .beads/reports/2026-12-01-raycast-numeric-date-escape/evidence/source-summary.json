@@ -1,0 +1,26 @@
+{
+  "focusedRedFailures": 3,
+  "focusedPasses": 3,
+  "relatedPasses": 229,
+  "relatedFailures": 0,
+  "related": {
+    "path": ".beads/reports/2026-12-01-raycast-numeric-date-escape/evidence/related.tap.gz",
+    "bytes": 11763,
+    "sha256": "0d75a265efef5ea8a659b1da0377cfce3106c39242b20167161ec93ec77ca78b"
+  },
+  "relatedNode": "v24.20.0",
+  "initialSourceExportMissingFixtures": true,
+  "systemNodeStorageFailuresAlsoReproducedOnBaseline": 3,
+  "typeScriptNoEmit": {
+    "exitCode": 0,
+    "diagnosticBytes": 0
+  },
+  "independentReview": {
+    "confirmedIssuesAfterCorrection": 0,
+    "references": [
+      "architecture.md",
+      "self-evolving.md",
+      "tocklauncher.md"
+    ]
+  }
+}

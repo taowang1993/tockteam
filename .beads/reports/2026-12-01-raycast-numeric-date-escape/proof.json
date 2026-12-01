@@ -1,0 +1,64 @@
+{
+  "schema": "tockteam-numeric-date-escape-source-and-renderer/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "old": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "sourceDiff": [
+    "src/launcher.ts",
+    "src/user-raycast-date-renderer.ts",
+    "tests/launcher-installed-command-renderer.test.ts",
+    "tests/user-raycast-date-controls-renderer.test.ts"
+  ],
+  "focused": {
+    "path": ".beads/reports/2026-12-01-raycast-numeric-date-escape/evidence/source-summary.json",
+    "bytes": 692,
+    "sha256": "b51fb6ec3ae2b23a612fec4b7e4631334b86054bbc3607d319bdbc8c3a0a2428"
+  },
+  "compiled": {
+    "path": ".beads/reports/2026-12-01-raycast-numeric-date-escape/evidence/build-readback.json",
+    "bytes": 1779,
+    "sha256": "b37a8ffdff2aa8d6fc194813f0a3810b05c735b1216ab61198e0f3044cc5721d"
+  },
+  "browser": {
+    "path": ".beads/reports/2026-12-01-raycast-numeric-date-escape/evidence/browser.json",
+    "bytes": 7832,
+    "sha256": "ea121aa8d43abbda72d2a5951fbe897660be2a26c63ca9b630c28899226cd58b"
+  },
+  "evidence": {
+    "numeric-date-red.spec": {
+      "path": ".beads/reports/2026-12-01-raycast-numeric-date-escape/evidence/numeric-date-red.spec.gz",
+      "bytes": 638,
+      "sha256": "a20cb85d6ff24b3b6ce82ef53eb579c9f55a1ae562312b6fe8d9b12b7081edb7"
+    },
+    "held-escape-red.tap": {
+      "path": ".beads/reports/2026-12-01-raycast-numeric-date-escape/evidence/held-escape-red.tap.gz",
+      "bytes": 525,
+      "sha256": "8b0498e4c6b9944b9909171a9feb7b30d7b2089dfc06cf08fc2f5da122d60cbe"
+    },
+    "focused-green.tap": {
+      "path": ".beads/reports/2026-12-01-raycast-numeric-date-escape/evidence/focused-green.tap.gz",
+      "bytes": 319,
+      "sha256": "473eea826e613731f5cee2a802e95cbe825e0de3907976c1a7274b8a205a6240"
+    },
+    "browser.json": {
+      "path": ".beads/reports/2026-12-01-raycast-numeric-date-escape/evidence/browser.json",
+      "bytes": 7832,
+      "sha256": "ea121aa8d43abbda72d2a5951fbe897660be2a26c63ca9b630c28899226cd58b"
+    },
+    "browser-cleanup.json": {
+      "path": ".beads/reports/2026-12-01-raycast-numeric-date-escape/evidence/browser-cleanup.json",
+      "bytes": 898,
+      "sha256": "1560d45d0d1533af8da530a0a2e8d33c2d212b2b3d7c3980bc16699de29ed1e5"
+    },
+    "interrupted-browser-cleanup.json": {
+      "path": ".beads/reports/2026-12-01-raycast-numeric-date-escape/evidence/interrupted-browser-cleanup.json",
+      "bytes": 816,
+      "sha256": "ca03bfa02d678c3ef8ef53a55f3a7125b5f7e7f2544ac8aecbdb16e35ae7029f"
+    }
+  },
+  "exactProductionRendererBuilt": true,
+  "simulatedBrowserPreload": true,
+  "signedCandidateReady": false,
+  "nativeMacPopupVerified": false,
+  "physicalKeysVerified": false,
+  "wholeGoalComplete": false
+}

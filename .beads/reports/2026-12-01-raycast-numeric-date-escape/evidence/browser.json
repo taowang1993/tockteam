@@ -1,0 +1,243 @@
+{
+  "phase": "numeric-date-escape-key-routing",
+  "workerProduct": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "managerSourceRevision": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "candidate": {
+    "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/compiled/launcher.js",
+    "bytes": 1185391,
+    "sha256": "4b8472032092c6cb2cd51e05b1546ce9a85c6b709e324378ea21f7788c1d4df9"
+  },
+  "browserTimeZone": "Asia/Shanghai",
+  "clock": "2028-01-31T02:35:15.123Z",
+  "signedReferenceMembers": [
+    {
+      "member": "dist/launcher.html",
+      "bytes": 4232,
+      "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768"
+    },
+    {
+      "member": "dist/launcher.css",
+      "bytes": 1569346,
+      "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+    },
+    {
+      "member": "dist/launcher.js",
+      "bytes": 1185140,
+      "sha256": "d29e2f6b3b1929dd7210ab4ab826065c9e741681790f7248683ad48e6c893e1e"
+    }
+  ],
+  "build": {
+    "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/compiled/build-readback.json",
+    "sha256": "b37a8ffdff2aa8d6fc194813f0a3810b05c735b1216ab61198e0f3044cc5721d"
+  },
+  "signedArchive": {
+    "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37357109,
+    "sha256": "9a9ebc7a71b96d7fe7e359f70c1b6d52c7af88402a022f67a8bfc9813422a914",
+    "headerSha256": "16c5bb9d3443f55567e8b988ab798e859f3a79f8de87069ec91f6bb61dae0957"
+  },
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/signed-package.json",
+    "sha256": "a7011dd0aa2a73c51f9d75daef917a8bc6eaf427fd27d2ccac56f75fcfa29ddc"
+  },
+  "workerMembers": [
+    {
+      "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "bytes": 204219,
+      "sha256": "0a408812b7a29a740460fd77b004b7ad8d3b4bf95ddfcdd3d404b90eccbbe6f9"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "bytes": 785653,
+      "sha256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  ],
+  "source": {
+    "count": 493,
+    "sha256": "d0a2c4089b6431c404de57be352e4c11a59ccc4397e0044f89b934dcbc8a0c87"
+  },
+  "fixture": "global.fetch=()=>{throw Error('Network is outside this fixture')}\nconst React=require('react')\nconst {Form,Action,ActionPanel}=require('@raycast/api')\nconst h=React.createElement\nconst first=new Date(2028,0,31),last=new Date(2028,2,2,23,59,59,999)\nexports.default=()=>{\n const [records,setRecords]=React.useState([]),[value,setValue]=React.useState(first)\n const record=(source,date,fullDay)=>setRecords(previous=>[...previous,{source,iso:Date.prototype.toISOString.call(date),fullDay,local:[date.getFullYear(),date.getMonth()+1,date.getDate(),date.getHours(),date.getMinutes(),date.getSeconds(),date.getMilliseconds()],timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone}])\n const actions=h(ActionPanel,null,h(Action.PickDate,{title:'Pick Proof Date',min:first,max:last,onChange:date=>record('Action',date,Action.PickDate.isFullDay(date))}))\n return h(Form,{actions},h(Form.DatePicker,{id:'when',title:'Proof Date',type:Form.DatePicker.Type.Date,min:first,max:last,value,\n onChange:date=>{setValue(date);record('Form',date,Form.DatePicker.isFullDay(date))}}),h(Form.Description,{title:'Receipt',text:'Calendar Receipt '+JSON.stringify(records)}))\n}\n",
+  "fixtureSha256": "0e4b3b65b2e9e94f70f537549788332ef58d0123d7ada01e5b94307a379eac50",
+  "composition": [
+    {
+      "where": "Form",
+      "keyCode": 27,
+      "isComposing": true,
+      "defaultPrevented": false,
+      "targetReached": false
+    },
+    {
+      "where": "Form",
+      "keyCode": 229,
+      "isComposing": false,
+      "defaultPrevented": false,
+      "targetReached": false
+    },
+    {
+      "where": "PickDate",
+      "keyCode": 27,
+      "isComposing": true,
+      "defaultPrevented": false,
+      "targetReached": false
+    },
+    {
+      "where": "PickDate",
+      "keyCode": 229,
+      "isComposing": false,
+      "defaultPrevented": false,
+      "targetReached": false
+    }
+  ],
+  "numericEscapes": [
+    {
+      "label": "Proof Date",
+      "keys": [
+        {
+          "label": "Proof Date",
+          "repeat": false,
+          "trusted": true
+        },
+        {
+          "label": "Proof Date Date Expression",
+          "repeat": true,
+          "trusted": true
+        }
+      ],
+      "valueRetained": true,
+      "calendarClosed": true,
+      "restoredFocus": true
+    },
+    {
+      "label": "Date and Time",
+      "keys": [
+        {
+          "label": "Date and Time",
+          "repeat": false,
+          "trusted": true
+        },
+        {
+          "label": "Date and Time Date Expression",
+          "repeat": true,
+          "trusted": true
+        }
+      ],
+      "valueRetained": true,
+      "calendarClosed": true,
+      "restoredFocus": true
+    }
+  ],
+  "freshActionEscapeRestoredTrigger": true,
+  "formNavigation": [
+    "2028-01-31",
+    "2028-02-29",
+    "2029-02-28",
+    "2028-02-28",
+    "2028-02-29"
+  ],
+  "disabledEnterCallbackCount": 0,
+  "formResult": {
+    "source": "Form",
+    "iso": "2028-02-28T16:00:00.000Z",
+    "fullDay": true,
+    "local": [
+      2028,
+      2,
+      29,
+      0,
+      0,
+      0,
+      0
+    ],
+    "timeZone": "Asia/Shanghai"
+  },
+  "actionResult": {
+    "source": "Action",
+    "iso": "2028-02-29T02:35:15.123Z",
+    "fullDay": false,
+    "local": [
+      2028,
+      2,
+      29,
+      10,
+      35,
+      15,
+      123
+    ],
+    "timeZone": "Asia/Shanghai"
+  },
+  "normalEscapeClosed": true,
+  "routing": {
+    "afterPick": {
+      "name": "BUTTON",
+      "id": "",
+      "text": "Pick Proof Date⌘ ↵",
+      "inLauncher": true,
+      "closeRequests": 0
+    },
+    "afterEscape": {
+      "name": "INPUT",
+      "id": "launcher-search",
+      "text": null,
+      "inLauncher": true,
+      "closeRequests": 2
+    },
+    "normalEscapeClosed": true,
+    "wireEvents": [
+      {
+        "kind": "fieldChanged",
+        "value": "2028-02-29"
+      },
+      {
+        "kind": "datePicked",
+        "value": "2028-02-29T02:35:15.123Z"
+      }
+    ],
+    "hostPacketOrder": [
+      {
+        "type": "patch",
+        "revision": 1
+      },
+      {
+        "type": "patch",
+        "revision": 2
+      },
+      {
+        "type": "outcome",
+        "revision": 1,
+        "succeeded": true
+      }
+    ]
+  },
+  "rendererEvents": [
+    {
+      "kind": "fieldChanged",
+      "value": "2028-02-29"
+    },
+    {
+      "kind": "datePicked",
+      "value": "2028-02-29T02:35:15.123Z"
+    }
+  ],
+  "runRemoved": true,
+  "workerRetired": true,
+  "workerWorkspaceRemoved": true,
+  "browserClosed": true,
+  "rootBootstrapObserved": true,
+  "compiledProductionRenderer": true,
+  "exactSignedRenderer": false,
+  "simulatedPreloadBridge": true,
+  "physicalKeyboardObserved": false,
+  "nativeMacPopoverObserved": false,
+  "spokenVoiceOverObserved": false,
+  "wholeGoalComplete": false
+}
