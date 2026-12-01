@@ -1,0 +1,139 @@
+{
+  "schema": "tockteam-current-ordinary-selection-paste-readiness/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "runner": "/private/var/tmp/tockteam-external-current-on-demand.noindex-ukHDcH4y/supervise-selection-paste.mjs",
+  "executionPrefix": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--experimental-strip-types"
+  ],
+  "receiverOptions": [
+    "--p8-prepared",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/external-effects-6c2a1de1-rebind.ScfWNA/new-receiver-selection.noindex/prepared.json",
+    "--p8-prepared-sha256",
+    "8ef306b68d53843fb032b28177f8c0b97109d5866d752c007c819f92b91a108c",
+    "--p9-prepared",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/external-effects-6c2a1de1-rebind.ScfWNA/new-receiver-paste.noindex/prepared.json",
+    "--p9-prepared-sha256",
+    "65efe39ca4c3f48331250ed1e32d39397ba39350a866c9fd5d34476d6e28bc06"
+  ],
+  "filePreflightExit": 0,
+  "fileOnlyEvidence": {
+    "schema": "ordinary-installed-selection-paste-host-preflight/v3",
+    "sourceHead": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+    "privateCopyStaged": false,
+    "ordinaryBundleId": "ai.deepseek.tockteam-desktop",
+    "nativeFiles": [
+      {
+        "relativePath": "Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+        "bytes": 164944,
+        "sha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2"
+      },
+      {
+        "relativePath": "Contents/Resources/app.asar.unpacked/dist/user-raycast/clipboard-native.node",
+        "bytes": 184952,
+        "sha256": "9af0eea4a71847e0c03a9883e999971ccc6ff45d841f760af7d5ac7e82b104c8"
+      },
+      {
+        "relativePath": "Contents/Resources/app.asar.unpacked/dist/user-raycast/clipboard-preparer.mjs",
+        "bytes": 1450,
+        "sha256": "98dc15e6dd4cbf58766a2d1920dca25fe700473e3512175ca14a1049773b3f74"
+      }
+    ],
+    "sourceProofs": {
+      "sourceAndPackage": {
+        "revision": "56fdbfdd2fe2a327517e970187efeb0f0bb38a0e",
+        "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/proof.json",
+        "sha256": "ea4701523b0bf1b506c598006e68dd738b601a1876899de6269a4897cfc3fc10"
+      }
+    },
+    "externalInputs": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/external-effects-6c2a1de1-rebind.ScfWNA/verified-current-external-inputs.json",
+      "sha256": "04c9464140b9fef4558cacdfee3da012f98a6194e9c703cbbbd7e0a5222c83b5",
+      "selectionPrepared": "8ef306b68d53843fb032b28177f8c0b97109d5866d752c007c819f92b91a108c",
+      "pastePrepared": "65efe39ca4c3f48331250ed1e32d39397ba39350a866c9fd5d34476d6e28bc06"
+    },
+    "liveRunStillRequiresFreshApproval": true
+  },
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/signed-package.json",
+    "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677",
+    "signatureVerified": true
+  },
+  "receivers": {
+    "selection": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/external-effects-6c2a1de1-rebind.ScfWNA/new-receiver-selection.noindex/prepared.json",
+      "sha256": "8ef306b68d53843fb032b28177f8c0b97109d5866d752c007c819f92b91a108c",
+      "bundleId": "com.tockteam.ownedexternal.qrzfkq",
+      "bundleSha256": "a63c376ee531b76d2cec1e123600fc10fcf8e713f15b85d6c6e968053024df5a",
+      "appPresent": true,
+      "launched": false
+    },
+    "paste": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/external-effects-6c2a1de1-rebind.ScfWNA/new-receiver-paste.noindex/prepared.json",
+      "sha256": "65efe39ca4c3f48331250ed1e32d39397ba39350a866c9fd5d34476d6e28bc06",
+      "bundleId": "com.tockteam.ownedexternal.wdqlfj",
+      "bundleSha256": "36c726cfe32c73869d5611bf2cad68f675fa4911491532d77194b1e6b0287d0e",
+      "appPresent": true,
+      "launched": false
+    }
+  },
+  "priorCases": {
+    "p8SelectionSucceeded": true,
+    "p8WrapperFailedBeforePaste": true,
+    "p9PasteAndReceiverReadbackSucceeded": true
+  },
+  "originalSignedAndReceiverIdentities": [
+    {
+      "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/TockTeam Desktop.app",
+      "dev": 16777234,
+      "ino": 747536809,
+      "uid": 501,
+      "mode": 16877
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-QrzfKQ/owned-receiver/TockLauncher External Check.app",
+      "dev": 16777234,
+      "ino": 715465857,
+      "uid": 501,
+      "mode": 16877
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-wdQlfj/owned-receiver/TockLauncher External Check.app",
+      "dev": 16777234,
+      "ino": 715465858,
+      "uid": 501,
+      "mode": 16877
+    }
+  ],
+  "signedBundleVerified": true,
+  "clipboardReplacementDisclosurePreserved": true,
+  "refusals": [
+    {
+      "label": "Old pre-authorized invocation",
+      "exitCode": 1,
+      "refusal": "/Unknown option '--run-after-approval'/u"
+    },
+    {
+      "label": "Live mode without the staging flag",
+      "exitCode": 1,
+      "refusal": "/Run mode requires --stage-and-wait/u"
+    },
+    {
+      "label": "Caller-supplied installation root",
+      "exitCode": 1,
+      "refusal": "/Unknown option '--installation-root'/u"
+    },
+    {
+      "label": "Direct invocation without the process supervisor",
+      "exitCode": 1,
+      "refusal": "/A supervised one-use host is required/u"
+    }
+  ],
+  "privateInstallRootCountBeforeAndAfter": 163,
+  "installedCopyCreated": false,
+  "receiverCopyCreated": false,
+  "approvalAsserted": false,
+  "appLaunched": false,
+  "receiverLaunched": false,
+  "nativeCalls": false
+}

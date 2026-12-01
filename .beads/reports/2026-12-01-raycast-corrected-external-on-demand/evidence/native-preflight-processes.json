@@ -1,0 +1,64 @@
+{
+  "phase": "selected-text-permission-preflight",
+  "configDigest": "9583170f021b6d413f555268faa2d0a4914e8318c6551a1837d8ac352ee438ff",
+  "worker": "/private/var/tmp/tockteam-selection-permission-no-focus.noindex-XuDMwC/read-selection-preflight-diagnostic.mjs",
+  "workerSha256": "0e03567ec7d28040f42868357983ba4a4956bd0f2d58c8543021a900bdbf2ef9",
+  "arguments": [],
+  "started": "2026-12-01T08:49:24.671Z",
+  "ended": "2026-12-01T08:49:26.159Z",
+  "folder": "/private/var/tmp/tockteam-selection-permission-no-focus.noindex-XuDMwC/run-selected-text-permission-preflight-Rj67c2",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-C7KE3j",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 96699,
+      "ppid": 96690,
+      "pgid": 96699,
+      "start": "Tue Dec  1 16:49:24 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 96703,
+      "ppid": 96699,
+      "pgid": 96699,
+      "start": "Tue Dec  1 16:49:24 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 96705,
+      "ppid": 96703,
+      "pgid": 96699,
+      "start": "Tue Dec  1 16:49:24 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git"
+    },
+    {
+      "pid": 96706,
+      "ppid": 96705,
+      "pgid": 96699,
+      "start": "Tue Dec  1 16:49:24 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 96717,
+      "ppid": 96699,
+      "pgid": 96699,
+      "start": "Tue Dec  1 16:49:25 2026",
+      "program": "(PlistBuddy)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-selection-permission-no-focus.noindex-XuDMwC/run-selected-text-permission-preflight-Rj67c2/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-selection-permission-no-focus.noindex-XuDMwC/run-selected-text-permission-preflight-Rj67c2/stderr.log"
+}

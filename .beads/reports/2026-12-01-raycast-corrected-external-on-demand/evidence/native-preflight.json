@@ -1,0 +1,24 @@
+{
+  "schema": "tockteam-selected-text-native-preflight/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "signedHelper": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+    "sha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2"
+  },
+  "observedNativeResponse": {
+    "unavailable": "target"
+  },
+  "reportedHostError": "The captured selection target is unavailable",
+  "selectionSpecificPermissionDenialObserved": false,
+  "captureTarget": "owned structurally valid test certificate with impossible kernel incarnation",
+  "ordinaryFrontmostTargetCaptured": false,
+  "selectedTextRead": false,
+  "activatedApp": false,
+  "permissionPromptRequested": false,
+  "userSettingsChanged": false,
+  "clipboardAccessed": false,
+  "normalQuit": true,
+  "knownProcessGroupRetired": true,
+  "durationMs": 1301,
+  "wholeGoalComplete": false
+}

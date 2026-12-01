@@ -1,0 +1,78 @@
+{
+  "phase": "current-external-effects-file-only",
+  "configDigest": "1acd10ee8a1e2c5e72bb5b3e59b7d5d94c399336406364006b3536fddc31dcae",
+  "worker": "/private/var/tmp/tockteam-external-current-on-demand.noindex-ukHDcH4y/verify-file-preflight.mjs",
+  "workerSha256": "4b6ce520138f342f406e027a2d72d8508e02a4788ce07184f180ed0a06a04299",
+  "arguments": [],
+  "started": "2026-12-01T08:53:06.704Z",
+  "ended": "2026-12-01T08:54:06.626Z",
+  "folder": "/private/var/tmp/tockteam-external-current-on-demand.noindex-ukHDcH4y/run-current-external-effects-file-only-jREKZv",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-4Bsw23",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 7,
+  "actors": [
+    {
+      "pid": 96926,
+      "ppid": 96917,
+      "pgid": 96926,
+      "start": "Tue Dec  1 16:53:06 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 96929,
+      "ppid": 96926,
+      "pgid": 96926,
+      "start": "Tue Dec  1 16:53:06 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 96934,
+      "ppid": 96926,
+      "pgid": 96926,
+      "start": "Tue Dec  1 16:53:07 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 96937,
+      "ppid": 96926,
+      "pgid": 96926,
+      "start": "Tue Dec  1 16:53:07 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 96944,
+      "ppid": 96926,
+      "pgid": 96926,
+      "start": "Tue Dec  1 16:53:07 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 96947,
+      "ppid": 96944,
+      "pgid": 96926,
+      "start": "Tue Dec  1 16:53:08 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 97215,
+      "ppid": 96947,
+      "pgid": 96926,
+      "start": "Tue Dec  1 16:53:39 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-external-current-on-demand.noindex-ukHDcH4y/run-current-external-effects-file-only-jREKZv/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-external-current-on-demand.noindex-ukHDcH4y/run-current-external-effects-file-only-jREKZv/stderr.log"
+}

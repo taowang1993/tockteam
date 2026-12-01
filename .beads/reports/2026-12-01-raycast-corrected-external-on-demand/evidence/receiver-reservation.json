@@ -1,0 +1,6 @@
+{
+  "priorRefusedWhileCurrentReserved": true,
+  "currentRefusedWhilePriorReserved": true,
+  "sharedTestLockRemoved": true,
+  "macAppLaunched": false
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "tockteam-current-external-on-demand-proof/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "source": {
+    "revision": "56fdbfdd2fe2a327517e970187efeb0f0bb38a0e",
+    "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/proof.json",
+    "sha256": "ea4701523b0bf1b506c598006e68dd738b601a1876899de6269a4897cfc3fc10"
+  },
+  "prior": {
+    "path": ".beads/reports/2026-12-01-raycast-dd11-external-on-demand/proof.json",
+    "bytes": 10306,
+    "sha256": "8061850a6235a3ba59cda070603641cc65910676499a474c1415ff88bc104987"
+  },
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/signed-package.json",
+    "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+  },
+  "report": {
+    "path": ".beads/reports/2026-12-01-raycast-corrected-external-on-demand/report.md",
+    "bytes": 1288,
+    "sha256": "ce7505b0ff695adae395228fc86713e5ef400a0eed3d48562c3c0b6f1114e1ad"
+  },
+  "artifacts": {
+    "bindings": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-external-on-demand/evidence/bindings.json",
+      "bytes": 3528,
+      "sha256": "93ef605f3030f594df5f419ecf4f3dfe40d0c138544d6d36284820856b5b299a"
+    },
+    "readiness": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-external-on-demand/evidence/readiness.json",
+      "bytes": 5653,
+      "sha256": "7a216be607b458f2f576343a3f0b7fbab1d86bc545b7353088eabe30ecad1a5d"
+    },
+    "fileCheck": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-external-on-demand/evidence/file-only-supervisor-output.json",
+      "bytes": 8020,
+      "sha256": "cae526f12cd3d84629cd0374fe2ca1b36be27f658cbc125dc8f05860c774451a"
+    },
+    "fileCheckProcesses": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-external-on-demand/evidence/file-only-processes.json",
+      "bytes": 2515,
+      "sha256": "d951775fb01c2a686e99007e53af09229e0701307ae6c1b7c65fb10e6cbac78e"
+    },
+    "reservation": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-external-on-demand/evidence/receiver-reservation.json",
+      "bytes": 151,
+      "sha256": "6c9738161183e9a1d25836f94a70639c4c3a91a7e8d1e97f3f9a285c07b5a677"
+    },
+    "nativeCheck": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-external-on-demand/evidence/native-preflight.json",
+      "bytes": 1010,
+      "sha256": "750ce90829e9a1fd70f1d32aeb9875d2bfc10629928ac1da8562dfb6e5077b96"
+    },
+    "nativeCheckProcesses": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-external-on-demand/evidence/native-preflight-processes.json",
+      "bytes": 2128,
+      "sha256": "362c14aea6d653fc38d1130b8a3cb9faa9bfd1bc160a2f2d248c8de48e3f2938"
+    }
+  },
+  "verifiedSignedBundle": true,
+  "launcherCopyCreated": false,
+  "receiverCopiesCreated": false,
+  "receiverCount": 2,
+  "launchRefusals": 4,
+  "sharedReservationVerified": true,
+  "requiresFreshApproval": true,
+  "nativePreflightStatus": "target",
+  "selectionSpecificPermissionDenialVerified": false,
+  "ordinaryNativeSelectionVerified": false,
+  "ordinaryNativePasteVerified": false,
+  "wholeGoalComplete": false
+}

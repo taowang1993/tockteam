@@ -7184,6 +7184,20 @@
         "sha256": "f02adcd6d1337f3ee5585dc056a8e53ccba00a20b413f7a179b59d53646bc6c4"
       },
       "limit": "Live native, physical, provider and normal release signing acceptance remain open."
+    },
+    "corrected-native-selection-preflight-and-readiness": {
+      "sourceRevision": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "clauses": [
+        81
+      ],
+      "tier": "signed-native-stale-target-and-external-preparation",
+      "status": "stale-target-refused-current-signed-inputs-verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-external-on-demand/proof.json",
+        "bytes": 3159,
+        "sha256": "1bc244e63e7134faeab8e96029fa3bc898d18dc72a5f94ccde6ec1a050bf34eb"
+      },
+      "limit": "Ordinary selection, Paste and the actual selection-specific permission denial remain open."
     }
   },
   "clauses": [
@@ -12980,7 +12994,8 @@
         "owned-desktop-workbench-selection-paste-35-2",
         "owned-external-selection-paste-native-permission-refusal",
         "owned-external-selection-and-paste-native-results",
-        "signed-selection-target-0ec"
+        "signed-selection-target-0ec",
+        "corrected-native-selection-preflight-and-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21937,6 +21952,16 @@
         "dark",
         "light"
       ]
+    },
+    "currentOrdinaryExternalD9FD": {
+      "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "readiness": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-external-on-demand/proof.json",
+        "bytes": 3159,
+        "sha256": "1bc244e63e7134faeab8e96029fa3bc898d18dc72a5f94ccde6ec1a050bf34eb"
+      },
+      "liveAcceptanceVerified": false,
+      "selectionSpecificPermissionDenialVerified": false
     }
   },
   "currentSignedSourceVerification": {
