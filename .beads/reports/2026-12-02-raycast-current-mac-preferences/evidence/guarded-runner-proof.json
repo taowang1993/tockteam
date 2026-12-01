@@ -1,0 +1,99 @@
+{
+  "schema": "tockteam-c6-preference-runner-bindings-v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "commandWithFreshInteractiveApproval": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--experimental-strip-types",
+    "/private/var/tmp/tockteam-preferences-module-bindings.noindex-yG8JTrnc/run-reviewed-mac-preferences.mjs",
+    "--run-owned-combined-session",
+    "--package-acceptance",
+    "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/detached/package-result.json",
+    "--package-acceptance-sha256",
+    "3b63bdf60a7ae9332e33c6d245f76de8f83a352cac69e48ab24c8e21885cab88",
+    "--playwright-module",
+    "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "--profile-prepared",
+    "/private/tmp/raycast-packaged-desktop.noindex-mRgFDe/operator-profile-prepared.json",
+    "--profile-prepared-sha256",
+    "4b81059894025cb7cd414b9524e056bf79607b5d9fabac88ba0962c74d8e0919",
+    "--profile-capture",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/preferences-fallback-fixture-refresh.noindex-MnPRTxln/operator-root-capture.json",
+    "--profile-capture-sha256",
+    "432ca04bf7af830831871ac39617312653efd217ae42413ea4a6bb7ba5f1a052",
+    "--profile-inspection",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/preferences-fallback-fixture-refresh.noindex-MnPRTxln/operator-profile-inspection.json",
+    "--profile-inspection-sha256",
+    "970f14d3a74102b6241750245f55938f2f0b2ce9b1096102a1430557c0596336",
+    "--installation-reference-file",
+    "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/installation-reference.json",
+    "--installation-reference-file-sha256",
+    "27b08a31807b597ba92e0d10f99be49fec23c73394962b833e3681cb006ac0c0"
+  ],
+  "launcher": {
+    "path": "/private/var/tmp/tockteam-preferences-module-bindings.noindex-yG8JTrnc/run-reviewed-mac-preferences.mjs",
+    "bytes": 2941,
+    "sha256": "a7a149c2c0cc9de7fe80794df1899373835627199072609ac728aa6ed4c3dc21"
+  },
+  "sourceReadiness": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/current-preferences-ready.json",
+    "bytes": 6734,
+    "sha256": "936cb53894a2d9dffb00e90b5a8ee2b1026087c7fd3c02c599e3c32b4a9498bd"
+  },
+  "modulePins": [
+    {
+      "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-current-preferences-and-fallback.mjs",
+      "bytes": 71621,
+      "sha256": "e9ce382b03a59cafe32f64d5349748d1e9089e5ad2df299bb03b66386c5a21be"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-operator-search-fallback.mjs",
+      "bytes": 17823,
+      "sha256": "4234e4e9ae69f29287d97cc1fc2230223247cbd578b215db2fc3df7df70f4541"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/read-current-ipad-package.mjs",
+      "bytes": 4113,
+      "sha256": "5869917ed3b70e3777c20721f2c470bffafcbdd54224309aef10a25eceab8ece"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/source/scripts/trusted-raycast-process.mjs",
+      "bytes": 14563,
+      "sha256": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-ed10.noindex-zyWbfLP1/source/scripts/raycast-private-bundle.mjs",
+      "bytes": 13735,
+      "sha256": "b8a5f4e6e8f897061863cb53c0e0fb06eb891160b5029c551b487c117f2c5f3b"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-bundle.mjs",
+      "bytes": 13735,
+      "sha256": "b8a5f4e6e8f897061863cb53c0e0fb06eb891160b5029c551b487c117f2c5f3b"
+    }
+  ],
+  "importChangesRejected": [
+    {
+      "module": "direct.mjs",
+      "hadSameByteCount": true,
+      "ordinaryImportReadEditedBytes": true,
+      "guardedImportRejected": true
+    },
+    {
+      "module": "nested.mjs",
+      "hadSameByteCount": true,
+      "ordinaryImportReadEditedBytes": true,
+      "guardedImportRejected": true
+    }
+  ],
+  "reviewedImportFixtureAccepted": true,
+  "freshInputReadbackPassed": true,
+  "fileFixtures": 6,
+  "noninteractiveRefusalPassed": true,
+  "stagedCopyPreserved": true,
+  "oldFileFolderAndAppChoicesCarriedForward": true,
+  "appLaunched": false,
+  "copyClaimed": false,
+  "approvalUsed": false,
+  "physicalKeysVerified": false,
+  "spokenVoiceOverVerified": false
+}

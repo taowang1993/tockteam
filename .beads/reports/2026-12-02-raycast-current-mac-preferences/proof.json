@@ -156,5 +156,52 @@
       "sha256": "67097257212c201bd4cacf9ea8bbaa78a6b1a349eb547f7f49cfe991317c521a"
     }
   ],
-  "itemsClosed": 0
+  "itemsClosed": 0,
+  "reviewedRunner": {
+    "fixture": {
+      "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/prepared-preferences-copy-reconciled.json",
+      "sha256": "eab25cf3658083fd842fadcac024e46f1bfd493fc64cba94376514dada573208",
+      "bytes": 2368
+    },
+    "entry": {
+      "path": ".beads/reports/2026-12-02-raycast-current-mac-preferences/evidence/run-reviewed-mac-preferences.mjs",
+      "sha256": "a7a149c2c0cc9de7fe80794df1899373835627199072609ac728aa6ed4c3dc21",
+      "bytes": 2941
+    },
+    "moduleBinding": {
+      "path": ".beads/reports/2026-12-02-raycast-current-mac-preferences/evidence/guarded-runner-proof.json",
+      "sha256": "cee943d35631b676488b47a8d50e061bd8d26febf4cce91ea44381c32ebc2d88",
+      "bytes": 4484
+    },
+    "preparation": {
+      "path": ".beads/reports/2026-12-02-raycast-current-mac-preferences/evidence/reviewed-runner-readiness.json",
+      "sha256": "a92a990e6815554d52a3a0acf5ccde90eb517fd0bdedfac7a317394143f48d5b",
+      "bytes": 8649
+    },
+    "verification": {
+      "path": ".beads/reports/2026-12-02-raycast-current-mac-preferences/evidence/reviewed-runner-processes.json",
+      "sha256": "a068931865c5637d446cfde69188c65f43d20383fecdc0171f2811ad73fdb348",
+      "bytes": 2113
+    },
+    "noninteractiveRefusal": {
+      "path": ".beads/reports/2026-12-02-raycast-current-mac-preferences/evidence/reviewed-runner-refusal.log.gz",
+      "sha256": "c12a3aa54998436cb5f18c9199dc58000c3fe65bc4d26b45c923344af9bc3b62",
+      "bytes": 113
+    },
+    "originalInputReadback": {
+      "path": "/private/var/tmp/tockteam-preferences-module-bindings.noindex-yG8JTrnc/guarded-input-readback.json",
+      "sha256": "c34e22dde279dd9013791cd65d84e516904944a770df029c98c2dea22804f128",
+      "bytes": 3224
+    },
+    "earlierProcessReceipt": {
+      "path": ".beads/reports/2026-12-02-raycast-current-mac-preferences/evidence/reviewed-runner-initial-processes.json",
+      "sha256": "e1dca771a9ecafe974eaf7efe8671470964148db3168d25a51f2518e20369846",
+      "bytes": 1635
+    },
+    "earlierFixtureRetirement": {
+      "path": ".beads/reports/2026-12-02-raycast-current-mac-preferences/evidence/reviewed-runner-initial-cleanup.json",
+      "sha256": "f175d94920a86ce05c6992ebaed4c39e30d62a7eed06469d6f8f64cf857649b9",
+      "bytes": 98
+    }
+  }
 }

@@ -1,0 +1,64 @@
+{
+  "phase": "preferences-module-binding",
+  "configDigest": "6a7e26d91e86c19d7d5bdd87592628e04a1558ed2d98eb4c36290a23fcc1ab97",
+  "worker": "/private/var/tmp/tockteam-preferences-module-bindings.noindex-yG8JTrnc/verify-reviewed-preference-runner.mjs",
+  "workerSha256": "913abe5f5a13325aec11f307cf812462dcc50933b98ff60537645b0b505bcd14",
+  "arguments": [],
+  "started": "2026-12-01T19:15:05.004Z",
+  "ended": "2026-12-01T19:15:39.304Z",
+  "folder": "/private/var/tmp/tockteam-preferences-module-bindings.noindex-yG8JTrnc/run-preferences-module-binding-iC48Ow",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-6bJtci",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 46509,
+      "ppid": 46500,
+      "pgid": 46509,
+      "start": "Wed Dec  2 03:15:05 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 46521,
+      "ppid": 46509,
+      "pgid": 46509,
+      "start": "Wed Dec  2 03:15:05 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 46534,
+      "ppid": 46521,
+      "pgid": 46509,
+      "start": "Wed Dec  2 03:15:05 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 46809,
+      "ppid": 46521,
+      "pgid": 46509,
+      "start": "Wed Dec  2 03:15:38 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 46819,
+      "ppid": 46509,
+      "pgid": 46509,
+      "start": "Wed Dec  2 03:15:38 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-preferences-module-bindings.noindex-yG8JTrnc/run-preferences-module-binding-iC48Ow/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-preferences-module-bindings.noindex-yG8JTrnc/run-preferences-module-binding-iC48Ow/stderr.log"
+}
