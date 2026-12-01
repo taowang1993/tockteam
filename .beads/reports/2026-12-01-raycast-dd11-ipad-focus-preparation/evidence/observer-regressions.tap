@@ -1,0 +1,132 @@
+TAP version 13
+# Subtest: Return opens the Form Date calendar and Escape restores its input focus
+ok 1 - Return opens the Form Date calendar and Escape restores its input focus
+  ---
+  duration_ms: 44.082125
+  type: 'test'
+  ...
+# Subtest: Escape on a calendar opened without the recorded Return does not pass
+ok 2 - Escape on a calendar opened without the recorded Return does not pass
+  ---
+  duration_ms: 5.627333
+  type: 'test'
+  ...
+# Subtest: numeric Escape keeps the Form open, and a delivered repeat is recorded separately
+ok 3 - numeric Escape keeps the Form open, and a delivered repeat is recorded separately
+  ---
+  duration_ms: 6.358292
+  type: 'test'
+  ...
+# Subtest: numeric Escape needs a trusted fresh key in the same open date control with unchanged value
+    # Subtest: untrusted
+    ok 1 - untrusted
+      ---
+      duration_ms: 4.911375
+      type: 'test'
+      ...
+    # Subtest: repeat without a first press
+    ok 2 - repeat without a first press
+      ---
+      duration_ms: 5.1185
+      type: 'test'
+      ...
+    # Subtest: other control
+    ok 3 - other control
+      ---
+      duration_ms: 5.337542
+      type: 'test'
+      ...
+    # Subtest: changed value
+    ok 4 - changed value
+      ---
+      duration_ms: 5.031208
+      type: 'test'
+      ...
+    1..4
+ok 4 - numeric Escape needs a trusted fresh key in the same open date control with unchanged value
+  ---
+  duration_ms: 20.764292
+  type: 'test'
+  ...
+# Subtest: the Actions shortcut needs the prior calendar observations
+ok 5 - the Actions shortcut needs the prior calendar observations
+  ---
+  duration_ms: 3.904167
+  type: 'test'
+  ...
+# Subtest: the Actions shortcut, searched date action and Cancel preserve the expected focus
+ok 6 - the Actions shortcut, searched date action and Cancel preserve the expected focus
+  ---
+  duration_ms: 11.196709
+  type: 'test'
+  ...
+# Subtest: Cancel needs an Enter followed by a trusted keyboard activation
+    # Subtest: no click
+    ok 1 - no click
+      ---
+      duration_ms: 6.3165
+      type: 'test'
+      ...
+    # Subtest: mouse click
+    ok 2 - mouse click
+      ---
+      duration_ms: 5.416292
+      type: 'test'
+      ...
+    # Subtest: synthetic click
+    ok 3 - synthetic click
+      ---
+      duration_ms: 4.506375
+      type: 'test'
+      ...
+    # Subtest: click after a repeat
+    ok 4 - click after a repeat
+      ---
+      duration_ms: 4.312708
+      type: 'test'
+      ...
+    # Subtest: click after another key
+    ok 5 - click after another key
+      ---
+      duration_ms: 4.38425
+      type: 'test'
+      ...
+    1..5
+ok 7 - Cancel needs an Enter followed by a trusted keyboard activation
+  ---
+  duration_ms: 25.19925
+  type: 'test'
+  ...
+# Subtest: Cancel on a different date picker does not count
+ok 8 - Cancel on a different date picker does not count
+  ---
+  duration_ms: 4.601375
+  type: 'test'
+  ...
+# Subtest: synthetic keys and a calendar closing with focus elsewhere do not pass
+ok 9 - synthetic keys and a calendar closing with focus elsewhere do not pass
+  ---
+  duration_ms: 3.479167
+  type: 'test'
+  ...
+# Subtest: the host accepts steps only from its isolated world and in order
+ok 10 - the host accepts steps only from its isolated world and in order
+  ---
+  duration_ms: 0.287917
+  type: 'test'
+  ...
+# Subtest: the Form and Actions observations use the current date controls and Escape behavior
+ok 11 - the Form and Actions observations use the current date controls and Escape behavior
+  ---
+  duration_ms: 112.895083
+  type: 'test'
+  ...
+1..11
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 699.986875
