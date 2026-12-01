@@ -453,6 +453,21 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
     await presetGroup.getByRole('button', { name: 'Cancel', exact: true }).click()
     await presetGroup.waitFor({ state: 'detached' })
 
+    phase('date-controls-actions-panel-cancel')
+    const actionPanel = page.getByRole('dialog', { name: 'Extension Actions', exact: true })
+    await page.getByRole('button', { name: 'Actions', exact: true }).click()
+    const panelDate = actionPanel.getByRole('option', { name: 'Pick a Date', exact: true })
+    await panelDate.click()
+    const panelDateGroup = actionPanel.getByRole('group', { name: 'Pick a Date', exact: true })
+    await pickerExpression(panelDateGroup).fill('tomorow at 10am')
+    await panelDateGroup.getByText('No Matching Dates', { exact: true }).waitFor({ state: 'visible' })
+    await panelDateGroup.getByRole('button', { name: 'Cancel', exact: true }).click()
+    await panelDateGroup.waitFor({ state: 'detached' })
+    assert.equal(await panelDate.evaluate(button => document.activeElement === button), true)
+    assert.deepEqual(await readResult(), trailingRecord, 'Cancel inside Actions leaves the date callback unchanged')
+    await page.keyboard.press('Escape')
+    await actionPanel.waitFor({ state: 'hidden' })
+
     const pickExpressions = []
     const tomorrow = expectedDay(expected.tomorrow)
     const localTime = [...expected.tomorrow, 8, 30, 15, 123]
@@ -473,7 +488,7 @@ export async function runDateControlsProof(page, { fixtures, phase, shot, active
       pickExpressions.push({ phrase, ...record })
       assertSingleChild(child)
     }
-    currentExpressions = { bareDuration: { phrase: bareDuration, ...durationRecord }, trailingClock: { phrase: trailingClock, ...trailingRecord }, pickExpressions, weekdays, rejected: ambiguous }
+    currentExpressions = { bareDuration: { phrase: bareDuration, ...durationRecord }, trailingClock: { phrase: trailingClock, ...trailingRecord }, pickExpressions, weekdays, rejected: ambiguous, actionsPanelCancelRestoredFocus: true }
   }
 
   await finishToSearch()

@@ -12,6 +12,7 @@ export type UserRaycastDateControlOptions = {
   choose(value: string | null): boolean
   changed(): void
   commitDraftOnLeave?: boolean
+  popupBottomBoundary?: HTMLElement
 }
 export type UserRaycastDateControl = { control: HTMLInputElement; update(): void; open(): void; reset(): void; commit(): boolean; error(): string | undefined; dispose(): void }
 
@@ -105,7 +106,7 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
     if (!disposed) { reset(); update(); if (restore && enabled()) control.focus() }
     return true
   }
-  const placeCalendar = () => placeUserRaycastFieldPopup(line, editor, 400, 420, 'left')
+  const placeCalendar = () => placeUserRaycastFieldPopup(line, editor, 400, 420, 'left', options.popupBottomBoundary)
   const dateCalendar = createUserRaycastCalendar(document, {
     label: options.label, context, value: read, fullDay: () => input.type === 'date', current: enabled, disabled: options.disabled,
     choose: value => select({ id: 'calendar', title: display(value), value }), close, reposition: placeCalendar,
@@ -150,7 +151,7 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
       list.append(button); buttons.push(button)
     }
     status.textContent = choices.length ? '' : 'No Matching Dates'; status.hidden = Boolean(choices.length); highlight()
-    placeUserRaycastFieldPopup(line, panel, 400, 320, 'left')
+    placeUserRaycastFieldPopup(line, panel, 400, 320, 'left', options.popupBottomBoundary)
   }
   const open = (): void => {
     if (!enabled()) return

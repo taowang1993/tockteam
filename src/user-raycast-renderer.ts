@@ -1031,7 +1031,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (action.props.pickDateType === undefined) return runAction(id, sessionId, submitForm, isVisible)
     if (actionPending || active?.sessionId !== sessionId || !control.isConnected || control.closest('[hidden], [inert], [aria-hidden="true"]') || isVisible && !isVisible()) return
     closeDatePicker?.()
-    const revision = active.revision, type = action.props.pickDateType, group = document.createElement('div'), label = document.createElement('label'), caption = document.createElement('span'), input = document.createElement('input'), error = document.createElement('p'), actions = document.createElement('div')
+    const revision = active.revision, type = action.props.pickDateType, group = document.createElement('div'), label = document.createElement('label'), caption = document.createElement('span'), input = document.createElement('input'), error = document.createElement('p'), footer = document.createElement('div'), actions = document.createElement('div')
     let fullDay = false, dateControl: UserRaycastDateControl | undefined
     group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Pick a Date'); group.className = 'flex min-w-0 flex-col gap-2 rounded-md border border-border bg-surface p-3'; group.dataset.dateActionPicker = 'true'
     caption.textContent = type === 'date' ? 'Date' : 'Date and Time'; label.className = 'flex min-w-0 flex-col gap-1 text-sm text-foreground'
@@ -1049,7 +1049,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       dateControl?.reset(); dateControl?.update(); validate()
     })
     allDay.input.setAttribute('aria-label', 'All Day'); allDay.setHidden(type === 'date'); allDay.input.disabled = type === 'date'
-    actions.className = 'flex flex-wrap gap-2'; label.append(caption, input); group.append(label, allDay.element, error, actions)
+    footer.className = 'flex min-w-0 flex-col gap-2'; actions.className = 'flex flex-wrap gap-2'
+    label.append(caption, input); footer.append(allDay.element, error, actions); group.append(label, footer)
     const current = () => !disposed && active?.sessionId === sessionId && active.revision === revision && group.isConnected && control.isConnected && !control.closest('[hidden], [inert], [aria-hidden="true"]') && (!isVisible || isVisible())
     const dismiss = () => { const restore = current(); dateControl?.dispose(); group.remove(); if (closeDatePicker === dismiss) closeDatePicker = undefined; if (restore) control.focus() }; closeDatePicker = dismiss
     const read = (): string => {
@@ -1070,6 +1071,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       choose: value => { if (!current()) return false; void send(value).catch(failure => { if (!disposed && active?.sessionId === sessionId) setFeedback(failure instanceof Error ? failure.message : String(failure), 'alert') }); return true },
       changed() {},
       commitDraftOnLeave: false,
+      popupBottomBoundary: footer,
     })
     label.htmlFor = dateControl.control.id
     group.addEventListener('keydown', event => {
