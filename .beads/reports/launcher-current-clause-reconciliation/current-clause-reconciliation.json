@@ -7152,6 +7152,22 @@
         "sha256": "ea4701523b0bf1b506c598006e68dd738b601a1876899de6269a4897cfc3fc10"
       },
       "limit": "The current installed matrix, normal release identity and live acceptance remain open."
+    },
+    "corrected-artwork-current-controlled-installed-matrix": {
+      "sourceRevision": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "clauses": [
+        128,
+        129,
+        130
+      ],
+      "tier": "controlled-isolated-installed-mac",
+      "status": "exact-archive-controlled-installed-verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/proof.json",
+        "bytes": 24939,
+        "sha256": "cc5dd2553e3287acb73f1a97d13d060b237e8c2b3800547f0874e135d08763eb"
+      },
+      "limit": "Controlled scope uses a detached application identity, the exact corrected archive, disposable profiles, and app-scoped input. Physical interaction, native macOS permission/behavior, live provider acceptance, and normal release signing remain open."
     }
   },
   "clauses": [
@@ -16881,7 +16897,8 @@
         "current-dd11-coordinated-source-build-and-notices",
         "current-dd11-source-citations",
         "current-signed-release-records-dd113547",
-        "corrected-artwork-current-source-and-signed-package"
+        "corrected-artwork-current-source-and-signed-package",
+        "corrected-artwork-current-controlled-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16979,7 +16996,8 @@
         "current-dd11-coordinated-source-build-and-notices",
         "current-dd11-inactive-installed-command-scenarios",
         "current-signed-release-records-dd113547",
-        "corrected-artwork-current-source-and-signed-package"
+        "corrected-artwork-current-source-and-signed-package",
+        "corrected-artwork-current-controlled-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17072,7 +17090,8 @@
         "current-dd11-coordinated-source-build-and-notices",
         "current-dd11-source-citations",
         "current-signed-release-records-dd113547",
-        "corrected-artwork-current-source-and-signed-package"
+        "corrected-artwork-current-source-and-signed-package",
+        "corrected-artwork-current-controlled-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21876,8 +21895,14 @@
         "bytes": 5798,
         "sha256": "ea4701523b0bf1b506c598006e68dd738b601a1876899de6269a4897cfc3fc10"
       },
-      "controlledInstalledMatrixVerified": false,
-      "namedCitedCases": 250
+      "controlledInstalledMatrixVerified": true,
+      "namedCitedCases": 250,
+      "controlledInstalledMatrixProof": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/proof.json",
+        "bytes": 24939,
+        "sha256": "cc5dd2553e3287acb73f1a97d13d060b237e8c2b3800547f0874e135d08763eb"
+      },
+      "installedArtworkVerified": true
     }
   },
   "currentSignedSourceVerification": {

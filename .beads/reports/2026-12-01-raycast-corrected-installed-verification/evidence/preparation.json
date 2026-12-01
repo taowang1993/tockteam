@@ -1,0 +1,71 @@
+{
+  "phase": "prepare-corrected-matrix-copy",
+  "configDigest": "7d4147bf0c91227cc5f60162b5934deb397a20746649f939b5fcc5a1c26b3f7a",
+  "worker": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/installed-matrix/make-inactive-matrix-copy-retry.mjs",
+  "workerSha256": "30a88f3b0c12af62e58d6322dade6bc394a7506fb1037a45bb7e4962471a9c95",
+  "arguments": [],
+  "started": "2026-12-01T07:51:28.645Z",
+  "ended": "2026-12-01T07:54:49.810Z",
+  "folder": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/installed-matrix/run-prepare-corrected-matrix-copy-UYxbrF",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-MtkCAF",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 54670,
+      "ppid": 54661,
+      "pgid": 54670,
+      "start": "Tue Dec  1 15:51:28 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 54674,
+      "ppid": 54670,
+      "pgid": 54670,
+      "start": "Tue Dec  1 15:51:28 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 55250,
+      "ppid": 54670,
+      "pgid": 54670,
+      "start": "Tue Dec  1 15:52:16 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 55814,
+      "ppid": 54670,
+      "pgid": 54670,
+      "start": "Tue Dec  1 15:53:14 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 56046,
+      "ppid": 54670,
+      "pgid": 54670,
+      "start": "Tue Dec  1 15:53:40 2026",
+      "program": "/bin/sh"
+    },
+    {
+      "pid": 56048,
+      "ppid": 56046,
+      "pgid": 54670,
+      "start": "Tue Dec  1 15:53:40 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/installed-matrix/run-prepare-corrected-matrix-copy-UYxbrF/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/installed-matrix/run-prepare-corrected-matrix-copy-UYxbrF/stderr.log"
+}

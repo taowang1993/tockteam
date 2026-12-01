@@ -1,0 +1,640 @@
+{
+  "schema": "tockteam-corrected-installed-verification/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "signedCandidate": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/signed-package.json",
+    "bytes": 7140,
+    "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+  },
+  "sourceSha256": "5456a63e8df4d934de238df8aeb7405441fc6fa782dfb80baedad0a80b03a3d4",
+  "detachedPackage": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/installed-matrix/verification-package.noindex-FztOKh/package-result.json",
+    "bytes": 3145,
+    "sha256": "d55b2246264faa2396c566377b176a0828ca5c85ec7a61ddbc8a987845320d4a"
+  },
+  "detachedPackageRemoved": true,
+  "commands": 15,
+  "artwork": true,
+  "observed": [
+    {
+      "scene": "bundled",
+      "commands": [
+        "can-i-use",
+        "google-translate",
+        "kaomoji-search"
+      ],
+      "sessions": 2,
+      "observedProcesses": 253,
+      "sourceArchiveMatched": true,
+      "installRemoved": true,
+      "observedChecks": null
+    },
+    {
+      "scene": "views",
+      "commands": [
+        "google-chrome/search-tab",
+        "google-translate/translate",
+        "kill-process/index",
+        "visual-studio-code-recent-projects/index"
+      ],
+      "sessions": 1,
+      "observedProcesses": 195,
+      "sourceArchiveMatched": true,
+      "installRemoved": true,
+      "observedChecks": null
+    },
+    {
+      "scene": "guards",
+      "commands": [
+        "brew/services-menu",
+        "color-picker/pick-color",
+        "google-chrome/new-window",
+        "google-translate/instant-translate-copy",
+        "notion/search-page",
+        "slack/search",
+        "spotify-player/nowPlayingMenuBar"
+      ],
+      "sessions": 1,
+      "observedProcesses": 217,
+      "sourceArchiveMatched": true,
+      "installRemoved": true,
+      "observedChecks": null
+    },
+    {
+      "scene": "color",
+      "commands": [
+        "color-picker/menu-bar"
+      ],
+      "sessions": 1,
+      "observedProcesses": 176,
+      "sourceArchiveMatched": true,
+      "installRemoved": true,
+      "observedChecks": null
+    },
+    {
+      "scene": "artwork",
+      "commands": [
+        "dark-asset"
+      ],
+      "sessions": 1,
+      "observedProcesses": 217,
+      "sourceArchiveMatched": true,
+      "installRemoved": true,
+      "observedChecks": {
+        "fixtures": {
+          "installationId": "legacy",
+          "digest": "e3d64b0979bbe06461b3019ac7f5a2ab65c84576f375a961fd87f0a2793902cc",
+          "command": "dark-asset",
+          "title": "Dark Asset Verification",
+          "extensionTitle": "Dark Asset Verification",
+          "sourceSeal": {
+            "schemaVersion": 1,
+            "sha256": "5e07629cb3ab8752073bb6ec7ac4ebfc6f0ef380c07ce46fc66aa527ddab8d8f",
+            "files": 4,
+            "directories": 2,
+            "symlinks": 0,
+            "bytes": 1454
+          }
+        },
+        "appearance": {
+          "id": "default-dark",
+          "activeId": null,
+          "fallbackTheme": "dark"
+        },
+        "flow": {
+          "child": "94061:Tue Dec  1 16:31:59 2026",
+          "children": [
+            "94061:Tue Dec  1 16:31:59 2026"
+          ],
+          "modeSequence": [
+            "light",
+            "dark",
+            "light"
+          ],
+          "observations": [
+            {
+              "mode": "light",
+              "focusRetained": true,
+              "selected": [
+                "Automatic",
+                "Explicit"
+              ],
+              "optionSelected": [
+                "Automatic",
+                "Explicit"
+              ],
+              "rendered": [
+                {
+                  "location": "selected-chip",
+                  "label": "Automatic",
+                  "effectiveAsset": "assets/tile.svg",
+                  "renderedSVGSourceSha256": "ae8558ad8b33c26b536c7d2d9bc09f9745894350f223f3ac33dcd965b810dac8"
+                },
+                {
+                  "location": "selected-chip",
+                  "label": "Explicit",
+                  "effectiveAsset": "assets/tile.svg",
+                  "renderedSVGSourceSha256": "ae8558ad8b33c26b536c7d2d9bc09f9745894350f223f3ac33dcd965b810dac8"
+                },
+                {
+                  "location": "option",
+                  "label": "Automatic",
+                  "effectiveAsset": "assets/tile.svg",
+                  "renderedSVGSourceSha256": "ae8558ad8b33c26b536c7d2d9bc09f9745894350f223f3ac33dcd965b810dac8"
+                },
+                {
+                  "location": "option",
+                  "label": "Explicit",
+                  "effectiveAsset": "assets/tile.svg",
+                  "renderedSVGSourceSha256": "ae8558ad8b33c26b536c7d2d9bc09f9745894350f223f3ac33dcd965b810dac8"
+                }
+              ]
+            },
+            {
+              "mode": "dark",
+              "focusRetained": true,
+              "selected": [
+                "Automatic",
+                "Explicit"
+              ],
+              "optionSelected": [
+                "Automatic",
+                "Explicit"
+              ],
+              "rendered": [
+                {
+                  "location": "selected-chip",
+                  "label": "Automatic",
+                  "effectiveAsset": "assets/tile@dark.svg",
+                  "renderedSVGSourceSha256": "72e3a97177a6d80dc9eb7b7583115f8cd69151764c4a54b2a919524d7c24203c"
+                },
+                {
+                  "location": "selected-chip",
+                  "label": "Explicit",
+                  "effectiveAsset": "assets/tile.svg",
+                  "renderedSVGSourceSha256": "ae8558ad8b33c26b536c7d2d9bc09f9745894350f223f3ac33dcd965b810dac8"
+                },
+                {
+                  "location": "option",
+                  "label": "Automatic",
+                  "effectiveAsset": "assets/tile@dark.svg",
+                  "renderedSVGSourceSha256": "72e3a97177a6d80dc9eb7b7583115f8cd69151764c4a54b2a919524d7c24203c"
+                },
+                {
+                  "location": "option",
+                  "label": "Explicit",
+                  "effectiveAsset": "assets/tile.svg",
+                  "renderedSVGSourceSha256": "ae8558ad8b33c26b536c7d2d9bc09f9745894350f223f3ac33dcd965b810dac8"
+                }
+              ]
+            },
+            {
+              "mode": "light",
+              "focusRetained": true,
+              "selected": [
+                "Automatic",
+                "Explicit"
+              ],
+              "optionSelected": [
+                "Automatic",
+                "Explicit"
+              ],
+              "rendered": [
+                {
+                  "location": "selected-chip",
+                  "label": "Automatic",
+                  "effectiveAsset": "assets/tile.svg",
+                  "renderedSVGSourceSha256": "ae8558ad8b33c26b536c7d2d9bc09f9745894350f223f3ac33dcd965b810dac8"
+                },
+                {
+                  "location": "selected-chip",
+                  "label": "Explicit",
+                  "effectiveAsset": "assets/tile.svg",
+                  "renderedSVGSourceSha256": "ae8558ad8b33c26b536c7d2d9bc09f9745894350f223f3ac33dcd965b810dac8"
+                },
+                {
+                  "location": "option",
+                  "label": "Automatic",
+                  "effectiveAsset": "assets/tile.svg",
+                  "renderedSVGSourceSha256": "ae8558ad8b33c26b536c7d2d9bc09f9745894350f223f3ac33dcd965b810dac8"
+                },
+                {
+                  "location": "option",
+                  "label": "Explicit",
+                  "effectiveAsset": "assets/tile.svg",
+                  "renderedSVGSourceSha256": "ae8558ad8b33c26b536c7d2d9bc09f9745894350f223f3ac33dcd965b810dac8"
+                }
+              ]
+            }
+          ],
+          "windowBefore": {
+            "succeeded": true,
+            "pid": 92504,
+            "executable": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZpO1uF/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+            "id": 2,
+            "bounds": {
+              "x": 381,
+              "y": 146,
+              "width": 750,
+              "height": 475
+            },
+            "content": {
+              "x": 381,
+              "y": 146,
+              "width": 750,
+              "height": 475
+            },
+            "focused": false,
+            "focusable": false,
+            "visible": true,
+            "applicationFocusedWindows": 0
+          },
+          "windowAfter": {
+            "succeeded": true,
+            "pid": 92504,
+            "executable": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZpO1uF/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+            "id": 2,
+            "bounds": {
+              "x": 381,
+              "y": 146,
+              "width": 750,
+              "height": 475
+            },
+            "content": {
+              "x": 381,
+              "y": 146,
+              "width": 750,
+              "height": 475
+            },
+            "focused": false,
+            "focusable": false,
+            "visible": true,
+            "applicationFocusedWindows": 0
+          },
+          "childRetiredByBackNavigation": true,
+          "capture": {
+            "file": "dark-asset-dark.png",
+            "mode": "dark",
+            "bytes": 461150,
+            "sha256": "78f2d4552856470680af1486d361d69e414958f21cefd20b7b8976b1be1795fc"
+          },
+          "productionThemeMechanism": "window.dshDesktop.syncLauncherTheme",
+          "focusRetained": true,
+          "selectionsRetained": true,
+          "privateDOM": {
+            "filesystemPaths": 0,
+            "processFlags": 0
+          }
+        },
+        "childWitnesses": [
+          {
+            "pid": 94061,
+            "parent": 92504,
+            "group": 94061,
+            "birth": "Tue Dec  1 16:31:59 2026",
+            "command": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZpO1uF/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZpO1uF/transition.noindex/user-data/tmp/tockteam-user-raycast-yoMFoE/child.mjs"
+          }
+        ]
+      }
+    }
+  ],
+  "observations": 6,
+  "processRetirements": 1058,
+  "profilesRemoved": 5,
+  "temporaryAppRemoved": true,
+  "preparedIpadPreserved": true,
+  "signedSourcePreserved": true,
+  "handlersMatched": true,
+  "physicalAccepted": false,
+  "nativeAccepted": false,
+  "releaseIdentityAccepted": false,
+  "wholeGoalComplete": false,
+  "captures": [
+    {
+      "file": "packaged-bundled-google-translate.png",
+      "sha256": "c69c5f89daf4e0b47cbaed95e09db2a821138eb14fdd3138183f6852f89d36c4",
+      "bytes": 458853,
+      "priorBytesMatched": false,
+      "scene": "bundled"
+    },
+    {
+      "file": "packaged-bundled-kaomoji.png",
+      "sha256": "7616404b0b46a0b134ee5ce90a252dc79b38bce5c7b1612f2144588b7e71b88a",
+      "bytes": 460298,
+      "priorBytesMatched": true,
+      "scene": "bundled"
+    },
+    {
+      "file": "packaged-bundled-can-i-use.png",
+      "sha256": "f52df0af7bde591c9115ce3bec482395658ad38e42e08d8f4b517f37fbf613a8",
+      "bytes": 706690,
+      "priorBytesMatched": false,
+      "scene": "bundled"
+    },
+    {
+      "file": "reviewed-google-chrome.png",
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14",
+      "bytes": 440543,
+      "priorBytesMatched": true,
+      "scene": "views"
+    },
+    {
+      "file": "reviewed-google-translate.png",
+      "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f",
+      "bytes": 478336,
+      "priorBytesMatched": false,
+      "scene": "views"
+    },
+    {
+      "file": "reviewed-kill-process.png",
+      "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f",
+      "bytes": 444190,
+      "priorBytesMatched": true,
+      "scene": "views"
+    },
+    {
+      "file": "reviewed-visual-studio-code-recent-projects.png",
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5",
+      "bytes": 471432,
+      "priorBytesMatched": true,
+      "scene": "views"
+    },
+    {
+      "file": "dark-asset-dark.png",
+      "sha256": "78f2d4552856470680af1486d361d69e414958f21cefd20b7b8976b1be1795fc",
+      "bytes": 461150,
+      "priorBytesMatched": false,
+      "scene": "artwork"
+    }
+  ],
+  "artifacts": {
+    "installed-sequence.json": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/installed-sequence.json",
+      "bytes": 6905,
+      "sha256": "25b78d95bb723279629ac082926b313a1ee7113dd6f62bbd9250e49eb7d6e980"
+    },
+    "admission.json": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/admission.json",
+      "bytes": 15683,
+      "sha256": "2de2f2f1db0aa2a4b1695270f6e903f2c66aab44384532c3e49c6bccf71c722a"
+    },
+    "detached-package.json": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/detached-package.json",
+      "bytes": 3145,
+      "sha256": "d55b2246264faa2396c566377b176a0828ca5c85ec7a61ddbc8a987845320d4a"
+    },
+    "preparation.json": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/preparation.json",
+      "bytes": 2146,
+      "sha256": "0a40e23c07f30856ca91b32e436c1775570013abfcd9fce5b7d6231774c18b38"
+    },
+    "packaged-bundled-google-translate.png": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/packaged-bundled-google-translate.png",
+      "bytes": 458853,
+      "sha256": "c69c5f89daf4e0b47cbaed95e09db2a821138eb14fdd3138183f6852f89d36c4"
+    },
+    "packaged-bundled-kaomoji.png": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/packaged-bundled-kaomoji.png",
+      "bytes": 460298,
+      "sha256": "7616404b0b46a0b134ee5ce90a252dc79b38bce5c7b1612f2144588b7e71b88a"
+    },
+    "packaged-bundled-can-i-use.png": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/packaged-bundled-can-i-use.png",
+      "bytes": 706690,
+      "sha256": "f52df0af7bde591c9115ce3bec482395658ad38e42e08d8f4b517f37fbf613a8"
+    },
+    "bundled-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/bundled-result.json",
+      "bytes": 79542,
+      "sha256": "64fd75d11cd75577f0a50ad5b07fd0f2bd7979b8d6c5007b0ff010d01cd56786"
+    },
+    "bundled-processes.json": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/bundled-processes.json",
+      "bytes": 42938,
+      "sha256": "8236196da37e298abd6de1a8fd3f90e8e92c5cd51f29533f9a18fbae40918812"
+    },
+    "reviewed-google-chrome.png": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/reviewed-google-chrome.png",
+      "bytes": 440543,
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14"
+    },
+    "reviewed-google-translate.png": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/reviewed-google-translate.png",
+      "bytes": 478336,
+      "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f"
+    },
+    "reviewed-kill-process.png": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/reviewed-kill-process.png",
+      "bytes": 444190,
+      "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f"
+    },
+    "reviewed-visual-studio-code-recent-projects.png": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/reviewed-visual-studio-code-recent-projects.png",
+      "bytes": 471432,
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5"
+    },
+    "views-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/views-result.json",
+      "bytes": 53824,
+      "sha256": "26003498f3439d35273234dca59980ea8f5a9210b47b92d84f15ea9ca99c6be8"
+    },
+    "views-processes.json": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/views-processes.json",
+      "bytes": 32846,
+      "sha256": "cc682d57447e662fae1317297b41f7d77a830528750f693cbe16ca4a061227d2"
+    },
+    "guards-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+      "bytes": 73470,
+      "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412"
+    },
+    "guards-processes.json": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-processes.json",
+      "bytes": 35172,
+      "sha256": "ab3ee3de2b630e1f3e8eaabdaf47bb682943abe23e3f56be0d443d979f809bd1"
+    },
+    "color-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/color-result.json",
+      "bytes": 37120,
+      "sha256": "eba43eaab955dea81340f478e46602eb5c926fa5ec768cb426a2d6af2f4d988a"
+    },
+    "color-processes.json": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/color-processes.json",
+      "bytes": 28966,
+      "sha256": "8a3382583d816d3c70067fc84f16a63e41c6935d90d4d0113ea2613d12797fc1"
+    },
+    "dark-asset-dark.png": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/dark-asset-dark.png",
+      "bytes": 461150,
+      "sha256": "78f2d4552856470680af1486d361d69e414958f21cefd20b7b8976b1be1795fc"
+    },
+    "artwork-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/artwork-result.json",
+      "bytes": 45431,
+      "sha256": "0d579ab2728f3ffd356bcc008ea41dab7fa4870abe71e79e4628a7849c79847a"
+    },
+    "artwork-processes.json": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/artwork-processes.json",
+      "bytes": 35274,
+      "sha256": "158c25644a280bbac8fff106577a1fc42e9557502b15ec4b99d568191ec5833c"
+    }
+  },
+  "sourceVerification": "56fdbfdd2fe2a327517e970187efeb0f0bb38a0e",
+  "cases": [
+    {
+      "command": "can-i-use",
+      "scene": "bundled",
+      "result": "Queried the controlled catalogue. The browser request was refused.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/bundled-result.json",
+        "bytes": 79542,
+        "sha256": "64fd75d11cd75577f0a50ad5b07fd0f2bd7979b8d6c5007b0ff010d01cd56786"
+      }
+    },
+    {
+      "command": "google-translate",
+      "scene": "bundled",
+      "result": "Added a language set and reopened it from persisted settings.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/bundled-result.json",
+        "bytes": 79542,
+        "sha256": "64fd75d11cd75577f0a50ad5b07fd0f2bd7979b8d6c5007b0ff010d01cd56786"
+      }
+    },
+    {
+      "command": "kaomoji-search",
+      "scene": "bundled",
+      "result": "Searched the catalogue. The copy request was refused.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/bundled-result.json",
+        "bytes": 79542,
+        "sha256": "64fd75d11cd75577f0a50ad5b07fd0f2bd7979b8d6c5007b0ff010d01cd56786"
+      }
+    },
+    {
+      "command": "google-chrome/search-tab",
+      "scene": "views",
+      "result": "Rendered the fixture tab through the selected command.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/views-result.json",
+        "bytes": 53824,
+        "sha256": "26003498f3439d35273234dca59980ea8f5a9210b47b92d84f15ea9ca99c6be8"
+      }
+    },
+    {
+      "command": "google-translate/translate",
+      "scene": "views",
+      "result": "Rendered the fixture translation through the selected command.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/views-result.json",
+        "bytes": 53824,
+        "sha256": "26003498f3439d35273234dca59980ea8f5a9210b47b92d84f15ea9ca99c6be8"
+      }
+    },
+    {
+      "command": "kill-process/index",
+      "scene": "views",
+      "result": "Rendered the fixture process through the selected command.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/views-result.json",
+        "bytes": 53824,
+        "sha256": "26003498f3439d35273234dca59980ea8f5a9210b47b92d84f15ea9ca99c6be8"
+      }
+    },
+    {
+      "command": "visual-studio-code-recent-projects/index",
+      "scene": "views",
+      "result": "Rendered the fixture project. The scoped app metadata lookup limitation is recorded in the run.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/views-result.json",
+        "bytes": 53824,
+        "sha256": "26003498f3439d35273234dca59980ea8f5a9210b47b92d84f15ea9ca99c6be8"
+      }
+    },
+    {
+      "command": "brew/services-menu",
+      "scene": "guards",
+      "result": "Projected the controlled service menu. The fixture start succeeded and the HUD request was refused.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+        "bytes": 73470,
+        "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412"
+      }
+    },
+    {
+      "command": "color-picker/pick-color",
+      "scene": "guards",
+      "result": "Refused window closing before the command could open the system color picker.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+        "bytes": 73470,
+        "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412"
+      }
+    },
+    {
+      "command": "google-chrome/new-window",
+      "scene": "guards",
+      "result": "Refused window closing and HUD presentation during the new-window command.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+        "bytes": 73470,
+        "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412"
+      }
+    },
+    {
+      "command": "google-translate/instant-translate-copy",
+      "scene": "guards",
+      "result": "Refused selected-text access and HUD presentation before the command could copy a translation.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+        "bytes": 73470,
+        "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412"
+      }
+    },
+    {
+      "command": "notion/search-page",
+      "scene": "guards",
+      "result": "Refused the OAuth credential request.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+        "bytes": 73470,
+        "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412"
+      }
+    },
+    {
+      "command": "slack/search",
+      "scene": "guards",
+      "result": "Refused the OAuth credential request.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+        "bytes": 73470,
+        "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412"
+      }
+    },
+    {
+      "command": "spotify-player/nowPlayingMenuBar",
+      "scene": "guards",
+      "result": "Refused the OAuth credential request.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+        "bytes": 73470,
+        "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412"
+      }
+    },
+    {
+      "command": "color-picker/menu-bar",
+      "scene": "color",
+      "result": "Projected the saved test color and verified the owned action.",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/color-result.json",
+        "bytes": 37120,
+        "sha256": "eba43eaab955dea81340f478e46602eb5c926fa5ec768cb426a2d6af2f4d988a"
+      }
+    }
+  ],
+  "report": {
+    "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/report.md",
+    "bytes": 2382,
+    "sha256": "2908922357b2e713f75a57b18952dfc27fab6068d5e2a14783df19b53ae35ac3"
+  }
+}
