@@ -1,0 +1,103 @@
+{
+  "schema": "tockteam-closed-ipad-date-confirmation-picker-stage/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "evidenceRevision": "f7d375ad01aea0d842ec4656cf76c59aecfdbee1",
+  "staged": {
+    "stage": {
+      "path": ".beads/reports/2026-12-01-raycast-ipad-date-confirmation-pickers-stage/evidence/verified-stage.json",
+      "bytes": 6238,
+      "sha256": "a062718c31d956d9a14da2c2d4a5aad65cfdda745ed8b42ca05a49ef95d9d213"
+    },
+    "config": {
+      "path": "/private/var/tmp/tockteam-ipad-combined-picker-dd11.noindex-NBPC3uSD/keyboard-live-config-verified-guide.json",
+      "sha256": "ba5150ab85b0d856a9801ed9de749929a2ca684ea659645939041204d121768f",
+      "bytes": 5679
+    },
+    "launcher": {
+      "path": "/private/var/tmp/tockteam-ipad-combined-picker-dd11.noindex-NBPC3uSD/supervise-combined-ipad-check.mjs",
+      "bytes": 16946,
+      "sha256": "3826b510cfef0bcaeb4a8a740c501c68e27429c8c376ba6d3fe78b5d13051107"
+    },
+    "guide": {
+      "path": ".beads/reports/2026-12-01-raycast-ipad-date-confirmation-pickers-stage/keyboard-focus-on-ipad.md",
+      "bytes": 2218,
+      "sha256": "5b8f31b98d6a921f1e4770b9ce17279adebf7268ec21c481dc633a151630404f"
+    },
+    "preflight": {
+      "path": ".beads/reports/2026-12-01-raycast-ipad-date-confirmation-pickers-stage/evidence/file-check.json",
+      "bytes": 2078,
+      "sha256": "9b8722e230fc465f0e743825f4ca74bcce27455a9998defad29d3e3367812bf6"
+    },
+    "protectedFiles": 17846
+  },
+  "superseded": {
+    "path": ".beads/reports/2026-12-01-raycast-ipad-date-confirmation-pickers-stage/evidence/superseded-copy-retirement.json",
+    "bytes": 1353,
+    "sha256": "01a2e0065e97c312950349658bb321c7c6705127ac375225ccdc13825e251be9"
+  },
+  "approval": {
+    "expectedAnswer": "Open the iPad Date, Confirmation and Pickers Check",
+    "missingRefused": true,
+    "wrongScopeRefused": true,
+    "previousConfigRefused": true,
+    "previousStageRefused": true,
+    "expiredRefused": true
+  },
+  "interruptedVisit": {
+    "tests": 12,
+    "passed": 12,
+    "command": "node --test --test-reporter=tap ipad-step-readback.test.mjs",
+    "source": {
+      "path": ".beads/reports/2026-12-01-raycast-ipad-date-confirmation-pickers-stage/evidence/ipad-step-readback.mjs",
+      "bytes": 15255,
+      "sha256": "be189133d87860ffead63accbb9f6bb918f793423eeeb2e8c0644ab9cd1a72d2"
+    },
+    "dependencies": [
+      {
+        "path": ".beads/reports/2026-12-01-raycast-ipad-date-confirmation-pickers-stage/evidence/picker-keyboard-observer.mjs",
+        "bytes": 5976,
+        "sha256": "d3669c140fe58f0301150a7d93de1acccfdda75339df51f85e2eaa0c66923091"
+      },
+      {
+        "path": ".beads/reports/2026-12-01-raycast-ipad-date-confirmation-pickers-stage/evidence/ipad-step-readback.test.mjs",
+        "bytes": 17052,
+        "sha256": "49428c5ecfad36861f5bade4c040ad033b60b66095ed3633cbff14446a948d7c"
+      }
+    ],
+    "logs": [
+      {
+        "path": ".beads/reports/2026-12-01-raycast-ipad-date-confirmation-pickers-stage/evidence/combined-red.tap.gz",
+        "bytes": 1293,
+        "sha256": "4191f752f06f53bbb7f8dc915ceb0432c6f3460dc9f2f4fcf1706901d99bb643"
+      },
+      {
+        "path": ".beads/reports/2026-12-01-raycast-ipad-date-confirmation-pickers-stage/evidence/combined-green.tap.gz",
+        "bytes": 812,
+        "sha256": "9362be3ba5459c63b44bcde3ddd421fd422911613cd04322e455b892762269ce"
+      }
+    ]
+  },
+  "previousChoices": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "physicalInputObserved": false,
+  "appLaunched": false,
+  "itemsClosed": 0,
+  "report": {
+    "path": ".beads/reports/2026-12-01-raycast-ipad-date-confirmation-pickers-stage/report.md",
+    "bytes": 1290,
+    "sha256": "4f3bb2fb90325b24cf96654ac69ffb898c39fc9be43f86c4d26c37ad1f830743"
+  }
+}
