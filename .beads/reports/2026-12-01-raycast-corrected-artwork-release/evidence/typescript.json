@@ -1,0 +1,15 @@
+{
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "node": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/source/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "options": [
+    "--noEmit",
+    "--incremental",
+    "false"
+  ],
+  "passed": true,
+  "trackedFilesVerified": 19602
+}

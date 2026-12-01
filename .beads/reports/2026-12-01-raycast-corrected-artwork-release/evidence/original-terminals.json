@@ -1,0 +1,42 @@
+{
+  "core": {
+    "receipt": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-corrected-candidate-opt-in-core-SYVyeF/session.json",
+    "receiptSha": "9b59fe4e26879bb426cce6c7c0515961007343b26334c291bad05034de582702",
+    "originalSession": 33237,
+    "initialChunk": "5b7293",
+    "exitChunk": "16b661",
+    "originalExit": 0,
+    "actors": 100,
+    "consumed": true
+  },
+  "local": {
+    "receipt": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-corrected-candidate-opt-in-local-vZdCMV/session.json",
+    "receiptSha": "ea7ce24aff9c2925289fd15cea0fdfa7231e3f8b5935f8e7115dbf699ddbda67",
+    "originalSession": 95880,
+    "initialChunk": "a12baa",
+    "exitChunk": "fa6b4b",
+    "originalExit": 0,
+    "actors": 102,
+    "consumed": true
+  },
+  "artwork": {
+    "receipt": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-corrected-candidate-opt-in-artwork-b9rifX/session.json",
+    "receiptSha": "a4522271837db826c7f505d78b5f3d294b979c18b78cbd4687fed06c8e8e44a7",
+    "originalSession": 81293,
+    "initialChunk": "cef967",
+    "exitChunk": "39c5e1",
+    "originalExit": 0,
+    "actors": 35,
+    "consumed": true
+  },
+  "bundled": {
+    "receipt": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-corrected-candidate-opt-in-bundled-GFIZWe/session.json",
+    "receiptSha": "a4bc0f06bb63ae4f1061016c5b3a26b3cf343e470d54785f4640b38dabc53bd4",
+    "originalSession": 30923,
+    "initialChunk": "35eb70",
+    "exitChunk": "80da73",
+    "originalExit": 0,
+    "actors": 18,
+    "consumed": true
+  }
+}

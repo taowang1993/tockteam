@@ -1,0 +1,61 @@
+{
+  "schema": "tockteam-citation-changed-line-behavior/v1",
+  "comparison": {
+    "previousProduct": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+    "latestProduct": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+    "topicPublication": "9589b5222127bf114182375ee804475bf67e5911",
+    "linkedReferences": 629,
+    "citedLines": 510,
+    "exactTextRetainedLines": 506,
+    "lineShiftedExactLines": 18,
+    "divergentLines": 4,
+    "linksWithChangedCoordinates": 26,
+    "divergentLinkReferences": 4
+  },
+  "changedLines": [
+    {
+      "id": "e52",
+      "path": "src/user-raycast-grid-content.ts",
+      "priorLine": 173,
+      "latestLine": 177,
+      "clauses": [15],
+      "priorText": "const imageVariants = (value: unknown): { light: ImageSource; dark: ImageSource } => {",
+      "latestText": "const imageVariants = (value: unknown): { light: ImageSource; dark: ImageSource; explicitDark: boolean } => {",
+      "staysTrue": "Scalar and file-icon inputs still project identical light/dark values; explicit variant keys are still validated and each variant is normalized independently.",
+      "changed": "The projector now marks an explicit dark choice only when the two normalized string sources are identical local paths or file URLs. Distinct values and already-resolved schemes no longer add that private marker."
+    },
+    {
+      "id": "e425",
+      "path": "src/user-raycast-image-resource-target.ts",
+      "priorLine": 14,
+      "latestLine": 14,
+      "clauses": [110],
+      "priorText": "export function userRaycastImageResourceTarget(source: string | Readonly<{ fileIcon: string }>, assets: string): Readonly<{ target: UserRaycastImageTarget; rendering?: 'template' }> {",
+      "latestText": "export function userRaycastImageResourceTarget(source: string | Readonly<{ fileIcon: string }>, assets: string, preferDarkAsset = false): Readonly<{ target: UserRaycastImageTarget; rendering?: 'template' }> {",
+      "staysTrue": "File-icon validation and the existing remote, data, system-icon, built-in, and approved-asset routing remain in place.",
+      "changed": "An optional private preference can classify a validated local resource as a dark asset when its checked @dark sibling exists; otherwise it remains the ordinary asset."
+    },
+    {
+      "id": "e426",
+      "path": "src/user-raycast-image-assets.ts",
+      "priorLine": 19,
+      "latestLine": 19,
+      "clauses": [110],
+      "priorText": "export function resolveUserRaycastImagePair(source: string, fallback: string | undefined, assets: string): Readonly<{ primary: UserRaycastResolvedImage; fallback?: UserRaycastResolvedImage }> {",
+      "latestText": "export function resolveUserRaycastImagePair(source: string, fallback: string | undefined, assets: string, darkAssets?: Readonly<{ primary: boolean; fallback: boolean }>): Readonly<{ primary: UserRaycastResolvedImage; fallback?: UserRaycastResolvedImage }> {",
+      "staysTrue": "Primary and fallback are still attempted independently; a valid fallback is promoted only if the primary fails, and a bad optional fallback does not discard a valid primary.",
+      "changed": "An optional pair of per-source dark-asset preferences is now passed to primary and fallback resolution separately."
+    },
+    {
+      "id": "e438",
+      "path": "src/user-raycast-image-assets.ts",
+      "priorLine": 29,
+      "latestLine": 29,
+      "clauses": [112],
+      "priorText": "export function resolveUserRaycastImageAsset(source: string, assets: string, readBudget?: { remaining: number }): string {",
+      "latestText": "export function resolveUserRaycastImageAsset(source: string, assets: string, readBudget?: { remaining: number }, preferDarkAsset = false): string {",
+      "staysTrue": "Built-ins and already-resolved raster/SVG/emoji sources keep their existing fast paths. Ordinary sources still pass approved-path validation and bounded reads; failure of the dark sibling still falls back to the base asset.",
+      "changed": "The resolver can now try the appearance-specific @dark sibling when the caller supplied the preference, while retaining base-source fallback."
+    }
+  ]
+}

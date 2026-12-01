@@ -1,0 +1,3355 @@
+{
+  "schema": "tockteam-current-artwork-citations-and-source-cases/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "lines": {
+    "linkedReferences": 629,
+    "citedLines": 510,
+    "citedFiles": 217,
+    "changedCitedFiles": 8,
+    "exactTextRetainedLines": 506,
+    "divergentLines": 4,
+    "sameCoordinateLines": 488,
+    "shiftedExactLines": 18,
+    "relocatedExactLines": 0,
+    "ambiguousExactLines": 0,
+    "linksWithMovedOrChangedCoordinates": 26,
+    "linksWithTextDivergence": 4,
+    "previousNamedCases": 250
+  },
+  "coordinateAudit": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/citation-source-readback/citation-source-readback.json",
+    "bytes": 199706,
+    "sha256": "f5421bbe75fc224ba129e8486b41aa3a777029abeceb0a02b01475f5c2979c0e"
+  },
+  "changedLineBehavior": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/citation-source-readback/changed-line-behavior.json",
+    "bytes": 4119,
+    "sha256": "7bf36cf46913e61ebbf8f1c9107bc6d3b916329c3085b23ae027a89b87970681"
+  },
+  "previousNamedCases": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/citation-source-readback/previous-case-names.json",
+    "bytes": 86027,
+    "sha256": "8c7beba3e763e6084408da0ea7caee27cfedf8694108347104e43cd2749fdf44"
+  },
+  "sourceRuns": [
+    {
+      "name": "default",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/suite/evidence/suite-2026-12-01T07-32-05-063Z.tap",
+        "bytes": 2224629,
+        "sha256": "bd0611a5f6da9065451db8494ca6e8529d6542eb8d6167c21f5c20477b082708"
+      },
+      "pass": 7634
+    },
+    {
+      "name": "checkout",
+      "tap": {
+        "path": "/private/var/tmp/tt-checkout-controls-evidence-yykuHf/checkout-controls-2026-12-01T07-40-10-510Z.tap",
+        "bytes": 622,
+        "sha256": "63885f023278188883dda3adfa66f259601f01fa2dd37ee00302fefbf4f59124"
+      },
+      "pass": 2
+    },
+    {
+      "name": "core",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/run-core-ICbqS7/suite.tap",
+        "bytes": 11118,
+        "sha256": "314722447f3f39aa6e0d229dfe6d68f3d66b179ba84bc23bcde4888f3b276533"
+      },
+      "pass": 27
+    },
+    {
+      "name": "local",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/run-local-DiOYhi/suite.tap",
+        "bytes": 1086,
+        "sha256": "e0f5daa67a967a48d73839f258ebba13af5d8fd50e9660211b1fac5f1d7ee61a"
+      },
+      "pass": 4
+    },
+    {
+      "name": "artwork",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/run-artwork-zHPWeN/suite.tap",
+        "bytes": 2422281,
+        "sha256": "1eb34d7738fb98a3fa1bc2a3a27290c29e4f558ab3a7c3cb5051cac24046914f"
+      },
+      "pass": 5
+    },
+    {
+      "name": "bundled",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/run-bundled-dexkIj/suite.tap",
+        "bytes": 878,
+        "sha256": "064302170d89d53b7a0d2137f60629fa12da875214e4d431e35008c321321ad3"
+      },
+      "pass": 2
+    }
+  ],
+  "defaultReconciliation": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/default-suite-reconciliation.json",
+    "bytes": 3603,
+    "sha256": "f72dd12e5718f31aabac24adabe0e7f2bc69730977d65f61410b2fff2bb9e42f"
+  },
+  "optIns": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/publication/opt-in-proof.json",
+    "bytes": 17706,
+    "sha256": "2c1b0f52477ee21cf63d4966968fad0d8ba8d70691237bc193803fa247ed062f"
+  },
+  "actualPassingNamedCases": 250,
+  "cases": [
+    {
+      "name": "32 accepted menu actions settle in order with independent awaited native results and explicit saturation",
+      "files": [
+        "tests/user-raycast-menu-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 38675,
+          "number": 5595
+        }
+      ]
+    },
+    {
+      "name": "AI imports and interops without executing or pretending to provide its excluded service",
+      "files": [
+        "tests/user-raycast-unsupported-services.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 49840,
+          "number": 7138
+        }
+      ]
+    },
+    {
+      "name": "BrowserExtension imports and interops without executing or pretending to provide its excluded service",
+      "files": [
+        "tests/user-raycast-unsupported-services.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 49846,
+          "number": 7139
+        }
+      ]
+    },
+    {
+      "name": "Cache subscribers receive public keys and saved data only for their namespace",
+      "files": [
+        "tests/user-raycast-cache.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 26091,
+          "number": 3834
+        }
+      ]
+    },
+    {
+      "name": "Calendar navigation keeps the current value until a deliberate keyboard choice",
+      "files": [
+        "tests/user-raycast-calendar-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 26141,
+          "number": 3842
+        }
+      ]
+    },
+    {
+      "name": "Clipboard reads plain text and inert HTML/file data without borrowing a native action",
+      "files": [
+        "tests/user-raycast-clipboard-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 26540,
+          "number": 3904
+        }
+      ]
+    },
+    {
+      "name": "Clipboard.paste and Action.Paste are acknowledged through one captured session provider",
+      "files": [
+        "tests/user-raycast-paste-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 43233,
+          "number": 6197
+        }
+      ]
+    },
+    {
+      "name": "Cmd+K belongs to the action panel and Return keeps the first Detail action as the primary action",
+      "files": [
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 20569,
+          "number": 3022
+        }
+      ]
+    },
+    {
+      "name": "Cmd+K opens current actions with fuzzy title search, sections and all actions beyond the old footer limit",
+      "files": [
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 20563,
+          "number": 3021
+        }
+      ]
+    },
+    {
+      "name": "Desktop application reads use the fixed native query and return fresh application data",
+      "files": [
+        "tests/user-raycast-native-applications.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39898,
+          "number": 5772
+        }
+      ]
+    },
+    {
+      "name": "Detail admits its exact UTF-8 text, metadata-row and tag-count boundaries",
+      "files": [
+        "tests/user-raycast-detail-limits.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30921,
+          "number": 4491
+        }
+      ]
+    },
+    {
+      "name": "Detail metadata shows ordered static labels, separators and literal tags without links or callbacks",
+      "files": [
+        "tests/user-raycast-detail-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 31483,
+          "number": 4572
+        }
+      ]
+    },
+    {
+      "name": "Detail readers see a semantic CommonMark heading rather than literal heading marks",
+      "files": [
+        "tests/user-raycast-detail-markdown.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 31361,
+          "number": 4552
+        }
+      ]
+    },
+    {
+      "name": "Detail tags snapshot optional text, icon, ColorLike, and no callback data",
+      "files": [
+        "tests/user-raycast-detail-images.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30903,
+          "number": 4488
+        }
+      ]
+    },
+    {
+      "name": "Disable cancels the running and queued menu work before any later callback can publish metadata",
+      "files": [
+        "tests/user-raycast-desktop-menu-main.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30149,
+          "number": 4378
+        }
+      ]
+    },
+    {
+      "name": "Disable removes a restored cold button and re-enabling restores it without starting code",
+      "files": [
+        "tests/user-raycast-desktop-menu-main.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30113,
+          "number": 4374
+        }
+      ]
+    },
+    {
+      "name": "Escape clears search, then pops the current screen; only a root Escape closes the command",
+      "files": [
+        "tests/user-raycast-navigation-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 40161,
+          "number": 5807
+        }
+      ]
+    },
+    {
+      "name": "FilePicker submits private typed path arrays while the inert field exposes only display names",
+      "files": [
+        "tests/user-raycast-form-files.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 34505,
+          "number": 5001
+        }
+      ]
+    },
+    {
+      "name": "Finder result snapshots are frozen copies with exact canonical paths",
+      "files": [
+        "tests/user-raycast-finder-selection-channel.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 33255,
+          "number": 4844
+        }
+      ]
+    },
+    {
+      "name": "Finder reveal API sends a bounded private request and waits for its acknowledgement",
+      "files": [
+        "tests/user-raycast-finder.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 33374,
+          "number": 4861
+        }
+      ]
+    },
+    {
+      "name": "Grid image and color tiles keep their body geometry and show icon accessories in a conditional metadata footer",
+      "files": [
+        "tests/user-raycast-grid-accessory-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 35399,
+          "number": 5109
+        }
+      ]
+    },
+    {
+      "name": "Grid keyboard geometry follows each section and the actually displayed rows across finite pages and mounted Back",
+      "files": [
+        "tests/user-raycast-collection-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 27379,
+          "number": 4009
+        }
+      ]
+    },
+    {
+      "name": "HUD exposes exact close behavior values and snapshots explicit options without changing title text",
+      "files": [
+        "tests/user-raycast-hud-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 35742,
+          "number": 5165
+        }
+      ]
+    },
+    {
+      "name": "JPEG, GIF, and WebP menu artwork retain MIME and orientation through the owned runtime",
+      "files": [
+        "tests/user-raycast-menu-raster-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39333,
+          "number": 5688
+        }
+      ]
+    },
+    {
+      "name": "List accessories keep literal labels, tags and artwork beside Detail while its subtitle is hidden",
+      "files": [
+        "tests/user-raycast-list-accessory-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 37797,
+          "number": 5469
+        }
+      ]
+    },
+    {
+      "name": "List and Grid display their filter, seed its owned choice once, and keep search independent",
+      "files": [
+        "tests/user-raycast-search-dropdown-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 46308,
+          "number": 6642
+        }
+      ]
+    },
+    {
+      "name": "List and Grid expose the same directly callable search dropdown with section and item components",
+      "files": [
+        "tests/user-raycast-search-dropdown-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 46278,
+          "number": 6637
+        }
+      ]
+    },
+    {
+      "name": "List and Grid publish bounded native filtering rules and searchable keywords without a custom callback",
+      "files": [
+        "tests/user-raycast-navigation.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 40277,
+          "number": 5825
+        }
+      ]
+    },
+    {
+      "name": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+      "files": [
+        "tests/user-raycast-search-dropdown-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "core",
+          "line": 136,
+          "number": 20
+        }
+      ]
+    },
+    {
+      "name": "List and Grid show the declared search hint without losing drafts or treating it as HTML",
+      "files": [
+        "tests/user-raycast-collection-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 27343,
+          "number": 4003
+        }
+      ]
+    },
+    {
+      "name": "LocalStorage preserves primitive types across cold opens without changing Cache bytes or subscribers",
+      "files": [
+        "tests/user-raycast-storage.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 47415,
+          "number": 6795
+        }
+      ]
+    },
+    {
+      "name": "Main reads the existing launcher appearance owner, not nativeTheme or a second theme loader",
+      "files": [
+        "tests/user-raycast-appearance.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 22128,
+          "number": 3249
+        }
+      ]
+    },
+    {
+      "name": "OAuth requests and stored results are complete immutable snapshots with canonical token values",
+      "files": [
+        "tests/user-raycast-oauth-credential-channel.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 41133,
+          "number": 5909
+        }
+      ]
+    },
+    {
+      "name": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+      "files": [
+        "tests/user-raycast-launch.test.ts"
+      ],
+      "results": [
+        {
+          "run": "core",
+          "line": 52,
+          "number": 8
+        }
+      ]
+    },
+    {
+      "name": "Shift+Tab closes an open TagPicker and clears its query while focus stays in the field row",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 34619,
+          "number": 5018
+        }
+      ]
+    },
+    {
+      "name": "Toast exposes exact uppercase styles and the deprecated alias shares the same values",
+      "files": [
+        "tests/user-raycast-toast-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 48621,
+          "number": 6978
+        }
+      ]
+    },
+    {
+      "name": "WindowManagement imports and interops without executing or pretending to provide its excluded service",
+      "files": [
+        "tests/user-raycast-unsupported-services.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 49852,
+          "number": 7140
+        }
+      ]
+    },
+    {
+      "name": "a due no-view tick leaves an already open foreground command alone until the next interval",
+      "files": [
+        "tests/user-raycast-no-view-refresh-main.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 40540,
+          "number": 5856
+        }
+      ]
+    },
+    {
+      "name": "a due refresh still starts when its own discovery takes longer than the late-wake threshold",
+      "files": [
+        "tests/user-raycast-menu-refresh-scheduler.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39602,
+          "number": 5725
+        }
+      ]
+    },
+    {
+      "name": "a failed child stop retains cleanup ownership and blocks another extension until retry succeeds",
+      "files": [
+        "tests/user-raycast-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 46119,
+          "number": 6614
+        }
+      ]
+    },
+    {
+      "name": "a field callback and ambient work cannot borrow a Trash action",
+      "files": [
+        "tests/user-raycast-trash.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 49696,
+          "number": 7119
+        }
+      ]
+    },
+    {
+      "name": "a field callback cannot approve a Finder request",
+      "files": [
+        "tests/user-raycast-finder.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 33470,
+          "number": 4873
+        }
+      ]
+    },
+    {
+      "name": "a foreground session keeps its original private process identity and exact selected text",
+      "files": [
+        "tests/user-raycast-selected-text.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 46524,
+          "number": 6678
+        }
+      ]
+    },
+    {
+      "name": "a foreign approved namespace still rejects malformed saved state before button or error publication",
+      "files": [
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30587,
+          "number": 4445
+        }
+      ]
+    },
+    {
+      "name": "a generated executable helper stays inert through source review and runs only in the approved catalog child",
+      "files": [
+        "tests/user-raycast-source-helper-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 46866,
+          "number": 6731
+        }
+      ]
+    },
+    {
+      "name": "a generic public client creates complete independent PKCE values from its Host registration",
+      "files": [
+        "tests/user-raycast-oauth-registration.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 41793,
+          "number": 5992
+        }
+      ]
+    },
+    {
+      "name": "a menu link asks before saving any inputs and starts only after a current affirmative answer",
+      "files": [
+        "tests/user-raycast-deep-link-main.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 29808,
+          "number": 4333
+        }
+      ]
+    },
+    {
+      "name": "a missing assets folder stays an absent absolute locator without changing the approved snapshot",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 32410,
+          "number": 4706
+        }
+      ]
+    },
+    {
+      "name": "a modified shortcut activates its visible action using the current session and revision",
+      "files": [
+        "tests/user-raycast-action-shortcuts.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 20866,
+          "number": 3060
+        }
+      ]
+    },
+    {
+      "name": "a normal Grid ImageLike URL resolves through the selected first-party child",
+      "files": [
+        "tests/user-raycast-remote-images-child.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 45468,
+          "number": 6527
+        }
+      ]
+    },
+    {
+      "name": "a post-ready HUD call awaits its exact Host presenter instead of its transport admission",
+      "files": [
+        "tests/user-raycast-hud-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 36021,
+          "number": 5207
+        }
+      ]
+    },
+    {
+      "name": "a preference chooser returns a draft that is saved only by Save Preferences",
+      "files": [
+        "tests/user-raycast-preferences-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 44448,
+          "number": 6386
+        }
+      ]
+    },
+    {
+      "name": "a public first-party command exposes frozen dynamic Brown and projects it through existing icon and accessory paths",
+      "files": [
+        "tests/user-raycast-color-brown.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 27523,
+          "number": 4033
+        }
+      ]
+    },
+    {
+      "name": "a real first-party child completes registered loopback authorization through a private Manager presenter",
+      "files": [
+        "tests/user-raycast-oauth-registration-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 41712,
+          "number": 5983
+        }
+      ]
+    },
+    {
+      "name": "a real first-party child gets only its current Manager-owned registration and creates a public request",
+      "files": [
+        "tests/user-raycast-oauth-registration-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 41667,
+          "number": 5978
+        }
+      ]
+    },
+    {
+      "name": "a refused metadata commit rejects truthfully without publishing success or leaking a private path",
+      "files": [
+        "tests/user-raycast-command-metadata-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 28038,
+          "number": 4087
+        }
+      ]
+    },
+    {
+      "name": "a replacement command never reuses a disposed filter with the same local handle or misses its initial callback",
+      "files": [
+        "tests/user-raycast-search-dropdown-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 46320,
+          "number": 6644
+        }
+      ]
+    },
+    {
+      "name": "a same-command and digest target from another install cannot borrow a restored menu",
+      "files": [
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30677,
+          "number": 4460
+        }
+      ]
+    },
+    {
+      "name": "a saved button is restored without running code and its first native opening coalesces a fresh launch",
+      "files": [
+        "tests/user-raycast-desktop-menu.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30281,
+          "number": 4394
+        }
+      ]
+    },
+    {
+      "name": "a selected Node command verifies TLS trust and hostname, streams HTTPS bytes and cancels a held response",
+      "files": [
+        "tests/user-raycast-node-tls.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 40808,
+          "number": 5880
+        }
+      ]
+    },
+    {
+      "name": "a selected command can use bounded Node file, HTTP, TCP and WebAssembly APIs",
+      "files": [
+        "tests/user-raycast-node-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 40789,
+          "number": 5878
+        }
+      ]
+    },
+    {
+      "name": "a selected command collects declared inputs, blocks missing values and submits exact digest-owned arguments",
+      "files": [
+        "tests/user-raycast-argument-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 23833,
+          "number": 3472
+        }
+      ]
+    },
+    {
+      "name": "a selected command exchanges exact binary UDP bytes over loopback and observes socket closure",
+      "files": [
+        "tests/user-raycast-node-dgram.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 40763,
+          "number": 5875
+        }
+      ]
+    },
+    {
+      "name": "a selected command exchanges masked binary WebSocket frames, reassembles fragments and observes close and refusal",
+      "files": [
+        "tests/user-raycast-node-websocket.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 40818,
+          "number": 5881
+        }
+      ]
+    },
+    {
+      "name": "a selected command publishes 20+ public ActionPanel actions, flattens Submenu for fuzzy search and rejects a stale replay",
+      "files": [
+        "tests/user-raycast-action-panel-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 20747,
+          "number": 3042
+        }
+      ]
+    },
+    {
+      "name": "a selected-mode visible action dispatches Copy, Pin and Remove keys without taking unmodified editing keys",
+      "files": [
+        "tests/user-raycast-common-shortcuts.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 29070,
+          "number": 4227
+        }
+      ]
+    },
+    {
+      "name": "a separately approved extension survives cold selection without replacing or moving the existing installation",
+      "files": [
+        "tests/user-raycast-catalog.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 26256,
+          "number": 3859
+        }
+      ]
+    },
+    {
+      "name": "a synchronous run authenticates and persists its target while full discovery restarts",
+      "files": [
+        "tests/user-raycast-refresh-discovery.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 44839,
+          "number": 6446
+        }
+      ]
+    },
+    {
+      "name": "aborted and retired file selections cannot publish late paths or open a stale dialog",
+      "files": [
+        "tests/user-raycast-file-picker.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 33183,
+          "number": 4832
+        }
+      ]
+    },
+    {
+      "name": "actual Main schedules only an activated interval menu and its native opening adopts the background child",
+      "files": [
+        "tests/user-raycast-menu-refresh-main.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39422,
+          "number": 5702
+        }
+      ]
+    },
+    {
+      "name": "actual Main sends rich Paste to the original TockTeam browser document and then hides only the launcher",
+      "files": [
+        "tests/user-raycast-workbench-paste-main.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 50265,
+          "number": 7200
+        }
+      ]
+    },
+    {
+      "name": "actual native SQLITE_FULL rolls back a staged Cache set and preserves current, previous and legacy values",
+      "files": [
+        "tests/user-raycast-cache-admission.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 25962,
+          "number": 3815
+        }
+      ]
+    },
+    {
+      "name": "an SDK background menu is usable but does not return after restart unless enabled in Settings",
+      "files": [
+        "tests/user-raycast-desktop-menu-main.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30221,
+          "number": 4386
+        }
+      ]
+    },
+    {
+      "name": "an SDK userInitiated menu is usable but does not return after restart unless enabled in Settings",
+      "files": [
+        "tests/user-raycast-desktop-menu-main.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30194,
+          "number": 4383
+        }
+      ]
+    },
+    {
+      "name": "an actual separately approved target starts only after exact Host permission and uses its own environment and private state",
+      "files": [
+        "tests/user-raycast-cross-command.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 29138,
+          "number": 4236
+        }
+      ]
+    },
+    {
+      "name": "an approved child publishes only its own command subtitle before ready and after acknowledged real persistence",
+      "files": [
+        "tests/user-raycast-command-metadata-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 28022,
+          "number": 4085
+        }
+      ]
+    },
+    {
+      "name": "an exact owner identity wins among duplicate slugs and returns prepared immutable input without changing selection",
+      "files": [
+        "tests/user-raycast-deep-link-target.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 29984,
+          "number": 4353
+        }
+      ]
+    },
+    {
+      "name": "an explicit menu from a separate install takes priority over queued refresh and keeps its saved launch",
+      "files": [
+        "tests/user-raycast-menu-refresh-queue.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39512,
+          "number": 5712
+        }
+      ]
+    },
+    {
+      "name": "an explicitly rendered menu carries native Option alternates and current typed clicks without lending native authority",
+      "files": [
+        "tests/user-raycast-desktop-menu.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30305,
+          "number": 4398
+        }
+      ]
+    },
+    {
+      "name": "an interrupted or tampered current install is not discarded by a later update",
+      "files": [
+        "tests/user-raycast-install.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 36570,
+          "number": 5294
+        }
+      ]
+    },
+    {
+      "name": "an old held Paste completion cannot publish or run callbacks after close and reopen",
+      "files": [
+        "tests/user-raycast-paste-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 43269,
+          "number": 6201
+        }
+      ]
+    },
+    {
+      "name": "appearance and its legacy theme alias retain the validated launch snapshot until reconfiguration",
+      "files": [
+        "tests/user-raycast-appearance.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 22110,
+          "number": 3246
+        }
+      ]
+    },
+    {
+      "name": "application Open snapshots selection and waits for acknowledgement; callback errors do not replay",
+      "files": [
+        "tests/user-raycast-application-open.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 23344,
+          "number": 3400
+        }
+      ]
+    },
+    {
+      "name": "application and clipboard reads share one eight-slot bound while keeping identities and cancellation separate",
+      "files": [
+        "tests/user-raycast-application-lookup-manager.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 22339,
+          "number": 3278
+        }
+      ]
+    },
+    {
+      "name": "application reads receive private host results before the first view exists",
+      "files": [
+        "tests/user-raycast-application-lookup-child.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 22176,
+          "number": 3257
+        }
+      ]
+    },
+    {
+      "name": "approved installation credentials are encrypted, survive a fresh owner, and leave only on scoped removal or uninstall",
+      "files": [
+        "tests/user-raycast-oauth-credentials-install.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 41178,
+          "number": 5916
+        }
+      ]
+    },
+    {
+      "name": "approved raster assets resolve without browser paths and reject traversal, links, oversized files and wrong formats",
+      "files": [
+        "tests/user-raycast-grid-images.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 35627,
+          "number": 5147
+        }
+      ]
+    },
+    {
+      "name": "background no-view feedback remains silent and does not retain a Toast action runtime",
+      "files": [
+        "tests/user-raycast-toast-completion.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 48705,
+          "number": 6991
+        }
+      ]
+    },
+    {
+      "name": "browser palette cache follows the real root tokens and keeps documents independent",
+      "files": [
+        "tests/user-raycast-image-browser-palette.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 36270,
+          "number": 5245
+        }
+      ]
+    },
+    {
+      "name": "bundled Keyboard.Shortcut.Common retains exactly its prior six mutable shortcut values",
+      "files": [
+        "tests/user-raycast-common-shortcuts.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 29064,
+          "number": 4226
+        }
+      ]
+    },
+    {
+      "name": "bundled List dropdowns retain their reviewed inert element and callback behavior",
+      "files": [
+        "tests/user-raycast-search-dropdown-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 46284,
+          "number": 6638
+        }
+      ]
+    },
+    {
+      "name": "canceling a build waits for the SDK and its helper process group and publishes no candidate",
+      "files": [
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 47150,
+          "number": 6764
+        }
+      ]
+    },
+    {
+      "name": "candidate mutation or links fail closed and a previous installation can be recovered",
+      "files": [
+        "tests/user-raycast-install.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 36558,
+          "number": 5292
+        }
+      ]
+    },
+    {
+      "name": "child-only delayed choices initialize once and explicit defaults are used only when present",
+      "files": [
+        "tests/user-raycast-search-dropdown-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "core",
+          "line": 143,
+          "number": 21
+        }
+      ]
+    },
+    {
+      "name": "choice callbacks preserve controlled updates, typed focus events and default reset snapshots",
+      "files": [
+        "tests/user-raycast-form-editing.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 34234,
+          "number": 4969
+        }
+      ]
+    },
+    {
+      "name": "chosen built command is inert until separately approved and enabled",
+      "files": [
+        "tests/user-raycast-install.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 36552,
+          "number": 5291
+        }
+      ]
+    },
+    {
+      "name": "cleanup details admit only bounded coarse codes and counts, never a renderer message",
+      "files": [
+        "tests/user-raycast-oauth-cleanup.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 40966,
+          "number": 5902
+        }
+      ]
+    },
+    {
+      "name": "clearSearchBar awaits the active search callback and publishes an owned empty query",
+      "files": [
+        "tests/user-raycast-navigation.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 40228,
+          "number": 5818
+        }
+      ]
+    },
+    {
+      "name": "close revokes cold callbacks, closes every handle, and keeps failed cleanup retryable",
+      "files": [
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30683,
+          "number": 4461
+        }
+      ]
+    },
+    {
+      "name": "closeMainWindow waits for its captured provider with immutable default options",
+      "files": [
+        "tests/user-raycast-window-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 49923,
+          "number": 7149
+        }
+      ]
+    },
+    {
+      "name": "closing a real command aborts cooperative OAuth presentation and closes its callback listener",
+      "files": [
+        "tests/user-raycast-oauth-registration-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 41748,
+          "number": 5987
+        }
+      ]
+    },
+    {
+      "name": "closing a selected command stops its exchanged-stdin descendant in the owned process group",
+      "files": [
+        "tests/user-raycast-node-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 40798,
+          "number": 5879
+        }
+      ]
+    },
+    {
+      "name": "closing a selected view command retires its authenticated TLS and held HTTPS peers",
+      "files": [
+        "tests/user-raycast-node-network-retirement.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 40779,
+          "number": 5877
+        }
+      ]
+    },
+    {
+      "name": "closing the selected image owner aborts its outstanding loopback request",
+      "files": [
+        "tests/user-raycast-remote-images-child.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 45516,
+          "number": 6533
+        }
+      ]
+    },
+    {
+      "name": "cold preferences expose validated metadata and defaults without creating state",
+      "files": [
+        "tests/user-raycast-preferences-install.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 44170,
+          "number": 6343
+        }
+      ]
+    },
+    {
+      "name": "cold selection preserves each installation’s enabled decision, private state, support and command subtitle",
+      "files": [
+        "tests/user-raycast-catalog.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 26262,
+          "number": 3860
+        }
+      ]
+    },
+    {
+      "name": "command builds omit unsupported tools and AI providers without changing approved AI metadata",
+      "files": [
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 46901,
+          "number": 6735
+        }
+      ]
+    },
+    {
+      "name": "confirmation waits for the selected answer and its original callback while preserving literal text",
+      "files": [
+        "tests/user-raycast-alert-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 21141,
+          "number": 3103
+        }
+      ]
+    },
+    {
+      "name": "controlled date callbacks, focus events and reset refs receive fresh Dates or null",
+      "files": [
+        "tests/user-raycast-form-date.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 34013,
+          "number": 4948
+        }
+      ]
+    },
+    {
+      "name": "controlled values win while reset uses declared defaults and submit mutations cannot change persisted snapshots",
+      "files": [
+        "tests/user-raycast-form-persistence.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 34694,
+          "number": 5029
+        }
+      ]
+    },
+    {
+      "name": "creates a frozen request with an S256 challenge, configured scope, and provider parameters",
+      "files": [
+        "tests/user-raycast-oauth-request-callback.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 41921,
+          "number": 6008
+        }
+      ]
+    },
+    {
+      "name": "custom filtering retains extension results while explicit native filtering and empty states are truthful",
+      "files": [
+        "tests/user-raycast-collection-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 27397,
+          "number": 4012
+        }
+      ]
+    },
+    {
+      "name": "date and local date-time controls keep exact projected instants on focus, expose inclusive bounds and clear to null",
+      "files": [
+        "tests/user-raycast-form-date-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 33926,
+          "number": 4935
+        }
+      ]
+    },
+    {
+      "name": "date fields submit real JavaScript Dates and nulls while only canonical strings enter the renderer",
+      "files": [
+        "tests/user-raycast-form-date.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 33995,
+          "number": 4946
+        }
+      ]
+    },
+    {
+      "name": "declared arguments preserve exact strings and supply every unfilled optional value",
+      "files": [
+        "tests/user-raycast-launch-input.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 37405,
+          "number": 5413
+        }
+      ]
+    },
+    {
+      "name": "default Cache clear preserves exact legacy LocalStorage strings before its first mutation",
+      "files": [
+        "tests/user-raycast-storage.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 47403,
+          "number": 6793
+        }
+      ]
+    },
+    {
+      "name": "disable cancels queued work, and stop cancels its only timer without replaying work",
+      "files": [
+        "tests/user-raycast-menu-refresh-scheduler.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39560,
+          "number": 5718
+        }
+      ]
+    },
+    {
+      "name": "disabled installs keep malformed saved menu state inert during restoration",
+      "files": [
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30581,
+          "number": 4444
+        }
+      ]
+    },
+    {
+      "name": "disabled, unapproved and missing-command exact namespaces never redirect to another owner",
+      "files": [
+        "tests/user-raycast-deep-link-target.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30014,
+          "number": 4358
+        }
+      ]
+    },
+    {
+      "name": "disposing preferences clears passwords and discards a late chooser result",
+      "files": [
+        "tests/user-raycast-preferences-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 44466,
+          "number": 6389
+        }
+      ]
+    },
+    {
+      "name": "documented command gestures work from primary search without taking native editing or browser zoom",
+      "files": [
+        "tests/user-raycast-action-shortcuts.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 20872,
+          "number": 3061
+        }
+      ]
+    },
+    {
+      "name": "documented special keys and modifier aliases use native key names without replay",
+      "files": [
+        "tests/user-raycast-action-shortcuts.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 20896,
+          "number": 3065
+        }
+      ]
+    },
+    {
+      "name": "each command keeps its captured app while background menus use the current app",
+      "files": [
+        "tests/user-raycast-native-applications.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39928,
+          "number": 5777
+        }
+      ]
+    },
+    {
+      "name": "each separate external launch asks for fresh consent rather than reusing installation approval or a previous grant",
+      "files": [
+        "tests/user-raycast-cross-command.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 29336,
+          "number": 4258
+        }
+      ]
+    },
+    {
+      "name": "encrypted credentials round-trip normalized Unicode fields without writing plaintext",
+      "files": [
+        "tests/user-raycast-oauth-credentials.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 41219,
+          "number": 5921
+        }
+      ]
+    },
+    {
+      "name": "explicitly stored dropdown and ordered tag choices restore after accepted submission, not edits or cancellation",
+      "files": [
+        "tests/user-raycast-form-persistence.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 34667,
+          "number": 5026
+        }
+      ]
+    },
+    {
+      "name": "exposes the pinned SDK icon and color names as frozen literal maps",
+      "files": [
+        "tests/user-raycast-image-constants.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 36318,
+          "number": 5253
+        }
+      ]
+    },
+    {
+      "name": "failed child startup discards only new empty support while preserving existing and newly written data",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 32417,
+          "number": 4707
+        }
+      ]
+    },
+    {
+      "name": "failed refreshes keep their start time, back off, and clear failure state after a successful retry",
+      "files": [
+        "tests/user-raycast-menu-refresh-scheduler.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39554,
+          "number": 5717
+        }
+      ]
+    },
+    {
+      "name": "failed, missing and own-process captures never fall back to an older application",
+      "files": [
+        "tests/user-raycast-selected-text.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 46542,
+          "number": 6681
+        }
+      ]
+    },
+    {
+      "name": "field keyboard navigation returns to search at the boundary and Enter respects native editing rules",
+      "files": [
+        "tests/launcher-command-inputs.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 2234,
+          "number": 364
+        }
+      ]
+    },
+    {
+      "name": "file icons stand in for a missing appearance and compose with ordinary primary and fallback sources",
+      "files": [
+        "tests/user-raycast-file-icon-images.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 32949,
+          "number": 4793
+        }
+      ]
+    },
+    {
+      "name": "implicit dropdown initialization preserves controlled, explicit and empty values",
+      "files": [
+        "tests/user-raycast-form-editing.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 34207,
+          "number": 4966
+        }
+      ]
+    },
+    {
+      "name": "inline, first-definition reference, linked, and table images retain source order and literal labels",
+      "files": [
+        "tests/user-raycast-markdown-images-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 38280,
+          "number": 5539
+        }
+      ]
+    },
+    {
+      "name": "inline, reference and autolinks stay in source order with Markdown emphasis and literal labels",
+      "files": [
+        "tests/user-raycast-markdown-links-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 38434,
+          "number": 5558
+        }
+      ]
+    },
+    {
+      "name": "invalid Open With paths fail before looking up apps or invoking success callbacks",
+      "files": [
+        "tests/user-raycast-open-with-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 42303,
+          "number": 6063
+        }
+      ]
+    },
+    {
+      "name": "invalid local targets and explicit applications fail before dispatch or success callbacks",
+      "files": [
+        "tests/user-raycast-open.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 42427,
+          "number": 6081
+        }
+      ]
+    },
+    {
+      "name": "invalid values and callback accessors fail without truncation, coercion or path disclosure",
+      "files": [
+        "tests/user-raycast-file-picker.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 33177,
+          "number": 4831
+        }
+      ]
+    },
+    {
+      "name": "keyboard choice navigation, Escape, focus exit, and IME input follow picker ownership",
+      "files": [
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 33866,
+          "number": 4925
+        }
+      ]
+    },
+    {
+      "name": "large and disabled choice sets page in place and report loading and empty states",
+      "files": [
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 33878,
+          "number": 4927
+        }
+      ]
+    },
+    {
+      "name": "launch context is an immutable JSON snapshot, preserving false/zero/null/empty and prototype-like keys",
+      "files": [
+        "tests/user-raycast-launch-input.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 37435,
+          "number": 5418
+        }
+      ]
+    },
+    {
+      "name": "legacy LocalStorage names share exact set, get, enumerate, remove and clear semantics",
+      "files": [
+        "tests/user-raycast-local-storage.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 37966,
+          "number": 5495
+        }
+      ]
+    },
+    {
+      "name": "loading has one sixty-second deadline across repeated renders even while the native menu is open",
+      "files": [
+        "tests/user-raycast-menu-lifetime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39112,
+          "number": 5658
+        }
+      ]
+    },
+    {
+      "name": "local fuzzy search keeps source section order and custom search callbacks leave filtering to the owner",
+      "files": [
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 33872,
+          "number": 4926
+        }
+      ]
+    },
+    {
+      "name": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+      "files": [
+        "tests/user-raycast-open-with-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "core",
+          "line": 101,
+          "number": 15
+        }
+      ]
+    },
+    {
+      "name": "malformed saved menu state at final authorization rejects before any button publication",
+      "files": [
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30575,
+          "number": 4443
+        }
+      ]
+    },
+    {
+      "name": "malformed saved menu state is reported once and skips cold button restoration",
+      "files": [
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30569,
+          "number": 4442
+        }
+      ]
+    },
+    {
+      "name": "managed Cache scopes isolate keys, notifications and clearing while preserving legacy default data",
+      "files": [
+        "tests/user-raycast-cache.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 26109,
+          "number": 3837
+        }
+      ]
+    },
+    {
+      "name": "menu artwork returns MIME-bearing static PNGs and canonical tint, mask, and template metadata",
+      "files": [
+        "tests/user-raycast-menu-artwork.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 38829,
+          "number": 5615
+        }
+      ]
+    },
+    {
+      "name": "menu buttons, rows and submenus retain public ImageLike artwork and their owned actions",
+      "files": [
+        "tests/user-raycast-menu-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 38659,
+          "number": 5593
+        }
+      ]
+    },
+    {
+      "name": "menu presentation keeps exact bounded text, row, nesting and metadata byte budgets",
+      "files": [
+        "tests/user-raycast-menu-projection.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39313,
+          "number": 5685
+        }
+      ]
+    },
+    {
+      "name": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+      "files": [
+        "tests/user-raycast-appearance-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "core",
+          "line": 17,
+          "number": 3
+        }
+      ]
+    },
+    {
+      "name": "menus and no-view commands share one timer and one flight through full retirement",
+      "files": [
+        "tests/user-raycast-mixed-refresh-scheduler.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39776,
+          "number": 5754
+        }
+      ]
+    },
+    {
+      "name": "missing, foreign, unsafe and secret-throwing registrations fail without granting callback authority",
+      "files": [
+        "tests/user-raycast-oauth-registration.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 41817,
+          "number": 5995
+        }
+      ]
+    },
+    {
+      "name": "modern and legacy Open With expose the documented defaults without projecting private paths",
+      "files": [
+        "tests/user-raycast-open-with-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 42297,
+          "number": 6062
+        }
+      ]
+    },
+    {
+      "name": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+      "files": [
+        "tests/user-raycast-open-with-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "core",
+          "line": 87,
+          "number": 13
+        }
+      ]
+    },
+    {
+      "name": "named and approved custom Cache directories persist exact strings without importing legacy values",
+      "files": [
+        "tests/user-raycast-durable-cache.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 32080,
+          "number": 4664
+        }
+      ]
+    },
+    {
+      "name": "native List and Grid filtering matches title, subtitle and keywords while preserving search focus and caret",
+      "files": [
+        "tests/user-raycast-collection-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 27391,
+          "number": 4011
+        }
+      ]
+    },
+    {
+      "name": "native form patches preserve a pending draft, caret and focus and submit only after the edit finishes",
+      "files": [
+        "tests/user-raycast-form-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 35139,
+          "number": 5075
+        }
+      ]
+    },
+    {
+      "name": "no-view captures app appearance before import and a later launch gets the new snapshot",
+      "files": [
+        "tests/user-raycast-appearance-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "core",
+          "line": 10,
+          "number": 2
+        }
+      ]
+    },
+    {
+      "name": "no-view commands enumerate exact private data across cold opens without exposing Cache namespaces",
+      "files": [
+        "tests/user-raycast-local-storage.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 37931,
+          "number": 5490
+        }
+      ]
+    },
+    {
+      "name": "offline view and no-view commands share persistent Cache only within their extension and namespace",
+      "files": [
+        "tests/user-raycast-cache.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 26121,
+          "number": 3839
+        }
+      ]
+    },
+    {
+      "name": "one private pool deduplicates ImageLike URLs across collection icons, actions, Detail metadata and Markdown",
+      "files": [
+        "tests/user-raycast-remote-images-child.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 45500,
+          "number": 6531
+        }
+      ]
+    },
+    {
+      "name": "only current menu handles receive exact left/right click events and asynchronous rejection remains a real failure",
+      "files": [
+        "tests/user-raycast-menu-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 38667,
+          "number": 5594
+        }
+      ]
+    },
+    {
+      "name": "only explicit menu activation creates a cold-persistent digest-bound command record with immutable launch inputs",
+      "files": [
+        "tests/user-raycast-menu-state.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39644,
+          "number": 5732
+        }
+      ]
+    },
+    {
+      "name": "only opted-in interval menus arm one timer and the run waits for its actual start and completion",
+      "files": [
+        "tests/user-raycast-menu-refresh-scheduler.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39548,
+          "number": 5716
+        }
+      ]
+    },
+    {
+      "name": "open API accepts an explicit application through a private acknowledged Host request",
+      "files": [
+        "tests/user-raycast-application-open.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 23225,
+          "number": 3385
+        }
+      ]
+    },
+    {
+      "name": "openExtensionPreferences returns a promise that waits for the captured Host provider",
+      "files": [
+        "tests/user-raycast-preferences-open-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 44236,
+          "number": 6354
+        }
+      ]
+    },
+    {
+      "name": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+      "files": [
+        "tests/user-raycast-search-dropdown-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "core",
+          "line": 157,
+          "number": 23
+        }
+      ]
+    },
+    {
+      "name": "ordinary patches preserve a focused password draft and caret without stealing outside focus after acknowledgement",
+      "files": [
+        "tests/user-raycast-form-entry-focus.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 34363,
+          "number": 4985
+        }
+      ]
+    },
+    {
+      "name": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+      "files": [
+        "tests/user-raycast-search-dropdown-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "core",
+          "line": 178,
+          "number": 26
+        }
+      ]
+    },
+    {
+      "name": "owner or author uses the approved declared owner at import without changing its text",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 32371,
+          "number": 4701
+        }
+      ]
+    },
+    {
+      "name": "panel results keep action artwork, destructive styling and shortcut hints through appearance and filtering",
+      "files": [
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 20723,
+          "number": 3038
+        }
+      ]
+    },
+    {
+      "name": "password, textarea and checkbox use native typed controls and keyboard submission",
+      "files": [
+        "tests/user-raycast-form-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 35235,
+          "number": 5091
+        }
+      ]
+    },
+    {
+      "name": "paste snapshots bounded content before native acknowledgement and detaches callback values",
+      "files": [
+        "tests/user-raycast-paste-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 43032,
+          "number": 6175
+        }
+      ]
+    },
+    {
+      "name": "pasteText is an alias for the same paste-only clipboard operation",
+      "files": [
+        "tests/user-raycast-paste-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 43026,
+          "number": 6174
+        }
+      ]
+    },
+    {
+      "name": "pinned compatibility matrix records real commands without claiming unmeasured support",
+      "files": [
+        "tests/raycast-compatibility-matrix.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 12535,
+          "number": 1768
+        }
+      ]
+    },
+    {
+      "name": "platform editing stays native while non-editing Copy commands work in a focused form field",
+      "files": [
+        "tests/user-raycast-action-shortcuts.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 20878,
+          "number": 3062
+        }
+      ]
+    },
+    {
+      "name": "pre-abort, clear, and close settle transient readers even when an adapter ignores cancellation",
+      "files": [
+        "tests/user-raycast-image-resource-leases.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 36396,
+          "number": 5265
+        }
+      ]
+    },
+    {
+      "name": "preference schema exposes supported kinds, labels, options, and safe fallbacks",
+      "files": [
+        "tests/user-raycast-preferences.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 44556,
+          "number": 6404
+        }
+      ]
+    },
+    {
+      "name": "preference state is private and a replaced file or symlink is rejected without touching its target",
+      "files": [
+        "tests/user-raycast-preferences-install.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 44206,
+          "number": 6349
+        }
+      ]
+    },
+    {
+      "name": "prepared refresh intervals come from authenticated command metadata without changing selection identity",
+      "files": [
+        "tests/user-raycast-menu-refresh-state.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39608,
+          "number": 5726
+        }
+      ]
+    },
+    {
+      "name": "production Main forwards a chosen fallback with exact transient query and arguments",
+      "files": [
+        "tests/user-raycast-fallback-main.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 32652,
+          "number": 4746
+        }
+      ]
+    },
+    {
+      "name": "production file selection is bound to the current launcher window and finite native dialog flags",
+      "files": [
+        "tests/user-raycast-file-picker-main.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 33141,
+          "number": 4825
+        }
+      ]
+    },
+    {
+      "name": "production restoration is cold and native opening starts a fresh owned session with the saved launch unchanged",
+      "files": [
+        "tests/user-raycast-desktop-menu-main.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30104,
+          "number": 4373
+        }
+      ]
+    },
+    {
+      "name": "public Detail tags register owned callbacks while static tags remain inert",
+      "files": [
+        "tests/user-raycast-detail-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30721,
+          "number": 4467
+        }
+      ]
+    },
+    {
+      "name": "public Grid color content paints tile-sized swatches, keeps captions outside the inset, and uses literal tooltips",
+      "files": [
+        "tests/user-raycast-grid-content.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 35453,
+          "number": 5118
+        }
+      ]
+    },
+    {
+      "name": "public SDK tokens survive real child retirement and restore through the selected Main storage binding",
+      "files": [
+        "tests/user-raycast-oauth-persistence-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 41516,
+          "number": 5958
+        }
+      ]
+    },
+    {
+      "name": "public accessories normalize text, dates, tags, tooltips and empty input into frozen primitive projections",
+      "files": [
+        "tests/user-raycast-list-accessories.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 37675,
+          "number": 5458
+        }
+      ]
+    },
+    {
+      "name": "public descriptions and both separator names render in Form order without becoming submitted or saved fields",
+      "files": [
+        "tests/user-raycast-form-presentation.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 34926,
+          "number": 5054
+        }
+      ]
+    },
+    {
+      "name": "public helper source preserves reviewed executable mode and rejects unsupported modes",
+      "files": [
+        "tests/user-raycast-helper-source-modes.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 35730,
+          "number": 5163
+        }
+      ]
+    },
+    {
+      "name": "public image constants use the pinned SDK literals and preserve declared icon aliases",
+      "files": [
+        "tests/user-raycast-image-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 36216,
+          "number": 5236
+        }
+      ]
+    },
+    {
+      "name": "public source review admits 512 files and preserves its last review across capacity failures and a private fake build",
+      "files": [
+        "tests/user-raycast-source-capacity.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 46843,
+          "number": 6728
+        }
+      ]
+    },
+    {
+      "name": "public static action submenus expose both names and preserve nested child order and callbacks",
+      "files": [
+        "tests/user-raycast-action-submenu.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 21010,
+          "number": 3084
+        }
+      ]
+    },
+    {
+      "name": "push and pop preserve mounted root state while only the visible screen owns actions and search",
+      "files": [
+        "tests/user-raycast-navigation.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 40221,
+          "number": 5817
+        }
+      ]
+    },
+    {
+      "name": "quiet Cache clearing persists only the selected namespace without notifying subscribers",
+      "files": [
+        "tests/user-raycast-cache.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 26097,
+          "number": 3835
+        }
+      ]
+    },
+    {
+      "name": "rate-limited Git fallback preserves executable helper mode and rejects symlink helpers",
+      "files": [
+        "tests/user-raycast-helper-source-modes.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 35736,
+          "number": 5164
+        }
+      ]
+    },
+    {
+      "name": "refresh intervals parse supported units and apply surface minimums",
+      "files": [
+        "tests/user-raycast-refresh-policy.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 45107,
+          "number": 6474
+        }
+      ]
+    },
+    {
+      "name": "refresh state survives cold reads, button changes, loading/null projections, and identical activation",
+      "files": [
+        "tests/user-raycast-menu-refresh-state.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39614,
+          "number": 5727
+        }
+      ]
+    },
+    {
+      "name": "remembered true and false choices answer without native UI and preserve false distinctly",
+      "files": [
+        "tests/user-raycast-alert-session.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 21996,
+          "number": 3227
+        }
+      ]
+    },
+    {
+      "name": "remote and FileIcon work share four flights and eight pending lease slots",
+      "files": [
+        "tests/user-raycast-image-resource-leases.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 36402,
+          "number": 5266
+        }
+      ]
+    },
+    {
+      "name": "removeTokens aborts pending authorization and waits for its callback listener to close before removal",
+      "files": [
+        "tests/user-raycast-oauth-registration.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 41881,
+          "number": 6003
+        }
+      ]
+    },
+    {
+      "name": "removing choices during a pending edit does not erase accepted selections or their labels",
+      "files": [
+        "tests/user-raycast-form-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 35157,
+          "number": 5078
+        }
+      ]
+    },
+    {
+      "name": "replacing the owner or quitting during a paused scan prevents late publication",
+      "files": [
+        "tests/user-raycast-refresh-discovery.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 44864,
+          "number": 6447
+        }
+      ]
+    },
+    {
+      "name": "required preferences block import until saved and then allow a child launch",
+      "files": [
+        "tests/user-raycast-preferences-child.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 43866,
+          "number": 6293
+        }
+      ]
+    },
+    {
+      "name": "reviewed commands are listed without execution, enablement or mutation of the saved primary",
+      "files": [
+        "tests/user-raycast-installed-inventory.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 37132,
+          "number": 5372
+        }
+      ]
+    },
+    {
+      "name": "saved caller settings flow through the real menu child, Host, IPC, preload and dialog after caller teardown via openCommandPreferences",
+      "files": [
+        "tests/user-raycast-preferences-open-proof.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 44398,
+          "number": 6378
+        }
+      ]
+    },
+    {
+      "name": "saved caller settings flow through the real menu child, Host, IPC, preload and dialog after caller teardown via openExtensionPreferences",
+      "files": [
+        "tests/user-raycast-preferences-open-proof.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 44390,
+          "number": 6377
+        }
+      ]
+    },
+    {
+      "name": "saved menu restoration authenticates one bundle per discovery and reads no unrelated subtitles",
+      "files": [
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30551,
+          "number": 4439
+        }
+      ]
+    },
+    {
+      "name": "saved values survive cold reopen and are shared across commands while command defaults win last",
+      "files": [
+        "tests/user-raycast-preferences-install.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 44176,
+          "number": 6344
+        }
+      ]
+    },
+    {
+      "name": "saved values that no longer fit a changed definition are reported and fall back",
+      "files": [
+        "tests/user-raycast-preferences.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 44580,
+          "number": 6408
+        }
+      ]
+    },
+    {
+      "name": "search ownership is limited to declared dropdown callbacks, with opt-in native filtering and no effects",
+      "files": [
+        "tests/user-raycast-form-editing.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 34153,
+          "number": 4960
+        }
+      ]
+    },
+    {
+      "name": "selected Keyboard.Shortcut.Common exposes all documented macOS and Windows tuples as immutable serializable data",
+      "files": [
+        "tests/user-raycast-common-shortcuts.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 29058,
+          "number": 4225
+        }
+      ]
+    },
+    {
+      "name": "selected extension reads approved asset files and writes its own stable save folder",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 32399,
+          "number": 4705
+        }
+      ]
+    },
+    {
+      "name": "selected item IDs, clicks and filtered row identity changes report the visible selection and null without stealing search focus",
+      "files": [
+        "tests/user-raycast-collection-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 27439,
+          "number": 4019
+        }
+      ]
+    },
+    {
+      "name": "selected menu-bar commands expose immutable SDK identity at import and namespace Cache by command",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 32364,
+          "number": 4700
+        }
+      ]
+    },
+    {
+      "name": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+      "files": [
+        "tests/user-raycast-launch.test.ts"
+      ],
+      "results": [
+        {
+          "run": "core",
+          "line": 45,
+          "number": 7
+        }
+      ]
+    },
+    {
+      "name": "selected no-view commands expose immutable SDK identity at import and namespace Cache by command",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 32357,
+          "number": 4699
+        }
+      ]
+    },
+    {
+      "name": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+      "files": [
+        "tests/user-raycast-launch.test.ts"
+      ],
+      "results": [
+        {
+          "run": "core",
+          "line": 38,
+          "number": 6
+        }
+      ]
+    },
+    {
+      "name": "selected view commands expose immutable SDK identity at import and namespace Cache by command",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 32350,
+          "number": 4698
+        }
+      ]
+    },
+    {
+      "name": "selected view manual commands receive matching truthful SDK and top-level launch information",
+      "files": [
+        "tests/user-raycast-launch.test.ts"
+      ],
+      "results": [
+        {
+          "run": "core",
+          "line": 31,
+          "number": 5
+        }
+      ]
+    },
+    {
+      "name": "shared Detail metadata projects ordered static labels, separators and text tags",
+      "files": [
+        "tests/user-raycast-detail-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 30714,
+          "number": 4466
+        }
+      ]
+    },
+    {
+      "name": "sleep coalesces missed no-view periods and shutdown waits for the only pending flight",
+      "files": [
+        "tests/user-raycast-mixed-refresh-scheduler.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39806,
+          "number": 5759
+        }
+      ]
+    },
+    {
+      "name": "source build retains every declared command and approved assets through review and snapshot",
+      "files": [
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 46892,
+          "number": 6734
+        }
+      ]
+    },
+    {
+      "name": "stopping during discovery prevents later reads and publication, then explicit sync works",
+      "files": [
+        "tests/user-raycast-refresh-discovery.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 44821,
+          "number": 6443
+        }
+      ]
+    },
+    {
+      "name": "stored choices survive submit-triggered unmount and remain separate between extensions and commands",
+      "files": [
+        "tests/user-raycast-form-persistence.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 34703,
+          "number": 5030
+        }
+      ]
+    },
+    {
+      "name": "subtitle overrides are command-owned, cold-persistent, nullable and independent of manifest/local storage bytes",
+      "files": [
+        "tests/user-raycast-command-metadata-install.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 27952,
+          "number": 4076
+        }
+      ]
+    },
+    {
+      "name": "suppressed menu Toast handles still settle their API operations without forwarding actions",
+      "files": [
+        "tests/user-raycast-toast-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 49518,
+          "number": 7096
+        }
+      ]
+    },
+    {
+      "name": "switching targets preserves only bounded non-password drafts and success clears live passwords",
+      "files": [
+        "tests/launcher-command-inputs.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 2192,
+          "number": 357
+        }
+      ]
+    },
+    {
+      "name": "table cells preserve escaped pipes, code, emphasis and literal HTML while unsafe links stay unavailable",
+      "files": [
+        "tests/user-raycast-markdown-tables-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 38543,
+          "number": 5574
+        }
+      ]
+    },
+    {
+      "name": "tag selections preserve selection order and pending arrays across patches and keyboard submission",
+      "files": [
+        "tests/user-raycast-form-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 35151,
+          "number": 5077
+        }
+      ]
+    },
+    {
+      "name": "the Manager privately returns an application read without native-action authority",
+      "files": [
+        "tests/user-raycast-application-lookup-manager.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 22418,
+          "number": 3290
+        }
+      ]
+    },
+    {
+      "name": "the file Host maps only finite flags and copies the bounded private result",
+      "files": [
+        "tests/user-raycast-file-picker.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 33171,
+          "number": 4830
+        }
+      ]
+    },
+    {
+      "name": "the finite Desktop clipboard reader returns plain text, inert HTML and a decoded local file path",
+      "files": [
+        "tests/user-raycast-clipboard-native.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 26806,
+          "number": 3929
+        }
+      ]
+    },
+    {
+      "name": "the legacy SDK context retains immutable JSON launch data without inventing absent context",
+      "files": [
+        "tests/user-raycast-launch-context.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 37393,
+          "number": 5411
+        }
+      ]
+    },
+    {
+      "name": "the public menu API preserves generic sections, submenus, separators and inert presentation without exposing callbacks",
+      "files": [
+        "tests/user-raycast-menu-api.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 38651,
+          "number": 5592
+        }
+      ]
+    },
+    {
+      "name": "the real child preserves one Toast handle through updates and hide operations",
+      "files": [
+        "tests/user-raycast-toast-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 49500,
+          "number": 7094
+        }
+      ]
+    },
+    {
+      "name": "the real sibling no-view child receives target-owned inputs, mode, preferences, storage and metadata",
+      "files": [
+        "tests/user-raycast-command-target-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 28917,
+          "number": 4203
+        }
+      ]
+    },
+    {
+      "name": "the shared action proof provides a labeled modern/legacy Open With command",
+      "files": [
+        "tests/user-raycast-open-with-proof.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 42309,
+          "number": 6064
+        }
+      ]
+    },
+    {
+      "name": "the shared live-entry ceiling evicts the oldest new entry without discarding its candidate",
+      "files": [
+        "tests/user-raycast-durable-cache.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 31780,
+          "number": 4614
+        }
+      ]
+    },
+    {
+      "name": "trash API accepts a local file through a private acknowledged Host request",
+      "files": [
+        "tests/user-raycast-trash.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 49560,
+          "number": 7102
+        }
+      ]
+    },
+    {
+      "name": "typed LocalStorage survives disable, update and rollback, then is removed with its owning installation",
+      "files": [
+        "tests/user-raycast-local-storage.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 37959,
+          "number": 5494
+        }
+      ]
+    },
+    {
+      "name": "unavailable codec fails closed and preserves existing ciphertext",
+      "files": [
+        "tests/user-raycast-oauth-credentials.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 41251,
+          "number": 5925
+        }
+      ]
+    },
+    {
+      "name": "unsafe destinations, duplicate definitions, HTML and Markdown images never create browser links",
+      "files": [
+        "tests/user-raycast-markdown-links-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 38452,
+          "number": 5561
+        }
+      ]
+    },
+    {
+      "name": "updating, recovering and removing one catalog member never touches another install or the legacy capsule",
+      "files": [
+        "tests/user-raycast-catalog.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 26268,
+          "number": 3861
+        }
+      ]
+    },
+    {
+      "name": "view captures app appearance before import and a later launch gets the new snapshot",
+      "files": [
+        "tests/user-raycast-appearance-runtime.test.ts"
+      ],
+      "results": [
+        {
+          "run": "core",
+          "line": 3,
+          "number": 1
+        }
+      ]
+    },
+    {
+      "name": "view commands enumerate exact private data across cold opens without exposing Cache namespaces",
+      "files": [
+        "tests/user-raycast-local-storage.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 37924,
+          "number": 5489
+        }
+      ]
+    },
+    {
+      "name": "visible List and Grid selection callbacks own bounded IDs, current closures and async failure without native authority",
+      "files": [
+        "tests/user-raycast-navigation.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 40329,
+          "number": 5831
+        }
+      ]
+    },
+    {
+      "name": "waking far past the deadline phases one run and never replays missed periods",
+      "files": [
+        "tests/user-raycast-menu-refresh-scheduler.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 39584,
+          "number": 5722
+        }
+      ]
+    },
+    {
+      "name": "year 1 and 10000 stay exact, while unsupported calendar years remain visible failures rather than null submissions",
+      "files": [
+        "tests/user-raycast-form-date-renderer.test.ts"
+      ],
+      "results": [
+        {
+          "run": "default",
+          "line": 33944,
+          "number": 4938
+        }
+      ]
+    }
+  ],
+  "fullReleaseVerified": false,
+  "wholeGoalComplete": false
+}

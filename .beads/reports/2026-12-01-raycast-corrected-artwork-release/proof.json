@@ -1,0 +1,138 @@
+{
+  "schema": "tockteam-corrected-artwork-signed-release-source/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "source": {
+    "path": ".beads/reports/2026-12-01-raycast-dark-projection-correction/proof.json",
+    "bytes": 6673,
+    "sha256": "88e16d03b57713cdbcfa0a490a535177f1613a9fb022ecaf79e740088d839ddb"
+  },
+  "tally": {
+    "total": 7685,
+    "pass": 7674,
+    "skip": 11,
+    "fail": 0,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "defaultPassed": 7636,
+  "checkoutCases": 2,
+  "checkedOutInputs": 120,
+  "optedInCases": 38,
+  "namedCases": 250,
+  "citationLinks": 629,
+  "changedCitedLines": 4,
+  "allFourProjectionRegressionsPassed": true,
+  "packagedArchiveMembers": 3896,
+  "packageSignedAdHoc": true,
+  "directBuildMembers": 149,
+  "noticeInventoryBuildPathRebased": 1,
+  "cliResources": 4,
+  "noticePaths": 51,
+  "signatureResourceHashes": 50,
+  "buildMonitor": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-build-corrected-mac-candidate-BTrKtq/session.json",
+    "bytes": 9242,
+    "sha256": "6399ba93f82758a27da500542b11065e7a1c76aa4359a1fc6cb2a28a3c1644fb"
+  },
+  "signMonitor": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-sign-corrected-mac-candidate-ydsiaw/session.json",
+    "bytes": 2199,
+    "sha256": "16b743146292df4580b06f6eb999022bc4261722f1278b9c8e20c6b3cc71a17f"
+  },
+  "defaultMonitor": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-corrected-candidate-source-suite-acToth/session.json",
+    "bytes": 769831,
+    "sha256": "2cb92b72a8bc8c02d9f22e342aff93103dc0bdf8fae4ded97eb029c2b0dc4902"
+  },
+  "checkoutMonitor": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-corrected-candidate-checkout-controls-jZ9MKX/session.json",
+    "bytes": 5636,
+    "sha256": "475c606edd27377226c453df6fc2a82e7850cfc2befa14c5e24431c3c46a0bd4"
+  },
+  "privateSourceTestStateRemoved": [
+    {
+      "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/source/.local",
+      "removed": true,
+      "fileCount": 1
+    },
+    {
+      "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/prior-suite-private-state",
+      "removed": true,
+      "fileCount": 1
+    }
+  ],
+  "evidence": {
+    "build": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/reproducible-build.json",
+      "bytes": 48268,
+      "sha256": "82630f3a0a32aeb8fd9d0ea92dedc4dd39b8567ec2abe2b7d6571f82e1060449"
+    },
+    "types": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/typescript.json",
+      "bytes": 415,
+      "sha256": "3ff60df6ec5a2b19a2b39f1882b6bff64aecef9ce579eddd9c16c4eda0b9153d"
+    },
+    "signedPackage": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/signed-package.json",
+      "bytes": 7140,
+      "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+    },
+    "packagedReadback": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/signed-build-and-notices.json",
+      "bytes": 76397,
+      "sha256": "ec3927be8bfd558339afac08aed2528d29e67800c8c27b7b91be18fe1b74c3c0"
+    },
+    "sourceReconciliation": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/default-suite-reconciliation.json",
+      "bytes": 3603,
+      "sha256": "f72dd12e5718f31aabac24adabe0e7f2bc69730977d65f61410b2fff2bb9e42f"
+    },
+    "defaultSuite": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/default-suite-result.json",
+      "bytes": 7522,
+      "sha256": "788e1beadc140eb9da224a7506b886d0edd63b65d9c7a4525947038f38f5e663"
+    },
+    "defaultTap": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/default-suite.tap.gz",
+      "bytes": 367432,
+      "sha256": "b43e5407793dc32129cb7847fa6c1a83677b54b4ffd5ad8f8fe78fec917a2806"
+    },
+    "checkoutTap": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/checkout-controls.tap.gz",
+      "bytes": 292,
+      "sha256": "c087b7b4c7611319677a8586d688b4ce562efc605772f7e4a1553f722ee85d13"
+    },
+    "sourceCitations": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/current-cited-case-results.json",
+      "bytes": 85712,
+      "sha256": "9f7fb67c2772410c5e666e2459eb1b979cd654f7ecf5798e4cd5f2fd9ec352ed"
+    },
+    "sourceCoordinates": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/citation-source-readback.json",
+      "bytes": 199706,
+      "sha256": "f5421bbe75fc224ba129e8486b41aa3a777029abeceb0a02b01475f5c2979c0e"
+    },
+    "changedCitedLines": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/changed-line-behavior.json",
+      "bytes": 4119,
+      "sha256": "7bf36cf46913e61ebbf8f1c9107bc6d3b916329c3085b23ae027a89b87970681"
+    },
+    "oldTestStateRecovery": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/prior-suite-private-state-recovery.json",
+      "bytes": 434,
+      "sha256": "558cfde5ade26d352a5bdf29049b750ed3c53e69272836d9eca0557c9494c363"
+    },
+    "optedInSourceTests": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/opt-in-proof.json",
+      "bytes": 17706,
+      "sha256": "2c1b0f52477ee21cf63d4966968fad0d8ba8d70691237bc193803fa247ed062f"
+    }
+  },
+  "approvedSourceChecksVerified": true,
+  "controlledInstalledMatrixVerified": false,
+  "normalReleaseSigningVerified": false,
+  "wholeGoalComplete": false
+}

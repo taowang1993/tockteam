@@ -1,0 +1,425 @@
+{
+  "schema": "tockteam-corrected-artwork-source-opt-ins/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "scope": "approved current default source and opt-in tests",
+  "originalDefaultReconciliation": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/default-suite-reconciliation.json",
+    "bytes": 3603,
+    "sha256": "f72dd12e5718f31aabac24adabe0e7f2bc69730977d65f61410b2fff2bb9e42f"
+  },
+  "plan": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/opt-in-plan.json",
+    "bytes": 20429,
+    "sha256": "77ff20c33162d5d2942c4ca838404a57f1e3948e6c5ba73b8deb9cb8840fbcb4"
+  },
+  "groups": [
+    {
+      "group": "core",
+      "counts": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "caseNames": [
+        "view captures app appearance before import and a later launch gets the new snapshot",
+        "no-view captures app appearance before import and a later launch gets the new snapshot",
+        "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+        "selected view manual commands receive matching truthful SDK and top-level launch information",
+        "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+        "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+        "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+        "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+        "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+        "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+        "child-only delayed choices initialize once and explicit defaults are used only when present",
+        "opt-in remembered values survive cold starts and remain isolated by extension and command",
+        "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+        "an unavailable appearance remains explicit and malformed provider data never spawns a command",
+        "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+        "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+        "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+        "rejected launch inputs never import a command or create support data and do not prevent a valid next launch",
+        "Open With looks up web applications privately and opens only after an application is chosen",
+        "empty and malformed app lists remain honest empty/error states without any native request",
+        "large app lists page within the action limit and search the entire admitted collection",
+        "Back discards a late lookup instead of reopening the chooser over the original screen",
+        "owner close aborts pending chooser reads and refuses late application data",
+        "controlled values override defaults and async edits/searches retain ownership without native authority",
+        "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+        "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+        "the approved collection choices scene flows through its child, Manager, and actual renderer"
+      ],
+      "monitoredActors": 100,
+      "cleanupCandidate": {
+        "path": "/private/var/tmp/tt-root.noindex-D29csr",
+        "device": 16777234,
+        "inode": 749208115,
+        "uid": 501,
+        "gid": 20,
+        "mode": 16832,
+        "entries": 24,
+        "disposition": "Retain for outer owned cleanup after its process observation"
+      },
+      "originalPaths": {
+        "result": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/run-core-ICbqS7/result.json",
+          "bytes": 14668,
+          "sha256": "da7c82c60345442f358aa72fbec648815d772ca18058a5605fdc006fcd3a00c3"
+        },
+        "monitor": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-corrected-candidate-opt-in-core-SYVyeF/session.json",
+          "bytes": 19730,
+          "sha256": "9b59fe4e26879bb426cce6c7c0515961007343b26334c291bad05034de582702"
+        },
+        "tap": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/run-core-ICbqS7/suite.tap",
+          "bytes": 11118,
+          "sha256": "314722447f3f39aa6e0d229dfe6d68f3d66b179ba84bc23bcde4888f3b276533"
+        }
+      },
+      "receipts": {
+        "result.json": {
+          "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/core-result.json",
+          "bytes": 14668,
+          "sha256": "da7c82c60345442f358aa72fbec648815d772ca18058a5605fdc006fcd3a00c3"
+        },
+        "monitor.json": {
+          "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/core-monitor.json",
+          "bytes": 19730,
+          "sha256": "9b59fe4e26879bb426cce6c7c0515961007343b26334c291bad05034de582702"
+        },
+        "suite.tap.gz": {
+          "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/core-suite.tap.gz",
+          "bytes": 2236,
+          "sha256": "03a079a425a8d1cb2ee1985ea707c72758b399957b60be918cd802a77da4e84d"
+        }
+      }
+    },
+    {
+      "group": "local",
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "caseNames": [
+        "optional local research samples match pinned source and command blobs without executing them",
+        "the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts",
+        "Host activation remains live beyond fetch body timeout and disposal revokes it",
+        "configured archive preserves all 35 source files and notice/dependency inventory"
+      ],
+      "monitoredActors": 102,
+      "cleanupCandidate": {
+        "path": "/private/var/tmp/tt-root.noindex-iKwXLI",
+        "device": 16777234,
+        "inode": 749208107,
+        "uid": 501,
+        "gid": 20,
+        "mode": 16832,
+        "entries": 0,
+        "disposition": "Retain for outer owned cleanup after its process observation"
+      },
+      "originalPaths": {
+        "result": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/run-local-DiOYhi/result.json",
+          "bytes": 4657,
+          "sha256": "ea8c192cad3b024900c9aeef7f1e37c13e473773614647beed286ad56389d1f5"
+        },
+        "monitor": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-corrected-candidate-opt-in-local-vZdCMV/session.json",
+          "bytes": 16241,
+          "sha256": "ea7ce24aff9c2925289fd15cea0fdfa7231e3f8b5935f8e7115dbf699ddbda67"
+        },
+        "tap": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/run-local-DiOYhi/suite.tap",
+          "bytes": 1086,
+          "sha256": "e0f5daa67a967a48d73839f258ebba13af5d8fd50e9660211b1fac5f1d7ee61a"
+        }
+      },
+      "receipts": {
+        "result.json": {
+          "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/local-result.json",
+          "bytes": 4657,
+          "sha256": "ea8c192cad3b024900c9aeef7f1e37c13e473773614647beed286ad56389d1f5"
+        },
+        "monitor.json": {
+          "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/local-monitor.json",
+          "bytes": 16241,
+          "sha256": "ea7ce24aff9c2925289fd15cea0fdfa7231e3f8b5935f8e7115dbf699ddbda67"
+        },
+        "suite.tap.gz": {
+          "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/local-suite.tap.gz",
+          "bytes": 426,
+          "sha256": "6353d2f7e86c3dea52307defd3a6b35d2428479b1082c40fb3001649fbbed4cd"
+        }
+      }
+    },
+    {
+      "group": "artwork",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "caseNames": [
+        "native menu artwork decodes and paints bounded pixels by appearance",
+        "fixed first-party SVG arcs Sink pixel coverage",
+        "opt-in fixed CoreGraphics path geometry is captured without rendering",
+        "opt-in fixed first-party CoreGraphics fill coverage characterization",
+        "first-party SVG text produces native pixels through the Host walker"
+      ],
+      "monitoredActors": 35,
+      "cleanupCandidate": {
+        "path": "/private/var/tmp/tt-root.noindex-H9iRIw",
+        "device": 16777234,
+        "inode": 749208119,
+        "uid": 501,
+        "gid": 20,
+        "mode": 16832,
+        "entries": 0,
+        "disposition": "Retain for outer owned cleanup after its process observation"
+      },
+      "originalPaths": {
+        "result": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/run-artwork-zHPWeN/result.json",
+          "bytes": 4986,
+          "sha256": "f077f96d0bb6b44ca483271de14bfdb079b131319dd09ec07fadf4b381eb163c"
+        },
+        "monitor": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-corrected-candidate-opt-in-artwork-b9rifX/session.json",
+          "bytes": 7573,
+          "sha256": "a4522271837db826c7f505d78b5f3d294b979c18b78cbd4687fed06c8e8e44a7"
+        },
+        "tap": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/run-artwork-zHPWeN/suite.tap",
+          "bytes": 2422281,
+          "sha256": "1eb34d7738fb98a3fa1bc2a3a27290c29e4f558ab3a7c3cb5051cac24046914f"
+        }
+      },
+      "receipts": {
+        "result.json": {
+          "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/artwork-result.json",
+          "bytes": 4986,
+          "sha256": "f077f96d0bb6b44ca483271de14bfdb079b131319dd09ec07fadf4b381eb163c"
+        },
+        "monitor.json": {
+          "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/artwork-monitor.json",
+          "bytes": 7573,
+          "sha256": "a4522271837db826c7f505d78b5f3d294b979c18b78cbd4687fed06c8e8e44a7"
+        },
+        "suite.tap.gz": {
+          "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/artwork-suite.tap.gz",
+          "bytes": 77648,
+          "sha256": "cfd450d14a8f6502e9d30c27b301db5cc37d6a143ecc3b0d2d9b771c6ba8504a"
+        }
+      }
+    },
+    {
+      "group": "bundled",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "caseNames": [
+        "configured isolated preview boots the staged runtime to first readiness and tears down cleanly",
+        "reviewed Kaomoji default and search projections stay finite in disposable trust"
+      ],
+      "monitoredActors": 18,
+      "cleanupCandidate": {
+        "path": "/private/var/tmp/tt-root.noindex-3We9HR",
+        "device": 16777234,
+        "inode": 749208111,
+        "uid": 501,
+        "gid": 20,
+        "mode": 16832,
+        "entries": 0,
+        "disposition": "Retain for outer owned cleanup after its process observation"
+      },
+      "originalPaths": {
+        "result": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/run-bundled-dexkIj/result.json",
+          "bytes": 2919,
+          "sha256": "0c3208374f7fa15efdc859302df941e032bf5aecdd9eed8604ae90b00510493c"
+        },
+        "monitor": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-corrected-candidate-opt-in-bundled-GFIZWe/session.json",
+          "bytes": 4335,
+          "sha256": "a4bc0f06bb63ae4f1061016c5b3a26b3cf343e470d54785f4640b38dabc53bd4"
+        },
+        "tap": {
+          "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/run-bundled-dexkIj/suite.tap",
+          "bytes": 878,
+          "sha256": "064302170d89d53b7a0d2137f60629fa12da875214e4d431e35008c321321ad3"
+        }
+      },
+      "receipts": {
+        "result.json": {
+          "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/bundled-result.json",
+          "bytes": 2919,
+          "sha256": "0c3208374f7fa15efdc859302df941e032bf5aecdd9eed8604ae90b00510493c"
+        },
+        "monitor.json": {
+          "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/bundled-monitor.json",
+          "bytes": 4335,
+          "sha256": "a4bc0f06bb63ae4f1061016c5b3a26b3cf343e470d54785f4640b38dabc53bd4"
+        },
+        "suite.tap.gz": {
+          "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/bundled-suite.tap.gz",
+          "bytes": 424,
+          "sha256": "2a438a1f8b805ae9dd9e1918c82b98dbd6a36df167404d329de91238410f89b0"
+        },
+        "kaomoji-runtime.json": {
+          "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/bundled-kaomoji-runtime.json",
+          "bytes": 2955,
+          "sha256": "4d33a25ab4d7017cf7cc7f250b7b970b85a39066541956f97ee0e7e3fdbfafa1"
+        }
+      }
+    }
+  ],
+  "tally": {
+    "total": 7685,
+    "pass": 7674,
+    "skip": 11,
+    "fail": 0,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "remainingSkips": [
+    {
+      "name": "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+      "reason": "requires a Linux /proc/self/fd parent anchor"
+    },
+    {
+      "name": "Linux trash deletion is bounded, home-derived, and no-follow",
+      "reason": null
+    },
+    {
+      "name": "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+      "reason": null
+    },
+    {
+      "name": "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+      "reason": null
+    },
+    {
+      "name": "Linux trash deletion observes cancellation and does not leak descriptors",
+      "reason": null
+    },
+    {
+      "name": "Linux trash deletion rejects a symlinked fixed directory",
+      "reason": null
+    },
+    {
+      "name": "Linux Trash capability stays fail-closed when an open root is moved outside",
+      "reason": null
+    },
+    {
+      "name": "foreground FilePicker mode rejects unsupported hosts before child spawn",
+      "reason": null
+    },
+    {
+      "name": "a signal during successful consumer finalization cannot publish acceptance",
+      "reason": null
+    },
+    {
+      "name": "configured unchanged component translates interactive input and revokes owner",
+      "reason": "set TRUSTED_RAYCAST_ARTIFACT_TAR for real Google integration"
+    },
+    {
+      "name": "the packaged macOS read helper and its bounded Host executor handle controlled data",
+      "reason": "Requires a separately authorized owned macOS verification run"
+    }
+  ],
+  "cleanup": [
+    {
+      "group": "core",
+      "ownedRoot": {
+        "path": "/private/var/tmp/tt-root.noindex-D29csr",
+        "device": 16777234,
+        "inode": 749208115,
+        "uid": 501,
+        "gid": 20,
+        "mode": 16832,
+        "entries": 24,
+        "disposition": "Retain for outer owned cleanup after its process observation"
+      },
+      "entries": 1594,
+      "allocatedBytes": 36933632,
+      "sha256": "556df51fd934c1ead1a3a9df149dd43b217acad1914eff74628f233e8d77eeab",
+      "removed": true
+    },
+    {
+      "group": "local",
+      "ownedRoot": {
+        "path": "/private/var/tmp/tt-root.noindex-iKwXLI",
+        "device": 16777234,
+        "inode": 749208107,
+        "uid": 501,
+        "gid": 20,
+        "mode": 16832,
+        "entries": 0,
+        "disposition": "Retain for outer owned cleanup after its process observation"
+      },
+      "entries": 1,
+      "allocatedBytes": 0,
+      "sha256": "6ad6b9ab332bd571a69ca4214424eb50b936aa134837514196feda18f2053918",
+      "removed": true
+    },
+    {
+      "group": "artwork",
+      "ownedRoot": {
+        "path": "/private/var/tmp/tt-root.noindex-H9iRIw",
+        "device": 16777234,
+        "inode": 749208119,
+        "uid": 501,
+        "gid": 20,
+        "mode": 16832,
+        "entries": 0,
+        "disposition": "Retain for outer owned cleanup after its process observation"
+      },
+      "entries": 1,
+      "allocatedBytes": 0,
+      "sha256": "46a9a706e9ed9dffa2e2ac310ecfd07be17233c4225c092367cc9226b88bbb35",
+      "removed": true
+    },
+    {
+      "group": "bundled",
+      "ownedRoot": {
+        "path": "/private/var/tmp/tt-root.noindex-3We9HR",
+        "device": 16777234,
+        "inode": 749208111,
+        "uid": 501,
+        "gid": 20,
+        "mode": 16832,
+        "entries": 0,
+        "disposition": "Retain for outer owned cleanup after its process observation"
+      },
+      "entries": 1,
+      "allocatedBytes": 0,
+      "sha256": "bb68876583ddf5a16ebb956b7b48c399b53a8594a43967660620d03b22d5fc3d",
+      "removed": true
+    }
+  ],
+  "optedInPasses": 38,
+  "observedProcessesRetired": 255,
+  "liveProviderVerified": false,
+  "physicalKeyboardVerified": false,
+  "fullReleaseAccepted": false,
+  "wholeGoalComplete": false
+}

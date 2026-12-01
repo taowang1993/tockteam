@@ -1,0 +1,8 @@
+{
+  "originalBuildMonitor": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-build-corrected-mac-candidate-DrTkkE/session.json",
+  "privateTestStateMoved": true,
+  "retainedPath": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/prior-suite-private-state",
+  "entries": 4,
+  "inventorySha256": "5defe5cb9af978985b107029f45269a7b8a17405c90a24a57ae6f57018be1268",
+  "failedBuildTemporaryRemoved": true
+}

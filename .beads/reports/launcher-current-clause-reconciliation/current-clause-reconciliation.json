@@ -7136,6 +7136,22 @@
         "sha256": "88e16d03b57713cdbcfa0a490a535177f1613a9fb022ecaf79e740088d839ddb"
       },
       "limit": "The corrected full source run and its signed Mac candidate are pending."
+    },
+    "corrected-artwork-current-source-and-signed-package": {
+      "sourceRevision": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "clauses": [
+        128,
+        129,
+        130
+      ],
+      "tier": "reproducible-build-signed-macos-package-admitted-source",
+      "status": "admitted-source-signed-package-and-notices-verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/proof.json",
+        "bytes": 5798,
+        "sha256": "ea4701523b0bf1b506c598006e68dd738b601a1876899de6269a4897cfc3fc10"
+      },
+      "limit": "The current installed matrix, normal release identity and live acceptance remain open."
     }
   },
   "clauses": [
@@ -16864,7 +16880,8 @@
         "current-signed-release-records-2a716ecf",
         "current-dd11-coordinated-source-build-and-notices",
         "current-dd11-source-citations",
-        "current-signed-release-records-dd113547"
+        "current-signed-release-records-dd113547",
+        "corrected-artwork-current-source-and-signed-package"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16961,7 +16978,8 @@
         "current-signed-release-records-2a716ecf",
         "current-dd11-coordinated-source-build-and-notices",
         "current-dd11-inactive-installed-command-scenarios",
-        "current-signed-release-records-dd113547"
+        "current-signed-release-records-dd113547",
+        "corrected-artwork-current-source-and-signed-package"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17053,7 +17071,8 @@
         "current-dd11-ipad-focus-preparation",
         "current-dd11-coordinated-source-build-and-notices",
         "current-dd11-source-citations",
-        "current-signed-release-records-dd113547"
+        "current-signed-release-records-dd113547",
+        "corrected-artwork-current-source-and-signed-package"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21838,8 +21857,27 @@
       "priorDefaultFailures": 4,
       "focusedTests": 104,
       "typecheck": true,
-      "signedCandidateVerified": false,
-      "completeSourceSuiteVerified": false
+      "signedCandidateVerified": true,
+      "completeSourceSuiteVerified": false,
+      "admittedSourceSuiteVerified": true,
+      "sourceTally": {
+        "total": 7685,
+        "pass": 7674,
+        "skip": 11,
+        "fail": 0,
+        "held": [
+          "tests/tocktutor-graph-validation-contrast.test.ts",
+          "tests/trusted-raycast-native-effects.test.ts",
+          "tests/user-raycast-menu-build.test.ts"
+        ]
+      },
+      "releaseCandidateProof": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/proof.json",
+        "bytes": 5798,
+        "sha256": "ea4701523b0bf1b506c598006e68dd738b601a1876899de6269a4897cfc3fc10"
+      },
+      "controlledInstalledMatrixVerified": false,
+      "namedCitedCases": 250
     }
   },
   "currentSignedSourceVerification": {

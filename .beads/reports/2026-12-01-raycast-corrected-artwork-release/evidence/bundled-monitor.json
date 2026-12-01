@@ -1,0 +1,158 @@
+{
+  "phase": "corrected-candidate-opt-in-bundled",
+  "configDigest": "1695ac315b3cdd9d1846e03bd367d64370adcb35b7ae4de3f4fda63ad55a2b86",
+  "worker": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/opt-ins/run-current-source-opt-ins.mjs",
+  "workerSha256": "fc3ee82203d9ced3265681ed65108aaa1eee5170485da062818e23b2bb946504",
+  "arguments": [
+    "bundled",
+    "77ff20c33162d5d2942c4ca838404a57f1e3948e6c5ba73b8deb9cb8840fbcb4"
+  ],
+  "started": "2026-12-01T07:40:50.796Z",
+  "ended": "2026-12-01T07:41:03.533Z",
+  "folder": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-corrected-candidate-opt-in-bundled-GFIZWe",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-vcYYCT",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 18,
+  "actors": [
+    {
+      "pid": 48792,
+      "ppid": 48755,
+      "pgid": 48792,
+      "start": "Tue Dec  1 15:40:50 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 48811,
+      "ppid": 48792,
+      "pgid": 48811,
+      "start": "Tue Dec  1 15:40:51 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 48821,
+      "ppid": 48811,
+      "pgid": 48811,
+      "start": "Tue Dec  1 15:40:51 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 48822,
+      "ppid": 48811,
+      "pgid": 48811,
+      "start": "Tue Dec  1 15:40:51 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 48836,
+      "ppid": 48822,
+      "pgid": 48811,
+      "start": "Tue Dec  1 15:40:51 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 48838,
+      "ppid": 48821,
+      "pgid": 48811,
+      "start": "Tue Dec  1 15:40:51 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 48846,
+      "ppid": 48821,
+      "pgid": 48811,
+      "start": "Tue Dec  1 15:40:51 2026",
+      "program": "(esbuild)"
+    },
+    {
+      "pid": 48860,
+      "ppid": 48821,
+      "pgid": 48860,
+      "start": "Tue Dec  1 15:40:51 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 48861,
+      "ppid": 48822,
+      "pgid": 48811,
+      "start": "Tue Dec  1 15:40:51 2026",
+      "program": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 48881,
+      "ppid": 48822,
+      "pgid": 48811,
+      "start": "Tue Dec  1 15:40:51 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 48882,
+      "ppid": 48821,
+      "pgid": 48811,
+      "start": "Tue Dec  1 15:40:51 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 48890,
+      "ppid": 48821,
+      "pgid": 48890,
+      "start": "Tue Dec  1 15:40:51 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 48904,
+      "ppid": 48822,
+      "pgid": 48811,
+      "start": "Tue Dec  1 15:40:52 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 49282,
+      "ppid": 48792,
+      "pgid": 48792,
+      "start": "Tue Dec  1 15:40:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 49303,
+      "ppid": 48792,
+      "pgid": 48792,
+      "start": "Tue Dec  1 15:40:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 49581,
+      "ppid": 48792,
+      "pgid": 48792,
+      "start": "Tue Dec  1 15:41:02 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 49590,
+      "ppid": 48792,
+      "pgid": 48792,
+      "start": "Tue Dec  1 15:41:02 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 49599,
+      "ppid": 48792,
+      "pgid": 48792,
+      "start": "Tue Dec  1 15:41:02 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-corrected-candidate-opt-in-bundled-GFIZWe/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/run-corrected-candidate-opt-in-bundled-GFIZWe/stderr.log"
+}
