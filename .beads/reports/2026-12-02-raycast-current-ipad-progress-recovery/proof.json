@@ -1,0 +1,118 @@
+{
+  "schema": "tockteam-current-ipad-progress-recovery/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-current-ipad-progress-recovery/report.md",
+    "bytes": 1080,
+    "sha256": "d234db6fb6031bb6b60e10f02e35cc9a1e467015d574e5aa6210413cec77785f"
+  },
+  "previous": {
+    "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/proof.json",
+    "bytes": 6271,
+    "sha256": "d48c157167ed93491ce56d4bdf841db1ed1a9665ff376e0b336ff0acd810e3ba"
+  },
+  "actualCandidate": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/keyboard-live-config-extended-display.json",
+    "sha256": "d75375fde95fe5271b81470b8663b2162568622cc2b68838667189a23ec4705c",
+    "bytes": 5601
+  },
+  "stage": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/verified-stage.json",
+    "sha256": "e7e17cd4b35893ee6a7c234a2d28eb49d1ab23fe83cbf2b588ce072b877f6b51",
+    "bytes": 6176
+  },
+  "carriedForward": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "matchingConfigurationRequired": true,
+  "tests": {
+    "regressionsFailedBefore": 3,
+    "focusedPassed": 3,
+    "totalPassed": 15
+  },
+  "supportedSidecarNames": [
+    "Sidecar Display",
+    "Sidecar Display (AirPlay)"
+  ],
+  "orderedLiveWitnessStillRequired": true,
+  "physicalKeysObserved": false,
+  "nativeCalendarObserved": false,
+  "actualNewIpadVisit": false,
+  "itemsClosed": 0,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "fileBinding": {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-progress-recovery/evidence/verified-current-resume-binding.json",
+      "bytes": 4834,
+      "sha256": "384ccd791553b3066910fd8b1344590d6d945f120bcdbbd33d997ce520ea3158"
+    },
+    "reader": {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-progress-recovery/evidence/ipad-step-readback.mjs",
+      "bytes": 15778,
+      "sha256": "1083073a0485359d62de48a6ac5f3a85ec17c4e829ab114312b06b87c1369232"
+    },
+    "sidecar": {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-progress-recovery/evidence/keyboard-sidecar-readiness.mjs",
+      "bytes": 1099,
+      "sha256": "c7845eb6cbc7659068352f0b45a612a91224ea34a451f48dd37c7de550c7b22c"
+    },
+    "picker": {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-progress-recovery/evidence/picker-keyboard-observer.mjs",
+      "bytes": 6351,
+      "sha256": "31044c1f46bb5c3edc83b1bd299efe43e10c631a49d3c5cb088e5e5d6530b410"
+    },
+    "tests": {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-progress-recovery/evidence/ipad-step-readback.test.mjs",
+      "bytes": 19999,
+      "sha256": "40462576ca0c020808971ae3014348c0441baeb7968d0ec0f8ba74117aeb92cb"
+    },
+    "oldFailures": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-current-ipad-progress-recovery/evidence/current-resume-red.tap.gz",
+        "bytes": 1473,
+        "sha256": "00b2d986d4031773ecb2e84d4453e29a65488fbc8f37c807fd08bacb26222130"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-ipad-resume-29422.noindex-Tlf2yc/current-resume-red.tap",
+        "bytes": 7816,
+        "sha256": "2e4bd95971470474f01d01a6289728510f8a7a33e64e911f8e4f038729be41d2"
+      }
+    },
+    "fixedRegressions": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-current-ipad-progress-recovery/evidence/current-resume-green.tap.gz",
+        "bytes": 316,
+        "sha256": "b72340c64f52bd7f2b79167159100a9a50b2166bedd8ae9c61def8f58421bd3a"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-ipad-resume-29422.noindex-Tlf2yc/current-resume-green.tap",
+        "bytes": 794,
+        "sha256": "7dadc2c4dad65eb60f826d4d4494ee45882cb667b3983f79fa310175c12fe746"
+      }
+    },
+    "fullSuite": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-current-ipad-progress-recovery/evidence/all-readback-green.tap.gz",
+        "bytes": 943,
+        "sha256": "97c80f56434980993daff3f791a2f81cdc6d8e65bfcbc22c56bd4c64b08f1606"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-ipad-resume-29422.noindex-Tlf2yc/all-readback-green.tap",
+        "bytes": 3578,
+        "sha256": "0d2cd4e4006eec78bc571af731b554b5cbf8ee0122ab8066b3a7071c801e4a56"
+      }
+    }
+  }
+}

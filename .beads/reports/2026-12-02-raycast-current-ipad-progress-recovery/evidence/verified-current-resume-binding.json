@@ -1,0 +1,114 @@
+{
+  "schema": "tockteam-current-ipad-progress-readback-binding/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "state": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "sha256": "00842412b9dfd2ddc3eb10a4ce2a86400bde13d294635cae9110f0e9fbdb13cc",
+    "bytes": 1392753
+  },
+  "configuration": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/keyboard-live-config-extended-display.json",
+    "sha256": "d75375fde95fe5271b81470b8663b2162568622cc2b68838667189a23ec4705c",
+    "bytes": 5601
+  },
+  "stage": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/verified-stage.json",
+    "sha256": "e7e17cd4b35893ee6a7c234a2d28eb49d1ab23fe83cbf2b588ce072b877f6b51",
+    "bytes": 6176
+  },
+  "launcher": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/supervise-combined-ipad-extended-display.mjs",
+    "sha256": "ad585103b4e791f5c43bd62b0f103ee460c60e83a5508adb959271c8b0aa1cc5",
+    "bytes": 16440
+  },
+  "guide": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/keyboard-focus-on-ipad.md",
+    "sha256": "d05dd69a9e1f1cbf67193d8db3f80cf1c04f94ab05884721b019822304b51fe2",
+    "bytes": 2280
+  },
+  "manifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-GY30uC/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "c5c71b1d001f2ca2505bb7b10600ea07d3b681da3e04c7222e6a05391defff5d"
+  },
+  "sidecarNames": [
+    "Sidecar Display",
+    "Sidecar Display (AirPlay)"
+  ],
+  "currentDisplayPolicy": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/keyboard-sidecar-readiness.mjs",
+    "sha256": "c7845eb6cbc7659068352f0b45a612a91224ea34a451f48dd37c7de550c7b22c",
+    "bytes": 1099
+  },
+  "pickerRecorder": {
+    "path": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/picker-keyboard-observer.mjs",
+    "sha256": "31044c1f46bb5c3edc83b1bd299efe43e10c631a49d3c5cb088e5e5d6530b410",
+    "bytes": 6351
+  },
+  "approvalStillRequired": true,
+  "operatorWindowMs": 2700000,
+  "currentRunStarted": false,
+  "physicalKeyboardObserved": false,
+  "timedDatePreviouslyPassed": true,
+  "voiceOverPreviouslyAccepted": true,
+  "originalTimedResult": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/run-operator-keyboard-voiceover-hHRYw7/timed-date-result.json",
+    "sha256": "0fb817fe2c75e34a3e4a1043d2356068ad6d5b732c68e12faec902ba699b4f9a",
+    "bytes": 3697
+  },
+  "originalVoiceOverAcceptance": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-keyboard-retry.noindex-jnb6wcjz/run-operator-keyboard-voiceover-2dTb4t/voiceover-user-acceptance.json",
+    "sha256": "458196c980583728ce2017a07150bb61e7aad908179ee7da61255c85fe68cb87",
+    "bytes": 1145
+  },
+  "existingChoices": [
+    "Color",
+    "Tags",
+    "Record Search Choice",
+    "Record Primary",
+    "Record Secondary",
+    "initial saved dismissal",
+    "repeat confirmation",
+    "all-day Form Date",
+    "timed Action Date"
+  ],
+  "command": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "argumentsBeforeReceipt": [
+      "/private/var/tmp/tockteam-ipad-resume-29422.noindex-Tlf2yc/ipad-step-readback.mjs",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json"
+    ],
+    "remainingArguments": [
+      "<original supervisor session.json>",
+      "<SHA-256>"
+    ]
+  },
+  "tools": [
+    {
+      "path": "/private/var/tmp/tockteam-ipad-resume-29422.noindex-Tlf2yc/ipad-step-readback.mjs",
+      "sha256": "1083073a0485359d62de48a6ac5f3a85ec17c4e829ab114312b06b87c1369232",
+      "bytes": 15778
+    },
+    {
+      "path": "/private/var/tmp/tockteam-ipad-resume-29422.noindex-Tlf2yc/keyboard-sidecar-readiness.mjs",
+      "sha256": "c7845eb6cbc7659068352f0b45a612a91224ea34a451f48dd37c7de550c7b22c",
+      "bytes": 1099
+    },
+    {
+      "path": "/private/var/tmp/tockteam-ipad-resume-29422.noindex-Tlf2yc/picker-keyboard-observer.mjs",
+      "sha256": "31044c1f46bb5c3edc83b1bd299efe43e10c631a49d3c5cb088e5e5d6530b410",
+      "bytes": 6351
+    }
+  ],
+  "fixtureChecks": {
+    "path": "/private/var/tmp/tockteam-ipad-resume-29422.noindex-Tlf2yc/all-readback-green.tap",
+    "sha256": "0d2cd4e4006eec78bc571af731b554b5cbf8ee0122ab8066b3a7071c801e4a56",
+    "bytes": 3578
+  },
+  "fixturePassed": 15,
+  "requiresTerminalCleanupEvidence": true,
+  "updateStageClaimed": false,
+  "canStartPhysicalRun": false,
+  "perVisitStepsRecovered": true,
+  "newLiveEvidence": false,
+  "wholeGoalComplete": false
+}

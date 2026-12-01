@@ -7643,6 +7643,27 @@
       },
       "observation": "The current signed Mac app restored all 64 saved menus during ordinary startup, with the last button at 2.801 seconds. Zero extension workers were observed. Normal quit closed all 64 native buttons.",
       "limit": "Locked Mac with a private app copy and refreshes scheduled for the next day. Physical menu opening, live handlers, keyboard, spoken VoiceOver and normal release signing remain open."
+    },
+    "current-29422-ipad-timed-out-progress-recovery": {
+      "sourceRevision": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "tier": "file-only-evidence-recovery",
+      "status": "verified-in-fixture-and-current-binding",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-current-ipad-progress-recovery/proof.json",
+        "bytes": 4604,
+        "sha256": "0d290db1bb79d736ee627d3c40743d9e94e723e067a7a9629c23da4c215f973d"
+      },
+      "clauses": [
+        26,
+        27,
+        29,
+        30,
+        42,
+        49,
+        130
+      ],
+      "observation": "The partial progress reader matches current supervisor configuration and both supported Sidecar labels. The current staged file binding and 15 fixture checks passed.",
+      "limit": "A real visit requires fresh approval and the remaining physical keyboard and native Calendar evidence."
     }
   },
   "clauses": [
@@ -9435,7 +9456,8 @@
         "signed-ed10-picker-keyboard-persistence",
         "current-53b6-signed-picker-placement",
         "current-dd11-installed-picker-placement",
-        "current-29422-ipad-keyboard-preparation"
+        "current-29422-ipad-keyboard-preparation",
+        "current-29422-ipad-timed-out-progress-recovery"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9507,7 +9529,8 @@
         "signed-ed10-picker-keyboard-persistence",
         "current-53b6-signed-picker-placement",
         "current-dd11-installed-picker-placement",
-        "current-29422-ipad-keyboard-preparation"
+        "current-29422-ipad-keyboard-preparation",
+        "current-29422-ipad-timed-out-progress-recovery"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9674,7 +9697,8 @@
         "current-53b6-ipad-focus-preparation",
         "current-dd11-ipad-focus-preparation",
         "numeric-date-escape-current-installed-electron",
-        "current-29422-ipad-keyboard-preparation"
+        "current-29422-ipad-keyboard-preparation",
+        "current-29422-ipad-timed-out-progress-recovery"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9765,7 +9789,8 @@
         "current-dd11-ipad-focus-preparation",
         "numeric-date-escape-current-installed-electron",
         "current-signed-date-phrases-and-numeric-escape-d9fd",
-        "current-29422-ipad-keyboard-preparation"
+        "current-29422-ipad-keyboard-preparation",
+        "current-29422-ipad-timed-out-progress-recovery"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10621,7 +10646,8 @@
         "current-dd11-ipad-focus-preparation",
         "numeric-date-escape-current-installed-electron",
         "current-signed-date-phrases-and-numeric-escape-d9fd",
-        "current-29422-ipad-keyboard-preparation"
+        "current-29422-ipad-keyboard-preparation",
+        "current-29422-ipad-timed-out-progress-recovery"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -11107,7 +11133,8 @@
         "current-ed10-ipad-keyboard-focus-preparation",
         "current-53b6-ipad-focus-preparation",
         "current-dd11-ipad-focus-preparation",
-        "current-29422-ipad-keyboard-preparation"
+        "current-29422-ipad-keyboard-preparation",
+        "current-29422-ipad-timed-out-progress-recovery"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17656,7 +17683,8 @@
         "current-c6c4-signed-action-icon-and-inactive-installed",
         "current-c6c4-source-and-citation-release-evidence",
         "current-29422-source-notices-and-release-evidence",
-        "current-29422-ipad-keyboard-preparation"
+        "current-29422-ipad-keyboard-preparation",
+        "current-29422-ipad-timed-out-progress-recovery"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -22735,6 +22763,17 @@
       },
       "ordinaryStartupVerified": true,
       "nativeMenuTrackingVerified": false,
+      "wholeGoalComplete": false
+    },
+    "currentIpadProgressRecovery29422": {
+      "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "proof": {
+        "path": ".beads/reports/2026-12-02-raycast-current-ipad-progress-recovery/proof.json",
+        "bytes": 4604,
+        "sha256": "0d290db1bb79d736ee627d3c40743d9e94e723e067a7a9629c23da4c215f973d"
+      },
+      "verifiedCases": 15,
+      "newLiveEvidence": false,
       "wholeGoalComplete": false
     }
   },
