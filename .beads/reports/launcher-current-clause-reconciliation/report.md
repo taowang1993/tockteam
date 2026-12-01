@@ -58,6 +58,8 @@ The preferences replacement retains focus when the original close event arrives.
 
 The ad hoc 2a716ecf Mac build now contains the preferences dialog fix. Chromium reproduced the passing result with the exact signed assets. The coordinated installed and live release gates remain open. [Signed Mac Preferences Dialog Fix](../2026-12-01-raycast-2a716ecf-signed-preferences-fix/report.md)
 
+The disposable 2a716ecf Mac copy exercised both command-initiated preferences APIs through real Electron and first-party workers. Replaying the first close preserved the replacement draft and focus. Genuine close returned focus to search. Physical input and spoken acceptance remain open. [Installed Preferences Dialog Check](../2026-12-01-raycast-installed-preference-close-order/report.md)
+
 The 2a716ecf source suite recorded 7,668 passes and 11 skips. Three held files stayed excluded. All 38 approved opt-in cases passed. Two full builds matched across 208 outputs. The signed package matched 149 build files and one notice inventory after path substitution. All 51 notice and provenance paths passed readback. The disposable matrix is prepared. [Current Source and Package](../2026-12-01-raycast-2a716-source-verification/report.md)
 
 The same 2a716ecf application archive passed all 15 controlled installed scenarios. Five visits quit normally. The private test data and separate verification copy were removed and both link handler identities matched. [Inactive Installed Results](../2026-12-01-raycast-2a716-installed-matrix/report.md)

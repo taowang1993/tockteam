@@ -1,0 +1,78 @@
+{
+  "phase": "prepare-isolated-preferences",
+  "configDigest": "14b49125f29580621e55746542baea3072432d3b5bbf1f27a78bf96155ff5f57",
+  "worker": "/private/var/tmp/tockteam-installed-preferences.noindex-QQnh2b/prepare-preferences-package.mjs",
+  "workerSha256": "979aea70e0824eed9963131e4cd3ea3edb44d48c4b02ceb1a2c0ec0bbe0ff31e",
+  "arguments": [],
+  "started": "2026-12-01T00:50:23.917Z",
+  "ended": "2026-12-01T00:53:44.151Z",
+  "folder": "/private/var/tmp/tockteam-installed-preferences.noindex-QQnh2b/run-prepare-isolated-preferences-QT9C3K",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-2a716-phase.noindex-0UfNp0",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 7,
+  "actors": [
+    {
+      "pid": 56415,
+      "ppid": 56406,
+      "pgid": 56415,
+      "start": "Tue Dec  1 08:50:23 2026",
+      "program": "/private/var/tmp/tockteam-release-53b6.noindex-YhbPvO/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 56419,
+      "ppid": 56415,
+      "pgid": 56415,
+      "start": "Tue Dec  1 08:50:23 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 56839,
+      "ppid": 56415,
+      "pgid": 56415,
+      "start": "Tue Dec  1 08:51:11 2026",
+      "program": "(codesign)"
+    },
+    {
+      "pid": 57414,
+      "ppid": 56415,
+      "pgid": 56415,
+      "start": "Tue Dec  1 08:52:08 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 57667,
+      "ppid": 56415,
+      "pgid": 56415,
+      "start": "Tue Dec  1 08:52:34 2026",
+      "program": "/bin/sh"
+    },
+    {
+      "pid": 57668,
+      "ppid": 57667,
+      "pgid": 56415,
+      "start": "Tue Dec  1 08:52:34 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 58316,
+      "ppid": 56415,
+      "pgid": 56415,
+      "start": "Tue Dec  1 08:53:43 2026",
+      "program": "(plutil)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-installed-preferences.noindex-QQnh2b/run-prepare-isolated-preferences-QT9C3K/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-installed-preferences.noindex-QQnh2b/run-prepare-isolated-preferences-QT9C3K/stderr.log"
+}

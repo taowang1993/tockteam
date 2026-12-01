@@ -6875,6 +6875,21 @@
       ],
       "observation": "Matches the current citation, build, archive, notice and controlled installed evidence on one product revision.",
       "limit": "The verification used an ad hoc package and separate inactive test identity. Live provider and operator acceptance and official signing remain open."
+    },
+    "current-2a716-inactive-installed-preferences-close-order": {
+      "sourceRevision": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+      "clauses": [
+        67
+      ],
+      "tier": "inactive-installed-electron-and-private-first-party-worker",
+      "status": "verified-within-scope",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-installed-preference-close-order/proof.json",
+        "bytes": 2620,
+        "sha256": "5f52be886154bbcc15eae8e8dd24151e45f88813681c3ae986377760f69c88e9"
+      },
+      "observation": "Both command-owned preference editors used the real SDK, Main and preload. The delayed close replay kept the replacement open and focused, and a genuine close cleared the editor and restored search focus.",
+      "limit": "The fixture controlled event ordering inside its own window. Physical keys, spoken accessibility and live preference and fallback interactions remain open."
     }
   },
   "clauses": [
@@ -11572,7 +11587,8 @@
         "packaged-application-preferences-across-command-restarts",
         "browser-preference-chooser-keyboard-focus",
         "source-preferences-dialog-close-order",
-        "signed-2a716ecf-preferences-dialog-close-order"
+        "signed-2a716ecf-preferences-dialog-close-order",
+        "current-2a716-inactive-installed-preferences-close-order"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21173,6 +21189,22 @@
           }
         }
       ]
+    },
+    "currentInstalledPreferences2A716": {
+      "product": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-installed-preference-close-order/proof.json",
+        "bytes": 2620,
+        "sha256": "5f52be886154bbcc15eae8e8dd24151e45f88813681c3ae986377760f69c88e9"
+      },
+      "report": {
+        "path": ".beads/reports/2026-12-01-raycast-installed-preference-close-order/report.md",
+        "bytes": 1243,
+        "sha256": "19fa59a420e2422f171189ab6c9331063602b02091178cf5ffdc2c9088239a0e"
+      },
+      "exactPackage": true,
+      "controlledEventReplay": true,
+      "wholeGoalComplete": false
     }
   },
   "currentSignedSourceVerification": {

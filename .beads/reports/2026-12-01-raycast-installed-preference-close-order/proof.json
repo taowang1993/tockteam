@@ -1,0 +1,56 @@
+{
+  "schema": "tockteam-installed-preferences-close-order-proof/v1",
+  "product": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "sourceCase": "2a716ecf",
+  "harnessCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+  "archive": "9a9ebc7a71b96d7fe7e359f70c1b6d52c7af88402a022f67a8bfc9813422a914",
+  "observation": {
+    "path": ".beads/reports/2026-12-01-raycast-installed-preference-close-order/evidence/verified-preferences.json",
+    "bytes": 4283,
+    "sha256": "5562b8aabffa000a0b530454962db39d8c8f34fc10a54761774d09cec4dca225"
+  },
+  "artifacts": {
+    "app-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-installed-preference-close-order/evidence/app-result.json",
+      "bytes": 47862,
+      "sha256": "5eda5b1fa52d85b13837728bbef0515249c6810b2686697c0725696b4b977494"
+    },
+    "supervisor.json": {
+      "path": ".beads/reports/2026-12-01-raycast-installed-preference-close-order/evidence/supervisor.json",
+      "bytes": 41677,
+      "sha256": "aed0320891005d043d009feb7de2676104cffb18a2197eac700693320c143ecc"
+    },
+    "verification-package.json": {
+      "path": ".beads/reports/2026-12-01-raycast-installed-preference-close-order/evidence/verification-package.json",
+      "bytes": 3063,
+      "sha256": "d548b5f2f752c120709388cb9dca1acf8a5aeae5229d43c80eeb26d7e3965a2c"
+    },
+    "preparation-supervisor.json": {
+      "path": ".beads/reports/2026-12-01-raycast-installed-preference-close-order/evidence/preparation-supervisor.json",
+      "bytes": 2317,
+      "sha256": "1f8f04e1bf9ab654f986c2a0c3d043cb1d06a8f81dc5695596c577b6b694060f"
+    },
+    "preferences-scene.mjs": {
+      "path": ".beads/reports/2026-12-01-raycast-installed-preference-close-order/evidence/preferences-scene.mjs",
+      "bytes": 14496,
+      "sha256": "f09b9ab6f496c089ca28d68cc948b31fb3287cc119d3d14d7c12eee557ca1f79"
+    },
+    "packaged-command-preferences-after-delayed-close.png": {
+      "path": ".beads/reports/2026-12-01-raycast-installed-preference-close-order/evidence/packaged-command-preferences-after-delayed-close.png",
+      "bytes": 515296,
+      "sha256": "a1d803b72290d42e5a172a150b2a7954de9cee2afb9905837b094fb28ad43f4e"
+    }
+  },
+  "electronMainPreloadAndWorkerVerified": true,
+  "replayedBrowserEvent": true,
+  "replacementDraftAndFocusRetained": true,
+  "saveReachedExactOwnerAfterReplay": true,
+  "genuineCloseClearedEditorAndRestoredFocus": true,
+  "normalAppQuit": true,
+  "retiredProcesses": 258,
+  "disposableProfileAndCopiesRemoved": true,
+  "defaultHandlersMatched": true,
+  "physicalInputVerified": false,
+  "spokenVoiceOverVerified": false,
+  "wholeGoalComplete": false
+}
