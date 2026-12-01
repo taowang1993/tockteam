@@ -1,0 +1,37 @@
+{
+  "schema": "tockteam-inactive-installed-menu-startup-admission/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "lease": "c8ea3aa418078a9a20fc5dd8b004c66f",
+  "binding": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/scheduled-startup-bindings-verified.json",
+    "sha256": "eea87535c5ff68ba5e7bdf7b985b9e572805d82b887f2040030c54d6c720e4c7"
+  },
+  "supervisor": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/matrix-runtime-supervisor.mjs",
+    "sha256": "9db8228532a50d99aedcf16465b5dac4b23630f7f1a8775c60ba945e4be5b31f"
+  },
+  "preState": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "sha256": "544e1743ed3c15247deb4449ed291536ea0be08028ebddfaf1659ad6588cbfce"
+  },
+  "app": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/verification-package.noindex-NlpMUc/output/mac-arm64/TockTeam Desktop.app",
+    "uid": 501,
+    "ino": 751047232,
+    "dev": 16777234
+  },
+  "handlerObserver": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/scheme-handler-receipts.noindex-Gpfnox/scheme-handlers",
+  "handlerRecords": {
+    "tockteam": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    }
+  },
+  "startedAt": "2026-12-01T09:37:19.557Z",
+  "foregroundAuthorized": false,
+  "inactiveOnly": true
+}

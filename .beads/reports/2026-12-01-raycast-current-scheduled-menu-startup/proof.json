@@ -1,0 +1,156 @@
+{
+  "schema": "tockteam-current-signed-scheduled-menu-startup-result/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "release": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/signed-package.json",
+    "bytes": 7140,
+    "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+  },
+  "asar": "5456a63e8df4d934de238df8aeb7405441fc6fa782dfb80baedad0a80b03a3d4",
+  "native": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+  "priorSourceObservation": "bc5b9024613d80d9ea3da746de5eda4cb032ebf0",
+  "initialPathMismatchRetired": true,
+  "oldObserverArchivePinRefusalRetired": true,
+  "originalTerminal": {
+    "sessionId": 43746,
+    "chunkId": "eac9be",
+    "exitCode": 0,
+    "consumed": true
+  },
+  "observedActors": 208,
+  "ownedActorsRetired": true,
+  "normalQuit": true,
+  "installedScope": "two overdue saved menus on ordinary startup of the inactive private app",
+  "initialMenusRestored": 2,
+  "automaticRefreshes": 2,
+  "serialized": true,
+  "fixedInputsPreserved": true,
+  "nativeMenusClosed": 2,
+  "physicalTrackingVerified": false,
+  "ordinaryStartupVerified": true,
+  "sixtyFourMenuTimingVerified": false,
+  "globalInput": false,
+  "foregroundAuthorized": false,
+  "focusObservations": [
+    0,
+    0
+  ],
+  "defaultHandlersMatched": true,
+  "appCopyRemoved": true,
+  "detachedCopyRemoved": true,
+  "profileRemoved": true,
+  "profileSeal": {
+    "entries": 1394,
+    "sha256": "e5ebb70e1ccb3941d5a20048b5e048c5287dadeb5f72995d0822d480241b0b53"
+  },
+  "testRootRemoved": true,
+  "artefacts": {
+    "result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/result.json",
+      "bytes": 58189,
+      "sha256": "519db9a7e6ce171582a5d494dd33483cb1bf3457aaa37b1088b58ca21984897b"
+    },
+    "supervisor.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/supervisor.json",
+      "bytes": 34026,
+      "sha256": "2c9a947919722418e46d447bae7d56cfc2fb67bb02f8aef65034c15503694114"
+    },
+    "detached-package.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/detached-package.json",
+      "bytes": 3020,
+      "sha256": "9b93cefbca3a5a155db5ddd1c8bf35b1bad56ef5a4e25db8c754704307b6103b"
+    },
+    "startup-bindings.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/startup-bindings.json",
+      "bytes": 3339,
+      "sha256": "eea87535c5ff68ba5e7bdf7b985b9e572805d82b887f2040030c54d6c720e4c7"
+    },
+    "startup-launch.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/startup-launch.json",
+      "bytes": 1824,
+      "sha256": "84382f402f89f223d165aa1df7197cfcc0b04bd019023e70f5436d03920c5582"
+    },
+    "fixture-check.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/fixture-check.json",
+      "bytes": 174,
+      "sha256": "cf1f55d71ed02d379a483d03b48e87f71c668a4005619966bce34a54940f4c60"
+    },
+    "copy-preparation.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/copy-preparation.json",
+      "bytes": 2054,
+      "sha256": "350a47803414c478fe5f79c7f26ea95578acfbd3645ba545a750cb9948094431"
+    },
+    "menu-refresh-first-held.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/menu-refresh-first-held.json",
+      "bytes": 7464,
+      "sha256": "d32c1a096f02d98f2821a5aa565168e4c1e6a86ceb02f9352be920530303c120"
+    },
+    "menu-refresh-second-held.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/menu-refresh-second-held.json",
+      "bytes": 8910,
+      "sha256": "bc9b3e37cec42633111afb3c9dd6758229c38c9d2ae4d2ebc71405142acbc191"
+    },
+    "menu-refresh-settled.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/menu-refresh-settled.json",
+      "bytes": 12786,
+      "sha256": "73ae638ba1584baa5aa2e58010b10c6efc031c0329becad4f494de9126960eee"
+    },
+    "menu-before-quit-observation.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/menu-before-quit-observation.json",
+      "bytes": 4251,
+      "sha256": "a61c7350a4d2c671b767f69efd7a62fe65a511fac7b8965c053c0a31b59f661d"
+    },
+    "menu-native-close-01-01.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/menu-native-close-01-01.json",
+      "bytes": 2968,
+      "sha256": "f6e3cf06c530c0176e2be18a0957cb10a1adcf363e86a8d9295961c8fc756c51"
+    },
+    "menu-native-close-02-01.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/menu-native-close-02-01.json",
+      "bytes": 2968,
+      "sha256": "5155de27a280f9a80a231d7bf002b96e89bd29337cbe53ff9103bc0f8426c09a"
+    },
+    "initial-refusal-cleanup.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/initial-refusal-cleanup.json",
+      "bytes": 867,
+      "sha256": "8f2a89f85b416baca51d599a980b802744d1a46adfe67b9bafb731207fe9c6a0"
+    },
+    "initial-refusal-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/initial-refusal-result.json",
+      "bytes": 7539,
+      "sha256": "7970c82b3a9e1f8e56f5059974f427bdc9955ca332ebfa951062dc2743e1d76e"
+    },
+    "initial-refusal-supervisor.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/initial-refusal-supervisor.json",
+      "bytes": 14822,
+      "sha256": "33fcceaf40cd7db0992966f19361c710ba82ffe6f92bc4446c568ded3d385fde"
+    },
+    "observer-refusal-cleanup.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/observer-refusal-cleanup.json",
+      "bytes": 1143,
+      "sha256": "fdcbea2c8f84f101be6283cbe011ffeba1af0ed1f1440f55bc8f1ba40d3facb5"
+    },
+    "observer-refusal-result.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/observer-refusal-result.json",
+      "bytes": 17671,
+      "sha256": "2980111832c7e13ccf2a32481bc7da04925b8ae2248028c9a8e1875431f06ad8"
+    },
+    "observer-refusal-supervisor.json": {
+      "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/evidence/observer-refusal-supervisor.json",
+      "bytes": 19063,
+      "sha256": "6a81b15d203ff68cf364b76af3cce7094615120325a07f17e3fc662d2dd45b18"
+    }
+  },
+  "wholeGoalComplete": false,
+  "historicalControllerTiming": {
+    "revision": "ca191eed16a16ede94571a8e86d8207de3748f96",
+    "report": ".beads/reports/2026-11-30-raycast-guarded-command-shortcut-inputs/current-signed-menu-measurement.json",
+    "maximumEventLoopGapMs": 363.165332999999,
+    "numberOfMenus": 64,
+    "scope": "inactive direct controller"
+  },
+  "historicalStandaloneGapMs": 735.324,
+  "guardedShortcutObservationsVerified": false,
+  "normalReleaseIdentityVerified": false,
+  "itemsClosed": 0
+}

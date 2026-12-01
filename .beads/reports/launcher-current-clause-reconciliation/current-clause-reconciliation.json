@@ -7212,6 +7212,22 @@
         "sha256": "37ca48f32eca6d7815fb1f7476db11c8295b5ea891a50d62597c0dac4c923b21"
       },
       "limit": "The native Finder selection, Reveal and Automation acceptance remain open."
+    },
+    "installed-current-scheduled-menu-startup": {
+      "tier": "installed",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "clauses": [
+        98,
+        99
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-scheduled-menu-startup/proof.json",
+        "bytes": 7119,
+        "sha256": "af9d4e723059c30518d21c7c3e0f901d631f6153976e41ac3e3aff970bda77ad"
+      },
+      "observation": "On inactive installed startup, two saved buttons restored and received their serial overdue refreshes. Each worker got its own saved inputs. Both native handles closed on normal quit and all 208 observed processes retired.",
+      "limit": "Two automatically scheduled closed menus. Physical opening and tracking, keyboard input, spoken VoiceOver, and 64-menu startup timing remain pending."
     }
   },
   "clauses": [
@@ -14353,13 +14369,15 @@
         "status": "verified-in-listed-scenes",
         "receipts": [
           "saved-menu-earlier-appkit",
-          "installed-saved-menu-cold-handle-and-disable"
+          "installed-saved-menu-cold-handle-and-disable",
+          "installed-current-scheduled-menu-startup"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
-          "installed-saved-menu-cold-handle-and-disable"
+          "installed-saved-menu-cold-handle-and-disable",
+          "installed-current-scheduled-menu-startup"
         ]
       },
       "otherReceipts": [
@@ -14460,14 +14478,16 @@
         "receipts": [
           "saved-menu-earlier-appkit",
           "installed-scheduled-menu-refresh-isolation",
-          "installed-scheduled-menu-loading-deadline"
+          "installed-scheduled-menu-loading-deadline",
+          "installed-current-scheduled-menu-startup"
         ]
       },
       "installed": {
         "status": "verified-in-listed-scenes",
         "receipts": [
           "installed-scheduled-menu-refresh-isolation",
-          "installed-scheduled-menu-loading-deadline"
+          "installed-scheduled-menu-loading-deadline",
+          "installed-current-scheduled-menu-startup"
         ]
       },
       "otherReceipts": [

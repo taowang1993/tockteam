@@ -1,0 +1,71 @@
+{
+  "phase": "signed-inactive-menu-copy",
+  "configDigest": "9ba0b0ea3c1abdd4eca6d5dfbafd5d7605194ae8198b6762815f25887f1d39ac",
+  "worker": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/make-inactive-matrix-copy-retry.mjs",
+  "workerSha256": "30a88f3b0c12af62e58d6322dade6bc394a7506fb1037a45bb7e4962471a9c95",
+  "arguments": [],
+  "started": "2026-12-01T09:16:00.805Z",
+  "ended": "2026-12-01T09:19:23.933Z",
+  "folder": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/run-signed-inactive-menu-copy-woHoN3",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-kTY4Cq",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 471,
+      "ppid": 459,
+      "pgid": 471,
+      "start": "Tue Dec  1 17:16:00 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 475,
+      "ppid": 471,
+      "pgid": 471,
+      "start": "Tue Dec  1 17:16:00 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 1010,
+      "ppid": 471,
+      "pgid": 471,
+      "start": "Tue Dec  1 17:16:47 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 1564,
+      "ppid": 471,
+      "pgid": 471,
+      "start": "Tue Dec  1 17:17:48 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 1821,
+      "ppid": 471,
+      "pgid": 471,
+      "start": "Tue Dec  1 17:18:15 2026",
+      "program": "/bin/sh"
+    },
+    {
+      "pid": 1822,
+      "ppid": 1821,
+      "pgid": 471,
+      "start": "Tue Dec  1 17:18:15 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/run-signed-inactive-menu-copy-woHoN3/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/run-signed-inactive-menu-copy-woHoN3/stderr.log"
+}

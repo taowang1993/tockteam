@@ -1,0 +1,34 @@
+{
+  "originalTerminal": {
+    "sessionId": 33418,
+    "chunk": "0e560b",
+    "exitCode": 1,
+    "consumed": true
+  },
+  "refusal": "The startup observer pinned an older app.asar",
+  "appProcessStarted": true,
+  "productStartupReached": false,
+  "appWindowObserved": false,
+  "raw": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/second-startup-refused.json",
+    "bytes": 17671,
+    "sha256": "2980111832c7e13ccf2a32481bc7da04925b8ae2248028c9a8e1875431f06ad8"
+  },
+  "monitor": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/second-startup-supervisor.json",
+    "bytes": 19063,
+    "sha256": "6a81b15d203ff68cf364b76af3cce7094615120325a07f17e3fc662d2dd45b18"
+  },
+  "placement": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/second-startup-placement.json",
+    "bytes": 40,
+    "sha256": "01ff71e589542196198f3db45f218a44b8ce786987403702d96e9b754cd2d433"
+  },
+  "testCopyRemoved": true,
+  "testProfileRemoved": true,
+  "privateTmpRemoved": true,
+  "detachedSignedSourceRetainedForRetry": true,
+  "handlersMatched": true,
+  "actorsRetired": 122,
+  "wholeGoalComplete": false
+}

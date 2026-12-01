@@ -1,0 +1,75 @@
+{
+  "schema": "tockteam-current-signed-scheduled-menu-startup-inputs/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "phase": "installed-scheduled-menu-startup",
+  "config": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/run-config-verified.json",
+    "bytes": 889,
+    "sha256": "5f9fc06c7267dcacce52fd8ed3bc9fad4472d285814a92148324233c305c1942"
+  },
+  "driver": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/scheduled-startup-worker-verified.mjs",
+    "bytes": 191365,
+    "sha256": "f2bb79dc54382739d23ff2f62968d724bcdc6f6e46ddc443dca6ea5a892c8ab6"
+  },
+  "lease": "c8ea3aa418078a9a20fc5dd8b004c66f",
+  "adapter": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/raycast-archived-matrix-package.mjs",
+    "bytes": 5062,
+    "sha256": "ba3d245dcf19e62f334d7d9b02c40e11989566fc745510146005b97e73a7a3d8"
+  },
+  "scene": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/scheduled-menu-refresh-current.mjs",
+    "bytes": 14862,
+    "sha256": "0a2213f41fa2a321ea53fbe4147db090810c8301f80840b16d6e84973d0505e9"
+  },
+  "fixture": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/prepare-menu-refresh.mjs",
+    "bytes": 14944,
+    "sha256": "ef326787d9cd7f7653bafc75637331ba93284d178db3fb770cb5f14cc3e67e93"
+  },
+  "observer": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/menu-retirement-current.mjs",
+    "bytes": 53934,
+    "sha256": "09872e6f8dbfc50618869302e38589cde221b230c181460a6b460d97332c22d2"
+  },
+  "detached": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/verification-package.noindex-NlpMUc/package-result.json",
+    "bytes": 3020,
+    "sha256": "9b93cefbca3a5a155db5ddd1c8bf35b1bad56ef5a4e25db8c754704307b6103b"
+  },
+  "release": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/signed-package.json",
+    "bytes": 7140,
+    "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+  },
+  "terminal": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/run-signed-inactive-menu-copy-woHoN3/session.json",
+    "sha256": "350a47803414c478fe5f79c7f26ea95578acfbd3645ba545a750cb9948094431"
+  },
+  "asar": "5456a63e8df4d934de238df8aeb7405441fc6fa782dfb80baedad0a80b03a3d4",
+  "native": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+  "statePin": "544e1743ed3c15247deb4449ed291536ea0be08028ebddfaf1659ad6588cbfce",
+  "authorizedBackgroundOnly": true,
+  "foregroundAuthorized": false,
+  "launchRequested": false,
+  "fixtureCounts": [
+    2
+  ],
+  "sameFixtureLaunchContract": true,
+  "initialAttempt": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/first-startup-refusal-cleaned.json",
+    "bytes": 867,
+    "sha256": "8f2a89f85b416baca51d599a980b802744d1a46adfe67b9bafb731207fe9c6a0"
+  },
+  "secondAttempt": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/second-startup-refusal-cleaned.json",
+    "bytes": 1143,
+    "sha256": "fdcbea2c8f84f101be6283cbe011ffeba1af0ed1f1440f55bc8f1ba40d3facb5"
+  },
+  "verifier": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/check-current-observer-hook.mjs",
+    "bytes": 2583,
+    "sha256": "cd2fe03f5e47a33c6702245d83aec5f0af5773efedcd867106e6e44fb72cad4e"
+  }
+}

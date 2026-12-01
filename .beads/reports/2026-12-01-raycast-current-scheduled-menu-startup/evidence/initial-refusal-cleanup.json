@@ -1,0 +1,27 @@
+{
+  "originalTerminal": {
+    "sessionId": 52005,
+    "chunk": "a3bb3f",
+    "exitCode": 1,
+    "consumed": true
+  },
+  "spec": "The menu fixture expected the entrypoint-admission-proof directory",
+  "appLaunched": false,
+  "raw": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/first-startup-refused.json",
+    "bytes": 7539,
+    "sha256": "7970c82b3a9e1f8e56f5059974f427bdc9955ca332ebfa951062dc2743e1d76e"
+  },
+  "outer": {
+    "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/first-startup-supervisor.json",
+    "bytes": 14822,
+    "sha256": "33fcceaf40cd7db0992966f19361c710ba82ffe6f92bc4446c568ded3d385fde"
+  },
+  "testCopyRemoved": true,
+  "testProfileRemoved": true,
+  "privateTmpRemoved": true,
+  "detachedSignedSourceRetainedForRetry": true,
+  "handlersMatched": true,
+  "actorsRetired": 93,
+  "wholeGoalComplete": false
+}
