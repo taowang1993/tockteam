@@ -1,0 +1,620 @@
+{
+  "outcomes": [
+    {
+      "mode": "dark",
+      "skin": null,
+      "viewport": [
+        1512,
+        949,
+        2
+      ],
+      "focus": "Search Actions",
+      "rows": [
+        {
+          "title": "Remove Draft",
+          "bounds": {
+            "x": 813,
+            "y": 392,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "oklch(0.704 0.191 22.216)",
+          "rowColor": "oklch(0.704 0.191 22.216)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Template",
+          "bounds": {
+            "x": 813,
+            "y": 428,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(120, 208, 255)",
+          "rowColor": "oklch(0.704 0.191 22.216)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Open Draft",
+          "bounds": {
+            "x": 813,
+            "y": 464,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(224, 224, 224)",
+          "rowColor": "rgb(224, 224, 224)",
+          "description": null,
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Thumbnail",
+          "bounds": {
+            "x": 813,
+            "y": 500,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": null,
+          "rowColor": "oklch(0.704 0.191 22.216)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        }
+      ],
+      "pixels": {
+        "size": [
+          3024,
+          1898
+        ],
+        "counts": [
+          {
+            "title": "Remove Draft",
+            "expected": [
+              255,
+              100,
+              103,
+              255
+            ],
+            "count": 197
+          },
+          {
+            "title": "Remove Template",
+            "expected": [
+              120,
+              208,
+              255,
+              255
+            ],
+            "count": 195
+          },
+          {
+            "title": "Open Draft",
+            "expected": [
+              224,
+              224,
+              224,
+              255
+            ],
+            "count": 195
+          },
+          {
+            "title": "Remove Thumbnail",
+            "expected": [
+              28,
+              180,
+              153,
+              255
+            ],
+            "count": 961
+          }
+        ]
+      }
+    },
+    {
+      "mode": "dark",
+      "skin": "tockteam-skin-navy",
+      "viewport": [
+        1512,
+        949,
+        2
+      ],
+      "focus": "Search Actions",
+      "rows": [
+        {
+          "title": "Remove Draft",
+          "bounds": {
+            "x": 813,
+            "y": 392,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(255, 113, 133)",
+          "rowColor": "rgb(255, 113, 133)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Template",
+          "bounds": {
+            "x": 813,
+            "y": 428,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(120, 208, 255)",
+          "rowColor": "rgb(255, 113, 133)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Open Draft",
+          "bounds": {
+            "x": 813,
+            "y": 464,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(233, 248, 251)",
+          "rowColor": "rgb(233, 248, 251)",
+          "description": null,
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Thumbnail",
+          "bounds": {
+            "x": 813,
+            "y": 500,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": null,
+          "rowColor": "rgb(255, 113, 133)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        }
+      ],
+      "pixels": null
+    },
+    {
+      "mode": "dark",
+      "skin": "tockteam-skin-jade",
+      "viewport": [
+        1512,
+        949,
+        2
+      ],
+      "focus": "Search Actions",
+      "rows": [
+        {
+          "title": "Remove Draft",
+          "bounds": {
+            "x": 813,
+            "y": 392,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(255, 113, 133)",
+          "rowColor": "rgb(255, 113, 133)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Template",
+          "bounds": {
+            "x": 813,
+            "y": 428,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(120, 208, 255)",
+          "rowColor": "rgb(255, 113, 133)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Open Draft",
+          "bounds": {
+            "x": 813,
+            "y": 464,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(233, 251, 243)",
+          "rowColor": "rgb(233, 251, 243)",
+          "description": null,
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Thumbnail",
+          "bounds": {
+            "x": 813,
+            "y": 500,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": null,
+          "rowColor": "rgb(255, 113, 133)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        }
+      ],
+      "pixels": null
+    },
+    {
+      "mode": "dark",
+      "skin": "tockteam-skin-ember",
+      "viewport": [
+        1512,
+        949,
+        2
+      ],
+      "focus": "Search Actions",
+      "rows": [
+        {
+          "title": "Remove Draft",
+          "bounds": {
+            "x": 813,
+            "y": 392,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(255, 119, 130)",
+          "rowColor": "rgb(255, 119, 130)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Template",
+          "bounds": {
+            "x": 813,
+            "y": 428,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(120, 208, 255)",
+          "rowColor": "rgb(255, 119, 130)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Open Draft",
+          "bounds": {
+            "x": 813,
+            "y": 464,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(253, 240, 230)",
+          "rowColor": "rgb(253, 240, 230)",
+          "description": null,
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Thumbnail",
+          "bounds": {
+            "x": 813,
+            "y": 500,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": null,
+          "rowColor": "rgb(255, 119, 130)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        }
+      ],
+      "pixels": null
+    },
+    {
+      "mode": "light",
+      "skin": null,
+      "viewport": [
+        1512,
+        949,
+        2
+      ],
+      "focus": "Search Actions",
+      "rows": [
+        {
+          "title": "Remove Draft",
+          "bounds": {
+            "x": 813,
+            "y": 392,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "oklch(0.58 0.22 27)",
+          "rowColor": "oklch(0.58 0.22 27)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Template",
+          "bounds": {
+            "x": 813,
+            "y": 428,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(27, 115, 170)",
+          "rowColor": "oklch(0.58 0.22 27)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Open Draft",
+          "bounds": {
+            "x": 813,
+            "y": 464,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(39, 39, 42)",
+          "rowColor": "rgb(39, 39, 42)",
+          "description": null,
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Thumbnail",
+          "bounds": {
+            "x": 813,
+            "y": 500,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": null,
+          "rowColor": "oklch(0.58 0.22 27)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        }
+      ],
+      "pixels": {
+        "size": [
+          3024,
+          1898
+        ],
+        "counts": [
+          {
+            "title": "Remove Draft",
+            "expected": [
+              223,
+              34,
+              37,
+              255
+            ],
+            "count": 196
+          },
+          {
+            "title": "Remove Template",
+            "expected": [
+              27,
+              115,
+              170,
+              255
+            ],
+            "count": 195
+          },
+          {
+            "title": "Open Draft",
+            "expected": [
+              39,
+              39,
+              42,
+              255
+            ],
+            "count": 195
+          },
+          {
+            "title": "Remove Thumbnail",
+            "expected": [
+              28,
+              180,
+              153,
+              255
+            ],
+            "count": 961
+          }
+        ]
+      }
+    },
+    {
+      "mode": "light",
+      "skin": "tockteam-skin-navy",
+      "viewport": [
+        1512,
+        949,
+        2
+      ],
+      "focus": "Search Actions",
+      "rows": [
+        {
+          "title": "Remove Draft",
+          "bounds": {
+            "x": 813,
+            "y": 392,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(179, 65, 84)",
+          "rowColor": "rgb(179, 65, 84)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Template",
+          "bounds": {
+            "x": 813,
+            "y": 428,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(27, 115, 170)",
+          "rowColor": "rgb(179, 65, 84)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Open Draft",
+          "bounds": {
+            "x": 813,
+            "y": 464,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(23, 49, 58)",
+          "rowColor": "rgb(23, 49, 58)",
+          "description": null,
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Thumbnail",
+          "bounds": {
+            "x": 813,
+            "y": 500,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": null,
+          "rowColor": "rgb(179, 65, 84)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        }
+      ],
+      "pixels": null
+    },
+    {
+      "mode": "light",
+      "skin": "tockteam-skin-jade",
+      "viewport": [
+        1512,
+        949,
+        2
+      ],
+      "focus": "Search Actions",
+      "rows": [
+        {
+          "title": "Remove Draft",
+          "bounds": {
+            "x": 813,
+            "y": 392,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(179, 65, 84)",
+          "rowColor": "rgb(179, 65, 84)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Template",
+          "bounds": {
+            "x": 813,
+            "y": 428,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(27, 115, 170)",
+          "rowColor": "rgb(179, 65, 84)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Open Draft",
+          "bounds": {
+            "x": 813,
+            "y": 464,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(27, 53, 41)",
+          "rowColor": "rgb(27, 53, 41)",
+          "description": null,
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Thumbnail",
+          "bounds": {
+            "x": 813,
+            "y": 500,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": null,
+          "rowColor": "rgb(179, 65, 84)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        }
+      ],
+      "pixels": null
+    },
+    {
+      "mode": "light",
+      "skin": "tockteam-skin-ember",
+      "viewport": [
+        1512,
+        949,
+        2
+      ],
+      "focus": "Search Actions",
+      "rows": [
+        {
+          "title": "Remove Draft",
+          "bounds": {
+            "x": 813,
+            "y": 392,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(172, 60, 66)",
+          "rowColor": "rgb(172, 60, 66)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Template",
+          "bounds": {
+            "x": 813,
+            "y": 428,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(27, 115, 170)",
+          "rowColor": "rgb(172, 60, 66)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Open Draft",
+          "bounds": {
+            "x": 813,
+            "y": 464,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": "rgb(59, 42, 27)",
+          "rowColor": "rgb(59, 42, 27)",
+          "description": null,
+          "mime": "image/svg+xml"
+        },
+        {
+          "title": "Remove Thumbnail",
+          "bounds": {
+            "x": 813,
+            "y": 500,
+            "width": 16,
+            "height": 16
+          },
+          "templateColor": null,
+          "rowColor": "rgb(172, 60, 66)",
+          "description": "Destructive Action",
+          "mime": "image/svg+xml"
+        }
+      ],
+      "pixels": null
+    }
+  ],
+  "failures": [],
+  "unexpectedRequests": []
+}

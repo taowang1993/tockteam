@@ -7410,6 +7410,22 @@
       },
       "observation": "The published reference links 15 controlled command outcomes and exact current source, build, notices and installed evidence.",
       "limit": "Live macOS and iPad, accessibility, provider, normal release signing and human acceptance remain open."
+    },
+    "destructive-action-symbol-warning-color": {
+      "sourceRevision": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+      "clauses": [
+        50,
+        111
+      ],
+      "tier": "public-renderer-regression-and-chromium-pixels",
+      "status": "verified-source-and-browser",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-destructive-action-icon-color/proof.json",
+        "bytes": 3753,
+        "sha256": "7143b65ac42e00e60daba597a83481ccb3e70a8ba209ffa4046597fd03a4bee6"
+      },
+      "observation": "Untinted destructive symbols use the warning color. Explicit tint, regular symbols, original artwork and Actions focus passed.",
+      "limit": "Current signed Desktop, installed, and physical checks remain open."
     }
   },
   "clauses": [
@@ -10929,7 +10945,8 @@
       },
       "otherReceipts": [
         "retained-eight-action-finite-acceptances",
-        "signed-bundled-translate-copy-78aa"
+        "signed-bundled-translate-copy-78aa",
+        "destructive-action-symbol-warning-color"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15902,7 +15919,8 @@
         "signed-dd11-native-tag-picker-file-icon",
         "implicit-dark-asset-source-and-browser",
         "signed-3083-installed-tag-picker-dark-artwork",
-        "dark-artwork-projection-regression-corrected"
+        "dark-artwork-projection-regression-corrected",
+        "destructive-action-symbol-warning-color"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20044,15 +20062,12 @@
     "physicalKeyboardAndSpokenVoiceOverComplete": false,
     "fullGoalAccepted": false,
     "latestProductSource": {
-      "source": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+      "source": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
       "receipts": [
-        "current-8d52-signed-controlled-install-and-citations",
-        "selected-text-current-source-and-reproducible-build",
-        "current-8d52-measured-release-reference-index"
+        "destructive-action-symbol-warning-color"
       ],
       "signedMacPackageAt": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
-      "installedAtThisSource": true,
-      "installedScope": "inactive disposable verification bundle and reviewed fixture data",
+      "installedAtThisSource": false,
       "normalReleaseIdentityExercised": false,
       "wholeGoalComplete": false
     },
@@ -22344,6 +22359,18 @@
       },
       "liveProviderVerified": false,
       "normalReleaseSigningVerified": false,
+      "wholeGoalComplete": false
+    },
+    "currentDestructiveActionIcon": {
+      "source": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+      "proof": {
+        "path": ".beads/reports/2026-12-01-raycast-destructive-action-icon-color/proof.json",
+        "bytes": 3753,
+        "sha256": "7143b65ac42e00e60daba597a83481ccb3e70a8ba209ffa4046597fd03a4bee6"
+      },
+      "focusedPasses": 94,
+      "palettes": 8,
+      "installedVerified": false,
       "wholeGoalComplete": false
     }
   },

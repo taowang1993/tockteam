@@ -1,0 +1,100 @@
+{
+  "schema": "tockteam-destructive-action-icon-color/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "previousSignedProduct": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "tinycast": "6fc6aa1b909ca24e3cd25e35c078a7c808ca34a9",
+  "source": {
+    "src/user-raycast-grid-image-renderer.ts": {
+      "path": "src/user-raycast-grid-image-renderer.ts",
+      "bytes": 7607,
+      "sha256": "8a00995c2724f1f7b0dcd567e8afb1993b64693d5473fe112a81fc146979e8b1"
+    },
+    "src/user-raycast-renderer.ts": {
+      "path": "src/user-raycast-renderer.ts",
+      "bytes": 159532,
+      "sha256": "3c786304fd3f4a486b5e1435b3ca23b926abab447e91beab11253d763ef724d0"
+    },
+    "tests/user-raycast-action-panel-renderer.test.ts": {
+      "path": "tests/user-raycast-action-panel-renderer.test.ts",
+      "bytes": 26787,
+      "sha256": "e0aa0c496009205ad14c67ba66c96015773fa7951b1eeb35393c756e1423d7fc"
+    }
+  },
+  "report": {
+    "path": ".beads/reports/2026-12-01-raycast-destructive-action-icon-color/report.md",
+    "bytes": 1607,
+    "sha256": "eb54a8807d6a9c4d45f3881d0719d86122aec5ffc80e8fd63a0d7dc63fca86c6"
+  },
+  "evidence": {
+    "red": {
+      "path": ".beads/reports/2026-12-01-raycast-destructive-action-icon-color/evidence/red.log.gz",
+      "bytes": 555,
+      "sha256": "8b6a2debb4f5d62e6de62e45694b7e71ac0cb4e1cc1fee09a82c3a90ca59cc6b"
+    },
+    "green": {
+      "path": ".beads/reports/2026-12-01-raycast-destructive-action-icon-color/evidence/green.log.gz",
+      "bytes": 164,
+      "sha256": "6ebbdf115109468c7e8a051fbdb159f52be9e8190b04ebb66bf3c602c699774d"
+    },
+    "focused": {
+      "path": ".beads/reports/2026-12-01-raycast-destructive-action-icon-color/evidence/focused.log.gz",
+      "bytes": 4189,
+      "sha256": "bb09cda65ca1d6f0ae96c48cf5eeea27e74fba5e9c0d3d2d849216d04528c08e"
+    },
+    "typecheck": {
+      "path": ".beads/reports/2026-12-01-raycast-destructive-action-icon-color/evidence/typescript.json",
+      "bytes": 331,
+      "sha256": "1cb9e391a65afbfa252633bb99d277edfe89f5fc72b2fd9e409e968046b2757e"
+    },
+    "browser": {
+      "path": ".beads/reports/2026-12-01-raycast-destructive-action-icon-color/evidence/chromium.json",
+      "bytes": 14829,
+      "sha256": "9cb058f74ca1d8da4eacf396082f61cceb39f8f35cd29d01e926ff8f4629a0f8"
+    },
+    "browserCleanup": {
+      "path": ".beads/reports/2026-12-01-raycast-destructive-action-icon-color/evidence/chromium-supervisor.json",
+      "bytes": 789,
+      "sha256": "0cd82a58c2016132e94696f505af4ac0cff250aa4063713fdb07f6b0152ce029"
+    },
+    "dark": {
+      "path": ".beads/reports/2026-12-01-raycast-destructive-action-icon-color/evidence/action-icon-dark.png",
+      "bytes": 102693,
+      "sha256": "4b2c56411ea89ff8644dd29fab781b833630e935580b9556a5eeb373391b02c9"
+    },
+    "light": {
+      "path": ".beads/reports/2026-12-01-raycast-destructive-action-icon-color/evidence/action-icon-light.png",
+      "bytes": 120959,
+      "sha256": "5eda455a25e0ed5b0ed41cd352eac80bf9cd06d4b5296e723538b9533693e640"
+    }
+  },
+  "verification": {
+    "node": "24.20.0",
+    "redAndGreen": [
+      "--test",
+      "--test-name-pattern=untinted destructive action",
+      "tests/user-raycast-action-panel-renderer.test.ts"
+    ],
+    "redExit": 1,
+    "greenExit": 0,
+    "focusedPassed": 94,
+    "typecheckPassed": true,
+    "independentPatchReadback": true,
+    "browser": "Chromium headless with Playwright CLI 0.1.25",
+    "presentedRoute": "command Detail",
+    "palettes": 8,
+    "viewport": [
+      1512,
+      949
+    ],
+    "scale": 2,
+    "screenshotDimensions": [
+      3024,
+      1898
+    ],
+    "browserProcessesRetired": 8
+  },
+  "signedAtProduct": false,
+  "installedAtProduct": false,
+  "humanAcceptance": false,
+  "wholeGoalComplete": false
+}

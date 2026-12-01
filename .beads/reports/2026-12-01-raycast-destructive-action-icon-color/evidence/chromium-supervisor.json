@@ -1,0 +1,41 @@
+{
+  "commands": [
+    {
+      "label": "chromium-open",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "outputBytes": 265,
+      "errorBytes": 0,
+      "retired": true
+    },
+    {
+      "label": "chromium-action-colors",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "outputBytes": 8931,
+      "errorBytes": 0,
+      "retired": true
+    },
+    {
+      "label": "chromium-close",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "outputBytes": 58,
+      "errorBytes": 0,
+      "retired": true
+    }
+  ],
+  "failure": null,
+  "observedProcesses": 8,
+  "remaining": [],
+  "securityAtEnd": false,
+  "session": "tocklauncher-action-tint-mfeqvu-command",
+  "homePreserved": true,
+  "mockKeychain": true
+}
