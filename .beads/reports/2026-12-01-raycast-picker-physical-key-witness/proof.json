@@ -1,0 +1,71 @@
+{
+  "schema": "tockteam-ipad-picker-keyboard-witness/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "issue": "tockteam-qwzg.8.3.5",
+  "priorPickerReceipt": {
+    "revision": "57bc2b1e",
+    "path": ".beads/reports/2026-11-28-raycast-current-operator-preparation/sidecar-live-results.json",
+    "bytes": 2230,
+    "sha256": "1e1d5c01dda13f356108d270571e47651beedb14223bf5fcb398cc59f44d09fe"
+  },
+  "acceptedVoiceOver": {
+    "revision": "91a70d4a46f2c227a958df3183fe4283b5c65333",
+    "path": ".beads/reports/2026-11-28-raycast-current-operator-preparation/sidecar-voiceover-acceptance.json",
+    "bytes": 1145,
+    "sha256": "458196c980583728ce2017a07150bb61e7aad908179ee7da61255c85fe68cb87"
+  },
+  "preparedWorkerVariant": {
+    "path": ".beads/reports/2026-12-01-raycast-picker-physical-key-witness/evidence/worker-and-guide.json",
+    "bytes": 1656,
+    "sha256": "e1af1dbda7bc269b2b355837782af3279a523c901312fbf37dc6e9024072d571"
+  },
+  "operatorGuide": {
+    "path": ".beads/reports/2026-12-01-raycast-picker-physical-key-witness/date-confirmation-picker-guide.md",
+    "bytes": 2218,
+    "sha256": "5b8f31b98d6a921f1e4770b9ce17279adebf7268ec21c481dc633a151630404f"
+  },
+  "sources": [
+    {
+      "path": ".beads/reports/2026-12-01-raycast-picker-physical-key-witness/evidence/picker-keyboard-observer.mjs",
+      "bytes": 5976,
+      "sha256": "d3669c140fe58f0301150a7d93de1acccfdda75339df51f85e2eaa0c66923091"
+    },
+    {
+      "path": ".beads/reports/2026-12-01-raycast-picker-physical-key-witness/evidence/picker-keyboard-observer.test.mjs",
+      "bytes": 7734,
+      "sha256": "dc5cbbb4ada6569270857dada25678199bea517aaf55c042ee63d734558be8a4"
+    },
+    {
+      "path": ".beads/reports/2026-12-01-raycast-picker-physical-key-witness/evidence/bind-picker-witness.mjs",
+      "bytes": 6949,
+      "sha256": "9221c6089615e3e429cc93cf3a5ff9f1022c79994ad5b86f897be9e903267e13"
+    }
+  ],
+  "logs": [
+    {
+      "path": ".beads/reports/2026-12-01-raycast-picker-physical-key-witness/evidence/red.tap.gz",
+      "bytes": 546,
+      "sha256": "e84209e5861e2b3c7787042f07c06574fe588305f12e4cb77f7845727e01751f"
+    },
+    {
+      "path": ".beads/reports/2026-12-01-raycast-picker-physical-key-witness/evidence/final.tap.gz",
+      "bytes": 401,
+      "sha256": "5f648f567ea023548d2622bb166e06022020c9d9d88861822a9c9d91670caa6d"
+    }
+  ],
+  "report": {
+    "path": ".beads/reports/2026-12-01-raycast-picker-physical-key-witness/report.md",
+    "bytes": 1118,
+    "sha256": "41ac8ae8300b4da6aaf9345e7b05198672ea2bede0b76754edd75deba2b82a20"
+  },
+  "verification": {
+    "command": "node --test --test-reporter=tap picker-keyboard-observer.test.mjs",
+    "tests": 4,
+    "passed": 4,
+    "parsedWorker": true
+  },
+  "freshSessionRequired": true,
+  "previousCopyUnclaimed": true,
+  "physicalInputObserved": false,
+  "itemsClosed": 0
+}

@@ -1,0 +1,37 @@
+{
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "oldStage": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/verified-stage.json",
+    "bytes": 6204,
+    "sha256": "ed2553c2421259dab6a85f8a585d72a716c496dc869f33dc4c9783b2a47be295"
+  },
+  "originalRunner": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/host/scripts/raycast-packaged-desktop-proof.mjs",
+    "sha256": "ab9dcebdef2b1e7bd3ca0c189dae8683ab6b0446417e372d8d677f76d715f911"
+  },
+  "originalGuide": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/keyboard-focus-on-ipad.md",
+    "bytes": 1832,
+    "sha256": "ba9c0f1a7304a36987be90e34a9d899a9f1d124b0b3985fe0fb89e628cfb0886"
+  },
+  "newRunner": {
+    "path": "/private/var/tmp/tockteam-ipad-picker-witness.noindex-bEihdMdT/review/host/scripts/raycast-packaged-desktop-proof.mjs",
+    "bytes": 193065,
+    "sha256": "599cceaf6f363fdf2aa3c800f7de17d321cb9927287609c7c3da35e3a4e16985"
+  },
+  "newGuide": {
+    "path": "/private/var/tmp/tockteam-ipad-picker-witness.noindex-bEihdMdT/review/date-confirmation-picker-guide.md",
+    "bytes": 2218,
+    "sha256": "5b8f31b98d6a921f1e4770b9ce17279adebf7268ec21c481dc633a151630404f"
+  },
+  "observer": {
+    "path": "/private/var/tmp/tockteam-ipad-picker-witness.noindex-bEihdMdT/review/picker-keyboard-observer.mjs",
+    "bytes": 5976,
+    "sha256": "d3669c140fe58f0301150a7d93de1acccfdda75339df51f85e2eaa0c66923091"
+  },
+  "appLaunched": false,
+  "preparedInstallClaimed": false,
+  "newInstallationStaged": false,
+  "oldApprovalReused": false,
+  "requiresFreshForegroundApproval": true
+}
