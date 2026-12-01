@@ -1,0 +1,310 @@
+{
+  "schema": "tockteam-reviewed-vscode-private-projects/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "command": "visual-studio-code/index",
+  "commandDigest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+  "verifiedSources": {
+    "count": 481,
+    "treeListingSha256": "0f9e1700231f742938d8feb903346cdce4d97ed3b47004e2cc5f68364a529200"
+  },
+  "buildsSha": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b",
+  "scopeSha": "3c5e47438eb780ef3b8e63cbeec3a0f749c751b077187408d8001997e0d2926c",
+  "pkgSha": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613",
+  "asarSha": "e29c231dc696764604fcebebb6a09f9a68fb5ccce2dd7f17cb513d57260ed661",
+  "mainSha": "700d9094bf0b86d27971f1ef11829bd8d72e775d061fcf053c7b37ac3877eabe",
+  "mainFactorySha": "8e0ad2a1d75b6187dfb350023fe70f16e4522541fae23f6ba0b8a223537cac76",
+  "workerMembers": {
+    "api": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af",
+    "child": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6"
+  },
+  "helperSha": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7",
+  "controllerSha": "773d46c8c34704b3309cb6fe29840386b2c825a94f37e3151c55e2017f1b8dc3",
+  "policy": "(version 1) (allow default) (deny network*) (deny file-read* (subpath \"/Applications\")) (deny file-read* (subpath \"/Users/taowang\")) (deny file-write* (require-not (subpath \"/private/var/tmp/tockteam-vscode-29422.noindex-TJA4zBib/fixture-run-8bAVie\")))",
+  "reactArtifactSha": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+  "modes": [
+    {
+      "label": "guarded",
+      "ready": true,
+      "row": true,
+      "actionTitle": true,
+      "warning": true,
+      "callback": false,
+      "copied": 0,
+      "allCalls": 1,
+      "appRoots": 0,
+      "iconRefusals": 0,
+      "retiredLookupRefused": false,
+      "productReads": 1,
+      "storageReads": 1,
+      "unexpectedControlCalls": [],
+      "allControlCalls": 0,
+      "retired": true,
+      "errors": [],
+      "failure": null,
+      "messageCount": 5,
+      "stderrBytes": 0,
+      "sessionIdentified": true,
+      "projectionSummary": [
+        {
+          "type": "root"
+        },
+        {
+          "type": "raycast-list"
+        },
+        {
+          "type": "raycast-dropdown",
+          "value": "All Types"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "All Types",
+          "value": "All Types"
+        },
+        {
+          "type": "raycast-section"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Files",
+          "value": "Files"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Folders",
+          "value": "Folders"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Remote Folders",
+          "value": "Remote Folders"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Remote Workspace",
+          "value": "Remote Workspace"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Workspaces",
+          "value": "Workspaces"
+        },
+        {
+          "type": "raycast-section",
+          "title": "Pinned Projects"
+        },
+        {
+          "type": "raycast-section",
+          "title": "Recent Projects"
+        },
+        {
+          "type": "raycast-list-item",
+          "title": "Fixture Project"
+        },
+        {
+          "type": "raycast-action-panel"
+        },
+        {
+          "type": "raycast-action-section"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Open in Code "
+        },
+        {
+          "type": "raycast-action",
+          "title": "Show in Finder"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Open in Code and Close Other"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Open With"
+        },
+        {
+          "type": "raycast-action-section"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Copy Name"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Copy Path"
+        },
+        {
+          "type": "raycast-action-section"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Remove from Recent Projects"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Remove All Recent Projects"
+        },
+        {
+          "type": "raycast-action-section"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Pin Entry"
+        }
+      ],
+      "statusHighlights": [
+        {
+          "type": "toast",
+          "title": "Failed to fetch latest data",
+          "message": "Application lookup is no longer current"
+        }
+      ]
+    },
+    {
+      "label": "ordinary",
+      "ready": true,
+      "row": true,
+      "actionTitle": true,
+      "warning": false,
+      "callback": true,
+      "copied": 1,
+      "allCalls": 2,
+      "appRoots": 1,
+      "iconRefusals": 2,
+      "retiredLookupRefused": true,
+      "productReads": 1,
+      "storageReads": 1,
+      "unexpectedControlCalls": [],
+      "allControlCalls": 0,
+      "retired": true,
+      "errors": [],
+      "failure": null,
+      "messageCount": 7,
+      "stderrBytes": 0,
+      "sessionIdentified": true,
+      "projectionSummary": [
+        {
+          "type": "root"
+        },
+        {
+          "type": "raycast-list"
+        },
+        {
+          "type": "raycast-dropdown",
+          "value": "All Types"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "All Types",
+          "value": "All Types"
+        },
+        {
+          "type": "raycast-section"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Files",
+          "value": "Files"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Folders",
+          "value": "Folders"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Remote Folders",
+          "value": "Remote Folders"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Remote Workspace",
+          "value": "Remote Workspace"
+        },
+        {
+          "type": "raycast-dropdown-item",
+          "title": "Workspaces",
+          "value": "Workspaces"
+        },
+        {
+          "type": "raycast-section",
+          "title": "Pinned Projects"
+        },
+        {
+          "type": "raycast-section",
+          "title": "Recent Projects"
+        },
+        {
+          "type": "raycast-list-item",
+          "title": "Fixture Project"
+        },
+        {
+          "type": "raycast-action-panel"
+        },
+        {
+          "type": "raycast-action-section"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Open in Code "
+        },
+        {
+          "type": "raycast-action",
+          "title": "Show in Finder"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Open in Code and Close Other"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Open With"
+        },
+        {
+          "type": "raycast-action-section"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Copy Name"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Copy Path"
+        },
+        {
+          "type": "raycast-action-section"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Remove from Recent Projects"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Remove All Recent Projects"
+        },
+        {
+          "type": "raycast-action-section"
+        },
+        {
+          "type": "raycast-action",
+          "title": "Pin Entry"
+        }
+      ],
+      "statusHighlights": [
+        {
+          "type": "outcome",
+          "message": "",
+          "succeeded": true
+        }
+      ]
+    }
+  ],
+  "sourceFiles": 10,
+  "scratchRemoved": true,
+  "summaryError": null,
+  "usedActualUserProjectHistory": false,
+  "launchedEditor": false,
+  "usedRealClipboard": false,
+  "liveInstalledViewVerified": false,
+  "success": true
+}

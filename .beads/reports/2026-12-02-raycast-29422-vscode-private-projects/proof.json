@@ -1,0 +1,73 @@
+{
+  "schema": "tockteam-29422-vscode-private-project-report/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-29422-vscode-private-projects/report.md",
+    "bytes": 933,
+    "sha256": "00a3503b3d2784bf925800b5ca490c505be52f4d726122ae264c603f868c3b0b"
+  },
+  "command": "visual-studio-code/index",
+  "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+  "archiveSha256": "e29c231dc696764604fcebebb6a09f9a68fb5ccce2dd7f17cb513d57260ed661",
+  "main": "700d9094bf0b86d27971f1ef11829bd8d72e775d061fcf053c7b37ac3877eabe",
+  "mainLookupFactory": "8e0ad2a1d75b6187dfb350023fe70f16e4522541fae23f6ba0b8a223537cac76",
+  "sdk": {
+    "api": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af",
+    "child": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6"
+  },
+  "nativeMetadataHelper": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7",
+  "prior": {
+    "path": ".beads/reports/2026-12-01-raycast-dd11-vscode-private-projects/proof.json",
+    "bytes": 3754,
+    "sha256": "bd94c0c3a4c462815b90b41e8a123d161a4fb188fdaf76c3e763c5292491df55",
+    "commit": "aaa914192f5500481f8eb9f0508338d5ed38f458"
+  },
+  "currentGuardedInstalledResult": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/installed/views-result.json",
+    "bytes": 55192,
+    "sha256": "08215e31675cbcd23114ea4d0565ca07e408fda43e5d2452b1a20bc1b439611a"
+  },
+  "outcomes": {
+    "guardedWarningReproduced": true,
+    "guardedNativeReads": 0,
+    "ordinaryTestProjectLoaded": true,
+    "ordinaryNativeReads": 1,
+    "fixtureCopyPathCallbackVerified": true,
+    "retiredOwnerRefusedBeforeNativeRead": true
+  },
+  "evidence": {
+    "result": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-vscode-private-projects/evidence/result.json",
+      "bytes": 8295,
+      "sha256": "a874d5324e7c8b0666caff0afecea574bd12c51c55760c679f6d083ed60aefd7"
+    },
+    "monitor": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-vscode-private-projects/evidence/processes.json",
+      "bytes": 2134,
+      "sha256": "ea3feff0fa75675d371e127a4eb261b9203d0fc0a3ff516c41881ad68067f7a2"
+    },
+    "worker": {
+      "archive": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-vscode-private-projects/evidence/check-vscode-private-projects.mjs.gz",
+        "bytes": 7480,
+        "sha256": "89e6b2cc4d6607fe71c2e08f27b69d1d6b54672d9dfacd3df40fc0032dd3cd7e"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-vscode-29422.noindex-TJA4zBib/check-vscode-private-projects.mjs",
+        "sha256": "d4db0e285ba95174f161321b8013b603816b08e78351fedfb801345ec1f2218a",
+        "bytes": 20012
+      }
+    },
+    "inputs": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-vscode-private-projects/evidence/evidence-inputs.mjs",
+      "bytes": 2487,
+      "sha256": "a5f92daa56a5c0c652f03d5a76aae76978d006d6075bf73ffe7e07ccb65df24a"
+    }
+  },
+  "requiredLiveScopes": {
+    "realEditorVerified": false,
+    "systemClipboardVerified": false,
+    "ordinaryInstalledMacAppVerified": false,
+    "fullReleaseAccepted": false
+  }
+}

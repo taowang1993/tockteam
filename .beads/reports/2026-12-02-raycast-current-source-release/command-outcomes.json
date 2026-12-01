@@ -245,7 +245,30 @@
       "recordedOutcome": {
         "projection": "Fixture Project",
         "controls": [],
-        "retired": true
+        "retired": true,
+        "applicationLookup": {
+          "guardedInstalled": {
+            "status": "native-lookup-refused-by-first-use-guard",
+            "warning": "Application lookup is no longer current",
+            "projection": "Fixture Project"
+          },
+          "controlledCurrentArchive": {
+            "guardedWarningReproduced": true,
+            "guardedNativeReads": 0,
+            "ordinaryTestProjectLoaded": true,
+            "ordinaryNativeReads": 1,
+            "fixtureCopyPathCallbackVerified": true,
+            "retiredOwnerRefusedBeforeNativeRead": true,
+            "evidence": {
+              "path": ".beads/reports/2026-12-02-raycast-29422-vscode-private-projects/proof.json",
+              "bytes": 3175,
+              "sha256": "37743a9fd9a8b8ef51146c0a5fe9081d4b1f3656caa4b71bd067f020946335ca"
+            },
+            "actualEditorOpened": false,
+            "systemClipboardUsed": false,
+            "installedOrdinarySessionVerified": false
+          }
+        }
       }
     },
     {

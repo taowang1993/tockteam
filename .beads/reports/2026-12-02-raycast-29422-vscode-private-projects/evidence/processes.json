@@ -1,0 +1,57 @@
+{
+  "phase": "current-vscode-project-fixture",
+  "configDigest": "7851165a440e72e4419a22e7dae15a3909e3f57a0e4f67a11a4176bfff9eaa27",
+  "worker": "/private/var/tmp/tockteam-vscode-29422.noindex-TJA4zBib/check-vscode-private-projects.mjs",
+  "workerSha256": "d4db0e285ba95174f161321b8013b603816b08e78351fedfb801345ec1f2218a",
+  "arguments": [],
+  "started": "2026-12-01T22:30:02.815Z",
+  "ended": "2026-12-01T22:30:06.181Z",
+  "folder": "/private/var/tmp/tockteam-vscode-29422.noindex-TJA4zBib/run-current-vscode-project-fixture-hni9UM",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-vscode-29422-worker.noindex-MrbSlM",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 4,
+  "actors": [
+    {
+      "pid": 57878,
+      "ppid": 57869,
+      "pgid": 57878,
+      "start": "Wed Dec  2 06:30:02 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 57891,
+      "ppid": 57878,
+      "pgid": 57891,
+      "start": "Wed Dec  2 06:30:03 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 57907,
+      "ppid": 57878,
+      "pgid": 57878,
+      "start": "Wed Dec  2 06:30:04 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 57909,
+      "ppid": 57878,
+      "pgid": 57909,
+      "start": "Wed Dec  2 06:30:04 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-vscode-29422.noindex-TJA4zBib/run-current-vscode-project-fixture-hni9UM/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-vscode-29422.noindex-TJA4zBib/run-current-vscode-project-fixture-hni9UM/stderr.log"
+}

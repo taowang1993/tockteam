@@ -6,7 +6,9 @@ The disposable source copy matched all 20,227 tracked files before and after the
 
 Both builds matched across 208 outputs. The 3,896 archive members, strict ad hoc signature, 51 notice and provenance paths, 50 signature resource hashes and 277 Lucide modules passed verification. The notice inventory matches the build after substituting its temporary source root. [Signed Package and Submenu Check](../2026-12-02-raycast-action-submenu-focus/report.md) · [Signed Notices](evidence/signed-notices-audit.json)
 
-All 15 controlled command scenarios passed across four inactive disposable installations. Five app sessions quit normally and all 815 observed processes retired. The app and four profiles were removed. Default link handlers matched throughout. The VS Code fixture retained its known application lookup warning. [Per-Command Results](command-outcomes.json)
+All 15 controlled command scenarios passed across four inactive disposable installations. Five app sessions quit normally and all 815 observed processes retired. The app and four profiles were removed. Default link handlers matched throughout. The guarded VS Code fixture displayed an application lookup refusal. [Per-Command Results](command-outcomes.json)
+
+The current signed SDK and private test project reproduced the guard’s refusal with zero native reads. The ordinary fixture route read one test app and returned the expected project path to the test callback. Lookup after owner close was refused. [Recent Projects Qualification](../2026-12-02-raycast-29422-vscode-private-projects/report.md)
 
 All 629 Tinycast references map to 510 anchors across 217 files. Every cited line stayed at the same coordinate and retained its verified text, including the five previously reviewed replacements. All 250 cited cases passed. [Current Coordinates](evidence/current-citation-readback.json) · [Cited Cases](evidence/current-cited-tests.json)
 

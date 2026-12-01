@@ -7560,6 +7560,23 @@
       },
       "observation": "The current unopened app and six saved fixture entries passed readback, three regression checks and two import integrity controls.",
       "limit": "Physical keys, native focus and spoken VoiceOver remain open."
+    },
+    "current-29422-vscode-private-lookup": {
+      "sourceRevision": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "clauses": [
+        82,
+        83,
+        127
+      ],
+      "tier": "signed-worker-selected-main-owned-application",
+      "status": "verified-bounded-release-evidence",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-vscode-private-projects/proof.json",
+        "bytes": 3175,
+        "sha256": "37743a9fd9a8b8ef51146c0a5fe9081d4b1f3656caa4b71bd067f020946335ca"
+      },
+      "observation": "The first-use guard refused lookup before a native read. The ordinary owned test project used one native app read and a fixed Copy Path callback.",
+      "limit": "Real editor launch, system clipboard and full release acceptance remain open."
     }
   },
   "clauses": [
@@ -13460,7 +13477,8 @@
         "native-open-with-two-chooser-deliveries",
         "signed-c709-vscode-one-app-metadata",
         "signed-c709-vscode-private-projects-runtime",
-        "signed-dd11-vscode-private-projects-runtime"
+        "signed-dd11-vscode-private-projects-runtime",
+        "current-29422-vscode-private-lookup"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13537,7 +13555,8 @@
         "installed-controlled-matrix-78aa",
         "signed-c709-vscode-one-app-metadata",
         "signed-c709-vscode-private-projects-runtime",
-        "signed-dd11-vscode-private-projects-runtime"
+        "signed-dd11-vscode-private-projects-runtime",
+        "current-29422-vscode-private-lookup"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17250,7 +17269,8 @@
         "current-c6c4-signed-action-icon-and-inactive-installed",
         "current-c6c4-source-and-citation-release-evidence",
         "current-29422-signed-submenu-and-inactive-installed",
-        "current-29422-source-notices-and-release-evidence"
+        "current-29422-source-notices-and-release-evidence",
+        "current-29422-vscode-private-lookup"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20247,8 +20267,8 @@
       "citationsBoundToThisSource": true,
       "releaseEvidenceAtThisSource": {
         "path": ".beads/reports/2026-12-02-raycast-current-source-release/proof.json",
-        "bytes": 5818,
-        "sha256": "f7c701ab517af17e5d39ffab56a2b4bd678d3a9c452752a938e0ce5f8e3ca228"
+        "bytes": 6058,
+        "sha256": "831a7df0aeb65ce126c36a6fcf802964ab927ba2b5143c7e05bf932b91330ef9"
       }
     },
     "previousSignedVerification": {
@@ -22590,6 +22610,23 @@
       "nativeChecked": false,
       "physicalKeyboardChecked": false,
       "wholeGoalComplete": false
+    },
+    "currentVSCodePrivateProjects29422": {
+      "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "proof": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-vscode-private-projects/proof.json",
+        "bytes": 3175,
+        "sha256": "37743a9fd9a8b8ef51146c0a5fe9081d4b1f3656caa4b71bd067f020946335ca"
+      },
+      "outcomes": {
+        "guardedWarningReproduced": true,
+        "guardedNativeReads": 0,
+        "ordinaryTestProjectLoaded": true,
+        "ordinaryNativeReads": 1,
+        "fixtureCopyPathCallbackVerified": true,
+        "retiredOwnerRefusedBeforeNativeRead": true
+      },
+      "liveInstalledViewVerified": false
     }
   },
   "currentSignedSourceVerification": {

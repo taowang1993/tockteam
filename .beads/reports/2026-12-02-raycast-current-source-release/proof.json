@@ -116,12 +116,17 @@
     "scope": "inactive private app and reviewed fixtures",
     "commands": {
       "path": ".beads/reports/2026-12-02-raycast-current-source-release/command-outcomes.json",
-      "bytes": 40278,
-      "sha256": "1fb9cf7facf34fb981de2d7b1bb4d9725a977bb104de39a6fb9745a039edb651"
+      "bytes": 41269,
+      "sha256": "b601b393d4292831e3dbfb1efd3fff3b68d601b63216cb48a086524014ab946d"
     },
     "scenarios": 15,
     "quits": 5,
-    "retiredProcesses": 815
+    "retiredProcesses": 815,
+    "recentProjectsQualification": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-vscode-private-projects/proof.json",
+      "bytes": 3175,
+      "sha256": "37743a9fd9a8b8ef51146c0a5fe9081d4b1f3656caa4b71bd067f020946335ca"
+    }
   },
   "citations": {
     "links": 629,
@@ -135,7 +140,7 @@
   "wholeGoalComplete": false,
   "report": {
     "path": ".beads/reports/2026-12-02-raycast-current-source-release/report.md",
-    "bytes": 2015,
-    "sha256": "ba7cfba3c7488370bd632e2774d95f884d209a647da1627fbb62614ac37f12bb"
+    "bytes": 2362,
+    "sha256": "29761293d76333a1e223033021f5252625d8de89b4b61d4fe9f68643033458a8"
   }
 }
