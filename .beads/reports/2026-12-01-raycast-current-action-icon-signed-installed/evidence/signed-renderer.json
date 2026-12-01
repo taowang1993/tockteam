@@ -1,0 +1,91 @@
+{
+  "phase": "signed-action-icon-renderer",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "baseProduct": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "packageReceipt": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37362492,
+    "sha256": "4df1887345987f8b5bce5dd39386ef76ef101c6be58ce5c6de6679b14b416f0b",
+    "headerSha256": "7164c5a3e2e5630921ec37e53c9c653413acdec24e273a9c3a0e20c4df489fe0"
+  },
+  "extracted": {
+    "/launcher.html": {
+      "bytes": 4232,
+      "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768"
+    },
+    "/launcher.css": {
+      "bytes": 1569346,
+      "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+    },
+    "/launcher.js": {
+      "bytes": 1186219,
+      "sha256": "e78a3a705395386a2c1e4c048adc065f0f2bf11da359b22315f9fdfc7ea537ea"
+    }
+  },
+  "sourcePin": {
+    "files": 493,
+    "revision": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe"
+  },
+  "browser": {
+    "path": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "sha256": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36",
+    "viewport": [
+      1512,
+      949
+    ],
+    "deviceScaleFactor": 2
+  },
+  "observations": {
+    "dark": {
+      "warningLabel": "oklch(0.704 0.191 22.216)",
+      "warningIcon": "oklch(0.704 0.191 22.216)",
+      "expectedWarning": "oklch(0.704 0.191 22.216)",
+      "explicitIcon": "rgb(120, 208, 255)",
+      "expectedExplicit": "rgb(120, 208, 255)",
+      "regularIcon": "rgb(224, 224, 224)",
+      "expectedRegular": "rgb(224, 224, 224)",
+      "originalPaint": null,
+      "originalSource": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==",
+      "focused": "Search Actions"
+    },
+    "light": {
+      "warningLabel": "oklch(0.58 0.22 27)",
+      "warningIcon": "oklch(0.58 0.22 27)",
+      "expectedWarning": "oklch(0.58 0.22 27)",
+      "explicitIcon": "rgb(40, 160, 208)",
+      "expectedExplicit": "rgb(40, 160, 208)",
+      "regularIcon": "rgb(39, 39, 42)",
+      "expectedRegular": "rgb(39, 39, 42)",
+      "originalPaint": null,
+      "originalSource": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==",
+      "focused": "Search Actions"
+    }
+  },
+  "screenshots": [
+    {
+      "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/browser-checked/action-icons-dark.png",
+      "sha256": "b53a8b130e95d42bc01f5a07967097060ce4f363febbea10bc4af2309e58f4b1"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/browser-checked/action-icons-light.png",
+      "sha256": "12f9a50fafc041c560b56b08465b8fb39e53046ecf6073976c11a7c2c9347174"
+    }
+  ],
+  "rendererEvents": [],
+  "hostErrors": [],
+  "browserErrors": [],
+  "unexpected": [],
+  "actionExecutionDisabled": true,
+  "focusRetainedAcrossAppearances": true,
+  "worker": {
+    "stdoutBytes": 5018,
+    "stderr": "",
+    "exit": null,
+    "didSpawn": true
+  },
+  "exactSignedRenderer": true
+}

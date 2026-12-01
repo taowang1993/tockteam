@@ -1,0 +1,129 @@
+{
+  "phase": "current-action-icon-detached-recheck",
+  "configDigest": "eb3a9873cb7625f37ecdc8fd2972269c78364067c2c2c550ae15bfeb8f32445a",
+  "worker": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/detached/recheck-isolated-package.mjs",
+  "workerSha256": "3f6500c4da123c80a0b3c45db4fe36996608aeb195547d7121bac4862e080bb7",
+  "arguments": [
+    "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  ],
+  "started": "2026-12-01T13:35:56.690Z",
+  "ended": "2026-12-01T13:37:24.749Z",
+  "folder": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-detached-recheck-qYkwzA",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-wa5KAM",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 14,
+  "actors": [
+    {
+      "pid": 23902,
+      "ppid": 23900,
+      "pgid": 23902,
+      "start": "Tue Dec  1 21:35:56 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 23906,
+      "ppid": 23902,
+      "pgid": 23902,
+      "start": "Tue Dec  1 21:35:56 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 24206,
+      "ppid": 23902,
+      "pgid": 23902,
+      "start": "Tue Dec  1 21:36:30 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24217,
+      "ppid": 23902,
+      "pgid": 24217,
+      "start": "Tue Dec  1 21:36:30 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 24276,
+      "ppid": 23902,
+      "pgid": 23902,
+      "start": "Tue Dec  1 21:36:35 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24333,
+      "ppid": 23902,
+      "pgid": 23902,
+      "start": "Tue Dec  1 21:36:38 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24379,
+      "ppid": 23902,
+      "pgid": 23902,
+      "start": "Tue Dec  1 21:36:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24382,
+      "ppid": 23902,
+      "pgid": 23902,
+      "start": "Tue Dec  1 21:36:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24434,
+      "ppid": 23902,
+      "pgid": 23902,
+      "start": "Tue Dec  1 21:36:47 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24483,
+      "ppid": 23902,
+      "pgid": 23902,
+      "start": "Tue Dec  1 21:36:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24530,
+      "ppid": 23902,
+      "pgid": 23902,
+      "start": "Tue Dec  1 21:36:54 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24554,
+      "ppid": 23902,
+      "pgid": 23902,
+      "start": "Tue Dec  1 21:36:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24558,
+      "ppid": 23902,
+      "pgid": 24558,
+      "start": "Tue Dec  1 21:36:56 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 24576,
+      "ppid": 23902,
+      "pgid": 23902,
+      "start": "Tue Dec  1 21:36:57 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-detached-recheck-qYkwzA/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-detached-recheck-qYkwzA/stderr.log"
+}

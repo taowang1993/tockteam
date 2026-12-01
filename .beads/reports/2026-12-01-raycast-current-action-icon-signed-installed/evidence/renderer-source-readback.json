@@ -1,0 +1,40 @@
+{
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "baseProduct": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "differingBuildPaths": [
+    "launcher.js",
+    "launcher.js.map",
+    "user-raycast/third-party-notices/inventory.json"
+  ],
+  "changedMapSources": [
+    "../src/user-raycast-grid-image-renderer.ts",
+    "../src/user-raycast-renderer.ts"
+  ],
+  "compiled": [
+    {
+      "name": "dist/launcher.js",
+      "from": {
+        "bytes": 1186019,
+        "sha256": "49c68340a2a6f72bf9a45551604e3dd7e3b12c7411dd8b2cd2ee412dc2c4b8db"
+      },
+      "to": {
+        "bytes": 1186219,
+        "sha256": "e78a3a705395386a2c1e4c048adc065f0f2bf11da359b22315f9fdfc7ea537ea"
+      }
+    },
+    {
+      "name": "dist/launcher.js.map",
+      "from": {
+        "bytes": 2266594,
+        "sha256": "4f296586ed7febdfb1ef83f412cd74299757f9cf0e12cc988360b709145234d2"
+      },
+      "to": {
+        "bytes": 2266976,
+        "sha256": "0776c96c9c9ef458e7612b38ab0de9ad14b65386f033d5c9e20c163e3e12d5e2"
+      }
+    }
+  ],
+  "stylesheetMatched": true,
+  "privateCopyLaunched": false,
+  "normalReleaseSigningVerified": false
+}

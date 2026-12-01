@@ -1,0 +1,186 @@
+{
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "sequence": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/matrix/run-isolated-current-matrix-BPryzc/suite-result.json",
+    "sha256": "77b578cbbbfa13208f91bad7207dffb150ac67abeb318acb4be0392c22779726",
+    "bytes": 6641
+  },
+  "entries": [
+    {
+      "scene": "bundled",
+      "commands": [
+        "can-i-use",
+        "google-translate",
+        "kaomoji-search"
+      ],
+      "supervisor": {
+        "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/matrix/run-isolated-current-installed-bundled-zWA91G/session.json",
+        "sha256": "a7abf119c472691e9f4cdb9d7cbf3a610445bd7dc6db4f9120a6063e650c340e",
+        "bytes": 47209
+      },
+      "app": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-EAYYQN/transition.noindex/result.json",
+        "sha256": "1e048bec3bcf4822b4fb596844189c08727bed39593a436cb65d7fdaa0c15855",
+        "bytes": 82576
+      },
+      "processes": 281,
+      "sessions": [
+        {
+          "normalExit": {
+            "code": 0,
+            "signal": null
+          },
+          "focusableWindows": 0,
+          "focusedWindows": 0,
+          "handlersMatched": true
+        },
+        {
+          "normalExit": {
+            "code": 0,
+            "signal": null
+          },
+          "focusableWindows": 0,
+          "focusedWindows": 0,
+          "handlersMatched": true
+        }
+      ]
+    },
+    {
+      "scene": "views",
+      "commands": [
+        "google-chrome/search-tab",
+        "google-translate/translate",
+        "kill-process/index",
+        "visual-studio-code-recent-projects/index"
+      ],
+      "supervisor": {
+        "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/matrix/run-isolated-current-installed-views-mp6Kdf/session.json",
+        "sha256": "9d0b209a638f44f75714422bc63505143364deeac6da7625807876c60c8fdb6e",
+        "bytes": 30679
+      },
+      "app": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-kbSWzd/transition.noindex/result.json",
+        "sha256": "819d0ccff964893b5a0c5853640bf95181a39901d01f180383f389cfb65ea3de",
+        "bytes": 57501
+      },
+      "processes": 188,
+      "sessions": [
+        {
+          "normalExit": {
+            "code": 0,
+            "signal": null
+          },
+          "focusableWindows": 0,
+          "focusedWindows": 0,
+          "handlersMatched": true
+        }
+      ]
+    },
+    {
+      "scene": "guards",
+      "commands": [
+        "brew/services-menu",
+        "color-picker/pick-color",
+        "google-chrome/new-window",
+        "google-translate/instant-translate-copy",
+        "notion/search-page",
+        "slack/search",
+        "spotify-player/nowPlayingMenuBar"
+      ],
+      "supervisor": {
+        "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/matrix/run-isolated-current-installed-guards-jE9wWn/session.json",
+        "sha256": "9d0b0f3e21dfaf81cbc37747eb55112d638e4e5b9970fd958d01c107d6f5fddd",
+        "bytes": 30130
+      },
+      "app": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-PQlfIR/transition.noindex/result.json",
+        "sha256": "5154e92d408f8cbc7a9fa7e9d11a290a5f09b1635fbab5c67d5c37d40dcc7a39",
+        "bytes": 73770
+      },
+      "processes": 184,
+      "sessions": [
+        {
+          "normalExit": {
+            "code": 0,
+            "signal": null
+          },
+          "focusableWindows": 0,
+          "focusedWindows": 0,
+          "handlersMatched": true
+        }
+      ]
+    },
+    {
+      "scene": "color",
+      "commands": [
+        "color-picker/menu-bar"
+      ],
+      "supervisor": {
+        "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/matrix/run-isolated-current-installed-color-nQEtdN/session.json",
+        "sha256": "626b8de72e81349f31aa7bad8cf1ae3bd81b2f22464613ab483d0a7f24f258ff",
+        "bytes": 30666
+      },
+      "app": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-gQluse/transition.noindex/result.json",
+        "sha256": "fd9cbd87dda96904603350527b58227df531445a9bd8d246088350ab6c53ea61",
+        "bytes": 34594
+      },
+      "processes": 185,
+      "sessions": [
+        {
+          "normalExit": {
+            "code": 0,
+            "signal": null
+          },
+          "focusableWindows": 0,
+          "focusedWindows": 0,
+          "handlersMatched": true
+        }
+      ]
+    }
+  ],
+  "appsQuit": 5,
+  "scenarios": 15,
+  "ownedProcessesRetired": 838,
+  "linkHandlersMatched": true,
+  "detached": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/detached/output/mac-arm64/TockTeam Desktop.app",
+    "archiveSha256": "4df1887345987f8b5bce5dd39386ef76ef101c6be58ce5c6de6679b14b416f0b",
+    "dev": 16777234,
+    "ino": 757332768,
+    "uid": 501,
+    "removed": true
+  },
+  "emptyScratch": [
+    {
+      "path": "/private/var/tmp/tockteam-artwork-release-phase.noindex-vwb6ih",
+      "ino": 757626523,
+      "dev": 16777234,
+      "uid": 501,
+      "removed": true
+    },
+    {
+      "path": "/private/var/tmp/tockteam-artwork-release-phase.noindex-cbRjO2",
+      "ino": 757628450,
+      "dev": 16777234,
+      "uid": 501,
+      "removed": true
+    },
+    {
+      "path": "/private/var/tmp/tockteam-artwork-release-phase.noindex-bmr2Dp",
+      "ino": 757332744,
+      "dev": 16777234,
+      "uid": 501,
+      "removed": true
+    },
+    {
+      "path": "/private/var/tmp/tockteam-artwork-release-phase.noindex-wa5KAM",
+      "ino": 757626266,
+      "dev": 16777234,
+      "uid": 501,
+      "removed": true
+    }
+  ],
+  "ordinaryAppRetained": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app",
+  "preservedIpadIntact": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-lEqSEs/transition.noindex/Applications/TockTeam Desktop.app"
+}

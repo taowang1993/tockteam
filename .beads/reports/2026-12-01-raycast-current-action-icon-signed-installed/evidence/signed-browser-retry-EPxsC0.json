@@ -1,0 +1,46 @@
+{
+  "phase": "current-action-icon-signed-browser-retry",
+  "configDigest": "107d8eb6d2b6467bdd6c97d0094a22768fc914587500861fbb1721bd35a4b224",
+  "worker": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/browser-retry/check-signed-action-icons.mjs",
+  "workerSha256": "4b25609537a967477b60e58ad137d3dbed506da9fad066921ff1e142be6b68b9",
+  "arguments": [
+    "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  ],
+  "started": "2026-12-01T13:42:26.755Z",
+  "ended": "2026-12-01T13:42:27.791Z",
+  "folder": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-signed-browser-retry-EPxsC0",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-cbRjO2",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 26077,
+      "ppid": 26075,
+      "pgid": 26077,
+      "start": "Tue Dec  1 21:42:26 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 26088,
+      "ppid": 26077,
+      "pgid": 26088,
+      "start": "Tue Dec  1 21:42:27 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-signed-browser-retry-EPxsC0/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-signed-browser-retry-EPxsC0/stderr.log"
+}

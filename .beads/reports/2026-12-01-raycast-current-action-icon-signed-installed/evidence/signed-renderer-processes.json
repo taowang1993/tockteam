@@ -1,0 +1,81 @@
+{
+  "phase": "current-action-icon-signed-browser-checked",
+  "configDigest": "8d33fd56bdb9ecaee177e5f46ff322d19e9020b5dddb4d6d039fd6baf0938171",
+  "worker": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/browser-checked/check-signed-action-icons.mjs",
+  "workerSha256": "6ed7d978dc4c6e4fe053570b9e9f92fe3a0a6049460b90981f9f1835182ec286",
+  "arguments": [
+    "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  ],
+  "started": "2026-12-01T13:46:10.629Z",
+  "ended": "2026-12-01T13:46:12.358Z",
+  "folder": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-signed-browser-checked-8nCUZw",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-zPactk",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 7,
+  "actors": [
+    {
+      "pid": 26264,
+      "ppid": 26255,
+      "pgid": 26264,
+      "start": "Tue Dec  1 21:46:10 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 26270,
+      "ppid": 26264,
+      "pgid": 26264,
+      "start": "Tue Dec  1 21:46:11 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 26273,
+      "ppid": 26264,
+      "pgid": 26273,
+      "start": "Tue Dec  1 21:46:11 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 26274,
+      "ppid": 26264,
+      "pgid": 26274,
+      "start": "Tue Dec  1 21:46:11 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 26275,
+      "ppid": 26274,
+      "pgid": 26274,
+      "start": "Tue Dec  1 21:46:11 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 26276,
+      "ppid": 26274,
+      "pgid": 26274,
+      "start": "Tue Dec  1 21:46:11 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 26277,
+      "ppid": 26274,
+      "pgid": 26274,
+      "start": "Tue Dec  1 21:46:11 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-signed-browser-checked-8nCUZw/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-signed-browser-checked-8nCUZw/stderr.log"
+}
