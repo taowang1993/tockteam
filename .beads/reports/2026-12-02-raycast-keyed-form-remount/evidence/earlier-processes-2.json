@@ -1,0 +1,106 @@
+{
+  "phase": "keyed-form-remount",
+  "configDigest": "4af4abfca7bd278cfdaaa95159d813a48a167fe15df810f72efc070921a72b53",
+  "worker": "/private/var/tmp/tockteam-keyed-form-remount.noindex-BK4pNhwJ/verify-form-remount.mjs",
+  "workerSha256": "aec829b306e039bd4944fec92d690272b094d17fb37fbef4138979051ea82f56",
+  "arguments": [],
+  "started": "2026-12-01T19:01:55.292Z",
+  "ended": "2026-12-01T19:01:57.486Z",
+  "folder": "/private/var/tmp/tockteam-keyed-form-remount.noindex-BK4pNhwJ/run-keyed-form-remount-Ftxsdk",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-O72uyZ",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 11,
+  "actors": [
+    {
+      "pid": 44921,
+      "ppid": 44912,
+      "pgid": 44921,
+      "start": "Wed Dec  2 03:01:55 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 44924,
+      "ppid": 44921,
+      "pgid": 44921,
+      "start": "Wed Dec  2 03:01:55 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 44925,
+      "ppid": 44924,
+      "pgid": 44921,
+      "start": "Wed Dec  2 03:01:55 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 44928,
+      "ppid": 44925,
+      "pgid": 44921,
+      "start": "Wed Dec  2 03:01:55 2026",
+      "program": "(esbuild)"
+    },
+    {
+      "pid": 44929,
+      "ppid": 44925,
+      "pgid": 44921,
+      "start": "Wed Dec  2 03:01:55 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 44932,
+      "ppid": 44925,
+      "pgid": 44932,
+      "start": "Wed Dec  2 03:01:55 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 44938,
+      "ppid": 44925,
+      "pgid": 44921,
+      "start": "Wed Dec  2 03:01:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44942,
+      "ppid": 44925,
+      "pgid": 44942,
+      "start": "Wed Dec  2 03:01:56 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 44943,
+      "ppid": 44925,
+      "pgid": 44921,
+      "start": "Wed Dec  2 03:01:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44950,
+      "ppid": 44925,
+      "pgid": 44950,
+      "start": "Wed Dec  2 03:01:56 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 44957,
+      "ppid": 44925,
+      "pgid": 44921,
+      "start": "Wed Dec  2 03:01:56 2026",
+      "program": "/usr/bin/tar"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-keyed-form-remount.noindex-BK4pNhwJ/run-keyed-form-remount-Ftxsdk/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-keyed-form-remount.noindex-BK4pNhwJ/run-keyed-form-remount-Ftxsdk/stderr.log"
+}

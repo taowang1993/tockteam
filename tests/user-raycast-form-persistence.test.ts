@@ -386,6 +386,118 @@ test('keyed sibling Forms retain stored choices through reorder, pop and cold re
   assert.deepEqual(actual, expectedByAuthoredKey, 'each keyed Form should recover its own stored value after a cold-start order change')
 })
 
+test('conditionally remounted keyed Forms restore only their own accepted picker choices in the same screen', { timeout: 20000 }, async t => {
+  const f = await fixture(t)
+  const name = 'conditionally-remounted-forms'
+  const source = `
+    const { createElement, Fragment, useState } = require('react')
+    const { Form, Action, ActionPanel, List, useNavigation } = require('@raycast/api')
+    function Screen() {
+      const [editor, setEditor] = useState(null)
+      const [status, setStatus] = useState('Ready')
+      const controls = createElement(ActionPanel, null,
+        createElement(Action, { title: 'Show First Form', onAction: () => setEditor('First') }),
+        createElement(Action, { title: 'Show Second Form', onAction: () => setEditor('Second') }),
+        createElement(Action, { title: 'Hide Form', onAction: () => setEditor(null) }))
+      const save = createElement(Action.SubmitForm, {
+        title: 'Save Choices',
+        onSubmit: values => setStatus(JSON.stringify({ editor, values })),
+      })
+      return createElement(Fragment, null,
+        createElement(List, null, createElement(List.Item, { title: status, actions: controls })),
+        editor && createElement(Form, { key: editor, actions: createElement(ActionPanel, null, save) },
+          createElement(Form.Dropdown, { id: 'locale', title: editor + ' Language', defaultValue: 'en', storeValue: true },
+            createElement(Form.Dropdown.Item, { value: 'en', title: 'English' }),
+            createElement(Form.Dropdown.Item, { value: 'fr', title: 'French' })),
+          createElement(Form.TagPicker, { id: 'tags', title: 'Colors', defaultValue: ['red'], storeValue: true },
+            createElement(Form.TagPicker.Item, { value: 'red', title: 'Red' }),
+            createElement(Form.TagPicker.Item, { value: 'blue', title: 'Blue' }))))
+    }
+    exports.default = function Root() {
+      const { push } = useNavigation()
+      const open = createElement(Action, {
+        title: 'Open Editor Screen', onAction: () => push(createElement(Screen, { key: 'editors' })),
+      })
+      return createElement(List, null, createElement(List.Item, {
+        title: 'Open Editor Screen', actions: createElement(ActionPanel, null, open),
+      }))
+    }
+  `
+  f.select(name, source)
+  await f.open()
+  const { sessionId } = f.latest()
+  const childPid = f.manager.childPid
+  assert.ok(childPid)
+  const until = async (check: () => boolean, label: string) => {
+    const deadline = Date.now() + 3000
+    while (!check() && !f.errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
+    assert.deepEqual(f.errors, [])
+    assert.ok(check(), label)
+    assert.equal(f.latest().sessionId, sessionId)
+    assert.equal(f.manager.childPid, childPid)
+  }
+  const show = async (editor: string) => {
+    assert.equal((await f.act(`Show ${editor} Form`)).succeeded, true)
+    await until(() => f.nodes('raycast-form').length === 1 &&
+      f.nodes('raycast-text-field').some(field => field.props.id === 'locale' && field.props.title === `${editor} Language`),
+    `${editor} Form is present`)
+    const id = f.nodes('raycast-form')[0].props.formId
+    assert.equal(typeof id, 'string')
+    assert.ok(id)
+    return id
+  }
+  const hide = async () => {
+    assert.equal((await f.act('Hide Form')).succeeded, true)
+    await until(() => f.nodes('raycast-form').length === 0, 'the Form disappears while the screen stays mounted')
+  }
+  const values = () => ({ locale: f.field('locale').props.value, tags: f.field('tags').props.value })
+  const acceptedValues = (form: string) => {
+    const stored = f.cache(name).get(form)
+    assert.ok(stored, 'the accepted values have a cache record for this Form')
+    const fields = JSON.parse(stored) as [string, string, unknown][]
+    return Object.fromEntries(fields.map(([id, , value]) => [id, value]))
+  }
+  const save = async (editor: string, expected: { locale: string; tags: string[] }) => {
+    assert.equal((await f.act('Save Choices')).succeeded, true)
+    const title = JSON.stringify({ editor, values: expected })
+    await until(() => f.nodes('raycast-list-item').some(item => item.props.title === title), 'the submit callback receives the exact picker values')
+  }
+
+  assert.equal((await f.act('Open Editor Screen')).succeeded, true)
+  await until(() => f.nodes('raycast-action').some(action => action.props.title === 'Show First Form'), 'the keyed editor screen opens')
+  const first = await show('First')
+  const defaults = { locale: 'en', tags: ['red'] }
+  const acceptedFirst = { locale: 'fr', tags: ['blue', 'red'] }
+  const acceptedSecond = { locale: 'en', tags: ['blue'] }
+  assert.deepEqual(values(), defaults)
+  await f.edit('locale', acceptedFirst.locale)
+  await f.edit('tags', acceptedFirst.tags)
+  await save('First', acceptedFirst)
+  assert.deepEqual(acceptedValues(first), acceptedFirst)
+  const stored = f.payloads(name)
+
+  await f.edit('locale', defaults.locale)
+  await f.edit('tags', defaults.tags)
+  assert.deepEqual(values(), defaults)
+  await hide()
+  assert.deepEqual(f.payloads(name), stored, 'hiding a draft leaves accepted cache bytes intact')
+  const second = await show('Second')
+  assert.notEqual(second, first)
+  assert.deepEqual(values(), defaults, 'a sibling key with the same field IDs starts with its own defaults')
+  await f.edit('tags', acceptedSecond.tags)
+  await save('Second', acceptedSecond)
+  assert.deepEqual(acceptedValues(first), acceptedFirst)
+  assert.deepEqual(acceptedValues(second), acceptedSecond)
+  await hide()
+
+  assert.equal(await show('First'), first)
+  assert.deepEqual(values(), acceptedFirst)
+  await hide()
+  assert.equal(await show('Second'), second)
+  assert.deepEqual(values(), acceptedSecond)
+  t.diagnostic(`Keyed Form remount retained two independent accepted values in one worker session: ${JSON.stringify({ first, second, acceptedFirst, acceptedSecond })}`)
+})
+
 test('distinct React keys with lone surrogates and replacement characters keep separate Form identities', { timeout: 20000 }, async t => {
   const f = await fixture(t)
   const unpairedSurrogate = String.fromCharCode(0xd800)

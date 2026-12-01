@@ -1,0 +1,86 @@
+{
+  "schema": "tockteam-keyed-form-remount-v1",
+  "source": "f69825121e52440f2250ba43403565747882a1e0",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "test": "tests/user-raycast-form-persistence.test.ts",
+  "sha256": "0267a00d0578c883a61cd0133920023e5359b9e5661b99de6f6528c202461fc4",
+  "signedPackageReceiptSha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe",
+  "packagedNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+  "packagedArtifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+  "signedRuntime": {
+    "user-raycast/api.mjs": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af",
+    "user-raycast/child.mjs": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6"
+  },
+  "sourceRun": {
+    "passed": 2,
+    "retiredProcessGroups": 4,
+    "removedProfiles": 2
+  },
+  "signedWorkerRun": {
+    "passed": 1,
+    "retiredProcessGroups": 1,
+    "removedProfiles": 1
+  },
+  "sameCommandSession": true,
+  "sameKeyedScreen": true,
+  "orderedTagsRestored": true,
+  "discardedDraftPreservedCacheBytes": true,
+  "distinctKeysIndependent": true,
+  "physicalInputObserved": false,
+  "liveAcceptanceVerified": false,
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-keyed-form-remount/report.md",
+    "sha256": "0dae2587774dec454def47813ad835c31d46ffe2bcbce654953d0868f7d980f3",
+    "bytes": 1429
+  },
+  "regressionTest": {
+    "path": "tests/user-raycast-form-persistence.test.ts",
+    "sha256": "0267a00d0578c883a61cd0133920023e5359b9e5661b99de6f6528c202461fc4",
+    "bytes": 81487
+  },
+  "runtime": {
+    "path": ".beads/reports/2026-12-02-raycast-keyed-form-remount/evidence/runtime-proof.json",
+    "sha256": "87043330c0a51cc517da108abc380b1c192f4e0dbe6e0dc092870931622d1da3",
+    "bytes": 1239
+  },
+  "sourceTap": {
+    "path": ".beads/reports/2026-12-02-raycast-keyed-form-remount/evidence/source-tests.tap.gz",
+    "sha256": "6d1dd7a4553b6941229367b692f59da00126265134cfa94d1c9235f2200f4271",
+    "bytes": 744
+  },
+  "signedTap": {
+    "path": ".beads/reports/2026-12-02-raycast-keyed-form-remount/evidence/signed-worker-tests.tap.gz",
+    "sha256": "afb07239bcbe7822397cd6ee6a516f26461825c9ca9190cec5e30cd8aa558f5f",
+    "bytes": 596
+  },
+  "setupRefusal": {
+    "path": ".beads/reports/2026-12-02-raycast-keyed-form-remount/evidence/source-setup-refusal.tap.gz",
+    "sha256": "7cbdbcdd2664e8b0dd1ddaf3e1c4897cfd7d44a1cc1d136100fe5d45bb8f32e8",
+    "bytes": 668
+  },
+  "assertionCorrection": {
+    "path": ".beads/reports/2026-12-02-raycast-keyed-form-remount/evidence/source-identity-format.tap.gz",
+    "sha256": "721c6fcf4be5f251f32ef02d958867f3debc05ba1e1942fbc971111e7a445223",
+    "bytes": 915
+  },
+  "processCheck": {
+    "path": ".beads/reports/2026-12-02-raycast-keyed-form-remount/evidence/processes.json",
+    "sha256": "378d5e81b41e8a2732e8c865dd6c61fecbe95fcb67384d1022514fa1112080ed",
+    "bytes": 3621
+  },
+  "earlyProcessChecks": [
+    {
+      "path": ".beads/reports/2026-12-02-raycast-keyed-form-remount/evidence/earlier-processes-1.json",
+      "sha256": "b5600167a7a736e1a3b48566a1db4349d7c7e081058e3cc843ae7aea85ad8e7a",
+      "bytes": 1587
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-keyed-form-remount/evidence/earlier-processes-2.json",
+      "sha256": "121afd8305ef3dd5750714e53dd72fcfa85fe1345823156ee7673eaa3546ee86",
+      "bytes": 2861
+    }
+  ],
+  "issue": "tockteam-qwzg.8.3.5",
+  "subcheckVerified": true,
+  "itemClosed": false
+}

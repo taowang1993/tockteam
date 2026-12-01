@@ -1,0 +1,31 @@
+{
+  "schema": "tockteam-keyed-form-remount-v1",
+  "source": "f69825121e52440f2250ba43403565747882a1e0",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "test": "tests/user-raycast-form-persistence.test.ts",
+  "sha256": "0267a00d0578c883a61cd0133920023e5359b9e5661b99de6f6528c202461fc4",
+  "signedPackageReceiptSha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe",
+  "packagedNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+  "packagedArtifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+  "signedRuntime": {
+    "user-raycast/api.mjs": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af",
+    "user-raycast/child.mjs": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6"
+  },
+  "sourceRun": {
+    "passed": 2,
+    "retiredProcessGroups": 4,
+    "removedProfiles": 2
+  },
+  "signedWorkerRun": {
+    "passed": 1,
+    "retiredProcessGroups": 1,
+    "removedProfiles": 1
+  },
+  "sameCommandSession": true,
+  "sameKeyedScreen": true,
+  "orderedTagsRestored": true,
+  "discardedDraftPreservedCacheBytes": true,
+  "distinctKeysIndependent": true,
+  "physicalInputObserved": false,
+  "liveAcceptanceVerified": false
+}

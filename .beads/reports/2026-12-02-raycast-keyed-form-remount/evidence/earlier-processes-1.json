@@ -1,0 +1,50 @@
+{
+  "phase": "keyed-form-remount",
+  "configDigest": "4af4abfca7bd278cfdaaa95159d813a48a167fe15df810f72efc070921a72b53",
+  "worker": "/private/var/tmp/tockteam-keyed-form-remount.noindex-BK4pNhwJ/verify-form-remount.mjs",
+  "workerSha256": "aec829b306e039bd4944fec92d690272b094d17fb37fbef4138979051ea82f56",
+  "arguments": [],
+  "started": "2026-12-01T19:01:19.323Z",
+  "ended": "2026-12-01T19:01:19.891Z",
+  "folder": "/private/var/tmp/tockteam-keyed-form-remount.noindex-BK4pNhwJ/run-keyed-form-remount-21xT28",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-EZQV03",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 44837,
+      "ppid": 44828,
+      "pgid": 44837,
+      "start": "Wed Dec  2 03:01:19 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 44840,
+      "ppid": 44837,
+      "pgid": 44837,
+      "start": "Wed Dec  2 03:01:19 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 44841,
+      "ppid": 44840,
+      "pgid": 44837,
+      "start": "Wed Dec  2 03:01:19 2026",
+      "program": "(node)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-keyed-form-remount.noindex-BK4pNhwJ/run-keyed-form-remount-21xT28/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-keyed-form-remount.noindex-BK4pNhwJ/run-keyed-form-remount-21xT28/stderr.log"
+}
