@@ -28,8 +28,8 @@ import { USER_RAYCAST_ALERT_ANSWER_MS } from './user-raycast-alert-presentation.
 import { USER_RAYCAST_MENU_ACTION_LIMIT } from './user-raycast-menu.ts'
 import { isUserRaycastCommandLaunch, prepareUserRaycastLaunch, type UserRaycastCommandLaunch } from './user-raycast-launch.ts'
 import { resolveUserRaycastImagePair, type UserRaycastResolvedImage } from './user-raycast-image-assets.ts'
-import { USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS, USER_RAYCAST_GRID_IMAGE_STATE_FIELDS, USER_RAYCAST_GRID_IMAGE_FIELDS, USER_RAYCAST_GRID_FILE_ICON_FIELDS } from './user-raycast-grid-content.ts'
-import { USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS, USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS, USER_RAYCAST_ITEM_ICON_STATE_FIELDS, USER_RAYCAST_ITEM_ICON_FIELDS, USER_RAYCAST_ITEM_FILE_ICON_FIELDS } from './user-raycast-item-icon.ts'
+import { USER_RAYCAST_GRID_EXPLICIT_DARK_FIELDS, USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS, USER_RAYCAST_GRID_IMAGE_STATE_FIELDS, USER_RAYCAST_GRID_IMAGE_FIELDS, USER_RAYCAST_GRID_FILE_ICON_FIELDS } from './user-raycast-grid-content.ts'
+import { USER_RAYCAST_ITEM_EXPLICIT_DARK_FIELDS, USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS, USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS, USER_RAYCAST_ITEM_ICON_STATE_FIELDS, USER_RAYCAST_ITEM_ICON_FIELDS, USER_RAYCAST_ITEM_FILE_ICON_FIELDS } from './user-raycast-item-icon.ts'
 import { parseUserRaycastDetailContent } from './user-raycast-detail-content.ts'
 import type { UserRaycastMarkdownImageTarget } from './user-raycast-markdown-image.ts'
 import { createUserRaycastMarkdownImageResources } from './user-raycast-markdown-image-resources.ts'
@@ -60,9 +60,9 @@ const admitImageTarget = (target: UserRaycastImageTarget): boolean => {
   imageResources.read(target)
   return true
 }
-const imageResource = (source: string | Readonly<{ fileIcon: string }>): ImageResource | undefined => {
+const imageResource = (source: string | Readonly<{ fileIcon: string }>, preferDarkAsset: boolean): ImageResource | undefined => {
   try {
-    const resource = userRaycastImageResourceTarget(source, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!)
+    const resource = userRaycastImageResourceTarget(source, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!, preferDarkAsset)
     return admitImageTarget(resource.target) ? resource : undefined
   } catch { return undefined }
 }
@@ -270,6 +270,9 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   const imagePairs = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS : itemIcon ? USER_RAYCAST_ITEM_ICON_SOURCE_PAIRS : undefined
   const imageStates: Readonly<Record<string, string>> | undefined = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_STATE_FIELDS : itemIcon ? USER_RAYCAST_ITEM_ICON_STATE_FIELDS : undefined
   const imageFiles: Readonly<Record<string, string>> | undefined = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_FILE_ICON_FIELDS : itemIcon ? USER_RAYCAST_ITEM_FILE_ICON_FIELDS : undefined
+  const explicitDark: Readonly<Record<string, string>> | undefined = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_EXPLICIT_DARK_FIELDS
+    : itemIcon ? USER_RAYCAST_ITEM_EXPLICIT_DARK_FIELDS : undefined
+  const preferDarkAsset = (key: string): boolean => Boolean(explicitDark && Object.hasOwn(explicitDark, key) && value.props[explicitDark[key]!] !== true)
   const artworkFields = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_FIELDS : itemIcon ? USER_RAYCAST_ITEM_ICON_FIELDS : []
   const asynchronousImage = imagePairs?.some(pair => pair.some(key => Object.hasOwn(value.props, imageFiles![key]!) || typeof value.props[key] === 'string' && (/^https?:/i.test(value.props[key]) || userRaycastSystemIconPath(value.props[key]) !== undefined)))
   if (imageFields && Object.values(imageFields).some(key => Object.hasOwn(value.props, key))) throw Error(`Invalid caller-supplied ${value.type === 'raycast-grid-item' ? 'Grid' : 'item icon'} image rendering mode`)
@@ -288,14 +291,14 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   if (imagePairs?.some(pair => pair.some(hasResource))) for (const [primary, fallback] of imagePairs) {
     const source = resourceSource(primary), alternative = hasResource(fallback) ? resourceSource(fallback) : undefined
     if (slot) {
-      slot.resources.push({ key: primary, resource: imageResource(source) })
-      if (alternative !== undefined) slot.resources.push({ key: fallback, resource: imageResource(alternative) })
+      slot.resources.push({ key: primary, resource: imageResource(source, preferDarkAsset(primary)) })
+      if (alternative !== undefined) slot.resources.push({ key: fallback, resource: imageResource(alternative, preferDarkAsset(fallback)) })
       continue
     }
     if (typeof source !== 'string' || alternative !== undefined && typeof alternative !== 'string') throw Error('Invalid local image source projection')
     let resolved: ReturnType<typeof resolveUserRaycastImagePair>
     try {
-      resolved = resolveUserRaycastImagePair(source, alternative, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!)
+      resolved = resolveUserRaycastImagePair(source, alternative, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!, { primary: preferDarkAsset(primary), fallback: preferDarkAsset(fallback) })
     } catch (error) {
       if (value.type !== 'raycast-grid-item') throw error
       // Keep the rest of the Grid visible when a tile cannot load this appearance.
@@ -312,6 +315,7 @@ const serialize = (value: Node | string, depth = 0): unknown => {
     if (fileField && ['value', 'defaultValue', 'fileNames'].includes(key)) continue
     if (imageFields && Object.hasOwn(imageFields, key)) continue
     if (imageFiles && Object.values(imageFiles).includes(key)) continue
+    if (explicitDark && Object.values(explicitDark).includes(key)) continue
     if (imageStates && Object.values(imageStates).includes(key)) continue
     if (asynchronousImage && artworkFields.includes(key)) continue
     if (key === 'keywords' && value.type === 'raycast-form-dropdown-item' && entry !== undefined) {

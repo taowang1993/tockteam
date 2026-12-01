@@ -25,6 +25,8 @@ const data = `data:image/png;base64,${png.toString('base64')}`
 const artifact = resolve('plugins/trusted-raycast/vendor/google-translate.tar')
 const owner = { webContentsId: 17 }
 const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80"><defs><linearGradient id="fade"><stop offset="0" stop-color="#647ee5"/><stop offset="1" stop-color="#258754"/></linearGradient><path id="shape" d="M10 10H110V70H10Z"/></defs><use href="#shape" fill="url(#fade)"/></svg>'
+const darkSvg = svg.replace('#647ee5', '#f08143')
+const darkSvgData = 'data:image/svg+xml;base64,' + Buffer.from(darkSvg).toString('base64')
 const svgData = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
 const paletteSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80"><defs><linearGradient id="raycast-gradient"><stop offset="0" stop-color="raycast-primary-text"/><stop offset="1" style="stop-color:raycast-red"/></linearGradient></defs><rect id="palette-shape" width="120" height="80" fill="url(#raycast-gradient)" style="stroke:raycast-primary-text"/></svg>'
 const paletteSvgData = `data:image/svg+xml;base64,${Buffer.from(paletteSvg).toString('base64')}`
@@ -37,11 +39,20 @@ test('approved raster assets resolve without browser paths and reject traversal,
   try {
     mkdirSync(assets); mkdirSync(join(assets, 'nested'))
     writeFileSync(join(assets, 'nested', 'pixel.png'), png)
+    writeFileSync(join(assets, 'nested', 'image tile.svg'), svg)
+    writeFileSync(join(assets, 'nested', 'image tile@dark.svg'), darkSvg)
+    writeFileSync(join(assets, 'nested', 'image tile@dark@dark.svg'), paletteSvg)
+    const assetURL = pathToFileURL(join(assets, 'nested', 'image tile.svg')).href
+    assert.equal(resolveUserRaycastImageAsset(assetURL, assets, undefined, true), canonicalUserRaycastSVG(darkSvgData))
+    assert.equal(resolveUserRaycastImageAsset('nested/image tile@dark.svg', assets, undefined, true), canonicalUserRaycastSVG(darkSvgData))
     writeFileSync(join(assets, '..pixel.png'), png)
     for (const source of ['nested/pixel.png', join(assets, 'nested', 'pixel.png'), pathToFileURL(join(assets, 'nested', 'pixel.png')).href, data, '..pixel.png']) {
       assert.equal(resolveUserRaycastImageAsset(source, assets), data)
     }
     writeFileSync(join(root, 'outside.png'), png)
+    writeFileSync(join(root, 'outside.svg'), darkSvg)
+    symlinkSync(join(root, 'outside.svg'), join(assets, 'nested', 'pixel@dark.png'))
+    assert.equal(resolveUserRaycastImageAsset('nested/pixel.png', assets, undefined, true), data)
     symlinkSync(join(root, 'outside.png'), join(assets, 'link.png'))
     symlinkSync(root, join(assets, 'link-directory'))
     writeFileSync(join(assets, 'large.png'), Buffer.alloc(USER_RAYCAST_IMAGE_BYTES + 1))
@@ -63,6 +74,8 @@ test('a selected approved command sends inert artwork from snapshot assets throu
     mkdirSync(folder); mkdirSync(join(folder, 'assets'))
     writeFileSync(join(folder, 'assets', 'pixel.png'), png)
     writeFileSync(join(folder, 'assets', 'artwork.svg'), svg)
+    writeFileSync(join(folder, 'assets', 'artwork@dark.svg'), darkSvg)
+    writeFileSync(join(folder, 'assets', 'palette@dark.svg'), 'Invalid optional SVG')
     writeFileSync(join(folder, 'assets', 'palette.svg'), paletteSvg)
     writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'grid-artwork', title: 'Grid Artwork', commands: [{ name: 'browse', title: 'Browse', mode: 'view' }] }))
     writeFileSync(join(folder, 'browse.js'), `
@@ -88,7 +101,10 @@ test('a selected approved command sends inert artwork from snapshot assets throu
         React.createElement(Grid.Item, {id:'dynamic-swatch-default',title:'Dynamic Swatch Default',content:{value:{color:{light:'#777777',dark:'#888888'}},tooltip:'Dynamic swatch'}}),
         React.createElement(Grid.Item, {id:'modern-swatch-native',title:'Modern Swatch Native',content:{value:{color:{light:'oklch(0.65 0.12 40)',dark:'oklch(0.72 0.14 220)',adjustContrast:false}},tooltip:'Native modern swatch'}}),
         React.createElement(Grid.Item, {id:'static-swatch-oklch',title:'Static Swatch OKLCH',content:{value:{color:'oklch(0.7 0.15 30)'},tooltip:'Static OKLCH swatch'}}),
-        React.createElement(Grid.Item, {id:'one-sided-swatch',title:'One Sided Swatch',content:{value:{color:{light:'#33aa55'}},tooltip:'One sided swatch'}}));
+        React.createElement(Grid.Item, {id:'one-sided-swatch',title:'One Sided Swatch',content:{value:{color:{light:'#33aa55'}},tooltip:'One sided swatch'}}),
+        React.createElement(Grid.Item, {id:'explicit-same',title:'Explicit Artwork',content:{source:{light:'artwork.svg',dark:'artwork.svg'}}}),
+        React.createElement(Grid.Item, {id:'auto-fallback',title:'Automatic Fallback',content:{source:'missing.svg',fallback:'artwork.svg'}}),
+        React.createElement(Grid.Item, {id:'explicit-fallback',title:'Explicit Fallback',content:{source:'missing.svg',fallback:{dark:'artwork.svg'}}}));
     `)
     await buildUserRaycast(runtime)
     const selected = install.prepare(folder, 'browse'); install.approve(selected.digest); install.enable()
@@ -101,11 +117,16 @@ test('a selected approved command sends inert artwork from snapshot assets throu
     const nodes: any[] = []
     const collect = (node: any): void => { if (node.type === 'raycast-grid-item') nodes.push(node); for (const child of node.children ?? []) if (typeof child === 'object') collect(child) }
     collect(ready.root)
-    assert.equal(nodes.length, 21); assert.equal(isUserRaycastGridImageProjection(nodes[0].props), true)
+    assert.equal(nodes.length, 24);
+    for (const [id, dark] of [['explicit-same', svgData], ['auto-fallback', darkSvgData], ['explicit-fallback', svgData]]) {
+      const node = nodes.find(item => item.props.id === id)!
+      assert.deepEqual([node.props.contentLight, node.props.contentDark], [canonicalUserRaycastSVG(svgData), canonicalUserRaycastSVG(dark!)], id)
+      assert.equal(isUserRaycastGridImageProjection(node.props), true)
+    } assert.equal(isUserRaycastGridImageProjection(nodes[0].props), true)
     for (const node of nodes.slice(1, 3)) {
       assert.equal(isUserRaycastGridImageProjection(node.props), true)
       assert.equal(node.props.contentLight, canonicalUserRaycastSVG(svgData))
-      assert.equal(node.props.contentDark, canonicalUserRaycastSVG(svgData))
+      assert.equal(node.props.contentDark, canonicalUserRaycastSVG(node.props.id === 'vector-asset' ? darkSvgData : svgData), 'A bundled asset uses its @dark sibling in the dark appearance')
       assert.equal(isUserRaycastSVGSource(node.props.contentLight), true)
     }
     const rawPalette = canonicalUserRaycastSVG(paletteSvgData)

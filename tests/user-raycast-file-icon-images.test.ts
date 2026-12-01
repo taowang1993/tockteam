@@ -39,10 +39,10 @@ test('public Finder artwork preserves its distinct source with tint, mask and a 
 
 test('file icons stand in for a missing appearance and compose with ordinary primary and fallback sources', () => {
   assert.deepEqual(projectUserRaycastGridImage({ source: { dark: { fileIcon: '/fixture/Dark.app' } } }), {
-    contentFileIconLight: '/fixture/Dark.app', contentFileIconDark: '/fixture/Dark.app',
+    contentFileIconLight: '/fixture/Dark.app', contentFileIconDark: '/fixture/Dark.app', contentDarkExplicit: true,
   })
   assert.deepEqual(projectUserRaycastGridImage({ source: { light: { fileIcon: '/fixture/Light.app' }, dark: 'Star' }, fallback: { light: 'pixel.png', dark: { fileIcon: '/fixture/Fallback.app' } } }), {
-    contentFileIconLight: '/fixture/Light.app', contentDark: 'Star', contentFallbackLight: 'pixel.png', contentFallbackFileIconDark: '/fixture/Fallback.app',
+    contentFileIconLight: '/fixture/Light.app', contentDark: 'Star', contentDarkExplicit: true, contentFallbackLight: 'pixel.png', contentFallbackFileIconDark: '/fixture/Fallback.app', contentFallbackDarkExplicit: true,
   })
 })
 

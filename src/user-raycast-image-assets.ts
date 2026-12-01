@@ -1,5 +1,5 @@
 import { lstatSync } from 'node:fs'
-import { isAbsolute, join, relative, resolve } from 'node:path'
+import { extname, isAbsolute, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { decodeUserRaycastSVG, isUserRaycastRasterSource, USER_RAYCAST_IMAGE_BYTES, userRaycastRasterMime } from './user-raycast-grid-content.ts'
@@ -10,28 +10,52 @@ import { USER_RAYCAST_BUILTIN_IMAGE_DATA } from './user-raycast-builtin-image-da
 export type UserRaycastResolvedImage = Readonly<{ source: string; rendering?: 'template' }>
 
 /** The private rendering mode is assigned only after recognizing a pinned built-in. */
-export function resolveUserRaycastImageSource(source: string, assets: string): UserRaycastResolvedImage {
-  return Object.freeze({ source: resolveUserRaycastImageAsset(source, assets),
+export function resolveUserRaycastImageSource(source: string, assets: string, preferDarkAsset = false): UserRaycastResolvedImage {
+  return Object.freeze({ source: resolveUserRaycastImageAsset(source, assets, undefined, preferDarkAsset),
     ...(Object.hasOwn(USER_RAYCAST_BUILTIN_IMAGE_DATA, source) ? { rendering: 'template' as const } : {}) })
 }
 
 /** Resolve one appearance independently, promoting a valid fallback only once. */
-export function resolveUserRaycastImagePair(source: string, fallback: string | undefined, assets: string): Readonly<{ primary: UserRaycastResolvedImage; fallback?: UserRaycastResolvedImage }> {
+export function resolveUserRaycastImagePair(source: string, fallback: string | undefined, assets: string, darkAssets?: Readonly<{ primary: boolean; fallback: boolean }>): Readonly<{ primary: UserRaycastResolvedImage; fallback?: UserRaycastResolvedImage }> {
   let primary: UserRaycastResolvedImage | undefined, alternative: UserRaycastResolvedImage | undefined, primaryError: unknown
-  try { primary = resolveUserRaycastImageSource(source, assets) } catch (error) { primaryError = error }
-  if (fallback !== undefined) { try { alternative = resolveUserRaycastImageSource(fallback, assets) } catch { /* An unavailable optional fallback must not discard a valid primary. */ } }
+  try { primary = resolveUserRaycastImageSource(source, assets, darkAssets?.primary) } catch (error) { primaryError = error }
+  if (fallback !== undefined) { try { alternative = resolveUserRaycastImageSource(fallback, assets, darkAssets?.fallback) } catch { /* An unavailable optional fallback must not discard a valid primary. */ } }
   if (primary) return Object.freeze({ primary, ...(alternative ? { fallback: alternative } : {}) })
   if (alternative) return Object.freeze({ primary: alternative })
   throw primaryError
 }
 
 /** Resolve artwork only inside the approved child's snapshot; never forward paths to the browser. */
-export function resolveUserRaycastImageAsset(source: string, assets: string, readBudget?: { remaining: number }): string {
+export function resolveUserRaycastImageAsset(source: string, assets: string, readBudget?: { remaining: number }, preferDarkAsset = false): string {
   if (Object.hasOwn(USER_RAYCAST_BUILTIN_IMAGE_DATA, source)) return USER_RAYCAST_BUILTIN_IMAGE_DATA[source]!
   if (isUserRaycastRasterSource(source)) return source
   if (decodeUserRaycastSVG(source) !== undefined) return canonicalUserRaycastSVG(source)
   const emoji = userRaycastEmojiSVG(source)
   if (emoji !== undefined) return canonicalUserRaycastSVG(`data:image/svg+xml;base64,${Buffer.from(emoji).toString('base64')}`)
+  const path = approvedAssetPath(source, assets)
+  const dark = preferDarkAsset ? darkAssetPath(path) : undefined
+  if (dark) {
+    try { return readImageAsset(dark, readBudget) } catch { /* Try the base asset with the remaining budget. */ }
+  }
+  return readImageAsset(path, readBudget)
+}
+
+function darkAssetPath(path: string): string | undefined {
+  const extension = extname(path), stem = path.slice(0, path.length - extension.length)
+  return extension && !stem.endsWith('@dark') ? stem + '@dark' + extension : undefined
+}
+
+/** A missing sibling uses the existing base resource key and work budget. */
+export function hasUserRaycastDarkAsset(source: string, assets: string): boolean {
+  try {
+    const dark = darkAssetPath(approvedAssetPath(source, assets))
+    if (!dark) return false
+    const stat = lstatSync(dark)
+    return stat.isFile() && stat.size <= USER_RAYCAST_IMAGE_BYTES
+  } catch { return false }
+}
+
+function approvedAssetPath(source: string, assets: string): string {
   if (!source || Buffer.byteLength(source) > 4096 || source.includes('\0') || !isAbsolute(assets)) throw new Error('Invalid Grid image source')
   let file = source
   if (source.startsWith('file:')) {
@@ -51,6 +75,10 @@ export function resolveUserRaycastImageAsset(source: string, assets: string, rea
     const stat = lstatSync(current)
     if (!stat.isDirectory() || stat.isSymbolicLink()) throw new Error('Linked Grid image folders are unsupported')
   }
+  return path
+}
+
+function readImageAsset(path: string, readBudget?: { remaining: number }): string {
   let limit = USER_RAYCAST_IMAGE_BYTES
   if (readBudget) {
     const stat = lstatSync(path)

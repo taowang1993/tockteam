@@ -1,4 +1,4 @@
-import { projectUserRaycastGridImage, USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS, USER_RAYCAST_GRID_IMAGE_STATE_FIELDS, USER_RAYCAST_GRID_FILE_ICON_FIELDS } from './user-raycast-grid-content.ts'
+import { projectUserRaycastGridImage, USER_RAYCAST_GRID_EXPLICIT_DARK_FIELDS, USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS, USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS, USER_RAYCAST_GRID_IMAGE_STATE_FIELDS, USER_RAYCAST_GRID_FILE_ICON_FIELDS } from './user-raycast-grid-content.ts'
 
 // Reuse the existing finite image packet; only the owning node's field names change.
 const fields: Readonly<Record<string, string>> = Object.freeze({
@@ -14,7 +14,11 @@ export const USER_RAYCAST_ITEM_ICON_FIELDS = Object.freeze(Object.values(fields)
 export const USER_RAYCAST_ITEM_FILE_ICON_FIELDS: Readonly<Record<string, string>> = Object.freeze(Object.fromEntries(
   Object.entries(USER_RAYCAST_GRID_FILE_ICON_FIELDS).map(([source, file]) => [fields[source]!, file.replace(/^content/, 'icon')]),
 ))
-const publicFields = Object.freeze({ ...fields, ...Object.fromEntries(Object.entries(USER_RAYCAST_GRID_FILE_ICON_FIELDS).map(([source, file]) => [file, USER_RAYCAST_ITEM_FILE_ICON_FIELDS[fields[source]!]!])) })
+const explicitDarkFields = Object.freeze({ contentDarkExplicit: 'iconDarkExplicit', contentFallbackDarkExplicit: 'iconFallbackDarkExplicit' })
+export const USER_RAYCAST_ITEM_EXPLICIT_DARK_FIELDS: Readonly<Record<string, string>> = Object.freeze(Object.fromEntries(
+  Object.entries(USER_RAYCAST_GRID_EXPLICIT_DARK_FIELDS).map(([source, flag]) => [fields[source]!, explicitDarkFields[flag]]),
+))
+const publicFields: Readonly<Record<string, string>> = Object.freeze({ ...fields, ...explicitDarkFields, ...Object.fromEntries(Object.entries(USER_RAYCAST_GRID_FILE_ICON_FIELDS).map(([source, file]) => [file, USER_RAYCAST_ITEM_FILE_ICON_FIELDS[fields[source]!]!])) })
 export const USER_RAYCAST_ITEM_ICON_RENDERING_FIELDS: Readonly<Record<string, string>> = Object.freeze(Object.fromEntries(
   Object.entries(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS).map(([source, rendering]) => [fields[source]!, fields[rendering]!]),
 ))

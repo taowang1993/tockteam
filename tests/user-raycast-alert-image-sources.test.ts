@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
 import { snapshotUserRaycastAlertOptions, type UserRaycastAlertIcon } from '../src/user-raycast-alert-contract.ts'
 import { resolveUserRaycastAlertArtwork } from '../src/user-raycast-alert-artwork.ts'
@@ -6,6 +9,7 @@ import { createUserRaycastMarkdownImageResources } from '../src/user-raycast-mar
 import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
 import { snapshotUserRaycastAlertArtwork } from '../src/user-raycast-alert-artwork-contract.ts'
 import { userRaycastAlertDocument } from '../src/user-raycast-alert-document.ts'
+import { canonicalUserRaycastSVG } from '../src/user-raycast-svg.ts'
 
 test('confirmation icons accept Finder sources and a single appearance with ordinary fallback', () => {
   const path = '/fixture/资料/Editor.app', fallback = 'https://images.example.test/fallback.png'
@@ -89,5 +93,20 @@ test('unsupported sources remain invalid when their admitted counterpart is unav
   }
   for (const icon of [{ source: invalid, fallback: ready }, { source: ready, fallback: invalid }]) {
     assert.deepEqual(await resolveUserRaycastAlertArtwork(icon, '/not-read', signal, 'dark', resources), { source: fileIconPNG })
+  }
+})
+
+test('confirmation artwork follows a bundled dark variant and keeps an explicit fallback source', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-alert-dark-asset-'))
+  const svg = (color: string) => '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16" fill="'+color+'"/></svg>'
+  const data = (color: string) => canonicalUserRaycastSVG('data:image/svg+xml;base64,' + Buffer.from(svg(color)).toString('base64'))
+  const signal = new AbortController().signal, resources = createUserRaycastMarkdownImageResources(root, () => {})
+  t.after(() => { resources.close(); rmSync(root, { recursive: true }) })
+  writeFileSync(join(root, 'icon.svg'), svg('#000000'))
+  writeFileSync(join(root, 'icon@dark.svg'), svg('#ffffff'))
+  const icon = { source: 'icon.svg', fallback: { dark: 'icon.svg' } } satisfies UserRaycastAlertIcon
+  for (const pool of [undefined, resources]) {
+    assert.deepEqual(await resolveUserRaycastAlertArtwork(icon, root, signal, 'light', pool), { source: data('#000000'), fallback: data('#000000') })
+    assert.deepEqual(await resolveUserRaycastAlertArtwork(icon, root, signal, 'dark', pool), { source: data('#ffffff'), fallback: data('#000000') })
   }
 })
