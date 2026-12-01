@@ -1,0 +1,179 @@
+{
+  "schema": "tockteam-raycast-dark-artwork-projection-correction/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "priorSignedProduct": "30833faa2449dc5dfafb2a38e19595bab839051b",
+  "sevenMinuteSuiteElapsedMs": 432151,
+  "originalCounts": {
+    "tests": 7685,
+    "pass": 7630,
+    "fail": 6,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "regressions": [
+    "Grid accessories snapshot only an optional tooltip and approved icon projection",
+    "image artwork follows live application appearance, section fit and disposal without replacing focus",
+    "public image forms and masks normalize without changing bundled projection or exposing executable resources",
+    "icon-only and nullable-label accessories retain only a valid approved icon projection"
+  ],
+  "checkoutControls": {
+    "passed": 2,
+    "matchingInputs": 120,
+    "result": {
+      "path": "/private/var/tmp/tt-checkout-controls-evidence-yjTycy/checkout-controls-2026-12-01T07-18-49-414Z.json",
+      "bytes": 33260,
+      "sha256": "66c9631d75f08ca6f5619f6946b10c8c7fc42927b64f90f4b932568193c59e5b"
+    }
+  },
+  "correction": {
+    "files": [
+      "src/user-raycast-grid-content.ts",
+      "src/user-raycast-child.ts",
+      "tests/user-raycast-grid-images.test.ts",
+      "tests/user-raycast-grid-content.test.ts",
+      "tests/user-raycast-detail-images.test.ts",
+      "tests/user-raycast-file-icon-images.test.ts"
+    ],
+    "focusedPasses": 104,
+    "failures": 0,
+    "skips": 0,
+    "typecheckPassed": true,
+    "privateAssetMetadataStripped": true,
+    "explicitSameAndDistinctAssetsPreserved": true,
+    "fallbackPreserved": true
+  },
+  "evidence": {
+    "defaultResults": {
+      "path": ".beads/reports/2026-12-01-raycast-dark-projection-correction/evidence/default-suite-failure-and-cleanup.json",
+      "bytes": 2213,
+      "sha256": "5b382a4ef3ec0d6baa77acfa1b20e29eebfecec288c8d2eacb31df5768fbc9cb"
+    },
+    "defaultTap": {
+      "path": ".beads/reports/2026-12-01-raycast-dark-projection-correction/evidence/default-suite.tap.gz",
+      "bytes": 368311,
+      "sha256": "79d868a5dd9327bead470ce92d9d8702da94ffd2b6eec98aef16254374659ee0"
+    },
+    "checkoutTap": {
+      "path": ".beads/reports/2026-12-01-raycast-dark-projection-correction/evidence/checkout-controls.tap.gz",
+      "bytes": 295,
+      "sha256": "aff1cae76b13c8056286cf7e0fdaf98967a4b1a0554f63ded3acc88d7cf86265"
+    },
+    "red": {
+      "path": ".beads/reports/2026-12-01-raycast-dark-projection-correction/evidence/regression-red.tap.gz",
+      "bytes": 1428,
+      "sha256": "a9f7f3df58b1e301af628f4004e86fe01e897fe27b052905c59f2e109a4963e1"
+    },
+    "firstRetest": {
+      "path": ".beads/reports/2026-12-01-raycast-dark-projection-correction/evidence/first-retest.tap.gz",
+      "bytes": 7051,
+      "sha256": "5d0450f157b49eca46041fffbac70476b5d1fbdb31d8a9c09316fd3c378793c6"
+    },
+    "green": {
+      "path": ".beads/reports/2026-12-01-raycast-dark-projection-correction/evidence/focused-green.tap.gz",
+      "bytes": 6371,
+      "sha256": "1030b960e05b3f015aa956fcd54226f1e71204c2703958b848b5acfb4aa96575"
+    },
+    "signedReadbackBeforeCorrection": {
+      "path": ".beads/reports/2026-12-01-raycast-dark-projection-correction/evidence/signed-build-and-notices.json",
+      "bytes": 76090,
+      "sha256": "f4e28df420f24ae6face9d03dc3c7714b8f05327d20050bffe780b7c541d02cd"
+    },
+    "independentReview": {
+      "path": ".beads/reports/2026-12-01-raycast-dark-projection-correction/evidence/independent-review.json",
+      "bytes": 1117,
+      "sha256": "e816d0e62662cad621693e44373fad7140ddc6324a394957b4f1c2d032fd98c5"
+    }
+  },
+  "monitorReceipts": {
+    "checkout": {
+      "record": {
+        "path": "/private/var/tmp/tockteam-release-3083.noindex-NjmDaBN6/run-launcher-current-signed-checkout-controls-veWbWH/session.json",
+        "bytes": 6287,
+        "sha256": "093dac26be3f20f982206e965dde5c2be16dc3f2f20979024d84cd4d196fa8e7"
+      },
+      "terminal": {
+        "sessionId": 85728,
+        "firstChunk": "57c2ec",
+        "exitChunk": "acdab9",
+        "exitCode": 0,
+        "consumed": true
+      },
+      "retiredProcesses": 27,
+      "temporaryRemoved": true
+    },
+    "red": {
+      "record": {
+        "path": "/private/var/tmp/tockteam-release-3083.noindex-NjmDaBN6/run-projection-regression-before-fix-OgpBIc/session.json",
+        "bytes": 1945,
+        "sha256": "fdc0ba48908c51736ad9157ae4ea55c086c3a5bf90d012eddc6c4ffd7954d9be"
+      },
+      "terminal": {
+        "sessionId": null,
+        "firstChunk": "6ac29e",
+        "exitChunk": "6ac29e",
+        "exitCode": 1,
+        "consumed": true
+      },
+      "retiredProcesses": 4,
+      "temporaryRemoved": true
+    },
+    "firstRetest": {
+      "record": {
+        "path": "/private/var/tmp/tockteam-release-3083.noindex-NjmDaBN6/run-projection-green-after-fix-usiv9t/session.json",
+        "bytes": 10580,
+        "sha256": "4b75b130193c4198f4aa1d44ba4200a8ee527f40ba7f8eba58f71c9e3942939a"
+      },
+      "terminal": {
+        "sessionId": 7531,
+        "firstChunk": "e06f07",
+        "exitChunk": "d62e4b",
+        "exitCode": 1,
+        "consumed": true
+      },
+      "retiredProcesses": 53,
+      "temporaryRemoved": true
+    },
+    "green": {
+      "record": {
+        "path": "/private/var/tmp/tockteam-release-3083.noindex-NjmDaBN6/run-projection-corrected-green-pUD3gD/session.json",
+        "bytes": 9596,
+        "sha256": "c79d16cf47fa108884741fb65cefc40ba76e5c1c0f955ad6a9d0b7154c526ce9"
+      },
+      "terminal": {
+        "sessionId": 30378,
+        "firstChunk": "ed3e93",
+        "exitChunk": "4b02b8",
+        "exitCode": 0,
+        "consumed": true
+      },
+      "retiredProcesses": 46,
+      "temporaryRemoved": true
+    },
+    "types": {
+      "record": {
+        "path": "/private/var/tmp/tockteam-release-3083.noindex-NjmDaBN6/run-projection-corrected-types-9XyQs4/session.json",
+        "bytes": 1845,
+        "sha256": "c2fc0b5cbdd513f35a2dd907a97c37f5eb642db34ff46632b6c072101fd3ddeb"
+      },
+      "terminal": {
+        "sessionId": 76608,
+        "firstChunk": "8735dc",
+        "exitChunk": "30c9bf",
+        "exitCode": 0,
+        "consumed": true
+      },
+      "retiredProcesses": 4,
+      "temporaryRemoved": true
+    }
+  },
+  "currentCitationCoordinatesBeforeCorrection": {
+    "path": "/private/var/tmp/tockteam-release-3083.noindex-NjmDaBN6/citation-source-readback/citation-source-readback.json",
+    "bytes": 200121,
+    "sha256": "85b9b757c2d9cd7a331e29c41c7a6d3b463e41987ccadf5707894f2a6d70456b"
+  },
+  "currentSignedPackageVerified": false,
+  "currentFullSourceVerified": false,
+  "fullReleaseVerified": false,
+  "wholeGoalComplete": false
+}

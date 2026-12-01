@@ -7119,6 +7119,23 @@
         "sha256": "89978dbbf47e114249fcc9b5a9e2f9747e882db8909470571e9d524e69f37e21"
       },
       "limit": "Ad hoc Mac signature and one installed Tag Picker fixture. Wider keyboard, artwork and release acceptance remain open."
+    },
+    "dark-artwork-projection-regression-corrected": {
+      "sourceRevision": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "clauses": [
+        15,
+        110,
+        111,
+        112
+      ],
+      "tier": "source-first-party-worker-and-renderer",
+      "status": "four-regressions-corrected-and-104-focused-tests-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-dark-projection-correction/proof.json",
+        "bytes": 6673,
+        "sha256": "88e16d03b57713cdbcfa0a490a535177f1613a9fb022ecaf79e740088d839ddb"
+      },
+      "limit": "The corrected full source run and its signed Mac candidate are pending."
     }
   },
   "clauses": [
@@ -8149,7 +8166,8 @@
         ]
       },
       "otherReceipts": [
-        "finder-component-pixels"
+        "finder-component-pixels",
+        "dark-artwork-projection-regression-corrected"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15475,7 +15493,8 @@
         "signed-ed10-tag-picker-file-icon",
         "signed-dd11-native-tag-picker-file-icon",
         "implicit-dark-asset-source-and-browser",
-        "signed-3083-installed-tag-picker-dark-artwork"
+        "signed-3083-installed-tag-picker-dark-artwork",
+        "dark-artwork-projection-regression-corrected"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15585,7 +15604,8 @@
         "signed-ed10-tag-picker-file-icon",
         "signed-dd11-native-tag-picker-file-icon",
         "implicit-dark-asset-source-and-browser",
-        "signed-3083-installed-tag-picker-dark-artwork"
+        "signed-3083-installed-tag-picker-dark-artwork",
+        "dark-artwork-projection-regression-corrected"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15666,7 +15686,8 @@
         ]
       },
       "otherReceipts": [
-        "finder-component-pixels"
+        "finder-component-pixels",
+        "dark-artwork-projection-regression-corrected"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21805,6 +21826,20 @@
       "installedThemePhases": 3,
       "installedIconObservations": 12,
       "retiredProcesses": 188
+    },
+    "currentArtworkProjectionFix": {
+      "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "priorSignedProduct": "30833faa2449dc5dfafb2a38e19595bab839051b",
+      "proof": {
+        "path": ".beads/reports/2026-12-01-raycast-dark-projection-correction/proof.json",
+        "bytes": 6673,
+        "sha256": "88e16d03b57713cdbcfa0a490a535177f1613a9fb022ecaf79e740088d839ddb"
+      },
+      "priorDefaultFailures": 4,
+      "focusedTests": 104,
+      "typecheck": true,
+      "signedCandidateVerified": false,
+      "completeSourceSuiteVerified": false
     }
   },
   "currentSignedSourceVerification": {

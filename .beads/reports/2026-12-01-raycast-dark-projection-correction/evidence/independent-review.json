@@ -1,0 +1,27 @@
+{
+  "schema": "tockteam-artwork-projection-independent-review/v1",
+  "source": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/source",
+  "confirmedFindings": 0,
+  "reviewed": [
+    "src/user-raycast-grid-content.ts",
+    "src/user-raycast-child.ts",
+    "tests/user-raycast-grid-content.test.ts",
+    "tests/user-raycast-grid-images.test.ts"
+  ],
+  "guidance": [
+    ".agents/references/architecture.md",
+    ".agents/references/self-evolving.md",
+    ".agents/references/tocklauncher.md"
+  ],
+  "checks": [
+    "Scalar local artwork can select its @dark sibling.",
+    "Identical explicit local paths preserve their chosen file.",
+    "Distinct appearance sources and fallback paths retain their declared artwork.",
+    "The worker removes private hints before sending image data, and the renderer rejects those fields."
+  ],
+  "limits": [
+    "The independent review used the four named diffs and existing call sites.",
+    "The reviewer did not run tests or launch the app.",
+    "The root verified the two restored fixture expectations against the prior revision and ran the focused tests."
+  ]
+}

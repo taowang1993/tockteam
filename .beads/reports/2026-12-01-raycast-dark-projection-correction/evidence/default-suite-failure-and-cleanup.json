@@ -1,0 +1,61 @@
+{
+  "product": "30833faa2449dc5dfafb2a38e19595bab839051b",
+  "originalTerminal": {
+    "sessionId": 30039,
+    "initialChunk": "9ac139",
+    "exitChunk": "44fda7",
+    "exitCode": 1,
+    "consumed": true
+  },
+  "monitor": {
+    "path": "/private/var/tmp/tockteam-release-3083.noindex-NjmDaBN6/run-launcher-current-signed-source-suite-x7Tc5u/session.json",
+    "bytes": 751161,
+    "sha256": "705536eb0a7e9e78701f42f0be6384c53edff51bd14512313522ea4957f61198"
+  },
+  "raw": {
+    "path": "/private/var/tmp/tockteam-release-3083.noindex-NjmDaBN6/suite/evidence/suite-2026-12-01T07-09-26-483Z.json",
+    "bytes": 6712,
+    "sha256": "f1105a2c7581706fb9b927207d4f4b5b2f9e20def2448db853a57c601312f0ff"
+  },
+  "tap": {
+    "path": "/private/var/tmp/tockteam-release-3083.noindex-NjmDaBN6/suite/evidence/suite-2026-12-01T07-09-26-483Z.tap",
+    "bytes": 2227954,
+    "sha256": "a6a05bdc6b7e07de3962b2e70607e484f9e33d7f9c6021486cdd6374199d9f89"
+  },
+  "counts": {
+    "tests": 7685,
+    "pass": 7630,
+    "fail": 6,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "failures": [
+    "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+    "accounts for every gallery and supplemental capture without stale links",
+    "Grid accessories snapshot only an optional tooltip and approved icon projection",
+    "image artwork follows live application appearance, section fit and disposal without replacing focus",
+    "public image forms and masks normalize without changing bundled projection or exposing executable resources",
+    "icon-only and nullable-label accessories retain only a valid approved icon projection"
+  ],
+  "retiredProcesses": 4099,
+  "cleanup": [
+    {
+      "path": "/private/var/tmp/tockteam-3083-suite-phase.noindex-kk9ei0",
+      "ino": 745655145,
+      "dev": 16777234,
+      "uid": 501,
+      "removed": true
+    },
+    {
+      "path": "/private/var/tmp/tt-root.noindex-BLTOTM",
+      "ino": 745655151,
+      "dev": 16777234,
+      "uid": 501,
+      "entries": 1491,
+      "allocatedBytes": 25214976,
+      "inventorySha256": "4f9c0247fddad1e09db71d31b3ebe786d920a5e3b0de2e794c19e35147fd5532",
+      "removed": true
+    }
+  ]
+}
