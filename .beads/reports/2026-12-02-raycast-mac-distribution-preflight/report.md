@@ -8,4 +8,6 @@ The c6c4b2d3 bundle contains directory symlink cycles in its staged DSH dependen
 
 The first rehearsal stopped at dependency resolution in the copied signer. After fixing those fixture links, the final rehearsal retired all six observed processes and removed its temporary data. The offline lock traversal resolved the pinned signer, and the patch is the only lock change. The offline run lacked registry metadata. With an isolated public registry cache, pnpm 11.21.0 passed the frozen lockfile and supply-chain checks for all 1,204 entries across 18 workspace projects. The lockfile and patch matched their committed bytes. pnpm ran in lockfile-only mode with lifecycle scripts disabled. [Frozen Lockfile Evidence](evidence/frozen-lockfile-policy-check.json)
 
+A fresh frozen install brought in the pinned Electron Builder dependency tree and applied the signer patch to both module formats. All 16 focused tests passed using that installed signer. The read-only scan reached 1,216 paths in the current bundle, including the main executable and bundled Node. All five observed processes retired and the temporary installation was removed. [Installed Signer Evidence](evidence/installed-signer-check.json)
+
 Developer ID packaging, Apple notarization and live release acceptance remain open. The current c6c4b2d3 package retains its ad hoc signature.

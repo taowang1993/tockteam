@@ -136,5 +136,28 @@
       "sha256": "1286293d3eb28dfc270b5cc84e752216a5add275bd25e01cf214a276d3cc2290",
       "bytes": 1538
     }
+  },
+  "signerDependencyInstallVerified": true,
+  "signerDependencyInstall": {
+    "receipt": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/installed-signer-check.json",
+      "sha256": "fe3f355064018277e9aef5ada57eb0d5ae95628cec9732a2efbdfbafe88f5e69",
+      "bytes": 2480
+    },
+    "installLog": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/installed-signer-pnpm.log.gz",
+      "sha256": "9f46b0f1eabcff7c2ae68ce83ba8aad4a1570d360fe7957133838df901fe2007",
+      "bytes": 432
+    },
+    "testLog": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/installed-signer-tests.tap.gz",
+      "sha256": "11525e78b3f10bad90308809635e89bb0c79b6fa31a668af803a79c5a63c4f41",
+      "bytes": 1079
+    },
+    "processes": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/installed-signer-processes.json",
+      "sha256": "ddcde14056a2d7a745b8f930a0b51cc63a5785763e39890628009b2be9544a41",
+      "bytes": 2050
+    }
   }
 }

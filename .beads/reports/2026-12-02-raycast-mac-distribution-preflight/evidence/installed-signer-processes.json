@@ -1,0 +1,64 @@
+{
+  "phase": "mac-signer-install-check",
+  "configDigest": "4eddf72420a40f3298229cc41d821cd7f1c1ef553da652741e09a2ff486a2001",
+  "worker": "/private/var/tmp/tockteam-signer-install.noindex-rOVc4wYS/verify-installed-signer.mjs",
+  "workerSha256": "39ceaaf93204d24445c090bda9d4b79f0b48e02c5d5067c19b294ac099127f16",
+  "arguments": [],
+  "started": "2026-12-01T18:45:03.513Z",
+  "ended": "2026-12-01T18:45:23.373Z",
+  "folder": "/private/var/tmp/tockteam-signer-install.noindex-rOVc4wYS/run-mac-signer-install-check-XujioT",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-uwmrEl",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 42377,
+      "ppid": 42368,
+      "pgid": 42377,
+      "start": "Wed Dec  2 02:45:03 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 42386,
+      "ppid": 42377,
+      "pgid": 42377,
+      "start": "Wed Dec  2 02:45:03 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 42444,
+      "ppid": 42377,
+      "pgid": 42377,
+      "start": "Wed Dec  2 02:45:10 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 42456,
+      "ppid": 42377,
+      "pgid": 42377,
+      "start": "Wed Dec  2 02:45:10 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 42457,
+      "ppid": 42456,
+      "pgid": 42377,
+      "start": "Wed Dec  2 02:45:10 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-signer-install.noindex-rOVc4wYS/run-mac-signer-install-check-XujioT/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-signer-install.noindex-rOVc4wYS/run-mac-signer-install-check-XujioT/stderr.log"
+}
