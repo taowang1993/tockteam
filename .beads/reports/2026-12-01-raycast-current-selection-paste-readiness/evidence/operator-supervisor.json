@@ -1,0 +1,88 @@
+{
+  "phase": "remaining-operator-inputs",
+  "configDigest": "a8618e2e4525e999feea731407890b785a73f272dafc5142f2534f6d709f0f76",
+  "worker": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/check-remaining-operator-inputs.mjs",
+  "workerSha256": "d40f0ba7ad8a80c95de86f92ac1c325922b1d76de79ff0cde2f3aa574f0be0f5",
+  "arguments": [
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "/Users/taowang/projects/tockteam"
+  ],
+  "started": "2026-12-01T12:08:51.480Z",
+  "ended": "2026-12-01T12:09:29.593Z",
+  "folder": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-remaining-operator-inputs-Fc9yF8",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-PqCNMy",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 8,
+  "actors": [
+    {
+      "pid": 7023,
+      "ppid": 6994,
+      "pgid": 7023,
+      "start": "Tue Dec  1 20:08:51 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7031,
+      "ppid": 7023,
+      "pgid": 7023,
+      "start": "Tue Dec  1 20:08:51 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7041,
+      "ppid": 7031,
+      "pgid": 7023,
+      "start": "Tue Dec  1 20:08:51 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 7055,
+      "ppid": 7031,
+      "pgid": 7023,
+      "start": "Tue Dec  1 20:08:51 2026",
+      "program": "(system_profiler)"
+    },
+    {
+      "pid": 7059,
+      "ppid": 7055,
+      "pgid": 7059,
+      "start": "Tue Dec  1 20:08:51 2026",
+      "program": "(system_profiler)"
+    },
+    {
+      "pid": 7166,
+      "ppid": 7023,
+      "pgid": 7023,
+      "start": "Tue Dec  1 20:08:55 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7183,
+      "ppid": 7166,
+      "pgid": 7023,
+      "start": "Tue Dec  1 20:08:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 7823,
+      "ppid": 7166,
+      "pgid": 7023,
+      "start": "Tue Dec  1 20:09:29 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-remaining-operator-inputs-Fc9yF8/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-remaining-operator-inputs-Fc9yF8/stderr.log"
+}

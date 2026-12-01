@@ -7342,6 +7342,25 @@
       },
       "observation": "Current signed archive, notices, 15 inactive installed scenarios, 629 citation links and 250 passing cited tests are bound to the same source.",
       "limit": "Live selected text, physical and spoken input acceptance, actual provider evidence and normal release signing remain open."
+    },
+    "current-8d52-external-selection-paste-preflight": {
+      "sourceRevision": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+      "clauses": [
+        41,
+        78,
+        79,
+        80,
+        81
+      ],
+      "tier": "ordinary-signed-file-preflight-and-native-stale-target",
+      "status": "verified-with-live-results-pending",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/proof.json",
+        "bytes": 7290,
+        "sha256": "e8cbde71c725245620480cb5db69603e3e942cace74d9d4220d5a2649c92929e"
+      },
+      "observation": "Both signed receivers, four launch guard refusals, shared reservation and a signed stale-target refusal passed.",
+      "limit": "Live operation, actual Accessibility denial and human acceptance remain open."
     }
   },
   "clauses": [
@@ -10224,7 +10243,8 @@
         "signed-worker-detail-then-gated-legacy-open",
         "native-browser-detail-and-legacy-callback",
         "bundled-action-update-order",
-        "signed-bundled-translate-copy-78aa"
+        "signed-bundled-translate-copy-78aa",
+        "current-8d52-external-selection-paste-preflight"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -12929,7 +12949,8 @@
         "current-installed-owned-clipboard-copy-clear",
         "owned-desktop-workbench-selection-paste-35-2",
         "owned-external-selection-and-paste-native-results",
-        "signed-bundled-translate-copy-78aa"
+        "signed-bundled-translate-copy-78aa",
+        "current-8d52-external-selection-paste-preflight"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13002,7 +13023,8 @@
       },
       "otherReceipts": [
         "owned-desktop-workbench-selection-paste-35-2",
-        "owned-external-selection-and-paste-native-results"
+        "owned-external-selection-and-paste-native-results",
+        "current-8d52-external-selection-paste-preflight"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13066,7 +13088,8 @@
       "otherReceipts": [
         "signed-application-modes",
         "owned-desktop-workbench-selection-paste-35-2",
-        "owned-external-selection-and-paste-native-results"
+        "owned-external-selection-and-paste-native-results",
+        "current-8d52-external-selection-paste-preflight"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13145,7 +13168,8 @@
         "signed-selection-target-0ec",
         "corrected-native-selection-preflight-and-readiness",
         "corrected-signed-finder-and-reveal-file-check",
-        "oversized-selected-text-keeps-native-session"
+        "oversized-selected-text-keeps-native-session",
+        "current-8d52-external-selection-paste-preflight"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -22203,6 +22227,16 @@
         "bytes": 14556
       },
       "normalReleaseIdentityExercised": false
+    },
+    "currentExternalOnDemand8D52": {
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/proof.json",
+        "bytes": 7290,
+        "sha256": "e8cbde71c725245620480cb5db69603e3e942cace74d9d4220d5a2649c92929e"
+      },
+      "source": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+      "liveVerified": false,
+      "wholeGoalComplete": false
     }
   },
   "currentSignedSourceVerification": {

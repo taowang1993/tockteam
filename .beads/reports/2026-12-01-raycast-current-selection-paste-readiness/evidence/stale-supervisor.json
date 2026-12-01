@@ -1,0 +1,64 @@
+{
+  "phase": "current-signed-stale-target-repeat",
+  "configDigest": "7932521e25ff35d2b8645b5ee3513c072ac6b99c022f3c7e3ab2813cea691173",
+  "worker": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/read-selection-preflight-repeat.mjs",
+  "workerSha256": "de85f5ae824091a215fa3085ebac3515e9cf69a4e4f511fa6be5e736cda0f74d",
+  "arguments": [],
+  "started": "2026-12-01T12:13:57.896Z",
+  "ended": "2026-12-01T12:13:59.385Z",
+  "folder": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-current-signed-stale-target-repeat-K1zneT",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-xiH5qu",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 8509,
+      "ppid": 8500,
+      "pgid": 8509,
+      "start": "Tue Dec  1 20:13:57 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 8513,
+      "ppid": 8509,
+      "pgid": 8509,
+      "start": "Tue Dec  1 20:13:57 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 8525,
+      "ppid": 8509,
+      "pgid": 8509,
+      "start": "Tue Dec  1 20:13:58 2026",
+      "program": "/usr/libexec/PlistBuddy"
+    },
+    {
+      "pid": 8533,
+      "ppid": 8509,
+      "pgid": 8533,
+      "start": "Tue Dec  1 20:13:58 2026",
+      "program": "(cat)"
+    },
+    {
+      "pid": 8539,
+      "ppid": 8509,
+      "pgid": 8509,
+      "start": "Tue Dec  1 20:13:59 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-current-signed-stale-target-repeat-K1zneT/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-current-signed-stale-target-repeat-K1zneT/stderr.log"
+}

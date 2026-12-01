@@ -1,0 +1,8 @@
+file:///private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/read-selection-preflight-sealed.mjs:68
+ assert.equal(hostError,result.unavailable==='permission'?'macOS Accessibility permission is required for selected text':'The captured selection target is unavailable')
+                               ^
+
+TypeError: Cannot read properties of undefined (reading 'unavailable')
+    at file:///private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/read-selection-preflight-sealed.mjs:68:32
+
+Node.js v24.20.0

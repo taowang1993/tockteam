@@ -1,0 +1,169 @@
+{
+  "schema": "tockteam-current-selection-paste-readiness/v1",
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "operatorSource": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "launchPreparationVerified": true,
+  "staleTargetRejectedOnReplay": true,
+  "comparisonsWithMatchingRefusal": 3,
+  "initialMissingReplyCauseKnown": false,
+  "prelaunchRefusals": 4,
+  "receiverReservationVerified": true,
+  "testCopyReadyOnDemand": true,
+  "actualSelectionVerified": false,
+  "actualPasteVerified": false,
+  "actualPermissionDenialVerified": false,
+  "handsOnAcceptanceVerified": false,
+  "finishedItems": 0,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "package": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/package.json",
+      "bytes": 2902,
+      "sha256": "0b4cf6b88635a57cb0c1de9ed4c551b8b8c8a1ced8f0d63f0e69726f78c29073"
+    },
+    "file": {
+      "supervisor": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/file-supervisor.json",
+        "bytes": 2828,
+        "sha256": "3d7d690cd8fed972b0fe8bddcaa4f1aedf1360d27b60f263334020e215284776"
+      },
+      "stdout": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/file.stdout",
+        "bytes": 144,
+        "sha256": "8bb425c8fa4c0f37f4d365a9cecef119fe4f4c209e4359e18ec60ad3216db7ee"
+      },
+      "stderr": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/file.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observedActors": 9,
+      "outcome": "passed"
+    },
+    "operator": {
+      "supervisor": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/operator-supervisor.json",
+        "bytes": 2793,
+        "sha256": "34e6d300023c16d93d9273cffbd4057d5148ea8d5a4dfe63736b679768298387"
+      },
+      "stdout": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/operator.stdout",
+        "bytes": 272,
+        "sha256": "c871a5d97175b55af818cd925603ac707e4021afdb74220c8a2452b2d6b1bf4e"
+      },
+      "stderr": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/operator.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observedActors": 8,
+      "outcome": "passed"
+    },
+    "stale": {
+      "supervisor": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/stale-supervisor.json",
+        "bytes": 2082,
+        "sha256": "8b66a41a0baa2c84ce7f3fdcde1403c9fbafe0b7b8d8c43c91faf40be7eb99aa"
+      },
+      "stdout": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/stale.stdout",
+        "bytes": 261,
+        "sha256": "42d50210b555bee04131a5830210419fe99746adc70542e11bceb45c2dbc0b74"
+      },
+      "stderr": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/stale.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observedActors": 5,
+      "outcome": "passed"
+    },
+    "compare": {
+      "supervisor": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/compare-supervisor.json",
+        "bytes": 2683,
+        "sha256": "52fa5d14fd624913505a47346ba658dfdcfc30f624fa320e57a291dafba976e4"
+      },
+      "stdout": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/compare.stdout",
+        "bytes": 1110,
+        "sha256": "3dde5d7505f9f282c148134a7bd725ab89fae4e373304f72428ecb8fcaf31a4f"
+      },
+      "stderr": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/compare.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observedActors": 6,
+      "outcome": "passed"
+    },
+    "first": {
+      "supervisor": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/first-supervisor.json",
+        "bytes": 1712,
+        "sha256": "24f194c249929d3f754a3c82143196a2b70500bdcbddac6d62ac83b3039a1057"
+      },
+      "stdout": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/first.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/first.stderr",
+        "bytes": 28090,
+        "sha256": "cf6b3741e9a45ff0fb4b75163264731147a1f3f373c6f2e0bbc93ccbb4753c54"
+      },
+      "observedActors": 3,
+      "outcome": "refused"
+    },
+    "second": {
+      "supervisor": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/second-supervisor.json",
+        "bytes": 2784,
+        "sha256": "90b25f1793f267dea244290101131fcf5bdec746c83eb0dd8a7170e1bd7cdea5"
+      },
+      "stdout": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/second.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/second.stderr",
+        "bytes": 518,
+        "sha256": "81c47bdec7c84616560c903c3449c627a0a809117923e56b4bfe5497f1f25b3c"
+      },
+      "observedActors": 9,
+      "outcome": "refused"
+    },
+    "bindings": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/bindings.json",
+      "bytes": 5042,
+      "sha256": "12f8b706318dcf63d311aaebdef62e6f8efcd73650b824d5613b3d36ac4be66e"
+    },
+    "external-readiness": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/external-readiness.json",
+      "bytes": 5651,
+      "sha256": "408f35fecd6a2b60d54fb650a256fcc47e06ed39aa615979d9b43ed472bec4f3"
+    },
+    "stale-target": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/stale-target.json",
+      "bytes": 1010,
+      "sha256": "4cb3b6769077b3c13f2d8d1d0ca25495841d0f7e25b3df1faf067ac4c3dc8a64"
+    },
+    "comparison": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/comparison.json",
+      "bytes": 1329,
+      "sha256": "d15bf51fba618086731e6292289144863f5bfddd15024557dff1db3f34d0e837"
+    },
+    "reservation": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/reservation.json",
+      "bytes": 301,
+      "sha256": "1daeb919e927bd5c3ebe715260f4516558e245b06c61693aace258775cee56b7"
+    },
+    "operator-inputs": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/evidence/operator-inputs.json",
+      "bytes": 2343,
+      "sha256": "181fa68bcb26649bb4a277b2d87db2c744aba11a496bbe76a704e176bacae393"
+    }
+  }
+}

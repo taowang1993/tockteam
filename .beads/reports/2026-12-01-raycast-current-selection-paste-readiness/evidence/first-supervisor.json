@@ -1,0 +1,50 @@
+{
+  "phase": "current-signed-stale-target",
+  "configDigest": "c4e71aadac5bbafe1226781be9b1b3d12b8b8af7725ec3256e8a78e14890b728",
+  "worker": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/read-selection-preflight.mjs",
+  "workerSha256": "9083695d04b62396165a15b8b7adac09e372dbe418a80766844c50189b1f0e97",
+  "arguments": [],
+  "started": "2026-12-01T12:08:51.480Z",
+  "ended": "2026-12-01T12:08:53.745Z",
+  "folder": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-current-signed-stale-target-wMcOD8",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-jkfWOG",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 7021,
+      "ppid": 6996,
+      "pgid": 7021,
+      "start": "Tue Dec  1 20:08:51 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7050,
+      "ppid": 7021,
+      "pgid": 7021,
+      "start": "Tue Dec  1 20:08:51 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 7054,
+      "ppid": 7021,
+      "pgid": 7021,
+      "start": "Tue Dec  1 20:08:51 2026",
+      "program": "/usr/bin/plutil"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-current-signed-stale-target-wMcOD8/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-current-signed-stale-target-wMcOD8/stderr.log"
+}

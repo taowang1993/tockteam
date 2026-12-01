@@ -1,0 +1,75 @@
+{
+  "phase": "signed-selection-differential",
+  "configDigest": "39dd3e664d64182f7e0c62e05e3fca29383e2166aaea1313ec8ac1aeb1a40cd5",
+  "worker": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/selection-differential.mjs",
+  "workerSha256": "fb3de1a7785ca13e12a71787c0ab1287a12c4001e41438cb37c838c0aff16432",
+  "arguments": [
+    "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+    "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/native-build-a/applications-helper",
+    "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper"
+  ],
+  "started": "2026-12-01T12:13:00.609Z",
+  "ended": "2026-12-01T12:13:02.343Z",
+  "folder": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-signed-selection-differential-zjMwnN",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-WsZE2U",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 8385,
+      "ppid": 8376,
+      "pgid": 8385,
+      "start": "Tue Dec  1 20:13:00 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 8388,
+      "ppid": 8385,
+      "pgid": 8388,
+      "start": "Tue Dec  1 20:13:00 2026",
+      "program": "(cat)"
+    },
+    {
+      "pid": 8399,
+      "ppid": 8385,
+      "pgid": 8385,
+      "start": "Tue Dec  1 20:13:00 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8402,
+      "ppid": 8385,
+      "pgid": 8402,
+      "start": "Tue Dec  1 20:13:00 2026",
+      "program": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/native-build-a/applications-helper"
+    },
+    {
+      "pid": 8423,
+      "ppid": 8385,
+      "pgid": 8385,
+      "start": "Tue Dec  1 20:13:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8439,
+      "ppid": 8385,
+      "pgid": 8385,
+      "start": "Tue Dec  1 20:13:01 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-signed-selection-differential-zjMwnN/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-signed-selection-differential-zjMwnN/stderr.log"
+}

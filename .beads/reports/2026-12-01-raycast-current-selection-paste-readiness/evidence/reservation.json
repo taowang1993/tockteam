@@ -1,0 +1,8 @@
+{
+  "olderRunnerRefusedWhileCurrentReserved": true,
+  "currentRunnerRefusedWhileOlderReserved": true,
+  "sharedDeclaredLock": "/private/var/tmp/tockteam-external-dd11-on-demand.noindex-awOceBga/runs/receiver-pair.active",
+  "isolatedTestOnly": true,
+  "scratchRemoved": true,
+  "appLaunched": false
+}

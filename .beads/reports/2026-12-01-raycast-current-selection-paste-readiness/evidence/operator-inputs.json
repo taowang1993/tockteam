@@ -1,0 +1,74 @@
+{
+  "records": [
+    {
+      "name": "ipad-current-file-only",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stdout": {
+        "path": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/ipad-current-file-only.stdout",
+        "bytes": 2041,
+        "sha256": "2ffadac729a4a22338963b43a9cee959ecb85838ac8d2e503b9f781572b88fdd"
+      },
+      "stderr": {
+        "path": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/ipad-current-file-only.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed": {
+        "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+        "protectedFiles": 17846,
+        "carriedForward": {
+          "choices": [
+            "Color",
+            "Tags",
+            "Record Search Choice",
+            "Record Primary",
+            "Record Secondary",
+            "initial saved dismissal",
+            "repeat confirmation",
+            "all-day Form Date",
+            "timed Action Date"
+          ],
+          "spokenVoiceOver": "passed-by-user-acceptance",
+          "spokenAnnouncementsVerified": false
+        },
+        "sidecar": {
+          "name": "Sidecar Display",
+          "displayCount": 2,
+          "mirrored": false,
+          "primary": false
+        },
+        "active": false
+      },
+      "passed": true
+    },
+    {
+      "name": "preferences-current-file-only",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "stdout": {
+        "path": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/preferences-current-file-only.stdout",
+        "bytes": 3252,
+        "sha256": "bc4bdf5e2cee181c50341991180293ae6dce0c2b8a120b5630e67aa8e68f47f3"
+      },
+      "stderr": {
+        "path": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/preferences-current-file-only.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observed": {
+        "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+        "catalogEntries": 6,
+        "earlierSelectionsCarryForward": true,
+        "active": false
+      },
+      "passed": true
+    }
+  ],
+  "foregroundAppLaunched": false,
+  "checkedLegacyVersionsDeliberately": true
+}

@@ -1,0 +1,92 @@
+{
+  "phase": "current-signed-stale-target-seal",
+  "configDigest": "fc28a14fb63f79308492ec832ff062d8664f2f6a1a61af2dc1d2d28141a51e9b",
+  "worker": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/read-selection-preflight-sealed.mjs",
+  "workerSha256": "62a58db77a30051cf84f52915999d5ac0cd1b110de148074b8e4003e918c9464",
+  "arguments": [],
+  "started": "2026-12-01T12:11:03.638Z",
+  "ended": "2026-12-01T12:11:10.396Z",
+  "folder": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-current-signed-stale-target-seal-yLkrr5",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-916VB7",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 9,
+  "actors": [
+    {
+      "pid": 8162,
+      "ppid": 8153,
+      "pgid": 8162,
+      "start": "Tue Dec  1 20:11:03 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 8166,
+      "ppid": 8162,
+      "pgid": 8162,
+      "start": "Tue Dec  1 20:11:03 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 8168,
+      "ppid": 8166,
+      "pgid": 8162,
+      "start": "Tue Dec  1 20:11:03 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git"
+    },
+    {
+      "pid": 8170,
+      "ppid": 8168,
+      "pgid": 8162,
+      "start": "Tue Dec  1 20:11:03 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 8178,
+      "ppid": 8162,
+      "pgid": 8162,
+      "start": "Tue Dec  1 20:11:03 2026",
+      "program": "/usr/libexec/PlistBuddy"
+    },
+    {
+      "pid": 8186,
+      "ppid": 8162,
+      "pgid": 8186,
+      "start": "Tue Dec  1 20:11:04 2026",
+      "program": "/bin/cat"
+    },
+    {
+      "pid": 8188,
+      "ppid": 8162,
+      "pgid": 8188,
+      "start": "Tue Dec  1 20:11:04 2026",
+      "program": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper"
+    },
+    {
+      "pid": 8231,
+      "ppid": 8162,
+      "pgid": 8162,
+      "start": "Tue Dec  1 20:11:08 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8258,
+      "ppid": 8162,
+      "pgid": 8162,
+      "start": "Tue Dec  1 20:11:09 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-current-signed-stale-target-seal-yLkrr5/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/run-current-signed-stale-target-seal-yLkrr5/stderr.log"
+}
