@@ -1,0 +1,102 @@
+{
+  "schema": "tockteam-live-check-readiness-current/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "releaseEvidence": "729b12b10f91d268b87dbaadb6abf97ae1923699",
+  "prepared": {
+    "preflight": {
+      "path": ".beads/reports/2026-12-01-raycast-live-check-readiness/evidence/preflight.json",
+      "sha256": "7947a3f37d3f4aaeeaba8c03a48bcfed9f4f2a51ff184459fb22d77504027cc2",
+      "bytes": 1924
+    },
+    "checks": [
+      {
+        "test": "ipad",
+        "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+        "proof": {
+          "path": ".beads/reports/2026-12-01-raycast-live-check-readiness/evidence/ipad-file-check.json",
+          "sha256": "2ffadac729a4a22338963b43a9cee959ecb85838ac8d2e503b9f781572b88fdd",
+          "bytes": 2041
+        }
+      },
+      {
+        "test": "preferences",
+        "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+        "proof": {
+          "path": ".beads/reports/2026-12-01-raycast-live-check-readiness/evidence/preferences-file-check.json",
+          "sha256": "bc4bdf5e2cee181c50341991180293ae6dce0c2b8a120b5630e67aa8e68f47f3",
+          "bytes": 3252
+        }
+      }
+    ],
+    "buttons": {
+      "ipad": "Open the iPad Date and Confirmation Check",
+      "preferences": "Open the Preferences and Search Fallback Check"
+    },
+    "newForegroundApprovalRequired": true,
+    "appLaunched": false,
+    "copyClaimed": false
+  },
+  "shortcut": {
+    "toolRegisteredInInstalledPiSource": true,
+    "activeInCurrentCodexSession": false,
+    "extension": {
+      "path": "extensions/extended-display/index.ts",
+      "sha256": "4ecbf323f1cf0ba3d0456ec30e88e80e92cdaac3d32c2e0dba3bd978ca365375",
+      "bytes": 10970,
+      "revision": "229fd44e0e618a0470b6ed5507ff17dab3237b1b"
+    },
+    "guard": {
+      "path": "extensions/extended-display/guard.cjs",
+      "sha256": "af8665d9b1c3884518e8842b811e615b43600567f3f8d97477be6811cbac7e43",
+      "bytes": 12345,
+      "revision": "229fd44e0e618a0470b6ed5507ff17dab3237b1b"
+    },
+    "productMain": {
+      "path": "src/main.ts",
+      "sha256": "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b",
+      "bytes": 340336,
+      "revision": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe"
+    },
+    "nativeFocusAvailableThroughGuard": false,
+    "nativeNotificationAvailableThroughGuard": false,
+    "nativeDialogAvailableThroughGuard": false,
+    "physicalAcceptance": false
+  },
+  "signing": {
+    "workflow": {
+      "path": ".github/workflows/release.yml",
+      "sha256": "667f77452395f633667002354287ca4925510d003a2c4f7a85f37f430e24c313",
+      "bytes": 5661,
+      "revision": "729b12b10f91d268b87dbaadb6abf97ae1923699"
+    },
+    "package": {
+      "path": "package.json",
+      "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "bytes": 12397,
+      "revision": "729b12b10f91d268b87dbaadb6abf97ae1923699"
+    },
+    "build": {
+      "path": "scripts/build-mac.mjs",
+      "sha256": "931787e4f5744860fb31f9d23d3ed9ab649c583632a68e11580327b03c7e821d",
+      "bytes": 1479,
+      "revision": "729b12b10f91d268b87dbaadb6abf97ae1923699"
+    },
+    "hook": {
+      "path": "scripts/after-pack.cjs",
+      "sha256": "f5150a50030cc607dc0e37133f9afb99a00826ac4580265834e01580d1fb5585",
+      "bytes": 822,
+      "revision": "729b12b10f91d268b87dbaadb6abf97ae1923699"
+    },
+    "tagWorkflowSuppliesIdentity": false,
+    "autoDiscovery": false,
+    "defaultAdHoc": true,
+    "notarizationConfigured": false
+  },
+  "itemsClosed": 0,
+  "wholeGoalComplete": false,
+  "report": {
+    "path": ".beads/reports/2026-12-01-raycast-live-check-readiness/report.md",
+    "sha256": "7762795b78ca133e26d115e2654402a6fd2bac8c75b61208c997fb76db566e46",
+    "bytes": 1929
+  }
+}

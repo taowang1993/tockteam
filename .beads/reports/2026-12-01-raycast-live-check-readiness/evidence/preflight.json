@@ -1,0 +1,55 @@
+{
+  "release": "729b12b10f91d268b87dbaadb6abf97ae1923699",
+  "state": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "sha256": "f3be0075b4afe992997a18355eb55482514a29292386e0f494a85c1d95a10dbd",
+    "bytes": 1263995
+  },
+  "checkedAt": "2026-12-01T14:54:29.025Z",
+  "preflights": [
+    {
+      "name": "ipad",
+      "passed": true,
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-live-preflight.noindex-Utxyl8/ipad.stdout",
+        "sha256": "2ffadac729a4a22338963b43a9cee959ecb85838ac8d2e503b9f781572b88fdd",
+        "bytes": 2041
+      },
+      "log": {
+        "path": "/private/var/tmp/tockteam-live-preflight.noindex-Utxyl8/ipad.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "protectedFiles": 17846,
+      "fixtureCount": null,
+      "display": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      }
+    },
+    {
+      "name": "preferences",
+      "passed": true,
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-live-preflight.noindex-Utxyl8/preferences.stdout",
+        "sha256": "bc4bdf5e2cee181c50341991180293ae6dce0c2b8a120b5630e67aa8e68f47f3",
+        "bytes": 3252
+      },
+      "log": {
+        "path": "/private/var/tmp/tockteam-live-preflight.noindex-Utxyl8/preferences.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "protectedFiles": null,
+      "fixtureCount": 6,
+      "display": null
+    }
+  ],
+  "copyStillUnclaimed": true,
+  "appStarted": false,
+  "foregroundApprovalObserved": false
+}
