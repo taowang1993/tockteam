@@ -1,0 +1,55 @@
+{
+  "schema": "tockteam-finder-29422-file-only-binding/v1",
+  "topic": "abd080caf39cb5e10f46563389de2c42ba2ef5bd",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "checkoutBase": "e1d769e2272787424498f895c0530846eecdad81",
+  "sourceParent": "951e77ccdda0f20e2f854eecdcaa8669b1fe5b04",
+  "sourceCommit": "0a109af698a595ce72c896ac86f1c6386b9348a6",
+  "currentSourceProof": {
+    "path": ".beads/reports/2026-12-02-raycast-current-source-release/proof.json",
+    "bytes": 6058,
+    "sha256": "831a7df0aeb65ce126c36a6fcf802964ab927ba2b5143c7e05bf932b91330ef9"
+  },
+  "actionSourceProof": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/proof.json",
+    "bytes": 3441,
+    "sha256": "8e392fcc794dfb01c16e4c280ee10f6b833e3103f65bec417a2880112bf25fba"
+  },
+  "signedBuildProof": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/signed-build-proof.json",
+    "bytes": 2137,
+    "sha256": "c79785c77db07d55584cde6a1a6ab8947ede726fa25d6bc792dd547502799fb4"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/signed-package.json",
+    "bytes": 3775,
+    "sha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613"
+  },
+  "fixture": {
+    "root": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/picker-accessibility-integration.noindex-ap8dQv/finder-reveal-operator.noindex-j49UNO/separate-samples.noindex-Kxse0h",
+    "digest": "971e563388ece6967685758779c203119e5fb06e2699a5f99a75ea178dbe58b4",
+    "sampleCount": 3,
+    "samples": {
+      "TockLauncher Finder Check/Chosen File.txt": "dd1ef76df056086fff18869bfd2e5d755b87f465c0cc0207caf99711e8e47f33",
+      "TockLauncher Finder Check/Chosen Folder/Inside Test Folder.txt": "83f522f5d3ce05f410f25aa4a545cb4bb9d29d59d2a4d9064b1482a4061a31e0",
+      "TockLauncher Finder Check/Direct File.txt": "340f75b163ee226324ef7baaa1772a63d6ee94f97d57c0576694d65ec9c80e42"
+    }
+  },
+  "workspaceState": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "sha256": "8cee70608bf0766819d40d8292e3210fd660bc3ed6b26e746caf8622c2cfed62",
+    "guiLive": false
+  },
+  "sourceAuthority": {
+    "changedSources": [
+      "src/user-raycast-action-panel.ts"
+    ],
+    "nativeFilesUnchanged": true,
+    "nativeFileCount": 8
+  },
+  "freshConsentRequiredForLiveMode": true,
+  "oldInvalidArgvGuards": [
+    "noninteractive-live-request",
+    "untrusted-installation-root"
+  ]
+}

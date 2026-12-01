@@ -1,0 +1,9 @@
+{
+  "chunk_id": "4dc4de",
+  "wall_time_seconds": 0.000009792,
+  "exit_code": 1,
+  "original_token_count": 234,
+  "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node'\n- '/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node'\n\n    at file:///private/var/tmp/tockteam-finder-29422.noindex-xxlSEHKC/supervise-file-reads-29422.mjs:10:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: '/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node',\n  expected: '/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n",
+  "pathUsed": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+  "acceptedPath": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+}

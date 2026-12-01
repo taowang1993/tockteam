@@ -1,0 +1,196 @@
+{
+  "schema": "tockteam-29422-finder-selection-paste-readiness/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/report.md",
+    "bytes": 953,
+    "sha256": "3a7c11ea668a4cf69a4d74100b873cabc0599d4d11767088987b1182e4866a1c"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/signed-package.json",
+    "bytes": 3775,
+    "sha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613"
+  },
+  "packageContinuity": {
+    "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/evidence/link-runtime-continuity.json",
+    "bytes": 1736,
+    "sha256": "c32d53f0fe5e1fbe976e494a2319db52e74207af1740ee36548c0229673b8eab"
+  },
+  "previousFinder": {
+    "path": ".beads/reports/2026-12-02-raycast-c6-ordinary-native-readiness/proof.json",
+    "bytes": 3751,
+    "sha256": "6d4ee11a09c2a27c6454bfc22370d9fc39421f46597558757d4d476f0c5af75c"
+  },
+  "previousSelectionPaste": {
+    "path": ".beads/reports/2026-12-02-raycast-selection-permission-reporting/proof.json",
+    "bytes": 5158,
+    "sha256": "611dcc1f91752e6ec3920d7bf76061b1adf2d7162ad621888f15295bb4cf891a"
+  },
+  "checks": {
+    "finderFixtures": 3,
+    "finderInvalidLaunchRefusals": 2,
+    "checkedReceivers": 2,
+    "matchedNativeFiles": 3,
+    "selectionPermissionAndObservationTests": 9,
+    "approvalAndReservationTests": 5,
+    "selectionPasteInvalidLaunchRefusals": 4,
+    "retiredActors": {
+      "finder": 5,
+      "selectionPaste": 16
+    }
+  },
+  "evidence": {
+    "finderFirstLaunch": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/finder-first-invocation.json",
+      "bytes": 1278,
+      "sha256": "6773f7ff65312ecf337f922fa6f437d7bf9c41ff2341d0c362218a5f7254ff2c"
+    },
+    "finderReadback": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/finder-file-readback.json",
+      "bytes": 2924,
+      "sha256": "1d2b48cf91cc08648f0a2e9f8b352080e6875ba9ec4db2bd8596196884cee9a0"
+    },
+    "finderInput": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/finder-bindings.json",
+      "bytes": 2701,
+      "sha256": "58be78f015222db77cb537d7317b6bbd9a4325496fe7f9f7751de8690516093b"
+    },
+    "finderMonitor": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/finder-verification-processes.json",
+      "bytes": 2160,
+      "sha256": "fc4cf0b55a5fc2a5271a1dad43124ca49f2b0eb66aaef695665128ea9a091c44"
+    },
+    "finderConfig": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/finder-verify-config.json",
+      "bytes": 339,
+      "sha256": "f1368de0373d9705da900f3d3e1f5f4d36a19675c7580f3afc7fc4c7ab2357d6"
+    },
+    "finderRunner": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/run-owned-finder-check.mjs.gz",
+        "bytes": 15163,
+        "sha256": "4fb81b4abaac255371c4762fdd533a1f7880cb4a301849b27af7851a39f6eb4b"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-finder-29422.noindex-xxlSEHKC/run-owned-finder-check-29422.mjs",
+        "bytes": 53509,
+        "sha256": "dfee9a93f8af6c08b2df4a303abb526de1ad02c58466d1757e54577ad934944f"
+      }
+    },
+    "finderWorker": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/verify-finder-files.mjs.gz",
+        "bytes": 1397,
+        "sha256": "e6fd926811f8ffe27c942304a1e86ee35967a628cc5adf5bf5977c948ddb35be"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-finder-29422.noindex-xxlSEHKC/check-finder-file-only-29422.mjs",
+        "bytes": 3043,
+        "sha256": "7e3731bf0cd225586c492638edef2ce8a59e8680f95cb9eb0814a809d1bce31d"
+      }
+    },
+    "selectionPasteCheck": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/selection-paste-readiness.json",
+      "bytes": 5873,
+      "sha256": "3fe89c0fc6010e275eed79690caaf9d534c1e07d47327c05e891dbd8849fe370"
+    },
+    "selectionPasteVerification": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/selection-paste-verification.json",
+      "bytes": 5095,
+      "sha256": "27713f6ccfc451f35291292e07a696d1c07c95a90d0c3b89b4385c264ae8a89d"
+    },
+    "selectionPasteMonitor": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/selection-paste-verification-processes.json",
+      "bytes": 4229,
+      "sha256": "6deaa0f948a32cdeae498fd26780cfeb07ae2a5279c7515b9a5d933afc3253d4"
+    },
+    "selectionPasteBindings": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/selection-paste-bindings.json",
+      "bytes": 3972,
+      "sha256": "ede7b055d17e3c04f82c95c45b80e65d09692e52dcafd24cdc339c5a4bdc0247"
+    },
+    "selectionPasteOriginalStdout": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/selection-paste-original.stdout.gz",
+        "bytes": 2808,
+        "sha256": "512b5c8dbc6bcefed038bd1a9d5221a96024d130bacb9bd6c941be78ffd1be7b"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-external-29422.noindex-nDvTsTPX/file-preflight.stdout",
+        "bytes": 8525,
+        "sha256": "df051b84aa3228d2ce46e73f20b26c35f9a9d93d39e58b17cd1d93c318df0900"
+      }
+    },
+    "selectionPastePermissionTests": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/selection-paste-permission.tap.gz",
+        "bytes": 672,
+        "sha256": "e80afbf23ea99fb7f1bc7fa613206f8397ce1fc0ef1478ac5273d1c121a39b85"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-external-29422.noindex-nDvTsTPX/verified-focused.tap",
+        "bytes": 2320,
+        "sha256": "77a7b18b396317437d280a1670a4396a6d6ddac1ec94f8ed792366952efc6065"
+      }
+    },
+    "selectionPasteApprovalTests": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/selection-paste-approval.tap.gz",
+        "bytes": 441,
+        "sha256": "a242a3e30f92799e5d9fd85513e117bf3b29af5bacd987416de584a4cbf6116e"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-external-29422.noindex-nDvTsTPX/verified-approval-and-reservation.tap",
+        "bytes": 1223,
+        "sha256": "b65526928d4a6cc989ed39a48d1a49a2dd92dd86b9a0923e0fffb8cae058960e"
+      }
+    },
+    "selectionPasteRunner": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/supervise-selection-paste.mjs.gz",
+        "bytes": 11144,
+        "sha256": "c70e09f2194e68db3b41e0c57ac3901fe52b03340923d6cbeae34a7406a93cf0"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-external-29422.noindex-nDvTsTPX/supervise-selection-paste.mjs",
+        "bytes": 41192,
+        "sha256": "012e8c7f083ed88ebbf24e72c9ed66dc48891585c8be1688d19e52e5b190248b"
+      }
+    },
+    "selectionPastePackageVerifier": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/current-input-verifier.mjs.gz",
+        "bytes": 5766,
+        "sha256": "c68e12f70f8ee22d184ca3ac8acc28514f192b23352bec49e8d684b048e6553f"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-external-29422.noindex-nDvTsTPX/external/current-input-verifier.mjs",
+        "bytes": 18462,
+        "sha256": "e41b84b3444a44a325f35182c10ac6e6a0e141612f5c33a75d0fde386e8c3c4c"
+      }
+    },
+    "selectionPasteVerifier": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/evidence/verify-matching-permission-alert.mjs.gz",
+        "bytes": 2656,
+        "sha256": "4aa24ac04ae4f9408e032e34d1a1b1c637855f2298aaa60cb2ec720532f871fc"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-external-29422.noindex-nDvTsTPX/verify-matching-permission-alert.mjs",
+        "bytes": 6300,
+        "sha256": "2a37f4cf6b9b8f0aa42e9453de5c4aa5be62d5bf1a8a85fa94cdd667cd7a74d5"
+      }
+    }
+  },
+  "selectionDenialStopsBeforePaste": true,
+  "approvalRequired": true,
+  "installedCopyCreated": false,
+  "appLaunched": false,
+  "finderNativeEffectsObserved": false,
+  "selectedTextObserved": false,
+  "pasteObserved": false,
+  "accessibilityDenialObserved": false,
+  "consumedApprovals": 0,
+  "closures": 0,
+  "wholeGoalComplete": false
+}

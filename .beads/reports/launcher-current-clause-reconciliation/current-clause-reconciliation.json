@@ -7592,6 +7592,42 @@
       },
       "observation": "The current signed package passed both file checks, six dependency comparisons and the exact cold-receipt and previous-digest refusals.",
       "limit": "Both actual macOS deliveries and the live handler comparison remain open."
+    },
+    "current-29422-finder-file-readiness": {
+      "sourceRevision": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "tier": "verified-file-preparation",
+      "status": "ready-for-live-acceptance",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/proof.json",
+        "bytes": 8769,
+        "sha256": "6e984b7415911876a5fa00f001f8996b6c34d96c873651787695a2754fd0bd58"
+      },
+      "clauses": [
+        79,
+        81,
+        86
+      ],
+      "observation": "The current signed Finder helper and three owned sample files or folders passed the file check. Two invalid invocations were refused.",
+      "limit": "Live Finder selection, Reveal and Automation remain open."
+    },
+    "current-29422-selection-paste-file-readiness": {
+      "sourceRevision": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "tier": "verified-file-preparation",
+      "status": "ready-for-live-acceptance",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/proof.json",
+        "bytes": 8769,
+        "sha256": "6e984b7415911876a5fa00f001f8996b6c34d96c873651787695a2754fd0bd58"
+      },
+      "clauses": [
+        41,
+        78,
+        79,
+        80,
+        81
+      ],
+      "observation": "The ordinary signed package and two test receivers matched. Four invalid launches were refused, and all 14 checks on permission, observation, consent and reservation passed.",
+      "limit": "Live selected text, Paste and Accessibility denial remain open."
     }
   },
   "clauses": [
@@ -10480,7 +10516,8 @@
         "native-browser-detail-and-legacy-callback",
         "bundled-action-update-order",
         "signed-bundled-translate-copy-78aa",
-        "current-8d52-external-selection-paste-preflight"
+        "current-8d52-external-selection-paste-preflight",
+        "current-29422-selection-paste-file-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13196,7 +13233,8 @@
         "owned-desktop-workbench-selection-paste-35-2",
         "owned-external-selection-and-paste-native-results",
         "signed-bundled-translate-copy-78aa",
-        "current-8d52-external-selection-paste-preflight"
+        "current-8d52-external-selection-paste-preflight",
+        "current-29422-selection-paste-file-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13270,7 +13308,9 @@
       "otherReceipts": [
         "owned-desktop-workbench-selection-paste-35-2",
         "owned-external-selection-and-paste-native-results",
-        "current-8d52-external-selection-paste-preflight"
+        "current-8d52-external-selection-paste-preflight",
+        "current-29422-finder-file-readiness",
+        "current-29422-selection-paste-file-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13335,7 +13375,8 @@
         "signed-application-modes",
         "owned-desktop-workbench-selection-paste-35-2",
         "owned-external-selection-and-paste-native-results",
-        "current-8d52-external-selection-paste-preflight"
+        "current-8d52-external-selection-paste-preflight",
+        "current-29422-selection-paste-file-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13416,7 +13457,9 @@
         "corrected-signed-finder-and-reveal-file-check",
         "oversized-selected-text-keeps-native-session",
         "current-8d52-external-selection-paste-preflight",
-        "current-8d52-finder-and-reveal-file-readiness"
+        "current-8d52-finder-and-reveal-file-readiness",
+        "current-29422-finder-file-readiness",
+        "current-29422-selection-paste-file-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13783,7 +13826,8 @@
       },
       "otherReceipts": [
         "installed-native-trash-current-and-legacy",
-        "trash-batch-command-search-regression"
+        "trash-batch-command-search-regression",
+        "current-29422-finder-file-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -22653,6 +22697,17 @@
       },
       "fileChecksPassed": true,
       "actualDeliveryVerified": false,
+      "wholeGoalComplete": false
+    },
+    "currentFinderSelectionPaste29422": {
+      "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "proof": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/proof.json",
+        "bytes": 8769,
+        "sha256": "6e984b7415911876a5fa00f001f8996b6c34d96c873651787695a2754fd0bd58"
+      },
+      "fileChecksPassed": true,
+      "liveAcceptance": false,
       "wholeGoalComplete": false
     }
   },

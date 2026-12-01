@@ -1,0 +1,73 @@
+{
+  "schema": "tockteam-finder-file-only-verification/v1",
+  "phase": "finder-files-verified",
+  "topic": "abd080caf39cb5e10f46563389de2c42ba2ef5bd",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "sourceCommit": "0a109af698a595ce72c896ac86f1c6386b9348a6",
+  "sourceProof": {
+    "commit": "0a109af698a595ce72c896ac86f1c6386b9348a6",
+    "path": ".beads/reports/2026-12-02-raycast-current-source-release/proof.json",
+    "bytes": 6058,
+    "sha256": "831a7df0aeb65ce126c36a6fcf802964ab927ba2b5143c7e05bf932b91330ef9"
+  },
+  "actionSourceProof": {
+    "commit": "0a109af698a595ce72c896ac86f1c6386b9348a6",
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/proof.json",
+    "bytes": 3441,
+    "sha256": "8e392fcc794dfb01c16e4c280ee10f6b833e3103f65bec417a2880112bf25fba"
+  },
+  "signedBuildProof": {
+    "commit": "0a109af698a595ce72c896ac86f1c6386b9348a6",
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/signed-build-proof.json",
+    "bytes": 2137,
+    "sha256": "c79785c77db07d55584cde6a1a6ab8947ede726fa25d6bc792dd547502799fb4"
+  },
+  "signedCandidate": {
+    "commit": "0a109af698a595ce72c896ac86f1c6386b9348a6",
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/signed-package.json",
+    "bytes": 3775,
+    "sha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613",
+    "signatureVerified": true,
+    "appId": "ai.deepseek.tockteam-desktop"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/signed-package.json",
+    "bytes": 3775,
+    "sha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613",
+    "asarSha256": "e29c231dc696764604fcebebb6a09f9a68fb5ccce2dd7f17cb513d57260ed661",
+    "bundleSha256": "903743760fd35694aec79427e1ba835d6d7bbccfc29495e2b317b612ed56ef94",
+    "helperSha256": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7"
+  },
+  "fixtureDigest": "971e563388ece6967685758779c203119e5fb06e2699a5f99a75ea178dbe58b4",
+  "sampleCount": 3,
+  "sourceAuthority": {
+    "changedSources": [
+      "src/user-raycast-action-panel.ts"
+    ],
+    "nativeSourceFiles": 8,
+    "nativeFilesUnchanged": true,
+    "finderReaderUnchanged": true,
+    "finderRequestUnchanged": true,
+    "processEntryUnchanged": true
+  },
+  "privateCopyStaged": false,
+  "approvalAsserted": false,
+  "appLaunched": false,
+  "finderAccessed": false,
+  "runner": {
+    "path": "/private/var/tmp/tockteam-finder-29422.noindex-xxlSEHKC/run-owned-finder-check-29422.mjs",
+    "sha256": "dfee9a93f8af6c08b2df4a303abb526de1ad02c58466d1757e54577ad934944f"
+  },
+  "refusals": [
+    {
+      "name": "noninteractive-live-request",
+      "status": 1,
+      "message": "Fresh operator approval requires an interactive terminal"
+    },
+    {
+      "name": "untrusted-installation-root",
+      "status": 1,
+      "message": "Unknown option '--installation-root'"
+    }
+  ]
+}

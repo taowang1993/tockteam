@@ -1,0 +1,66 @@
+{
+  "phase": "current-29422-finder-file",
+  "configDigest": "f1368de0373d9705da900f3d3e1f5f4d36a19675c7580f3afc7fc4c7ab2357d6",
+  "worker": "/private/var/tmp/tockteam-finder-29422.noindex-xxlSEHKC/check-finder-file-only-29422.mjs",
+  "workerSha256": "7e3731bf0cd225586c492638edef2ce8a59e8680f95cb9eb0814a809d1bce31d",
+  "arguments": [
+    "--verify-files"
+  ],
+  "started": "2026-12-01T22:56:10.371Z",
+  "ended": "2026-12-01T22:56:40.405Z",
+  "folder": "/private/var/tmp/tockteam-finder-29422.noindex-xxlSEHKC/run-current-29422-finder-file-6kW78P",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-AOOufa",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 62397,
+      "ppid": 62387,
+      "pgid": 62397,
+      "start": "Wed Dec  2 06:56:10 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 62400,
+      "ppid": 62397,
+      "pgid": 62397,
+      "start": "Wed Dec  2 06:56:10 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 62405,
+      "ppid": 62397,
+      "pgid": 62397,
+      "start": "Wed Dec  2 06:56:10 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 62408,
+      "ppid": 62397,
+      "pgid": 62397,
+      "start": "Wed Dec  2 06:56:11 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 62431,
+      "ppid": 62408,
+      "pgid": 62397,
+      "start": "Wed Dec  2 06:56:11 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-finder-29422.noindex-xxlSEHKC/run-current-29422-finder-file-6kW78P/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-finder-29422.noindex-xxlSEHKC/run-current-29422-finder-file-6kW78P/stderr.log"
+}

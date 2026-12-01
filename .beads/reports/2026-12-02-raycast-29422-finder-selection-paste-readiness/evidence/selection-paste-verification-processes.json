@@ -1,0 +1,141 @@
+{
+  "phase": "verify-current-selection-paste",
+  "configDigest": "017134eebe174fdcd4bd3f641b1e3ec1582fcab2f4685e054f38ebcf27588aaf",
+  "worker": "/private/var/tmp/tockteam-external-29422.noindex-nDvTsTPX/verify-matching-permission-alert.mjs",
+  "workerSha256": "2a37f4cf6b9b8f0aa42e9453de5c4aa5be62d5bf1a8a85fa94cdd667cd7a74d5",
+  "arguments": [],
+  "started": "2026-12-01T22:48:57.109Z",
+  "ended": "2026-12-01T22:49:58.011Z",
+  "folder": "/private/var/tmp/tockteam-external-29422.noindex-nDvTsTPX/run-verify-current-selection-paste-PUAKaa",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-77FlZN",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 16,
+  "actors": [
+    {
+      "pid": 61510,
+      "ppid": 61501,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:57 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61513,
+      "ppid": 61510,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:57 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61514,
+      "ppid": 61513,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:57 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61515,
+      "ppid": 61513,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:57 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61520,
+      "ppid": 61510,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:57 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61521,
+      "ppid": 61520,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:57 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61522,
+      "ppid": 61520,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:57 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61527,
+      "ppid": 61510,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:58 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61528,
+      "ppid": 61527,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:58 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61532,
+      "ppid": 61527,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:58 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61537,
+      "ppid": 61527,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:58 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61540,
+      "ppid": 61527,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:59 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 61543,
+      "ppid": 61527,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:59 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61546,
+      "ppid": 61543,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:59 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61554,
+      "ppid": 61546,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:48:59 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 61861,
+      "ppid": 61546,
+      "pgid": 61510,
+      "start": "Wed Dec  2 06:49:31 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-external-29422.noindex-nDvTsTPX/run-verify-current-selection-paste-PUAKaa/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-external-29422.noindex-nDvTsTPX/run-verify-current-selection-paste-PUAKaa/stderr.log"
+}

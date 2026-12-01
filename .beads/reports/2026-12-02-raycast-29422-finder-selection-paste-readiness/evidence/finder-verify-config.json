@@ -1,0 +1,10 @@
+{
+  "phase": "current-29422-finder-file",
+  "worker": "/private/var/tmp/tockteam-finder-29422.noindex-xxlSEHKC/check-finder-file-only-29422.mjs",
+  "workerSha256": "7e3731bf0cd225586c492638edef2ce8a59e8680f95cb9eb0814a809d1bce31d",
+  "args": [
+    "--verify-files"
+  ],
+  "cwd": "/Users/taowang/projects/tockteam",
+  "timeoutMs": 235000
+}
