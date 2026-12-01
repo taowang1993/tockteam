@@ -1,0 +1,59 @@
+{
+  "schema": "tockteam-combined-session-input-preflight/v1",
+  "checksPassed": true,
+  "sourceHead": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "packageAcceptance": {
+    "path": "/private/var/tmp/tockteam-ipad-dd11.noindex-qyXt2a/verification-package.noindex-wraToN/package-result.json",
+    "sha256": "201f5b5d27b075ea28f5536a3d9171101847a9a01b559d04bae16c221c7a40d9"
+  },
+  "packageResult": {
+    "path": "/private/var/tmp/tockteam-ipad-dd11.noindex-qyXt2a/verification-package.noindex-wraToN/package-result.json",
+    "sha256": "201f5b5d27b075ea28f5536a3d9171101847a9a01b559d04bae16c221c7a40d9"
+  },
+  "signedBundle": {
+    "schemaVersion": 1,
+    "sha256": "b55f1e60c21b4fe8acfc42ddf09e4ae13b04f8dd104f8253f034c314d8c22507",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102500327
+  },
+  "preparedProfile": "/private/tmp/raycast-packaged-desktop.noindex-mRgFDe/operator-profile-prepared.json",
+  "preparedProfileSha256": "4b81059894025cb7cd414b9524e056bf79607b5d9fabac88ba0962c74d8e0919",
+  "selectedExtension": "legacy",
+  "catalogEntryCount": 6,
+  "privateLaunchSettings": {
+    "general.hotkey.enabled": false,
+    "window.hideWindowOn": [
+      "escapePressed"
+    ]
+  },
+  "playwrightBinding": {
+    "requested": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "physicalInput": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "manifestPath": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "packageName": "playwright",
+    "bindings": [
+      {
+        "name": "playwright",
+        "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+        "version": "1.65.0-alpha-2026-10-30",
+        "sha256": "fe3c6792e66cbf7277d6da6d744afe78db8cfa12138129b6eaa3a83cc1d2da37"
+      },
+      {
+        "name": "playwright-core",
+        "path": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright-core/1.65.0-alpha-2026-10-30/b247dbe3d0ec2f7b8bca774ffbbf3ebe0d504be8e4f4bd9639d3fc51c3b24263/node_modules/playwright-core/package.json",
+        "version": "1.65.0-alpha-2026-10-30",
+        "sha256": "29b0cb546167aafa439b2a62e4af8caad9f61fce428d34a43b144ce07d69070f"
+      }
+    ],
+    "packageVersion": "1.65.0-alpha-2026-10-30",
+    "manifestSha256": "fe3c6792e66cbf7277d6da6d744afe78db8cfa12138129b6eaa3a83cc1d2da37",
+    "modulePath": "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/index.js",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "connectOnlyApiVerified": true
+  },
+  "appLaunched": false,
+  "installationClaimed": false,
+  "nativeChooserOpened": false
+}

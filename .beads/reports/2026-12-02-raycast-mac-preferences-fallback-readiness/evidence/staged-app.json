@@ -1,0 +1,55 @@
+{
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "source": {
+    "path": "/private/var/tmp/tockteam-ipad-dd11.noindex-qyXt2a/verification-package.noindex-wraToN/package-result.json",
+    "bytes": 2999,
+    "sha256": "201f5b5d27b075ea28f5536a3d9171101847a9a01b559d04bae16c221c7a40d9",
+    "inode": "739314376"
+  },
+  "sourceApp": "/private/var/tmp/tockteam-ipad-dd11.noindex-qyXt2a/verification-package.noindex-wraToN/output/mac-arm64/TockTeam Desktop.app",
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ciZd0l",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ciZd0l/transition.noindex/Applications/TockTeam Desktop.app",
+  "installation": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/installation-reference.json",
+    "bytes": 469,
+    "sha256": "85c17d1ac4b24aa72adb3dcf1e0b2c304f74e3c3c600f0bb41ff2d2086cbf38d"
+  },
+  "prepared": {
+    "schema": "private-mac-installation-prepared-reference/v1",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ciZd0l/transition.noindex/prepared-installation.json",
+    "sha256": "03ac8f35ac32f27711d0eed98f841078fce8b93acd09dca6c3c79deb1b3b1c2f",
+    "identity": {
+      "dev": 16777234,
+      "ino": 761447475,
+      "uid": 501,
+      "mode": 33152,
+      "size": 1550,
+      "mtimeMs": 1796145093647.2195,
+      "ctimeMs": 1796145093647.2195
+    }
+  },
+  "asar": "1a476272f030f811db6d8de133a7044a77d91f51088b3f79a2d8386a1a88602f",
+  "bundle": "b55f1e60c21b4fe8acfc42ddf09e4ae13b04f8dd104f8253f034c314d8c22507",
+  "deepStrictSignature": true,
+  "profile": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-mRgFDe/operator-profile-prepared.json",
+    "bytes": 7777,
+    "sha256": "4b81059894025cb7cd414b9524e056bf79607b5d9fabac88ba0962c74d8e0919",
+    "inode": "722738108"
+  },
+  "existingPreparations": [
+    {
+      "path": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/verified-stage.json",
+      "sha256": "9ab7506e7cadcacc9d6ca362033b435293ed1991e052ba89018f64212640549f",
+      "bytes": 6194
+    },
+    {
+      "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/staged-menu-copy.json",
+      "bytes": 2330,
+      "sha256": "14707223c24283929b3fb2046211e0a4c6c2375258760f4c6acf23876d8578a8"
+    }
+  ],
+  "appLaunched": false,
+  "copyClaimed": false,
+  "approvalUsed": false
+}

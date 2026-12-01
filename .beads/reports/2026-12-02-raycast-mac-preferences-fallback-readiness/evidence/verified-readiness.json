@@ -1,0 +1,130 @@
+{
+  "schema": "tockteam-prepared-mac-preferences-fallback-check/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "stage": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/prepared-preferences-copy.json",
+    "bytes": 2421,
+    "sha256": "df4b28b4e4b81646f4e56a8df1781f82204906fde25351322ecba30b25eb57d5"
+  },
+  "stageTerminal": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/run-prepare-closed-preferences-copy-Lu3DGr/session.json",
+    "bytes": 2352,
+    "sha256": "409cd206fb163df55e1b95d9639c12735bef3f99e5e8d2f51fd805388ccb0284"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-ipad-dd11.noindex-qyXt2a/verification-package.noindex-wraToN/package-result.json",
+    "bytes": 2999,
+    "sha256": "201f5b5d27b075ea28f5536a3d9171101847a9a01b559d04bae16c221c7a40d9",
+    "inode": "739314376"
+  },
+  "profile": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-mRgFDe/operator-profile-prepared.json",
+    "bytes": 7777,
+    "sha256": "4b81059894025cb7cd414b9524e056bf79607b5d9fabac88ba0962c74d8e0919",
+    "inode": "722738108"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/run-dd11-preferences-and-fallback.mjs",
+    "bytes": 70198,
+    "sha256": "73eee0b9cf9c03a9e7b07ed818e1ff272b126136fe57170dfe2f642b253e253a"
+  },
+  "scene": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/run-operator-search-fallback.mjs",
+    "bytes": 17823,
+    "sha256": "4234e4e9ae69f29287d97cc1fc2230223247cbd578b215db2fc3df7df70f4541"
+  },
+  "guide": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/keyboard-preferences-fallback-current.noindex-FbaLzG/operator-guide.md",
+    "bytes": 1197,
+    "sha256": "3e677a207d06b0fcf68a68e4798041877d193754d210acc8a4d4836ad55717f3"
+  },
+  "installationReference": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/installation-reference.json",
+    "bytes": 469,
+    "sha256": "85c17d1ac4b24aa72adb3dcf1e0b2c304f74e3c3c600f0bb41ff2d2086cbf38d"
+  },
+  "inputReadback": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/operator-input-readback.json",
+    "bytes": 3252,
+    "sha256": "bc4bdf5e2cee181c50341991180293ae6dce0c2b8a120b5630e67aa8e68f47f3"
+  },
+  "refusal": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/unapproved-run-refusal.txt",
+    "bytes": 120,
+    "sha256": "6b35c085b10df8416ef8506721b91060dfd1000469c686badf17cd2393186e11"
+  },
+  "regressed": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/red.tap",
+    "bytes": 3656,
+    "sha256": "b642d29cffd13b3d2c449c56a6c7908d19e478337c137aec125ba9f3165f4e78"
+  },
+  "tests": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/guarded-evidence-tests.tap",
+    "bytes": 796,
+    "sha256": "6e37d9a00fa4f60a878b303789df8d1d8bd2bd3464650a0c46ce764fa8187d55"
+  },
+  "testSource": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/preference-operator-evidence.test.mjs",
+    "bytes": 2198,
+    "sha256": "5a9c9493af98a15e5c4b375dbe83b378c07b4cc8f16497a2d8428bd6a28ff284"
+  },
+  "originalRunner": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-dd11.noindex-BLNJAdhm/run-dd11-preferences-and-fallback.mjs",
+    "bytes": 69039,
+    "sha256": "7c0b7516f247375319b0e93c24f2b324c29913f61273536aee7a766bf970a121",
+    "inode": "742975037"
+  },
+  "existingPreparations": [
+    {
+      "path": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/verified-stage.json",
+      "sha256": "9ab7506e7cadcacc9d6ca362033b435293ed1991e052ba89018f64212640549f",
+      "bytes": 6194
+    },
+    {
+      "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/staged-menu-copy.json",
+      "bytes": 2330,
+      "sha256": "14707223c24283929b3fb2046211e0a4c6c2375258760f4c6acf23876d8578a8"
+    }
+  ],
+  "catalogEntries": 6,
+  "commandWithFreshInteractiveApproval": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--experimental-strip-types",
+    "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/run-dd11-preferences-and-fallback.mjs",
+    "--run-owned-combined-session",
+    "--package-acceptance",
+    "/private/var/tmp/tockteam-ipad-dd11.noindex-qyXt2a/verification-package.noindex-wraToN/package-result.json",
+    "--package-acceptance-sha256",
+    "201f5b5d27b075ea28f5536a3d9171101847a9a01b559d04bae16c221c7a40d9",
+    "--playwright-module",
+    "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "--profile-prepared",
+    "/private/tmp/raycast-packaged-desktop.noindex-mRgFDe/operator-profile-prepared.json",
+    "--profile-prepared-sha256",
+    "4b81059894025cb7cd414b9524e056bf79607b5d9fabac88ba0962c74d8e0919",
+    "--profile-capture",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/preferences-fallback-fixture-refresh.noindex-MnPRTxln/operator-root-capture.json",
+    "--profile-capture-sha256",
+    "432ca04bf7af830831871ac39617312653efd217ae42413ea4a6bb7ba5f1a052",
+    "--profile-inspection",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/preferences-fallback-fixture-refresh.noindex-MnPRTxln/operator-profile-inspection.json",
+    "--profile-inspection-sha256",
+    "970f14d3a74102b6241750245f55938f2f0b2ce9b1096102a1430557c0596336",
+    "--installation-reference-file",
+    "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/installation-reference.json",
+    "--installation-reference-file-sha256",
+    "85c17d1ac4b24aa72adb3dcf1e0b2c304f74e3c3c600f0bb41ff2d2086cbf38d"
+  ],
+  "appLaunched": false,
+  "copyClaimed": false,
+  "chooserOpened": false,
+  "approvalUsed": false,
+  "freshForegroundApprovalRequired": true,
+  "separateDialogImages": true,
+  "recordsEachCompletedDialog": true,
+  "recordsPickerCancelAndSave": true,
+  "recordsFallbackAfterViewAndChildRetirement": true,
+  "liveKeyboardObserved": false,
+  "spokenVoiceOverObserved": false,
+  "itemsClosed": 0
+}

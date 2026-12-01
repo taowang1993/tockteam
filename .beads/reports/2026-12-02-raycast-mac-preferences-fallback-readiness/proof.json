@@ -1,0 +1,116 @@
+{
+  "schema": "tockteam-mac-preferences-fallback-readiness/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "previous": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-dd11.noindex-BLNJAdhm/combined-preparation-proof.json",
+    "bytes": 5009,
+    "sha256": "27e252f8ff6f4052e8560884d89aa0d7fb409f8e139f43c880040a051016ae1c"
+  },
+  "stage": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/prepared-preferences-copy.json",
+    "bytes": 2421,
+    "sha256": "df4b28b4e4b81646f4e56a8df1781f82204906fde25351322ecba30b25eb57d5"
+  },
+  "readiness": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/current-preferences-ready.json",
+    "bytes": 6329,
+    "sha256": "519cdea5d49661e60f0127ed6562ab372698b43db0755dc98e464b251861e45b"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-ipad-dd11.noindex-qyXt2a/verification-package.noindex-wraToN/package-result.json",
+    "bytes": 2999,
+    "sha256": "201f5b5d27b075ea28f5536a3d9171101847a9a01b559d04bae16c221c7a40d9",
+    "inode": "739314376"
+  },
+  "protectedProfile": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-mRgFDe/operator-profile-prepared.json",
+    "bytes": 7777,
+    "sha256": "4b81059894025cb7cd414b9524e056bf79607b5d9fabac88ba0962c74d8e0919",
+    "inode": "722738108"
+  },
+  "preparedApplication": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/installation-reference.json",
+    "bytes": 469,
+    "sha256": "85c17d1ac4b24aa72adb3dcf1e0b2c304f74e3c3c600f0bb41ff2d2086cbf38d"
+  },
+  "guide": {
+    "path": ".beads/reports/2026-12-02-raycast-mac-preferences-fallback-readiness/operator-guide.md",
+    "bytes": 1197,
+    "sha256": "3e677a207d06b0fcf68a68e4798041877d193754d210acc8a4d4836ad55717f3"
+  },
+  "tests": {
+    "failedBefore": 3,
+    "passedAfter": 3
+  },
+  "appLaunched": false,
+  "itemsClosed": 0,
+  "liveKeyboardObserved": false,
+  "spokenVoiceOverObserved": false,
+  "attachments": [
+    {
+      "path": ".beads/reports/2026-12-02-raycast-mac-preferences-fallback-readiness/evidence/preparation-processes.json",
+      "bytes": 2352,
+      "sha256": "409cd206fb163df55e1b95d9639c12735bef3f99e5e8d2f51fd805388ccb0284"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-mac-preferences-fallback-readiness/evidence/verification-processes.json",
+      "bytes": 2766,
+      "sha256": "7a6cdf59be808dc73e5efc9a2b1789063734dbb7b2dab12b1ad95ec7ca6520e8"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-mac-preferences-fallback-readiness/evidence/private-installation.json",
+      "bytes": 469,
+      "sha256": "85c17d1ac4b24aa72adb3dcf1e0b2c304f74e3c3c600f0bb41ff2d2086cbf38d"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-mac-preferences-fallback-readiness/evidence/staged-app.json",
+      "bytes": 2421,
+      "sha256": "df4b28b4e4b81646f4e56a8df1781f82204906fde25351322ecba30b25eb57d5"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-mac-preferences-fallback-readiness/evidence/verified-readiness.json",
+      "bytes": 6329,
+      "sha256": "519cdea5d49661e60f0127ed6562ab372698b43db0755dc98e464b251861e45b"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-mac-preferences-fallback-readiness/evidence/input-readback.json",
+      "bytes": 3252,
+      "sha256": "bc4bdf5e2cee181c50341991180293ae6dce0c2b8a120b5630e67aa8e68f47f3"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-mac-preferences-fallback-readiness/evidence/noninteractive-refusal.txt.gz",
+      "bytes": 113,
+      "sha256": "c12a3aa54998436cb5f18c9199dc58000c3fe65bc4d26b45c923344af9bc3b62"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-mac-preferences-fallback-readiness/evidence/red.tap.gz",
+      "bytes": 965,
+      "sha256": "4c34d9dc604a447e9986e7de6bd5661d69d32fa26b6e313c55165291cfca899b"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-mac-preferences-fallback-readiness/evidence/green.tap.gz",
+      "bytes": 332,
+      "sha256": "934be7c63dcbfc1d8e15d11537efdff9cf204a282fb33830ae5368dbc494f6f5"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-mac-preferences-fallback-readiness/evidence/preference-operator-evidence.test.mjs",
+      "bytes": 2198,
+      "sha256": "5a9c9493af98a15e5c4b375dbe83b378c07b4cc8f16497a2d8428bd6a28ff284"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-mac-preferences-fallback-readiness/evidence/run-dd11-preferences-and-fallback.mjs",
+      "bytes": 70198,
+      "sha256": "73eee0b9cf9c03a9e7b07ed818e1ff272b126136fe57170dfe2f642b253e253a"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-mac-preferences-fallback-readiness/evidence/run-operator-search-fallback.mjs",
+      "bytes": 17823,
+      "sha256": "4234e4e9ae69f29287d97cc1fc2230223247cbd578b215db2fc3df7df70f4541"
+    }
+  ],
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-mac-preferences-fallback-readiness/report.md",
+    "bytes": 884,
+    "sha256": "f971b30db6469a0d8b8b5e77c7bf0863008b564de4f02a9e6a447c599f636409"
+  }
+}
