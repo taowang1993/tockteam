@@ -1,0 +1,81 @@
+{
+  "schema": "tockteam-ipad-partial-progress/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "previousReleaseEvidence": "031f38bf03c4d7a9e087d0941616fd995995e10d",
+  "preparedCheck": {
+    "config": {
+      "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/keyboard-live-config-verified-guide.json",
+      "bytes": 5405,
+      "sha256": "7172269f70c2b3dc4a40928250c89210b5c09ae6f28d02518af38284cc5e1b6a"
+    },
+    "stage": {
+      "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/verified-stage.json",
+      "bytes": 6204,
+      "sha256": "ed2553c2421259dab6a85f8a585d72a716c496dc869f33dc4c9783b2a47be295"
+    },
+    "launcher": {
+      "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/supervise-combined-ipad-check.mjs",
+      "bytes": 16826,
+      "sha256": "5732a484850daa0c6821c76deaa0efb3de2295f57981c5f4f978cbc6e8d0cc21"
+    }
+  },
+  "verification": {
+    "tests": 9,
+    "passed": 9,
+    "failed": 0,
+    "fixtureReceiptsOnly": true,
+    "command": "node --test --test-reporter=tap ipad-step-readback.test.mjs"
+  },
+  "doc": {
+    "path": ".beads/reports/2026-12-01-raycast-ipad-partial-progress/report.md",
+    "sha256": "39d893e7f373c1c5f469ae9a08c7e578cfb52fb9b86af50c3ab0ef06f997b520",
+    "bytes": 1525
+  },
+  "sources": [
+    {
+      "path": ".beads/reports/2026-12-01-raycast-ipad-partial-progress/evidence/ipad-step-readback.mjs",
+      "sha256": "32abe0bf2cb517531692740611923535493c9a6d3d57898dae92d02f1a85903b",
+      "bytes": 13225
+    },
+    {
+      "path": ".beads/reports/2026-12-01-raycast-ipad-partial-progress/evidence/ipad-step-readback.test.mjs",
+      "sha256": "0df42527cc5bbc55369538d24f51a8113e34a66358be6926f57617b363fefb76",
+      "bytes": 13920
+    }
+  ],
+  "logs": [
+    {
+      "path": ".beads/reports/2026-12-01-raycast-ipad-partial-progress/evidence/red.tap.gz",
+      "sha256": "2f112c2581ea14bbb17cfc0ecf74e3d66594fdce50b1de617c57471997150753",
+      "bytes": 551
+    },
+    {
+      "path": ".beads/reports/2026-12-01-raycast-ipad-partial-progress/evidence/final.tap.gz",
+      "sha256": "81fc5bb534006327ca56dc165d409767119f810d7966b4148eb086beeadf1d48",
+      "bytes": 661
+    }
+  ],
+  "operatorWindowMs": 2700000,
+  "reportAndTranscriptMustAgree": true,
+  "retiredOwnedAppRequired": true,
+  "checklistOnly": true,
+  "newRecorderUsed": false,
+  "preRecordedStepsCarriedForward": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "liveNativeCalendarObservation": false,
+  "itemsClosed": 0,
+  "foregroundOpened": false
+}
