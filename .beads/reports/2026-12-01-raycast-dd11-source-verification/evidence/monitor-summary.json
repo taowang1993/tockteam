@@ -1,0 +1,45 @@
+{
+  "build": {
+    "path": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-launcher-dd11-current-build-and-types-OOGz7j/session.json",
+    "bytes": 10244,
+    "sha256": "85fac02516b1b10c94e063f98f9d471e8f583f6c5196bb7eb77bd23ee4b6cefc"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-launcher-dd11-current-package-readback-kc2Qmd/session.json",
+    "bytes": 1817,
+    "sha256": "05c1405e860479a5c2ee2016b9c3ba41dfbb43c2288eff6bf2f3187a51cc3a15"
+  },
+  "matrixPreparation": {
+    "path": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-prepare-dd11-installed-matrix-file-only-emR9oa/session.json",
+    "bytes": 1924,
+    "sha256": "2ae09dcfc4189431139c9975f96aef21ac204c973c8c98fb7cdf6c9136af3aa8"
+  },
+  "defaultSuite": {
+    "path": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-launcher-dd11-current-source-suite-MFHsNm/session.json",
+    "bytes": 776193,
+    "sha256": "3af82e169f85c59c6c5f09ac641d316817b6b060c0cdade816c90785715448b0"
+  },
+  "checkout": {
+    "path": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-launcher-dd11-checkout-controls-it4SAr/session.json",
+    "bytes": 5916,
+    "sha256": "e53c47cd03e8d933c68dd17fa47aa7eb98381d0578df3601eca01796a80cd3af"
+  },
+  "optIns": {
+    "path": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/opt-ins/publication/evidence-manifest.json",
+    "bytes": 6373,
+    "sha256": "e58ed3ad64213d3c602e821abd15f845152c2d61eec8c2618a8dbc07f1ae7876"
+  },
+  "stoppedBeforeExecution": [
+    {
+      "path": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-launcher-dd11-current-build-and-types-6bHSk7/reconciliation.json",
+      "bytes": 407,
+      "sha256": "95e2dd677177aa669a3fc494f5b378fb78f7170f4a61cc43604428abc4937181"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-launcher-dd11-checkout-controls-MSMKi8/reconciliation.json",
+      "bytes": 396,
+      "sha256": "6594b2007c588c0fb9c74a7266291c89bf5b5d486a8b9d939c563eb6a2230146"
+    }
+  ],
+  "allTrackedGroupsRetired": true
+}

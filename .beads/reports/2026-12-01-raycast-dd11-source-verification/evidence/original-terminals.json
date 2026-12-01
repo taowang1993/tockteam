@@ -1,0 +1,42 @@
+{
+  "core": {
+    "receipt": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-launcher-dd11-opt-in-core-ZIYHZx/session.json",
+    "originalToolSession": 81355,
+    "initialChunk": "d9c260",
+    "terminalChunk": "ea6337",
+    "originalExit": 0,
+    "actors": 85,
+    "receiptSha": "4e4d82a45675d0dfe5729a06a53863f17a69a418014118c24c5fea3c6f992fad",
+    "consumed": true
+  },
+  "local": {
+    "receipt": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-launcher-dd11-opt-in-local-IzDzf7/session.json",
+    "originalToolSession": 15771,
+    "initialChunk": "ba01e7",
+    "terminalChunk": "7afbca",
+    "originalExit": 0,
+    "actors": 106,
+    "receiptSha": "82930c6e041779c37c8fdf000f04ec14be4df2a586e8ae47c40851e50b773169",
+    "consumed": true
+  },
+  "artwork": {
+    "receipt": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-launcher-dd11-opt-in-artwork-fvugS7/session.json",
+    "originalToolSession": 48764,
+    "initialChunk": "281f23",
+    "terminalChunk": "b171c8",
+    "originalExit": 0,
+    "actors": 37,
+    "receiptSha": "4932bc0279cd6c181e1bffbc6cb1cde4a5b2eaf9a550d4b0f1e951d60526f928",
+    "consumed": true
+  },
+  "bundled": {
+    "receipt": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-launcher-dd11-opt-in-bundled-w1bdGJ/session.json",
+    "originalToolSession": 73260,
+    "initialChunk": "847a8f",
+    "terminalChunk": "60104e",
+    "originalExit": 0,
+    "actors": 19,
+    "receiptSha": "1b41c58d66abe33478fccee488272818eb6587a3c4352a6f5121aee70b84bbf6",
+    "consumed": true
+  }
+}

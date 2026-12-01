@@ -6960,6 +6960,23 @@
         30,
         42
       ]
+    },
+    "current-dd11-coordinated-source-build-and-notices": {
+      "tier": "current-source-build-ad-hoc-package-verification",
+      "status": "source-build-and-notices-verified-matrix-prepared",
+      "sourceRevision": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "clauses": [
+        128,
+        129,
+        130
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/proof.json",
+        "bytes": 4550,
+        "sha256": "a39361ca851b2bdfd6d504f26870182afaf9aa666a4629b9a1898355df1dfb57"
+      },
+      "observation": "Current source tests, two reproducible builds, the private signed archive and 51 notice paths are verified.",
+      "limit": "The 15 installed scenarios are prepared. Native, human and normal release signing requirements stay open."
     }
   },
   "clauses": [
@@ -16666,7 +16683,8 @@
         "current-signed-release-records-53b6e224",
         "current-2a716-source-build-notices-and-matrix-preparation",
         "current-2a716-source-citations",
-        "current-signed-release-records-2a716ecf"
+        "current-signed-release-records-2a716ecf",
+        "current-dd11-coordinated-source-build-and-notices"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16760,7 +16778,8 @@
         "current-53b6-inactive-installed-command-scenarios",
         "current-signed-release-records-53b6e224",
         "current-2a716-inactive-installed-command-scenarios",
-        "current-signed-release-records-2a716ecf"
+        "current-signed-release-records-2a716ecf",
+        "current-dd11-coordinated-source-build-and-notices"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16849,7 +16868,8 @@
         "current-2a716-source-build-notices-and-matrix-preparation",
         "current-2a716-source-citations",
         "current-signed-release-records-2a716ecf",
-        "current-dd11-ipad-focus-preparation"
+        "current-dd11-ipad-focus-preparation",
+        "current-dd11-coordinated-source-build-and-notices"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21334,6 +21354,21 @@
         "bytes": 4308,
         "sha256": "272acef87299a62c314dfbaa9a189a5fc68cfcabb5026ad63697f594aac01c4b"
       }
+    },
+    "currentSourceBuildDD11": {
+      "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "proof": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/proof.json",
+        "bytes": 4550,
+        "sha256": "a39361ca851b2bdfd6d504f26870182afaf9aa666a4629b9a1898355df1dfb57"
+      },
+      "total": 7682,
+      "passed": 7671,
+      "skipped": 11,
+      "approvedOptIns": 38,
+      "archiveNoticePaths": 51,
+      "installedPlanVerified": true,
+      "installedMatrixPassed": false
     }
   },
   "currentSignedSourceVerification": {

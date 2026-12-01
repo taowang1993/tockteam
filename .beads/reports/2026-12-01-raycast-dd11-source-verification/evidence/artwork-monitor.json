@@ -1,0 +1,291 @@
+{
+  "phase": "launcher-dd11-opt-in-artwork",
+  "configDigest": "c3307451a700787a442490704783e02184d33b3adf9a82987eef53574415c068",
+  "worker": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/opt-ins/run-current-source-opt-ins.mjs",
+  "workerSha256": "fc3ee82203d9ced3265681ed65108aaa1eee5170485da062818e23b2bb946504",
+  "arguments": [
+    "artwork",
+    "63cb803983c14568e2c3ecacae883c1a15aa5c949f9d5e43ff2df6784b3d5615"
+  ],
+  "started": "2026-12-01T02:46:29.306Z",
+  "ended": "2026-12-01T02:46:40.259Z",
+  "folder": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-launcher-dd11-opt-in-artwork-fvugS7",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-dd11-release-phase.noindex-rCJAIM",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 37,
+  "actors": [
+    {
+      "pid": 11085,
+      "ppid": 11051,
+      "pgid": 11085,
+      "start": "Tue Dec  1 10:46:29 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 11105,
+      "ppid": 11085,
+      "pgid": 11105,
+      "start": "Tue Dec  1 10:46:29 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 11113,
+      "ppid": 11105,
+      "pgid": 11105,
+      "start": "Tue Dec  1 10:46:29 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 11115,
+      "ppid": 11105,
+      "pgid": 11105,
+      "start": "Tue Dec  1 10:46:29 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 11117,
+      "ppid": 11105,
+      "pgid": 11105,
+      "start": "Tue Dec  1 10:46:29 2026",
+      "program": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 11119,
+      "ppid": 11105,
+      "pgid": 11105,
+      "start": "Tue Dec  1 10:46:29 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 11126,
+      "ppid": 11117,
+      "pgid": 11126,
+      "start": "Tue Dec  1 10:46:29 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 11128,
+      "ppid": 11126,
+      "pgid": 11126,
+      "start": "Tue Dec  1 10:46:29 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 11129,
+      "ppid": 11119,
+      "pgid": 11129,
+      "start": "Tue Dec  1 10:46:29 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 11130,
+      "ppid": 11129,
+      "pgid": 11129,
+      "start": "Tue Dec  1 10:46:29 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 11133,
+      "ppid": 11115,
+      "pgid": 11133,
+      "start": "Tue Dec  1 10:46:29 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 11134,
+      "ppid": 11113,
+      "pgid": 11134,
+      "start": "Tue Dec  1 10:46:29 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 11135,
+      "ppid": 11133,
+      "pgid": 11133,
+      "start": "Tue Dec  1 10:46:29 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 11140,
+      "ppid": 11134,
+      "pgid": 11134,
+      "start": "Tue Dec  1 10:46:29 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 11255,
+      "ppid": 11129,
+      "pgid": 11129,
+      "start": "Tue Dec  1 10:46:31 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 11256,
+      "ppid": 11126,
+      "pgid": 11126,
+      "start": "Tue Dec  1 10:46:31 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 11269,
+      "ppid": 11133,
+      "pgid": 11133,
+      "start": "Tue Dec  1 10:46:31 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 11275,
+      "ppid": 11133,
+      "pgid": 11133,
+      "start": "Tue Dec  1 10:46:31 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 11286,
+      "ppid": 11134,
+      "pgid": 11134,
+      "start": "Tue Dec  1 10:46:31 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 11353,
+      "ppid": 11119,
+      "pgid": 11353,
+      "start": "Tue Dec  1 10:46:32 2026",
+      "program": "/private/var/tmp/tt-root.noindex-gQ3ZLn/tockteam-raycast-svg-coverage-UpgE2E.noindex/coverage"
+    },
+    {
+      "pid": 11360,
+      "ppid": 11117,
+      "pgid": 11360,
+      "start": "Tue Dec  1 10:46:32 2026",
+      "program": "/private/var/tmp/tt-root.noindex-gQ3ZLn/tockteam-raycast-svg-fixed-geometry-D82naR.noindex/geometry"
+    },
+    {
+      "pid": 11401,
+      "ppid": 11119,
+      "pgid": 11105,
+      "start": "Tue Dec  1 10:46:33 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11402,
+      "ppid": 11115,
+      "pgid": 11105,
+      "start": "Tue Dec  1 10:46:33 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11410,
+      "ppid": 11105,
+      "pgid": 11105,
+      "start": "Tue Dec  1 10:46:33 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 11411,
+      "ppid": 11115,
+      "pgid": 11411,
+      "start": "Tue Dec  1 10:46:33 2026",
+      "program": "/private/var/tmp/tt-root.noindex-gQ3ZLn/tockteam-svg-arcs-coverage-nmUfGX.noindex/arcs"
+    },
+    {
+      "pid": 11423,
+      "ppid": 11410,
+      "pgid": 11423,
+      "start": "Tue Dec  1 10:46:33 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 11424,
+      "ppid": 11423,
+      "pgid": 11423,
+      "start": "Tue Dec  1 10:46:33 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 11427,
+      "ppid": 11113,
+      "pgid": 11427,
+      "start": "Tue Dec  1 10:46:33 2026",
+      "program": "/private/var/tmp/tt-root.noindex-gQ3ZLn/tockteam-menu-artwork-pixels-0wmTQz.noindex/artwork-pixels"
+    },
+    {
+      "pid": 11506,
+      "ppid": 11115,
+      "pgid": 11105,
+      "start": "Tue Dec  1 10:46:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11551,
+      "ppid": 11113,
+      "pgid": 11105,
+      "start": "Tue Dec  1 10:46:35 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11552,
+      "ppid": 11423,
+      "pgid": 11423,
+      "start": "Tue Dec  1 10:46:35 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 11666,
+      "ppid": 11085,
+      "pgid": 11085,
+      "start": "Tue Dec  1 10:46:37 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11669,
+      "ppid": 11410,
+      "pgid": 11669,
+      "start": "Tue Dec  1 10:46:37 2026",
+      "program": "/private/var/tmp/tt-root.noindex-gQ3ZLn/tockteam-raycast-svg-text-render-5EqLKS.noindex/text-render"
+    },
+    {
+      "pid": 11679,
+      "ppid": 11085,
+      "pgid": 11085,
+      "start": "Tue Dec  1 10:46:37 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11691,
+      "ppid": 11085,
+      "pgid": 11085,
+      "start": "Tue Dec  1 10:46:37 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11735,
+      "ppid": 11085,
+      "pgid": 11085,
+      "start": "Tue Dec  1 10:46:38 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11749,
+      "ppid": 11085,
+      "pgid": 11085,
+      "start": "Tue Dec  1 10:46:38 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-launcher-dd11-opt-in-artwork-fvugS7/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-launcher-dd11-opt-in-artwork-fvugS7/stderr.log"
+}

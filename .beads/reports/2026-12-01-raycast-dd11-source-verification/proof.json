@@ -1,0 +1,118 @@
+{
+  "schema": "tockteam-dd11-coordinated-source-and-build/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "previousProduct": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "sourceTests": {
+    "tally": {
+      "total": 7682,
+      "pass": 7671,
+      "skip": 11,
+      "fail": 0,
+      "held": [
+        "tests/tocktutor-graph-validation-contrast.test.ts",
+        "tests/trusted-raycast-native-effects.test.ts",
+        "tests/user-raycast-menu-build.test.ts"
+      ]
+    },
+    "rawDefaultCases": {
+      "tests": 7682,
+      "pass": 7631,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "rechecked": 2,
+    "matchingCheckoutInputs": 120,
+    "optInPasses": 38,
+    "defaultTap": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/evidence/default-suite.tap.gz",
+      "bytes": 367189,
+      "sha256": "301d20e196bb4bc7f12ed80e0a1f452a1f5a3a36440cd1b57d9796166b6a0456"
+    },
+    "checkoutTap": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/evidence/checkout-controls.tap.gz",
+      "bytes": 292,
+      "sha256": "140b8121218d21d999933ebdea1144f36d23663031c153909f8990fe8a364f5c"
+    },
+    "reconciliation": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/evidence/default-suite-reconciliation.json",
+      "bytes": 3564,
+      "sha256": "ff2cc0f1a877c779c90891ed90b998beccb3f747043ea39e598cd680cccabd10"
+    }
+  },
+  "build": {
+    "receipt": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/evidence/reproducible-build.json",
+      "bytes": 42575,
+      "sha256": "ad7f707b68a7c48ee4d6078b91afc3dc3f07316e6b9148c1c7534ba645e5745f"
+    },
+    "types": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/evidence/typescript.json",
+      "bytes": 409,
+      "sha256": "c1e67e1b735383c504de2ab9e4895762fdbbb494f647a29e863881385a4f75c8"
+    },
+    "outputCount": 208,
+    "identical": true,
+    "trackedInputs": 19481
+  },
+  "package": {
+    "receipt": {
+      "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/signed-package.json",
+      "bytes": 3341,
+      "sha256": "95edc9b287e7031c8de3f4c359f35e8d3c0651517eeb0129799f89b5456b0006"
+    },
+    "bridge": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/evidence/build-to-signed-package.json",
+      "bytes": 47460,
+      "sha256": "d7f2ca04e6dbdfcfd4d564f3f929e1bfd699b2bdfcfbfad4d72fe768a26c20ad"
+    },
+    "notices": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/evidence/notices.json",
+      "bytes": 34033,
+      "sha256": "179ec8b8d3c163ad3cf4913b1f6912d71fdc56b0260c840bc44cc737a9a8c310"
+    },
+    "noticePaths": 51,
+    "adHoc": true
+  },
+  "optInProof": {
+    "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/opt-in-proof.json",
+    "bytes": 17588,
+    "sha256": "8ca237a651c2cb346452dda752b49aba412c3b0518d5a1182d23b70412cb9d41"
+  },
+  "monitorSummary": {
+    "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/evidence/monitor-summary.json",
+    "bytes": 2091,
+    "sha256": "0a461345ef239e9c696302a74a56c8be8eebfb0dadca8e64b2c2af933521ba43"
+  },
+  "matrix": {
+    "plan": {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-source-verification/evidence/installed-matrix-prepared-plan.json",
+      "bytes": 13052,
+      "sha256": "1280e3f0ee9570b6edf23a4fa2cb14941c7931acd1d7f94f825336c37347f9ec"
+    },
+    "runPlan": {
+      "path": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/matrix/isolated-installed-sequence-dd11-ready.json",
+      "bytes": 13052,
+      "sha256": "1280e3f0ee9570b6edf23a4fa2cb14941c7931acd1d7f94f825336c37347f9ec"
+    },
+    "orchestrator": {
+      "path": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/matrix/run-isolated-installed-sequence-dd11-ready.mjs",
+      "bytes": 7896,
+      "sha256": "00ba4ace224a81d18ae25fd9f8e9431e6d19f48b62beb9fc35e30ca17a448ec5"
+    },
+    "preparation": {
+      "path": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/run-prepare-dd11-installed-matrix-file-only-emR9oa/session.json",
+      "bytes": 1924,
+      "sha256": "2ae09dcfc4189431139c9975f96aef21ac204c973c8c98fb7cdf6c9136af3aa8"
+    },
+    "firstPartyAndReviewedCommands": 15,
+    "appLaunched": false,
+    "sharedSourcePreserved": true,
+    "iPadPreserved": true
+  },
+  "fullInstalledMatrixVerified": false,
+  "physicalInputVerified": false,
+  "normalReleaseSigningVerified": false,
+  "wholeGoalComplete": false
+}
