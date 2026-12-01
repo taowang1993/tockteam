@@ -1,0 +1,48 @@
+{
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "source": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "bytes": 3795,
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  },
+  "bundle": "a6768d76245910c9d2ceb7d38381c21b810362e6164f8392a92535573054accc",
+  "archive": "4df1887345987f8b5bce5dd39386ef76ef101c6be58ce5c6de6679b14b416f0b",
+  "installed": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/installation-native-menu.json",
+    "bytes": 469,
+    "sha256": "f23e496e67a46afc3d985c2f3a0f059757836323a5e5311bfee293b0d78a321b"
+  },
+  "payloadReference": {
+    "schema": "private-mac-installation-prepared-reference/v1",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DprYM5/transition.noindex/prepared-installation.json",
+    "sha256": "88e358295764f38a037d814b31511b87175294b016fbab880267aee5e69e03b8",
+    "identity": {
+      "dev": 16777234,
+      "ino": 760846647,
+      "uid": 501,
+      "mode": 33152,
+      "size": 1515,
+      "mtimeMs": 1796141986329.6238,
+      "ctimeMs": 1796141986329.6238
+    }
+  },
+  "sourceApp": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DprYM5/transition.noindex/Applications/TockTeam Desktop.app",
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DprYM5",
+  "checked": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DprYM5/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+      "bytes": 1448448,
+      "sha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DprYM5/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "bytes": 205056,
+      "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af"
+    }
+  ],
+  "appLaunched": false,
+  "copyClaimed": false,
+  "approvalUsed": false,
+  "popupCaptureAuthorized": false
+}

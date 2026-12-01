@@ -1,0 +1,88 @@
+{
+  "phase": "current-c6-menu-file-check",
+  "configDigest": "78f87bd021539b3260d0501179155083c5a2838b53b63cd2c17deea3198dcebb",
+  "worker": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/bind-and-check-menu.mjs",
+  "workerSha256": "845a1b1cd9e146bd41f7df6b85a711588d0375db3666b0d9b9023a1734f2f638",
+  "arguments": [
+    "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/run-current-c6-menu-file-stage-hKh5sO/session.json",
+    "23bd93f58da987cf27c9aaad79bad105895e32908c3c31bf68b341b349de54c1"
+  ],
+  "started": "2026-12-01T16:20:29.700Z",
+  "ended": "2026-12-01T16:21:37.063Z",
+  "folder": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/run-current-c6-menu-file-check-joQZKu",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-Kt8PCG",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 8,
+  "actors": [
+    {
+      "pid": 3414,
+      "ppid": 3405,
+      "pgid": 3414,
+      "start": "Wed Dec  2 00:20:29 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 3417,
+      "ppid": 3414,
+      "pgid": 3414,
+      "start": "Wed Dec  2 00:20:29 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 3421,
+      "ppid": 3417,
+      "pgid": 3414,
+      "start": "Wed Dec  2 00:20:29 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 3993,
+      "ppid": 3417,
+      "pgid": 3414,
+      "start": "Wed Dec  2 00:21:36 2026",
+      "program": "/usr/sbin/system_profiler"
+    },
+    {
+      "pid": 3994,
+      "ppid": 3993,
+      "pgid": 3994,
+      "start": "Wed Dec  2 00:21:36 2026",
+      "program": "/usr/sbin/system_profiler"
+    },
+    {
+      "pid": 3998,
+      "ppid": 3414,
+      "pgid": 3414,
+      "start": "Wed Dec  2 00:21:36 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 4002,
+      "ppid": 3998,
+      "pgid": 3414,
+      "start": "Wed Dec  2 00:21:36 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 4004,
+      "ppid": 4002,
+      "pgid": 3414,
+      "start": "Wed Dec  2 00:21:36 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/run-current-c6-menu-file-check-joQZKu/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/run-current-c6-menu-file-check-joQZKu/stderr.log"
+}

@@ -1,0 +1,99 @@
+{
+  "phase": "current-c6-menu-file-stage",
+  "configDigest": "e3117bdcfdc64e77a2b0afff08e539afc385841bfc780ce93274d698736b0ab3",
+  "worker": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/stage-current-menu-copy.mjs",
+  "workerSha256": "e94388699648fb93a586e4e8ca086322172b5090a74687de608fa5d278686c3e",
+  "arguments": [],
+  "started": "2026-12-01T16:14:37.680Z",
+  "ended": "2026-12-01T16:20:02.039Z",
+  "folder": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/run-current-c6-menu-file-stage-hKh5sO",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-L5dSau",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 10,
+  "actors": [
+    {
+      "pid": 206,
+      "ppid": 197,
+      "pgid": 206,
+      "start": "Wed Dec  2 00:14:37 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 211,
+      "ppid": 206,
+      "pgid": 206,
+      "start": "Wed Dec  2 00:14:37 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 213,
+      "ppid": 211,
+      "pgid": 206,
+      "start": "Wed Dec  2 00:14:37 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 215,
+      "ppid": 213,
+      "pgid": 206,
+      "start": "Wed Dec  2 00:14:37 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 216,
+      "ppid": 215,
+      "pgid": 206,
+      "start": "Wed Dec  2 00:14:37 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 810,
+      "ppid": 206,
+      "pgid": 206,
+      "start": "Wed Dec  2 00:15:21 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 1161,
+      "ppid": 206,
+      "pgid": 206,
+      "start": "Wed Dec  2 00:15:56 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 1634,
+      "ppid": 206,
+      "pgid": 206,
+      "start": "Wed Dec  2 00:16:48 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 2091,
+      "ppid": 206,
+      "pgid": 206,
+      "start": "Wed Dec  2 00:17:40 2026",
+      "program": "(codesign)"
+    },
+    {
+      "pid": 2852,
+      "ppid": 206,
+      "pgid": 206,
+      "start": "Wed Dec  2 00:19:03 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/run-current-c6-menu-file-stage-hKh5sO/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/run-current-c6-menu-file-stage-hKh5sO/stderr.log"
+}

@@ -1,0 +1,88 @@
+{
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "stage": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/staged-menu-copy.json",
+    "bytes": 2330,
+    "sha256": "14707223c24283929b3fb2046211e0a4c6c2375258760f4c6acf23876d8578a8"
+  },
+  "stageTerminal": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/run-current-c6-menu-file-stage-hKh5sO/session.json",
+    "bytes": 2701,
+    "sha256": "23bd93f58da987cf27c9aaad79bad105895e32908c3c31bf68b341b349de54c1"
+  },
+  "config": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/menu-run-config.json",
+    "bytes": 23521,
+    "sha256": "e36c2c5434afe7d5b888b8ff8036f55b8cdf2dd27fb3c0553d2af3ae97a73927"
+  },
+  "launch": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/supervise-ipad-menu-operator-c6.mjs",
+    "bytes": 33440,
+    "sha256": "7ce81ae1771e05b99d565b15030b5467a95bd019d5adcaa12a15c89024e70ae8"
+  },
+  "guide": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/menu-operator-guide.md",
+    "bytes": 1509,
+    "sha256": "a1362d67053cda953b81993a05bbab91bffe42c17ee41d348036a02cd199cbd7"
+  },
+  "approval": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/menu-operator-approval.mjs",
+    "bytes": 1932,
+    "sha256": "d94a9e70285eea656848f6629651c19dd9f14fc55449142023fb16976d71038c"
+  },
+  "adapter": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/read-menu-package-c6.mjs",
+    "bytes": 687,
+    "sha256": "2ecbb4d532cf5ce9a4cfca3f404d51bb76e0db96cfef9ecb01482d2598345558"
+  },
+  "readinessModule": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/sidecar-menu-readiness.mjs",
+    "bytes": 1099,
+    "sha256": "c7845eb6cbc7659068352f0b45a612a91224ea34a451f48dd37c7de550c7b22c"
+  },
+  "fileCheck": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/file-only.stdout",
+    "bytes": 820,
+    "sha256": "1fa1116c0f581d27ee4fb75c59fea3b29ae2cbacdf148781d6274a968582987a"
+  },
+  "fileErrors": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/file-only.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "launchRefusals": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/launch-refusals.json",
+    "bytes": 1863,
+    "sha256": "87d0aee9f2a73af060a4b2a37cc4a0036778c03e45f382d5f0c4ed4f2348515d"
+  },
+  "signer": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/run-current-action-icon-signed-package-bDo1pz/session.json",
+    "bytes": 2258,
+    "sha256": "dbc435d21e85e093ff65011d3b0df9c88a0e6a2f5c1540dcff18a0207a1b4c4b"
+  },
+  "display": {
+    "name": "Sidecar Display",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  },
+  "macUnlocked": false,
+  "launchCommand": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--import",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-native-menu.noindex-r949brg3/bind-macos-process-helper.mjs",
+    "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/supervise-ipad-menu-operator-c6.mjs",
+    "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/menu-run-config.json",
+    "e36c2c5434afe7d5b888b8ff8036f55b8cdf2dd27fb3c0553d2af3ae97a73927",
+    "--run-approved"
+  ],
+  "menuApprovalLabel": "Run the Sidecar Menu Check",
+  "popupApprovalLabel": "Run the Sidecar Menu and Popup Check",
+  "inheritedMenuResults": "d3140774",
+  "appLaunched": false,
+  "copyClaimed": false,
+  "popupCaptured": false,
+  "requiresFreshForegroundApproval": true,
+  "popupNeedsSeparateScope": true,
+  "itemsClosed": 0
+}

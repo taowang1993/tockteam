@@ -1,0 +1,38 @@
+{
+  "previous": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-native-menu.noindex-r949brg3/menu-private-copy-6c2a.json",
+    "sha256": "09aef274401d6901fe16b21029f3f8d34a641f6a44d2b0a71b6067015daf9c71",
+    "bytes": 4583
+  },
+  "replacement": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/approved-inputs-menu-c6.json",
+    "sha256": "6eb44ae01a8e9d564733eb232439c2af3d7f3273182ccfca1d6c1d694e908659",
+    "bytes": 3741
+  },
+  "originalPreparedInstallation": {
+    "schema": "private-mac-installation-prepared-reference/v1",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-SyGfqC/transition.noindex/prepared-installation.json",
+    "sha256": "bb88e4343f9dc827f0a1a5e08e3b34bab5a5d3f1e2395773597ca3929cec7f5b",
+    "identity": {
+      "dev": 16777234,
+      "ino": 715465378,
+      "uid": 501,
+      "mode": 33152,
+      "size": 1603,
+      "mtimeMs": 1795800291200.7695,
+      "ctimeMs": 1795800291200.7695
+    }
+  },
+  "cleanupClaim": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-SyGfqC/transition.noindex/prepared-installation.claimed",
+    "sha256": "23e72257fdad0c79d01a03950d1b64ba2718c71797d5250590f1c06435ba619b",
+    "bytes": 65
+  },
+  "removal": {
+    "temporaryInstallRemoved": true,
+    "backupsRemoved": true,
+    "sourcePreserved": true
+  },
+  "previousAppLaunched": false,
+  "newAppPreserved": true
+}

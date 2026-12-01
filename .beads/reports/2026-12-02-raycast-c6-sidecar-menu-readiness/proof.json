@@ -1,0 +1,116 @@
+{
+  "schema": "tockteam-c6-sidecar-native-menu-readiness/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "package": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "bytes": 3795,
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  },
+  "stage": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/staged-menu-copy.json",
+    "bytes": 2330,
+    "sha256": "14707223c24283929b3fb2046211e0a4c6c2375258760f4c6acf23876d8578a8"
+  },
+  "preparedInputs": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/approved-inputs-menu-c6.json",
+    "bytes": 3741,
+    "sha256": "6eb44ae01a8e9d564733eb232439c2af3d7f3273182ccfca1d6c1d694e908659"
+  },
+  "sourceRelease": {
+    "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/proof.json",
+    "bytes": 5051,
+    "sha256": "8ab8d9e2d7f87214b17c67e002371d8e03ea9b5ff5dbfc5aadb87fdc6fa2819e"
+  },
+  "previousAcceptedSixInteractions": {
+    "path": ".beads/reports/2026-11-23-raycast-menu-interaction-decision/proof.json",
+    "bytes": 1076,
+    "sha256": "8ecc6556fd850b8e211734bcc5eb62d00b8c4a2dfa04c360976d3411031519b2"
+  },
+  "guide": {
+    "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/operator-guide.md",
+    "bytes": 1509,
+    "sha256": "a1362d67053cda953b81993a05bbab91bffe42c17ee41d348036a02cd199cbd7"
+  },
+  "attachments": [
+    {
+      "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/evidence/stage-processes.json",
+      "bytes": 2701,
+      "sha256": "23bd93f58da987cf27c9aaad79bad105895e32908c3c31bf68b341b349de54c1"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/evidence/file-check-processes.json",
+      "bytes": 2853,
+      "sha256": "8e29ec0a4acd76d39671aa856fff0b984d5d156cebfdb8e1395b4f21fdb409cf"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/evidence/staged-copy.json",
+      "bytes": 2330,
+      "sha256": "14707223c24283929b3fb2046211e0a4c6c2375258760f4c6acf23876d8578a8"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/evidence/file-check.json",
+      "bytes": 820,
+      "sha256": "1fa1116c0f581d27ee4fb75c59fea3b29ae2cbacdf148781d6274a968582987a"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/evidence/launcher-and-approval-inputs.json",
+      "bytes": 3741,
+      "sha256": "6eb44ae01a8e9d564733eb232439c2af3d7f3273182ccfca1d6c1d694e908659"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/evidence/launch-refusals.json",
+      "bytes": 1863,
+      "sha256": "87d0aee9f2a73af060a4b2a37cc4a0036778c03e45f382d5f0c4ed4f2348515d"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/evidence/previous-copy-retirement.json",
+      "bytes": 1451,
+      "sha256": "35305161073e7b75d659a4faacf741fe0b2636fabf85391c7b9cf42ea659b254"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/evidence/retirement-processes.json",
+      "bytes": 1749,
+      "sha256": "c2ef525462c8cc3ba106dfbd527a86c6ae8c58507f1e55764b0381363f6b6328"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/evidence/sidecar-menu-readiness.mjs",
+      "bytes": 1099,
+      "sha256": "c7845eb6cbc7659068352f0b45a612a91224ea34a451f48dd37c7de550c7b22c"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/evidence/sidecar-menu-readiness.test.mjs",
+      "bytes": 1854,
+      "sha256": "0fb71ae01d96b592a220d8c32b66a05bbc0e605aa21dec0132d64f4bfff73ea3"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/evidence/display-red.tap.gz",
+      "bytes": 686,
+      "sha256": "3a9bda1b06ac4e7a66dfe8b6f005a5416fd9e543980fa38be345fa4e4073248d"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/evidence/display-green.tap.gz",
+      "bytes": 343,
+      "sha256": "2574f37c435f922eb2d2a68014fe6c033525bb7a3e002da4cead35a2ace6ee4b"
+    }
+  ],
+  "stageProcesses": 10,
+  "verificationProcesses": 8,
+  "displayTestsPassed": 3,
+  "display": {
+    "name": "Sidecar Display",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  },
+  "macUnlocked": false,
+  "appLaunched": false,
+  "popupCaptured": false,
+  "physicalKeysObserved": false,
+  "voiceOverObserved": false,
+  "itemsClosed": 0,
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/report.md",
+    "bytes": 864,
+    "sha256": "bc823af9ccd64e42c3b625c2cf12682818df3900a420af4402b7dd496961f9c7"
+  }
+}
