@@ -1,0 +1,11 @@
+{
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "sourcePath": "src/user-raycast-menu-native.mm",
+  "sourceSha256": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+  "keyFunctionsSha256": "cdd2332bcc01aa0d29b3eda2f35d2a37614f2eab5568c4eb294ec4f5dd742d55",
+  "menuMethodSha256": "0414234408274d1e5fa1e44b80c5db4921c71f96f8dba22c4c2ea416032c99fa",
+  "reconcileSha256": "165e305e47f4e8c334bc2c71361f3db459b2e1cc1aa4ac8b6e1cfdb40cc7dcac",
+  "reconciliationHeaderSha256": "6907f47cc3bd24362267981bfa0223821f95203fd52898b80ad58c1f0ca3d329",
+  "programSha256": "05a1ae005506970d76b86fbf4c1f065005c5a49d4c6253222fc918258fdbfa26",
+  "purpose": "Local AppKit menu objects and unposted keyboard events. Menu target writes only to a recorder."
+}

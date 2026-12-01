@@ -7279,6 +7279,22 @@
       },
       "observation": "629 clause links point to 510 checked lines in 217 files. Four changed artwork anchors were rebound after review. All 250 cited cases have exact passing TAP records.",
       "limit": "Source and archived test readback. Physical, provider and normal release acceptance remain open."
+    },
+    "current-source-appkit-local-key-routing-d9fd": {
+      "sourceRevision": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "clauses": [
+        95,
+        96
+      ],
+      "tier": "appkit-offscreen-current-source",
+      "status": "verified-current-native-menu-key-routing",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-appkit-menu-key-routing/proof.json",
+        "bytes": 4396,
+        "sha256": "5d80bdc19ef48dfbd544fb0189639ac730bd87ac9ff8102e79db123f685ed066"
+      },
+      "observation": "38 offscreen AppKit checks, with 13 special keys and 17 action dispatches to the expected rows. Option alternate, disabled rows and replacement identity passed.",
+      "limit": "Detached menu objects with a local action-recorder target. Physical, live tracking and VoiceOver remain open."
     }
   },
   "clauses": [
@@ -14173,7 +14189,8 @@
         ]
       },
       "otherReceipts": [
-        "accepted-six-mac-menu-interactions"
+        "accepted-six-mac-menu-interactions",
+        "current-source-appkit-local-key-routing-d9fd"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14238,7 +14255,9 @@
           "current-color-menu"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "current-source-appkit-local-key-routing-d9fd"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [],

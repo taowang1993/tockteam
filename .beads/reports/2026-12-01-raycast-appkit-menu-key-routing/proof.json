@@ -1,0 +1,116 @@
+{
+  "schema": "tockteam-appkit-offscreen-menu-key-routing/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "macOS": "26.6.2",
+  "compiler": {
+    "tool": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "architecture": "arm64",
+    "precedingBuildExit": 0,
+    "correctedBuildExit": 0,
+    "args": [
+      "-std=c++17",
+      "-mmacosx-version-min=12.0",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O1",
+      "-fobjc-arc",
+      "-framework Foundation",
+      "-framework AppKit",
+      "-framework CoreGraphics",
+      "-sectcreate __TEXT __info_plist info.plist"
+    ]
+  },
+  "originalTerminals": {
+    "first": {
+      "sessionId": 59470,
+      "chunkId": "c9d6a3",
+      "exitCode": 2,
+      "consumed": true
+    },
+    "corrected": {
+      "sessionId": 36183,
+      "chunkId": "348216",
+      "exitCode": 0,
+      "consumed": true
+    }
+  },
+  "outcome": {
+    "passingChecks": 38,
+    "recordedDispatches": 17,
+    "specialKeys": 13,
+    "backgroundOnly": true,
+    "active": false,
+    "statusItemsCreated": 0,
+    "openedMenus": 0,
+    "postedGlobally": false
+  },
+  "firstRunLimit": "A detached menu matched the key equivalents. Without NSApplication there was no action dispatcher.",
+  "target": "Private local action recorder; source key translation, menu construction and row reconciliation are compiled without edits.",
+  "cleanup": {
+    "temporaryExecutablesRemoved": [
+      {
+        "path": "/private/var/tmp/tockteam-native-menu-local-keys.noindex-aERsnN/menu-cases",
+        "bytes": 93992,
+        "sha256": "c1b0edc54a88065899460590eba0bf0de4ff2fb5ae34b9711de6636fb0ad6504"
+      },
+      {
+        "path": "/private/var/tmp/tockteam-native-menu-local-keys.noindex-aERsnN/with-local-application/menu-cases",
+        "bytes": 94248,
+        "sha256": "8eca9b7d5357b90b7c229082e20c37a9ab97729d5eca70b56f3265f29379e607"
+      }
+    ],
+    "emptyCompilerCacheRemoved": true
+  },
+  "evidence": {
+    "without-appkit-dispatch.json": {
+      "path": ".beads/reports/2026-12-01-raycast-appkit-menu-key-routing/evidence/without-appkit-dispatch.json",
+      "bytes": 3937,
+      "sha256": "28d896180d68aecfb5f0a7ec9c39cb69d1ce87676af39eb3375fc25febfe1217"
+    },
+    "appkit-key-results.json": {
+      "path": ".beads/reports/2026-12-01-raycast-appkit-menu-key-routing/evidence/appkit-key-results.json",
+      "bytes": 5780,
+      "sha256": "7d726d93f95dab09513a72cc924910fdac29d44099d6bbd885b8cadb2606c38c"
+    },
+    "fixture-pins.json": {
+      "path": ".beads/reports/2026-12-01-raycast-appkit-menu-key-routing/evidence/fixture-pins.json",
+      "bytes": 766,
+      "sha256": "8ae8c3c2e13bc12ea1755fbeeff52a4db1ad87dec33495f6ec303f67b6d56950"
+    },
+    "user-raycast-menu-reconcile.h": {
+      "path": ".beads/reports/2026-12-01-raycast-appkit-menu-key-routing/evidence/user-raycast-menu-reconcile.h",
+      "bytes": 715,
+      "sha256": "6907f47cc3bd24362267981bfa0223821f95203fd52898b80ad58c1f0ca3d329"
+    },
+    "info.plist.gz": {
+      "path": ".beads/reports/2026-12-01-raycast-appkit-menu-key-routing/evidence/info.plist.gz",
+      "bytes": 277,
+      "sha256": "d7f2b56ad538a3413ea741f5dd12a3a5286d161c64044d93b7c1b77a482f1fb1",
+      "expandedBytes": 384,
+      "expandedSha256": "59d20f6c8951f2b3277a4b458ec71bcfd298d46893edaa0faa2011a9d83bc469"
+    },
+    "menu-cases.mm.gz": {
+      "path": ".beads/reports/2026-12-01-raycast-appkit-menu-key-routing/evidence/menu-cases.mm.gz",
+      "bytes": 4697,
+      "sha256": "94da248c954a3da0b4fa5c4b9341af4cc82a646db909fc8d53764845fce6eea4",
+      "expandedBytes": 15509,
+      "expandedSha256": "05a1ae005506970d76b86fbf4c1f065005c5a49d4c6253222fc918258fdbfa26"
+    }
+  },
+  "earlierLocalMenuProof": {
+    "revision": "9f5526106171e354f39d466116ad48e3b618cd69",
+    "path": ".beads/reports/2026-10-26-raycast-native-menu/native.json",
+    "bytes": 23465,
+    "sha256": "36239a8cb86853b4d8c3a87b68ff76dbf491699b602bc4795799c8ac961cf36b",
+    "keyCases": 15
+  },
+  "earlierSignedStartup": "e4cea399f6539f6d67a9707830e136facdc5b640",
+  "signedBundleExecutedInThisCheck": false,
+  "physicalKeysVerified": false,
+  "nativeTrackingVerified": false,
+  "spokenVoiceOverVerified": false,
+  "itemsClosed": 0,
+  "wholeGoalComplete": false
+}
