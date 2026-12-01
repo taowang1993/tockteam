@@ -1,0 +1,11 @@
+file:///private/var/tmp/tockteam-sidecar-menu-29422.noindex-wHTjnh/retirement-preparation/retire-c6-menu-copy-verified.mjs:138
+assert.ok(readdirSync(previousEvidenceRoot).every(name =>
+       ^
+
+ReferenceError: readdirSync is not defined
+    at file:///private/var/tmp/tockteam-sidecar-menu-29422.noindex-wHTjnh/retirement-preparation/retire-c6-menu-copy-verified.mjs:138:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.20.0

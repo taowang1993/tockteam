@@ -1,0 +1,18 @@
+{
+  "original": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-29422.noindex-wHTjnh/run-current-29422-menu-retirement-jG5NVQ/session.json",
+    "bytes": 1689,
+    "sha256": "37aa2848818cda4fa7b40f891b7dec1c5df8765601346b8ffcb2d2866667abf5"
+  },
+  "stderr": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-29422.noindex-wHTjnh/run-current-29422-menu-retirement-jG5NVQ/stderr.log",
+    "bytes": 596,
+    "sha256": "df4b20dcac7ca7ec6adde50ecef758e5ea1375f7f99ac1eb7ba9a32587fd3f8d"
+  },
+  "emptyPrivateTmpRemoved": true,
+  "failedBeforeRetirement": true,
+  "oldCopyWasIntact": true,
+  "oldCopyClaimWasAbsent": true,
+  "ownedGroupRetired": true,
+  "appLaunched": false
+}

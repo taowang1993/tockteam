@@ -1,0 +1,104 @@
+{
+  "previousReady": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/approved-inputs-menu-c6.json",
+    "sha256": "6eb44ae01a8e9d564733eb232439c2af3d7f3273182ccfca1d6c1d694e908659",
+    "bytes": 3741
+  },
+  "previousStage": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/staged-menu-copy.json",
+    "sha256": "14707223c24283929b3fb2046211e0a4c6c2375258760f4c6acf23876d8578a8",
+    "bytes": 2330
+  },
+  "originalPreparedReference": {
+    "schema": "private-mac-installation-prepared-reference/v1",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DprYM5/transition.noindex/prepared-installation.json",
+    "sha256": "88e358295764f38a037d814b31511b87175294b016fbab880267aee5e69e03b8",
+    "identity": {
+      "dev": 16777234,
+      "ino": 760846647,
+      "uid": 501,
+      "mode": 33152,
+      "size": 1515,
+      "mtimeMs": 1796141986329.6238,
+      "ctimeMs": 1796141986329.6238
+    }
+  },
+  "originalPreparedReferenceFile": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/installation-native-menu.json",
+    "sha256": "f23e496e67a46afc3d985c2f3a0f059757836323a5e5311bfee293b0d78a321b",
+    "bytes": 469
+  },
+  "originalPreparedMetadata": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DprYM5/transition.noindex/prepared-installation.json",
+    "sha256": "88e358295764f38a037d814b31511b87175294b016fbab880267aee5e69e03b8",
+    "bytes": 1515
+  },
+  "replacement": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-29422.noindex-wHTjnh/approved-inputs-menu-29422.json",
+    "sha256": "64f6aff1c834337ffd32ea1532eb0f0afb8faa5bf5eb9e3874a5653ddb79d16a",
+    "bytes": 3977
+  },
+  "originalVerifierSession": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-29422.noindex-wHTjnh/run-current-29422-menu-file-check-nvccef/session.json",
+    "sha256": "5256ee15bb4d03c66401507d26e3917a7ae3977603bb38a7ee5a52d26e394b43",
+    "bytes": 3470
+  },
+  "verifierOutputReceipt": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-29422.noindex-wHTjnh/approved-inputs-menu-29422.json",
+    "bytes": 3977,
+    "sha256": "64f6aff1c834337ffd32ea1532eb0f0afb8faa5bf5eb9e3874a5653ddb79d16a"
+  },
+  "cleanupClaim": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DprYM5/transition.noindex/prepared-installation.claimed",
+    "sha256": "f75d9c6bc48f6600fe1de18ad2e79314ece6865751855c7e2dc4452b4926ce77",
+    "bytes": 65
+  },
+  "removal": {
+    "temporaryInstallRemoved": true,
+    "backupsRemoved": true,
+    "sourcePreserved": true
+  },
+  "previousAppLaunched": false,
+  "newAppPreserved": true,
+  "originalSourcePreserved": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app",
+    "identity": {
+      "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app",
+      "kind": "directory",
+      "dev": "16777234",
+      "ino": "757038098",
+      "mode": "16877",
+      "uid": "501",
+      "gid": "20"
+    }
+  },
+  "unrelatedIpadCopyPreserved": {
+    "stage": {
+      "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/verified-stage.json",
+      "sha256": "e7e17cd4b35893ee6a7c234a2d28eb49d1ab23fe83cbf2b588ce072b877f6b51",
+      "bytes": 6176
+    },
+    "installationReference": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-GY30uC/transition.noindex/prepared-installation.json",
+      "sha256": "7f42a28679ed569baa3c664beb028a96521bda151dedc5bcbe9c0c164f6f588b",
+      "bytes": 1536
+    },
+    "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-GY30uC/transition.noindex/Applications/TockTeam Desktop.app",
+    "appIdentity": {
+      "dev": 16777234,
+      "ino": 766782633,
+      "uid": 501,
+      "mode": 16877
+    },
+    "appDirectoryIdentity": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-GY30uC/transition.noindex/Applications/TockTeam Desktop.app",
+      "kind": "directory",
+      "dev": "16777234",
+      "ino": "766782633",
+      "mode": "16877",
+      "uid": "501",
+      "gid": "20"
+    },
+    "claimAbsent": true
+  }
+}

@@ -7664,6 +7664,24 @@
       ],
       "observation": "The partial progress reader matches current supervisor configuration and both supported Sidecar labels. The current staged file binding and 15 fixture checks passed.",
       "limit": "A real visit requires fresh approval and the remaining physical keyboard and native Calendar evidence."
+    },
+    "current-29422-sidecar-native-menu-readiness": {
+      "sourceRevision": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "tier": "file-only-preparation",
+      "status": "file-verified-unclaimed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/proof.json",
+        "bytes": 5122,
+        "sha256": "f6aaeb42a8db3910af6309b96fab2293920ac13061fdefc6efbdac0b17553b70"
+      },
+      "clauses": [
+        94,
+        95,
+        96,
+        130
+      ],
+      "observation": "The current signed Sidecar copy passed preparation, launch refusal and popup selection self-tests. The prior unopened copy was retired after verification. Six earlier accepted interactions carry forward.",
+      "limit": "Live physical keys, spoken VoiceOver, returned focus and popup verification remain open. Foreground launch and popup capture each require their own approval."
     }
   },
   "clauses": [
@@ -14531,7 +14549,9 @@
           "current-color-menu"
         ]
       },
-      "otherReceipts": [],
+      "otherReceipts": [
+        "current-29422-sidecar-native-menu-readiness"
+      ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
       "historicalNonSourceGates": [
@@ -14600,7 +14620,8 @@
       },
       "otherReceipts": [
         "accepted-six-mac-menu-interactions",
-        "current-source-appkit-local-key-routing-d9fd"
+        "current-source-appkit-local-key-routing-d9fd",
+        "current-29422-sidecar-native-menu-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14666,7 +14687,8 @@
         ]
       },
       "otherReceipts": [
-        "current-source-appkit-local-key-routing-d9fd"
+        "current-source-appkit-local-key-routing-d9fd",
+        "current-29422-sidecar-native-menu-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17684,7 +17706,8 @@
         "current-c6c4-source-and-citation-release-evidence",
         "current-29422-source-notices-and-release-evidence",
         "current-29422-ipad-keyboard-preparation",
-        "current-29422-ipad-timed-out-progress-recovery"
+        "current-29422-ipad-timed-out-progress-recovery",
+        "current-29422-sidecar-native-menu-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -22774,6 +22797,19 @@
       },
       "verifiedCases": 15,
       "newLiveEvidence": false,
+      "wholeGoalComplete": false
+    },
+    "currentNativeMenuSidecar29422": {
+      "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "proof": {
+        "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/proof.json",
+        "bytes": 5122,
+        "sha256": "f6aaeb42a8db3910af6309b96fab2293920ac13061fdefc6efbdac0b17553b70"
+      },
+      "checkedPins": 65,
+      "displayTestsPassed": 3,
+      "appLaunched": false,
+      "popupCaptured": false,
       "wholeGoalComplete": false
     }
   },

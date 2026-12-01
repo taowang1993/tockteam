@@ -1,0 +1,119 @@
+{
+  "schema": "tockteam-29422-sidecar-native-menu-readiness/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/report.md",
+    "bytes": 1087,
+    "sha256": "0a8edacb507df95b1e6ab94fa803002f46dd672151429d0b06ef7ec97b6d6ead"
+  },
+  "guide": {
+    "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/operator-guide.md",
+    "bytes": 1509,
+    "sha256": "a1362d67053cda953b81993a05bbab91bffe42c17ee41d348036a02cd199cbd7"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/signed-package.json",
+    "bytes": 3775,
+    "sha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613"
+  },
+  "stage": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-29422.noindex-wHTjnh/staged-menu-copy.json",
+    "bytes": 2327,
+    "sha256": "0264525b624bcfa8033248e76d33e043f6e900e948a8651f0a6ba7a681fcdd26"
+  },
+  "ready": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-29422.noindex-wHTjnh/approved-inputs-menu-29422.json",
+    "bytes": 3977,
+    "sha256": "64f6aff1c834337ffd32ea1532eb0f0afb8faa5bf5eb9e3874a5653ddb79d16a"
+  },
+  "previousReadiness": {
+    "path": ".beads/reports/2026-12-02-raycast-c6-sidecar-menu-readiness/proof.json",
+    "bytes": 4747,
+    "sha256": "b5786ba43660a55092a312c3d424d9e4f8c46fb638d47dd6914175fa3ba6f8c4"
+  },
+  "acceptedSixInteractions": {
+    "path": ".beads/reports/2026-11-23-raycast-menu-interaction-decision/proof.json",
+    "bytes": 1076,
+    "sha256": "8ecc6556fd850b8e211734bcc5eb62d00b8c4a2dfa04c360976d3411031519b2"
+  },
+  "checkedPins": 65,
+  "displayTestsPassed": 3,
+  "observedDisplay": {
+    "name": "Sidecar Display",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  },
+  "macUnlocked": false,
+  "needsFreshForegroundApproval": true,
+  "popupNeedsSeparateScope": true,
+  "physicalKeysObserved": false,
+  "voiceOverObserved": false,
+  "popupCaptured": false,
+  "appLaunched": false,
+  "copyClaimed": false,
+  "itemsClosed": 0,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "stageProcess": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/evidence/stage-processes.json",
+      "bytes": 2100,
+      "sha256": "86d8b50cfec252e950ac79eeed357e4c6870fa9fe04dd3c2b525394cf1dbd597"
+    },
+    "verificationProcess": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/evidence/file-check-processes.json",
+      "bytes": 3470,
+      "sha256": "5256ee15bb4d03c66401507d26e3917a7ae3977603bb38a7ee5a52d26e394b43"
+    },
+    "stage": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/evidence/staged-copy.json",
+      "bytes": 2327,
+      "sha256": "0264525b624bcfa8033248e76d33e043f6e900e948a8651f0a6ba7a681fcdd26"
+    },
+    "ready": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/evidence/launcher-and-approval-inputs.json",
+      "bytes": 3977,
+      "sha256": "64f6aff1c834337ffd32ea1532eb0f0afb8faa5bf5eb9e3874a5653ddb79d16a"
+    },
+    "fileCheck": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/evidence/file-check.json",
+      "bytes": 828,
+      "sha256": "309e8a10a2def3c5d561dabf00752ddc934c9c273e23bb8be2b23b9cab368261"
+    },
+    "launchRefusals": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/evidence/launch-refusals.json",
+      "bytes": 1872,
+      "sha256": "b42c4f6654e5a50ecbeb23fc7933e659d1195c91c7b100ff6435acc0becbf4bf"
+    },
+    "displayCases": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/evidence/display-green.tap.gz",
+      "bytes": 339,
+      "sha256": "aa7ca02a489532216cc841164c620f0e5d2c45675dcc8351468156a27eca1efd"
+    },
+    "retirement": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/evidence/previous-copy-retirement.json",
+      "bytes": 4247,
+      "sha256": "552e80d093e9acd65127685164de2107f5ff0b364310899ff5586997d1e1984f"
+    },
+    "retirementProcess": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/evidence/retirement-processes.json",
+      "bytes": 1940,
+      "sha256": "17a2adb5846031bbaafd24b40311b529f9a9d49de9d01fece4109c0ed0642216"
+    },
+    "firstAttemptRecovery": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/evidence/first-retirement-attempt-recovery.json",
+      "bytes": 680,
+      "sha256": "d8b95ff1da76ecc9390093d54511048cdb99204035dc1d890bdf8759c9e1021a"
+    },
+    "firstAttemptProcess": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/evidence/first-retirement-attempt-processes.json",
+      "bytes": 1689,
+      "sha256": "37aa2848818cda4fa7b40f891b7dec1c5df8765601346b8ffcb2d2866667abf5"
+    },
+    "firstAttemptError": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-sidecar-menu-readiness/evidence/first-retirement-attempt.stderr",
+      "bytes": 596,
+      "sha256": "df4b20dcac7ca7ec6adde50ecef758e5ea1375f7f99ac1eb7ba9a32587fd3f8d"
+    }
+  }
+}
