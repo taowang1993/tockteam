@@ -1,0 +1,14 @@
+{
+  "attempt": {
+    "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-placement-related-checks-fHjgep/session.json",
+    "bytes": 5698,
+    "sha256": "2988120412f2f5a0bf41b5193aae752c722607a8dfbd5b22268bd94b57fad347"
+  },
+  "missingTrackedDependency": {
+    "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/source/.pi/extensions/verification.ts",
+    "bytes": 1554,
+    "sha256": "7730495dcd85fee833822a8b9d657f11a94bced1892369bf8a3201a39a3d2baf"
+  },
+  "testsPassed": 117,
+  "privateTemporaryRootRemoved": true
+}

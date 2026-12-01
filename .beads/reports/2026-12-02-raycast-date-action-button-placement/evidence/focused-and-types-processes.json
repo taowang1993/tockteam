@@ -1,0 +1,148 @@
+{
+  "phase": "date-placement-related-checks",
+  "configDigest": "0a161a428c81bd1a166f1013d0e37a206653d0c03797de15dfbf0d4e4a640518",
+  "worker": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-related-date-checks.mjs",
+  "workerSha256": "49866276595a32e5feeb8aaf1193e6e77f482c24a593c6283a2fab528bf198d1",
+  "arguments": [],
+  "started": "2026-12-01T23:53:49.867Z",
+  "ended": "2026-12-01T23:54:00.696Z",
+  "folder": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-placement-related-checks-A7CuoV",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-w4inCp",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 17,
+  "actors": [
+    {
+      "pid": 77731,
+      "ppid": 77722,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:49 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 77734,
+      "ppid": 77731,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:49 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 77735,
+      "ppid": 77734,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:49 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 77736,
+      "ppid": 77734,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:49 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 77737,
+      "ppid": 77734,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:49 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 77738,
+      "ppid": 77734,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:49 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 77743,
+      "ppid": 77738,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:50 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 77748,
+      "ppid": 77738,
+      "pgid": 77748,
+      "start": "Wed Dec  2 07:53:50 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 77749,
+      "ppid": 77734,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:50 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 77750,
+      "ppid": 77734,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:50 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 77751,
+      "ppid": 77738,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:50 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 77758,
+      "ppid": 77734,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:51 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 77761,
+      "ppid": 77734,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:51 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 77763,
+      "ppid": 77750,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:51 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 77766,
+      "ppid": 77734,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:51 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 77767,
+      "ppid": 77750,
+      "pgid": 77767,
+      "start": "Wed Dec  2 07:53:51 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 77777,
+      "ppid": 77731,
+      "pgid": 77731,
+      "start": "Wed Dec  2 07:53:52 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-placement-related-checks-A7CuoV/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-placement-related-checks-A7CuoV/stderr.log"
+}

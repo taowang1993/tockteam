@@ -1,0 +1,218 @@
+{
+  "schema": "tockteam-action-date-popup-placement/v1",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "baseline": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/report.md",
+    "bytes": 1943,
+    "sha256": "671321192ff3d5d5b365318b0053fca491717198c11be0638f95421f35dd8f2a"
+  },
+  "screenshot": {
+    "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/action-timed-suggestion.png",
+    "bytes": 590250,
+    "sha256": "297dffb653666f5e5e4e1314b6b120a2676976663ce5dd746261f0d9f5dc1e96"
+  },
+  "sourceChanges": [
+    {
+      "path": "scripts/raycast-date-controls-proof-scene.mjs",
+      "bytes": 29675,
+      "sha256": "c17f40fe55851aa16bce4b84a33655703ff3dced046063265cd5b1f8a260e7c7"
+    },
+    {
+      "path": "src/user-raycast-date-renderer.ts",
+      "bytes": 16268,
+      "sha256": "bf59cfe9fadb4041fbcb8f5ec1388d246eff119725cca22216265129dfef65d5"
+    },
+    {
+      "path": "src/user-raycast-field-popup.ts",
+      "bytes": 1259,
+      "sha256": "b692b7a79da1f14d0e215c378754baa4c0f5eed3f2954a04c666982f51fa716a"
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "bytes": 159683,
+      "sha256": "67cacf9a26b9e0349f28da40f99dd32cd2bb80c51879b49206d11e7d3bb02adf"
+    }
+  ],
+  "rebuiltRenderer": {
+    "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/rebuilt-launcher.js",
+    "bytes": 1192285,
+    "sha256": "50a39ba473267f3ad50c171d7fc4ef6d5950e0830c13fa544ad5de667197585c"
+  },
+  "signedBaseline": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37362498,
+    "sha256": "e29c231dc696764604fcebebb6a09f9a68fb5ccce2dd7f17cb513d57260ed661",
+    "headerSha256": "bee4e9eb695281d3a1778f513319cf3fd79b7faf803cee5229b2193ef3c38f37"
+  },
+  "workerProduct": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "referenceComparison": {
+    "viewport": [
+      750,
+      475,
+      2
+    ],
+    "blockedButtonCentresBefore": 3,
+    "blockedButtonCentresAfter": 0
+  },
+  "cancelRestoredFocus": true,
+  "callbackBeforeSelection": 0,
+  "exactTimedCallbacks": 1,
+  "passed": 117,
+  "typesPassed": true,
+  "review": {
+    "simplification": true,
+    "security": true,
+    "performance": true,
+    "materialFindings": 0
+  },
+  "nativePopoverVerified": false,
+  "physicalKeyboardObserved": false,
+  "signedRebuildPending": true,
+  "itemsClosed": 0,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "red": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-baseline.json",
+      "bytes": 6255,
+      "sha256": "6303b63d189d89cf056c5a3a79b10a6539c2c73a9e1300698c2b5cb57706e3b7"
+    },
+    "green": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/source-fixed.json",
+      "bytes": 7164,
+      "sha256": "189a15cdbaaccd80d9334d86e67c3a9d770be39cff35779732b38eaf56bec75b"
+    },
+    "redMonitor": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-baseline-processes.json",
+      "bytes": 3110,
+      "sha256": "78fc382b6774baa344d041ba8f851801691af663c46d0d72c77e00ba93b2091a"
+    },
+    "greenMonitor": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/source-fixed-processes.json",
+      "bytes": 3094,
+      "sha256": "66527048bc95455ace8901ec378c529c68234925cbb8f89ed9ef43b05eb497d5"
+    },
+    "redLog": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-baseline.stdout.gz",
+        "bytes": 731,
+        "sha256": "388f4d66b2461ee0ad247c71a9412072c82d557dfe1a8d15e594c97e0b554582"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-signed-overlap-baseline-m0euct/stdout.log",
+        "bytes": 1394,
+        "sha256": "581bf9f6e82d69fa9278328b9dead5012eb44e97ff3fa3fa1a8dbfd38b3f48d7"
+      }
+    },
+    "greenLog": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/source-fixed.stdout.gz",
+        "bytes": 418,
+        "sha256": "54b405f5c5f62f490a1196674d351e088a3a41058d567509412ac25eceee98c4"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-source-overlap-fixed-lYzcnt/stdout.log",
+        "bytes": 581,
+        "sha256": "6750a0f49c1cafb9d1c579982a6d4a16cc6d279496b8785a1c812ebca723009f"
+      }
+    },
+    "earlierAttempts": [
+      {
+        "session": {
+          "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/initial-browser-1-processes.json",
+          "bytes": 2833,
+          "sha256": "eee71d124280cbdf94f6cb7780b5492cddf1d5c7481ed98f984ea73cda1e6884"
+        },
+        "stdout": {
+          "file": {
+            "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/initial-browser-1.stdout.gz",
+            "bytes": 506,
+            "sha256": "ef167985c19ebd67aa4b88149f44ea2c6f1032d6b30be506bb79a0df8422b03d"
+          },
+          "original": {
+            "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-signed-overlap-baseline-sxu6PR/stdout.log",
+            "bytes": 935,
+            "sha256": "6a9204e581d3d36fcf36de5fa59a88e283ff74749afac42525621989dc445c0e"
+          }
+        }
+      },
+      {
+        "session": {
+          "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/initial-browser-2-processes.json",
+          "bytes": 3258,
+          "sha256": "12db2feca3b92df1fadce30d9704f51abf759fb3c6a219da0416b8f27fda7ac4"
+        },
+        "stdout": {
+          "file": {
+            "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/initial-browser-2.stdout.gz",
+            "bytes": 598,
+            "sha256": "5272909d2cdabe02c97da90d71c4e8ff5112dc9bc8bf69bec35d4fcc08ff1a07"
+          },
+          "original": {
+            "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-signed-overlap-baseline-1foK59/stdout.log",
+            "bytes": 1094,
+            "sha256": "4da132924b10331261bd45f89b2bf32d5f0e500115dec89b1616f5071d381bb3"
+          }
+        }
+      }
+    ],
+    "suiteMonitor": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/focused-and-types-processes.json",
+      "bytes": 5431,
+      "sha256": "d8284f415b5af753453d6a744f261570e9129ee851b3e747df1a1c78fde1695a"
+    },
+    "suiteLog": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/focused-and-types.stdout.gz",
+        "bytes": 5068,
+        "sha256": "11eeeda623fbb62aadf706e3c00b7d21553ddc0f19d3a04ca2a1b1c361b1c512"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-placement-related-checks-A7CuoV/stdout.log",
+        "bytes": 14244,
+        "sha256": "4ed00f0a45cd29e6bc9e07c6b48adfe1921a3ca48fad08992ceb6789c0f12d97"
+      }
+    },
+    "initialTypeFailure": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/initial-typecheck.stdout.gz",
+        "bytes": 5019,
+        "sha256": "16a17c5e49e32b7f2f08e2d04f958bc3b8a1cfbcd6e8b5e82735d1c0360b1804"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-placement-related-checks-fHjgep/stdout.log",
+        "bytes": 13772,
+        "sha256": "c80f94439ac39df8aa60021016203bebbeb140a27d60f5cb6febefa020aa7640"
+      }
+    },
+    "initialTypeCleanup": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/initial-typecheck-recovery.json",
+      "bytes": 571,
+      "sha256": "da43a07d5d063b59c43241aa4326cb1db6ca519eef6a4a0c0050902b409a1d0c"
+    },
+    "redRunner": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/baseline-browser-runner.mjs.gz",
+        "bytes": 7667,
+        "sha256": "5ae3ea2a9f11647a2a87c7e0d12962da45f072783746b76ea011255726177023"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/check-date-action-controls-pointer.mjs",
+        "bytes": 20771,
+        "sha256": "97de8fd271795abb4123e91d8b413d534d9cb6701b8cc119ac159f4dc894722a"
+      }
+    },
+    "greenRunner": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/source-browser-runner.mjs.gz",
+        "bytes": 8496,
+        "sha256": "297a5451337a14b158081f5609a8eb897bda52d27e7a7f9e2a5c777fe372c972"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/check-date-action-controls-source.mjs",
+        "bytes": 24178,
+        "sha256": "b6970a043027a248eba5963bb64f71de172b6720d418d153ba939de240788394"
+      }
+    }
+  }
+}

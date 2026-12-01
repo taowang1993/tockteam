@@ -7682,6 +7682,24 @@
       ],
       "observation": "The current signed Sidecar copy passed preparation, launch refusal and popup selection self-tests. The prior unopened copy was retired after verification. Six earlier accepted interactions carry forward.",
       "limit": "Live physical keys, spoken VoiceOver, returned focus and popup verification remain open. Foreground launch and popup capture each require their own approval."
+    },
+    "action-date-popup-button-placement": {
+      "sourceRevision": "e52fc640017c410c764074b07173d201e064237b",
+      "tier": "source-and-packaged-worker-browser-proof",
+      "status": "verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/proof.json",
+        "bytes": 9066,
+        "sha256": "7984bc108251a0bf49ed748e819a179321df4fe70b458abef7f1ae6199b10581"
+      },
+      "clauses": [
+        29,
+        30,
+        42,
+        130
+      ],
+      "observation": "The exact signed baseline reproduced obscured Action Date buttons. The rebuilt renderer kept button positions reachable, Cancel restored focus, and one 10:00 AM callback reached the packaged worker.",
+      "limit": "The original package predates this renderer change. Live native calendar, hands-on and final release acceptance remain open."
     }
   },
   "clauses": [
@@ -9716,7 +9734,8 @@
         "current-dd11-ipad-focus-preparation",
         "numeric-date-escape-current-installed-electron",
         "current-29422-ipad-keyboard-preparation",
-        "current-29422-ipad-timed-out-progress-recovery"
+        "current-29422-ipad-timed-out-progress-recovery",
+        "action-date-popup-button-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9808,7 +9827,8 @@
         "numeric-date-escape-current-installed-electron",
         "current-signed-date-phrases-and-numeric-escape-d9fd",
         "current-29422-ipad-keyboard-preparation",
-        "current-29422-ipad-timed-out-progress-recovery"
+        "current-29422-ipad-timed-out-progress-recovery",
+        "action-date-popup-button-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10665,7 +10685,8 @@
         "numeric-date-escape-current-installed-electron",
         "current-signed-date-phrases-and-numeric-escape-d9fd",
         "current-29422-ipad-keyboard-preparation",
-        "current-29422-ipad-timed-out-progress-recovery"
+        "current-29422-ipad-timed-out-progress-recovery",
+        "action-date-popup-button-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17707,7 +17728,8 @@
         "current-29422-source-notices-and-release-evidence",
         "current-29422-ipad-keyboard-preparation",
         "current-29422-ipad-timed-out-progress-recovery",
-        "current-29422-sidecar-native-menu-readiness"
+        "current-29422-sidecar-native-menu-readiness",
+        "action-date-popup-button-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -22810,6 +22832,18 @@
       "displayTestsPassed": 3,
       "appLaunched": false,
       "popupCaptured": false,
+      "wholeGoalComplete": false
+    },
+    "currentActionDateFooterPlacement": {
+      "product": "e52fc640017c410c764074b07173d201e064237b",
+      "baseline": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "proof": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/proof.json",
+        "bytes": 9066,
+        "sha256": "7984bc108251a0bf49ed748e819a179321df4fe70b458abef7f1ae6199b10581"
+      },
+      "signedRebuildPending": true,
+      "physicalKeyboardObserved": false,
       "wholeGoalComplete": false
     }
   },

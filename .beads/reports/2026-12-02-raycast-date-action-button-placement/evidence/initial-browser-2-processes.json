@@ -1,0 +1,94 @@
+{
+  "phase": "signed-overlap-baseline",
+  "configDigest": "ebfe1c27bc48ee1259bdebcbda678a4abdb7bfeb3643d64f8fdd4e543b906714",
+  "worker": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/check-date-action-controls-multi-action.mjs",
+  "workerSha256": "cc51b6851df3103687a17523872f15b84b891ca71e2360094d82a47d36a7bd6d",
+  "arguments": [
+    "signed-overlap-baseline"
+  ],
+  "started": "2026-12-01T23:48:18.640Z",
+  "ended": "2026-12-01T23:48:19.907Z",
+  "folder": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-signed-overlap-baseline-1foK59",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-r0NhcO",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 9,
+  "actors": [
+    {
+      "pid": 77225,
+      "ppid": 77216,
+      "pgid": 77225,
+      "start": "Wed Dec  2 07:48:18 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 77229,
+      "ppid": 77225,
+      "pgid": 77225,
+      "start": "Wed Dec  2 07:48:18 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 77231,
+      "ppid": 77225,
+      "pgid": 77225,
+      "start": "Wed Dec  2 07:48:19 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 77233,
+      "ppid": 77225,
+      "pgid": 77233,
+      "start": "Wed Dec  2 07:48:19 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 77235,
+      "ppid": 77225,
+      "pgid": 77235,
+      "start": "Wed Dec  2 07:48:19 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 77236,
+      "ppid": 77235,
+      "pgid": 77235,
+      "start": "Wed Dec  2 07:48:19 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 77237,
+      "ppid": 77235,
+      "pgid": 77235,
+      "start": "Wed Dec  2 07:48:19 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 77238,
+      "ppid": 77235,
+      "pgid": 77235,
+      "start": "Wed Dec  2 07:48:19 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 77244,
+      "ppid": 77225,
+      "pgid": 77225,
+      "start": "Wed Dec  2 07:48:19 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-signed-overlap-baseline-1foK59/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-signed-overlap-baseline-1foK59/stderr.log"
+}
