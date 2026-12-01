@@ -1,0 +1,68 @@
+{
+  "schema": "tockteam-current-command-link-file-inputs/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "cold": {
+    "runner": {
+      "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/cold-current/run-cold-lifecycle.mjs",
+      "sha256": "f16b54535663e53879d07b4f381b15c324a388c1e34fd74eaca248b5fb5ee848"
+    },
+    "plan": {
+      "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/cold-current/plan-macos-uid.json",
+      "sha256": "e8817a0cd6ab13dca55d06baee739377a685f32c3d4d493535727db687cea015"
+    }
+  },
+  "warm": {
+    "supervisor": {
+      "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/supervise-warm-command-link-resumable.mjs",
+      "sha256": "a45910257bb98b79a97c9a65444309f89f01efcd8451c35252cc587f417a5c6b"
+    },
+    "runner": {
+      "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/warm-command-link.mjs",
+      "sha256": "0174fa00fb2fe34ee066bf74b57ccd82afbe95d0608e6be9bf499b3b20187aff"
+    },
+    "config": {
+      "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/warm-config.json",
+      "sha256": "3ea6112f3cefb9d7da6dcf3c4f8f9711ed98678390ddc15b7721b44e578ca4fc"
+    }
+  },
+  "packageReceipt": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "bytes": 3795,
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  },
+  "handlerObserver": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/scheme-handler-receipts.noindex-Gpfnox/scheme-handlers",
+    "sha256": "22e63708c39b60612c71d2ac9d7252b9c9fadfc8044f463b4c1ff9ecf6dd45c7"
+  },
+  "journal": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/command-link-phases-resumable.mjs",
+    "sha256": "eb4348e8a9e0f1fdeb780c302604f366ea44022507e5293cb67baa577084f1e9"
+  },
+  "admission": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/command-link-admission-resumable.mjs",
+    "sha256": "a69e2e0f7c24f0f7b164d7ec200fcabed0c753fb8351ab581ec152ffdff0639f"
+  },
+  "currentEvidence": {
+    "topic": "3dad43aa6a19d0edbee8692b0adb426cb5dbad69",
+    "sourceProof": {
+      "path": ".beads/reports/2026-12-01-raycast-destructive-action-icon-color/proof.json",
+      "bytes": 3753,
+      "sha256": "7143b65ac42e00e60daba597a83481ccb3e70a8ba209ffa4046597fd03a4bee6"
+    },
+    "acceptedBuild": {
+      "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/accepted-build.json",
+      "bytes": 41978,
+      "sha256": "108444c044168a268567595e53be58ff76f6a3ce885b20713598f2c7cf4a254c"
+    },
+    "packageReceipt": {
+      "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+      "bytes": 3795,
+      "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+    },
+    "baseReceipt": {
+      "path": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/signed-package.json",
+      "sha256": "0b4cf6b88635a57cb0c1de9ed4c551b8b8c8a1ced8f0d63f0e69726f78c29073"
+    }
+  }
+}

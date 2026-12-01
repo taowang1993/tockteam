@@ -1,0 +1,73 @@
+{
+  "schema": "tockteam-resumable-command-links-readiness/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "package": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "bytes": 3795,
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  },
+  "pair": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/pair-inputs-resumable.json",
+    "bytes": 3436,
+    "sha256": "8ca392f95365cd7fca0f1de415beac75d9a128fd25ebfe23b7ac046a8a45d135"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/run-command-link-pair-resumable.mjs",
+    "bytes": 22504,
+    "sha256": "87e16d2d97434e682d9b509e9a4762c6af4ce996506abb4b529010ebe751ac5f"
+  },
+  "journal": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/command-link-phases-resumable.mjs",
+    "bytes": 3086,
+    "sha256": "eb4348e8a9e0f1fdeb780c302604f366ea44022507e5293cb67baa577084f1e9"
+  },
+  "admission": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/command-link-admission-resumable.mjs",
+    "bytes": 4860,
+    "sha256": "a69e2e0f7c24f0f7b164d7ec200fcabed0c753fb8351ab581ec152ffdff0639f"
+  },
+  "warm": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/supervise-warm-command-link-resumable.mjs",
+    "bytes": 13945,
+    "sha256": "a45910257bb98b79a97c9a65444309f89f01efcd8451c35252cc587f417a5c6b"
+  },
+  "fileReadiness": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/file-check-hFK699/file-readiness.json",
+    "bytes": 1632,
+    "sha256": "27f1bd4d21c38618a961bbf223daaf89904f4a24dddec6d24220c1042a057112"
+  },
+  "previousReadiness": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/file-check-PUbaQ1/file-readiness.json",
+    "bytes": 1622,
+    "sha256": "eeffe576166351f2178e45adfbd938aa9ab43c3cd5a3163ec9f35a8ca43cb238"
+  },
+  "tests": {
+    "path": "/private/var/tmp/tockteam-command-link-resume.noindex-tWRn5N/recovery-focused.tap",
+    "bytes": 1527,
+    "sha256": "17bcf3757f384cdfbe66a2074bfa5eed27deca15b545e794280103df680a41ce"
+  },
+  "previousTests": {
+    "path": "/private/var/tmp/tockteam-command-link-resume.noindex-tWRn5N/recovery-inherited.tap",
+    "bytes": 1283,
+    "sha256": "aec11fc38169c52e9452f28a0f859bd4290c1090e9e9eb53a1d3f0665d6e2daf"
+  },
+  "red": {
+    "path": "/private/var/tmp/tockteam-command-link-resume.noindex-tWRn5N/cold-resume-red.tap",
+    "bytes": 1425,
+    "sha256": "ab079a7c144e74b250d1361ff2b50622a6d04137aed5e12c9c230d635126c058"
+  },
+  "negativeResume": {
+    "path": "/private/var/tmp/tockteam-command-link-resume.noindex-tWRn5N/missing-prior-receipt.stderr",
+    "bytes": 575,
+    "sha256": "65fa780125e1cd7eae20c95556382c2e222bacbcdb657b2836fd2f5e967779bf"
+  },
+  "appLaunched": false,
+  "linkDelivered": false,
+  "approvalConsumed": false,
+  "ownedCopyCreated": false,
+  "freshWarmOnlyApproval": true,
+  "retainsVerifiedCleanCold": true,
+  "requiresSameHandlerBaseline": true,
+  "noPriorResultPromoted": true,
+  "itemsClosed": 0
+}

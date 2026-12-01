@@ -1,0 +1,125 @@
+{
+  "schema": "tockteam-command-link-recovery-publication/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "package": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "bytes": 3795,
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  },
+  "previous": {
+    "commit": "1cf26f556a0195954648562048922590790ef35f",
+    "proof": {
+      "path": ".beads/reports/2026-12-02-raycast-c6-ordinary-native-readiness/proof.json",
+      "bytes": 3751,
+      "sha256": "6d4ee11a09c2a27c6454bfc22370d9fc39421f46597558757d4d476f0c5af75c"
+    },
+    "fileReadiness": {
+      "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/file-check-PUbaQ1/file-readiness.json",
+      "bytes": 1622,
+      "sha256": "eeffe576166351f2178e45adfbd938aa9ab43c3cd5a3163ec9f35a8ca43cb238"
+    }
+  },
+  "terminal": {
+    "path": "/private/var/tmp/tockteam-command-link-resume.noindex-tWRn5N/run-verify-command-link-resume-vwbnYX/session.json",
+    "bytes": 8185,
+    "sha256": "e4b33c05a0aff81a85de65b0e95045fbbe0e242b55a73ebbabfe6aa87314cde9"
+  },
+  "readiness": {
+    "path": "/private/var/tmp/tockteam-command-link-resume.noindex-tWRn5N/verified-command-link-resume.json",
+    "bytes": 3190,
+    "sha256": "c19cb866c9c46cc0e3f868b07d99b7ac7461c77085b501007e56677e00898e93"
+  },
+  "filesPassed": 2,
+  "defaultHandlersMatchedDuringFileCheck": true,
+  "tests": {
+    "regressionFailedBefore": 1,
+    "focusedPassed": 6,
+    "inheritedPassed": 5
+  },
+  "liveDeliveries": 0,
+  "itemsClosed": 0,
+  "liveHandlerComparison": false,
+  "approvalConsumed": false,
+  "attachments": [
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/verification-processes.json",
+      "bytes": 8185,
+      "sha256": "e4b33c05a0aff81a85de65b0e95045fbbe0e242b55a73ebbabfe6aa87314cde9"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/verified-readiness.json",
+      "bytes": 3190,
+      "sha256": "c19cb866c9c46cc0e3f868b07d99b7ac7461c77085b501007e56677e00898e93"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/file-readiness.json",
+      "bytes": 1632,
+      "sha256": "27f1bd4d21c38618a961bbf223daaf89904f4a24dddec6d24220c1042a057112"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/cold-file-check.json",
+      "bytes": 9622,
+      "sha256": "89ac1ec6050119e246937eda0927446c36f8611ee48af1e745f9478ff581f276"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/warm-file-check.json",
+      "bytes": 515,
+      "sha256": "09a69082b7dafb166de3b4554e15f6dd4389d73af4648ffc9359502309922771"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/regression-before.tap.gz",
+      "bytes": 631,
+      "sha256": "6b48ec17e4a76ecc8936281bc91fd8dc498cb4209205b674aed22efef5725bc9"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/recovery-focused.tap.gz",
+      "bytes": 505,
+      "sha256": "cdb879785f4697c56322453fb1f6dfc14a95b0a147903480a117e9d98092d4cc"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/prior-admission-and-interruption.tap.gz",
+      "bytes": 459,
+      "sha256": "fbb562d1c4ddd7cd14836ffd1bf418ca9f2fcc740b7452974e5c3245414178e5"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/missing-receipt-refusal.txt.gz",
+      "bytes": 233,
+      "sha256": "83ac85932945e06ab3df3f4669d9d703d5b3694e8256de864621394f70762d34"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/command-link-resume.test.mjs",
+      "bytes": 5733,
+      "sha256": "1a8e0ca727b7750765e7b58fb63c1934c75f7abcb6894b1245b790796416bb98"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/run-command-link-pair-resumable.mjs",
+      "bytes": 22504,
+      "sha256": "87e16d2d97434e682d9b509e9a4762c6af4ce996506abb4b529010ebe751ac5f"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/command-link-phases-resumable.mjs",
+      "bytes": 3086,
+      "sha256": "eb4348e8a9e0f1fdeb780c302604f366ea44022507e5293cb67baa577084f1e9"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/command-link-admission-resumable.mjs",
+      "bytes": 4860,
+      "sha256": "a69e2e0f7c24f0f7b164d7ec200fcabed0c753fb8351ab581ec152ffdff0639f"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/supervise-warm-command-link-resumable.mjs",
+      "bytes": 13945,
+      "sha256": "a45910257bb98b79a97c9a65444309f89f01efcd8451c35252cc587f417a5c6b"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/evidence/pair-inputs-resumable.json",
+      "bytes": 3436,
+      "sha256": "8ca392f95365cd7fca0f1de415beac75d9a128fd25ebfe23b7ac046a8a45d135"
+    }
+  ],
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-command-link-recovery/report.md",
+    "bytes": 892,
+    "sha256": "b1a99b8a9ffa8411bb657f490b5d96b6dd20916eeebd95b622615972302de390"
+  }
+}
