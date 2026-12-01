@@ -104,7 +104,8 @@ test('a selected approved command sends inert artwork from snapshot assets throu
         React.createElement(Grid.Item, {id:'one-sided-swatch',title:'One Sided Swatch',content:{value:{color:{light:'#33aa55'}},tooltip:'One sided swatch'}}),
         React.createElement(Grid.Item, {id:'explicit-same',title:'Explicit Artwork',content:{source:{light:'artwork.svg',dark:'artwork.svg'}}}),
         React.createElement(Grid.Item, {id:'auto-fallback',title:'Automatic Fallback',content:{source:'missing.svg',fallback:'artwork.svg'}}),
-        React.createElement(Grid.Item, {id:'explicit-fallback',title:'Explicit Fallback',content:{source:'missing.svg',fallback:{dark:'artwork.svg'}}}));
+        React.createElement(Grid.Item, {id:'explicit-fallback',title:'Explicit Fallback',content:{source:'missing.svg',fallback:{dark:'artwork.svg'}}}),
+        React.createElement(Grid.Item, {id:'explicit-distinct',title:'Distinct Explicit Artwork',content:{source:{light:'palette.svg',dark:'artwork.svg'},fallback:{light:'pixel.png',dark:'artwork.svg'}}}));
     `)
     await buildUserRaycast(runtime)
     const selected = install.prepare(folder, 'browse'); install.approve(selected.digest); install.enable()
@@ -117,12 +118,18 @@ test('a selected approved command sends inert artwork from snapshot assets throu
     const nodes: any[] = []
     const collect = (node: any): void => { if (node.type === 'raycast-grid-item') nodes.push(node); for (const child of node.children ?? []) if (typeof child === 'object') collect(child) }
     collect(ready.root)
-    assert.equal(nodes.length, 24);
+    assert.equal(nodes.length, 25);
     for (const [id, dark] of [['explicit-same', svgData], ['auto-fallback', darkSvgData], ['explicit-fallback', svgData]]) {
       const node = nodes.find(item => item.props.id === id)!
       assert.deepEqual([node.props.contentLight, node.props.contentDark], [canonicalUserRaycastSVG(svgData), canonicalUserRaycastSVG(dark!)], id)
       assert.equal(isUserRaycastGridImageProjection(node.props), true)
-    } assert.equal(isUserRaycastGridImageProjection(nodes[0].props), true)
+    }
+    const distinct = nodes.find(item => item.props.id === 'explicit-distinct')!.props
+    const expectedArtwork = canonicalUserRaycastSVG(svgData)
+    assert.deepEqual([distinct.contentLight, distinct.contentDark], [canonicalUserRaycastSVG(paletteSvgData), expectedArtwork])
+    assert.deepEqual([distinct.contentFallbackLight, distinct.contentFallbackDark], [data, expectedArtwork])
+    assert.equal(isUserRaycastGridImageProjection(distinct), true)
+    assert.equal(isUserRaycastGridImageProjection(nodes[0].props), true)
     for (const node of nodes.slice(1, 3)) {
       assert.equal(isUserRaycastGridImageProjection(node.props), true)
       assert.equal(node.props.contentLight, canonicalUserRaycastSVG(svgData))

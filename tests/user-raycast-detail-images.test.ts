@@ -19,7 +19,7 @@ test('Detail labels snapshot title, wrapped text color, and the shared ImageLike
   text.value = 'mutated'; text.color = 'raycast-green'; source.source.light = 'changed.png'; input.title = 'changed'
   assert.deepEqual(result, {
     title: 'Image Label', text: '<b>Literal text</b>', colorLight: 'raycast-red', colorDark: 'raycast-red', colorAdjustContrast: true,
-    iconLight: 'label.png', iconDark: 'label-dark.png', iconDarkExplicit: true, iconFallbackLight: 'fallback.png', iconFallbackDark: 'fallback.png',
+    iconLight: 'label.png', iconDark: 'label-dark.png', iconFallbackLight: 'fallback.png', iconFallbackDark: 'fallback.png',
     iconMask: 'circle', iconTintLight: 'raycast-blue', iconTintDark: 'raycast-blue', iconTintAdjustContrast: true,
   })
   assert.equal(Object.isFrozen(result), true)

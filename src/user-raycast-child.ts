@@ -272,7 +272,10 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   const imageFiles: Readonly<Record<string, string>> | undefined = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_FILE_ICON_FIELDS : itemIcon ? USER_RAYCAST_ITEM_FILE_ICON_FIELDS : undefined
   const explicitDark: Readonly<Record<string, string>> | undefined = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_EXPLICIT_DARK_FIELDS
     : itemIcon ? USER_RAYCAST_ITEM_EXPLICIT_DARK_FIELDS : undefined
-  const preferDarkAsset = (key: string): boolean => Boolean(explicitDark && Object.hasOwn(explicitDark, key) && value.props[explicitDark[key]!] !== true)
+  const preferDarkAsset = (key: string, lightKey: string): boolean => {
+    const flag = explicitDark?.[key], source = value.props[key]
+    return flag !== undefined && typeof source === 'string' && source === value.props[lightKey] && value.props[flag] !== true
+  }
   const artworkFields = value.type === 'raycast-grid-item' ? USER_RAYCAST_GRID_IMAGE_FIELDS : itemIcon ? USER_RAYCAST_ITEM_ICON_FIELDS : []
   const asynchronousImage = imagePairs?.some(pair => pair.some(key => Object.hasOwn(value.props, imageFiles![key]!) || typeof value.props[key] === 'string' && (/^https?:/i.test(value.props[key]) || userRaycastSystemIconPath(value.props[key]) !== undefined)))
   if (imageFields && Object.values(imageFields).some(key => Object.hasOwn(value.props, key))) throw Error(`Invalid caller-supplied ${value.type === 'raycast-grid-item' ? 'Grid' : 'item icon'} image rendering mode`)
@@ -290,15 +293,17 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   }
   if (imagePairs?.some(pair => pair.some(hasResource))) for (const [primary, fallback] of imagePairs) {
     const source = resourceSource(primary), alternative = hasResource(fallback) ? resourceSource(fallback) : undefined
+    const [lightPrimary, lightFallback] = imagePairs[0]!
+    const darkAssets = { primary: preferDarkAsset(primary, lightPrimary), fallback: preferDarkAsset(fallback, lightFallback) }
     if (slot) {
-      slot.resources.push({ key: primary, resource: imageResource(source, preferDarkAsset(primary)) })
-      if (alternative !== undefined) slot.resources.push({ key: fallback, resource: imageResource(alternative, preferDarkAsset(fallback)) })
+      slot.resources.push({ key: primary, resource: imageResource(source, darkAssets.primary) })
+      if (alternative !== undefined) slot.resources.push({ key: fallback, resource: imageResource(alternative, darkAssets.fallback) })
       continue
     }
     if (typeof source !== 'string' || alternative !== undefined && typeof alternative !== 'string') throw Error('Invalid local image source projection')
     let resolved: ReturnType<typeof resolveUserRaycastImagePair>
     try {
-      resolved = resolveUserRaycastImagePair(source, alternative, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!, { primary: preferDarkAsset(primary), fallback: preferDarkAsset(fallback) })
+      resolved = resolveUserRaycastImagePair(source, alternative, process.env.TOCKTEAM_USER_RAYCAST_ASSETS!, darkAssets)
     } catch (error) {
       if (value.type !== 'raycast-grid-item') throw error
       // Keep the rest of the Grid visible when a tile cannot load this appearance.
