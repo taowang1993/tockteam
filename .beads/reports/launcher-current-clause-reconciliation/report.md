@@ -4,6 +4,8 @@
 
 The macOS arm64 candidate `d9fd4fd5` passed 7,674 source cases, all 15 controlled installed scenarios and the separate Tag Picker artwork check. The command record distinguishes expected refusals from observed action results. Live native, physical key, provider and normal release signing acceptance remain open. [Current Release Evidence](../2026-12-01-raycast-corrected-release-index/report.md)
 
+The current source index resolves all 629 links to 510 lines in 217 files. It verifies 488 unchanged lines, 18 exact lines that moved and four reviewed artwork replacements. All 250 cited cases match passing TAP records. [Source and Release Reconciliation](../2026-12-01-raycast-current-evidence-reconciliation/report.md)
+
 ## November 30 Release Checkpoint
 
 The November 30 checkpoint covers 37 Tinycast groups and 131 clauses. Desktop and installed observations each cover 124 clauses. The tracker has 15 unfinished compatibility items and 18 unfinished items overall.
@@ -322,7 +324,7 @@ Signed 78aa9a81 has 7650 current passing source cases, 629 resolved Tinycast lin
 
 Two signed 6c2a1de1 sessions recorded Color and Tags, action search, both toast actions, the saved and repeated confirmation dismissal, the all-day Form Date submission and the all-day Action Date. The two runs and the VoiceOver decision are linked across ten clauses. [Picker, Actions and Dismissal](../2026-11-28-raycast-current-operator-preparation/sidecar-live-results.json) · [Confirmation and Dates](../2026-11-28-raycast-current-operator-preparation/sidecar-continuation-retry-live.json)
 
-The spoken VoiceOver portion passed by user acceptance. The announcements are unavailable. The live timed Action Date, physical key routing, and wider release acceptance remain open. [VoiceOver Decision](../2026-11-28-raycast-current-operator-preparation/sidecar-voiceover-acceptance.json)
+The spoken VoiceOver portion passed by user acceptance. The announcements are unavailable. A later iPad session recorded one **Date and Time** callback from **Pick Action Date**. Physical key routing, focus, the native calendar and wider release acceptance remain open. [VoiceOver Decision](../2026-11-28-raycast-current-operator-preparation/sidecar-voiceover-acceptance.json) · [Timed Date Result](../2026-11-30-raycast-timed-ipad-result/report.md)
 
 Escape on the numeric Form or Pick Date field now closes the calendar and restores focus to the date text box. Holding Escape keeps the current view. Three regressions, 229 related cases, TypeScript and the compiled browser check passed. Native popup and physical keyboard remain open. [Numeric Date Escape](../2026-12-01-raycast-numeric-date-escape/report.md)
 

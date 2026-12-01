@@ -1,0 +1,5839 @@
+{
+  "schema": "tockteam-current-signed-launcher-evidence-reconciliation/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "previousCanonicalLedger": {
+    "revision": "e4cea399f6539f6d67a9707830e136facdc5b640",
+    "path": ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+    "bytes": 1044941,
+    "sha256": "3353795d54ed3400ba03cf2a087700e164fa46f0bbf91de7ac6cd4767a03066d",
+    "source": "dd11354723cf4b282018cb9ebcc55b3812a851d5"
+  },
+  "source": {
+    "sourceResult": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/proof.json",
+      "bytes": 5798,
+      "sha256": "ea4701523b0bf1b506c598006e68dd738b601a1876899de6269a4897cfc3fc10"
+    },
+    "coordinates": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/citation-source-readback.json",
+      "bytes": 199706,
+      "sha256": "f5421bbe75fc224ba129e8486b41aa3a777029abeceb0a02b01475f5c2979c0e"
+    },
+    "changedLineReviews": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/changed-line-behavior.json",
+      "bytes": 4119,
+      "sha256": "7bf36cf46913e61ebbf8f1c9107bc6d3b916329c3085b23ae027a89b87970681"
+    },
+    "citedCases": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/current-cited-case-results.json",
+      "bytes": 85712,
+      "sha256": "9f7fb67c2772410c5e666e2459eb1b979cd654f7ecf5798e4cd5f2fd9ec352ed"
+    },
+    "tapReceipts": {
+      "default": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/default-suite.tap.gz",
+        "bytes": 367432,
+        "sha256": "b43e5407793dc32129cb7847fa6c1a83677b54b4ffd5ad8f8fe78fec917a2806"
+      },
+      "core": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/core-suite.tap.gz",
+        "bytes": 2236,
+        "sha256": "03a079a425a8d1cb2ee1985ea707c72758b399957b60be918cd802a77da4e84d"
+      }
+    },
+    "anchors": [
+      {
+        "id": "e1",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 182,
+        "sha256": "1f5463a0f01ccd581a7e90e59f04d4e2db680a7f84faea5385934d21fdccafc0",
+        "mapping": "same-coordinate",
+        "priorLine": 182,
+        "clauses": [
+          0
+        ]
+      },
+      {
+        "id": "e2",
+        "path": "tests/user-raycast-collection-renderer.test.ts",
+        "line": 36,
+        "sha256": "2af1ebc6e58edc7e91b612247db86da9c36040f991f47d0f384e43550cf479ef",
+        "mapping": "same-coordinate",
+        "priorLine": 36,
+        "clauses": [
+          0
+        ]
+      },
+      {
+        "id": "e3",
+        "path": "tests/user-raycast-navigation.test.ts",
+        "line": 209,
+        "sha256": "e020ca03e71c8ccd44cfc878974ed431b26936210c2d3350a16fbeb6d2219003",
+        "mapping": "same-coordinate",
+        "priorLine": 209,
+        "clauses": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "e4",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 69,
+        "sha256": "7ec42e0c682ca452d591fd990e4ef806f47c07a768867cc260ee272c31505804",
+        "mapping": "same-coordinate",
+        "priorLine": 69,
+        "clauses": [
+          1
+        ]
+      },
+      {
+        "id": "e5",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1647,
+        "sha256": "6dc2549b3cad83fe5258acac2620c5a15ea45c289dbaf830ac158fd9fd123556",
+        "mapping": "same-coordinate",
+        "priorLine": 1647,
+        "clauses": [
+          1
+        ]
+      },
+      {
+        "id": "e6",
+        "path": "tests/user-raycast-collection-renderer.test.ts",
+        "line": 167,
+        "sha256": "9a451b6db815bf4717648d847d856e53a66f4bfd13f081ed46d2a04b7736738b",
+        "mapping": "same-coordinate",
+        "priorLine": 167,
+        "clauses": [
+          1
+        ]
+      },
+      {
+        "id": "e7",
+        "path": "src/user-raycast-child.ts",
+        "line": 468,
+        "sha256": "934581d4a6fc448945418ef85f8fd750e5019a51d298dc94ed5e4e03f446a125",
+        "mapping": "line-shift-exact",
+        "priorLine": 459,
+        "clauses": [
+          2
+        ]
+      },
+      {
+        "id": "e8",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1854,
+        "sha256": "3cd9a6f83dee6294dc2eb6e92a58d013dcf538ce7343914db98987c4be1ffc6c",
+        "mapping": "same-coordinate",
+        "priorLine": 1854,
+        "clauses": [
+          2
+        ]
+      },
+      {
+        "id": "e9",
+        "path": "tests/user-raycast-collection-renderer.test.ts",
+        "line": 284,
+        "sha256": "89f0a54a14fba6642c5198531fb0d0a308dec0b93cf331c1f339b95df78229b4",
+        "mapping": "same-coordinate",
+        "priorLine": 284,
+        "clauses": [
+          2
+        ]
+      },
+      {
+        "id": "e10",
+        "path": "tests/user-raycast-navigation.test.ts",
+        "line": 288,
+        "sha256": "7ddc3459cd32c918d87653e1dee14066a897fd2a0967af2861b2c07c5352df7c",
+        "mapping": "same-coordinate",
+        "priorLine": 288,
+        "clauses": [
+          2
+        ]
+      },
+      {
+        "id": "e11",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1613,
+        "sha256": "3fb53890cd12b02221903577ab7a57659b21adbc97d7d95dee82889b0f8dcd37",
+        "mapping": "same-coordinate",
+        "priorLine": 1613,
+        "clauses": [
+          3
+        ]
+      },
+      {
+        "id": "e12",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1804,
+        "sha256": "abf30865ab9e768bc88a72bb8de7c74c83f6b803a02b56ac6709d46e6498c33b",
+        "mapping": "same-coordinate",
+        "priorLine": 1804,
+        "clauses": [
+          3
+        ]
+      },
+      {
+        "id": "e13",
+        "path": "tests/user-raycast-collection-renderer.test.ts",
+        "line": 181,
+        "sha256": "8578631adca0f5c0115232ce4e833c1326749b318e6444c4f1782823dff5e05c",
+        "mapping": "same-coordinate",
+        "priorLine": 181,
+        "clauses": [
+          3
+        ]
+      },
+      {
+        "id": "e14",
+        "path": "tests/user-raycast-navigation.test.ts",
+        "line": 80,
+        "sha256": "db7864794f13762fdf4884ae69ff9c36aa08615b0b2fd8c13228c442ff51f905",
+        "mapping": "same-coordinate",
+        "priorLine": 80,
+        "clauses": [
+          3,
+          57
+        ]
+      },
+      {
+        "id": "e15",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1569,
+        "sha256": "3cfe0bac9a2f2d19bbc0d605886d43d953025cb9faae6ef7b068c4d5e150dad6",
+        "mapping": "same-coordinate",
+        "priorLine": 1569,
+        "clauses": [
+          4
+        ]
+      },
+      {
+        "id": "e16",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1680,
+        "sha256": "ab0e6ac6da708d1c92d09ad63a96067d728991d47e6e10b3ba786608a8319b97",
+        "mapping": "same-coordinate",
+        "priorLine": 1680,
+        "clauses": [
+          4
+        ]
+      },
+      {
+        "id": "e17",
+        "path": "tests/user-raycast-collection-renderer.test.ts",
+        "line": 133,
+        "sha256": "943f069e0bcea6c8bbbd544fb4ade244b3c574efc89731eaea2afb1a52a794f0",
+        "mapping": "same-coordinate",
+        "priorLine": 133,
+        "clauses": [
+          4
+        ]
+      },
+      {
+        "id": "e18",
+        "path": "tests/user-raycast-navigation.test.ts",
+        "line": 49,
+        "sha256": "dfc18889c6665fb7c02f51407fde7a6eaa79b96231552ae0ff7b02addfb71819",
+        "mapping": "same-coordinate",
+        "priorLine": 49,
+        "clauses": [
+          4,
+          55,
+          56
+        ]
+      },
+      {
+        "id": "e19",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 172,
+        "sha256": "fa5d0287af7cf42b566e37f1af8856b11baf54c3a57749cf63837107f2fd04cd",
+        "mapping": "same-coordinate",
+        "priorLine": 172,
+        "clauses": [
+          5
+        ]
+      },
+      {
+        "id": "e20",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 195,
+        "sha256": "638179b2f7339c238bfff94d2a170235f4620519e7a5c9a964b3a0692a07e139",
+        "mapping": "same-coordinate",
+        "priorLine": 195,
+        "clauses": [
+          5
+        ]
+      },
+      {
+        "id": "e21",
+        "path": "tests/user-raycast-search-dropdown-api.test.ts",
+        "line": 13,
+        "sha256": "893f9d4e687c966b821e548ccd926754a2086223ce9eb6cb2b4fe025b8a83a2f",
+        "mapping": "same-coordinate",
+        "priorLine": 13,
+        "clauses": [
+          5,
+          6
+        ]
+      },
+      {
+        "id": "e22",
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "line": 64,
+        "sha256": "43ec4a85d2a703fd40a18a1dbe16837da8433dd53d3deabf404409ab3931bd99",
+        "mapping": "same-coordinate",
+        "priorLine": 64,
+        "clauses": [
+          5,
+          7,
+          10
+        ]
+      },
+      {
+        "id": "e23",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 127,
+        "sha256": "3e5fc78faf46d73a89e4c2fe6a923ff19b7e07786e5dcdc6440348b53c6089b2",
+        "mapping": "same-coordinate",
+        "priorLine": 127,
+        "clauses": [
+          6
+        ]
+      },
+      {
+        "id": "e24",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 151,
+        "sha256": "9475f727cb577753c8a7e9abf2c2f1ba2cd25d0f73af4644bd0c9d4376a82b4c",
+        "mapping": "same-coordinate",
+        "priorLine": 151,
+        "clauses": [
+          6
+        ]
+      },
+      {
+        "id": "e25",
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "line": 76,
+        "sha256": "0867a3ffee904fabd14ad247c498fe014ba073c05ef798e4b01836c58cd10272",
+        "mapping": "same-coordinate",
+        "priorLine": 76,
+        "clauses": [
+          6
+        ]
+      },
+      {
+        "id": "e26",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 140,
+        "sha256": "85cd26c32f12c7472fd14292a3a0d20e2b2d5abf85ad1c7ff4f26cd277729001",
+        "mapping": "same-coordinate",
+        "priorLine": 140,
+        "clauses": [
+          7
+        ]
+      },
+      {
+        "id": "e27",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 165,
+        "sha256": "bf747ee40593dbc96c2ec435941b08add63517b9d42478b4917b9b0d6871f09a",
+        "mapping": "same-coordinate",
+        "priorLine": 165,
+        "clauses": [
+          7
+        ]
+      },
+      {
+        "id": "e28",
+        "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+        "line": 93,
+        "sha256": "6ce4b4b5d72351c03bacb73b4a1acfc76da1bfb331e511171fef9a6ce0a86e6c",
+        "mapping": "same-coordinate",
+        "priorLine": 93,
+        "clauses": [
+          7
+        ]
+      },
+      {
+        "id": "e29",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 139,
+        "sha256": "d0355cd2c7a90e941cca4f44c33ecfccbc12c69c97ce993fc09c68d035916e89",
+        "mapping": "same-coordinate",
+        "priorLine": 139,
+        "clauses": [
+          8
+        ]
+      },
+      {
+        "id": "e30",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 149,
+        "sha256": "ae92d280c0c53507a26d6b56e1faeb1e420a7b93131d0c88bc6424e9a8c40086",
+        "mapping": "same-coordinate",
+        "priorLine": 149,
+        "clauses": [
+          8
+        ]
+      },
+      {
+        "id": "e31",
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "line": 93,
+        "sha256": "b61ec625c8a007935d626d78cd6ab25ade6f0e151780be645b4a3fbbb7e56521",
+        "mapping": "same-coordinate",
+        "priorLine": 93,
+        "clauses": [
+          8
+        ]
+      },
+      {
+        "id": "e32",
+        "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+        "line": 50,
+        "sha256": "793e8363c725b86bc3a0ca29b084e9b2db409820aaa1a554433735ae17f9d4cc",
+        "mapping": "same-coordinate",
+        "priorLine": 50,
+        "clauses": [
+          8,
+          9
+        ]
+      },
+      {
+        "id": "e33",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 169,
+        "sha256": "0e20b0beaef1e3ce7de52b7e8a79eed6cab9a7bf09af54a735efb7f5b18b898f",
+        "mapping": "same-coordinate",
+        "priorLine": 169,
+        "clauses": [
+          9
+        ]
+      },
+      {
+        "id": "e34",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 621,
+        "sha256": "6d16773b77b0456d039c34142518579541097f09600a13c7247e3141ee98ec26",
+        "mapping": "same-coordinate",
+        "priorLine": 621,
+        "clauses": [
+          9,
+          26
+        ]
+      },
+      {
+        "id": "e35",
+        "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+        "line": 118,
+        "sha256": "e4eabbccb6d5f71946ed3488b813d3d9e50a144d81f5ffd23393c389e25b712b",
+        "mapping": "same-coordinate",
+        "priorLine": 118,
+        "clauses": [
+          9
+        ]
+      },
+      {
+        "id": "e36",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 156,
+        "sha256": "1f471b592bc01cf1296a821708eec08fd3244401262308320c066262609cabde",
+        "mapping": "same-coordinate",
+        "priorLine": 156,
+        "clauses": [
+          10
+        ]
+      },
+      {
+        "id": "e37",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1530,
+        "sha256": "c3394a5da95b053b221cbad8bc1fcb583b6339407efe0821d340a4246b92aefe",
+        "mapping": "same-coordinate",
+        "priorLine": 1530,
+        "clauses": [
+          10,
+          57
+        ]
+      },
+      {
+        "id": "e38",
+        "path": "tests/user-raycast-search-dropdown-api.test.ts",
+        "line": 24,
+        "sha256": "00d9c52507429542e1340e0e3d325c148d7acd5b233ed87347213fdcadccb8db",
+        "mapping": "same-coordinate",
+        "priorLine": 24,
+        "clauses": [
+          10
+        ]
+      },
+      {
+        "id": "e39",
+        "path": "src/user-raycast-list-accessories.ts",
+        "line": 83,
+        "sha256": "5130f4e427dfb9440a123a001900720e182c0c4f6f6274708d9f44e0f36bff06",
+        "mapping": "same-coordinate",
+        "priorLine": 83,
+        "clauses": [
+          11,
+          12
+        ]
+      },
+      {
+        "id": "e40",
+        "path": "src/user-raycast-list-accessory-renderer.ts",
+        "line": 19,
+        "sha256": "707eaabfc4936cccf8fe3572640c4690ee9acffc6ed141fbc50666a5c4938367",
+        "mapping": "same-coordinate",
+        "priorLine": 19,
+        "clauses": [
+          11
+        ]
+      },
+      {
+        "id": "e41",
+        "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+        "line": 47,
+        "sha256": "ce36024a7d79b8684c61342d1783cd404e1c3a3fff94191683919efdd30f5c34",
+        "mapping": "same-coordinate",
+        "priorLine": 47,
+        "clauses": [
+          11
+        ]
+      },
+      {
+        "id": "e42",
+        "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+        "line": 47,
+        "sha256": "ce36024a7d79b8684c61342d1783cd404e1c3a3fff94191683919efdd30f5c34",
+        "mapping": "same-coordinate",
+        "priorLine": 47,
+        "clauses": [
+          11
+        ]
+      },
+      {
+        "id": "e43",
+        "path": "src/user-raycast-list-accessory-renderer.ts",
+        "line": 10,
+        "sha256": "6bc276dd05fda683d85288ffaaa2bcf76080b35a371988f630b8ddaf111793c2",
+        "mapping": "same-coordinate",
+        "priorLine": 10,
+        "clauses": [
+          12
+        ]
+      },
+      {
+        "id": "e44",
+        "path": "tests/user-raycast-list-accessories.test.ts",
+        "line": 11,
+        "sha256": "7d02731c0d23977803a8f3687a238cd59df7c23f1f557ce35d2826014b447069",
+        "mapping": "same-coordinate",
+        "priorLine": 11,
+        "clauses": [
+          12
+        ]
+      },
+      {
+        "id": "e45",
+        "path": "tests/user-raycast-grid-accessory-renderer.test.ts",
+        "line": 53,
+        "sha256": "d41ff7c87c0bc66108f4443ca4a7a3ab79b9aa1f073a6edb60899932ca7324f2",
+        "mapping": "same-coordinate",
+        "priorLine": 53,
+        "clauses": [
+          12,
+          13
+        ]
+      },
+      {
+        "id": "e46",
+        "path": "src/user-raycast-grid-accessory.ts",
+        "line": 4,
+        "sha256": "88b18a24504317e34b0c48613c46639f8e0f34a99bb371b2be21558f824d9d1f",
+        "mapping": "same-coordinate",
+        "priorLine": 4,
+        "clauses": [
+          13
+        ]
+      },
+      {
+        "id": "e47",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1747,
+        "sha256": "3c0f765c857ff3dedb47039f828c0862cc26923df85be0f379918da38e160796",
+        "mapping": "same-coordinate",
+        "priorLine": 1747,
+        "clauses": [
+          13
+        ]
+      },
+      {
+        "id": "e48",
+        "path": "tests/user-raycast-grid-content.test.ts",
+        "line": 62,
+        "sha256": "cb68caf6ee267adc9cdb2d58df2d3b39205a0a73e6532d511c48a44df9316322",
+        "mapping": "same-coordinate",
+        "priorLine": 62,
+        "clauses": [
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "id": "e49",
+        "path": "src/user-raycast-grid-content.ts",
+        "line": 46,
+        "sha256": "1a5711fae86a7ffd9ca9a2eb8b751cff8675adf59ec5995f9c039d7eed6bb16f",
+        "mapping": "same-coordinate",
+        "priorLine": 46,
+        "clauses": [
+          14
+        ]
+      },
+      {
+        "id": "e50",
+        "path": "src/user-raycast-grid-content.ts",
+        "line": 192,
+        "sha256": "d13bd4afb0206ed7646843e9ff96712988726cc6815cb6bc29ecf4311fc859b8",
+        "mapping": "line-shift-exact",
+        "priorLine": 181,
+        "clauses": [
+          14
+        ]
+      },
+      {
+        "id": "e51",
+        "path": "tests/user-raycast-grid-images.test.ts",
+        "line": 37,
+        "sha256": "a6a80038f76a12f3f38e65856ea2ddf5c26079060fbca5742e7e3be73ca2fffc",
+        "mapping": "line-shift-exact",
+        "priorLine": 35,
+        "clauses": [
+          14,
+          15
+        ]
+      },
+      {
+        "id": "e52",
+        "path": "src/user-raycast-grid-content.ts",
+        "line": 177,
+        "sha256": "d46bd64ac892d5a6328f8d31f81ee3f6c8bc86eafbed0ae779b0b8099e8e75a4",
+        "mapping": "reviewed-replacement",
+        "priorLine": 173,
+        "clauses": [
+          15
+        ]
+      },
+      {
+        "id": "e53",
+        "path": "src/user-raycast-grid-image-renderer.ts",
+        "line": 11,
+        "sha256": "4ae08aa13827233d49d953acc979caa6a59821fad8df87d5dca80469da1cd646",
+        "mapping": "same-coordinate",
+        "priorLine": 11,
+        "clauses": [
+          15
+        ]
+      },
+      {
+        "id": "e54",
+        "path": "src/user-raycast-detail-content.ts",
+        "line": 18,
+        "sha256": "9ab3d27cff509fd9b6602c1fd9bb428bdab87d4e3608818407433e79746cee3b",
+        "mapping": "same-coordinate",
+        "priorLine": 18,
+        "clauses": [
+          16,
+          18
+        ]
+      },
+      {
+        "id": "e55",
+        "path": "src/user-raycast-detail-markdown.ts",
+        "line": 9,
+        "sha256": "eea5031d03a77711d44f9fc7130345c98f217067557252ad5fa6ff3ddaf7f5f1",
+        "mapping": "same-coordinate",
+        "priorLine": 9,
+        "clauses": [
+          16
+        ]
+      },
+      {
+        "id": "e56",
+        "path": "tests/user-raycast-detail-markdown.test.ts",
+        "line": 26,
+        "sha256": "7bc86904d731c02c40424f595bc502dcbb45b570cce872441fe08920f9a6373e",
+        "mapping": "same-coordinate",
+        "priorLine": 26,
+        "clauses": [
+          16
+        ]
+      },
+      {
+        "id": "e57",
+        "path": "tests/user-raycast-markdown-links-renderer.test.ts",
+        "line": 61,
+        "sha256": "6363c96ef808239bfe85838efd8e7d8d81b6573863f873263fbf8f11f20c4c4f",
+        "mapping": "same-coordinate",
+        "priorLine": 61,
+        "clauses": [
+          16,
+          17
+        ]
+      },
+      {
+        "id": "e58",
+        "path": "src/user-raycast-child.ts",
+        "line": 373,
+        "sha256": "61951e197cb683a08176c90ec0833fa49e4659b2e0c4a3eae0173fefd7078657",
+        "mapping": "line-shift-exact",
+        "priorLine": 364,
+        "clauses": [
+          17
+        ]
+      },
+      {
+        "id": "e59",
+        "path": "src/user-raycast-markdown-image-resources.ts",
+        "line": 70,
+        "sha256": "38781ae7d0eb145dee76ea899ea58aee038c8ad8652544c20f5f708028a5238e",
+        "mapping": "same-coordinate",
+        "priorLine": 70,
+        "clauses": [
+          17,
+          110
+        ]
+      },
+      {
+        "id": "e60",
+        "path": "tests/user-raycast-markdown-images-renderer.test.ts",
+        "line": 72,
+        "sha256": "e4871e4294c5c7405a0c8b8ad76d4520a03e27d2f5f0cdf756ee20e146bfb46f",
+        "mapping": "same-coordinate",
+        "priorLine": 72,
+        "clauses": [
+          17
+        ]
+      },
+      {
+        "id": "e61",
+        "path": "src/user-raycast-child.ts",
+        "line": 382,
+        "sha256": "e654473423404986fc4799a25ec7193599c5fceaefb52952f9bdaa730a295a62",
+        "mapping": "line-shift-exact",
+        "priorLine": 373,
+        "clauses": [
+          18
+        ]
+      },
+      {
+        "id": "e62",
+        "path": "tests/user-raycast-markdown-links-renderer.test.ts",
+        "line": 123,
+        "sha256": "e2a53af2a72b8b4aa60cb46ba9241479846b9042569da42cc4462e188a7fcf48",
+        "mapping": "same-coordinate",
+        "priorLine": 123,
+        "clauses": [
+          18
+        ]
+      },
+      {
+        "id": "e63",
+        "path": "tests/user-raycast-markdown-tables-renderer.test.ts",
+        "line": 94,
+        "sha256": "8f2dd6560e332b0ba2e5efb1f00b632b40e5b55808de357875b5969519d28da5",
+        "mapping": "same-coordinate",
+        "priorLine": 94,
+        "clauses": [
+          18
+        ]
+      },
+      {
+        "id": "e64",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 86,
+        "sha256": "c41f4bdfcb6dd10401189bd59c44708be53ba53d8d8815b24df3643f739d6a2a",
+        "mapping": "same-coordinate",
+        "priorLine": 86,
+        "clauses": [
+          19
+        ]
+      },
+      {
+        "id": "e65",
+        "path": "tests/user-raycast-detail-renderer.test.ts",
+        "line": 111,
+        "sha256": "697c626a907c857a1454832e44b292409f849e4c6f70e85009408ffe35586a23",
+        "mapping": "same-coordinate",
+        "priorLine": 111,
+        "clauses": [
+          19,
+          20
+        ]
+      },
+      {
+        "id": "e66",
+        "path": "tests/user-raycast-detail-api.test.ts",
+        "line": 64,
+        "sha256": "f302504496f12e80e0b28c8504801d6ea1e0cea88525144dace00eec589ba987",
+        "mapping": "same-coordinate",
+        "priorLine": 64,
+        "clauses": [
+          19
+        ]
+      },
+      {
+        "id": "e67",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 93,
+        "sha256": "266e4dd148f3797dd1766ce6777b1d09faa3931523b19aee4cd2f5b494c2b981",
+        "mapping": "same-coordinate",
+        "priorLine": 93,
+        "clauses": [
+          20
+        ]
+      },
+      {
+        "id": "e68",
+        "path": "src/user-raycast-child.ts",
+        "line": 346,
+        "sha256": "765405ca5f46f95ba11d5cebfe1af28d16e6a19d749298e054c6e05f17538fc8",
+        "mapping": "line-shift-exact",
+        "priorLine": 337,
+        "clauses": [
+          20
+        ]
+      },
+      {
+        "id": "e69",
+        "path": "tests/user-raycast-detail-api.test.ts",
+        "line": 82,
+        "sha256": "56ee16752e7937f0646042f64c602f1d6fdca898e1834fc3369be751605330c5",
+        "mapping": "same-coordinate",
+        "priorLine": 82,
+        "clauses": [
+          20
+        ]
+      },
+      {
+        "id": "e70",
+        "path": "src/user-raycast-detail-metadata.ts",
+        "line": 39,
+        "sha256": "cc0e7be65474acc7cc851d2a399dd3f16f6bbe53367cf272abe50dd252414620",
+        "mapping": "same-coordinate",
+        "priorLine": 39,
+        "clauses": [
+          21
+        ]
+      },
+      {
+        "id": "e71",
+        "path": "src/user-raycast-detail-metadata-renderer.ts",
+        "line": 10,
+        "sha256": "46e6734e1592d7bc171e17661d8b677c32f69427c192928c5c234639605d2f5c",
+        "mapping": "same-coordinate",
+        "priorLine": 10,
+        "clauses": [
+          21
+        ]
+      },
+      {
+        "id": "e72",
+        "path": "tests/user-raycast-detail-images.test.ts",
+        "line": 76,
+        "sha256": "48da92ba56abd8b6d0c0d7d7729b5fea09d6f8330c821a5d63aeb39a37d2c891",
+        "mapping": "same-coordinate",
+        "priorLine": 76,
+        "clauses": [
+          21
+        ]
+      },
+      {
+        "id": "e73",
+        "path": "tests/user-raycast-detail-limits.test.ts",
+        "line": 34,
+        "sha256": "9625c7f447a43861bb47c3bf728ba514b9f83ffd7ee68a06b5e31c00575205f8",
+        "mapping": "same-coordinate",
+        "priorLine": 34,
+        "clauses": [
+          21
+        ]
+      },
+      {
+        "id": "e74",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 624,
+        "sha256": "4b86d9589bc928faac671f0b545bfb816c42405dd07d8de6bccf85222f1e09b1",
+        "mapping": "same-coordinate",
+        "priorLine": 624,
+        "clauses": [
+          22
+        ]
+      },
+      {
+        "id": "e75",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 755,
+        "sha256": "d86131fef3ae84850bf6a423b5b18365e8b9770b16fd2326cebb728a336b5647",
+        "mapping": "same-coordinate",
+        "priorLine": 755,
+        "clauses": [
+          22,
+          24,
+          29,
+          33
+        ]
+      },
+      {
+        "id": "e76",
+        "path": "tests/user-raycast-form-renderer.test.ts",
+        "line": 383,
+        "sha256": "8202b1958e88e24d1185ebe785e354ee62250cbc8d38805fb55bba9826c6dbce",
+        "mapping": "same-coordinate",
+        "priorLine": 383,
+        "clauses": [
+          22
+        ]
+      },
+      {
+        "id": "e77",
+        "path": "tests/user-raycast-form-persistence.test.ts",
+        "line": 64,
+        "sha256": "d9fb04631d63e1c98607f2f96a56e709ab7a0d53c58db69a09d8ceb27bdcdfc3",
+        "mapping": "same-coordinate",
+        "priorLine": 64,
+        "clauses": [
+          22,
+          38,
+          40
+        ]
+      },
+      {
+        "id": "e78",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 393,
+        "sha256": "f54770abba5f0bea8f030afc24fc8c584492a220ef2c0546e22b588aed7bc0a3",
+        "mapping": "same-coordinate",
+        "priorLine": 393,
+        "clauses": [
+          23
+        ]
+      },
+      {
+        "id": "e79",
+        "path": "src/user-raycast-child.ts",
+        "line": 831,
+        "sha256": "221ad914c50db8e28589a5497c8389b7f1462c450f8df4324a7e96ac39877bdb",
+        "mapping": "line-shift-exact",
+        "priorLine": 822,
+        "clauses": [
+          23
+        ]
+      },
+      {
+        "id": "e80",
+        "path": "tests/user-raycast-form-persistence.test.ts",
+        "line": 133,
+        "sha256": "582a15ad9e462cfacf29f24e6fff9e0cdb440a981a8141045e6ca2038c009797",
+        "mapping": "same-coordinate",
+        "priorLine": 133,
+        "clauses": [
+          23,
+          25
+        ]
+      },
+      {
+        "id": "e81",
+        "path": "tests/user-raycast-form-editing.test.ts",
+        "line": 177,
+        "sha256": "7b8d3a3b0d44a7f5ebf285f999a25749b76f512c3381d235e9c0a0ae9bd215c1",
+        "mapping": "same-coordinate",
+        "priorLine": 177,
+        "clauses": [
+          23
+        ]
+      },
+      {
+        "id": "e82",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 710,
+        "sha256": "59d63ba87034ef2b7ff3a5202d2923fe8a4ed197484b37e8cc6988320fc7eaf9",
+        "mapping": "same-coordinate",
+        "priorLine": 710,
+        "clauses": [
+          24,
+          36,
+          37
+        ]
+      },
+      {
+        "id": "e83",
+        "path": "tests/user-raycast-form-renderer.test.ts",
+        "line": 101,
+        "sha256": "460efc4c404c275cb1680ffe6290f7b04cc551485c638c610c83ca618337714c",
+        "mapping": "same-coordinate",
+        "priorLine": 101,
+        "clauses": [
+          24,
+          35
+        ]
+      },
+      {
+        "id": "e84",
+        "path": "tests/user-raycast-form-entry-focus.test.ts",
+        "line": 148,
+        "sha256": "6a8dc7cbdeab3b2c43516c3beae56b081a833959c521fe7422dbe0fea20ee629",
+        "mapping": "same-coordinate",
+        "priorLine": 148,
+        "clauses": [
+          24
+        ]
+      },
+      {
+        "id": "e85",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 570,
+        "sha256": "3515e8d342ebba3d0e82179ef85a0578dbc993852e7ce2a5cb54531434cac295",
+        "mapping": "same-coordinate",
+        "priorLine": 570,
+        "clauses": [
+          25
+        ]
+      },
+      {
+        "id": "e86",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 584,
+        "sha256": "eab20a3ff430b1c938b5f5ff72bf3939856ee528d6e6045f9d1e4901d5bf47ac",
+        "mapping": "same-coordinate",
+        "priorLine": 584,
+        "clauses": [
+          25
+        ]
+      },
+      {
+        "id": "e87",
+        "path": "tests/user-raycast-form-editing.test.ts",
+        "line": 153,
+        "sha256": "b8ac3c852c6281503ac3f8d75777d87dd44dab84560cba4856afbcd3b1e2bd4d",
+        "mapping": "same-coordinate",
+        "priorLine": 153,
+        "clauses": [
+          25
+        ]
+      },
+      {
+        "id": "e88",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 639,
+        "sha256": "e2351232c1414526e42debab9ebbd5d141458f0c5d933bb102162e5b6ab465bc",
+        "mapping": "same-coordinate",
+        "priorLine": 639,
+        "clauses": [
+          26
+        ]
+      },
+      {
+        "id": "e89",
+        "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "line": 690,
+        "sha256": "ed330bd855f4eb23f47d9e5b9ec4cce7124e56fb50ca81c9a0eb9bd37b9fdb83",
+        "mapping": "same-coordinate",
+        "priorLine": 690,
+        "clauses": [
+          26
+        ]
+      },
+      {
+        "id": "e90",
+        "path": "tests/user-raycast-form-editing.test.ts",
+        "line": 101,
+        "sha256": "249925e74f9e940313afd22cee0ace2acc27be0650d9f5b60eadbe9f6dc59b4f",
+        "mapping": "same-coordinate",
+        "priorLine": 101,
+        "clauses": [
+          26
+        ]
+      },
+      {
+        "id": "e91",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 640,
+        "sha256": "7b16aeaed2a3400bee9c9f448e69876ab01f6f37afa9bc90cf22588d965c2665",
+        "mapping": "same-coordinate",
+        "priorLine": 640,
+        "clauses": [
+          27
+        ]
+      },
+      {
+        "id": "e92",
+        "path": "src/launcher-user-raycast-fields.ts",
+        "line": 105,
+        "sha256": "a1977fe5fb542e3b090016e7f8a0ad371382dd18ba604bae68c6de9f85db819e",
+        "mapping": "same-coordinate",
+        "priorLine": 105,
+        "clauses": [
+          27
+        ]
+      },
+      {
+        "id": "e93",
+        "path": "tests/user-raycast-form-renderer.test.ts",
+        "line": 150,
+        "sha256": "66cd88f014d09867cb64c1a6c884dd43316b3f2687f05f9b24e6120b02d671af",
+        "mapping": "same-coordinate",
+        "priorLine": 150,
+        "clauses": [
+          27
+        ]
+      },
+      {
+        "id": "e94",
+        "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "line": 626,
+        "sha256": "eef38d0e56a558f28114614b024e7a38b7b832f90a916910cd65c09d97ce2803",
+        "mapping": "same-coordinate",
+        "priorLine": 626,
+        "clauses": [
+          27,
+          37
+        ]
+      },
+      {
+        "id": "e95",
+        "path": "src/user-raycast-date.ts",
+        "line": 9,
+        "sha256": "ef755e21ca5516c48b985e826a45fa3c63134383e0c034f07594345bc396aa33",
+        "mapping": "same-coordinate",
+        "priorLine": 9,
+        "clauses": [
+          28
+        ]
+      },
+      {
+        "id": "e96",
+        "path": "src/user-raycast-date-renderer.ts",
+        "line": 20,
+        "sha256": "a322981144565434bb96dc0537fd4cff4cf43ac63b4a2f028736b575075491cb",
+        "mapping": "same-coordinate",
+        "priorLine": 20,
+        "clauses": [
+          28
+        ]
+      },
+      {
+        "id": "e97",
+        "path": "tests/user-raycast-form-date-renderer.test.ts",
+        "line": 18,
+        "sha256": "0dee3faa217c8295943b9f381456b2767ed9be7ebf542ac0727c9bd10d2159d7",
+        "mapping": "same-coordinate",
+        "priorLine": 18,
+        "clauses": [
+          28,
+          29
+        ]
+      },
+      {
+        "id": "e98",
+        "path": "tests/user-raycast-form-date.test.ts",
+        "line": 45,
+        "sha256": "3d8369c20880cf92fe52f91be457b813f5d5ae5c48cae67e4231ef293b2a6b3d",
+        "mapping": "same-coordinate",
+        "priorLine": 45,
+        "clauses": [
+          28,
+          38,
+          39
+        ]
+      },
+      {
+        "id": "e99",
+        "path": "src/user-raycast-date.ts",
+        "line": 23,
+        "sha256": "8d99dec73b91aee7da2c2efcef27ffe6ed2918c126b97d8c01d0422f831e0609",
+        "mapping": "same-coordinate",
+        "priorLine": 23,
+        "clauses": [
+          29
+        ]
+      },
+      {
+        "id": "e100",
+        "path": "tests/user-raycast-form-date.test.ts",
+        "line": 65,
+        "sha256": "00856c40ab56993993b90fc1d50b83429960f4c34c39efc5e726b93d1cd176ab",
+        "mapping": "same-coordinate",
+        "priorLine": 65,
+        "clauses": [
+          29,
+          40
+        ]
+      },
+      {
+        "id": "e101",
+        "path": "src/user-raycast-date-expression.ts",
+        "line": 240,
+        "sha256": "265cd8afbdbd97d803456d10587dba014e600991c17fe1738c35a54503db90e5",
+        "mapping": "same-coordinate",
+        "priorLine": 240,
+        "clauses": [
+          30
+        ]
+      },
+      {
+        "id": "e102",
+        "path": "src/user-raycast-calendar-renderer.ts",
+        "line": 10,
+        "sha256": "faf4d4297b96ab9d82a3236b7fa4dd9e66c22b053439ee82fbfcd99898fa088f",
+        "mapping": "same-coordinate",
+        "priorLine": 10,
+        "clauses": [
+          30
+        ]
+      },
+      {
+        "id": "e103",
+        "path": "tests/user-raycast-calendar-renderer.test.ts",
+        "line": 40,
+        "sha256": "6ee21710cd25f8a919b7579a3fd72a53d7a02a311a6f3e8cb5de1404f6e8ef0a",
+        "mapping": "same-coordinate",
+        "priorLine": 40,
+        "clauses": [
+          30
+        ]
+      },
+      {
+        "id": "e104",
+        "path": "tests/user-raycast-form-date-renderer.test.ts",
+        "line": 48,
+        "sha256": "ac129365af67a7848c0ed177773b4af2e9c73927874177f5bfa579b85f9b331c",
+        "mapping": "same-coordinate",
+        "priorLine": 48,
+        "clauses": [
+          30
+        ]
+      },
+      {
+        "id": "e105",
+        "path": "src/user-raycast-files.ts",
+        "line": 10,
+        "sha256": "be84f20ad4898a1d74504d765487592e84372a70a8e01736bf68820c0c742c76",
+        "mapping": "same-coordinate",
+        "priorLine": 10,
+        "clauses": [
+          31
+        ]
+      },
+      {
+        "id": "e106",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 614,
+        "sha256": "2b9ecfa669030ce0c789364039bd5eea0ddcb3b0b7f8fb2b00cd29e2ea5e81c4",
+        "mapping": "same-coordinate",
+        "priorLine": 614,
+        "clauses": [
+          31
+        ]
+      },
+      {
+        "id": "e107",
+        "path": "tests/user-raycast-form-files.test.ts",
+        "line": 102,
+        "sha256": "fafaef6f2555277fa7096e80dfecfa24c5b2db3e7fa9cd905b39546b38a65ca6",
+        "mapping": "same-coordinate",
+        "priorLine": 102,
+        "clauses": [
+          31,
+          33
+        ]
+      },
+      {
+        "id": "e108",
+        "path": "tests/user-raycast-file-picker.test.ts",
+        "line": 17,
+        "sha256": "2b8bbf57ab5c53e4ce7ceefe64d56d4969d7b4dd752523593369716ce8023a50",
+        "mapping": "same-coordinate",
+        "priorLine": 17,
+        "clauses": [
+          31
+        ]
+      },
+      {
+        "id": "e109",
+        "path": "src/user-raycast-files.ts",
+        "line": 21,
+        "sha256": "750c88c30df6a1b65264aa537b971874a0a06646047fc8da26277a2f2f6e4d48",
+        "mapping": "same-coordinate",
+        "priorLine": 21,
+        "clauses": [
+          32
+        ]
+      },
+      {
+        "id": "e110",
+        "path": "src/user-raycast-file-picker.ts",
+        "line": 8,
+        "sha256": "beed45811e42d4d187145ff3e6e3e374465ee9ccdb308f1b449ff7c0888ed957",
+        "mapping": "same-coordinate",
+        "priorLine": 8,
+        "clauses": [
+          32,
+          33,
+          34
+        ]
+      },
+      {
+        "id": "e111",
+        "path": "tests/user-raycast-file-picker.test.ts",
+        "line": 7,
+        "sha256": "f8b91df851f92e51e8644051a342378b3e863f59b06bf6f3ad024df1ee06d8db",
+        "mapping": "same-coordinate",
+        "priorLine": 7,
+        "clauses": [
+          32,
+          33
+        ]
+      },
+      {
+        "id": "e112",
+        "path": "tests/user-raycast-file-picker-main.test.ts",
+        "line": 129,
+        "sha256": "8b0be5dc3cb0e4c0dcfa006443a55a71b09e99025451133d2384179b4f64081f",
+        "mapping": "same-coordinate",
+        "priorLine": 129,
+        "clauses": [
+          32,
+          34
+        ]
+      },
+      {
+        "id": "e113",
+        "path": "src/user-raycast-manager.ts",
+        "line": 870,
+        "sha256": "967bedea41185707da7fd61d375833f1d3f8ea1ac3e237f65fa2fe86fe88809f",
+        "mapping": "same-coordinate",
+        "priorLine": 870,
+        "clauses": [
+          34
+        ]
+      },
+      {
+        "id": "e114",
+        "path": "tests/user-raycast-file-picker.test.ts",
+        "line": 27,
+        "sha256": "c02ea0118b737061f140bfd361672b60fef2f1351c5e1aec152699d32ef91c4b",
+        "mapping": "same-coordinate",
+        "priorLine": 27,
+        "clauses": [
+          34
+        ]
+      },
+      {
+        "id": "e115",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 619,
+        "sha256": "602b4640e8bd706329222da1f9e2340920c4c34dd790a2706420e7f05a78e92a",
+        "mapping": "same-coordinate",
+        "priorLine": 619,
+        "clauses": [
+          35
+        ]
+      },
+      {
+        "id": "e116",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 623,
+        "sha256": "89f57d76d832ba89f8dbc13e41400fb22c784266360abeefc44d8c5b5fa6d115",
+        "mapping": "same-coordinate",
+        "priorLine": 623,
+        "clauses": [
+          35
+        ]
+      },
+      {
+        "id": "e117",
+        "path": "tests/user-raycast-form-presentation.test.ts",
+        "line": 46,
+        "sha256": "43a04f3bd3876072d8850f8d45aaa82667e6a53c38e7d42101dc61874439f685",
+        "mapping": "same-coordinate",
+        "priorLine": 46,
+        "clauses": [
+          35
+        ]
+      },
+      {
+        "id": "e118",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 656,
+        "sha256": "eee03b6401c4ffc18b4d95234126948cb9f35cb7064f009c1a2a76926fd316a2",
+        "mapping": "same-coordinate",
+        "priorLine": 656,
+        "clauses": [
+          36
+        ]
+      },
+      {
+        "id": "e119",
+        "path": "tests/user-raycast-form-renderer.test.ts",
+        "line": 176,
+        "sha256": "50990bf6502d6b3b0f4a4902c75d71b4af78767fe3df14f26ddf7c5c557f625c",
+        "mapping": "same-coordinate",
+        "priorLine": 176,
+        "clauses": [
+          36
+        ]
+      },
+      {
+        "id": "e120",
+        "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "line": 730,
+        "sha256": "ecf5da95c6395b46abd9abab9109d4953bf27d55f8bc30618f49f9cd11e986d0",
+        "mapping": "same-coordinate",
+        "priorLine": 730,
+        "clauses": [
+          36
+        ]
+      },
+      {
+        "id": "e121",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1954,
+        "sha256": "e32db96d16b50d94acf7790700b65c4a94d95eab8973a5afa38a46936d586a21",
+        "mapping": "same-coordinate",
+        "priorLine": 1954,
+        "clauses": [
+          37,
+          48,
+          50,
+          52,
+          53,
+          54,
+          54,
+          56
+        ]
+      },
+      {
+        "id": "e122",
+        "path": "tests/user-raycast-form-navigation.test.ts",
+        "line": 231,
+        "sha256": "c37208fb7f82185ee5f5b711882e8e3bf7a19f0012f8eccd8a171d1c1256310b",
+        "mapping": "same-coordinate",
+        "priorLine": 231,
+        "clauses": [
+          37
+        ]
+      },
+      {
+        "id": "e123",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 399,
+        "sha256": "19d24f02a3f6e2fbdd80476506bcf7c2f38db596cc1901922f7ea5a53bdc3b30",
+        "mapping": "same-coordinate",
+        "priorLine": 399,
+        "clauses": [
+          38
+        ]
+      },
+      {
+        "id": "e124",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 449,
+        "sha256": "226cd494475f648a7d240d61fca92429ff613a143df4a30e8efc8794ec1a312a",
+        "mapping": "same-coordinate",
+        "priorLine": 449,
+        "clauses": [
+          38,
+          39,
+          40
+        ]
+      },
+      {
+        "id": "e125",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 129,
+        "sha256": "daa699820a81794daf51e9312d8955cd38598bfbd8015b511be539f189d82676",
+        "mapping": "same-coordinate",
+        "priorLine": 129,
+        "clauses": [
+          39
+        ]
+      },
+      {
+        "id": "e126",
+        "path": "tests/user-raycast-form-persistence.test.ts",
+        "line": 142,
+        "sha256": "12ee6576cb1c72ea09fcd572c064917df01cfc1cab7c3eebeaf297d713e9978a",
+        "mapping": "same-coordinate",
+        "priorLine": 142,
+        "clauses": [
+          39
+        ]
+      },
+      {
+        "id": "e127",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 468,
+        "sha256": "248a731fb6659eb34bed6fd76f603450fdf05507b194de1802195cc21c418f61",
+        "mapping": "same-coordinate",
+        "priorLine": 468,
+        "clauses": [
+          40
+        ]
+      },
+      {
+        "id": "e128",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 707,
+        "sha256": "6a5ab82bc953d00f5c87e2b00d37e1a772e3996b9e976d576ed489a790b0610a",
+        "mapping": "same-coordinate",
+        "priorLine": 707,
+        "clauses": [
+          41,
+          42,
+          43
+        ]
+      },
+      {
+        "id": "e129",
+        "path": "src/user-raycast-child.ts",
+        "line": 702,
+        "sha256": "b7a560366cdb625b9df770041389cdc3b5dff79f64027fcbd236220ccdedb307",
+        "mapping": "line-shift-exact",
+        "priorLine": 693,
+        "clauses": [
+          41,
+          42
+        ]
+      },
+      {
+        "id": "e130",
+        "path": "tests/user-raycast-paste-runtime.test.ts",
+        "line": 90,
+        "sha256": "471b69dc8fd6e3cbcd603e3b1f1708e0a8215a4e5a4e920ed5b82074539c083a",
+        "mapping": "same-coordinate",
+        "priorLine": 90,
+        "clauses": [
+          41
+        ]
+      },
+      {
+        "id": "e131",
+        "path": "tests/user-raycast-workbench-paste-main.test.ts",
+        "line": 18,
+        "sha256": "4d692a480430722df8860e8c51435a9cac4d8f4b2eb9a38d049609854af8d83e",
+        "mapping": "same-coordinate",
+        "priorLine": 18,
+        "clauses": [
+          41,
+          42
+        ]
+      },
+      {
+        "id": "e132",
+        "path": "tests/user-raycast-paste-runtime.test.ts",
+        "line": 5,
+        "sha256": "88673313f1e28533e6ca02ce77c1baa89916b9789a433c2f7b267e9f8b1eed9e",
+        "mapping": "same-coordinate",
+        "priorLine": 5,
+        "clauses": [
+          42
+        ]
+      },
+      {
+        "id": "e133",
+        "path": "src/user-raycast-child.ts",
+        "line": 844,
+        "sha256": "0986b38c71523ca46d575dca4eb6b42ee1c13ac7a0798a5fbe5b65496957ad2f",
+        "mapping": "line-shift-exact",
+        "priorLine": 835,
+        "clauses": [
+          43
+        ]
+      },
+      {
+        "id": "e134",
+        "path": "tests/user-raycast-paste-api.test.ts",
+        "line": 55,
+        "sha256": "e27b3ea0514154df9f187b353ab59974c6d2d6f91941ff59e68d024994821420",
+        "mapping": "same-coordinate",
+        "priorLine": 55,
+        "clauses": [
+          43
+        ]
+      },
+      {
+        "id": "e135",
+        "path": "tests/user-raycast-action-shortcuts.test.ts",
+        "line": 104,
+        "sha256": "748b12deff0bad2981f2061ca1fcb71ca3c64568d086b992320dae070748517d",
+        "mapping": "same-coordinate",
+        "priorLine": 104,
+        "clauses": [
+          43,
+          51
+        ]
+      },
+      {
+        "id": "e136",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 725,
+        "sha256": "659cc3a84983129e5acc3079becb181678ec56d2f0830f0296972a107ea9f32e",
+        "mapping": "same-coordinate",
+        "priorLine": 725,
+        "clauses": [
+          44
+        ]
+      },
+      {
+        "id": "e137",
+        "path": "src/user-raycast-applications.ts",
+        "line": 27,
+        "sha256": "4d0acf9e0d0356e963bb5c12e968e823e177fd3815b4a4f32f86ef8cff378de2",
+        "mapping": "same-coordinate",
+        "priorLine": 27,
+        "clauses": [
+          44,
+          46
+        ]
+      },
+      {
+        "id": "e138",
+        "path": "tests/user-raycast-open-with-runtime.test.ts",
+        "line": 56,
+        "sha256": "26aee55c51fad97bb346a28f1372dde683350d9b41d2c8313c507d51e01ddf86",
+        "mapping": "same-coordinate",
+        "priorLine": 56,
+        "clauses": [
+          44,
+          46
+        ]
+      },
+      {
+        "id": "e139",
+        "path": "tests/user-raycast-open-with-proof.test.ts",
+        "line": 9,
+        "sha256": "ecacdec8fbef1943bca8a74b100a7503dd21e267a734955ceaac8b5bcb03f12e",
+        "mapping": "same-coordinate",
+        "priorLine": 9,
+        "clauses": [
+          44
+        ]
+      },
+      {
+        "id": "e140",
+        "path": "src/user-raycast-applications.ts",
+        "line": 108,
+        "sha256": "3a379f40044095f7ea98873be4a87a0652df4d5de23337ee11262de968e495d9",
+        "mapping": "same-coordinate",
+        "priorLine": 108,
+        "clauses": [
+          45
+        ]
+      },
+      {
+        "id": "e141",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 688,
+        "sha256": "792d5a281b93d65242f814045f9b79480fbb7b761b0dae3133eb202e01dfaeaf",
+        "mapping": "same-coordinate",
+        "priorLine": 688,
+        "clauses": [
+          45
+        ]
+      },
+      {
+        "id": "e142",
+        "path": "tests/user-raycast-open-with-runtime.test.ts",
+        "line": 85,
+        "sha256": "86c4dd9b7077d4891cec81fa28604792c0b07e23cb6c908937aed4d7501267bd",
+        "mapping": "same-coordinate",
+        "priorLine": 85,
+        "clauses": [
+          45
+        ]
+      },
+      {
+        "id": "e143",
+        "path": "tests/user-raycast-open-with-api.test.ts",
+        "line": 30,
+        "sha256": "b961fea46bc0b25b267dfcf2d00e7cb9412868d182b78523e341b916f3e24109",
+        "mapping": "same-coordinate",
+        "priorLine": 30,
+        "clauses": [
+          45
+        ]
+      },
+      {
+        "id": "e144",
+        "path": "src/user-raycast-application-open.ts",
+        "line": 5,
+        "sha256": "d8cdc9493f3d64a223dd58cc5215941d5241b9bf98ba77a497a8430953a63fa7",
+        "mapping": "same-coordinate",
+        "priorLine": 5,
+        "clauses": [
+          46
+        ]
+      },
+      {
+        "id": "e145",
+        "path": "tests/user-raycast-open-with-api.test.ts",
+        "line": 20,
+        "sha256": "1a61ac845cd22c1070254a57cd0f0e6d4c9d92cb8a3653da8b708446707f791a",
+        "mapping": "same-coordinate",
+        "priorLine": 20,
+        "clauses": [
+          46
+        ]
+      },
+      {
+        "id": "e146",
+        "path": "src/user-raycast-action-panel.ts",
+        "line": 44,
+        "sha256": "4d75a8c06a06dace4c4a860094c9df9cbac4cedb2adfaf10d63f84b0efb04e34",
+        "mapping": "same-coordinate",
+        "priorLine": 44,
+        "clauses": [
+          47
+        ]
+      },
+      {
+        "id": "e147",
+        "path": "src/user-raycast-action-panel.ts",
+        "line": 49,
+        "sha256": "061a0d89ab8d698a09a8f6ea9ba14c12520b959f6b76f402b49d4eff8d3f4562",
+        "mapping": "same-coordinate",
+        "priorLine": 49,
+        "clauses": [
+          47,
+          49
+        ]
+      },
+      {
+        "id": "e148",
+        "path": "tests/user-raycast-action-panel-renderer.test.ts",
+        "line": 6,
+        "sha256": "54183edf765211c7926ecde4d1cf4e4dc60c8f4fff6c2cf97b7f6230c3f68573",
+        "mapping": "same-coordinate",
+        "priorLine": 6,
+        "clauses": [
+          47,
+          49
+        ]
+      },
+      {
+        "id": "e149",
+        "path": "tests/user-raycast-action-submenu.test.ts",
+        "line": 70,
+        "sha256": "91ef91f62df7173f1d4586d60f9202b802b6dcd02cf826a2281cf8ab9ca621a2",
+        "mapping": "same-coordinate",
+        "priorLine": 70,
+        "clauses": [
+          47
+        ]
+      },
+      {
+        "id": "e150",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 995,
+        "sha256": "a845829663e87f2dc985c717c44fb040bc8a60a08320e3f2a125c94b229d29c0",
+        "mapping": "same-coordinate",
+        "priorLine": 995,
+        "clauses": [
+          48,
+          50
+        ]
+      },
+      {
+        "id": "e151",
+        "path": "tests/user-raycast-action-panel-renderer.test.ts",
+        "line": 20,
+        "sha256": "b0bf20404c5c9d586973a556858341c4f6f885f26d59116738b058035bb1aebe",
+        "mapping": "same-coordinate",
+        "priorLine": 20,
+        "clauses": [
+          48
+        ]
+      },
+      {
+        "id": "e152",
+        "path": "tests/user-raycast-action-panel-runtime.test.ts",
+        "line": 15,
+        "sha256": "8245a27d66ec724a04f49f8fa5f0de43ac2a656fe3277dc8a8f9e019568229bf",
+        "mapping": "same-coordinate",
+        "priorLine": 15,
+        "clauses": [
+          48,
+          49
+        ]
+      },
+      {
+        "id": "e153",
+        "path": "src/user-raycast-action-panel.ts",
+        "line": 154,
+        "sha256": "2b4a4f19c676d4bf7288eaba7eb7a6ae3654ebff299b870bafa59c7b8ddc860a",
+        "mapping": "same-coordinate",
+        "priorLine": 154,
+        "clauses": [
+          49
+        ]
+      },
+      {
+        "id": "e154",
+        "path": "tests/user-raycast-action-panel-renderer.test.ts",
+        "line": 341,
+        "sha256": "bb804340f99b843d7f451c3de1deeb0e1428b11f6a2915deee3879df09ba74ae",
+        "mapping": "same-coordinate",
+        "priorLine": 341,
+        "clauses": [
+          50
+        ]
+      },
+      {
+        "id": "e155",
+        "path": "tests/user-raycast-action-shortcuts.test.ts",
+        "line": 28,
+        "sha256": "757c7fef33cfb2f7ca00dac53b5036054e3eff4d91dbd3f981d2aec3e4bd06d9",
+        "mapping": "same-coordinate",
+        "priorLine": 28,
+        "clauses": [
+          50,
+          53
+        ]
+      },
+      {
+        "id": "e156",
+        "path": "src/user-raycast-common-shortcuts.ts",
+        "line": 12,
+        "sha256": "ae0fd96676a7c7cdabac7eed509ace20969e614f5e737b091de44ee4e9e7b12a",
+        "mapping": "same-coordinate",
+        "priorLine": 12,
+        "clauses": [
+          51,
+          52,
+          53
+        ]
+      },
+      {
+        "id": "e157",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 665,
+        "sha256": "779207cc66f733004dd94b829a797ee4882033fd26ef56fd8c9bac53acd810e1",
+        "mapping": "same-coordinate",
+        "priorLine": 665,
+        "clauses": [
+          51
+        ]
+      },
+      {
+        "id": "e158",
+        "path": "tests/user-raycast-common-shortcuts.test.ts",
+        "line": 26,
+        "sha256": "66e072a96b0e60194687c1e19fc2c7797d865a62419422068dd4df778bbc93cc",
+        "mapping": "same-coordinate",
+        "priorLine": 26,
+        "clauses": [
+          51,
+          52
+        ]
+      },
+      {
+        "id": "e159",
+        "path": "tests/user-raycast-action-shortcuts.test.ts",
+        "line": 66,
+        "sha256": "f1ee526fc7e0677988009c08318ccd76e2b241059afb72fb49a6027fb144afca",
+        "mapping": "same-coordinate",
+        "priorLine": 66,
+        "clauses": [
+          52
+        ]
+      },
+      {
+        "id": "e160",
+        "path": "tests/user-raycast-common-shortcuts.test.ts",
+        "line": 65,
+        "sha256": "931c455fd622dbccab64ba1f57a204a740a96a57c1fd7c9db50e96debedbe95e",
+        "mapping": "same-coordinate",
+        "priorLine": 65,
+        "clauses": [
+          53
+        ]
+      },
+      {
+        "id": "e161",
+        "path": "tests/user-raycast-action-shortcuts.test.ts",
+        "line": 41,
+        "sha256": "b4b28f43f7e454082f6d5118b0942b2dd29072130a376eb658c042b913cc531f",
+        "mapping": "same-coordinate",
+        "priorLine": 41,
+        "clauses": [
+          54
+        ]
+      },
+      {
+        "id": "e162",
+        "path": "tests/user-raycast-common-shortcuts.test.ts",
+        "line": 81,
+        "sha256": "64e5180e1c9305ec0f9df9276a7439b0fd2760c2577aeb7724eb41d04d481c5f",
+        "mapping": "same-coordinate",
+        "priorLine": 81,
+        "clauses": [
+          54
+        ]
+      },
+      {
+        "id": "e163",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 387,
+        "sha256": "5d78b3fadfb483f2fb0d82ded71b4384a0bd03a877288852435a4b8ee7f7760e",
+        "mapping": "same-coordinate",
+        "priorLine": 387,
+        "clauses": [
+          55
+        ]
+      },
+      {
+        "id": "e164",
+        "path": "src/user-raycast-child.ts",
+        "line": 540,
+        "sha256": "b43d2782f8d4de77cebecae188d04da960e5251086b07e59b5bd1e1d4368c3ed",
+        "mapping": "line-shift-exact",
+        "priorLine": 531,
+        "clauses": [
+          55
+        ]
+      },
+      {
+        "id": "e165",
+        "path": "tests/user-raycast-window-api.test.ts",
+        "line": 14,
+        "sha256": "349208cbfa2d5fa73251bd12fa750cb4b22e9177f3607065dd6cbbd123dc399f",
+        "mapping": "same-coordinate",
+        "priorLine": 14,
+        "clauses": [
+          55,
+          57,
+          58
+        ]
+      },
+      {
+        "id": "e166",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 945,
+        "sha256": "6d0022ae1fc942f85cbd777f01a356a79434ea28bfe2aa6502f4bd96180186e5",
+        "mapping": "same-coordinate",
+        "priorLine": 945,
+        "clauses": [
+          56
+        ]
+      },
+      {
+        "id": "e167",
+        "path": "tests/user-raycast-navigation-renderer.test.ts",
+        "line": 31,
+        "sha256": "76ebb1a9152fa42d7b65dd09e6ee708131cac517694bf8e950fd40ff5b4f8386",
+        "mapping": "same-coordinate",
+        "priorLine": 31,
+        "clauses": [
+          56,
+          58
+        ]
+      },
+      {
+        "id": "e168",
+        "path": "src/user-raycast-renderer.ts",
+        "line": 1532,
+        "sha256": "739ec8eae59c84b9cae135e5ef21f6bd9d2ff5bcc50a221d6c9ef3e4c1d42543",
+        "mapping": "same-coordinate",
+        "priorLine": 1532,
+        "clauses": [
+          57
+        ]
+      },
+      {
+        "id": "e169",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 934,
+        "sha256": "1426f60b20351f1545f5e7a383415dd0d800b2294930f5b80c18105427faecec",
+        "mapping": "same-coordinate",
+        "priorLine": 934,
+        "clauses": [
+          58
+        ]
+      },
+      {
+        "id": "e170",
+        "path": "src/user-raycast-manager.ts",
+        "line": 468,
+        "sha256": "a467ce258a51b170cc490d411ac23ac8137b5e58e3dbd2365687fb574a8bc41a",
+        "mapping": "same-coordinate",
+        "priorLine": 468,
+        "clauses": [
+          58
+        ]
+      },
+      {
+        "id": "e171",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 849,
+        "sha256": "99786055bfbaf1f5515792825e4fc12613c6899ae65f6b5ef95cd324d87e7427",
+        "mapping": "same-coordinate",
+        "priorLine": 849,
+        "clauses": [
+          59,
+          60
+        ]
+      },
+      {
+        "id": "e172",
+        "path": "src/user-raycast-storage.ts",
+        "line": 6,
+        "sha256": "87626616344ac496ccdc04354220d88528b44811f1335205b03896cd2eeb935b",
+        "mapping": "same-coordinate",
+        "priorLine": 6,
+        "clauses": [
+          59,
+          60
+        ]
+      },
+      {
+        "id": "e173",
+        "path": "tests/user-raycast-storage.test.ts",
+        "line": 105,
+        "sha256": "c158a7fcf180232b1c9e57788887d5f60570541c4263cf65db655dd39569222c",
+        "mapping": "same-coordinate",
+        "priorLine": 105,
+        "clauses": [
+          59
+        ]
+      },
+      {
+        "id": "e174",
+        "path": "tests/user-raycast-local-storage.test.ts",
+        "line": 202,
+        "sha256": "d23a17cc4fdffe8f41988c29ef07dd5a10efad1ff5e6e0a29fc8d232f48e2f5a",
+        "mapping": "same-coordinate",
+        "priorLine": 202,
+        "clauses": [
+          59,
+          60
+        ]
+      },
+      {
+        "id": "e175",
+        "path": "tests/user-raycast-storage.test.ts",
+        "line": 69,
+        "sha256": "6acf1991d9191ba2dadfe0779717a67999995d46e4cd53065035b1044d6c9aac",
+        "mapping": "same-coordinate",
+        "priorLine": 69,
+        "clauses": [
+          60
+        ]
+      },
+      {
+        "id": "e176",
+        "path": "src/user-raycast-install.ts",
+        "line": 31,
+        "sha256": "83a3b644e778a3db020d51477d0fc4ee65d4c043bc73425ac3fb4b48244dd510",
+        "mapping": "same-coordinate",
+        "priorLine": 31,
+        "clauses": [
+          61
+        ]
+      },
+      {
+        "id": "e177",
+        "path": "src/user-raycast-storage.ts",
+        "line": 11,
+        "sha256": "279484a5b15584c0e81983d1fa6a9cb7149becc94a0e97618c2d927dbc0a7f92",
+        "mapping": "same-coordinate",
+        "priorLine": 11,
+        "clauses": [
+          61
+        ]
+      },
+      {
+        "id": "e178",
+        "path": "src/user-raycast-install.ts",
+        "line": 717,
+        "sha256": "f8f728f616955e64fa2093ebdd7f05a7877591ce94a3637f5feee720e3a1afcf",
+        "mapping": "same-coordinate",
+        "priorLine": 717,
+        "clauses": [
+          61
+        ]
+      },
+      {
+        "id": "e179",
+        "path": "tests/user-raycast-local-storage.test.ts",
+        "line": 112,
+        "sha256": "07fb1b402d87eb82d91d0cfb1b6306a136971ab504960e13954c19c5c588dd3f",
+        "mapping": "same-coordinate",
+        "priorLine": 112,
+        "clauses": [
+          61
+        ]
+      },
+      {
+        "id": "e180",
+        "path": "tests/user-raycast-local-storage.test.ts",
+        "line": 173,
+        "sha256": "4290246e54545e089616f6c503142efe8787b349496239bc13397559bd1231ab",
+        "mapping": "same-coordinate",
+        "priorLine": 173,
+        "clauses": [
+          61
+        ]
+      },
+      {
+        "id": "e181",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 825,
+        "sha256": "e54badeac6cc332451e360e1544d7c65f801c834af9830be8d92583cd6acec83",
+        "mapping": "same-coordinate",
+        "priorLine": 825,
+        "clauses": [
+          62
+        ]
+      },
+      {
+        "id": "e182",
+        "path": "src/user-raycast-cache.ts",
+        "line": 40,
+        "sha256": "9b6f12499f56778d554463427089daa57c1a432a650148bbf2180c3661ce702a",
+        "mapping": "same-coordinate",
+        "priorLine": 40,
+        "clauses": [
+          62
+        ]
+      },
+      {
+        "id": "e183",
+        "path": "tests/user-raycast-cache.test.ts",
+        "line": 127,
+        "sha256": "a4e31e6f89913fa430b4cade8f759c283b558c2ddbeaf4aadcf537356293706b",
+        "mapping": "same-coordinate",
+        "priorLine": 127,
+        "clauses": [
+          62
+        ]
+      },
+      {
+        "id": "e184",
+        "path": "tests/user-raycast-cache.test.ts",
+        "line": 155,
+        "sha256": "86b1cd7fb1aefc935838fa860b09cf20d001cc54c74ecc42684918e43c9bcf84",
+        "mapping": "same-coordinate",
+        "priorLine": 155,
+        "clauses": [
+          62
+        ]
+      },
+      {
+        "id": "e185",
+        "path": "src/user-raycast-cache.ts",
+        "line": 47,
+        "sha256": "0c62925c31ece74fcfb02f61f95a5d020cbba0176fb9d8bb0baccbbd5acc8bad",
+        "mapping": "same-coordinate",
+        "priorLine": 47,
+        "clauses": [
+          63,
+          64
+        ]
+      },
+      {
+        "id": "e186",
+        "path": "src/user-raycast-cache.ts",
+        "line": 48,
+        "sha256": "498c275dee978ce597b38b205299a040108bed2e360fa0878f64e20f7bbe8f35",
+        "mapping": "same-coordinate",
+        "priorLine": 48,
+        "clauses": [
+          63
+        ]
+      },
+      {
+        "id": "e187",
+        "path": "tests/user-raycast-durable-cache.test.ts",
+        "line": 138,
+        "sha256": "2e844927482fc8904ecadb28adad08e5c03ec8f21b3b322852845f1b4ca9ed66",
+        "mapping": "same-coordinate",
+        "priorLine": 138,
+        "clauses": [
+          63
+        ]
+      },
+      {
+        "id": "e188",
+        "path": "tests/user-raycast-cache-admission.test.ts",
+        "line": 79,
+        "sha256": "e0e1df542b494dde8d66e5eef3ba9fe10d77eb0c14451d3f7a819a40f88032d6",
+        "mapping": "same-coordinate",
+        "priorLine": 79,
+        "clauses": [
+          63
+        ]
+      },
+      {
+        "id": "e189",
+        "path": "src/user-raycast-cache.ts",
+        "line": 111,
+        "sha256": "32cf9e36b2d713f43cc383a9167b987e6c5856f19321c6b1490b4a6b9585ee04",
+        "mapping": "same-coordinate",
+        "priorLine": 111,
+        "clauses": [
+          64
+        ]
+      },
+      {
+        "id": "e190",
+        "path": "src/user-raycast-storage.ts",
+        "line": 65,
+        "sha256": "ddb6f53027f9e65c9007c6d48e128904ec126a0f52291c30ea953f8e574dad41",
+        "mapping": "same-coordinate",
+        "priorLine": 65,
+        "clauses": [
+          64
+        ]
+      },
+      {
+        "id": "e191",
+        "path": "tests/user-raycast-cache.test.ts",
+        "line": 203,
+        "sha256": "0e557f767af1146dfbbd014e045454452eca34a0e59de935164ffbccb74585dc",
+        "mapping": "same-coordinate",
+        "priorLine": 203,
+        "clauses": [
+          64
+        ]
+      },
+      {
+        "id": "e192",
+        "path": "tests/user-raycast-cache.test.ts",
+        "line": 269,
+        "sha256": "5b8c1795f9a1e5ee8a2fb17f6f71dcf42b4263cb565eb509ad6c24aa6d64b0d7",
+        "mapping": "same-coordinate",
+        "priorLine": 269,
+        "clauses": [
+          64
+        ]
+      },
+      {
+        "id": "e193",
+        "path": "tests/user-raycast-durable-cache.test.ts",
+        "line": 708,
+        "sha256": "d52dcc96fb3916e7a7708bfc4eb54ba05d2db20fa5d00170d5d2c0bc4892df54",
+        "mapping": "same-coordinate",
+        "priorLine": 708,
+        "clauses": [
+          64
+        ]
+      },
+      {
+        "id": "e194",
+        "path": "src/user-raycast-preferences.ts",
+        "line": 25,
+        "sha256": "295b6331041a0a89346dd38a3cadb0ba785378007f281294ea0c4ec689e3fa44",
+        "mapping": "same-coordinate",
+        "priorLine": 25,
+        "clauses": [
+          65
+        ]
+      },
+      {
+        "id": "e195",
+        "path": "src/user-raycast-preferences.ts",
+        "line": 62,
+        "sha256": "6903e8a538db8e81ed92ffc1bf5afb9a283a48c48cf46ff2fa4db69deb27d7be",
+        "mapping": "same-coordinate",
+        "priorLine": 62,
+        "clauses": [
+          65
+        ]
+      },
+      {
+        "id": "e196",
+        "path": "tests/user-raycast-preferences.test.ts",
+        "line": 15,
+        "sha256": "cb3c115617b0e408ec29d0960392c857011031c48e1c5da0acd85d6027dbcb15",
+        "mapping": "same-coordinate",
+        "priorLine": 15,
+        "clauses": [
+          65
+        ]
+      },
+      {
+        "id": "e197",
+        "path": "tests/user-raycast-preferences-install.test.ts",
+        "line": 47,
+        "sha256": "6d223e7456d99740d7c36f044fc88ec2d185ece710294d176b0cb96dc0a799d0",
+        "mapping": "same-coordinate",
+        "priorLine": 47,
+        "clauses": [
+          65
+        ]
+      },
+      {
+        "id": "e198",
+        "path": "src/user-raycast-preferences.ts",
+        "line": 76,
+        "sha256": "bf2fb65de1e9c041f648c08bb5521d7fd67eb48aef218a68a394953915738dca",
+        "mapping": "same-coordinate",
+        "priorLine": 76,
+        "clauses": [
+          66
+        ]
+      },
+      {
+        "id": "e199",
+        "path": "src/user-raycast-manager.ts",
+        "line": 18,
+        "sha256": "8ba50984387e55c1e14b016e5942a7d070721476a4d61114a9b32c8763273046",
+        "mapping": "same-coordinate",
+        "priorLine": 18,
+        "clauses": [
+          66,
+          67
+        ]
+      },
+      {
+        "id": "e200",
+        "path": "src/launcher-user-raycast-preferences.ts",
+        "line": 64,
+        "sha256": "1357f55565d4208456027a4a39130eb3b18437c0fccc03313a1158d20d3bb186",
+        "mapping": "same-coordinate",
+        "priorLine": 64,
+        "clauses": [
+          66
+        ]
+      },
+      {
+        "id": "e201",
+        "path": "tests/user-raycast-preferences.test.ts",
+        "line": 76,
+        "sha256": "8c978e00606729c036c991d0350b42ee3d8f6a4d41094f356281a72186530949",
+        "mapping": "same-coordinate",
+        "priorLine": 76,
+        "clauses": [
+          66
+        ]
+      },
+      {
+        "id": "e202",
+        "path": "tests/user-raycast-preferences-child.test.ts",
+        "line": 131,
+        "sha256": "02f9abe9ffd23e0b9552ef864d4368cb3270c667f4b4cb96ecb51c2849657c15",
+        "mapping": "same-coordinate",
+        "priorLine": 131,
+        "clauses": [
+          66
+        ]
+      },
+      {
+        "id": "e203",
+        "path": "tests/user-raycast-preferences-renderer.test.ts",
+        "line": 54,
+        "sha256": "b813567331d858ea4452fb41237301a4dbac011019a8515262c74a938ed5bacd",
+        "mapping": "same-coordinate",
+        "priorLine": 54,
+        "clauses": [
+          66
+        ]
+      },
+      {
+        "id": "e204",
+        "path": "src/user-raycast-preference-store.ts",
+        "line": 24,
+        "sha256": "57365823052599d0fb8c423194ec99f3d9dfa643ac9a7e7204e569224b5724dc",
+        "mapping": "same-coordinate",
+        "priorLine": 24,
+        "clauses": [
+          67
+        ]
+      },
+      {
+        "id": "e205",
+        "path": "src/user-raycast-install.ts",
+        "line": 556,
+        "sha256": "bdc1f7d34aecca7b84f31b048ea3a6bb82dcd23ec229fbc7cb761ce51178a2b1",
+        "mapping": "same-coordinate",
+        "priorLine": 556,
+        "clauses": [
+          67,
+          116
+        ]
+      },
+      {
+        "id": "e206",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 866,
+        "sha256": "118b8639e10b008975ae71207fd100d54a4b6650c60043005873d94c4a99054d",
+        "mapping": "same-coordinate",
+        "priorLine": 866,
+        "clauses": [
+          67
+        ]
+      },
+      {
+        "id": "e207",
+        "path": "tests/user-raycast-preferences-install.test.ts",
+        "line": 63,
+        "sha256": "991390c4c9785a144e33b74975fb388d11351e3bdfaf36e1334edba778f556ab",
+        "mapping": "same-coordinate",
+        "priorLine": 63,
+        "clauses": [
+          67
+        ]
+      },
+      {
+        "id": "e208",
+        "path": "tests/user-raycast-preferences-open-api.test.ts",
+        "line": 13,
+        "sha256": "93c0905f8025ec1bc3ac6b70821cc7e8bc0a7a3e9f5379ecd73c88a722056e15",
+        "mapping": "same-coordinate",
+        "priorLine": 13,
+        "clauses": [
+          67
+        ]
+      },
+      {
+        "id": "e209",
+        "path": "tests/user-raycast-preferences-open-proof.test.ts",
+        "line": 119,
+        "sha256": "d53ec3c281ab8ce2c8e84051ba4d80ede4d63533baed3dd3a1248d155a28810f",
+        "mapping": "same-coordinate",
+        "priorLine": 119,
+        "clauses": [
+          67
+        ]
+      },
+      {
+        "id": "e210",
+        "path": "src/user-raycast-preference-store.ts",
+        "line": 16,
+        "sha256": "d7ddeb7b6da043fe3039b09e1cae61204e7d0974c749c3db31fee08be9210bf5",
+        "mapping": "same-coordinate",
+        "priorLine": 16,
+        "clauses": [
+          68
+        ]
+      },
+      {
+        "id": "e211",
+        "path": "src/launcher-user-raycast-preferences.ts",
+        "line": 80,
+        "sha256": "19a0b5019aa18b754c758629b41a45cd7629dbe8855f7637cdc3f069b73efd07",
+        "mapping": "same-coordinate",
+        "priorLine": 80,
+        "clauses": [
+          68
+        ]
+      },
+      {
+        "id": "e212",
+        "path": "tests/user-raycast-preferences-renderer.test.ts",
+        "line": 113,
+        "sha256": "c7b34dd8ce8143e55faa2a3bada0483b9195dea4f40d042545426ea300c3f4f1",
+        "mapping": "same-coordinate",
+        "priorLine": 113,
+        "clauses": [
+          68
+        ]
+      },
+      {
+        "id": "e213",
+        "path": "tests/user-raycast-preferences-install.test.ts",
+        "line": 124,
+        "sha256": "1880cfddf29521dfa2e3f38d74fd879584e265f53a638b0fe7c0e154d42385dc",
+        "mapping": "same-coordinate",
+        "priorLine": 124,
+        "clauses": [
+          68
+        ]
+      },
+      {
+        "id": "e214",
+        "path": "src/user-raycast-toast.ts",
+        "line": 6,
+        "sha256": "2b38f253153b04bde647abd6e1083167891aa552d17a87e650ed1d68abae9026",
+        "mapping": "same-coordinate",
+        "priorLine": 6,
+        "clauses": [
+          69
+        ]
+      },
+      {
+        "id": "e215",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 9,
+        "sha256": "c3c30bc79b3a5f77a7cdd8d1e5006e0dbe17b0288a6283fa9ec64dd3710ccbf4",
+        "mapping": "same-coordinate",
+        "priorLine": 9,
+        "clauses": [
+          69
+        ]
+      },
+      {
+        "id": "e216",
+        "path": "tests/user-raycast-toast-api.test.ts",
+        "line": 25,
+        "sha256": "1f7b10528365e637a6f329e99b9a73b1776e388c8d4ea42ed14b35cfdef552a6",
+        "mapping": "same-coordinate",
+        "priorLine": 25,
+        "clauses": [
+          69
+        ]
+      },
+      {
+        "id": "e217",
+        "path": "tests/user-raycast-toast-runtime.test.ts",
+        "line": 8,
+        "sha256": "4a26a6c0da6f6523145111e61e812a7159e04131bb5b8e69d9bad722365e7d4a",
+        "mapping": "same-coordinate",
+        "priorLine": 8,
+        "clauses": [
+          69
+        ]
+      },
+      {
+        "id": "e218",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 807,
+        "sha256": "d9b71f811f1e69ea72f49528a424b9eab61b70f902fcf23fe23356988bc2067c",
+        "mapping": "same-coordinate",
+        "priorLine": 807,
+        "clauses": [
+          70
+        ]
+      },
+      {
+        "id": "e219",
+        "path": "src/user-raycast-manager.ts",
+        "line": 14,
+        "sha256": "fa3a08c0c6a11491de3ef8d6302e80bd9e126bdfdb661085097c6ea29e94f8c7",
+        "mapping": "same-coordinate",
+        "priorLine": 14,
+        "clauses": [
+          70,
+          71,
+          72
+        ]
+      },
+      {
+        "id": "e220",
+        "path": "src/user-raycast-hud-session.ts",
+        "line": 61,
+        "sha256": "adc3c250fc1d3f274cd8f9ff6102cdda598247e356d4a73179e8c6216068a60b",
+        "mapping": "same-coordinate",
+        "priorLine": 61,
+        "clauses": [
+          70
+        ]
+      },
+      {
+        "id": "e221",
+        "path": "tests/user-raycast-hud-api.test.ts",
+        "line": 14,
+        "sha256": "adefdc4b7da7b89737dd89073612ef1b453fcb1f6a6ebae6b40b4c3fe47cdb7c",
+        "mapping": "same-coordinate",
+        "priorLine": 14,
+        "clauses": [
+          70
+        ]
+      },
+      {
+        "id": "e222",
+        "path": "tests/user-raycast-hud-runtime.test.ts",
+        "line": 6,
+        "sha256": "11acdfc224e1912c3cce3c03351a3a3fc5c192dc108fb2595d67d1152c9937df",
+        "mapping": "same-coordinate",
+        "priorLine": 6,
+        "clauses": [
+          70
+        ]
+      },
+      {
+        "id": "e223",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 814,
+        "sha256": "d9d785db11e1622ba1e36a21eb83b492bf40da9569b71ff6d106c2e6bef7b286",
+        "mapping": "same-coordinate",
+        "priorLine": 814,
+        "clauses": [
+          71
+        ]
+      },
+      {
+        "id": "e224",
+        "path": "src/user-raycast-alert-session.ts",
+        "line": 80,
+        "sha256": "d675ea961c4a0eb92a64eb1ecc2e338a78fa5af404e25cf8a50f9ef24d3c6274",
+        "mapping": "same-coordinate",
+        "priorLine": 80,
+        "clauses": [
+          71
+        ]
+      },
+      {
+        "id": "e225",
+        "path": "tests/user-raycast-alert-api.test.ts",
+        "line": 12,
+        "sha256": "49f2fe5ba7ddb20fb4ece415312d3d9024f4c54bea1641a40500a7c7c3269701",
+        "mapping": "same-coordinate",
+        "priorLine": 12,
+        "clauses": [
+          71
+        ]
+      },
+      {
+        "id": "e226",
+        "path": "tests/user-raycast-alert-session.test.ts",
+        "line": 214,
+        "sha256": "5b1a131a222ae7b1f45ccacc1311b1b94622795d6f9ab814e133ed5001437346",
+        "mapping": "same-coordinate",
+        "priorLine": 214,
+        "clauses": [
+          71
+        ]
+      },
+      {
+        "id": "e227",
+        "path": "src/user-raycast-toast.ts",
+        "line": 51,
+        "sha256": "db3be215bea726dac9cf2a6d27dc81f366d0485726559f667f8da433cd517b1a",
+        "mapping": "same-coordinate",
+        "priorLine": 51,
+        "clauses": [
+          72
+        ]
+      },
+      {
+        "id": "e228",
+        "path": "tests/user-raycast-toast-runtime.test.ts",
+        "line": 47,
+        "sha256": "95b5304ee4c3b324d5cf24aa5b712106a84c64bf7359cb87e50f06b533d4639d",
+        "mapping": "same-coordinate",
+        "priorLine": 47,
+        "clauses": [
+          72
+        ]
+      },
+      {
+        "id": "e229",
+        "path": "tests/user-raycast-toast-completion.test.ts",
+        "line": 39,
+        "sha256": "e6dea1aff73264a32bef466593d71320bd176710be7b7b3d1ae8597e48ffb7d2",
+        "mapping": "same-coordinate",
+        "priorLine": 39,
+        "clauses": [
+          72
+        ]
+      },
+      {
+        "id": "e230",
+        "path": "src/user-raycast-environment.ts",
+        "line": 10,
+        "sha256": "fee4f8fad7377a37bb5f9ecd102ba4a3ff3f133e0ea8772e8b5ed071f673ca3f",
+        "mapping": "same-coordinate",
+        "priorLine": 10,
+        "clauses": [
+          73,
+          77
+        ]
+      },
+      {
+        "id": "e231",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 646,
+        "sha256": "f074a6c0ad8581f42fcb1837440954ca941b4d9ffeff0ef696b97d9dc927d805",
+        "mapping": "same-coordinate",
+        "priorLine": 646,
+        "clauses": [
+          73
+        ]
+      },
+      {
+        "id": "e232",
+        "path": "src/user-raycast-manager.ts",
+        "line": 220,
+        "sha256": "ea6ed8224f8d36ae37679d3126d9842332274ae40a3cca53e563f5851e11ee95",
+        "mapping": "same-coordinate",
+        "priorLine": 220,
+        "clauses": [
+          73,
+          75
+        ]
+      },
+      {
+        "id": "e233",
+        "path": "src/user-raycast-child.ts",
+        "line": 580,
+        "sha256": "2fa7dc3c1fc4ebe81fe077a8d0f47099ccad92bc2b13ecd553fa1cc256920bf8",
+        "mapping": "line-shift-exact",
+        "priorLine": 571,
+        "clauses": [
+          73,
+          75
+        ]
+      },
+      {
+        "id": "e234",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 256,
+        "sha256": "2a46b3c52cafd77d80ffa78757cc6ed34bb6f4b2e0afae61ca3779ec22839c08",
+        "mapping": "same-coordinate",
+        "priorLine": 256,
+        "clauses": [
+          73
+        ]
+      },
+      {
+        "id": "e235",
+        "path": "tests/user-raycast-environment.test.ts",
+        "line": 42,
+        "sha256": "a633e80c0bfb1e4c9f8139081b75a7b6e14942a63246aead4d03a253a0bf9290",
+        "mapping": "same-coordinate",
+        "priorLine": 42,
+        "clauses": [
+          73,
+          76,
+          77
+        ]
+      },
+      {
+        "id": "e236",
+        "path": "tests/user-raycast-environment.test.ts",
+        "line": 102,
+        "sha256": "95da3d6a2bf321edc55197c68407de615dc7c66c68836b2cbb8dc93396f1faf7",
+        "mapping": "same-coordinate",
+        "priorLine": 102,
+        "clauses": [
+          73
+        ]
+      },
+      {
+        "id": "e237",
+        "path": "tests/user-raycast-launch.test.ts",
+        "line": 18,
+        "sha256": "f19f00df58b4c1113c8e879c12490650d82fabd044a8dcf31ab3571b7e6c873b",
+        "mapping": "same-coordinate",
+        "priorLine": 18,
+        "clauses": [
+          73,
+          77
+        ]
+      },
+      {
+        "id": "e238",
+        "path": "src/user-raycast-install.ts",
+        "line": 727,
+        "sha256": "490cd569a8a45f99ca936371b976a552a93c32a40a7a8e5f9ec4ad5e5581dd3c",
+        "mapping": "same-coordinate",
+        "priorLine": 727,
+        "clauses": [
+          74,
+          116
+        ]
+      },
+      {
+        "id": "e239",
+        "path": "src/user-raycast-manager.ts",
+        "line": 248,
+        "sha256": "bc177140502d1f4c7df0933b10bd242aee1a118d33d89cfa5df3dda8d5d265ee",
+        "mapping": "same-coordinate",
+        "priorLine": 248,
+        "clauses": [
+          74
+        ]
+      },
+      {
+        "id": "e240",
+        "path": "src/user-raycast-child.ts",
+        "line": 583,
+        "sha256": "03c4d13cc54206487e84225971f42c83176935d8bf275bbc92c2047e0e8cd31f",
+        "mapping": "line-shift-exact",
+        "priorLine": 574,
+        "clauses": [
+          74
+        ]
+      },
+      {
+        "id": "e241",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 230,
+        "sha256": "bf992be492bbc393b72e3fa432068e44252dee8d1c6a120ffaf6e136e1143708",
+        "mapping": "same-coordinate",
+        "priorLine": 230,
+        "clauses": [
+          74,
+          75,
+          76
+        ]
+      },
+      {
+        "id": "e242",
+        "path": "tests/user-raycast-environment.test.ts",
+        "line": 273,
+        "sha256": "79aa560b3d57582d38c58dfa93fa795ec0759d37611374e15ad609de3d137ae0",
+        "mapping": "same-coordinate",
+        "priorLine": 273,
+        "clauses": [
+          74
+        ]
+      },
+      {
+        "id": "e243",
+        "path": "tests/user-raycast-environment.test.ts",
+        "line": 332,
+        "sha256": "be7db22b87c8720490aaedc7ddea44b3c0d60267c9391afcabc53e3105799047",
+        "mapping": "same-coordinate",
+        "priorLine": 332,
+        "clauses": [
+          74
+        ]
+      },
+      {
+        "id": "e244",
+        "path": "tests/user-raycast-environment.test.ts",
+        "line": 357,
+        "sha256": "6623eed74a50af35bc7b95defc52b583c3041444967de3b802327c5f00e68005",
+        "mapping": "same-coordinate",
+        "priorLine": 357,
+        "clauses": [
+          74
+        ]
+      },
+      {
+        "id": "e245",
+        "path": "src/main.ts",
+        "line": 978,
+        "sha256": "279bc622d19d9481b55d7f6d63d3aa5ac1a7581581142d91c84ca5a73d9347d8",
+        "mapping": "same-coordinate",
+        "priorLine": 978,
+        "clauses": [
+          75
+        ]
+      },
+      {
+        "id": "e246",
+        "path": "tests/user-raycast-appearance.test.ts",
+        "line": 17,
+        "sha256": "8b19ec5f5c952bf48e46375e8c3e6bb9e7fa29e9a05d12a6bafc5d73f77ee8df",
+        "mapping": "same-coordinate",
+        "priorLine": 17,
+        "clauses": [
+          75
+        ]
+      },
+      {
+        "id": "e247",
+        "path": "tests/user-raycast-appearance.test.ts",
+        "line": 59,
+        "sha256": "9f39c9017c97df34d077bf326fc8e37af9f65fbb869cc1fcdc1fbaf9f3643d82",
+        "mapping": "same-coordinate",
+        "priorLine": 59,
+        "clauses": [
+          75
+        ]
+      },
+      {
+        "id": "e248",
+        "path": "tests/user-raycast-appearance-runtime.test.ts",
+        "line": 56,
+        "sha256": "b0406f5979f92dc7ecb1dba5a0d3db20e246ed9eeb143e85e71561d093963a2e",
+        "mapping": "same-coordinate",
+        "priorLine": 56,
+        "clauses": [
+          75
+        ]
+      },
+      {
+        "id": "e249",
+        "path": "src/user-raycast-child.ts",
+        "line": 10,
+        "sha256": "aa1e1be514d5056e83668767626e57e3b919b1c425f342000185ccba863aa760",
+        "mapping": "same-coordinate",
+        "priorLine": 10,
+        "clauses": [
+          76
+        ]
+      },
+      {
+        "id": "e250",
+        "path": "src/user-raycast-launch.ts",
+        "line": 1,
+        "sha256": "90677825109e7cfd9e5963e9a7632d78317cdc4c8b5b2c624262e1628374bb93",
+        "mapping": "same-coordinate",
+        "priorLine": 1,
+        "clauses": [
+          76
+        ]
+      },
+      {
+        "id": "e251",
+        "path": "src/user-raycast-child.ts",
+        "line": 580,
+        "sha256": "2fa7dc3c1fc4ebe81fe077a8d0f47099ccad92bc2b13ecd553fa1cc256920bf8",
+        "mapping": "line-shift-exact",
+        "priorLine": 571,
+        "clauses": [
+          76
+        ]
+      },
+      {
+        "id": "e252",
+        "path": "tests/user-raycast-launch.test.ts",
+        "line": 65,
+        "sha256": "06b18a3a48f53d34c29cd4b817af07d233ed6cc896d9e9e7a4e2015a7085bc2e",
+        "mapping": "same-coordinate",
+        "priorLine": 65,
+        "clauses": [
+          76
+        ]
+      },
+      {
+        "id": "e253",
+        "path": "tests/user-raycast-launch-context.test.ts",
+        "line": 13,
+        "sha256": "dfbd1e2c3fd91db168bbc164caa4294421aff75f21d0bba8325eb98838a21a40",
+        "mapping": "same-coordinate",
+        "priorLine": 13,
+        "clauses": [
+          76,
+          90
+        ]
+      },
+      {
+        "id": "e254",
+        "path": "tests/user-raycast-launch-input.test.ts",
+        "line": 63,
+        "sha256": "48f2393b0c44f2f2573ab75c6b9cb941ecf8e0b55e99b63657b015b7c774dfa0",
+        "mapping": "same-coordinate",
+        "priorLine": 63,
+        "clauses": [
+          76,
+          90
+        ]
+      },
+      {
+        "id": "e255",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 16,
+        "sha256": "3257ebd09e4d5f8b51e74af7c5fc713906a717abd9649301827f94099a4d512e",
+        "mapping": "same-coordinate",
+        "priorLine": 16,
+        "clauses": [
+          77
+        ]
+      },
+      {
+        "id": "e256",
+        "path": "src/user-raycast-clipboard-api.ts",
+        "line": 3,
+        "sha256": "7d9f1522ed7a4caec368faf62e3f03b77c9fdd5e051228b7d88f4ab456da38a3",
+        "mapping": "same-coordinate",
+        "priorLine": 3,
+        "clauses": [
+          78
+        ]
+      },
+      {
+        "id": "e257",
+        "path": "src/user-raycast-clipboard.ts",
+        "line": 82,
+        "sha256": "8de093be66dd2bc37d9b6fd3edb22d4faa0a1e175718ccf171dee9c494eca5c8",
+        "mapping": "same-coordinate",
+        "priorLine": 82,
+        "clauses": [
+          78
+        ]
+      },
+      {
+        "id": "e258",
+        "path": "src/main.ts",
+        "line": 3004,
+        "sha256": "d8ca0ddd3a5a0cf863fa8622e109457c71f71981318c0d0368f805f8746318aa",
+        "mapping": "same-coordinate",
+        "priorLine": 3004,
+        "clauses": [
+          78,
+          81
+        ]
+      },
+      {
+        "id": "e259",
+        "path": "tests/user-raycast-clipboard-api.test.ts",
+        "line": 19,
+        "sha256": "b244fdc8ba19834aa5fe957e451d6cf5e6bce610a905e10ab59b8b3c2bb764b3",
+        "mapping": "same-coordinate",
+        "priorLine": 19,
+        "clauses": [
+          78
+        ]
+      },
+      {
+        "id": "e260",
+        "path": "tests/user-raycast-paste-api.test.ts",
+        "line": 47,
+        "sha256": "32509dd6e8dd838fb9a87a173af5892be4e9aa2dbf1da01a05b13036277fe58a",
+        "mapping": "same-coordinate",
+        "priorLine": 47,
+        "clauses": [
+          78
+        ]
+      },
+      {
+        "id": "e261",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 895,
+        "sha256": "0cd46806944dacbc95f908ef150f44d21c8e55265d5a6805968aad2eb370a7c4",
+        "mapping": "same-coordinate",
+        "priorLine": 895,
+        "clauses": [
+          79
+        ]
+      },
+      {
+        "id": "e262",
+        "path": "src/user-raycast-selection.ts",
+        "line": 22,
+        "sha256": "01f07c7891b508694e8859f531d112cbc27fcd042c1feee48a6964051e56c5ed",
+        "mapping": "same-coordinate",
+        "priorLine": 22,
+        "clauses": [
+          79
+        ]
+      },
+      {
+        "id": "e263",
+        "path": "src/user-raycast-selected-text.ts",
+        "line": 116,
+        "sha256": "8800cc6e005595fcd79efbeee3cd8b1ca2b3588594b0628ed6adcf32fa66934d",
+        "mapping": "same-coordinate",
+        "priorLine": 116,
+        "clauses": [
+          79,
+          81
+        ]
+      },
+      {
+        "id": "e264",
+        "path": "tests/user-raycast-selected-text.test.ts",
+        "line": 12,
+        "sha256": "9c379c77387cca591bcf83db771196599dca441eb35e36fe53c3053d67b8a187",
+        "mapping": "same-coordinate",
+        "priorLine": 12,
+        "clauses": [
+          79,
+          80
+        ]
+      },
+      {
+        "id": "e265",
+        "path": "tests/user-raycast-finder-selection-channel.test.ts",
+        "line": 19,
+        "sha256": "f1ad02575ce27d393ebb1f445435fea56bb5400483046351b9b65613b2c9b664",
+        "mapping": "same-coordinate",
+        "priorLine": 19,
+        "clauses": [
+          79
+        ]
+      },
+      {
+        "id": "e266",
+        "path": "src/user-raycast-selected-text.ts",
+        "line": 5,
+        "sha256": "19115d4a177f28485aaf4e9a99e92f328a69316b180fa4d5ef9b7aeff976ab44",
+        "mapping": "same-coordinate",
+        "priorLine": 5,
+        "clauses": [
+          80
+        ]
+      },
+      {
+        "id": "e267",
+        "path": "src/main.ts",
+        "line": 2958,
+        "sha256": "772f04ca8b6927cc5ca62844a6db846333e763026d75189e8ce157c9cb61d8f8",
+        "mapping": "same-coordinate",
+        "priorLine": 2958,
+        "clauses": [
+          80
+        ]
+      },
+      {
+        "id": "e268",
+        "path": "tests/user-raycast-native-applications.test.ts",
+        "line": 77,
+        "sha256": "dd079beab5da185f339f5257796edcc7a71f742b84f24a9341c3a217a67eed74",
+        "mapping": "same-coordinate",
+        "priorLine": 77,
+        "clauses": [
+          80,
+          84
+        ]
+      },
+      {
+        "id": "e269",
+        "path": "src/user-raycast-clipboard.ts",
+        "line": 27,
+        "sha256": "19275263c5a9ec8c3f7a31834993acd4422afcc4e847b040f889b89ab3d69765",
+        "mapping": "same-coordinate",
+        "priorLine": 27,
+        "clauses": [
+          81
+        ]
+      },
+      {
+        "id": "e270",
+        "path": "tests/user-raycast-clipboard-native.test.ts",
+        "line": 15,
+        "sha256": "49b5bd1023ee37650f00821aadbd1ffd0e4ad33481e2d50841e31a2f6b41f13b",
+        "mapping": "same-coordinate",
+        "priorLine": 15,
+        "clauses": [
+          81
+        ]
+      },
+      {
+        "id": "e271",
+        "path": "tests/user-raycast-selected-text.test.ts",
+        "line": 52,
+        "sha256": "178d35bcbd09b0e401329bf09c573e754b628f1f6fdd63c1f39dcbf57fcaaa7c",
+        "mapping": "same-coordinate",
+        "priorLine": 52,
+        "clauses": [
+          81
+        ]
+      },
+      {
+        "id": "e272",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 676,
+        "sha256": "f7819eb54cff96ad0fa4303d89fad485f5aa70b5d0b9d24f3868cad409ce18b6",
+        "mapping": "same-coordinate",
+        "priorLine": 676,
+        "clauses": [
+          82,
+          85
+        ]
+      },
+      {
+        "id": "e273",
+        "path": "src/user-raycast-applications.ts",
+        "line": 11,
+        "sha256": "b5b5b34b60aa70adb07f53fd65913d117c1315dcc39f98977d1828a10b2fca6a",
+        "mapping": "same-coordinate",
+        "priorLine": 11,
+        "clauses": [
+          82
+        ]
+      },
+      {
+        "id": "e274",
+        "path": "tests/user-raycast-native-applications.test.ts",
+        "line": 13,
+        "sha256": "26c45cdab353e86de098c2c4eb6e67af289dcba9b84e9b7c45bcb07322b7ddd1",
+        "mapping": "same-coordinate",
+        "priorLine": 13,
+        "clauses": [
+          82
+        ]
+      },
+      {
+        "id": "e275",
+        "path": "tests/user-raycast-application-lookup-manager.test.ts",
+        "line": 243,
+        "sha256": "22672262216be0bafadc340d47508ceac30d8daed0b4818e40099143b4787e49",
+        "mapping": "same-coordinate",
+        "priorLine": 243,
+        "clauses": [
+          82
+        ]
+      },
+      {
+        "id": "e276",
+        "path": "src/user-raycast-application-lookup.ts",
+        "line": 1,
+        "sha256": "7d27006bc90cadaf9e25400b92b3c1c63e05cdd0719f119e1444259ef0dfd86a",
+        "mapping": "same-coordinate",
+        "priorLine": 1,
+        "clauses": [
+          83
+        ]
+      },
+      {
+        "id": "e277",
+        "path": "src/user-raycast-read.ts",
+        "line": 7,
+        "sha256": "7ed33147d8d9b354da9e84af014fd769fdf035137a47f4796b529a82279277cc",
+        "mapping": "same-coordinate",
+        "priorLine": 7,
+        "clauses": [
+          83
+        ]
+      },
+      {
+        "id": "e278",
+        "path": "src/user-raycast-manager.ts",
+        "line": 421,
+        "sha256": "3189430e06537f3dfc23ebaf290493f464111be6d3fa76ceac7666a4a8939f61",
+        "mapping": "same-coordinate",
+        "priorLine": 421,
+        "clauses": [
+          83
+        ]
+      },
+      {
+        "id": "e279",
+        "path": "tests/user-raycast-application-lookup-child.test.ts",
+        "line": 20,
+        "sha256": "9fa39f1eee31d442283b78c2d55798b325a12a27f36498b2a3f8b3955e256fbb",
+        "mapping": "same-coordinate",
+        "priorLine": 20,
+        "clauses": [
+          83
+        ]
+      },
+      {
+        "id": "e280",
+        "path": "tests/user-raycast-application-lookup-manager.test.ts",
+        "line": 178,
+        "sha256": "8122ea3d7975327500c6e3b43c400de05c42d62b836769f484670cff402fa263",
+        "mapping": "same-coordinate",
+        "priorLine": 178,
+        "clauses": [
+          83
+        ]
+      },
+      {
+        "id": "e281",
+        "path": "src/user-raycast-applications.ts",
+        "line": 39,
+        "sha256": "da6e02e162b0416df558a8139f47c6205903febe048e865031e2a74c39125657",
+        "mapping": "same-coordinate",
+        "priorLine": 39,
+        "clauses": [
+          84
+        ]
+      },
+      {
+        "id": "e282",
+        "path": "src/main.ts",
+        "line": 2923,
+        "sha256": "f41fa637894745039116bc5a92b7a28f7b2d8b76c15360bf0e8e41b393a142aa",
+        "mapping": "same-coordinate",
+        "priorLine": 2923,
+        "clauses": [
+          84
+        ]
+      },
+      {
+        "id": "e283",
+        "path": "src/user-raycast-application-open.ts",
+        "line": 4,
+        "sha256": "5f459441525b9df7d4c7bfc94bd5e954c908d99d0dc52f02ccb6a4f683ce07fd",
+        "mapping": "same-coordinate",
+        "priorLine": 4,
+        "clauses": [
+          85
+        ]
+      },
+      {
+        "id": "e284",
+        "path": "src/main.ts",
+        "line": 3105,
+        "sha256": "728dab8f0e8080cec74f8e9f5395d6cd311b6da1c895bf3ea9736c6da73a3f50",
+        "mapping": "same-coordinate",
+        "priorLine": 3105,
+        "clauses": [
+          85
+        ]
+      },
+      {
+        "id": "e285",
+        "path": "tests/user-raycast-application-open.test.ts",
+        "line": 61,
+        "sha256": "6f66187e939704200cd0f7c97965ac88da95b750c4c0f9b4d141aa1f260afcd9",
+        "mapping": "same-coordinate",
+        "priorLine": 61,
+        "clauses": [
+          85
+        ]
+      },
+      {
+        "id": "e286",
+        "path": "tests/user-raycast-open.test.ts",
+        "line": 145,
+        "sha256": "9c93b14d5b13dc019bd81518efd28bbab5c80d10d3726fe19075e50c857b9cca",
+        "mapping": "same-coordinate",
+        "priorLine": 145,
+        "clauses": [
+          85
+        ]
+      },
+      {
+        "id": "e287",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 231,
+        "sha256": "a8d5081cedc497c58a928de6a80f9c1a19d184b6806519db61076758ada008b6",
+        "mapping": "same-coordinate",
+        "priorLine": 231,
+        "clauses": [
+          86
+        ]
+      },
+      {
+        "id": "e288",
+        "path": "src/user-raycast-finder.ts",
+        "line": 17,
+        "sha256": "8d3bd354002e4a294e6575f6fefb76a6b2f9aef2e5d8d9944a96810c2e132442",
+        "mapping": "same-coordinate",
+        "priorLine": 17,
+        "clauses": [
+          86,
+          87
+        ]
+      },
+      {
+        "id": "e289",
+        "path": "src/user-raycast-trash.ts",
+        "line": 42,
+        "sha256": "99b4a7eb8c799994a1f7c26b4f8663b8d8d7a8d0c057730ae11ad296e620718f",
+        "mapping": "same-coordinate",
+        "priorLine": 42,
+        "clauses": [
+          86
+        ]
+      },
+      {
+        "id": "e290",
+        "path": "src/main.ts",
+        "line": 1016,
+        "sha256": "de58364d39e1029fedd941853a4a50f91f1ccfa2daeb7db334ad340973e9d1d7",
+        "mapping": "same-coordinate",
+        "priorLine": 1016,
+        "clauses": [
+          86
+        ]
+      },
+      {
+        "id": "e291",
+        "path": "tests/user-raycast-finder.test.ts",
+        "line": 55,
+        "sha256": "625fa47775412e1838a853d5e3c928d37e8038656af58abefb3ad7b3a30b23e5",
+        "mapping": "same-coordinate",
+        "priorLine": 55,
+        "clauses": [
+          86
+        ]
+      },
+      {
+        "id": "e292",
+        "path": "tests/user-raycast-trash.test.ts",
+        "line": 59,
+        "sha256": "556797579ffbf5d41ed3fa8c2925457c18737bf314c04abf23e59823b33f0903",
+        "mapping": "same-coordinate",
+        "priorLine": 59,
+        "clauses": [
+          86
+        ]
+      },
+      {
+        "id": "e293",
+        "path": "src/user-raycast-manager.ts",
+        "line": 82,
+        "sha256": "d2f347adaaaab69e5e4cabad1dab9df254d04eeb9737ddeeeb70642170f8f25f",
+        "mapping": "same-coordinate",
+        "priorLine": 82,
+        "clauses": [
+          87
+        ]
+      },
+      {
+        "id": "e294",
+        "path": "src/trusted-raycast-effect-callback.ts",
+        "line": 1,
+        "sha256": "9bc8c0f6140e70888521e3eb1b29085b8aeb36c3ee9dc03f32e36c54e25981bf",
+        "mapping": "same-coordinate",
+        "priorLine": 1,
+        "clauses": [
+          87
+        ]
+      },
+      {
+        "id": "e295",
+        "path": "src/user-raycast-application-open.ts",
+        "line": 14,
+        "sha256": "820e636f88319dd473138a4ac227cbb102a2d6fbbea36adeb07e5a83fd306b13",
+        "mapping": "same-coordinate",
+        "priorLine": 14,
+        "clauses": [
+          87
+        ]
+      },
+      {
+        "id": "e296",
+        "path": "src/user-raycast-trash.ts",
+        "line": 28,
+        "sha256": "d43e3d8fcf7613cac4e702c03896a9f740e1f36e6a03adeeb0e8e976de5a1118",
+        "mapping": "same-coordinate",
+        "priorLine": 28,
+        "clauses": [
+          87
+        ]
+      },
+      {
+        "id": "e297",
+        "path": "tests/user-raycast-application-open.test.ts",
+        "line": 182,
+        "sha256": "4d3f46a0233991d1986f835ee5da5a0ba8ca26dea855ba0cdc3133dfb66d631e",
+        "mapping": "same-coordinate",
+        "priorLine": 182,
+        "clauses": [
+          87
+        ]
+      },
+      {
+        "id": "e298",
+        "path": "tests/user-raycast-finder.test.ts",
+        "line": 153,
+        "sha256": "06a66c49c4a06637c14dc2dd57563b3157545826a4d6b95cc7ae27b2a54801cf",
+        "mapping": "same-coordinate",
+        "priorLine": 153,
+        "clauses": [
+          87
+        ]
+      },
+      {
+        "id": "e299",
+        "path": "tests/user-raycast-trash.test.ts",
+        "line": 183,
+        "sha256": "0c7ac30cb322d7620dfb3642e00a254dc619d61ad9599d2882ca6ae31e8dc9f6",
+        "mapping": "same-coordinate",
+        "priorLine": 183,
+        "clauses": [
+          87
+        ]
+      },
+      {
+        "id": "e300",
+        "path": "src/user-raycast-launch.ts",
+        "line": 139,
+        "sha256": "0a8f0e77baff7324cf93a1ba9d7f4d1ffc2820e53dcb72ffcd9ad85abe85d2c3",
+        "mapping": "same-coordinate",
+        "priorLine": 139,
+        "clauses": [
+          88,
+          90
+        ]
+      },
+      {
+        "id": "e301",
+        "path": "src/launcher-user-raycast-arguments.ts",
+        "line": 76,
+        "sha256": "021ffbe4d6669048941666f52b9d8a02f10f05838e2bc5e7abf08e574c3408c3",
+        "mapping": "same-coordinate",
+        "priorLine": 76,
+        "clauses": [
+          88
+        ]
+      },
+      {
+        "id": "e302",
+        "path": "tests/user-raycast-launch-input.test.ts",
+        "line": 10,
+        "sha256": "ffbbda72bfbdc689ff3589270b971aa6f6493bf4d45c9935891262a9794b8b70",
+        "mapping": "same-coordinate",
+        "priorLine": 10,
+        "clauses": [
+          88
+        ]
+      },
+      {
+        "id": "e303",
+        "path": "tests/user-raycast-argument-renderer.test.ts",
+        "line": 17,
+        "sha256": "1d0f0d0729ee0f64269b587717e3f91e730bf64ceb7186b59a56e6ccfde15feb",
+        "mapping": "same-coordinate",
+        "priorLine": 17,
+        "clauses": [
+          88,
+          89
+        ]
+      },
+      {
+        "id": "e304",
+        "path": "src/launcher-command-inputs.ts",
+        "line": 175,
+        "sha256": "231e4495ff08ba072c8b7abf59e22633c4a37d2e3aa07ceb4f1fa4e94dd78c23",
+        "mapping": "same-coordinate",
+        "priorLine": 175,
+        "clauses": [
+          89
+        ]
+      },
+      {
+        "id": "e305",
+        "path": "src/launcher-user-raycast-arguments.ts",
+        "line": 15,
+        "sha256": "231e4495ff08ba072c8b7abf59e22633c4a37d2e3aa07ceb4f1fa4e94dd78c23",
+        "mapping": "same-coordinate",
+        "priorLine": 15,
+        "clauses": [
+          89
+        ]
+      },
+      {
+        "id": "e306",
+        "path": "src/launcher.ts",
+        "line": 1586,
+        "sha256": "ed8a9ef6cec3c01a594e4e49c476594e4ff1492bbfbc71be4b781bdfceb41272",
+        "mapping": "same-coordinate",
+        "priorLine": 1586,
+        "clauses": [
+          89
+        ]
+      },
+      {
+        "id": "e307",
+        "path": "tests/launcher-command-inputs.test.ts",
+        "line": 259,
+        "sha256": "aed999daf906831a3ebed5decf609c97952573a4cfb4e3454a7db175bb5c1a4b",
+        "mapping": "same-coordinate",
+        "priorLine": 259,
+        "clauses": [
+          89
+        ]
+      },
+      {
+        "id": "e308",
+        "path": "src/user-raycast-launch.ts",
+        "line": 68,
+        "sha256": "ecde09060bd0c51b1dd446a8e17bd8f85e01e06af14931d5726751e8f5885f6e",
+        "mapping": "same-coordinate",
+        "priorLine": 68,
+        "clauses": [
+          90
+        ]
+      },
+      {
+        "id": "e309",
+        "path": "src/launcher-command-inputs.ts",
+        "line": 36,
+        "sha256": "251793e19d533d5f7b4145fbe4f2596f5fea87d0dd387c4ccdea1219656cb5a5",
+        "mapping": "same-coordinate",
+        "priorLine": 36,
+        "clauses": [
+          90
+        ]
+      },
+      {
+        "id": "e310",
+        "path": "tests/user-raycast-fallback-main.test.ts",
+        "line": 37,
+        "sha256": "5db49b71b6a1ce956c9e1d9b692165a2f065b943453b0899955b5df346d23e91",
+        "mapping": "same-coordinate",
+        "priorLine": 37,
+        "clauses": [
+          90
+        ]
+      },
+      {
+        "id": "e311",
+        "path": "tests/launcher-command-inputs.test.ts",
+        "line": 136,
+        "sha256": "19060448a1acbc05951b8b1d8e5da1fc909c00b4ac1d66282ea623979bbde53c",
+        "mapping": "same-coordinate",
+        "priorLine": 136,
+        "clauses": [
+          90
+        ]
+      },
+      {
+        "id": "e312",
+        "path": "src/user-raycast-launch.ts",
+        "line": 110,
+        "sha256": "4ca4dfa89ccc7d2d93daa2a8795a01e4c521ff41cad84ff015ba6b3d16e72e77",
+        "mapping": "same-coordinate",
+        "priorLine": 110,
+        "clauses": [
+          91
+        ]
+      },
+      {
+        "id": "e313",
+        "path": "src/user-raycast-command-owner.ts",
+        "line": 265,
+        "sha256": "9e41fc1d9ba646c071953cb10857b53ba1ac1a6a44c71eca4c51f965d2ecf64b",
+        "mapping": "same-coordinate",
+        "priorLine": 265,
+        "clauses": [
+          91
+        ]
+      },
+      {
+        "id": "e314",
+        "path": "src/user-raycast-install.ts",
+        "line": 562,
+        "sha256": "ec179502555145a4eb2a67b218476533a71ccd86da2924cf9bb09041c73e1bd5",
+        "mapping": "same-coordinate",
+        "priorLine": 562,
+        "clauses": [
+          91,
+          116
+        ]
+      },
+      {
+        "id": "e315",
+        "path": "tests/user-raycast-cross-command.test.ts",
+        "line": 22,
+        "sha256": "34ed0576ef8c63138b81bad1c4169d9deccf81cf28926b560f90c12f2cbd39eb",
+        "mapping": "same-coordinate",
+        "priorLine": 22,
+        "clauses": [
+          91
+        ]
+      },
+      {
+        "id": "e316",
+        "path": "tests/user-raycast-cross-command.test.ts",
+        "line": 217,
+        "sha256": "e940c09128c107f08106fe417b53b47101910c964854a04489db86e37b363fb9",
+        "mapping": "same-coordinate",
+        "priorLine": 217,
+        "clauses": [
+          91
+        ]
+      },
+      {
+        "id": "e317",
+        "path": "tests/user-raycast-command-target-runtime.test.ts",
+        "line": 50,
+        "sha256": "a159a6a00c2d059c353708187f0f485ef923afabc21e63658330369a29254c97",
+        "mapping": "same-coordinate",
+        "priorLine": 50,
+        "clauses": [
+          91
+        ]
+      },
+      {
+        "id": "e318",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 924,
+        "sha256": "e0bce69248a09d4fcbf5dbe1ad113f3c17a2064471b9f5eb86e51b2d999affc2",
+        "mapping": "same-coordinate",
+        "priorLine": 924,
+        "clauses": [
+          92
+        ]
+      },
+      {
+        "id": "e319",
+        "path": "src/user-raycast-child.ts",
+        "line": 201,
+        "sha256": "053aae12b19c9879ae534604e34f779772b0192c926879ca38ccd3bf7a53b573",
+        "mapping": "same-coordinate",
+        "priorLine": 201,
+        "clauses": [
+          92
+        ]
+      },
+      {
+        "id": "e320",
+        "path": "src/user-raycast-manager.ts",
+        "line": 401,
+        "sha256": "83d8dcad5b577c415c1c852bca456c6b3206ccefe366c8bc9b6cd4f5c1a87c25",
+        "mapping": "same-coordinate",
+        "priorLine": 401,
+        "clauses": [
+          92
+        ]
+      },
+      {
+        "id": "e321",
+        "path": "src/user-raycast-install.ts",
+        "line": 584,
+        "sha256": "5a95e29c07970b7486d5098b1dfbefe13775628a7967f29245969df758b6e172",
+        "mapping": "same-coordinate",
+        "priorLine": 584,
+        "clauses": [
+          92
+        ]
+      },
+      {
+        "id": "e322",
+        "path": "tests/user-raycast-command-metadata-runtime.test.ts",
+        "line": 44,
+        "sha256": "c0a50ba32b4b2587ac59fae3bbf5d086a440f421df9bd0687899dd0810b8d58d",
+        "mapping": "same-coordinate",
+        "priorLine": 44,
+        "clauses": [
+          92
+        ]
+      },
+      {
+        "id": "e323",
+        "path": "tests/user-raycast-command-metadata-runtime.test.ts",
+        "line": 62,
+        "sha256": "64c928225acf5b5a03370a60b00b0d9ddecdf36fd8d0ab66219c6d4b2929586c",
+        "mapping": "same-coordinate",
+        "priorLine": 62,
+        "clauses": [
+          92
+        ]
+      },
+      {
+        "id": "e324",
+        "path": "tests/user-raycast-command-metadata-install.test.ts",
+        "line": 21,
+        "sha256": "e58c2d0c80981bded707cc29c2c6cdc9da906cf75675653b9df0c19247d6f0bf",
+        "mapping": "same-coordinate",
+        "priorLine": 21,
+        "clauses": [
+          92
+        ]
+      },
+      {
+        "id": "e325",
+        "path": "src/user-raycast-deep-link.ts",
+        "line": 28,
+        "sha256": "ef9227af5338115828c3af039768840e887802383889a3bfc182bab35cc3cd27",
+        "mapping": "same-coordinate",
+        "priorLine": 28,
+        "clauses": [
+          93
+        ]
+      },
+      {
+        "id": "e326",
+        "path": "src/user-raycast-deep-link-target.ts",
+        "line": 9,
+        "sha256": "e88295e141be1182db3840af8e1e33264fd22e9221255c1caba1531e1e3e2ca3",
+        "mapping": "same-coordinate",
+        "priorLine": 9,
+        "clauses": [
+          93
+        ]
+      },
+      {
+        "id": "e327",
+        "path": "src/user-raycast-launch.ts",
+        "line": 31,
+        "sha256": "11f5114f9ce45569747609bc9a16f60c2000971ff3a4f664194986615a7cd6f6",
+        "mapping": "same-coordinate",
+        "priorLine": 31,
+        "clauses": [
+          93
+        ]
+      },
+      {
+        "id": "e328",
+        "path": "tests/user-raycast-deep-link-target.test.ts",
+        "line": 40,
+        "sha256": "577ebfb9e0c05730b1c5d44633e1666c2098ecb00573acc904c2a995a5ae2899",
+        "mapping": "same-coordinate",
+        "priorLine": 40,
+        "clauses": [
+          93
+        ]
+      },
+      {
+        "id": "e329",
+        "path": "tests/user-raycast-deep-link-target.test.ts",
+        "line": 93,
+        "sha256": "191732c58c7c672b5c117703a7c628e3d4c516f383c2820eb4cdafac69663874",
+        "mapping": "same-coordinate",
+        "priorLine": 93,
+        "clauses": [
+          93
+        ]
+      },
+      {
+        "id": "e330",
+        "path": "tests/user-raycast-deep-link-main.test.ts",
+        "line": 109,
+        "sha256": "5b4429b0d46832ccde7d1d95d3adcd4601cdf1ca7aa2d03db6fb80c14ed0cea1",
+        "mapping": "same-coordinate",
+        "priorLine": 109,
+        "clauses": [
+          93
+        ]
+      },
+      {
+        "id": "e331",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 198,
+        "sha256": "cc64d63c34a06ce513ee59332fda758a2655176f907198e7892d2f28a2491894",
+        "mapping": "same-coordinate",
+        "priorLine": 198,
+        "clauses": [
+          94
+        ]
+      },
+      {
+        "id": "e332",
+        "path": "src/user-raycast-menu.ts",
+        "line": 15,
+        "sha256": "b90b2c67ffd64376624ba30b5df36eac59e2160d2712c54b35ea3899d7a8ca6e",
+        "mapping": "same-coordinate",
+        "priorLine": 15,
+        "clauses": [
+          94,
+          95
+        ]
+      },
+      {
+        "id": "e333",
+        "path": "tests/user-raycast-menu-api.test.ts",
+        "line": 79,
+        "sha256": "2d6614c80e961af1b3860338afb220bd2cf98f0dde414955bd508c4ba8722ef7",
+        "mapping": "same-coordinate",
+        "priorLine": 79,
+        "clauses": [
+          94,
+          95
+        ]
+      },
+      {
+        "id": "e334",
+        "path": "tests/user-raycast-menu-api.test.ts",
+        "line": 90,
+        "sha256": "0b620429d949e184cc28388841a9ca06e7a05d52e9d405c16144942cf045b087",
+        "mapping": "same-coordinate",
+        "priorLine": 90,
+        "clauses": [
+          94
+        ]
+      },
+      {
+        "id": "e335",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 206,
+        "sha256": "01dc0d36ba1d5c4b04b46ff33c98c552a6834b1fe3f313275dd77098d1fbab5b",
+        "mapping": "same-coordinate",
+        "priorLine": 206,
+        "clauses": [
+          95
+        ]
+      },
+      {
+        "id": "e336",
+        "path": "tests/user-raycast-desktop-menu.test.ts",
+        "line": 165,
+        "sha256": "e09511bf2bc4050b327cdf192a08fb59407bdd28a1ee0a6c93a483a0c94eae45",
+        "mapping": "same-coordinate",
+        "priorLine": 165,
+        "clauses": [
+          95
+        ]
+      },
+      {
+        "id": "e337",
+        "path": "src/user-raycast-manager.ts",
+        "line": 742,
+        "sha256": "edabd768353fab7749d93543745c0685ae4d27b536e74cc3c59dc5947feab497",
+        "mapping": "same-coordinate",
+        "priorLine": 742,
+        "clauses": [
+          96
+        ]
+      },
+      {
+        "id": "e338",
+        "path": "src/user-raycast-menu-native.mm",
+        "line": 335,
+        "sha256": "ac6d071723070f03daf45ff6820487ee16a0877065921e085a6d247c3bf95e4e",
+        "mapping": "same-coordinate",
+        "priorLine": 335,
+        "clauses": [
+          96
+        ]
+      },
+      {
+        "id": "e339",
+        "path": "tests/user-raycast-menu-api.test.ts",
+        "line": 102,
+        "sha256": "185ba626d3bdf0b86a58b5f71c49ff44ef9a015a21bfad64867b1693765b3d84",
+        "mapping": "same-coordinate",
+        "priorLine": 102,
+        "clauses": [
+          96
+        ]
+      },
+      {
+        "id": "e340",
+        "path": "tests/user-raycast-menu-api.test.ts",
+        "line": 118,
+        "sha256": "375d6c7cd678bc7d62faedd464701daec3e902730f1c0d23f34ba049efc34abb",
+        "mapping": "same-coordinate",
+        "priorLine": 118,
+        "clauses": [
+          96
+        ]
+      },
+      {
+        "id": "e341",
+        "path": "src/user-raycast-install.ts",
+        "line": 429,
+        "sha256": "f299f548d0ffee8547f08dc258827c2235710663b7bec8e9d0c687d84cf6f273",
+        "mapping": "same-coordinate",
+        "priorLine": 429,
+        "clauses": [
+          97
+        ]
+      },
+      {
+        "id": "e342",
+        "path": "src/user-raycast-command-owner.ts",
+        "line": 339,
+        "sha256": "99adeb4f1c19b566a453c2b40d14cc6c7e2131d6ea6bc09d9159fa7c591e62d7",
+        "mapping": "same-coordinate",
+        "priorLine": 339,
+        "clauses": [
+          97
+        ]
+      },
+      {
+        "id": "e343",
+        "path": "tests/user-raycast-menu-state.test.ts",
+        "line": 31,
+        "sha256": "0637d78e94e94267d99b8989bbb134dd65049851efb512a095d7bdcce80ef944",
+        "mapping": "same-coordinate",
+        "priorLine": 31,
+        "clauses": [
+          97
+        ]
+      },
+      {
+        "id": "e344",
+        "path": "tests/user-raycast-desktop-menu-main.test.ts",
+        "line": 209,
+        "sha256": "4fa77b53a53b39d80d062ec5ff60da30ea01822e9723f52628855ae935312980",
+        "mapping": "same-coordinate",
+        "priorLine": 209,
+        "clauses": [
+          97
+        ]
+      },
+      {
+        "id": "e345",
+        "path": "src/user-raycast-install.ts",
+        "line": 374,
+        "sha256": "c7938a6b5469a339fde7e8652f0b6f754dddf544a8f89afeb8debd1b4d91be6d",
+        "mapping": "same-coordinate",
+        "priorLine": 374,
+        "clauses": [
+          98
+        ]
+      },
+      {
+        "id": "e346",
+        "path": "src/user-raycast-desktop-menus.ts",
+        "line": 43,
+        "sha256": "a5d136771a0ffe74debbc20cf77bdae0677c63b19481ce20d158555eec1d1c43",
+        "mapping": "same-coordinate",
+        "priorLine": 43,
+        "clauses": [
+          98
+        ]
+      },
+      {
+        "id": "e347",
+        "path": "src/user-raycast-command-owner.ts",
+        "line": 158,
+        "sha256": "8790298d7509c69b46bf91b71f295a98ce57c9102a4f105446eb38de1bf57368",
+        "mapping": "same-coordinate",
+        "priorLine": 158,
+        "clauses": [
+          98
+        ]
+      },
+      {
+        "id": "e612",
+        "path": "src/main.ts",
+        "line": 3160,
+        "sha256": "4b1684f70a8f0dc228a7b3907038dbe01e071725fba48664412403af6fe5547e",
+        "mapping": "same-coordinate",
+        "priorLine": 3160,
+        "clauses": [
+          98,
+          103,
+          104
+        ]
+      },
+      {
+        "id": "e617",
+        "path": "src/user-raycast-install.ts",
+        "line": 391,
+        "sha256": "62071d390d6ca54658f00b26c79eb0f8187104bd6f494854d4e875894c6dfd64",
+        "mapping": "same-coordinate",
+        "priorLine": 391,
+        "clauses": [
+          98
+        ]
+      },
+      {
+        "id": "e618",
+        "path": "src/user-raycast-catalog.ts",
+        "line": 185,
+        "sha256": "3e735b5631a34d622ca096a588ac7e48a635624675092a602cfadff876169869",
+        "mapping": "same-coordinate",
+        "priorLine": 185,
+        "clauses": [
+          98,
+          99
+        ]
+      },
+      {
+        "id": "e348",
+        "path": "tests/user-raycast-desktop-menu.test.ts",
+        "line": 107,
+        "sha256": "411678bac73e2b2847d41fec95b1a79cfe508990e00792d78f59101c05c95f33",
+        "mapping": "same-coordinate",
+        "priorLine": 107,
+        "clauses": [
+          98
+        ]
+      },
+      {
+        "id": "e349",
+        "path": "tests/user-raycast-desktop-menu-main.test.ts",
+        "line": 13,
+        "sha256": "e99fc83a61619738aabc7e845f405cceaaaf65fa5d03bb94f23e7bff6bcb3352",
+        "mapping": "same-coordinate",
+        "priorLine": 13,
+        "clauses": [
+          98
+        ]
+      },
+      {
+        "id": "e613",
+        "path": "tests/user-raycast-refresh-discovery.test.ts",
+        "line": 60,
+        "sha256": "ec0629898b276811a610062f20921cd67b7558a3efaf70d0d9eb438f83cccf07",
+        "mapping": "same-coordinate",
+        "priorLine": 60,
+        "clauses": [
+          98,
+          104
+        ]
+      },
+      {
+        "id": "e619",
+        "path": "tests/user-raycast-desktop-menus.test.ts",
+        "line": 1085,
+        "sha256": "29aa3884a2afe4e311b38822cdacdfa357e989cd7cc6c809d249791bfd192803",
+        "mapping": "same-coordinate",
+        "priorLine": 1085,
+        "clauses": [
+          98
+        ]
+      },
+      {
+        "id": "e620",
+        "path": "tests/user-raycast-desktop-menus.test.ts",
+        "line": 1186,
+        "sha256": "102fb995dd21493e8209691323af29b20ed3a04272361de135eab54a9e7fcb57",
+        "mapping": "same-coordinate",
+        "priorLine": 1186,
+        "clauses": [
+          98
+        ]
+      },
+      {
+        "id": "e621",
+        "path": "tests/user-raycast-desktop-menus.test.ts",
+        "line": 1201,
+        "sha256": "dcf2119a02b27f56ac9578c0297f5e251a357df65356f693f3a35b624cb62332",
+        "mapping": "same-coordinate",
+        "priorLine": 1201,
+        "clauses": [
+          98
+        ]
+      },
+      {
+        "id": "e350",
+        "path": "src/user-raycast-menu.ts",
+        "line": 31,
+        "sha256": "6018610047cafdbb576955f3c508eff21dc86025248762a5455ae0d6242ae8f5",
+        "mapping": "same-coordinate",
+        "priorLine": 31,
+        "clauses": [
+          99
+        ]
+      },
+      {
+        "id": "e351",
+        "path": "src/user-raycast-menu-lifetime.ts",
+        "line": 22,
+        "sha256": "a1dfc5cc4b087521a817d316b95ed011ec7e2908a82301ee80e7dfe4af6d1932",
+        "mapping": "same-coordinate",
+        "priorLine": 22,
+        "clauses": [
+          99
+        ]
+      },
+      {
+        "id": "e352",
+        "path": "src/user-raycast-desktop-menus.ts",
+        "line": 124,
+        "sha256": "e7a93c3dab71e33cefb8fb90ca53df1170e1f745e08b0b05933416b4d035f04c",
+        "mapping": "same-coordinate",
+        "priorLine": 124,
+        "clauses": [
+          99
+        ]
+      },
+      {
+        "id": "e353",
+        "path": "src/user-raycast-command-owner.ts",
+        "line": 286,
+        "sha256": "afc7e68bafe29c2632f7224a965c56b0f5b61daf44bca2fd5df0f240c3502ea9",
+        "mapping": "same-coordinate",
+        "priorLine": 286,
+        "clauses": [
+          99,
+          104
+        ]
+      },
+      {
+        "id": "e354",
+        "path": "tests/user-raycast-menu-projection.test.ts",
+        "line": 8,
+        "sha256": "a14249f4d2f3327ea1d86dceb97da8db71bff8c89e5dce8b79ac3f8f1fb3557f",
+        "mapping": "same-coordinate",
+        "priorLine": 8,
+        "clauses": [
+          99
+        ]
+      },
+      {
+        "id": "e355",
+        "path": "tests/user-raycast-menu-lifetime.test.ts",
+        "line": 5,
+        "sha256": "1a1076fbd8da414859369bedb40dc43bad1f68c50181923bd2de33e5093f3329",
+        "mapping": "same-coordinate",
+        "priorLine": 5,
+        "clauses": [
+          99
+        ]
+      },
+      {
+        "id": "e356",
+        "path": "tests/user-raycast-desktop-menus.test.ts",
+        "line": 1394,
+        "sha256": "b843bd46328739aab3bc1ca8020600194f574ccc9b075506a6e8230839350192",
+        "mapping": "same-coordinate",
+        "priorLine": 1394,
+        "clauses": [
+          99
+        ]
+      },
+      {
+        "id": "e623",
+        "path": "tests/user-raycast-desktop-menus.test.ts",
+        "line": 1232,
+        "sha256": "7bf0ba34131903a582e0531b31198f367b0269975555f7a272e979d13f3aaf61",
+        "mapping": "same-coordinate",
+        "priorLine": 1232,
+        "clauses": [
+          99
+        ]
+      },
+      {
+        "id": "e357",
+        "path": "src/user-raycast-desktop-menus.ts",
+        "line": 134,
+        "sha256": "2acd5c9609733124ed5f954fcc8c9e268f5d23d09fedeacbb0c38445ac3ede2e",
+        "mapping": "same-coordinate",
+        "priorLine": 134,
+        "clauses": [
+          100
+        ]
+      },
+      {
+        "id": "e358",
+        "path": "src/user-raycast-command-owner.ts",
+        "line": 415,
+        "sha256": "381a671c02d8ea4f9764410ce1c1e4e74412c82a20244e9f0a20c45aba9490d5",
+        "mapping": "same-coordinate",
+        "priorLine": 415,
+        "clauses": [
+          100
+        ]
+      },
+      {
+        "id": "e359",
+        "path": "src/main.ts",
+        "line": 2727,
+        "sha256": "b9131461008d1d32c0111513b2776acdc52636bbdfcdbd244908b06ffcce8d3d",
+        "mapping": "same-coordinate",
+        "priorLine": 2727,
+        "clauses": [
+          100
+        ]
+      },
+      {
+        "id": "e360",
+        "path": "tests/user-raycast-desktop-menu-main.test.ts",
+        "line": 37,
+        "sha256": "4f3e1a77c156f1b5574e7b9e1d10fab33e69c0be6c756070c1c13d731c352b4d",
+        "mapping": "same-coordinate",
+        "priorLine": 37,
+        "clauses": [
+          100
+        ]
+      },
+      {
+        "id": "e361",
+        "path": "tests/user-raycast-desktop-menu-main.test.ts",
+        "line": 98,
+        "sha256": "3faa14971b06ee7092f6d861799568187ebc04c98717c046c662d3601c7de20c",
+        "mapping": "same-coordinate",
+        "priorLine": 98,
+        "clauses": [
+          100
+        ]
+      },
+      {
+        "id": "e362",
+        "path": "tests/user-raycast-desktop-menus.test.ts",
+        "line": 1407,
+        "sha256": "fef3129c0fcb91025f13733fe98ae6afcc0b96d2de9a7df83af121098a145561",
+        "mapping": "same-coordinate",
+        "priorLine": 1407,
+        "clauses": [
+          100
+        ]
+      },
+      {
+        "id": "e615",
+        "path": "tests/user-raycast-refresh-discovery.test.ts",
+        "line": 126,
+        "sha256": "a109b60eeda913b87d09ad449925d550c04d3cfb45b32fb0f1f8a36a50a66f97",
+        "mapping": "same-coordinate",
+        "priorLine": 126,
+        "clauses": [
+          100,
+          104
+        ]
+      },
+      {
+        "id": "e622",
+        "path": "tests/user-raycast-desktop-menus.test.ts",
+        "line": 1217,
+        "sha256": "a419d61e37fb638d2293f704f10d177ad7d3a747ac18684d901c0b6d4f1e267a",
+        "mapping": "same-coordinate",
+        "priorLine": 1217,
+        "clauses": [
+          100
+        ]
+      },
+      {
+        "id": "e363",
+        "path": "src/user-raycast-refresh-policy.ts",
+        "line": 4,
+        "sha256": "c8b70980123db02cbc47b0fbd615c5d2aa36563835148d1f2dbafdc2f44ae38a",
+        "mapping": "same-coordinate",
+        "priorLine": 4,
+        "clauses": [
+          101
+        ]
+      },
+      {
+        "id": "e364",
+        "path": "src/user-raycast-install.ts",
+        "line": 455,
+        "sha256": "88fa3318a203ef89098d3cb133260c002a899f5354906b8339c05fbe691f290c",
+        "mapping": "same-coordinate",
+        "priorLine": 455,
+        "clauses": [
+          101,
+          102
+        ]
+      },
+      {
+        "id": "e365",
+        "path": "tests/user-raycast-refresh-policy.test.ts",
+        "line": 5,
+        "sha256": "e318c5b7449bed7a148ab9dba6acf24e88fe18257ddb1bd776cb59a3c2f63273",
+        "mapping": "same-coordinate",
+        "priorLine": 5,
+        "clauses": [
+          101
+        ]
+      },
+      {
+        "id": "e366",
+        "path": "tests/user-raycast-menu-refresh-state.test.ts",
+        "line": 33,
+        "sha256": "faa19e592015a71ac914496b48e6cf7346db506197c4b8b938884dca9c5e6fae",
+        "mapping": "same-coordinate",
+        "priorLine": 33,
+        "clauses": [
+          101
+        ]
+      },
+      {
+        "id": "e367",
+        "path": "src/user-raycast-menu-refresh-scheduler.ts",
+        "line": 181,
+        "sha256": "50eca209f6400475f5d145fec85feeb30f1da21dc7301d78b5bf4ed9c789c5d1",
+        "mapping": "same-coordinate",
+        "priorLine": 181,
+        "clauses": [
+          102
+        ]
+      },
+      {
+        "id": "e368",
+        "path": "tests/user-raycast-menu-refresh-state.test.ts",
+        "line": 42,
+        "sha256": "ebe2fa2068c4fb764f690d0ed02264ffac399b0768b9db7df402a4fc629ead4d",
+        "mapping": "same-coordinate",
+        "priorLine": 42,
+        "clauses": [
+          102
+        ]
+      },
+      {
+        "id": "e369",
+        "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+        "line": 47,
+        "sha256": "1116a79e1f69564cad3e8d1602efd0ce0da2fb31e0696e81b9dd87400f7500c4",
+        "mapping": "same-coordinate",
+        "priorLine": 47,
+        "clauses": [
+          102
+        ]
+      },
+      {
+        "id": "e370",
+        "path": "tests/user-raycast-menu-refresh-main.test.ts",
+        "line": 20,
+        "sha256": "e2878a4dd9479a39135da227b781e1d1f6cd0f419eed0830da326e5221d93c42",
+        "mapping": "same-coordinate",
+        "priorLine": 20,
+        "clauses": [
+          102
+        ]
+      },
+      {
+        "id": "e614",
+        "path": "tests/user-raycast-refresh-discovery.test.ts",
+        "line": 102,
+        "sha256": "79daf29a89dec18538a1e44f62809cab09591db18f2ef83afb39085a363c2bb8",
+        "mapping": "same-coordinate",
+        "priorLine": 102,
+        "clauses": [
+          102
+        ]
+      },
+      {
+        "id": "e371",
+        "path": "src/user-raycast-menu-refresh-scheduler.ts",
+        "line": 25,
+        "sha256": "c674ffc9377a0b59e3a0a5e1aa9e34387766f22a25c853246e9f8a9283e419bf",
+        "mapping": "same-coordinate",
+        "priorLine": 25,
+        "clauses": [
+          103
+        ]
+      },
+      {
+        "id": "e372",
+        "path": "src/user-raycast-menu-refresh-scheduler.ts",
+        "line": 164,
+        "sha256": "0e498a80642c7b069e54b30277c411839248b93f3dc90588e820e5ff3f6ec415",
+        "mapping": "same-coordinate",
+        "priorLine": 164,
+        "clauses": [
+          103
+        ]
+      },
+      {
+        "id": "e373",
+        "path": "src/user-raycast-menu-refresh-scheduler.ts",
+        "line": 274,
+        "sha256": "c74ec62323b391d31643fc9160ad61819782331adb02b76960ace22abdddc807",
+        "mapping": "same-coordinate",
+        "priorLine": 274,
+        "clauses": [
+          103
+        ]
+      },
+      {
+        "id": "e374",
+        "path": "src/user-raycast-refresh-policy.ts",
+        "line": 12,
+        "sha256": "2ceb240681b5726a3078f895c2bca948872ced4c532b47e97d2884295d213520",
+        "mapping": "same-coordinate",
+        "priorLine": 12,
+        "clauses": [
+          103
+        ]
+      },
+      {
+        "id": "e611",
+        "path": "src/user-raycast-menu-refresh-scheduler.ts",
+        "line": 79,
+        "sha256": "3c58cd4443e727201799bb90f3687658e2ea4778a836df4dd0f4d8bb55286dac",
+        "mapping": "same-coordinate",
+        "priorLine": 79,
+        "clauses": [
+          103,
+          104
+        ]
+      },
+      {
+        "id": "e375",
+        "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+        "line": 33,
+        "sha256": "9f292cba58b29eee13340af61bd2ad2efec3d65a102b0a63d6f68f7ea75d8210",
+        "mapping": "same-coordinate",
+        "priorLine": 33,
+        "clauses": [
+          103
+        ]
+      },
+      {
+        "id": "e376",
+        "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+        "line": 95,
+        "sha256": "fa6c9fef10d45a1865f1a3c6fc1c819a6045a3ddd43da8dd363704f749df7b15",
+        "mapping": "same-coordinate",
+        "priorLine": 95,
+        "clauses": [
+          103
+        ]
+      },
+      {
+        "id": "e377",
+        "path": "tests/user-raycast-mixed-refresh-scheduler.test.ts",
+        "line": 86,
+        "sha256": "5f3e450267fd8c97e18ac30b0dea7c05ff3b57b2fda578f40a96cc34d2e96019",
+        "mapping": "same-coordinate",
+        "priorLine": 86,
+        "clauses": [
+          103
+        ]
+      },
+      {
+        "id": "e616",
+        "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+        "line": 121,
+        "sha256": "cb6b7e6b5d8abff7de2038a64fc32c7a19c216abee19da04ce49835183022d96",
+        "mapping": "same-coordinate",
+        "priorLine": 121,
+        "clauses": [
+          103
+        ]
+      },
+      {
+        "id": "e378",
+        "path": "src/user-raycast-command-owner.ts",
+        "line": 292,
+        "sha256": "3135c942963869b685b726facde957bcfa5aa023290bdcc3bb36158e1a52c069",
+        "mapping": "same-coordinate",
+        "priorLine": 292,
+        "clauses": [
+          104
+        ]
+      },
+      {
+        "id": "e379",
+        "path": "src/user-raycast-menu-refresh-scheduler.ts",
+        "line": 281,
+        "sha256": "25a73120227e94fd91092ca9b7bee05b4416e6ac64669e44824766c02454dfa8",
+        "mapping": "same-coordinate",
+        "priorLine": 281,
+        "clauses": [
+          104
+        ]
+      },
+      {
+        "id": "e380",
+        "path": "src/user-raycast-menu-refresh-scheduler.ts",
+        "line": 311,
+        "sha256": "867346daddca28f3ad559b5ed2e2bc4c5b56fdb028991fe77590565470ae0820",
+        "mapping": "same-coordinate",
+        "priorLine": 311,
+        "clauses": [
+          104
+        ]
+      },
+      {
+        "id": "e381",
+        "path": "src/user-raycast-menu-lifetime.ts",
+        "line": 41,
+        "sha256": "be64a236c7e0c59a5dfdb17a286e552d108c00a8b95c89f021217e9933eb0c4d",
+        "mapping": "same-coordinate",
+        "priorLine": 41,
+        "clauses": [
+          104
+        ]
+      },
+      {
+        "id": "e382",
+        "path": "tests/user-raycast-menu-refresh-queue.test.ts",
+        "line": 45,
+        "sha256": "8cec8c75ef9ca222db3f92f3bda336d0e60af24b1ccfb78f319d94c157f2d460",
+        "mapping": "same-coordinate",
+        "priorLine": 45,
+        "clauses": [
+          104
+        ]
+      },
+      {
+        "id": "e383",
+        "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+        "line": 58,
+        "sha256": "472183bea228931c890f6c6842eb2180124c2f17dca223af9e4eb83dc5cb4e79",
+        "mapping": "same-coordinate",
+        "priorLine": 58,
+        "clauses": [
+          104
+        ]
+      },
+      {
+        "id": "e384",
+        "path": "tests/user-raycast-no-view-refresh-main.test.ts",
+        "line": 105,
+        "sha256": "14c6c32fe3e47645c62fc829a3b4d8470b83d6963ea4629abac927d90fd210b4",
+        "mapping": "same-coordinate",
+        "priorLine": 105,
+        "clauses": [
+          104
+        ]
+      },
+      {
+        "id": "e385",
+        "path": "tests/user-raycast-mixed-refresh-scheduler.test.ts",
+        "line": 151,
+        "sha256": "73bb5519dc2c07f092840189a8f415ffd0ec714e2f2ae74cd9b079c017503090",
+        "mapping": "same-coordinate",
+        "priorLine": 151,
+        "clauses": [
+          104
+        ]
+      },
+      {
+        "id": "e386",
+        "path": "src/user-raycast-oauth.ts",
+        "line": 58,
+        "sha256": "11a7a1a815110ee05bcbd2ee2d04c97597fca271c9f2e0d35f4137246b91c480",
+        "mapping": "same-coordinate",
+        "priorLine": 58,
+        "clauses": [
+          105
+        ]
+      },
+      {
+        "id": "e387",
+        "path": "src/user-raycast-oauth-client.ts",
+        "line": 6,
+        "sha256": "1ab9017d99d4218eab9b300968577fb92fcee56f9677c91a4e23570ae34ffda9",
+        "mapping": "same-coordinate",
+        "priorLine": 6,
+        "clauses": [
+          105
+        ]
+      },
+      {
+        "id": "e388",
+        "path": "src/user-raycast-oauth-credential-session.ts",
+        "line": 11,
+        "sha256": "eda36a21a5001a6c8c2d9e79a4bd7bcbcb7668dc4763ad4b3d0034b987ee6869",
+        "mapping": "same-coordinate",
+        "priorLine": 11,
+        "clauses": [
+          105
+        ]
+      },
+      {
+        "id": "e389",
+        "path": "src/user-raycast-oauth-authorization-session.ts",
+        "line": 20,
+        "sha256": "28334fc439861042ac8f292034d3f43c23ac93a1c2092936378391d5a2852e2b",
+        "mapping": "same-coordinate",
+        "priorLine": 20,
+        "clauses": [
+          105
+        ]
+      },
+      {
+        "id": "e390",
+        "path": "src/main.ts",
+        "line": 2859,
+        "sha256": "cf9ec224605580d8429e573cfab143a99fa33dd9a84701d1626e4c6446cbf8ce",
+        "mapping": "same-coordinate",
+        "priorLine": 2859,
+        "clauses": [
+          105
+        ]
+      },
+      {
+        "id": "e391",
+        "path": "src/user-raycast-manager.ts",
+        "line": 370,
+        "sha256": "98d2335b43ef4573b33a27050464271e3da31efb029f24f62fa258fb6b812a4b",
+        "mapping": "same-coordinate",
+        "priorLine": 370,
+        "clauses": [
+          105
+        ]
+      },
+      {
+        "id": "e392",
+        "path": "tests/user-raycast-oauth-registration.test.ts",
+        "line": 41,
+        "sha256": "6b137a5483168689544c70d1c4fd60f91e43205f27618fcc2be4aa06d57af28e",
+        "mapping": "same-coordinate",
+        "priorLine": 41,
+        "clauses": [
+          105
+        ]
+      },
+      {
+        "id": "e393",
+        "path": "tests/user-raycast-oauth-registration-runtime.test.ts",
+        "line": 21,
+        "sha256": "00d0db3e908b648f6e8c9d58ada90704b79634b421705e10c2e7652fb11e85e2",
+        "mapping": "same-coordinate",
+        "priorLine": 21,
+        "clauses": [
+          105
+        ]
+      },
+      {
+        "id": "e394",
+        "path": "tests/user-raycast-oauth-registration-runtime.test.ts",
+        "line": 64,
+        "sha256": "2ebe6b0ef680431efac0dee2eb8eda415883b92d56352bf5436f298a408448d8",
+        "mapping": "same-coordinate",
+        "priorLine": 64,
+        "clauses": [
+          105
+        ]
+      },
+      {
+        "id": "e395",
+        "path": "src/user-raycast-oauth.ts",
+        "line": 119,
+        "sha256": "9940296396a75fc7cd00269abb4207017e4fa901b4c82b6c6ac3bd2a6361bde8",
+        "mapping": "same-coordinate",
+        "priorLine": 119,
+        "clauses": [
+          106
+        ]
+      },
+      {
+        "id": "e396",
+        "path": "src/user-raycast-oauth-client.ts",
+        "line": 28,
+        "sha256": "cf69d151a9adbca7c02b41c66d061aac1a427209ce8b3133efd48adaa22d59b7",
+        "mapping": "same-coordinate",
+        "priorLine": 28,
+        "clauses": [
+          106
+        ]
+      },
+      {
+        "id": "e397",
+        "path": "src/user-raycast-oauth-authorization-session.ts",
+        "line": 80,
+        "sha256": "27a8b4e8b574e47a4fbbea87ce5e4f7bf3796ec4ded6c4df398c083204aceedb",
+        "mapping": "same-coordinate",
+        "priorLine": 80,
+        "clauses": [
+          106
+        ]
+      },
+      {
+        "id": "e398",
+        "path": "tests/user-raycast-oauth-request-callback.test.ts",
+        "line": 78,
+        "sha256": "742516c7c6294df1711ba8ab3793242cbdd3839c6a7a80db8d2c609946e1cdd1",
+        "mapping": "same-coordinate",
+        "priorLine": 78,
+        "clauses": [
+          106
+        ]
+      },
+      {
+        "id": "e399",
+        "path": "tests/user-raycast-oauth-registration.test.ts",
+        "line": 245,
+        "sha256": "9f20e7604ef997ce5583b0b2fe47d311f9f83a288ac42d6441f282974618402c",
+        "mapping": "same-coordinate",
+        "priorLine": 245,
+        "clauses": [
+          106
+        ]
+      },
+      {
+        "id": "e400",
+        "path": "tests/user-raycast-oauth-registration-runtime.test.ts",
+        "line": 109,
+        "sha256": "be9a84c54a9abc281a57e906c0b2b1f734abde04be66f39a847044b906192a71",
+        "mapping": "same-coordinate",
+        "priorLine": 109,
+        "clauses": [
+          106
+        ]
+      },
+      {
+        "id": "e401",
+        "path": "src/user-raycast-oauth-client.ts",
+        "line": 111,
+        "sha256": "5d5df246d36b5adc11b1ed5c9b24e66f7fc8964578b9bec4a55ab54b2e89d422",
+        "mapping": "same-coordinate",
+        "priorLine": 111,
+        "clauses": [
+          107
+        ]
+      },
+      {
+        "id": "e402",
+        "path": "src/user-raycast-oauth-credential-contract.ts",
+        "line": 2,
+        "sha256": "74ccb366cae83d5b7c63328f16b44686c9139d46f3dfc6947eac1cd0589ce447",
+        "mapping": "same-coordinate",
+        "priorLine": 2,
+        "clauses": [
+          107
+        ]
+      },
+      {
+        "id": "e403",
+        "path": "src/user-raycast-oauth-credential-session.ts",
+        "line": 10,
+        "sha256": "7319eb9d1b0e477f4902e8c951f638879412249753eddf489575310c54aa49df",
+        "mapping": "same-coordinate",
+        "priorLine": 10,
+        "clauses": [
+          107
+        ]
+      },
+      {
+        "id": "e404",
+        "path": "src/user-raycast-oauth-credentials.ts",
+        "line": 30,
+        "sha256": "869d5a44b1013ea45fbf4f731078a5ca491eec3ff8df3e517d1802b152ef8551",
+        "mapping": "same-coordinate",
+        "priorLine": 30,
+        "clauses": [
+          107
+        ]
+      },
+      {
+        "id": "e405",
+        "path": "src/user-raycast-install.ts",
+        "line": 20,
+        "sha256": "c9f338824e623c51d41267c4c68ae7ba58e97d80fc4cabb83b4ccce4f0bf3e6d",
+        "mapping": "same-coordinate",
+        "priorLine": 20,
+        "clauses": [
+          107
+        ]
+      },
+      {
+        "id": "e406",
+        "path": "src/main.ts",
+        "line": 2880,
+        "sha256": "4889395763a61ecff79729e8ab8de4be6be61af6e3fe5cdc09bd858b885d130f",
+        "mapping": "same-coordinate",
+        "priorLine": 2880,
+        "clauses": [
+          107
+        ]
+      },
+      {
+        "id": "e407",
+        "path": "src/user-raycast-child.ts",
+        "line": 22,
+        "sha256": "1ec069af3685127fa6bbd5ac063d3ed7ee4f711c1dca12fe4b6b9bcc4c739a0e",
+        "mapping": "same-coordinate",
+        "priorLine": 22,
+        "clauses": [
+          107
+        ]
+      },
+      {
+        "id": "e408",
+        "path": "tests/user-raycast-oauth-credential-channel.test.ts",
+        "line": 48,
+        "sha256": "d2ff705d43d46dc2d54fa2ac7488eae50aa9e5480c3987609f3e7aa865ccdfd1",
+        "mapping": "same-coordinate",
+        "priorLine": 48,
+        "clauses": [
+          107
+        ]
+      },
+      {
+        "id": "e409",
+        "path": "tests/user-raycast-oauth-credentials.test.ts",
+        "line": 45,
+        "sha256": "2c44ecdcbe2e380542c6d3808f3d1f9411c4dd42e7f87798c2b3312d2d7ce956",
+        "mapping": "same-coordinate",
+        "priorLine": 45,
+        "clauses": [
+          107
+        ]
+      },
+      {
+        "id": "e410",
+        "path": "tests/user-raycast-oauth-credentials-install.test.ts",
+        "line": 41,
+        "sha256": "6b4756f3cee964149742cd673c29fad1925b9e4b715a2c6d2b81ab1d8cf1d618",
+        "mapping": "same-coordinate",
+        "priorLine": 41,
+        "clauses": [
+          107
+        ]
+      },
+      {
+        "id": "e411",
+        "path": "tests/user-raycast-oauth-persistence-runtime.test.ts",
+        "line": 40,
+        "sha256": "8ad81a8cb6a3bba21f1bee66b9e802203c46087f9547cbe24c1a3f999f6d7d10",
+        "mapping": "same-coordinate",
+        "priorLine": 40,
+        "clauses": [
+          107
+        ]
+      },
+      {
+        "id": "e412",
+        "path": "src/user-raycast-oauth-client.ts",
+        "line": 122,
+        "sha256": "09f8905ea840e3c55db8e5c7d092ad9a90b757d1183e9f6700ba962baacac87f",
+        "mapping": "same-coordinate",
+        "priorLine": 122,
+        "clauses": [
+          108
+        ]
+      },
+      {
+        "id": "e413",
+        "path": "src/user-raycast-child.ts",
+        "line": 662,
+        "sha256": "8dc3a61d0d2a2fce60529db1db5f29e98b53e1f65fae09fa47e029444285d756",
+        "mapping": "line-shift-exact",
+        "priorLine": 653,
+        "clauses": [
+          108
+        ]
+      },
+      {
+        "id": "e414",
+        "path": "src/user-raycast-manager.ts",
+        "line": 669,
+        "sha256": "4d4e2f241651b4da8dc34c2013a24d2f2856b460f9156df91a7862109299b393",
+        "mapping": "same-coordinate",
+        "priorLine": 669,
+        "clauses": [
+          108
+        ]
+      },
+      {
+        "id": "e415",
+        "path": "src/user-raycast-contract.ts",
+        "line": 74,
+        "sha256": "54ecac704c5f330e42c6363377507576368e9ceabf8a06ed90fa7630f5504dd1",
+        "mapping": "same-coordinate",
+        "priorLine": 74,
+        "clauses": [
+          108
+        ]
+      },
+      {
+        "id": "e416",
+        "path": "tests/user-raycast-oauth-cleanup.test.ts",
+        "line": 16,
+        "sha256": "50b223c6f58f4f6e743dc13ff9ae9962b5aef77cc0ff71d9fb4b6df4f66029e3",
+        "mapping": "same-coordinate",
+        "priorLine": 16,
+        "clauses": [
+          108
+        ]
+      },
+      {
+        "id": "e417",
+        "path": "tests/user-raycast-oauth-credentials.test.ts",
+        "line": 95,
+        "sha256": "e0455b4e164e08d01d9f99329b97c35ea0d0e219dc9e7716b750b9734d2f70fc",
+        "mapping": "same-coordinate",
+        "priorLine": 95,
+        "clauses": [
+          108
+        ]
+      },
+      {
+        "id": "e418",
+        "path": "src/user-raycast-image-constants.ts",
+        "line": 10,
+        "sha256": "dedc4cb814bf5ebf138d563caaf20050e8f38986cbeb802a8fb9942ec4d62f10",
+        "mapping": "same-coordinate",
+        "priorLine": 10,
+        "clauses": [
+          109
+        ]
+      },
+      {
+        "id": "e419",
+        "path": "src/user-raycast-image-constants.ts",
+        "line": 490,
+        "sha256": "45f5d537adb12f8c40d9c9692e76ecbb01054f95af8492135f548783357ac491",
+        "mapping": "same-coordinate",
+        "priorLine": 490,
+        "clauses": [
+          109
+        ]
+      },
+      {
+        "id": "e420",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 39,
+        "sha256": "c3312cfe2e858c1229489e6a3236c3c42710424bcaf7aa1445c89845ba959f98",
+        "mapping": "same-coordinate",
+        "priorLine": 39,
+        "clauses": [
+          109
+        ]
+      },
+      {
+        "id": "e421",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 227,
+        "sha256": "c8345cc5eff0375994f972395b1720a3a5fa906b208b2d402e44a6f98eff17b2",
+        "mapping": "same-coordinate",
+        "priorLine": 227,
+        "clauses": [
+          109
+        ]
+      },
+      {
+        "id": "e422",
+        "path": "tests/user-raycast-image-constants.test.ts",
+        "line": 6,
+        "sha256": "1d263898891150bcf772554ed5be438db987b41529238007224972f7a0b25b04",
+        "mapping": "same-coordinate",
+        "priorLine": 6,
+        "clauses": [
+          109
+        ]
+      },
+      {
+        "id": "e423",
+        "path": "tests/user-raycast-image-api.test.ts",
+        "line": 11,
+        "sha256": "0272f20572bfd1e2b5e4f4188f9f308a77613cb58a1bc04168e613c18443eed2",
+        "mapping": "same-coordinate",
+        "priorLine": 11,
+        "clauses": [
+          109
+        ]
+      },
+      {
+        "id": "e424",
+        "path": "tests/user-raycast-color-brown.test.ts",
+        "line": 10,
+        "sha256": "d2c10a108646d984d9e229683ed116d73d674924dc436634be5683ab2bbade1d",
+        "mapping": "same-coordinate",
+        "priorLine": 10,
+        "clauses": [
+          109
+        ]
+      },
+      {
+        "id": "e425",
+        "path": "src/user-raycast-image-resource-target.ts",
+        "line": 14,
+        "sha256": "77ca4865a9f8122ea4be477dd030de76bd92e06a0583eb9d52fae39671ad77de",
+        "mapping": "reviewed-replacement",
+        "priorLine": 14,
+        "clauses": [
+          110
+        ]
+      },
+      {
+        "id": "e426",
+        "path": "src/user-raycast-image-assets.ts",
+        "line": 19,
+        "sha256": "5bb7a2f1381d65607c091ddaea8e53b65ad13131eac67c78a766be518d4509f5",
+        "mapping": "reviewed-replacement",
+        "priorLine": 19,
+        "clauses": [
+          110
+        ]
+      },
+      {
+        "id": "e427",
+        "path": "src/user-raycast-menu-artwork.ts",
+        "line": 13,
+        "sha256": "87002cdb8851f6e4a02304c09d1a8731a776f2fe195f81a4398faa0e85a21e31",
+        "mapping": "same-coordinate",
+        "priorLine": 13,
+        "clauses": [
+          110
+        ]
+      },
+      {
+        "id": "e428",
+        "path": "tests/user-raycast-remote-images-child.test.ts",
+        "line": 251,
+        "sha256": "8b65ee8fd4fe736045bda3df2b0714e4b16a38c327fc80fa6596def5b4d4308f",
+        "mapping": "line-shift-exact",
+        "priorLine": 248,
+        "clauses": [
+          110
+        ]
+      },
+      {
+        "id": "e429",
+        "path": "tests/user-raycast-file-icon-images.test.ts",
+        "line": 40,
+        "sha256": "b4ae1b2ae3586f6d1d80dd56e8cd7c1971874557d479f4bc6d33181b60d43fe3",
+        "mapping": "same-coordinate",
+        "priorLine": 40,
+        "clauses": [
+          110
+        ]
+      },
+      {
+        "id": "e430",
+        "path": "tests/user-raycast-menu-raster-runtime.test.ts",
+        "line": 47,
+        "sha256": "6ae9fc850dce636437be7df1db69f1d027c3c2b83c12e71c39b48a441646af4c",
+        "mapping": "same-coordinate",
+        "priorLine": 47,
+        "clauses": [
+          110
+        ]
+      },
+      {
+        "id": "e431",
+        "path": "src/user-raycast-image-browser-palette.ts",
+        "line": 35,
+        "sha256": "852a3b46da41a2b21c44563cccd478668bb042cc08401ac89fee38aec96c05f9",
+        "mapping": "same-coordinate",
+        "priorLine": 35,
+        "clauses": [
+          111
+        ]
+      },
+      {
+        "id": "e432",
+        "path": "src/user-raycast-image-tint.ts",
+        "line": 25,
+        "sha256": "6d2b321e1eef04be163240efc923e1436e3a601cafc4eec2793d02394cf25f61",
+        "mapping": "same-coordinate",
+        "priorLine": 25,
+        "clauses": [
+          111
+        ]
+      },
+      {
+        "id": "e433",
+        "path": "src/user-raycast-menu-native.mm",
+        "line": 174,
+        "sha256": "74416ed9a08b0903402d0c234879633345cb6ccf7867e320058e30689ea7db92",
+        "mapping": "same-coordinate",
+        "priorLine": 174,
+        "clauses": [
+          111
+        ]
+      },
+      {
+        "id": "e434",
+        "path": "tests/user-raycast-remote-images-child.test.ts",
+        "line": 326,
+        "sha256": "807180130119276791a2a62e96f21d6d3610eb2485e005147999bf275caaa675",
+        "mapping": "line-shift-exact",
+        "priorLine": 304,
+        "clauses": [
+          111
+        ]
+      },
+      {
+        "id": "e435",
+        "path": "tests/user-raycast-image-browser-palette.test.ts",
+        "line": 69,
+        "sha256": "066aa00d4d7265785aa3645f4a476a9f13c1efd40d5ee53f440ecec8ccbf5374",
+        "mapping": "same-coordinate",
+        "priorLine": 69,
+        "clauses": [
+          111
+        ]
+      },
+      {
+        "id": "e436",
+        "path": "tests/user-raycast-menu-artwork.test.ts",
+        "line": 97,
+        "sha256": "9c23d2363426c10a4d4cccc63a955b80c8f28ee6c988e50bcb2442a94c0265ff",
+        "mapping": "same-coordinate",
+        "priorLine": 97,
+        "clauses": [
+          111
+        ]
+      },
+      {
+        "id": "e437",
+        "path": "src/user-raycast-markdown-image-resources.ts",
+        "line": 135,
+        "sha256": "7fcec800c4ee52a5cfd3ec8fe00bf03d0bc2fe299e049fca6d207cb6aa0b01d0",
+        "mapping": "same-coordinate",
+        "priorLine": 135,
+        "clauses": [
+          112
+        ]
+      },
+      {
+        "id": "e438",
+        "path": "src/user-raycast-image-assets.ts",
+        "line": 29,
+        "sha256": "df7d1e44bbf5b249ce60084f00503f664499c2435ef0378cb7daf8a00a49df94",
+        "mapping": "reviewed-replacement",
+        "priorLine": 29,
+        "clauses": [
+          112
+        ]
+      },
+      {
+        "id": "e439",
+        "path": "src/user-raycast-child.ts",
+        "line": 54,
+        "sha256": "b20a3dc2372ff8f787a88109e1ec1c14d6f95dab9b15f9a039779ac9734ce513",
+        "mapping": "same-coordinate",
+        "priorLine": 54,
+        "clauses": [
+          112
+        ]
+      },
+      {
+        "id": "e440",
+        "path": "tests/user-raycast-image-resource-leases.test.ts",
+        "line": 112,
+        "sha256": "9c433e1f6aab8c0b7003a6c7cba856f3abde4f913941e5b0cd978af07c6a6537",
+        "mapping": "same-coordinate",
+        "priorLine": 112,
+        "clauses": [
+          112
+        ]
+      },
+      {
+        "id": "e441",
+        "path": "tests/user-raycast-image-resource-leases.test.ts",
+        "line": 82,
+        "sha256": "749916a06ecab1a514b91a8254f01bcd75f813b199765e98f37d5e9823704b12",
+        "mapping": "same-coordinate",
+        "priorLine": 82,
+        "clauses": [
+          112
+        ]
+      },
+      {
+        "id": "e442",
+        "path": "tests/user-raycast-remote-images-child.test.ts",
+        "line": 377,
+        "sha256": "ab1d4ecea227c6eea7dedbb63ca00c4499b47b4f75cff1de06affbe6e4f81d37",
+        "mapping": "line-shift-exact",
+        "priorLine": 355,
+        "clauses": [
+          112
+        ]
+      },
+      {
+        "id": "e443",
+        "path": "src/user-raycast-registry.ts",
+        "line": 108,
+        "sha256": "8bb74ea842b2fd8bcf20c496bbf7a714be5625289a3c6ca712ed1d12c7d9e9e6",
+        "mapping": "same-coordinate",
+        "priorLine": 108,
+        "clauses": [
+          113
+        ]
+      },
+      {
+        "id": "e444",
+        "path": "src/user-raycast-install.ts",
+        "line": 627,
+        "sha256": "110ec89fdf6266d939309c6303320588374b38a7b2079473b8f98ec342d918c6",
+        "mapping": "same-coordinate",
+        "priorLine": 627,
+        "clauses": [
+          113
+        ]
+      },
+      {
+        "id": "e445",
+        "path": "tests/user-raycast-source-capacity.test.ts",
+        "line": 34,
+        "sha256": "0364cef39c639a77a4ccf0f73ccd88508a7bdab4dd86d8e0a74b1c99971de70b",
+        "mapping": "same-coordinate",
+        "priorLine": 34,
+        "clauses": [
+          113
+        ]
+      },
+      {
+        "id": "e446",
+        "path": "tests/user-raycast-install.test.ts",
+        "line": 20,
+        "sha256": "c6f8028716a82cb20aea5cd3ad852581bf32af5d7458d3a1b45a227b228100b2",
+        "mapping": "same-coordinate",
+        "priorLine": 20,
+        "clauses": [
+          113
+        ]
+      },
+      {
+        "id": "e447",
+        "path": "src/main.ts",
+        "line": 4069,
+        "sha256": "977bd5fe1371dc4bbbe18567adab723bb2f7f39be79cc04ea52846458e03d792",
+        "mapping": "same-coordinate",
+        "priorLine": 4069,
+        "clauses": [
+          114
+        ]
+      },
+      {
+        "id": "e448",
+        "path": "src/main.ts",
+        "line": 4112,
+        "sha256": "e45893be9f263df891eef3239cea5ba8ae955164933dfbfa8a2da8815e947840",
+        "mapping": "same-coordinate",
+        "priorLine": 4112,
+        "clauses": [
+          114
+        ]
+      },
+      {
+        "id": "e449",
+        "path": "src/user-raycast-source-build.ts",
+        "line": 14,
+        "sha256": "918557afee1e4bb2d1a468ebcd697175ae327255c93ead28663a26d530e95a47",
+        "mapping": "same-coordinate",
+        "priorLine": 14,
+        "clauses": [
+          114
+        ]
+      },
+      {
+        "id": "e450",
+        "path": "src/user-raycast-install.ts",
+        "line": 652,
+        "sha256": "0ab3fc4f479cb96a881f21b7eb4923346ad680947d83e883bb80422d526d4c4a",
+        "mapping": "same-coordinate",
+        "priorLine": 652,
+        "clauses": [
+          114,
+          115,
+          119
+        ]
+      },
+      {
+        "id": "e451",
+        "path": "tests/user-raycast-source-output.test.ts",
+        "line": 111,
+        "sha256": "9bf55aa073b59400d7b3b5b7f66ef10995f3b242fbf633b9ba641885831788dd",
+        "mapping": "same-coordinate",
+        "priorLine": 111,
+        "clauses": [
+          114,
+          117
+        ]
+      },
+      {
+        "id": "e452",
+        "path": "tests/user-raycast-install.test.ts",
+        "line": 50,
+        "sha256": "7c0fdd17b9697829cf8c4236f23185531f63c40eacdc5cbd2b887f3e3bc03477",
+        "mapping": "same-coordinate",
+        "priorLine": 50,
+        "clauses": [
+          114
+        ]
+      },
+      {
+        "id": "e453",
+        "path": "src/user-raycast-install.ts",
+        "line": 668,
+        "sha256": "8f786c4aee997d35ec971d4b533c974f5d4da11799c6ce234650377bf7cce525",
+        "mapping": "same-coordinate",
+        "priorLine": 668,
+        "clauses": [
+          115
+        ]
+      },
+      {
+        "id": "e454",
+        "path": "src/user-raycast-catalog.ts",
+        "line": 53,
+        "sha256": "9f0feefb2e50aa83574f4d58f9f618633e5c6c9927e5be219cc0cb7ab168b216",
+        "mapping": "same-coordinate",
+        "priorLine": 53,
+        "clauses": [
+          115,
+          116
+        ]
+      },
+      {
+        "id": "e455",
+        "path": "tests/user-raycast-catalog.test.ts",
+        "line": 78,
+        "sha256": "75f02aff752e1d35ae3737e960fbf620680c6ff4a8525d343aef0dcf797718f0",
+        "mapping": "same-coordinate",
+        "priorLine": 78,
+        "clauses": [
+          115
+        ]
+      },
+      {
+        "id": "e456",
+        "path": "tests/user-raycast-install.test.ts",
+        "line": 106,
+        "sha256": "8af3e709dc55358928c811d4c6425f9a962e61e02df51f927a472a569e285410",
+        "mapping": "same-coordinate",
+        "priorLine": 106,
+        "clauses": [
+          115
+        ]
+      },
+      {
+        "id": "e457",
+        "path": "tests/user-raycast-catalog.test.ts",
+        "line": 31,
+        "sha256": "5d727a1b30a61d09361f4dd72bfd743ced39da43fc46e638a5d0861b49ec9372",
+        "mapping": "same-coordinate",
+        "priorLine": 31,
+        "clauses": [
+          116
+        ]
+      },
+      {
+        "id": "e458",
+        "path": "tests/user-raycast-catalog.test.ts",
+        "line": 54,
+        "sha256": "2f5a7f3107f2b5f07c4ff95150bb24d170071351f012fad32f2784b92e55231e",
+        "mapping": "same-coordinate",
+        "priorLine": 54,
+        "clauses": [
+          116
+        ]
+      },
+      {
+        "id": "e459",
+        "path": "tests/user-raycast-installed-inventory.test.ts",
+        "line": 27,
+        "sha256": "b850ed664a8378e2aa9878228635fb22440f6100ee2d566ded73e007647ac894",
+        "mapping": "same-coordinate",
+        "priorLine": 27,
+        "clauses": [
+          116
+        ]
+      },
+      {
+        "id": "e460",
+        "path": "src/user-raycast-source-build.ts",
+        "line": 59,
+        "sha256": "c3b5dc6b6aab241e88fac6bddc8f324b0807f865fa7bc60cb8395f2d323e1ea0",
+        "mapping": "same-coordinate",
+        "priorLine": 59,
+        "clauses": [
+          117
+        ]
+      },
+      {
+        "id": "e461",
+        "path": "src/user-raycast-bundle-files.ts",
+        "line": 79,
+        "sha256": "2e2132c88297a27468e8a5ac420f2668212b9d51ff5200669a040e75a82ccbea",
+        "mapping": "same-coordinate",
+        "priorLine": 79,
+        "clauses": [
+          117
+        ]
+      },
+      {
+        "id": "e462",
+        "path": "src/user-raycast-install.ts",
+        "line": 754,
+        "sha256": "dc0f3191d0c591ef80c578d47dd13799dd98c1091106750fe58b05d47e2d23ee",
+        "mapping": "same-coordinate",
+        "priorLine": 754,
+        "clauses": [
+          117
+        ]
+      },
+      {
+        "id": "e463",
+        "path": "tests/user-raycast-source-helper-runtime.test.ts",
+        "line": 30,
+        "sha256": "af168035c013fb39836272dc619a6785d6e1d677c7192073da7713435a5bf8af",
+        "mapping": "same-coordinate",
+        "priorLine": 30,
+        "clauses": [
+          117,
+          119
+        ]
+      },
+      {
+        "id": "e464",
+        "path": "src/user-raycast-file-modes.ts",
+        "line": 18,
+        "sha256": "0c6f59ec9a9928585f9476197182f082dd0c8b8260e6646e00d5ba3aecc3a4b8",
+        "mapping": "same-coordinate",
+        "priorLine": 18,
+        "clauses": [
+          118
+        ]
+      },
+      {
+        "id": "e465",
+        "path": "src/user-raycast-file-modes.ts",
+        "line": 58,
+        "sha256": "0f31f6746710a8815919e34cebb4c78e401aaab9995e481ef81389f1c98467be",
+        "mapping": "same-coordinate",
+        "priorLine": 58,
+        "clauses": [
+          118
+        ]
+      },
+      {
+        "id": "e466",
+        "path": "src/user-raycast-source-build.ts",
+        "line": 49,
+        "sha256": "fe54e136ff78ecd9eee97d37a5ba4b23e64fef0450c5925de0daeaf018235136",
+        "mapping": "same-coordinate",
+        "priorLine": 49,
+        "clauses": [
+          118
+        ]
+      },
+      {
+        "id": "e467",
+        "path": "tests/user-raycast-helper-source-modes.test.ts",
+        "line": 14,
+        "sha256": "65a4afb9ef3c3e13932e83c928faa2e25e5f90dc188bd1102187be7b524bbc8f",
+        "mapping": "same-coordinate",
+        "priorLine": 14,
+        "clauses": [
+          118
+        ]
+      },
+      {
+        "id": "e468",
+        "path": "tests/user-raycast-helper-source-modes.test.ts",
+        "line": 102,
+        "sha256": "5f62a62c95f9e5705dee072348433200fbef5f388ce737bf1846827af3650fcf",
+        "mapping": "same-coordinate",
+        "priorLine": 102,
+        "clauses": [
+          118
+        ]
+      },
+      {
+        "id": "e469",
+        "path": "src/user-raycast-build-tools.ts",
+        "line": 83,
+        "sha256": "66e480bbdf8fae0c977105c21c75024bad130ca423c13e34186dc77a17941128",
+        "mapping": "same-coordinate",
+        "priorLine": 83,
+        "clauses": [
+          119
+        ]
+      },
+      {
+        "id": "e470",
+        "path": "scripts/trusted-raycast-process.mjs",
+        "line": 223,
+        "sha256": "74965bce1098070be5dc8a7657fec9b25e60fda144c1a317262a3fb8ff8e5f71",
+        "mapping": "same-coordinate",
+        "priorLine": 223,
+        "clauses": [
+          119,
+          122
+        ]
+      },
+      {
+        "id": "e471",
+        "path": "tests/user-raycast-source-output.test.ts",
+        "line": 314,
+        "sha256": "0cb552afd731e2f3730d877779557e5e8ad5653ea2713201cbc373fc7b90057f",
+        "mapping": "same-coordinate",
+        "priorLine": 314,
+        "clauses": [
+          119
+        ]
+      },
+      {
+        "id": "e472",
+        "path": "src/user-raycast-child.ts",
+        "line": 726,
+        "sha256": "55ed11c3a1e60bc24b59c7f1b400f406f2ed43325540159199dbb9de8c18ca28",
+        "mapping": "line-shift-exact",
+        "priorLine": 717,
+        "clauses": [
+          120,
+          121
+        ]
+      },
+      {
+        "id": "e473",
+        "path": "src/user-raycast-manager.ts",
+        "line": 313,
+        "sha256": "b207f381f69edc6c103e113ae779ecce5d3a23da0b1f5d784e3a178b1d9c2100",
+        "mapping": "same-coordinate",
+        "priorLine": 313,
+        "clauses": [
+          120,
+          121
+        ]
+      },
+      {
+        "id": "e474",
+        "path": "scripts/user-raycast-build.mjs",
+        "line": 80,
+        "sha256": "f025e8ead834055bdca07f82c1e38d3b6afec57ab57bb65480e9c68f394edf30",
+        "mapping": "same-coordinate",
+        "priorLine": 80,
+        "clauses": [
+          120
+        ]
+      },
+      {
+        "id": "e475",
+        "path": "tests/user-raycast-node-runtime.test.ts",
+        "line": 69,
+        "sha256": "c4b2120ad8966d4becc248b3cb2909d159b07d39cca91af1be07dd06f6983607",
+        "mapping": "same-coordinate",
+        "priorLine": 69,
+        "clauses": [
+          120,
+          121
+        ]
+      },
+      {
+        "id": "e476",
+        "path": "tests/user-raycast-node-runtime.test.ts",
+        "line": 227,
+        "sha256": "892c75f4975939f7ecfffc277a31f3463b20fe925762224d984ef1fcc4245829",
+        "mapping": "same-coordinate",
+        "priorLine": 227,
+        "clauses": [
+          120,
+          122
+        ]
+      },
+      {
+        "id": "e477",
+        "path": "tests/user-raycast-node-tls.test.ts",
+        "line": 9,
+        "sha256": "520ab441cec2e8a506b1bc53b0c84f631a414a118dadb5ebe11e35334662c732",
+        "mapping": "same-coordinate",
+        "priorLine": 9,
+        "clauses": [
+          121
+        ]
+      },
+      {
+        "id": "e478",
+        "path": "tests/user-raycast-node-websocket.test.ts",
+        "line": 70,
+        "sha256": "6b04e6ea397dc88d494d3732a84d13317a53382dc08ff1e96a01feff0918a722",
+        "mapping": "same-coordinate",
+        "priorLine": 70,
+        "clauses": [
+          121
+        ]
+      },
+      {
+        "id": "e479",
+        "path": "tests/user-raycast-node-dgram.test.ts",
+        "line": 9,
+        "sha256": "b676a14af10dc1c5e44149cd3c16bcb20143587597134cbc48303dce2f4ab31c",
+        "mapping": "same-coordinate",
+        "priorLine": 9,
+        "clauses": [
+          121
+        ]
+      },
+      {
+        "id": "e480",
+        "path": "src/user-raycast-manager.ts",
+        "line": 938,
+        "sha256": "da89fedc987a40f70cbd83b4067c8a1dd894f03e8f014999da1aef853eb19933",
+        "mapping": "same-coordinate",
+        "priorLine": 938,
+        "clauses": [
+          122
+        ]
+      },
+      {
+        "id": "e481",
+        "path": "tests/user-raycast-runtime.test.ts",
+        "line": 23,
+        "sha256": "013966c0c673999c30c15ca8e47d31ebda42d948a4e69ff0de393d45be87469a",
+        "mapping": "same-coordinate",
+        "priorLine": 23,
+        "clauses": [
+          122
+        ]
+      },
+      {
+        "id": "e482",
+        "path": "tests/user-raycast-node-network-retirement.test.ts",
+        "line": 7,
+        "sha256": "5cfd371422b7c5a5620b3e61336354d7ff014bfb6b2c029be4ff0dfa88161964",
+        "mapping": "same-coordinate",
+        "priorLine": 7,
+        "clauses": [
+          122
+        ]
+      },
+      {
+        "id": "e483",
+        "path": "src/user-raycast-unavailable-services.ts",
+        "line": 156,
+        "sha256": "6a2b908feb58f7367470411874b2bd0c3862fc03ba39b8502c80476d0717d692",
+        "mapping": "same-coordinate",
+        "priorLine": 156,
+        "clauses": [
+          123
+        ]
+      },
+      {
+        "id": "e484",
+        "path": "src/user-raycast-unavailable-services.ts",
+        "line": 157,
+        "sha256": "024705bac3481f67e625180725909bfdd7c6369bf2f9089f8334c357e1a5bc68",
+        "mapping": "same-coordinate",
+        "priorLine": 157,
+        "clauses": [
+          123
+        ]
+      },
+      {
+        "id": "e485",
+        "path": "src/user-raycast-unavailable-services.ts",
+        "line": 158,
+        "sha256": "edab70c4b231f169a06cf48b5b39d86389491599cf6669f88e8ff4ae65c5d15d",
+        "mapping": "same-coordinate",
+        "priorLine": 158,
+        "clauses": [
+          123
+        ]
+      },
+      {
+        "id": "e486",
+        "path": "tests/user-raycast-unsupported-services.test.ts",
+        "line": 16,
+        "sha256": "519ae83d5ac7c54d74243d822b129f42298ab17b0fd09f450e779e0c37041bb6",
+        "mapping": "same-coordinate",
+        "priorLine": 16,
+        "clauses": [
+          123,
+          124
+        ]
+      },
+      {
+        "id": "e487",
+        "path": "src/user-raycast-unavailable-services.ts",
+        "line": 155,
+        "sha256": "ffcad873153f258cebe1ea15c1d10eb471d2f2f926eae777041094dd3f6b9e21",
+        "mapping": "same-coordinate",
+        "priorLine": 155,
+        "clauses": [
+          124
+        ]
+      },
+      {
+        "id": "e488",
+        "path": "src/user-raycast-source-build.ts",
+        "line": 34,
+        "sha256": "b050017b5f29f0283e49ae83d207ed349e8dc344a3056048d15b6a5a227d7de8",
+        "mapping": "same-coordinate",
+        "priorLine": 34,
+        "clauses": [
+          125
+        ]
+      },
+      {
+        "id": "e489",
+        "path": "src/user-raycast-source-build.ts",
+        "line": 36,
+        "sha256": "0a3338a1552ab7bfd7f6f25355a0ede15ba44d75e9dcfa13400eb3a9f0e60ffb",
+        "mapping": "same-coordinate",
+        "priorLine": 36,
+        "clauses": [
+          125
+        ]
+      },
+      {
+        "id": "e490",
+        "path": "src/trusted-raycast-compat-api.ts",
+        "line": 643,
+        "sha256": "4a677b02922bd2d4bf88f889c861730cef6f0ae85ee90e8f8bf52762041fc06c",
+        "mapping": "same-coordinate",
+        "priorLine": 643,
+        "clauses": [
+          125
+        ]
+      },
+      {
+        "id": "e491",
+        "path": "tests/user-raycast-source-output.test.ts",
+        "line": 157,
+        "sha256": "6ef28a1139710b291397b158732a977026737ddfbf236bbf09a301aa8b3d1d2f",
+        "mapping": "same-coordinate",
+        "priorLine": 157,
+        "clauses": [
+          125
+        ]
+      },
+      {
+        "id": "e492",
+        "path": "tests/user-raycast-oauth-registration.test.ts",
+        "line": 92,
+        "sha256": "3c79848af67cab6a9fa6620f286bf3341c870aa53b02378f014426fa5fa1b0c0",
+        "mapping": "same-coordinate",
+        "priorLine": 92,
+        "clauses": [
+          125
+        ]
+      },
+      {
+        "id": "e493",
+        "path": "tests/fixtures/raycast-compatibility-matrix.json",
+        "line": 3,
+        "sha256": "0df07c32607c85b2cb05b16faed8757cc122778b1c86f81a3efc458f861f1235",
+        "mapping": "same-coordinate",
+        "priorLine": 3,
+        "clauses": [
+          126,
+          127
+        ]
+      },
+      {
+        "id": "e494",
+        "path": "tests/raycast-compatibility-matrix.test.ts",
+        "line": 9,
+        "sha256": "1c820ea318b5676c68ff95f4f0b545ebee30a849b9b2da4f3183a4b290390442",
+        "mapping": "same-coordinate",
+        "priorLine": 9,
+        "clauses": [
+          126,
+          127,
+          128,
+          129,
+          130
+        ]
+      },
+      {
+        "id": "e495",
+        "path": "package.json",
+        "line": 126,
+        "sha256": "b5e26dfede9116dab549a74140832379de5ad56ddf30a07e8c6c594185d9d7e4",
+        "mapping": "same-coordinate",
+        "priorLine": 126,
+        "clauses": [
+          128
+        ]
+      },
+      {
+        "id": "e496",
+        "path": "package.json",
+        "line": 102,
+        "sha256": "28b8fe970454f4b132ed3bd9605c98152a8640964b7ee9b881fbe60fe2c3c935",
+        "mapping": "same-coordinate",
+        "priorLine": 102,
+        "clauses": [
+          129
+        ]
+      },
+      {
+        "id": "e497",
+        "path": "scripts/user-raycast-build.mjs",
+        "line": 17,
+        "sha256": "c5eb0139a771bc29dd304f18652b8a55672f3c54d7ef5960498fa7fbb39e23b7",
+        "mapping": "same-coordinate",
+        "priorLine": 17,
+        "clauses": [
+          130
+        ]
+      }
+    ],
+    "links": 629,
+    "clauses": 131,
+    "files": 217,
+    "namedPassingCases": 250,
+    "unchanged": 488,
+    "shifted": 18,
+    "reviewedReplacements": 4,
+    "missingAnchors": 0
+  },
+  "package": {
+    "receipt": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/signed-package.json",
+      "bytes": 7140,
+      "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+    },
+    "archiveReadbackVerified": true,
+    "build": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/reproducible-build.json",
+      "bytes": 48268,
+      "sha256": "82630f3a0a32aeb8fd9d0ea92dedc4dd39b8567ec2abe2b7d6571f82e1060449"
+    },
+    "matchedOutputs": 208,
+    "noticePaths": 51,
+    "adHoc": true
+  },
+  "installed": {
+    "receipt": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/proof.json",
+      "bytes": 24939,
+      "sha256": "cc5dd2553e3287acb73f1a97d13d060b237e8c2b3800547f0874e135d08763eb"
+    },
+    "commandResults": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-release-index/command-outcomes.json",
+      "bytes": 18003,
+      "sha256": "67ff0d571e12ce7cd815453db0d82ae70dfb01224e5fa0c2e9222a478455a154"
+    },
+    "caseCount": 15,
+    "additionalArtwork": true,
+    "normalQuits": 6
+  },
+  "iPad": {
+    "timed": {
+      "path": ".beads/reports/2026-11-30-raycast-timed-ipad-result/proof.json",
+      "bytes": 3697,
+      "sha256": "0fb817fe2c75e34a3e4a1043d2356068ad6d5b732c68e12faec902ba699b4f9a"
+    },
+    "spokenAcceptance": {
+      "path": ".beads/reports/2026-11-28-raycast-current-operator-preparation/sidecar-voiceover-acceptance.json",
+      "bytes": 1145,
+      "sha256": "458196c980583728ce2017a07150bb61e7aad908179ee7da61255c85fe68cb87"
+    },
+    "combinedFocusPreparation": {
+      "path": ".beads/reports/2026-12-01-raycast-combined-ipad-focus/proof.json",
+      "bytes": 6440,
+      "sha256": "26f0d8977860c0a1a391b89939dd34ca0b9cc430033cf5b20058cf83796e0a28"
+    },
+    "timedActionDatePassed": true,
+    "exactIpadDateValueRecorded": false,
+    "physicalKeyboardFocusVerified": false,
+    "nativeCalendarVerified": false
+  },
+  "scopeChanged": false,
+  "normalReleaseSigningVerified": false,
+  "wholeGoalComplete": false
+}
