@@ -224,7 +224,8 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
       frame.focusOnOpen = false
     } else if (opened && hadFocus && document.activeElement === document.body) {
       const restore = focusedKey && controls.find(candidate => candidate.dataset.userRaycastEntry === focusedKey)
-      if (restore) restore.focus(); else if (hasSearch) search.focus()
+      const target = restore || (hasSearch ? search : back)
+      target.focus()
     }
   }
   const changed = (input: string, allowBlocked = false, sendCallback = true): void => {

@@ -1,0 +1,88 @@
+{
+  "schema": "tockteam-action-submenu-focus-source/v1",
+  "sourceParent": "951e77ccdda0f20e2f854eecdcaa8669b1fe5b04",
+  "signedBaselineProduct": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "changes": [
+    {
+      "path": "src/user-raycast-action-panel.ts",
+      "sha256": "4c69f275cc444b6b026917bd36e647181424eea734197c97c7044b8db89573cd",
+      "bytes": 24747
+    },
+    {
+      "path": "tests/user-raycast-action-panel-submenus.test.ts",
+      "sha256": "e4604c463085062a729d46adc39d1a9453b1982228fa86a01c86618497063d4e",
+      "bytes": 26417
+    }
+  ],
+  "receipts": {
+    "red": {
+      "process": {
+        "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/red-processes.json",
+        "sha256": "c69a0cdc9d046a9227b09b1e960ba1eed1b3b1099c5ab08bce754e0ca3b599c5",
+        "bytes": 1982
+      },
+      "output": {
+        "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/red.tap.gz",
+        "sha256": "bbe28b55aaf2bae9b16566580d2dd807021382a342b2ee273064507bb8139685",
+        "bytes": 651
+      },
+      "rawOutput": {
+        "path": "/private/var/tmp/tockteam-submenu-focus.noindex-0ZihlJ0S/run-action-submenu-focus-red-MpiHGZ/stdout.log",
+        "sha256": "1d973021d04f9cf9e2f6216eb858394bfb61dcac33fe6353096e4b0cf1641f39",
+        "bytes": 1271
+      },
+      "expectedExit": 1,
+      "processesRetired": 3,
+      "scratchRemoved": true
+    },
+    "incomplete-type-fixture": {
+      "process": {
+        "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/incomplete-type-fixture-processes.json",
+        "sha256": "eef84b14437cceb0ec81503e0ed9f9462dbac97205b471fdee7fae95aa511d37",
+        "bytes": 3778
+      },
+      "output": {
+        "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/incomplete-type-fixture.tap.gz",
+        "sha256": "0cd4e3f251aa145317c58c3423afd12d6beeec28abe3f50a05a483efe9033e35",
+        "bytes": 3106
+      },
+      "rawOutput": {
+        "path": "/private/var/tmp/tockteam-submenu-focus.noindex-0ZihlJ0S/run-action-submenu-focus-green-1kZ6Ki/stdout.log",
+        "sha256": "ce64c85ea197c96269d651b71ae1e6fb42ca3e9ffc9a4afb85730cca4dac99b1",
+        "bytes": 13019
+      },
+      "expectedExit": 2,
+      "processesRetired": 10,
+      "scratchRemoved": true
+    },
+    "verified": {
+      "process": {
+        "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/verified-processes.json",
+        "sha256": "8289018335804e26fc7da5b6c0398c6ebc69ccca1c11830748396b86a41fbc5c",
+        "bytes": 3913
+      },
+      "output": {
+        "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/verified.tap.gz",
+        "sha256": "42243f804411529126f0f2e64477e02d232254136e231a73a9fb2bd573db31fa",
+        "bytes": 3007
+      },
+      "rawOutput": {
+        "path": "/private/var/tmp/tockteam-submenu-focus.noindex-0ZihlJ0S/run-action-submenu-focus-verified-B6goyS/stdout.log",
+        "sha256": "321f6023ca82717f08172c1db3efe2be87c872dde5a391bd0b7998edeabbea9c",
+        "bytes": 12856
+      },
+      "expectedExit": 0,
+      "processesRetired": 10,
+      "scratchRemoved": true
+    }
+  },
+  "focusedTests": 53,
+  "typescript": "passed",
+  "focusAfterRemovedAction": "Back",
+  "escapeReturnsToParent": true,
+  "detachedActionRefused": true,
+  "peerReview": "no material findings",
+  "signedProductUpdated": false,
+  "liveAcceptance": false,
+  "wholeGoalComplete": false
+}

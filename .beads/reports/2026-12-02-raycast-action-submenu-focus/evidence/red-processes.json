@@ -1,0 +1,52 @@
+{
+  "phase": "action-submenu-focus-red",
+  "configDigest": "2dce5beb1ae3dd76ab39b3658847153182a823dce9151473329949a2b4aa9bf0",
+  "worker": "/private/var/tmp/tockteam-submenu-focus.noindex-0ZihlJ0S/run-action-submenu-checks.mjs",
+  "workerSha256": "e6e740ae4dd06a86754b8dc455fb90600e66e04b6c1f2320e3bf06c0c52542db",
+  "arguments": [
+    "red"
+  ],
+  "started": "2026-12-01T19:54:11.976Z",
+  "ended": "2026-12-01T19:54:12.781Z",
+  "folder": "/private/var/tmp/tockteam-submenu-focus.noindex-0ZihlJ0S/run-action-submenu-focus-red-MpiHGZ",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-utERNc",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 51419,
+      "ppid": 51410,
+      "pgid": 51419,
+      "start": "Wed Dec  2 03:54:11 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 51422,
+      "ppid": 51419,
+      "pgid": 51419,
+      "start": "Wed Dec  2 03:54:12 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 51423,
+      "ppid": 51422,
+      "pgid": 51419,
+      "start": "Wed Dec  2 03:54:12 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-submenu-focus.noindex-0ZihlJ0S/run-action-submenu-focus-red-MpiHGZ/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-submenu-focus.noindex-0ZihlJ0S/run-action-submenu-focus-red-MpiHGZ/stderr.log"
+}

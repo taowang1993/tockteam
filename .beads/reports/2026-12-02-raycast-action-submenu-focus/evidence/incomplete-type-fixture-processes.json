@@ -1,0 +1,101 @@
+{
+  "phase": "action-submenu-focus-green",
+  "configDigest": "7ced9bfc56856b9429b9cab34143f684d4373b40c94f90c6ad7cb2314a37dd05",
+  "worker": "/private/var/tmp/tockteam-submenu-focus.noindex-0ZihlJ0S/run-action-submenu-checks.mjs",
+  "workerSha256": "e6e740ae4dd06a86754b8dc455fb90600e66e04b6c1f2320e3bf06c0c52542db",
+  "arguments": [
+    "green"
+  ],
+  "started": "2026-12-01T19:54:33.125Z",
+  "ended": "2026-12-01T19:54:43.453Z",
+  "folder": "/private/var/tmp/tockteam-submenu-focus.noindex-0ZihlJ0S/run-action-submenu-focus-green-1kZ6Ki",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-ehZsKY",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 2,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 10,
+  "actors": [
+    {
+      "pid": 51481,
+      "ppid": 51472,
+      "pgid": 51481,
+      "start": "Wed Dec  2 03:54:33 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 51484,
+      "ppid": 51481,
+      "pgid": 51481,
+      "start": "Wed Dec  2 03:54:33 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 51485,
+      "ppid": 51484,
+      "pgid": 51481,
+      "start": "Wed Dec  2 03:54:33 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 51486,
+      "ppid": 51484,
+      "pgid": 51481,
+      "start": "Wed Dec  2 03:54:33 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 51487,
+      "ppid": 51484,
+      "pgid": 51481,
+      "start": "Wed Dec  2 03:54:33 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 51488,
+      "ppid": 51484,
+      "pgid": 51481,
+      "start": "Wed Dec  2 03:54:33 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 51489,
+      "ppid": 51484,
+      "pgid": 51481,
+      "start": "Wed Dec  2 03:54:33 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 51494,
+      "ppid": 51488,
+      "pgid": 51481,
+      "start": "Wed Dec  2 03:54:33 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 51498,
+      "ppid": 51488,
+      "pgid": 51498,
+      "start": "Wed Dec  2 03:54:34 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 51510,
+      "ppid": 51481,
+      "pgid": 51481,
+      "start": "Wed Dec  2 03:54:34 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-submenu-focus.noindex-0ZihlJ0S/run-action-submenu-focus-green-1kZ6Ki/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-submenu-focus.noindex-0ZihlJ0S/run-action-submenu-focus-green-1kZ6Ki/stderr.log"
+}

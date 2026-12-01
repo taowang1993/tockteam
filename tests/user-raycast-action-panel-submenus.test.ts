@@ -339,6 +339,32 @@ test('closing during composition lets a reopened submenu accept ordinary search 
   assert.equal(f.events.at(-1)?.query, 'Ordinary Search')
 })
 
+test('removing the focused action from a submenu without search returns focus to Back', async (t: TestContext) => {
+  const node = submenu('live-tools', 'Live Tools', action('original', 'Original Action'))
+  Object.assign(node.props, { filtering: false, searchable: false })
+  const root: FieldNode = { type: 'raycast-action-panel', props: {}, children: [node] }
+  const f = fixture(root)
+  t.after(() => { f.panel.dispose(); f.dom.window.close() })
+
+  f.panel.toggle()
+  const dialog = panelElement(f.document)
+  button(dialog, 'button[aria-label="Live Tools"]').click()
+  await pause()
+  const original = button(dialog, 'button[data-user-raycast-action="original"]')
+  assert.equal(f.document.activeElement, original)
+
+  const updated = { ...root, children: [{ ...node, children: [action('replacement', 'Replacement Action')] }] }
+  f.panel.update([{ node: updated }], 'owner-1')
+  const back = button(dialog, 'button[aria-label="Back"]')
+  assert.equal(f.document.activeElement, back)
+  assert.deepEqual(visibleLabels(dialog), ['Back', 'Replacement Action'])
+  original.click()
+  assert.deepEqual(f.invoked, [])
+  assert.equal(key(f.document, back, 'Escape'), false)
+  assert.equal(f.panel.opened, true)
+  assert.equal(f.document.activeElement, button(dialog, 'button[aria-label="Live Tools"]'))
+})
+
 test('an empty submenu without search focuses Back so Escape can return to its parent', async (t: TestContext) => {
   const node = submenu('submenu-0', 'Loading Tools')
   Object.assign(node.props, { filtering: false, searchable: false, hasOnOpen: false, isLoading: true })
