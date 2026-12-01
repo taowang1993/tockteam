@@ -1,0 +1,57 @@
+{
+  "phase": "current-finder-file-readiness",
+  "configDigest": "0312bced1abf44651b06d4805b4045ec5a5a3c4791e44f5f9b770c71e2e8b925",
+  "worker": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/finish-finder-preflight.mjs",
+  "workerSha256": "05be0a24acf251159cec2054c094d394113199d8a8afe879a8b8b10f18bce626",
+  "arguments": [
+    "/Users/taowang/projects/tockteam",
+    "/private/var/tmp/tockteam-finder-8d-draft.noindex-jU5aq0/manifest.json",
+    "6a8c523b1ad532412f913f9fa980dee8abdcce7838e9bebff2d5de596e7d654f",
+    "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-finder-file-checks-wkOhB4/session.json",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "1235a4b734c67e5a717119325cca309ebd330224bf3a10089ffc03afa7c941bf"
+  ],
+  "started": "2026-12-01T12:34:11.053Z",
+  "ended": "2026-12-01T12:34:11.852Z",
+  "folder": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-finder-file-readiness-GsSshE",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-iqxep3",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 11439,
+      "ppid": 11430,
+      "pgid": 11439,
+      "start": "Tue Dec  1 20:34:11 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 11442,
+      "ppid": 11439,
+      "pgid": 11439,
+      "start": "Tue Dec  1 20:34:11 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 11456,
+      "ppid": 11439,
+      "pgid": 11439,
+      "start": "Tue Dec  1 20:34:11 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-finder-file-readiness-GsSshE/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-finder-file-readiness-GsSshE/stderr.log"
+}

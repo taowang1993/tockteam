@@ -1,0 +1,271 @@
+{
+  "schema": "tockteam-command-link-8d-private-draft/v1",
+  "state": "prepared-only; do not treat as executed evidence",
+  "repo": "/Users/taowang/projects/tockteam",
+  "mainCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+  "topic": "67ef9606c1b33b772cbbdacb242bf5238f183d83",
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "baseProduct": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "root": "/private/var/tmp/tockteam-links-8d-draft.noindex-8cmvSU",
+  "ordinaryIdentity": "ai.deepseek.tockteam-desktop",
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/signed-package.json",
+    "bytes": 2902,
+    "sha256": "0b4cf6b88635a57cb0c1de9ed4c551b8b8c8a1ced8f0d63f0e69726f78c29073",
+    "archiveSha256": "2306cb33748b9a7bf31feeaee91e5fb356409c8e48d781390482e1028e92fe6d",
+    "bundleSha256": "8a91e2fd508a132eee4d83a7640ff1d3490e3f13b9d7a5eb105bf87a4e29ad6a",
+    "adHoc": true,
+    "signatureVerified": true,
+    "installed": false,
+    "launched": false,
+    "normalReleaseSigningVerified": false
+  },
+  "currentProofs": {
+    "installed": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/proof.json",
+      "bytes": 14556,
+      "sha256": "21a19a334cb05443bbfbf7962a217ec68a700a518a7141f96730c29e84d73dec"
+    },
+    "selectionPasteReadiness": {
+      "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/proof.json",
+      "bytes": 7290,
+      "sha256": "e8cbde71c725245620480cb5db69603e3e942cace74d9d4220d5a2649c92929e"
+    },
+    "packageReadbackSha256": "60ff02fb3a5b1b7061888ec8d80aa69fd649ae85c189ad0a90477b564452d86c"
+  },
+  "controlsPreserved": {
+    "consentText": "Run Both Command-Link Checks",
+    "consentRequiresFreshReadyConfigDigest": true,
+    "consentCoversColdDeliveryWarmDeliveryAndNormalQuit": true,
+    "handlerObserver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/scheme-handler-receipts.noindex-Gpfnox/scheme-handlers",
+      "sha256": "22e63708c39b60612c71d2ac9d7252b9c9fadfc8044f463b4c1ff9ecf6dd45c7"
+    },
+    "coldDeliveryMustSucceedAndNormalQuitBeforeWarm": true,
+    "privateCopyRemovedOnlyAfterIdentityAndProcessRetirementChecks": true,
+    "defaultHandlerMutation": false,
+    "registrationRequested": false,
+    "globalInput": false,
+    "keychain": false
+  },
+  "transferredEvidence": {
+    "signedWorkerBaseline": {
+      "path": "/private/var/tmp/tockteam-links-8d-draft.noindex-8cmvSU/command-link-inspection.json",
+      "sha256": "53ec991180c5010ab4861124a80b1e573ce44a844a4b93315d589f537905e680",
+      "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "disposition": "D9-only route/worker proof retained as baseline; root supplied exact-byte verification for packaged Main, Node, first-party SDK/worker/archive, and URL declarations."
+    }
+  },
+  "commands": {
+    "pairedFileCheck": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--experimental-strip-types",
+      "/private/var/tmp/tockteam-links-8d-draft.noindex-8cmvSU/run-command-link-pair.mjs",
+      "--file-check",
+      "47da8c5d639e3038208ea39702be0e764845a257d4db0761ab09fcb3fe31fbbf"
+    ],
+    "coldFileOnly": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--experimental-strip-types",
+      "/private/var/tmp/tockteam-links-8d-draft.noindex-8cmvSU/cold-current/run-cold-lifecycle.mjs",
+      "--preflight-only"
+    ],
+    "warmFileOnly": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--experimental-strip-types",
+      "/private/var/tmp/tockteam-links-8d-draft.noindex-8cmvSU/supervise-warm-command-link.mjs",
+      "/private/var/tmp/tockteam-links-8d-draft.noindex-8cmvSU/warm-config.json",
+      "498c8560e047bd90668abf19d91b2997f0d6c14cf3657312b943a7c342d1da46",
+      "--file-check"
+    ],
+    "negativeRefusals": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--experimental-strip-types",
+      "/private/var/tmp/tockteam-links-8d-draft.noindex-8cmvSU/verify-prelaunch-refusals.mjs"
+    ],
+    "exactWorkerNoGui": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--experimental-strip-types",
+      "/private/var/tmp/tockteam-links-8d-draft.noindex-8cmvSU/worker-check/supervise-signed-worker.mjs",
+      "/private/var/tmp/tockteam-links-8d-draft.noindex-8cmvSU/worker-check/signed-worker-config.json",
+      "9d64f00058f7d9860bf1d6def36bf6afdfb67774d8671da3fa975420ef5cee3c"
+    ],
+    "fullLiveBindingAfterReview": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--experimental-strip-types",
+      "/private/var/tmp/tockteam-links-8d-draft.noindex-8cmvSU/run-command-link-pair.mjs",
+      "--stage-and-wait",
+      "47da8c5d639e3038208ea39702be0e764845a257d4db0761ab09fcb3fe31fbbf"
+    ]
+  },
+  "files": [
+    {
+      "path": "accepted-current-source.json",
+      "bytes": 14556,
+      "sha256": "21a19a334cb05443bbfbf7962a217ec68a700a518a7141f96730c29e84d73dec",
+      "sourcePath": "/Users/taowang/projects/tockteam/.beads/reports/2026-12-01-raycast-current-selected-text-installed/proof.json",
+      "sourceSha256": "21a19a334cb05443bbfbf7962a217ec68a700a518a7141f96730c29e84d73dec",
+      "disposition": "current-proof-copy"
+    },
+    {
+      "path": "cold-current/app-process-tree-macos-uid.mjs",
+      "bytes": 4313,
+      "sha256": "60a35e73c5291ddfa220a4d2924eb860375d80ec28977c5249aaa7cb409f9e0e",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/cold-current/app-process-tree-macos-uid.mjs",
+      "sourceSha256": "60a35e73c5291ddfa220a4d2924eb860375d80ec28977c5249aaa7cb409f9e0e",
+      "disposition": "identical"
+    },
+    {
+      "path": "cold-current/open-path-observer.mjs",
+      "bytes": 972,
+      "sha256": "98fa8d0bb645acad9d7ac8ac9e2ea8a0e631a21121db72124e942a29ec103c50",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/cold-current/open-path-observer.mjs",
+      "sourceSha256": "98fa8d0bb645acad9d7ac8ac9e2ea8a0e631a21121db72124e942a29ec103c50",
+      "disposition": "identical"
+    },
+    {
+      "path": "cold-current/plan-macos-uid.json",
+      "bytes": 2975,
+      "sha256": "0dc07dc307081fb3948d5acfe89e6d35d99ffe41ccdb6309349f65994ce9926e",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/cold-current/plan-macos-uid.json",
+      "sourceSha256": "8556dcf3a7c9c947aeee510c6319d4d1a326bde7bedc1b57860781b683e70a00",
+      "disposition": "rebound"
+    },
+    {
+      "path": "cold-current/run-cold-lifecycle.mjs",
+      "bytes": 60140,
+      "sha256": "7f9c3cf9fdbcc19a1cd75601f4b1ab87cfd80d4ab756eb4526e0e8f7bd08ae0e",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/cold-current/run-cold-lifecycle.mjs",
+      "sourceSha256": "dae01cad4fb593ecf7a5452e3948a17442da5b49f29b40e96cd7874507a95da2",
+      "disposition": "rebound"
+    },
+    {
+      "path": "command-link-admission.mjs",
+      "bytes": 2741,
+      "sha256": "bd926fae2f756fd826ee63de70ecb1873d8b8805de0e7650f9355578f8accf0c",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/command-link-admission.mjs",
+      "sourceSha256": "bd926fae2f756fd826ee63de70ecb1873d8b8805de0e7650f9355578f8accf0c",
+      "disposition": "identical"
+    },
+    {
+      "path": "command-link-admission.test.mjs",
+      "bytes": 2879,
+      "sha256": "f07a746e33966ad53bd3cf5c383686c67453aa960610590f17bdbfe3d85a3678",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/command-link-admission.test.mjs",
+      "sourceSha256": "f07a746e33966ad53bd3cf5c383686c67453aa960610590f17bdbfe3d85a3678",
+      "disposition": "identical"
+    },
+    {
+      "path": "command-link-inspection.json",
+      "bytes": 8704,
+      "sha256": "53ec991180c5010ab4861124a80b1e573ce44a844a4b93315d589f537905e680",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/command-link-inspection.json",
+      "sourceSha256": "53ec991180c5010ab4861124a80b1e573ce44a844a4b93315d589f537905e680",
+      "disposition": "identical"
+    },
+    {
+      "path": "command-link-interruption.test.mjs",
+      "bytes": 801,
+      "sha256": "abf09610ac16e8b7fc6ff4dae1bb74a61114d469fba153bfa73fd3a51b3ac0d8",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/command-link-interruption.test.mjs",
+      "sourceSha256": "abf09610ac16e8b7fc6ff4dae1bb74a61114d469fba153bfa73fd3a51b3ac0d8",
+      "disposition": "identical"
+    },
+    {
+      "path": "command-link-phases.mjs",
+      "bytes": 2926,
+      "sha256": "4a5a0921ac19dfe526788e9cbf201cb1a50b8014744a32f4b4507df3b2dce965",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/command-link-phases.mjs",
+      "sourceSha256": "4a5a0921ac19dfe526788e9cbf201cb1a50b8014744a32f4b4507df3b2dce965",
+      "disposition": "identical"
+    },
+    {
+      "path": "pair-inputs.json",
+      "bytes": 2967,
+      "sha256": "47da8c5d639e3038208ea39702be0e764845a257d4db0761ab09fcb3fe31fbbf",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/pair-inputs.json",
+      "sourceSha256": "4fff958780e5e67141d02f6a581c25de00306c8bb2d3878b27d86cc2237b37df",
+      "disposition": "rebound"
+    },
+    {
+      "path": "read-current-package.mjs",
+      "bytes": 6946,
+      "sha256": "3d4f5c55d0e914d3bffef7e956d43a13d94430b282c9a8a21c8a701c986ab4dc",
+      "sourcePath": null,
+      "sourceSha256": null,
+      "disposition": "new-adapter"
+    },
+    {
+      "path": "run-command-link-pair.mjs",
+      "bytes": 17521,
+      "sha256": "8cd7b1251f0e6cc071c4e30771d3549ccbd46cace52b190b64a327a0b7d67274",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/run-command-link-pair.mjs",
+      "sourceSha256": "e73dcf50f890e846bd2bee500e8769054b76730a1370f46426452a58940131e0",
+      "disposition": "rebound"
+    },
+    {
+      "path": "supervise-warm-command-link.mjs",
+      "bytes": 12312,
+      "sha256": "8fa6ca69aec0ee8b28b3e65392ff4cb219147135914e6cfd1ddd76856e7f3fc5",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/supervise-warm-command-link.mjs",
+      "sourceSha256": "c5d610645d83c3710c1d43f92e98f62771bb4d6ef6975a11d6e952c4741ac011",
+      "disposition": "rebound"
+    },
+    {
+      "path": "verify-prelaunch-refusals.mjs",
+      "bytes": 2161,
+      "sha256": "2c70c04eaa812ae5fbe41c2f9f2800f28cb56d9cf739da59a49e19f1f6e63558",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/verify-prelaunch-refusals.mjs",
+      "sourceSha256": "1ad3b588faf115d693984be44ccc14c25fccdbbf74702bb2728f448d47b08f02",
+      "disposition": "rebound"
+    },
+    {
+      "path": "warm-command-link.mjs",
+      "bytes": 179649,
+      "sha256": "32c391d81b3b896fa54fd4742b6f4cbfef6a42bc2a7ee2940ee25d677dcb019f",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/warm-command-link.mjs",
+      "sourceSha256": "91f9e4a27ed322b3db3c3668c51c64f9d937fb2753215ff1165c6c28d48c9496",
+      "disposition": "rebound"
+    },
+    {
+      "path": "warm-config.json",
+      "bytes": 1390,
+      "sha256": "498c8560e047bd90668abf19d91b2997f0d6c14cf3657312b943a7c342d1da46",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/warm-config.json",
+      "sourceSha256": "9a73aef060309647b1d3d9448aca0cc6d2533a78aa961a0731a298d2c1072e12",
+      "disposition": "rebound"
+    },
+    {
+      "path": "worker-check/check-signed-worker.mjs",
+      "bytes": 11950,
+      "sha256": "d0105d3000043e00b0c6d083fce2c832591f0729c022620576cdeed0f343aa0b",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/check-signed-worker.mjs",
+      "sourceSha256": "a1e3c7e26edbe87b5b27acbffbf6338f7bd025871a7bdc175e42c8d8a4f2c813",
+      "disposition": "rebound"
+    },
+    {
+      "path": "worker-check/signed-worker-config.json",
+      "bytes": 320,
+      "sha256": "9d64f00058f7d9860bf1d6def36bf6afdfb67774d8671da3fa975420ef5cee3c",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/signed-worker-config.json",
+      "sourceSha256": "2db85ecdbd2fd22d46ab01fb3ea55e2bad02c75853e7e976a62e60b3283141c4",
+      "disposition": "rebound"
+    },
+    {
+      "path": "worker-check/supervise-signed-worker.mjs",
+      "bytes": 6052,
+      "sha256": "3a7131519a2dd752a10e60fba87b6264c28bdbe5e4bad92a28a92f5b0c7f57cf",
+      "sourcePath": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/supervise-signed-worker.mjs",
+      "sourceSha256": "a15a293370787597d8b159c644dfe345acd4a0d0d58dfb86ae489f47bd439b81",
+      "disposition": "rebound"
+    }
+  ],
+  "notes": [
+    "Supported paired offscreen flag is --file-check; --file-only is not accepted by this runner.",
+    "The paired file check invokes cold --preflight-only and warm --file-check and checks handler stability; it does not stage or launch Electron.",
+    "The 8d package is ad hoc signed under ordinary bundle identity; this draft does not claim normal release signing.",
+    "The existing D9 cold/warm approval is not reused. The changed package and pair-input digest require a fresh 8d-specific approval after readiness.",
+    "The optional signed worker check starts the packaged Node runtime and first-party worker fixture only; it does not launch Electron, register URL schemes, or deliver a URL.",
+    "The full --stage-and-wait path must preserve the successful-cold-before-warm prerequisite, paired consent, handler equality, exact process retirement, and cleanup rules."
+  ]
+}

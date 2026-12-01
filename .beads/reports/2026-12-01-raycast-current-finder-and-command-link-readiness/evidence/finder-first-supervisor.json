@@ -1,0 +1,165 @@
+{
+  "phase": "current-finder-file-checks",
+  "configDigest": "cf3fbdf34238f0f84df870bda2e757b9ac8bfbccebf7251167da1077d631ff02",
+  "worker": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-reviewed-file-checks.mjs",
+  "workerSha256": "34a06b7c534d3580c7f2e7cf0182062ba3707a594377adacb985140980d6467b",
+  "arguments": [
+    "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/finder-draft-cases.json",
+    "c8ce937b166450955a436324c6c040c658b80da98f6d6a119f97969ab91b683e"
+  ],
+  "started": "2026-12-01T12:31:59.504Z",
+  "ended": "2026-12-01T12:32:34.408Z",
+  "folder": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-finder-file-checks-wkOhB4",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-cqkrZz",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 19,
+  "actors": [
+    {
+      "pid": 10732,
+      "ppid": 10720,
+      "pgid": 10732,
+      "start": "Tue Dec  1 20:31:59 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 10735,
+      "ppid": 10732,
+      "pgid": 10735,
+      "start": "Tue Dec  1 20:31:59 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 10738,
+      "ppid": 10735,
+      "pgid": 10735,
+      "start": "Tue Dec  1 20:31:59 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 10746,
+      "ppid": 10738,
+      "pgid": 10735,
+      "start": "Tue Dec  1 20:32:00 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 10768,
+      "ppid": 10738,
+      "pgid": 10735,
+      "start": "Tue Dec  1 20:32:00 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 10783,
+      "ppid": 10732,
+      "pgid": 10732,
+      "start": "Tue Dec  1 20:32:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 10854,
+      "ppid": 10732,
+      "pgid": 10732,
+      "start": "Tue Dec  1 20:32:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 10891,
+      "ppid": 10732,
+      "pgid": 10732,
+      "start": "Tue Dec  1 20:32:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 10936,
+      "ppid": 10732,
+      "pgid": 10732,
+      "start": "Tue Dec  1 20:32:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 10973,
+      "ppid": 10732,
+      "pgid": 10732,
+      "start": "Tue Dec  1 20:32:16 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11010,
+      "ppid": 10732,
+      "pgid": 10732,
+      "start": "Tue Dec  1 20:32:19 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11048,
+      "ppid": 10732,
+      "pgid": 10732,
+      "start": "Tue Dec  1 20:32:22 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11081,
+      "ppid": 10732,
+      "pgid": 10732,
+      "start": "Tue Dec  1 20:32:25 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11118,
+      "ppid": 10732,
+      "pgid": 10732,
+      "start": "Tue Dec  1 20:32:28 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11154,
+      "ppid": 10732,
+      "pgid": 10732,
+      "start": "Tue Dec  1 20:32:30 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11184,
+      "ppid": 10735,
+      "pgid": 10735,
+      "start": "Tue Dec  1 20:32:33 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 11191,
+      "ppid": 10732,
+      "pgid": 10732,
+      "start": "Tue Dec  1 20:32:33 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 11193,
+      "ppid": 10735,
+      "pgid": 10735,
+      "start": "Tue Dec  1 20:32:33 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 11210,
+      "ppid": 10732,
+      "pgid": 10732,
+      "start": "Tue Dec  1 20:32:34 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-finder-file-checks-wkOhB4/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-finder-file-checks-wkOhB4/stderr.log"
+}

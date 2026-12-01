@@ -1,0 +1,45 @@
+{
+  "schema": "tockteam-8d526576-command-link-pair-readiness/v1",
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "checkedInput": {
+    "path": "/private/var/tmp/tockteam-links-8d-draft.noindex-8cmvSU/pair-inputs.json",
+    "sha256": "47da8c5d639e3038208ea39702be0e764845a257d4db0761ab09fcb3fe31fbbf"
+  },
+  "packageReceipt": {
+    "path": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/signed-package.json",
+    "bytes": 2902,
+    "sha256": "0b4cf6b88635a57cb0c1de9ed4c551b8b8c8a1ced8f0d63f0e69726f78c29073"
+  },
+  "cold": {
+    "result": {
+      "path": "/private/var/tmp/tockteam-links-8d-draft.noindex-8cmvSU/file-check-XD5yyM/cold.stdout",
+      "sha256": "8d8a4f9e428f05db56097a0af3af699f27c0282be374492994589c886f550d96"
+    },
+    "groupRetired": true,
+    "staged": false
+  },
+  "warm": {
+    "result": {
+      "path": "/private/var/tmp/tockteam-links-8d-draft.noindex-8cmvSU/file-check-XD5yyM/warm.stdout",
+      "sha256": "f32cb8116cf3332a29ded96d9c822cafd10701890ecf14e74be56d6100e68855"
+    },
+    "groupRetired": true,
+    "bindsFutureColdReceipt": true
+  },
+  "handlers": {
+    "tockteam": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    }
+  },
+  "handlerRecordsRead": 2,
+  "handlersComparedEqual": true,
+  "appLaunched": false,
+  "linkDelivered": false,
+  "approvalConsumed": false,
+  "currentCopyCreated": false
+}

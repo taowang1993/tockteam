@@ -1,0 +1,150 @@
+{
+  "schema": "tockteam-finder-8d-private-draft-manifest/v1",
+  "intent": "Private rebind draft only; no validation worker or app launched by preparer.",
+  "product": {
+    "commit": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+    "predecessor": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c"
+  },
+  "receipts": {
+    "signedCandidate": {
+      "role": "exact supplied signed payload receipt",
+      "path": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/signed-package.json",
+      "bytes": 2902,
+      "sha256": "0b4cf6b88635a57cb0c1de9ed4c551b8b8c8a1ced8f0d63f0e69726f78c29073"
+    },
+    "currentInstalledRelease": {
+      "role": "committed product/source predecessor receipt",
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/proof.json",
+      "sha256": "21a19a334cb05443bbfbf7962a217ec68a700a518a7141f96730c29e84d73dec"
+    },
+    "selectionReadiness": {
+      "role": "committed current product and exact private package receipt",
+      "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/proof.json",
+      "sha256": "e8cbde71c725245620480cb5db69603e3e942cace74d9d4220d5a2649c92929e"
+    },
+    "approvedSource": {
+      "role": "build/source authority chained by release receipt",
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-current-source/proof.json",
+      "sha256": "d69e4bc991bb176383b8fae661c8f464186e54f4bead4b0afd05783b0a8b992e"
+    },
+    "priorSignedPackage": {
+      "role": "committed archive/bundle/helper comparison anchor",
+      "commit": "b41b098d485391fce935d1d683c005086bf64194",
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-retry/evidence/signed-package-verification.json",
+      "bytes": 6776,
+      "sha256": "3109ea4c1db42ec9c325db9eba87a133a5f12004ef64bdaf153698648bb4319f"
+    }
+  },
+  "files": [
+    {
+      "path": "/private/var/tmp/tockteam-finder-8d-draft.noindex-jU5aq0/run-owned-finder-check-current.mjs",
+      "bytes": 54449,
+      "sha256": "1af6a8cc3d0f0521e3159bfc0bf903bf74c79dbff9f023b6b51a9859de735317"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-finder-8d-draft.noindex-jU5aq0/finder-bindings.json",
+      "bytes": 5958,
+      "sha256": "610e39856dcde1f6096abc1d27da916f1e93dcdd5da081ed38b4c8789d5e700b"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-finder-8d-draft.noindex-jU5aq0/verify-current-finder-runner.mjs",
+      "bytes": 3921,
+      "sha256": "3e62f4416b780d0a0120f17e7c6894ac756113ae4d9e0a1a345340f0afd80594"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-finder-8d-draft.noindex-jU5aq0/outer-config.json",
+      "bytes": 310,
+      "sha256": "96ff77d81fce186d9cdb528e0753975d113d14dd4f3416631980629b3b36a173"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-finder-current-on-demand.noindex-gmDXgaOz/matrix-runtime-supervisor.mjs",
+      "bytes": 5772,
+      "sha256": "9db8228532a50d99aedcf16465b5dac4b23630f7f1a8775c60ba945e4be5b31f"
+    }
+  ],
+  "arguments": {
+    "safeFileOnlyValidation": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--experimental-strip-types",
+      "/private/var/tmp/tockteam-finder-8d-draft.noindex-jU5aq0/run-owned-finder-check-current.mjs",
+      "--preflight-only",
+      "--package-proof",
+      "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/signed-package.json",
+      "--package-proof-sha256",
+      "0b4cf6b88635a57cb0c1de9ed4c551b8b8c8a1ced8f0d63f0e69726f78c29073",
+      "--source-head",
+      "8d5265766a66c9c84ffa7257e204b5574b4b0bd7"
+    ],
+    "expectedEarlyRefusalFreshApproval": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--experimental-strip-types",
+      "/private/var/tmp/tockteam-finder-8d-draft.noindex-jU5aq0/run-owned-finder-check-current.mjs",
+      "--run-owned-finder-check",
+      "--package-proof",
+      "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/signed-package.json",
+      "--package-proof-sha256",
+      "0b4cf6b88635a57cb0c1de9ed4c551b8b8c8a1ced8f0d63f0e69726f78c29073",
+      "--source-head",
+      "8d5265766a66c9c84ffa7257e204b5574b4b0bd7"
+    ],
+    "expectedEarlyRefusalLegacyReference": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--experimental-strip-types",
+      "/private/var/tmp/tockteam-finder-8d-draft.noindex-jU5aq0/run-owned-finder-check-current.mjs",
+      "--preflight-only",
+      "--package-proof",
+      "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/signed-package.json",
+      "--package-proof-sha256",
+      "0b4cf6b88635a57cb0c1de9ed4c551b8b8c8a1ced8f0d63f0e69726f78c29073",
+      "--source-head",
+      "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+      "--installation-reference-file",
+      "/Users/taowang/Documents/Codex/2026-10-31/read/work/current-native-live-readiness.noindex-NzxrTS/installation-finder.json"
+    ],
+    "supervisor": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--experimental-strip-types",
+      "/private/var/tmp/tockteam-finder-current-on-demand.noindex-gmDXgaOz/matrix-runtime-supervisor.mjs",
+      "/private/var/tmp/tockteam-finder-8d-draft.noindex-jU5aq0/outer-config.json",
+      "96ff77d81fce186d9cdb528e0753975d113d14dd4f3416631980629b3b36a173"
+    ],
+    "syntaxOnly": [
+      [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "--check",
+        "/private/var/tmp/tockteam-finder-8d-draft.noindex-jU5aq0/run-owned-finder-check-current.mjs"
+      ],
+      [
+        "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+        "--check",
+        "/private/var/tmp/tockteam-finder-8d-draft.noindex-jU5aq0/verify-current-finder-runner.mjs"
+      ]
+    ]
+  },
+  "controls": {
+    "threeSamplePins": {
+      "TockLauncher Finder Check/Chosen File.txt": "dd1ef76df056086fff18869bfd2e5d755b87f465c0cc0207caf99711e8e47f33",
+      "TockLauncher Finder Check/Chosen Folder/Inside Test Folder.txt": "83f522f5d3ce05f410f25aa4a545cb4bb9d29d59d2a4d9064b1482a4061a31e0",
+      "TockLauncher Finder Check/Direct File.txt": "340f75b163ee226324ef7baaa1772a63d6ee94f97d57c0576694d65ec9c80e42"
+    },
+    "freshInteractiveApproval": true,
+    "existingNegativeModes": [
+      "noninteractive fresh-approval refusal",
+      "unsupported legacy installation-reference refusal"
+    ],
+    "finderRequestReaderGuard": "Git source assertions compare exact Finder selection reader, Finder request dispatch, native process entry, and headers against predecessor D9; selected-text source bytes remain pinned at 8D.",
+    "writesFromRunner": {
+      "onlyPrivateRunCopyAtLiveStart": true,
+      "repositoryAppInstall": false,
+      "fullAppSourceCopy": false
+    },
+    "noClaims": {
+      "actualFinderSelection": false,
+      "visualReveal": false,
+      "actualAutomationOutcome": false,
+      "wholeGoalComplete": false
+    }
+  },
+  "receiptCaveat": "The supplied signed-package receipt says adHoc=true and normalReleaseSigningVerified=false; it does not prove ordinary release signing.",
+  "executionState": "Not run; root owns supervisor execution."
+}

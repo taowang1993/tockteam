@@ -1,0 +1,58 @@
+{
+  "firstAttempt": {
+    "path": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-command-link-worker-LYiSBV/session.json",
+    "bytes": 1607,
+    "sha256": "3d42900d78e3f537cc1ff6acdd8ef1ae59cbb083035e9ebd87253c926a6a8bd1"
+  },
+  "initialScratchCleanup": {
+    "path": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/initial-worker-empty-scratch-cleanup.json",
+    "bytes": 422,
+    "sha256": "f13b90a39b0d13a262d7ca98c7aaf8afa1046ce48c607a30d4b3d30c74caa94a"
+  },
+  "sourceCheck": {
+    "path": "/private/var/tmp/tockteam-links-8d-draft.noindex-8cmvSU/worker-check/check-signed-worker.mjs",
+    "bytes": 11950,
+    "sha256": "d0105d3000043e00b0c6d083fce2c832591f0729c022620576cdeed0f343aa0b"
+  },
+  "worker": {
+    "path": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/signed-worker-retry-CoNWde/check-signed-worker.mjs",
+    "bytes": 11950,
+    "sha256": "d0105d3000043e00b0c6d083fce2c832591f0729c022620576cdeed0f343aa0b"
+  },
+  "monitor": {
+    "path": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/signed-worker-retry-CoNWde/current-command-link-worker-monitor.json",
+    "bytes": 555,
+    "sha256": "09649a30ce9e7073b05a76629ab1407f8fefcdf5437db0713a0d450c8ad533ac"
+  },
+  "inner": {
+    "path": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/signed-worker-retry-CoNWde/signed-worker-config.json",
+    "bytes": 340,
+    "sha256": "c83de5b4e5717ef3a526a58680e21fe04cad6d310e2dfb4210b9e70df98a81ad"
+  },
+  "innerSupervisor": {
+    "path": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/signed-worker-retry-CoNWde/supervise-signed-worker.mjs",
+    "bytes": 6178,
+    "sha256": "e40ceb5bfdc27cf143f6024ea0f76ecbee68c2e599fd5d14607b614ca1c518f9"
+  },
+  "cases": {
+    "path": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/signed-worker-retry-CoNWde/current-command-link-worker-cases.json",
+    "bytes": 1568,
+    "sha256": "03e7a4beca61333e615198e7f2203c99a57db5d3a3a29a03dfa89de62d96b59c"
+  },
+  "reviewed": {
+    "path": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/signed-worker-retry-CoNWde/run-reviewed-file-checks.mjs",
+    "bytes": 4062,
+    "sha256": "34a06b7c534d3580c7f2e7cf0182062ba3707a594377adacb985140980d6467b"
+  },
+  "bundledNode": {
+    "path": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "changes": [
+    "Use the current signed bundle Node executable",
+    "Reuse the verified current-state supervisor and the worker-specific private TMP prefix"
+  ],
+  "workerTestBytesChanged": false,
+  "applicationBytesChanged": false
+}

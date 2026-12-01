@@ -1,0 +1,103 @@
+{
+  "schema": "tockteam-8d52-command-link-readiness/v1",
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "package": {
+    "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/signed-package.json",
+    "bytes": 2902,
+    "sha256": "0b4cf6b88635a57cb0c1de9ed4c551b8b8c8a1ced8f0d63f0e69726f78c29073"
+  },
+  "launchRefusals": 4,
+  "handlerRecordsMatched": 2,
+  "workerMarkerMatched": true,
+  "coldAndWarmFileChecksPassed": true,
+  "appLaunched": false,
+  "approvalConsumed": false,
+  "actualColdDeliveryVerified": false,
+  "actualWarmDeliveryVerified": false,
+  "liveHandlerComparisonVerified": false,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "manifest": {
+      "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/command-link-manifest.json",
+      "bytes": 13758,
+      "sha256": "6ba99eb8158d74598fa2db9d677efd24fd8ef0595740e7842e43c4cdf643adf4"
+    },
+    "pairPlan": {
+      "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/command-link-pair-plan.json",
+      "bytes": 2967,
+      "sha256": "47da8c5d639e3038208ea39702be0e764845a257d4db0761ab09fcb3fe31fbbf"
+    },
+    "readiness": {
+      "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/command-link-file-readiness.json",
+      "bytes": 1594,
+      "sha256": "5f2deded5d8ee82f492bfb1ccae7a54a3fd25317ba9d446f7262035f32f1f76b"
+    },
+    "cold": {
+      "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/command-link-cold.stdout",
+      "bytes": 9511,
+      "sha256": "8d8a4f9e428f05db56097a0af3af699f27c0282be374492994589c886f550d96"
+    },
+    "warm": {
+      "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/command-link-warm.stdout",
+      "bytes": 515,
+      "sha256": "f32cb8116cf3332a29ded96d9c822cafd10701890ecf14e74be56d6100e68855"
+    },
+    "refusals": {
+      "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/command-link-refusals.json",
+      "bytes": 426,
+      "sha256": "082d934defe59bd25f6d1a5518cada0c55e6d2bbf0f8198f98175bc3c310a419"
+    },
+    "byteEquivalence": {
+      "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/command-link-byte-equivalence.json",
+      "bytes": 1859,
+      "sha256": "95898374d604e95bd3f0050b384513bbbc4760f9c114ffb80adc1fd024f6c3a8"
+    },
+    "worker": {
+      "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/command-link-worker.json",
+      "bytes": 8484,
+      "sha256": "82bace85dd23452b05eca0c70c8a9a986b98095359b3777800409eb287d0ad22"
+    },
+    "workerCorrection": {
+      "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/command-link-worker-correction.json",
+      "bytes": 2799,
+      "sha256": "cca2931fee2f4e9d06ba08a509b26628fac61890d553206e90fb7b200d4c3ab7"
+    },
+    "initialWrapperError": {
+      "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/worker-first-wrapper.stderr",
+      "bytes": 1045,
+      "sha256": "b002a8e6064d8e1176a9d1a94c01c6a54986a7292aa95799e65fae49c5fee274"
+    },
+    "initialCleanup": {
+      "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/worker-first-scratch-cleanup.json",
+      "bytes": 422,
+      "sha256": "f13b90a39b0d13a262d7ca98c7aaf8afa1046ce48c607a30d4b3d30c74caa94a"
+    },
+    "monitors": {
+      "pair": {
+        "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/link-pair-supervisor.json",
+        "bytes": 13174,
+        "sha256": "bdc120221ddd0fffdd1aa76a242f86fb1e83e665b0569b74eebca0b84dadf15f"
+      },
+      "initialWorker": {
+        "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/worker-first-supervisor.json",
+        "bytes": 1607,
+        "sha256": "3d42900d78e3f537cc1ff6acdd8ef1ae59cbb083035e9ebd87253c926a6a8bd1"
+      },
+      "worker": {
+        "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/worker-recheck-supervisor.json",
+        "bytes": 2938,
+        "sha256": "c9e86ac7d48345dd1c8dee279ee616a488679e08367f5ab3f3ad12dccd69afe2"
+      },
+      "exactWorker": {
+        "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/worker-inner-supervisor.json",
+        "bytes": 1857,
+        "sha256": "95d43fc98548640cd18331bdf74016de9fc99774a3b40b5a29e95fcbdd51d7b6"
+      },
+      "testOutput": {
+        "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/worker-test.stdout",
+        "bytes": 237,
+        "sha256": "38ee644891534f975d5e9b7f235879b218ab3257708fe5d2182ec9deb706d40a"
+      }
+    }
+  }
+}

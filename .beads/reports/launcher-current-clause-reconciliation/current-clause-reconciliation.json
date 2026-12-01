@@ -7361,6 +7361,36 @@
       },
       "observation": "Both signed receivers, four launch guard refusals, shared reservation and a signed stale-target refusal passed.",
       "limit": "Live operation, actual Accessibility denial and human acceptance remain open."
+    },
+    "current-8d52-finder-and-reveal-file-readiness": {
+      "sourceRevision": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+      "clauses": [
+        81
+      ],
+      "tier": "ordinary-signed-package-readiness",
+      "status": "verified-with-live-results-pending",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/finder-proof.json",
+        "bytes": 3605,
+        "sha256": "2d7f0b5d53345f484a74005a2902c14466528896779b1d2032075eac7617b3fb"
+      },
+      "observation": "Three Finder samples, two guarded launch refusals and three compiled native refusals passed.",
+      "limit": "Live Finder selection, Reveal and Automation outcome are pending."
+    },
+    "current-8d52-signed-command-link-readiness": {
+      "sourceRevision": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+      "clauses": [
+        93
+      ],
+      "tier": "ordinary-signed-package-readiness",
+      "status": "verified-with-live-results-pending",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/command-link-proof.json",
+        "bytes": 4953,
+        "sha256": "02fe4e5f93c3e8b1453d9b172e24fbf1fcde6d429bea30188af4f4215d1e2137"
+      },
+      "observation": "Cold and warm file checks, two unchanged handler records, four guarded launch refusals and the exact signed worker passed.",
+      "limit": "Actual cold and warm delivery and live handler comparison are pending."
     }
   },
   "clauses": [
@@ -13169,7 +13199,8 @@
         "corrected-native-selection-preflight-and-readiness",
         "corrected-signed-finder-and-reveal-file-check",
         "oversized-selected-text-keeps-native-session",
-        "current-8d52-external-selection-paste-preflight"
+        "current-8d52-external-selection-paste-preflight",
+        "current-8d52-finder-and-reveal-file-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14128,7 +14159,8 @@
         ]
       },
       "otherReceipts": [
-        "current-53b6-command-link-route-continuity"
+        "current-53b6-command-link-route-continuity",
+        "current-8d52-signed-command-link-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -22233,6 +22265,26 @@
         "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/proof.json",
         "bytes": 7290,
         "sha256": "e8cbde71c725245620480cb5db69603e3e942cace74d9d4220d5a2649c92929e"
+      },
+      "source": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+      "liveVerified": false,
+      "wholeGoalComplete": false
+    },
+    "currentFinderOnDemand8D52": {
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/finder-proof.json",
+        "bytes": 3605,
+        "sha256": "2d7f0b5d53345f484a74005a2902c14466528896779b1d2032075eac7617b3fb"
+      },
+      "source": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+      "liveVerified": false,
+      "wholeGoalComplete": false
+    },
+    "currentCommandLinksOnDemand8D52": {
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/command-link-proof.json",
+        "bytes": 4953,
+        "sha256": "02fe4e5f93c3e8b1453d9b172e24fbf1fcde6d429bea30188af4f4215d1e2137"
       },
       "source": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
       "liveVerified": false,

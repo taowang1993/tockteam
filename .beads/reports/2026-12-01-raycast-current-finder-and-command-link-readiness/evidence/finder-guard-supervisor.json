@@ -1,0 +1,90 @@
+{
+  "phase": "current-signed-finder-guards",
+  "configDigest": "1eb894e4a8116e109dae64c9aed6b9ae56c10387b248afe51e5803b6b315388c",
+  "worker": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/verify-signed-finder-guards.mjs",
+  "workerSha256": "b926d1090c1d40e576a0378b3dea13bf50cef0e8c1ae61b4b1e3497a88688310",
+  "arguments": [
+    "/Users/taowang/projects/tockteam",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/signed-package.json",
+    "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/source"
+  ],
+  "started": "2026-12-01T12:20:02.728Z",
+  "ended": "2026-12-01T12:20:04.460Z",
+  "folder": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-signed-finder-guards-wZyPRO",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-aaV6o3",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 8,
+  "actors": [
+    {
+      "pid": 9535,
+      "ppid": 9526,
+      "pgid": 9535,
+      "start": "Tue Dec  1 20:20:02 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 9538,
+      "ppid": 9535,
+      "pgid": 9535,
+      "start": "Tue Dec  1 20:20:02 2026",
+      "program": "/usr/libexec/PlistBuddy"
+    },
+    {
+      "pid": 9546,
+      "ppid": 9535,
+      "pgid": 9535,
+      "start": "Tue Dec  1 20:20:03 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 9547,
+      "ppid": 9546,
+      "pgid": 9535,
+      "start": "Tue Dec  1 20:20:03 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 9570,
+      "ppid": 9535,
+      "pgid": 9570,
+      "start": "Tue Dec  1 20:20:03 2026",
+      "program": "/bin/cat"
+    },
+    {
+      "pid": 9571,
+      "ppid": 9535,
+      "pgid": 9535,
+      "start": "Tue Dec  1 20:20:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 9573,
+      "ppid": 9535,
+      "pgid": 9535,
+      "start": "Tue Dec  1 20:20:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 9592,
+      "ppid": 9535,
+      "pgid": 9535,
+      "start": "Tue Dec  1 20:20:04 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-signed-finder-guards-wZyPRO/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-signed-finder-guards-wZyPRO/stderr.log"
+}

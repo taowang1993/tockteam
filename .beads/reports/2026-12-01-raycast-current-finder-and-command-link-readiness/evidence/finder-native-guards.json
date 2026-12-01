@@ -1,0 +1,72 @@
+{
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "artifact": {
+    "path": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+    "sha256": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7",
+    "bytes": 215280
+  },
+  "unchangedFinderSource": [
+    {
+      "path": "src/user-raycast-finder-selection.h",
+      "sha256": "9adc1d5e790840ca99a5db529b4a8f3cb0b8c310055d6d0f24354ab30eed91b0"
+    },
+    {
+      "path": "src/user-raycast-process-target.h",
+      "sha256": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6"
+    },
+    {
+      "path": "src/user-raycast-application-helper.ts",
+      "sha256": "4b56eff96c03fdcc1cc72151da81de1df7e75f30a523b622f0e2f48766a3d559"
+    },
+    {
+      "path": "src/user-raycast-selected-text.ts",
+      "sha256": "66bedc7baf76b4c8349b3a080175dee70cb5676fa9140ae73d11d14fee96525c"
+    },
+    {
+      "path": "src/user-raycast-finder.ts",
+      "sha256": "aa47cc3ede7bab9bf920726418e3d0033dafe0a5dffe61f1996a20c550b29138"
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "sha256": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd"
+    }
+  ],
+  "unchangedFinderNativeSpans": [
+    {
+      "name": "native-finder-operation",
+      "sha256": "0b0563d99ab5a745ba91def3351b503f9ec6fd964511e865588e2aacee161d7c"
+    },
+    {
+      "name": "native-request-guard",
+      "sha256": "7c1fb5236c792bef49842612583584ba63edd66ee96fab1e084792b0c51cd8bf"
+    }
+  ],
+  "trial": [
+    {
+      "name": "different-app-identity",
+      "outcome": {
+        "unavailable": "target"
+      }
+    },
+    {
+      "name": "owned-process-with-stale-Finder-certificate",
+      "outcome": {
+        "unavailable": "target"
+      }
+    },
+    {
+      "name": "malformed-request-with-extra-path",
+      "terminal": {
+        "code": 2,
+        "signal": null
+      },
+      "stdoutEmpty": true
+    }
+  ],
+  "hostReported": "The captured selection target is unavailable",
+  "appLaunched": false,
+  "enteredFinderPermissionCheck": false,
+  "FinderAppleEventSent": false,
+  "readRealSelection": false,
+  "allOwnedGroupsRetired": true
+}

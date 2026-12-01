@@ -1,0 +1,135 @@
+{
+  "schema": "tockteam-current-on-demand-finder-preflight/v1",
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "package": {
+    "path": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/signed-package.json",
+    "bytes": 2902,
+    "sha256": "0b4cf6b88635a57cb0c1de9ed4c551b8b8c8a1ced8f0d63f0e69726f78c29073"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-finder-8d-draft.noindex-jU5aq0/run-owned-finder-check-current.mjs",
+    "bytes": 54449,
+    "sha256": "1af6a8cc3d0f0521e3159bfc0bf903bf74c79dbff9f023b6b51a9859de735317"
+  },
+  "preparation": {
+    "phase": "finder-preflight-only",
+    "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+    "sourceProof": {
+      "commit": "67ef9606c1b33b772cbbdacb242bf5238f183d83",
+      "path": ".beads/reports/2026-12-01-raycast-current-selected-text-installed/proof.json",
+      "sha256": "21a19a334cb05443bbfbf7962a217ec68a700a518a7141f96730c29e84d73dec"
+    },
+    "signedCandidate": {
+      "commit": "67ef9606c1b33b772cbbdacb242bf5238f183d83",
+      "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/proof.json",
+      "sha256": "e8cbde71c725245620480cb5db69603e3e942cace74d9d4220d5a2649c92929e",
+      "signatureVerified": true,
+      "appId": "ai.deepseek.tockteam-desktop"
+    },
+    "packageDigest": "0b4cf6b88635a57cb0c1de9ed4c551b8b8c8a1ced8f0d63f0e69726f78c29073",
+    "fixtureDigest": "971e563388ece6967685758779c203119e5fb06e2699a5f99a75ea178dbe58b4",
+    "sampleCount": 3,
+    "sourceAuthority": {
+      "changedSources": [
+        "src/user-raycast-applications.m"
+      ],
+      "headerUnchanged": true,
+      "finderReaderUnchanged": true,
+      "finderRequestUnchanged": true,
+      "processEntryUnchanged": true
+    },
+    "privateCopyStaged": false,
+    "preparationMode": "copy-on-live-start-with-immediate-approval-before-launch",
+    "applicationsHelper": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7",
+    "approvalAsserted": false,
+    "appLaunched": false,
+    "finderAccessed": false
+  },
+  "firstReview": {
+    "monitor": {
+      "path": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-finder-file-checks-wkOhB4/session.json",
+      "bytes": 4290,
+      "sha256": "9f5f683af1de9e15f1f54b03d5bd8e552bd7102158936f5d9888bfa672150e83"
+    },
+    "wrapper": {
+      "path": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/current-finder-file-checks-evidence/results.json",
+      "bytes": 1437,
+      "sha256": "807ae3e1d36cc06b47385aeca87dd1e4eccd950b9417b97f089e4736666e1b69"
+    },
+    "positive": {
+      "path": "/private/var/tmp/tockteam-finder-8d-draft.noindex-jU5aq0/file-only-preflight.stdout",
+      "bytes": 1242,
+      "sha256": "9be646497112362872ae9ff125b59d6d0701f7722b86f0ebc3e83822f5d3ac37"
+    },
+    "wrapperError": {
+      "path": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/current-finder-file-checks-evidence/finder-samples-and-refusals.stderr",
+      "bytes": 624,
+      "sha256": "968ac41b7b08da89cf4381468a7273c76e8d45d1fdf4c7e1472d07637a6de027"
+    },
+    "reason": "The wrapper expected the obsolete installation claim marker to be absent. The recorded marker predates the file check."
+  },
+  "samples": 3,
+  "guardsRepeated": [
+    {
+      "label": "fresh-interactive-approval-refusal",
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stderr": {
+        "path": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/fresh-interactive-approval-refusal.stderr",
+        "bytes": 57,
+        "sha256": "732dc3e275b68fdf8d9bb7b27a4b6db6e16e68624e1ccb6052df191d453e147c"
+      }
+    },
+    {
+      "label": "legacy-reference-refusal",
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "stderr": {
+        "path": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/legacy-reference-refusal.stderr",
+        "bytes": 47,
+        "sha256": "e51a27f76f0675663ba804898b92d1588cd9df066ff505c2501b2fc998723e66"
+      }
+    }
+  ],
+  "legacyMarker": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ibqpoy/transition.noindex/prepared-installation.claimed",
+    "before": {
+      "ino": 743576595,
+      "dev": 16777234,
+      "mtime": 1796100462707.9836,
+      "birthtime": 1796100462707.6255,
+      "mode": 33152,
+      "sha256": "4364f7df79b1f4918415892896500c3e82e7336b680e131f89037bb074d8546f"
+    },
+    "after": {
+      "ino": 743576595,
+      "dev": 16777234,
+      "mtime": 1796100462707.9836,
+      "birthtime": 1796100462707.6255,
+      "mode": 33152,
+      "sha256": "4364f7df79b1f4918415892896500c3e82e7336b680e131f89037bb074d8546f"
+    },
+    "matched": true
+  },
+  "commandWithFreshInteractiveApproval": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--experimental-strip-types",
+    "/private/var/tmp/tockteam-finder-8d-draft.noindex-jU5aq0/run-owned-finder-check-current.mjs",
+    "--run-owned-finder-check",
+    "--package-proof",
+    "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/signed-package.json",
+    "--package-proof-sha256",
+    "0b4cf6b88635a57cb0c1de9ed4c551b8b8c8a1ced8f0d63f0e69726f78c29073",
+    "--source-head",
+    "8d5265766a66c9c84ffa7257e204b5574b4b0bd7"
+  ],
+  "installedCopyCreated": false,
+  "appLaunched": false,
+  "finderAccessed": false,
+  "actualAutomationOutcome": false,
+  "wholeGoalComplete": false
+}

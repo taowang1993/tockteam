@@ -1,0 +1,50 @@
+{
+  "phase": "signed-command-link-worker",
+  "configDigest": "c83de5b4e5717ef3a526a58680e21fe04cad6d310e2dfb4210b9e70df98a81ad",
+  "worker": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/signed-worker-retry-CoNWde/check-signed-worker.mjs",
+  "workerSha256": "d0105d3000043e00b0c6d083fce2c832591f0729c022620576cdeed0f343aa0b",
+  "arguments": [],
+  "started": "2026-12-01T12:43:01.511Z",
+  "ended": "2026-12-01T12:43:04.384Z",
+  "folder": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/signed-worker-retry-CoNWde/run-signed-command-link-worker-JJij6S",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-current-link-phase.noindex-n6RfpV",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 14223,
+      "ppid": 14220,
+      "pgid": 14223,
+      "start": "Tue Dec  1 20:43:01 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 14245,
+      "ppid": 14223,
+      "pgid": 14223,
+      "start": "Tue Dec  1 20:43:01 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 14269,
+      "ppid": 14223,
+      "pgid": 14269,
+      "start": "Tue Dec  1 20:43:02 2026",
+      "program": "/private/var/tmp/tockteam-native-current-ready.noindex-WjCuIR/private-candidate/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/signed-worker-retry-CoNWde/run-signed-command-link-worker-JJij6S/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/signed-worker-retry-CoNWde/run-signed-command-link-worker-JJij6S/stderr.log"
+}

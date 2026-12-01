@@ -1,0 +1,39 @@
+{
+  "phase": "current-command-link-worker",
+  "configDigest": "e9ed5601b25eeb0b89da120a876b4ebe7bbe8bee8bc878f97029deabca807fce",
+  "worker": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-reviewed-file-checks.mjs",
+  "workerSha256": "34a06b7c534d3580c7f2e7cf0182062ba3707a594377adacb985140980d6467b",
+  "arguments": [
+    "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/current-command-link-worker-cases.json",
+    "12571240dc74f72ba1b9da211dc1a03d90332fa8f04796a240a39167c5f41431"
+  ],
+  "started": "2026-12-01T12:39:32.207Z",
+  "ended": "2026-12-01T12:39:32.543Z",
+  "folder": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-command-link-worker-LYiSBV",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-BZOGUX",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 12163,
+      "ppid": 12146,
+      "pgid": 12163,
+      "start": "Tue Dec  1 20:39:32 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-command-link-worker-LYiSBV/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-finder-links-current.noindex-kCOjfH/run-current-command-link-worker-LYiSBV/stderr.log"
+}

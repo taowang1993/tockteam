@@ -1,0 +1,24 @@
+{
+  "schema": "tockteam-current-finder-and-command-link-readiness/v1",
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "finder": {
+    "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/finder-proof.json",
+    "bytes": 3605,
+    "sha256": "2d7f0b5d53345f484a74005a2902c14466528896779b1d2032075eac7617b3fb"
+  },
+  "commandLinks": {
+    "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/command-link-proof.json",
+    "bytes": 4953,
+    "sha256": "02fe4e5f93c3e8b1453d9b172e24fbf1fcde6d429bea30188af4f4215d1e2137"
+  },
+  "sharedSignedCandidate": {
+    "path": ".beads/reports/2026-12-01-raycast-current-finder-and-command-link-readiness/evidence/signed-package.json",
+    "bytes": 2902,
+    "sha256": "0b4cf6b88635a57cb0c1de9ed4c551b8b8c8a1ced8f0d63f0e69726f78c29073"
+  },
+  "applicationsLaunched": 0,
+  "installedCopiesCreated": 0,
+  "itemsClosed": 0,
+  "openLeaves": 18,
+  "wholeGoalComplete": false
+}
