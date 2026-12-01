@@ -1,0 +1,158 @@
+{
+  "schema": "tockteam-current-combined-ipad-focus-preparation/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "stage": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/verified-stage.json",
+    "bytes": 6204,
+    "sha256": "ed2553c2421259dab6a85f8a585d72a716c496dc869f33dc4c9783b2a47be295"
+  },
+  "manifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-lEqSEs/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "985159b5a10f9c7264674b56c945484df6b3c569b5b2e798df4f132ded41f9f5"
+  },
+  "config": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/keyboard-live-config-verified-guide.json",
+    "bytes": 5405,
+    "sha256": "7172269f70c2b3dc4a40928250c89210b5c09ae6f28d02518af38284cc5e1b6a"
+  },
+  "launcher": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/supervise-combined-ipad-check.mjs",
+    "bytes": 16826,
+    "sha256": "5732a484850daa0c6821c76deaa0efb3de2295f57981c5f4f978cbc6e8d0cc21"
+  },
+  "guide": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/keyboard-focus-on-ipad.md",
+    "bytes": 1832,
+    "sha256": "ba9c0f1a7304a36987be90e34a9d899a9f1d124b0b3985fe0fb89e628cfb0886"
+  },
+  "approval": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/keyboard-operator-approval.mjs",
+    "bytes": 1989,
+    "sha256": "4e0705dccb6182009c630444f5c076554a70c89aac11686f3af8a518d6d33f55"
+  },
+  "fileOnlyLog": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/combined-file-only.stdout",
+    "bytes": 2041,
+    "sha256": "2ffadac729a4a22338963b43a9cee959ecb85838ac8d2e503b9f781572b88fdd"
+  },
+  "missingApproval": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/combined-launch-without-approval.stderr",
+    "bytes": 646,
+    "sha256": "d7e5f39ec99f9a20752f2ba62915430b205b895853b405f98193df26d0403052"
+  },
+  "wrongScopeRejected": true,
+  "previousConfigRejected": true,
+  "expiredRejected": true,
+  "protectedFiles": 17846,
+  "earlierChoices": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "existingPrep": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-pNjrjP/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "22780c9b316f5a4f24361d3a89138cfc4d93f3e8b98250252aa7a3631c7c187c"
+  },
+  "confirmationStartsUnset": true,
+  "appLaunched": false,
+  "copyClaimed": false,
+  "physicalFocusVerified": false,
+  "normalReleaseVerified": false,
+  "wholeGoalComplete": false,
+  "originalReadback": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/verified-combined-ipad-preparation.json",
+    "bytes": 2938,
+    "sha256": "08c6a8bce535cec0b35f000b479e0d6b9ddc66ff76328c20dd36bbae9f52a571"
+  },
+  "processTerminals": {
+    "stage": {
+      "sessionId": 98369,
+      "terminalChunk": "9bc9df",
+      "exitCode": 0,
+      "consumed": true
+    },
+    "readback": {
+      "sessionId": 39799,
+      "terminalChunk": "6a3c80",
+      "exitCode": 0,
+      "consumed": true
+    },
+    "retirement": {
+      "sessionId": 69120,
+      "terminalChunk": "423a73",
+      "exitCode": 0,
+      "consumed": true
+    }
+  },
+  "firstRetirement": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/first-unlaunched-combined.retired.json",
+    "bytes": 1171,
+    "sha256": "dc6324b85bd9592f9203ec6983260df1491cf3a40ad517caa8411dc0f306a4c6"
+  },
+  "previousDateRetirement": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-focus-dd11.noindex-OR6Us40A/previous-date-only.retired.json",
+    "bytes": 1144,
+    "sha256": "b291fdec50ae173ed65f55a0bff6fda98917436511400de8dd587e0a131b185d"
+  },
+  "retiredAppCopies": 2,
+  "retiredPrivateProfiles": 2,
+  "recorderPasses": 26,
+  "productCodeChanged": false,
+  "artifacts": {
+    "guide.md": {
+      "path": ".beads/reports/2026-12-01-raycast-combined-ipad-focus/guide.md",
+      "bytes": 1832,
+      "sha256": "ba9c0f1a7304a36987be90e34a9d899a9f1d124b0b3985fe0fb89e628cfb0886"
+    },
+    "evidence/confirmation-focus-observer.mjs": {
+      "path": ".beads/reports/2026-12-01-raycast-combined-ipad-focus/evidence/confirmation-focus-observer.mjs",
+      "bytes": 6467,
+      "sha256": "901efe2cd5f0f6bd8083e7e019a660b2b9c03709d8eb4d4cbf9036fdf68dead8"
+    },
+    "evidence/confirmation-focus-observer.test.mjs": {
+      "path": ".beads/reports/2026-12-01-raycast-combined-ipad-focus/evidence/confirmation-focus-observer.test.mjs",
+      "bytes": 7174,
+      "sha256": "f206f34ad1616095c7dbcd8e80843ffc2da0d8e2b5d29703df1880584eb7e12f"
+    },
+    "evidence/confirmation-observer-red.tap.gz": {
+      "path": ".beads/reports/2026-12-01-raycast-combined-ipad-focus/evidence/confirmation-observer-red.tap.gz",
+      "bytes": 629,
+      "sha256": "bff30fb4ae6d2204de6e2ebf38e4180b46bec5c63daa39a3b49fceb1758ec4d2"
+    },
+    "evidence/close-before-binding-red.tap.gz": {
+      "path": ".beads/reports/2026-12-01-raycast-combined-ipad-focus/evidence/close-before-binding-red.tap.gz",
+      "bytes": 868,
+      "sha256": "9c347d65a0c1323dd8de12dd2ae415098f2df7dfb4e8cb67d91a584ae5dce34b"
+    },
+    "evidence/focused-checks.tap": {
+      "path": ".beads/reports/2026-12-01-raycast-combined-ipad-focus/evidence/focused-checks.tap",
+      "bytes": 5026,
+      "sha256": "78b7c67a1c508e22c0bc81289f9927776359e4aae706fe2374b2493865d47da7"
+    }
+  },
+  "coverageNotes": {
+    "confirmationRecorder": "Observes one owned confirmation page, a focused unchecked primary state, Space on the checkbox, Return on Dismiss Choice, and return focus.",
+    "confirmedDeliveryOrders": [
+      "binding then close",
+      "close then binding"
+    ],
+    "priorChoices": "Recorded date selections, confirmation replay and accepted iPad speech carry forward.",
+    "unverified": "Physical keyboard, native Calendar and live confirmation focus await the approved iPad session."
+  },
+  "issues": [
+    "tockteam-qwzg.8.2.15",
+    "tockteam-qwzg.8.3.6.5",
+    "tockteam-qwzg.8.3.6.6",
+    "tockteam-qwzg.8.9.31"
+  ]
+}
