@@ -7074,6 +7074,21 @@
       },
       "observation": "Two owned macOS artwork reads were rendered in two picker placements. Focus and selection persisted across light, dark and restored light.",
       "limit": "Headless Chromium with simulated preload and window ownership. Installed and human acceptance remain open."
+    },
+    "current-dd11-pinned-command-coverage": {
+      "sourceRevision": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "clauses": [
+        126,
+        127
+      ],
+      "tier": "controlled-installed-coverage-audit",
+      "status": "three-bundled-twelve-pinned-and-capacity-disposition-verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-release-index/pinned-command-coverage.json",
+        "bytes": 17180,
+        "sha256": "f867ba6c1071d6465c7e44d80cb0a1407ca76962051bd508db677c0efb2acf2f"
+      },
+      "limit": "Three measured credential refusals and one separate capacity refusal. Live authorization and release acceptance remain open."
     }
   },
   "clauses": [
@@ -16618,7 +16633,8 @@
         "installed-controlled-matrix-78aa",
         "signed-candidate-release-records-ca191eed",
         "signed-ed10-current-installed-matrix",
-        "current-signed-release-records-ed10e7fb"
+        "current-signed-release-records-ed10e7fb",
+        "current-dd11-pinned-command-coverage"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16701,7 +16717,8 @@
         "signed-candidate-release-records-ca191eed",
         "signed-ed10-current-installed-matrix",
         "current-signed-release-records-ed10e7fb",
-        "signed-dd11-vscode-private-projects-runtime"
+        "signed-dd11-vscode-private-projects-runtime",
+        "current-dd11-pinned-command-coverage"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21716,6 +21733,23 @@
       "nativeMacFileIconLookup": true,
       "installedMacWindowVerified": false,
       "physicalInputVerified": false
+    },
+    "currentPinnedCommandCoverageDD11": {
+      "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-release-index/pinned-command-coverage.json",
+        "bytes": 17180,
+        "sha256": "f867ba6c1071d6465c7e44d80cb0a1407ca76962051bd508db677c0efb2acf2f"
+      },
+      "bundled": 3,
+      "pinnedCommands": 13,
+      "reviewedRuns": 12,
+      "reviewedBuilds": 9,
+      "reachedReady": 9,
+      "credentialRefusals": 3,
+      "capacityRefusals": 1,
+      "controlledCountAndOutcomeRecordVerified": true,
+      "fullReleaseAcceptance": false
     }
   },
   "currentSignedSourceVerification": {

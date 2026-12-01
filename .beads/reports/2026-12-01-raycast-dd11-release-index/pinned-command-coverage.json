@@ -1,0 +1,355 @@
+{
+  "schema": "tockteam-pinned-command-coverage/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "counts": {
+    "bundled": 3,
+    "pinnedCommands": 13,
+    "reviewedRuns": 12,
+    "reviewedBuilds": 9,
+    "reachedReady": 9,
+    "credentialRefusals": 3,
+    "capacityRefusals": 1
+  },
+  "upstream": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+  "archiveSha256": "1a476272f030f811db6d8de133a7044a77d91f51088b3f79a2d8386a1a88602f",
+  "inputs": {
+    "manifest": {
+      "commit": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "path": "tests/fixtures/raycast-compatibility-matrix.json",
+      "bytes": 3306,
+      "sha256": "8f729418b9ff19bcacbb69e08a3396ac5f391311b4d6c4b787c459cd9768f804"
+    },
+    "reviewedSource": {
+      "commit": "4de5037f",
+      "path": ".beads/reports/2026-10-26-raycast-next-build-inputs.json",
+      "bytes": 14950,
+      "sha256": "df7548742f0f754369a500d0c57c2cf54571c375326c27bddb71b855c39a7464"
+    },
+    "reviewedBuilds": {
+      "commit": "4de5037f",
+      "path": ".beads/reports/2026-10-29-raycast-reviewed-builds.json",
+      "bytes": 5157637,
+      "sha256": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b"
+    },
+    "installed": {
+      "commit": "437d41cc",
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/proof.json",
+      "bytes": 6362,
+      "sha256": "becce65c624e00d8709b9315dfe593a69185f2f23db1a0fad9bcbdc64ac64b2a"
+    },
+    "commandOutcomes": {
+      "commit": "526f6569",
+      "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/command-outcomes.json",
+      "bytes": 17304,
+      "sha256": "5d2cfda587cbd1f28d1183477bc068f913cb820f808c6c9e839beaa8dc7082b8"
+    }
+  },
+  "settledControlledRequirements": {
+    "atLeastTenReviewedCommands": true,
+    "allThreeBundledCommands": true,
+    "separateBootRenderActionEffect": true
+  },
+  "bundled": [
+    {
+      "key": "google-translate/translate",
+      "boot": "Cold start and reopen",
+      "render": "Translation view and saved language set",
+      "action": "Save French as a language set",
+      "effect": "The French set persisted after restart",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/bundled-result.json",
+        "bytes": 83970,
+        "sha256": "d0335876fb360232594f3dc58c2063900cde568f0a4657705c13d6a1d127f684",
+        "selector": "bundledInstalled.sessions"
+      }
+    },
+    {
+      "key": "kaomoji-search/index",
+      "boot": "Cold start and restart check",
+      "render": "Upside Down Lenny result",
+      "action": "Search, request Copy and disable the command",
+      "effect": "The test refused clipboard Copy and the disabled setting persisted",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/bundled-result.json",
+        "bytes": 83970,
+        "sha256": "d0335876fb360232594f3dc58c2063900cde568f0a4657705c13d6a1d127f684",
+        "selector": "bundledInstalled.sessions"
+      }
+    },
+    {
+      "key": "can-i-use/index",
+      "boot": "Cold start and reopen",
+      "render": "All 14 Node.textContent detail rows",
+      "action": "Request Open in Browser, go Back, change preferences and reopen",
+      "effect": "The test refused browser launch and retained query and preferences",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/bundled-result.json",
+        "bytes": 83970,
+        "sha256": "d0335876fb360232594f3dc58c2063900cde568f0a4657705c13d6a1d127f684",
+        "selector": "bundledInstalled.sessions[0].canIUse"
+      }
+    }
+  ],
+  "reviewed": [
+    {
+      "key": "google-chrome/search-tab",
+      "mode": "view",
+      "pinnedCommandBlob": "4bb24d454049e9fc027561725a38d34c4f7003c6",
+      "reviewedSourceDigest": "e044f7f8aa79367d1b03ae1d132928fcc4ce44fcb8a068d19a93a3f21f261bac",
+      "reviewedOutputDigest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "recordedOutcome": "fixture-view-rendered",
+      "boot": "Worker started and retired",
+      "render": "Fixture Tab",
+      "action": "Open from search",
+      "effect": "The tab fixture returned its rows and refused Fetch",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/views-result.json",
+        "bytes": 56735,
+        "sha256": "0e6846850e97f6feb6fbfe800179cf3c3c294635dbae9839189ea1d342603925",
+        "selector": "reviewedInstalled.views[0]"
+      },
+      "limit": "The run used a private tab list. Live Chrome tabs require the normal browser data path."
+    },
+    {
+      "key": "google-translate/translate",
+      "mode": "view",
+      "pinnedCommandBlob": "c9105aeb52f500097a681c7db4ed54def32197eb",
+      "reviewedSourceDigest": "97ee80270c5c2ea243c7ac35bfee21e01c4de47d27bfe662f3e04a3ff3d7fec7",
+      "reviewedOutputDigest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "recordedOutcome": "fixture-view-rendered",
+      "boot": "Worker started and retired",
+      "render": "你好",
+      "action": "Open from search",
+      "effect": "Four requests received the translation fixture’s responses",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/views-result.json",
+        "bytes": 56735,
+        "sha256": "0e6846850e97f6feb6fbfe800179cf3c3c294635dbae9839189ea1d342603925",
+        "selector": "reviewedInstalled.views[1]"
+      },
+      "limit": "The run returned four synthetic responses. Live translation needs its own provider check."
+    },
+    {
+      "key": "kill-process/index",
+      "mode": "view",
+      "pinnedCommandBlob": "f54e66f928e22f3d3743cae1436cd2aad2d87bb8",
+      "reviewedSourceDigest": "b3ecb1406f9cd809769d269783f3d02c88a9f4c23393acef6a10bd0c1cccc411",
+      "reviewedOutputDigest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+      "recordedOutcome": "fixture-view-rendered",
+      "boot": "Worker started and retired",
+      "render": "FixtureProcess",
+      "action": "Open from search",
+      "effect": "The test used a fixture process list",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/views-result.json",
+        "bytes": 56735,
+        "sha256": "0e6846850e97f6feb6fbfe800179cf3c3c294635dbae9839189ea1d342603925",
+        "selector": "reviewedInstalled.views[2]"
+      },
+      "limit": "The run displayed a private process list. Signalling a process requires a separate owned test."
+    },
+    {
+      "key": "visual-studio-code-recent-projects/index",
+      "mode": "view",
+      "pinnedCommandBlob": "7c85fdc673dab8bcda69e354a976bdf09017996a",
+      "reviewedSourceDigest": "021807f7a917650277ebc8090862b15151a226005f7cc339340f32c89ece87d9",
+      "reviewedOutputDigest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+      "recordedOutcome": "fixture-view-rendered",
+      "boot": "Worker started and retired",
+      "render": "Fixture Project and “Application lookup is no longer current”",
+      "action": "Open from search",
+      "effect": "The fixture supplied the project with the application lookup unavailable",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/views-result.json",
+        "bytes": 56735,
+        "sha256": "0e6846850e97f6feb6fbfe800179cf3c3c294635dbae9839189ea1d342603925",
+        "selector": "reviewedInstalled.views[3]"
+      },
+      "limit": "The installed guard refused application lookup. The signed private fixture separately returned ordinary metadata. Opening a real editor remains unverified."
+    },
+    {
+      "key": "google-chrome/new-window",
+      "mode": "no-view",
+      "pinnedCommandBlob": "12166beecdc40845e602ff171d941787b3faabed",
+      "reviewedSourceDigest": "e044f7f8aa79367d1b03ae1d132928fcc4ce44fcb8a068d19a93a3f21f261bac",
+      "reviewedOutputDigest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "recordedOutcome": "controlled-action-or-refusal",
+      "boot": "Worker reached the window request",
+      "render": "No-view command",
+      "action": "Request window closure",
+      "effect": "The test refused window closure and HUD",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/guards-result.json",
+        "bytes": 71928,
+        "sha256": "0e0990983b0effdb7db56f709b7e613583eeb291d2a0d7e5273bd534dde10dd2",
+        "selector": "reviewedInstalledGuards.runs[0]"
+      },
+      "limit": "The no-view worker reached the host’s window and HUD guards. Actual window changes require live macOS acceptance."
+    },
+    {
+      "key": "color-picker/pick-color",
+      "mode": "no-view",
+      "pinnedCommandBlob": "cfa46d3d0cfbf84e829a9f3fd1ade01783cd6eae",
+      "reviewedSourceDigest": "8e27d679f0643cc6aae9d3fccafd580c1018b93515940754dd0098ea6c82bfa8",
+      "reviewedOutputDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "recordedOutcome": "controlled-action-or-refusal",
+      "boot": "Worker reached the window request",
+      "render": "No-view command",
+      "action": "Request window closure before color sampling",
+      "effect": "The test refused window closure",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/guards-result.json",
+        "bytes": 71928,
+        "sha256": "0e0990983b0effdb7db56f709b7e613583eeb291d2a0d7e5273bd534dde10dd2",
+        "selector": "reviewedInstalledGuards.runs[1]"
+      },
+      "limit": "The no-view worker stopped at the window-closure guard before color sampling."
+    },
+    {
+      "key": "google-translate/instant-translate-copy",
+      "mode": "no-view",
+      "pinnedCommandBlob": "f0abd1129a0687d7cddada097e6522ddc22aec6f",
+      "reviewedSourceDigest": "97ee80270c5c2ea243c7ac35bfee21e01c4de47d27bfe662f3e04a3ff3d7fec7",
+      "reviewedOutputDigest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "recordedOutcome": "controlled-action-or-refusal",
+      "boot": "Worker reached the selection request",
+      "render": "No-view command",
+      "action": "Request selected text and HUD",
+      "effect": "The test refused both requests",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/guards-result.json",
+        "bytes": 71928,
+        "sha256": "0e0990983b0effdb7db56f709b7e613583eeb291d2a0d7e5273bd534dde10dd2",
+        "selector": "reviewedInstalledGuards.runs[2]"
+      },
+      "limit": "The no-view worker reached the selection and HUD guards. Live selection, translation and clipboard effects remain outside this result."
+    },
+    {
+      "key": "slack/search",
+      "mode": "view",
+      "pinnedCommandBlob": "6b2e09d3bc6bd6a4cf332227123d313ef449f28d",
+      "reviewedSourceDigest": "72eb42f6cf5fc57a90d5d3caf54f841eb7d6c0a186f08ed72c6024a2e272305f",
+      "reviewedOutputDigest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+      "recordedOutcome": "credential-refusal-before-ready",
+      "boot": "Worker reached credential lookup",
+      "render": "Credential refusal before Ready",
+      "action": "Request OAuth credentials",
+      "effect": "The test refused credential access",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/guards-result.json",
+        "bytes": 71928,
+        "sha256": "0e0990983b0effdb7db56f709b7e613583eeb291d2a0d7e5273bd534dde10dd2",
+        "selector": "reviewedInstalledGuards.runs[3]"
+      },
+      "limit": "An independent Slack registration matching the callback and workspace authorization is needed for live sign-in."
+    },
+    {
+      "key": "notion/search-page",
+      "mode": "view",
+      "pinnedCommandBlob": "57e151d5e120d885ea536e9bd7ed9bc25f3170a2",
+      "reviewedSourceDigest": "13e8ab2f9d9bacd785cc512e289f10b4f142d8b49d550dd7aed1242f8eadfea0",
+      "reviewedOutputDigest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+      "recordedOutcome": "credential-refusal-before-ready",
+      "boot": "Worker reached credential lookup",
+      "render": "Credential refusal before Ready",
+      "action": "Request OAuth credentials",
+      "effect": "The test refused credential access",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/guards-result.json",
+        "bytes": 71928,
+        "sha256": "0e0990983b0effdb7db56f709b7e613583eeb291d2a0d7e5273bd534dde10dd2",
+        "selector": "reviewedInstalledGuards.runs[4]"
+      },
+      "limit": "An independent Notion registration matching the callback and workspace authorization is needed for live sign-in."
+    },
+    {
+      "key": "spotify-player/nowPlayingMenuBar",
+      "mode": "menu-bar",
+      "pinnedCommandBlob": "0330533b3eaee321e1607f5e17ad435dcf9c60a0",
+      "reviewedSourceDigest": "f6cc6a383453fc79a0d29d7a15220a6d4e03ce539c15bd314aa7613f02a88114",
+      "reviewedOutputDigest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+      "recordedOutcome": "credential-refusal-before-ready",
+      "boot": "Worker reached credential lookup",
+      "render": "Credential refusal before Ready",
+      "action": "Request OAuth credentials",
+      "effect": "The test refused credential access",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/guards-result.json",
+        "bytes": 71928,
+        "sha256": "0e0990983b0effdb7db56f709b7e613583eeb291d2a0d7e5273bd534dde10dd2",
+        "selector": "reviewedInstalledGuards.runs[5]"
+      },
+      "limit": "An independent Spotify registration matching the callback and account authorization is needed for live sign-in."
+    },
+    {
+      "key": "brew/services-menu",
+      "mode": "menu-bar",
+      "pinnedCommandBlob": "b4dcd568702b0922721c9c03df5e1a6765b0a73b",
+      "reviewedSourceDigest": "28d72a2b2efb8bcf8625a4f6f6d1d1df660cfce7aab5444bb9c86d3821b25b90",
+      "reviewedOutputDigest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+      "recordedOutcome": "controlled-action-or-refusal",
+      "boot": "Worker ran the menu command",
+      "render": "Controlled Homebrew Services menu",
+      "action": "Select Start for the fixture service",
+      "effect": "The fixture handled Start and the test refused HUD",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/guards-result.json",
+        "bytes": 71928,
+        "sha256": "0e0990983b0effdb7db56f709b7e613583eeb291d2a0d7e5273bd534dde10dd2",
+        "selector": "reviewedInstalledGuards.runs[6]"
+      },
+      "limit": "The Start action ran against a fixture service. Starting a real Homebrew service remains outside this result."
+    },
+    {
+      "key": "color-picker/menu-bar",
+      "mode": "menu-bar",
+      "pinnedCommandBlob": "0795d721b2c2873eb19ae32e91d4323979291dd5",
+      "reviewedSourceDigest": "8e27d679f0643cc6aae9d3fccafd580c1018b93515940754dd0098ea6c82bfa8",
+      "reviewedOutputDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "recordedOutcome": "controlled-action-or-refusal",
+      "boot": "Worker ran the menu command",
+      "render": "Saved color and disabled picker",
+      "action": "Select the saved color and request Copy",
+      "effect": "The test refused clipboard Copy",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-matrix/evidence/color-result.json",
+        "bytes": 34610,
+        "sha256": "d8b9bbae951279b7c925e7dbe34fa5bb41af606b9eda0431d9e47c810f4997a1",
+        "selector": "reviewedInstalledColorMenu.runs[0]"
+      },
+      "limit": "The saved color menu rendered. Clipboard Copy was refused and the system picker was disabled for the check."
+    }
+  ],
+  "capacityRefusal": {
+    "key": "linear/search-issues",
+    "source": {
+      "commit": "e88038c3bc18f245c46692cada7b224ce684924e",
+      "path": ".beads/reports/2026-10-29-raycast-linear-capacity.json",
+      "bytes": 10300,
+      "sha256": "e52b9ba6063465b94456b3b50c5681f0cbfb60e2ad5f1ebbcd7a8e061187a4d5"
+    },
+    "files": 301,
+    "executableBytes": 43049428,
+    "installedFileLimit": 128,
+    "installedByteLimit": 16777216,
+    "nextEvidence": "A smaller build with separate provenance and review would need to pass admission before an installed command test."
+  },
+  "supplementalEvidence": {
+    "ordinaryVSCodeLookup": {
+      "commit": "aaa91419",
+      "path": ".beads/reports/2026-12-01-raycast-dd11-vscode-private-projects/proof.json",
+      "bytes": 3754,
+      "sha256": "bd94c0c3a4c462815b90b41e8a123d161a4fb188fdaf76c3e763c5292491df55"
+    },
+    "nativeTagPickerIcons": {
+      "commit": "e88038c3",
+      "path": ".beads/reports/2026-12-01-raycast-dd11-native-tag-picker-icons/proof.json",
+      "bytes": 3545,
+      "sha256": "e80c40cc8c9c82a28156da1f2941a8812b914abc69c556d36a6b232542302830"
+    }
+  },
+  "liveProviderAuthorizationVerified": false,
+  "normalReleaseSigningVerified": false,
+  "fullCompatibilityVerified": false,
+  "wholeGoalComplete": false
+}
