@@ -1,0 +1,52 @@
+{
+  "phase": "retire-superseded-mac-preferences",
+  "configDigest": "ca2b1b6d4f9406b37f7e5fdd8c08f251c0ffd84793cb4947748aac003eae19f8",
+  "worker": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/retire-superseded-preferences.mjs",
+  "workerSha256": "e38dd4fdba660945e358555f752079b80e300c6a3de781fd2cd07d964a293e79",
+  "arguments": [
+    "936cb53894a2d9dffb00e90b5a8ee2b1026087c7fd3c02c599e3c32b4a9498bd"
+  ],
+  "started": "2026-12-01T18:11:12.088Z",
+  "ended": "2026-12-01T18:13:55.148Z",
+  "folder": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-retire-superseded-mac-preferences-94NV0n",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-39Qp4x",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 38318,
+      "ppid": 38309,
+      "pgid": 38318,
+      "start": "Wed Dec  2 02:11:12 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 38912,
+      "ppid": 38318,
+      "pgid": 38318,
+      "start": "Wed Dec  2 02:12:18 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 39341,
+      "ppid": 38318,
+      "pgid": 38318,
+      "start": "Wed Dec  2 02:13:06 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-retire-superseded-mac-preferences-94NV0n/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-retire-superseded-mac-preferences-94NV0n/stderr.log"
+}

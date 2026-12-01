@@ -1,0 +1,88 @@
+{
+  "phase": "verify-settled-mac-preferences",
+  "configDigest": "17b54505de69cfa8204c6e5066c017e9de27bab001b555fea61f0f4d2f757f68",
+  "worker": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/verify-settled-current-preferences.mjs",
+  "workerSha256": "67097257212c201bd4cacf9ea8bbaa78a6b1a349eb547f7f49cfe991317c521a",
+  "arguments": [
+    "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-prepare-current-mac-preferences-PoEnPD/session.json",
+    "23b7db5eb9f00e38d512d969388c125f357b793c75bf62dd601bc41a8286b098"
+  ],
+  "started": "2026-12-01T18:10:36.028Z",
+  "ended": "2026-12-01T18:11:11.878Z",
+  "folder": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-verify-settled-mac-preferences-ok9f7N",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-70Gf4h",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 8,
+  "actors": [
+    {
+      "pid": 37910,
+      "ppid": 37901,
+      "pgid": 37910,
+      "start": "Wed Dec  2 02:10:36 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 37916,
+      "ppid": 37910,
+      "pgid": 37910,
+      "start": "Wed Dec  2 02:10:36 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 38253,
+      "ppid": 37916,
+      "pgid": 37910,
+      "start": "Wed Dec  2 02:11:09 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 38260,
+      "ppid": 37910,
+      "pgid": 37910,
+      "start": "Wed Dec  2 02:11:10 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 38266,
+      "ppid": 37910,
+      "pgid": 37910,
+      "start": "Wed Dec  2 02:11:10 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 38272,
+      "ppid": 38266,
+      "pgid": 37910,
+      "start": "Wed Dec  2 02:11:11 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 38282,
+      "ppid": 37910,
+      "pgid": 37910,
+      "start": "Wed Dec  2 02:11:11 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 38283,
+      "ppid": 38282,
+      "pgid": 37910,
+      "start": "Wed Dec  2 02:11:11 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-verify-settled-mac-preferences-ok9f7N/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-verify-settled-mac-preferences-ok9f7N/stderr.log"
+}

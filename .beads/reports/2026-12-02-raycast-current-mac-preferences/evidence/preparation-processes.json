@@ -1,0 +1,78 @@
+{
+  "phase": "prepare-current-mac-preferences",
+  "configDigest": "119b20fffa69462dadc96552d4db4ef678e1cbf6468adb90a5178b86a2c1be8b",
+  "worker": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/stage-current-preferences-copy.mjs",
+  "workerSha256": "4a4b9a343d413a10bbeb5eb7f47ee473c7bbfb6bbe5c5b6506f867d483f7670d",
+  "arguments": [],
+  "started": "2026-12-01T18:01:25.925Z",
+  "ended": "2026-12-01T18:07:38.264Z",
+  "folder": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-prepare-current-mac-preferences-PoEnPD",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-SOF8QV",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 7,
+  "actors": [
+    {
+      "pid": 33514,
+      "ppid": 33505,
+      "pgid": 33514,
+      "start": "Wed Dec  2 02:01:25 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 34275,
+      "ppid": 33514,
+      "pgid": 33514,
+      "start": "Wed Dec  2 02:02:31 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 34645,
+      "ppid": 33514,
+      "pgid": 33514,
+      "start": "Wed Dec  2 02:03:07 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 35135,
+      "ppid": 33514,
+      "pgid": 33514,
+      "start": "Wed Dec  2 02:03:59 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 35596,
+      "ppid": 33514,
+      "pgid": 33514,
+      "start": "Wed Dec  2 02:04:50 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 36245,
+      "ppid": 33514,
+      "pgid": 33514,
+      "start": "Wed Dec  2 02:05:56 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 36700,
+      "ppid": 33514,
+      "pgid": 33514,
+      "start": "Wed Dec  2 02:06:38 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-prepare-current-mac-preferences-PoEnPD/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-prepare-current-mac-preferences-PoEnPD/stderr.log"
+}

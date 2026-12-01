@@ -1,0 +1,50 @@
+{
+  "sourceStage": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/prepared-preferences-copy.json",
+    "bytes": 4268,
+    "sha256": "75862d54babf15e3958790436b8143ca9ccaafcecb0b4f72cc880d3e8f845801"
+  },
+  "correctedStage": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/prepared-preferences-copy-reconciled.json",
+    "bytes": 2368,
+    "sha256": "eab25cf3658083fd842fadcac024e46f1bfd493fc64cba94376514dada573208"
+  },
+  "preparationTerminal": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-prepare-current-mac-preferences-PoEnPD/session.json",
+    "bytes": 2356,
+    "sha256": "23b7db5eb9f00e38d512d969388c125f357b793c75bf62dd601bc41a8286b098"
+  },
+  "oldVerification": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-verify-current-mac-preferences-10lfXC/session.json",
+    "bytes": 1639,
+    "sha256": "785ad229b3e55fa760551866308fc2d0cf7298d2b9838fd5f4f5d5718a764a93"
+  },
+  "originalFailure": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-verify-current-mac-preferences-10lfXC/stderr.log",
+    "bytes": 2785,
+    "sha256": "ba090ee2cee3e1b7c9eee3726deaf34d2953902e15da781701045ac447934231"
+  },
+  "stagedArchive": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xWrp8G/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37362492,
+    "sha256": "4df1887345987f8b5bce5dd39386ef76ef101c6be58ce5c6de6679b14b416f0b"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/detached/package-result.json",
+    "sha256": "3b63bdf60a7ae9332e33c6d245f76de8f83a352cac69e48ab24c8e21885cab88",
+    "bytes": 3013
+  },
+  "appIdentityPreserved": true,
+  "emptyPriorScratchRemoved": true,
+  "stageReplayed": false,
+  "correctedProducer": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/stage-current-preferences-copy-corrected.mjs",
+    "bytes": 5871,
+    "sha256": "11627fb55ccc98855fdcce6c6a61eb32f2db2912d7c00d345c18b2e50a3ab8e1"
+  },
+  "correctedVerifier": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/verify-reconciled-current-preferences.mjs",
+    "bytes": 9574,
+    "sha256": "fc0376f037c96b6f2b29d0a7785578d3e10b3e46aba77c2c96fed5d53815c967"
+  }
+}

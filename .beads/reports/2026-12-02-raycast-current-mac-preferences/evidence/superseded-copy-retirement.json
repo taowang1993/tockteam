@@ -1,0 +1,62 @@
+{
+  "previous": {
+    "path": "/private/var/tmp/tockteam-preferences-fallback-ready.noindex-EyRWvv/prepared-preferences-copy.json",
+    "bytes": 2421,
+    "sha256": "df4b28b4e4b81646f4e56a8df1781f82204906fde25351322ecba30b25eb57d5"
+  },
+  "replacement": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/prepared-preferences-copy-reconciled.json",
+    "bytes": 2368,
+    "sha256": "eab25cf3658083fd842fadcac024e46f1bfd493fc64cba94376514dada573208"
+  },
+  "readiness": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/current-preferences-ready.json",
+    "bytes": 6734,
+    "sha256": "936cb53894a2d9dffb00e90b5a8ee2b1026087c7fd3c02c599e3c32b4a9498bd"
+  },
+  "previousInstallation": {
+    "schema": "private-mac-installation-prepared-reference/v1",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ciZd0l/transition.noindex/prepared-installation.json",
+    "sha256": "03ac8f35ac32f27711d0eed98f841078fce8b93acd09dca6c3c79deb1b3b1c2f",
+    "identity": {
+      "dev": 16777234,
+      "ino": 761447475,
+      "uid": 501,
+      "mode": 33152,
+      "size": 1550,
+      "mtimeMs": 1796145093647.2195,
+      "ctimeMs": 1796145093647.2195
+    }
+  },
+  "retirementClaim": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ciZd0l/transition.noindex/prepared-installation.claimed",
+    "bytes": 65,
+    "sha256": "44a1edae8808b14dc8b791dc4e07800036029ccdeb48fb4e91b8b2bc35eabea0"
+  },
+  "removal": {
+    "temporaryInstallRemoved": true,
+    "backupsRemoved": true,
+    "sourcePreserved": true
+  },
+  "priorAppLaunched": false,
+  "newAppPreserved": true,
+  "profilePreserved": true,
+  "profile": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-mRgFDe/operator-profile-prepared.json",
+    "bytes": 7777,
+    "sha256": "4b81059894025cb7cd414b9524e056bf79607b5d9fabac88ba0962c74d8e0919",
+    "inode": "722738108"
+  },
+  "protectedPreparations": [
+    {
+      "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/verified-stage.json",
+      "sha256": "29261d49b89764491154086541c181bca0687de103dd36c64a7e134c9d438b53",
+      "bytes": 6176
+    },
+    {
+      "path": "/private/var/tmp/tockteam-sidecar-menu-c6.noindex-hKU3eUYm/staged-menu-copy.json",
+      "bytes": 2330,
+      "sha256": "14707223c24283929b3fb2046211e0a4c6c2375258760f4c6acf23876d8578a8"
+    }
+  ]
+}

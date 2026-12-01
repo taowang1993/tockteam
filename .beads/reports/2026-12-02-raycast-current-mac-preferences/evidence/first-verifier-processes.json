@@ -1,0 +1,39 @@
+{
+  "phase": "verify-current-mac-preferences",
+  "configDigest": "c1a776ec271faf3b37d2f9197d2e1cc162a3e2d94b45df76e1a642c9b9eaedba",
+  "worker": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/verify-current-preferences-ready.mjs",
+  "workerSha256": "5d0c514b60e5329e4fff408a197466b0db83517cabf1ab11c4f853092133ac0a",
+  "arguments": [
+    "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-prepare-current-mac-preferences-PoEnPD/session.json",
+    "23b7db5eb9f00e38d512d969388c125f357b793c75bf62dd601bc41a8286b098"
+  ],
+  "started": "2026-12-01T18:07:38.496Z",
+  "ended": "2026-12-01T18:07:39.300Z",
+  "folder": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-verify-current-mac-preferences-10lfXC",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-x75wDi",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 37296,
+      "ppid": 37287,
+      "pgid": 37296,
+      "start": "Wed Dec  2 02:07:38 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-verify-current-mac-preferences-10lfXC/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-verify-current-mac-preferences-10lfXC/stderr.log"
+}

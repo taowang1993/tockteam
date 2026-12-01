@@ -1,0 +1,19 @@
+{
+  "previousVerification": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-verify-reconciled-mac-preferences-nY6KAi/session.json",
+    "bytes": 3128,
+    "sha256": "3b45c25179594d029200da11a54244a669d0035ae5f2db679a39991570d4ec67"
+  },
+  "log": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/run-verify-reconciled-mac-preferences-nY6KAi/stderr.log",
+    "bytes": 776,
+    "sha256": "1504c4cd8ba9a51912b8ced9cfd85cb42db486a7860265ef90cb84c813da775b"
+  },
+  "correctedVerifier": {
+    "path": "/private/var/tmp/tockteam-current-mac-preferences.noindex-1gQDe7Jb/verify-settled-current-preferences.mjs",
+    "bytes": 9762,
+    "sha256": "67097257212c201bd4cacf9ea8bbaa78a6b1a349eb547f7f49cfe991317c521a"
+  },
+  "previousPackageWasRefused": true,
+  "emptyScratchRemoved": true
+}
