@@ -1,0 +1,123 @@
+{
+  "schema": "tockteam-dd11-command-link-on-demand-verification/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/signed-package.json",
+    "bytes": 3341,
+    "sha256": "95edc9b287e7031c8de3f4c359f35e8d3c0651517eeb0129799f89b5456b0006"
+  },
+  "fileReadiness": {
+    "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/file-check-ZkC993/file-readiness.json",
+    "bytes": 1578,
+    "sha256": "f901010f0fad329d7944ebbf01f07ddf6ab8e7f125ed5ec5426c48ca3752d1a3"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/run-command-link-pair.mjs",
+    "bytes": 17513,
+    "sha256": "401823885166eea470755167bc0f014794c93c3999662ab5c1e53c9e882eb473"
+  },
+  "inputs": {
+    "schema": "tockteam-current-command-link-file-inputs/v1",
+    "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+    "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+    "cold": {
+      "runner": {
+        "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/cold-current/run-cold-lifecycle.mjs",
+        "sha256": "53b6416444d19ec9c8cc98f7f2542cb0d703180daf2501cf2bf1f4e1505f7f89"
+      },
+      "plan": {
+        "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/cold-current/plan-macos-uid.json",
+        "sha256": "a64a36c46a5fe0d9c8b086eb053f2a1339fdb777fed494be487fb88f13b5d8c5"
+      }
+    },
+    "warm": {
+      "supervisor": {
+        "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/supervise-warm-command-link.mjs",
+        "sha256": "dec7a81c2fb92531e3d57bb92cfead88649ed20cae8bf9c1b0c1350027310797"
+      },
+      "runner": {
+        "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/warm-command-link.mjs",
+        "sha256": "5d96e51306a42ff4a872c71be62870abb037a8f6e265f0c168d997d8051c2bbc"
+      },
+      "config": {
+        "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/warm-config.json",
+        "sha256": "cb0ecea805720a6b6f80db7267e5cb462ad92a3fd07d3f613775516601ee98fb"
+      }
+    },
+    "packageReceipt": {
+      "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/signed-package.json",
+      "bytes": 3341,
+      "sha256": "95edc9b287e7031c8de3f4c359f35e8d3c0651517eeb0129799f89b5456b0006"
+    },
+    "handlerObserver": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/scheme-handler-receipts.noindex-Gpfnox/scheme-handlers",
+      "sha256": "22e63708c39b60612c71d2ac9d7252b9c9fadfc8044f463b4c1ff9ecf6dd45c7"
+    },
+    "journal": {
+      "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/command-link-phases.mjs",
+      "sha256": "4a5a0921ac19dfe526788e9cbf201cb1a50b8014744a32f4b4507df3b2dce965"
+    },
+    "admission": {
+      "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/command-link-admission.mjs",
+      "sha256": "bd926fae2f756fd826ee63de70ecb1873d8b8805de0e7650f9355578f8accf0c"
+    }
+  },
+  "workerCheck": {
+    "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/command-link-inspection.json",
+    "bytes": 8522,
+    "sha256": "0aeba68d3507bd03b8fa6e04086f63d68ee9a0cb2599304cf46a657684af5ac1"
+  },
+  "workerSession": {
+    "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/run-signed-command-link-worker-EWLgov/session.json",
+    "bytes": 1837,
+    "sha256": "74ab85af1593ca70dc25a96f93e6a8328ebbe10786cd8d75c7b7a27f6a556f94"
+  },
+  "guardTests": {
+    "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/pair-guards-green.tap",
+    "bytes": 1282,
+    "sha256": "650eaf33626580e0c0a985b60936c05b8c75a5557a1929879fecdfd6b246327e"
+  },
+  "passedGuardTests": 5,
+  "prelaunchRefusals": {
+    "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/prelaunch-refusals.json",
+    "bytes": 578,
+    "sha256": "568871650a36f6dd1d482c3e17caceb2fc5264089cd25e86f88c46cdc856f973"
+  },
+  "playwrightBinding": {
+    "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/playwright-binding.json",
+    "bytes": 1868,
+    "sha256": "e35cb5ab1b7cb67ac8c3156c16873748db4f2179aea45aaab74299cc6f93cbac"
+  },
+  "retiredOldCopy": {
+    "path": "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/superseded-command-link-copy-retired.json",
+    "bytes": 3799,
+    "sha256": "7ed8536490ad8796d4d68039954c1b119bc7fac88296a91607c08eb2d79663da"
+  },
+  "retirementTerminal": {
+    "chunk": "04ad5c",
+    "exitCode": 0
+  },
+  "run": {
+    "command": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--experimental-strip-types",
+      "/private/var/tmp/tockteam-links-dd11.noindex-LlWZfqPZ/run-command-link-pair.mjs",
+      "--stage-and-wait",
+      "a90838ebfb7dd83413062af75bd9e92d66b71be86f295958889cf70290d0abc7"
+    ],
+    "label": "Run Both Command-Link Checks",
+    "stagingStartsBeforeCurrentConsent": true,
+    "readyReceiptName": "ready-for-approval.json",
+    "approvalReceiptName": "foreground-approval.json",
+    "exactProduct": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+    "requiresFreshInteractiveReply": true,
+    "retireUntouchedCopyOnRefusal": true
+  },
+  "checkedPairAfterReview": true,
+  "actualColdDeliveryVerified": false,
+  "actualWarmDeliveryVerified": false,
+  "liveHandlerComparisonVerified": false,
+  "linkedIssue": "tockteam-qwzg.8.13.10",
+  "itemsClosed": 0,
+  "wholeGoalComplete": false
+}
