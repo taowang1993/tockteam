@@ -1,0 +1,144 @@
+{
+  "schema": "tockteam-dd11-inactive-installed-date-proof/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "archive": "1a476272f030f811db6d8de133a7044a77d91f51088b3f79a2d8386a1a88602f",
+  "plan": {
+    "path": "/private/var/tmp/tockteam-dd11-installed.noindex-rUbihTYm/ready-corrected.json",
+    "bytes": 4498,
+    "sha256": "bf8d6fbb442c96f54664aaffe4a3b3c100cad23916de1e064880d9f3c4714528"
+  },
+  "originalTerminal": {
+    "sessionId": 20419,
+    "initialChunk": "399ce8",
+    "terminalChunk": "be16fd",
+    "exitCode": 0,
+    "consumed": true
+  },
+  "monitor": {
+    "path": "/private/var/tmp/tockteam-dd11-installed.noindex-rUbihTYm/run-isolated-current-date-controls-nVfhFb/session.json",
+    "bytes": 28918,
+    "sha256": "80c31046317b4494fa5be57ef523f9d1b8675da80504344c457f1b0f536d29fa"
+  },
+  "appReport": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-TgaRKo/transition.noindex/result.json",
+    "bytes": 46217,
+    "sha256": "e5732c7ce298c66676e971b59849be6c66e92d916754559925d873c384554dc2"
+  },
+  "prelaunchFailure": {
+    "path": "/private/var/tmp/tockteam-dd11-installed.noindex-rUbihTYm/run-isolated-current-date-controls-2BabJ1/reconciliation.json",
+    "bytes": 437,
+    "sha256": "f275e2193519d57b7b2d6cf7ced98d105f49394bae1e1fed79d311e31ffe9d47"
+  },
+  "actualPackagedRenderer": true,
+  "actualMainPreloadAndWorker": true,
+  "windowFocusCount": 0,
+  "keyboardScope": "owned renderer CDP",
+  "numericEscapes": [
+    {
+      "label": "When",
+      "keys": [
+        {
+          "label": "When",
+          "repeat": false,
+          "trusted": true
+        },
+        {
+          "label": "When Date Expression",
+          "repeat": true,
+          "trusted": true
+        }
+      ],
+      "valueRetained": true,
+      "callbackUnchanged": true,
+      "calendarClosed": true,
+      "viewStayedOpen": true,
+      "focusRestored": true
+    },
+    {
+      "label": "Date and Time",
+      "keys": [
+        {
+          "label": "Date and Time",
+          "repeat": false,
+          "trusted": true
+        },
+        {
+          "label": "Date and Time Date Expression",
+          "repeat": true,
+          "trusted": true
+        }
+      ],
+      "valueRetained": true,
+      "callbackUnchanged": true,
+      "calendarClosed": true,
+      "viewStayedOpen": true,
+      "focusRestored": true
+    }
+  ],
+  "freshEscapeReturnedToSearch": true,
+  "formCallbacks": 4,
+  "actionCallbacks": 6,
+  "timedCorrection": {
+    "typo": "tomorow at 10am",
+    "correct": "tomorrow at 10am",
+    "suggestionText": "Wed, Dec 2, 2026, 10:00 AM",
+    "localParts": [
+      2026,
+      12,
+      2,
+      10,
+      0,
+      0,
+      0
+    ],
+    "callback": {
+      "calls": 10,
+      "iso": "2026-12-02T02:00:00.000Z",
+      "fullDay": false
+    },
+    "invalidCallbackUnchanged": true,
+    "inlineActionFocusRestored": true
+  },
+  "normallyQuit": 1,
+  "retiredProcesses": 173,
+  "profileRemoved": true,
+  "profileSeal": {
+    "entries": 1368,
+    "sha256": "cf99f1dcf4049d31a61d8903da81621a2f80f9ae50843950d36296f08396ab1a"
+  },
+  "installedCopyRemoved": true,
+  "signedOriginalAndPreparedIpadPreserved": true,
+  "unchangedDefaultLinkHandlers": true,
+  "physicalKeysVerified": false,
+  "nativeCalendarPopoverVerified": false,
+  "fullReleaseVerified": false,
+  "wholeGoalComplete": false,
+  "screenshot": {
+    "path": "/private/var/tmp/tockteam-dd11-installed.noindex-rUbihTYm/verified/packaged-action-timed-suggestion.png",
+    "bytes": 401273,
+    "sha256": "7a62ddef0534528843f6b893609df2662d068f3401bc2e1d1908ac2214b461a2",
+    "pixels": [
+      3024,
+      1898
+    ],
+    "cssPixels": [
+      1512,
+      949
+    ],
+    "deviceScale": 2,
+    "emulated": true,
+    "canonicalDark": true
+  },
+  "trackedCapture": {
+    "path": ".beads/reports/2026-12-01-raycast-dd11-installed-date-controls/evidence/action-timed-suggestion.png",
+    "bytes": 401273,
+    "sha256": "7a62ddef0534528843f6b893609df2662d068f3401bc2e1d1908ac2214b461a2"
+  },
+  "trackedScene": {
+    "path": ".beads/reports/2026-12-01-raycast-dd11-installed-date-controls/evidence/date-controls-proof-scene.mjs",
+    "bytes": 33394,
+    "sha256": "1b6c2d43fd6ef165899aaed97f15ca7840dbd75d058808df168d8f0dfe16e77b"
+  },
+  "screenshotReviewed": true,
+  "normalReleaseSigningVerified": false
+}

@@ -6942,6 +6942,24 @@
         49,
         130
       ]
+    },
+    "numeric-date-escape-current-installed-electron": {
+      "tier": "isolated-installed-signed-candidate",
+      "status": "controlled-inactive-run-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-date-controls/proof.json",
+        "bytes": 4308,
+        "sha256": "272acef87299a62c314dfbaa9a189a5fc68cfcabb5026ad63697f594aac01c4b"
+      },
+      "observation": "Packaged Form and Pick Date preserve numeric Escape focus and validate the corrected timed callback through their first-party worker.",
+      "limit": "App-scoped input verified. Physical keyboard, native calendar, broader release and human acceptance remain pending.",
+      "sourceRevision": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "clauses": [
+        28,
+        29,
+        30,
+        42
+      ]
     }
   },
   "clauses": [
@@ -8879,7 +8897,8 @@
         "current-source-form-pick-date-focus",
         "signed-form-pick-date-focus-ed10e7fb",
         "current-signed-date-phrases-ed10e7fb",
-        "numeric-date-escape-current-source-and-headless"
+        "numeric-date-escape-current-source-and-headless",
+        "numeric-date-escape-current-installed-electron"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8961,7 +8980,8 @@
         "current-ed10-ipad-keyboard-focus-preparation",
         "current-signed-date-phrases-ed10e7fb",
         "current-53b6-ipad-focus-preparation",
-        "current-dd11-ipad-focus-preparation"
+        "current-dd11-ipad-focus-preparation",
+        "numeric-date-escape-current-installed-electron"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9049,7 +9069,8 @@
         "current-53b6-ipad-focus-preparation",
         "numeric-date-escape-current-source-and-headless",
         "numeric-date-escape-current-private-signed-package",
-        "current-dd11-ipad-focus-preparation"
+        "current-dd11-ipad-focus-preparation",
+        "numeric-date-escape-current-installed-electron"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9900,7 +9921,8 @@
         "current-53b6-ipad-focus-preparation",
         "numeric-date-escape-current-source-and-headless",
         "numeric-date-escape-current-private-signed-package",
-        "current-dd11-ipad-focus-preparation"
+        "current-dd11-ipad-focus-preparation",
+        "numeric-date-escape-current-installed-electron"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21306,6 +21328,11 @@
         "path": ".beads/reports/2026-12-01-raycast-signed-numeric-date-escape/report.md",
         "bytes": 1064,
         "sha256": "bd58a1e86bd0ba18f8ca32120793c408d237e6aa3b3a573991966a19ad039be8"
+      },
+      "installedDateControls": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-date-controls/proof.json",
+        "bytes": 4308,
+        "sha256": "272acef87299a62c314dfbaa9a189a5fc68cfcabb5026ad63697f594aac01c4b"
       }
     }
   },
