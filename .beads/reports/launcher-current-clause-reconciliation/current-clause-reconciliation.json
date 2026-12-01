@@ -7026,6 +7026,22 @@
       ],
       "observation": "Matches the current citation, build, archive, notice and controlled installed evidence on one product revision.",
       "limit": "The verification used an ad hoc package and separate inactive test identity. Live provider and operator acceptance and official signing remain open."
+    },
+    "current-dd11-installed-picker-placement": {
+      "sourceRevision": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "clauses": [
+        25,
+        26,
+        27
+      ],
+      "tier": "signed-inactive-installed-macos-window",
+      "status": "four-popup-placement-and-focus-cases-and-one-form-submit-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-picker-placement/proof.json",
+        "bytes": 9322,
+        "sha256": "6a22e6c0cbd99ababf5b61df4abb6b2a8fe361cb563b93a76416ff6aa157256b"
+      },
+      "limit": "Application-scoped keys and Chromium accessibility tree. Physical keys, spoken VoiceOver and full acceptance remain open."
     }
   },
   "clauses": [
@@ -8742,7 +8758,8 @@
         "signed-extension-form-choice-defaults",
         "sidecar-operator-picker-actions-and-dismissal-6c2a1de1",
         "signed-ed10-picker-keyboard-persistence",
-        "current-53b6-signed-picker-placement"
+        "current-53b6-signed-picker-placement",
+        "current-dd11-installed-picker-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8812,7 +8829,8 @@
       "otherReceipts": [
         "sidecar-operator-picker-actions-and-dismissal-6c2a1de1",
         "signed-ed10-picker-keyboard-persistence",
-        "current-53b6-signed-picker-placement"
+        "current-53b6-signed-picker-placement",
+        "current-dd11-installed-picker-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -8882,7 +8900,8 @@
       "otherReceipts": [
         "signed-form-picker-placement-39cc",
         "signed-ed10-picker-keyboard-persistence",
-        "current-53b6-signed-picker-placement"
+        "current-53b6-signed-picker-placement",
+        "current-dd11-installed-picker-placement"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21606,6 +21625,24 @@
           }
         }
       ]
+    },
+    "currentInstalledPickerPlacementDD11": {
+      "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "proof": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-installed-picker-placement/proof.json",
+        "bytes": 9322,
+        "sha256": "6a22e6c0cbd99ababf5b61df4abb6b2a8fe361cb563b93a76416ff6aa157256b"
+      },
+      "realWindowCss": [
+        750,
+        475
+      ],
+      "placementCases": 4,
+      "formCallbackPassed": true,
+      "productionPreload": true,
+      "retiredProcesses": 203,
+      "physicalKeysVerified": false,
+      "spokenVoiceOverVerified": false
     }
   },
   "currentSignedSourceVerification": {
