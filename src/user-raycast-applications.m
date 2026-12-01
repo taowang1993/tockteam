@@ -19,6 +19,9 @@ static void fail(int code) {
   fputs("Application lookup failed\n", stderr);
   exit(code);
 }
+static NSData *resultJSON(id value) {
+  return [NSJSONSerialization dataWithJSONObject:value options:NSJSONWritingFragmentsAllowed | NSJSONWritingWithoutEscapingSlashes error:NULL];
+}
 static BOOL text(id value, NSUInteger limit) {
   if (![value isKindOfClass:NSString.class] || [value length] == 0) return NO;
   NSData *bytes = [value dataUsingEncoding:NSUTF8StringEncoding allowLossyConversion:NO];
@@ -228,7 +231,9 @@ static id selectedTextInField(NSDictionary *target, AXUIElementRef focused) {
     if (!result.length) return @{@"unavailable": @"no-selection"};
     NSData *bytes = [result dataUsingEncoding:NSUTF8StringEncoding allowLossyConversion:NO];
     if (!bytes || bytes.length > ByteLimit) return @{@"unavailable": @"unavailable"};
-    return result;
+    // The JSON-encoded selection must fit, or writing it would close the helper's stream.
+    NSData *payload = resultJSON(result);
+    return payload && payload.length <= ByteLimit ? result : @{@"unavailable": @"unavailable"};
   } @finally { if (value) CFRelease(value); }
 }
 static id selectedText(NSDictionary *target) {
@@ -330,13 +335,13 @@ static id lookup(NSDictionary *request) {
   return nil;
 }
 static void writeBoundedResult(id result, NSUInteger limit) {
-  NSData *output = [NSJSONSerialization dataWithJSONObject:result options:NSJSONWritingFragmentsAllowed | NSJSONWritingWithoutEscapingSlashes error:NULL];
+  NSData *output = resultJSON(result);
   if (!output || output.length > limit) fail(3);
   if (fwrite(output.bytes, 1, output.length, stdout) != output.length || fputc('\n', stdout) == EOF || fflush(stdout) != 0) fail(4);
 }
 static void writeResult(id result) { writeBoundedResult(result, ByteLimit); }
 static void writeSelectionResult(uint64_t sequence, id value) {
-  NSData *payload = [NSJSONSerialization dataWithJSONObject:value options:NSJSONWritingFragmentsAllowed | NSJSONWritingWithoutEscapingSlashes error:NULL];
+  NSData *payload = resultJSON(value);
   if (!payload || payload.length > ByteLimit) fail(3);
   writeBoundedResult(@{@"sequence": @(sequence), @"value": value}, ByteLimit + 128);
 }
