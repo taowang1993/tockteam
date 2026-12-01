@@ -1,0 +1,75 @@
+{
+  "product": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "attemptNumber": 1,
+  "suite": {
+    "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/run-isolated-current-matrix-Ax0LWC/suite-result.json",
+    "bytes": 1152,
+    "sha256": "94a84afce112effaabd7521038b4be030a33a569600a7a24005170af2667cdce"
+  },
+  "supervisor": {
+    "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/run-isolated-current-installed-bundled-ppDkEM/session.json",
+    "bytes": 3213,
+    "sha256": "4b5186e4e6d969e1275e2e2c9c819ca5e286e4cea649561d15a2996dcb8f8175"
+  },
+  "workerLog": {
+    "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/run-isolated-current-installed-bundled-ppDkEM/stdout.log",
+    "bytes": 423,
+    "sha256": "af0f86664c7a796aae08370908d9a1aebe403cb6cdd52d562f1a4eb3bf81e0cc"
+  },
+  "interruption": {
+    "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/interrupted-before-installation-evidence/security-agent-interruption.json",
+    "bytes": 648,
+    "sha256": "9cf58bab16b6b9e65fbb76a63e6df9fbe6b8ad863bb065b324a15bcac322c46d"
+  },
+  "copies": {
+    "proof-phase-0001.json": {
+      "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/interrupted-before-installation-evidence/proof-phase-0001.json",
+      "bytes": 220,
+      "sha256": "70fc6dffc266bcb1222d39b5d038e9b4e6b5319ce51202f18a8f4a9f7dceef97"
+    },
+    "proof-phase-0002.json": {
+      "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/interrupted-before-installation-evidence/proof-phase-0002.json",
+      "bytes": 232,
+      "sha256": "7a1f407c25f8408b2339a859b87bbcc456c75b7c083b0a5d8b29e0068ed238b3"
+    },
+    "protected-files.json": {
+      "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/interrupted-before-installation-evidence/protected-files.json",
+      "bytes": 4125344,
+      "sha256": "baa6416ea5b95bf848d0bacdbb0557c04f1ecf7f2aa7971b985e4f54e45d902f"
+    },
+    "security-agent-interruption.json": {
+      "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/interrupted-before-installation-evidence/security-agent-interruption.json",
+      "bytes": 648,
+      "sha256": "9cf58bab16b6b9e65fbb76a63e6df9fbe6b8ad863bb065b324a15bcac322c46d"
+    },
+    "checks-before-cleanup.json": {
+      "path": "/private/var/tmp/tockteam-release-2a716.noindex-UUsgpscS/matrix/interrupted-before-installation-evidence/checks-before-cleanup.json",
+      "bytes": 5055,
+      "sha256": "b8e68c53c7031f58340b276f3a121f21adcac7af901d23006a9e8e9e5c915e33"
+    }
+  },
+  "reason": "System authorization prompt appeared",
+  "phase": "initial-installation",
+  "authorizationPromptOriginKnown": false,
+  "sessions": 0,
+  "ownedProcessesRetired": 9,
+  "disposed": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-GaAY8u",
+      "dev": 16777234,
+      "ino": 736829934,
+      "uid": 501,
+      "created": 1796083232754.7783
+    },
+    {
+      "path": "/private/tmp/tockteam-78-diBiEo",
+      "dev": 16777234,
+      "ino": 736829893,
+      "uid": 501,
+      "created": 1796083169928.8567
+    }
+  ],
+  "handlersMatched": true,
+  "securityStatusAbsentAtRecheck": true,
+  "retryAllowedBySameInactiveScope": true
+}

@@ -6826,6 +6826,21 @@
         "sha256": "0e368f1a46ecdcc6e66ab7cc3613bc552efccd70d8f6a9cb8f4af5891d100854"
       },
       "limit": "The prepared current installed matrix and live release checks remain open."
+    },
+    "current-2a716-inactive-installed-command-scenarios": {
+      "tier": "inactive-installed-verified-test-data",
+      "status": "controlled-installed-matrix-passed",
+      "sourceRevision": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+      "clauses": [
+        129
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/proof.json",
+        "bytes": 6331,
+        "sha256": "ef8ba2ad23f0e73c39b4b41c1e9b7cb67221e79c535180b2d76472087379380e"
+      },
+      "observation": "The same application archive passed 15 scenarios across four isolated profiles. All five visits quit normally and cleanup and default handlers were verified.",
+      "limit": "Review-defined test data and separate signing identity. Native effects, live providers, human acceptance and normal release signing remain open."
     }
   },
   "clauses": [
@@ -16607,7 +16622,8 @@
         "signed-ed10-current-installed-matrix",
         "current-signed-release-records-ed10e7fb",
         "current-53b6-inactive-installed-command-scenarios",
-        "current-signed-release-records-53b6e224"
+        "current-signed-release-records-53b6e224",
+        "current-2a716-inactive-installed-command-scenarios"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20933,8 +20949,16 @@
           "tests/user-raycast-menu-build.test.ts"
         ]
       },
-      "pendingInstalledMatrix": true,
-      "fullCurrentReleaseGate": false
+      "pendingInstalledMatrix": false,
+      "fullCurrentReleaseGate": false,
+      "installedAtThisSource": true,
+      "installedScope": "controlled inactive verification copy using approved private test data and a separate identity",
+      "installedReceipt": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/proof.json",
+        "bytes": 6331,
+        "sha256": "ef8ba2ad23f0e73c39b4b41c1e9b7cb67221e79c535180b2d76472087379380e"
+      },
+      "normalReleaseIdentityExercised": false
     }
   },
   "currentSignedSourceVerification": {
