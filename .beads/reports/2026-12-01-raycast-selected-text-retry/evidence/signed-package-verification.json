@@ -1,0 +1,211 @@
+{
+  "schema": "tockteam-oversized-selected-text-signed-package-check/v1",
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "baseProduct": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "baseReceipt": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/signed-package.json",
+    "bytes": 7140,
+    "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+  },
+  "sourceReceipt": {
+    "path": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/selected-text-source-commit.json",
+    "bytes": 3072,
+    "sha256": "5645268c09db68149e5cff3c55c2a2c555a37246541da1a6faff5fa683451702"
+  },
+  "appIdentity": {
+    "path": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/signed-package-check/TockTeam Desktop.app",
+    "dev": "16777234",
+    "ino": "752618556",
+    "uid": "501",
+    "mode": 493
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "8a91e2fd508a132eee4d83a7640ff1d3490e3f13b9d7a5eb105bf87a4e29ad6a",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102561190
+  },
+  "archive": {
+    "bytes": 37361910,
+    "sha256": "2306cb33748b9a7bf31feeaee91e5fb356409c8e48d781390482e1028e92fe6d",
+    "headerSha256": "6db35091470590fa7a2c35376a7c9d1ccf4016474e3090c315c2e26fbd329ea0"
+  },
+  "helper": {
+    "member": "dist/user-raycast/applications-helper",
+    "built": {
+      "bytes": 164944,
+      "sha256": "b4ad2b647381761bc66b2e90c8580a50f30d6fafe536f56d60c0e0591ca27ef1"
+    },
+    "base": {
+      "bytes": 164944,
+      "sha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2"
+    },
+    "signed": {
+      "bytes": 215280,
+      "sha256": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7"
+    }
+  },
+  "byteExactUnrelatedArchiveMembers": 3895,
+  "archiveMembersChecked": 3896,
+  "physicalChanges": [
+    "Contents/Info.plist",
+    "Contents/MacOS/TockTeam Desktop",
+    "Contents/Resources/app.asar",
+    "Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+    "Contents/_CodeSignature/CodeResources"
+  ],
+  "defaultHandlerDeclarationsUnchanged": true,
+  "originalBundlePreserved": true,
+  "adHoc": true,
+  "signatureVerified": true,
+  "installed": false,
+  "launched": false,
+  "normalReleaseSigningVerified": false,
+  "liveSelectionVerified": false,
+  "wholeGoalComplete": false,
+  "firstAttempt": {
+    "receipt": {
+      "path": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/run-sign-selected-text-helper-qyhgSP/session.json",
+      "bytes": 3426,
+      "sha256": "7bd5d900dba5628a8e191e14dd69bf9e9689c053b1fad25f2e2d87e7a3d772ec"
+    },
+    "firstCopyReused": true,
+    "emptyScratchRemoved": true,
+    "monitorCorrection": "Use the exact current source ownership reader for the macOS system UID -2 row."
+  },
+  "processes": [
+    {
+      "label": "sign the rebuilt universal helper",
+      "command": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/signed-package-check/applications-helper"
+      ],
+      "pid": 31356,
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    },
+    {
+      "label": "verify helper signature",
+      "command": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--strict",
+        "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/signed-package-check/applications-helper"
+      ],
+      "pid": 31363,
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    },
+    {
+      "label": "read the app information property list",
+      "command": "/usr/bin/plutil",
+      "args": [
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/signed-package-check/TockTeam Desktop.app/Contents/Info.plist"
+      ],
+      "pid": 31372,
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    },
+    {
+      "label": "update Electron archive integrity",
+      "command": "/usr/bin/plutil",
+      "args": [
+        "-replace",
+        "ElectronAsarIntegrity",
+        "-json",
+        "{\"Resources/app.asar\":{\"algorithm\":\"SHA256\",\"hash\":\"6db35091470590fa7a2c35376a7c9d1ccf4016474e3090c315c2e26fbd329ea0\"},\"Resources/default_app.asar\":{\"hash\":\"553d6dd413d71a62ae1e67b1db59bd83fadf16ae529f015415dce85787ea437b\",\"algorithm\":\"SHA256\"}}",
+        "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/signed-package-check/TockTeam Desktop.app/Contents/Info.plist"
+      ],
+      "pid": 31379,
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    },
+    {
+      "label": "read the app information property list",
+      "command": "/usr/bin/plutil",
+      "args": [
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/signed-package-check/TockTeam Desktop.app/Contents/Info.plist"
+      ],
+      "pid": 31386,
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    },
+    {
+      "label": "sign the private Mac package",
+      "command": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/signed-package-check/TockTeam Desktop.app"
+      ],
+      "pid": 31392,
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    },
+    {
+      "label": "verify the private Mac package",
+      "command": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--deep",
+        "--strict",
+        "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/signed-package-check/TockTeam Desktop.app"
+      ],
+      "pid": 32052,
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    },
+    {
+      "label": "read signing identity",
+      "command": "/usr/bin/codesign",
+      "args": [
+        "--display",
+        "--verbose=4",
+        "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/signed-package-check/TockTeam Desktop.app"
+      ],
+      "pid": 32397,
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    },
+    {
+      "label": "read the app information property list",
+      "command": "/usr/bin/plutil",
+      "args": [
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/signed-package-check/TockTeam Desktop.app/Contents/Info.plist"
+      ],
+      "pid": 32419,
+      "code": 0,
+      "signal": null,
+      "processGroupRetired": true
+    }
+  ],
+  "verificationBundleRemoved": true
+}

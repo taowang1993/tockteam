@@ -1,0 +1,61 @@
+{
+  "product": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "parent": "1673714a5321be9ae97fd6d248ed95a3661e997c",
+  "source": {
+    "src/user-raycast-applications.m": "24889dafc75b3781bb46b3efe61fed8e1e7abed14814f1eca9eaa506e182ee55",
+    "tests/user-raycast-applications-build.test.ts": "0387971e3790439d34bc2db79c37d1db282d6eff18ca72d1feb91e9fe5d5c311"
+  },
+  "steps": {
+    "red": {
+      "session": 69590,
+      "chunk": "9b8718",
+      "exit": 1,
+      "summary": "✖ oversized native selected text leaves the same helper ready for a smaller read (2063.022708ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2116.230208\n\n✖ failing tests:\n\ntest at tests/user-raycast-applications-build.test.ts:103:1\n✖ oversized native selected text leaves the same helper ready for a smaller read (2063.022708ms)\n  AssertionError [ERR_ASSERTION]: the same native helper must return the rejection and later selected-text replies\n  \n  3 !== 0\n  \n      at TestContext.<anonymous> (file:///private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/tests/user-raycast-applications-build.test.ts:155:12)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 3,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    "green": {
+      "session": 49778,
+      "chunk": "42f8c5",
+      "exit": 0,
+      "summary": "✔ oversized native selected text leaves the same helper ready for a smaller read (1148.525875ms)\nℹ Both oversized selections were refused, and the same native process returned the exact-boundary and smaller selections\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1202.667416\n"
+    },
+    "related": {
+      "session": 93676,
+      "chunk": "68a634",
+      "exit": 0
+    },
+    "typecheck": {
+      "session": 16936,
+      "chunk": "9b7065",
+      "exit": 0
+    },
+    "nativeBuild": {
+      "session": 26528,
+      "chunk": "5e496d",
+      "exit": 0
+    }
+  },
+  "sourceTests": 212,
+  "typecheck": true,
+  "nativeBuild": {
+    "path": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/native-build-a/applications-helper",
+    "bytes": 164944,
+    "sha256": "b4ad2b647381761bc66b2e90c8580a50f30d6fafe536f56d60c0e0591ca27ef1",
+    "universal": true,
+    "reproducible": true
+  },
+  "independentReview": {
+    "findings": 0,
+    "references": [
+      "code-simplification",
+      "security-and-hardening",
+      "performance-optimization"
+    ]
+  },
+  "tap": {
+    "path": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/related-final.tap",
+    "bytes": 48270,
+    "sha256": "9574c0f39bbeeb098310e4225d6f41579867d910e50c650a8997c6d04ae2bd7b"
+  },
+  "liveAccessibilityTested": false,
+  "wholeGoalComplete": false
+}

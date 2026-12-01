@@ -1,0 +1,288 @@
+{
+  "phase": "sign-selected-text-helper-retry",
+  "configDigest": "d6f825c6cfcc54e511ddbb69dd689709e2c1e202412afde2611b7e0040479f34",
+  "worker": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/check-selection-package-retry.mjs",
+  "workerSha256": "940e8e30440b0412dcb391319a610d2dfad15f28ad7a3b5f6a940f28c6288d90",
+  "arguments": [],
+  "started": "2026-12-01T10:43:35.775Z",
+  "ended": "2026-12-01T10:46:40.721Z",
+  "folder": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/run-sign-selected-text-helper-retry-6wXZiQ",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-jZUtea",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 37,
+  "actors": [
+    {
+      "pid": 30768,
+      "ppid": 30759,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:43:35 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 30772,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:43:35 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 30774,
+      "ppid": 30772,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:43:35 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 30776,
+      "ppid": 30774,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:43:35 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 31361,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:44:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31377,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:44:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31392,
+      "ppid": 30768,
+      "pgid": 31392,
+      "start": "Tue Dec  1 18:44:42 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 31402,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:44:43 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31405,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:44:43 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31454,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:44:47 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31458,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:44:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31508,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:44:52 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31559,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:44:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31607,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:00 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31660,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31739,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31772,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:12 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31807,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:15 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31841,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:18 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31875,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:20 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31881,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31915,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:24 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 31986,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:29 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 32048,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 32052,
+      "ppid": 30768,
+      "pgid": 32052,
+      "start": "Tue Dec  1 18:45:34 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 32089,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:37 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 32147,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 32150,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 32153,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 32208,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:47 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 32211,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:47 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 32271,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:52 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 32274,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:52 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 32329,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 32332,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:45:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 32397,
+      "ppid": 30768,
+      "pgid": 32397,
+      "start": "Tue Dec  1 18:46:01 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 32413,
+      "ppid": 30768,
+      "pgid": 30768,
+      "start": "Tue Dec  1 18:46:02 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/run-sign-selected-text-helper-retry-6wXZiQ/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/run-sign-selected-text-helper-retry-6wXZiQ/stderr.log"
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "tockteam-oversized-selection-retry-proof/v1",
+  "source": "8d5265766a66c9c84ffa7257e204b5574b4b0bd7",
+  "lastCoordinatedProduct": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "behavior": {
+    "currentSessionSurvivesOversizedValue": true,
+    "escapedExactLimitAccepted": true,
+    "shorterSelectionRetried": true,
+    "fixture": "Actual Foundation serializer and native reply writer with fixed AX values"
+  },
+  "sourceVerification": {
+    "path": ".beads/reports/2026-12-01-raycast-selected-text-retry/evidence/source-checks.json",
+    "bytes": 3072,
+    "sha256": "5645268c09db68149e5cff3c55c2a2c555a37246541da1a6faff5fa683451702"
+  },
+  "focusedTests": {
+    "passed": 212,
+    "typecheck": true,
+    "tap": {
+      "path": ".beads/reports/2026-12-01-raycast-selected-text-retry/evidence/related-selection-tests.tap.gz",
+      "bytes": 7858,
+      "sha256": "422fc7ce370b466ec0873683e6de5f84f94f0c38235b77a1a3022e1f199dc982"
+    }
+  },
+  "signedPackage": {
+    "path": ".beads/reports/2026-12-01-raycast-selected-text-retry/evidence/signed-package-verification.json",
+    "bytes": 6776,
+    "sha256": "3109ea4c1db42ec9c325db9eba87a133a5f12004ef64bdaf153698648bb4319f"
+  },
+  "processes": {
+    "path": ".beads/reports/2026-12-01-raycast-selected-text-retry/evidence/package-processes.json",
+    "bytes": 6580,
+    "sha256": "6a31a3e390ec7de297d5443f3f787631391cba1657d53c6ea0f61936ba7b47df"
+  },
+  "initialMonitorRefusal": {
+    "path": ".beads/reports/2026-12-01-raycast-selected-text-retry/evidence/first-package-processes.json",
+    "bytes": 3426,
+    "sha256": "7bd5d900dba5628a8e191e14dd69bf9e9689c053b1fad25f2e2d87e7a3d772ec"
+  },
+  "separateLiveSelectionEffectsVerified": false,
+  "actualAccessibilityDenialVerified": false,
+  "normalReleaseIdentityVerified": false,
+  "itemsClosed": 0,
+  "wholeGoalComplete": false
+}

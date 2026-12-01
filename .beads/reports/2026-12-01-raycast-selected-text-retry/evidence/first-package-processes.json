@@ -1,0 +1,141 @@
+{
+  "phase": "sign-selected-text-helper",
+  "configDigest": "65f703cae08bec0de02d693fcb1f942f45f8b920c510da445114205d195003c8",
+  "worker": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/check-selection-package.mjs",
+  "workerSha256": "fff4b97b4ae9ec53526eb7dd6991fedd27c64a63cd9216db2da7145df6887747",
+  "arguments": [],
+  "started": "2026-12-01T10:40:49.469Z",
+  "ended": "2026-12-01T10:42:09.207Z",
+  "folder": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/run-sign-selected-text-helper-qyhgSP",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-ut3EDn",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 16,
+  "actors": [
+    {
+      "pid": 29751,
+      "ppid": 29742,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:40:49 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 30072,
+      "ppid": 29751,
+      "pgid": 30072,
+      "start": "Tue Dec  1 18:41:22 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 30077,
+      "ppid": 29751,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:41:23 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 30113,
+      "ppid": 29751,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:41:26 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 30194,
+      "ppid": 29751,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:41:31 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 30227,
+      "ppid": 29751,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:41:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 30261,
+      "ppid": 29751,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:41:37 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 30332,
+      "ppid": 29751,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:41:43 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 30366,
+      "ppid": 29751,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:41:45 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 30400,
+      "ppid": 29751,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:41:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 30434,
+      "ppid": 29751,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:41:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 30468,
+      "ppid": 29751,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:41:54 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 30502,
+      "ppid": 29751,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:41:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 30536,
+      "ppid": 29751,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:41:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 30606,
+      "ppid": 29751,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:42:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 30650,
+      "ppid": 29751,
+      "pgid": 29751,
+      "start": "Tue Dec  1 18:42:08 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/run-sign-selected-text-helper-qyhgSP/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-selected-text-wire.noindex-jouXtq/run-sign-selected-text-helper-qyhgSP/stderr.log"
+}
