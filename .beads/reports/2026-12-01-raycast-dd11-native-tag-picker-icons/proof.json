@@ -1,0 +1,101 @@
+{
+  "schema": "tockteam-dd11-native-tag-picker-file-icon/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "clauses": [
+    110,
+    111
+  ],
+  "package": {
+    "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/signed-package.json",
+    "sha256": "95edc9b287e7031c8de3f4c359f35e8d3c0651517eeb0129799f89b5456b0006"
+  },
+  "launcher": {
+    "archivePath": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "member": "dist/launcher.js",
+    "bytes": 1185391,
+    "sha256": "4b8472032092c6cb2cd51e05b1546ce9a85c6b709e324378ea21f7788c1d4df9"
+  },
+  "packagedMain": "4d344757505641f636cb3dca73b0663ecdf693b00ab43d3a2b7edcc082f187bd",
+  "lookupFactory": "8e0ad2a1d75b6187dfb350023fe70f16e4522541fae23f6ba0b8a223537cac76",
+  "nativeHelper": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+  "priorControlledProof": {
+    "commit": "50f79947",
+    "path": ".beads/reports/2026-12-01-raycast-ed10-tag-picker-file-icon/proof.json",
+    "bytes": 2357,
+    "sha256": "a3b3e0fdfb85e47b97f9e02b61c65b10713bc3270d548f0945f89e46394f91f8"
+  },
+  "observations": {
+    "path": ".beads/reports/2026-12-01-raycast-dd11-native-tag-picker-icons/observations.json",
+    "bytes": 8603,
+    "sha256": "b1170f54b317f1d28938e1b4f6ba44be7d4b7e7fb5288d81b24480576a068757"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-native-tag-icon-dd11.noindex-elmmriuB/check-tag-picker-file-icons.mjs",
+    "bytes": 25561,
+    "sha256": "27643b1f1ee9c1a5bdc13dd0599c0b6b236054e435b5933eda1aa5f8e7de8672"
+  },
+  "terminal": {
+    "path": "/private/var/tmp/tockteam-native-tag-icon-dd11.noindex-elmmriuB/watch-NUnAkS/watch.json",
+    "bytes": 913,
+    "sha256": "5f2b2e11660fc86886bcc2f59c33b3ccd6b22deb5ac7e10fbfd654a62d8caafb"
+  },
+  "terminalLog": {
+    "path": "/private/var/tmp/tockteam-native-tag-icon-dd11.noindex-elmmriuB/watch-NUnAkS/stdout.log",
+    "bytes": 468,
+    "sha256": "991b97d4b79eaca124c9e3c2fa32c49890484fbdf43e4846d9e0ccdc42e68bb2"
+  },
+  "viewportCss": [
+    1512,
+    949
+  ],
+  "deviceScaleFactor": 2,
+  "captures": [
+    {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-native-tag-picker-icons/light.png",
+      "bytes": 663858,
+      "sha256": "792d237fcec443c5b816179ba9d0cd024d5821168783e7361175bd83e9826994",
+      "theme": "light",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "path": ".beads/reports/2026-12-01-raycast-dd11-native-tag-picker-icons/dark.png",
+      "bytes": 543885,
+      "sha256": "2d201b0950fedd7995a960a8ed2f79a490e9a8e792edb6fd1f5f25224c3df42c",
+      "theme": "dark",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "nativeFixtureReads": [
+    {
+      "appearance": "dark",
+      "fixtureKind": "owned-folder",
+      "bytes": 1541,
+      "sha256": "9edd957b42a4cdf2d63194e5a2a1a6b4f6c8aeaf8761bf6864e09a592f24bd76"
+    },
+    {
+      "appearance": "light",
+      "fixtureKind": "owned-document",
+      "bytes": 3342,
+      "sha256": "888b6ee1dcaa5d5a15604d99b9a1a8c839dbadba0aac9b0eb5b4ff0795a04a77"
+    }
+  ],
+  "placements": 2,
+  "pixelChecks": 6,
+  "exactRestoredPixels": true,
+  "focusRetained": true,
+  "selectionRetained": true,
+  "fullProcessRetirement": true,
+  "processesObserved": 7,
+  "temporaryProfileAndFixturesRemoved": true,
+  "simulatedPreloadAndWindow": true,
+  "installedMacWindowVerified": false,
+  "physicalInputVerified": false,
+  "nativeTagPickerFileIconsVerified": true,
+  "wholeGoalComplete": false
+}

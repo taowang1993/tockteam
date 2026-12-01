@@ -7058,6 +7058,22 @@
         "sha256": "bd94c0c3a4c462815b90b41e8a123d161a4fb188fdaf76c3e763c5292491df55"
       },
       "limit": "Private fixture, simulated window ownership and a test Copy Path callback. Actual editor opening and normal release acceptance remain open."
+    },
+    "signed-dd11-native-tag-picker-file-icon": {
+      "sourceRevision": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "clauses": [
+        110,
+        111
+      ],
+      "tier": "signed-native-macos-icon-reader-and-headless-renderer",
+      "status": "two-native-icons-six-pixel-comparisons-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-native-tag-picker-icons/proof.json",
+        "bytes": 3545,
+        "sha256": "e80c40cc8c9c82a28156da1f2941a8812b914abc69c556d36a6b232542302830"
+      },
+      "observation": "Two owned macOS artwork reads were rendered in two picker placements. Focus and selection persisted across light, dark and restored light.",
+      "limit": "Headless Chromium with simulated preload and window ownership. Installed and human acceptance remain open."
     }
   },
   "clauses": [
@@ -15411,7 +15427,8 @@
         "current-installed-raster-mounted-theme-6c2a",
         "current-signed-image-palettes-ca191eed",
         "current-signed-tag-picker-remote-ca191eed",
-        "signed-ed10-tag-picker-file-icon"
+        "signed-ed10-tag-picker-file-icon",
+        "signed-dd11-native-tag-picker-file-icon"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15518,7 +15535,8 @@
         "current-installed-raster-mounted-theme-6c2a",
         "current-signed-image-palettes-ca191eed",
         "current-signed-tag-picker-remote-ca191eed",
-        "signed-ed10-tag-picker-file-icon"
+        "signed-ed10-tag-picker-file-icon",
+        "signed-dd11-native-tag-picker-file-icon"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21683,6 +21701,21 @@
       "fixtureCopyPathCallbackVerified": true,
       "retiredOwnerRefusedBeforeNativeRead": true,
       "actualEditorOpenVerified": false
+    },
+    "currentNativeTagPickerFileIconDD11": {
+      "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+      "proof": {
+        "path": ".beads/reports/2026-12-01-raycast-dd11-native-tag-picker-icons/proof.json",
+        "bytes": 3545,
+        "sha256": "e80c40cc8c9c82a28156da1f2941a8812b914abc69c556d36a6b232542302830"
+      },
+      "nativeReads": 2,
+      "placements": 2,
+      "pixelChecks": 6,
+      "exactRestoredPixels": true,
+      "nativeMacFileIconLookup": true,
+      "installedMacWindowVerified": false,
+      "physicalInputVerified": false
     }
   },
   "currentSignedSourceVerification": {

@@ -1,0 +1,319 @@
+{
+  "schema": "tockteam-signed-tag-picker-file-icon/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "source": {
+    "count": 495,
+    "treeListingSha256": "c904648d3a084945a10cde895e9f4aa680ef7cfbe7fcf2291d35d52c1069d950"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37357785,
+    "sha256": "1a476272f030f811db6d8de133a7044a77d91f51088b3f79a2d8386a1a88602f",
+    "headerSha256": "598e1249abfe575c9e36747dd4f11fbfc11fcf9418a11a0b0237540591b332ae"
+  },
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/signed-package.json",
+    "sha256": "95edc9b287e7031c8de3f4c359f35e8d3c0651517eeb0129799f89b5456b0006"
+  },
+  "workerMembers": [
+    {
+      "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "bytes": 204219,
+      "sha256": "0a408812b7a29a740460fd77b004b7ad8d3b4bf95ddfcdd3d404b90eccbbe6f9"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "bytes": 785653,
+      "sha256": "5779810baa213193846095a16e7352f23500a1c4ce8a777484066c387d07297e"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+      "bytes": 164944,
+      "sha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2"
+    }
+  ],
+  "candidate": {
+    "archivePath": "/private/var/tmp/tockteam-numeric-date.noindex-NFZN4fFa/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "member": "dist/launcher.js",
+    "bytes": 1185391,
+    "sha256": "4b8472032092c6cb2cd51e05b1546ce9a85c6b709e324378ea21f7788c1d4df9"
+  },
+  "exactSignedRenderer": true,
+  "simulatedPreloadBridge": true,
+  "simulatedOwningWindow": true,
+  "mainSha": "4d344757505641f636cb3dca73b0663ecdf693b00ab43d3a2b7edcc082f187bd",
+  "lookupFactorySha": "8e0ad2a1d75b6187dfb350023fe70f16e4522541fae23f6ba0b8a223537cac76",
+  "helperSha": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2",
+  "nativeMacFileIconLookup": true,
+  "nativeReaderClosed": true,
+  "projection": {
+    "type": "raycast-form-dropdown-item",
+    "light": "03aff3eb168c2cac8f0a90ec2dc545ee583d1ed98013fffbdd61a9be95e8ab48",
+    "dark": "16a49e5b09a294f3c23e1a418bcb7fe304495a6aa306c6671110c8fd546f6507",
+    "pathsExposed": false
+  },
+  "providerRequests": [
+    "light",
+    "dark"
+  ],
+  "nativeResults": [
+    {
+      "appearance": "dark",
+      "fixtureKind": "owned-folder",
+      "bytes": 1541,
+      "sha256": "9edd957b42a4cdf2d63194e5a2a1a6b4f6c8aeaf8761bf6864e09a592f24bd76"
+    },
+    {
+      "appearance": "light",
+      "fixtureKind": "owned-document",
+      "bytes": 3342,
+      "sha256": "888b6ee1dcaa5d5a15604d99b9a1a8c839dbadba0aac9b0eb5b4ff0795a04a77"
+    }
+  ],
+  "fixtureIdentityAndContentsPreserved": true,
+  "privatePathsInBrowser": false,
+  "phases": [
+    {
+      "phase": "light",
+      "mode": "light",
+      "pixels": [
+        {
+          "crop": "8a0dfa7aa8d243b96f9af0700532c606387bc59905828cb95fc44ede360f0e46",
+          "changed": 591,
+          "fullTint": 489,
+          "center": [
+            [
+              45,
+              81,
+              198
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "corner": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "crop": "cd29196bef2b282569646f68275b89ccd530b438ae39bbeb7b4be5baf861a283",
+          "changed": 591,
+          "fullTint": 489,
+          "center": [
+            [
+              45,
+              81,
+              198
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "corner": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        }
+      ],
+      "focusRetained": true,
+      "samePickerNodes": true,
+      "selected": true
+    },
+    {
+      "phase": "dark",
+      "mode": "dark",
+      "pixels": [
+        {
+          "crop": "4a56da905af43d947cac983fe7c61c7a57e3dc0ac95b5c22b895f22e3991e7d3",
+          "changed": 687,
+          "fullTint": 576,
+          "center": [
+            [
+              237,
+              119,
+              84
+            ],
+            [
+              27,
+              27,
+              27
+            ]
+          ],
+          "corner": [
+            [
+              27,
+              27,
+              27
+            ],
+            [
+              27,
+              27,
+              27
+            ]
+          ]
+        },
+        {
+          "crop": "d17933926a5142e5994cd6a07a16b7528af9fd15f1019c0afbda44640328ebf7",
+          "changed": 688,
+          "fullTint": 576,
+          "center": [
+            [
+              237,
+              119,
+              84
+            ],
+            [
+              27,
+              27,
+              27
+            ]
+          ],
+          "corner": [
+            [
+              27,
+              27,
+              27
+            ],
+            [
+              27,
+              27,
+              27
+            ]
+          ]
+        }
+      ],
+      "focusRetained": true,
+      "samePickerNodes": true,
+      "selected": true
+    },
+    {
+      "phase": "restored",
+      "mode": "light",
+      "pixels": [
+        {
+          "crop": "8a0dfa7aa8d243b96f9af0700532c606387bc59905828cb95fc44ede360f0e46",
+          "changed": 591,
+          "fullTint": 489,
+          "center": [
+            [
+              45,
+              81,
+              198
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "corner": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        {
+          "crop": "cd29196bef2b282569646f68275b89ccd530b438ae39bbeb7b4be5baf861a283",
+          "changed": 591,
+          "fullTint": 489,
+          "center": [
+            [
+              45,
+              81,
+              198
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "corner": [
+            [
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        }
+      ],
+      "focusRetained": true,
+      "samePickerNodes": true,
+      "selected": true
+    }
+  ],
+  "placements": 2,
+  "exactRestoredPixels": true,
+  "themeBridgeEvents": true,
+  "editEvents": 0,
+  "fixtureSha256": "864207072d741e954b8f8e625dfbb033a0b104d921cde582f45974a2fffdc2ee",
+  "deniedBrowserRequests": 0,
+  "captures": [
+    {
+      "path": "/private/var/tmp/tockteam-native-tag-icon-dd11.noindex-elmmriuB/light.png",
+      "bytes": 663858,
+      "sha256": "792d237fcec443c5b816179ba9d0cd024d5821168783e7361175bd83e9826994",
+      "pixels": [
+        3024,
+        1898
+      ]
+    },
+    {
+      "path": "/private/var/tmp/tockteam-native-tag-icon-dd11.noindex-elmmriuB/dark.png",
+      "bytes": 543885,
+      "sha256": "2d201b0950fedd7995a960a8ed2f79a490e9a8e792edb6fd1f5f25224c3df42c",
+      "pixels": [
+        3024,
+        1898
+      ]
+    }
+  ],
+  "browserClosed": true,
+  "retired": true,
+  "privateFixtureRemoved": true,
+  "physicalInput": false,
+  "wholeGoalComplete": false
+}
