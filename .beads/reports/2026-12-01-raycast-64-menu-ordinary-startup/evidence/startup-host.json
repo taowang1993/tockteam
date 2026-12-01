@@ -1,0 +1,339 @@
+{
+  "schema": "tockteam-full-roster-startup-process-result/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "setup": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/profile-setup.json",
+    "bytes": 26041,
+    "sha256": "6f938ad0dd8b7c83c9a0e2a589f649b4d5170ab41085eac3c36619bcb68ec2a3"
+  },
+  "detached": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/package-result.json",
+    "bytes": 3035,
+    "sha256": "deb09d55c312c8f1af2e1d4e0c0faaeaf1220cb35823355fe0f7799f01335809"
+  },
+  "childStarted": true,
+  "placementPath": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/observations/placement.json",
+  "beforeFocus": {
+    "checkpoint": "full-saved-menu-startup-ready",
+    "focusedWindowCount": 0,
+    "windows": [
+      {
+        "focused": false,
+        "id": 1
+      }
+    ]
+  },
+  "afterFocus": {
+    "checkpoint": "full-saved-menu-startup-complete",
+    "focusedWindowCount": 0,
+    "windows": [
+      {
+        "focused": false,
+        "id": 1
+      }
+    ]
+  },
+  "normalExit": {
+    "code": 0,
+    "signal": null
+  },
+  "issue": null,
+  "stopReason": null,
+  "cleanupIssue": null,
+  "stopped": true,
+  "remaining": [],
+  "descendants": [
+    {
+      "pid": 23979,
+      "parent": 23679,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:06:40 2026",
+      "command": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop --use-mock-keychain --tockteam-launcher-installed-first-use-smoke --inspect-brk=127.0.0.1:0 --lang=en-US --no-proxy-server --remote-debugging-address=127.0.0.1 --remote-debugging-port=52720 --user-data-dir=/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/user-data --tockteam-launcher-packaged-smoke"
+    },
+    {
+      "pid": 24397,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:03 2026",
+      "command": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=gpu-process --user-data-dir=/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/user-data --gpu-preferences=SAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,12860790394286583514,12729464675153261212,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,13593285431221138585,2939158210913613592,4 --trace-process-track-uuid=3190708988185955192 --seatbelt-client=37"
+    },
+    {
+      "pid": 24399,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:03 2026",
+      "command": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=network --user-data-dir=/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/user-data --shared-files --field-trial-handle=1718379636,r,12860790394286583514,12729464675153261212,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,13593285431221138585,2939158210913613592,4 --trace-process-track-uuid=3190708989122997041 --seatbelt-client=39"
+    },
+    {
+      "pid": 24406,
+      "parent": 23979,
+      "group": 24406,
+      "birth": "Tue Dec  1 18:07:03 2026",
+      "command": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --import /private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/user-data/tmp/tockteam-trusted-raycast-96qH1W/resolution.mjs /private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/user-data/tmp/tockteam-trusted-raycast-96qH1W/child.mjs"
+    },
+    {
+      "pid": 24409,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:03 2026",
+      "command": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/user-data --app-path=/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=52720 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1789780679743582 --launch-time-ticks=6338943755150 --shared-files --field-trial-handle=1718379636,r,12860790394286583514,12729464675153261212,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,13593285431221138585,2939158210913613592,4 --trace-process-track-uuid=3190708990060038890 --seatbelt-client=76"
+    },
+    {
+      "pid": 24425,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:03 2026",
+      "command": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node /private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/dsh-runtime/lib/bin.js --profile desktop"
+    },
+    {
+      "pid": 24429,
+      "parent": 23979,
+      "group": 24429,
+      "birth": "Tue Dec  1 18:07:04 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 24446,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:04 2026",
+      "command": "(ps)"
+    },
+    {
+      "pid": 24462,
+      "parent": 23979,
+      "group": 24462,
+      "birth": "Tue Dec  1 18:07:05 2026",
+      "command": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node --import /private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/user-data/tmp/tockteam-trusted-raycast-eiiNtM/resolution.mjs /private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/user-data/tmp/tockteam-trusted-raycast-eiiNtM/child.mjs"
+    },
+    {
+      "pid": 24513,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:07 2026",
+      "command": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/user-data --app-path=/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --remote-debugging-port=52720 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1789780679743582 --launch-time-ticks=6338947428545 --shared-files --field-trial-handle=1718379636,r,12860790394286583514,12729464675153261212,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,13593285431221138585,2939158210913613592,4 --trace-process-track-uuid=3190708990997080739 --seatbelt-client=86"
+    },
+    {
+      "pid": 24540,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:08 2026",
+      "command": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/user-data --app-path=/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --enable-blink-features --disable-blink-features --remote-debugging-port=52720 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=6 --time-ticks-at-unix-epoch=-1789780679743582 --launch-time-ticks=6338948595163 --shared-files --field-trial-handle=1718379636,r,12860790394286583514,12729464675153261212,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,13593285431221138585,2939158210913613592,4 --trace-process-track-uuid=3190708991934122588 --tockteam-web-clip-guest --seatbelt-client=90"
+    },
+    {
+      "pid": 24541,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:08 2026",
+      "command": "<defunct>"
+    },
+    {
+      "pid": 24542,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:08 2026",
+      "command": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer) --type=renderer --user-data-dir=/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/user-data --app-path=/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar --enable-sandbox --enable-blink-features --disable-blink-features --remote-debugging-port=52720 --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=8 --time-ticks-at-unix-epoch=-1789780679743582 --launch-time-ticks=6338948596677 --shared-files --field-trial-handle=1718379636,r,12860790394286583514,12729464675153261212,262144 --enable-features=PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1935764596,r,13593285431221138585,2939158210913613592,4 --trace-process-track-uuid=3190708993808206286 --tockteam-web-clip-guest --seatbelt-client=90"
+    },
+    {
+      "pid": 24625,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:12 2026",
+      "command": "(plutil)"
+    },
+    {
+      "pid": 24881,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24882,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24883,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24884,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24885,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24886,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24887,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 24888,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:12 2026",
+      "command": "(sips)"
+    },
+    {
+      "pid": 25006,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25007,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25008,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25009,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25010,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25011,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25012,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25013,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25138,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25139,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25140,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25141,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25142,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25143,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25144,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    },
+    {
+      "pid": 25145,
+      "parent": 23979,
+      "group": 23979,
+      "birth": "Tue Dec  1 18:07:13 2026",
+      "command": "(defaults)"
+    }
+  ],
+  "handlerDuring": {
+    "tockteam": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    }
+  },
+  "screenLockedBefore": true,
+  "screenLockedAfter": true,
+  "finalHandlers": {
+    "tockteam": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    }
+  },
+  "observationPath": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/observations/startup-timing.json",
+  "packageUnchanged": true,
+  "inputEventSent": false,
+  "explicitRestoreInvocation": false
+}

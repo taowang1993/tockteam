@@ -1,0 +1,71 @@
+{
+  "phase": "sign-isolated-startup-copy",
+  "configDigest": "c0b30a5b2c1c8c9a26d96daafe1bdb2d7e4205a85faa128278f583a17c939dad",
+  "worker": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/make-inactive-matrix-copy-retry.mjs",
+  "workerSha256": "30a88f3b0c12af62e58d6322dade6bc394a7506fb1037a45bb7e4962471a9c95",
+  "arguments": [],
+  "started": "2026-12-01T09:58:23.583Z",
+  "ended": "2026-12-01T10:02:13.481Z",
+  "folder": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-sign-isolated-startup-copy-hlOcFy",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-YTtFn4",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 18996,
+      "ppid": 18978,
+      "pgid": 18996,
+      "start": "Tue Dec  1 17:58:23 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 19003,
+      "ppid": 18996,
+      "pgid": 18996,
+      "start": "Tue Dec  1 17:58:23 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 20072,
+      "ppid": 18996,
+      "pgid": 18996,
+      "start": "Tue Dec  1 17:59:25 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 21116,
+      "ppid": 18996,
+      "pgid": 18996,
+      "start": "Tue Dec  1 18:00:29 2026",
+      "program": "(codesign)"
+    },
+    {
+      "pid": 21638,
+      "ppid": 18996,
+      "pgid": 18996,
+      "start": "Tue Dec  1 18:00:58 2026",
+      "program": "/bin/sh"
+    },
+    {
+      "pid": 21639,
+      "ppid": 21638,
+      "pgid": 18996,
+      "start": "Tue Dec  1 18:00:58 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-sign-isolated-startup-copy-hlOcFy/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-sign-isolated-startup-copy-hlOcFy/stderr.log"
+}

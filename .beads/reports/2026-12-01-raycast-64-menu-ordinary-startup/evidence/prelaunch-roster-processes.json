@@ -1,0 +1,36 @@
+{
+  "phase": "stage-full-startup-roster",
+  "configDigest": "2f3b2a87f78dafed54544a551c848058c690c4155a85fbe24119f16aa9702726",
+  "worker": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/stage-full-startup-roster.mjs",
+  "workerSha256": "89de0273dc5e2179ada9b696cc006887be101dc3ea88359ad46656c17d0417aa",
+  "arguments": [],
+  "started": "2026-12-01T09:58:23.583Z",
+  "ended": "2026-12-01T10:03:14.409Z",
+  "folder": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-stage-full-startup-roster-miZcuJ",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-KpPZvu",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 18997,
+      "ppid": 18979,
+      "pgid": 18997,
+      "start": "Tue Dec  1 17:58:23 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-stage-full-startup-roster-miZcuJ/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-stage-full-startup-roster-miZcuJ/stderr.log"
+}

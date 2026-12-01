@@ -7245,6 +7245,21 @@
       },
       "observation": "Eight date expressions, both preset lists, four exact worker callbacks and both numeric Return and Escape routes passed with the exact current signed files.",
       "limit": "Scoped Chromium input and simulated preload. Physical iPad keys, macOS Calendar popover, live confirmation focus and final release acceptance remain pending."
+    },
+    "current-signed-64-saved-menus-at-startup": {
+      "tier": "desktop",
+      "status": "verified-in-listed-cases",
+      "signedProduct": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+      "clauses": [
+        98
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/proof.json",
+        "bytes": 6064,
+        "sha256": "98eb59dcd14c2c834e90a865a89f2d90f99c365c02b7e84ad3c792ecbd8208b6"
+      },
+      "observation": "The current signed Mac app restored 64 saved snapshots during ordinary startup. The last button appeared 3.388 seconds after Electron was ready. No extension workers were observed. Normal quit closed all 64 native buttons.",
+      "limit": "Locked Mac with a private app copy and refreshes scheduled for the next day. Physical menu opening, live handlers, keyboard, spoken VoiceOver and normal release signing remain open."
     }
   },
   "clauses": [
@@ -14390,7 +14405,8 @@
         "receipts": [
           "saved-menu-earlier-appkit",
           "installed-saved-menu-cold-handle-and-disable",
-          "installed-current-scheduled-menu-startup"
+          "installed-current-scheduled-menu-startup",
+          "current-signed-64-saved-menus-at-startup"
         ]
       },
       "installed": {

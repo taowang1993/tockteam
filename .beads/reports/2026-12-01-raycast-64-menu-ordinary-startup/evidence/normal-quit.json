@@ -1,0 +1,1464 @@
+{
+  "schema": "installed-menu-before-quit-observation/v1",
+  "nonce": "a4d8fcef9d58032819473b13981d87a43c730411c45ca25d",
+  "observed": {
+    "index": 1,
+    "at": 1796119633818,
+    "defaultPreventedAtObservation": false
+  },
+  "quitObservationArmed": {
+    "schema": "installed-menu-normal-quit-arm/v1",
+    "nonce": "a4d8fcef9d58032819473b13981d87a43c730411c45ca25d",
+    "source": "supervisor-default-shutdown",
+    "armedAt": 1796119627156,
+    "process": {
+      "pid": 23979,
+      "executable": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop"
+    },
+    "package": {
+      "asar": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "asarSha256": "5456a63e8df4d934de238df8aeb7405441fc6fa782dfb80baedad0a80b03a3d4",
+      "nativePath": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+      "nativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742"
+    }
+  },
+  "beforeQuitEvents": [
+    {
+      "index": 1,
+      "at": 1796119633818,
+      "defaultPreventedAtObservation": false
+    }
+  ],
+  "handles": [
+    {
+      "id": 1,
+      "titles": [
+        "Saved benchmark-005"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633713,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633713,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-01-01.json",
+          "receiptSHA256": "2fa4abd9d65b1caf22c3dccc012deef1afc2e89c945f3d65aa8416674c08fbaf"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "titles": [
+        "Saved benchmark-062"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633714,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633714,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-02-01.json",
+          "receiptSHA256": "995fe1882c7e29dff30a215812ebefa8efc19f82396c8a4710cf3fc372f83221"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "titles": [
+        "Saved benchmark-027"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633714,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633715,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-03-01.json",
+          "receiptSHA256": "dde4c26fec0e9cfa700431f9137a034ca3d352b49d2dfa9550f4f70233bca8b7"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titles": [
+        "Saved benchmark-006"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633718,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633719,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-04-01.json",
+          "receiptSHA256": "cb63711b93f48abdb78bcd5096b5dcd4ffe3c3698fd986ce7d40855f31c7fe0c"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "titles": [
+        "Saved benchmark-016"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633719,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633719,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-05-01.json",
+          "receiptSHA256": "e9ed641a049fd4e15651c45aa3cd4c2d8a8003740f9067333b34755c0c855052"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "titles": [
+        "Saved benchmark-034"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633719,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633720,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-06-01.json",
+          "receiptSHA256": "0b4cf26e99da61ef1103304b059c10300612917386d36398c587bf0acbd3b57b"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "titles": [
+        "Saved benchmark-059"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633720,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633720,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-07-01.json",
+          "receiptSHA256": "dbc755627d7d742be1e52ec5325d2f1f4da9e7614e8f0a90386ecee3c8cb30bb"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "titles": [
+        "Saved benchmark-057"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633720,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633720,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-08-01.json",
+          "receiptSHA256": "1f1f49088d336c149496351e5bc621f8cd135a14c90ec87957555467bf765b22"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "titles": [
+        "Saved benchmark-047"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633720,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633721,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-09-01.json",
+          "receiptSHA256": "76060cacbb1067b93df3e09b2bb98760c7c1cf314e0d65db1487ace312560554"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "titles": [
+        "Saved benchmark-051"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633722,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633722,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-10-01.json",
+          "receiptSHA256": "61af9a1808d5f0eaab78057850df1b36e045fabaa9fb928f7e66fcc7fc636b40"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "titles": [
+        "Saved benchmark-003"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633723,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633723,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-11-01.json",
+          "receiptSHA256": "7638212dc1dd374e7f2613c477bfe5653a62cd28e4fae35012c46d94db2a9ad7"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "titles": [
+        "Saved benchmark-040"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633723,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633723,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-12-01.json",
+          "receiptSHA256": "be3562fae8d1c178b44ebce72c6ba6b1c89779c7f109467d231cc4158324adee"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "titles": [
+        "Saved benchmark-028"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633723,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633724,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-13-01.json",
+          "receiptSHA256": "661eaa80591c252320e8c7d2a11f2ae1913fb07452e6e01fceeb564e9a82031e"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "titles": [
+        "Saved benchmark-036"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633724,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633724,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-14-01.json",
+          "receiptSHA256": "aed95883c1e14cc963f4e63c28547b5f78a3890fcfaac858c75603c80d1b2685"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "titles": [
+        "Saved benchmark-007"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633724,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633724,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-15-01.json",
+          "receiptSHA256": "398148645b6a7cdf3d1ae4e1fbe348e1dc5ba7016a5989e3e30b24859979ce29"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "titles": [
+        "Saved benchmark-063"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633724,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633725,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-16-01.json",
+          "receiptSHA256": "ab20d04b1dc94d7734d0cfb225ecbd8b7d67bc3040ff39124ccb4d01dede3470"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "titles": [
+        "Saved benchmark-046"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633725,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633725,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-17-01.json",
+          "receiptSHA256": "d1fe0fedb22e9d3ac139c92e75ae16369d169410e99be1a95ce4b3c26824325a"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "titles": [
+        "Saved benchmark-043"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633725,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633725,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-18-01.json",
+          "receiptSHA256": "af077c00701d0d860eac787231e8e8f4907051db89b6abb97fd6ad154881b145"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "titles": [
+        "Saved benchmark-018"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633725,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633726,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-19-01.json",
+          "receiptSHA256": "532e37cc918aeda559469dc70b99429fea33bf421d61deb1f89c5c254b3d03b4"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "titles": [
+        "Saved benchmark-041"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633726,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633726,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-20-01.json",
+          "receiptSHA256": "7abb3043215e7c74877930b99e564e9be08237cce26351637af8677d69a9b7ad"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "titles": [
+        "Saved benchmark-030"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633726,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633726,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-21-01.json",
+          "receiptSHA256": "5ab0cbc184e8dd7d7878ceb7572aee2b4311562b5569776967f3aa83a42b7a0f"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "titles": [
+        "Saved benchmark-035"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633726,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633727,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-22-01.json",
+          "receiptSHA256": "06d4a3ece5017088809d672a944340b6ec7726a3fdddb175c85a65a543d5940a"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "titles": [
+        "Saved benchmark-009"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633727,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633727,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-23-01.json",
+          "receiptSHA256": "802d6cfa2b6054183cc735022c27d46591c85f75ba6dfb4ef07b62a79b2f852f"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "titles": [
+        "Saved benchmark-021"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633727,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633727,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-24-01.json",
+          "receiptSHA256": "91725db8441d88ac2a69c13822746c8fe9cd557863f5944bd50edc6a319aa132"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "titles": [
+        "Saved benchmark-012"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633727,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633727,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-25-01.json",
+          "receiptSHA256": "90384e9cd8b695af75fc3e5a65e41c7bd3d5d8f5fdf2b0f5dbd2e820c4b72765"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "titles": [
+        "Saved benchmark-017"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633728,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633728,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-26-01.json",
+          "receiptSHA256": "9228cde2ce8c1efb71e2d5121447d202632bf54f8744a2b01fa3dbce24ab2ac2"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "titles": [
+        "Saved benchmark-058"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633728,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633728,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-27-01.json",
+          "receiptSHA256": "11ecfb2baaf71033acaae5039fa5fd85005ebc214f1fac68e07d8ceb5b312d1b"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "titles": [
+        "Saved benchmark-037"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633728,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633728,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-28-01.json",
+          "receiptSHA256": "903cfae1e4702d350fec9898b7b1199938c333134fafde09641a40aae2c66d4e"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "titles": [
+        "Saved benchmark-026"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633728,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633729,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-29-01.json",
+          "receiptSHA256": "8c78046b3e6b66c8c905dd2491031b50161b1735c385804a9fd7955e003e63a7"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "titles": [
+        "Saved benchmark-008"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633729,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633729,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-30-01.json",
+          "receiptSHA256": "1d24584163a9a513046f57addb6d717e0708325f1de7743c67f492d9c1076e03"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "titles": [
+        "Saved benchmark-000"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633729,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633730,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-31-01.json",
+          "receiptSHA256": "111f00994fa11fe5999e7fbdc18ba5c4a5e04da312417a2cf22f86b8b38eaae3"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "titles": [
+        "Saved benchmark-049"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633734,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633734,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-32-01.json",
+          "receiptSHA256": "9480540048c395b066185795f589f88970a9aa81a91a4bf7347ed97a4ab699ea"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "titles": [
+        "Saved benchmark-045"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633734,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633735,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-33-01.json",
+          "receiptSHA256": "ec33cfa0b43110b811cb9933018840de283a0c7f4e77165f1b3ac1b99046248d"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "titles": [
+        "Saved benchmark-056"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633735,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633735,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-34-01.json",
+          "receiptSHA256": "bc4cd1ded699db949ef28f9f6e54229476a530b1552a236c2b24a6009bfd398a"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "titles": [
+        "Saved benchmark-038"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633741,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633741,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-35-01.json",
+          "receiptSHA256": "8d88dce26b7d9e83abe54604541a3cd474999ff792fa1356882de95871da13dc"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "titles": [
+        "Saved benchmark-004"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633742,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633742,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-36-01.json",
+          "receiptSHA256": "28f341b9e391d5600481ad33e4d343af225c9c6a5c6c6bd7c99821162848f307"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "titles": [
+        "Saved benchmark-032"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633743,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633743,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-37-01.json",
+          "receiptSHA256": "5160f8515fece2739c3787d17f126181a9255a7ba8007ec10929be30a8126edf"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "titles": [
+        "Saved benchmark-033"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633744,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633744,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-38-01.json",
+          "receiptSHA256": "cf6d2ce17048c9f9359b26b66cc57eb909ddaffcdc5e96759fe1e98f19c9f648"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "titles": [
+        "Saved benchmark-019"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633744,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633744,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-39-01.json",
+          "receiptSHA256": "0132227e2fe2172c5c0e1c2467224cff252413e801932b2614f61a85f5d08b09"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "titles": [
+        "Saved benchmark-023"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633744,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633744,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-40-01.json",
+          "receiptSHA256": "29caeb156d16168f3c8a1a47a2f616a6ed1fc55b41c75ee868b6b3942d3b0e76"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "titles": [
+        "Saved benchmark-029"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633744,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633745,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-41-01.json",
+          "receiptSHA256": "ce6ae7a70f335218a2a0b1634c72df06fe7a874deba80f7d4f8145f1b2be28fc"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "titles": [
+        "Saved benchmark-048"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633745,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633745,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-42-01.json",
+          "receiptSHA256": "8cff30bf0c2634452ab35e45de8501c0416e514047ff408b02c763990a545274"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "titles": [
+        "Saved benchmark-050"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633745,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633745,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-43-01.json",
+          "receiptSHA256": "ac76ecf6335056f320d077fd8ac18dfeef1908ca4fe724b8446a5c80d8279d2c"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "titles": [
+        "Saved benchmark-001"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633745,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633746,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-44-01.json",
+          "receiptSHA256": "c156e78a9e27bed24764276aa61a8bc0d37f6674e79e4852ed730f2e604653d8"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "titles": [
+        "Saved benchmark-025"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633746,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633746,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-45-01.json",
+          "receiptSHA256": "65fa9fe4e1406a2ccaa70a4f87e1575762eadfd8ebe78ea0ca6c08e7e7e21a36"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "titles": [
+        "Saved benchmark-011"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633746,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633746,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-46-01.json",
+          "receiptSHA256": "1a205f7800dd259c30efe843d798b37f6e1de2a7d4a6c11c43f020f5c4068c5c"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "titles": [
+        "Saved benchmark-054"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633746,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633746,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-47-01.json",
+          "receiptSHA256": "987c810e5dae77fc0701add111b02aecab15d995b7eba45eef13e8798a06c316"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "titles": [
+        "Saved benchmark-060"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633747,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633747,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-48-01.json",
+          "receiptSHA256": "21df477fb83d39d58e957a7adc75b5052df7e25292764f07203cf61e686bfa03"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "titles": [
+        "Saved benchmark-061"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633747,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633747,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-49-01.json",
+          "receiptSHA256": "4abde309ede741cc5ecb5f5aa68ef2035352c92478c9ee2204a5042331febfea"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "titles": [
+        "Saved benchmark-022"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633747,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633747,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-50-01.json",
+          "receiptSHA256": "22b8b150b3c80387469f1003ad6bbe02e0b0e5185e15e8f4736745a2ba8aee40"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "titles": [
+        "Saved benchmark-042"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633748,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633748,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-51-01.json",
+          "receiptSHA256": "580def561d35503d3b45e23a327a8a14ad7f4a3f9cc7045f1e9d134a7da1c30c"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "titles": [
+        "Saved benchmark-055"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633748,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633748,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-52-01.json",
+          "receiptSHA256": "6559a652ba2be03cf665a04130a8f79e4598a21cbf2335e8cfdbd777b83c65a5"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "titles": [
+        "Saved benchmark-010"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633748,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633748,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-53-01.json",
+          "receiptSHA256": "d1436b5b0b01d3b58b4175cf6c7e39b63f0df7f983ac26790fb78d4c918ca017"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "titles": [
+        "Saved benchmark-020"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633749,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633749,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-54-01.json",
+          "receiptSHA256": "f8a40ed786d76b5366918f53e4b0bb6e455453186b2a058e7a0fd263167947d7"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "titles": [
+        "Saved benchmark-015"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633755,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633755,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-55-01.json",
+          "receiptSHA256": "713520150098c542f0c82bd18ba3922e524114a129f2a0a7672b7e40525efc20"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "titles": [
+        "Saved benchmark-044"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633755,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633756,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-56-01.json",
+          "receiptSHA256": "37ff4c806b1047fe82ba999290789ebe325c17bd44f39ef0ef8a2dff72345581"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "titles": [
+        "Saved benchmark-053"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633760,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633761,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-57-01.json",
+          "receiptSHA256": "8884dc43f5ae6d9091dfbe7505ca2629406e7656e279535bd8ea9cd1c3fc3d69"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "titles": [
+        "Saved benchmark-024"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633761,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633761,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-58-01.json",
+          "receiptSHA256": "308664613c5e0d74f375142ec082a2e404bf7a90c117260e8c0256c80901876a"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "titles": [
+        "Saved benchmark-013"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633761,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633761,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-59-01.json",
+          "receiptSHA256": "93723ac42ef861b6eb3a685ee19562802581b9baaf85c5c25bcff8cd5b99af92"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "titles": [
+        "Saved benchmark-052"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633761,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633762,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-60-01.json",
+          "receiptSHA256": "183226649e981a2b371af470394a24e0881244c8f38fca3fdebb13879a94a9e8"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "titles": [
+        "Saved benchmark-039"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633762,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633762,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-61-01.json",
+          "receiptSHA256": "2ffb245f12f081191f86ef68ad8d1c6f2d65765253d1a5bd0a1492103879b373"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "titles": [
+        "Saved benchmark-014"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633762,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633762,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-62-01.json",
+          "receiptSHA256": "aff750d0543c8d19d9c41a26ca15151999ee6bab49cb6334c5b18a42205818e4"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "titles": [
+        "Saved benchmark-002"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633762,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633763,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-63-01.json",
+          "receiptSHA256": "45e8ab59ffbf36aa1def73a1c5ede92c43e18cef859e2e3079731cb8edbfc095"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "titles": [
+        "Saved benchmark-031"
+      ],
+      "closes": [
+        {
+          "startedAt": 1796119633763,
+          "phase": "driver-normal-quit-teardown-armed",
+          "mutationAction": null,
+          "mutationStatus": null,
+          "mutationInstallationId": null,
+          "mutationDigest": null,
+          "quitObservationArmedAt": 1796119627156,
+          "beforeQuitEventCount": 0,
+          "completedAt": 1796119633765,
+          "returnedNormally": true,
+          "receiptFile": "menu-native-close-64-01.json",
+          "receiptSHA256": "ff93753c53278ae23d9f05ed05b502270fc464eef28fbbf8cb35a8ef88da3fc5"
+        }
+      ]
+    }
+  ],
+  "package": {
+    "asar": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "5456a63e8df4d934de238df8aeb7405441fc6fa782dfb80baedad0a80b03a3d4",
+    "nativePath": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742"
+  },
+  "process": {
+    "pid": 23979,
+    "executable": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+    "userData": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/user-data"
+  },
+  "policy": {
+    "useMockKeychain": true,
+    "mockKeychainIsFirstArgument": true,
+    "userDataIsolated": true,
+    "homePreserved": true,
+    "inactiveVisualProof": true,
+    "denyEffects": true,
+    "packagedSmoke": true,
+    "installedFirstUse": true,
+    "noToggle": true
+  }
+}

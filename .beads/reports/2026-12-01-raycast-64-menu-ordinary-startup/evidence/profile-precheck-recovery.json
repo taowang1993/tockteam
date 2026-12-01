@@ -1,0 +1,11 @@
+{
+  "attempt": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-stage-adopt-startup-profile-s8rjr4/session.json",
+    "bytes": 1724,
+    "sha256": "9bf3e7745ec71331491ee4385118f827882e3a3f4c4e71d0924e3caa12a36c58"
+  },
+  "remaining": [],
+  "temporaryRemoved": true,
+  "applicationLaunched": false,
+  "profilePreservedForReadback": true
+}

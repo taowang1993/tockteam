@@ -1,0 +1,640 @@
+{
+  "schema": "tockteam-saved-menu-normal-startup-files/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "rosterFiles": 25415,
+  "rosterDirectories": 329,
+  "sourceEntries": 25744,
+  "savedMenuRecords": 64,
+  "legacyMenus": 0,
+  "matchedFiles": 17160,
+  "matchedDirectories": 263,
+  "matchedBytes": 2201788388,
+  "profile": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3",
+    "dev": 16777234,
+    "ino": 752586838,
+    "uid": 501,
+    "mode": 16832
+  },
+  "identities": {
+    "primary": {
+      "installationId": "1359db9bf560d73d0eeaed97b11cde81efc0f9b03f00cd307920f0f6dd546ffa",
+      "digest": "5ed2ef6de709b273f5a62842a770c7ff76cb575f06f945668e84eb9eecc5e91c"
+    },
+    "sibling": {
+      "installationId": "187c92e5bd048ffa903805a34580ba89cea894fd24334a61ea826470b142c904",
+      "digest": "1f3c57f43352556b2960b332965b4ea6bf3c1126f827cf9355fb956d85a08a75"
+    }
+  },
+  "relocations": [
+    {
+      "from": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/tockteam-user-raycast-roster-148d129e-81d1-4dc4-ada1-65e800b06b68.noindex/catalog",
+      "to": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/user-data/launcher/user-raycast-catalog",
+      "identity": {
+        "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/tockteam-user-raycast-roster-148d129e-81d1-4dc4-ada1-65e800b06b68.noindex/catalog",
+        "dev": 16777234,
+        "ino": 752234646,
+        "uid": 501,
+        "mode": 16832
+      }
+    },
+    {
+      "from": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/tockteam-user-raycast-roster-148d129e-81d1-4dc4-ada1-65e800b06b68.noindex/legacy",
+      "to": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-profile-WzNBn3/user-data/launcher/user-raycast-install",
+      "identity": {
+        "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/tockteam-user-raycast-roster-148d129e-81d1-4dc4-ada1-65e800b06b68.noindex/legacy",
+        "dev": 16777234,
+        "ino": 752429958,
+        "uid": 501,
+        "mode": 16832
+      }
+    }
+  ],
+  "catalogIdentityPreserved": true,
+  "roster": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/tockteam-user-raycast-roster-148d129e-81d1-4dc4-ada1-65e800b06b68.noindex",
+    "dev": 16777234,
+    "ino": 752234338,
+    "uid": 501,
+    "mode": 16832
+  },
+  "rosterMetadata": {
+    "subtitleRecords": 8125,
+    "subtitleBytesPerRecord": 510,
+    "preferenceNamespaces": 65,
+    "savedMenuRecords": 64,
+    "valuesVerified": true
+  },
+  "inventory": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/sealed-fixture-inventory.json",
+    "bytes": 7026899,
+    "sha256": "8227c1d67ce84626f2fb1b57a722f7eb4a5bccd3f460b166140d66c3eddd0a03"
+  },
+  "detached": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/package-result.json",
+    "bytes": 3035,
+    "sha256": "deb09d55c312c8f1af2e1d4e0c0faaeaf1220cb35823355fe0f7799f01335809"
+  },
+  "preparedApp": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app",
+    "dev": 16777234,
+    "ino": 752234102,
+    "uid": 501,
+    "mode": 16877
+  },
+  "sourceRelease": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/signed-package.json",
+    "bytes": 7140,
+    "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+  },
+  "prepSourceSnapshot": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/source",
+  "profileRecovery": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/profile-custody.json",
+    "bytes": 2441,
+    "sha256": "4ea3a7d7326cf6e7c1ae7c6048bea428c9425e02ebe3c42c6ef0f6e69ef421d3"
+  },
+  "verifiedRecovery": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/profile-precheck-recovery.json",
+    "bytes": 365,
+    "sha256": "d3a570fa23f5951b4af970585dc5cc28bb53e142a296ba2c36813af61455e036"
+  },
+  "addon": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "bytes": 1448448,
+    "sha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742"
+  },
+  "copyMonitor": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-sign-isolated-startup-copy-hlOcFy/session.json",
+    "bytes": 2094,
+    "sha256": "b4a800809b1f4aa57d23be7a2909396a4dafe320494c55932f7c286ea45fe14f"
+  },
+  "rosterMonitor": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-stage-full-startup-roster-miZcuJ/session.json",
+    "bytes": 1336,
+    "sha256": "f60ac8d372fc69191739c5990791a7ffba99c71d259aa1c997aee09aa1c47b18"
+  },
+  "compiledObserverVerified": true,
+  "appLaunched": false,
+  "inputMenuTitles": [
+    "Saved benchmark-000",
+    "Saved benchmark-001",
+    "Saved benchmark-002",
+    "Saved benchmark-003",
+    "Saved benchmark-004",
+    "Saved benchmark-005",
+    "Saved benchmark-006",
+    "Saved benchmark-007",
+    "Saved benchmark-008",
+    "Saved benchmark-009",
+    "Saved benchmark-010",
+    "Saved benchmark-011",
+    "Saved benchmark-012",
+    "Saved benchmark-013",
+    "Saved benchmark-014",
+    "Saved benchmark-015",
+    "Saved benchmark-016",
+    "Saved benchmark-017",
+    "Saved benchmark-018",
+    "Saved benchmark-019",
+    "Saved benchmark-020",
+    "Saved benchmark-021",
+    "Saved benchmark-022",
+    "Saved benchmark-023",
+    "Saved benchmark-024",
+    "Saved benchmark-025",
+    "Saved benchmark-026",
+    "Saved benchmark-027",
+    "Saved benchmark-028",
+    "Saved benchmark-029",
+    "Saved benchmark-030",
+    "Saved benchmark-031",
+    "Saved benchmark-032",
+    "Saved benchmark-033",
+    "Saved benchmark-034",
+    "Saved benchmark-035",
+    "Saved benchmark-036",
+    "Saved benchmark-037",
+    "Saved benchmark-038",
+    "Saved benchmark-039",
+    "Saved benchmark-040",
+    "Saved benchmark-041",
+    "Saved benchmark-042",
+    "Saved benchmark-043",
+    "Saved benchmark-044",
+    "Saved benchmark-045",
+    "Saved benchmark-046",
+    "Saved benchmark-047",
+    "Saved benchmark-048",
+    "Saved benchmark-049",
+    "Saved benchmark-050",
+    "Saved benchmark-051",
+    "Saved benchmark-052",
+    "Saved benchmark-053",
+    "Saved benchmark-054",
+    "Saved benchmark-055",
+    "Saved benchmark-056",
+    "Saved benchmark-057",
+    "Saved benchmark-058",
+    "Saved benchmark-059",
+    "Saved benchmark-060",
+    "Saved benchmark-061",
+    "Saved benchmark-062",
+    "Saved benchmark-063"
+  ],
+  "seeded": [
+    {
+      "installationId": "1359db9bf560d73d0eeaed97b11cde81efc0f9b03f00cd307920f0f6dd546ffa",
+      "extensionId": "benchmark-005",
+      "digest": "5ed2ef6de709b273f5a62842a770c7ff76cb575f06f945668e84eb9eecc5e91c",
+      "lastRun": 1796119160947,
+      "title": "Saved benchmark-005"
+    },
+    {
+      "installationId": "187c92e5bd048ffa903805a34580ba89cea894fd24334a61ea826470b142c904",
+      "extensionId": "benchmark-062",
+      "digest": "1f3c57f43352556b2960b332965b4ea6bf3c1126f827cf9355fb956d85a08a75",
+      "lastRun": 1796119378645,
+      "title": "Saved benchmark-062"
+    },
+    {
+      "installationId": "18bd461652c3116373d72322b639b344f79b07145d47b09336265ba3991aebde",
+      "extensionId": "benchmark-027",
+      "digest": "2afb76e7e45100de93d082fc1edbc489a1dc51a00431017f9e425ec1639fa72a",
+      "lastRun": 1796119250064,
+      "title": "Saved benchmark-027"
+    },
+    {
+      "installationId": "1a9d4570c6857bcc8bd08c0fd23cbdb2aa70378e8e01ba6aa0aecc1c65579aea",
+      "extensionId": "benchmark-006",
+      "digest": "a650780e0b8f45d4821c36305484a5844ce5577f9ea1a7be5dca5cc001ccd936",
+      "lastRun": 1796119165000,
+      "title": "Saved benchmark-006"
+    },
+    {
+      "installationId": "1be23a025cbc2e6468005050cbbf322e62c27d33878490cf3ac1ee31788881f8",
+      "extensionId": "benchmark-016",
+      "digest": "7b335d7febc298594881ac7551b490ab5b0e5ad3448a09814047e439f11cb811",
+      "lastRun": 1796119206320,
+      "title": "Saved benchmark-016"
+    },
+    {
+      "installationId": "1fa61a32cf3de78d771cd7000e782392f1d398729f13d70a0fec617c3229cd71",
+      "extensionId": "benchmark-034",
+      "digest": "e012b03d5260b7e8b7507b86f771862af4b1a48b93dee8da8cef66bc1a43beab",
+      "lastRun": 1796119276936,
+      "title": "Saved benchmark-034"
+    },
+    {
+      "installationId": "2985244bba3610823722f4fd00550753db73439dc2507a8dfa8d67cd61ccbcbd",
+      "extensionId": "benchmark-059",
+      "digest": "ce234e8e0f026b8c2c7011c2e2a03d576c403506d24721f7ab3a00d06373122d",
+      "lastRun": 1796119367990,
+      "title": "Saved benchmark-059"
+    },
+    {
+      "installationId": "2aca5f251e0cf340a0ac720f2bd87394dae5751f506c481930a926c8927b3507",
+      "extensionId": "benchmark-057",
+      "digest": "6458b7682b49bc1b97b5cc188e99d9a270a4b292555cc417cdc4431d67bb0170",
+      "lastRun": 1796119360837,
+      "title": "Saved benchmark-057"
+    },
+    {
+      "installationId": "30c681036edc89a69ceea4f144f104eaaefba32dd6fd240178cc3426b092a9d6",
+      "extensionId": "benchmark-047",
+      "digest": "74e646da226746a7696f063db1c205c044f6ae1bafd47dccc15372d187ac1dd1",
+      "lastRun": 1796119324657,
+      "title": "Saved benchmark-047"
+    },
+    {
+      "installationId": "3498dfcab7c44e57aa28ff2213505c3f59d7deaa1230e1448b788ca5f7b4c431",
+      "extensionId": "benchmark-051",
+      "digest": "7dc933afb20521195be4b51602450f4e435a29af69264595a5656aec60879353",
+      "lastRun": 1796119339506,
+      "title": "Saved benchmark-051"
+    },
+    {
+      "installationId": "398ba959ebdd101ba5577abba7357cdccb681f580bf29a546bd5b44ca2d2c3dc",
+      "extensionId": "benchmark-003",
+      "digest": "00ee24b1f47e058e2bf7abf4b43c35eaab13341b3e53337d1da03f522909cdf1",
+      "lastRun": 1796119152820,
+      "title": "Saved benchmark-003"
+    },
+    {
+      "installationId": "39b3c2123b01601d0d9376bfb1457983bac6a1345d92dcb0640b117df062c91b",
+      "extensionId": "benchmark-040",
+      "digest": "919e8533b7b84b0ba17df5a6095de3806c616e73d98e027f38fb5ab0d0c54c2c",
+      "lastRun": 1796119298872,
+      "title": "Saved benchmark-040"
+    },
+    {
+      "installationId": "3a96b502adbb37271c32a52f7eabe854cbf9d665c0caa009707ee05db3aa96b3",
+      "extensionId": "benchmark-028",
+      "digest": "a78fecfb1bd16fcc1b6e11e34a3967e5b75a610d4beb597d4a14fb00c8fc4d40",
+      "lastRun": 1796119254389,
+      "title": "Saved benchmark-028"
+    },
+    {
+      "installationId": "3b076acfa7ceea2c0c60c5c22791441d2db14946762d34d47ed83a6b678e074b",
+      "extensionId": "benchmark-036",
+      "digest": "ed66eb8be0d75387e3399fc033effd0a9b605773dcf02d199b4dcad1cf29861d",
+      "lastRun": 1796119284249,
+      "title": "Saved benchmark-036"
+    },
+    {
+      "installationId": "4350d3ba979f0050096994d270c67c4637f03fa08fbfe0842654936526b1d006",
+      "extensionId": "benchmark-007",
+      "digest": "06354e498dcc1729f09541c4bcb999cc4f9b80e589f6e856f0c691341fff053d",
+      "lastRun": 1796119169004,
+      "title": "Saved benchmark-007"
+    },
+    {
+      "installationId": "49fb18655c2c00bee6358708e2f6dbc29d18345a333806adb3b8cf0a0fed1668",
+      "extensionId": "benchmark-063",
+      "digest": "ac57e3fb9472d21b0c864d2102a527777dde2ed5b6e1c8f4e49c57f23cd6f222",
+      "lastRun": 1796119382210,
+      "title": "Saved benchmark-063"
+    },
+    {
+      "installationId": "5046ea8bdc74ea71c8b01f355a0e5f3201fb4e10a7d1952b02eb95cc35d3b784",
+      "extensionId": "benchmark-046",
+      "digest": "b88fc71f9741af6c6209977b3d59791805599453bd6085497538f4e985b9296a",
+      "lastRun": 1796119320929,
+      "title": "Saved benchmark-046"
+    },
+    {
+      "installationId": "5461ba30b595ea75597eee293fa3ea6dc6ee00bf82a32ca45cb90bc102ce0ee2",
+      "extensionId": "benchmark-043",
+      "digest": "4e9a1759c423ddd4e2940aa675ce5bf396dec2d0e23949eb634fe2a1e6ee2053",
+      "lastRun": 1796119309870,
+      "title": "Saved benchmark-043"
+    },
+    {
+      "installationId": "55b956d8fd8f7c53fd138e2a694a38b14d05045bbf7b04ec89258cbb591e09f9",
+      "extensionId": "benchmark-018",
+      "digest": "09bf5c1b747c12c06591fe7c8bcd42a3a83739e4844ccb0d269571d1fd3ef374",
+      "lastRun": 1796119213693,
+      "title": "Saved benchmark-018"
+    },
+    {
+      "installationId": "5dbea4f53f04866853deff9544e726d81820fdd6d714ab730282493a4e129761",
+      "extensionId": "benchmark-041",
+      "digest": "45e81ca6ab32a3e8b3bb6039909fa65c360398ab3254455e9366d4e279f0719b",
+      "lastRun": 1796119302527,
+      "title": "Saved benchmark-041"
+    },
+    {
+      "installationId": "63020950dca4ddceb21b43e8fca0e569bf39433260e19d2c8fbb240710a7ba67",
+      "extensionId": "benchmark-030",
+      "digest": "e73e73e3e53800cbdb8d51874b7fa6f015981b7e7fc492f5b6be2132038643eb",
+      "lastRun": 1796119262271,
+      "title": "Saved benchmark-030"
+    },
+    {
+      "installationId": "6385f2a453db77e19e5fd929c13f5d7468506f028e286e802436028ba9d5427c",
+      "extensionId": "benchmark-035",
+      "digest": "3b32670712f2ef6a3f8132832c91326f96a3ba19a0c534068b482de51f40cfde",
+      "lastRun": 1796119280584,
+      "title": "Saved benchmark-035"
+    },
+    {
+      "installationId": "697ec18e585fb10793b0ba85679ad36e0581e5cf0096f5e518e345d9c408d844",
+      "extensionId": "benchmark-009",
+      "digest": "b04aac1035a69f9f038b40eba0fc817c844de341de5f3aea5e1aacf044f2c229",
+      "lastRun": 1796119177355,
+      "title": "Saved benchmark-009"
+    },
+    {
+      "installationId": "6988635f4983829e160359462a801838a8d39400f3087117ae8d2c8e3cc81a07",
+      "extensionId": "benchmark-021",
+      "digest": "05a968ed0b78bcd90ebbcd123253430b769907056b1e85adbbb15bb55826d572",
+      "lastRun": 1796119224963,
+      "title": "Saved benchmark-021"
+    },
+    {
+      "installationId": "6e372db52265b033eeebbde2756e421fe0d8d755b484a50d4db54d81bac587f6",
+      "extensionId": "benchmark-012",
+      "digest": "13bb802536006394b98ad39d08c0bbf71afcbf5e21e1320f0a2f14df7d2adba4",
+      "lastRun": 1796119191291,
+      "title": "Saved benchmark-012"
+    },
+    {
+      "installationId": "7173958b04e80ad268d8948492f23ad8347eac90e3d9251edfbf63bcb20522dc",
+      "extensionId": "benchmark-017",
+      "digest": "01b645caf0e79b5068b195959e08d3787b06066418a67131a37eb48fca3e256b",
+      "lastRun": 1796119210001,
+      "title": "Saved benchmark-017"
+    },
+    {
+      "installationId": "74bafe4d43e16bf44aa57ec559c71a418922ebbbc1e485504481fc623eb3b390",
+      "extensionId": "benchmark-058",
+      "digest": "59d192d3732a3c1a26a5d996d7c062613b80e6c7031bf444eb522992569ea317",
+      "lastRun": 1796119364393,
+      "title": "Saved benchmark-058"
+    },
+    {
+      "installationId": "7dc72455cae63f4e7e13d11e88f415525a10d648f439b4b0d85af2d76f0b9903",
+      "extensionId": "benchmark-037",
+      "digest": "829637dfb0667a24623a371de7c8cd7f5c30411a1bdb70baedfeb671d945f35d",
+      "lastRun": 1796119287915,
+      "title": "Saved benchmark-037"
+    },
+    {
+      "installationId": "8183b45cd6ecc8967771230e56d032db4806030220fc24b54567ec844af8554c",
+      "extensionId": "benchmark-026",
+      "digest": "2d5cd44d495cbbc4c9d7fc069a500f2850acbd07e68cc9e3943e74e7a10877ff",
+      "lastRun": 1796119245678,
+      "title": "Saved benchmark-026"
+    },
+    {
+      "installationId": "871e1d2f5ea4c2a224b16f39afce43d34b664dce6f7ee6dc00c4d8253b37d6d7",
+      "extensionId": "benchmark-008",
+      "digest": "ae401fe223d0e4ee25ae82f447c41c338e9b7b8566d2859f0ecc87298a44ae8d",
+      "lastRun": 1796119173174,
+      "title": "Saved benchmark-008"
+    },
+    {
+      "installationId": "87a42204d45f9c56c3b7d61978704a8fd78620f286b5326536a78d3323b9e304",
+      "extensionId": "benchmark-000",
+      "digest": "94b47a9e5b2ec4ae1452045264ed74c2d0af5bec34b9ce3d8a4a919f5f07e04d",
+      "lastRun": 1796119140725,
+      "title": "Saved benchmark-000"
+    },
+    {
+      "installationId": "8c3c26e5a909f416ea558aecb58097771d561a0fee32fdcc1c12e71fa3f78aab",
+      "extensionId": "benchmark-049",
+      "digest": "ff6002746d79b8f1a5c7c36bc1d0dbb9751f383d52e7f9d0126299b8bb302e5f",
+      "lastRun": 1796119332105,
+      "title": "Saved benchmark-049"
+    },
+    {
+      "installationId": "8fd17f76f09c430f2f7eb33e1f1938f4662905a9d0d6f46fdba6a11629a1fbdd",
+      "extensionId": "benchmark-045",
+      "digest": "f4bd6fe37f41c1558d25184c1ff3a4f299fe8caeffaa41ec9ecce78735fa1ff3",
+      "lastRun": 1796119317215,
+      "title": "Saved benchmark-045"
+    },
+    {
+      "installationId": "98fd00e6ff091898e2b9df5e81d303e65c0f10d8f64be0c93d702b2ac39c2c1c",
+      "extensionId": "benchmark-056",
+      "digest": "b897ab8124ecae43f27633af36d3f7694685039721195150f5a3f66aba3a1ab1",
+      "lastRun": 1796119357287,
+      "title": "Saved benchmark-056"
+    },
+    {
+      "installationId": "9d8da8f38ed5dca155d313935ec21f583bb969dd5dbc5f70ea9ad3ebbcc27a28",
+      "extensionId": "benchmark-038",
+      "digest": "ae864c7e7b0009bcbc367d0393c22be5794bd0c46544bd915b8eb43bb79b7913",
+      "lastRun": 1796119291573,
+      "title": "Saved benchmark-038"
+    },
+    {
+      "installationId": "a0fd21d3de1f9f8a4b90e5ce44a2c1a5adf451e2244b26858b48daa0518f2f90",
+      "extensionId": "benchmark-004",
+      "digest": "769bcac04abf02fa2b1e437d5abdb95dbd5201a884420a8feeccc6001e8ee1a9",
+      "lastRun": 1796119156830,
+      "title": "Saved benchmark-004"
+    },
+    {
+      "installationId": "a4b2439ae935538e539af23efeb6c7e7e60aaf5b2acf989c1f20dddf7b942f27",
+      "extensionId": "benchmark-032",
+      "digest": "d7f5f1828b5c944adb55b7431856eba71116c7d38ec610d1bd009139a8a4a413",
+      "lastRun": 1796119269626,
+      "title": "Saved benchmark-032"
+    },
+    {
+      "installationId": "a5219e30da5f46320918b17ea6d4503d46a6449b115ef3c25673f4ec396ae5bc",
+      "extensionId": "benchmark-033",
+      "digest": "0c28393eba21d0f0aa830887e629cd6c9b1c6ff8df0765541f28f375497d3c6d",
+      "lastRun": 1796119273254,
+      "title": "Saved benchmark-033"
+    },
+    {
+      "installationId": "a6772b5f37d7e0dfd4f9f413c1928fc385308852c639f62d026e6d22bcbc2944",
+      "extensionId": "benchmark-019",
+      "digest": "1d9376bc450727f8d11ad86430d7f693148c4ebc942e4ca5cd3ff6dbbd1edb92",
+      "lastRun": 1796119217501,
+      "title": "Saved benchmark-019"
+    },
+    {
+      "installationId": "a8cf8f493fa53922c422807c628d2283948281bcca313c8289cb5d98288ecffc",
+      "extensionId": "benchmark-023",
+      "digest": "fee33d98116762c0ffbe1c258dc9cf7fbb3a1c2087a4f6a3e71d7d7872fc5233",
+      "lastRun": 1796119232672,
+      "title": "Saved benchmark-023"
+    },
+    {
+      "installationId": "adf5c5698370a9211675926abc57f04f7a746a88c68be96391e095a09d99c06c",
+      "extensionId": "benchmark-029",
+      "digest": "3fa5cc9d94cd96c1e743575eb363e9d480bfd7715118d07eeaf1fc01b1ae7677",
+      "lastRun": 1796119258550,
+      "title": "Saved benchmark-029"
+    },
+    {
+      "installationId": "aebd88d04656dd240286354cca5574f076b17f1fcd1c4d72165c44e73f1f34ec",
+      "extensionId": "benchmark-048",
+      "digest": "848ba36c4d0bf039c10c00503cadfffe84aef69d3aa7d40f3307d4a913d9b283",
+      "lastRun": 1796119328372,
+      "title": "Saved benchmark-048"
+    },
+    {
+      "installationId": "aecf7e958a8bcbdfc41a010f7169e9f22932a56caf325154d71ceb385ab5d906",
+      "extensionId": "benchmark-050",
+      "digest": "3ecd817ca28051766bdf21e0a246d69ff274c740f2fc1ff93eaef864b64191e6",
+      "lastRun": 1796119335846,
+      "title": "Saved benchmark-050"
+    },
+    {
+      "installationId": "b3bd53755030a1d259f59eebcfd9bb4f9de6038251fcda523e2a6f6c00d99562",
+      "extensionId": "benchmark-001",
+      "digest": "70c0db1c347f837f3dfd06f5d48a0414abc17ebc5ce08e76d4b54dd2ba15941e",
+      "lastRun": 1796119144773,
+      "title": "Saved benchmark-001"
+    },
+    {
+      "installationId": "b5dfa5f56e4f3887dda01020f454a0653f67d6122b53632bd622fa31fbbb2756",
+      "extensionId": "benchmark-025",
+      "digest": "2747ffb335812a4780b38b87200991e2d328bf6c4bfb20ce52c86bac8c07f034",
+      "lastRun": 1796119241408,
+      "title": "Saved benchmark-025"
+    },
+    {
+      "installationId": "b6192e139160269de4d4c8772bd05d1e1b34b6b84fd90afe622ae59c5f995ec3",
+      "extensionId": "benchmark-011",
+      "digest": "41c7ce273aac6a0d7a836f0394803d43cc6a36dbd633f3112de4802ba91a7e91",
+      "lastRun": 1796119186812,
+      "title": "Saved benchmark-011"
+    },
+    {
+      "installationId": "b898e98052069ab911a552851ff70f35ba1b4999cc0108779ac6167c5ed591c2",
+      "extensionId": "benchmark-054",
+      "digest": "c68f34c78a883a144775327b189debf4a47870372539a7ac96f418efbe813f06",
+      "lastRun": 1796119350228,
+      "title": "Saved benchmark-054"
+    },
+    {
+      "installationId": "bc587c6489c6fcbacacafa9e1aac7d694be80c0b301d96e4434a5d1d131ad9bf",
+      "extensionId": "benchmark-060",
+      "digest": "98e72f19393da72b62ff7d04967ef0573c205ddbc535894f33dbd336dcc358b5",
+      "lastRun": 1796119371536,
+      "title": "Saved benchmark-060"
+    },
+    {
+      "installationId": "cf1eab02870a556654a9bcdaadc32113e8ce7923cc6191de5e645c6d3c3cae6d",
+      "extensionId": "benchmark-061",
+      "digest": "ed18a7382a57dcbd8368dacf8158772ea524803c09251f9b44c52078610b8500",
+      "lastRun": 1796119375086,
+      "title": "Saved benchmark-061"
+    },
+    {
+      "installationId": "d226e5fe49265339e2865d2d4b03239a879c6eae63de5718dc8b24ffb29ab1c5",
+      "extensionId": "benchmark-022",
+      "digest": "86c473338e3ba59801f95df18cc99e86582ff986fb7ec249a87b9b847351cbae",
+      "lastRun": 1796119228663,
+      "title": "Saved benchmark-022"
+    },
+    {
+      "installationId": "d2e6f12ab5fcf1ef4ee0a41da73a0ac9c5981674c16408f3f8cc799d765b6648",
+      "extensionId": "benchmark-042",
+      "digest": "647a1d6babf53ed6582861ed13e09b4e38c2190b200bc27a0a53b0cc389e687d",
+      "lastRun": 1796119306204,
+      "title": "Saved benchmark-042"
+    },
+    {
+      "installationId": "d9de2f11e1b2f3554fc49b23ad8a079f2652a6acaa8ed505a7a849a96d18c2eb",
+      "extensionId": "benchmark-055",
+      "digest": "3909e0180873f11c76ccf9c33000fdd0796d5e8b30a9dd3e35726369386606a6",
+      "lastRun": 1796119353762,
+      "title": "Saved benchmark-055"
+    },
+    {
+      "installationId": "db6db8c1528e6d8f1b4321ecd300b38297d8f456d0adf11d109e0f002a258696",
+      "extensionId": "benchmark-010",
+      "digest": "20da0169b38c06f1d55445d163c879c9c12f0507cfbd9009ec6221f621238bc0",
+      "lastRun": 1796119182003,
+      "title": "Saved benchmark-010"
+    },
+    {
+      "installationId": "de247ed858d474cf624074391bc62b9d2fd9946bc5a6aca114647c36fadcd81d",
+      "extensionId": "benchmark-020",
+      "digest": "85362cde6a2a27c53f89163ccec0cb2a5eaa85e79e6aa41142ddddb4ab779e71",
+      "lastRun": 1796119221232,
+      "title": "Saved benchmark-020"
+    },
+    {
+      "installationId": "df74eccbf37e6b1ad192ccf72830e95d5c38a53b4dad1970f520da6435d7d577",
+      "extensionId": "benchmark-015",
+      "digest": "99f35aa3574c1f4108e410c894b83edf3c6b937d080ef2854df639b10d139302",
+      "lastRun": 1796119202618,
+      "title": "Saved benchmark-015"
+    },
+    {
+      "installationId": "e02dbcad4a006779ecee21f06f60596ea489e573cf52575510aa1b4b1d1e61b4",
+      "extensionId": "benchmark-044",
+      "digest": "7103030feadab10de26de14d236f3b9269ee744dccbcdba33ede360b82ad47a0",
+      "lastRun": 1796119313514,
+      "title": "Saved benchmark-044"
+    },
+    {
+      "installationId": "e3d440f8b7e6ac67c4bf2ad1174bf86e9e09b8001466f8d9d7f767937cba2052",
+      "extensionId": "benchmark-053",
+      "digest": "f84f7e7d1dc9997c8d95a28c7308539059513d232b6131325f96d683b39e7dad",
+      "lastRun": 1796119346661,
+      "title": "Saved benchmark-053"
+    },
+    {
+      "installationId": "e7544362cd4c9bd15540e8ea1a71b876b52097f96598bd3a42a8faa8a3af050b",
+      "extensionId": "benchmark-024",
+      "digest": "e92834b973c37b2d7e631ec0fbd06b74288388a03d123957f35f0bdd48dda12f",
+      "lastRun": 1796119237059,
+      "title": "Saved benchmark-024"
+    },
+    {
+      "installationId": "ef9939b74956e5fff663abe8dcf2cb9e1f3293d9424272796f61ce6c4e0764ce",
+      "extensionId": "benchmark-013",
+      "digest": "018aa8ca6fb5a173d3514454857d3aa93f4a384eb03f5339ae4bc656326ce2ae",
+      "lastRun": 1796119195129,
+      "title": "Saved benchmark-013"
+    },
+    {
+      "installationId": "f0eb2f253f23f7af618164436db43c84fccad185633a7ce8fe9e8d453b3d5be5",
+      "extensionId": "benchmark-052",
+      "digest": "73e26274ca298590a6398ed95da70bfa27bdb46b08238dae9493fa00a28b8503",
+      "lastRun": 1796119343081,
+      "title": "Saved benchmark-052"
+    },
+    {
+      "installationId": "f696dbb077c656594daab2fdcebd6e1195cc4a7c86727dabef39e20d502234a3",
+      "extensionId": "benchmark-039",
+      "digest": "d89c9ac1e3a43b060dde27550d806d212318580a23613aa9c0656023c3ed7008",
+      "lastRun": 1796119295215,
+      "title": "Saved benchmark-039"
+    },
+    {
+      "installationId": "f6a8530e535bc26cca2b4e761d765962573c042e1261eda1ebdcdb78f27ebb51",
+      "extensionId": "benchmark-014",
+      "digest": "7ab2b91dffde7902eb5d03e940642afa65b5b02b17b0652ba02f51b9e22a61fd",
+      "lastRun": 1796119198932,
+      "title": "Saved benchmark-014"
+    },
+    {
+      "installationId": "f6c6c37c6ed6ce22cc29490c2e9ae3aca4cc0da8875a1c1c732f354b54a90921",
+      "extensionId": "benchmark-002",
+      "digest": "bc3dc1b519d38d0d61517c1db56e954cc4892cea25b9f34a020c40cec9610eea",
+      "lastRun": 1796119148806,
+      "title": "Saved benchmark-002"
+    },
+    {
+      "installationId": "fdae80c47d64c2fc5094ff4cd17ecacbe1bdb90ca839fe09174670fc42dc721f",
+      "extensionId": "benchmark-031",
+      "digest": "501e95ac5a0f96bbd1102ec029d264c70fb8a4fcdb9104c4560d1d05e61e772b",
+      "lastRun": 1796119265946,
+      "title": "Saved benchmark-031"
+    }
+  ],
+  "localRuntimeStarted": false,
+  "sourceStatePin": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "bytes": 1225535,
+    "sha256": "96223820439b0bb6c4401454ef86fe4ec5b4ea9ad8e21414ab2f7decaa85797e"
+  }
+}

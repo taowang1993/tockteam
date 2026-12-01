@@ -1,0 +1,599 @@
+{
+  "phase": "full-saved-menu-normal-startup",
+  "configDigest": "33fbc2669332c1c3b04c0e9b63eb5f3f011b4b3eec3672bd37cd10b9d3fb6aa9",
+  "worker": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-roster-startup.mjs",
+  "workerSha256": "ceba1bc739ede2bf3417c567c01671629d1fe0f9384d4e1d61a9b78778891321",
+  "arguments": [
+    "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/startup-launch.json",
+    "caf54c07b83cc11c09be437dedee748fa2723acdbf79ea174ae291d39c723e52"
+  ],
+  "started": "2026-12-01T10:06:07.032Z",
+  "ended": "2026-12-01T10:07:24.816Z",
+  "folder": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-full-saved-menu-normal-startup-qOywMz",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-zTJ2AO",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 81,
+  "actors": [
+    {
+      "pid": 23679,
+      "ppid": 23670,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:07 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 23979,
+      "ppid": 23679,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:06:40 2026",
+      "program": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop"
+    },
+    {
+      "pid": 23987,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:40 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 23995,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:41 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24003,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:41 2026",
+      "program": "(ioreg)"
+    },
+    {
+      "pid": 24024,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24046,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:43 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 24069,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:45 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 24086,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:46 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24109,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:47 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24111,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:47 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 24129,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:48 2026",
+      "program": "(ioreg)"
+    },
+    {
+      "pid": 24150,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:49 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24167,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:50 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24190,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:51 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 24207,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:52 2026",
+      "program": "(ioreg)"
+    },
+    {
+      "pid": 24225,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:53 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24228,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:54 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24247,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:55 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24269,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24290,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24311,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:58 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 24330,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:06:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24349,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:00 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24371,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24392,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:02 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24395,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:03 2026",
+      "program": "/usr/sbin/lsof"
+    },
+    {
+      "pid": 24397,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:03 2026",
+      "program": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper"
+    },
+    {
+      "pid": 24399,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:03 2026",
+      "program": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper"
+    },
+    {
+      "pid": 24403,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:03 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 24406,
+      "ppid": 23979,
+      "pgid": 24406,
+      "start": "Tue Dec  1 18:07:03 2026",
+      "program": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 24409,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:03 2026",
+      "program": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer)"
+    },
+    {
+      "pid": 24413,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:03 2026",
+      "program": "<defunct>"
+    },
+    {
+      "pid": 24420,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24421,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24425,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:03 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 24427,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:04 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 24429,
+      "ppid": 23979,
+      "pgid": 24429,
+      "start": "Tue Dec  1 18:07:04 2026",
+      "program": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 24450,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:04 2026",
+      "program": "<defunct>"
+    },
+    {
+      "pid": 24456,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24462,
+      "ppid": 23979,
+      "pgid": 24462,
+      "start": "Tue Dec  1 18:07:05 2026",
+      "program": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 24471,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:05 2026",
+      "program": "/usr/sbin/lsof"
+    },
+    {
+      "pid": 24486,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24513,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:07 2026",
+      "program": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer)"
+    },
+    {
+      "pid": 24529,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:07 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 24530,
+      "ppid": 24529,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:07 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 24540,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:08 2026",
+      "program": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer)"
+    },
+    {
+      "pid": 24541,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:08 2026",
+      "program": "(TockTeam Desktop)"
+    },
+    {
+      "pid": 24542,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:08 2026",
+      "program": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/output/mac-arm64/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer)"
+    },
+    {
+      "pid": 24543,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:08 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 24544,
+      "ppid": 24543,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:08 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 24562,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24579,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 24618,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:12 2026",
+      "program": "(ioreg)"
+    },
+    {
+      "pid": 24622,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:12 2026",
+      "program": "(mdfind)"
+    },
+    {
+      "pid": 24840,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:12 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24841,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:12 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24842,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:12 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24843,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:12 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24844,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:12 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24846,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:12 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24847,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:12 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24848,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:12 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24946,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24947,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24948,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24949,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24950,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24951,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24952,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 24953,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 25050,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "<defunct>"
+    },
+    {
+      "pid": 25053,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "<defunct>"
+    },
+    {
+      "pid": 25146,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 25147,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 25148,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 25149,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 25150,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 25151,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 25152,
+      "ppid": 23979,
+      "pgid": 23979,
+      "start": "Tue Dec  1 18:07:13 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 25166,
+      "ppid": 23679,
+      "pgid": 23679,
+      "start": "Tue Dec  1 18:07:14 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-full-saved-menu-normal-startup-qOywMz/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-full-saved-menu-normal-startup-qOywMz/stderr.log"
+}

@@ -1,0 +1,148 @@
+{
+  "schema": "tockteam-current-signed-64-menu-ordinary-startup/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "authorization": "owned inactive test on a locked Mac",
+  "sourceRelease": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/signed-package.json",
+    "bytes": 7140,
+    "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+  },
+  "packageArchive": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37361910,
+    "sha256": "5456a63e8df4d934de238df8aeb7405441fc6fa782dfb80baedad0a80b03a3d4",
+    "headerSha256": "f0ae7627c2af9f573a8891aba62e51611444451321d2e42ed04c9a9556d52ca3"
+  },
+  "originalTerminal": {
+    "sessionId": 67289,
+    "chunkId": "c8bc1c",
+    "exitCode": 0,
+    "consumed": true
+  },
+  "actualStartupSchedulingVerified": true,
+  "explicitRestoreInvocation": false,
+  "menusRestored": 64,
+  "observedRunningExtensionWorkers": 0,
+  "clickCallbacks": 0,
+  "trackingCallbacks": 0,
+  "noGlobalInput": true,
+  "physicalShortcutsVerified": false,
+  "physicalMenuTrackingVerified": false,
+  "screenLockedBeforeAndAfter": true,
+  "focusObservations": [
+    0,
+    0
+  ],
+  "restored": {
+    "readyToFirstCreateMs": 3249,
+    "readyToLastButtonMs": 3388,
+    "firstCreateToLastButtonMs": 139,
+    "maximumEventLoopGapMs": 502.8187079999998,
+    "observationWallMs": 3950.6329160000005,
+    "sampleIntervalMs": 8,
+    "tailMs": 500,
+    "cpuMicros": {
+      "user": 2225434,
+      "system": 1843499
+    }
+  },
+  "normalQuit": true,
+  "nativeHandlesClosed": 64,
+  "observedActors": 81,
+  "ownedGroupRetired": true,
+  "roster": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "8c661ef0243b1eaf3a0aaf6d7e6998f4c4377818bf81e8cb750debc93b0363e1",
+    "files": 25415,
+    "directories": 329,
+    "bytes": 3292041188,
+    "symlinks": 0
+  },
+  "identityPreservingRelocation": true,
+  "rosterFileContentsUnchanged": true,
+  "privateProfileRemoved": true,
+  "detachedCopyRemoved": true,
+  "signedSourcePreserved": true,
+  "defaultHandlersMatched": true,
+  "evidence": {
+    "startup-timing.json": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/evidence/startup-timing.json",
+      "bytes": 24914,
+      "sha256": "dac2d2bbd4843c5443408294d416b1c453af61e41791b7f8f3c1f8789e6f293e"
+    },
+    "startup-host.json": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/evidence/startup-host.json",
+      "bytes": 17399,
+      "sha256": "f82a9df7177a0b801a7d8b56c012c00af1c0883c921025354042e7fe625fdf2f"
+    },
+    "placement.json": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/evidence/placement.json",
+      "bytes": 442,
+      "sha256": "41c51402718f708824f0b2608223db04385ff06b19c5f368641f4b1a5e1ebf95"
+    },
+    "normal-quit.json": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/evidence/normal-quit.json",
+      "bytes": 46468,
+      "sha256": "53ead26b8f1f468b0f238da0b86cb47973d9d446970e060e6959a4fd9ac945f3"
+    },
+    "normal-quit-arm.json": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/evidence/normal-quit-arm.json",
+      "bytes": 998,
+      "sha256": "49907d07cd05d5421805d3873c4693baab79be3023f0c7d9dba03056e5d29151"
+    },
+    "processes.json": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/evidence/processes.json",
+      "bytes": 15107,
+      "sha256": "4851402f2ce2dcb2dbbdf0269193f03608eba9c538dd5723111ba8ccccadd31e"
+    },
+    "admission.json": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/evidence/admission.json",
+      "bytes": 3809,
+      "sha256": "caf54c07b83cc11c09be437dedee748fa2723acdbf79ea174ae291d39c723e52"
+    },
+    "profile-setup.json": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/evidence/profile-setup.json",
+      "bytes": 26041,
+      "sha256": "6f938ad0dd8b7c83c9a0e2a589f649b4d5170ab41085eac3c36619bcb68ec2a3"
+    },
+    "detached-package.json": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/evidence/detached-package.json",
+      "bytes": 3035,
+      "sha256": "deb09d55c312c8f1af2e1d4e0c0faaeaf1220cb35823355fe0f7799f01335809"
+    },
+    "prelaunch-roster-processes.json": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/evidence/prelaunch-roster-processes.json",
+      "bytes": 1336,
+      "sha256": "f60ac8d372fc69191739c5990791a7ffba99c71d259aa1c997aee09aa1c47b18"
+    },
+    "prelaunch-copy-processes.json": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/evidence/prelaunch-copy-processes.json",
+      "bytes": 2094,
+      "sha256": "b4a800809b1f4aa57d23be7a2909396a4dafe320494c55932f7c286ea45fe14f"
+    },
+    "prelaunch-profile-processes.json": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/evidence/prelaunch-profile-processes.json",
+      "bytes": 1724,
+      "sha256": "efbae5d149c3adc9f20e259d45158acc287d33d6d870509d23137369c35c8531"
+    },
+    "profile-precheck-recovery.json": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/evidence/profile-precheck-recovery.json",
+      "bytes": 365,
+      "sha256": "d3a570fa23f5951b4af970585dc5cc28bb53e142a296ba2c36813af61455e036"
+    },
+    "native-close-receipts.json": {
+      "path": ".beads/reports/2026-12-01-raycast-64-menu-ordinary-startup/evidence/native-close-receipts.json",
+      "bytes": 215802,
+      "sha256": "ad7e0ca43379119c491ab5b678519506e75d9a9a14c52d5a0c3ba32bc560b679"
+    }
+  },
+  "wholeGoalComplete": false,
+  "archivedOriginalProofSha256": "14c6489fd276d7278e199d4a9a46c8f2d9960cabd9b585204fdd1a25756196f7",
+  "historicalControllerReceipt": "dadfb8ba",
+  "historicalStandaloneGapMs": 735.324,
+  "separateScheduledRefreshReceipt": "908f539a",
+  "normalReleaseSigningVerified": false,
+  "itemsClosed": 0
+}

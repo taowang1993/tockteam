@@ -1,0 +1,81 @@
+{
+  "lease": "36a8f6679fc61433df38980959050ceb",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "foregroundAuthorized": false,
+  "inactiveOnly": true,
+  "lockedAtAdmission": true,
+  "archiveSha256": "5456a63e8df4d934de238df8aeb7405441fc6fa782dfb80baedad0a80b03a3d4",
+  "nativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+  "worker": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-roster-startup.mjs",
+    "bytes": 12254,
+    "sha256": "ceba1bc739ede2bf3417c567c01671629d1fe0f9384d4e1d61a9b78778891321"
+  },
+  "observer": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/observe-roster-startup.mjs",
+    "bytes": 4202,
+    "sha256": "348e66d98027b778fb3638a0ef62de66d0460585f5a42bba4affcddcc797bfc8"
+  },
+  "helpers": [
+    {
+      "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/installed-matrix/driver/scripts/launcher-packaged-smoke.mjs",
+      "bytes": 86484,
+      "sha256": "0fcd26c054fad28635de23e82c48aef73e90ae9b0df43f3290d8567ad3128837"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/installed-matrix/driver/scripts/tocktutor-installed-proof.mjs",
+      "bytes": 35465,
+      "sha256": "9ad973ad223fa6adac767f98539e96acd8fe4d794ee8d21a96bab933228df2ff"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/installed-matrix/driver/scripts/trusted-raycast-process.mjs",
+      "bytes": 14563,
+      "sha256": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-menu-startup.noindex-jWCwBV/menu-retirement-current.mjs",
+      "bytes": 53934,
+      "sha256": "09872e6f8dbfc50618869302e38589cde221b230c181460a6b460d97332c22d2"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/matrix-runtime-supervisor.mjs",
+      "bytes": 5772,
+      "sha256": "9db8228532a50d99aedcf16465b5dac4b23630f7f1a8775c60ba945e4be5b31f"
+    }
+  ],
+  "profileSetup": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/profile-setup.json",
+    "bytes": 26041,
+    "sha256": "6f938ad0dd8b7c83c9a0e2a589f649b4d5170ab41085eac3c36619bcb68ec2a3"
+  },
+  "setupTerminal": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/run-stage-adopt-startup-profile-T1YM3p/session.json",
+    "bytes": 1724,
+    "sha256": "efbae5d149c3adc9f20e259d45158acc287d33d6d870509d23137369c35c8531"
+  },
+  "detached": {
+    "path": "/private/var/tmp/tockteam-64-menu-startup.noindex-bGJER4/verification-package.noindex-W4Zozx/package-result.json",
+    "bytes": 3035,
+    "sha256": "deb09d55c312c8f1af2e1d4e0c0faaeaf1220cb35823355fe0f7799f01335809"
+  },
+  "handlerObserver": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/scheme-handler-receipts.noindex-Gpfnox/scheme-handlers",
+    "bytes": 96064,
+    "sha256": "22e63708c39b60612c71d2ac9d7252b9c9fadfc8044f463b4c1ff9ecf6dd45c7"
+  },
+  "handlersBefore": {
+    "tockteam": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    }
+  },
+  "stateBefore": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "bytes": 1225535,
+    "sha256": "96223820439b0bb6c4401454ef86fe4ec5b4ea9ad8e21414ab2f7decaa85797e"
+  }
+}
