@@ -1,0 +1,4 @@
+Scope: all 18 workspace projects
+? Verifying lockfile against supply-chain policies (1204 entries)...
+✓ Lockfile passes supply-chain policies (1204 entries in 5.4s)
+Done in 5.6s using pnpm v11.21.0

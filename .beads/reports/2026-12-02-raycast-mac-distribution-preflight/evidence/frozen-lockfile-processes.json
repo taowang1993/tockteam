@@ -1,0 +1,43 @@
+{
+  "phase": "mac-frozen-lock-online",
+  "configDigest": "48829dec862509df62c86b36c17ea0bba5ad50100d762178ed39de62430ecd9d",
+  "worker": "/private/var/tmp/tockteam-frozen-lock.noindex-StMeZbzn/frozen-lock-check.mjs",
+  "workerSha256": "4eb8ce5d73411117acbaf3b88d9cbd2437b37cfcc4672b77263bac89a46524eb",
+  "arguments": [],
+  "started": "2026-12-01T18:40:02.374Z",
+  "ended": "2026-12-01T18:40:08.365Z",
+  "folder": "/private/var/tmp/tockteam-frozen-lock.noindex-StMeZbzn/run-mac-frozen-lock-online-775eyb",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-yDKJia",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 41966,
+      "ppid": 41957,
+      "pgid": 41966,
+      "start": "Wed Dec  2 02:40:02 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 41969,
+      "ppid": 41966,
+      "pgid": 41966,
+      "start": "Wed Dec  2 02:40:02 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-frozen-lock.noindex-StMeZbzn/run-mac-frozen-lock-online-775eyb/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-frozen-lock.noindex-StMeZbzn/run-mac-frozen-lock-online-775eyb/stderr.log"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "tockteam-frozen-signing-lock-check/v1",
+  "source": "f9022a0dd0e61ffb44310f12ecaf429aa5e18492",
+  "pnpmVersion": "11.21.0",
+  "manifestHashes": {
+    "pnpm-lock.yaml": "ca9ecc08ce6c7982db74a69987fa25a30e7cadfdd285400a1fe35466509c2da4",
+    "pnpm-workspace.yaml": "7255e7d42f3e5b3f9406ba7f5eddfec91523d96ccc56aea9274cb322c0c90eb0",
+    "patches/@electron__osx-sign@1.3.3.patch": "719d95d25ac188cdd8d6e65432cdf944eff59e4e71150d8055616186535bc245"
+  },
+  "registry": "https://registry.npmjs.org/",
+  "command": [
+    "install",
+    "--lockfile-only",
+    "--frozen-lockfile",
+    "--ignore-scripts",
+    "--registry=https://registry.npmjs.org/",
+    "--network-concurrency=16",
+    "--fetch-retries=1",
+    "--fetch-retry-mintimeout=500",
+    "--fetch-retry-maxtimeout=2500",
+    "--fetch-timeout=20000",
+    "--store-dir=(isolated)",
+    "--reporter=append-only"
+  ],
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "lockfileFrozenCheckPassed": true,
+  "supplyChainPolicyPassed": true,
+  "policyEntryCount": 1204,
+  "nodeModulesCreated": false,
+  "graphBytesUnchanged": true,
+  "auditSummary": [
+    "Scope: all 18 workspace projects",
+    "? Verifying lockfile against supply-chain policies (1204 entries)...",
+    "✓ Lockfile passes supply-chain policies (1204 entries in 5.4s)"
+  ]
+}

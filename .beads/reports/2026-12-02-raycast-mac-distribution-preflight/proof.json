@@ -117,5 +117,24 @@
   },
   "lockGraphResolved": true,
   "frozenLockInstallVerified": false,
-  "itemsClosed": 0
+  "itemsClosed": 0,
+  "frozenLockfileVerified": true,
+  "frozenLockSupplyChainEntries": 1204,
+  "frozenLockCheck": {
+    "receipt": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/frozen-lockfile-policy-check.json",
+      "sha256": "377e3e564cee58b7bad4ae490e0e8cc6f06d411d2a0b6b950482ff560ba72820",
+      "bytes": 1308
+    },
+    "transcript": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/frozen-lockfile-policy-check.log",
+      "sha256": "6a0e87f1b7adb0a70776330d9e1944bab642abd712929a686f8f4642d2c01e62",
+      "bytes": 200
+    },
+    "processes": {
+      "path": ".beads/reports/2026-12-02-raycast-mac-distribution-preflight/evidence/frozen-lockfile-processes.json",
+      "sha256": "1286293d3eb28dfc270b5cc84e752216a5add275bd25e01cf214a276d3cc2290",
+      "bytes": 1538
+    }
+  }
 }
