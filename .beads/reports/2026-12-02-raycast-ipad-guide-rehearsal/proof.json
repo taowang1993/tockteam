@@ -1,0 +1,146 @@
+{
+  "schema": "tockteam-combined-ipad-guide-rehearsal/v1",
+  "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "previous": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-picker-dd11.noindex-NBPC3uSD/verified-stage.json",
+    "sha256": "a062718c31d956d9a14da2c2d4a5aad65cfdda745ed8b42ca05a49ef95d9d213",
+    "bytes": 6238
+  },
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-ipad-dd11.noindex-qyXt2a/verification-package.noindex-wraToN/package-result.json",
+    "bytes": 2999,
+    "sha256": "201f5b5d27b075ea28f5536a3d9171101847a9a01b559d04bae16c221c7a40d9"
+  },
+  "revision": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+  "guide": {
+    "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/keyboard-focus-on-ipad.md",
+    "bytes": 2280,
+    "sha256": "d05dd69a9e1f1cbf67193d8db3f80cf1c04f94ab05884721b019822304b51fe2"
+  },
+  "stage": {
+    "path": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/verified-stage.json",
+    "bytes": 6194,
+    "sha256": "9ab7506e7cadcacc9d6ca362033b435293ed1991e052ba89018f64212640549f"
+  },
+  "ready": {
+    "path": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/verified-combined-ipad-picker-preparation.json",
+    "bytes": 3486,
+    "sha256": "d1d4c8d9d451b92bc7bd7f6e58ceeaa957ebfac3d4fbfb4b28148813108b5f39"
+  },
+  "configuration": {
+    "path": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/keyboard-live-config-verified-guide.json",
+    "sha256": "74fd723822b617b33ef3b1161649e26a8df2481cc7ce3534a42e14cc8bfc2889",
+    "bytes": 5626
+  },
+  "red": 1,
+  "pickerCases": 6,
+  "interruptedReadbackCases": 12,
+  "scope": "owned-headless-browser-and-file-readback",
+  "rehearsedObservations": 17,
+  "appLaunched": false,
+  "physicalKeysObserved": false,
+  "nativeCalendarObserved": false,
+  "itemsClosed": 0,
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/report.md",
+    "bytes": 1427,
+    "sha256": "8e6bdb38c1f614d1bc0eace318a59933e3e008d20a021c27ec3ea82325652144"
+  },
+  "readback": {
+    "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/ipad-step-readback.mjs",
+    "bytes": 15255,
+    "sha256": "be189133d87860ffead63accbb9f6bb918f793423eeeb2e8c0644ab9cd1a72d2"
+  },
+  "attachments": [
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/rehearsal.json",
+      "bytes": 4992,
+      "sha256": "2633f6e91d7489b226f8ca0acdf05838baec80bc551997958d91ebfd4a098dcb"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/browser-processes.json",
+      "bytes": 889,
+      "sha256": "57ead4f2e8fb62c317751e26995494c1fea49c13056dfce449afb879ad8b0356"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/original-single-escape.json",
+      "bytes": 2111,
+      "sha256": "3c7ae22a3f0e74ece0cb72534b49a22ecf1194dcc507dbb56afc452eeaeee658"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/delayed-render.json",
+      "bytes": 4511,
+      "sha256": "58adcfca6c60538b5f81fa39c8e5e9917086026380a9e05969b80041d56a89e2"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/observed-callbacks.json",
+      "bytes": 8300,
+      "sha256": "d96974a46ab7bcb3bf3e8cbca208b587986532b03b87dbd1af950861782794cf"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/check-combined-guide.mjs",
+      "bytes": 28968,
+      "sha256": "7a41dc6d5db42aa622d47f736e71fcfe367ea7662aa661954ebb8da76fd6d6cc"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/picker-keyboard-observer.mjs",
+      "bytes": 6351,
+      "sha256": "31044c1f46bb5c3edc83b1bd299efe43e10c631a49d3c5cb088e5e5d6530b410"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/picker-keyboard-observer.test.mjs",
+      "bytes": 9698,
+      "sha256": "6ccbcba749266a0735abbd14087de413c26116ef9425ef1180967b246b188136"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/picker-delay-red.tap.gz",
+      "bytes": 902,
+      "sha256": "f908886e77fca8377e3134da46b3879f3d6386af95149fdf365ae7ed74d267f7"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/picker-delay-green.tap.gz",
+      "bytes": 497,
+      "sha256": "ab006e159cc17d038431511b589bd75aec9d8ad01a0eac07df364b6aa8f8a5d6"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/interrupted-readback.tap.gz",
+      "bytes": 806,
+      "sha256": "75d87ced5d1dcc00cf751a096d6b90329159daae3caa23950ed4238221a0f026"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/verified-stage.json",
+      "bytes": 6194,
+      "sha256": "9ab7506e7cadcacc9d6ca362033b435293ed1991e052ba89018f64212640549f"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/readiness.json",
+      "bytes": 3486,
+      "sha256": "d1d4c8d9d451b92bc7bd7f6e58ceeaa957ebfac3d4fbfb4b28148813108b5f39"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/file-only.json",
+      "bytes": 2050,
+      "sha256": "bfa2d97efab3513d743430f2b203a4309697e5347e9a7bbf9a1d561a8148d7cb"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/preparation-processes.json",
+      "bytes": 3103,
+      "sha256": "b64dca39e5007ea94b2db46fe00fbad1fea51a17bfcc164d1183b6bfb2f99328"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/verification-processes.json",
+      "bytes": 3397,
+      "sha256": "692fc0c585e6d23033607aa219f3fb2b23e3314e0f1db0ba8dd523b61208ea2a"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/previous-copy-retirement.json",
+      "bytes": 1347,
+      "sha256": "37cb5f236a8cc814a40c747fe790a486697718c8293bc2882bbf6f9de2fae542"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/evidence/retirement-processes.json",
+      "bytes": 1727,
+      "sha256": "da73e2b9b461b9e51a77812a8208cf34e8f0e8a913458d7514ecf5d2422aaaa8"
+    }
+  ]
+}

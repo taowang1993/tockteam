@@ -1,0 +1,52 @@
+{
+  "phase": "retire-previous-ipad-guide-copy",
+  "configDigest": "a9ebdf27d08890ada939f219495fb384bb2944080fc96aa45ca5c1adc89124ec",
+  "worker": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/retire-old-combined.mjs",
+  "workerSha256": "4b0fe2f51d89019d0eb034d63404cef2b6bd3a396662c6f6691d4997dc343bd0",
+  "arguments": [
+    "d1d4c8d9d451b92bc7bd7f6e58ceeaa957ebfac3d4fbfb4b28148813108b5f39"
+  ],
+  "started": "2026-12-01T16:57:37.335Z",
+  "ended": "2026-12-01T17:00:29.563Z",
+  "folder": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/run-retire-previous-ipad-guide-copy-GymjJW",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-y5E1iw",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 13419,
+      "ppid": 13410,
+      "pgid": 13419,
+      "start": "Wed Dec  2 00:57:37 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 14073,
+      "ppid": 13419,
+      "pgid": 13419,
+      "start": "Wed Dec  2 00:58:45 2026",
+      "program": "(codesign)"
+    },
+    {
+      "pid": 14533,
+      "ppid": 13419,
+      "pgid": 13419,
+      "start": "Wed Dec  2 00:59:36 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/run-retire-previous-ipad-guide-copy-GymjJW/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/run-retire-previous-ipad-guide-copy-GymjJW/stderr.log"
+}

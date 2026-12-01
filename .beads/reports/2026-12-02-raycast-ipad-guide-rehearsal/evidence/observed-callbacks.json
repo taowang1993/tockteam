@@ -1,0 +1,379 @@
+{
+  "checkpoints": [
+    "Packaged worker ready",
+    "Step 1 Form Calendar Return and Escape",
+    "Step 2 Form numeric date Escape and held key",
+    "Step 3 Actions search and date Cancel",
+    "Step 4 confirmation checkbox, dismissal and launcher focus",
+    "Step 5 Color and Tags keyboard callbacks",
+    "Step 6 calendar Return, one timed callback and inline focus",
+    "Step 7 Escape to launcher search"
+  ],
+  "recorded": [
+    "formCalendarOpenedWithReturn",
+    "formCalendarEscapeRestoredFocus",
+    "formNumericEscapeRestoredFocus",
+    "formNumericEscapeRepeatStayedInForm",
+    "actionSearchFocusedWithShortcut",
+    "actionDateOpenedFromSearch",
+    "actionNumericEscapeRestoredFocus",
+    "actionDateCancelRestoredFocus",
+    "confirmationInitialFocus",
+    "confirmationCheckboxCheckedWithSpace",
+    "confirmationDismissedWithReturn",
+    "confirmationLauncherFocusRestored",
+    "colorOpenedWithReturn",
+    "colorRedChosenWithReturn",
+    "tagsGreenAddedWithReturn",
+    "tagsGreenRemovedWithBackspace",
+    "inlineActionDateEscapeReturnedToSearch"
+  ],
+  "focus": {
+    "dates": {
+      "checks": {
+        "formCalendarOpenedWithReturn": true,
+        "formCalendarEscapeRestoredFocus": true,
+        "formNumericEscapeRestoredFocus": true,
+        "actionSearchFocusedWithShortcut": true,
+        "actionDateOpenedFromSearch": true,
+        "actionNumericEscapeRestoredFocus": true,
+        "actionDateCancelRestoredFocus": true,
+        "inlineActionDateEscapeReturnedToSearch": true
+      },
+      "optional": {
+        "formNumericEscapeRepeatStayedInForm": true
+      }
+    },
+    "pickers": {
+      "checks": {
+        "colorOpenedWithReturn": true,
+        "colorRedChosenWithReturn": true,
+        "tagsGreenAddedWithReturn": true,
+        "tagsGreenRemovedWithBackspace": true
+      },
+      "appScoped": true,
+      "source": "isolated-world-trusted-picker-keys"
+    },
+    "confirmation": {
+      "confirmationInitialFocus": true,
+      "confirmationCheckboxCheckedWithSpace": true,
+      "confirmationDismissedWithReturn": true,
+      "confirmationLauncherFocusRestored": true,
+      "ownedAlertWindows": 1,
+      "observerFailed": false
+    }
+  },
+  "events": [
+    {
+      "kind": "fieldFocused",
+      "value": "2026-12-01T16:48:00.828Z",
+      "revision": 0
+    },
+    {
+      "kind": "fieldBlurred",
+      "value": "2026-12-01T16:48:00.828Z",
+      "revision": 0
+    },
+    {
+      "kind": "fieldFocused",
+      "value": "2026-12-01T16:48:00.828Z",
+      "revision": 0
+    },
+    {
+      "kind": "fieldBlurred",
+      "value": "2026-12-01T16:48:00.828Z",
+      "revision": 0
+    },
+    {
+      "kind": "action",
+      "revision": 0
+    },
+    {
+      "kind": "fieldFocused",
+      "value": "2026-12-01T16:48:00.828Z",
+      "revision": 2
+    },
+    {
+      "kind": "fieldBlurred",
+      "value": "2026-12-01T16:48:00.828Z",
+      "revision": 2
+    },
+    {
+      "kind": "fieldFocused",
+      "value": "blue",
+      "revision": 2
+    },
+    {
+      "kind": "fieldSearchChanged",
+      "value": "r",
+      "revision": 2
+    },
+    {
+      "kind": "fieldSearchChanged",
+      "value": "re",
+      "revision": 3
+    },
+    {
+      "kind": "fieldSearchChanged",
+      "value": "red",
+      "revision": 4
+    },
+    {
+      "kind": "fieldChanged",
+      "value": "red",
+      "revision": 5
+    },
+    {
+      "kind": "fieldSearchChanged",
+      "value": "",
+      "revision": 6
+    },
+    {
+      "kind": "fieldBlurred",
+      "value": "red",
+      "revision": 7
+    },
+    {
+      "kind": "fieldFocused",
+      "value": [
+        "red"
+      ],
+      "revision": 7
+    },
+    {
+      "kind": "fieldChanged",
+      "value": [
+        "red",
+        "green"
+      ],
+      "revision": 7
+    },
+    {
+      "kind": "fieldChanged",
+      "value": [
+        "red"
+      ],
+      "revision": 8
+    },
+    {
+      "kind": "fieldBlurred",
+      "value": [
+        "red"
+      ],
+      "revision": 9
+    },
+    {
+      "kind": "datePicked",
+      "value": "2026-12-01T16:48:02.927Z",
+      "revision": 9
+    }
+  ],
+  "errors": [],
+  "browserErrors": [],
+  "denied": [],
+  "workerRetired": true,
+  "browserClosed": true,
+  "runRemoved": true,
+  "boot": {
+    "spawned": true,
+    "stdoutBytes": 54117,
+    "stderr": "",
+    "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    "startupMs": 151.43212500000004
+  },
+  "tagRemoval": {
+    "before": {
+      "focused": true,
+      "documentFocused": true,
+      "value": "",
+      "disabled": false,
+      "open": "true",
+      "activeOption": "Red",
+      "tags": [
+        "Remove Red",
+        "Remove Green"
+      ]
+    },
+    "after": [
+      {
+        "ms": 0,
+        "focused": true,
+        "documentFocused": true,
+        "value": "",
+        "disabled": false,
+        "open": "true",
+        "activeOption": "Red",
+        "tags": [
+          "Remove Red"
+        ],
+        "prevented": true
+      }
+    ],
+    "focus": [],
+    "event": {
+      "trusted": true,
+      "repeat": false
+    },
+    "eventValues": [
+      [
+        "red",
+        "green"
+      ],
+      [
+        "red"
+      ]
+    ],
+    "finalGreenChip": 0
+  },
+  "pickerDiagnostics": {
+    "Color": {
+      "before": {
+        "focused": true,
+        "documentFocused": true,
+        "value": "red",
+        "disabled": false,
+        "open": "true",
+        "activeOption": "Red",
+        "tags": []
+      },
+      "after": [
+        {
+          "ms": 0,
+          "focused": true,
+          "documentFocused": true,
+          "value": "Red",
+          "disabled": false,
+          "open": "false",
+          "tags": [],
+          "prevented": true
+        },
+        {
+          "ms": 25,
+          "focused": true,
+          "documentFocused": true,
+          "value": "Red",
+          "disabled": false,
+          "open": "false",
+          "tags": [],
+          "prevented": true
+        },
+        {
+          "ms": 100,
+          "focused": false,
+          "documentFocused": true,
+          "value": "Red",
+          "disabled": false,
+          "open": "false",
+          "tags": [],
+          "prevented": true
+        },
+        {
+          "ms": 500,
+          "focused": false,
+          "documentFocused": true,
+          "value": "Red",
+          "disabled": false,
+          "open": "false",
+          "tags": [],
+          "prevented": true
+        }
+      ],
+      "focus": [
+        {
+          "kind": "out",
+          "disabled": false,
+          "related": "BUTTON"
+        }
+      ],
+      "event": {
+        "trusted": true,
+        "repeat": false
+      }
+    },
+    "Tags": {
+      "before": {
+        "focused": true,
+        "documentFocused": true,
+        "value": "",
+        "disabled": false,
+        "open": "true",
+        "activeOption": "Red",
+        "tags": [
+          "Remove Red",
+          "Remove Green"
+        ]
+      },
+      "after": [
+        {
+          "ms": 0,
+          "focused": true,
+          "documentFocused": true,
+          "value": "",
+          "disabled": false,
+          "open": "true",
+          "activeOption": "Red",
+          "tags": [
+            "Remove Red"
+          ],
+          "prevented": true
+        },
+        {
+          "ms": 25,
+          "focused": true,
+          "documentFocused": true,
+          "value": "",
+          "disabled": false,
+          "open": "true",
+          "activeOption": "Red",
+          "tags": [
+            "Remove Red"
+          ],
+          "prevented": true
+        },
+        {
+          "ms": 100,
+          "focused": false,
+          "documentFocused": true,
+          "value": "",
+          "disabled": true,
+          "open": "false",
+          "tags": [
+            "Remove Red"
+          ],
+          "prevented": true
+        }
+      ],
+      "focus": [
+        {
+          "kind": "out",
+          "disabled": false,
+          "related": "BUTTON"
+        }
+      ],
+      "event": {
+        "trusted": true,
+        "repeat": false
+      }
+    }
+  },
+  "inlineDate": {
+    "before": {
+      "hasPopup": "grid",
+      "highlight": "2",
+      "disabled": "false",
+      "display": ""
+    },
+    "after": {
+      "active": "Pick Action Date",
+      "pickerShown": false,
+      "alerts": [],
+      "dates": [
+        "Form 0 (Not Recorded) · Action 1 (Date and Time)"
+      ]
+    }
+  },
+  "cleanupErrors": []
+}

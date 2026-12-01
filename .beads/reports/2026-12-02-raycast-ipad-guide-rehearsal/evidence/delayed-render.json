@@ -1,0 +1,189 @@
+{
+  "checkpoints": [
+    "Packaged worker ready",
+    "Step 1 Form Calendar Return and Escape",
+    "Step 2 Form numeric date Escape and held key",
+    "Step 3 Actions search and date Cancel",
+    "Step 4 confirmation checkbox, dismissal and launcher focus"
+  ],
+  "recorded": [
+    "formCalendarOpenedWithReturn",
+    "formCalendarEscapeRestoredFocus",
+    "formNumericEscapeRestoredFocus",
+    "formNumericEscapeRepeatStayedInForm",
+    "actionSearchFocusedWithShortcut",
+    "actionDateOpenedFromSearch",
+    "actionNumericEscapeRestoredFocus",
+    "actionDateCancelRestoredFocus",
+    "confirmationInitialFocus",
+    "confirmationCheckboxCheckedWithSpace",
+    "confirmationDismissedWithReturn",
+    "confirmationLauncherFocusRestored",
+    "colorOpenedWithReturn"
+  ],
+  "focus": {
+    "dates": {
+      "checks": {
+        "formCalendarOpenedWithReturn": true,
+        "formCalendarEscapeRestoredFocus": true,
+        "formNumericEscapeRestoredFocus": true,
+        "actionSearchFocusedWithShortcut": true,
+        "actionDateOpenedFromSearch": true,
+        "actionNumericEscapeRestoredFocus": true,
+        "actionDateCancelRestoredFocus": true,
+        "inlineActionDateEscapeReturnedToSearch": false
+      },
+      "optional": {
+        "formNumericEscapeRepeatStayedInForm": true
+      }
+    },
+    "pickers": {
+      "checks": {
+        "colorOpenedWithReturn": true,
+        "colorRedChosenWithReturn": false,
+        "tagsGreenAddedWithReturn": false,
+        "tagsGreenRemovedWithBackspace": false
+      },
+      "appScoped": true,
+      "source": "isolated-world-trusted-picker-keys"
+    },
+    "confirmation": {
+      "confirmationInitialFocus": true,
+      "confirmationCheckboxCheckedWithSpace": true,
+      "confirmationDismissedWithReturn": true,
+      "confirmationLauncherFocusRestored": true,
+      "ownedAlertWindows": 1,
+      "observerFailed": false
+    }
+  },
+  "events": [
+    {
+      "kind": "fieldFocused",
+      "value": "2026-12-01T16:44:19.969Z"
+    },
+    {
+      "kind": "fieldBlurred",
+      "value": "2026-12-01T16:44:19.969Z"
+    },
+    {
+      "kind": "fieldFocused",
+      "value": "2026-12-01T16:44:19.969Z"
+    },
+    {
+      "kind": "fieldBlurred",
+      "value": "2026-12-01T16:44:19.969Z"
+    },
+    {
+      "kind": "action"
+    },
+    {
+      "kind": "fieldFocused",
+      "value": "2026-12-01T16:44:19.969Z"
+    },
+    {
+      "kind": "fieldBlurred",
+      "value": "2026-12-01T16:44:19.969Z"
+    },
+    {
+      "kind": "fieldFocused",
+      "value": "blue"
+    },
+    {
+      "kind": "fieldSearchChanged",
+      "value": "r"
+    },
+    {
+      "kind": "fieldSearchChanged",
+      "value": "re"
+    },
+    {
+      "kind": "fieldSearchChanged",
+      "value": "red"
+    },
+    {
+      "kind": "fieldChanged",
+      "value": "red"
+    },
+    {
+      "kind": "fieldSearchChanged",
+      "value": ""
+    }
+  ],
+  "errors": [],
+  "browserErrors": [],
+  "denied": [],
+  "workerRetired": true,
+  "browserClosed": true,
+  "runRemoved": true,
+  "boot": {
+    "spawned": true,
+    "stdoutBytes": 25124,
+    "stderr": "",
+    "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    "startupMs": 158.56054199999994
+  },
+  "pickerDiagnostics": {
+    "Color": {
+      "before": {
+        "focused": true,
+        "documentFocused": true,
+        "value": "red",
+        "disabled": false,
+        "open": "true",
+        "activeOption": "Red",
+        "tags": []
+      },
+      "after": [
+        {
+          "ms": 0,
+          "focused": true,
+          "documentFocused": true,
+          "value": "Blue",
+          "disabled": false,
+          "open": "false",
+          "tags": [],
+          "prevented": true
+        },
+        {
+          "ms": 25,
+          "focused": true,
+          "documentFocused": true,
+          "value": "Red",
+          "disabled": false,
+          "open": "false",
+          "tags": [],
+          "prevented": true
+        },
+        {
+          "ms": 100,
+          "focused": true,
+          "documentFocused": true,
+          "value": "Red",
+          "disabled": false,
+          "open": "false",
+          "tags": [],
+          "prevented": true
+        },
+        {
+          "ms": 500,
+          "focused": true,
+          "documentFocused": true,
+          "value": "Red",
+          "disabled": false,
+          "open": "false",
+          "tags": [],
+          "prevented": true
+        }
+      ],
+      "focus": [],
+      "event": {
+        "trusted": true,
+        "repeat": false
+      }
+    }
+  },
+  "cleanupErrors": []
+}

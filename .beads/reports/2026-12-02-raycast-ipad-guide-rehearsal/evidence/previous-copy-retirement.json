@@ -1,0 +1,35 @@
+{
+  "previousStage": {
+    "path": "/private/var/tmp/tockteam-ipad-combined-picker-dd11.noindex-NBPC3uSD/verified-stage.json",
+    "sha256": "a062718c31d956d9a14da2c2d4a5aad65cfdda745ed8b42ca05a49ef95d9d213",
+    "bytes": 6238
+  },
+  "replacement": {
+    "path": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/verified-combined-ipad-picker-preparation.json",
+    "bytes": 3486,
+    "sha256": "d1d4c8d9d451b92bc7bd7f6e58ceeaa957ebfac3d4fbfb4b28148813108b5f39"
+  },
+  "retiredManifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Z0uzed/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "fb59409f28cf63c3c7c85a2a22572568923e5c2ec0a6d4fb613998eac890ad8e"
+  },
+  "retirement": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Z0uzed/transition.noindex/keyboard-session-prelaunch-failure.json",
+    "bytes": 576,
+    "sha256": "540baf2c1fb220bedf48f32e58e8e9f61418575939869fbc2d83a21f9f132334",
+    "identity": {
+      "dev": 16777234,
+      "ino": 761153377,
+      "uid": 501,
+      "mode": 33152,
+      "size": 576,
+      "mtimeMs": 1796144429187.8875,
+      "ctimeMs": 1796144429187.8875
+    }
+  },
+  "oldAppRemoved": true,
+  "oldProfileRemoved": true,
+  "sourcePreserved": true,
+  "newAppPreserved": true,
+  "oldAppLaunched": false
+}

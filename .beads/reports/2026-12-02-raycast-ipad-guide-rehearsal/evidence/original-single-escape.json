@@ -1,0 +1,79 @@
+{
+  "checkpoints": [
+    "Packaged worker ready",
+    "Step 1 Form Calendar Return and Escape",
+    "Step 2 Form numeric date Escape and held key"
+  ],
+  "recorded": [
+    "formCalendarOpenedWithReturn",
+    "formCalendarEscapeRestoredFocus",
+    "formNumericEscapeRestoredFocus",
+    "formNumericEscapeRepeatStayedInForm",
+    "actionSearchFocusedWithShortcut",
+    "actionDateOpenedFromSearch",
+    "actionNumericEscapeRestoredFocus",
+    "actionDateCancelRestoredFocus"
+  ],
+  "focus": {
+    "dates": {
+      "checks": {
+        "formCalendarOpenedWithReturn": true,
+        "formCalendarEscapeRestoredFocus": true,
+        "formNumericEscapeRestoredFocus": true,
+        "actionSearchFocusedWithShortcut": true,
+        "actionDateOpenedFromSearch": true,
+        "actionNumericEscapeRestoredFocus": true,
+        "actionDateCancelRestoredFocus": true,
+        "inlineActionDateEscapeReturnedToSearch": false
+      },
+      "optional": {
+        "formNumericEscapeRepeatStayedInForm": true
+      }
+    },
+    "pickers": {
+      "checks": {
+        "colorOpenedWithReturn": false,
+        "colorRedChosenWithReturn": false,
+        "tagsGreenAddedWithReturn": false,
+        "tagsGreenRemovedWithBackspace": false
+      },
+      "appScoped": true,
+      "source": "isolated-world-trusted-picker-keys"
+    },
+    "confirmation": {
+      "confirmationInitialFocus": false,
+      "confirmationCheckboxCheckedWithSpace": false,
+      "confirmationDismissedWithReturn": false,
+      "confirmationLauncherFocusRestored": false,
+      "ownedAlertWindows": 0,
+      "observerFailed": false
+    }
+  },
+  "events": [
+    {
+      "kind": "fieldFocused",
+      "value": "2026-12-01T16:40:34.651Z"
+    },
+    {
+      "kind": "fieldBlurred",
+      "value": "2026-12-01T16:40:34.651Z"
+    }
+  ],
+  "errors": [],
+  "browserErrors": [],
+  "denied": [],
+  "workerRetired": true,
+  "browserClosed": true,
+  "runRemoved": true,
+  "boot": {
+    "spawned": true,
+    "stdoutBytes": 4953,
+    "stderr": "",
+    "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    "startupMs": 158.058292
+  },
+  "cleanupErrors": []
+}
