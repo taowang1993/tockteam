@@ -15,11 +15,11 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 The current compatibility ledger covers 37 Tinycast groups and 131 clauses. Desktop and installed observations each cover 124 clauses. The tracker has 15 unfinished compatibility items and 18 unfinished items overall. [Compatibility Ledger](../../.beads/reports/launcher-current-clause-reconciliation/report.md)
 
-The current macOS arm64 candidate `53b6e224` has 7,667 passing source cases, 11 skips and three held test files. All 629 Tinycast links resolve and all 250 cited cases passed. [Current Release Evidence](../../.beads/reports/2026-12-01-raycast-53b6-release-index/report.md)
+The current macOS arm64 candidate `2a716ecf` has 7,668 passing source cases, 11 skips and three held test files. All 629 Tinycast links resolve and all 250 cited cases passed. [Current Release Evidence](../../.beads/reports/2026-12-01-raycast-2a716-release-index/report.md)
 
-All 15 controlled installed scenarios met their expected outcomes across four disposable installations. Five app sessions quit normally, all 915 observed processes retired, and both default link handlers matched. [Installed Command Results](../../.beads/reports/2026-12-01-raycast-53b6-installed-matrix/report.md)
+All 15 controlled installed scenarios met their expected outcomes across four disposable installations. Five app sessions quit normally, all 811 observed processes retired, and both default link handlers matched. [Installed Command Results](../../.beads/reports/2026-12-01-raycast-2a716-installed-matrix/report.md)
 
-Sidecar recorded one **Date and Time** callback from **Pick Action Date** and cleaned up after normal quit. The user accepted the spoken portion of the earlier iPad VoiceOver check. The keyboard focus check, combined Preferences and Search Fallback check, and command-link checks are prepared. [Timed Date Result](../../.beads/reports/2026-11-30-raycast-timed-ipad-result/report.md) · [Keyboard Focus Check](../../.beads/reports/2026-11-30-raycast-date-keyboard-focus-preparation/report.md) · [Preferences and Fallback](../../.beads/reports/2026-11-28-raycast-current-operator-preparation/preferences-fallback-profile-refresh.json) · [Command-Link Readiness](../../.beads/reports/2026-11-28-raycast-current-command-links/ca191eed-route-continuity.json)
+Sidecar recorded one **Date and Time** callback from **Pick Action Date** and cleaned up after normal quit. The user accepted the spoken portion of the earlier iPad VoiceOver check. The keyboard focus check, combined Preferences and Search Fallback check, and command-link checks are prepared. [Timed Date Result](../../.beads/reports/2026-11-30-raycast-timed-ipad-result/report.md) · [Keyboard Focus Check](../../.beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/report.md) · [Preferences and Fallback](../../.beads/reports/2026-11-28-raycast-current-operator-preparation/preferences-fallback-profile-refresh.json) · [Command-Link Readiness](../../.beads/reports/2026-11-28-raycast-current-command-links/ca191eed-route-continuity.json)
 
 Physical key routing and focus, other spoken accessibility checks, native menu interaction, system command-link delivery, Finder selection and Reveal, selected-text reads and Paste, live provider authorization, normal signing identity and final release review remain open.
 
@@ -258,7 +258,7 @@ Production compatibility invocation is currently macOS-only; the runtime depends
 
 ### Current Raycast Compatibility Build
 
-Two full builds of TockLauncher 0.1.14 matched across 208 outputs. The ad hoc package passed signature and archive readback, including all 51 notice and provenance paths. [Source and Build Verification](../../.beads/reports/2026-12-01-raycast-53b6-source-verification/report.md)
+Two full builds of TockLauncher 0.1.14 matched across 208 outputs. The ad hoc package passed signature and archive readback, including all 51 notice and provenance paths. [Source and Build Verification](../../.beads/reports/2026-12-01-raycast-2a716-source-verification/report.md)
 
 Earlier candidate `6c2a1de1` propagates refused Raycast Open requests to the extension action and handles the macOS `nobody` UID during child-process cleanup. The earlier `c0dd8e5f` checkpoint fixed Back and Escape while a chooser search is pending. [Earlier Candidate](../../.beads/reports/2026-11-27-raycast-current-release-candidate/report.md) · [Chooser Navigation](../../.beads/reports/2026-11-24-raycast-navigation-release/report.md)
 
@@ -274,7 +274,7 @@ On `39ccba43`, the default browser received the current Open, legacy Open, and D
 
 ### Measured Installed Raycast Commands
 
-The current matrix records boot, rendering, actions and effects for three bundled commands and 12 commands from nine reviewed builds. The tests use private fixture data and record which native operations and credential requests were refused. The VS Code scene displays Fixture Project and its application lookup warning. [Per-Command Evidence](../../.beads/reports/2026-12-01-raycast-53b6-installed-matrix/report.md)
+The current matrix records boot, rendering, actions and effects for three bundled commands and 12 commands from nine reviewed builds. The tests use private fixture data and record which native operations and credential requests were refused. The VS Code scene displays Fixture Project and its application lookup warning. [Per-Command Evidence](../../.beads/reports/2026-12-01-raycast-2a716-installed-matrix/report.md)
 
 The earlier `ed10e7fb` matrix passed 15 controlled scenarios across four disposable installations. It records boot, rendering, action and effect for each of the three bundled commands and 12 reviewed commands. The fixtures supplied their own data and recorded when native actions or credentials were refused. Physical keyboard, live Mac integration, provider authorization and normal release signing remain open. [Earlier Installed Compatibility Checks](../../.beads/reports/2026-12-01-raycast-ed10-installed-matrix/report.md)
 

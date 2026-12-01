@@ -62,6 +62,8 @@ The 2a716ecf source suite recorded 7,668 passes and 11 skips. Three held files s
 
 The same 2a716ecf application archive passed all 15 controlled installed scenarios. Five visits quit normally. The private test data and separate verification copy were removed and both link handler identities matched. [Inactive Installed Results](../2026-12-01-raycast-2a716-installed-matrix/report.md)
 
+The current release index binds the 2a716ecf build, 51 notice paths, 15 installed scenarios and all 629 source links. The 510 cited lines and 250 passing cases match the current source records. The native and human release gates remain open. [Current Release Evidence](../2026-12-01-raycast-2a716-release-index/report.md)
+
 ## Earlier Checkpoints
 
 The VS Code fixture’s application-list warning is produced by the installed-first-use guard. The exact signed Main route rejected the fixture request before invoking the application reader’s helper. The same route accepted an injected result for an ordinary current owner and refused retired and unrelated owners. Ordinary installed VS Code lookup remains outside this check. [Lookup Scope](../2026-11-25-raycast-current-installed-matrix/evidence/application-lookup-scope.json)

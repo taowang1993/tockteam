@@ -1,0 +1,89 @@
+{
+  "schema": "tockteam-current-2a716-release-index/v1",
+  "product": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "version": "0.1.14",
+  "platform": "macOS arm64",
+  "harnessCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+  "sourceAndBuild": {
+    "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/proof.json",
+    "bytes": 4159,
+    "sha256": "0e368f1a46ecdcc6e66ab7cc3613bc552efccd70d8f6a9cb8f4af5891d100854"
+  },
+  "sourceCounts": {
+    "total": 7679,
+    "pass": 7668,
+    "skip": 11,
+    "fail": 0,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "verifiedCitations": {
+    "path": ".beads/reports/2026-12-01-raycast-2a716-release-index/citation-review.json",
+    "bytes": 186182,
+    "sha256": "538f0e92162ad7732a44a328f094659080cbe149d03625fcf13f93361787cc82"
+  },
+  "candidate": {
+    "path": ".beads/reports/2026-12-01-raycast-2a716ecf-signed-preferences-fix/proof.json",
+    "bytes": 1703,
+    "sha256": "ae61bda51da3ff7bc9bbc219b9847626ded18cc6cba7ff65ebee6f08b80ff396"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-preference-event.noindex-z8Dl1sX7/private-candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37357109,
+    "sha256": "9a9ebc7a71b96d7fe7e359f70c1b6d52c7af88402a022f67a8bfc9813422a914",
+    "headerSha256": "16c5bb9d3443f55567e8b988ab798e859f3a79f8de87069ec91f6bb61dae0957"
+  },
+  "buildMatch": {
+    "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/evidence/build-to-signed-package.json",
+    "bytes": 47465,
+    "sha256": "7ff01e6177be9b25b24c1f40ab3db006c6d2c3ae0c05503690e47946b0bc37de"
+  },
+  "matchedBuildOutputs": 208,
+  "notices": {
+    "path": ".beads/reports/2026-12-01-raycast-2a716-source-verification/evidence/notices.json",
+    "bytes": 34092,
+    "sha256": "fcb6bfd340c57f05ef11a5c028a513cd20f232a447e17d1e8e1d19b95ef9f1a9"
+  },
+  "noticeSummary": {
+    "paths": 51,
+    "upstreamLicenses": 46,
+    "supplementalNotices": 1,
+    "signatureHashes": 50,
+    "lucideModules": 277
+  },
+  "installed": {
+    "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/proof.json",
+    "bytes": 6331,
+    "sha256": "ef8ba2ad23f0e73c39b4b41c1e9b7cb67221e79c535180b2d76472087379380e"
+  },
+  "commands": {
+    "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/command-outcomes.json",
+    "bytes": 17332,
+    "sha256": "4eee3d78413c81a0a09ef4fd15acf4f198f4789dd2bf1798e46bf9e53cdf77fe"
+  },
+  "installedReport": {
+    "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/report.md",
+    "bytes": 4409,
+    "sha256": "5c24b4627f801e32c3f3f4697f0db0c0296db4449caf44b13cc44472e29096f2"
+  },
+  "installedScenarios": 15,
+  "earlierIpadEvidence": {
+    "stagedFocus": {
+      "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/proof.json",
+      "bytes": 4888,
+      "sha256": "1c61c7fbe2cbe674ab0f21473f48c296fcc9abad6d6cfea5f9e3756a1959eb7a"
+    },
+    "timedDate": {
+      "path": ".beads/reports/2026-11-30-raycast-timed-ipad-result/proof.json",
+      "bytes": 3697,
+      "sha256": "0fb817fe2c75e34a3e4a1043d2356068ad6d5b732c68e12faec902ba699b4f9a"
+    }
+  },
+  "controlledInstalledVerification": true,
+  "releaseSigningAccepted": false,
+  "nativeAndHumanAcceptance": false,
+  "wholeGoalComplete": false
+}

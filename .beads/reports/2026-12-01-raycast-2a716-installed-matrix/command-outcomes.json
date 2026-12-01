@@ -1,0 +1,418 @@
+{
+  "schema": "tockteam-2a716-installed-command-outcomes/v1",
+  "product": "2a716ecf15086288fd801fc5feadb5c674fed8ec",
+  "matrix": {
+    "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/proof.json",
+    "bytes": 6331,
+    "sha256": "ef8ba2ad23f0e73c39b4b41c1e9b7cb67221e79c535180b2d76472087379380e"
+  },
+  "verificationBundle": {
+    "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/verification-bundle.json",
+    "bytes": 3068,
+    "sha256": "a823ac4c0dc3733f59e088230140eeddc2e6d89d92fb7b351e48d9a248b7c347"
+  },
+  "archive": "9a9ebc7a71b96d7fe7e359f70c1b6d52c7af88402a022f67a8bfc9813422a914",
+  "harnessCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+  "authority": {
+    "path": ".beads/reports/2026-11-24-raycast-installed-command-matrix/evidence/test-data-scope.json",
+    "bytes": 8769,
+    "sha256": "3c5e47438eb780ef3b8e63cbeec3a0f749c751b077187408d8001997e0d2926c"
+  },
+  "outcomes": [
+    {
+      "scene": "bundled",
+      "id": "google-translate",
+      "title": "Bundled Google Translate",
+      "boot": "Cold start and reopen",
+      "render": "Translation view and saved language set",
+      "action": "Save French as a language set",
+      "effect": "The French set persisted after restart",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/bundled-result.json",
+        "bytes": 80708,
+        "sha256": "75c131b9c3e8cc837d3e3ad20612a289c8e33f55fc4b7f39d3ae9f2373cc1e9b",
+        "selector": "bundledInstalled.sessions"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/packaged-bundled-google-translate.png",
+        "bytes": 458856,
+        "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67"
+      }
+    },
+    {
+      "scene": "bundled",
+      "id": "kaomoji-search",
+      "title": "Kaomoji Search",
+      "boot": "Cold start and restart check",
+      "render": "Upside Down Lenny result",
+      "action": "Search, request Copy and disable the command",
+      "effect": "The test refused clipboard Copy and the disabled setting persisted",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/bundled-result.json",
+        "bytes": 80708,
+        "sha256": "75c131b9c3e8cc837d3e3ad20612a289c8e33f55fc4b7f39d3ae9f2373cc1e9b",
+        "selector": "bundledInstalled.sessions"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/packaged-bundled-kaomoji.png",
+        "bytes": 460281,
+        "sha256": "61df163aa7826b4551dd67666724a8b6f31055ab97005a5b2d7d86479a238807"
+      }
+    },
+    {
+      "scene": "bundled",
+      "id": "can-i-use",
+      "title": "Can I Use",
+      "boot": "Cold start and reopen",
+      "render": "All 14 Node.textContent detail rows",
+      "action": "Request Open in Browser, go Back, change preferences and reopen",
+      "effect": "The test refused browser launch and retained query and preferences",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/bundled-result.json",
+        "bytes": 80708,
+        "sha256": "75c131b9c3e8cc837d3e3ad20612a289c8e33f55fc4b7f39d3ae9f2373cc1e9b",
+        "selector": "bundledInstalled.sessions[0].canIUse"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/packaged-bundled-can-i-use.png",
+        "bytes": 706678,
+        "sha256": "e268acc96f68328060b8c38918be657495041e9688e06bdde024b3288e35a4da"
+      }
+    },
+    {
+      "scene": "views",
+      "id": "google-chrome/search-tab",
+      "title": "Chrome Search Tabs",
+      "boot": "Worker started and retired",
+      "render": "Fixture Tab",
+      "action": "Open from search",
+      "effect": "The tab fixture returned its rows and refused Fetch",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/views-result.json",
+        "bytes": 55332,
+        "sha256": "af01f9dc4441228b357a2b915e38ff5adb2bb41a2c337d5c31f44f9a71ee46e7",
+        "selector": "reviewedInstalled.views[0]"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/reviewed-google-chrome.png",
+        "bytes": 440543,
+        "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14"
+      }
+    },
+    {
+      "scene": "views",
+      "id": "google-translate/translate",
+      "title": "Google Translate",
+      "boot": "Worker started and retired",
+      "render": "你好",
+      "action": "Open from search",
+      "effect": "Four requests received the translation fixture’s responses",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/views-result.json",
+        "bytes": 55332,
+        "sha256": "af01f9dc4441228b357a2b915e38ff5adb2bb41a2c337d5c31f44f9a71ee46e7",
+        "selector": "reviewedInstalled.views[1]"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/reviewed-google-translate.png",
+        "bytes": 478336,
+        "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f"
+      }
+    },
+    {
+      "scene": "views",
+      "id": "kill-process/index",
+      "title": "Kill Process",
+      "boot": "Worker started and retired",
+      "render": "FixtureProcess",
+      "action": "Open from search",
+      "effect": "The test used a fixture process list",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/views-result.json",
+        "bytes": 55332,
+        "sha256": "af01f9dc4441228b357a2b915e38ff5adb2bb41a2c337d5c31f44f9a71ee46e7",
+        "selector": "reviewedInstalled.views[2]"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/reviewed-kill-process.png",
+        "bytes": 444190,
+        "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f"
+      }
+    },
+    {
+      "scene": "views",
+      "id": "visual-studio-code-recent-projects/index",
+      "title": "VS Code Search Recent Projects",
+      "boot": "Worker started and retired",
+      "render": "Fixture Project and “Application lookup is no longer current”",
+      "action": "Open from search",
+      "effect": "The fixture supplied the project with the application lookup unavailable",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/views-result.json",
+        "bytes": 55332,
+        "sha256": "af01f9dc4441228b357a2b915e38ff5adb2bb41a2c337d5c31f44f9a71ee46e7",
+        "selector": "reviewedInstalled.views[3]"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/reviewed-visual-studio-code-recent-projects.png",
+        "bytes": 471445,
+        "sha256": "c3c984c0d519ff5ecd4bb8edb6d97cf5b8b0cc6e3c01f0f6903a8d46fb690eea"
+      }
+    },
+    {
+      "scene": "guards",
+      "id": "google-chrome/new-window",
+      "title": "Chrome New Window",
+      "boot": "Worker reached the window request",
+      "render": "No-view command",
+      "action": "Request window closure",
+      "effect": "The test refused window closure and HUD",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/guards-result.json",
+        "bytes": 72119,
+        "sha256": "fced2cc21396e5089859643f41a5cce2bc2cef05a262c5208c5b1de3e3c1989f",
+        "selector": "reviewedInstalledGuards.runs[0]"
+      },
+      "capture": null
+    },
+    {
+      "scene": "guards",
+      "id": "color-picker/pick-color",
+      "title": "Pick Color",
+      "boot": "Worker reached the window request",
+      "render": "No-view command",
+      "action": "Request window closure before color sampling",
+      "effect": "The test refused window closure",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/guards-result.json",
+        "bytes": 72119,
+        "sha256": "fced2cc21396e5089859643f41a5cce2bc2cef05a262c5208c5b1de3e3c1989f",
+        "selector": "reviewedInstalledGuards.runs[1]"
+      },
+      "capture": null
+    },
+    {
+      "scene": "guards",
+      "id": "google-translate/instant-translate-copy",
+      "title": "Instant Translate and Copy",
+      "boot": "Worker reached the selection request",
+      "render": "No-view command",
+      "action": "Request selected text and HUD",
+      "effect": "The test refused both requests",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/guards-result.json",
+        "bytes": 72119,
+        "sha256": "fced2cc21396e5089859643f41a5cce2bc2cef05a262c5208c5b1de3e3c1989f",
+        "selector": "reviewedInstalledGuards.runs[2]"
+      },
+      "capture": null
+    },
+    {
+      "scene": "guards",
+      "id": "slack/search",
+      "title": "Slack Search",
+      "boot": "Worker reached credential lookup",
+      "render": "Credential refusal before Ready",
+      "action": "Request OAuth credentials",
+      "effect": "The test refused credential access",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/guards-result.json",
+        "bytes": 72119,
+        "sha256": "fced2cc21396e5089859643f41a5cce2bc2cef05a262c5208c5b1de3e3c1989f",
+        "selector": "reviewedInstalledGuards.runs[3]"
+      },
+      "capture": null
+    },
+    {
+      "scene": "guards",
+      "id": "notion/search-page",
+      "title": "Notion Search",
+      "boot": "Worker reached credential lookup",
+      "render": "Credential refusal before Ready",
+      "action": "Request OAuth credentials",
+      "effect": "The test refused credential access",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/guards-result.json",
+        "bytes": 72119,
+        "sha256": "fced2cc21396e5089859643f41a5cce2bc2cef05a262c5208c5b1de3e3c1989f",
+        "selector": "reviewedInstalledGuards.runs[4]"
+      },
+      "capture": null
+    },
+    {
+      "scene": "guards",
+      "id": "spotify-player/nowPlayingMenuBar",
+      "title": "Spotify Now Playing",
+      "boot": "Worker reached credential lookup",
+      "render": "Credential refusal before Ready",
+      "action": "Request OAuth credentials",
+      "effect": "The test refused credential access",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/guards-result.json",
+        "bytes": 72119,
+        "sha256": "fced2cc21396e5089859643f41a5cce2bc2cef05a262c5208c5b1de3e3c1989f",
+        "selector": "reviewedInstalledGuards.runs[5]"
+      },
+      "capture": null
+    },
+    {
+      "scene": "guards",
+      "id": "brew/services-menu",
+      "title": "Homebrew Services",
+      "boot": "Worker ran the menu command",
+      "render": "Controlled Homebrew Services menu",
+      "action": "Select Start for the fixture service",
+      "effect": "The fixture handled Start and the test refused HUD",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/guards-result.json",
+        "bytes": 72119,
+        "sha256": "fced2cc21396e5089859643f41a5cce2bc2cef05a262c5208c5b1de3e3c1989f",
+        "selector": "reviewedInstalledGuards.runs[6]"
+      },
+      "capture": null
+    },
+    {
+      "scene": "color",
+      "id": "color-picker/menu-bar",
+      "title": "Color Picker Menu",
+      "boot": "Worker ran the menu command",
+      "render": "Saved color and disabled picker",
+      "action": "Select the saved color and request Copy",
+      "effect": "The test refused clipboard Copy",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/color-result.json",
+        "bytes": 40232,
+        "sha256": "212881190b80a39a1dd6b9ccfb4fbd4512104b1274f6d12ab76d312940fcac59",
+        "selector": "reviewedInstalledColorMenu.runs[0]"
+      },
+      "capture": null
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "packaged-bundled-google-translate.png",
+      "current": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/packaged-bundled-google-translate.png",
+        "bytes": 458856,
+        "sha256": "5568f98bfb5336d540b383a3c9cd814a0f4855ae17764e1978433e211785fd67"
+      },
+      "previous": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-installed-matrix/evidence/packaged-bundled-google-translate.png",
+        "bytes": 458853,
+        "sha256": "c69c5f89daf4e0b47cbaed95e09db2a821138eb14fdd3138183f6852f89d36c4"
+      },
+      "identical": false,
+      "observation": "Saved Auto-Detect to French language set and No Results with an empty query"
+    },
+    {
+      "name": "packaged-bundled-kaomoji.png",
+      "current": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/packaged-bundled-kaomoji.png",
+        "bytes": 460281,
+        "sha256": "61df163aa7826b4551dd67666724a8b6f31055ab97005a5b2d7d86479a238807"
+      },
+      "previous": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-installed-matrix/evidence/packaged-bundled-kaomoji.png",
+        "bytes": 460298,
+        "sha256": "7616404b0b46a0b134ee5ce90a252dc79b38bce5c7b1612f2144588b7e71b88a"
+      },
+      "identical": false,
+      "observation": "Upside Down Lenny and the fixture’s clipboard Copy refusal"
+    },
+    {
+      "name": "packaged-bundled-can-i-use.png",
+      "current": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/packaged-bundled-can-i-use.png",
+        "bytes": 706678,
+        "sha256": "e268acc96f68328060b8c38918be657495041e9688e06bdde024b3288e35a4da"
+      },
+      "previous": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-installed-matrix/evidence/packaged-bundled-can-i-use.png",
+        "bytes": 706680,
+        "sha256": "936553e7701e4249cb8410da1b49311001a5b6092621d56f0a37f23a891419c3"
+      },
+      "identical": false,
+      "observation": "Node.textContent with all 14 browsers and Open in Browser"
+    },
+    {
+      "name": "reviewed-google-chrome.png",
+      "current": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/reviewed-google-chrome.png",
+        "bytes": 440543,
+        "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14"
+      },
+      "previous": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-installed-matrix/evidence/reviewed-google-chrome.png",
+        "bytes": 440543,
+        "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14"
+      },
+      "identical": true,
+      "observation": "Identical bytes to the previously reviewed capture"
+    },
+    {
+      "name": "reviewed-google-translate.png",
+      "current": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/reviewed-google-translate.png",
+        "bytes": 478336,
+        "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f"
+      },
+      "previous": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-installed-matrix/evidence/reviewed-google-translate.png",
+        "bytes": 478336,
+        "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f"
+      },
+      "identical": true,
+      "observation": "Identical bytes to the previously reviewed capture"
+    },
+    {
+      "name": "reviewed-kill-process.png",
+      "current": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/reviewed-kill-process.png",
+        "bytes": 444190,
+        "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f"
+      },
+      "previous": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-installed-matrix/evidence/reviewed-kill-process.png",
+        "bytes": 444190,
+        "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f"
+      },
+      "identical": true,
+      "observation": "Identical bytes to the previously reviewed capture"
+    },
+    {
+      "name": "reviewed-visual-studio-code-recent-projects.png",
+      "current": {
+        "path": ".beads/reports/2026-12-01-raycast-2a716-installed-matrix/evidence/reviewed-visual-studio-code-recent-projects.png",
+        "bytes": 471445,
+        "sha256": "c3c984c0d519ff5ecd4bb8edb6d97cf5b8b0cc6e3c01f0f6903a8d46fb690eea"
+      },
+      "previous": {
+        "path": ".beads/reports/2026-12-01-raycast-53b6-installed-matrix/evidence/reviewed-visual-studio-code-recent-projects.png",
+        "bytes": 471427,
+        "sha256": "bfbb5139ab7e53ae20c0ca383812b7d8598ed3a7cca5a90b47e9cc31baaf349e"
+      },
+      "identical": false,
+      "observation": "Fixture Project and Application lookup is no longer current"
+    }
+  ],
+  "captureViewport": {
+    "css": [
+      1512,
+      949
+    ],
+    "scale": 2,
+    "pixels": [
+      3024,
+      1898
+    ],
+    "emulated": true,
+    "theme": "Default Dark"
+  },
+  "testedWithReviewedPrivateData": true,
+  "normalQuits": 5,
+  "processesRetired": 811,
+  "normalReleaseIdentityExercised": false,
+  "liveProviderVerified": false,
+  "physicalKeyboardVerified": false,
+  "wholeGoalComplete": false
+}
