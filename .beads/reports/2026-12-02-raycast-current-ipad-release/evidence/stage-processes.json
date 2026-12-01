@@ -1,0 +1,94 @@
+{
+  "phase": "prepare-ipad-current-release-stage",
+  "configDigest": "3bda6c0c92af7b9fca09287bc5c4c6ab3949f4b25d49c8b396a57a52b5068bbc",
+  "worker": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/host/scripts/raycast-packaged-desktop-proof.mjs",
+  "workerSha256": "f93f85b9fcc64fb4f2c6a8f7cc00303f50146b3d7d06e9842d0270552fdc48de",
+  "arguments": [
+    "--package-proof",
+    "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/detached/package-result.json",
+    "--package-proof-sha256",
+    "3b63bdf60a7ae9332e33c6d245f76de8f83a352cac69e48ab24c8e21885cab88",
+    "--playwright-module",
+    "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "--disposable-installed",
+    "--single-install",
+    "--keyboard-session-only",
+    "--prepare-keyboard-session"
+  ],
+  "helperBinding": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/bind-macos-process-and-package.mjs",
+    "sha256": "513bc95255de0c6028da45ef4f1c725dd5f55c74b9642b854cf2c0dbbf069e45",
+    "bytes": 1624
+  },
+  "started": "2026-12-01T17:47:38.558Z",
+  "ended": "2026-12-01T17:54:16.871Z",
+  "folder": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/run-prepare-ipad-current-release-stage-aUdS85",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-rX6hvo",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 7,
+  "actors": [
+    {
+      "pid": 27680,
+      "ppid": 27670,
+      "pgid": 27680,
+      "start": "Wed Dec  2 01:47:38 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 28170,
+      "ppid": 27680,
+      "pgid": 27680,
+      "start": "Wed Dec  2 01:48:35 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 28695,
+      "ppid": 27680,
+      "pgid": 27680,
+      "start": "Wed Dec  2 01:49:31 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 29000,
+      "ppid": 27680,
+      "pgid": 27680,
+      "start": "Wed Dec  2 01:50:06 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 29433,
+      "ppid": 27680,
+      "pgid": 27680,
+      "start": "Wed Dec  2 01:50:57 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 29895,
+      "ppid": 27680,
+      "pgid": 27680,
+      "start": "Wed Dec  2 01:51:49 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 30596,
+      "ppid": 27680,
+      "pgid": 27680,
+      "start": "Wed Dec  2 01:53:13 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/run-prepare-ipad-current-release-stage-aUdS85/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/run-prepare-ipad-current-release-stage-aUdS85/stderr.log"
+}

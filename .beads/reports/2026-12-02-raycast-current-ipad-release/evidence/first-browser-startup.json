@@ -1,0 +1,26 @@
+{
+  "checkpoints": [],
+  "recorded": [],
+  "focus": {},
+  "events": [],
+  "errors": [
+    "Extension readiness timed out"
+  ],
+  "browserErrors": [],
+  "denied": [],
+  "workerRetired": true,
+  "browserClosed": true,
+  "runRemoved": true,
+  "boot": {
+    "spawned": true,
+    "stdoutBytes": 0,
+    "stderr": "",
+    "exit": {
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    "startupMs": 15294.919
+  },
+  "pickerDiagnostics": null,
+  "cleanupErrors": []
+}

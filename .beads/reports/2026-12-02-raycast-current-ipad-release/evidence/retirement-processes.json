@@ -1,0 +1,52 @@
+{
+  "phase": "retire-superseded-ipad-stage",
+  "configDigest": "32e26797c555bfbe33f3ee3e1a54936257ba4ce23411c56ab73f824f36c50c3a",
+  "worker": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/retire-superseded-ipad-stage.mjs",
+  "workerSha256": "a61507ab3dbeeb878c855c4fe94dcc64c04cfa24c65b4047271e5a54fff63861",
+  "arguments": [
+    "c36fdc5467af4c4d138d24e364fe5ae8eb0f2f5c5bbccf9d782346ff90dff436"
+  ],
+  "started": "2026-12-01T17:54:51.224Z",
+  "ended": "2026-12-01T17:57:44.675Z",
+  "folder": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/run-retire-superseded-ipad-stage-OWEIQ0",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-82tBgF",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 31473,
+      "ppid": 31464,
+      "pgid": 31473,
+      "start": "Wed Dec  2 01:54:51 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 32063,
+      "ppid": 31473,
+      "pgid": 31473,
+      "start": "Wed Dec  2 01:55:59 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 32522,
+      "ppid": 31473,
+      "pgid": 31473,
+      "start": "Wed Dec  2 01:56:51 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/run-retire-superseded-ipad-stage-OWEIQ0/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/run-retire-superseded-ipad-stage-OWEIQ0/stderr.log"
+}

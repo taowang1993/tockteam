@@ -1,0 +1,89 @@
+{
+  "schema": "tockteam-current-release-ipad-readiness/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "originalPackage": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "bytes": 3795,
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  },
+  "testPackage": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/detached/package-result.json",
+    "sha256": "3b63bdf60a7ae9332e33c6d245f76de8f83a352cac69e48ab24c8e21885cab88",
+    "bytes": 3013
+  },
+  "packageTerminal": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/run-prepare-current-ipad-package-rGelcL/session.json",
+    "sha256": "92a1eb18677ff49cbcf64c8cca07f48236140679264486e5ea7d4616d8580ca5",
+    "bytes": 8398
+  },
+  "stageTerminal": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/run-prepare-ipad-current-release-stage-aUdS85/session.json",
+    "sha256": "1b043f596383abf44a4ddc025e71e3d283657f5df9f6b078b296a68cd1c39085",
+    "bytes": 3139
+  },
+  "stageValidation": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/current-stage-validation.json",
+    "sha256": "232690093f39c82ac0a18ee65e2948d77c1f34dd1ba7d6c6acfcd37620d63d97",
+    "bytes": 380
+  },
+  "stage": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/verified-stage.json",
+    "sha256": "29261d49b89764491154086541c181bca0687de103dd36c64a7e134c9d438b53",
+    "bytes": 6176
+  },
+  "readiness": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/verified-combined-ipad-picker-preparation.json",
+    "sha256": "c36fdc5467af4c4d138d24e364fe5ae8eb0f2f5c5bbccf9d782346ff90dff436",
+    "bytes": 3495
+  },
+  "config": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/keyboard-live-config-verified-guide.json",
+    "sha256": "93ab1465489de848c11634033127174d8a651ca373a426313306eea0ffc89c83",
+    "bytes": 5598
+  },
+  "liveSupervisor": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/supervise-combined-ipad-check.mjs",
+    "sha256": "fdb9eb2aa2a296d8e732979c857a3518eb657100ed43e0a327753160d5e4cc6f",
+    "bytes": 16946
+  },
+  "guide": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/keyboard-focus-on-ipad.md",
+    "sha256": "d05dd69a9e1f1cbf67193d8db3f80cf1c04f94ab05884721b019822304b51fe2",
+    "bytes": 2280
+  },
+  "approvedAnswer": "Open the Current iPad Keyboard Check",
+  "headless": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/guide-rehearsal.json",
+    "sha256": "e7361ecf7148c3f17f7fbd7d3d24d0cdd29ec3757ff15ad1cbfef234b25bb2bb",
+    "bytes": 4994
+  },
+  "headlessWatch": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/watch-poHO4X/watch.json",
+    "sha256": "61727f66f1a53d0d25b7d94c09120ec45248320443b625bdc687f443ea203cde",
+    "bytes": 898
+  },
+  "carryForward": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "observedInHeadless": 17,
+  "protectedFiles": 17846,
+  "strictSignature": true,
+  "activeAppLaunched": false,
+  "scopeClaimed": false,
+  "requiresFreshForegroundPermission": true,
+  "livePhysicalKeysVerified": false,
+  "nativeCalendarVerified": false,
+  "wholeGoalComplete": false
+}

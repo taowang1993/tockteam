@@ -1,0 +1,148 @@
+{
+  "schema": "tockteam-current-ipad-release-publication/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "ordinaryPackage": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "bytes": 3795,
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  },
+  "isolatedPackage": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/detached/package-result.json",
+    "sha256": "3b63bdf60a7ae9332e33c6d245f76de8f83a352cac69e48ab24c8e21885cab88",
+    "bytes": 3013
+  },
+  "previous": ".beads/reports/2026-12-02-raycast-ipad-guide-rehearsal/proof.json",
+  "currentStage": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/verified-stage.json",
+    "bytes": 6176,
+    "sha256": "29261d49b89764491154086541c181bca0687de103dd36c64a7e134c9d438b53"
+  },
+  "currentReadiness": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/verified-current-ipad-release.json",
+    "bytes": 3669,
+    "sha256": "7ba3b09227f4731a74123c01af3d79c4d95a6192f8196149107d90a7c3a6e043"
+  },
+  "checks": {
+    "protectedFiles": 17846,
+    "headlessObservations": 17,
+    "firstHeadlessStartupTimedOut": true,
+    "strictSignature": true,
+    "approvalRefusals": true
+  },
+  "live": {
+    "appLaunched": false,
+    "physicalKeyboard": false,
+    "nativeCalendar": false,
+    "voiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "carryForward": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "oldCopyRetired": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/superseded-copy-retirement.json",
+    "bytes": 1342,
+    "sha256": "74c2def4fcbf26c734dead649920617cff09e559bb2b8732d770348400091ca9"
+  },
+  "guide": {
+    "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/keyboard-focus-on-ipad.md",
+    "bytes": 2280,
+    "sha256": "d05dd69a9e1f1cbf67193d8db3f80cf1c04f94ab05884721b019822304b51fe2"
+  },
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/report.md",
+    "bytes": 1072,
+    "sha256": "e939a6b4a1c902480fd8c2ba11b797aef4cd2337df76408cd91c478613dc3cb1"
+  },
+  "attachments": [
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/bindings.json",
+      "bytes": 5325,
+      "sha256": "4c7c826622803bb52f595e5e468db833c88459fc9e1b0812cfabc7b578a35547"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/private-test-package.json",
+      "bytes": 3013,
+      "sha256": "3b63bdf60a7ae9332e33c6d245f76de8f83a352cac69e48ab24c8e21885cab88"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/package-processes.json",
+      "bytes": 8398,
+      "sha256": "92a1eb18677ff49cbcf64c8cca07f48236140679264486e5ea7d4616d8580ca5"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/stage-processes.json",
+      "bytes": 3139,
+      "sha256": "1b043f596383abf44a4ddc025e71e3d283657f5df9f6b078b296a68cd1c39085"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/verification-processes.json",
+      "bytes": 3135,
+      "sha256": "50063014e08063f5aa81749fe84bb6ea03db2d479bd79aaa9fc8ae6337da664d"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/retirement-processes.json",
+      "bytes": 1794,
+      "sha256": "b936b141e190514f10a0baf639948cb92de111903808fce37e92e50a6c7d6fee"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/first-browser-processes.json",
+      "bytes": 816,
+      "sha256": "5fdb70ae607d63295dc8e91259db6285a37facbb8c5938aaef8df34bfcdac3fa"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/first-browser-startup.json",
+      "bytes": 463,
+      "sha256": "e489d35f697d1d8504c117f20e124e51500205a98e098beabf79dfb497916afe"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/successful-browser-processes.json",
+      "bytes": 898,
+      "sha256": "61727f66f1a53d0d25b7d94c09120ec45248320443b625bdc687f443ea203cde"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/guide-rehearsal.json",
+      "bytes": 4994,
+      "sha256": "e7361ecf7148c3f17f7fbd7d3d24d0cdd29ec3757ff15ad1cbfef234b25bb2bb"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/prepared-fixture.json",
+      "bytes": 9005,
+      "sha256": "667ea94d8eca0e797d6f8a7db82d4878279ed82466ab6ee753ab7496533714ae"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/staged-copy.json",
+      "bytes": 6176,
+      "sha256": "29261d49b89764491154086541c181bca0687de103dd36c64a7e134c9d438b53"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/live-readiness.json",
+      "bytes": 3495,
+      "sha256": "c36fdc5467af4c4d138d24e364fe5ae8eb0f2f5c5bbccf9d782346ff90dff436"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/superseded-copy-retirement.json",
+      "bytes": 1342,
+      "sha256": "74c2def4fcbf26c734dead649920617cff09e559bb2b8732d770348400091ca9"
+    },
+    {
+      "path": ".beads/reports/2026-12-02-raycast-current-ipad-release/evidence/verified-release-readiness.json",
+      "bytes": 3669,
+      "sha256": "7ba3b09227f4731a74123c01af3d79c4d95a6192f8196149107d90a7c3a6e043"
+    }
+  ],
+  "itemsClosed": 0,
+  "wholeGoalComplete": false
+}

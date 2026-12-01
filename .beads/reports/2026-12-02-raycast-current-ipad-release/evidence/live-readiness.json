@@ -1,0 +1,90 @@
+{
+  "schema": "tockteam-current-combined-ipad-picker-preparation/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "stage": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/verified-stage.json",
+    "sha256": "29261d49b89764491154086541c181bca0687de103dd36c64a7e134c9d438b53",
+    "bytes": 6176
+  },
+  "manifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-AXr4W4/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "667ea94d8eca0e797d6f8a7db82d4878279ed82466ab6ee753ab7496533714ae"
+  },
+  "config": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/keyboard-live-config-verified-guide.json",
+    "sha256": "93ab1465489de848c11634033127174d8a651ca373a426313306eea0ffc89c83",
+    "bytes": 5598
+  },
+  "launcher": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/supervise-combined-ipad-check.mjs",
+    "sha256": "fdb9eb2aa2a296d8e732979c857a3518eb657100ed43e0a327753160d5e4cc6f",
+    "bytes": 16946
+  },
+  "guide": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/keyboard-focus-on-ipad.md",
+    "sha256": "d05dd69a9e1f1cbf67193d8db3f80cf1c04f94ab05884721b019822304b51fe2",
+    "bytes": 2280
+  },
+  "approval": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/keyboard-operator-approval.mjs",
+    "sha256": "4e0705dccb6182009c630444f5c076554a70c89aac11686f3af8a518d6d33f55",
+    "bytes": 1989
+  },
+  "pickerObserver": {
+    "path": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/picker-keyboard-observer.mjs",
+    "bytes": 6351,
+    "sha256": "31044c1f46bb5c3edc83b1bd299efe43e10c631a49d3c5cb088e5e5d6530b410"
+  },
+  "fileOnlyLog": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/combined-file-only.stdout",
+    "sha256": "536537148c0ae3b9d067967de8af638248119ef5013cc73648e289bfb3c50693",
+    "bytes": 2058
+  },
+  "fileOnlyErrors": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/combined-file-only.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "missingApproval": {
+    "path": "/private/var/tmp/tockteam-ipad-current-release.noindex-0mmrWdI9/combined-launch-without-approval.stderr",
+    "sha256": "807998dbc72c42794e608374a843f48ce1da9d3794cff26905bb328e8a79bae3",
+    "bytes": 642
+  },
+  "wrongScopeRejected": true,
+  "previousConfigRejected": true,
+  "previousStageRejected": true,
+  "expiredRejected": true,
+  "protectedFiles": 17846,
+  "earlierChoices": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "sidecar": {
+    "name": "Sidecar Display",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  },
+  "existingPrep": {
+    "path": "/private/var/tmp/tockteam-ipad-guide-rehearsal.noindex-dVPUXQ/verified-stage.json",
+    "sha256": "9ab7506e7cadcacc9d6ca362033b435293ed1991e052ba89018f64212640549f",
+    "bytes": 6194
+  },
+  "confirmationStartsUnset": true,
+  "appLaunched": false,
+  "copyClaimed": false,
+  "physicalFocusVerified": false,
+  "newInstallationStaged": true,
+  "wholeGoalComplete": false
+}
