@@ -1,0 +1,27 @@
+{
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "anchor": "e53",
+  "cases": [
+    {
+      "name": "forged image packets cannot grant the browser file, remote, mixed color or markup authority",
+      "run": "default-suite",
+      "tap": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/default-suite.tap.gz",
+      "line": 35666,
+      "number": 5152
+    },
+    {
+      "name": "a public standalone Detail renders an admitted Markdown image from its private image packet",
+      "run": "default-suite",
+      "tap": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/default-suite.tap.gz",
+      "line": 38361,
+      "number": 5551
+    },
+    {
+      "name": "untinted destructive action symbols use the themed warning color",
+      "run": "default-suite",
+      "tap": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/default-suite.tap.gz",
+      "line": 20787,
+      "number": 3048
+    }
+  ]
+}

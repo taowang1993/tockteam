@@ -1,0 +1,30 @@
+{
+  "schema": "tockteam-private-verification-source-cleanup/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "source": "/private/var/tmp/tockteam-current-release-audit.noindex-caHVM0yj/source",
+  "sourceIdentity": {
+    "ino": 764627530,
+    "dev": 16777234,
+    "uid": 501,
+    "mode": 448
+  },
+  "retired": true,
+  "testCacheIdentity": {
+    "ino": 765067873,
+    "dev": 16777234,
+    "uid": 501,
+    "mode": 448,
+    "path": "/private/var/tmp/tockteam-current-release-audit.noindex-caHVM0yj/source/.cache",
+    "initialEntries": 0
+  },
+  "isolatedGitHubState": {
+    "deviceFileCount": 1,
+    "contentRead": false
+  },
+  "classified": {
+    "files": 351823,
+    "directories": 60708,
+    "symlinks": 27309
+  },
+  "original": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/source"
+}

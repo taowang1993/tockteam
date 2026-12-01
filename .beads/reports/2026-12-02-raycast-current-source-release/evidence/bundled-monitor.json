@@ -1,0 +1,130 @@
+{
+  "phase": "current-submenu-opt-in-bundled",
+  "configDigest": "c8945e2695b35511f606bf589aa25bad5b9203c3162ad77038d25d0b597a7a07",
+  "worker": "/private/var/tmp/tockteam-current-release-audit.noindex-caHVM0yj/opt-ins/run-current-source-opt-ins.mjs",
+  "workerSha256": "5726710da048cbec89ccefd62ebfb4373e4913afd8dcbcd2c821a7abadebd4c8",
+  "arguments": [
+    "bundled",
+    "1436c5cad79460cb2ee6d07344c4569c90dcae7a0e3bba4ff66c9554eab1e955"
+  ],
+  "started": "2026-12-01T21:07:05.831Z",
+  "ended": "2026-12-01T21:07:17.909Z",
+  "folder": "/private/var/tmp/tockteam-current-release-audit.noindex-caHVM0yj/run-current-submenu-opt-in-bundled-zCTmfJ",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-86faou",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 14,
+  "actors": [
+    {
+      "pid": 22021,
+      "ppid": 22019,
+      "pgid": 22021,
+      "start": "Wed Dec  2 05:07:05 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 22026,
+      "ppid": 22021,
+      "pgid": 22026,
+      "start": "Wed Dec  2 05:07:06 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 22028,
+      "ppid": 22026,
+      "pgid": 22026,
+      "start": "Wed Dec  2 05:07:06 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 22029,
+      "ppid": 22026,
+      "pgid": 22026,
+      "start": "Wed Dec  2 05:07:06 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 22032,
+      "ppid": 22028,
+      "pgid": 22026,
+      "start": "Wed Dec  2 05:07:06 2026",
+      "program": "/private/var/tmp/tockteam-current-release-audit.noindex-caHVM0yj/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 22033,
+      "ppid": 22029,
+      "pgid": 22026,
+      "start": "Wed Dec  2 05:07:06 2026",
+      "program": "/private/var/tmp/tockteam-current-release-audit.noindex-caHVM0yj/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 22035,
+      "ppid": 22028,
+      "pgid": 22026,
+      "start": "Wed Dec  2 05:07:06 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 22044,
+      "ppid": 22029,
+      "pgid": 22044,
+      "start": "Wed Dec  2 05:07:06 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 22045,
+      "ppid": 22028,
+      "pgid": 22026,
+      "start": "Wed Dec  2 05:07:06 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 22048,
+      "ppid": 22028,
+      "pgid": 22048,
+      "start": "Wed Dec  2 05:07:06 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 22079,
+      "ppid": 22021,
+      "pgid": 22021,
+      "start": "Wed Dec  2 05:07:08 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 22082,
+      "ppid": 22021,
+      "pgid": 22021,
+      "start": "Wed Dec  2 05:07:08 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 22149,
+      "ppid": 22021,
+      "pgid": 22021,
+      "start": "Wed Dec  2 05:07:14 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 22192,
+      "ppid": 22028,
+      "pgid": 22192,
+      "start": "Wed Dec  2 05:07:17 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-current-release-audit.noindex-caHVM0yj/run-current-submenu-opt-in-bundled-zCTmfJ/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-current-release-audit.noindex-caHVM0yj/run-current-submenu-opt-in-bundled-zCTmfJ/stderr.log"
+}

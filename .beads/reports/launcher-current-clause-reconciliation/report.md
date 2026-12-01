@@ -2,7 +2,7 @@
 
 ## Current macOS Candidate
 
-The c6c4b2d3 release index connects 7,676 source passes, two matching builds, 51 carried-forward notice files, 629 citation links and 15 installed command outcomes. It records 11 skips, three held files, and the remaining live and hands-on acceptance. [Current Release Evidence](../2026-12-01-raycast-action-icon-current-source/report.md)
+The 29422c83 release index connects 7,687 source passes, two matching builds, 51 verified notice paths, 629 citation links and 15 inactive installed outcomes. It records 11 skips, three held files and the remaining live and hands-on acceptance. [Current Release Evidence](../2026-12-02-raycast-current-source-release/report.md)
 
 ## December 1 Corrected Candidate
 

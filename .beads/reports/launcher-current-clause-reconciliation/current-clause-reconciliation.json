@@ -7488,6 +7488,26 @@
       },
       "observation": "The signed renderer restored focus after a submenu action was replaced. The same signed archive passed 15 controlled inactive macOS scenarios.",
       "limit": "Full source gates for this revision, physical keyboard, live integrations, normal signing and hands-on release acceptance remain open."
+    },
+    "current-29422-source-notices-and-release-evidence": {
+      "sourceRevision": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "clauses": [
+        47,
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "tier": "current-source-signed-inactive-and-citation-readback",
+      "status": "verified-bounded-release-evidence",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/proof.json",
+        "bytes": 5818,
+        "sha256": "f7c701ab517af17e5d39ffab56a2b4bd678d3a9c452752a938e0ce5f8e3ca228"
+      },
+      "observation": "7,687 source passes, 250 cited cases and 629 mapped citations. The two matching builds, 51 notices and 15 inactive scenarios all match this revision.",
+      "limit": "Normal distribution signing, live integrations and hands-on acceptance remain open."
     }
   },
   "clauses": [
@@ -10800,7 +10820,8 @@
       },
       "otherReceipts": [
         "retained-eight-action-finite-acceptances",
-        "current-29422-signed-submenu-and-inactive-installed"
+        "current-29422-signed-submenu-and-inactive-installed",
+        "current-29422-source-notices-and-release-evidence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17077,7 +17098,8 @@
         "current-8d52-measured-release-reference-index",
         "current-c6c4-signed-action-icon-and-inactive-installed",
         "current-c6c4-source-and-citation-release-evidence",
-        "current-29422-signed-submenu-and-inactive-installed"
+        "current-29422-signed-submenu-and-inactive-installed",
+        "current-29422-source-notices-and-release-evidence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17165,7 +17187,8 @@
         "current-8d52-measured-release-reference-index",
         "current-c6c4-signed-action-icon-and-inactive-installed",
         "current-c6c4-source-and-citation-release-evidence",
-        "current-29422-signed-submenu-and-inactive-installed"
+        "current-29422-signed-submenu-and-inactive-installed",
+        "current-29422-source-notices-and-release-evidence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17266,7 +17289,8 @@
         "current-8d52-measured-release-reference-index",
         "current-c6c4-signed-action-icon-and-inactive-installed",
         "current-c6c4-source-and-citation-release-evidence",
-        "current-29422-signed-submenu-and-inactive-installed"
+        "current-29422-signed-submenu-and-inactive-installed",
+        "current-29422-source-notices-and-release-evidence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17371,7 +17395,8 @@
         "current-8d52-measured-release-reference-index",
         "current-c6c4-signed-action-icon-and-inactive-installed",
         "current-c6c4-source-and-citation-release-evidence",
-        "current-29422-signed-submenu-and-inactive-installed"
+        "current-29422-signed-submenu-and-inactive-installed",
+        "current-29422-source-notices-and-release-evidence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17471,7 +17496,8 @@
         "current-8d52-signed-controlled-install-and-citations",
         "current-8d52-measured-release-reference-index",
         "current-c6c4-signed-action-icon-and-inactive-installed",
-        "current-c6c4-source-and-citation-release-evidence"
+        "current-c6c4-source-and-citation-release-evidence",
+        "current-29422-source-notices-and-release-evidence"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20146,13 +20172,20 @@
     "latestProductSource": {
       "source": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
       "receipts": [
-        "current-29422-signed-submenu-and-inactive-installed"
+        "current-29422-signed-submenu-and-inactive-installed",
+        "current-29422-source-notices-and-release-evidence"
       ],
       "signedMacPackageAt": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
       "installedAtThisSource": true,
-      "fullSuiteAtThisSource": false,
+      "fullSuiteAtThisSource": true,
       "normalReleaseIdentityExercised": false,
-      "wholeGoalComplete": false
+      "wholeGoalComplete": false,
+      "citationsBoundToThisSource": true,
+      "releaseEvidenceAtThisSource": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/proof.json",
+        "bytes": 5818,
+        "sha256": "f7c701ab517af17e5d39ffab56a2b4bd678d3a9c452752a938e0ce5f8e3ca228"
+      }
     },
     "previousSignedVerification": {
       "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",

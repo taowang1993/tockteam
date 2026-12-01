@@ -1,0 +1,1123 @@
+{
+  "schema": "tockteam-accepted-tinycast-source-citation-readback/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "prior": {
+    "commit": "729b12b10f91d268b87dbaadb6abf97ae1923699",
+    "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/current-citation-coordinates.json",
+    "sha256": "e1fff617424b7e05c44b7eff9188e74c854926ec9418c853b30fdf0a0d9f001b",
+    "bytes": 221480,
+    "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe"
+  },
+  "links": 629,
+  "files": 217,
+  "anchors": 510,
+  "sameLineAndText": 510,
+  "reviewedReplacementIds": [
+    "e52",
+    "e53",
+    "e425",
+    "e426",
+    "e438"
+  ],
+  "changedFileContents": [
+    {
+      "path": "tests/user-raycast-form-persistence.test.ts",
+      "prior": "689d52da79a1b5d6983b158d11b7e1fbb81ae94c246c8b19b01a6119dc014355",
+      "current": "0267a00d0578c883a61cd0133920023e5359b9e5661b99de6f6528c202461fc4"
+    },
+    {
+      "path": "src/user-raycast-action-panel.ts",
+      "prior": "6679c56e0cd118078478a72fdee63bb70b465a8c2c572f764cc0ac1753e8f8ab",
+      "current": "4c69f275cc444b6b026917bd36e647181424eea734197c97c7044b8db89573cd"
+    }
+  ],
+  "coordinateTextAndOwnershipVerified": true,
+  "filePins": [
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "prior": "1c2a961d183f720f951f9fb53ed3b5be3cabfecf02854b9048a967b4facc2cc9",
+      "current": "1c2a961d183f720f951f9fb53ed3b5be3cabfecf02854b9048a967b4facc2cc9"
+    },
+    {
+      "path": "tests/user-raycast-collection-renderer.test.ts",
+      "prior": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab",
+      "current": "8468eda977dc10a35537b796b8e845ad052241e975096f21e00def481b3ef1ab"
+    },
+    {
+      "path": "tests/user-raycast-navigation.test.ts",
+      "prior": "c9e917766724e72c18bb94e970205aaa64b3bb8675feb1866c42bf34a2a15fc6",
+      "current": "c9e917766724e72c18bb94e970205aaa64b3bb8675feb1866c42bf34a2a15fc6"
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "prior": "3c786304fd3f4a486b5e1435b3ca23b926abab447e91beab11253d763ef724d0",
+      "current": "3c786304fd3f4a486b5e1435b3ca23b926abab447e91beab11253d763ef724d0"
+    },
+    {
+      "path": "src/user-raycast-child.ts",
+      "prior": "63f82192c0b7d7ffa8c012e6f1cd54b59aa96921e8362b2e2b2726019561a84f",
+      "current": "63f82192c0b7d7ffa8c012e6f1cd54b59aa96921e8362b2e2b2726019561a84f"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-api.test.ts",
+      "prior": "ec4aee15d111872bc45b2645661c907e3759e0b13df06df4b271479e62c7c856",
+      "current": "ec4aee15d111872bc45b2645661c907e3759e0b13df06df4b271479e62c7c856"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-runtime.test.ts",
+      "prior": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa",
+      "current": "c873aed9db5222faa0aa8fb4cf0132cd95bbb489c03ab670103d95aed7c347aa"
+    },
+    {
+      "path": "tests/user-raycast-search-dropdown-renderer.test.ts",
+      "prior": "bcbb9840c2257247e762161376dd251ae005d705caf1b0c51f040e9b9e6e119f",
+      "current": "bcbb9840c2257247e762161376dd251ae005d705caf1b0c51f040e9b9e6e119f"
+    },
+    {
+      "path": "src/user-raycast-list-accessories.ts",
+      "prior": "d9e11699b84db60a002fca4fcbeb185a72f200687d67ec98898384f10246612c",
+      "current": "d9e11699b84db60a002fca4fcbeb185a72f200687d67ec98898384f10246612c"
+    },
+    {
+      "path": "src/user-raycast-list-accessory-renderer.ts",
+      "prior": "b6b19ee98430889bd3313141a022a9ca866691426297be3b73b178f65caeb5c0",
+      "current": "b6b19ee98430889bd3313141a022a9ca866691426297be3b73b178f65caeb5c0"
+    },
+    {
+      "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+      "prior": "3a2dea742794886f74d6c95a7584e93515a848deec6e9f0725b4c7b26b2b91d4",
+      "current": "3a2dea742794886f74d6c95a7584e93515a848deec6e9f0725b4c7b26b2b91d4"
+    },
+    {
+      "path": "tests/user-raycast-list-accessories.test.ts",
+      "prior": "4febb611232cbdf7f0a9f63e14a029c61afb016aad9c2344f5c58a540a1d2868",
+      "current": "4febb611232cbdf7f0a9f63e14a029c61afb016aad9c2344f5c58a540a1d2868"
+    },
+    {
+      "path": "tests/user-raycast-grid-accessory-renderer.test.ts",
+      "prior": "a78a92918be33400b5c4ac4ed61cec98d9456b77c2b678d8495c7a6827922a5d",
+      "current": "a78a92918be33400b5c4ac4ed61cec98d9456b77c2b678d8495c7a6827922a5d"
+    },
+    {
+      "path": "src/user-raycast-grid-accessory.ts",
+      "prior": "f8daf8b0829f1f744a7e7f7c93b19ba8546f9643e9872dac226548fd11bcb7bf",
+      "current": "f8daf8b0829f1f744a7e7f7c93b19ba8546f9643e9872dac226548fd11bcb7bf"
+    },
+    {
+      "path": "tests/user-raycast-grid-content.test.ts",
+      "prior": "fd984221d2069049593bc1ac3e2127e7d15ed65beae597d6435472af933eaec6",
+      "current": "fd984221d2069049593bc1ac3e2127e7d15ed65beae597d6435472af933eaec6"
+    },
+    {
+      "path": "src/user-raycast-grid-content.ts",
+      "prior": "13c94bf977a348ef36200b2b0a1c5ee923c489ccff1674026a0b8458735ef283",
+      "current": "13c94bf977a348ef36200b2b0a1c5ee923c489ccff1674026a0b8458735ef283"
+    },
+    {
+      "path": "tests/user-raycast-grid-images.test.ts",
+      "prior": "84b00d375facf2e6c05cd2af70731e699342e98fe3e0e451816073e725c21565",
+      "current": "84b00d375facf2e6c05cd2af70731e699342e98fe3e0e451816073e725c21565"
+    },
+    {
+      "path": "src/user-raycast-grid-image-renderer.ts",
+      "prior": "8a00995c2724f1f7b0dcd567e8afb1993b64693d5473fe112a81fc146979e8b1",
+      "current": "8a00995c2724f1f7b0dcd567e8afb1993b64693d5473fe112a81fc146979e8b1"
+    },
+    {
+      "path": "src/user-raycast-detail-content.ts",
+      "prior": "e6fe983284cecc8d8a0acd53ca2e8ede8b08e9a49a9e778992c190b528408ad0",
+      "current": "e6fe983284cecc8d8a0acd53ca2e8ede8b08e9a49a9e778992c190b528408ad0"
+    },
+    {
+      "path": "src/user-raycast-detail-markdown.ts",
+      "prior": "001405738afcac4ddf0fa97852271a42e81f148a8c3e8df150960c785ad5050e",
+      "current": "001405738afcac4ddf0fa97852271a42e81f148a8c3e8df150960c785ad5050e"
+    },
+    {
+      "path": "tests/user-raycast-detail-markdown.test.ts",
+      "prior": "43178eca29ed8f9d220bf569b314d3edaf5626703808c276997538c84a6fdb34",
+      "current": "43178eca29ed8f9d220bf569b314d3edaf5626703808c276997538c84a6fdb34"
+    },
+    {
+      "path": "tests/user-raycast-markdown-links-renderer.test.ts",
+      "prior": "bea23209317f6fdf4b4271b31e3b1b6935f8979cec29b95552dd3da2a4a87dab",
+      "current": "bea23209317f6fdf4b4271b31e3b1b6935f8979cec29b95552dd3da2a4a87dab"
+    },
+    {
+      "path": "src/user-raycast-markdown-image-resources.ts",
+      "prior": "c3df3203de4cacf6024385a730343fa113914462dee08ed8926dbeceb5cf522e",
+      "current": "c3df3203de4cacf6024385a730343fa113914462dee08ed8926dbeceb5cf522e"
+    },
+    {
+      "path": "tests/user-raycast-markdown-images-renderer.test.ts",
+      "prior": "003b858ce2a15a19d3964a7430b4e576d91b7dd7c626da9e8dff0abd45920e22",
+      "current": "003b858ce2a15a19d3964a7430b4e576d91b7dd7c626da9e8dff0abd45920e22"
+    },
+    {
+      "path": "tests/user-raycast-markdown-tables-renderer.test.ts",
+      "prior": "7c9076419cc9a29338980ffd383db3afa05d3bc5e7581f23551ce6eeed852e6c",
+      "current": "7c9076419cc9a29338980ffd383db3afa05d3bc5e7581f23551ce6eeed852e6c"
+    },
+    {
+      "path": "tests/user-raycast-detail-renderer.test.ts",
+      "prior": "12eee65fa71c0a8150f682f71db8d250637b342c9e8d29bbd6858827d4bb8e52",
+      "current": "12eee65fa71c0a8150f682f71db8d250637b342c9e8d29bbd6858827d4bb8e52"
+    },
+    {
+      "path": "tests/user-raycast-detail-api.test.ts",
+      "prior": "c38010b846dec0a559f064340ab4bcc7d4900df4edaacd2bfb7ef2424804c76f",
+      "current": "c38010b846dec0a559f064340ab4bcc7d4900df4edaacd2bfb7ef2424804c76f"
+    },
+    {
+      "path": "src/user-raycast-detail-metadata.ts",
+      "prior": "334a3b30fa52859a6b556fef8d90dcf2592eb1710967c65cf6386e443e98e874",
+      "current": "334a3b30fa52859a6b556fef8d90dcf2592eb1710967c65cf6386e443e98e874"
+    },
+    {
+      "path": "src/user-raycast-detail-metadata-renderer.ts",
+      "prior": "d1e56bc4e99bc5bfe89ea056908c7ad76c870d0a4f5ba6325e6f99c56f1cf08d",
+      "current": "d1e56bc4e99bc5bfe89ea056908c7ad76c870d0a4f5ba6325e6f99c56f1cf08d"
+    },
+    {
+      "path": "tests/user-raycast-detail-images.test.ts",
+      "prior": "975d56080070ea3702abf66d8d98fed2972f5d3b6e834d6ffb3e88fb53b1f083",
+      "current": "975d56080070ea3702abf66d8d98fed2972f5d3b6e834d6ffb3e88fb53b1f083"
+    },
+    {
+      "path": "tests/user-raycast-detail-limits.test.ts",
+      "prior": "4c5bd4cd9dd86499e89e9ba087cd0188d23973fb37f30947e2180892d98bd0af",
+      "current": "4c5bd4cd9dd86499e89e9ba087cd0188d23973fb37f30947e2180892d98bd0af"
+    },
+    {
+      "path": "tests/user-raycast-form-renderer.test.ts",
+      "prior": "194772e7a052ddc253241f32a7612bba8e8abdf3402d7e6ce17a78825ed22451",
+      "current": "194772e7a052ddc253241f32a7612bba8e8abdf3402d7e6ce17a78825ed22451"
+    },
+    {
+      "path": "tests/user-raycast-form-persistence.test.ts",
+      "prior": "689d52da79a1b5d6983b158d11b7e1fbb81ae94c246c8b19b01a6119dc014355",
+      "current": "0267a00d0578c883a61cd0133920023e5359b9e5661b99de6f6528c202461fc4"
+    },
+    {
+      "path": "tests/user-raycast-form-editing.test.ts",
+      "prior": "3f4e57673ecfcc3222d0ff039d6b39e3260e8019e1b0d859a1ea349d6989db6b",
+      "current": "3f4e57673ecfcc3222d0ff039d6b39e3260e8019e1b0d859a1ea349d6989db6b"
+    },
+    {
+      "path": "tests/user-raycast-form-entry-focus.test.ts",
+      "prior": "66e29c7a2f27709364472c2e8f83a25675794a5f812eb59b1bea2305f8dc7c19",
+      "current": "66e29c7a2f27709364472c2e8f83a25675794a5f812eb59b1bea2305f8dc7c19"
+    },
+    {
+      "path": "tests/user-raycast-form-choice-picker-renderer.test.ts",
+      "prior": "1fa3251628b4cf183dd9efc0376b8a93413e1b0d565e6a620e91444ddf26a97c",
+      "current": "1fa3251628b4cf183dd9efc0376b8a93413e1b0d565e6a620e91444ddf26a97c"
+    },
+    {
+      "path": "src/launcher-user-raycast-fields.ts",
+      "prior": "8dc38d08fa4666ce20cb32e269b867498d889c817619e407b15fe69681fddcb7",
+      "current": "8dc38d08fa4666ce20cb32e269b867498d889c817619e407b15fe69681fddcb7"
+    },
+    {
+      "path": "src/user-raycast-date.ts",
+      "prior": "bf462edfca110ca58b1cafcd3dfa1eb272519445adffb57afecae2ae33565cae",
+      "current": "bf462edfca110ca58b1cafcd3dfa1eb272519445adffb57afecae2ae33565cae"
+    },
+    {
+      "path": "src/user-raycast-date-renderer.ts",
+      "prior": "6feee60f0948515cfcba8269086afb05af6c4c6f4838cd84d6c48b741ffcfc13",
+      "current": "6feee60f0948515cfcba8269086afb05af6c4c6f4838cd84d6c48b741ffcfc13"
+    },
+    {
+      "path": "tests/user-raycast-form-date-renderer.test.ts",
+      "prior": "e1b594d381218142b80b132f0d078b6aaa6382aebd8f2ff355bcc8716de9ff81",
+      "current": "e1b594d381218142b80b132f0d078b6aaa6382aebd8f2ff355bcc8716de9ff81"
+    },
+    {
+      "path": "tests/user-raycast-form-date.test.ts",
+      "prior": "d9c3b755e75392977d15d259affea1b51e74b8df616ae3fbbed67fa5437fdc22",
+      "current": "d9c3b755e75392977d15d259affea1b51e74b8df616ae3fbbed67fa5437fdc22"
+    },
+    {
+      "path": "src/user-raycast-date-expression.ts",
+      "prior": "efbd86338ccdbed4d92c3d97ea96a7ec84abc6bfd5e62de5d2a397d971fe4d8e",
+      "current": "efbd86338ccdbed4d92c3d97ea96a7ec84abc6bfd5e62de5d2a397d971fe4d8e"
+    },
+    {
+      "path": "src/user-raycast-calendar-renderer.ts",
+      "prior": "93fe5ff325b7c92cb36e19a27b0b695c1680c8d4210b8475ff588c232973afb9",
+      "current": "93fe5ff325b7c92cb36e19a27b0b695c1680c8d4210b8475ff588c232973afb9"
+    },
+    {
+      "path": "tests/user-raycast-calendar-renderer.test.ts",
+      "prior": "7e2b07b1c2f29a22337f0cbb98e68d28541481cf06dded66b2857efe608eb2e7",
+      "current": "7e2b07b1c2f29a22337f0cbb98e68d28541481cf06dded66b2857efe608eb2e7"
+    },
+    {
+      "path": "src/user-raycast-files.ts",
+      "prior": "20ca8f457256089c811794ca395a90dfd8afa8cc8130febf97c54c0220151546",
+      "current": "20ca8f457256089c811794ca395a90dfd8afa8cc8130febf97c54c0220151546"
+    },
+    {
+      "path": "tests/user-raycast-form-files.test.ts",
+      "prior": "93beb161a5012e0fcc4cc060f90fc22ff96deda493eb64ad961344fca06545d0",
+      "current": "93beb161a5012e0fcc4cc060f90fc22ff96deda493eb64ad961344fca06545d0"
+    },
+    {
+      "path": "tests/user-raycast-file-picker.test.ts",
+      "prior": "29365f3a1a6df6edbc09aa3b8c6d962b62c18bf76739d3c1dfddf09665340467",
+      "current": "29365f3a1a6df6edbc09aa3b8c6d962b62c18bf76739d3c1dfddf09665340467"
+    },
+    {
+      "path": "src/user-raycast-file-picker.ts",
+      "prior": "361e2621f5906dfb90868590a06ccd5cf2f290025b3c480f583e3b2ab91bbc29",
+      "current": "361e2621f5906dfb90868590a06ccd5cf2f290025b3c480f583e3b2ab91bbc29"
+    },
+    {
+      "path": "tests/user-raycast-file-picker-main.test.ts",
+      "prior": "5fb4526e4230fa8fc96c85b81fd70eb0a445b29bca6375bb0ced2d1a34d8cfe7",
+      "current": "5fb4526e4230fa8fc96c85b81fd70eb0a445b29bca6375bb0ced2d1a34d8cfe7"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "prior": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c",
+      "current": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c"
+    },
+    {
+      "path": "tests/user-raycast-form-presentation.test.ts",
+      "prior": "4239ba823a3ac0454da9c0f7a8d0bc13b93e59992973514429ff4199891b6f54",
+      "current": "4239ba823a3ac0454da9c0f7a8d0bc13b93e59992973514429ff4199891b6f54"
+    },
+    {
+      "path": "tests/user-raycast-form-navigation.test.ts",
+      "prior": "dec31d4214485d82dd9787cf6367e1d9d4c6ac561b892945fbd5233c17012662",
+      "current": "dec31d4214485d82dd9787cf6367e1d9d4c6ac561b892945fbd5233c17012662"
+    },
+    {
+      "path": "tests/user-raycast-paste-runtime.test.ts",
+      "prior": "efad10ead6036a159db5aa9232f833e07445c1a56be5d95149edbe3a7624536d",
+      "current": "efad10ead6036a159db5aa9232f833e07445c1a56be5d95149edbe3a7624536d"
+    },
+    {
+      "path": "tests/user-raycast-workbench-paste-main.test.ts",
+      "prior": "f938bf78d92dafd1e8ec2eb34b956d08dc5ec13beeee0220484e4c395d2c2ef0",
+      "current": "f938bf78d92dafd1e8ec2eb34b956d08dc5ec13beeee0220484e4c395d2c2ef0"
+    },
+    {
+      "path": "tests/user-raycast-paste-api.test.ts",
+      "prior": "aea91186bf4845d3abfb3495639f8e5800a39d257fd50e9d714323bd1fb41cf9",
+      "current": "aea91186bf4845d3abfb3495639f8e5800a39d257fd50e9d714323bd1fb41cf9"
+    },
+    {
+      "path": "tests/user-raycast-action-shortcuts.test.ts",
+      "prior": "9788b0a28d85eb85a13ac3dd7ecb11d0366de68bd224cb5775b050d021aeff62",
+      "current": "9788b0a28d85eb85a13ac3dd7ecb11d0366de68bd224cb5775b050d021aeff62"
+    },
+    {
+      "path": "src/user-raycast-applications.ts",
+      "prior": "dd755a17ba68167c430355b692e029ad5023439fe446cd63c4b16f3924c917ed",
+      "current": "dd755a17ba68167c430355b692e029ad5023439fe446cd63c4b16f3924c917ed"
+    },
+    {
+      "path": "tests/user-raycast-open-with-runtime.test.ts",
+      "prior": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8",
+      "current": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8"
+    },
+    {
+      "path": "tests/user-raycast-open-with-proof.test.ts",
+      "prior": "9ec67851d45c9a0ffee11b2cc1bace832538d870e95d69f7c8390337e7811b87",
+      "current": "9ec67851d45c9a0ffee11b2cc1bace832538d870e95d69f7c8390337e7811b87"
+    },
+    {
+      "path": "tests/user-raycast-open-with-api.test.ts",
+      "prior": "f6bf0f6bf812762962bd41d312684ec43f77b94a21d2c72cd3b7ef1ba14b5099",
+      "current": "f6bf0f6bf812762962bd41d312684ec43f77b94a21d2c72cd3b7ef1ba14b5099"
+    },
+    {
+      "path": "src/user-raycast-application-open.ts",
+      "prior": "5e712ff9102e10b0558fe7840deb0f933bbe2515f9512bb32734bab5300429ea",
+      "current": "5e712ff9102e10b0558fe7840deb0f933bbe2515f9512bb32734bab5300429ea"
+    },
+    {
+      "path": "src/user-raycast-action-panel.ts",
+      "prior": "6679c56e0cd118078478a72fdee63bb70b465a8c2c572f764cc0ac1753e8f8ab",
+      "current": "4c69f275cc444b6b026917bd36e647181424eea734197c97c7044b8db89573cd"
+    },
+    {
+      "path": "tests/user-raycast-action-panel-renderer.test.ts",
+      "prior": "e0aa0c496009205ad14c67ba66c96015773fa7951b1eeb35393c756e1423d7fc",
+      "current": "e0aa0c496009205ad14c67ba66c96015773fa7951b1eeb35393c756e1423d7fc"
+    },
+    {
+      "path": "tests/user-raycast-action-submenu.test.ts",
+      "prior": "4b743b001561549b7e5100fe8bf1c0a452eaa8af6a8412ddda544a2f2289f0de",
+      "current": "4b743b001561549b7e5100fe8bf1c0a452eaa8af6a8412ddda544a2f2289f0de"
+    },
+    {
+      "path": "tests/user-raycast-action-panel-runtime.test.ts",
+      "prior": "75d1be6cb7aab3e40430a36f0ea227d30db791fc4fb0797a8006f98f29535f0c",
+      "current": "75d1be6cb7aab3e40430a36f0ea227d30db791fc4fb0797a8006f98f29535f0c"
+    },
+    {
+      "path": "src/user-raycast-common-shortcuts.ts",
+      "prior": "217608646b95c54c7797b276f1b42321142638befac2d4101f2e600da1739835",
+      "current": "217608646b95c54c7797b276f1b42321142638befac2d4101f2e600da1739835"
+    },
+    {
+      "path": "tests/user-raycast-common-shortcuts.test.ts",
+      "prior": "5dfab8840a45f031ed15224cdb1a98e2964ffbca592ee80343c7edeefd888553",
+      "current": "5dfab8840a45f031ed15224cdb1a98e2964ffbca592ee80343c7edeefd888553"
+    },
+    {
+      "path": "tests/user-raycast-window-api.test.ts",
+      "prior": "a28a951d6c8860e1499c38361e84aedca58c5061ef13c7d2c9e686e9e4154691",
+      "current": "a28a951d6c8860e1499c38361e84aedca58c5061ef13c7d2c9e686e9e4154691"
+    },
+    {
+      "path": "tests/user-raycast-navigation-renderer.test.ts",
+      "prior": "865903cf8433e8fa55c586930be8f43f691e559b1581ec130fe4cc3f042f338a",
+      "current": "865903cf8433e8fa55c586930be8f43f691e559b1581ec130fe4cc3f042f338a"
+    },
+    {
+      "path": "src/user-raycast-storage.ts",
+      "prior": "2702be8819a6357bdd367dfb3193285498124f28879bfaaf759cc0b3e1a46dd2",
+      "current": "2702be8819a6357bdd367dfb3193285498124f28879bfaaf759cc0b3e1a46dd2"
+    },
+    {
+      "path": "tests/user-raycast-storage.test.ts",
+      "prior": "df6e4205e97a12ed747ebbd706eb20c047b64167710f552c6662375a1057e337",
+      "current": "df6e4205e97a12ed747ebbd706eb20c047b64167710f552c6662375a1057e337"
+    },
+    {
+      "path": "tests/user-raycast-local-storage.test.ts",
+      "prior": "4bb236da79ad774f432b267d906af17f9114c39f52b68dd2977b4db573a8f1b7",
+      "current": "4bb236da79ad774f432b267d906af17f9114c39f52b68dd2977b4db573a8f1b7"
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "prior": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+      "current": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654"
+    },
+    {
+      "path": "src/user-raycast-cache.ts",
+      "prior": "1bab478d62b786493d518a4bef09c1f3433dbbb9f9ef477e6f58c959e0af5f1f",
+      "current": "1bab478d62b786493d518a4bef09c1f3433dbbb9f9ef477e6f58c959e0af5f1f"
+    },
+    {
+      "path": "tests/user-raycast-cache.test.ts",
+      "prior": "1279da998a74154c4d8cdc512d62af7655be40baf3ebceedb3e62fb949480fbd",
+      "current": "1279da998a74154c4d8cdc512d62af7655be40baf3ebceedb3e62fb949480fbd"
+    },
+    {
+      "path": "tests/user-raycast-durable-cache.test.ts",
+      "prior": "9b80cedee8a45e93fe434bd051c1730f24c9a1cb068333b567310218d0c30f0d",
+      "current": "9b80cedee8a45e93fe434bd051c1730f24c9a1cb068333b567310218d0c30f0d"
+    },
+    {
+      "path": "tests/user-raycast-cache-admission.test.ts",
+      "prior": "4868dc161a75ddba6d34ce889c12ef99af875130c6ec5fa7eaac297ec8882009",
+      "current": "4868dc161a75ddba6d34ce889c12ef99af875130c6ec5fa7eaac297ec8882009"
+    },
+    {
+      "path": "src/user-raycast-preferences.ts",
+      "prior": "653f7596102fb7f0581b44d498467d9505e6936c9b1eafdb864e13bb2ab3d1f7",
+      "current": "653f7596102fb7f0581b44d498467d9505e6936c9b1eafdb864e13bb2ab3d1f7"
+    },
+    {
+      "path": "tests/user-raycast-preferences.test.ts",
+      "prior": "fa466db3a54c9a0d513291ed209f964be5008280418194553dbc3c27f726a815",
+      "current": "fa466db3a54c9a0d513291ed209f964be5008280418194553dbc3c27f726a815"
+    },
+    {
+      "path": "tests/user-raycast-preferences-install.test.ts",
+      "prior": "39b3e438fafb713442758bd2a62ceb9800de4d35736d0799bac09f2d57902859",
+      "current": "39b3e438fafb713442758bd2a62ceb9800de4d35736d0799bac09f2d57902859"
+    },
+    {
+      "path": "src/launcher-user-raycast-preferences.ts",
+      "prior": "79fc4852f97ce267b61b4fed20f2f4defe5a3523eeb8c45066e81c32fe017457",
+      "current": "79fc4852f97ce267b61b4fed20f2f4defe5a3523eeb8c45066e81c32fe017457"
+    },
+    {
+      "path": "tests/user-raycast-preferences-child.test.ts",
+      "prior": "e7e6ab024296fee3163bdf0625b9d7ff0d1edc412761773dd946e0b1acae891d",
+      "current": "e7e6ab024296fee3163bdf0625b9d7ff0d1edc412761773dd946e0b1acae891d"
+    },
+    {
+      "path": "tests/user-raycast-preferences-renderer.test.ts",
+      "prior": "5716658fbd5ec34ec9ca1ece28b35877557ab8b5c30e0c98ddf5327932138467",
+      "current": "5716658fbd5ec34ec9ca1ece28b35877557ab8b5c30e0c98ddf5327932138467"
+    },
+    {
+      "path": "src/user-raycast-preference-store.ts",
+      "prior": "22bf1bbd866afaca5f4bcb7b88bcf1bff87b037bc5a92d1f7d3fdd051c91799e",
+      "current": "22bf1bbd866afaca5f4bcb7b88bcf1bff87b037bc5a92d1f7d3fdd051c91799e"
+    },
+    {
+      "path": "tests/user-raycast-preferences-open-api.test.ts",
+      "prior": "82d2d44da9d39202c72d010a8d53d8cf20f735dae7a07308e333220790e68ece",
+      "current": "82d2d44da9d39202c72d010a8d53d8cf20f735dae7a07308e333220790e68ece"
+    },
+    {
+      "path": "tests/user-raycast-preferences-open-proof.test.ts",
+      "prior": "9347f64ccf463a527167a91603ea06618bf1ce26a9e24c55a3dc20e66a4a567d",
+      "current": "9347f64ccf463a527167a91603ea06618bf1ce26a9e24c55a3dc20e66a4a567d"
+    },
+    {
+      "path": "src/user-raycast-toast.ts",
+      "prior": "ee4235871095fa2823029d49a8ce0a3d8504b1389baf537c719331f44cb32003",
+      "current": "ee4235871095fa2823029d49a8ce0a3d8504b1389baf537c719331f44cb32003"
+    },
+    {
+      "path": "tests/user-raycast-toast-api.test.ts",
+      "prior": "9f38cf256e0c8daffa5c9eeeb4956e6a3b27be2fa5d4da96075e43f9d8050050",
+      "current": "9f38cf256e0c8daffa5c9eeeb4956e6a3b27be2fa5d4da96075e43f9d8050050"
+    },
+    {
+      "path": "tests/user-raycast-toast-runtime.test.ts",
+      "prior": "46f2400a9a19e586c1f99dfd68feee79d68e672d590a37163c29bcbff46f1bc1",
+      "current": "46f2400a9a19e586c1f99dfd68feee79d68e672d590a37163c29bcbff46f1bc1"
+    },
+    {
+      "path": "src/user-raycast-hud-session.ts",
+      "prior": "da5256b30584f4e50de9055625559dee091b011da94a72958f19d5e8ee30118f",
+      "current": "da5256b30584f4e50de9055625559dee091b011da94a72958f19d5e8ee30118f"
+    },
+    {
+      "path": "tests/user-raycast-hud-api.test.ts",
+      "prior": "327d389a6072444591520d5499669414159803671a814f23c8cdc4e42e3deb69",
+      "current": "327d389a6072444591520d5499669414159803671a814f23c8cdc4e42e3deb69"
+    },
+    {
+      "path": "tests/user-raycast-hud-runtime.test.ts",
+      "prior": "129f2d7e5e41af3a3037f39fc9b76e4c334038ebde0244a788610eea5e7f8540",
+      "current": "129f2d7e5e41af3a3037f39fc9b76e4c334038ebde0244a788610eea5e7f8540"
+    },
+    {
+      "path": "src/user-raycast-alert-session.ts",
+      "prior": "9b6562b0706ff13c9671b7293398c60e8e0a886566191e4b272ee66ab04e7750",
+      "current": "9b6562b0706ff13c9671b7293398c60e8e0a886566191e4b272ee66ab04e7750"
+    },
+    {
+      "path": "tests/user-raycast-alert-api.test.ts",
+      "prior": "3bbff39571ebf7f734fb1f3df911e8665d33670ed88d93ad6e947a64d38c7779",
+      "current": "3bbff39571ebf7f734fb1f3df911e8665d33670ed88d93ad6e947a64d38c7779"
+    },
+    {
+      "path": "tests/user-raycast-alert-session.test.ts",
+      "prior": "d55f668bb4bc99736faf950d8fce09e6c76a82cdb2cbcd50ede5c81a8d7eeaef",
+      "current": "d55f668bb4bc99736faf950d8fce09e6c76a82cdb2cbcd50ede5c81a8d7eeaef"
+    },
+    {
+      "path": "tests/user-raycast-toast-completion.test.ts",
+      "prior": "2c36b14cb2ca126165a1ac3efc02ea029f6d2d812ed03bac557295b8df85a0ae",
+      "current": "2c36b14cb2ca126165a1ac3efc02ea029f6d2d812ed03bac557295b8df85a0ae"
+    },
+    {
+      "path": "src/user-raycast-environment.ts",
+      "prior": "705e1440e0864c27e109626696f84ee530e8b53432671a248328bfde30285f84",
+      "current": "705e1440e0864c27e109626696f84ee530e8b53432671a248328bfde30285f84"
+    },
+    {
+      "path": "tests/user-raycast-environment.test.ts",
+      "prior": "ab95b84d5f775dbbdd1afaa501831b2f15f4b4fa9d75550fe11dc55ee2cc644d",
+      "current": "ab95b84d5f775dbbdd1afaa501831b2f15f4b4fa9d75550fe11dc55ee2cc644d"
+    },
+    {
+      "path": "tests/user-raycast-launch.test.ts",
+      "prior": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac",
+      "current": "c1eeb1efdfefdb005e578af7ffc80d40df6793d5c43d1e8cf14926bfb4fe17ac"
+    },
+    {
+      "path": "src/main.ts",
+      "prior": "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b",
+      "current": "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b"
+    },
+    {
+      "path": "tests/user-raycast-appearance.test.ts",
+      "prior": "c986966ca8599448033504d290ad8a7586da9e298ae3cd1e2550c813b4b012c6",
+      "current": "c986966ca8599448033504d290ad8a7586da9e298ae3cd1e2550c813b4b012c6"
+    },
+    {
+      "path": "tests/user-raycast-appearance-runtime.test.ts",
+      "prior": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90",
+      "current": "88e751c3ee898050576b181cb4d12dfdb4dbaa3abfacb36131bcc3b8f9f88a90"
+    },
+    {
+      "path": "src/user-raycast-launch.ts",
+      "prior": "9adbdb123ae262301eb024de765fd3d5a4eb550ee1daf46eaa11853b10895c8e",
+      "current": "9adbdb123ae262301eb024de765fd3d5a4eb550ee1daf46eaa11853b10895c8e"
+    },
+    {
+      "path": "tests/user-raycast-launch-context.test.ts",
+      "prior": "d39dd00cd6ad6797ee8e7822a7e492f33c98e2b35cca70481f14babbe53812c5",
+      "current": "d39dd00cd6ad6797ee8e7822a7e492f33c98e2b35cca70481f14babbe53812c5"
+    },
+    {
+      "path": "tests/user-raycast-launch-input.test.ts",
+      "prior": "b54452403e7949394cc1cf04accf48d0624a6a7e0389f55aa0d0fa4e7a7069f7",
+      "current": "b54452403e7949394cc1cf04accf48d0624a6a7e0389f55aa0d0fa4e7a7069f7"
+    },
+    {
+      "path": "src/user-raycast-clipboard-api.ts",
+      "prior": "6665aa3cdbf5aee1a52c06df10e224bcc57911fc241536ab21e1bacd344ecf12",
+      "current": "6665aa3cdbf5aee1a52c06df10e224bcc57911fc241536ab21e1bacd344ecf12"
+    },
+    {
+      "path": "src/user-raycast-clipboard.ts",
+      "prior": "2489674fa1b9d7502b082f47f9fdad49b39548750e97dd500de57c764b642a9b",
+      "current": "2489674fa1b9d7502b082f47f9fdad49b39548750e97dd500de57c764b642a9b"
+    },
+    {
+      "path": "tests/user-raycast-clipboard-api.test.ts",
+      "prior": "f44500aff6b6240593aa85b1fb62e2198cf4916ce27573978c04048b78f5e78b",
+      "current": "f44500aff6b6240593aa85b1fb62e2198cf4916ce27573978c04048b78f5e78b"
+    },
+    {
+      "path": "src/user-raycast-selection.ts",
+      "prior": "7ccd08395d67bacdd0b80b697555529b74620acaa89b6d15928e8bba26854828",
+      "current": "7ccd08395d67bacdd0b80b697555529b74620acaa89b6d15928e8bba26854828"
+    },
+    {
+      "path": "src/user-raycast-selected-text.ts",
+      "prior": "66bedc7baf76b4c8349b3a080175dee70cb5676fa9140ae73d11d14fee96525c",
+      "current": "66bedc7baf76b4c8349b3a080175dee70cb5676fa9140ae73d11d14fee96525c"
+    },
+    {
+      "path": "tests/user-raycast-selected-text.test.ts",
+      "prior": "bd6873f76312e8eddb74e2863e4dd5d8105c481725d0ed904a1f751778c5ab30",
+      "current": "bd6873f76312e8eddb74e2863e4dd5d8105c481725d0ed904a1f751778c5ab30"
+    },
+    {
+      "path": "tests/user-raycast-finder-selection-channel.test.ts",
+      "prior": "38e9bd36a9cfd0262d86d8a5355271b4dfce9412b963ec3ebe9b20bac10c2ae5",
+      "current": "38e9bd36a9cfd0262d86d8a5355271b4dfce9412b963ec3ebe9b20bac10c2ae5"
+    },
+    {
+      "path": "tests/user-raycast-native-applications.test.ts",
+      "prior": "b650c840a8f3973687ba4fbe5327b6ce2dbb2a42ebadd8c0b5f429e7b436631f",
+      "current": "b650c840a8f3973687ba4fbe5327b6ce2dbb2a42ebadd8c0b5f429e7b436631f"
+    },
+    {
+      "path": "tests/user-raycast-clipboard-native.test.ts",
+      "prior": "0bb298e57278c991ebb3b2953d525f32d90fe42a3fd937dfe90c68e14adfc191",
+      "current": "0bb298e57278c991ebb3b2953d525f32d90fe42a3fd937dfe90c68e14adfc191"
+    },
+    {
+      "path": "tests/user-raycast-application-lookup-manager.test.ts",
+      "prior": "bba8765d50515c867237f7097e3dbc62332a5a11985f06342c8745be0a7e7a59",
+      "current": "bba8765d50515c867237f7097e3dbc62332a5a11985f06342c8745be0a7e7a59"
+    },
+    {
+      "path": "src/user-raycast-application-lookup.ts",
+      "prior": "c2537dec9f0bc475db8ac798dce0aadb39abf8af5f52b6825262a575af87e11f",
+      "current": "c2537dec9f0bc475db8ac798dce0aadb39abf8af5f52b6825262a575af87e11f"
+    },
+    {
+      "path": "src/user-raycast-read.ts",
+      "prior": "271f9f401b39800dadc2d1e5eb85db8c4b32cb4d2014c7200561a20c2ab7d53e",
+      "current": "271f9f401b39800dadc2d1e5eb85db8c4b32cb4d2014c7200561a20c2ab7d53e"
+    },
+    {
+      "path": "tests/user-raycast-application-lookup-child.test.ts",
+      "prior": "bf242a1c7c0d9477fc5165aee0f3dd301397bd82162eca231b453125f2080b44",
+      "current": "bf242a1c7c0d9477fc5165aee0f3dd301397bd82162eca231b453125f2080b44"
+    },
+    {
+      "path": "tests/user-raycast-application-open.test.ts",
+      "prior": "cfe17cce25f3dc71ff946bf56ba82ff395f3c9125b199097d02303767f56be41",
+      "current": "cfe17cce25f3dc71ff946bf56ba82ff395f3c9125b199097d02303767f56be41"
+    },
+    {
+      "path": "tests/user-raycast-open.test.ts",
+      "prior": "f679702fa1870d7e686c15a6ae33d2e1c537663b55220041fa0161529f432f0e",
+      "current": "f679702fa1870d7e686c15a6ae33d2e1c537663b55220041fa0161529f432f0e"
+    },
+    {
+      "path": "src/user-raycast-finder.ts",
+      "prior": "aa47cc3ede7bab9bf920726418e3d0033dafe0a5dffe61f1996a20c550b29138",
+      "current": "aa47cc3ede7bab9bf920726418e3d0033dafe0a5dffe61f1996a20c550b29138"
+    },
+    {
+      "path": "src/user-raycast-trash.ts",
+      "prior": "ecd986adfd4f654d3bf396d3285e7c498d2a1589e3d5d242e7e7fb0e5ec71dfd",
+      "current": "ecd986adfd4f654d3bf396d3285e7c498d2a1589e3d5d242e7e7fb0e5ec71dfd"
+    },
+    {
+      "path": "tests/user-raycast-finder.test.ts",
+      "prior": "a341951be2af9c37554b4f724467c6252e48d13e44def2c1d23138e8aadec0a8",
+      "current": "a341951be2af9c37554b4f724467c6252e48d13e44def2c1d23138e8aadec0a8"
+    },
+    {
+      "path": "tests/user-raycast-trash.test.ts",
+      "prior": "98a269351126940a6e2d3cd80f5191ef44bda612f4551bb74000db3dd7e43c39",
+      "current": "98a269351126940a6e2d3cd80f5191ef44bda612f4551bb74000db3dd7e43c39"
+    },
+    {
+      "path": "src/trusted-raycast-effect-callback.ts",
+      "prior": "d54a120f35de52f5b7e12e21ad6e1f7048ab50c45de1fb7043c86f0705c14a69",
+      "current": "d54a120f35de52f5b7e12e21ad6e1f7048ab50c45de1fb7043c86f0705c14a69"
+    },
+    {
+      "path": "src/launcher-user-raycast-arguments.ts",
+      "prior": "b37d3376d8f29f3a62eaa59f973f31864889d466da0609e1e0747e3ccb8c0ec6",
+      "current": "b37d3376d8f29f3a62eaa59f973f31864889d466da0609e1e0747e3ccb8c0ec6"
+    },
+    {
+      "path": "tests/user-raycast-argument-renderer.test.ts",
+      "prior": "85a5cd1aaad8fdb308e6ba292180f217b9051a9d50866a6c2ccc1ab4685201f9",
+      "current": "85a5cd1aaad8fdb308e6ba292180f217b9051a9d50866a6c2ccc1ab4685201f9"
+    },
+    {
+      "path": "src/launcher-command-inputs.ts",
+      "prior": "5a81531fa43b7807af7c64c1b701fb9d098d51cc0b08ee327583b62b9651446b",
+      "current": "5a81531fa43b7807af7c64c1b701fb9d098d51cc0b08ee327583b62b9651446b"
+    },
+    {
+      "path": "src/launcher.ts",
+      "prior": "f08275596ae0183edcc703d5490042a4a5642d4f61151959a43346ad8ad231bf",
+      "current": "f08275596ae0183edcc703d5490042a4a5642d4f61151959a43346ad8ad231bf"
+    },
+    {
+      "path": "tests/launcher-command-inputs.test.ts",
+      "prior": "2de4ce15f53d7fa35e90f0fc3af1d8e8f0a9ee99dccdb95ffe3a7777812f5d57",
+      "current": "2de4ce15f53d7fa35e90f0fc3af1d8e8f0a9ee99dccdb95ffe3a7777812f5d57"
+    },
+    {
+      "path": "tests/user-raycast-fallback-main.test.ts",
+      "prior": "99dd441b87fff7b7c0d9a5d135d76297f51b5d4410dba4c902163db117489f24",
+      "current": "99dd441b87fff7b7c0d9a5d135d76297f51b5d4410dba4c902163db117489f24"
+    },
+    {
+      "path": "src/user-raycast-command-owner.ts",
+      "prior": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb",
+      "current": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb"
+    },
+    {
+      "path": "tests/user-raycast-cross-command.test.ts",
+      "prior": "5e8c0bb2c3f713d434a7f967dae16fc8404238d00fe8fd8b821b711d114f5e3b",
+      "current": "5e8c0bb2c3f713d434a7f967dae16fc8404238d00fe8fd8b821b711d114f5e3b"
+    },
+    {
+      "path": "tests/user-raycast-command-target-runtime.test.ts",
+      "prior": "eeeb7d4504df53ba4a9afb97355e04c4547a8e9e49580f6d42e4cf7d31722aef",
+      "current": "eeeb7d4504df53ba4a9afb97355e04c4547a8e9e49580f6d42e4cf7d31722aef"
+    },
+    {
+      "path": "tests/user-raycast-command-metadata-runtime.test.ts",
+      "prior": "23aaaf666c842932f65e848e96695349b5bc8a39923a35ada7bb0cb9c1043198",
+      "current": "23aaaf666c842932f65e848e96695349b5bc8a39923a35ada7bb0cb9c1043198"
+    },
+    {
+      "path": "tests/user-raycast-command-metadata-install.test.ts",
+      "prior": "d720a8b6e1aed749548038ac70008ab3205e898074b315a58eeaad83473c5f8f",
+      "current": "d720a8b6e1aed749548038ac70008ab3205e898074b315a58eeaad83473c5f8f"
+    },
+    {
+      "path": "src/user-raycast-deep-link.ts",
+      "prior": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275",
+      "current": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275"
+    },
+    {
+      "path": "src/user-raycast-deep-link-target.ts",
+      "prior": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f",
+      "current": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f"
+    },
+    {
+      "path": "tests/user-raycast-deep-link-target.test.ts",
+      "prior": "771ae2daed9e6300fb512d97461b47d915aaa6ffd1882c6f122189fc02114098",
+      "current": "771ae2daed9e6300fb512d97461b47d915aaa6ffd1882c6f122189fc02114098"
+    },
+    {
+      "path": "tests/user-raycast-deep-link-main.test.ts",
+      "prior": "972cafbee9a38c5238de45dd3a00b5e432b64d65f5338da654e42a9446eee218",
+      "current": "972cafbee9a38c5238de45dd3a00b5e432b64d65f5338da654e42a9446eee218"
+    },
+    {
+      "path": "src/user-raycast-menu.ts",
+      "prior": "71c09597b6036d0b6c01aadeacbf423025b01349489d6aead1890e2fad5fea5b",
+      "current": "71c09597b6036d0b6c01aadeacbf423025b01349489d6aead1890e2fad5fea5b"
+    },
+    {
+      "path": "tests/user-raycast-menu-api.test.ts",
+      "prior": "c57059ad2f469f974dcf5bef1826a442a311f8d441d66d117df3f010b35e9417",
+      "current": "c57059ad2f469f974dcf5bef1826a442a311f8d441d66d117df3f010b35e9417"
+    },
+    {
+      "path": "tests/user-raycast-desktop-menu.test.ts",
+      "prior": "6c482da1abef2966c68b1ba5b4ef7687b6f77aeba4a3bed74ac94a335e25ee03",
+      "current": "6c482da1abef2966c68b1ba5b4ef7687b6f77aeba4a3bed74ac94a335e25ee03"
+    },
+    {
+      "path": "src/user-raycast-menu-native.mm",
+      "prior": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c",
+      "current": "cb98c6f2deb8657e049a97d3293b2f64d54facd50d87f1660d585c38e8bff16c"
+    },
+    {
+      "path": "tests/user-raycast-menu-state.test.ts",
+      "prior": "9a056d3f98d3ae7217edffcef437ea783203ec5f12042d270a9f22be15cae033",
+      "current": "9a056d3f98d3ae7217edffcef437ea783203ec5f12042d270a9f22be15cae033"
+    },
+    {
+      "path": "tests/user-raycast-desktop-menu-main.test.ts",
+      "prior": "e6e889a650e3384d44f05fa293d2bf79f4baf69138862491267f18daca5c3bbc",
+      "current": "e6e889a650e3384d44f05fa293d2bf79f4baf69138862491267f18daca5c3bbc"
+    },
+    {
+      "path": "src/user-raycast-desktop-menus.ts",
+      "prior": "9d3dc5b70f2c3dc5fdc7da5b70236742e527f97ecf7a49d2002d7e5bc65fb0ff",
+      "current": "9d3dc5b70f2c3dc5fdc7da5b70236742e527f97ecf7a49d2002d7e5bc65fb0ff"
+    },
+    {
+      "path": "src/user-raycast-catalog.ts",
+      "prior": "a838b2f5d9e6a9dfe09bcb4204936cf0fe90f11b8a52e60d9db30a01091307cd",
+      "current": "a838b2f5d9e6a9dfe09bcb4204936cf0fe90f11b8a52e60d9db30a01091307cd"
+    },
+    {
+      "path": "tests/user-raycast-refresh-discovery.test.ts",
+      "prior": "312215935b1743aeb825261e25c66a2a47026dff239747ddddd89749e48d7d64",
+      "current": "312215935b1743aeb825261e25c66a2a47026dff239747ddddd89749e48d7d64"
+    },
+    {
+      "path": "tests/user-raycast-desktop-menus.test.ts",
+      "prior": "5ab3c37e8734994a6f63e6fdcf39651c8c73df37c61b8fe0d2e6b03584edbf7f",
+      "current": "5ab3c37e8734994a6f63e6fdcf39651c8c73df37c61b8fe0d2e6b03584edbf7f"
+    },
+    {
+      "path": "src/user-raycast-menu-lifetime.ts",
+      "prior": "6a8411938cc8a60d214eccde529623050b4ded3cbe3ae90f6953dc6ee09f720b",
+      "current": "6a8411938cc8a60d214eccde529623050b4ded3cbe3ae90f6953dc6ee09f720b"
+    },
+    {
+      "path": "tests/user-raycast-menu-projection.test.ts",
+      "prior": "ec3cf69b8039b6d8a50d5b860c1dd753de8c1ad7d255dd98ac0b2b06605eb74c",
+      "current": "ec3cf69b8039b6d8a50d5b860c1dd753de8c1ad7d255dd98ac0b2b06605eb74c"
+    },
+    {
+      "path": "tests/user-raycast-menu-lifetime.test.ts",
+      "prior": "a5927698ef2cdb2d5831da383daa7b379e649b17b0d21a4e135b7aa3abf2b1e5",
+      "current": "a5927698ef2cdb2d5831da383daa7b379e649b17b0d21a4e135b7aa3abf2b1e5"
+    },
+    {
+      "path": "src/user-raycast-refresh-policy.ts",
+      "prior": "f2e1f44e4b56e529a5d3269408c0947597e5f12b71501847d58bf99c73fd1966",
+      "current": "f2e1f44e4b56e529a5d3269408c0947597e5f12b71501847d58bf99c73fd1966"
+    },
+    {
+      "path": "tests/user-raycast-refresh-policy.test.ts",
+      "prior": "e4d1a4a8f725766f6d6bcf8f93f0eb191cc035c31a02d8a09053c5512dc7baa5",
+      "current": "e4d1a4a8f725766f6d6bcf8f93f0eb191cc035c31a02d8a09053c5512dc7baa5"
+    },
+    {
+      "path": "tests/user-raycast-menu-refresh-state.test.ts",
+      "prior": "18794d3ea9107e6d4eabcf0979b892ecdcde97d9453af9207629785aaf942dc7",
+      "current": "18794d3ea9107e6d4eabcf0979b892ecdcde97d9453af9207629785aaf942dc7"
+    },
+    {
+      "path": "src/user-raycast-menu-refresh-scheduler.ts",
+      "prior": "9db1653059fd099b67d60bdfee269230ddcb57a8c4a585ec30ee8989f9549231",
+      "current": "9db1653059fd099b67d60bdfee269230ddcb57a8c4a585ec30ee8989f9549231"
+    },
+    {
+      "path": "tests/user-raycast-menu-refresh-scheduler.test.ts",
+      "prior": "de2a2dd84dc1dd931df8238c069dc132bb355c983d5a8210b7b7cae95283660a",
+      "current": "de2a2dd84dc1dd931df8238c069dc132bb355c983d5a8210b7b7cae95283660a"
+    },
+    {
+      "path": "tests/user-raycast-menu-refresh-main.test.ts",
+      "prior": "d1988e2bb61adadb2d588810a91ac55e37032068988daeba45213cceab9e1caa",
+      "current": "d1988e2bb61adadb2d588810a91ac55e37032068988daeba45213cceab9e1caa"
+    },
+    {
+      "path": "tests/user-raycast-mixed-refresh-scheduler.test.ts",
+      "prior": "df80db581e3feff173df1590b71de272d06309e68ca117622b3f4ee12e6b3d10",
+      "current": "df80db581e3feff173df1590b71de272d06309e68ca117622b3f4ee12e6b3d10"
+    },
+    {
+      "path": "tests/user-raycast-menu-refresh-queue.test.ts",
+      "prior": "26abad80c26675e908c90f55485d6692e8b540a767251e86cafa95db6d2b0b4d",
+      "current": "26abad80c26675e908c90f55485d6692e8b540a767251e86cafa95db6d2b0b4d"
+    },
+    {
+      "path": "tests/user-raycast-no-view-refresh-main.test.ts",
+      "prior": "20576121fc03d0aa527773ea580177f6e043c6f0d06c6d93bc81ee70b65804fe",
+      "current": "20576121fc03d0aa527773ea580177f6e043c6f0d06c6d93bc81ee70b65804fe"
+    },
+    {
+      "path": "src/user-raycast-oauth.ts",
+      "prior": "dd9d329eaf8a03e35101d6c24ceba915f8d0b330643b3e7e4d46ba6972471c06",
+      "current": "dd9d329eaf8a03e35101d6c24ceba915f8d0b330643b3e7e4d46ba6972471c06"
+    },
+    {
+      "path": "src/user-raycast-oauth-client.ts",
+      "prior": "8ccb18d92cbf2f2941c4463eb422bbeb6c09be21b0e32711ef2ba94870248468",
+      "current": "8ccb18d92cbf2f2941c4463eb422bbeb6c09be21b0e32711ef2ba94870248468"
+    },
+    {
+      "path": "src/user-raycast-oauth-credential-session.ts",
+      "prior": "d91b7e117d36ce92d677706918e5e8db2c4b6ae629b2db5f033dece709a67cb6",
+      "current": "d91b7e117d36ce92d677706918e5e8db2c4b6ae629b2db5f033dece709a67cb6"
+    },
+    {
+      "path": "src/user-raycast-oauth-authorization-session.ts",
+      "prior": "666549907f41ac52f9c34d9144b49188afacc69ed3914a7fef86cb5f9b0a53a3",
+      "current": "666549907f41ac52f9c34d9144b49188afacc69ed3914a7fef86cb5f9b0a53a3"
+    },
+    {
+      "path": "tests/user-raycast-oauth-registration.test.ts",
+      "prior": "ecff6eda3ae4eb66c72245325dd08a5bf8b65a4d311ede761e09ae7d9a999d85",
+      "current": "ecff6eda3ae4eb66c72245325dd08a5bf8b65a4d311ede761e09ae7d9a999d85"
+    },
+    {
+      "path": "tests/user-raycast-oauth-registration-runtime.test.ts",
+      "prior": "196b5135bf3c10c1b9f7964fdf8519afd431fa0d80d35c0ce865cf221bd2e71d",
+      "current": "196b5135bf3c10c1b9f7964fdf8519afd431fa0d80d35c0ce865cf221bd2e71d"
+    },
+    {
+      "path": "tests/user-raycast-oauth-request-callback.test.ts",
+      "prior": "4d9cc64dc902f6b6f2b8b0ca9cd108fbecd5b6ccb586adb19e67c33be4b97e40",
+      "current": "4d9cc64dc902f6b6f2b8b0ca9cd108fbecd5b6ccb586adb19e67c33be4b97e40"
+    },
+    {
+      "path": "src/user-raycast-oauth-credential-contract.ts",
+      "prior": "7dc754c78f47b9a703516441b25c5bc12f11d4ba501741d5ce45f183f68582dd",
+      "current": "7dc754c78f47b9a703516441b25c5bc12f11d4ba501741d5ce45f183f68582dd"
+    },
+    {
+      "path": "src/user-raycast-oauth-credentials.ts",
+      "prior": "16aa6b4d00d88ae9f2bba27c8320f699a74d97c7ff2034fb61c16d0f4054c9fd",
+      "current": "16aa6b4d00d88ae9f2bba27c8320f699a74d97c7ff2034fb61c16d0f4054c9fd"
+    },
+    {
+      "path": "tests/user-raycast-oauth-credential-channel.test.ts",
+      "prior": "ef66551c56a37736c22cdf8b16720d935253fd98aae28d489eb3610c49751aea",
+      "current": "ef66551c56a37736c22cdf8b16720d935253fd98aae28d489eb3610c49751aea"
+    },
+    {
+      "path": "tests/user-raycast-oauth-credentials.test.ts",
+      "prior": "8d0886bd7dd350e89675ef38545fa651d43b1832e931318a3b54ec4f259fed04",
+      "current": "8d0886bd7dd350e89675ef38545fa651d43b1832e931318a3b54ec4f259fed04"
+    },
+    {
+      "path": "tests/user-raycast-oauth-credentials-install.test.ts",
+      "prior": "f534051708e522de2df14beafa9c3c267ed45242af2df046547dbb5b8c1e1581",
+      "current": "f534051708e522de2df14beafa9c3c267ed45242af2df046547dbb5b8c1e1581"
+    },
+    {
+      "path": "tests/user-raycast-oauth-persistence-runtime.test.ts",
+      "prior": "b3fa42e43da04668d994df18d00796b9f11a20e1fe1dbc75998a0e2b3d556bce",
+      "current": "b3fa42e43da04668d994df18d00796b9f11a20e1fe1dbc75998a0e2b3d556bce"
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "prior": "5bc1823552a4c1093383297a403564d3740231d1c0fdba60bab99d5e7c2ba58b",
+      "current": "5bc1823552a4c1093383297a403564d3740231d1c0fdba60bab99d5e7c2ba58b"
+    },
+    {
+      "path": "tests/user-raycast-oauth-cleanup.test.ts",
+      "prior": "f47de1b7d56bb248c6b536f7c42df109f3fd79284935e39fefaecbb6ef0207f7",
+      "current": "f47de1b7d56bb248c6b536f7c42df109f3fd79284935e39fefaecbb6ef0207f7"
+    },
+    {
+      "path": "src/user-raycast-image-constants.ts",
+      "prior": "db5ede2f7991e8c34292fcc8f2f1ef150be3529f62da74db7ca7b4d0daded6a0",
+      "current": "db5ede2f7991e8c34292fcc8f2f1ef150be3529f62da74db7ca7b4d0daded6a0"
+    },
+    {
+      "path": "tests/user-raycast-image-constants.test.ts",
+      "prior": "a0d3223fb1a6aec769f7aae5e4a13fb495930c2aede428032b00b71ba870444d",
+      "current": "a0d3223fb1a6aec769f7aae5e4a13fb495930c2aede428032b00b71ba870444d"
+    },
+    {
+      "path": "tests/user-raycast-image-api.test.ts",
+      "prior": "42c83dc970ce0e4121cea22b08963c8cd9685382eabaf25d36bdf3a54410a288",
+      "current": "42c83dc970ce0e4121cea22b08963c8cd9685382eabaf25d36bdf3a54410a288"
+    },
+    {
+      "path": "tests/user-raycast-color-brown.test.ts",
+      "prior": "1f8b66741db6d5fab29cb5acaa3f613584e4e11b797581d5fdecb4c7a231f983",
+      "current": "1f8b66741db6d5fab29cb5acaa3f613584e4e11b797581d5fdecb4c7a231f983"
+    },
+    {
+      "path": "src/user-raycast-image-resource-target.ts",
+      "prior": "8596021cc89515e92332d92eeabb87198a1e92d6969b05cc0c1e31a2aa4dbc51",
+      "current": "8596021cc89515e92332d92eeabb87198a1e92d6969b05cc0c1e31a2aa4dbc51"
+    },
+    {
+      "path": "src/user-raycast-image-assets.ts",
+      "prior": "c161cdfff846e1f0d9152b567cf1d8db4ebad9ef39ba476b936359d1c23d9294",
+      "current": "c161cdfff846e1f0d9152b567cf1d8db4ebad9ef39ba476b936359d1c23d9294"
+    },
+    {
+      "path": "src/user-raycast-menu-artwork.ts",
+      "prior": "a24ffa03981c3b197a5ca2b0943ddd297aa2356c4b3c62628de6d94bada14dbb",
+      "current": "a24ffa03981c3b197a5ca2b0943ddd297aa2356c4b3c62628de6d94bada14dbb"
+    },
+    {
+      "path": "tests/user-raycast-remote-images-child.test.ts",
+      "prior": "6af209b3fd708d70aac78a97386da6491de64f157ae25237dffde9d98f5164b9",
+      "current": "6af209b3fd708d70aac78a97386da6491de64f157ae25237dffde9d98f5164b9"
+    },
+    {
+      "path": "tests/user-raycast-file-icon-images.test.ts",
+      "prior": "28105ae75bab4ade210943e56ac2204a1aca08f44a74ebb2ad24c5a5afa1acfd",
+      "current": "28105ae75bab4ade210943e56ac2204a1aca08f44a74ebb2ad24c5a5afa1acfd"
+    },
+    {
+      "path": "tests/user-raycast-menu-raster-runtime.test.ts",
+      "prior": "cc7a60816ce12d9b0689424edf96cc626ffab2361f6127ce474083c5bc7e924d",
+      "current": "cc7a60816ce12d9b0689424edf96cc626ffab2361f6127ce474083c5bc7e924d"
+    },
+    {
+      "path": "src/user-raycast-image-browser-palette.ts",
+      "prior": "694996790495078484b179ee2c2483017f617fc7616ba1086231b2ef262e60ca",
+      "current": "694996790495078484b179ee2c2483017f617fc7616ba1086231b2ef262e60ca"
+    },
+    {
+      "path": "src/user-raycast-image-tint.ts",
+      "prior": "eeba1650ceb5f90fb50c8234b97518703efb25868248a75e6cd4013623731501",
+      "current": "eeba1650ceb5f90fb50c8234b97518703efb25868248a75e6cd4013623731501"
+    },
+    {
+      "path": "tests/user-raycast-image-browser-palette.test.ts",
+      "prior": "e0cda9eeff8f8f808a9c275a6060fd8284e9bb66332e60ec755f83c296d9f644",
+      "current": "e0cda9eeff8f8f808a9c275a6060fd8284e9bb66332e60ec755f83c296d9f644"
+    },
+    {
+      "path": "tests/user-raycast-menu-artwork.test.ts",
+      "prior": "0521a5862fcb0db9f9da36e6e7b418d2a823dd27005c33600ddf68f177051d92",
+      "current": "0521a5862fcb0db9f9da36e6e7b418d2a823dd27005c33600ddf68f177051d92"
+    },
+    {
+      "path": "tests/user-raycast-image-resource-leases.test.ts",
+      "prior": "028ec49ac37959765ec916a6beae2b8560e5d405a503633c93bba0bf2768d4cb",
+      "current": "028ec49ac37959765ec916a6beae2b8560e5d405a503633c93bba0bf2768d4cb"
+    },
+    {
+      "path": "src/user-raycast-registry.ts",
+      "prior": "59abacd0ca777e94ccddd291b3f4f12d93ee6ee1c7a410081d48e952b7b4622d",
+      "current": "59abacd0ca777e94ccddd291b3f4f12d93ee6ee1c7a410081d48e952b7b4622d"
+    },
+    {
+      "path": "tests/user-raycast-source-capacity.test.ts",
+      "prior": "3a0dd4ba00c4ddb88d80f55e58fd299b1481016df587c090428a7e44762f0540",
+      "current": "3a0dd4ba00c4ddb88d80f55e58fd299b1481016df587c090428a7e44762f0540"
+    },
+    {
+      "path": "tests/user-raycast-install.test.ts",
+      "prior": "dc162cb9b7600f841e946af9e98c8111f9584d1fa276d615928f59a86e530fe0",
+      "current": "dc162cb9b7600f841e946af9e98c8111f9584d1fa276d615928f59a86e530fe0"
+    },
+    {
+      "path": "src/user-raycast-source-build.ts",
+      "prior": "3ae7172e56c3c863d18124b98f725019eeb44a8c4d10599d252125209765cc38",
+      "current": "3ae7172e56c3c863d18124b98f725019eeb44a8c4d10599d252125209765cc38"
+    },
+    {
+      "path": "tests/user-raycast-source-output.test.ts",
+      "prior": "16a5bdf47373a4110f5907ea6eca2418fe5ffbea8da78d2a3fecc84040926f15",
+      "current": "16a5bdf47373a4110f5907ea6eca2418fe5ffbea8da78d2a3fecc84040926f15"
+    },
+    {
+      "path": "tests/user-raycast-catalog.test.ts",
+      "prior": "9428c0ecc705c59e404ff65dfe9661ec2efc6559a62bea9a90c64ee9f76a25e4",
+      "current": "9428c0ecc705c59e404ff65dfe9661ec2efc6559a62bea9a90c64ee9f76a25e4"
+    },
+    {
+      "path": "tests/user-raycast-installed-inventory.test.ts",
+      "prior": "b7414fa83640266a1d733f8b5b544881026aa385d34856caf6f53ca3c8a1ab73",
+      "current": "b7414fa83640266a1d733f8b5b544881026aa385d34856caf6f53ca3c8a1ab73"
+    },
+    {
+      "path": "src/user-raycast-bundle-files.ts",
+      "prior": "65e6bca852308529d1bf21cfd9f2662e6373a2311b864ac62e8c935310db2f56",
+      "current": "65e6bca852308529d1bf21cfd9f2662e6373a2311b864ac62e8c935310db2f56"
+    },
+    {
+      "path": "tests/user-raycast-source-helper-runtime.test.ts",
+      "prior": "52fe1ec760bceef7398ac2e792ef0d79a5300ca6989f794ded7053478b15efd2",
+      "current": "52fe1ec760bceef7398ac2e792ef0d79a5300ca6989f794ded7053478b15efd2"
+    },
+    {
+      "path": "src/user-raycast-file-modes.ts",
+      "prior": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af",
+      "current": "a64e9d5b51600db55dc929aabb4dfdc99c1417fa095c502527a9b7abf68549af"
+    },
+    {
+      "path": "tests/user-raycast-helper-source-modes.test.ts",
+      "prior": "d836363132a3e89ba1c6492fd244b68a5fbb70919687138a37cf7dec70a17ab8",
+      "current": "d836363132a3e89ba1c6492fd244b68a5fbb70919687138a37cf7dec70a17ab8"
+    },
+    {
+      "path": "src/user-raycast-build-tools.ts",
+      "prior": "c2f9cd26e1a0fa9d3e50380869743e192f124a4b307c56e9daefa9e0f5d5fa25",
+      "current": "c2f9cd26e1a0fa9d3e50380869743e192f124a4b307c56e9daefa9e0f5d5fa25"
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "prior": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd",
+      "current": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd"
+    },
+    {
+      "path": "scripts/user-raycast-build.mjs",
+      "prior": "3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212",
+      "current": "3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212"
+    },
+    {
+      "path": "tests/user-raycast-node-runtime.test.ts",
+      "prior": "b83e5f2aa94fe42d06b8e196755480f0dd98d03d9008b35fec2062ff9d254147",
+      "current": "b83e5f2aa94fe42d06b8e196755480f0dd98d03d9008b35fec2062ff9d254147"
+    },
+    {
+      "path": "tests/user-raycast-node-tls.test.ts",
+      "prior": "3b995bf641eab568496d6518d75d53b1562c7f83defb11e5b6a0b10e0a453d8d",
+      "current": "3b995bf641eab568496d6518d75d53b1562c7f83defb11e5b6a0b10e0a453d8d"
+    },
+    {
+      "path": "tests/user-raycast-node-websocket.test.ts",
+      "prior": "64cb72552532815b973330b354fdad157857449c22caa6bae04b72dfafb46925",
+      "current": "64cb72552532815b973330b354fdad157857449c22caa6bae04b72dfafb46925"
+    },
+    {
+      "path": "tests/user-raycast-node-dgram.test.ts",
+      "prior": "cd0b50ea1bbb6a27b174d107344b90b8dd5216f6453dc83ec49892507f8dbb8e",
+      "current": "cd0b50ea1bbb6a27b174d107344b90b8dd5216f6453dc83ec49892507f8dbb8e"
+    },
+    {
+      "path": "tests/user-raycast-runtime.test.ts",
+      "prior": "d81fb165f4a5e215b56dccf85c88bec15e51a081e0d1dd14fbf85d587365a290",
+      "current": "d81fb165f4a5e215b56dccf85c88bec15e51a081e0d1dd14fbf85d587365a290"
+    },
+    {
+      "path": "tests/user-raycast-node-network-retirement.test.ts",
+      "prior": "a51c9e7a2d3afbfc2badee1709bb1816bc3c5719d27a36b36423aee5792980a2",
+      "current": "a51c9e7a2d3afbfc2badee1709bb1816bc3c5719d27a36b36423aee5792980a2"
+    },
+    {
+      "path": "src/user-raycast-unavailable-services.ts",
+      "prior": "24749b482b3e1e2b50963dc4fb0fe782d35804171d4a33ca9e5043b635dd26fd",
+      "current": "24749b482b3e1e2b50963dc4fb0fe782d35804171d4a33ca9e5043b635dd26fd"
+    },
+    {
+      "path": "tests/user-raycast-unsupported-services.test.ts",
+      "prior": "59ba197efeb4ec8a54306f699610a67ae9adce81bc9d480ea642eebc648a25b0",
+      "current": "59ba197efeb4ec8a54306f699610a67ae9adce81bc9d480ea642eebc648a25b0"
+    },
+    {
+      "path": "tests/fixtures/raycast-compatibility-matrix.json",
+      "prior": "8f729418b9ff19bcacbb69e08a3396ac5f391311b4d6c4b787c459cd9768f804",
+      "current": "8f729418b9ff19bcacbb69e08a3396ac5f391311b4d6c4b787c459cd9768f804"
+    },
+    {
+      "path": "tests/raycast-compatibility-matrix.test.ts",
+      "prior": "e5dd0a592901e35eae2a8a26c319b88b1add758a74364b453d614cb4ddbef6a7",
+      "current": "e5dd0a592901e35eae2a8a26c319b88b1add758a74364b453d614cb4ddbef6a7"
+    },
+    {
+      "path": "package.json",
+      "prior": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+      "current": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318"
+    }
+  ],
+  "wholeGoalComplete": false
+}

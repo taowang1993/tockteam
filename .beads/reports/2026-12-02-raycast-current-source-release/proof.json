@@ -1,0 +1,141 @@
+{
+  "schema": "tockteam-current-source-release-verification/v1",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "source": {
+    "tally": {
+      "total": 7698,
+      "pass": 7687,
+      "skip": 11,
+      "fail": 0,
+      "held": [
+        "tests/tocktutor-graph-validation-contrast.test.ts",
+        "tests/trusted-raycast-native-effects.test.ts",
+        "tests/user-raycast-menu-build.test.ts"
+      ]
+    },
+    "selectedFiles": 1085,
+    "checkoutInputs": 120,
+    "citedPassingCases": 250,
+    "releaseTests": 38,
+    "observedOptInProcessesRetired": 237,
+    "artifacts": {
+      "reconciled": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/default-suite-reconciliation.json",
+        "bytes": 3630,
+        "sha256": "738ad144d06d7625a7b521ed9115a5accadf3556e96458c726ccb9b013994f83"
+      },
+      "suite": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/default-suite-result.json",
+        "bytes": 8433,
+        "sha256": "95c3f60f472b1850fea0ee1493a41713b3e4adf92904bb842581bc17abcbce05"
+      },
+      "suiteMonitor": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/default-suite-monitor.json.gz",
+        "bytes": 34172,
+        "sha256": "260783980e92689c9e14072923b14e0ebcb830ba34e15665b9ad6eeedb487fec"
+      },
+      "defaultTap": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/default-suite.tap.gz",
+        "bytes": 368427,
+        "sha256": "276fda856801a65a5c35612f2cbb4db6a6abf68d28674cac5caf9b13a27adc17"
+      },
+      "checkoutTap": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/checkout-controls.tap.gz",
+        "bytes": 292,
+        "sha256": "9d2ae5924ee3ccdaffc4de5700b3a932987637c653df1f202a447b6d31916f0b"
+      },
+      "checkoutResult": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/checkout-controls-result.json",
+        "bytes": 33287,
+        "sha256": "a3699c8fbfbabd2af979a70aa872c2b970951d37b91c977d6ba194f3dbdd386f"
+      },
+      "checkoutMonitor": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/checkout-controls-monitor.json",
+        "bytes": 4928,
+        "sha256": "43a06ff59d8c7e9010d913d68dffe9eacb5016c8d72472df999f67a245fc3a09"
+      },
+      "plan": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/opt-in-plan.json",
+        "bytes": 20456,
+        "sha256": "1436c5cad79460cb2ee6d07344c4569c90dcae7a0e3bba4ff66c9554eab1e955"
+      },
+      "optIn": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/opt-in-proof.json",
+        "bytes": 17690,
+        "sha256": "3a35845c891f73bc562876a2e2dd6bffc1f92de88943116c9a05900de711a88a"
+      },
+      "coordinates": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/current-citation-readback.json",
+        "bytes": 52625,
+        "sha256": "7f143013ed092fa61427a1209ae9434a5948a059f6eb46cec72264f1242c4070"
+      },
+      "sourcePreflight": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/staged-source-preflight.json",
+        "bytes": 1515,
+        "sha256": "d020960acce2c96934cd34049ce19fbdc7e7392dd8cdcaf6fd67d29e5d2a03da"
+      },
+      "sourceReadback": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/staged-source-readback.json",
+        "bytes": 1520,
+        "sha256": "4d132ede93d27e34497b4bb295356d38e43c7b5c48ce92b6b1cf4a5bc672d7a0"
+      },
+      "cited": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/current-cited-tests.json",
+        "bytes": 94700,
+        "sha256": "ec0f71d06c2bafe33c3102b8493c5933223014312a82f33ada682987e376bec8"
+      },
+      "replacementTests": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/current-image-renderer-replacement-tests.json",
+        "bytes": 960,
+        "sha256": "ef03c6167b51690713696ae4353b500c18b75aaf945a340c526bf5d7eb124985"
+      },
+      "sourceCopyCleanup": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/private-source-removed.json",
+        "bytes": 813,
+        "sha256": "18cbcdafafe59c4c2c410d0f694efdff0a88c7eb217af49cfba2b44685972edc"
+      }
+    }
+  },
+  "notices": {
+    "audit": {
+      "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/signed-notices-audit.json",
+      "bytes": 34361,
+      "sha256": "02bea341cccd3a7a85345d2e776262e0956bdd8df6176cb20f75d98c8fe4e4e5"
+    },
+    "paths": 51,
+    "signatureResources": 50,
+    "lucideModules": 277
+  },
+  "installed": {
+    "proof": {
+      "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/installed-mac-proof.json",
+      "bytes": 11416,
+      "sha256": "b250da567a2b5bac946c8f3593aad288eb7c6e04232b9b315ff673a2e74c72bd",
+      "revision": "5e4a2e9427ae9b030b0742a59d29fd6b61f674cd"
+    },
+    "scope": "inactive private app and reviewed fixtures",
+    "commands": {
+      "path": ".beads/reports/2026-12-02-raycast-current-source-release/command-outcomes.json",
+      "bytes": 40278,
+      "sha256": "1fb9cf7facf34fb981de2d7b1bb4d9725a977bb104de39a6fb9745a039edb651"
+    },
+    "scenarios": 15,
+    "quits": 5,
+    "retiredProcesses": 815
+  },
+  "citations": {
+    "links": 629,
+    "anchors": 510,
+    "files": 217,
+    "sameCoordinatesAndText": 510,
+    "reviewedReplacements": 5
+  },
+  "normalDistributionSigning": false,
+  "humanAcceptance": false,
+  "wholeGoalComplete": false,
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-current-source-release/report.md",
+    "bytes": 2015,
+    "sha256": "ba7cfba3c7488370bd632e2774d95f884d209a647da1627fbb62614ac37f12bb"
+  }
+}
