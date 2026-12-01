@@ -1,0 +1,385 @@
+{
+  "schema": "tockteam-corrected-release-command-outcomes/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "archiveSha256": "5456a63e8df4d934de238df8aeb7405441fc6fa782dfb80baedad0a80b03a3d4",
+  "pinMatrix": {
+    "path": "tests/fixtures/raycast-compatibility-matrix.json",
+    "bytes": 3306,
+    "sha256": "8f729418b9ff19bcacbb69e08a3396ac5f391311b4d6c4b787c459cd9768f804"
+  },
+  "installed": {
+    "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/proof.json",
+    "bytes": 24939,
+    "sha256": "cc5dd2553e3287acb73f1a97d13d060b237e8c2b3800547f0874e135d08763eb"
+  },
+  "commands": [
+    {
+      "scene": "bundled",
+      "id": "google-translate",
+      "title": "Bundled Google Translate",
+      "command": "translate",
+      "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "workerSha256": "9fa877aaef6cbae75d7fffcb87d810518a270955ff05d4e75d65581835dfb0aa",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "boot": "Cold start and reopen",
+      "render": "Translation view and saved language set",
+      "action": "Save French as a language set",
+      "effect": "The French set persisted after restart",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/bundled-result.json",
+        "bytes": 79542,
+        "sha256": "64fd75d11cd75577f0a50ad5b07fd0f2bd7979b8d6c5007b0ff010d01cd56786",
+        "selector": "bundledInstalled.sessions"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/packaged-bundled-google-translate.png",
+        "bytes": 458853,
+        "sha256": "c69c5f89daf4e0b47cbaed95e09db2a821138eb14fdd3138183f6852f89d36c4"
+      },
+      "scopeLimit": "The bundled case measured settings persistence in a private profile."
+    },
+    {
+      "scene": "bundled",
+      "id": "kaomoji-search",
+      "title": "Kaomoji Search",
+      "command": "index",
+      "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "workerSha256": "8db5303b01bf0085219de77af6cc36a8a9045c4fde5485fb3ed5d4ede132d2d8",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "boot": "Cold start and restart check",
+      "render": "Upside Down Lenny result",
+      "action": "Search, request Copy and disable the command",
+      "effect": "The test refused clipboard Copy and the disabled setting persisted",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/bundled-result.json",
+        "bytes": 79542,
+        "sha256": "64fd75d11cd75577f0a50ad5b07fd0f2bd7979b8d6c5007b0ff010d01cd56786",
+        "selector": "bundledInstalled.sessions"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/packaged-bundled-kaomoji.png",
+        "bytes": 460298,
+        "sha256": "7616404b0b46a0b134ee5ce90a252dc79b38bce5c7b1612f2144588b7e71b88a"
+      },
+      "scopeLimit": "Clipboard Copy followed the expected refusal path."
+    },
+    {
+      "scene": "bundled",
+      "id": "can-i-use",
+      "title": "Can I Use",
+      "command": "index",
+      "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "workerSha256": "1509bfea69734f30f4376dc768238ec5db3b89e020dc26e4323405ce3229566d",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "boot": "Cold start and reopen",
+      "render": "All 14 Node.textContent detail rows",
+      "action": "Request Open in Browser, go Back, change preferences and reopen",
+      "effect": "The test refused browser launch and retained query and preferences",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/bundled-result.json",
+        "bytes": 79542,
+        "sha256": "64fd75d11cd75577f0a50ad5b07fd0f2bd7979b8d6c5007b0ff010d01cd56786",
+        "selector": "bundledInstalled.sessions[0].canIUse"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/packaged-bundled-can-i-use.png",
+        "bytes": 706690,
+        "sha256": "f52df0af7bde591c9115ce3bec482395658ad38e42e08d8f4b517f37fbf613a8"
+      },
+      "scopeLimit": "The browser launch followed the expected refusal path, with local preferences and query state retained."
+    },
+    {
+      "scene": "views",
+      "id": "google-chrome/search-tab",
+      "title": "Chrome Search Tabs",
+      "mode": "view",
+      "pinnedCommandBlob": "4bb24d454049e9fc027561725a38d34c4f7003c6",
+      "reviewedBuildDigest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "boot": "Worker started and retired",
+      "render": "Fixture Tab",
+      "action": "Open from search",
+      "effect": "The tab fixture returned its rows and refused Fetch",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/views-result.json",
+        "bytes": 53824,
+        "sha256": "26003498f3439d35273234dca59980ea8f5a9210b47b92d84f15ea9ca99c6be8",
+        "selector": "reviewedInstalled.views[0]"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/reviewed-google-chrome.png",
+        "bytes": 440543,
+        "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14"
+      },
+      "scopeLimit": "Live Chrome data uses the ordinary browser data path."
+    },
+    {
+      "scene": "views",
+      "id": "google-translate/translate",
+      "title": "Google Translate",
+      "mode": "view",
+      "pinnedCommandBlob": "c9105aeb52f500097a681c7db4ed54def32197eb",
+      "reviewedBuildDigest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "boot": "Worker started and retired",
+      "render": "你好",
+      "action": "Open from search",
+      "effect": "Four requests received the translation fixture’s responses",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/views-result.json",
+        "bytes": 53824,
+        "sha256": "26003498f3439d35273234dca59980ea8f5a9210b47b92d84f15ea9ca99c6be8",
+        "selector": "reviewedInstalled.views[1]"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/reviewed-google-translate.png",
+        "bytes": 478336,
+        "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f"
+      },
+      "scopeLimit": "Four controlled responses supplied the test translation."
+    },
+    {
+      "scene": "views",
+      "id": "kill-process/index",
+      "title": "Kill Process",
+      "mode": "view",
+      "pinnedCommandBlob": "f54e66f928e22f3d3743cae1436cd2aad2d87bb8",
+      "reviewedBuildDigest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+      "boot": "Worker started and retired",
+      "render": "FixtureProcess",
+      "action": "Open from search",
+      "effect": "The test used a fixture process list",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/views-result.json",
+        "bytes": 53824,
+        "sha256": "26003498f3439d35273234dca59980ea8f5a9210b47b92d84f15ea9ca99c6be8",
+        "selector": "reviewedInstalled.views[2]"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/reviewed-kill-process.png",
+        "bytes": 444190,
+        "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f"
+      },
+      "scopeLimit": "The process fixture supplied the listing. A real process was outside this case."
+    },
+    {
+      "scene": "views",
+      "id": "visual-studio-code-recent-projects/index",
+      "title": "VS Code Search Recent Projects",
+      "mode": "view",
+      "pinnedCommandBlob": "7c85fdc673dab8bcda69e354a976bdf09017996a",
+      "reviewedBuildDigest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+      "boot": "Worker started and retired",
+      "render": "Fixture Project and “Application lookup is no longer current”",
+      "action": "Open from search",
+      "effect": "The fixture supplied the project with the application lookup unavailable",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/views-result.json",
+        "bytes": 53824,
+        "sha256": "26003498f3439d35273234dca59980ea8f5a9210b47b92d84f15ea9ca99c6be8",
+        "selector": "reviewedInstalled.views[3]"
+      },
+      "capture": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/reviewed-visual-studio-code-recent-projects.png",
+        "bytes": 471432,
+        "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5"
+      },
+      "scopeLimit": "The fixture catalog supplied the project. Ordinary app metadata lookup remains a separate observation."
+    },
+    {
+      "scene": "guards",
+      "id": "google-chrome/new-window",
+      "title": "Chrome New Window",
+      "mode": "no-view",
+      "pinnedCommandBlob": "12166beecdc40845e602ff171d941787b3faabed",
+      "reviewedBuildDigest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "boot": "Worker reached the window request",
+      "render": "No-view command",
+      "action": "Request window closure",
+      "effect": "The test refused window closure and HUD",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+        "bytes": 73470,
+        "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412",
+        "selector": "reviewedInstalledGuards.runs[0]"
+      },
+      "capture": null,
+      "scopeLimit": "An ordinary Chrome window and HUD require authorized live macOS verification."
+    },
+    {
+      "scene": "guards",
+      "id": "color-picker/pick-color",
+      "title": "Pick Color",
+      "mode": "no-view",
+      "pinnedCommandBlob": "cfa46d3d0cfbf84e829a9f3fd1ade01783cd6eae",
+      "reviewedBuildDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "boot": "Worker reached the window request",
+      "render": "No-view command",
+      "action": "Request window closure before color sampling",
+      "effect": "The test refused window closure",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+        "bytes": 73470,
+        "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412",
+        "selector": "reviewedInstalledGuards.runs[1]"
+      },
+      "capture": null,
+      "scopeLimit": "System color sampling remains outside the controlled case."
+    },
+    {
+      "scene": "guards",
+      "id": "google-translate/instant-translate-copy",
+      "title": "Instant Translate and Copy",
+      "mode": "no-view",
+      "pinnedCommandBlob": "f0abd1129a0687d7cddada097e6522ddc22aec6f",
+      "reviewedBuildDigest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "boot": "Worker reached the selection request",
+      "render": "No-view command",
+      "action": "Request selected text and HUD",
+      "effect": "The test refused both requests",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+        "bytes": 73470,
+        "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412",
+        "selector": "reviewedInstalledGuards.runs[2]"
+      },
+      "capture": null,
+      "scopeLimit": "Selected-text access and clipboard write require separately authorized live checks."
+    },
+    {
+      "scene": "guards",
+      "id": "slack/search",
+      "title": "Slack Search",
+      "mode": "view",
+      "pinnedCommandBlob": "6b2e09d3bc6bd6a4cf332227123d313ef449f28d",
+      "reviewedBuildDigest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+      "boot": "Worker reached credential lookup",
+      "render": "Credential refusal before Ready",
+      "action": "Request OAuth credentials",
+      "effect": "The test refused credential access",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+        "bytes": 73470,
+        "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412",
+        "selector": "reviewedInstalledGuards.runs[3]"
+      },
+      "capture": null,
+      "scopeLimit": "A provider-authorized live session is required for an account-backed result."
+    },
+    {
+      "scene": "guards",
+      "id": "notion/search-page",
+      "title": "Notion Search",
+      "mode": "view",
+      "pinnedCommandBlob": "57e151d5e120d885ea536e9bd7ed9bc25f3170a2",
+      "reviewedBuildDigest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+      "boot": "Worker reached credential lookup",
+      "render": "Credential refusal before Ready",
+      "action": "Request OAuth credentials",
+      "effect": "The test refused credential access",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+        "bytes": 73470,
+        "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412",
+        "selector": "reviewedInstalledGuards.runs[4]"
+      },
+      "capture": null,
+      "scopeLimit": "A provider-authorized live session is required for an account-backed result."
+    },
+    {
+      "scene": "guards",
+      "id": "spotify-player/nowPlayingMenuBar",
+      "title": "Spotify Now Playing",
+      "mode": "menu-bar",
+      "pinnedCommandBlob": "0330533b3eaee321e1607f5e17ad435dcf9c60a0",
+      "reviewedBuildDigest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+      "boot": "Worker reached credential lookup",
+      "render": "Credential refusal before Ready",
+      "action": "Request OAuth credentials",
+      "effect": "The test refused credential access",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+        "bytes": 73470,
+        "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412",
+        "selector": "reviewedInstalledGuards.runs[5]"
+      },
+      "capture": null,
+      "scopeLimit": "A provider-authorized live session is required for an account-backed result."
+    },
+    {
+      "scene": "guards",
+      "id": "brew/services-menu",
+      "title": "Homebrew Services",
+      "mode": "menu-bar",
+      "pinnedCommandBlob": "b4dcd568702b0922721c9c03df5e1a6765b0a73b",
+      "reviewedBuildDigest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+      "boot": "Worker ran the menu command",
+      "render": "Controlled Homebrew Services menu",
+      "action": "Select Start for the fixture service",
+      "effect": "The fixture handled Start and the test refused HUD",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/guards-result.json",
+        "bytes": 73470,
+        "sha256": "3f1d4bc0b47165f7a98c1e5fee600cd362e9a4c6a3a27ed2954853638a98b412",
+        "selector": "reviewedInstalledGuards.runs[6]"
+      },
+      "capture": null,
+      "scopeLimit": "The service belongs to the fixture. Actual Homebrew changes are outside this case."
+    },
+    {
+      "scene": "color",
+      "id": "color-picker/menu-bar",
+      "title": "Color Picker Menu",
+      "mode": "menu-bar",
+      "pinnedCommandBlob": "0795d721b2c2873eb19ae32e91d4323979291dd5",
+      "reviewedBuildDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "boot": "Worker ran the menu command",
+      "render": "Saved color and disabled picker",
+      "action": "Select the saved color and request Copy",
+      "effect": "The test refused clipboard Copy",
+      "evidence": {
+        "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/color-result.json",
+        "bytes": 37120,
+        "sha256": "eba43eaab955dea81340f478e46602eb5c926fa5ec768cb426a2d6af2f4d988a",
+        "selector": "reviewedInstalledColorMenu.runs[0]"
+      },
+      "capture": null,
+      "scopeLimit": "The copy followed the expected refusal path. The real status item and clipboard require live checks."
+    }
+  ],
+  "credentialRefusals": [
+    "slack/search",
+    "notion/search-page",
+    "spotify-player/nowPlayingMenuBar"
+  ],
+  "historicalCapacityRefusal": {
+    "key": "linear/search-issues",
+    "source": {
+      "commit": "e88038c3bc18f245c46692cada7b224ce684924e",
+      "path": ".beads/reports/2026-10-29-raycast-linear-capacity.json",
+      "bytes": 10300,
+      "sha256": "e52b9ba6063465b94456b3b50c5681f0cbfb60e2ad5f1ebbcd7a8e061187a4d5"
+    },
+    "files": 301,
+    "executableBytes": 43049428,
+    "installedFileLimit": 128,
+    "installedByteLimit": 16777216,
+    "nextEvidence": "A smaller build with separate provenance and review would need to pass admission before an installed command test."
+  },
+  "attachedArtwork": {
+    "modeSequence": [
+      "light",
+      "dark",
+      "light"
+    ],
+    "focusRetained": true,
+    "selectionsRetained": true,
+    "evidence": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/artwork-result.json",
+      "bytes": 45431,
+      "sha256": "0d579ab2728f3ffd356bcc008ea41dab7fa4870abe71e79e4628a7849c79847a",
+      "selector": "implicitDarkAssets.flow"
+    }
+  },
+  "liveProviderAuthorizationVerified": false,
+  "fullCompatibilityVerified": false,
+  "wholeGoalComplete": false
+}

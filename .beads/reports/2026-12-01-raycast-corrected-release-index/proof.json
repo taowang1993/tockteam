@@ -1,0 +1,79 @@
+{
+  "schema": "tockteam-corrected-release-reference/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "source": {
+    "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/proof.json",
+    "bytes": 5798,
+    "sha256": "ea4701523b0bf1b506c598006e68dd738b601a1876899de6269a4897cfc3fc10"
+  },
+  "installed": {
+    "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/proof.json",
+    "bytes": 24939,
+    "sha256": "cc5dd2553e3287acb73f1a97d13d060b237e8c2b3800547f0874e135d08763eb"
+  },
+  "report": {
+    "path": ".beads/reports/2026-12-01-raycast-corrected-release-index/report.md",
+    "bytes": 4940,
+    "sha256": "3e7b0b818ad38c0849c9ccc94725be13344d9c35e3e4ae1ab3e066158e828601"
+  },
+  "outcomes": {
+    "path": ".beads/reports/2026-12-01-raycast-corrected-release-index/command-outcomes.json",
+    "bytes": 18003,
+    "sha256": "67ff0d571e12ce7cd815453db0d82ae70dfb01224e5fa0c2e9222a478455a154"
+  },
+  "build": {
+    "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/reproducible-build.json",
+    "bytes": 48268,
+    "sha256": "82630f3a0a32aeb8fd9d0ea92dedc4dd39b8567ec2abe2b7d6571f82e1060449"
+  },
+  "signature": {
+    "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/signed-package.json",
+    "bytes": 7140,
+    "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+  },
+  "notices": {
+    "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/signed-build-and-notices.json",
+    "bytes": 76397,
+    "sha256": "ec3927be8bfd558339afac08aed2528d29e67800c8c27b7b91be18fe1b74c3c0"
+  },
+  "citations": {
+    "path": ".beads/reports/2026-12-01-raycast-corrected-artwork-release/evidence/current-cited-case-results.json",
+    "bytes": 85712,
+    "sha256": "9f7fb67c2772410c5e666e2459eb1b979cd654f7ecf5798e4cd5f2fd9ec352ed"
+  },
+  "currentSourceTally": {
+    "total": 7685,
+    "pass": 7674,
+    "skip": 11,
+    "fail": 0,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "archivedControlledCommandCount": 15,
+  "bundled": 3,
+  "pinnedCommands": 13,
+  "pinnedRuns": 12,
+  "credentialRefusals": 3,
+  "historicalCapacityRefusals": 1,
+  "artworkCorrection": {
+    "observed": [
+      "light",
+      "dark",
+      "light"
+    ],
+    "evidence": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-installed-verification/evidence/artwork-result.json",
+      "bytes": 45431,
+      "sha256": "0d579ab2728f3ffd356bcc008ea41dab7fa4870abe71e79e4628a7849c79847a",
+      "selector": "implicitDarkAssets.flow"
+    }
+  },
+  "liveMacVerified": false,
+  "physicalKeyboardVerified": false,
+  "liveProviderAuthorizationVerified": false,
+  "normalReleaseSigningVerified": false,
+  "wholeGoalComplete": false
+}

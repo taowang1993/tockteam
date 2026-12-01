@@ -1,5 +1,9 @@
 # Current Clause Reconciliation
 
+## December 1 Corrected Candidate
+
+The macOS arm64 candidate `d9fd4fd5` passed 7,674 source cases, all 15 controlled installed scenarios and the separate Tag Picker artwork check. The command record distinguishes expected refusals from observed action results. Live native, physical key, provider and normal release signing acceptance remain open. [Current Release Evidence](../2026-12-01-raycast-corrected-release-index/report.md)
+
 ## November 30 Release Checkpoint
 
 The November 30 checkpoint covers 37 Tinycast groups and 131 clauses. Desktop and installed observations each cover 124 clauses. The tracker has 15 unfinished compatibility items and 18 unfinished items overall.
