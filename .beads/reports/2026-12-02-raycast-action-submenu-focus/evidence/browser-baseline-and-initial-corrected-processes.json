@@ -1,0 +1,109 @@
+{
+  "phase": "signed-submenu-browser-comparison",
+  "configDigest": "11be6b5a26acfbcb08b6cec7b1d6a01906d5214e1940320f10501f6a5a1bfadc",
+  "worker": "/private/var/tmp/tockteam-submenu-browser.noindex-ghJLmSwR/run-signed-browser-focus.mjs",
+  "workerSha256": "1e1443b50b6c40cc8958a2d189924e1c5a94d09e53b3ac7842ec897de74780b8",
+  "arguments": [
+    "both",
+    "be6fcea32922acb583050e12fea0d1be8e6f059dffa60642791914d54b225f4e"
+  ],
+  "started": "2026-12-01T20:09:11.840Z",
+  "ended": "2026-12-01T20:09:29.072Z",
+  "folder": "/private/var/tmp/tockteam-submenu-browser.noindex-ghJLmSwR/run-signed-submenu-browser-comparison-fGGwaG",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-2Gh2dB",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 11,
+  "actors": [
+    {
+      "pid": 55846,
+      "ppid": 55837,
+      "pgid": 55846,
+      "start": "Wed Dec  2 04:09:11 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 55849,
+      "ppid": 55846,
+      "pgid": 55846,
+      "start": "Wed Dec  2 04:09:11 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 55856,
+      "ppid": 55849,
+      "pgid": 55856,
+      "start": "Wed Dec  2 04:09:12 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 55858,
+      "ppid": 55849,
+      "pgid": 55858,
+      "start": "Wed Dec  2 04:09:12 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 55860,
+      "ppid": 55858,
+      "pgid": 55858,
+      "start": "Wed Dec  2 04:09:12 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 55861,
+      "ppid": 55858,
+      "pgid": 55858,
+      "start": "Wed Dec  2 04:09:12 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 55862,
+      "ppid": 55858,
+      "pgid": 55858,
+      "start": "Wed Dec  2 04:09:12 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 55871,
+      "ppid": 55846,
+      "pgid": 55846,
+      "start": "Wed Dec  2 04:09:13 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 55873,
+      "ppid": 55871,
+      "pgid": 55846,
+      "start": "Wed Dec  2 04:09:13 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 55878,
+      "ppid": 55871,
+      "pgid": 55878,
+      "start": "Wed Dec  2 04:09:13 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 56018,
+      "ppid": 55871,
+      "pgid": 55846,
+      "start": "Wed Dec  2 04:09:28 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-submenu-browser.noindex-ghJLmSwR/run-signed-submenu-browser-comparison-fGGwaG/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-submenu-browser.noindex-ghJLmSwR/run-signed-submenu-browser-comparison-fGGwaG/stderr.log"
+}

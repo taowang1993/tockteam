@@ -1,0 +1,95 @@
+{
+  "schema": "tockteam-signed-submenu-focus-browser/v1",
+  "variant": "corrected",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "baseProduct": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "packageReceipt": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/signed-package.json",
+    "sha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37362498,
+    "sha256": "e29c231dc696764604fcebebb6a09f9a68fb5ccce2dd7f17cb513d57260ed661",
+    "headerSha256": "bee4e9eb695281d3a1778f513319cf3fd79b7faf803cee5229b2193ef3c38f37"
+  },
+  "extracted": {
+    "/launcher.html": {
+      "bytes": 4232,
+      "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768"
+    },
+    "/launcher.css": {
+      "bytes": 1569346,
+      "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+    },
+    "/launcher.js": {
+      "bytes": 1186224,
+      "sha256": "4d0525faf6ce50ba7f9df16b99599df379ed5c0c641ec83abbc8c94892559bb1"
+    }
+  },
+  "runtimePins": [
+    {
+      "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "bytes": 788224,
+      "sha256": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "bytes": 205056,
+      "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    }
+  ],
+  "sourcePin": {
+    "files": 493,
+    "revision": "29422c838435575bbc2dabfad1957a5f5e38bcc4"
+  },
+  "fixtureSha256": "1fc293c7bcb91ed5641e8761bbbd233b0483ab133296b8160c4bc79778807725",
+  "browser": {
+    "path": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "sha256": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36",
+    "viewport": [
+      1512,
+      949
+    ],
+    "scale": 2,
+    "headless": true
+  },
+  "observations": {
+    "initialFocus": "Original Action",
+    "focusAfterPatch": "Back",
+    "focusAfterEscape": "More Tools",
+    "parentVisible": true,
+    "initialRevision": 0,
+    "replacementRevision": 1,
+    "originalAction": "action-0",
+    "replacementAction": "action-1",
+    "rendererEvents": [
+      {
+        "sessionId": "a3a872c0-4751-4488-ae97-5b084bf462e0",
+        "revision": 0,
+        "eventId": "submenu-0",
+        "requestId": "submenu-request-1",
+        "kind": "submenuOpened"
+      }
+    ],
+    "detachedActionRefused": true,
+    "searchHidden": true
+  },
+  "browserClosed": true,
+  "workerRetired": true,
+  "privateProfileRemoved": true,
+  "physicalKeyboardObserved": false,
+  "launcherAppLaunched": false,
+  "launcherAppInstalled": false,
+  "realNativeEffects": false
+}

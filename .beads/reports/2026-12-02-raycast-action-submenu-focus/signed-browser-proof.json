@@ -1,0 +1,75 @@
+{
+  "schema": "tockteam-signed-submenu-comparison/v1",
+  "signedBuildProof": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/signed-build-proof.json",
+    "sha256": "c79785c77db07d55584cde6a1a6ab8947ede726fa25d6bc792dd547502799fb4",
+    "bytes": 2137
+  },
+  "baseline": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/browser-baseline-result.json",
+    "sha256": "da8e569e59a76dde87b63abdb441003f5c54a9f3d03f36ce3110a23cc0278c89",
+    "bytes": 3667
+  },
+  "corrected": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/browser-corrected-result.json",
+    "sha256": "6195b642ba2421d181f6a6266e3360e6b27da4278150c2fd9a6bdcf1ab0a5353",
+    "bytes": 3661
+  },
+  "test": {
+    "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/check-signed-submenu-focus.mjs.gz",
+    "sha256": "d897911e115ec56245ac8352ab9dfef568bf3238dceaf3dd4a3b2ffc40b408d1",
+    "bytes": 7197
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-submenu-browser.noindex-ghJLmSwR/run-signed-browser-focus.mjs",
+    "sha256": "1e1443b50b6c40cc8958a2d189924e1c5a94d09e53b3ac7842ec897de74780b8",
+    "bytes": 1106
+  },
+  "phases": {
+    "baseline-and-initial-corrected": {
+      "processes": {
+        "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/browser-baseline-and-initial-corrected-processes.json",
+        "sha256": "cad7bf78338e8eaefb9d3a4830bd99e352c96bd2652256ca72b9a53507a453a9",
+        "bytes": 3850
+      },
+      "stdout": {
+        "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/browser-baseline-and-initial-corrected.stdout.gz",
+        "sha256": "05e153b12535a70275dced1432db9b853ab8bdbd0534714f63ce87a53ff4ee0c",
+        "bytes": 670
+      },
+      "stderr": {
+        "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/browser-baseline-and-initial-corrected.stderr.gz",
+        "sha256": "95570f9f192955c3ff852b964cc9d169dc73be76e9ffbf2768224830f59309d4",
+        "bytes": 566
+      },
+      "initialCorrectedStartupTimedOut": true,
+      "observedProcessesRetired": 11,
+      "scratchRemoved": true
+    },
+    "corrected": {
+      "processes": {
+        "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/browser-corrected-processes.json",
+        "sha256": "4f369f1a098dbac2a96169cd57459358072cd1b9d3b9557144e6c0374e034dcc",
+        "bytes": 3440
+      },
+      "stdout": {
+        "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/browser-corrected.stdout.gz",
+        "sha256": "006a022872fe240c19cbd0684fa9e9a215b458230b15de5bde5090d456f236a2",
+        "bytes": 361
+      },
+      "stderr": {
+        "path": ".beads/reports/2026-12-02-raycast-action-submenu-focus/evidence/browser-corrected.stderr.gz",
+        "sha256": "f1b651238a58fe290baec6c5e32f3bdb1943dd2bd582f02569231f7a757c7837",
+        "bytes": 20
+      },
+      "initialCorrectedStartupTimedOut": false,
+      "observedProcessesRetired": 9,
+      "scratchRemoved": true
+    }
+  },
+  "fixture": "1fc293c7bcb91ed5641e8761bbbd233b0483ab133296b8160c4bc79778807725",
+  "exactSignedRendering": true,
+  "actualInstalledAcceptance": false,
+  "physicalKeyboardObserved": false,
+  "wholeGoalComplete": false
+}

@@ -6,4 +6,8 @@ The regression failed on the original source. All 53 focused tests passed after 
 
 Two production builds of 29422c83 matched all 208 outputs. The private ad hoc signed app contains the new launcher script and source map. Only the action panel source changed in the map. All 3,896 archive members, the stylesheet and the strict app signature passed readback. All 65 observed processes retired and the run scratch directory was removed. [Signed Build Proof](signed-build-proof.json)
 
-The rebuilt app remains unopened. Installed acceptance, physical input and Developer ID signing remain open.
+In headless Chromium, the exact signed c6c4b2d3 renderer lost focus to the page body after the first-party extension worker replaced the selected submenu action. The exact signed 29422c83 renderer focused Back and Escape returned to More Tools. The test used an emulated 1512 × 949 viewport at 2×, the bundled Node and SDK, and a fixture preload bridge. Each variant ran one submenu callback and refused the detached action. Both browsers and workers retired and the test profiles were removed. [Signed Browser Evidence](signed-browser-proof.json)
+
+
+
+The first 29422c83 worker attempt timed out before the browser opened. Its processes retired and its empty scratch directory was removed. The corrected-only retry passed. The rebuilt app remains unopened. Installed acceptance, physical input and Developer ID signing remain open.
