@@ -1,0 +1,78 @@
+{
+  "phase": "current-c6-external-file",
+  "configDigest": "f15c6766b2fdb7c902be61886a087e883dd713c23b8ef30a0466d896508576eb",
+  "worker": "/private/var/tmp/tockteam-c6-live-native.noindex-EY5rO6Vw/verify-file-preflight.mjs",
+  "workerSha256": "78f3595e9e522b8593a717502fe4d3e0bd7ee360e6f930e2fc3f14c5841c9b74",
+  "arguments": [],
+  "started": "2026-12-01T15:52:03.749Z",
+  "ended": "2026-12-01T15:53:04.430Z",
+  "folder": "/private/var/tmp/tockteam-c6-live-native.noindex-EY5rO6Vw/run-current-c6-external-file-UVQ3tP",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-Wg6MJv",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 7,
+  "actors": [
+    {
+      "pid": 95655,
+      "ppid": 95646,
+      "pgid": 95655,
+      "start": "Tue Dec  1 23:52:03 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 95658,
+      "ppid": 95655,
+      "pgid": 95655,
+      "start": "Tue Dec  1 23:52:03 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 95663,
+      "ppid": 95655,
+      "pgid": 95655,
+      "start": "Tue Dec  1 23:52:04 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 95667,
+      "ppid": 95655,
+      "pgid": 95655,
+      "start": "Tue Dec  1 23:52:04 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 95672,
+      "ppid": 95655,
+      "pgid": 95655,
+      "start": "Tue Dec  1 23:52:05 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 95676,
+      "ppid": 95672,
+      "pgid": 95655,
+      "start": "Tue Dec  1 23:52:05 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 95990,
+      "ppid": 95676,
+      "pgid": 95655,
+      "start": "Tue Dec  1 23:52:37 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-c6-live-native.noindex-EY5rO6Vw/run-current-c6-external-file-UVQ3tP/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-c6-live-native.noindex-EY5rO6Vw/run-current-c6-external-file-UVQ3tP/stderr.log"
+}

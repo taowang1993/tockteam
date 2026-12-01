@@ -1,0 +1,64 @@
+{
+  "phase": "current-c6-finder-file",
+  "configDigest": "d0e1d5b67dd0b10faa6e95c058886cf4fbe48bf06621aa06de9093276bedebd5",
+  "worker": "/private/var/tmp/tockteam-finder-c6-rebind.noindex-3GtWMT/check-finder-file-only.mjs",
+  "workerSha256": "82060f70ebd82ad4dc017a46c650d7468c788296cca9ae837a8bdbf85ce3c095",
+  "arguments": [],
+  "started": "2026-12-01T15:55:50.218Z",
+  "ended": "2026-12-01T15:56:14.150Z",
+  "folder": "/private/var/tmp/tockteam-finder-c6-rebind.noindex-3GtWMT/run-current-c6-finder-file-UswIEr",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-ayxfTT",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 96547,
+      "ppid": 96538,
+      "pgid": 96547,
+      "start": "Tue Dec  1 23:55:50 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 96550,
+      "ppid": 96547,
+      "pgid": 96547,
+      "start": "Tue Dec  1 23:55:50 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 96555,
+      "ppid": 96547,
+      "pgid": 96547,
+      "start": "Tue Dec  1 23:55:50 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 96558,
+      "ppid": 96547,
+      "pgid": 96547,
+      "start": "Tue Dec  1 23:55:51 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 96578,
+      "ppid": 96558,
+      "pgid": 96547,
+      "start": "Tue Dec  1 23:55:51 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-finder-c6-rebind.noindex-3GtWMT/run-current-c6-finder-file-UswIEr/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-finder-c6-rebind.noindex-3GtWMT/run-current-c6-finder-file-UswIEr/stderr.log"
+}

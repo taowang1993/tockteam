@@ -1,0 +1,53 @@
+{
+  "phase": "finder-preflight-only",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "sourceProof": {
+    "commit": "729b12b10f91d268b87dbaadb6abf97ae1923699",
+    "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/proof.json",
+    "sha256": "8ab8d9e2d7f87214b17c67e002371d8e03ea9b5ff5dbfc5aadb87fdc6fa2819e"
+  },
+  "signedCandidate": {
+    "commit": "7c2825ea6942abe38fd835674d23811a94e553d3",
+    "path": ".beads/reports/2026-12-01-raycast-current-action-icon-signed-installed/evidence/signed-package.json",
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe",
+    "bytes": 3795,
+    "signatureVerified": true,
+    "appId": "ai.deepseek.tockteam-desktop"
+  },
+  "packageDigest": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe",
+  "fixtureDigest": "971e563388ece6967685758779c203119e5fb06e2699a5f99a75ea178dbe58b4",
+  "sampleCount": 3,
+  "sourceAuthority": {
+    "changedSources": [
+      "src/user-raycast-applications.m",
+      "src/user-raycast-grid-image-renderer.ts",
+      "src/user-raycast-renderer.ts"
+    ],
+    "headerUnchanged": true,
+    "finderReaderUnchanged": true,
+    "finderRequestUnchanged": true,
+    "processEntryUnchanged": true
+  },
+  "privateCopyStaged": false,
+  "preparationMode": "copy-on-live-start-with-immediate-approval-before-launch",
+  "applicationsHelper": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7",
+  "approvalAsserted": false,
+  "appLaunched": false,
+  "finderAccessed": false,
+  "runner": {
+    "path": "/private/var/tmp/tockteam-finder-c6-rebind.noindex-3GtWMT/run-owned-finder-check-c6.mjs",
+    "sha256": "c22a4d51a2ec603aa0515489cccaec81eefdb9e65a10e27080b9f541c8b91457"
+  },
+  "refusals": [
+    {
+      "name": "noninteractive-live-request",
+      "status": 1,
+      "message": "Fresh operator approval requires an interactive terminal"
+    },
+    {
+      "name": "untrusted-installation-root",
+      "status": 1,
+      "message": "Unknown option '--installation-root'"
+    }
+  ]
+}

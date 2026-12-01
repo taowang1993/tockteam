@@ -1,0 +1,62 @@
+{
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "package": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "bytes": 3795,
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/run-command-link-pair.mjs",
+    "bytes": 17521,
+    "sha256": "d9c861c33c0802a13917f0e55e6c731a7ef0fac7598177d7b2646843925a4dc8"
+  },
+  "pair": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/pair-inputs.json",
+    "bytes": 3406,
+    "sha256": "334e7cd2043f51b8599ee4b05fdec6908550d28f54899a9360f0b4b6cf6fa35b"
+  },
+  "manifest": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/draft-manifest.json",
+    "bytes": 8105,
+    "sha256": "dc8541c2b8041dae4be660bf94b477de85dea154c9f0cc6464face9188927b28"
+  },
+  "terminal": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/run-current-c6-command-links-file-LL8rRB/session.json",
+    "bytes": 7437,
+    "sha256": "b7014b60e016c6c23a8dfc09a1c072b074d0e72358d9bf5634e6f2a822f01a73"
+  },
+  "readiness": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/file-check-PUbaQ1/file-readiness.json",
+    "bytes": 1622,
+    "sha256": "eeffe576166351f2178e45adfbd938aa9ab43c3cd5a3163ec9f35a8ca43cb238"
+  },
+  "initialRuntimeRefusal": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-filecheck.noindex-NnKvOe/runtime-refusal-retirement.json",
+    "bytes": 475,
+    "sha256": "a5bd4935da78304861dd858a1db42fa8f4314f79f68a6c170a5e23d3485dd257"
+  },
+  "sizeGuardRefusal": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/package-size-guard-refusal.json",
+    "bytes": 740,
+    "sha256": "e40261bdd54d9cc3d105b622b62ab47445b0f337cac5be49bad537de9c45e7d5"
+  },
+  "coldFilePassed": true,
+  "warmFilePassed": true,
+  "handlersMatchedDuringFileCheck": true,
+  "appLaunched": false,
+  "actualLinkDelivered": false,
+  "actualLiveHandlerComparison": false,
+  "requiresFreshApproval": true,
+  "warmRequiresVerifiedCold": true,
+  "approvedAnswer": "Run Both Command-Link Checks",
+  "run": {
+    "executable": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "args": [
+      "--experimental-strip-types",
+      "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/run-command-link-pair.mjs",
+      "--stage-and-wait",
+      "334e7cd2043f51b8599ee4b05fdec6908550d28f54899a9360f0b4b6cf6fa35b"
+    ],
+    "requiresFreshApprovalAfterPreparation": true
+  }
+}

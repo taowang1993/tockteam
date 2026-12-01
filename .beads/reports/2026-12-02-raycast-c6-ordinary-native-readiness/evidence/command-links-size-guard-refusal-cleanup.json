@@ -1,0 +1,13 @@
+{
+  "originalTerminal": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-filecheck.noindex-NnKvOe/run-current-c6-command-links-file-rOfy6n/session.json",
+    "sha256": "28abd44efc4dbf41e6097f3ef405b833cffdf87852bf00ea4b64b1e04f39b0c0"
+  },
+  "originalDiagnostic": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-filecheck.noindex-NnKvOe/file-check-6ymwkP/cold.stderr",
+    "sha256": "71efb27635cdb15b90641978f94605eb2268613df052070c6ac8d58422812215"
+  },
+  "retiredEmptyOwnedFolder": "/private/var/tmp/tockteam-artwork-release-phase.noindex-H35fIL",
+  "oldAdapter": "0a22f87b11c38270d8e2993be7ef2bdfcc36e23a9dcb7d485aefa943302f3262",
+  "fixedAdapter": "2f32f76e57a7b9cfa60c487c9eb04572932766422d92457fa007f278b2dbda86"
+}

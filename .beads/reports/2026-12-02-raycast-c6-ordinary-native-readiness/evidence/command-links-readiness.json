@@ -1,0 +1,45 @@
+{
+  "schema": "tockteam-c6c4b2d3-command-link-pair-readiness/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "checkedInput": {
+    "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/pair-inputs.json",
+    "sha256": "334e7cd2043f51b8599ee4b05fdec6908550d28f54899a9360f0b4b6cf6fa35b"
+  },
+  "packageReceipt": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "bytes": 3795,
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  },
+  "cold": {
+    "result": {
+      "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/file-check-PUbaQ1/cold.stdout",
+      "sha256": "89ac1ec6050119e246937eda0927446c36f8611ee48af1e745f9478ff581f276"
+    },
+    "groupRetired": true,
+    "staged": false
+  },
+  "warm": {
+    "result": {
+      "path": "/private/var/tmp/tockteam-command-links-c6-verified.noindex-A3vCkCi1/file-check-PUbaQ1/warm.stdout",
+      "sha256": "09a69082b7dafb166de3b4554e15f6dd4389d73af4648ffc9359502309922771"
+    },
+    "groupRetired": true,
+    "bindsFutureColdReceipt": true
+  },
+  "handlers": {
+    "tockteam": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    }
+  },
+  "handlerRecordsRead": 2,
+  "handlersComparedEqual": true,
+  "appLaunched": false,
+  "linkDelivered": false,
+  "approvalConsumed": false,
+  "currentCopyCreated": false
+}

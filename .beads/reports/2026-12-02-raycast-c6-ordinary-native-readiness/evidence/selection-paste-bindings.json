@@ -1,0 +1,93 @@
+{
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "sourceState": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "bytes": 1274030,
+    "sha256": "c1f23cf9abf4e181a00537e2bf0f8f04af5f6bb9a80388155745220d3edf7598"
+  },
+  "sourceProof": {
+    "path": ".beads/reports/2026-12-01-raycast-action-icon-current-source/proof.json",
+    "bytes": 5051,
+    "sha256": "8ab8d9e2d7f87214b17c67e002371d8e03ea9b5ff5dbfc5aadb87fdc6fa2819e",
+    "revision": "729b12b10f91d268b87dbaadb6abf97ae1923699"
+  },
+  "previous": {
+    "path": ".beads/reports/2026-12-01-raycast-current-selection-paste-readiness/proof.json",
+    "bytes": 7290,
+    "sha256": "e8cbde71c725245620480cb5db69603e3e942cace74d9d4220d5a2649c92929e"
+  },
+  "ordinary": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "bytes": 3795,
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  },
+  "packageArchive": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37362492,
+    "sha256": "4df1887345987f8b5bce5dd39386ef76ef101c6be58ce5c6de6679b14b416f0b",
+    "headerSha256": "7164c5a3e2e5630921ec37e53c9c653413acdec24e273a9c3a0e20c4df489fe0"
+  },
+  "nativeSourceMatches": [
+    {
+      "path": "src/main.ts",
+      "sha256": "dac7f693a1726abed6a10c8cfa9d7c2f13bc9a87a09622d65a92f61f2022a98b"
+    },
+    {
+      "path": "src/user-raycast-applications.m",
+      "sha256": "24889dafc75b3781bb46b3efe61fed8e1e7abed14814f1eca9eaa506e182ee55"
+    },
+    {
+      "path": "scripts/raycast-owned-external-effects-scene.mjs",
+      "sha256": "0744fa94d57fd75dc3dbc0cfdcaf25304958eb2091434aa3a79718a25fd904e3"
+    },
+    {
+      "path": "scripts/raycast-owned-external-receiver-runtime.mjs",
+      "sha256": "5c28f3a16f04f919d49bab1e481771ccde344c2c3ef1305fe2cd05f7582e42e8"
+    }
+  ],
+  "matchingNativeHelper": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+    "bytes": 215280,
+    "sha256": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7"
+  },
+  "plistMatchedExceptAppArchiveHeader": true,
+  "runner": {
+    "path": "/private/var/tmp/tockteam-c6-live-native.noindex-EY5rO6Vw/supervise-selection-paste.mjs",
+    "bytes": 39382,
+    "sha256": "69f6621d30a791d1cfc78e49bc18fd4d37778ff4e24422301000a9798d7a687b"
+  },
+  "check": {
+    "path": "/private/var/tmp/tockteam-c6-live-native.noindex-EY5rO6Vw/verify-file-preflight.mjs",
+    "bytes": 5198,
+    "sha256": "78f3595e9e522b8593a717502fe4d3e0bd7ee360e6f930e2fc3f14c5841c9b74"
+  },
+  "verifier": {
+    "path": "/private/var/tmp/tockteam-c6-live-native.noindex-EY5rO6Vw/external/current-input-verifier.mjs",
+    "bytes": 17561,
+    "sha256": "9321c8289cebba147dd31bef7bd158d37943947b3bb852ca7c089fce934b0152"
+  },
+  "copied": [
+    {
+      "path": "/private/var/tmp/tockteam-c6-live-native.noindex-EY5rO6Vw/external/run-approved-check.mjs",
+      "bytes": 28803,
+      "sha256": "778e0f63d7b54bc23ecfa7f073f467b1d6e500a5a2f16e8938fcd415217ce7dc"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-c6-live-native.noindex-EY5rO6Vw/external/owned-external-receiver-runtime.mjs",
+      "bytes": 12744,
+      "sha256": "2beb5e99ec050d9776f326276abb52c57872861fd51e1223def0f86a16a9ea71"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-c6-live-native.noindex-EY5rO6Vw/external/external-effects-approval.mjs",
+      "bytes": 4915,
+      "sha256": "444652452a13274e5fb7d162053e247fc75fb556d832db6090f918814cfa58db"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-c6-live-native.noindex-EY5rO6Vw/external/catalog-fixture-check.json",
+      "bytes": 8002,
+      "sha256": "063737e4259918f91a9484f38c95d20dc3a887a72634fdcc89a2a1f4ee9221e0"
+    }
+  ],
+  "preflightOnly": true,
+  "appSpawned": false
+}
