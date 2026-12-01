@@ -1,0 +1,73 @@
+{
+  "phase": "linear-c6-signed-offline",
+  "configDigest": "a107a765d81d193595f79fbcd4f11d2a5cfde45c60e306fcf3bd4062eb1aa358",
+  "worker": "/private/var/tmp/tockteam-linear-c6-offline-verified.noindex-pEGY8N9n/run-offline-checks.mjs",
+  "workerSha256": "6898b7ad6ef237a597663d83352f517a7825d3617951d57698c5988dda675672",
+  "arguments": [
+    "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  ],
+  "started": "2026-12-01T19:23:36.510Z",
+  "ended": "2026-12-01T19:23:38.232Z",
+  "folder": "/private/var/tmp/tockteam-linear-c6-offline-verified.noindex-pEGY8N9n/run-linear-c6-signed-offline-uPeTLS",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-9EtA8O",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 47512,
+      "ppid": 47503,
+      "pgid": 47512,
+      "start": "Wed Dec  2 03:23:36 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 47518,
+      "ppid": 47512,
+      "pgid": 47518,
+      "start": "Wed Dec  2 03:23:36 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 47528,
+      "ppid": 47512,
+      "pgid": 47512,
+      "start": "Wed Dec  2 03:23:37 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 47536,
+      "ppid": 47512,
+      "pgid": 47512,
+      "start": "Wed Dec  2 03:23:37 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 47547,
+      "ppid": 47512,
+      "pgid": 47547,
+      "start": "Wed Dec  2 03:23:37 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 47548,
+      "ppid": 47512,
+      "pgid": 47512,
+      "start": "Wed Dec  2 03:23:37 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-linear-c6-offline-verified.noindex-pEGY8N9n/run-linear-c6-signed-offline-uPeTLS/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-linear-c6-offline-verified.noindex-pEGY8N9n/run-linear-c6-signed-offline-uPeTLS/stderr.log"
+}

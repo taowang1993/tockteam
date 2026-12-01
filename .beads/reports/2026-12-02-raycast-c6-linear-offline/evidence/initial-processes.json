@@ -1,0 +1,59 @@
+{
+  "phase": "linear-c6-signed-offline",
+  "configDigest": "4f8185e71148f9f9f1aefc743b290cf758786def01bb22a1224741b94346547b",
+  "worker": "/private/var/tmp/tockteam-linear-c6-offline.noindex-5WaTrVTA/run-offline-checks.mjs",
+  "workerSha256": "741f93244baed904df35bb37037c622e00eb2b661b31b0d937f126ce619c7d37",
+  "arguments": [
+    "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  ],
+  "started": "2026-12-01T19:21:03.310Z",
+  "ended": "2026-12-01T19:21:04.561Z",
+  "folder": "/private/var/tmp/tockteam-linear-c6-offline.noindex-5WaTrVTA/run-linear-c6-signed-offline-DDrmWJ",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-WFOxS8",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 4,
+  "actors": [
+    {
+      "pid": 47336,
+      "ppid": 47327,
+      "pgid": 47336,
+      "start": "Wed Dec  2 03:21:03 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 47339,
+      "ppid": 47336,
+      "pgid": 47336,
+      "start": "Wed Dec  2 03:21:03 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 47353,
+      "ppid": 47336,
+      "pgid": 47336,
+      "start": "Wed Dec  2 03:21:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 47358,
+      "ppid": 47336,
+      "pgid": 47358,
+      "start": "Wed Dec  2 03:21:04 2026",
+      "program": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-linear-c6-offline.noindex-5WaTrVTA/run-linear-c6-signed-offline-DDrmWJ/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-linear-c6-offline.noindex-5WaTrVTA/run-linear-c6-signed-offline-DDrmWJ/stderr.log"
+}

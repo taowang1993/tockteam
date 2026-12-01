@@ -1,0 +1,35 @@
+{
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "packageSHA256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe",
+  "launcherLaunched": false,
+  "actualProviderContact": false,
+  "signedAPI": {
+    "name": "api.mjs",
+    "bytes": 205056,
+    "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af"
+  },
+  "signedChildSHA256": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6",
+  "signedBundledNodeSHA256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+  "requests": [
+    [
+      "POST",
+      "/revoke"
+    ]
+  ],
+  "warnings": [
+    {
+      "message": "Linear OAuth cleanup could not be confirmed; revoke access in Linear settings",
+      "reasons": [
+        "http-307"
+      ],
+      "counts": {
+        "attempted": 1,
+        "confirmed": 0,
+        "failed": 1
+      }
+    }
+  ],
+  "privateDiagnosticExcludedFromRenderer": true,
+  "workerRetired": true,
+  "scratchRemoved": true
+}

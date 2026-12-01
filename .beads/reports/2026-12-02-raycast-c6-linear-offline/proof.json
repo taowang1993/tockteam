@@ -1,0 +1,120 @@
+{
+  "schema": "tockteam-signed-linear-offline-acceptance/v1",
+  "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+  "package": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/signed-package.json",
+    "bytes": 3795,
+    "sha256": "ee001a51254322f014307de85518a3c4367ac14419fc449529bd0945f08256fe"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37362492,
+    "sha256": "4df1887345987f8b5bce5dd39386ef76ef101c6be58ce5c6de6679b14b416f0b"
+  },
+  "cases": [
+    "the pinned Manager runtime completes one offline Linear read and clears local tokens",
+    "HTTP 401 remains unconfirmed after the SDK clears local tokens",
+    "Manager shutdown after token storage revokes both fake tokens while query is held",
+    "the live runner retains its private root when original-handle retirement proof fails",
+    "a one-use local page redirects only while its original owner is current",
+    "explicit invalidation fences the page before child shutdown",
+    "a current owner retains the one-use redirect and the second request is refused",
+    "signed Linear cleanup keeps a 307 private and sends no redirected request"
+  ],
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "observedProcessesRetired": 6,
+  "privateScratchRemoved": true,
+  "securityAgentSeen": false,
+  "signedLauncherForegroundUsed": false,
+  "offlineSyntheticOnly": true,
+  "actualProviderContact": false,
+  "liveRevocationConfirmed": false,
+  "liveRunnerEnabled": false,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "preflight": {
+      "path": ".beads/reports/2026-12-02-raycast-c6-linear-offline/evidence/preflight.json",
+      "sha256": "4c3b5c610a0779fb4984576bf1c8ba990e00cf7d9835ee948633e6de522e1055",
+      "bytes": 6103
+    },
+    "processes": {
+      "path": ".beads/reports/2026-12-02-raycast-c6-linear-offline/evidence/processes.json",
+      "sha256": "cb0f7c36f511cfbed25ad5b1e261010672ac46f64990c0598df18fc985ac2791",
+      "bytes": 2401
+    },
+    "stdout": {
+      "original": {
+        "path": "/private/var/tmp/tockteam-linear-c6-offline-verified.noindex-pEGY8N9n/run-linear-c6-signed-offline-uPeTLS/stdout.log",
+        "sha256": "4c46a57c9e7b68f9e534c36859d9bf90a5aaa8a645208fda2771846f91d5af03",
+        "bytes": 1941
+      },
+      "compressed": {
+        "path": ".beads/reports/2026-12-02-raycast-c6-linear-offline/evidence/test-output.log.gz",
+        "sha256": "01f44033101cd80b4a69820dc1a10ee46689c44ba5974a40c1c16a076c5cfc9d",
+        "bytes": 1049
+      }
+    },
+    "stderr": {
+      "path": "/private/var/tmp/tockteam-linear-c6-offline-verified.noindex-pEGY8N9n/run-linear-c6-signed-offline-uPeTLS/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "loopback": {
+      "path": ".beads/reports/2026-12-02-raycast-c6-linear-offline/evidence/loopback.json",
+      "sha256": "9892312c9311f7681f2c25bd09fb1fa764ed1ab27da23e54c07af22c4722b187",
+      "bytes": 980
+    },
+    "initial": {
+      "cause": "Duplicate equals sign in generated test binding",
+      "casesPassed": 7,
+      "observedProcessesRetired": 4,
+      "privateScratchRemovedAfterExit": true,
+      "processes": {
+        "path": ".beads/reports/2026-12-02-raycast-c6-linear-offline/evidence/initial-processes.json",
+        "sha256": "8f7d574c6859d5aa0ac6565da484196772454a83561bb661d57c928265d231be",
+        "bytes": 2076
+      },
+      "stdout": {
+        "original": {
+          "path": "/private/var/tmp/tockteam-linear-c6-offline.noindex-5WaTrVTA/run-linear-c6-signed-offline-DDrmWJ/stdout.log",
+          "sha256": "2155328a4f155ca667f76668a46ce085fdef0312b159009cb5d5f8f471634354",
+          "bytes": 1264
+        },
+        "compressed": {
+          "path": ".beads/reports/2026-12-02-raycast-c6-linear-offline/evidence/initial-output.log.gz",
+          "sha256": "7166b79ca60b80ffdff9bc4a7861de0af7620c5526e3da676074041689027ca6",
+          "bytes": 621
+        }
+      }
+    }
+  },
+  "earlierEvidence": {
+    "baseline": {
+      "commit": "f20e08f1",
+      "path": ".beads/reports/2026-12-01-raycast-53b6-linear-offline/proof.json",
+      "sha256": "995771e089cc0b97d100985fe384983c48602e5c416f3acddb96f3d8b8af37a4",
+      "bytes": 3591
+    },
+    "historicalComparison": {
+      "commit": "5c8ca8d0340ac20dbbda227aca76415e47be1332",
+      "path": ".beads/reports/2026-12-01-raycast-dd11-linear-historical-evidence/proof.json",
+      "bytes": 8630,
+      "sha256": "968e128935070edec49e8627b6de70d36052cb512a0eef6a367a8b569a7c118b"
+    },
+    "september": {
+      "commit": "03cb6d4c",
+      "path": ".beads/reports/2026-09-30-linear-readonly-ready-now.md",
+      "sha256": "e8eb777c81870cad3bb18a80d11a3d951b9c50da429555c66eeccba374251ad7",
+      "bytes": 4697,
+      "absentHistoryRoots": [
+        "/private/tmp/tockteam-linear-ready-now.1ftOt2",
+        "/tmp/tockteam-linear-ready-now.1ftOt2"
+      ],
+      "originalWarningCauseKnown": false,
+      "providerAuditEvidenceRecovered": false
+    }
+  }
+}
