@@ -1702,6 +1702,7 @@ async function bootstrap(): Promise<void> {
     if (event.key !== 'Escape' || event.target === search) return
     event.preventDefault()
     event.stopPropagation()
+    if (event.repeat) return
     if (activeLocalTool !== undefined || trustedInvocation || trustedOpening) closeLocalTool()
     else if (actionMenuOpen) closeActionMenu()
     else if (historyOpen) closeHistory()

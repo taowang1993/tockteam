@@ -204,6 +204,11 @@ export function createUserRaycastDateControl(document: Document, input: HTMLInpu
     if (calendarOpened) { close(true); return }
     reset(); snapshotNow = options.context().now; calendarOpened = true; visibility(); dateCalendar.open(); placeCalendar(); control.focus()
   })
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && calendarOpened && !event.defaultPrevented && document.activeElement === input && enabled()) {
+      dateCalendar.key(event)
+    }
+  })
   input.addEventListener('input', () => { if (enabled()) { editing = false; snapshotNow = undefined; update(); options.changed() } })
   const within = (element: HTMLElement, target: EventTarget | null): boolean => target instanceof document.defaultView!.Node && element.contains(target)
   const outside = (event: Event): void => { if ((opened || calendarOpened || editing) && !within(root, event.target)) leave() }
