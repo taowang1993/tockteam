@@ -1,0 +1,11 @@
+{
+  "schema": "tockteam-command-link-worker-state-guard-recovery/v1",
+  "priorSupervisor": "a68b05d036dabd1ce5b230a8080799f02e78fd02aa8537c84b874cb794b8c06c",
+  "currentSupervisor": "a15a293370787597d8b159c644dfe345acd4a0d0d58dfb86ae489f47bd439b81",
+  "rejectedBeforeSpawn": true,
+  "currentState": "4636b605753a1b27c4b87f8a5bd470c1c44d48df4b0ce84e50c882a5036e0ad4",
+  "retiredEmptyPaths": [
+    "/private/var/tmp/tockteam-current-link-phase.noindex-QhL29v",
+    "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/run-signed-command-link-worker-AgnV7v"
+  ]
+}

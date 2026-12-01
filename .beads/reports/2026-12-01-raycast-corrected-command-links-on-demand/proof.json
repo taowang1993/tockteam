@@ -1,0 +1,106 @@
+{
+  "schema": "tockteam-corrected-command-link-on-demand-verification/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/signed-package.json",
+    "bytes": 7140,
+    "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/run-command-link-pair.mjs",
+    "bytes": 17513,
+    "sha256": "e73dcf50f890e846bd2bee500e8769054b76730a1370f46426452a58940131e0"
+  },
+  "evidence": {
+    "fileReadiness": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-command-links-on-demand/evidence/file-readiness.json",
+      "bytes": 1584,
+      "sha256": "518aff4f0664c772282178206500de7722a2a8277ce573ba3e7336b88427b208"
+    },
+    "coldFilePreflight": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-command-links-on-demand/evidence/cold-file-preflight.json",
+      "bytes": 9411,
+      "sha256": "76a7ca8b07f7548388e29650c6658fb2e03b8ec1423e0e76529ddf1440020a32"
+    },
+    "warmFilePreflight": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-command-links-on-demand/evidence/warm-file-preflight.json",
+      "bytes": 515,
+      "sha256": "4d82ebe33815cf28db681db1dda81bb9b1545aeabdf3a51be35774a33b74d2e2"
+    },
+    "pairInput": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-command-links-on-demand/evidence/pair-inputs.json",
+      "bytes": 2302,
+      "sha256": "4fff958780e5e67141d02f6a581c25de00306c8bb2d3878b27d86cc2237b37df"
+    },
+    "signedWorker": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-command-links-on-demand/evidence/signed-worker.json",
+      "bytes": 8704,
+      "sha256": "53ec991180c5010ab4861124a80b1e573ce44a844a4b93315d589f537905e680"
+    },
+    "signedWorkerSession": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-command-links-on-demand/evidence/signed-worker-session.json",
+      "bytes": 1852,
+      "sha256": "391ae7ea27e339c9980644f7b83f63173f5e4dba240589ab6e8f309159a7e548"
+    },
+    "guardTests": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-command-links-on-demand/evidence/pair-guards.tap",
+      "bytes": 607,
+      "sha256": "ee61ea31140a782a2ca424ff748b3cce9dadcc5fb449c05c534e3eea5c19315d"
+    },
+    "prelaunchRefusals": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-command-links-on-demand/evidence/prelaunch-refusals.json",
+      "bytes": 578,
+      "sha256": "961b0455ab93ea198e762d95682f545fedb2409a06b07e7b783135bc7e133761"
+    },
+    "initialGuardRefusalCleanup": {
+      "path": ".beads/reports/2026-12-01-raycast-corrected-command-links-on-demand/evidence/initial-guard-refusal-cleanup.json",
+      "bytes": 563,
+      "sha256": "9485d673f74a8053a149aafb55e797d0cd110a16d80ff7f9e054e57d16074f9f"
+    }
+  },
+  "priorReadiness": {
+    "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+    "commit": "9b87fda560afda6dc7e101ac79c9ceed1b1a6165"
+  },
+  "terminals": {
+    "fileChecks": {
+      "session": 19262,
+      "chunk": "ca6ff5",
+      "exitCode": 0
+    },
+    "signedWorker": {
+      "session": 3042,
+      "chunk": "346612",
+      "exitCode": 0
+    }
+  },
+  "guardTestsPassed": 5,
+  "prelaunchRefusalsPassed": 4,
+  "run": {
+    "command": [
+      "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+      "--experimental-strip-types",
+      "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/run-command-link-pair.mjs",
+      "--stage-and-wait",
+      "4fff958780e5e67141d02f6a581c25de00306c8bb2d3878b27d86cc2237b37df"
+    ],
+    "label": "Run Both Command-Link Checks",
+    "exactProduct": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+    "requiresFreshInteractiveReply": true,
+    "stagingStartsBeforeCurrentConsent": true,
+    "readyReceiptName": "ready-for-approval.json",
+    "approvalReceiptName": "foreground-approval.json",
+    "bindsRunningAppCheckToSuccessfulColdReceipt": true,
+    "retireUntouchedCopyOnRefusal": true
+  },
+  "defaultHandlerRecordsMatchedInFileCheck": true,
+  "currentCopyCreated": false,
+  "approvalUsed": false,
+  "actualColdDeliveryVerified": false,
+  "actualWarmDeliveryVerified": false,
+  "liveHandlerComparisonVerified": false,
+  "normalLiveQuitVerified": false,
+  "linkedIssue": "tockteam-qwzg.8.13.10",
+  "itemsClosed": 0,
+  "wholeGoalComplete": false
+}

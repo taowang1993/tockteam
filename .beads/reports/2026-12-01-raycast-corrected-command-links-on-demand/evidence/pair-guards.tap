@@ -1,0 +1,13 @@
+✔ refuses an otherwise recent approval that predates this paired session (1.313542ms)
+✔ accepts exact approval after readiness and refuses expired, future and wrong configuration (0.335166ms)
+✔ the warm result binds to the newly staged receipt, independently of paths of earlier checks (0.950792ms)
+✔ the warm step refuses a cold callback without the marker, normal quit or cleanup (0.2275ms)
+✔ requests owned cleanup on SIGINT or SIGTERM without exiting before cleanup (0.426708ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35.983208

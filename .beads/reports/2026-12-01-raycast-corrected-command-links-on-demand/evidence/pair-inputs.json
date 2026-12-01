@@ -1,0 +1,46 @@
+{
+  "schema": "tockteam-current-command-link-file-inputs/v1",
+  "product": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "cold": {
+    "runner": {
+      "path": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/cold-current/run-cold-lifecycle.mjs",
+      "sha256": "dae01cad4fb593ecf7a5452e3948a17442da5b49f29b40e96cd7874507a95da2"
+    },
+    "plan": {
+      "path": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/cold-current/plan-macos-uid.json",
+      "sha256": "8556dcf3a7c9c947aeee510c6319d4d1a326bde7bedc1b57860781b683e70a00"
+    }
+  },
+  "warm": {
+    "supervisor": {
+      "path": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/supervise-warm-command-link.mjs",
+      "sha256": "c5d610645d83c3710c1d43f92e98f62771bb4d6ef6975a11d6e952c4741ac011"
+    },
+    "runner": {
+      "path": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/warm-command-link.mjs",
+      "sha256": "91f9e4a27ed322b3db3c3668c51c64f9d937fb2753215ff1165c6c28d48c9496"
+    },
+    "config": {
+      "path": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/warm-config.json",
+      "sha256": "9a73aef060309647b1d3d9448aca0cc6d2533a78aa961a0731a298d2c1072e12"
+    }
+  },
+  "packageReceipt": {
+    "path": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/signed-package.json",
+    "bytes": 7140,
+    "sha256": "ad892bd846395cddd7e4e456873a9d4ca204dfbe772bfafb0d49ff93728e1677"
+  },
+  "handlerObserver": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/scheme-handler-receipts.noindex-Gpfnox/scheme-handlers",
+    "sha256": "22e63708c39b60612c71d2ac9d7252b9c9fadfc8044f463b4c1ff9ecf6dd45c7"
+  },
+  "journal": {
+    "path": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/command-link-phases.mjs",
+    "sha256": "4a5a0921ac19dfe526788e9cbf201cb1a50b8014744a32f4b4507df3b2dce965"
+  },
+  "admission": {
+    "path": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/command-link-admission.mjs",
+    "sha256": "bd926fae2f756fd826ee63de70ecb1873d8b8805de0e7650f9355578f8accf0c"
+  }
+}

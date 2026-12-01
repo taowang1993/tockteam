@@ -1,0 +1,27 @@
+{
+  "schema": "tockteam-d9fd-command-link-prelaunch-refusals/v1",
+  "outcomes": [
+    {
+      "label": "Expired invocation style",
+      "exit": 1,
+      "refusedBeforeCopy": true
+    },
+    {
+      "label": "Wrong pinned input digest",
+      "exit": 1,
+      "refusedBeforeCopy": true
+    },
+    {
+      "label": "Cold delivery without a preparation receipt",
+      "exit": 1,
+      "refusedBeforeCopy": true
+    },
+    {
+      "label": "Legacy cold approval flags",
+      "exit": 1,
+      "refusedBeforeCopy": true
+    }
+  ],
+  "copyCreated": false,
+  "urlDelivered": false
+}

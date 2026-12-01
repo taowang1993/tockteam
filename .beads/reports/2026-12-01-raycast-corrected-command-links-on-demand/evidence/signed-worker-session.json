@@ -1,0 +1,50 @@
+{
+  "phase": "signed-command-link-worker",
+  "configDigest": "2db85ecdbd2fd22d46ab01fb3ea55e2bad02c75853e7e976a62e60b3283141c4",
+  "worker": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/check-signed-worker.mjs",
+  "workerSha256": "a1e3c7e26edbe87b5b27acbffbf6338f7bd025871a7bdc175e42c8d8a4f2c813",
+  "arguments": [],
+  "started": "2026-12-01T09:07:41.161Z",
+  "ended": "2026-12-01T09:07:43.844Z",
+  "folder": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/run-signed-command-link-worker-o5Jr5a",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-current-link-phase.noindex-8UuzOl",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 98702,
+      "ppid": 98693,
+      "pgid": 98702,
+      "start": "Tue Dec  1 17:07:41 2026",
+      "program": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 98720,
+      "ppid": 98702,
+      "pgid": 98702,
+      "start": "Tue Dec  1 17:07:41 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 98737,
+      "ppid": 98702,
+      "pgid": 98737,
+      "start": "Tue Dec  1 17:07:42 2026",
+      "program": "/private/var/tmp/tockteam-asset-projection-fix.noindex-dH9tDe/private-candidate/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/run-signed-command-link-worker-o5Jr5a/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-link-current.noindex-NVhyqJ/run-signed-command-link-worker-o5Jr5a/stderr.log"
+}
