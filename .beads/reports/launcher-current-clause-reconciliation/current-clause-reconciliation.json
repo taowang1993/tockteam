@@ -7718,6 +7718,24 @@
       ],
       "observation": "Exact signed renderer and worker kept date controls reachable, restored focus after Cancel and sent one timed choice.",
       "limit": "Private ad hoc package and owned Chromium. Actual Mac or Sidecar input, native Calendar and final release acceptance remain pending."
+    },
+    "installed-action-date-buttons-e52fc640": {
+      "sourceRevision": "e52fc640017c410c764074b07173d201e064237b",
+      "tier": "signed-inactive-disposable-installed-mac",
+      "status": "verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/installed-mac-proof.json",
+        "bytes": 4579,
+        "sha256": "e08ecd13d2518dd06224a253490747d33cdba22fd06031d16ffd1b661bdb751a"
+      },
+      "clauses": [
+        29,
+        30,
+        42,
+        130
+      ],
+      "observation": "Production app and worker returned focus after Cancel and accepted one exact 10:00 AM timed choice.",
+      "limit": "App-scoped automation and an emulated viewport. Physical keyboard, native Calendar and final release evidence remain open."
     }
   },
   "clauses": [
@@ -9754,7 +9772,8 @@
         "current-29422-ipad-keyboard-preparation",
         "current-29422-ipad-timed-out-progress-recovery",
         "action-date-popup-button-placement",
-        "signed-action-date-buttons-e52fc640"
+        "signed-action-date-buttons-e52fc640",
+        "installed-action-date-buttons-e52fc640"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9848,7 +9867,8 @@
         "current-29422-ipad-keyboard-preparation",
         "current-29422-ipad-timed-out-progress-recovery",
         "action-date-popup-button-placement",
-        "signed-action-date-buttons-e52fc640"
+        "signed-action-date-buttons-e52fc640",
+        "installed-action-date-buttons-e52fc640"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10707,7 +10727,8 @@
         "current-29422-ipad-keyboard-preparation",
         "current-29422-ipad-timed-out-progress-recovery",
         "action-date-popup-button-placement",
-        "signed-action-date-buttons-e52fc640"
+        "signed-action-date-buttons-e52fc640",
+        "installed-action-date-buttons-e52fc640"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17751,7 +17772,8 @@
         "current-29422-ipad-timed-out-progress-recovery",
         "current-29422-sidecar-native-menu-readiness",
         "action-date-popup-button-placement",
-        "signed-action-date-buttons-e52fc640"
+        "signed-action-date-buttons-e52fc640",
+        "installed-action-date-buttons-e52fc640"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -22889,6 +22911,19 @@
       "archiveFilesVerified": 3896,
       "exactSignedBrowserPassed": true,
       "liveMacVerified": false,
+      "wholeGoalComplete": false
+    },
+    "currentInstalledActionDateFooterPlacement": {
+      "product": "e52fc640017c410c764074b07173d201e064237b",
+      "proof": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/installed-mac-proof.json",
+        "bytes": 4579,
+        "sha256": "e08ecd13d2518dd06224a253490747d33cdba22fd06031d16ffd1b661bdb751a"
+      },
+      "normalQuit": true,
+      "processesRetired": 179,
+      "physicalKeys": false,
+      "nativeCalendar": false,
       "wholeGoalComplete": false
     }
   },

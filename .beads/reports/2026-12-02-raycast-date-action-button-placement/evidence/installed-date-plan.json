@@ -1,0 +1,112 @@
+{
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "ordinary": {
+    "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/package/signed-package.json",
+    "bytes": 3856,
+    "sha256": "0018fbe370e9b76e024cdb0413853a2356f1c020ee32e4539dc9bca4a1aaf49d"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/package-result.json",
+    "bytes": 3006,
+    "sha256": "93c6c61e2262006f68c28639db660e9120ec6e999fa9e367da2343d1108ddcaf"
+  },
+  "app": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/output/mac-arm64/TockTeam Desktop.app",
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "64a5ba95af75f1c21ac27f27a7b385e10209e233f05f98063818efc42406a0ee",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102562320
+  },
+  "archive": "d16f2f6d02b80b75a27b1f3020a9d67d83596cf7b75942b0f05813ec35dac289",
+  "appIdentity": {
+    "dev": 16777234,
+    "ino": 769357305,
+    "uid": 501
+  },
+  "detachment": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/detached-readback.json",
+    "bytes": 19889,
+    "sha256": "88c49c7f16248478b79eec3c7ad1ee256a8304bb088b5d89f07301f70a8e299f"
+  },
+  "detachmentTerminal": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/run-prepare-isolated-date-package-idkc4r/session.json",
+    "bytes": 7634,
+    "sha256": "c865cdc4d05a473e0b755c318b0636603a99b55768e97a25d0986f1c57461a52"
+  },
+  "config": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/installed-date-config.json",
+    "bytes": 885,
+    "sha256": "68c24a093b5fa9003ddfcda6c806625dc7d1827d508e0510f4829c79c96c7d4c"
+  },
+  "worker": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/driver/scripts/raycast-packaged-current-date-proof.mjs",
+    "bytes": 180740,
+    "sha256": "220ebd5244721e0604e07fb3e1ec48ed21c861cb08b291fd2a64e0410339a3cb"
+  },
+  "adapter": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/driver/scripts/raycast-current-date-package-reader.mjs",
+    "bytes": 5118,
+    "sha256": "94714fa5c77899fd2befd062ce45a21abfd319d1ffc6f44b3d214d1013a4f6ed"
+  },
+  "scene": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/driver/scripts/raycast-current-installed-date-controls.mjs",
+    "bytes": 31015,
+    "sha256": "65af65ad89676f3bdfe668af5a4245b3f672649895f2f41df05a8d89b8c6fa87"
+  },
+  "trackedScene": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/driver/scripts/raycast-current-installed-date-scene.mjs",
+    "bytes": 29675,
+    "sha256": "c17f40fe55851aa16bce4b84a33655703ff3dced046063265cd5b1f8a260e7c7"
+  },
+  "supervisor": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/supervise-inactive-date.mjs",
+    "bytes": 7413,
+    "sha256": "9e4ca519bb6468e7136f0594399dd53f2ec25dca83086ea34b99b3c2c0a899e7"
+  },
+  "handoff": {
+    "path": "/Users/taowang/research/handoff.md",
+    "bytes": 65434,
+    "sha256": "7e6a6989f4055b874da5cb11893072438f711dfbafdd9ab37b1779b21952e170"
+  },
+  "state": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "bytes": 1404992,
+    "sha256": "a6a2c4ad359c4e6f056535e64688440f7b9ced8bae8c727e092fc6eb7839db23"
+  },
+  "stateIno": "769356883",
+  "ipad": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/verified-stage.json",
+    "sha256": "e7e17cd4b35893ee6a7c234a2d28eb49d1ab23fe83cbf2b588ce072b877f6b51",
+    "bytes": 6176
+  },
+  "ipadApp": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-GY30uC/transition.noindex/Applications/TockTeam Desktop.app",
+  "ipadIdentity": {
+    "dev": 16777234,
+    "ino": 766782633,
+    "uid": 501
+  },
+  "timed": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/run-operator-keyboard-voiceover-hHRYw7/timed-date-result.json",
+    "bytes": 3697,
+    "sha256": "0fb817fe2c75e34a3e4a1043d2356068ad6d5b732c68e12faec902ba699b4f9a"
+  },
+  "handlers": {
+    "tockteam": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    }
+  },
+  "observer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/scheme-handler-receipts.noindex-Gpfnox/scheme-handlers",
+    "bytes": 96064,
+    "sha256": "22e63708c39b60612c71d2ac9d7252b9c9fadfc8044f463b4c1ff9ecf6dd45c7"
+  },
+  "foregroundAuthorized": false,
+  "ownedAppCdpOnly": true
+}

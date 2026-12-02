@@ -1,0 +1,95 @@
+{
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "plan": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/installed-date-plan.json",
+    "bytes": 5014,
+    "sha256": "e6d6bf3b7520bd06191d53ba45ed19d2ecee1546c72cfe26ad559e1d4847f497"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/package-result.json",
+    "bytes": 3006,
+    "sha256": "93c6c61e2262006f68c28639db660e9120ec6e999fa9e367da2343d1108ddcaf"
+  },
+  "originalPackage": {
+    "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/package/signed-package.json",
+    "bytes": 3856,
+    "sha256": "0018fbe370e9b76e024cdb0413853a2356f1c020ee32e4539dc9bca4a1aaf49d"
+  },
+  "detachedPreparation": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/run-prepare-isolated-date-package-idkc4r/session.json",
+    "bytes": 7634,
+    "sha256": "c865cdc4d05a473e0b755c318b0636603a99b55768e97a25d0986f1c57461a52"
+  },
+  "terminal": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/run-current-installed-date-controls-z6Fy0f/session.json",
+    "bytes": 29146,
+    "sha256": "592433b5292a2acc9d14df2d4f6431eed913b9ed91ba28b9a0200e589f6ea21a"
+  },
+  "application": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZbKk4q/transition.noindex/result.json",
+    "bytes": 45273,
+    "sha256": "4a6aada200beef63f160bca3a2c70cabefafc382fdd9a291a7ff90391e7d867f"
+  },
+  "terminalChunk": "be3190",
+  "reportedExit": 0,
+  "observedProcessesRetired": 179,
+  "zeroFocusedWindows": true,
+  "normalQuit": true,
+  "protectedFilesMatched": true,
+  "linkHandlersMatchedBeforeDuringAndAfter": true,
+  "installedCopyRemoved": true,
+  "detachedVerificationCopyRetainedForIpad": true,
+  "isolatedProfileRemoved": true,
+  "profileSeal": {
+    "entries": 1367,
+    "sha256": "5e1d95fc73bfdd436d6d3ad97c965640f86b8b5d8842599a80da53678e9e3d2d"
+  },
+  "profileBytes": 43862957,
+  "iPadStageUnchanged": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/verified-stage.json",
+    "sha256": "e7e17cd4b35893ee6a7c234a2d28eb49d1ab23fe83cbf2b588ce072b877f6b51",
+    "bytes": 6176
+  },
+  "previousTimedIpadResult": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/run-operator-keyboard-voiceover-hHRYw7/timed-date-result.json",
+    "bytes": 3697,
+    "sha256": "0fb817fe2c75e34a3e4a1043d2356068ad6d5b732c68e12faec902ba699b4f9a"
+  },
+  "actualMainPreloadAndWorker": true,
+  "nativeCalendarVerified": false,
+  "physicalKeyboardVerified": false,
+  "typedCorrection": {
+    "calls": 10,
+    "iso": "2026-12-03T02:00:00.000Z",
+    "fullDay": false
+  },
+  "suggestionText": "Thu, Dec 3, 2026, 10:00 AM",
+  "actionsPanelCancelRestoredFocus": true,
+  "shots": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZbKk4q/transition.noindex/unpublished/packaged-date-expression.png",
+      "bytes": 477231,
+      "sha256": "97ed9cbc438f900d6d2f1204a01d69f3dc0650f1c7ceffb075b9046439f5d37c"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZbKk4q/transition.noindex/unpublished/packaged-date-calendar.png",
+      "bytes": 550708,
+      "sha256": "b384ae2deddcba7e759c0f40469505e1426559db02a6d6660e0bbede3647528e"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZbKk4q/transition.noindex/unpublished/packaged-pick-date-suggestions.png",
+      "bytes": 422793,
+      "sha256": "644018145e49e6e4f7ec796020e46c9cfa65b7fb5fde9cd5e0fad761b069aa6c"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZbKk4q/transition.noindex/unpublished/packaged-date-trailing-clock.png",
+      "bytes": 486100,
+      "sha256": "ab781a994ec0bd4b10fbbd53708d5755681468c1e9a0efa93c4142e9676d221e"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZbKk4q/transition.noindex/unpublished/packaged-action-timed-suggestion.png",
+      "bytes": 512770,
+      "sha256": "f077285fa5d31c41c80d5a7c34875013c9695cfe0e7d97d12b19f73841e72774"
+    }
+  ]
+}

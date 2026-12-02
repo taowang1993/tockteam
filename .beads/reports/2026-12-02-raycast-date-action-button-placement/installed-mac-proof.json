@@ -1,0 +1,103 @@
+{
+  "schema": "tockteam-installed-action-date-controls/v1",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/installed-mac.md",
+    "bytes": 1062,
+    "sha256": "2cd0eab822fc952f614f29153005b1fc44f2d6bbf3ddc878164501b2ef85830b"
+  },
+  "screenshot": {
+    "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/installed-action-10-am.png",
+    "bytes": 512770,
+    "sha256": "f077285fa5d31c41c80d5a7c34875013c9695cfe0e7d97d12b19f73841e72774"
+  },
+  "sourcePackage": {
+    "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/package/signed-package.json",
+    "bytes": 3856,
+    "sha256": "0018fbe370e9b76e024cdb0413853a2356f1c020ee32e4539dc9bca4a1aaf49d"
+  },
+  "exactArchive": "d16f2f6d02b80b75a27b1f3020a9d67d83596cf7b75942b0f05813ec35dac289",
+  "sourceProof": {
+    "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/signed-build-proof.json",
+    "bytes": 7346,
+    "sha256": "6a5edbc3d1b5be19c2d330743f9d38429fb4e55f4a0185344b64310bf9098616"
+  },
+  "previousTimedIpadResult": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-timed-launch.noindex-3pk1r0tR/run-operator-keyboard-voiceover-hHRYw7/timed-date-result.json",
+    "bytes": 3697,
+    "sha256": "0fb817fe2c75e34a3e4a1043d2356068ad6d5b732c68e12faec902ba699b4f9a"
+  },
+  "actualMainPreloadAndWorker": true,
+  "printedSuggestion": "Thu, Dec 3, 2026, 10:00 AM",
+  "timedActionResult": {
+    "calls": 10,
+    "iso": "2026-12-03T02:00:00.000Z",
+    "fullDay": false
+  },
+  "formCallbacks": 4,
+  "actionCallbacks": 6,
+  "cancelRestoredFocus": true,
+  "normalQuit": true,
+  "zeroFocusedWindows": true,
+  "isolatedProfileRemoved": true,
+  "installedCopyRemoved": true,
+  "detachedVerificationPackageRetainedForIpad": true,
+  "physicalKeyboardVerified": false,
+  "nativeCalendarVerified": false,
+  "itemsClosed": 0,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "plan": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/installed-date-plan.json",
+      "bytes": 5014,
+      "sha256": "e6d6bf3b7520bd06191d53ba45ed19d2ecee1546c72cfe26ad559e1d4847f497"
+    },
+    "detachedPackage": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/installed-date-package.json",
+      "bytes": 3006,
+      "sha256": "93c6c61e2262006f68c28639db660e9120ec6e999fa9e367da2343d1108ddcaf"
+    },
+    "detachmentReadback": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/installed-date-package-readback.json",
+      "bytes": 19889,
+      "sha256": "88c49c7f16248478b79eec3c7ad1ee256a8304bb088b5d89f07301f70a8e299f"
+    },
+    "preparation": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/installed-date-package-processes.json",
+      "bytes": 7634,
+      "sha256": "c865cdc4d05a473e0b755c318b0636603a99b55768e97a25d0986f1c57461a52"
+    },
+    "processes": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/installed-date-processes.json",
+      "bytes": 29146,
+      "sha256": "592433b5292a2acc9d14df2d4f6431eed913b9ed91ba28b9a0200e589f6ea21a"
+    },
+    "application": {
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/installed-date-app.json.gz",
+        "bytes": 6529,
+        "sha256": "e84cd7485d950f27d41797e7b9a4e3d2b1e4d09b7e991b2bfdfcce739c007801"
+      },
+      "original": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ZbKk4q/transition.noindex/result.json",
+        "bytes": 45273,
+        "sha256": "4a6aada200beef63f160bca3a2c70cabefafc382fdd9a291a7ff90391e7d867f"
+      }
+    },
+    "cleanup": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/installed-date-cleanup.json",
+      "bytes": 4249,
+      "sha256": "fae1acaab3e04d47a631e9fba2de0895a8cab96c93e5c1c43f6facf3e73a01a9"
+    },
+    "trackedScene": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/installed-date-tracked-scene.mjs",
+      "bytes": 29675,
+      "sha256": "c17f40fe55851aa16bce4b84a33655703ff3dced046063265cd5b1f8a260e7c7"
+    },
+    "executedScene": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/installed-date-executed-scene.mjs",
+      "bytes": 31015,
+      "sha256": "65af65ad89676f3bdfe668af5a4245b3f672649895f2f41df05a8d89b8c6fa87"
+    }
+  }
+}
