@@ -1,0 +1,164 @@
+{
+  "schema": "tockteam-signed-action-date-placement-proof/v1",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "base": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/signed-build.md",
+    "bytes": 1240,
+    "sha256": "a390f6c2e052b8191c564ef3ad758905c6f8cdde8fc6f5fda5a0d0376ec98fb0"
+  },
+  "sourceProof": {
+    "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/proof.json",
+    "bytes": 9066,
+    "sha256": "7984bc108251a0bf49ed748e819a179321df4fe70b458abef7f1ae6199b10581"
+  },
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/package/signed-package.json",
+    "bytes": 3856,
+    "sha256": "0018fbe370e9b76e024cdb0413853a2356f1c020ee32e4539dc9bca4a1aaf49d"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37363523,
+    "sha256": "d16f2f6d02b80b75a27b1f3020a9d67d83596cf7b75942b0f05813ec35dac289",
+    "headerSha256": "db5073fdfa6a753e442fb829c6d98fbd92504ced2a958544a5db8869a6456145"
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "326c22b423ca86527a0cd6fbf1fe4afbefe7d8b77e7822c54a115ab2357176a7",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102562803
+  },
+  "rendererOnlyRebuild": true,
+  "matchingRendererBuilds": 2,
+  "archiveFilesVerified": 3896,
+  "earlierBundlePreserved": true,
+  "adHoc": true,
+  "appInstalled": false,
+  "appLaunched": false,
+  "exactSignedBrowserVerified": true,
+  "timedCallbacks": 1,
+  "cancelRestoredFocus": true,
+  "screenshot": {
+    "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/action-timed-suggestion.png",
+    "bytes": 590250,
+    "sha256": "297dffb653666f5e5e4e1314b6b120a2676976663ce5dd746261f0d9f5dc1e96"
+  },
+  "knownScreenshotSha256": "297dffb653666f5e5e4e1314b6b120a2676976663ce5dd746261f0d9f5dc1e96",
+  "physicalKeysObserved": false,
+  "nativeCalendarVerified": false,
+  "releaseSigningVerified": false,
+  "itemsClosed": 0,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "package": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-package.json",
+      "bytes": 3856,
+      "sha256": "0018fbe370e9b76e024cdb0413853a2356f1c020ee32e4539dc9bca4a1aaf49d"
+    },
+    "acceptedBuild": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-two-builds.json",
+      "bytes": 1909,
+      "sha256": "b4939b75370114c23f41276565ebe5edd888fac662ed12b6f63e34f3f742b65c"
+    },
+    "rendererReadback": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-renderer-readback.json",
+      "bytes": 1106,
+      "sha256": "2e37f4e15c0bff8eceded65102f7924767b23e1c515460a2b1cfb5817d6d39c7"
+    },
+    "buildTerminal": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-build-processes.json",
+      "bytes": 1943,
+      "sha256": "9ef11950dc9a08a0400d73e9f4c076da6835913f00377c9df10cd362288d32af"
+    },
+    "signTerminal": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-package-processes.json",
+      "bytes": 2246,
+      "sha256": "9e1b3e6651c460bed50da0e259c59311fc29c6443c11f750cfc2fda977009729"
+    },
+    "browserTerminal": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-replay-processes.json",
+      "bytes": 2838,
+      "sha256": "b63830eef129905351187005d422337e69e47166fc168a90ecfc1006d6da2f36"
+    },
+    "result": {
+      "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-replay.json",
+      "bytes": 6977,
+      "sha256": "1f9620ea093a69e6f1a9f0e2e45b70f4e7c14e8980e1f73fd4badc618d387eb2"
+    },
+    "browserLog": {
+      "original": {
+        "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-signed-overlap-fixed-Hew7Ek/stdout.log",
+        "bytes": 581,
+        "sha256": "e37dd83096194c1c4e002d420b5079bcb49934c8971970750115865cbb36d294"
+      },
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-replay.stdout.gz",
+        "bytes": 418,
+        "sha256": "2df20739d4e8114e8b6e87839b2edcadff363f0fe23756e976c7aef34ec4f359"
+      }
+    },
+    "originalBuild": {
+      "recovery": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-initial-build-recovery.json",
+        "bytes": 888,
+        "sha256": "cd67ed41bd66f917ac331c4c85194c230ce48758b46be5d48f09399b3d53f4e3"
+      },
+      "terminal": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-initial-build-processes.json",
+        "bytes": 2278,
+        "sha256": "6bc450f7c1d26c99ebcceeb21a042283fce78e3e74134ee5e30d205fa37d4d96"
+      },
+      "stderr": {
+        "original": {
+          "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-renderer-reproducible-build-YlrFWj/stderr.log",
+          "bytes": 26948,
+          "sha256": "ab4a6ca8c21e69d5c0b1d3307fb145853c88fcedcaa6716cd848fd307ce57cac"
+        },
+        "file": {
+          "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-initial-build.stderr.gz",
+          "bytes": 3096,
+          "sha256": "d4ac5c524a8cf285fc7151cbd67d29c56841c424784c8e45edddff53dde373c2"
+        }
+      }
+    },
+    "originalReplay": {
+      "recovery": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-initial-replay-recovery.json",
+        "bytes": 645,
+        "sha256": "b2737f600d4f67453d03820d1292d1d0b3e3e20bf9129d6bf7914aabcb033120"
+      },
+      "terminal": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-initial-replay-processes.json",
+        "bytes": 1894,
+        "sha256": "8c83a68d555f5750efc2023cd41f32a3abe07082b4d0782ffe82d5c7792906c2"
+      },
+      "stdout": {
+        "original": {
+          "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-signed-overlap-fixed-280WWc/stdout.log",
+          "bytes": 1136,
+          "sha256": "4125a48431093e83eb22aec3b9d7c2dc76b34e7615692ef567555a3d9929adeb"
+        },
+        "file": {
+          "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-initial-replay.stdout.gz",
+          "bytes": 540,
+          "sha256": "f3426c55d62ef4a4bad92a1672296a34e3e715190c44260f6bb60a553cea8755"
+        }
+      }
+    },
+    "replayRunner": {
+      "original": {
+        "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/check-signed-date-action-controls-with-node-probe.mjs",
+        "bytes": 23654,
+        "sha256": "db1427144b867389ff2614c6c6d8b2ff474e2abf392e2df1183abf98933ad25f"
+      },
+      "file": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/evidence/signed-date-replay-runner.mjs.gz",
+        "bytes": 8296,
+        "sha256": "9f9dcace0988f2bc2138fdd9f7cb1c938c10866a7088ba0bd811c5b0fbd52bc8"
+      }
+    }
+  }
+}

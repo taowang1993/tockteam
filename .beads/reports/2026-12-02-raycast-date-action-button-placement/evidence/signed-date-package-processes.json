@@ -1,0 +1,71 @@
+{
+  "phase": "date-placement-package-and-sign",
+  "configDigest": "a211f1b9191993c2b4550a9367029e88a50a8ee0470a6b6469796e89c4c069b2",
+  "worker": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/package/refresh-date-renderer.mjs",
+  "workerSha256": "028590d2134232b9a2f38e52d1ce5b6a9c65bf040df84a7290a6eef51de2fec8",
+  "arguments": [],
+  "started": "2026-12-02T00:00:42.426Z",
+  "ended": "2026-12-02T00:04:02.087Z",
+  "folder": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-placement-package-and-sign-0mja3i",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-38f4js",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 78660,
+      "ppid": 78651,
+      "pgid": 78660,
+      "start": "Wed Dec  2 08:00:42 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 78948,
+      "ppid": 78660,
+      "pgid": 78660,
+      "start": "Wed Dec  2 08:01:15 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 79350,
+      "ppid": 78660,
+      "pgid": 78660,
+      "start": "Wed Dec  2 08:02:02 2026",
+      "program": "(plutil)"
+    },
+    {
+      "pid": 79353,
+      "ppid": 78660,
+      "pgid": 78660,
+      "start": "Wed Dec  2 08:02:02 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 79828,
+      "ppid": 78660,
+      "pgid": 78660,
+      "start": "Wed Dec  2 08:02:59 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 80055,
+      "ppid": 78660,
+      "pgid": 78660,
+      "start": "Wed Dec  2 08:03:26 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-placement-package-and-sign-0mja3i/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-placement-package-and-sign-0mja3i/stderr.log"
+}

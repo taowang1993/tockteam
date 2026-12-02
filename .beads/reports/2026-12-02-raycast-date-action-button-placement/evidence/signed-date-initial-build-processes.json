@@ -1,0 +1,64 @@
+{
+  "phase": "date-renderer-reproducible-build",
+  "configDigest": "aef8b266c95241199aca6543e836add07c9d7949aa95cd9b94b836c642f9c145",
+  "worker": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/build-reviewed-date-renderer.mjs",
+  "workerSha256": "be778d25ec999044bd5ccfebcaa08a7cd99a1e6496c09d572aa2794ec3d751e5",
+  "arguments": [],
+  "started": "2026-12-01T23:58:54.064Z",
+  "ended": "2026-12-01T23:59:07.159Z",
+  "folder": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-renderer-reproducible-build-YlrFWj",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-lMj4ns",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 78255,
+      "ppid": 78246,
+      "pgid": 78255,
+      "start": "Wed Dec  2 07:58:54 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 78261,
+      "ppid": 78255,
+      "pgid": 78255,
+      "start": "Wed Dec  2 07:58:54 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 78274,
+      "ppid": 78255,
+      "pgid": 78255,
+      "start": "Wed Dec  2 07:58:54 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 78392,
+      "ppid": 78255,
+      "pgid": 78255,
+      "start": "Wed Dec  2 07:59:03 2026",
+      "program": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 78402,
+      "ppid": 78255,
+      "pgid": 78255,
+      "start": "Wed Dec  2 07:59:04 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-renderer-reproducible-build-YlrFWj/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-renderer-reproducible-build-YlrFWj/stderr.log"
+}

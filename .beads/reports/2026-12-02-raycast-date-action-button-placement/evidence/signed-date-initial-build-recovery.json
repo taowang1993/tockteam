@@ -1,0 +1,19 @@
+{
+  "monitor": "run-date-renderer-reproducible-build-YlrFWj/session.json",
+  "sha256": "6bc450f7c1d26c99ebcceeb21a042283fce78e3e74134ee5e30d205fa37d4d96",
+  "initialMatchingOutputs": [
+    {
+      "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/source/dist/launcher.js",
+      "bytes": 1188054,
+      "sha256": "923680994b08bf26f5a47b68711a98cf75b2230b6009bd353bc10b5b9f7b6a0f"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/source/dist/launcher.js.map",
+      "bytes": 2267614,
+      "sha256": "8c625fc3032da7ec347a278454e38459c4d7a7d3dbe79d84f2b4103b9ba5db5a"
+    }
+  ],
+  "privateTmpRemoved": true,
+  "reason": "Unexpected esbuild labels for imports resolved through the temporary dependencies symlink",
+  "backup": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/initial-renderer-build-outputs"
+}

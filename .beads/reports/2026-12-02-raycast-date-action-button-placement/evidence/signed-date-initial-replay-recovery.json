@@ -1,0 +1,16 @@
+{
+  "original": {
+    "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-signed-overlap-fixed-280WWc/session.json",
+    "sha256": "8c83a68d555f5750efc2023cd41f32a3abe07082b4d0782ffe82d5c7792906c2",
+    "bytes": 1894
+  },
+  "stdout": {
+    "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-signed-overlap-fixed-280WWc/stdout.log",
+    "sha256": "4125a48431093e83eb22aec3b9d7c2dc76b34e7615692ef567555a3d9929adeb",
+    "bytes": 1136
+  },
+  "failedBeforeBrowser": true,
+  "deadlineUnchanged": true,
+  "privateTmpRemoved": true,
+  "reason": "No Ready packet before the original worker deadline"
+}

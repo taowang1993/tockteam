@@ -1,0 +1,46 @@
+{
+  "candidate": "e52fc640017c410c764074b07173d201e064237b",
+  "base": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "topic": "cf727dc0d8b8b70fe564c70812d751a84a2ebabf",
+  "scope": "launcher-renderer-only",
+  "sourceRoot": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/source",
+  "distRoot": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/source/dist",
+  "identicalOutputs": true,
+  "sourceMapSourceCount": 195,
+  "changedMapSources": [
+    "../src/user-raycast-date-renderer.ts",
+    "../src/user-raycast-field-popup.ts",
+    "../src/user-raycast-renderer.ts"
+  ],
+  "beforeMap": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/source/dist/launcher.js.map",
+    "bytes": 2266977,
+    "sha256": "f87afb1b3d286ae46dc68dd4e45441ca3155e58c6d9a85812ddca76d8d0369ad"
+  },
+  "first": {
+    "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/canonical-renderer-build-1.json",
+    "bytes": 1034,
+    "sha256": "7f3edb0252a837c98beaee3c9e4e3750feadab2685e4e2195bc361f2273e669c"
+  },
+  "second": {
+    "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/canonical-renderer-build-2.json",
+    "bytes": 1034,
+    "sha256": "d9fdd07bf2c05e000a96da9c4cc14c3bac44f8d91eea5fbd7e4c4b0249d97f00"
+  },
+  "output": [
+    {
+      "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/source/dist/launcher.js",
+      "bytes": 1186612,
+      "sha256": "0df78a13065ca028b22128154cd6076b4fcf93e13fd22805839591a8f9bf97bc"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/source/dist/launcher.js.map",
+      "bytes": 2267614,
+      "sha256": "8c625fc3032da7ec347a278454e38459c4d7a7d3dbe79d84f2b4103b9ba5db5a"
+    }
+  ],
+  "comparedWithVerifiedBrowserRenderer": true,
+  "sourceMapURLNormalized": true,
+  "fullReleaseAccepted": false,
+  "dependencyCloneRemoved": true
+}

@@ -1,0 +1,50 @@
+{
+  "phase": "date-renderer-reproducible-build",
+  "configDigest": "047fd1ff883b98fd60754b58c980975e5470a47ae90914a8a7a173d0da3764f5",
+  "worker": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/build-canonical-date-renderer.mjs",
+  "workerSha256": "686b4172af2c7ecee40eae4a8f02a3352b2c13c4c1fa79b0d7be875e22e971a9",
+  "arguments": [],
+  "started": "2026-12-01T23:59:55.752Z",
+  "ended": "2026-12-02T00:00:08.444Z",
+  "folder": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-renderer-reproducible-build-pPsZXf",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-EJMzLA",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 78476,
+      "ppid": 78467,
+      "pgid": 78476,
+      "start": "Wed Dec  2 07:59:55 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 78494,
+      "ppid": 78476,
+      "pgid": 78476,
+      "start": "Wed Dec  2 07:59:56 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 78565,
+      "ppid": 78476,
+      "pgid": 78476,
+      "start": "Wed Dec  2 08:00:04 2026",
+      "program": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-renderer-reproducible-build-pPsZXf/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-date-renderer-reproducible-build-pPsZXf/stderr.log"
+}

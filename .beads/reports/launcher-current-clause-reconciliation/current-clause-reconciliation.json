@@ -7700,6 +7700,24 @@
       ],
       "observation": "The exact signed baseline reproduced obscured Action Date buttons. The rebuilt renderer kept button positions reachable, Cancel restored focus, and one 10:00 AM callback reached the packaged worker.",
       "limit": "The original package predates this renderer change. Live native calendar, hands-on and final release acceptance remain open."
+    },
+    "signed-action-date-buttons-e52fc640": {
+      "sourceRevision": "e52fc640017c410c764074b07173d201e064237b",
+      "tier": "signed-renderer-and-packaged-worker-browser-proof",
+      "status": "verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/signed-build-proof.json",
+        "bytes": 7346,
+        "sha256": "6a5edbc3d1b5be19c2d330743f9d38429fb4e55f4a0185344b64310bf9098616"
+      },
+      "clauses": [
+        29,
+        30,
+        42,
+        130
+      ],
+      "observation": "Exact signed renderer and worker kept date controls reachable, restored focus after Cancel and sent one timed choice.",
+      "limit": "Private ad hoc package and owned Chromium. Actual Mac or Sidecar input, native Calendar and final release acceptance remain pending."
     }
   },
   "clauses": [
@@ -9735,7 +9753,8 @@
         "numeric-date-escape-current-installed-electron",
         "current-29422-ipad-keyboard-preparation",
         "current-29422-ipad-timed-out-progress-recovery",
-        "action-date-popup-button-placement"
+        "action-date-popup-button-placement",
+        "signed-action-date-buttons-e52fc640"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9828,7 +9847,8 @@
         "current-signed-date-phrases-and-numeric-escape-d9fd",
         "current-29422-ipad-keyboard-preparation",
         "current-29422-ipad-timed-out-progress-recovery",
-        "action-date-popup-button-placement"
+        "action-date-popup-button-placement",
+        "signed-action-date-buttons-e52fc640"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10686,7 +10706,8 @@
         "current-signed-date-phrases-and-numeric-escape-d9fd",
         "current-29422-ipad-keyboard-preparation",
         "current-29422-ipad-timed-out-progress-recovery",
-        "action-date-popup-button-placement"
+        "action-date-popup-button-placement",
+        "signed-action-date-buttons-e52fc640"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17729,7 +17750,8 @@
         "current-29422-ipad-keyboard-preparation",
         "current-29422-ipad-timed-out-progress-recovery",
         "current-29422-sidecar-native-menu-readiness",
-        "action-date-popup-button-placement"
+        "action-date-popup-button-placement",
+        "signed-action-date-buttons-e52fc640"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -22842,8 +22864,31 @@
         "bytes": 9066,
         "sha256": "7984bc108251a0bf49ed748e819a179321df4fe70b458abef7f1ae6199b10581"
       },
-      "signedRebuildPending": true,
+      "signedRebuildPending": false,
       "physicalKeyboardObserved": false,
+      "wholeGoalComplete": false,
+      "signedProof": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/signed-build-proof.json",
+        "bytes": 7346,
+        "sha256": "6a5edbc3d1b5be19c2d330743f9d38429fb4e55f4a0185344b64310bf9098616"
+      }
+    },
+    "currentSignedActionDateFooterPlacement": {
+      "product": "e52fc640017c410c764074b07173d201e064237b",
+      "base": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "proof": {
+        "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/signed-build-proof.json",
+        "bytes": 7346,
+        "sha256": "6a5edbc3d1b5be19c2d330743f9d38429fb4e55f4a0185344b64310bf9098616"
+      },
+      "signedPackage": {
+        "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/package/signed-package.json",
+        "bytes": 3856,
+        "sha256": "0018fbe370e9b76e024cdb0413853a2356f1c020ee32e4539dc9bca4a1aaf49d"
+      },
+      "archiveFilesVerified": 3896,
+      "exactSignedBrowserPassed": true,
+      "liveMacVerified": false,
       "wholeGoalComplete": false
     }
   },

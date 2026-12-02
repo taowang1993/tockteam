@@ -1,0 +1,52 @@
+{
+  "phase": "signed-overlap-fixed",
+  "configDigest": "bdb55b4e665dddded1d522edc6490539ef4128b6844065ff8ecd96fac20900d1",
+  "worker": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/check-signed-date-action-controls.mjs",
+  "workerSha256": "f44b543500558a19f9d2ce916a5b49402e3968338454aafe03fabf413ee40983",
+  "arguments": [
+    "signed-overlap-fixed"
+  ],
+  "started": "2026-12-02T00:04:19.701Z",
+  "ended": "2026-12-02T00:04:35.804Z",
+  "folder": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-signed-overlap-fixed-280WWc",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-vA0eu4",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 80376,
+      "ppid": 80367,
+      "pgid": 80376,
+      "start": "Wed Dec  2 08:04:19 2026",
+      "program": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 80385,
+      "ppid": 80376,
+      "pgid": 80385,
+      "start": "Wed Dec  2 08:04:20 2026",
+      "program": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 80514,
+      "ppid": 80376,
+      "pgid": 80376,
+      "start": "Wed Dec  2 08:04:35 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-signed-overlap-fixed-280WWc/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/run-signed-overlap-fixed-280WWc/stderr.log"
+}
