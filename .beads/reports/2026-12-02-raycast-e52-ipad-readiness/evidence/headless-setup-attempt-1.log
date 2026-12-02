@@ -1,0 +1,27 @@
+node:internal/child_process:1160
+    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
+                   ^
+
+<ref *1> Error: spawnSync /private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node ETIMEDOUT
+    at Object.spawnSync (node:internal/child_process:1160:20)
+    at spawnSync (node:child_process:928:24)
+    at execFileSync (node:child_process:971:15)
+    at file:///private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/check-combined-guide.mjs:92:27
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -60,
+  code: 'ETIMEDOUT',
+  syscall: 'spawnSync /private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node',
+  path: '/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node',
+  spawnargs: [ '--version' ],
+  error: [Circular *1],
+  status: null,
+  signal: 'SIGTERM',
+  output: [ null, '', '' ],
+  pid: 89928,
+  stdout: '',
+  stderr: ''
+}
+
+Node.js v24.20.0

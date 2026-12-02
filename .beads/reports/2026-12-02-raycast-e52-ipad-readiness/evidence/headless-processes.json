@@ -1,0 +1,29 @@
+{
+  "schema": "owned-combined-ipad-guide-headless-watch/v1",
+  "runner": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/check-combined-guide.mjs",
+  "runnerSHA256": "51536d1350b07e5f4073f35122aa5bb7789ebbb37ad7f675b80d18292dd8ed82",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "spawnError": null,
+  "stopReason": null,
+  "stopFailure": null,
+  "actorCount": 6,
+  "observedMockKeychainHeadlessBrowser": true,
+  "observedBrowser": {
+    "pid": 90211,
+    "ppid": 90190,
+    "pgid": 90211
+  },
+  "remaining": [],
+  "securityAgentAtEnd": false,
+  "logs": {
+    "stdout": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/watch-DmYWS9/stdout.log",
+    "stderr": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/watch-DmYWS9/stderr.log"
+  },
+  "cleanup": {
+    "originalChildClosed": true,
+    "ownedGroupRetirementCallCompleted": true
+  }
+}

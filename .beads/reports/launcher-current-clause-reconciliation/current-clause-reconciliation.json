@@ -7736,6 +7736,27 @@
       ],
       "observation": "Production app and worker returned focus after Cancel and accepted one exact 10:00 AM timed choice.",
       "limit": "App-scoped automation and an emulated viewport. Physical keyboard, native Calendar and final release evidence remain open."
+    },
+    "current-e52-ipad-keyboard-preparation": {
+      "sourceRevision": "e52fc640017c410c764074b07173d201e064237b",
+      "clauses": [
+        26,
+        27,
+        29,
+        30,
+        42,
+        49,
+        130
+      ],
+      "tier": "signed-browser-rehearsal-and-unclaimed-ios-display-preparation",
+      "status": "verified-bounded-preparation",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/proof.json",
+        "bytes": 6707,
+        "sha256": "ab387fc4a75548e368c95c2eca37f05363f38187979fd71bbddbeedd3f30b5dd"
+      },
+      "observation": "Signed candidate passed 17 guide observations and 17,846 file and profile checks. The iPad visit awaits fresh permission. Date choices and accepted VoiceOver carry forward.",
+      "limit": "Physical keys, native Calendar popover behavior and final human release acceptance remain open."
     }
   },
   "clauses": [
@@ -9529,7 +9550,8 @@
         "current-53b6-signed-picker-placement",
         "current-dd11-installed-picker-placement",
         "current-29422-ipad-keyboard-preparation",
-        "current-29422-ipad-timed-out-progress-recovery"
+        "current-29422-ipad-timed-out-progress-recovery",
+        "current-e52-ipad-keyboard-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9602,7 +9624,8 @@
         "current-53b6-signed-picker-placement",
         "current-dd11-installed-picker-placement",
         "current-29422-ipad-keyboard-preparation",
-        "current-29422-ipad-timed-out-progress-recovery"
+        "current-29422-ipad-timed-out-progress-recovery",
+        "current-e52-ipad-keyboard-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9773,7 +9796,8 @@
         "current-29422-ipad-timed-out-progress-recovery",
         "action-date-popup-button-placement",
         "signed-action-date-buttons-e52fc640",
-        "installed-action-date-buttons-e52fc640"
+        "installed-action-date-buttons-e52fc640",
+        "current-e52-ipad-keyboard-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -9868,7 +9892,8 @@
         "current-29422-ipad-timed-out-progress-recovery",
         "action-date-popup-button-placement",
         "signed-action-date-buttons-e52fc640",
-        "installed-action-date-buttons-e52fc640"
+        "installed-action-date-buttons-e52fc640",
+        "current-e52-ipad-keyboard-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10728,7 +10753,8 @@
         "current-29422-ipad-timed-out-progress-recovery",
         "action-date-popup-button-placement",
         "signed-action-date-buttons-e52fc640",
-        "installed-action-date-buttons-e52fc640"
+        "installed-action-date-buttons-e52fc640",
+        "current-e52-ipad-keyboard-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -11215,7 +11241,8 @@
         "current-53b6-ipad-focus-preparation",
         "current-dd11-ipad-focus-preparation",
         "current-29422-ipad-keyboard-preparation",
-        "current-29422-ipad-timed-out-progress-recovery"
+        "current-29422-ipad-timed-out-progress-recovery",
+        "current-e52-ipad-keyboard-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17773,7 +17800,8 @@
         "current-29422-sidecar-native-menu-readiness",
         "action-date-popup-button-placement",
         "signed-action-date-buttons-e52fc640",
-        "installed-action-date-buttons-e52fc640"
+        "installed-action-date-buttons-e52fc640",
+        "current-e52-ipad-keyboard-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -21612,38 +21640,58 @@
       }
     },
     "currentIpadKeyboardFocus": {
-      "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "product": "e52fc640017c410c764074b07173d201e064237b",
       "proof": {
-        "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/proof.json",
-        "bytes": 5978,
-        "sha256": "0f936478d65481dda15d47533fbfd8806f693576810a2fe25669a4c4650d190f"
+        "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/proof.json",
+        "bytes": 6707,
+        "sha256": "ab387fc4a75548e368c95c2eca37f05363f38187979fd71bbddbeedd3f30b5dd"
       },
       "stage": {
-        "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/verified-stage.json",
-        "sha256": "e7e17cd4b35893ee6a7c234a2d28eb49d1ab23fe83cbf2b588ce072b877f6b51",
-        "bytes": 6176
+        "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/verified-stage.json",
+        "sha256": "29fd01b2e5ffe1053a29ad87669e253db15a7bb71db902cdae77d4191242eb49",
+        "bytes": 6605
       },
       "physicalKeyboardVerified": false,
       "prior": {
-        "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+        "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
         "proof": {
-          "path": ".beads/reports/2026-12-01-raycast-dd11-ipad-focus-preparation/proof.json",
-          "bytes": 4343,
-          "sha256": "79ad647211e9ca68adca90e7e0abd99c1f2f28b195ba8caf44b4786f58452354"
+          "path": ".beads/reports/2026-12-02-raycast-29422-ipad-readiness/proof.json",
+          "bytes": 5978,
+          "sha256": "0f936478d65481dda15d47533fbfd8806f693576810a2fe25669a4c4650d190f"
         },
-        "spentStage": {
-          "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
+        "stage": {
+          "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/verified-stage.json",
+          "sha256": "e7e17cd4b35893ee6a7c234a2d28eb49d1ab23fe83cbf2b588ce072b877f6b51",
+          "bytes": 6176
+        },
+        "physicalKeyboardVerified": false,
+        "prior": {
+          "product": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
           "proof": {
-            "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/proof.json",
-            "bytes": 4888,
-            "sha256": "1c61c7fbe2cbe674ab0f21473f48c296fcc9abad6d6cfea5f9e3756a1959eb7a"
+            "path": ".beads/reports/2026-12-01-raycast-dd11-ipad-focus-preparation/proof.json",
+            "bytes": 4343,
+            "sha256": "79ad647211e9ca68adca90e7e0abd99c1f2f28b195ba8caf44b4786f58452354"
           },
           "spentStage": {
-            "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+            "product": "53b6e224b5b2f355d41db5632484ed6e9f446844",
             "proof": {
-              "path": ".beads/reports/2026-12-01-raycast-ipad-keyboard-focus-preparation/proof.json",
-              "bytes": 7214,
-              "sha256": "9f1fbdd81eb51f671e472dc96fd4c356cbcbb04257013cda8d619d88431fed3b"
+              "path": ".beads/reports/2026-12-01-raycast-53b6-ipad-focus-preparation/proof.json",
+              "bytes": 4888,
+              "sha256": "1c61c7fbe2cbe674ab0f21473f48c296fcc9abad6d6cfea5f9e3756a1959eb7a"
+            },
+            "spentStage": {
+              "product": "ed10e7fbe024ba0cb70a65d7472a913c8ebfd99c",
+              "proof": {
+                "path": ".beads/reports/2026-12-01-raycast-ipad-keyboard-focus-preparation/proof.json",
+                "bytes": 7214,
+                "sha256": "9f1fbdd81eb51f671e472dc96fd4c356cbcbb04257013cda8d619d88431fed3b"
+              },
+              "previousTimedSelectionVerified": true,
+              "spokenVoiceOverBasis": "user-acceptance",
+              "currentCopyStaged": true,
+              "currentCopyLaunched": false,
+              "livePhysicalFocusVerified": false,
+              "freshApprovalRequired": true
             },
             "previousTimedSelectionVerified": true,
             "spokenVoiceOverBasis": "user-acceptance",
@@ -21657,15 +21705,9 @@
           "currentCopyStaged": true,
           "currentCopyLaunched": false,
           "livePhysicalFocusVerified": false,
+          "nativeCalendarPopoverVerified": false,
           "freshApprovalRequired": true
-        },
-        "previousTimedSelectionVerified": true,
-        "spokenVoiceOverBasis": "user-acceptance",
-        "currentCopyStaged": true,
-        "currentCopyLaunched": false,
-        "livePhysicalFocusVerified": false,
-        "nativeCalendarPopoverVerified": false,
-        "freshApprovalRequired": true
+        }
       }
     },
     "signedDatePhrases": {

@@ -1,0 +1,169 @@
+{
+  "schema": "tockteam-current-signed-ipad-keyboard-preparation/v1",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "report": {
+    "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/report.md",
+    "bytes": 1023,
+    "sha256": "c6e6caa2c91f279ccbacb284d9f35852be3d42baf8e1dde88c0b1b60e002ec5b"
+  },
+  "guide": {
+    "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/keyboard-focus-on-ipad.md",
+    "bytes": 2280,
+    "sha256": "d05dd69a9e1f1cbf67193d8db3f80cf1c04f94ab05884721b019822304b51fe2"
+  },
+  "config": {
+    "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/live-config.json",
+    "bytes": 5539,
+    "sha256": "6c6c2ac2590f20c3ec24c1eff318564016ed849cee4de1ac6ae4b4b149b78df4"
+  },
+  "launcher": {
+    "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/live-supervisor.mjs",
+    "bytes": 16440,
+    "sha256": "3bc959d5ba132bacc56ec491291c2c9c2bd19f5d2a0b4cf364a0c7a0fa54571e"
+  },
+  "evidence": {
+    "rehearsalRecovery": {
+      "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/headless-setup-recovery.json",
+      "bytes": 1538,
+      "sha256": "349b49d6f9db18c7f7e2694d0eb8ff69c483aa6837525c9abf0f5c156f5f65ff"
+    },
+    "startAttempts": [
+      {
+        "terminal": {
+          "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/headless-setup-attempt-1.json",
+          "bytes": 780,
+          "sha256": "a4b988131568dc0709fb743f97830403286ac60ad7be89361a45c161b250e367"
+        },
+        "error": {
+          "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/headless-setup-attempt-1.log",
+          "bytes": 1331,
+          "sha256": "2b7a3f49164e37a783ef3d80ce71f028d415b724252f0b7c2e1cfc158dcab887"
+        }
+      },
+      {
+        "terminal": {
+          "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/headless-setup-attempt-2.json",
+          "bytes": 780,
+          "sha256": "6197328e6e78c83e918a8bc2558a138e365ff44ab55766debf477408f31e1da4"
+        },
+        "error": {
+          "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/headless-setup-attempt-2.log",
+          "bytes": 479,
+          "sha256": "879d227482fb875f29d6013a4f1cbffb47e502c7eccf75d637186773ea0ac290"
+        }
+      }
+    ],
+    "preparation": {
+      "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/readiness.json",
+      "bytes": 4989,
+      "sha256": "83219a422b7257537ff977cb5e87c1f8720988cadeb76cc60b530f063ac6cdbf"
+    },
+    "stage": {
+      "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/verified-stage.json",
+      "bytes": 6605,
+      "sha256": "29fd01b2e5ffe1053a29ad87669e253db15a7bb71db902cdae77d4191242eb49"
+    },
+    "package": {
+      "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/test-package.json",
+      "bytes": 3006,
+      "sha256": "93c6c61e2262006f68c28639db660e9120ec6e999fa9e367da2343d1108ddcaf"
+    },
+    "detachment": {
+      "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/detachment-readback.json",
+      "bytes": 19889,
+      "sha256": "88c49c7f16248478b79eec3c7ad1ee256a8304bb088b5d89f07301f70a8e299f"
+    },
+    "headless": {
+      "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/guide-rehearsal.json",
+      "bytes": 5241,
+      "sha256": "f5c03092325dd70a4127fab745a8344b0e4d1ae9288cec2cd11923da2d933de8"
+    },
+    "headlessProcesses": {
+      "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/headless-processes.json",
+      "bytes": 862,
+      "sha256": "466018effa050ba1aae2c44196a5b18be8f71f3514fd736ce9679a63e5a94488"
+    },
+    "fileCheck": {
+      "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/file-only.json",
+      "bytes": 2073,
+      "sha256": "91371413e8793d52864bb58e56010e9f7d2c7b74da2fde0da53ce19e35994ce9"
+    },
+    "guardRefusals": {
+      "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/approval-refusals.json",
+      "bytes": 1651,
+      "sha256": "36ad4c055dc4a8f4db0c228887464a56b6545c1442020ebf29075af6270ed110"
+    },
+    "superseded": {
+      "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/superseded-copy-retirement.json",
+      "bytes": 1564,
+      "sha256": "ded53393d249903e438ec6d901c5e4934dac62da9865072559eecd5d08c02283"
+    },
+    "progressReader": {
+      "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/ipad-step-readback.mjs",
+      "bytes": 15778,
+      "sha256": "1083073a0485359d62de48a6ac5f3a85ec17c4e829ab114312b06b87c1369232"
+    }
+  },
+  "processPhases": {
+    "detachment": {
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/detachment-processes.json",
+        "bytes": 7634,
+        "sha256": "c865cdc4d05a473e0b755c318b0636603a99b55768e97a25d0986f1c57461a52"
+      },
+      "observedRetired": 44
+    },
+    "stage": {
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/stage-processes.json",
+        "bytes": 3034,
+        "sha256": "8e17ff68ba623bf6b918be6c5bb928042c862f7a5e9bc2f5346e222c48a1188e"
+      },
+      "observedRetired": 7
+    },
+    "verification": {
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/verification-processes.json",
+        "bytes": 3141,
+        "sha256": "428615cf8da3514fe29dd49a13aa4b163e3619cf1b90ecb74880afc6764e3212"
+      },
+      "observedRetired": 9
+    },
+    "retirement": {
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-ipad-readiness/evidence/retirement-processes.json",
+        "bytes": 2001,
+        "sha256": "f70b2cb9be3b99a5fe340f2557325b4cb064629b25643a9126ca36faebf8a0eb"
+      },
+      "observedRetired": 3
+    }
+  },
+  "observationsInHeadless": 17,
+  "protectedFiles": 17846,
+  "strictAdHocSignature": true,
+  "carriedForward": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "installedProof": {
+    "path": ".beads/reports/2026-12-02-raycast-date-action-button-placement/installed-mac-proof.json",
+    "bytes": 4579,
+    "sha256": "e08ecd13d2518dd06224a253490747d33cdba22fd06031d16ffd1b661bdb751a"
+  },
+  "liveApprovalRequired": true,
+  "physicalKeyboardVerified": false,
+  "nativeCalendarVerified": false,
+  "normalDistributionSigning": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,55 @@
+{
+  "phase": "retire-superseded-ipad-stage",
+  "configDigest": "ecb10716e29e0dfee6afc2855e18188a8e2a64594169fbff20c21c983536e0a7",
+  "worker": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/retire-superseded-ipad-stage.mjs",
+  "workerSha256": "1325f83e0b7c5cd9f6d672e68f7d5ae7de532ebdd4bef3bbd9072b206925385d",
+  "arguments": [
+    "83219a422b7257537ff977cb5e87c1f8720988cadeb76cc60b530f063ac6cdbf",
+    "e7fa952ed5505424dc7838c97da7afd65fb31dedfe4cf2ac1e0777fb5efe66fc",
+    "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/run-verify-current-ipad-release-xCbHiE/session.json",
+    "428615cf8da3514fe29dd49a13aa4b163e3619cf1b90ecb74880afc6764e3212"
+  ],
+  "started": "2026-12-02T00:46:28.187Z",
+  "ended": "2026-12-02T00:49:21.837Z",
+  "folder": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/run-retire-superseded-ipad-stage-7XddzB",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-XtkoJa",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 94196,
+      "ppid": 94187,
+      "pgid": 94196,
+      "start": "Wed Dec  2 08:46:28 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 94791,
+      "ppid": 94196,
+      "pgid": 94196,
+      "start": "Wed Dec  2 08:47:36 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 95263,
+      "ppid": 94196,
+      "pgid": 94196,
+      "start": "Wed Dec  2 08:48:27 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/run-retire-superseded-ipad-stage-7XddzB/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/run-retire-superseded-ipad-stage-7XddzB/stderr.log"
+}

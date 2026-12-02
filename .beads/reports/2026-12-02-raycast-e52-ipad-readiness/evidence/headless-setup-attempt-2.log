@@ -1,0 +1,9 @@
+file:///private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/check-combined-guide.mjs:33
+const from = reference => read(reference.path, reference.sha256)
+                                         ^
+
+TypeError: Cannot read properties of undefined (reading 'path')
+    at from (file:///private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/check-combined-guide.mjs:33:42)
+    at file:///private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/check-combined-guide.mjs:120:1
+
+Node.js v24.20.0

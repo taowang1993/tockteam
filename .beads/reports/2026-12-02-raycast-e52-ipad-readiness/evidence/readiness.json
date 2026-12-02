@@ -1,0 +1,123 @@
+{
+  "schema": "tockteam-current-release-ipad-readiness/v1",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "bindings": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/bindings.json",
+    "sha256": "e7fa952ed5505424dc7838c97da7afd65fb31dedfe4cf2ac1e0777fb5efe66fc",
+    "bytes": 5972
+  },
+  "originalPackage": {
+    "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/package/signed-package.json",
+    "sha256": "0018fbe370e9b76e024cdb0413853a2356f1c020ee32e4539dc9bca4a1aaf49d",
+    "bytes": 3856
+  },
+  "testPackage": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/package-result.json",
+    "sha256": "93c6c61e2262006f68c28639db660e9120ec6e999fa9e367da2343d1108ddcaf",
+    "bytes": 3006
+  },
+  "detachmentReadback": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/detached-readback.json",
+    "sha256": "88c49c7f16248478b79eec3c7ad1ee256a8304bb088b5d89f07301f70a8e299f",
+    "bytes": 19889
+  },
+  "packageTerminal": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/run-prepare-isolated-date-package-idkc4r/session.json",
+    "sha256": "c865cdc4d05a473e0b755c318b0636603a99b55768e97a25d0986f1c57461a52",
+    "bytes": 7634
+  },
+  "stageTerminal": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/run-prepare-ipad-current-release-stage-IMDhfT/session.json",
+    "sha256": "8e17ff68ba623bf6b918be6c5bb928042c862f7a5e9bc2f5346e222c48a1188e",
+    "bytes": 3034
+  },
+  "stageValidation": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/current-stage-validation.json",
+    "sha256": "32eaa0ebab620ba07feb7840048dbabde1c9ceef91876b037897cf6d7715843a",
+    "bytes": 380
+  },
+  "stage": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/verified-stage.json",
+    "sha256": "29fd01b2e5ffe1053a29ad87669e253db15a7bb71db902cdae77d4191242eb49",
+    "bytes": 6605
+  },
+  "fileOnly": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/combined-file-only.stdout",
+    "sha256": "91371413e8793d52864bb58e56010e9f7d2c7b74da2fde0da53ce19e35994ce9",
+    "bytes": 2073
+  },
+  "refusals": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/approval-refusals.json",
+    "sha256": "36ad4c055dc4a8f4db0c228887464a56b6545c1442020ebf29075af6270ed110",
+    "bytes": 1651
+  },
+  "oldConfigRejected": true,
+  "approvalRequired": true,
+  "oldStageRejected": true,
+  "expiredApprovalRejected": true,
+  "config": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/keyboard-live-config-extended-display.json",
+    "sha256": "6c6c2ac2590f20c3ec24c1eff318564016ed849cee4de1ac6ae4b4b149b78df4",
+    "bytes": 5539
+  },
+  "liveSupervisor": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/supervise-combined-ipad-extended-display.mjs",
+    "sha256": "3bc959d5ba132bacc56ec491291c2c9c2bd19f5d2a0b4cf364a0c7a0fa54571e",
+    "bytes": 16440
+  },
+  "guide": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/keyboard-focus-on-ipad.md",
+    "sha256": "d05dd69a9e1f1cbf67193d8db3f80cf1c04f94ab05884721b019822304b51fe2",
+    "bytes": 2280
+  },
+  "approvedAnswer": "Open the Current iPad Keyboard Check",
+  "hardware": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/keyboard-sidecar-readiness.mjs",
+    "sha256": "c7845eb6cbc7659068352f0b45a612a91224ea34a451f48dd37c7de550c7b22c",
+    "bytes": 1099
+  },
+  "approval": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/keyboard-operator-approval.mjs",
+    "sha256": "4e0705dccb6182009c630444f5c076554a70c89aac11686f3af8a518d6d33f55",
+    "bytes": 1989
+  },
+  "headless": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/guide-rehearsal.json",
+    "sha256": "f5c03092325dd70a4127fab745a8344b0e4d1ae9288cec2cd11923da2d933de8",
+    "bytes": 5241
+  },
+  "headlessWatch": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/watch-DmYWS9/watch.json",
+    "sha256": "466018effa050ba1aae2c44196a5b18be8f71f3514fd736ce9679a63e5a94488",
+    "bytes": 862
+  },
+  "carryForward": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "observedInHeadless": 17,
+  "protectedFiles": 17846,
+  "strictSignature": true,
+  "previousStage": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/verified-stage.json",
+    "sha256": "e7e17cd4b35893ee6a7c234a2d28eb49d1ab23fe83cbf2b588ce072b877f6b51",
+    "bytes": 6176
+  },
+  "activeAppLaunched": false,
+  "scopeClaimed": false,
+  "requiresFreshForegroundPermission": true,
+  "livePhysicalKeysVerified": false,
+  "nativeCalendarVerified": false,
+  "wholeGoalComplete": false
+}

@@ -1,0 +1,39 @@
+{
+  "attempts": [
+    {
+      "terminal": {
+        "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/watch-qWG1hG/watch.json",
+        "bytes": 780,
+        "sha256": "a4b988131568dc0709fb743f97830403286ac60ad7be89361a45c161b250e367"
+      },
+      "error": {
+        "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/watch-qWG1hG/stderr.log",
+        "bytes": 1331,
+        "sha256": "2b7a3f49164e37a783ef3d80ce71f028d415b724252f0b7c2e1cfc158dcab887"
+      }
+    },
+    {
+      "terminal": {
+        "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/watch-FygJ5R/watch.json",
+        "bytes": 780,
+        "sha256": "6197328e6e78c83e918a8bc2558a138e365ff44ab55766debf477408f31e1da4"
+      },
+      "error": {
+        "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/watch-FygJ5R/stderr.log",
+        "bytes": 479,
+        "sha256": "879d227482fb875f29d6013a4f1cbffb47e502c7eccf75d637186773ea0ac290"
+      }
+    }
+  ],
+  "oldRunner": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/initial-ipad-browser-runner.mjs",
+    "bytes": 30530,
+    "sha256": "8d603c8e610f2cc5f9a6728fe564070d6b43761570a3a1672c1f59e10ae4deff"
+  },
+  "replacement": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/check-combined-guide.mjs",
+    "bytes": 30582,
+    "sha256": "51536d1350b07e5f4073f35122aa5bb7789ebbb37ad7f675b80d18292dd8ed82"
+  },
+  "cause": "The first bundled Node probe timed out. The second run found the picker observer under the configuration continuation."
+}

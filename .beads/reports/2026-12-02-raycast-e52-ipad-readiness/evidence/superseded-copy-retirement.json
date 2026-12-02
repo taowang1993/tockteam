@@ -1,0 +1,40 @@
+{
+  "previousStage": {
+    "path": "/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/verified-stage.json",
+    "sha256": "e7e17cd4b35893ee6a7c234a2d28eb49d1ab23fe83cbf2b588ce072b877f6b51",
+    "bytes": 6176
+  },
+  "replacement": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/verified-current-ipad-release.json",
+    "bytes": 4989,
+    "sha256": "83219a422b7257537ff977cb5e87c1f8720988cadeb76cc60b530f063ac6cdbf"
+  },
+  "verification": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/run-verify-current-ipad-release-xCbHiE/session.json",
+    "bytes": 3141,
+    "sha256": "428615cf8da3514fe29dd49a13aa4b163e3619cf1b90ecb74880afc6764e3212"
+  },
+  "retiredManifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-GY30uC/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "c5c71b1d001f2ca2505bb7b10600ea07d3b681da3e04c7222e6a05391defff5d"
+  },
+  "retirement": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-GY30uC/transition.noindex/keyboard-session-prelaunch-failure.json",
+    "bytes": 576,
+    "sha256": "5927d37b79f49d5e5658f38e11ae2efd89dc29021408894307dc24f9ca81ab91",
+    "identity": {
+      "dev": 16777234,
+      "ino": 770246551,
+      "uid": 501,
+      "mode": 33152,
+      "size": 576,
+      "mtimeMs": 1796172561659.3403,
+      "ctimeMs": 1796172561659.3403
+    }
+  },
+  "oldAppRemoved": true,
+  "oldProfileRemoved": true,
+  "sourcePreserved": true,
+  "newAppPreserved": true,
+  "oldAppLaunched": false
+}
