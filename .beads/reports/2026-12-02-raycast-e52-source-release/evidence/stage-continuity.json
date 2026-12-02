@@ -1,0 +1,82 @@
+{
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "original": {
+    "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/package/signed-package.json",
+    "bytes": 3856,
+    "sha256": "0018fbe370e9b76e024cdb0413853a2356f1c020ee32e4539dc9bca4a1aaf49d"
+  },
+  "detached": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/package-result.json",
+    "bytes": 3006,
+    "sha256": "93c6c61e2262006f68c28639db660e9120ec6e999fa9e367da2343d1108ddcaf"
+  },
+  "ipadStage": {
+    "path": "/private/var/tmp/tockteam-ipad-e52.noindex-vedGugZ6/verified-stage.json",
+    "bytes": 6605,
+    "sha256": "29fd01b2e5ffe1053a29ad87669e253db15a7bb71db902cdae77d4191242eb49"
+  },
+  "quickStage": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/quick-stage/quick-stage-verification.json",
+    "bytes": 3912,
+    "sha256": "5036dba3ce95cc1512414c6ba2214391066dae516fbfbb5a2d8e82df9477a352"
+  },
+  "terminal": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-quick-stage-lPscZf/session.json",
+    "bytes": 1699,
+    "sha256": "6d23fbcd3b1ad667c7fa69993fc12b09b9e2d99638ad0f5c8e9a4a523641eacc"
+  },
+  "unchangedStageEntries": 292380,
+  "refreshedStageEntries": [
+    {
+      "relativePath": "dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+      "compiled": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source/.stage/dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+        "bytes": 1954742,
+        "sha256": "31c47b659ce8c9d990673443de94140926495553c01bf581fce70a95d0be36f0"
+      },
+      "inApps": [
+        {
+          "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/package/TockTeam Desktop.app/Contents/Resources/dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+          "bytes": 1954742,
+          "sha256": "31c47b659ce8c9d990673443de94140926495553c01bf581fce70a95d0be36f0"
+        },
+        {
+          "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+          "bytes": 1954742,
+          "sha256": "31c47b659ce8c9d990673443de94140926495553c01bf581fce70a95d0be36f0"
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-vg6QdY/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+          "bytes": 1954742,
+          "sha256": "31c47b659ce8c9d990673443de94140926495553c01bf581fce70a95d0be36f0"
+        }
+      ]
+    },
+    {
+      "relativePath": "dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+      "compiled": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source/.stage/dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+        "bytes": 133839,
+        "sha256": "545f4f8496ed37a866c78da37c3beba5a9a4823bbacf57f7e31894b45d92a2f9"
+      },
+      "inApps": [
+        {
+          "path": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/package/TockTeam Desktop.app/Contents/Resources/dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+          "bytes": 133839,
+          "sha256": "545f4f8496ed37a866c78da37c3beba5a9a4823bbacf57f7e31894b45d92a2f9"
+        },
+        {
+          "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+          "bytes": 133839,
+          "sha256": "545f4f8496ed37a866c78da37c3beba5a9a4823bbacf57f7e31894b45d92a2f9"
+        },
+        {
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-vg6QdY/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+          "bytes": 133839,
+          "sha256": "545f4f8496ed37a866c78da37c3beba5a9a4823bbacf57f7e31894b45d92a2f9"
+        }
+      ]
+    }
+  ],
+  "allRefreshedMembersMatchSignedCopies": true
+}

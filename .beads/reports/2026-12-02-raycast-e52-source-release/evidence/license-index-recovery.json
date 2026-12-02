@@ -1,0 +1,16 @@
+{
+  "original": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-signed-notices-L7yUZq/session.json",
+  "sha256": "da3e3d979b373095af447202c83ad4bd5eef8eec496446a4f2185d108c3f29a4",
+  "stderr": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-signed-notices-L7yUZq/stderr.log",
+  "stderrSha256": "a2f48a21e64e3c6f8888d7f2becdc8a4233a4a9d4cc8291529ece7729df713ff",
+  "originalScratchRemoved": true,
+  "initialWorker": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/notice/verify-e52-signed-notices-file-members.mjs",
+    "sha256": "5b234e1028383915ab2097ee7727eb0d5b5961d2f8f99780ca43413a4251c19c"
+  },
+  "replacement": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/notice/verify-e52-signed-notices-readback.mjs",
+    "sha256": "b7a0c4b69fb7533ea32fd588e1176780d5bd5ac34cf9fb2bf862f5a3855537bb"
+  },
+  "reason": "The prior license index points to source files. Re-read the 46 licensed sources and 277 Lucide modules and verify the actual new seal."
+}

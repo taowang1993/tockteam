@@ -1,0 +1,23 @@
+{
+  "failure": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-source-preparation-MxgryJ/session.json",
+    "sha256": "0e88b4fc527395b1ed0eb7c62b2de18a81849bd559d83ec167e482cd17ba59ff"
+  },
+  "stdout": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-source-preparation-MxgryJ/stdout.log",
+    "sha256": "6b24a4c6360eda829333d6097d53adb5a43bec9ac97ea10aa31175195da749b7"
+  },
+  "stderr": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-source-preparation-MxgryJ/stderr.log",
+    "sha256": "9c8b92a7964075632293e7f43b1c40f569c32b9ea39f3413da3f67b28c18a92d"
+  },
+  "source": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source",
+  "sourceIdentity": {
+    "ino": 770247883,
+    "dev": 16777234,
+    "uid": 501,
+    "mode": 448
+  },
+  "originalScratchRemoved": true,
+  "cause": "The overlay compared pre-existing clone bytes with the target blob instead of the verified base blob. No overlay was written."
+}

@@ -1,0 +1,14 @@
+{
+  "original": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-signed-notices-t2Fy0Z/session.json",
+  "originalSha256": "db436d84bd22bf410bff5a31b393b487870cbf3ec379d4f8f2233989a418556c",
+  "stderr": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-signed-notices-t2Fy0Z/stderr.log",
+  "stderrSha256": "694f0cedf0da421f11bd11d38511558db0130f377c4409a874263b6a410529cb",
+  "originalScratchRemoved": true,
+  "initialWorker": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/notice/verify-e52-signed-notices.mjs",
+  "initialWorkerSha256": "9bb1a9ffd17472c4d2a98bffc24a5db86ee8a72c5b31981e3e1dee0a70b66f85",
+  "replacement": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/notice/verify-e52-signed-notices-file-members.mjs",
+    "sha256": "5b234e1028383915ab2097ee7727eb0d5b5961d2f8f99780ca43413a4251c19c"
+  },
+  "reason": "The archive index contains directory entries. The receipt counts files."
+}

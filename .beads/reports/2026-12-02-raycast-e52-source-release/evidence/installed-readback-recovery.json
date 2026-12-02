@@ -1,0 +1,7 @@
+{
+  "originalToolExit": 1,
+  "originalChunk": "2f52a2",
+  "reason": "The initial report reader expected a file reference for the prior state snapshot. The launch binding stores its path.",
+  "repairedReader": "49b1477075b2f8ad426146d6f95d95f7a97ba86df50a219cf9c10f520108d0aa",
+  "matrixReplayed": false
+}

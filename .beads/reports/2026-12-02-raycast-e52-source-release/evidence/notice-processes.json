@@ -1,0 +1,43 @@
+{
+  "phase": "current-release-signed-notices",
+  "configDigest": "c3edcfcda1b1cb27c50a95b8c96f4b04c1971d8856639c5b470e2712d35b91ab",
+  "worker": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/notice/verify-e52-signed-notices-with-build-parser.mjs",
+  "workerSha256": "362aac641ec4e9b8d8c03d48dd5a701fd171e15c6afc8bc872ef89ca4ff8e5d4",
+  "arguments": [],
+  "started": "2026-12-02T00:58:24.862Z",
+  "ended": "2026-12-02T00:58:57.427Z",
+  "folder": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-signed-notices-mKnsy4",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-zaVIkH",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 5769,
+      "ppid": 5759,
+      "pgid": 5769,
+      "start": "Wed Dec  2 08:58:24 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 5822,
+      "ppid": 5769,
+      "pgid": 5769,
+      "start": "Wed Dec  2 08:58:30 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-signed-notices-mKnsy4/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-signed-notices-mKnsy4/stderr.log"
+}

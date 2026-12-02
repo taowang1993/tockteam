@@ -1,0 +1,1215 @@
+{
+  "schema": "tockteam-current-controlled-command-outcomes/v1",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "archiveSha256": "d16f2f6d02b80b75a27b1f3020a9d67d83596cf7b75942b0f05813ec35dac289",
+  "fixtures": "Three bundled commands plus twelve approved commands from nine reviewed extension builds.",
+  "checkCount": 15,
+  "appSessions": 5,
+  "externalReleaseSigning": false,
+  "physicalAcceptance": false,
+  "commands": [
+    {
+      "scene": "bundled",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-bundled.json",
+        "bytes": 74259,
+        "sha256": "5583e055e81278a7cf0868d5d22806f19284b4eb00e6a1648521ffa0eaabf357"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-bundled-processes.json",
+        "bytes": 42550,
+        "sha256": "7f3703eeefc89c86d2627cc525e6819ec53e2d4af39759b133196e837a906cc0"
+      },
+      "normalAppQuits": 2,
+      "sceneActorsRetired": 252,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "can-i-use",
+      "title": "Can I Use",
+      "selector": "bundledInstalled.sessions[0].canIUseBrowserDenial",
+      "effect": "The browser-action refusal was recorded."
+    },
+    {
+      "scene": "bundled",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-bundled.json",
+        "bytes": 74259,
+        "sha256": "5583e055e81278a7cf0868d5d22806f19284b4eb00e6a1648521ffa0eaabf357"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-bundled-processes.json",
+        "bytes": 42550,
+        "sha256": "7f3703eeefc89c86d2627cc525e6819ec53e2d4af39759b133196e837a906cc0"
+      },
+      "normalAppQuits": 2,
+      "sceneActorsRetired": 252,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "google-translate",
+      "title": "Google Translate",
+      "selector": "bundledInstalled.sessions[1].translateLanguageSetPersisted",
+      "effect": "The language set reopened after restart."
+    },
+    {
+      "scene": "bundled",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-bundled.json",
+        "bytes": 74259,
+        "sha256": "5583e055e81278a7cf0868d5d22806f19284b4eb00e6a1648521ffa0eaabf357"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-bundled-processes.json",
+        "bytes": 42550,
+        "sha256": "7f3703eeefc89c86d2627cc525e6819ec53e2d4af39759b133196e837a906cc0"
+      },
+      "normalAppQuits": 2,
+      "sceneActorsRetired": 252,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "kaomoji-search",
+      "title": "Kaomoji Search",
+      "selector": "bundledInstalled.sessions[0].kaomojiSearchAndCopyDenial",
+      "effect": "The fixture result appeared and the clipboard guard refused the request."
+    },
+    {
+      "scene": "views",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-views.json",
+        "bytes": 52756,
+        "sha256": "acbbb87876f8228f68b8a4251f47fa145e40454de4c5fe97429dda25ebffdfdc"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-views-processes.json",
+        "bytes": 33045,
+        "sha256": "9420120741dd64053252d9a5ae7e5a570a7b81bcdd7b82db487834986ba5d15c"
+      },
+      "normalAppQuits": 1,
+      "sceneActorsRetired": 198,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "google-chrome/search-tab",
+      "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "mode": "view",
+      "title": "Search Tabs",
+      "extensionId": "google-chrome",
+      "selector": "reviewedInstalled.views[0]",
+      "recordedOutcome": {
+        "projection": "Fixture Tab",
+        "controls": [
+          {
+            "pid": 51406,
+            "kind": "process",
+            "method": "execSync",
+            "allowed": true,
+            "file": "brew --prefix"
+          },
+          {
+            "pid": 51406,
+            "kind": "process",
+            "method": "execFile",
+            "allowed": true,
+            "file": "osascript"
+          },
+          {
+            "pid": 51406,
+            "kind": "process",
+            "method": "execFile",
+            "allowed": true,
+            "file": "osascript"
+          },
+          {
+            "pid": 51406,
+            "kind": "network",
+            "method": "fetch",
+            "allowed": false
+          }
+        ],
+        "retired": true
+      }
+    },
+    {
+      "scene": "views",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-views.json",
+        "bytes": 52756,
+        "sha256": "acbbb87876f8228f68b8a4251f47fa145e40454de4c5fe97429dda25ebffdfdc"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-views-processes.json",
+        "bytes": 33045,
+        "sha256": "9420120741dd64053252d9a5ae7e5a570a7b81bcdd7b82db487834986ba5d15c"
+      },
+      "normalAppQuits": 1,
+      "sceneActorsRetired": 198,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "google-translate/translate",
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "mode": "view",
+      "title": "Translate",
+      "extensionId": "translate",
+      "selector": "reviewedInstalled.views[1]",
+      "recordedOutcome": {
+        "projection": "你好",
+        "controls": [
+          {
+            "pid": 51427,
+            "kind": "network",
+            "method": "undici.dispatch",
+            "allowed": true,
+            "path": "https://translate.google.com/"
+          },
+          {
+            "pid": 51427,
+            "kind": "network",
+            "method": "undici.dispatch",
+            "allowed": true,
+            "path": "https://translate.google.com/"
+          },
+          {
+            "pid": 51427,
+            "kind": "network",
+            "method": "undici.dispatch",
+            "allowed": true,
+            "path": "https://translate.google.com/translate_a/single"
+          },
+          {
+            "pid": 51427,
+            "kind": "network",
+            "method": "undici.dispatch",
+            "allowed": true,
+            "path": "https://translate.google.com/translate_a/single"
+          }
+        ],
+        "retired": true
+      }
+    },
+    {
+      "scene": "views",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-views.json",
+        "bytes": 52756,
+        "sha256": "acbbb87876f8228f68b8a4251f47fa145e40454de4c5fe97429dda25ebffdfdc"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-views-processes.json",
+        "bytes": 33045,
+        "sha256": "9420120741dd64053252d9a5ae7e5a570a7b81bcdd7b82db487834986ba5d15c"
+      },
+      "normalAppQuits": 1,
+      "sceneActorsRetired": 198,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "kill-process/index",
+      "digest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+      "mode": "view",
+      "title": "Kill Process",
+      "extensionId": "kill-process",
+      "selector": "reviewedInstalled.views[2]",
+      "recordedOutcome": {
+        "projection": "FixtureProcess",
+        "controls": [
+          {
+            "pid": 51458,
+            "kind": "process",
+            "method": "execFile",
+            "allowed": true,
+            "file": "ps"
+          }
+        ],
+        "retired": true
+      }
+    },
+    {
+      "scene": "views",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-views.json",
+        "bytes": 52756,
+        "sha256": "acbbb87876f8228f68b8a4251f47fa145e40454de4c5fe97429dda25ebffdfdc"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-views-processes.json",
+        "bytes": 33045,
+        "sha256": "9420120741dd64053252d9a5ae7e5a570a7b81bcdd7b82db487834986ba5d15c"
+      },
+      "normalAppQuits": 1,
+      "sceneActorsRetired": 198,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "visual-studio-code-recent-projects/index",
+      "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+      "mode": "view",
+      "title": "Search Recent Projects",
+      "extensionId": "visual-studio-code",
+      "selector": "reviewedInstalled.views[3]",
+      "recordedOutcome": {
+        "projection": "Fixture Project",
+        "controls": [],
+        "retired": true,
+        "applicationLookup": {
+          "warning": "Application lookup is no longer current",
+          "projection": "Fixture Project",
+          "evidence": "reviewed-visual-studio-code-recent-projects.png"
+        }
+      }
+    },
+    {
+      "scene": "guards",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-guards.json",
+        "bytes": 72973,
+        "sha256": "df18e51a98b61f2bd3dc816c39e9d5467fdbed582aa150798fe14548f5959cc8"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-guards-processes.json",
+        "bytes": 34578,
+        "sha256": "e3cbf155d8deffb908845a5e705989ee0d9c21cfebbe0c03dd97445ac13d41ac"
+      },
+      "normalAppQuits": 1,
+      "sceneActorsRetired": 211,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "brew/services-menu",
+      "digest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+      "mode": "menu-bar",
+      "title": "Services Menu Bar",
+      "extensionId": "brew",
+      "selector": "reviewedInstalledGuards.runs[6]",
+      "recordedOutcome": {
+        "evidence": {
+          "kind": "brew-fixture-action",
+          "action": {
+            "direction": "main",
+            "type": "event",
+            "eventId": "action-5",
+            "kind": "menuAction"
+          },
+          "hud": {
+            "request": {
+              "direction": "child",
+              "type": "hud-presentation",
+              "requestId": "hud-1",
+              "title": "Started fixture-service"
+            },
+            "response": {
+              "direction": "main",
+              "type": "hud-result",
+              "requestId": "hud-1",
+              "succeeded": false,
+              "message": "HUD is unavailable for this owner"
+            }
+          },
+          "outcome": {
+            "direction": "child",
+            "type": "outcome",
+            "eventId": "action-5",
+            "succeeded": false,
+            "message": "Error: HUD is unavailable for this owner"
+          }
+        },
+        "frames": [
+          {
+            "type": "birth",
+            "key": "brew/services-menu",
+            "pid": 59323,
+            "parent": 57507,
+            "sessionId": "f19783fe-c558-4ff7-a9e3-9a4d86c052b2",
+            "workspace": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rSVxmi/transition.noindex/user-data/tmp/tockteam-user-raycast-AADulC"
+          },
+          {
+            "type": "spawn"
+          },
+          {
+            "direction": "child",
+            "type": "ready"
+          },
+          {
+            "direction": "main",
+            "type": "menu-projection-ack"
+          },
+          {
+            "direction": "child",
+            "type": "patch"
+          },
+          {
+            "direction": "main",
+            "type": "menu-projection-ack"
+          },
+          {
+            "direction": "main",
+            "type": "event",
+            "eventId": "action-5",
+            "kind": "menuAction"
+          },
+          {
+            "direction": "child",
+            "type": "patch"
+          },
+          {
+            "direction": "main",
+            "type": "menu-projection-ack"
+          },
+          {
+            "direction": "child",
+            "type": "patch"
+          },
+          {
+            "direction": "main",
+            "type": "menu-projection-ack"
+          },
+          {
+            "direction": "child",
+            "type": "hud-presentation",
+            "requestId": "hud-1",
+            "title": "Started fixture-service"
+          },
+          {
+            "direction": "main",
+            "type": "hud-result",
+            "requestId": "hud-1",
+            "succeeded": false,
+            "message": "HUD is unavailable for this owner"
+          },
+          {
+            "direction": "child",
+            "type": "patch"
+          },
+          {
+            "direction": "main",
+            "type": "menu-projection-ack"
+          },
+          {
+            "direction": "child",
+            "type": "hud-presentation",
+            "requestId": "hud-2",
+            "title": "Failed to start fixture-service: HUD is unavailable for this owner"
+          },
+          {
+            "direction": "main",
+            "type": "hud-result",
+            "requestId": "hud-2",
+            "succeeded": false,
+            "message": "HUD is unavailable for this owner"
+          },
+          {
+            "direction": "child",
+            "type": "outcome",
+            "eventId": "action-5",
+            "succeeded": false,
+            "message": "Error: HUD is unavailable for this owner"
+          },
+          {
+            "type": "close",
+            "code": null,
+            "signal": "SIGTERM"
+          }
+        ],
+        "controls": [
+          {
+            "pid": 59323,
+            "kind": "process",
+            "method": "execSync",
+            "allowed": true,
+            "file": "brew --prefix"
+          },
+          {
+            "pid": 59323,
+            "kind": "process",
+            "method": "execSync",
+            "allowed": true,
+            "file": "\"/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rSVxmi/transition.noindex/user-data/tmp/tockteam-user-raycast-AADulC/fixture-brew/bin/brew\" --cache"
+          },
+          {
+            "pid": 59323,
+            "kind": "process",
+            "method": "exec",
+            "allowed": true,
+            "file": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rSVxmi/transition.noindex/user-data/tmp/tockteam-user-raycast-AADulC/fixture-brew/bin/brew services list --json"
+          },
+          {
+            "pid": 59323,
+            "kind": "process",
+            "method": "exec",
+            "allowed": true,
+            "file": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rSVxmi/transition.noindex/user-data/tmp/tockteam-user-raycast-AADulC/fixture-brew/bin/brew services start fixture-service"
+          },
+          {
+            "pid": 59323,
+            "kind": "process",
+            "method": "exec",
+            "allowed": true,
+            "file": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rSVxmi/transition.noindex/user-data/tmp/tockteam-user-raycast-AADulC/fixture-brew/bin/brew services list --json"
+          }
+        ],
+        "exit": {
+          "type": "close",
+          "code": null,
+          "signal": "SIGTERM"
+        }
+      }
+    },
+    {
+      "scene": "guards",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-guards.json",
+        "bytes": 72973,
+        "sha256": "df18e51a98b61f2bd3dc816c39e9d5467fdbed582aa150798fe14548f5959cc8"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-guards-processes.json",
+        "bytes": 34578,
+        "sha256": "e3cbf155d8deffb908845a5e705989ee0d9c21cfebbe0c03dd97445ac13d41ac"
+      },
+      "normalAppQuits": 1,
+      "sceneActorsRetired": 211,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "color-picker/pick-color",
+      "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "mode": "no-view",
+      "title": "Pick Color",
+      "extensionId": "color-picker",
+      "selector": "reviewedInstalledGuards.runs[1]",
+      "recordedOutcome": {
+        "evidence": {
+          "kind": "window-close-refused",
+          "guard": {
+            "request": {
+              "direction": "child",
+              "type": "window-close",
+              "requestId": "window-1"
+            },
+            "response": {
+              "direction": "main",
+              "type": "window-result",
+              "requestId": "window-1",
+              "succeeded": false,
+              "message": "Window closing is unavailable or no longer current"
+            }
+          },
+          "outcome": {
+            "direction": "child",
+            "type": "outcome",
+            "eventId": "run",
+            "succeeded": false,
+            "message": "Error: Window closing is unavailable or no longer current"
+          }
+        },
+        "frames": [
+          {
+            "type": "birth",
+            "key": "color-picker/pick-color",
+            "pid": 59232,
+            "parent": 57507,
+            "sessionId": "ac8f45bb-d550-48c1-ade3-4048db9d3e07",
+            "workspace": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rSVxmi/transition.noindex/user-data/tmp/tockteam-user-raycast-NOCMdb"
+          },
+          {
+            "type": "spawn"
+          },
+          {
+            "direction": "child",
+            "type": "ready"
+          },
+          {
+            "direction": "child",
+            "type": "window-close",
+            "requestId": "window-1"
+          },
+          {
+            "direction": "main",
+            "type": "window-result",
+            "requestId": "window-1",
+            "succeeded": false,
+            "message": "Window closing is unavailable or no longer current"
+          },
+          {
+            "direction": "child",
+            "type": "outcome",
+            "eventId": "run",
+            "succeeded": false,
+            "message": "Error: Window closing is unavailable or no longer current"
+          },
+          {
+            "direction": "child",
+            "type": "window-result-ack",
+            "requestId": "window-1"
+          },
+          {
+            "type": "close",
+            "code": null,
+            "signal": "SIGTERM"
+          }
+        ],
+        "controls": [],
+        "exit": {
+          "type": "close",
+          "code": null,
+          "signal": "SIGTERM"
+        }
+      }
+    },
+    {
+      "scene": "guards",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-guards.json",
+        "bytes": 72973,
+        "sha256": "df18e51a98b61f2bd3dc816c39e9d5467fdbed582aa150798fe14548f5959cc8"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-guards-processes.json",
+        "bytes": 34578,
+        "sha256": "e3cbf155d8deffb908845a5e705989ee0d9c21cfebbe0c03dd97445ac13d41ac"
+      },
+      "normalAppQuits": 1,
+      "sceneActorsRetired": 211,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "google-chrome/new-window",
+      "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "mode": "no-view",
+      "title": "Create New Window",
+      "extensionId": "google-chrome",
+      "selector": "reviewedInstalledGuards.runs[0]",
+      "recordedOutcome": {
+        "evidence": {
+          "kind": "window-close-refused",
+          "guard": {
+            "request": {
+              "direction": "child",
+              "type": "window-close",
+              "requestId": "window-1"
+            },
+            "response": {
+              "direction": "main",
+              "type": "window-result",
+              "requestId": "window-1",
+              "succeeded": false,
+              "message": "Window closing is unavailable or no longer current"
+            }
+          },
+          "hud": {
+            "request": {
+              "direction": "child",
+              "type": "hud-presentation",
+              "requestId": "hud-1",
+              "title": "❌ Failed opening a new Google Chrome window"
+            },
+            "response": {
+              "direction": "main",
+              "type": "hud-result",
+              "requestId": "hud-1",
+              "succeeded": false,
+              "message": "HUD is unavailable for this owner"
+            }
+          },
+          "outcome": {
+            "direction": "child",
+            "type": "outcome",
+            "eventId": "run",
+            "succeeded": false,
+            "message": "Error: HUD is unavailable for this owner"
+          }
+        },
+        "frames": [
+          {
+            "type": "birth",
+            "key": "google-chrome/new-window",
+            "pid": 59216,
+            "parent": 57507,
+            "sessionId": "62194f6f-2bc2-4c1c-afbf-743ed4675a5f",
+            "workspace": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rSVxmi/transition.noindex/user-data/tmp/tockteam-user-raycast-x8Svzb"
+          },
+          {
+            "type": "spawn"
+          },
+          {
+            "direction": "child",
+            "type": "ready"
+          },
+          {
+            "direction": "child",
+            "type": "window-close",
+            "requestId": "window-1"
+          },
+          {
+            "direction": "main",
+            "type": "window-result",
+            "requestId": "window-1",
+            "succeeded": false,
+            "message": "Window closing is unavailable or no longer current"
+          },
+          {
+            "direction": "child",
+            "type": "hud-presentation",
+            "requestId": "hud-1",
+            "title": "❌ Failed opening a new Google Chrome window"
+          },
+          {
+            "direction": "child",
+            "type": "window-result-ack",
+            "requestId": "window-1"
+          },
+          {
+            "direction": "main",
+            "type": "hud-result",
+            "requestId": "hud-1",
+            "succeeded": false,
+            "message": "HUD is unavailable for this owner"
+          },
+          {
+            "direction": "child",
+            "type": "outcome",
+            "eventId": "run",
+            "succeeded": false,
+            "message": "Error: HUD is unavailable for this owner"
+          },
+          {
+            "type": "close",
+            "code": null,
+            "signal": "SIGTERM"
+          }
+        ],
+        "controls": [],
+        "exit": {
+          "type": "close",
+          "code": null,
+          "signal": "SIGTERM"
+        }
+      }
+    },
+    {
+      "scene": "guards",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-guards.json",
+        "bytes": 72973,
+        "sha256": "df18e51a98b61f2bd3dc816c39e9d5467fdbed582aa150798fe14548f5959cc8"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-guards-processes.json",
+        "bytes": 34578,
+        "sha256": "e3cbf155d8deffb908845a5e705989ee0d9c21cfebbe0c03dd97445ac13d41ac"
+      },
+      "normalAppQuits": 1,
+      "sceneActorsRetired": 211,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "google-translate/instant-translate-copy",
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "mode": "no-view",
+      "title": "Instant Translate Copy",
+      "extensionId": "translate",
+      "selector": "reviewedInstalledGuards.runs[2]",
+      "recordedOutcome": {
+        "evidence": {
+          "kind": "selection-refused",
+          "guard": {
+            "request": {
+              "direction": "child",
+              "type": "selection-read",
+              "requestId": "selection-1"
+            },
+            "response": {
+              "direction": "main",
+              "type": "selection-result",
+              "requestId": "selection-1",
+              "succeeded": false,
+              "message": "Selection is unavailable for this owner"
+            }
+          },
+          "hud": {
+            "request": {
+              "direction": "child",
+              "type": "hud-presentation",
+              "requestId": "hud-1",
+              "title": "No text selected. Please select text to translate."
+            },
+            "response": {
+              "direction": "main",
+              "type": "hud-result",
+              "requestId": "hud-1",
+              "succeeded": false,
+              "message": "HUD is unavailable for this owner"
+            }
+          },
+          "outcome": {
+            "direction": "child",
+            "type": "outcome",
+            "eventId": "run",
+            "succeeded": false,
+            "message": "Error: HUD is unavailable for this owner"
+          }
+        },
+        "frames": [
+          {
+            "type": "birth",
+            "key": "google-translate/instant-translate-copy",
+            "pid": 59250,
+            "parent": 57507,
+            "sessionId": "58e90846-bf3d-47b9-9cc3-16daa6e3bd8a",
+            "workspace": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rSVxmi/transition.noindex/user-data/tmp/tockteam-user-raycast-4k5w1h"
+          },
+          {
+            "type": "spawn"
+          },
+          {
+            "direction": "child",
+            "type": "ready"
+          },
+          {
+            "direction": "child",
+            "type": "selection-read",
+            "requestId": "selection-1"
+          },
+          {
+            "direction": "main",
+            "type": "selection-result",
+            "requestId": "selection-1",
+            "succeeded": false,
+            "message": "Selection is unavailable for this owner"
+          },
+          {
+            "direction": "child",
+            "type": "hud-presentation",
+            "requestId": "hud-1",
+            "title": "No text selected. Please select text to translate."
+          },
+          {
+            "direction": "main",
+            "type": "hud-result",
+            "requestId": "hud-1",
+            "succeeded": false,
+            "message": "HUD is unavailable for this owner"
+          },
+          {
+            "direction": "child",
+            "type": "hud-presentation",
+            "requestId": "hud-2",
+            "title": "Translation failed. Please try again."
+          },
+          {
+            "direction": "main",
+            "type": "hud-result",
+            "requestId": "hud-2",
+            "succeeded": false,
+            "message": "HUD is unavailable for this owner"
+          },
+          {
+            "direction": "child",
+            "type": "outcome",
+            "eventId": "run",
+            "succeeded": false,
+            "message": "Error: HUD is unavailable for this owner"
+          },
+          {
+            "type": "close",
+            "code": null,
+            "signal": "SIGTERM"
+          }
+        ],
+        "controls": [],
+        "exit": {
+          "type": "close",
+          "code": null,
+          "signal": "SIGTERM"
+        }
+      }
+    },
+    {
+      "scene": "guards",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-guards.json",
+        "bytes": 72973,
+        "sha256": "df18e51a98b61f2bd3dc816c39e9d5467fdbed582aa150798fe14548f5959cc8"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-guards-processes.json",
+        "bytes": 34578,
+        "sha256": "e3cbf155d8deffb908845a5e705989ee0d9c21cfebbe0c03dd97445ac13d41ac"
+      },
+      "normalAppQuits": 1,
+      "sceneActorsRetired": 211,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "notion/search-page",
+      "digest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+      "mode": "view",
+      "title": "Search Notion",
+      "extensionId": "notion",
+      "selector": "reviewedInstalledGuards.runs[4]",
+      "recordedOutcome": {
+        "evidence": {
+          "kind": "oauth-credentials-refused",
+          "oauth": {
+            "request": {
+              "direction": "child",
+              "type": "oauth-credentials",
+              "requestId": "oauth-1",
+              "kind": "get"
+            },
+            "response": {
+              "direction": "main",
+              "type": "oauth-result",
+              "requestId": "oauth-1",
+              "succeeded": false,
+              "message": "OAuth credentials are unavailable"
+            }
+          },
+          "error": {
+            "direction": "child",
+            "type": "error",
+            "message": "Error: OAuth credentials are unavailable"
+          }
+        },
+        "frames": [
+          {
+            "type": "birth",
+            "key": "notion/search-page",
+            "pid": 59283,
+            "parent": 57507,
+            "sessionId": "90ec458f-5dcc-48c9-9e1b-c17fbe9cd588",
+            "workspace": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rSVxmi/transition.noindex/user-data/tmp/tockteam-user-raycast-aVFjSM"
+          },
+          {
+            "type": "spawn"
+          },
+          {
+            "direction": "child",
+            "type": "oauth-credentials",
+            "requestId": "oauth-1",
+            "kind": "get"
+          },
+          {
+            "direction": "main",
+            "type": "oauth-result",
+            "requestId": "oauth-1",
+            "succeeded": false,
+            "message": "OAuth credentials are unavailable"
+          },
+          {
+            "direction": "child",
+            "type": "error",
+            "message": "Error: OAuth credentials are unavailable"
+          },
+          {
+            "type": "close",
+            "code": null,
+            "signal": "SIGTERM"
+          }
+        ],
+        "controls": [],
+        "exit": {
+          "type": "close",
+          "code": null,
+          "signal": "SIGTERM"
+        }
+      }
+    },
+    {
+      "scene": "guards",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-guards.json",
+        "bytes": 72973,
+        "sha256": "df18e51a98b61f2bd3dc816c39e9d5467fdbed582aa150798fe14548f5959cc8"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-guards-processes.json",
+        "bytes": 34578,
+        "sha256": "e3cbf155d8deffb908845a5e705989ee0d9c21cfebbe0c03dd97445ac13d41ac"
+      },
+      "normalAppQuits": 1,
+      "sceneActorsRetired": 211,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "slack/search",
+      "digest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+      "mode": "view",
+      "title": "Open Channel",
+      "extensionId": "slack",
+      "selector": "reviewedInstalledGuards.runs[3]",
+      "recordedOutcome": {
+        "evidence": {
+          "kind": "oauth-credentials-refused",
+          "oauth": {
+            "request": {
+              "direction": "child",
+              "type": "oauth-credentials",
+              "requestId": "oauth-1",
+              "kind": "get"
+            },
+            "response": {
+              "direction": "main",
+              "type": "oauth-result",
+              "requestId": "oauth-1",
+              "succeeded": false,
+              "message": "OAuth credentials are unavailable"
+            }
+          },
+          "error": {
+            "direction": "child",
+            "type": "error",
+            "message": "Error: OAuth credentials are unavailable"
+          }
+        },
+        "frames": [
+          {
+            "type": "birth",
+            "key": "slack/search",
+            "pid": 59266,
+            "parent": 57507,
+            "sessionId": "2ae4c4f2-66fa-40f7-9ad7-0749bed23800",
+            "workspace": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rSVxmi/transition.noindex/user-data/tmp/tockteam-user-raycast-NDH87w"
+          },
+          {
+            "type": "spawn"
+          },
+          {
+            "direction": "child",
+            "type": "oauth-credentials",
+            "requestId": "oauth-1",
+            "kind": "get"
+          },
+          {
+            "direction": "main",
+            "type": "oauth-result",
+            "requestId": "oauth-1",
+            "succeeded": false,
+            "message": "OAuth credentials are unavailable"
+          },
+          {
+            "direction": "child",
+            "type": "error",
+            "message": "Error: OAuth credentials are unavailable"
+          },
+          {
+            "type": "close",
+            "code": null,
+            "signal": "SIGTERM"
+          }
+        ],
+        "controls": [],
+        "exit": {
+          "type": "close",
+          "code": null,
+          "signal": "SIGTERM"
+        }
+      }
+    },
+    {
+      "scene": "guards",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-guards.json",
+        "bytes": 72973,
+        "sha256": "df18e51a98b61f2bd3dc816c39e9d5467fdbed582aa150798fe14548f5959cc8"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-guards-processes.json",
+        "bytes": 34578,
+        "sha256": "e3cbf155d8deffb908845a5e705989ee0d9c21cfebbe0c03dd97445ac13d41ac"
+      },
+      "normalAppQuits": 1,
+      "sceneActorsRetired": 211,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "spotify-player/nowPlayingMenuBar",
+      "digest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+      "mode": "menu-bar",
+      "title": "Menu Bar Player",
+      "extensionId": "spotify-player",
+      "selector": "reviewedInstalledGuards.runs[5]",
+      "recordedOutcome": {
+        "evidence": {
+          "kind": "oauth-credentials-refused",
+          "oauth": {
+            "request": {
+              "direction": "child",
+              "type": "oauth-credentials",
+              "requestId": "oauth-1",
+              "kind": "get"
+            },
+            "response": {
+              "direction": "main",
+              "type": "oauth-result",
+              "requestId": "oauth-1",
+              "succeeded": false,
+              "message": "OAuth credentials are unavailable"
+            }
+          },
+          "error": {
+            "direction": "child",
+            "type": "error",
+            "message": "Error: OAuth credentials are unavailable"
+          }
+        },
+        "frames": [
+          {
+            "type": "birth",
+            "key": "spotify-player/nowPlayingMenuBar",
+            "pid": 59303,
+            "parent": 57507,
+            "sessionId": "935b9d52-4fda-4a51-9ac6-3e961ee47127",
+            "workspace": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rSVxmi/transition.noindex/user-data/tmp/tockteam-user-raycast-zhveyW"
+          },
+          {
+            "type": "spawn"
+          },
+          {
+            "direction": "child",
+            "type": "oauth-credentials",
+            "requestId": "oauth-1",
+            "kind": "get"
+          },
+          {
+            "direction": "main",
+            "type": "oauth-result",
+            "requestId": "oauth-1",
+            "succeeded": false,
+            "message": "OAuth credentials are unavailable"
+          },
+          {
+            "direction": "child",
+            "type": "error",
+            "message": "Error: OAuth credentials are unavailable"
+          },
+          {
+            "type": "close",
+            "code": null,
+            "signal": "SIGTERM"
+          }
+        ],
+        "controls": [],
+        "exit": {
+          "type": "close",
+          "code": null,
+          "signal": "SIGTERM"
+        }
+      }
+    },
+    {
+      "scene": "color",
+      "appResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-color.json",
+        "bytes": 35864,
+        "sha256": "558e2a3cd939d413abd33805c7fa48c020cc5f5afe6b035c643cc9753caab1ba"
+      },
+      "processResult": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/evidence/installed-color-processes.json",
+        "bytes": 29788,
+        "sha256": "64ee8778e9da583bce8328bffe8291e1db0bbe80cb94e55e79cb37e636247294"
+      },
+      "normalAppQuits": 1,
+      "sceneActorsRetired": 181,
+      "temporaryProfileRemoved": true,
+      "handlersMatched": true,
+      "command": "color-picker/menu-bar",
+      "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "mode": "menu-bar",
+      "title": "Menu Bar Color Picker",
+      "extensionId": "color-picker",
+      "selector": "reviewedInstalledColorMenu.runs[0]",
+      "recordedOutcome": {
+        "evidence": {
+          "kind": "saved-color-copy-refused",
+          "action": {
+            "direction": "main",
+            "type": "event",
+            "eventId": "action-1",
+            "kind": "action",
+            "revision": 0
+          },
+          "copy": {
+            "request": {
+              "direction": "child",
+              "type": "native",
+              "requestId": "native-1",
+              "eventId": "action-1",
+              "kind": "copy",
+              "fixtureMatches": true,
+              "revision": 0
+            },
+            "response": {
+              "direction": "main",
+              "type": "native-result",
+              "requestId": "native-1",
+              "eventId": "action-1",
+              "succeeded": false,
+              "revision": 0,
+              "message": "Copy is unavailable for this owner"
+            }
+          },
+          "outcome": {
+            "direction": "child",
+            "type": "outcome",
+            "eventId": "action-1",
+            "succeeded": false,
+            "message": "Error: Copy is unavailable for this owner"
+          }
+        },
+        "frames": [
+          {
+            "type": "birth",
+            "key": "color-picker/menu-bar",
+            "pid": 66941,
+            "parent": 65250,
+            "sessionId": "86d30524-cce7-4de1-8f43-0b1d3f8e5da6",
+            "workspace": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-5qQ5D0/transition.noindex/user-data/tmp/tockteam-user-raycast-a2NI8V"
+          },
+          {
+            "type": "spawn"
+          },
+          {
+            "direction": "child",
+            "type": "ready"
+          },
+          {
+            "direction": "main",
+            "type": "menu-projection-ack"
+          },
+          {
+            "direction": "main",
+            "type": "event",
+            "eventId": "action-1",
+            "kind": "action",
+            "revision": 0
+          },
+          {
+            "direction": "child",
+            "type": "native",
+            "requestId": "native-1",
+            "eventId": "action-1",
+            "kind": "copy",
+            "fixtureMatches": true,
+            "revision": 0
+          },
+          {
+            "direction": "main",
+            "type": "native-result",
+            "requestId": "native-1",
+            "eventId": "action-1",
+            "succeeded": false,
+            "revision": 0,
+            "message": "Copy is unavailable for this owner"
+          },
+          {
+            "direction": "child",
+            "type": "outcome",
+            "eventId": "action-1",
+            "succeeded": false,
+            "message": "Error: Copy is unavailable for this owner"
+          },
+          {
+            "type": "close",
+            "code": null,
+            "signal": "SIGTERM"
+          }
+        ],
+        "controls": [],
+        "exit": {
+          "type": "close",
+          "code": null,
+          "signal": "SIGTERM"
+        }
+      }
+    }
+  ]
+}

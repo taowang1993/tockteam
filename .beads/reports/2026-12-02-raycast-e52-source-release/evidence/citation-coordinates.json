@@ -1,0 +1,82 @@
+{
+  "schema": "tockteam-file-only-citation-continuity/v1",
+  "target": {
+    "commit": "e52fc640017c410c764074b07173d201e064237b",
+    "requested": "e52fc640017c410c764074b07173d201e064237b"
+  },
+  "product": {
+    "commit": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+    "requested": "29422c838435575bbc2dabfad1957a5f5e38bcc4"
+  },
+  "pinnedReadback": {
+    "spec": "231b3bb6:.beads/reports/2026-12-02-raycast-current-source-release/evidence/current-citation-readback.json",
+    "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+    "files": 217,
+    "reviewedReplacementIds": [
+      "e52",
+      "e53",
+      "e425",
+      "e426",
+      "e438"
+    ]
+  },
+  "priorReceipt": {
+    "spec": "729b12b1:.beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/current-citation-coordinates.json",
+    "sha256": "e1fff617424b7e05c44b7eff9188e74c854926ec9418c853b30fdf0a0d9f001b",
+    "bytes": 221480,
+    "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+    "files": 217,
+    "anchors": 510,
+    "links": 629
+  },
+  "checks": {
+    "fileHashesAtProduct": {
+      "count": 217,
+      "passed": 217,
+      "failed": []
+    },
+    "coordinatesAtTarget": {
+      "count": 510,
+      "passed": 510,
+      "failed": []
+    },
+    "linkTally": {
+      "expected": 629,
+      "actual": 629,
+      "ok": true
+    },
+    "reviewedReplacements": {
+      "expected": [
+        "e52",
+        "e53",
+        "e425",
+        "e426",
+        "e438"
+      ],
+      "pinnedReadback": [
+        "e52",
+        "e53",
+        "e425",
+        "e426",
+        "e438"
+      ],
+      "priorCarried": 4,
+      "readbackIds": [
+        "e52",
+        "e425",
+        "e426",
+        "e438",
+        "e53"
+      ],
+      "ok": true
+    }
+  },
+  "conclusion": {
+    "filePinsOk": true,
+    "coordinatesOk": true,
+    "linkTallyOk": true,
+    "replacementsOk": true,
+    "allChecksPassed": true
+  },
+  "limitations": "Citation continuity only; no test result is asserted."
+}

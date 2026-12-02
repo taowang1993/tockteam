@@ -1,0 +1,16 @@
+{
+  "original": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-signed-notices-CT4g16/session.json",
+  "sha256": "072de93f984040864f5dd9fd92b28f231e32ca6e9f9a1d7c07c68a8d4ded627f",
+  "stderr": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-signed-notices-CT4g16/stderr.log",
+  "stderrSha256": "bdb9c59ebf3cd8bc168617b5ba8820b0e417add9828c872362246ae22e95ee6f",
+  "originalScratchRemoved": true,
+  "earlier": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/notice/verify-e52-signed-notices-readback.mjs",
+    "sha256": "b7a0c4b69fb7533ea32fd588e1176780d5bd5ac34cf9fb2bf862f5a3855537bb"
+  },
+  "replacement": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/notice/verify-e52-signed-notices-with-build-parser.mjs",
+    "sha256": "362aac641ec4e9b8d8c03d48dd5a701fd171e15c6afc8bc872ef89ca4ff8e5d4"
+  },
+  "reason": "Use the existing signer dependency resolution for the seal parser."
+}

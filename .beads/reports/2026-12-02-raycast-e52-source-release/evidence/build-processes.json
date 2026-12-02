@@ -1,0 +1,297 @@
+{
+  "phase": "current-release-reproducible-build",
+  "configDigest": "745c29c2b21becc268a12b0e2b8a58dc53b2012b92fb4d0f0884cae307681024",
+  "worker": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/rebuild-release-source.mjs",
+  "workerSha256": "12c7e50427e5341dee5336973c9564d2130e8b7a01915a9989029bf5311e1dc0",
+  "arguments": [
+    "db5057926b3702a49cdc30f87ab92dc3183d529f79c981ab873ea5b77e82cb0e"
+  ],
+  "started": "2026-12-02T01:00:28.157Z",
+  "ended": "2026-12-02T01:01:05.965Z",
+  "folder": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-reproducible-build-nL9b8v",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-oJQ2F4",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 38,
+  "actors": [
+    {
+      "pid": 6834,
+      "ppid": 6825,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 6859,
+      "ppid": 6834,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:29 2026",
+      "program": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 6878,
+      "ppid": 6859,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:31 2026",
+      "program": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 6886,
+      "ppid": 6859,
+      "pgid": 6886,
+      "start": "Wed Dec  2 09:00:32 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 6889,
+      "ppid": 6886,
+      "pgid": 6886,
+      "start": "Wed Dec  2 09:00:32 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 6897,
+      "ppid": 6886,
+      "pgid": 6886,
+      "start": "Wed Dec  2 09:00:32 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 6908,
+      "ppid": 6859,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:33 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 6909,
+      "ppid": 6908,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:33 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 6940,
+      "ppid": 6908,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:36 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 6979,
+      "ppid": 6859,
+      "pgid": 6979,
+      "start": "Wed Dec  2 09:00:39 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 6980,
+      "ppid": 6979,
+      "pgid": 6979,
+      "start": "Wed Dec  2 09:00:39 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 6985,
+      "ppid": 6979,
+      "pgid": 6979,
+      "start": "Wed Dec  2 09:00:40 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 6987,
+      "ppid": 6979,
+      "pgid": 6979,
+      "start": "Wed Dec  2 09:00:40 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 6998,
+      "ppid": 6859,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:41 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 7000,
+      "ppid": 6859,
+      "pgid": 7000,
+      "start": "Wed Dec  2 09:00:41 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 7002,
+      "ppid": 7000,
+      "pgid": 7000,
+      "start": "Wed Dec  2 09:00:41 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 7010,
+      "ppid": 7000,
+      "pgid": 7000,
+      "start": "Wed Dec  2 09:00:41 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 7029,
+      "ppid": 6859,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:42 2026",
+      "program": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7039,
+      "ppid": 6834,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:44 2026",
+      "program": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7044,
+      "ppid": 7039,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:44 2026",
+      "program": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 7048,
+      "ppid": 7039,
+      "pgid": 7048,
+      "start": "Wed Dec  2 09:00:44 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 7049,
+      "ppid": 7048,
+      "pgid": 7048,
+      "start": "Wed Dec  2 09:00:44 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 7055,
+      "ppid": 7048,
+      "pgid": 7048,
+      "start": "Wed Dec  2 09:00:45 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 7061,
+      "ppid": 7039,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:45 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 7066,
+      "ppid": 7039,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:45 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 7067,
+      "ppid": 7066,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:45 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 7094,
+      "ppid": 7066,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:48 2026",
+      "program": "(ld)"
+    },
+    {
+      "pid": 7096,
+      "ppid": 7066,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:48 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 7125,
+      "ppid": 7039,
+      "pgid": 7125,
+      "start": "Wed Dec  2 09:00:51 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 7126,
+      "ppid": 7125,
+      "pgid": 7125,
+      "start": "Wed Dec  2 09:00:51 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 7133,
+      "ppid": 7125,
+      "pgid": 7125,
+      "start": "Wed Dec  2 09:00:52 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 7144,
+      "ppid": 7039,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:53 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 7146,
+      "ppid": 7039,
+      "pgid": 7146,
+      "start": "Wed Dec  2 09:00:53 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 7148,
+      "ppid": 7146,
+      "pgid": 7146,
+      "start": "Wed Dec  2 09:00:53 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 7156,
+      "ppid": 7146,
+      "pgid": 7146,
+      "start": "Wed Dec  2 09:00:53 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 7167,
+      "ppid": 7039,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:54 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 7174,
+      "ppid": 7039,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:54 2026",
+      "program": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7187,
+      "ppid": 6834,
+      "pgid": 6834,
+      "start": "Wed Dec  2 09:00:55 2026",
+      "program": "(node)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-reproducible-build-nL9b8v/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-reproducible-build-nL9b8v/stderr.log"
+}

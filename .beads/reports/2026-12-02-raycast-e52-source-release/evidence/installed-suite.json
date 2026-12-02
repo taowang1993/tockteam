@@ -1,0 +1,139 @@
+{
+  "schema": "tockteam-isolated-current-installed-result/v1",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "configDigest": "c3e2fc9c01bf807b2e17d0ef424e0ab2e4f0a89d81891ab8f6d611e9550b67a4",
+  "attempts": [
+    {
+      "scene": "bundled",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/bundled.stdout",
+      "err": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/bundled.stderr",
+      "supervisor": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-installed-bundled-5EbtU4/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zlOelk/transition.noindex/result.json"
+    },
+    {
+      "scene": "views",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/views.stdout",
+      "err": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/views.stderr",
+      "supervisor": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-installed-views-ouUTo0/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-9JVDbV/transition.noindex/result.json"
+    },
+    {
+      "scene": "guards",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/guards.stdout",
+      "err": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/guards.stderr",
+      "supervisor": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-installed-guards-ec0iFs/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rSVxmi/transition.noindex/result.json"
+    },
+    {
+      "scene": "color",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/color.stdout",
+      "err": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/color.stderr",
+      "supervisor": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-installed-color-0VXKhV/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-5qQ5D0/transition.noindex/result.json"
+    }
+  ],
+  "passes": [
+    {
+      "scene": "bundled",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/bundled.stdout",
+      "err": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/bundled.stderr",
+      "supervisor": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-installed-bundled-5EbtU4/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zlOelk/transition.noindex/result.json",
+      "observedOwners": 252,
+      "privateTmpRemoved": true,
+      "commands": [
+        "can-i-use",
+        "google-translate",
+        "kaomoji-search"
+      ]
+    },
+    {
+      "scene": "views",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/views.stdout",
+      "err": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/views.stderr",
+      "supervisor": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-installed-views-ouUTo0/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-9JVDbV/transition.noindex/result.json",
+      "observedOwners": 198,
+      "privateTmpRemoved": true,
+      "commands": [
+        "google-chrome/search-tab",
+        "google-translate/translate",
+        "kill-process/index",
+        "visual-studio-code-recent-projects/index"
+      ]
+    },
+    {
+      "scene": "guards",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/guards.stdout",
+      "err": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/guards.stderr",
+      "supervisor": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-installed-guards-ec0iFs/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rSVxmi/transition.noindex/result.json",
+      "observedOwners": 211,
+      "privateTmpRemoved": true,
+      "commands": [
+        "brew/services-menu",
+        "color-picker/pick-color",
+        "google-chrome/new-window",
+        "google-translate/instant-translate-copy",
+        "notion/search-page",
+        "slack/search",
+        "spotify-player/nowPlayingMenuBar"
+      ]
+    },
+    {
+      "scene": "color",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/color.stdout",
+      "err": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-matrix-ZMkbcf/color.stderr",
+      "supervisor": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/matrix-draft/matrix/run-isolated-current-installed-color-0VXKhV/session.json",
+      "outerGroupRetired": true,
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-5qQ5D0/transition.noindex/result.json",
+      "observedOwners": 181,
+      "privateTmpRemoved": true,
+      "commands": [
+        "color-picker/menu-bar"
+      ]
+    }
+  ],
+  "handlerIdentitiesMatched": true,
+  "outcome": true,
+  "failure": null
+}

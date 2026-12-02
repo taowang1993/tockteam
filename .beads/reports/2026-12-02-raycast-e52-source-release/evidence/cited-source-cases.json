@@ -1,0 +1,3527 @@
+{
+  "schema": "tockteam-e52-current-cited-case-proof/v1",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "previous": {
+    "commit": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+    "proofCommit": "231b3bb6",
+    "path": ".beads/reports/2026-12-02-raycast-current-source-release/evidence/current-cited-tests.json",
+    "sha256": "ec0f71d06c2bafe33c3102b8493c5933223014312a82f33ada682987e376bec8"
+  },
+  "coordinates": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/citations/citation-continuity.json",
+    "bytes": 1967,
+    "sha256": "d7f571fcea3ff5af4aecea05a142a6707695b2e68e86c1f94f2a539d638614dc"
+  },
+  "checks": 250,
+  "byRun": {
+    "default-suite": 237,
+    "checkout": 0,
+    "core": 13,
+    "local": 0,
+    "artwork": 0,
+    "bundled": 0
+  },
+  "cases": [
+    {
+      "name": "32 accepted menu actions settle in order with independent awaited native results and explicit saturation",
+      "files": [
+        "tests/user-raycast-menu-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 38764,
+      "number": 5608
+    },
+    {
+      "name": "AI imports and interops without executing or pretending to provide its excluded service",
+      "files": [
+        "tests/user-raycast-unsupported-services.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 49929,
+      "number": 7151
+    },
+    {
+      "name": "BrowserExtension imports and interops without executing or pretending to provide its excluded service",
+      "files": [
+        "tests/user-raycast-unsupported-services.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 49935,
+      "number": 7152
+    },
+    {
+      "name": "Cache subscribers receive public keys and saved data only for their namespace",
+      "files": [
+        "tests/user-raycast-cache.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 26170,
+      "number": 3846
+    },
+    {
+      "name": "Calendar navigation keeps the current value until a deliberate keyboard choice",
+      "files": [
+        "tests/user-raycast-calendar-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 26220,
+      "number": 3854
+    },
+    {
+      "name": "Clipboard reads plain text and inert HTML/file data without borrowing a native action",
+      "files": [
+        "tests/user-raycast-clipboard-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 26619,
+      "number": 3916
+    },
+    {
+      "name": "Clipboard.paste and Action.Paste are acknowledged through one captured session provider",
+      "files": [
+        "tests/user-raycast-paste-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 43322,
+      "number": 6210
+    },
+    {
+      "name": "Cmd+K belongs to the action panel and Return keeps the first Detail action as the primary action",
+      "files": [
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 20629,
+      "number": 3031
+    },
+    {
+      "name": "Cmd+K opens current actions with fuzzy title search, sections and all actions beyond the old footer limit",
+      "files": [
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 20623,
+      "number": 3030
+    },
+    {
+      "name": "Desktop application reads use the fixed native query and return fresh application data",
+      "files": [
+        "tests/user-raycast-native-applications.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39987,
+      "number": 5785
+    },
+    {
+      "name": "Detail admits its exact UTF-8 text, metadata-row and tag-count boundaries",
+      "files": [
+        "tests/user-raycast-detail-limits.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 31000,
+      "number": 4503
+    },
+    {
+      "name": "Detail metadata shows ordered static labels, separators and literal tags without links or callbacks",
+      "files": [
+        "tests/user-raycast-detail-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 31562,
+      "number": 4584
+    },
+    {
+      "name": "Detail readers see a semantic CommonMark heading rather than literal heading marks",
+      "files": [
+        "tests/user-raycast-detail-markdown.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 31440,
+      "number": 4564
+    },
+    {
+      "name": "Detail tags snapshot optional text, icon, ColorLike, and no callback data",
+      "files": [
+        "tests/user-raycast-detail-images.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30982,
+      "number": 4500
+    },
+    {
+      "name": "Disable cancels the running and queued menu work before any later callback can publish metadata",
+      "files": [
+        "tests/user-raycast-desktop-menu-main.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30228,
+      "number": 4390
+    },
+    {
+      "name": "Disable removes a restored cold button and re-enabling restores it without starting code",
+      "files": [
+        "tests/user-raycast-desktop-menu-main.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30192,
+      "number": 4386
+    },
+    {
+      "name": "Escape clears search, then pops the current screen; only a root Escape closes the command",
+      "files": [
+        "tests/user-raycast-navigation-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 40250,
+      "number": 5820
+    },
+    {
+      "name": "FilePicker submits private typed path arrays while the inert field exposes only display names",
+      "files": [
+        "tests/user-raycast-form-files.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 34584,
+      "number": 5013
+    },
+    {
+      "name": "Finder result snapshots are frozen copies with exact canonical paths",
+      "files": [
+        "tests/user-raycast-finder-selection-channel.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 33334,
+      "number": 4856
+    },
+    {
+      "name": "Finder reveal API sends a bounded private request and waits for its acknowledgement",
+      "files": [
+        "tests/user-raycast-finder.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 33453,
+      "number": 4873
+    },
+    {
+      "name": "Grid image and color tiles keep their body geometry and show icon accessories in a conditional metadata footer",
+      "files": [
+        "tests/user-raycast-grid-accessory-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 35488,
+      "number": 5122
+    },
+    {
+      "name": "Grid keyboard geometry follows each section and the actually displayed rows across finite pages and mounted Back",
+      "files": [
+        "tests/user-raycast-collection-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 27458,
+      "number": 4021
+    },
+    {
+      "name": "HUD exposes exact close behavior values and snapshots explicit options without changing title text",
+      "files": [
+        "tests/user-raycast-hud-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 35831,
+      "number": 5178
+    },
+    {
+      "name": "JPEG, GIF, and WebP menu artwork retain MIME and orientation through the owned runtime",
+      "files": [
+        "tests/user-raycast-menu-raster-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39422,
+      "number": 5701
+    },
+    {
+      "name": "List accessories keep literal labels, tags and artwork beside Detail while its subtitle is hidden",
+      "files": [
+        "tests/user-raycast-list-accessory-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 37886,
+      "number": 5482
+    },
+    {
+      "name": "List and Grid display their filter, seed its owned choice once, and keep search independent",
+      "files": [
+        "tests/user-raycast-search-dropdown-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 46397,
+      "number": 6655
+    },
+    {
+      "name": "List and Grid expose the same directly callable search dropdown with section and item components",
+      "files": [
+        "tests/user-raycast-search-dropdown-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 46367,
+      "number": 6650
+    },
+    {
+      "name": "List and Grid publish bounded native filtering rules and searchable keywords without a custom callback",
+      "files": [
+        "tests/user-raycast-navigation.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 40366,
+      "number": 5838
+    },
+    {
+      "name": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+      "files": [
+        "tests/user-raycast-search-dropdown-runtime.test.ts"
+      ],
+      "run": "core",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-core-vaqPqU/suite.tap",
+        "bytes": 11119,
+        "sha256": "c3666cb602766beabab8e64159df504b37b48d115a5324a34857e2192b8f4aba"
+      },
+      "line": 136,
+      "number": 20
+    },
+    {
+      "name": "List and Grid show the declared search hint without losing drafts or treating it as HTML",
+      "files": [
+        "tests/user-raycast-collection-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 27422,
+      "number": 4015
+    },
+    {
+      "name": "LocalStorage preserves primitive types across cold opens without changing Cache bytes or subscribers",
+      "files": [
+        "tests/user-raycast-storage.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 47504,
+      "number": 6808
+    },
+    {
+      "name": "Main reads the existing launcher appearance owner, not nativeTheme or a second theme loader",
+      "files": [
+        "tests/user-raycast-appearance.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 22200,
+      "number": 3260
+    },
+    {
+      "name": "OAuth requests and stored results are complete immutable snapshots with canonical token values",
+      "files": [
+        "tests/user-raycast-oauth-credential-channel.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 41222,
+      "number": 5922
+    },
+    {
+      "name": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+      "files": [
+        "tests/user-raycast-launch.test.ts"
+      ],
+      "run": "core",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-core-vaqPqU/suite.tap",
+        "bytes": 11119,
+        "sha256": "c3666cb602766beabab8e64159df504b37b48d115a5324a34857e2192b8f4aba"
+      },
+      "line": 52,
+      "number": 8
+    },
+    {
+      "name": "Shift+Tab closes an open TagPicker and clears its query while focus stays in the field row",
+      "files": [
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 34698,
+      "number": 5030
+    },
+    {
+      "name": "Toast exposes exact uppercase styles and the deprecated alias shares the same values",
+      "files": [
+        "tests/user-raycast-toast-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 48710,
+      "number": 6991
+    },
+    {
+      "name": "WindowManagement imports and interops without executing or pretending to provide its excluded service",
+      "files": [
+        "tests/user-raycast-unsupported-services.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 49941,
+      "number": 7153
+    },
+    {
+      "name": "a due no-view tick leaves an already open foreground command alone until the next interval",
+      "files": [
+        "tests/user-raycast-no-view-refresh-main.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 40629,
+      "number": 5869
+    },
+    {
+      "name": "a due refresh still starts when its own discovery takes longer than the late-wake threshold",
+      "files": [
+        "tests/user-raycast-menu-refresh-scheduler.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39691,
+      "number": 5738
+    },
+    {
+      "name": "a failed child stop retains cleanup ownership and blocks another extension until retry succeeds",
+      "files": [
+        "tests/user-raycast-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 46208,
+      "number": 6627
+    },
+    {
+      "name": "a field callback and ambient work cannot borrow a Trash action",
+      "files": [
+        "tests/user-raycast-trash.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 49785,
+      "number": 7132
+    },
+    {
+      "name": "a field callback cannot approve a Finder request",
+      "files": [
+        "tests/user-raycast-finder.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 33549,
+      "number": 4885
+    },
+    {
+      "name": "a foreground session keeps its original private process identity and exact selected text",
+      "files": [
+        "tests/user-raycast-selected-text.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 46613,
+      "number": 6691
+    },
+    {
+      "name": "a foreign approved namespace still rejects malformed saved state before button or error publication",
+      "files": [
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30666,
+      "number": 4457
+    },
+    {
+      "name": "a generated executable helper stays inert through source review and runs only in the approved catalog child",
+      "files": [
+        "tests/user-raycast-source-helper-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 46955,
+      "number": 6744
+    },
+    {
+      "name": "a generic public client creates complete independent PKCE values from its Host registration",
+      "files": [
+        "tests/user-raycast-oauth-registration.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 41882,
+      "number": 6005
+    },
+    {
+      "name": "a menu link asks before saving any inputs and starts only after a current affirmative answer",
+      "files": [
+        "tests/user-raycast-deep-link-main.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 29887,
+      "number": 4345
+    },
+    {
+      "name": "a missing assets folder stays an absent absolute locator without changing the approved snapshot",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 32489,
+      "number": 4718
+    },
+    {
+      "name": "a modified shortcut activates its visible action using the current session and revision",
+      "files": [
+        "tests/user-raycast-action-shortcuts.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 20938,
+      "number": 3071
+    },
+    {
+      "name": "a normal Grid ImageLike URL resolves through the selected first-party child",
+      "files": [
+        "tests/user-raycast-remote-images-child.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 45557,
+      "number": 6540
+    },
+    {
+      "name": "a post-ready HUD call awaits its exact Host presenter instead of its transport admission",
+      "files": [
+        "tests/user-raycast-hud-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 36110,
+      "number": 5220
+    },
+    {
+      "name": "a preference chooser returns a draft that is saved only by Save Preferences",
+      "files": [
+        "tests/user-raycast-preferences-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 44537,
+      "number": 6399
+    },
+    {
+      "name": "a public first-party command exposes frozen dynamic Brown and projects it through existing icon and accessory paths",
+      "files": [
+        "tests/user-raycast-color-brown.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 27602,
+      "number": 4045
+    },
+    {
+      "name": "a real first-party child completes registered loopback authorization through a private Manager presenter",
+      "files": [
+        "tests/user-raycast-oauth-registration-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 41801,
+      "number": 5996
+    },
+    {
+      "name": "a real first-party child gets only its current Manager-owned registration and creates a public request",
+      "files": [
+        "tests/user-raycast-oauth-registration-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 41756,
+      "number": 5991
+    },
+    {
+      "name": "a refused metadata commit rejects truthfully without publishing success or leaking a private path",
+      "files": [
+        "tests/user-raycast-command-metadata-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 28117,
+      "number": 4099
+    },
+    {
+      "name": "a replacement command never reuses a disposed filter with the same local handle or misses its initial callback",
+      "files": [
+        "tests/user-raycast-search-dropdown-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 46409,
+      "number": 6657
+    },
+    {
+      "name": "a same-command and digest target from another install cannot borrow a restored menu",
+      "files": [
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30756,
+      "number": 4472
+    },
+    {
+      "name": "a saved button is restored without running code and its first native opening coalesces a fresh launch",
+      "files": [
+        "tests/user-raycast-desktop-menu.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30360,
+      "number": 4406
+    },
+    {
+      "name": "a selected Node command verifies TLS trust and hostname, streams HTTPS bytes and cancels a held response",
+      "files": [
+        "tests/user-raycast-node-tls.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 40897,
+      "number": 5893
+    },
+    {
+      "name": "a selected command can use bounded Node file, HTTP, TCP and WebAssembly APIs",
+      "files": [
+        "tests/user-raycast-node-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 40878,
+      "number": 5891
+    },
+    {
+      "name": "a selected command collects declared inputs, blocks missing values and submits exact digest-owned arguments",
+      "files": [
+        "tests/user-raycast-argument-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 23912,
+      "number": 3484
+    },
+    {
+      "name": "a selected command exchanges exact binary UDP bytes over loopback and observes socket closure",
+      "files": [
+        "tests/user-raycast-node-dgram.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 40852,
+      "number": 5888
+    },
+    {
+      "name": "a selected command exchanges masked binary WebSocket frames, reassembles fragments and observes close and refusal",
+      "files": [
+        "tests/user-raycast-node-websocket.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 40907,
+      "number": 5894
+    },
+    {
+      "name": "a selected command publishes 20+ public ActionPanel actions, flattens Submenu for fuzzy search and rejects a stale replay",
+      "files": [
+        "tests/user-raycast-action-panel-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 20813,
+      "number": 3052
+    },
+    {
+      "name": "a selected-mode visible action dispatches Copy, Pin and Remove keys without taking unmodified editing keys",
+      "files": [
+        "tests/user-raycast-common-shortcuts.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 29149,
+      "number": 4239
+    },
+    {
+      "name": "a separately approved extension survives cold selection without replacing or moving the existing installation",
+      "files": [
+        "tests/user-raycast-catalog.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 26335,
+      "number": 3871
+    },
+    {
+      "name": "a synchronous run authenticates and persists its target while full discovery restarts",
+      "files": [
+        "tests/user-raycast-refresh-discovery.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 44928,
+      "number": 6459
+    },
+    {
+      "name": "aborted and retired file selections cannot publish late paths or open a stale dialog",
+      "files": [
+        "tests/user-raycast-file-picker.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 33262,
+      "number": 4844
+    },
+    {
+      "name": "actual Main schedules only an activated interval menu and its native opening adopts the background child",
+      "files": [
+        "tests/user-raycast-menu-refresh-main.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39511,
+      "number": 5715
+    },
+    {
+      "name": "actual Main sends rich Paste to the original TockTeam browser document and then hides only the launcher",
+      "files": [
+        "tests/user-raycast-workbench-paste-main.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 50354,
+      "number": 7213
+    },
+    {
+      "name": "actual native SQLITE_FULL rolls back a staged Cache set and preserves current, previous and legacy values",
+      "files": [
+        "tests/user-raycast-cache-admission.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 26041,
+      "number": 3827
+    },
+    {
+      "name": "an SDK background menu is usable but does not return after restart unless enabled in Settings",
+      "files": [
+        "tests/user-raycast-desktop-menu-main.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30300,
+      "number": 4398
+    },
+    {
+      "name": "an SDK userInitiated menu is usable but does not return after restart unless enabled in Settings",
+      "files": [
+        "tests/user-raycast-desktop-menu-main.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30273,
+      "number": 4395
+    },
+    {
+      "name": "an actual separately approved target starts only after exact Host permission and uses its own environment and private state",
+      "files": [
+        "tests/user-raycast-cross-command.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 29217,
+      "number": 4248
+    },
+    {
+      "name": "an approved child publishes only its own command subtitle before ready and after acknowledged real persistence",
+      "files": [
+        "tests/user-raycast-command-metadata-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 28101,
+      "number": 4097
+    },
+    {
+      "name": "an exact owner identity wins among duplicate slugs and returns prepared immutable input without changing selection",
+      "files": [
+        "tests/user-raycast-deep-link-target.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30063,
+      "number": 4365
+    },
+    {
+      "name": "an explicit menu from a separate install takes priority over queued refresh and keeps its saved launch",
+      "files": [
+        "tests/user-raycast-menu-refresh-queue.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39601,
+      "number": 5725
+    },
+    {
+      "name": "an explicitly rendered menu carries native Option alternates and current typed clicks without lending native authority",
+      "files": [
+        "tests/user-raycast-desktop-menu.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30384,
+      "number": 4410
+    },
+    {
+      "name": "an interrupted or tampered current install is not discarded by a later update",
+      "files": [
+        "tests/user-raycast-install.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 36659,
+      "number": 5307
+    },
+    {
+      "name": "an old held Paste completion cannot publish or run callbacks after close and reopen",
+      "files": [
+        "tests/user-raycast-paste-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 43358,
+      "number": 6214
+    },
+    {
+      "name": "appearance and its legacy theme alias retain the validated launch snapshot until reconfiguration",
+      "files": [
+        "tests/user-raycast-appearance.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 22182,
+      "number": 3257
+    },
+    {
+      "name": "application Open snapshots selection and waits for acknowledgement; callback errors do not replay",
+      "files": [
+        "tests/user-raycast-application-open.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 23416,
+      "number": 3411
+    },
+    {
+      "name": "application and clipboard reads share one eight-slot bound while keeping identities and cancellation separate",
+      "files": [
+        "tests/user-raycast-application-lookup-manager.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 22411,
+      "number": 3289
+    },
+    {
+      "name": "application reads receive private host results before the first view exists",
+      "files": [
+        "tests/user-raycast-application-lookup-child.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 22248,
+      "number": 3268
+    },
+    {
+      "name": "approved installation credentials are encrypted, survive a fresh owner, and leave only on scoped removal or uninstall",
+      "files": [
+        "tests/user-raycast-oauth-credentials-install.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 41267,
+      "number": 5929
+    },
+    {
+      "name": "approved raster assets resolve without browser paths and reject traversal, links, oversized files and wrong formats",
+      "files": [
+        "tests/user-raycast-grid-images.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 35716,
+      "number": 5160
+    },
+    {
+      "name": "background no-view feedback remains silent and does not retain a Toast action runtime",
+      "files": [
+        "tests/user-raycast-toast-completion.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 48794,
+      "number": 7004
+    },
+    {
+      "name": "browser palette cache follows the real root tokens and keeps documents independent",
+      "files": [
+        "tests/user-raycast-image-browser-palette.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 36359,
+      "number": 5258
+    },
+    {
+      "name": "bundled Keyboard.Shortcut.Common retains exactly its prior six mutable shortcut values",
+      "files": [
+        "tests/user-raycast-common-shortcuts.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 29143,
+      "number": 4238
+    },
+    {
+      "name": "bundled List dropdowns retain their reviewed inert element and callback behavior",
+      "files": [
+        "tests/user-raycast-search-dropdown-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 46373,
+      "number": 6651
+    },
+    {
+      "name": "canceling a build waits for the SDK and its helper process group and publishes no candidate",
+      "files": [
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 47239,
+      "number": 6777
+    },
+    {
+      "name": "candidate mutation or links fail closed and a previous installation can be recovered",
+      "files": [
+        "tests/user-raycast-install.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 36647,
+      "number": 5305
+    },
+    {
+      "name": "child-only delayed choices initialize once and explicit defaults are used only when present",
+      "files": [
+        "tests/user-raycast-search-dropdown-runtime.test.ts"
+      ],
+      "run": "core",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-core-vaqPqU/suite.tap",
+        "bytes": 11119,
+        "sha256": "c3666cb602766beabab8e64159df504b37b48d115a5324a34857e2192b8f4aba"
+      },
+      "line": 143,
+      "number": 21
+    },
+    {
+      "name": "choice callbacks preserve controlled updates, typed focus events and default reset snapshots",
+      "files": [
+        "tests/user-raycast-form-editing.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 34313,
+      "number": 4981
+    },
+    {
+      "name": "chosen built command is inert until separately approved and enabled",
+      "files": [
+        "tests/user-raycast-install.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 36641,
+      "number": 5304
+    },
+    {
+      "name": "cleanup details admit only bounded coarse codes and counts, never a renderer message",
+      "files": [
+        "tests/user-raycast-oauth-cleanup.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 41055,
+      "number": 5915
+    },
+    {
+      "name": "clearSearchBar awaits the active search callback and publishes an owned empty query",
+      "files": [
+        "tests/user-raycast-navigation.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 40317,
+      "number": 5831
+    },
+    {
+      "name": "close revokes cold callbacks, closes every handle, and keeps failed cleanup retryable",
+      "files": [
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30762,
+      "number": 4473
+    },
+    {
+      "name": "closeMainWindow waits for its captured provider with immutable default options",
+      "files": [
+        "tests/user-raycast-window-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 50012,
+      "number": 7162
+    },
+    {
+      "name": "closing a real command aborts cooperative OAuth presentation and closes its callback listener",
+      "files": [
+        "tests/user-raycast-oauth-registration-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 41837,
+      "number": 6000
+    },
+    {
+      "name": "closing a selected command stops its exchanged-stdin descendant in the owned process group",
+      "files": [
+        "tests/user-raycast-node-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 40887,
+      "number": 5892
+    },
+    {
+      "name": "closing a selected view command retires its authenticated TLS and held HTTPS peers",
+      "files": [
+        "tests/user-raycast-node-network-retirement.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 40868,
+      "number": 5890
+    },
+    {
+      "name": "closing the selected image owner aborts its outstanding loopback request",
+      "files": [
+        "tests/user-raycast-remote-images-child.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 45605,
+      "number": 6546
+    },
+    {
+      "name": "cold preferences expose validated metadata and defaults without creating state",
+      "files": [
+        "tests/user-raycast-preferences-install.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 44259,
+      "number": 6356
+    },
+    {
+      "name": "cold selection preserves each installation’s enabled decision, private state, support and command subtitle",
+      "files": [
+        "tests/user-raycast-catalog.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 26341,
+      "number": 3872
+    },
+    {
+      "name": "command builds omit unsupported tools and AI providers without changing approved AI metadata",
+      "files": [
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 46990,
+      "number": 6748
+    },
+    {
+      "name": "confirmation waits for the selected answer and its original callback while preserving literal text",
+      "files": [
+        "tests/user-raycast-alert-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 21213,
+      "number": 3114
+    },
+    {
+      "name": "controlled date callbacks, focus events and reset refs receive fresh Dates or null",
+      "files": [
+        "tests/user-raycast-form-date.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 34092,
+      "number": 4960
+    },
+    {
+      "name": "controlled values win while reset uses declared defaults and submit mutations cannot change persisted snapshots",
+      "files": [
+        "tests/user-raycast-form-persistence.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 34773,
+      "number": 5041
+    },
+    {
+      "name": "creates a frozen request with an S256 challenge, configured scope, and provider parameters",
+      "files": [
+        "tests/user-raycast-oauth-request-callback.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 42010,
+      "number": 6021
+    },
+    {
+      "name": "custom filtering retains extension results while explicit native filtering and empty states are truthful",
+      "files": [
+        "tests/user-raycast-collection-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 27476,
+      "number": 4024
+    },
+    {
+      "name": "date and local date-time controls keep exact projected instants on focus, expose inclusive bounds and clear to null",
+      "files": [
+        "tests/user-raycast-form-date-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 34005,
+      "number": 4947
+    },
+    {
+      "name": "date fields submit real JavaScript Dates and nulls while only canonical strings enter the renderer",
+      "files": [
+        "tests/user-raycast-form-date.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 34074,
+      "number": 4958
+    },
+    {
+      "name": "declared arguments preserve exact strings and supply every unfilled optional value",
+      "files": [
+        "tests/user-raycast-launch-input.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 37494,
+      "number": 5426
+    },
+    {
+      "name": "default Cache clear preserves exact legacy LocalStorage strings before its first mutation",
+      "files": [
+        "tests/user-raycast-storage.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 47492,
+      "number": 6806
+    },
+    {
+      "name": "disable cancels queued work, and stop cancels its only timer without replaying work",
+      "files": [
+        "tests/user-raycast-menu-refresh-scheduler.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39649,
+      "number": 5731
+    },
+    {
+      "name": "disabled installs keep malformed saved menu state inert during restoration",
+      "files": [
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30660,
+      "number": 4456
+    },
+    {
+      "name": "disabled, unapproved and missing-command exact namespaces never redirect to another owner",
+      "files": [
+        "tests/user-raycast-deep-link-target.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30093,
+      "number": 4370
+    },
+    {
+      "name": "disposing preferences clears passwords and discards a late chooser result",
+      "files": [
+        "tests/user-raycast-preferences-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 44555,
+      "number": 6402
+    },
+    {
+      "name": "documented command gestures work from primary search without taking native editing or browser zoom",
+      "files": [
+        "tests/user-raycast-action-shortcuts.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 20944,
+      "number": 3072
+    },
+    {
+      "name": "documented special keys and modifier aliases use native key names without replay",
+      "files": [
+        "tests/user-raycast-action-shortcuts.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 20968,
+      "number": 3076
+    },
+    {
+      "name": "each command keeps its captured app while background menus use the current app",
+      "files": [
+        "tests/user-raycast-native-applications.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 40017,
+      "number": 5790
+    },
+    {
+      "name": "each separate external launch asks for fresh consent rather than reusing installation approval or a previous grant",
+      "files": [
+        "tests/user-raycast-cross-command.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 29415,
+      "number": 4270
+    },
+    {
+      "name": "encrypted credentials round-trip normalized Unicode fields without writing plaintext",
+      "files": [
+        "tests/user-raycast-oauth-credentials.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 41308,
+      "number": 5934
+    },
+    {
+      "name": "explicitly stored dropdown and ordered tag choices restore after accepted submission, not edits or cancellation",
+      "files": [
+        "tests/user-raycast-form-persistence.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 34746,
+      "number": 5038
+    },
+    {
+      "name": "exposes the pinned SDK icon and color names as frozen literal maps",
+      "files": [
+        "tests/user-raycast-image-constants.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 36407,
+      "number": 5266
+    },
+    {
+      "name": "failed child startup discards only new empty support while preserving existing and newly written data",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 32496,
+      "number": 4719
+    },
+    {
+      "name": "failed refreshes keep their start time, back off, and clear failure state after a successful retry",
+      "files": [
+        "tests/user-raycast-menu-refresh-scheduler.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39643,
+      "number": 5730
+    },
+    {
+      "name": "failed, missing and own-process captures never fall back to an older application",
+      "files": [
+        "tests/user-raycast-selected-text.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 46631,
+      "number": 6694
+    },
+    {
+      "name": "field keyboard navigation returns to search at the boundary and Enter respects native editing rules",
+      "files": [
+        "tests/launcher-command-inputs.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 2234,
+      "number": 364
+    },
+    {
+      "name": "file icons stand in for a missing appearance and compose with ordinary primary and fallback sources",
+      "files": [
+        "tests/user-raycast-file-icon-images.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 33028,
+      "number": 4805
+    },
+    {
+      "name": "implicit dropdown initialization preserves controlled, explicit and empty values",
+      "files": [
+        "tests/user-raycast-form-editing.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 34286,
+      "number": 4978
+    },
+    {
+      "name": "inline, first-definition reference, linked, and table images retain source order and literal labels",
+      "files": [
+        "tests/user-raycast-markdown-images-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 38369,
+      "number": 5552
+    },
+    {
+      "name": "inline, reference and autolinks stay in source order with Markdown emphasis and literal labels",
+      "files": [
+        "tests/user-raycast-markdown-links-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 38523,
+      "number": 5571
+    },
+    {
+      "name": "invalid Open With paths fail before looking up apps or invoking success callbacks",
+      "files": [
+        "tests/user-raycast-open-with-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 42392,
+      "number": 6076
+    },
+    {
+      "name": "invalid local targets and explicit applications fail before dispatch or success callbacks",
+      "files": [
+        "tests/user-raycast-open.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 42516,
+      "number": 6094
+    },
+    {
+      "name": "invalid values and callback accessors fail without truncation, coercion or path disclosure",
+      "files": [
+        "tests/user-raycast-file-picker.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 33256,
+      "number": 4843
+    },
+    {
+      "name": "keyboard choice navigation, Escape, focus exit, and IME input follow picker ownership",
+      "files": [
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 33945,
+      "number": 4937
+    },
+    {
+      "name": "large and disabled choice sets page in place and report loading and empty states",
+      "files": [
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 33957,
+      "number": 4939
+    },
+    {
+      "name": "launch context is an immutable JSON snapshot, preserving false/zero/null/empty and prototype-like keys",
+      "files": [
+        "tests/user-raycast-launch-input.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 37524,
+      "number": 5431
+    },
+    {
+      "name": "legacy LocalStorage names share exact set, get, enumerate, remove and clear semantics",
+      "files": [
+        "tests/user-raycast-local-storage.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 38055,
+      "number": 5508
+    },
+    {
+      "name": "loading has one sixty-second deadline across repeated renders even while the native menu is open",
+      "files": [
+        "tests/user-raycast-menu-lifetime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39201,
+      "number": 5671
+    },
+    {
+      "name": "local fuzzy search keeps source section order and custom search callbacks leave filtering to the owner",
+      "files": [
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 33951,
+      "number": 4938
+    },
+    {
+      "name": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+      "files": [
+        "tests/user-raycast-open-with-runtime.test.ts"
+      ],
+      "run": "core",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-core-vaqPqU/suite.tap",
+        "bytes": 11119,
+        "sha256": "c3666cb602766beabab8e64159df504b37b48d115a5324a34857e2192b8f4aba"
+      },
+      "line": 101,
+      "number": 15
+    },
+    {
+      "name": "malformed saved menu state at final authorization rejects before any button publication",
+      "files": [
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30654,
+      "number": 4455
+    },
+    {
+      "name": "malformed saved menu state is reported once and skips cold button restoration",
+      "files": [
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30648,
+      "number": 4454
+    },
+    {
+      "name": "managed Cache scopes isolate keys, notifications and clearing while preserving legacy default data",
+      "files": [
+        "tests/user-raycast-cache.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 26188,
+      "number": 3849
+    },
+    {
+      "name": "menu artwork returns MIME-bearing static PNGs and canonical tint, mask, and template metadata",
+      "files": [
+        "tests/user-raycast-menu-artwork.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 38918,
+      "number": 5628
+    },
+    {
+      "name": "menu buttons, rows and submenus retain public ImageLike artwork and their owned actions",
+      "files": [
+        "tests/user-raycast-menu-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 38748,
+      "number": 5606
+    },
+    {
+      "name": "menu presentation keeps exact bounded text, row, nesting and metadata byte budgets",
+      "files": [
+        "tests/user-raycast-menu-projection.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39402,
+      "number": 5698
+    },
+    {
+      "name": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+      "files": [
+        "tests/user-raycast-appearance-runtime.test.ts"
+      ],
+      "run": "core",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-core-vaqPqU/suite.tap",
+        "bytes": 11119,
+        "sha256": "c3666cb602766beabab8e64159df504b37b48d115a5324a34857e2192b8f4aba"
+      },
+      "line": 17,
+      "number": 3
+    },
+    {
+      "name": "menus and no-view commands share one timer and one flight through full retirement",
+      "files": [
+        "tests/user-raycast-mixed-refresh-scheduler.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39865,
+      "number": 5767
+    },
+    {
+      "name": "missing, foreign, unsafe and secret-throwing registrations fail without granting callback authority",
+      "files": [
+        "tests/user-raycast-oauth-registration.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 41906,
+      "number": 6008
+    },
+    {
+      "name": "modern and legacy Open With expose the documented defaults without projecting private paths",
+      "files": [
+        "tests/user-raycast-open-with-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 42386,
+      "number": 6075
+    },
+    {
+      "name": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+      "files": [
+        "tests/user-raycast-open-with-runtime.test.ts"
+      ],
+      "run": "core",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-core-vaqPqU/suite.tap",
+        "bytes": 11119,
+        "sha256": "c3666cb602766beabab8e64159df504b37b48d115a5324a34857e2192b8f4aba"
+      },
+      "line": 87,
+      "number": 13
+    },
+    {
+      "name": "named and approved custom Cache directories persist exact strings without importing legacy values",
+      "files": [
+        "tests/user-raycast-durable-cache.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 32159,
+      "number": 4676
+    },
+    {
+      "name": "native List and Grid filtering matches title, subtitle and keywords while preserving search focus and caret",
+      "files": [
+        "tests/user-raycast-collection-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 27470,
+      "number": 4023
+    },
+    {
+      "name": "native form patches preserve a pending draft, caret and focus and submit only after the edit finishes",
+      "files": [
+        "tests/user-raycast-form-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 35228,
+      "number": 5088
+    },
+    {
+      "name": "no-view captures app appearance before import and a later launch gets the new snapshot",
+      "files": [
+        "tests/user-raycast-appearance-runtime.test.ts"
+      ],
+      "run": "core",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-core-vaqPqU/suite.tap",
+        "bytes": 11119,
+        "sha256": "c3666cb602766beabab8e64159df504b37b48d115a5324a34857e2192b8f4aba"
+      },
+      "line": 10,
+      "number": 2
+    },
+    {
+      "name": "no-view commands enumerate exact private data across cold opens without exposing Cache namespaces",
+      "files": [
+        "tests/user-raycast-local-storage.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 38020,
+      "number": 5503
+    },
+    {
+      "name": "offline view and no-view commands share persistent Cache only within their extension and namespace",
+      "files": [
+        "tests/user-raycast-cache.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 26200,
+      "number": 3851
+    },
+    {
+      "name": "one private pool deduplicates ImageLike URLs across collection icons, actions, Detail metadata and Markdown",
+      "files": [
+        "tests/user-raycast-remote-images-child.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 45589,
+      "number": 6544
+    },
+    {
+      "name": "only current menu handles receive exact left/right click events and asynchronous rejection remains a real failure",
+      "files": [
+        "tests/user-raycast-menu-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 38756,
+      "number": 5607
+    },
+    {
+      "name": "only explicit menu activation creates a cold-persistent digest-bound command record with immutable launch inputs",
+      "files": [
+        "tests/user-raycast-menu-state.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39733,
+      "number": 5745
+    },
+    {
+      "name": "only opted-in interval menus arm one timer and the run waits for its actual start and completion",
+      "files": [
+        "tests/user-raycast-menu-refresh-scheduler.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39637,
+      "number": 5729
+    },
+    {
+      "name": "open API accepts an explicit application through a private acknowledged Host request",
+      "files": [
+        "tests/user-raycast-application-open.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 23297,
+      "number": 3396
+    },
+    {
+      "name": "openExtensionPreferences returns a promise that waits for the captured Host provider",
+      "files": [
+        "tests/user-raycast-preferences-open-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 44325,
+      "number": 6367
+    },
+    {
+      "name": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+      "files": [
+        "tests/user-raycast-search-dropdown-runtime.test.ts"
+      ],
+      "run": "core",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-core-vaqPqU/suite.tap",
+        "bytes": 11119,
+        "sha256": "c3666cb602766beabab8e64159df504b37b48d115a5324a34857e2192b8f4aba"
+      },
+      "line": 157,
+      "number": 23
+    },
+    {
+      "name": "ordinary patches preserve a focused password draft and caret without stealing outside focus after acknowledgement",
+      "files": [
+        "tests/user-raycast-form-entry-focus.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 34442,
+      "number": 4997
+    },
+    {
+      "name": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+      "files": [
+        "tests/user-raycast-search-dropdown-runtime.test.ts"
+      ],
+      "run": "core",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-core-vaqPqU/suite.tap",
+        "bytes": 11119,
+        "sha256": "c3666cb602766beabab8e64159df504b37b48d115a5324a34857e2192b8f4aba"
+      },
+      "line": 178,
+      "number": 26
+    },
+    {
+      "name": "owner or author uses the approved declared owner at import without changing its text",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 32450,
+      "number": 4713
+    },
+    {
+      "name": "panel results keep action artwork, destructive styling and shortcut hints through appearance and filtering",
+      "files": [
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 20783,
+      "number": 3047
+    },
+    {
+      "name": "password, textarea and checkbox use native typed controls and keyboard submission",
+      "files": [
+        "tests/user-raycast-form-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 35324,
+      "number": 5104
+    },
+    {
+      "name": "paste snapshots bounded content before native acknowledgement and detaches callback values",
+      "files": [
+        "tests/user-raycast-paste-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 43121,
+      "number": 6188
+    },
+    {
+      "name": "pasteText is an alias for the same paste-only clipboard operation",
+      "files": [
+        "tests/user-raycast-paste-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 43115,
+      "number": 6187
+    },
+    {
+      "name": "pinned compatibility matrix records real commands without claiming unmeasured support",
+      "files": [
+        "tests/raycast-compatibility-matrix.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 12595,
+      "number": 1777
+    },
+    {
+      "name": "platform editing stays native while non-editing Copy commands work in a focused form field",
+      "files": [
+        "tests/user-raycast-action-shortcuts.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 20950,
+      "number": 3073
+    },
+    {
+      "name": "pre-abort, clear, and close settle transient readers even when an adapter ignores cancellation",
+      "files": [
+        "tests/user-raycast-image-resource-leases.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 36485,
+      "number": 5278
+    },
+    {
+      "name": "preference schema exposes supported kinds, labels, options, and safe fallbacks",
+      "files": [
+        "tests/user-raycast-preferences.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 44645,
+      "number": 6417
+    },
+    {
+      "name": "preference state is private and a replaced file or symlink is rejected without touching its target",
+      "files": [
+        "tests/user-raycast-preferences-install.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 44295,
+      "number": 6362
+    },
+    {
+      "name": "prepared refresh intervals come from authenticated command metadata without changing selection identity",
+      "files": [
+        "tests/user-raycast-menu-refresh-state.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39697,
+      "number": 5739
+    },
+    {
+      "name": "production Main forwards a chosen fallback with exact transient query and arguments",
+      "files": [
+        "tests/user-raycast-fallback-main.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 32731,
+      "number": 4758
+    },
+    {
+      "name": "production file selection is bound to the current launcher window and finite native dialog flags",
+      "files": [
+        "tests/user-raycast-file-picker-main.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 33220,
+      "number": 4837
+    },
+    {
+      "name": "production restoration is cold and native opening starts a fresh owned session with the saved launch unchanged",
+      "files": [
+        "tests/user-raycast-desktop-menu-main.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30183,
+      "number": 4385
+    },
+    {
+      "name": "public Detail tags register owned callbacks while static tags remain inert",
+      "files": [
+        "tests/user-raycast-detail-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30800,
+      "number": 4479
+    },
+    {
+      "name": "public Grid color content paints tile-sized swatches, keeps captions outside the inset, and uses literal tooltips",
+      "files": [
+        "tests/user-raycast-grid-content.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 35542,
+      "number": 5131
+    },
+    {
+      "name": "public SDK tokens survive real child retirement and restore through the selected Main storage binding",
+      "files": [
+        "tests/user-raycast-oauth-persistence-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 41605,
+      "number": 5971
+    },
+    {
+      "name": "public accessories normalize text, dates, tags, tooltips and empty input into frozen primitive projections",
+      "files": [
+        "tests/user-raycast-list-accessories.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 37764,
+      "number": 5471
+    },
+    {
+      "name": "public descriptions and both separator names render in Form order without becoming submitted or saved fields",
+      "files": [
+        "tests/user-raycast-form-presentation.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 35015,
+      "number": 5067
+    },
+    {
+      "name": "public helper source preserves reviewed executable mode and rejects unsupported modes",
+      "files": [
+        "tests/user-raycast-helper-source-modes.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 35819,
+      "number": 5176
+    },
+    {
+      "name": "public image constants use the pinned SDK literals and preserve declared icon aliases",
+      "files": [
+        "tests/user-raycast-image-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 36305,
+      "number": 5249
+    },
+    {
+      "name": "public source review admits 512 files and preserves its last review across capacity failures and a private fake build",
+      "files": [
+        "tests/user-raycast-source-capacity.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 46932,
+      "number": 6741
+    },
+    {
+      "name": "public static action submenus expose both names and preserve nested child order and callbacks",
+      "files": [
+        "tests/user-raycast-action-submenu.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 21082,
+      "number": 3095
+    },
+    {
+      "name": "push and pop preserve mounted root state while only the visible screen owns actions and search",
+      "files": [
+        "tests/user-raycast-navigation.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 40310,
+      "number": 5830
+    },
+    {
+      "name": "quiet Cache clearing persists only the selected namespace without notifying subscribers",
+      "files": [
+        "tests/user-raycast-cache.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 26176,
+      "number": 3847
+    },
+    {
+      "name": "rate-limited Git fallback preserves executable helper mode and rejects symlink helpers",
+      "files": [
+        "tests/user-raycast-helper-source-modes.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 35825,
+      "number": 5177
+    },
+    {
+      "name": "refresh intervals parse supported units and apply surface minimums",
+      "files": [
+        "tests/user-raycast-refresh-policy.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 45196,
+      "number": 6487
+    },
+    {
+      "name": "refresh state survives cold reads, button changes, loading/null projections, and identical activation",
+      "files": [
+        "tests/user-raycast-menu-refresh-state.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39703,
+      "number": 5740
+    },
+    {
+      "name": "remembered true and false choices answer without native UI and preserve false distinctly",
+      "files": [
+        "tests/user-raycast-alert-session.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 22068,
+      "number": 3238
+    },
+    {
+      "name": "remote and FileIcon work share four flights and eight pending lease slots",
+      "files": [
+        "tests/user-raycast-image-resource-leases.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 36491,
+      "number": 5279
+    },
+    {
+      "name": "removeTokens aborts pending authorization and waits for its callback listener to close before removal",
+      "files": [
+        "tests/user-raycast-oauth-registration.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 41970,
+      "number": 6016
+    },
+    {
+      "name": "removing choices during a pending edit does not erase accepted selections or their labels",
+      "files": [
+        "tests/user-raycast-form-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 35246,
+      "number": 5091
+    },
+    {
+      "name": "replacing the owner or quitting during a paused scan prevents late publication",
+      "files": [
+        "tests/user-raycast-refresh-discovery.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 44953,
+      "number": 6460
+    },
+    {
+      "name": "required preferences block import until saved and then allow a child launch",
+      "files": [
+        "tests/user-raycast-preferences-child.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 43955,
+      "number": 6306
+    },
+    {
+      "name": "reviewed commands are listed without execution, enablement or mutation of the saved primary",
+      "files": [
+        "tests/user-raycast-installed-inventory.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 37221,
+      "number": 5385
+    },
+    {
+      "name": "saved caller settings flow through the real menu child, Host, IPC, preload and dialog after caller teardown via openCommandPreferences",
+      "files": [
+        "tests/user-raycast-preferences-open-proof.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 44487,
+      "number": 6391
+    },
+    {
+      "name": "saved caller settings flow through the real menu child, Host, IPC, preload and dialog after caller teardown via openExtensionPreferences",
+      "files": [
+        "tests/user-raycast-preferences-open-proof.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 44479,
+      "number": 6390
+    },
+    {
+      "name": "saved menu restoration authenticates one bundle per discovery and reads no unrelated subtitles",
+      "files": [
+        "tests/user-raycast-desktop-menus.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30630,
+      "number": 4451
+    },
+    {
+      "name": "saved values survive cold reopen and are shared across commands while command defaults win last",
+      "files": [
+        "tests/user-raycast-preferences-install.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 44265,
+      "number": 6357
+    },
+    {
+      "name": "saved values that no longer fit a changed definition are reported and fall back",
+      "files": [
+        "tests/user-raycast-preferences.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 44669,
+      "number": 6421
+    },
+    {
+      "name": "search ownership is limited to declared dropdown callbacks, with opt-in native filtering and no effects",
+      "files": [
+        "tests/user-raycast-form-editing.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 34232,
+      "number": 4972
+    },
+    {
+      "name": "selected Keyboard.Shortcut.Common exposes all documented macOS and Windows tuples as immutable serializable data",
+      "files": [
+        "tests/user-raycast-common-shortcuts.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 29137,
+      "number": 4237
+    },
+    {
+      "name": "selected extension reads approved asset files and writes its own stable save folder",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 32478,
+      "number": 4717
+    },
+    {
+      "name": "selected item IDs, clicks and filtered row identity changes report the visible selection and null without stealing search focus",
+      "files": [
+        "tests/user-raycast-collection-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 27518,
+      "number": 4031
+    },
+    {
+      "name": "selected menu-bar commands expose immutable SDK identity at import and namespace Cache by command",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 32443,
+      "number": 4712
+    },
+    {
+      "name": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+      "files": [
+        "tests/user-raycast-launch.test.ts"
+      ],
+      "run": "core",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-core-vaqPqU/suite.tap",
+        "bytes": 11119,
+        "sha256": "c3666cb602766beabab8e64159df504b37b48d115a5324a34857e2192b8f4aba"
+      },
+      "line": 45,
+      "number": 7
+    },
+    {
+      "name": "selected no-view commands expose immutable SDK identity at import and namespace Cache by command",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 32436,
+      "number": 4711
+    },
+    {
+      "name": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+      "files": [
+        "tests/user-raycast-launch.test.ts"
+      ],
+      "run": "core",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-core-vaqPqU/suite.tap",
+        "bytes": 11119,
+        "sha256": "c3666cb602766beabab8e64159df504b37b48d115a5324a34857e2192b8f4aba"
+      },
+      "line": 38,
+      "number": 6
+    },
+    {
+      "name": "selected view commands expose immutable SDK identity at import and namespace Cache by command",
+      "files": [
+        "tests/user-raycast-environment.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 32429,
+      "number": 4710
+    },
+    {
+      "name": "selected view manual commands receive matching truthful SDK and top-level launch information",
+      "files": [
+        "tests/user-raycast-launch.test.ts"
+      ],
+      "run": "core",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-core-vaqPqU/suite.tap",
+        "bytes": 11119,
+        "sha256": "c3666cb602766beabab8e64159df504b37b48d115a5324a34857e2192b8f4aba"
+      },
+      "line": 31,
+      "number": 5
+    },
+    {
+      "name": "shared Detail metadata projects ordered static labels, separators and text tags",
+      "files": [
+        "tests/user-raycast-detail-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 30793,
+      "number": 4478
+    },
+    {
+      "name": "sleep coalesces missed no-view periods and shutdown waits for the only pending flight",
+      "files": [
+        "tests/user-raycast-mixed-refresh-scheduler.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39895,
+      "number": 5772
+    },
+    {
+      "name": "source build retains every declared command and approved assets through review and snapshot",
+      "files": [
+        "tests/user-raycast-source-output.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 46981,
+      "number": 6747
+    },
+    {
+      "name": "stopping during discovery prevents later reads and publication, then explicit sync works",
+      "files": [
+        "tests/user-raycast-refresh-discovery.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 44910,
+      "number": 6456
+    },
+    {
+      "name": "stored choices survive submit-triggered unmount and remain separate between extensions and commands",
+      "files": [
+        "tests/user-raycast-form-persistence.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 34782,
+      "number": 5042
+    },
+    {
+      "name": "subtitle overrides are command-owned, cold-persistent, nullable and independent of manifest/local storage bytes",
+      "files": [
+        "tests/user-raycast-command-metadata-install.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 28031,
+      "number": 4088
+    },
+    {
+      "name": "suppressed menu Toast handles still settle their API operations without forwarding actions",
+      "files": [
+        "tests/user-raycast-toast-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 49607,
+      "number": 7109
+    },
+    {
+      "name": "switching targets preserves only bounded non-password drafts and success clears live passwords",
+      "files": [
+        "tests/launcher-command-inputs.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 2192,
+      "number": 357
+    },
+    {
+      "name": "table cells preserve escaped pipes, code, emphasis and literal HTML while unsafe links stay unavailable",
+      "files": [
+        "tests/user-raycast-markdown-tables-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 38632,
+      "number": 5587
+    },
+    {
+      "name": "tag selections preserve selection order and pending arrays across patches and keyboard submission",
+      "files": [
+        "tests/user-raycast-form-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 35240,
+      "number": 5090
+    },
+    {
+      "name": "the Manager privately returns an application read without native-action authority",
+      "files": [
+        "tests/user-raycast-application-lookup-manager.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 22490,
+      "number": 3301
+    },
+    {
+      "name": "the file Host maps only finite flags and copies the bounded private result",
+      "files": [
+        "tests/user-raycast-file-picker.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 33250,
+      "number": 4842
+    },
+    {
+      "name": "the finite Desktop clipboard reader returns plain text, inert HTML and a decoded local file path",
+      "files": [
+        "tests/user-raycast-clipboard-native.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 26885,
+      "number": 3941
+    },
+    {
+      "name": "the legacy SDK context retains immutable JSON launch data without inventing absent context",
+      "files": [
+        "tests/user-raycast-launch-context.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 37482,
+      "number": 5424
+    },
+    {
+      "name": "the public menu API preserves generic sections, submenus, separators and inert presentation without exposing callbacks",
+      "files": [
+        "tests/user-raycast-menu-api.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 38740,
+      "number": 5605
+    },
+    {
+      "name": "the real child preserves one Toast handle through updates and hide operations",
+      "files": [
+        "tests/user-raycast-toast-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 49589,
+      "number": 7107
+    },
+    {
+      "name": "the real sibling no-view child receives target-owned inputs, mode, preferences, storage and metadata",
+      "files": [
+        "tests/user-raycast-command-target-runtime.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 28996,
+      "number": 4215
+    },
+    {
+      "name": "the shared action proof provides a labeled modern/legacy Open With command",
+      "files": [
+        "tests/user-raycast-open-with-proof.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 42398,
+      "number": 6077
+    },
+    {
+      "name": "the shared live-entry ceiling evicts the oldest new entry without discarding its candidate",
+      "files": [
+        "tests/user-raycast-durable-cache.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 31859,
+      "number": 4626
+    },
+    {
+      "name": "trash API accepts a local file through a private acknowledged Host request",
+      "files": [
+        "tests/user-raycast-trash.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 49649,
+      "number": 7115
+    },
+    {
+      "name": "typed LocalStorage survives disable, update and rollback, then is removed with its owning installation",
+      "files": [
+        "tests/user-raycast-local-storage.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 38048,
+      "number": 5507
+    },
+    {
+      "name": "unavailable codec fails closed and preserves existing ciphertext",
+      "files": [
+        "tests/user-raycast-oauth-credentials.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 41340,
+      "number": 5938
+    },
+    {
+      "name": "unsafe destinations, duplicate definitions, HTML and Markdown images never create browser links",
+      "files": [
+        "tests/user-raycast-markdown-links-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 38541,
+      "number": 5574
+    },
+    {
+      "name": "updating, recovering and removing one catalog member never touches another install or the legacy capsule",
+      "files": [
+        "tests/user-raycast-catalog.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 26347,
+      "number": 3873
+    },
+    {
+      "name": "view captures app appearance before import and a later launch gets the new snapshot",
+      "files": [
+        "tests/user-raycast-appearance-runtime.test.ts"
+      ],
+      "run": "core",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-core-vaqPqU/suite.tap",
+        "bytes": 11119,
+        "sha256": "c3666cb602766beabab8e64159df504b37b48d115a5324a34857e2192b8f4aba"
+      },
+      "line": 3,
+      "number": 1
+    },
+    {
+      "name": "view commands enumerate exact private data across cold opens without exposing Cache namespaces",
+      "files": [
+        "tests/user-raycast-local-storage.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 38013,
+      "number": 5502
+    },
+    {
+      "name": "visible List and Grid selection callbacks own bounded IDs, current closures and async failure without native authority",
+      "files": [
+        "tests/user-raycast-navigation.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 40418,
+      "number": 5844
+    },
+    {
+      "name": "waking far past the deadline phases one run and never replays missed periods",
+      "files": [
+        "tests/user-raycast-menu-refresh-scheduler.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 39673,
+      "number": 5735
+    },
+    {
+      "name": "year 1 and 10000 stay exact, while unsupported calendar years remain visible failures rather than null submissions",
+      "files": [
+        "tests/user-raycast-form-date-renderer.test.ts"
+      ],
+      "run": "default-suite",
+      "tap": {
+        "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+        "bytes": 2228111,
+        "sha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588"
+      },
+      "line": 34023,
+      "number": 4950
+    }
+  ],
+  "liveAcceptance": false
+}

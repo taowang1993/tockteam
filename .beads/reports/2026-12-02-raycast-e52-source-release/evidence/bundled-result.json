@@ -1,0 +1,77 @@
+{
+  "schema": "tockteam-ed10-opt-in-suite-run/v1",
+  "target": "e52fc640017c410c764074b07173d201e064237b",
+  "group": "bundled",
+  "passed": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "childGroupRetired": true,
+  "counts": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "path": "tests/trusted-raycast-manager.test.ts",
+      "name": "configured isolated preview boots the staged runtime to first readiness and tears down cleanly",
+      "sourceSha256": "79e243d2534c30cdc3f307a6bf975c77781bd29f46de54d25b93676b07c07942"
+    },
+    {
+      "path": "tests/trusted-raycast-kaomoji-runtime.test.ts",
+      "name": "reviewed Kaomoji default and search projections stay finite in disposable trust",
+      "sourceSha256": "b183a16530de1e624d2078f9fef27621ce7a61b8902142b2937a0d17a6e77e18"
+    }
+  ],
+  "missing": [],
+  "command": {
+    "executable": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-timeout=145000",
+      "--test-concurrency=4",
+      "--test-reporter=tap",
+      "--test-name-pattern=^(?:configured isolated preview boots the staged runtime to first readiness and tears down cleanly|reviewed Kaomoji default and search projections stay finite in disposable trust)$",
+      "tests/trusted-raycast-manager.test.ts",
+      "tests/trusted-raycast-kaomoji-runtime.test.ts"
+    ],
+    "cwd": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source",
+    "homePreserved": true,
+    "networkMode": "offline configuration; selected tests only"
+  },
+  "priorRuns": [],
+  "currentDefault": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.json",
+    "sha256": "d2170661a19b4aca86bca1e4ae2d19def10bb270a50bed69ed741595cda59671",
+    "knownUnrelatedFailures": [
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "accounts for every gallery and supplemental capture without stale links"
+    ]
+  },
+  "tap": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-bundled-rV707Y/suite.tap",
+    "sha256": "a2a8ad2b5a8859c34a68506a0162b68c9766bc4dbf9f85bd67ad03753426962f"
+  },
+  "stderr": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/opt-ins/run-bundled-rV707Y/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tmp": {
+    "path": "/private/var/tmp/tt-root.noindex-JsXkxV",
+    "device": 16777234,
+    "inode": 772107423,
+    "uid": 501,
+    "gid": 20,
+    "mode": 16832,
+    "entries": 0,
+    "disposition": "Retain for outer owned cleanup after its process observation"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "sourceIdentity": {
+    "ino": 770247883,
+    "dev": 16777234,
+    "uid": 501,
+    "mode": 448
+  },
+  "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source",
+  "sourceRemoved": true,
+  "ownedResultPreserved": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/quick-stage/quick-stage-verification.json",
+    "bytes": 3912,
+    "sha256": "5036dba3ce95cc1512414c6ba2214391066dae516fbfbb5a2d8e82df9477a352"
+  },
+  "monitor": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/run-current-release-quick-stage-lPscZf/session.json",
+    "bytes": 1699,
+    "sha256": "6d23fbcd3b1ad667c7fa69993fc12b09b9e2d99638ad0f5c8e9a4a523641eacc"
+  },
+  "archivedBaselineSourcePreserved": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/source",
+  "ordinarySignedAppPreserved": "/private/var/tmp/tockteam-date-action-controls.noindex-gESEEID6/package/TockTeam Desktop.app",
+  "detachedPackagePreserved": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/output/mac-arm64/TockTeam Desktop.app",
+  "unclaimedIpadPreserved": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-vg6QdY/transition.noindex/Applications/TockTeam Desktop.app"
+}

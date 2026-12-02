@@ -1,0 +1,251 @@
+{
+  "schema": "tockteam-e52-full-source-source-suite-result/v1",
+  "target": "e52fc640017c410c764074b07173d201e064237b",
+  "preparation": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/suite-preparation.json",
+    "sha256": "aecf052ed44dfe96baff318952a89a2464f61c68a90d4173476f3415275991bd",
+    "inventory": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/inventory.json",
+    "inventorySha256": "8aae427471c6e47bf1f696eef2251811c63b1fcdd14026ded9973e40445cf9d4"
+  },
+  "sourceRoot": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source",
+  "stagedNode": {
+    "path": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node",
+    "realpath": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node",
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "privateCOWCopy": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source/.stage/node-runtime/bin/node"
+  },
+  "startedAt": "2026-12-02T01:01:29.413Z",
+  "endedAt": "2026-12-02T01:08:42.621Z",
+  "elapsedMs": 433208,
+  "selectedFiles": 1085,
+  "testFiles": 1088,
+  "held": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "command": {
+    "executable": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-concurrency=4",
+      "--test-timeout=90000",
+      "--test-reporter=tap",
+      "<1085 inventory paths>"
+    ],
+    "cwd": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source",
+    "homePreserved": true,
+    "privateTmp": "/private/var/tmp/tt-root.noindex-nPm8Kv"
+  },
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "childGroupRetired": true,
+  "tap": {
+    "summaryPresent": true,
+    "counts": {
+      "tests": 7698,
+      "pass": 7647,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    },
+    "countTotal": 7698,
+    "exitCode": 1,
+    "stderrBytes": 0,
+    "stdout": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.tap",
+    "stdoutSha256": "08ed71cb3ba385a3644e2e87279538e1129613bde04ced7cc2600b9f16e19588",
+    "stderr": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/suite/evidence/suite-2026-12-02T01-01-29-411Z.stderr"
+  },
+  "pointerRegression": {
+    "parentName": "the primary pointer keeps a composing search from replacing its visible action",
+    "parentPassed": true,
+    "subtests": {
+      "ordinary command": true,
+      "saved fallback": true
+    }
+  },
+  "navigationRegression": {
+    "cases": [
+      {
+        "name": "when clearing a search is pending, Escape returns from the original screen",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "when clearing a search is pending, Back returns from the original screen",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "when clearing a search is pending, Escape leaves a replacement screen alone",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "when clearing a search is pending, Back leaves the restored root open",
+        "occurrences": 1,
+        "status": "passed"
+      }
+    ],
+    "passed": true
+  },
+  "datePlacementRegression": {
+    "cases": [
+      {
+        "name": "the full date suggestions leave the field visible when the larger space is below",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "an open date suggestion list returns below the field after its allowed dates narrow",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "the calendar uses the larger space above the field in a short launcher",
+        "occurrences": 1,
+        "status": "passed"
+      },
+      {
+        "name": "range feedback repositions the keyboard calendar as it grows and shrinks",
+        "occurrences": 1,
+        "status": "passed"
+      }
+    ],
+    "passed": true
+  },
+  "formNotificationRegression": {
+    "name": "Tab from a Form reaches the current notification actions and wraps again after dismissal",
+    "occurrences": 1,
+    "status": "passed"
+  },
+  "dateAccessibilityRegression": [
+    {
+      "name": "the closed date expression exposes its selected value without treating it as a draft",
+      "occurrences": 1,
+      "status": "passed"
+    },
+    {
+      "name": "closing empty date suggestions restores the existing selection",
+      "occurrences": 1,
+      "status": "passed"
+    },
+    {
+      "name": "an empty All Day preference is local until a date is chosen and reset or date-only mode controls its availability",
+      "occurrences": 1,
+      "status": "passed"
+    },
+    {
+      "name": "date action day mode has inclusive day bounds and Enter applies only a valid local draft",
+      "occurrences": 1,
+      "status": "passed"
+    }
+  ],
+  "dateCancelRegression": {
+    "name": "Cancel discards a typed date draft when focus or pointer moves to the button",
+    "occurrences": 1,
+    "status": "passed"
+  },
+  "focusRegression": [
+    {
+      "name": "a Form keeps keyboard focus on the current PickDate action after its callback",
+      "occurrences": 1,
+      "status": "passed"
+    },
+    {
+      "name": "settling a Form date action respects a changed action or newer focus",
+      "occurrences": 1,
+      "status": "passed"
+    }
+  ],
+  "linearRedirectPassed": true,
+  "darkAssetRegressions": [
+    {
+      "name": "confirmation artwork follows a bundled dark variant and keeps an explicit fallback source",
+      "occurrences": 1,
+      "status": "passed"
+    },
+    {
+      "name": "assets without a dark sibling share bounded image work across appearances",
+      "occurrences": 1,
+      "status": "passed"
+    },
+    {
+      "name": "a shared icon fallback resolves the dark asset without changing explicit choices or the network request",
+      "occurrences": 1,
+      "status": "passed"
+    }
+  ],
+  "darkAssetRegressionsPassed": true,
+  "correctedProjectionCases": [
+    {
+      "name": "Grid accessories snapshot only an optional tooltip and approved icon projection",
+      "occurrences": 1,
+      "status": "passed"
+    },
+    {
+      "name": "image artwork follows live application appearance, section fit and disposal without replacing focus",
+      "occurrences": 1,
+      "status": "passed"
+    },
+    {
+      "name": "public image forms and masks normalize without changing bundled projection or exposing executable resources",
+      "occurrences": 1,
+      "status": "passed"
+    },
+    {
+      "name": "icon-only and nullable-label accessories retain only a valid approved icon projection",
+      "occurrences": 1,
+      "status": "passed"
+    }
+  ],
+  "correctedProjectionPassed": true,
+  "selectedTextRetry": {
+    "name": "oversized native selected text leaves the same helper ready for a smaller read",
+    "occurrences": 1,
+    "status": "passed"
+  },
+  "actionIconWarning": {
+    "name": "untinted destructive action symbols use the themed warning color",
+    "occurrences": 1,
+    "status": "passed"
+  },
+  "candidateRegressions": [
+    {
+      "name": "removing the focused action from a submenu without search returns focus to Back",
+      "occurrences": 1,
+      "status": "passed"
+    },
+    {
+      "name": "conditionally remounted keyed Forms restore only their own accepted picker choices in the same screen",
+      "occurrences": 1,
+      "status": "passed"
+    },
+    {
+      "name": "signing finds real executable files without following dependency symlink cycles",
+      "occurrences": 1,
+      "status": "passed"
+    }
+  ],
+  "candidateRegressionsPassed": true,
+  "integrity": {
+    "all1088TestInputsUnchanged": true,
+    "all208DistEntriesUnchanged": true
+  },
+  "temporary": {
+    "directory": "/private/var/tmp/tt-root.noindex-nPm8Kv",
+    "device": 16777234,
+    "inode": 770691245,
+    "mode": 448,
+    "initiallyOwned": true,
+    "entriesRemaining": 219,
+    "emptyDirectoryRemoved": false,
+    "cleanupError": "Preserve any nonempty or unexpected test temporary residue\n\n219 !== 0\n"
+  }
+}

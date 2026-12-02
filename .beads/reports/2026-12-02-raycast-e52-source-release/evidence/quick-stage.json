@@ -1,0 +1,102 @@
+{
+  "schema": "tockteam-e52-quick-stage-verification/v1",
+  "status": "verified",
+  "target": "e52fc640017c410c764074b07173d201e064237b",
+  "source": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source",
+  "build": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/accepted-build.json",
+    "sha256": "439a33860f3451611f333a08d41597c098f4453bab24ba87117d37b312c5f8d0",
+    "input": {
+      "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/build-evidence/inputs.json",
+      "bytes": 1216,
+      "sha256": "4b6e2eccf27bc181f5a6ddc197a2a531a6fe8cb65fc10853e38184290db3c17a"
+    }
+  },
+  "sourcePreflight": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/staged-source-preflight.json",
+  "sourceIdentity": {
+    "ino": 770247883,
+    "dev": 16777234,
+    "uid": 501,
+    "mode": 448
+  },
+  "dsh": {
+    "specPath": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source/dsh-source.json",
+    "specSha256": "67bdce1144bf2085f4368f121cf7a4b6402a1d6a5dc0e30481f64f33a6e59b0b",
+    "specBlob": "56a4d87a1e198269fe9f59333abc83abe5e470d4",
+    "sourceIdentity": "npm:0.1.2-rc.1:sha512-RPq48TzxvwpdT9/7W1tbhZDBMmeK+bxDrX9cqQC27Wx/LqtgJF8PSa3b3xriU8oxtvhwYmk21w2cej3uMQrnVA==",
+    "pinnedTarball": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source/.cache/dsh-source/npm-0.1.2-rc.1/0.1.2-rc.1.tgz",
+    "integrity": "sha512-RPq48TzxvwpdT9/7W1tbhZDBMmeK+bxDrX9cqQC27Wx/LqtgJF8PSa3b3xriU8oxtvhwYmk21w2cej3uMQrnVA==",
+    "independentCopyCreated": true,
+    "networkFallbackBlocked": true,
+    "cache": {
+      "beforeEntries": 0,
+      "afterCopyEntries": 3,
+      "afterRunEntries": 17,
+      "afterRunInventorySha256": "da1b1f168f9e801d5c918c5b256888c297a1561bc272f815c31b4cfb294dbac9"
+    }
+  },
+  "stage": {
+    "path": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source/.stage",
+    "dev": 16777234,
+    "ino": 770366461,
+    "mode": 448,
+    "beforeEntries": 292382,
+    "afterEntries": 292382,
+    "beforeInventorySha256": "4b59f86fdce2e9b01995bafcf9554604ce6ebdc1f862f5c6b21c9cddc19e2f7d",
+    "afterInventorySha256": "57657366f56e1251ea912542009ffe8cb19069c587a7169a299e28da7c1ba28a",
+    "changedEntries": [
+      {
+        "path": "dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+        "before": [
+          "dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+          "file",
+          420,
+          1954715,
+          "82fa92da4e5e6d14698d66450f4cc6f5c2a64bbaa7cd8aefe68b60203f808786"
+        ],
+        "after": [
+          "dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+          "file",
+          420,
+          1954742,
+          "31c47b659ce8c9d990673443de94140926495553c01bf581fce70a95d0be36f0"
+        ]
+      },
+      {
+        "path": "dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+        "before": [
+          "dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+          "file",
+          420,
+          133698,
+          "30327c9b5c1d61c7f3b778f19e9df4b5e9f9db27f2f5963ec53b72dbb35e3db4"
+        ],
+        "after": [
+          "dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+          "file",
+          420,
+          133839,
+          "545f4f8496ed37a866c78da37c3beba5a9a4823bbacf57f7e31894b45d92a2f9"
+        ]
+      }
+    ],
+    "node": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source/.stage/node-runtime/bin/node",
+    "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "marker": "/private/var/tmp/tockteam-release-e52.noindex-welCPM/source/.stage/dsh-runtime/.tockteam-dsh-source"
+  },
+  "dist": {
+    "inputs": 208,
+    "unchanged": true
+  },
+  "trackedSource": {
+    "gitBlobs": 20449,
+    "unchanged": true
+  },
+  "startedAt": "2026-12-02T01:18:01.167Z",
+  "endedAt": "2026-12-02T01:19:13.041Z",
+  "terminal": {
+    "status": 0,
+    "signal": null,
+    "error": null
+  }
+}

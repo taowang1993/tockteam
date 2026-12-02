@@ -7757,6 +7757,25 @@
       },
       "observation": "Signed candidate passed 17 guide observations and 17,846 file and profile checks. The iPad visit awaits fresh permission. Date choices and accepted VoiceOver carry forward.",
       "limit": "Physical keys, native Calendar popover behavior and final human release acceptance remain open."
+    },
+    "current-e52-source-stage-notices-and-installed-release": {
+      "sourceRevision": "e52fc640017c410c764074b07173d201e064237b",
+      "clauses": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "tier": "current-source-build-stage-signed-inactive-installed",
+      "status": "verified-bounded-release-evidence",
+      "receipt": {
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/proof.json",
+        "bytes": 14924,
+        "sha256": "cbda47090003b3f03cf25917fbe44623aec60d737f03945a25e1eb08a757fbca"
+      },
+      "observation": "7,687 source passes, two reproducible builds, matching refreshed stage files, 51 notice paths, 15 inactive installed scenarios and all 629 reference coordinates.",
+      "limit": "Live macOS and provider integration, physical keyboard, manual accessibility, normal release signing and final human acceptance remain open."
     }
   },
   "clauses": [
@@ -17395,7 +17414,8 @@
         "current-c6c4-signed-action-icon-and-inactive-installed",
         "current-c6c4-source-and-citation-release-evidence",
         "current-29422-signed-submenu-and-inactive-installed",
-        "current-29422-source-notices-and-release-evidence"
+        "current-29422-source-notices-and-release-evidence",
+        "current-e52-source-stage-notices-and-installed-release"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17485,7 +17505,8 @@
         "current-c6c4-source-and-citation-release-evidence",
         "current-29422-signed-submenu-and-inactive-installed",
         "current-29422-source-notices-and-release-evidence",
-        "current-29422-vscode-private-lookup"
+        "current-29422-vscode-private-lookup",
+        "current-e52-source-stage-notices-and-installed-release"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17587,7 +17608,8 @@
         "current-c6c4-signed-action-icon-and-inactive-installed",
         "current-c6c4-source-and-citation-release-evidence",
         "current-29422-signed-submenu-and-inactive-installed",
-        "current-29422-source-notices-and-release-evidence"
+        "current-29422-source-notices-and-release-evidence",
+        "current-e52-source-stage-notices-and-installed-release"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17693,7 +17715,8 @@
         "current-c6c4-signed-action-icon-and-inactive-installed",
         "current-c6c4-source-and-citation-release-evidence",
         "current-29422-signed-submenu-and-inactive-installed",
-        "current-29422-source-notices-and-release-evidence"
+        "current-29422-source-notices-and-release-evidence",
+        "current-e52-source-stage-notices-and-installed-release"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17801,7 +17824,8 @@
         "action-date-popup-button-placement",
         "signed-action-date-buttons-e52fc640",
         "installed-action-date-buttons-e52fc640",
-        "current-e52-ipad-keyboard-preparation"
+        "current-e52-ipad-keyboard-preparation",
+        "current-e52-source-stage-notices-and-installed-release"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20474,23 +20498,22 @@
     "physicalKeyboardAndSpokenVoiceOverComplete": false,
     "fullGoalAccepted": false,
     "latestProductSource": {
-      "source": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "source": "e52fc640017c410c764074b07173d201e064237b",
       "receipts": [
-        "current-29422-signed-submenu-and-inactive-installed",
-        "current-29422-source-notices-and-release-evidence",
-        "current-29422-installed-submenu-replacement-focus"
+        "current-e52-source-stage-notices-and-installed-release"
       ],
-      "signedMacPackageAt": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "signedMacPackageAt": "e52fc640017c410c764074b07173d201e064237b",
       "installedAtThisSource": true,
       "fullSuiteAtThisSource": true,
       "normalReleaseIdentityExercised": false,
       "wholeGoalComplete": false,
       "citationsBoundToThisSource": true,
       "releaseEvidenceAtThisSource": {
-        "path": ".beads/reports/2026-12-02-raycast-current-source-release/proof.json",
-        "bytes": 6058,
-        "sha256": "831a7df0aeb65ce126c36a6fcf802964ab927ba2b5143c7e05bf932b91330ef9"
-      }
+        "path": ".beads/reports/2026-12-02-raycast-e52-source-release/proof.json",
+        "bytes": 14924,
+        "sha256": "cbda47090003b3f03cf25917fbe44623aec60d737f03945a25e1eb08a757fbca"
+      },
+      "stageAtThisSource": true
     },
     "previousSignedVerification": {
       "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
@@ -22967,6 +22990,25 @@
       "physicalKeys": false,
       "nativeCalendar": false,
       "wholeGoalComplete": false
+    },
+    "previousReleaseEvidence29422": {
+      "source": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "receipts": [
+        "current-29422-signed-submenu-and-inactive-installed",
+        "current-29422-source-notices-and-release-evidence",
+        "current-29422-installed-submenu-replacement-focus"
+      ],
+      "signedMacPackageAt": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "installedAtThisSource": true,
+      "fullSuiteAtThisSource": true,
+      "normalReleaseIdentityExercised": false,
+      "wholeGoalComplete": false,
+      "citationsBoundToThisSource": true,
+      "releaseEvidenceAtThisSource": {
+        "path": ".beads/reports/2026-12-02-raycast-current-source-release/proof.json",
+        "bytes": 6058,
+        "sha256": "831a7df0aeb65ce126c36a6fcf802964ab927ba2b5143c7e05bf932b91330ef9"
+      }
     }
   },
   "currentSignedSourceVerification": {
