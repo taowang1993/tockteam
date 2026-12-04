@@ -1,0 +1,121 @@
+{
+  "schema": "tockteam-prepared-mac-process-ownership/v1",
+  "date": "2026-12-05",
+  "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "priorStartupFailureCommit": "b542280553df6a600e01b3100ef2a62e3315fc99",
+  "scope": "Actual import bindings and a detached no-op child in each prepared route",
+  "checks": [
+    {
+      "check": "mac-preferences-and-search",
+      "kind": "direct",
+      "worker": {
+        "path": "/private/var/tmp/tockteam-current-mac-preferences-29422.noindex-MaWPaOXK/run-current-preferences-and-fallback.mjs",
+        "sha256": "f40de1454874df20e2aad16c7431dd5602cc3e0620fc66c3425cde5bd2b774e1"
+      },
+      "workerHelper": "file:///private/var/tmp/tockteam-action-icon-package.noindex-OvepUN/source/scripts/trusted-raycast-process.mjs",
+      "smokeHelper": "file:///Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs",
+      "scope": "One helper spawns and watches the owned app directly.",
+      "controlledChildRetired": true,
+      "appStarted": false
+    },
+    {
+      "check": "native-menu",
+      "kind": "shared",
+      "worker": {
+        "path": "/private/var/tmp/tockteam-sidecar-menu-29422.noindex-wHTjnh/run-native-menu-operator-bound-29422.mjs",
+        "sha256": "2b72b7ec9189ccc4f947d69f31ac0e5d3d31eb12385ae49b7abc76a0b0eb23bd"
+      },
+      "preload": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/sidecar-native-menu.noindex-r949brg3/bind-macos-process-helper.mjs",
+        "bytes": 1412,
+        "sha256": "9fe1066b2bee8619361fe3c3a40bf77f1c5d8b2bfe6f8f60670292523b51e9c8"
+      },
+      "workerHelper": "file:///private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/scripts/trusted-raycast-process.mjs",
+      "smokeHelper": "file:///private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/scripts/trusted-raycast-process.mjs",
+      "scope": "The packaged launcher and its worker share the same process tracker.",
+      "controlledChildRetired": true,
+      "appStarted": false
+    },
+    {
+      "check": "running-app-command-link",
+      "kind": "shared",
+      "worker": {
+        "path": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/warm-command-link.mjs",
+        "sha256": "ad8b348564e647df1e8061d57e2a657a0c090ca18c39975b11222a6efec1bd45"
+      },
+      "workerHelper": "file:///private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/scripts/trusted-raycast-process.mjs",
+      "smokeHelper": "file:///private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/scripts/trusted-raycast-process.mjs",
+      "scope": "The packaged launcher and its worker share the same process tracker.",
+      "controlledChildRetired": true,
+      "appStarted": false
+    },
+    {
+      "check": "closed-app-command-link-helper",
+      "kind": "cold",
+      "worker": {
+        "path": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/cold-current/run-cold-lifecycle.mjs",
+        "sha256": "24c13f2ba86b8cbd5536ca30bed4bad62e925b7e78ea4f8138878e40d6aad50b"
+      },
+      "workerHelper": "file:///private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/scripts/trusted-raycast-process.mjs",
+      "scope": "The worker tracks its URL helper. The installed app has a separate process-tree observer.",
+      "controlledChildRetired": true,
+      "appStarted": false
+    },
+    {
+      "check": "finder-selection-and-reveal",
+      "kind": "direct",
+      "worker": {
+        "path": "/private/var/tmp/tockteam-finder-29422.noindex-xxlSEHKC/run-owned-finder-check-29422.mjs",
+        "sha256": "dfee9a93f8af6c08b2df4a303abb526de1ad02c58466d1757e54577ad934944f"
+      },
+      "workerHelper": "file:///private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/scripts/trusted-raycast-process.mjs",
+      "smokeHelper": "file:///private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/scripts/trusted-raycast-process.mjs",
+      "scope": "One helper spawns and watches the owned app directly.",
+      "controlledChildRetired": true,
+      "appStarted": false
+    },
+    {
+      "check": "selection-and-paste",
+      "kind": "receiver",
+      "worker": {
+        "path": "/private/var/tmp/tockteam-external-29422.noindex-nDvTsTPX/external/run-approved-check.mjs",
+        "sha256": "823ba46e425769ee2250e4170f8e4cd69c0b8411be2ae6227d2db97078e9b992"
+      },
+      "workerHelper": "file:///private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/scripts/trusted-raycast-process.mjs",
+      "scope": "The external test app and its separate receiver resolve the same process helper.",
+      "controlledChildRetired": true,
+      "appStarted": false
+    }
+  ],
+  "driver": {
+    "path": "/private/var/tmp/tockteam-background-dec5.noindex-pL7F3P/verify-prepared-process-routes.mjs",
+    "bytes": 3579,
+    "sha256": "07723261ae00acf2310aca495ef3021842f9679d51cff5c237481e3543262590"
+  },
+  "foregroundSessionStarted": false,
+  "liveFeatureAcceptanceVerified": false,
+  "trackerLeavesOpen": 18,
+  "expiredIpad": {
+    "product": "e52fc640017c410c764074b07173d201e064237b",
+    "cleanup": {
+      "path": "/private/var/tmp/tockteam-background-dec5.noindex-pL7F3P/expired-ipad-test-cleanup.json",
+      "bytes": 1704,
+      "sha256": "465b998ebdfcb4de643e6d4f3095b71e6e5acf0d1a070b6363e77b3ebe518e75"
+    },
+    "terminal": {
+      "path": "/private/var/tmp/tockteam-ipad-dec4-recovery.noindex-kYAECF/run-operator-ipad-date-confirmation-oT3hRx/session.json",
+      "bytes": 358957,
+      "sha256": "e07e965f66c06c3a394eef24cc347d6a0a470911c41434920e207b5e2aba0adc"
+    },
+    "workerReport": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-JYoILp/transition.noindex/result.json",
+      "bytes": 42433,
+      "sha256": "226b55a14871bee7e665a89ec79f09598010e00010d643eb534eeb6555022bb5"
+    },
+    "deadlineAt": 1796387271903,
+    "newKeyboardObservations": 0,
+    "retiredActors": 2476,
+    "earlierChoicesCarryForward": true
+  },
+  "wholeGoalComplete": false
+}
