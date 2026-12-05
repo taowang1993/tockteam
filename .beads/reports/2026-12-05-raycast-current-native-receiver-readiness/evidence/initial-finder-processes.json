@@ -1,0 +1,59 @@
+{
+  "phase": "current-finder-files",
+  "configDigest": "e3480d317a511c3b8d73d21a9856dd221446164ef7747f71431260d3c3ea1075",
+  "worker": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/verify-finder-files.mjs",
+  "workerSha256": "35d24f4afa2220a37e6255ef50224a77aabd2cf3c6567dbdb68758522b6ce2b9",
+  "arguments": [
+    "657f4783190b0752a488d94729189387b781471a9e689e1f33b4fe52f2009dac"
+  ],
+  "started": "2026-12-05T09:23:45.918Z",
+  "ended": "2026-12-05T09:23:47.475Z",
+  "folder": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/run-current-finder-files-ILUyOU",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-cXym39",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 4,
+  "actors": [
+    {
+      "pid": 38722,
+      "ppid": 38692,
+      "pgid": 38722,
+      "start": "Sat Dec  5 17:23:45 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 38729,
+      "ppid": 38722,
+      "pgid": 38722,
+      "start": "Sat Dec  5 17:23:45 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 38739,
+      "ppid": 38722,
+      "pgid": 38722,
+      "start": "Sat Dec  5 17:23:46 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 38749,
+      "ppid": 38722,
+      "pgid": 38722,
+      "start": "Sat Dec  5 17:23:46 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/run-current-finder-files-ILUyOU/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/run-current-finder-files-ILUyOU/stderr.log"
+}

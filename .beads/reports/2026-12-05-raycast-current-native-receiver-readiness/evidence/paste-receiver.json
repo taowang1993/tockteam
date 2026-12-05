@@ -1,0 +1,274 @@
+{
+  "schema": "owned-external-receiver-preparation/v1",
+  "nonce": "297e8bdb9702f93462e63eba2dc6b782",
+  "home": "/Users/taowang",
+  "sourceRevision": "e1d769e2272787424498f895c0530846eecdad81",
+  "appLaunched": false,
+  "nativeAcceptance": false,
+  "root": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-nlM9sl",
+    "dev": 16777234,
+    "ino": 788217627,
+    "uid": 501,
+    "mode": 448
+  },
+  "receiver": {
+    "app": "/private/tmp/raycast-packaged-desktop.noindex-nlM9sl/owned-receiver/TockLauncher External Check.app",
+    "executable": "/private/tmp/raycast-packaged-desktop.noindex-nlM9sl/owned-receiver/TockLauncher External Check.app/Contents/MacOS/Electron",
+    "identity": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-nlM9sl/owned-receiver/TockLauncher External Check.app",
+      "dev": 16777234,
+      "ino": 788217641,
+      "uid": 501,
+      "mode": 493
+    },
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "28d5b432bad43001cca67ced3f9939884541ff7b9b300375bfd82a27df769719",
+      "files": 268,
+      "directories": 319,
+      "symlinks": 14,
+      "bytes": 279229110
+    },
+    "signatureVerified": true,
+    "bundleId": "com.tockteam.ownedexternal.nlm9sl"
+  },
+  "producer": {
+    "specSHA": "2deddd668546be6b5af246401bb0ebc9e9a144467c7c0ff382583d4a9f40b73d",
+    "producerSHA": "7b82571770f7b37a52c5aa946826c743fd7a68f1fc429ad8526458c01b23feeb",
+    "electronVersion": "42.3.0",
+    "originalElectronApp": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app",
+    "originalElectronBundle": {
+      "schemaVersion": 1,
+      "sha256": "314d5fa34d410416d47c7dc4df09b4a1c4222f19b478b9b771c4921b9d22e9f9",
+      "files": 258,
+      "directories": 310,
+      "symlinks": 14,
+      "bytes": 280001965
+    },
+    "rawSourceSignatureFailure": {
+      "sourceApp": "/Users/taowang/projects/tockteam/node_modules/.pnpm/electron@42.3.0_supports-color@7.2.0/node_modules/electron/dist/Electron.app",
+      "rawResourceEnvelopesPresent": false,
+      "verifyExitCode": 1,
+      "message": "code has no resources but signature indicates they must be present",
+      "evidencePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-viewer-preparation.noindex-T5Kh8i/preparation-result.json",
+      "evidenceSHA256": "79cb670abd7737fec4fe2d115d8c19151e657b67737a8361cd85758607721288",
+      "rawSourceSignatureClaim": "invalid as recorded by the previous preparation run; this run must not reverify or alter the source app",
+      "sourceMustRemainUnmodified": true,
+      "thisRunMustNotReverify": true
+    },
+    "rawSourceSignatureReverified": false,
+    "signing": {
+      "scope": "owned-copy-only",
+      "mode": "deep ad-hoc",
+      "command": [
+        "/usr/bin/codesign",
+        "--force",
+        "--deep",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/private/tmp/raycast-packaged-desktop.noindex-nlM9sl/owned-receiver/TockLauncher External Check.app"
+      ],
+      "timestamp": false,
+      "finalDeepStrictVerification": true
+    },
+    "independentFiles": 258,
+    "changed": [
+      "Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+      "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+      "Contents/Frameworks/Electron Helper (GPU).app/Contents/MacOS/Electron Helper (GPU)",
+      "Contents/Frameworks/Electron Helper (Plugin).app/Contents/MacOS/Electron Helper (Plugin)",
+      "Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer)",
+      "Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper",
+      "Contents/Frameworks/Mantle.framework/Versions/A/Mantle",
+      "Contents/Frameworks/ReactiveObjC.framework/Versions/A/ReactiveObjC",
+      "Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel",
+      "Contents/Info.plist",
+      "Contents/MacOS/Electron"
+    ],
+    "machOChanged": [
+      "Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+      "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+      "Contents/Frameworks/Electron Helper (GPU).app/Contents/MacOS/Electron Helper (GPU)",
+      "Contents/Frameworks/Electron Helper (Plugin).app/Contents/MacOS/Electron Helper (Plugin)",
+      "Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer)",
+      "Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper",
+      "Contents/Frameworks/Mantle.framework/Versions/A/Mantle",
+      "Contents/Frameworks/ReactiveObjC.framework/Versions/A/ReactiveObjC",
+      "Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel",
+      "Contents/MacOS/Electron"
+    ],
+    "added": [
+      "Contents/Frameworks/Electron Framework.framework/Versions/A/_CodeSignature",
+      "Contents/Frameworks/Electron Framework.framework/Versions/A/_CodeSignature/CodeResources",
+      "Contents/Frameworks/Electron Helper (GPU).app/Contents/_CodeSignature",
+      "Contents/Frameworks/Electron Helper (GPU).app/Contents/_CodeSignature/CodeResources",
+      "Contents/Frameworks/Electron Helper (Plugin).app/Contents/_CodeSignature",
+      "Contents/Frameworks/Electron Helper (Plugin).app/Contents/_CodeSignature/CodeResources",
+      "Contents/Frameworks/Electron Helper (Renderer).app/Contents/_CodeSignature",
+      "Contents/Frameworks/Electron Helper (Renderer).app/Contents/_CodeSignature/CodeResources",
+      "Contents/Frameworks/Electron Helper.app/Contents/_CodeSignature",
+      "Contents/Frameworks/Electron Helper.app/Contents/_CodeSignature/CodeResources",
+      "Contents/Frameworks/Mantle.framework/Versions/A/_CodeSignature",
+      "Contents/Frameworks/Mantle.framework/Versions/A/_CodeSignature/CodeResources",
+      "Contents/Frameworks/ReactiveObjC.framework/Versions/A/_CodeSignature",
+      "Contents/Frameworks/ReactiveObjC.framework/Versions/A/_CodeSignature/CodeResources",
+      "Contents/Frameworks/Squirrel.framework/Versions/A/_CodeSignature",
+      "Contents/Frameworks/Squirrel.framework/Versions/A/_CodeSignature/CodeResources",
+      "Contents/Resources/app.asar",
+      "Contents/_CodeSignature",
+      "Contents/_CodeSignature/CodeResources"
+    ],
+    "addedDirectories": [
+      {
+        "parent": "Contents",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Framework.framework/Versions/A",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Helper (GPU).app/Contents",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Helper (Plugin).app/Contents",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Helper (Renderer).app/Contents",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Helper.app/Contents",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Mantle.framework/Versions/A",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/ReactiveObjC.framework/Versions/A",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Squirrel.framework/Versions/A",
+        "count": 1
+      }
+    ],
+    "directAdditions": [
+      {
+        "parent": "Contents",
+        "count": 1
+      },
+      {
+        "parent": "Contents/_CodeSignature",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Framework.framework/Versions/A",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Framework.framework/Versions/A/_CodeSignature",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Helper (GPU).app/Contents",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Helper (GPU).app/Contents/_CodeSignature",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Helper (Plugin).app/Contents",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Helper (Plugin).app/Contents/_CodeSignature",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Helper (Renderer).app/Contents",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Helper (Renderer).app/Contents/_CodeSignature",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Helper.app/Contents",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Electron Helper.app/Contents/_CodeSignature",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Mantle.framework/Versions/A",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Mantle.framework/Versions/A/_CodeSignature",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/ReactiveObjC.framework/Versions/A",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/ReactiveObjC.framework/Versions/A/_CodeSignature",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Squirrel.framework/Versions/A",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Frameworks/Squirrel.framework/Versions/A/_CodeSignature",
+        "count": 1
+      },
+      {
+        "parent": "Contents/Resources",
+        "count": 1
+      }
+    ],
+    "directoryLinkRule": "nlink equals 2 plus all immediate child entries, including files, directories, and links",
+    "originalDirectoryLinksChecked": 310,
+    "finalDirectoryLinksChecked": 319,
+    "acceptedLinkRuleProvenance": {
+      "rule": "nlink equals 2 plus all immediate child entries, including files, directories, and links",
+      "source": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-viewer-validation.noindex-1Dnywi/validation.mjs",
+        "bytes": 29015,
+        "sha256": "93071efacd4955869c2b3eb1bd29e696f072fa0761179b7901bcc77acdec0d1d"
+      },
+      "acceptance": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/owned-open-viewer-validation.noindex-1Dnywi/root-terminal-acceptance.json",
+        "bytes": 2204,
+        "sha256": "d5ccead24165684f565b95801522a2d8d0793201984f7eb351230bd8c0126711"
+      },
+      "oldR2RemainsFailed": true
+    },
+    "sourceFiles": [
+      {
+        "name": "package.json",
+        "bytes": 146,
+        "sha256": "95da58849da2a6b9771f1630749b6369e7bf405c125db030776f2657c2d48ac4"
+      },
+      {
+        "name": "main.cjs",
+        "bytes": 15830,
+        "sha256": "4617cf028e388cf1ed62fce9ea1cbd976dba82817f640dc04dc511d5338f98e9"
+      },
+      {
+        "name": "receiver.html",
+        "bytes": 1032,
+        "sha256": "ac729792c7b985af1d5da4e859ebbf6b9d94372d464c4530b5f827c9deaa6f53"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+✔ one immediate exact approval after file preparation authorizes the owned session (1.418666ms)
+✔ an otherwise fresh approval from before this copy was ready is refused (0.434459ms)
+✔ expired, future, differently scoped and undisclosed clipboard approvals are refused (0.681084ms)
+✔ the exact new alert in the owned view records a denial and keeps the row pending (43.893083ms)
+✔ the old alert fails before dispatch and an unrelated alert fails after dispatch (11.396875ms)
+✔ rejects a generic failure and conflicting success during the same interaction (8.861792ms)
+✔ both fixture successes still produce their exact results and a Paste error cannot count as selection denial (16.17325ms)
+✔ two matching visible alerts cannot qualify even if the duplicate appears after the wait (4.541875ms)
+✔ preserves an exact permission alert from the selection action without counting a read or Paste (0.536333ms)
+✔ a generic selection alert or contradictory success cannot be used to claim permission denial (0.707958ms)
+✔ a selected-text alert without a dispatched action or a matching receiver does not prove denial (0.135708ms)
+✔ both normal effects still require the existing exact result and teardown (0.097208ms)
+✔ one active run exclusively reserves the fixed receivers until its cleanup is complete (1.688792ms)
+✔ a foreign entry at the reservation location is left alone (0.469667ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 632.812

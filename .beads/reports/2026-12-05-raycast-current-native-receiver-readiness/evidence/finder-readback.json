@@ -1,0 +1,90 @@
+{
+  "schema": "tockteam-current-finder-file-readiness/v1",
+  "proof": {
+    "schema": "tockteam-finder-file-only-verification/v1",
+    "phase": "finder-files-verified",
+    "topic": "32f01ce59e6811c77a9e50c976c37986bf697ef2",
+    "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+    "sourceCommit": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+    "sourceProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/proof.json",
+      "bytes": 16964,
+      "sha256": "9ed2b71ae3c806d9a0cae18f7e44656a8f7e1dcbb24c9420f263eb1e0a7f88be",
+      "revision": "93ac6a176f499a32a37415913afcf37c83b71400"
+    },
+    "actionSourceProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-recovery/proof.json",
+      "bytes": 7253,
+      "sha256": "b160b0eeddca1d5ecd32dc6083e5cd3d62fdb06aff3d63d5e90e72f5b50839d4",
+      "revision": "2c6c78a1"
+    },
+    "signedBuildProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/proof.json",
+      "bytes": 5110,
+      "sha256": "db7f1f6b1210d901a472530d3f6f48465385ab96ba4d7a9076c9d2d7e142e022",
+      "revision": "fc40717d"
+    },
+    "signedCandidate": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/signed-package.json",
+      "bytes": 4058,
+      "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97",
+      "revision": "fc40717d",
+      "signatureVerified": true,
+      "appId": "ai.deepseek.tockteam-desktop"
+    },
+    "package": {
+      "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+      "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97",
+      "bytes": 4058,
+      "asarSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+      "bundleSha256": "8d2cf933ef3a01fdc9f3b91b183c35f4df9a004510987b0a2348b5a8807b2c98",
+      "helperSha256": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7"
+    },
+    "fixtureDigest": "971e563388ece6967685758779c203119e5fb06e2699a5f99a75ea178dbe58b4",
+    "sampleCount": 3,
+    "sourceAuthority": {
+      "changedSources": [
+        "src/launcher-user-raycast-fields.ts",
+        "src/user-raycast-action-panel.ts",
+        "src/user-raycast-date-renderer.ts",
+        "src/user-raycast-dropdown-icon-renderer.ts",
+        "src/user-raycast-empty-view-renderer.ts",
+        "src/user-raycast-field-popup.ts",
+        "src/user-raycast-grid-image-renderer.ts",
+        "src/user-raycast-list-accessory-renderer.ts",
+        "src/user-raycast-renderer.ts"
+      ],
+      "nativeSourceFiles": 8,
+      "nativeFilesUnchanged": true,
+      "finderReaderUnchanged": true,
+      "finderRequestUnchanged": true,
+      "processEntryUnchanged": true
+    },
+    "privateCopyStaged": false,
+    "approvalAsserted": false,
+    "appLaunched": false,
+    "finderAccessed": false
+  },
+  "refusals": [
+    {
+      "label": "Live mode without an operator terminal",
+      "status": 1,
+      "matched": "Fresh operator approval requires an interactive terminal"
+    },
+    {
+      "label": "Caller-supplied installation root",
+      "status": 1,
+      "matched": "Unknown option '--installation-reference-file'"
+    },
+    {
+      "label": "Old package digest",
+      "status": 1,
+      "matched": "Expected values to be strictly equal:[\\s\\S]*\\+ 'e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613'"
+    }
+  ],
+  "appLaunched": false,
+  "copyCreated": false,
+  "finderAccessed": false,
+  "liveApprovalUsed": false,
+  "signedCopyKept": true
+}

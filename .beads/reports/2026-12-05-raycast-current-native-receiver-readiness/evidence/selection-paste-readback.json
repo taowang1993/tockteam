@@ -1,0 +1,146 @@
+{
+  "schema": "tockteam-current-ordinary-selection-paste-readiness/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "runner": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/selection-paste/supervise-selection-paste.mjs",
+  "executionPrefix": [
+    "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node",
+    "--experimental-strip-types"
+  ],
+  "receiverOptions": [
+    "--p8-prepared",
+    "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/replacement-selection.noindex/prepared.json",
+    "--p8-prepared-sha256",
+    "3c62d0566ade8759d605c53a18c9e9788d3b3864883d4231f2dabafdc7906266",
+    "--p9-prepared",
+    "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/replacement-paste.noindex/prepared.json",
+    "--p9-prepared-sha256",
+    "bb535fd05e6c1309c36d154dad310a8b80ee52100cc95a7d29b3704e23293555"
+  ],
+  "filePreflightExit": 0,
+  "fileOnlyEvidence": {
+    "schema": "ordinary-installed-selection-paste-host-preflight/v3",
+    "sourceHead": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+    "privateCopyStaged": false,
+    "ordinaryBundleId": "ai.deepseek.tockteam-desktop",
+    "nativeFiles": [
+      {
+        "relativePath": "Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+        "bytes": 215280,
+        "sha256": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7"
+      },
+      {
+        "relativePath": "Contents/Resources/app.asar.unpacked/dist/user-raycast/clipboard-native.node",
+        "bytes": 184952,
+        "sha256": "9af0eea4a71847e0c03a9883e999971ccc6ff45d841f760af7d5ac7e82b104c8"
+      },
+      {
+        "relativePath": "Contents/Resources/app.asar.unpacked/dist/user-raycast/clipboard-preparer.mjs",
+        "bytes": 1450,
+        "sha256": "98dc15e6dd4cbf58766a2d1920dca25fe700473e3512175ca14a1049773b3f74"
+      }
+    ],
+    "sourceProofs": {
+      "sourceAndPackage": {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/proof.json",
+        "bytes": 16964,
+        "sha256": "9ed2b71ae3c806d9a0cae18f7e44656a8f7e1dcbb24c9420f263eb1e0a7f88be",
+        "revision": "93ac6a176f499a32a37415913afcf37c83b71400"
+      },
+      "signedBuild": {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/proof.json",
+        "bytes": 5110,
+        "sha256": "db7f1f6b1210d901a472530d3f6f48465385ab96ba4d7a9076c9d2d7e142e022",
+        "revision": "fc40717d"
+      }
+    },
+    "externalInputs": {
+      "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/selection-paste/replacement-receivers.json",
+      "sha256": "0194bf66c19ad92aa6a5c42eb28fb400a26b1ce15bceffc47034fc4c7fb322e6",
+      "selectionPrepared": "3c62d0566ade8759d605c53a18c9e9788d3b3864883d4231f2dabafdc7906266",
+      "pastePrepared": "bb535fd05e6c1309c36d154dad310a8b80ee52100cc95a7d29b3704e23293555"
+    },
+    "liveRunStillRequiresFreshApproval": true
+  },
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97",
+    "signatureVerified": true
+  },
+  "receivers": {
+    "selection": {
+      "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/replacement-selection.noindex/prepared.json",
+      "sha256": "3c62d0566ade8759d605c53a18c9e9788d3b3864883d4231f2dabafdc7906266",
+      "bundleId": "com.tockteam.ownedexternal.l62fwf",
+      "bundleSha256": "152249b3df423b5571f6471c91977a6c1dacee70449e35c9d2c229d780200f06",
+      "appPresent": true,
+      "launched": false
+    },
+    "paste": {
+      "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/replacement-paste.noindex/prepared.json",
+      "sha256": "bb535fd05e6c1309c36d154dad310a8b80ee52100cc95a7d29b3704e23293555",
+      "bundleId": "com.tockteam.ownedexternal.nlm9sl",
+      "bundleSha256": "28d5b432bad43001cca67ced3f9939884541ff7b9b300375bfd82a27df769719",
+      "appPresent": true,
+      "launched": false
+    }
+  },
+  "priorCases": {
+    "p8SelectionSucceeded": true,
+    "p8WrapperFailedBeforePaste": true,
+    "p9PasteAndReceiverReadbackSucceeded": true
+  },
+  "originalSignedAndReceiverIdentities": [
+    {
+      "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app",
+      "dev": 16777234,
+      "ino": 783491530,
+      "uid": 501,
+      "mode": 16877
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-L62FWf/owned-receiver/TockLauncher External Check.app",
+      "dev": 16777234,
+      "ino": 788217642,
+      "uid": 501,
+      "mode": 16877
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-nlM9sl/owned-receiver/TockLauncher External Check.app",
+      "dev": 16777234,
+      "ino": 788217641,
+      "uid": 501,
+      "mode": 16877
+    }
+  ],
+  "signedBundleVerified": true,
+  "clipboardReplacementDisclosurePreserved": true,
+  "refusals": [
+    {
+      "label": "Old pre-authorized invocation",
+      "exitCode": 1,
+      "refusal": "/Unknown option '--run-after-approval'/u"
+    },
+    {
+      "label": "Live mode without the staging flag",
+      "exitCode": 1,
+      "refusal": "/Run mode requires --stage-and-wait/u"
+    },
+    {
+      "label": "Caller-supplied installation root",
+      "exitCode": 1,
+      "refusal": "/Unknown option '--installation-root'/u"
+    },
+    {
+      "label": "Direct invocation without the process supervisor",
+      "exitCode": 1,
+      "refusal": "/A supervised one-use host is required/u"
+    }
+  ],
+  "privateInstallRootCountBeforeAndAfter": 208,
+  "installedCopyCreated": false,
+  "receiverCopyCreated": false,
+  "approvalAsserted": false,
+  "appLaunched": false,
+  "receiverLaunched": false,
+  "nativeCalls": false
+}

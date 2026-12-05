@@ -1,0 +1,204 @@
+{
+  "phase": "prepare-replacement-paste-receiver",
+  "configDigest": "34dbe548862c96cc817edf86e9e79d525f35db7e40e12a045349317a9f554384",
+  "worker": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/prepare-replacement-paste.mjs",
+  "workerSha256": "bdcb87c902686098212c27d8c4b421047544b3ae95bc7b3738472d63e4c53012",
+  "arguments": [],
+  "started": "2026-12-05T09:28:13.177Z",
+  "ended": "2026-12-05T09:28:25.393Z",
+  "folder": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/run-prepare-replacement-paste-receiver-Lu2RMJ",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-iA7tiz",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 25,
+  "actors": [
+    {
+      "pid": 40444,
+      "ppid": 40425,
+      "pgid": 40444,
+      "start": "Sat Dec  5 17:28:13 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 40450,
+      "ppid": 40444,
+      "pgid": 40444,
+      "start": "Sat Dec  5 17:28:13 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 40453,
+      "ppid": 40450,
+      "pgid": 40444,
+      "start": "Sat Dec  5 17:28:13 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 40458,
+      "ppid": 40453,
+      "pgid": 40444,
+      "start": "Sat Dec  5 17:28:13 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git"
+    },
+    {
+      "pid": 40552,
+      "ppid": 40450,
+      "pgid": 40444,
+      "start": "Sat Dec  5 17:28:17 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 40572,
+      "ppid": 40444,
+      "pgid": 40444,
+      "start": "Sat Dec  5 17:28:18 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 40574,
+      "ppid": 40572,
+      "pgid": 40444,
+      "start": "Sat Dec  5 17:28:18 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40583,
+      "ppid": 40572,
+      "pgid": 40583,
+      "start": "Sat Dec  5 17:28:18 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 40593,
+      "ppid": 40583,
+      "pgid": 40583,
+      "start": "Sat Dec  5 17:28:18 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 40646,
+      "ppid": 40572,
+      "pgid": 40444,
+      "start": "Sat Dec  5 17:28:19 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40666,
+      "ppid": 40583,
+      "pgid": 40583,
+      "start": "Sat Dec  5 17:28:20 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40699,
+      "ppid": 40583,
+      "pgid": 40583,
+      "start": "Sat Dec  5 17:28:20 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40724,
+      "ppid": 40583,
+      "pgid": 40583,
+      "start": "Sat Dec  5 17:28:20 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40754,
+      "ppid": 40583,
+      "pgid": 40583,
+      "start": "Sat Dec  5 17:28:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40785,
+      "ppid": 40583,
+      "pgid": 40583,
+      "start": "Sat Dec  5 17:28:21 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 40809,
+      "ppid": 40583,
+      "pgid": 40583,
+      "start": "Sat Dec  5 17:28:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40839,
+      "ppid": 40583,
+      "pgid": 40583,
+      "start": "Sat Dec  5 17:28:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40866,
+      "ppid": 40583,
+      "pgid": 40583,
+      "start": "Sat Dec  5 17:28:22 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40875,
+      "ppid": 40583,
+      "pgid": 40875,
+      "start": "Sat Dec  5 17:28:22 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 40897,
+      "ppid": 40583,
+      "pgid": 40583,
+      "start": "Sat Dec  5 17:28:22 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40917,
+      "ppid": 40583,
+      "pgid": 40583,
+      "start": "Sat Dec  5 17:28:22 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40993,
+      "ppid": 40572,
+      "pgid": 40444,
+      "start": "Sat Dec  5 17:28:23 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 41000,
+      "ppid": 40572,
+      "pgid": 40444,
+      "start": "Sat Dec  5 17:28:23 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 41011,
+      "ppid": 40572,
+      "pgid": 40444,
+      "start": "Sat Dec  5 17:28:24 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 41039,
+      "ppid": 40572,
+      "pgid": 40444,
+      "start": "Sat Dec  5 17:28:25 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/run-prepare-replacement-paste-receiver-Lu2RMJ/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/run-prepare-replacement-paste-receiver-Lu2RMJ/stderr.log"
+}

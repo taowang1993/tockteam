@@ -1,0 +1,163 @@
+{
+  "schema": "tockteam-current-finder-selection-paste-readiness/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "report": {
+    "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/report.md",
+    "bytes": 1037,
+    "sha256": "4ebff4ae3e57b0cee3ccd58f05d120f80fc1f97f0def15ef59fb8d81485ada32"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "bytes": 4058,
+    "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+  },
+  "predecessor": {
+    "finder": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/proof.json",
+      "bytes": 8769,
+      "sha256": "6e984b7415911876a5fa00f001f8996b6c34d96c873651787695a2754fd0bd58"
+    },
+    "selectionPaste": {
+      "path": ".beads/reports/2026-12-02-raycast-29422-finder-selection-paste-readiness/proof.json",
+      "bytes": 8769,
+      "sha256": "6e984b7415911876a5fa00f001f8996b6c34d96c873651787695a2754fd0bd58"
+    }
+  },
+  "processEvidence": {
+    "finder": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/finder-processes.json",
+      "bytes": 2561,
+      "sha256": "2813b4959980c03688cdfecded582fdc9b6e2d7f3937eccddfaec5d1a1c51f41"
+    },
+    "external": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/selection-paste-processes.json",
+      "bytes": 2431,
+      "sha256": "c68aac84c1cfe4b4d228a941bfbbdd2b6fef3e8853c11d7069214adbe335bcdf"
+    },
+    "selectionPreparation": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/selection-preparation-processes.json",
+      "bytes": 5621,
+      "sha256": "2ed35873dd3be1b632d5a8c8841354880815e565c349df5d67cdda5c937134bb"
+    },
+    "pastePreparation": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/paste-preparation-processes.json",
+      "bytes": 5171,
+      "sha256": "459c583d32790589d07ff2bc57cbbb27b0169a8f7839416620a69ca712e69ff8"
+    },
+    "initialFinder": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/initial-finder-processes.json",
+      "bytes": 2021,
+      "sha256": "3f8a3797750bf47f187dd28f17fa5260e6298d950edde11dc93ecc04a55bd738"
+    },
+    "initialExternal": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/initial-selection-paste-processes.json",
+      "bytes": 2777,
+      "sha256": "0b185abe4fb6dfc42ad001ae8d176fac8d153e74421df3577397f33f9629bd28"
+    }
+  },
+  "resultFiles": {
+    "finder": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/finder-readback.json",
+      "bytes": 3583,
+      "sha256": "2ba1ec2f26731b93aa61aed39f12c8df06223c3f9ef345851f0f393c2b4583ed"
+    },
+    "external": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/selection-paste-readback.json",
+      "bytes": 5770,
+      "sha256": "f37a961f0a495e18686e6a00344545138433dff350d3845fd2e06f1d5fd217f8"
+    },
+    "host": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/selection-paste-host.json",
+      "bytes": 8455,
+      "sha256": "62db158aa3a9a70780f341a7a7a634dd0f7a16707b8c70211726ee9ee585e6c9"
+    },
+    "selectedTextFixture": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/selection-receiver.json",
+      "bytes": 11009,
+      "sha256": "3c62d0566ade8759d605c53a18c9e9788d3b3864883d4231f2dabafdc7906266"
+    },
+    "pasteFixture": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/paste-receiver.json",
+      "bytes": 11009,
+      "sha256": "bb535fd05e6c1309c36d154dad310a8b80ee52100cc95a7d29b3704e23293555"
+    },
+    "bindings": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/rebuild-bindings.json",
+      "bytes": 1598,
+      "sha256": "5c25d49c50cf9190ef585e57061e1a834fb67c08bc45264d8d3c5ed271c446d9"
+    },
+    "receiverManifest": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/replacement-receivers.json",
+      "bytes": 5560,
+      "sha256": "0194bf66c19ad92aa6a5c42eb28fb400a26b1ce15bceffc47034fc4c7fb322e6"
+    },
+    "guards": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/focused-tests.txt",
+      "bytes": 1525,
+      "sha256": "f2c94e14f6c09bc6f62d5cee18b9e37a1bedb9c0a4b8cb2855edb8bf0b87bd11"
+    },
+    "scratchCleanup": {
+      "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/evidence/initial-scratch-cleanup.json",
+      "bytes": 495,
+      "sha256": "9405c0a14b4ac2d2a725e187168a8ea76fbafc8142cab0494d19ffa68b02a2c7"
+    }
+  },
+  "retainedInputs": {
+    "current": {
+      "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/current-native-kit-inputs.json",
+      "bytes": 10093,
+      "sha256": "657f4783190b0752a488d94729189387b781471a9e689e1f33b4fe52f2009dac"
+    },
+    "candidate": {
+      "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+      "bytes": 4058,
+      "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+    },
+    "finderRunner": {
+      "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/run-owned-finder-check.mjs",
+      "bytes": 50804,
+      "sha256": "b18e429fba10832afa742b0178c1c51e728ce14be8f30cc7b25c200942a76f76"
+    },
+    "selectionPasteRunner": {
+      "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/selection-paste/supervise-selection-paste.mjs",
+      "bytes": 41198,
+      "sha256": "e9c4aaf7de67e7e6671b13201689cf45dac07ac02e56f2573448f33aae8546e5"
+    },
+    "finderVerifier": {
+      "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/external/current-input-verifier.mjs",
+      "bytes": 19280,
+      "sha256": "8f71a2711bda2a0a625872ef4af0313761e5cf9fc30179266c2c9c664844e6d4"
+    },
+    "selectionPasteVerifier": {
+      "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/selection-paste/external/current-input-verifier.mjs",
+      "bytes": 16968,
+      "sha256": "73829c5804f8d9863a8c657e92dafd77f54d20fffde9f16cb95376ad8c2ebbc1"
+    },
+    "receiverManifest": {
+      "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/selection-paste/replacement-receivers.json",
+      "bytes": 5560,
+      "sha256": "0194bf66c19ad92aa6a5c42eb28fb400a26b1ce15bceffc47034fc4c7fb322e6"
+    }
+  },
+  "checks": {
+    "finderFixtures": 3,
+    "finderLaunchRefusals": 3,
+    "receiversVerified": 2,
+    "externalLaunchRefusals": 4,
+    "focusedTestsPassed": 14,
+    "nativeAssetsMatched": 3,
+    "previousReceiverExecutablesMissing": 2,
+    "liveApprovalsUsed": 0
+  },
+  "priorPermissionEvidence": {
+    "finder": "e6d7cd31",
+    "paste": "0cd76995",
+    "selection": "ac10815d"
+  },
+  "appLaunched": false,
+  "receiverLaunched": false,
+  "finderAccessed": false,
+  "clipboardTouched": false,
+  "liveAcceptance": false,
+  "wholeGoalComplete": false
+}

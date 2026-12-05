@@ -1,0 +1,92 @@
+{
+  "phase": "current-selection-paste-files",
+  "configDigest": "273d64ab3b591bf7b77edde1e06f047ff9e57148994b7f7cc0038b1c3e42a428",
+  "worker": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/verify-selection-paste-files.mjs",
+  "workerSha256": "a194c2fe710d2dabd956bed319d5662f26f3a180e36190a0554504202aabda95",
+  "arguments": [],
+  "started": "2026-12-05T09:23:45.918Z",
+  "ended": "2026-12-05T09:24:43.006Z",
+  "folder": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/run-current-selection-paste-files-l3s0Ul",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-JsuU5B",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 9,
+  "actors": [
+    {
+      "pid": 38723,
+      "ppid": 38691,
+      "pgid": 38723,
+      "start": "Sat Dec  5 17:23:45 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 38728,
+      "ppid": 38723,
+      "pgid": 38723,
+      "start": "Sat Dec  5 17:23:45 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 38738,
+      "ppid": 38723,
+      "pgid": 38723,
+      "start": "Sat Dec  5 17:23:46 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 38746,
+      "ppid": 38723,
+      "pgid": 38723,
+      "start": "Sat Dec  5 17:23:46 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 38754,
+      "ppid": 38723,
+      "pgid": 38723,
+      "start": "Sat Dec  5 17:23:47 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 38757,
+      "ppid": 38723,
+      "pgid": 38723,
+      "start": "Sat Dec  5 17:23:47 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 38764,
+      "ppid": 38757,
+      "pgid": 38723,
+      "start": "Sat Dec  5 17:23:47 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 38770,
+      "ppid": 38764,
+      "pgid": 38723,
+      "start": "Sat Dec  5 17:23:47 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 39022,
+      "ppid": 38764,
+      "pgid": 38723,
+      "start": "Sat Dec  5 17:24:16 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/run-current-selection-paste-files-l3s0Ul/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/run-current-selection-paste-files-l3s0Ul/stderr.log"
+}

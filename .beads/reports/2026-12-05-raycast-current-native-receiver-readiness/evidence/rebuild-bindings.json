@@ -1,0 +1,35 @@
+{
+  "schema": "tockteam-rebuilt-external-kit-binding/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "package": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97",
+    "bytes": 4058
+  },
+  "receiverRef": {
+    "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/selection-paste/replacement-receivers.json",
+    "bytes": 5560,
+    "sha256": "0194bf66c19ad92aa6a5c42eb28fb400a26b1ce15bceffc47034fc4c7fb322e6"
+  },
+  "signedInputVerifier": {
+    "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/selection-paste/external/current-input-verifier.mjs",
+    "bytes": 16968,
+    "sha256": "73829c5804f8d9863a8c657e92dafd77f54d20fffde9f16cb95376ad8c2ebbc1"
+  },
+  "supervisor": {
+    "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/selection-paste/supervise-selection-paste.mjs",
+    "bytes": 41198,
+    "sha256": "e9c4aaf7de67e7e6671b13201689cf45dac07ac02e56f2573448f33aae8546e5"
+  },
+  "config": {
+    "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/verified-current-selection-paste-files.json",
+    "bytes": 347,
+    "sha256": "19ff9909f1fa6fff8bcd5a3baa1dc112d9a2afe0cd54987387b5094f8f0d2c2e"
+  },
+  "viewer": {
+    "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/selection-paste/verify-selection-paste-files.mjs",
+    "bytes": 5190,
+    "sha256": "02dcebe0b6e57cbb68156dbd58d747f03f1abf866ada6f316e7c584f83f1f348"
+  },
+  "liveApprovalRequired": true
+}

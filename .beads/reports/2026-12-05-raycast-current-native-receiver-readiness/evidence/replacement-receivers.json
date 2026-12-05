@@ -1,0 +1,115 @@
+{
+  "schema": "tockteam-rebuilt-external-receivers/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "previousProduct": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "previousExecutablesMissing": true,
+  "oldReceiversPreserved": true,
+  "receivers": {
+    "selection": {
+      "prepared": {
+        "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/replacement-selection.noindex/prepared.json",
+        "bytes": 11009,
+        "sha256": "3c62d0566ade8759d605c53a18c9e9788d3b3864883d4231f2dabafdc7906266"
+      },
+      "bundleId": "com.tockteam.ownedexternal.l62fwf",
+      "bundleSha256": "152249b3df423b5571f6471c91977a6c1dacee70449e35c9d2c229d780200f06",
+      "app": "/private/tmp/raycast-packaged-desktop.noindex-L62FWf/owned-receiver/TockLauncher External Check.app",
+      "previousApp": "/private/tmp/raycast-packaged-desktop.noindex-QrzfKQ/owned-receiver/TockLauncher External Check.app",
+      "appLaunched": false,
+      "profileRoot": "/private/tmp/raycast-packaged-desktop.noindex-L62FWf",
+      "specSha256": "ac1049fd43b88df3910e5c3790a03d9cb0aae25f47a8f6d429212e54171e5813",
+      "producerSha256": "7b82571770f7b37a52c5aa946826c743fd7a68f1fc429ad8526458c01b23feeb",
+      "recipeMatchesPrevious": true,
+      "sourceFiles": [
+        {
+          "name": "package.json",
+          "bytes": 146,
+          "sha256": "95da58849da2a6b9771f1630749b6369e7bf405c125db030776f2657c2d48ac4"
+        },
+        {
+          "name": "main.cjs",
+          "bytes": 15830,
+          "sha256": "dd12a61ec889585de14ad4fe57850e115d4e8b1c1d09bdac219f2c78db422702"
+        },
+        {
+          "name": "receiver.html",
+          "bytes": 1032,
+          "sha256": "ac729792c7b985af1d5da4e859ebbf6b9d94372d464c4530b5f827c9deaa6f53"
+        }
+      ],
+      "recipe": {
+        "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/replacement-selection.noindex/prepare-receiver.mjs",
+        "bytes": 19852,
+        "sha256": "7b82571770f7b37a52c5aa946826c743fd7a68f1fc429ad8526458c01b23feeb"
+      },
+      "process": {
+        "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/run-prepare-replacement-selection-receiver-LooIfr/session.json",
+        "bytes": 5621,
+        "sha256": "2ed35873dd3be1b632d5a8c8841354880815e565c349df5d67cdda5c937134bb",
+        "phase": "prepare-replacement-selection-receiver",
+        "workerPath": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/prepare-replacement-selection.mjs",
+        "workerSha256": "53e4bb147c17e76c3318d40069c1bed407ffbe57770f75eee0d12adffe9615b1",
+        "actors": 28
+      },
+      "preparation": {
+        "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/replacement-selection.noindex/preparation-outer-result.json",
+        "bytes": 2063,
+        "sha256": "675f7ad164d8795dc2ac8b937a6ebd665f70b9a7f660f4833c10e54587743a21"
+      }
+    },
+    "paste": {
+      "prepared": {
+        "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/replacement-paste.noindex/prepared.json",
+        "bytes": 11009,
+        "sha256": "bb535fd05e6c1309c36d154dad310a8b80ee52100cc95a7d29b3704e23293555"
+      },
+      "bundleId": "com.tockteam.ownedexternal.nlm9sl",
+      "bundleSha256": "28d5b432bad43001cca67ced3f9939884541ff7b9b300375bfd82a27df769719",
+      "app": "/private/tmp/raycast-packaged-desktop.noindex-nlM9sl/owned-receiver/TockLauncher External Check.app",
+      "previousApp": "/private/tmp/raycast-packaged-desktop.noindex-wdQlfj/owned-receiver/TockLauncher External Check.app",
+      "appLaunched": false,
+      "profileRoot": "/private/tmp/raycast-packaged-desktop.noindex-nlM9sl",
+      "specSha256": "2deddd668546be6b5af246401bb0ebc9e9a144467c7c0ff382583d4a9f40b73d",
+      "producerSha256": "7b82571770f7b37a52c5aa946826c743fd7a68f1fc429ad8526458c01b23feeb",
+      "recipeMatchesPrevious": true,
+      "sourceFiles": [
+        {
+          "name": "package.json",
+          "bytes": 146,
+          "sha256": "95da58849da2a6b9771f1630749b6369e7bf405c125db030776f2657c2d48ac4"
+        },
+        {
+          "name": "main.cjs",
+          "bytes": 15830,
+          "sha256": "4617cf028e388cf1ed62fce9ea1cbd976dba82817f640dc04dc511d5338f98e9"
+        },
+        {
+          "name": "receiver.html",
+          "bytes": 1032,
+          "sha256": "ac729792c7b985af1d5da4e859ebbf6b9d94372d464c4530b5f827c9deaa6f53"
+        }
+      ],
+      "recipe": {
+        "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/replacement-paste.noindex/prepare-receiver.mjs",
+        "bytes": 19852,
+        "sha256": "7b82571770f7b37a52c5aa946826c743fd7a68f1fc429ad8526458c01b23feeb"
+      },
+      "process": {
+        "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/run-prepare-replacement-paste-receiver-Lu2RMJ/session.json",
+        "bytes": 5171,
+        "sha256": "459c583d32790589d07ff2bc57cbbb27b0169a8f7839416620a69ca712e69ff8",
+        "phase": "prepare-replacement-paste-receiver",
+        "workerPath": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/prepare-replacement-paste.mjs",
+        "workerSha256": "bdcb87c902686098212c27d8c4b421047544b3ae95bc7b3738472d63e4c53012",
+        "actors": 25
+      },
+      "preparation": {
+        "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/replacement-paste.noindex/preparation-outer-result.json",
+        "bytes": 2055,
+        "sha256": "d4e8a4f00e165990fdbb181abc9c88d34edac5542f845e8b6ef4a14ba7953fb6"
+      }
+    }
+  },
+  "appLaunched": false,
+  "nativeAcceptance": false
+}
