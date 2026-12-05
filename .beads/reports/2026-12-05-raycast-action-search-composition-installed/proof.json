@@ -1,0 +1,90 @@
+{
+  "schema": "tockteam-action-search-composition-installed-evidence/v1",
+  "date": "2026-12-05",
+  "product": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+  "clauses": [
+    48
+  ],
+  "signedProof": {
+    "path": ".beads/reports/2026-12-05-raycast-action-search-composition-signed/proof.json",
+    "bytes": 2252,
+    "sha256": "056ceec1e43ba08d88332734651279d8fb43eec5cc0a40c9b0394ef8960d5e64"
+  },
+  "scopedInstalledChecksPassed": true,
+  "actualMainPreloadAndFirstPartyWorker": true,
+  "markedTextAndCaretPreserved": true,
+  "parentQueryRestored": true,
+  "callbacks": {
+    "current": 1,
+    "parent": 1,
+    "previous": 0
+  },
+  "normalApplicationQuit": true,
+  "zeroFocusedWindows": true,
+  "originalOuterDeadlineInterruptedCleanup": true,
+  "cleanupRecovered": true,
+  "observedProcessesRetired": 221,
+  "protectedPathsMatched": 17846,
+  "linkHandlersMatchedBeforeAndAfter": true,
+  "linkHandlersDuringSampled": false,
+  "livePhysicalKeyboardVerified": false,
+  "fullInstalledReleaseAcceptance": false,
+  "wholeGoalComplete": false,
+  "evidence": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-installed/evidence/verified-cleanup.json",
+      "bytes": 3227,
+      "sha256": "b296c36ce5ded4312d33edb6f4c928863121d09f75a08ce6c884201396c88ba9"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-installed/evidence/installation-plan.json",
+      "bytes": 5593,
+      "sha256": "a90b1b575d92797d24641b1226c145252e206217023c9089209e0045ebb23593"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-installed/evidence/outer-deadline-processes.json.gz",
+      "bytes": 2659,
+      "sha256": "9653fbb07c439ddb4de6ded3689f8eccf7246e011e7b4f60329707d6ab4f9f66"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-installed/evidence/installed-checks-before-cleanup.json.gz",
+      "bytes": 3187,
+      "sha256": "4f9e60175365280bc2614488d475b12e282c9838ae1c1b6b8632d6f43d6632f1"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-installed/evidence/installed-phase-history.json",
+      "bytes": 4012,
+      "sha256": "58bf2e32e76cec4384f8f08d461cdcb09c69cf04fd874c56a0fc49cf81d685ad"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-installed/evidence/installed-bundle-readback.json",
+      "bytes": 506,
+      "sha256": "6acfba57ee513cf0517dcd8e520b62d535baaf0be5ccb326e1ca95c42d8d4a39"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-installed/evidence/detached-bundle-readback.json",
+      "bytes": 482,
+      "sha256": "e94499d13cb9606996df7b98c1de7d555450902757ea956902ab19858b10e98b"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-installed/evidence/protected-readback.json",
+      "bytes": 176,
+      "sha256": "407e03aad90100ba8933e6279674e3ba7921114b56f1f4ccf838568835236c85"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-installed/evidence/initial-preflight-recovery.json",
+      "bytes": 436,
+      "sha256": "947fe9cb82b9e5e35797d35c1a35ae546e57a0fcdd85f6b8b87e411270162ef1"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-installed/evidence/installed-action-ime-scene.mjs.gz",
+      "bytes": 2701,
+      "sha256": "ee3eac82f54b817a40fb170d6a05f7ab82c41c2d5a81fb834c69bab31a26b4d3"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-installed/evidence/installed-actions-composition.png",
+      "bytes": 473401,
+      "sha256": "62fec1cb05a8a73a65e7b0b63ca23c94c98d74e472c5d925511e3d0fc018d0b3"
+    }
+  ]
+}

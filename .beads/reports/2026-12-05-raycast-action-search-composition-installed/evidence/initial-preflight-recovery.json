@@ -1,0 +1,12 @@
+{
+  "failure": {
+    "path": "/private/var/tmp/tockteam-installed-action-ime.noindex-vVs6Do/run-installed-action-ime-b1BC8o/session.json",
+    "bytes": 1922,
+    "sha256": "c6b3df010d3bf515686701bd3e4f2c315e0494054aa7e46ca90ff85b4cbab832"
+  },
+  "stage": "refused the detached package before installing or launching",
+  "appSpawned": false,
+  "ownedGroupRetired": true,
+  "removedPrivateScratch": true,
+  "detachedAppPreserved": true
+}

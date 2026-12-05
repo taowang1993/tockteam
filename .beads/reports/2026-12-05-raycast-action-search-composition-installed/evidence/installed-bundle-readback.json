@@ -1,0 +1,18 @@
+{
+  "kind": "installed",
+  "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/Applications/TockTeam Desktop.app",
+  "identity": {
+    "dev": 16777234,
+    "ino": 774989144,
+    "uid": 501
+  },
+  "fingerprint": {
+    "schemaVersion": 1,
+    "sha256": "7de81ca185a80de3276e1952910f8423d997747be52be6639e8ead6956a2d977",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102571899
+  },
+  "matchesPreparedBundle": true
+}

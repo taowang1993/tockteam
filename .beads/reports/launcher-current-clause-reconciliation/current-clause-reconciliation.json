@@ -7866,6 +7866,21 @@
       ],
       "observation": "The signed Mac archive contains the renderer that preserved marked input and restored the parent search in Chromium. Two builds and all 3896 archive entry checks matched.",
       "limit": "Live installed keyboard acceptance and normal distribution signing remain open."
+    },
+    "current-installed-action-search-composition": {
+      "sourceRevision": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+      "tier": "installed-action-search-composition",
+      "status": "installed-subcases-verified-after-cleanup-recovery",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-action-search-composition-installed/proof.json",
+        "bytes": 3733,
+        "sha256": "cbba5c1f81ed7ae5ab3ef64709b25188ac775d18cee0ba45dc6bd73d1bdf7c84"
+      },
+      "clauses": [
+        48
+      ],
+      "observation": "The signed installation used its real extension worker to preserve composed text on update and restore the parent query after submenu removal. Both current actions were acknowledged, and the app quit normally.",
+      "limit": "Physical keyboard and coordinated installed release acceptance remain open."
     }
   },
   "clauses": [
@@ -11277,7 +11292,8 @@
       },
       "otherReceipts": [
         "current-action-search-ime-repaint",
-        "current-signed-action-search-ime-repaint"
+        "current-signed-action-search-ime-repaint",
+        "current-installed-action-search-composition"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -23184,6 +23200,20 @@
       "archiveMembersVerified": 3896,
       "currentInstalledAcceptance": false,
       "fullReleaseAccepted": false,
+      "wholeGoalComplete": false
+    },
+    "installedActionSearchComposition": {
+      "product": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-action-search-composition-installed/proof.json",
+        "bytes": 3733,
+        "sha256": "cbba5c1f81ed7ae5ab3ef64709b25188ac775d18cee0ba45dc6bd73d1bdf7c84"
+      },
+      "scopedInstalledChecksPassed": true,
+      "realWorkerCallbacksVerified": true,
+      "normalApplicationQuit": true,
+      "cleanupRecovered": true,
+      "physicalKeyboardAcceptance": false,
       "wholeGoalComplete": false
     }
   },

@@ -1,0 +1,98 @@
+[
+  {
+    "phase": "prepared",
+    "sequence": 1,
+    "recordedAt": "2026-12-05T02:10:46.252Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0001.json"
+  },
+  {
+    "phase": "initial-installation",
+    "sequence": 2,
+    "recordedAt": "2026-12-05T02:10:46.287Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0002.json"
+  },
+  {
+    "phase": "launch-1-bundle-validation",
+    "sequence": 3,
+    "recordedAt": "2026-12-05T02:15:13.675Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0003.json"
+  },
+  {
+    "phase": "launch-1-starting",
+    "sequence": 4,
+    "recordedAt": "2026-12-05T02:15:31.150Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0004.json"
+  },
+  {
+    "phase": "launch-1-ready",
+    "sequence": 5,
+    "recordedAt": "2026-12-05T02:15:57.345Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0005.json"
+  },
+  {
+    "phase": "installed-ime-open-owned-command",
+    "sequence": 6,
+    "recordedAt": "2026-12-05T02:15:57.385Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0006.json"
+  },
+  {
+    "phase": "installed-ime-refresh-actions-during-composition",
+    "sequence": 7,
+    "recordedAt": "2026-12-05T02:15:57.708Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0007.json"
+  },
+  {
+    "phase": "installed-ime-remove-active-submenu",
+    "sequence": 8,
+    "recordedAt": "2026-12-05T02:15:58.058Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0008.json"
+  },
+  {
+    "phase": "launch-1-quitting",
+    "sequence": 9,
+    "recordedAt": "2026-12-05T02:15:58.665Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0009.json"
+  },
+  {
+    "phase": "launch-1-stopped",
+    "sequence": 10,
+    "recordedAt": "2026-12-05T02:15:59.012Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0010.json"
+  },
+  {
+    "phase": "cleanup-stop-processes",
+    "sequence": 11,
+    "recordedAt": "2026-12-05T02:15:59.081Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0011.json"
+  },
+  {
+    "phase": "cleanup-settle-installation",
+    "sequence": 12,
+    "recordedAt": "2026-12-05T02:15:59.081Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0012.json"
+  },
+  {
+    "phase": "cleanup-remove-owned-copies",
+    "sequence": 13,
+    "recordedAt": "2026-12-05T02:15:59.133Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0013.json"
+  },
+  {
+    "phase": "operator-interrupted-SIGTERM",
+    "sequence": 14,
+    "recordedAt": "2026-12-05T02:16:36.180Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0014.json"
+  },
+  {
+    "phase": "cleanup-source-payload-validation",
+    "sequence": 15,
+    "recordedAt": "2026-12-05T02:16:36.197Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0015.json"
+  },
+  {
+    "phase": "cleanup-source-bundle-validation",
+    "sequence": 16,
+    "recordedAt": "2026-12-05T02:16:36.215Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-B5JGVu/transition.noindex/proof-phase-0016.json"
+  }
+]
