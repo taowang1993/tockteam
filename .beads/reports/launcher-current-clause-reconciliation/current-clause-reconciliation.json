@@ -7985,6 +7985,38 @@
       },
       "observation": "All fifteen controlled command receipts have separate boot, render, action and effect records for the current signed archive.",
       "limit": "Physical, guarded Desktop, ordinary native, provider and distribution acceptance remain open."
+    },
+    "current-signed-fallback-mask-pixels-d7": {
+      "sourceRevision": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+      "clauses": [
+        110,
+        111
+      ],
+      "tier": "signed-browser-pixel-fixture",
+      "status": "verified-listed-scenes",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-current-fallback-mask-pixels/proof.json",
+        "bytes": 2127,
+        "sha256": "2eeec57f404cf23fa93ca0f76f8700acb5938c75d6dbcb03fa00636c0ad814e2"
+      },
+      "observation": "21 dark/light/dark paints across seven positions, including 14 failed Chromium decodes, seven unclipped controls and retained focus.",
+      "limit": "Native and human appearance acceptance remain open."
+    },
+    "current-source-artwork-warning-recovery": {
+      "sourceRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "clauses": [
+        110,
+        111
+      ],
+      "tier": "source-and-browser-regression",
+      "status": "verified-scoped-regression",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-recovery/proof.json",
+        "bytes": 7253,
+        "sha256": "b160b0eeddca1d5ecd32dc6083e5cd3d62fdb06aff3d63d5e90e72f5b50839d4"
+      },
+      "observation": "The remaining artwork alert stays visible after either peer recovers. The signed baseline lost the alert in the controlled comparison. All 282 focused tests passed.",
+      "limit": "Signed packaging of the fix, installed verification, and full appearance acceptance remain open."
     }
   },
   "clauses": [
@@ -16428,7 +16460,9 @@
         "dark-artwork-projection-regression-corrected",
         "current-d9fd-source-citations",
         "current-artwork-appearance-recovery",
-        "current-artwork-recovery-mac-release"
+        "current-artwork-recovery-mac-release",
+        "current-signed-fallback-mask-pixels-d7",
+        "current-source-artwork-warning-recovery"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16544,7 +16578,9 @@
         "current-c6c4-signed-action-icon-and-inactive-installed",
         "current-c6c4-source-and-citation-release-evidence",
         "current-artwork-appearance-recovery",
-        "current-artwork-recovery-mac-release"
+        "current-artwork-recovery-mac-release",
+        "current-signed-fallback-mask-pixels-d7",
+        "current-source-artwork-warning-recovery"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -23480,5 +23516,24 @@
     "referenceLinks": 629,
     "citations": 510,
     "namedCurrentPasses": 250
+  },
+  "artworkMaskAndRecoveryAmendment": {
+    "date": "2026-12-05",
+    "unchangedTrackerLeafCount": 18,
+    "signedProduct": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+    "currentSource": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+    "body": "The original signed renderer passed the targeted fallback tint and mask check. The new source fixes warning ownership across artwork consumers. Packaging and full appearance acceptance remain open.",
+    "proofs": [
+      {
+        "path": ".beads/reports/2026-12-05-raycast-current-fallback-mask-pixels/proof.json",
+        "bytes": 2127,
+        "sha256": "2eeec57f404cf23fa93ca0f76f8700acb5938c75d6dbcb03fa00636c0ad814e2"
+      },
+      {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-recovery/proof.json",
+        "bytes": 7253,
+        "sha256": "b160b0eeddca1d5ecd32dc6083e5cd3d62fdb06aff3d63d5e90e72f5b50839d4"
+      }
+    ]
   }
 }

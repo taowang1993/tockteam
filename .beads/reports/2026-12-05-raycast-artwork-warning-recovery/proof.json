@@ -1,0 +1,222 @@
+{
+  "schema": "tockteam-artwork-warning-recovery/v1",
+  "source": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "signedComparisonProduct": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "clauses": [
+    110,
+    111
+  ],
+  "tracker": "tockteam-qwzg.8.4",
+  "files": [
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "bytes": 159407,
+      "sha256": "4884486de198e867e740e81b7c026a6369fc0930509d7f44e386710424373bfb"
+    },
+    {
+      "path": "tests/user-raycast-detail-images-renderer.test.ts",
+      "bytes": 22567,
+      "sha256": "fc01652892ff68b10bb723e98eb86dac9a535b8991c48bac8c62dcdcf1fb8ffe"
+    }
+  ],
+  "focusedTestCommand": "node --test --test-name-pattern=\"recovering Detail artwork leaves\" tests/user-raycast-detail-images-renderer.test.ts",
+  "rawTestLogs": [
+    {
+      "path": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/red.tap",
+      "bytes": 1267,
+      "sha256": "aa5bef455d7d5df543929e1f5e851456a936bfbe0b765df84cff5fc835c9a6c5"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/green.tap",
+      "bytes": 368,
+      "sha256": "24b883a9e0baf6fd97783d23ba6b15de28764a646255d61e0d6b5cd5f03b2d88"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/focused-complete.tap",
+      "bytes": 73637,
+      "sha256": "444a89356353b5dbcf6773e1f608ef8e93150c45bc54a22936c32fb091997b21"
+    }
+  ],
+  "testFiles": 19,
+  "focusedPasses": 282,
+  "originalRegressionFailed": true,
+  "restoredWarningAndFocus": true,
+  "browserFixture": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-chromium.noindex-bQ4r6N/warning-browser.test.mjs",
+    "bytes": 14969,
+    "sha256": "e1f16250b27d00c7eca0cfca75d0a7350531d2a21d3d734cf3fb863facbf0c35"
+  },
+  "signedRendererSha256": "6233b8e107e6c136f034fe9e0d2eafa26c00be9e0692ae88491ef740ef7d3998",
+  "fixedBrowserBundleSha256": "c3352ac99d11f1675cbdc8f0ae94eb16d67a3096a21f485122760d2f1fb957ce",
+  "screenshot": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-warning-recovery/evidence/recovered-action-warning.png",
+    "bytes": 707448,
+    "sha256": "47eec5ff0ffe81c2051264c03a538c31da67fba0e7472a597873f7d14ad86a47"
+  },
+  "comparisonSummary": [
+    {
+      "variant": "released-renderer",
+      "dark": {
+        "focus": true,
+        "role": "alert",
+        "text": "This action icon cannot be displayed.",
+        "actionError": true,
+        "detailError": true,
+        "mode": "dark",
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "skin": null
+      },
+      "light": {
+        "focus": true,
+        "role": "status",
+        "text": "",
+        "actionError": false,
+        "detailError": true,
+        "mode": "light",
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "skin": null
+      },
+      "repaired": {
+        "focus": true,
+        "role": "status",
+        "text": "",
+        "actionError": false,
+        "detailError": false,
+        "mode": "light",
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "skin": null
+      },
+      "png": null
+    },
+    {
+      "variant": "source-fixed-renderer",
+      "dark": {
+        "focus": true,
+        "role": "alert",
+        "text": "This action icon cannot be displayed.",
+        "actionError": true,
+        "detailError": true,
+        "mode": "dark",
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "skin": null
+      },
+      "light": {
+        "focus": true,
+        "role": "alert",
+        "text": "Some Detail metadata could not be displayed.",
+        "actionError": false,
+        "detailError": true,
+        "mode": "light",
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "skin": null
+      },
+      "repaired": {
+        "focus": true,
+        "role": "status",
+        "text": "",
+        "actionError": false,
+        "detailError": false,
+        "mode": "light",
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "skin": null
+      },
+      "png": {
+        "sha256": "47eec5ff0ffe81c2051264c03a538c31da67fba0e7472a597873f7d14ad86a47",
+        "width": 3024,
+        "height": 1898,
+        "path": "recovered-action-warning.png"
+      }
+    }
+  ],
+  "sourceActorsRetired": 73,
+  "browserActorsRetired": 12,
+  "sourceRuntime": {
+    "path": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/run-artwork-feedback-source-IwZ6y0/session.json",
+    "bytes": 13861,
+    "sha256": "ecb35c34b8fa99a6809363292d887031e5528cd236f9a50914dfc2978c2a4f2c"
+  },
+  "browserRuntime": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-chromium.noindex-bQ4r6N/run-artwork-warning-hwF4qI/session.json",
+    "bytes": 4079,
+    "sha256": "6bd2f95c3354065e500a6681f30aa1b999cbef60b1705d9aa1621383d4c9a57d"
+  },
+  "signedCandidateWithFix": false,
+  "nativeOrHumanAcceptanceVerified": false,
+  "wholeGoalComplete": false,
+  "receipts": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-recovery/report.md",
+      "bytes": 1205,
+      "sha256": "8646e0eb417b5477094d8468073d0d2c1256044a75ea05e05603a5c16df906a3"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-recovery/evidence/before.tap",
+      "bytes": 1259,
+      "sha256": "7ee6ac11930c4094627a58712d2c16fc69489757b318db56ce4c47a2cf2ef7b3"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-recovery/evidence/after.tap",
+      "bytes": 368,
+      "sha256": "24b883a9e0baf6fd97783d23ba6b15de28764a646255d61e0d6b5cd5f03b2d88"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-recovery/evidence/focused.tap",
+      "bytes": 73637,
+      "sha256": "444a89356353b5dbcf6773e1f608ef8e93150c45bc54a22936c32fb091997b21"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-recovery/evidence/browser-build.txt",
+      "bytes": 83,
+      "sha256": "30bb30624e3367b8927f2128518c99e409e374740e421c1b8e7f06c3b592f790"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-recovery/evidence/chromium.tap",
+      "bytes": 361,
+      "sha256": "d9917ee16acfa57ef7418540e3829b37f6ddb6bc539989083211f5cdba14aa02"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-recovery/evidence/chromium.json",
+      "bytes": 3478,
+      "sha256": "ab85aa8c65c9b551d15e65f95afcc748551a26dbcc42d79baa45b80867aa0241"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-recovery/evidence/source-processes.json",
+      "bytes": 13861,
+      "sha256": "ecb35c34b8fa99a6809363292d887031e5528cd236f9a50914dfc2978c2a4f2c"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-recovery/evidence/browser-processes.json",
+      "bytes": 4079,
+      "sha256": "6bd2f95c3354065e500a6681f30aa1b999cbef60b1705d9aa1621383d4c9a57d"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-recovery/evidence/recovered-action-warning.png",
+      "bytes": 707448,
+      "sha256": "47eec5ff0ffe81c2051264c03a538c31da67fba0e7472a597873f7d14ad86a47"
+    }
+  ]
+}

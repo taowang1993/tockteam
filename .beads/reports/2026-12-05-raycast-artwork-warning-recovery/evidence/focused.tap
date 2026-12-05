@@ -1,0 +1,1791 @@
+TAP version 13
+# Subtest: direct Action image packets reject forged rendering, orphan tint, and incomplete sources
+ok 1 - direct Action image packets reject forged rendering, orphan tint, and incomplete sources
+  ---
+  duration_ms: 5276.566917
+  type: 'test'
+  ...
+# Owned valid action-image process group: 20721
+# Stopped valid action-image process group: 20721
+# Owned template packet control process group: 20785
+# Stopped template packet control process group: 20785
+# Owned private-rendering action-image process group: 20799
+# Stopped private-rendering action-image process group: 20799
+# Owned orphan-tint action-image process group: 20814
+# Stopped orphan-tint action-image process group: 20814
+# Owned incomplete-source action-image process group: 20829
+# Stopped incomplete-source action-image process group: 20829
+# Owned host-http action-image process group: 20843
+# Stopped host-http action-image process group: 20843
+# Owned host-svg action-image process group: 20858
+# Stopped host-svg action-image process group: 20858
+# Owned host-rendering-mode action-image process group: 20872
+# Stopped host-rendering-mode action-image process group: 20872
+# Removed action boundary fixture root: /private/var/tmp/tockteam-artwork-release-phase.noindex-LOdV0d/tockteam-raycast-action-images-boundary-YX4IWU
+# Subtest: public Action icons enforce the resolved image budget across rerenders
+ok 2 - public Action icons enforce the resolved image budget across rerenders
+  ---
+  duration_ms: 649.448875
+  type: 'test'
+  ...
+# Owned two-action budget control process group: 20889
+# Stopped two-action budget control process group: 20889
+# Owned four-action over-budget process group: 20903
+# Stopped four-action over-budget process group: 20903
+# Removed action image-budget fixture root: /private/var/tmp/tockteam-artwork-release-phase.noindex-LOdV0d/tockteam-raycast-action-images-boundary-HPJX9p
+# Subtest: collection, Detail, and Form action icons render as decorative contained artwork without changing action semantics
+ok 3 - collection, Detail, and Form action icons render as decorative contained artwork without changing action semantics
+  ---
+  duration_ms: 103.482583
+  type: 'test'
+  ...
+# Subtest: action icon template and tint follow all eight theme palettes while the focused action stays in place
+ok 4 - action icon template and tint follow all eight theme palettes while the focused action stays in place
+  ---
+  duration_ms: 51.503084
+  type: 'test'
+  ...
+# Subtest: an action icon shows its healthy appearance after an image error in the same command
+ok 5 - an action icon shows its healthy appearance after an image error in the same command
+  ---
+  duration_ms: 12.226125
+  type: 'test'
+  ...
+# Subtest: action icon fallback survives palette changes and stale decode errors after appearance, patch, and disposal
+ok 6 - action icon fallback survives palette changes and stale decode errors after appearance, patch, and disposal
+  ---
+  duration_ms: 14.154959
+  type: 'test'
+  ...
+# Subtest: malformed action image packets fail locally, recover on a valid patch, and preserve separately owned feedback
+ok 7 - malformed action image packets fail locally, recover on a valid patch, and preserve separately owned feedback
+  ---
+  duration_ms: 34.862833
+  type: 'test'
+  ...
+# Subtest: the permitted template rendering mode accepts valid raster image resources
+ok 8 - the permitted template rendering mode accepts valid raster image resources
+  ---
+  duration_ms: 13.973667
+  type: 'test'
+  ...
+# Subtest: valid icon recovery does not clear identical feedback owned by an unrelated action outcome
+ok 9 - valid icon recovery does not clear identical feedback owned by an unrelated action outcome
+  ---
+  duration_ms: 8.945833
+  type: 'test'
+  ...
+# Subtest: action icons work with toolbar and selected Detail buttons, click and shortcut outcomes, and pending recovery
+ok 10 - action icons work with toolbar and selected Detail buttons, click and shortcut outcomes, and pending recovery
+  ---
+  duration_ms: 22.556458
+  type: 'test'
+  ...
+# Subtest: Cmd+K opens current actions with fuzzy title search, sections and all actions beyond the old footer limit
+ok 11 - Cmd+K opens current actions with fuzzy title search, sections and all actions beyond the old footer limit
+  ---
+  duration_ms: 79.771083
+  type: 'test'
+  ...
+# Subtest: Cmd+K belongs to the action panel and Return keeps the first Detail action as the primary action
+ok 12 - Cmd+K belongs to the action panel and Return keeps the first Detail action as the primary action
+  ---
+  duration_ms: 17.868292
+  type: 'test'
+  ...
+# Subtest: the panel reaches later selected-row and global actions but excludes hidden or unselected Detail actions
+ok 13 - the panel reaches later selected-row and global actions but excludes hidden or unselected Detail actions
+  ---
+  duration_ms: 14.289625
+  type: 'test'
+  ...
+# Subtest: Enter from collection search uses the same primary action as the panel when the row has no actions
+    # Subtest: List skips hidden row Detail
+    ok 1 - List skips hidden row Detail
+      ---
+      duration_ms: 11.635583
+      type: 'test'
+      ...
+    # Subtest: Grid falls back to the collection action
+    ok 2 - Grid falls back to the collection action
+      ---
+      duration_ms: 11.089667
+      type: 'test'
+      ...
+    # Subtest: List uses visible row Detail before the collection action
+    ok 3 - List uses visible row Detail before the collection action
+      ---
+      duration_ms: 12.043167
+      type: 'test'
+      ...
+    1..3
+ok 14 - Enter from collection search uses the same primary action as the panel when the row has no actions
+  ---
+  duration_ms: 35.130208
+  type: 'test'
+  ...
+# Subtest: choosing a panel action keeps focus in a pushed Detail when disabling the active control would blur it
+    # Subtest: Enter in Search Actions
+    ok 1 - Enter in Search Actions
+      ---
+      duration_ms: 10.762709
+      type: 'test'
+      ...
+    # Subtest: focused option click
+    ok 2 - focused option click
+      ---
+      duration_ms: 9.771375
+      type: 'test'
+      ...
+    1..2
+ok 15 - choosing a panel action keeps focus in a pushed Detail when disabling the active control would blur it
+  ---
+  duration_ms: 20.797125
+  type: 'test'
+  ...
+# Subtest: a form offers Actions only when it adds a choice beyond the primary button
+ok 16 - a form offers Actions only when it adds a choice beyond the primary button
+  ---
+  duration_ms: 13.3195
+  type: 'test'
+  ...
+# Subtest: a form with only a submenu can open it before its children arrive
+ok 17 - a form with only a submenu can open it before its children arrive
+  ---
+  duration_ms: 13.706666
+  type: 'test'
+  ...
+# Subtest: the primary Form button shows the platform submit keys and keeps its declared shortcut
+    # Subtest: macOS
+    ok 1 - macOS
+      ---
+      duration_ms: 9.275125
+      type: 'test'
+      ...
+    # Subtest: Windows
+    ok 2 - Windows
+      ---
+      duration_ms: 7.845083
+      type: 'test'
+      ...
+    1..2
+ok 18 - the primary Form button shows the platform submit keys and keeps its declared shortcut
+  ---
+  duration_ms: 17.330666
+  type: 'test'
+  ...
+# Subtest: a fieldless form can run its primary action from the focused command
+ok 19 - a fieldless form can run its primary action from the focused command
+  ---
+  duration_ms: 9.185375
+  type: 'test'
+  ...
+# Subtest: a fieldless Form keeps an explicit submit-key binding on its actual action
+ok 20 - a fieldless Form keeps an explicit submit-key binding on its actual action
+  ---
+  duration_ms: 8.064209
+  type: 'test'
+  ...
+# Subtest: the submit keys stay with the focused Form when a sibling declares them explicitly
+ok 21 - the submit keys stay with the focused Form when a sibling declares them explicitly
+  ---
+  duration_ms: 12.247541
+  type: 'test'
+  ...
+# Subtest: a field submits only for its exact platform shortcut
+    # Subtest: MacIntel
+    ok 1 - MacIntel
+      ---
+      duration_ms: 8.912958
+      type: 'test'
+      ...
+    # Subtest: Win32
+    ok 2 - Win32
+      ---
+      duration_ms: 9.0585
+      type: 'test'
+      ...
+    1..2
+ok 22 - a field submits only for its exact platform shortcut
+  ---
+  duration_ms: 18.1975
+  type: 'test'
+  ...
+# Subtest: Form actions beyond sixteen use the existing form submission and drain the field edit first
+ok 23 - Form actions beyond sixteen use the existing form submission and drain the field edit first
+  ---
+  duration_ms: 9.393459
+  type: 'test'
+  ...
+# Subtest: date actions keep their owned picker in the panel and send its chosen value through the existing action
+ok 24 - date actions keep their owned picker in the panel and send its chosen value through the existing action
+  ---
+  duration_ms: 19.880542
+  type: 'test'
+  ...
+# Subtest: canceling a date picker in filtered Actions returns focus to the result
+ok 25 - canceling a date picker in filtered Actions returns focus to the result
+  ---
+  duration_ms: 10.849625
+  type: 'test'
+  ...
+# Subtest: retiring the command removes its action choices while keeping the final Detail snapshot
+ok 26 - retiring the command removes its action choices while keeping the final Detail snapshot
+  ---
+  duration_ms: 6.766958
+  type: 'test'
+  ...
+# Subtest: moving focus outside dismisses the panel and leaves the new input and Cocoa editing in control
+ok 27 - moving focus outside dismisses the panel and leaves the new input and Cocoa editing in control
+  ---
+  duration_ms: 6.183709
+  type: 'test'
+  ...
+# Subtest: panel results keep action artwork, destructive styling and shortcut hints through appearance and filtering
+ok 28 - panel results keep action artwork, destructive styling and shortcut hints through appearance and filtering
+  ---
+  duration_ms: 15.225875
+  type: 'test'
+  ...
+# Subtest: untinted destructive action symbols use the themed warning color
+ok 29 - untinted destructive action symbols use the themed warning color
+  ---
+  duration_ms: 30.752333
+  type: 'test'
+  ...
+# Subtest: changing action search retires its open date picker and its old Apply control
+ok 30 - changing action search retires its open date picker and its old Apply control
+  ---
+  duration_ms: 11.365584
+  type: 'test'
+  ...
+# Subtest: action list semantics keep named option groups and announce No Results outside the listbox
+ok 31 - action list semantics keep named option groups and announce No Results outside the listbox
+  ---
+  duration_ms: 10.824042
+  type: 'test'
+  ...
+# Subtest: filtering or dismissing a failed panel icon clears only feedback still owned by that icon
+ok 32 - filtering or dismissing a failed panel icon clears only feedback still owned by that icon
+  ---
+  duration_ms: 12.160625
+  type: 'test'
+  ...
+# Subtest: List and Grid show the declared search hint without losing drafts or treating it as HTML
+ok 33 - List and Grid show the declared search hint without losing drafts or treating it as HTML
+  ---
+  duration_ms: 85.173458
+  type: 'test'
+  ...
+# Subtest: List and Grid expose collection-wide actions even without rows and preserve pending acknowledgements
+ok 34 - List and Grid expose collection-wide actions even without rows and preserve pending acknowledgements
+  ---
+  duration_ms: 26.032292
+  type: 'test'
+  ...
+# Subtest: Grid displays declared columns and tile aspect ratios rather than a vertical list
+ok 35 - Grid displays declared columns and tile aspect ratios rather than a vertical list
+  ---
+  duration_ms: 10.293542
+  type: 'test'
+  ...
+# Subtest: Grid sections override root geometry and use their declared content insets
+ok 36 - Grid sections override root geometry and use their declared content insets
+  ---
+  duration_ms: 10.177458
+  type: 'test'
+  ...
+# Subtest: Grid defaults, legacy item sizes and invalid geometry remain bounded while List layout stays unchanged
+ok 37 - Grid defaults, legacy item sizes and invalid geometry remain bounded while List layout stays unchanged
+  ---
+  duration_ms: 13.889833
+  type: 'test'
+  ...
+# Subtest: Grid selection follows visual rows and horizontal keys while preserving search-caret and modified-key ownership
+ok 38 - Grid selection follows visual rows and horizontal keys while preserving search-caret and modified-key ownership
+  ---
+  duration_ms: 17.518833
+  type: 'test'
+  ...
+# Subtest: Grid keyboard geometry follows each section and the actually displayed rows across finite pages and mounted Back
+ok 39 - Grid keyboard geometry follows each section and the actually displayed rows across finite pages and mounted Back
+  ---
+  duration_ms: 31.767167
+  type: 'test'
+  ...
+# Subtest: List retains single-row selection and leaves modified editor keys untouched
+ok 40 - List retains single-row selection and leaves modified editor keys untouched
+  ---
+  duration_ms: 9.123458
+  type: 'test'
+  ...
+# Subtest: native List and Grid filtering matches title, subtitle and keywords while preserving search focus and caret
+ok 41 - native List and Grid filtering matches title, subtitle and keywords while preserving search focus and caret
+  ---
+  duration_ms: 20.838375
+  type: 'test'
+  ...
+# Subtest: custom filtering retains extension results while explicit native filtering and empty states are truthful
+ok 42 - custom filtering retains extension results while explicit native filtering and empty states are truthful
+  ---
+  duration_ms: 7.33075
+  type: 'test'
+  ...
+# Subtest: matching sections disappear when empty, rank by matching items, and can preserve their declared order
+ok 43 - matching sections disappear when empty, rank by matching items, and can preserve their declared order
+  ---
+  duration_ms: 7.311
+  type: 'test'
+  ...
+# Subtest: bounded result pages reach later items without lifting projection limits and retire their old action handles
+ok 44 - bounded result pages reach later items without lifting projection limits and retire their old action handles
+  ---
+  duration_ms: 16.285708
+  type: 'test'
+  ...
+# Subtest: paging focuses the first selected item when the next paging control is outside the viewport
+ok 45 - paging focuses the first selected item when the next paging control is outside the viewport
+  ---
+  duration_ms: 42.478042
+  type: 'test'
+  ...
+# Subtest: returning to a mounted collection restores its page while a new screen or new query starts at the beginning
+ok 46 - returning to a mounted collection restores its page while a new screen or new query starts at the beginning
+  ---
+  duration_ms: 13.507667
+  type: 'test'
+  ...
+# Subtest: pending collection actions disable editing and re-enable new projected controls after their owned outcome
+ok 47 - pending collection actions disable editing and re-enable new projected controls after their owned outcome
+  ---
+  duration_ms: 7.878083
+  type: 'test'
+  ...
+# Subtest: a clipped command reports its finite compatibility limit rather than promising all results
+ok 48 - a clipped command reports its finite compatibility limit rather than promising all results
+  ---
+  duration_ms: 5.888791
+  type: 'test'
+  ...
+# Subtest: selected item IDs, clicks and filtered row identity changes report the visible selection and null without stealing search focus
+ok 49 - selected item IDs, clicks and filtered row identity changes report the visible selection and null without stealing search focus
+  ---
+  duration_ms: 12.899125
+  type: 'test'
+  ...
+# Subtest: keyboard selection reaches later pages and a mounted screen restores its selected item and page
+ok 50 - keyboard selection reaches later pages and a mounted screen restores its selected item and page
+  ---
+  duration_ms: 16.346625
+  type: 'test'
+  ...
+# Subtest: a selected item arriving after an empty frame applies its original ID seed, and changed IDs select their matching row
+ok 51 - a selected item arriving after an empty frame applies its original ID seed, and changed IDs select their matching row
+  ---
+  duration_ms: 6.419458
+  type: 'test'
+  ...
+# Subtest: List and Grid keep the latest keyboard selection when an older callback echoes its item
+ok 52 - List and Grid keep the latest keyboard selection when an older callback echoes its item
+  ---
+  duration_ms: 19.888209
+  type: 'test'
+  ...
+# Subtest: page boundaries stay disabled after owned patches and action pending recovery
+ok 53 - page boundaries stay disabled after owned patches and action pending recovery
+  ---
+  duration_ms: 13.317
+  type: 'test'
+  ...
+# Subtest: selection backlog stops at 32 accepted callbacks and re-enables search without dropping them
+ok 54 - selection backlog stops at 32 accepted callbacks and re-enables search without dropping them
+  ---
+  duration_ms: 60.994458
+  type: 'test'
+  ...
+# Subtest: focused rows keep keyboard focus across selection and owned patches
+ok 55 - focused rows keep keyboard focus across selection and owned patches
+  ---
+  duration_ms: 7.157083
+  type: 'test'
+  ...
+# Subtest: selection failures are visible and acknowledged callbacks finish before item actions
+ok 56 - selection failures are visible and acknowledged callbacks finish before item actions
+  ---
+  duration_ms: 8.640583
+  type: 'test'
+  ...
+# Subtest: the collection stylesheet preserves the selected fill in the built-in appearance
+ok 57 - the collection stylesheet preserves the selected fill in the built-in appearance
+  ---
+  duration_ms: 65.84375
+  type: 'test'
+  ...
+# Subtest: feedback layout preserves a visible selected row without jumping a manually scrolled-away selection
+ok 58 - feedback layout preserves a visible selected row without jumping a manually scrolled-away selection
+  ---
+  duration_ms: 7.05
+  type: 'test'
+  ...
+# Subtest: selected row scrolling follows changed and keyboard selection without stealing mounted Back scroll state
+ok 59 - selected row scrolling follows changed and keyboard selection without stealing mounted Back scroll state
+  ---
+  duration_ms: 7.061416
+  type: 'test'
+  ...
+# Subtest: a successful collection retry clears only its acknowledged error, not the pending or later failure
+ok 60 - a successful collection retry clears only its acknowledged error, not the pending or later failure
+  ---
+  duration_ms: 6.787791
+  type: 'test'
+  ...
+# Subtest: a foreign outcome and a retry that finishes on another screen leave collection feedback intact
+ok 61 - a foreign outcome and a retry that finishes on another screen leave collection feedback intact
+  ---
+  duration_ms: 7.192959
+  type: 'test'
+  ...
+# Subtest: composition owns its draft until completion and malformed inert keyword strings cannot break browsing
+ok 62 - composition owns its draft until completion and malformed inert keyword strings cannot break browsing
+  ---
+  duration_ms: 6.109459
+  type: 'test'
+  ...
+# Subtest: Detail image boundary accepts public data and legal template packets, and rejects malformed projections
+ok 63 - Detail image boundary accepts public data and legal template packets, and rejects malformed projections
+  ---
+  duration_ms: 6079.77825
+  type: 'test'
+  ...
+# Owned valid public Detail image group: 20765
+# Stopped valid public Detail image group: 20765
+# Owned admitted Host template control group: 20786
+# Stopped admitted Host template control group: 20786
+# Owned wrong-label-parent Detail boundary group: 20801
+# Stopped wrong-label-parent Detail boundary group: 20801
+# Owned wrong-tag-parent Detail boundary group: 20815
+# Stopped wrong-tag-parent Detail boundary group: 20815
+# Owned child-node Detail boundary group: 20830
+# Stopped child-node Detail boundary group: 20830
+# Owned missing-text-icon Detail boundary group: 20844
+# Stopped missing-text-icon Detail boundary group: 20844
+# Owned incomplete-icon-pair Detail boundary group: 20859
+# Stopped incomplete-icon-pair Detail boundary group: 20859
+# Owned partial-color Detail boundary group: 20873
+# Stopped partial-color Detail boundary group: 20873
+# Owned raw-label-color Detail boundary group: 20887
+# Stopped raw-label-color Detail boundary group: 20887
+# Owned dynamic-label-color Detail boundary group: 20902
+# Stopped dynamic-label-color Detail boundary group: 20902
+# Owned unknown-fields Detail boundary group: 20916
+# Stopped unknown-fields Detail boundary group: 20916
+# Owned caller-private-image-flag Detail boundary group: 20924
+# Stopped caller-private-image-flag Detail boundary group: 20924
+# Owned forged-action-handle Detail boundary group: 20932
+# Stopped forged-action-handle Detail boundary group: 20932
+# Owned host-unsafe-svg Detail boundary group: 20941
+# Stopped host-unsafe-svg Detail boundary group: 20941
+# Owned host-http Detail boundary group: 20949
+# Stopped host-http Detail boundary group: 20949
+# Owned host-unknown-fields Detail boundary group: 20959
+# Stopped host-unknown-fields Detail boundary group: 20959
+# Owned host-action-handle Detail boundary group: 20967
+# Stopped host-action-handle Detail boundary group: 20967
+# Owned host-label-raw-color Detail boundary group: 20976
+# Stopped host-label-raw-color Detail boundary group: 20976
+# Owned host-label-dynamic-color Detail boundary group: 20984
+# Stopped host-label-dynamic-color Detail boundary group: 20984
+# Removed Detail boundary fixture root: /private/var/tmp/tockteam-artwork-release-phase.noindex-LOdV0d/tockteam-raycast-detail-images-boundary-Gu2qd9
+# Subtest: Detail images share the resolved byte budget and reset it on tag refresh
+ok 64 - Detail images share the resolved byte budget and reset it on tag refresh
+  ---
+  duration_ms: 632.084209
+  type: 'test'
+  ...
+# Owned one-label/one-tag budget control group: 20993
+# Stopped one-label/one-tag budget control group: 20993
+# Owned two-label/two-tag over-budget group: 21003
+# Stopped two-label/two-tag over-budget group: 21003
+# Removed Detail image-budget fixture root: /private/var/tmp/tockteam-artwork-release-phase.noindex-LOdV0d/tockteam-raycast-detail-images-budget-FqD6GW
+# Subtest: Detail metadata Label and Tag icon packets retain their text and actions while rendering bounded artwork
+ok 65 - Detail metadata Label and Tag icon packets retain their text and actions while rendering bounded artwork
+  ---
+  duration_ms: 106.12675
+  type: 'test'
+  ...
+# Subtest: Detail metadata icons repaint through all eight palettes while preserving focused controls and icon containers
+ok 66 - Detail metadata icons repaint through all eight palettes while preserving focused controls and icon containers
+  ---
+  duration_ms: 46.566
+  type: 'test'
+  ...
+# Subtest: a metadata tag shows its healthy appearance after an image error in the same command
+ok 67 - a metadata tag shows its healthy appearance after an image error in the same command
+  ---
+  duration_ms: 15.014125
+  type: 'test'
+  ...
+# Subtest: Detail metadata fallback survives palette-only repaint and stale image errors cannot change replaced, reopened, or disposed views
+ok 68 - Detail metadata fallback survives palette-only repaint and stale image errors cannot change replaced, reopened, or disposed views
+  ---
+  duration_ms: 15.4435
+  type: 'test'
+  ...
+# Subtest: malformed Detail Label and Tag icon packets never load and valid patches recover only their own feedback
+ok 69 - malformed Detail Label and Tag icon packets never load and valid patches recover only their own feedback
+  ---
+  duration_ms: 35.389458
+  type: 'test'
+  ...
+# Subtest: icon-only Detail Tag actions keep their accessible name, focus, and action behavior through pending and outcome states
+ok 70 - icon-only Detail Tag actions keep their accessible name, focus, and action behavior through pending and outcome states
+  ---
+  duration_ms: 12.004625
+  type: 'test'
+  ...
+# Subtest: selected-item Detail Tag icons follow the selected row and retire old controls
+ok 71 - selected-item Detail Tag icons follow the selected row and retire old controls
+  ---
+  duration_ms: 11.653458
+  type: 'test'
+  ...
+# Subtest: recovering Detail artwork leaves the other image alert visible until that image recovers
+ok 72 - recovering Detail artwork leaves the other image alert visible until that image recovers
+  ---
+  duration_ms: 23.208625
+  type: 'test'
+  ...
+# TOCKTEAM_DETAIL_RENDERER_WORKER {"pid":20933,"ppid":20710}
+# Subtest: standalone Detail displays labeled CommonMark text, loading and session-owned actions without active HTML
+ok 73 - standalone Detail displays labeled CommonMark text, loading and session-owned actions without active HTML
+  ---
+  duration_ms: 73.343916
+  type: 'test'
+  ...
+# Subtest: standalone Detail keeps the empty loading fallback and removes progress when loading ends
+ok 74 - standalone Detail keeps the empty loading fallback and removes progress when loading ends
+  ---
+  duration_ms: 12.629792
+  type: 'test'
+  ...
+# Subtest: selected List.Item.Detail progress belongs to the selected pane and retires on selection change
+ok 75 - selected List.Item.Detail progress belongs to the selected pane and retires on selection change
+  ---
+  duration_ms: 11.844083
+  type: 'test'
+  ...
+# Subtest: Detail metadata shows ordered static labels, separators and literal tags without links or callbacks
+ok 76 - Detail metadata shows ordered static labels, separators and literal tags without links or callbacks
+  ---
+  duration_ms: 9.033083
+  type: 'test'
+  ...
+# Subtest: Detail tag callbacks are accessible, pending, recoverable and literal while static tags stay inert
+ok 77 - Detail tag callbacks are accessible, pending, recoverable and literal while static tags stay inert
+  ---
+  duration_ms: 14.695167
+  type: 'test'
+  ...
+# Subtest: selected Detail tags cannot run after their pane, screen, session or view retires
+ok 78 - selected Detail tags cannot run after their pane, screen, session or view retires
+  ---
+  duration_ms: 18.68175
+  type: 'test'
+  ...
+# Subtest: List displays only the selected row Detail when enabled and retires its old action controls
+ok 79 - List displays only the selected row Detail when enabled and retires its old action controls
+  ---
+  duration_ms: 10.674333
+  type: 'test'
+  ...
+# Subtest: ordinary rows retain direct actions but never duplicate Detail actions when showing detail is false
+ok 80 - ordinary rows retain direct actions but never duplicate Detail actions when showing detail is false
+  ---
+  duration_ms: 9.758292
+  type: 'test'
+  ...
+# Subtest: ordinary rows retain direct actions but never duplicate Detail actions when showing detail is true
+ok 81 - ordinary rows retain direct actions but never duplicate Detail actions when showing detail is true
+  ---
+  duration_ms: 13.766
+  type: 'test'
+  ...
+# Subtest: Detail action failure recovers and loading/text patches retire old controls without leaking events
+ok 82 - Detail action failure recovers and loading/text patches retire old controls without leaking events
+  ---
+  duration_ms: 14.353375
+  type: 'test'
+  ...
+# Subtest: a waiting Detail action cannot use its handle after queued selection replaces the visible detail
+ok 83 - a waiting Detail action cannot use its handle after queued selection replaces the visible detail
+  ---
+  duration_ms: 10.008458
+  type: 'test'
+  ...
+# Subtest: standalone Detail uses its owning Back handle and ignores a replacement session or disposed view
+ok 84 - standalone Detail uses its owning Back handle and ignores a replacement session or disposed view
+  ---
+  duration_ms: 9.391792
+  type: 'test'
+  ...
+# Subtest: Detail focus survives standalone owned patches
+ok 85 - Detail focus survives standalone owned patches
+  ---
+  duration_ms: 8.498208
+  type: 'test'
+  ...
+# Subtest: Detail focus survives selected-item owned patches
+ok 86 - Detail focus survives selected-item owned patches
+  ---
+  duration_ms: 8.581541
+  type: 'test'
+  ...
+# Subtest: Detail focus survives real local selected-pane repaint
+ok 87 - Detail focus survives real local selected-pane repaint
+  ---
+  duration_ms: 12.291041
+  type: 'test'
+  ...
+# Subtest: Detail patches preserve search focus and caret without stealing it
+ok 88 - Detail patches preserve search focus and caret without stealing it
+  ---
+  duration_ms: 9.387916
+  type: 'test'
+  ...
+# Subtest: Detail patches preserve focused rows without stealing focus
+ok 89 - Detail patches preserve focused rows without stealing focus
+  ---
+  duration_ms: 8.369334
+  type: 'test'
+  ...
+# Subtest: Detail patches leave outside focus alone
+ok 90 - Detail patches leave outside focus alone
+  ---
+  duration_ms: 7.977625
+  type: 'test'
+  ...
+# Subtest: Detail restoration does not steal focus transferred during actual replacement
+ok 91 - Detail restoration does not steal focus transferred during actual replacement
+  ---
+  duration_ms: 8.19975
+  type: 'test'
+  ...
+# Subtest: Detail focus is not restored across changed removed ownership
+ok 92 - Detail focus is not restored across changed removed ownership
+  ---
+  duration_ms: 11.378833
+  type: 'test'
+  ...
+# Subtest: Detail focus is not restored across changed handle ownership
+ok 93 - Detail focus is not restored across changed handle ownership
+  ---
+  duration_ms: 7.494125
+  type: 'test'
+  ...
+# Subtest: Detail focus is not restored across changed hidden ownership
+ok 94 - Detail focus is not restored across changed hidden ownership
+  ---
+  duration_ms: 7.525792
+  type: 'test'
+  ...
+# Subtest: Detail focus is not restored across changed item ownership
+ok 95 - Detail focus is not restored across changed item ownership
+  ---
+  duration_ms: 8.779625
+  type: 'test'
+  ...
+# Subtest: Detail focus is not restored across changed screen ownership
+ok 96 - Detail focus is not restored across changed screen ownership
+  ---
+  duration_ms: 7.084292
+  type: 'test'
+  ...
+# Subtest: Detail focus is not restored across changed session ownership
+ok 97 - Detail focus is not restored across changed session ownership
+  ---
+  duration_ms: 10.356333
+  type: 'test'
+  ...
+# Subtest: Detail does not restore a disabled pending action after replacement
+ok 98 - Detail does not restore a disabled pending action after replacement
+  ---
+  duration_ms: 8.156334
+  type: 'test'
+  ...
+# Subtest: Detail does not restore focus if disposal occurs during actual replacement
+ok 99 - Detail does not restore focus if disposal occurs during actual replacement
+  ---
+  duration_ms: 6.489458
+  type: 'test'
+  ...
+# Subtest: Detail Markdown structure failures remain readable with owned controls and recover on a valid patch
+ok 100 - Detail Markdown structure failures remain readable with owned controls and recover on a valid patch
+  ---
+  duration_ms: 7.479584
+  type: 'test'
+  ...
+# Subtest: List and Grid filter choices render optional icons beside unchanged labels
+ok 101 - List and Grid filter choices render optional icons beside unchanged labels
+  ---
+  duration_ms: 100.211875
+  type: 'test'
+  ...
+# Subtest: dropdown template and tint icons follow all eight palettes without disturbing focused filter controls
+ok 102 - dropdown template and tint icons follow all eight palettes without disturbing focused filter controls
+  ---
+  duration_ms: 67.422959
+  type: 'test'
+  ...
+# Subtest: fallback dropdown icons promote on failure and stale decodes cannot change patches, queries, paging, reopen, or disposal
+ok 103 - fallback dropdown icons promote on failure and stale decodes cannot change patches, queries, paging, reopen, or disposal
+  ---
+  duration_ms: 51.900958
+  type: 'test'
+  ...
+# Subtest: invalid dropdown icon pairs never load, and a corrected patch clears only its own error revision
+ok 104 - invalid dropdown icon pairs never load, and a corrected patch clears only its own error revision
+  ---
+  duration_ms: 28.916709
+  type: 'test'
+  ...
+# Subtest: dropdown icon updates preserve pending field acknowledgement, search ownership, and accessible choice names
+ok 105 - dropdown icon updates preserve pending field acknowledgement, search ownership, and accessible choice names
+  ---
+  duration_ms: 24.486375
+  type: 'test'
+  ...
+# Subtest: filter dropdown artwork recovers when its other appearance decodes
+ok 106 - filter dropdown artwork recovers when its other appearance decodes
+  ---
+  duration_ms: 18.153208
+  type: 'test'
+  ...
+# Subtest: a filter redraw retires the previous choice artwork error
+ok 107 - a filter redraw retires the previous choice artwork error
+  ---
+  duration_ms: 17.310708
+  type: 'test'
+  ...
+# Subtest: List and Grid EmptyView show centered artwork and their child action
+ok 108 - List and Grid EmptyView show centered artwork and their child action
+  ---
+  duration_ms: 91.698083
+  type: 'test'
+  ...
+# Subtest: EmptyView artwork is decorative, contained, masked, tinted and stable across all eight palettes
+ok 109 - EmptyView artwork is decorative, contained, masked, tinted and stable across all eight palettes
+  ---
+  duration_ms: 47.675083
+  type: 'test'
+  ...
+# Subtest: EmptyView fallback artwork survives palette changes and stale decodes cannot affect patches, reopen, or disposal
+ok 110 - EmptyView fallback artwork survives palette changes and stale decodes cannot affect patches, reopen, or disposal
+  ---
+  duration_ms: 20.979916
+  type: 'test'
+  ...
+# Subtest: EmptyView keeps title fallbacks, emoji artwork, and explicit null artwork semantics
+ok 111 - EmptyView keeps title fallbacks, emoji artwork, and explicit null artwork semantics
+  ---
+  duration_ms: 11.331
+  type: 'test'
+  ...
+# Subtest: query and loading transitions retire stale EmptyView image callbacks
+ok 112 - query and loading transitions retire stale EmptyView image callbacks
+  ---
+  duration_ms: 14.126375
+  type: 'test'
+  ...
+# Subtest: EmptyView malformed icon packets never load and corrected patches clear only owned artwork feedback
+ok 113 - EmptyView malformed icon packets never load and corrected patches clear only owned artwork feedback
+  ---
+  duration_ms: 18.928666
+  type: 'test'
+  ...
+# Subtest: malformed EmptyView metadata cannot expose its child actions in the browser
+ok 114 - malformed EmptyView metadata cannot expose its child actions in the browser
+  ---
+  duration_ms: 14.346875
+  type: 'test'
+  ...
+# Subtest: List and Grid show EmptyView only for zero filtered rows while not loading
+ok 115 - List and Grid show EmptyView only for zero filtered rows while not loading
+  ---
+  duration_ms: 19.036
+  type: 'test'
+  ...
+# Subtest: EmptyView child actions retain click, keyboard shortcut, pending, outcome and retry behavior
+ok 116 - EmptyView child actions retain click, keyboard shortcut, pending, outcome and retry behavior
+  ---
+  duration_ms: 12.516875
+  type: 'test'
+  ...
+# Subtest: a pending EmptyView action cannot be reused after rows replace the empty projection
+ok 117 - a pending EmptyView action cannot be reused after rows replace the empty projection
+  ---
+  duration_ms: 8.133292
+  type: 'test'
+  ...
+# Subtest: EmptyView actions restore focus to the current handle after an owning patch
+ok 118 - EmptyView actions restore focus to the current handle after an owning patch
+  ---
+  duration_ms: 11.999375
+  type: 'test'
+  ...
+# Subtest: Enter activates the first EmptyView action from collection search and leaves secondary buttons native
+ok 119 - Enter activates the first EmptyView action from collection search and leaves secondary buttons native
+  ---
+  duration_ms: 10.318625
+  type: 'test'
+  ...
+# Subtest: EmptyView artwork recovers when its other appearance decodes
+ok 120 - EmptyView artwork recovers when its other appearance decodes
+  ---
+  duration_ms: 9.228459
+  type: 'test'
+  ...
+# Subtest: an open Form dropdown follows the height of patched and filtered options
+ok 121 - an open Form dropdown follows the height of patched and filtered options
+  ---
+  duration_ms: 107.621708
+  type: 'test'
+  ...
+# Subtest: a Form tag picker points to the open list and resets its arrow on dismissal
+ok 122 - a Form tag picker points to the open list and resets its arrow on dismissal
+  ---
+  duration_ms: 24.394292
+  type: 'test'
+  ...
+# Subtest: a Form dropdown that fits on neither side uses the larger space without covering its field
+ok 123 - a Form dropdown that fits on neither side uses the larger space without covering its field
+  ---
+  duration_ms: 24.559042
+  type: 'test'
+  ...
+# Subtest: resizing the window dismisses an open Form picker and retains its selection
+ok 124 - resizing the window dismisses an open Form picker and retains its selection
+  ---
+  duration_ms: 22.282167
+  type: 'test'
+  ...
+# Subtest: closed single-choice fields display the selected title and open with an empty query
+ok 125 - closed single-choice fields display the selected title and open with an empty query
+  ---
+  duration_ms: 15.206459
+  type: 'test'
+  ...
+# Subtest: Form pickers keep their field titles as accessible names when opened or renamed
+ok 126 - Form pickers keep their field titles as accessible names when opened or renamed
+  ---
+  duration_ms: 22.584875
+  type: 'test'
+  ...
+# Subtest: Left and Right step a closed Form dropdown without opening or searching
+ok 127 - Left and Right step a closed Form dropdown without opening or searching
+  ---
+  duration_ms: 27.426292
+  type: 'test'
+  ...
+# Subtest: closed TagPicker horizontal keys traverse selected chips in their value order and return to the query
+ok 128 - closed TagPicker horizontal keys traverse selected chips in their value order and return to the query
+  ---
+  duration_ms: 22.220375
+  type: 'test'
+  ...
+# Subtest: horizontal choice keys preserve open query editing, modifiers, composition and retired controls
+ok 129 - horizontal choice keys preserve open query editing, modifiers, composition and retired controls
+  ---
+  duration_ms: 24.451834
+  type: 'test'
+  ...
+# Subtest: Backspace on a focused selected tag removes that tag without leaving the Form
+ok 130 - Backspace on a focused selected tag removes that tag without leaving the Form
+  ---
+  duration_ms: 23.064583
+  type: 'test'
+  ...
+# Subtest: Backspace on a Form picker trigger stays in the field without changing its choice
+ok 131 - Backspace on a Form picker trigger stays in the field without changing its choice
+  ---
+  duration_ms: 15.295083
+  type: 'test'
+  ...
+# Subtest: tag Backspace preserves modifier, composition, prevented, pending, and retired ownership
+ok 132 - tag Backspace preserves modifier, composition, prevented, pending, and retired ownership
+  ---
+  duration_ms: 20.621334
+  type: 'test'
+  ...
+# Subtest: single-choice selection and Escape restore the selected title across closed patches and reopen
+ok 133 - single-choice selection and Escape restore the selected title across closed patches and reopen
+  ---
+  duration_ms: 28.20825
+  type: 'test'
+  ...
+# Subtest: remote search receives only real queries and a close reset while retaining field information and errors
+ok 134 - remote search receives only real queries and a close reset while retaining field information and errors
+  ---
+  duration_ms: 22.0165
+  type: 'test'
+  ...
+# Subtest: open single-choice IME input and patches preserve the query caret and focus
+ok 135 - open single-choice IME input and patches preserve the query caret and focus
+  ---
+  duration_ms: 17.099125
+  type: 'test'
+  ...
+# Subtest: closed picker text edits and composition start from the query instead of the selected label
+ok 136 - closed picker text edits and composition start from the query instead of the selected label
+  ---
+  duration_ms: 27.946
+  type: 'test'
+  ...
+# Subtest: closing during an empty composition draft still resets the last committed query
+ok 137 - closing during an empty composition draft still resets the last committed query
+  ---
+  duration_ms: 17.590625
+  type: 'test'
+  ...
+# Subtest: late composition events cannot reopen a dismissed picker or submit its display label as a query
+ok 138 - late composition events cannot reopen a dismissed picker or submit its display label as a query
+  ---
+  duration_ms: 26.944791
+  type: 'test'
+  ...
+# Subtest: dismissing after compositionend also retires its trailing input
+ok 139 - dismissing after compositionend also retires its trailing input
+  ---
+  duration_ms: 21.826375
+  type: 'test'
+  ...
+# Subtest: form dropdown and tag picker expose searchable, accessible choice controls
+ok 140 - form dropdown and tag picker expose searchable, accessible choice controls
+  ---
+  duration_ms: 15.588542
+  type: 'test'
+  ...
+# Subtest: single selections close while ordered tag selections stay open and remain removable
+ok 141 - single selections close while ordered tag selections stay open and remain removable
+  ---
+  duration_ms: 418.359
+  type: 'test'
+  ...
+# Subtest: keyboard choice navigation, Escape, focus exit, and IME input follow picker ownership
+ok 142 - keyboard choice navigation, Escape, focus exit, and IME input follow picker ownership
+  ---
+  duration_ms: 40.405375
+  type: 'test'
+  ...
+# Subtest: local fuzzy search keeps source section order and custom search callbacks leave filtering to the owner
+ok 143 - local fuzzy search keeps source section order and custom search callbacks leave filtering to the owner
+  ---
+  duration_ms: 39.620792
+  type: 'test'
+  ...
+# Subtest: large and disabled choice sets page in place and report loading and empty states
+ok 144 - large and disabled choice sets page in place and report loading and empty states
+  ---
+  duration_ms: 59.510083
+  type: 'test'
+  ...
+# Subtest: a pending form action disables choice, search, and chip controls until its outcome
+ok 145 - a pending form action disables choice, search, and chip controls until its outcome
+  ---
+  duration_ms: 27.253083
+  type: 'test'
+  ...
+# Subtest: unknown selected values retain their last visible label through option removal
+ok 146 - unknown selected values retain their last visible label through option removal
+  ---
+  duration_ms: 12.801125
+  type: 'test'
+  ...
+# Subtest: patches preserve typed queries and validation labels while submit waits for the current search
+ok 147 - patches preserve typed queries and validation labels while submit waits for the current search
+  ---
+  duration_ms: 24.548
+  type: 'test'
+  ...
+# Subtest: retained tag removal buttons keep keyboard focus and current values through unrelated patches
+ok 148 - retained tag removal buttons keep keyboard focus and current values through unrelated patches
+  ---
+  duration_ms: 19.135667
+  type: 'test'
+  ...
+# Subtest: closing a saturated picker clears its filter and queues the owned empty search until edits drain
+ok 149 - closing a saturated picker clears its filter and queues the owned empty search until edits drain
+  ---
+  duration_ms: 73.127959
+  type: 'test'
+  ...
+# Subtest: form icons follow every palette and stale fallback decodes cannot repaint queries, pages, patches, reopen, or disposal
+ok 150 - form icons follow every palette and stale fallback decodes cannot repaint queries, pages, patches, reopen, or disposal
+  ---
+  duration_ms: 132.101542
+  type: 'test'
+  ...
+# Subtest: invalid choice icons announce owned feedback and a corrected patch clears only that feedback
+ok 151 - invalid choice icons announce owned feedback and a corrected patch clears only that feedback
+  ---
+  duration_ms: 21.693583
+  type: 'test'
+  ...
+# Stopped presentation public groups: 21017,21025
+# Subtest: public descriptions and both separator names render in Form order without becoming submitted or saved fields
+ok 152 - public descriptions and both separator names render in Form order without becoming submitted or saved fields
+  ---
+  duration_ms: 686.784417
+  type: 'test'
+  ...
+# Stopped presentation public groups: 21035
+# Subtest: a presentation-only Form submits no values and changes cannot replace another Form's focused field
+ok 153 - a presentation-only Form submits no values and changes cannot replace another Form's focused field
+  ---
+  duration_ms: 402.31875
+  type: 'test'
+  ...
+# Stopped presentation public groups: 21045
+# Subtest: bounded plain descriptions accept the existing text ceiling without exposing controls or executing extra props
+ok 154 - bounded plain descriptions accept the existing text ceiling without exposing controls or executing extra props
+  ---
+  duration_ms: 370.973959
+  type: 'test'
+  ...
+# Stopped presentation public groups: 21054
+# Subtest: invalid public descriptions and counterfeit presentation handles fail closed in the approved-child pipeline
+    # Subtest: missing description text
+    ok 1 - missing description text
+      ---
+      duration_ms: 361.583833
+      type: 'test'
+      ...
+# Stopped presentation public groups: 21064
+    # Subtest: non-string description text
+    ok 2 - non-string description text
+      ---
+      duration_ms: 350.448333
+      type: 'test'
+      ...
+# Stopped presentation public groups: 21072
+    # Subtest: non-string description title
+    ok 3 - non-string description title
+      ---
+      duration_ms: 335.780541
+      type: 'test'
+      ...
+# Stopped presentation public groups: 21080
+    # Subtest: oversized description text
+    ok 4 - oversized description text
+      ---
+      duration_ms: 322.89375
+      type: 'test'
+      ...
+# Stopped presentation public groups: 21089
+    # Subtest: oversized description title
+    ok 5 - oversized description title
+      ---
+      duration_ms: 317.993625
+      type: 'test'
+      ...
+# Stopped presentation public groups: 21099
+    # Subtest: counterfeit field handle
+    ok 6 - counterfeit field handle
+      ---
+      duration_ms: 325.007292
+      type: 'test'
+      ...
+# Stopped presentation public groups: 21108
+    # Subtest: counterfeit action handle
+    ok 7 - counterfeit action handle
+      ---
+      duration_ms: 337.1845
+      type: 'test'
+      ...
+# Stopped presentation public groups: 21117
+    # Subtest: description child action
+    ok 8 - description child action
+      ---
+      duration_ms: 340.332708
+      type: 'test'
+      ...
+# Stopped presentation public groups: 21154
+    # Subtest: raw missing description text
+    ok 9 - raw missing description text
+      ---
+      duration_ms: 354.128542
+      type: 'test'
+      ...
+# Stopped presentation public groups: 21162
+    # Subtest: raw non-string title
+    ok 10 - raw non-string title
+      ---
+      duration_ms: 349.125125
+      type: 'test'
+      ...
+# Stopped presentation public groups: 21173
+    # Subtest: separator with props
+    ok 11 - separator with props
+      ---
+      duration_ms: 347.254042
+      type: 'test'
+      ...
+# Stopped presentation public groups: 21185
+    # Subtest: separator with children
+    ok 12 - separator with children
+      ---
+      duration_ms: 324.691667
+      type: 'test'
+      ...
+    1..12
+ok 155 - invalid public descriptions and counterfeit presentation handles fail closed in the approved-child pipeline
+  ---
+  duration_ms: 4067.914375
+  type: 'test'
+  ...
+# Subtest: fieldFocused stale refusal belongs to its rendered revision (newer-frame-first, direct)
+ok 156 - fieldFocused stale refusal belongs to its rendered revision (newer-frame-first, direct)
+  ---
+  duration_ms: 77.787666
+  type: 'test'
+  ...
+# Subtest: fieldFocused stale refusal belongs to its rendered revision (newer-frame-first, IPC)
+ok 157 - fieldFocused stale refusal belongs to its rendered revision (newer-frame-first, IPC)
+  ---
+  duration_ms: 13.45025
+  type: 'test'
+  ...
+# Subtest: fieldFocused stale refusal belongs to its rendered revision (rejection-first, direct)
+ok 158 - fieldFocused stale refusal belongs to its rendered revision (rejection-first, direct)
+  ---
+  duration_ms: 12.87475
+  type: 'test'
+  ...
+# Subtest: fieldFocused stale refusal belongs to its rendered revision (rejection-first, IPC)
+ok 159 - fieldFocused stale refusal belongs to its rendered revision (rejection-first, IPC)
+  ---
+  duration_ms: 10.732292
+  type: 'test'
+  ...
+# Subtest: fieldFocused stale refusal belongs to its rendered revision (same-frame, direct)
+ok 160 - fieldFocused stale refusal belongs to its rendered revision (same-frame, direct)
+  ---
+  duration_ms: 9.823292
+  type: 'test'
+  ...
+# Subtest: fieldFocused stale refusal belongs to its rendered revision (same-frame, IPC)
+ok 161 - fieldFocused stale refusal belongs to its rendered revision (same-frame, IPC)
+  ---
+  duration_ms: 11.152083
+  type: 'test'
+  ...
+# Subtest: fieldBlurred stale refusal belongs to its rendered revision (newer-frame-first, direct)
+ok 162 - fieldBlurred stale refusal belongs to its rendered revision (newer-frame-first, direct)
+  ---
+  duration_ms: 11.724375
+  type: 'test'
+  ...
+# Subtest: fieldBlurred stale refusal belongs to its rendered revision (newer-frame-first, IPC)
+ok 163 - fieldBlurred stale refusal belongs to its rendered revision (newer-frame-first, IPC)
+  ---
+  duration_ms: 8.892375
+  type: 'test'
+  ...
+# Subtest: fieldBlurred stale refusal belongs to its rendered revision (rejection-first, direct)
+ok 164 - fieldBlurred stale refusal belongs to its rendered revision (rejection-first, direct)
+  ---
+  duration_ms: 10.662833
+  type: 'test'
+  ...
+# Subtest: fieldBlurred stale refusal belongs to its rendered revision (rejection-first, IPC)
+ok 165 - fieldBlurred stale refusal belongs to its rendered revision (rejection-first, IPC)
+  ---
+  duration_ms: 9.9285
+  type: 'test'
+  ...
+# Subtest: fieldBlurred stale refusal belongs to its rendered revision (same-frame, direct)
+ok 166 - fieldBlurred stale refusal belongs to its rendered revision (same-frame, direct)
+  ---
+  duration_ms: 9.141917
+  type: 'test'
+  ...
+# Subtest: fieldBlurred stale refusal belongs to its rendered revision (same-frame, IPC)
+ok 167 - fieldBlurred stale refusal belongs to its rendered revision (same-frame, IPC)
+  ---
+  duration_ms: 12.460375
+  type: 'test'
+  ...
+# Subtest: an admitted fieldFocused callback failure survives its own newer projection (newer-frame-first)
+ok 168 - an admitted fieldFocused callback failure survives its own newer projection (newer-frame-first)
+  ---
+  duration_ms: 9.17375
+  type: 'test'
+  ...
+# Subtest: an admitted fieldFocused callback failure survives its own newer projection (rejection-first)
+ok 169 - an admitted fieldFocused callback failure survives its own newer projection (rejection-first)
+  ---
+  duration_ms: 12.37875
+  type: 'test'
+  ...
+# Subtest: an admitted fieldBlurred callback failure survives its own newer projection (newer-frame-first)
+ok 170 - an admitted fieldBlurred callback failure survives its own newer projection (newer-frame-first)
+  ---
+  duration_ms: 10.963333
+  type: 'test'
+  ...
+# Subtest: an admitted fieldBlurred callback failure survives its own newer projection (rejection-first)
+ok 171 - an admitted fieldBlurred callback failure survives its own newer projection (rejection-first)
+  ---
+  duration_ms: 9.660292
+  type: 'test'
+  ...
+# Subtest: a rejected edit remains visible with its draft when a newer projection arrives
+ok 172 - a rejected edit remains visible with its draft when a newer projection arrives
+  ---
+  duration_ms: 13.841041
+  type: 'test'
+  ...
+# Subtest: native form patches preserve a pending draft, caret and focus and submit only after the edit finishes
+ok 173 - native form patches preserve a pending draft, caret and focus and submit only after the edit finishes
+  ---
+  duration_ms: 11.844167
+  type: 'test'
+  ...
+# Subtest: native sectioned dropdown preserves a pending selection and focus across option updates before submitting
+ok 174 - native sectioned dropdown preserves a pending selection and focus across option updates before submitting
+  ---
+  duration_ms: 21.430833
+  type: 'test'
+  ...
+# Subtest: tag selections preserve selection order and pending arrays across patches and keyboard submission
+ok 175 - tag selections preserve selection order and pending arrays across patches and keyboard submission
+  ---
+  duration_ms: 26.66475
+  type: 'test'
+  ...
+# Subtest: removing choices during a pending edit does not erase accepted selections or their labels
+ok 176 - removing choices during a pending edit does not erase accepted selections or their labels
+  ---
+  duration_ms: 13.978667
+  type: 'test'
+  ...
+# Subtest: local picker search matches titles, keywords and default sections without erasing selected values
+ok 177 - local picker search matches titles, keywords and default sections without erasing selected values
+  ---
+  duration_ms: 21.404291
+  type: 'test'
+  ...
+# Subtest: remote dropdown queries keep their draft and selection through loading patches and pending submission
+ok 178 - remote dropdown queries keep their draft and selection through loading patches and pending submission
+  ---
+  duration_ms: 24.82325
+  type: 'test'
+  ...
+# Subtest: throttled picker search coalesces typing, flushes before submit and cancels on teardown
+ok 179 - throttled picker search coalesces typing, flushes before submit and cancels on teardown
+  ---
+  duration_ms: 366.769125
+  type: 'test'
+  ...
+# Subtest: a successful search cannot acknowledge a failed selection edit
+ok 180 - a successful search cannot acknowledge a failed selection edit
+  ---
+  duration_ms: 19.994
+  type: 'test'
+  ...
+# Subtest: accepted controlled selections remain represented after pending callbacks remove their choices
+ok 181 - accepted controlled selections remain represented after pending callbacks remove their choices
+  ---
+  duration_ms: 12.594666
+  type: 'test'
+  ...
+# Subtest: throttled search survives a full callback queue and submission waits for its accepted query
+ok 182 - throttled search survives a full callback queue and submission waits for its accepted query
+  ---
+  duration_ms: 382.690458
+  type: 'test'
+  ...
+# Subtest: throttled queries run once when idle and unmounted queries never reach the next view
+ok 183 - throttled queries run once when idle and unmounted queries never reach the next view
+  ---
+  duration_ms: 716.149375
+  type: 'test'
+  ...
+# Subtest: IME composition neither submits nor searches until the completed text is committed once
+ok 184 - IME composition neither submits nor searches until the completed text is committed once
+  ---
+  duration_ms: 13.115584
+  type: 'test'
+  ...
+# Subtest: empty remote search results announce absence without erasing the selected language
+ok 185 - empty remote search results announce absence without erasing the selected language
+  ---
+  duration_ms: 10.126209
+  type: 'test'
+  ...
+# Subtest: undocumented filtering flags cannot disable local tag title search or enable keyword matching
+ok 186 - undocumented filtering flags cannot disable local tag title search or enable keyword matching
+  ---
+  duration_ms: 13.157791
+  type: 'test'
+  ...
+# Subtest: duplicate section titles remain separate and refresh their labels without replacing controls
+ok 187 - duplicate section titles remain separate and refresh their labels without replacing controls
+  ---
+  duration_ms: 12.538625
+  type: 'test'
+  ...
+# Subtest: empty choice fields remain typed and detached selectors cannot send after a replacement
+ok 188 - empty choice fields remain typed and detached selectors cannot send after a replacement
+  ---
+  duration_ms: 12.464334
+  type: 'test'
+  ...
+# Subtest: password, textarea and checkbox use native typed controls and keyboard submission
+ok 189 - password, textarea and checkbox use native typed controls and keyboard submission
+  ---
+  duration_ms: 8.547416
+  type: 'test'
+  ...
+# Subtest: submitting a form with a field error focuses the field and allows a corrected retry
+ok 190 - submitting a form with a field error focuses the field and allows a corrected retry
+  ---
+  duration_ms: 9.004375
+  type: 'test'
+  ...
+# Subtest: focus requests wait for action completion and failed submission can be tried again
+ok 191 - focus requests wait for action completion and failed submission can be tried again
+  ---
+  duration_ms: 9.278209
+  type: 'test'
+  ...
+# Subtest: slow field callbacks apply bounded native backpressure without losing accepted edits
+ok 192 - slow field callbacks apply bounded native backpressure without losing accepted edits
+  ---
+  duration_ms: 15.962917
+  type: 'test'
+  ...
+# Subtest: detached controls from an older command cannot send edits or actions to its replacement
+ok 193 - detached controls from an older command cannot send edits or actions to its replacement
+  ---
+  duration_ms: 7.404542
+  type: 'test'
+  ...
+# Subtest: Grid image and color tiles keep their body geometry and show icon accessories in a conditional metadata footer
+ok 194 - Grid image and color tiles keep their body geometry and show icon accessories in a conditional metadata footer
+  ---
+  duration_ms: 76.509042
+  type: 'test'
+  ...
+# Subtest: Grid accessory template and tint follow all eight palettes without replacing the focused tile or accessory
+ok 195 - Grid accessory template and tint follow all eight palettes without replacing the focused tile or accessory
+  ---
+  duration_ms: 44.808833
+  type: 'test'
+  ...
+# Subtest: Grid accessory fallback survives palette-only repaint and ignores stale image failures after theme, patch, reopen, and disposal
+ok 196 - Grid accessory fallback survives palette-only repaint and ignores stale image failures after theme, patch, reopen, and disposal
+  ---
+  duration_ms: 20.577833
+  type: 'test'
+  ...
+# Subtest: malformed and extra Grid accessory leaves load no accessory image and recover without clearing unrelated feedback
+ok 197 - malformed and extra Grid accessory leaves load no accessory image and recover without clearing unrelated feedback
+  ---
+  duration_ms: 28.556625
+  type: 'test'
+  ...
+# Subtest: Grid accessory tiles keep selection and keyboard navigation while their own actions still run
+ok 198 - Grid accessory tiles keep selection and keyboard navigation while their own actions still run
+  ---
+  duration_ms: 17.702375
+  type: 'test'
+  ...
+# Subtest: a Grid accessory icon recovers when its other appearance decodes
+ok 199 - a Grid accessory icon recovers when its other appearance decodes
+  ---
+  duration_ms: 13.535333
+  type: 'test'
+  ...
+# Subtest: public Grid color content paints tile-sized swatches, keeps captions outside the inset, and uses literal tooltips
+ok 200 - public Grid color content paints tile-sized swatches, keeps captions outside the inset, and uses literal tooltips
+  ---
+  duration_ms: 102.657334
+  type: 'test'
+  ...
+# Subtest: theme-aware Grid colors follow the actual appearance without replacing focus and stop observing after disposal
+ok 201 - theme-aware Grid colors follow the actual appearance without replacing focus and stop observing after disposal
+  ---
+  duration_ms: 16.655667
+  type: 'test'
+  ...
+# Subtest: Grid color tokens include RGB, HSL, OKLCH, named colors and both compatibility and SDK built-in names
+ok 202 - Grid color tokens include RGB, HSL, OKLCH, named colors and both compatibility and SDK built-in names
+  ---
+  duration_ms: 18.138208
+  type: 'test'
+  ...
+# Subtest: secondary text Grid colors use the shared application color in both built-in names
+ok 203 - secondary text Grid colors use the shared application color in both built-in names
+  ---
+  duration_ms: 12.949792
+  type: 'test'
+  ...
+# Subtest: color artwork uses section geometry without changing text-only legacy Grid layout
+ok 204 - color artwork uses section geometry without changing text-only legacy Grid layout
+  ---
+  duration_ms: 13.693792
+  type: 'test'
+  ...
+# Subtest: color content rejects resource expressions, oversized UTF-8 tooltips and invalid contrast data
+ok 205 - color content rejects resource expressions, oversized UTF-8 tooltips and invalid contrast data
+  ---
+  duration_ms: 0.518917
+  type: 'test'
+  ...
+# Subtest: the shared Host admission rejects mixed image/color packets, missing variants and non-text or oversized data
+ok 206 - the shared Host admission rejects mixed image/color packets, missing variants and non-text or oversized data
+  ---
+  duration_ms: 0.082917
+  type: 'test'
+  ...
+# Subtest: the browser reports semantically invalid or forged colors explicitly instead of creating a resource or hiding an error
+ok 207 - the browser reports semantically invalid or forged colors explicitly instead of creating a resource or hiding an error
+  ---
+  duration_ms: 14.905
+  type: 'test'
+  ...
+# Subtest: a corrected color patch clears its own display error without clearing unrelated action feedback
+ok 208 - a corrected color patch clears its own display error without clearing unrelated action feedback
+  ---
+  duration_ms: 10.731541
+  type: 'test'
+  ...
+# Subtest: public Grid color swatches apply default dynamic contrast and retain an explicit opt-out
+ok 209 - public Grid color swatches apply default dynamic contrast and retain an explicit opt-out
+  ---
+  duration_ms: 10.668584
+  type: 'test'
+  ...
+# Subtest: Grid swatches keep every admitted color family, live palette, focus and opt-out across all eight appearances
+ok 210 - Grid swatches keep every admitted color family, live palette, focus and opt-out across all eight appearances
+  ---
+  duration_ms: 36.326458
+  type: 'test'
+  ...
+# Subtest: swatch contrast packets are bounded and owned while one-sided public colors stand in for either theme
+ok 211 - swatch contrast packets are bounded and owned while one-sided public colors stand in for either theme
+  ---
+  duration_ms: 8.48225
+  type: 'test'
+  ...
+# Subtest: a malformed live swatch palette has bounded feedback and a fresh valid render recovers
+ok 212 - a malformed live swatch palette has bounded feedback and a fresh valid render recovers
+  ---
+  duration_ms: 11.169417
+  type: 'test'
+  ...
+# Subtest: Grid image tint colors paint the source and fallback with the live theme color policy
+ok 213 - Grid image tint colors paint the source and fallback with the live theme color policy
+  ---
+  duration_ms: 13.018333
+  type: 'test'
+  ...
+# Subtest: Grid tints keep source identity, fallback and focus during palette-only changes across all appearances
+ok 214 - Grid tints keep source identity, fallback and focus during palette-only changes across all appearances
+  ---
+  duration_ms: 64.419292
+  type: 'test'
+  ...
+# Subtest: Grid tint data is complete, bounded and inert, with literal null and explicit false semantics
+ok 215 - Grid tint data is complete, bounded and inert, with literal null and explicit false semantics
+  ---
+  duration_ms: 13.964792
+  type: 'test'
+  ...
+# Subtest: invalid live Grid tint palettes report bounded feedback and a valid current render recovers
+ok 216 - invalid live Grid tint palettes report bounded feedback and a valid current render recovers
+  ---
+  duration_ms: 10.815917
+  type: 'test'
+  ...
+# Subtest: Grid raster artwork fills its content region, respects fit, and keeps captions outside the inset
+ok 217 - Grid raster artwork fills its content region, respects fit, and keeps captions outside the inset
+  ---
+  duration_ms: 7.366083
+  type: 'test'
+  ...
+# Subtest: image artwork follows live application appearance, section fit and disposal without replacing focus
+ok 218 - image artwork follows live application appearance, section fit and disposal without replacing focus
+  ---
+  duration_ms: 9.942542
+  type: 'test'
+  ...
+# Subtest: image decode failure uses a bounded fallback once, then reports a recoverable display error
+ok 219 - image decode failure uses a bounded fallback once, then reports a recoverable display error
+  ---
+  duration_ms: 8.703333
+  type: 'test'
+  ...
+# Subtest: public image forms and masks normalize without changing bundled projection or exposing executable resources
+ok 220 - public image forms and masks normalize without changing bundled projection or exposing executable resources
+  ---
+  duration_ms: 0.808042
+  type: 'test'
+  ...
+# Subtest: forged image packets cannot grant the browser file, remote, mixed color or markup authority
+ok 221 - forged image packets cannot grant the browser file, remote, mixed color or markup authority
+  ---
+  duration_ms: 80.931417
+  type: 'test'
+  ...
+# Subtest: template image modes remain independent during fallback and live theme changes
+ok 222 - template image modes remain independent during fallback and live theme changes
+  ---
+  duration_ms: 10.323541
+  type: 'test'
+  ...
+# Subtest: SVG palette changes repaint the current Grid fallback across all eight appearances without losing focus
+ok 223 - SVG palette changes repaint the current Grid fallback across all eight appearances without losing focus
+  ---
+  duration_ms: 16.026708
+  type: 'test'
+  ...
+# Subtest: a malformed live palette reports a bounded image failure without an uncaught view error
+ok 224 - a malformed live palette reports a bounded image failure without an uncaught view error
+  ---
+  duration_ms: 12.956875
+  type: 'test'
+  ...
+# Subtest: the browser refuses forged SVG resources and malformed markup before assigning an image source
+ok 225 - the browser refuses forged SVG resources and malformed markup before assigning an image source
+  ---
+  duration_ms: 31.667917
+  type: 'test'
+  ...
+# Subtest: a public Circle mask remains circular inside a non-square Grid content region
+ok 226 - a public Circle mask remains circular inside a non-square Grid content region
+  ---
+  duration_ms: 6.306083
+  type: 'test'
+  ...
+# Subtest: safe inline SVG artwork is decoded as an image without inserting SVG nodes into the UI
+ok 227 - safe inline SVG artwork is decoded as an image without inserting SVG nodes into the UI
+  ---
+  duration_ms: 11.408083
+  type: 'test'
+  ...
+# Subtest: existing bundled Grid images and non-color content keep their original projection
+ok 228 - existing bundled Grid images and non-color content keep their original projection
+  ---
+  duration_ms: 0.2085
+  type: 'test'
+  ...
+# Subtest: a Grid image recovers when its other appearance decodes
+ok 229 - a Grid image recovers when its other appearance decodes
+  ---
+  duration_ms: 8.435042
+  type: 'test'
+  ...
+# Subtest: approved raster assets resolve without browser paths and reject traversal, links, oversized files and wrong formats
+ok 230 - approved raster assets resolve without browser paths and reject traversal, links, oversized files and wrong formats
+  ---
+  duration_ms: 6.91625
+  type: 'test'
+  ...
+# Subtest: a selected approved command sends inert artwork from snapshot assets through the real child and Host admission
+ok 231 - a selected approved command sends inert artwork from snapshot assets through the real child and Host admission
+  ---
+  duration_ms: 467.602292
+  type: 'test'
+  ...
+# Retired SDK fixture child: 21180
+# Removed SDK fixture root: tockteam-grid-command-28TaUz
+# Subtest: indexed command rows expose original admitted extension and own artwork through the injected scan
+ok 232 - indexed command rows expose original admitted extension and own artwork through the injected scan
+  ---
+  duration_ms: 26.712125
+  type: 'test'
+  ...
+# Subtest: saved fallback rows keep original artwork while core choices overlay and reset without reindexing
+ok 233 - saved fallback rows keep original artwork while core choices overlay and reset without reindexing
+  ---
+  duration_ms: 19.705458
+  type: 'test'
+  ...
+# Subtest: normalization failures and invalid image URLs are soft and do not leak image details
+ok 234 - normalization failures and invalid image URLs are soft and do not leak image details
+  ---
+  duration_ms: 15.409458
+  type: 'test'
+  ...
+# Subtest: disabled command inventory stays absent and hidden rows remain filtered after icon enrichment
+ok 235 - disabled command inventory stays absent and hidden rows remain filtered after icon enrichment
+  ---
+  duration_ms: 19.905916
+  type: 'test'
+  ...
+# Subtest: a warm pixel cache cannot bypass fresh installed-byte admission or action resolution
+ok 236 - a warm pixel cache cannot bypass fresh installed-byte admission or action resolution
+  ---
+  duration_ms: 17.119708
+  type: 'test'
+  ...
+# Subtest: a canceled scan can share renderer work with a newer live scan without publishing stale rows
+ok 237 - a canceled scan can share renderer work with a newer live scan without publishing stale rows
+  ---
+  duration_ms: 16.063834
+  type: 'test'
+  ...
+# Subtest: public accessories normalize text, dates, tags, tooltips and empty input into frozen primitive projections
+ok 238 - public accessories normalize text, dates, tags, tooltips and empty input into frozen primitive projections
+  ---
+  duration_ms: 1.8115
+  type: 'test'
+  ...
+# Subtest: label color wrappers project a complete dynamic color triple and snapshot the caller data
+ok 239 - label color wrappers project a complete dynamic color triple and snapshot the caller data
+  ---
+  duration_ms: 0.718792
+  type: 'test'
+  ...
+# Subtest: date and tag Date values are snapshotted with Date intrinsics, without invoking caller hooks
+ok 240 - date and tag Date values are snapshotted with Date intrinsics, without invoking caller hooks
+  ---
+  duration_ms: 0.142458
+  type: 'test'
+  ...
+# Subtest: icon-only and nullable-label accessories retain only a valid approved icon projection
+ok 241 - icon-only and nullable-label accessories retain only a valid approved icon projection
+  ---
+  duration_ms: 0.277125
+  type: 'test'
+  ...
+# Subtest: projection enforces dense bounded arrays, exact records, safe descriptors, and UTF-8 limits
+ok 242 - projection enforces dense bounded arrays, exact records, safe descriptors, and UTF-8 limits
+  ---
+  duration_ms: 0.306208
+  type: 'test'
+  ...
+# Subtest: projection rejects unsafe labels, colors, icons and wrappers without coercing their values
+ok 243 - projection rejects unsafe labels, colors, icons and wrappers without coercing their values
+  ---
+  duration_ms: 0.12525
+  type: 'test'
+  ...
+# Subtest: resolved accessory validator accepts complete closed records and rejects forged or partial fields
+ok 244 - resolved accessory validator accepts complete closed records and rejects forged or partial fields
+  ---
+  duration_ms: 0.719375
+  type: 'test'
+  ...
+# Subtest: List accessories keep literal labels, tags and artwork beside Detail while its subtitle is hidden
+ok 245 - List accessories keep literal labels, tags and artwork beside Detail while its subtitle is hidden
+  ---
+  duration_ms: 111.896542
+  type: 'test'
+  ...
+# Subtest: accessory label and tag colors follow all eight appearances without replacing the focused row
+ok 246 - accessory label and tag colors follow all eight appearances without replacing the focused row
+  ---
+  duration_ms: 36.514458
+  type: 'test'
+  ...
+# Subtest: one owned clock updates all relative dates and stops when dates leave the view or the view is disposed
+ok 247 - one owned clock updates all relative dates and stops when dates leave the view or the view is disposed
+  ---
+  duration_ms: 25.400417
+  type: 'test'
+  ...
+# Subtest: accessory date labels distinguish recent, past and future instants
+ok 248 - accessory date labels distinguish recent, past and future instants
+  ---
+  duration_ms: 0.140667
+  type: 'test'
+  ...
+# Subtest: accessory decode fallback retains labels and ignores failures from a replaced theme or disposed view
+ok 249 - accessory decode fallback retains labels and ignores failures from a replaced theme or disposed view
+  ---
+  duration_ms: 13.751625
+  type: 'test'
+  ...
+# Subtest: malformed accessory packets stay inert and recover without clearing unrelated action feedback
+ok 250 - malformed accessory packets stay inert and recover without clearing unrelated action feedback
+  ---
+  duration_ms: 17.644834
+  type: 'test'
+  ...
+# Subtest: invalid live accessory colors report owned feedback and recover on a valid patch
+ok 251 - invalid live accessory colors report owned feedback and recover on a valid patch
+  ---
+  duration_ms: 11.807333
+  type: 'test'
+  ...
+# Subtest: accessory content preserves the selected row action and keyboard navigation
+ok 252 - accessory content preserves the selected row action and keyboard navigation
+  ---
+  duration_ms: 16.379667
+  type: 'test'
+  ...
+# Subtest: a List accessory icon recovers when its other appearance decodes
+ok 253 - a List accessory icon recovers when its other appearance decodes
+  ---
+  duration_ms: 9.889709
+  type: 'test'
+  ...
+# Subtest: a public standalone Detail renders an admitted Markdown image from its private image packet
+ok 254 - a public standalone Detail renders an admitted Markdown image from its private image packet
+  ---
+  duration_ms: 74.381209
+  type: 'test'
+  ...
+# Subtest: inline, first-definition reference, linked, and table images retain source order and literal labels
+ok 255 - inline, first-definition reference, linked, and table images retain source order and literal labels
+  ---
+  duration_ms: 16.031791
+  type: 'test'
+  ...
+# Subtest: loading and unavailable image packets keep accessible, inert Markdown labels
+ok 256 - loading and unavailable image packets keep accessible, inert Markdown labels
+  ---
+  duration_ms: 9.384292
+  type: 'test'
+  ...
+# Subtest: a current image decode failure replaces only its own Markdown artwork with an unavailable notice
+ok 257 - a current image decode failure replaces only its own Markdown artwork with an unavailable notice
+  ---
+  duration_ms: 8.311541
+  type: 'test'
+  ...
+# Subtest: private image packets must match image count, source order, closed fields, and empty descendants
+ok 258 - private image packets must match image count, source order, closed fields, and empty descendants
+  ---
+  duration_ms: 13.597875
+  type: 'test'
+  ...
+# Subtest: selected-row Detail images retire stale decode callbacks when the selected item changes
+ok 259 - selected-row Detail images retire stale decode callbacks when the selected item changes
+  ---
+  duration_ms: 12.310667
+  type: 'test'
+  ...
+# Subtest: same-screen patches, reopened sessions, and disposal fence stale image decode failures
+ok 260 - same-screen patches, reopened sessions, and disposal fence stale image decode failures
+  ---
+  duration_ms: 12.485708
+  type: 'test'
+  ...
+# Subtest: SVG image resources repaint from the current palette without changing Markdown labels
+ok 261 - SVG image resources repaint from the current palette without changing Markdown labels
+  ---
+  duration_ms: 39.985292
+  type: 'test'
+  ...
+1..261
+# tests 282
+# suites 0
+# pass 282
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15594.209083

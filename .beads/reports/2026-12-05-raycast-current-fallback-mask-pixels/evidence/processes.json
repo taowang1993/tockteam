@@ -1,0 +1,87 @@
+{
+  "phase": "signed-fallback-mask",
+  "configDigest": "ff85159c5858f76f1ed628124b66f9543d43aee6f4d84d335d5cfab8cd7d1b8b",
+  "worker": "/private/var/tmp/tockteam-signed-fallback-mask.noindex-BOEtAc/browser-worker.mjs",
+  "workerSha256": "73c12ce42f518dac1c04f6dae8d315c319edea411c1a86eac167917e6280f848",
+  "arguments": [
+    "5d5e9b79e9ccbb8e1ec0c8edcb24d35fb0928d39d592a76571d7a1ff6ae59bb7"
+  ],
+  "started": "2026-12-05T06:00:42.408Z",
+  "ended": "2026-12-05T06:00:47.953Z",
+  "folder": "/private/var/tmp/tockteam-signed-fallback-mask.noindex-BOEtAc/run-signed-fallback-mask-dY53Nw",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-Hm0OrB",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 8,
+  "actors": [
+    {
+      "pid": 20242,
+      "ppid": 20232,
+      "pgid": 20242,
+      "start": "Sat Dec  5 14:00:42 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20245,
+      "ppid": 20242,
+      "pgid": 20242,
+      "start": "Sat Dec  5 14:00:42 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20247,
+      "ppid": 20245,
+      "pgid": 20242,
+      "start": "Sat Dec  5 14:00:42 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20255,
+      "ppid": 20247,
+      "pgid": 20255,
+      "start": "Sat Dec  5 14:00:42 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 20256,
+      "ppid": 20255,
+      "pgid": 20255,
+      "start": "Sat Dec  5 14:00:43 2026",
+      "program": "(chrome-headless-)"
+    },
+    {
+      "pid": 20257,
+      "ppid": 20255,
+      "pgid": 20255,
+      "start": "Sat Dec  5 14:00:43 2026",
+      "program": "(chrome-headless-)"
+    },
+    {
+      "pid": 20258,
+      "ppid": 20255,
+      "pgid": 20255,
+      "start": "Sat Dec  5 14:00:43 2026",
+      "program": "(chrome-headless-)"
+    },
+    {
+      "pid": 20306,
+      "ppid": 20247,
+      "pgid": 20242,
+      "start": "Sat Dec  5 14:00:47 2026",
+      "program": "(pgrep)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-signed-fallback-mask.noindex-BOEtAc/run-signed-fallback-mask-dY53Nw/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-signed-fallback-mask.noindex-BOEtAc/run-signed-fallback-mask-dY53Nw/stderr.log"
+}

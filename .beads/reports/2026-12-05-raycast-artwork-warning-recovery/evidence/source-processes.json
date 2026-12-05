@@ -1,0 +1,542 @@
+{
+  "phase": "artwork-feedback-source",
+  "configDigest": "32f7cc565778f619242147da325ba2d72032bbe3a4789aea4e5f631979515011",
+  "worker": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/run-focused-warning.mjs",
+  "workerSha256": "1397fd925acd21e7568c5f73f553c8ebab0b8fb519a6ea06df8d4db3b1e5fc30",
+  "arguments": [
+    "4884486de198e867e740e81b7c026a6369fc0930509d7f44e386710424373bfb"
+  ],
+  "started": "2026-12-05T06:04:11.163Z",
+  "ended": "2026-12-05T06:04:27.130Z",
+  "folder": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/run-artwork-feedback-source-IwZ6y0",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-LOdV0d",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 73,
+  "actors": [
+    {
+      "pid": 20705,
+      "ppid": 20687,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:11 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20710,
+      "ppid": 20705,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:11 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 20713,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:11 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20714,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:11 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20715,
+      "ppid": 20713,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:11 2026",
+      "program": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 20721,
+      "ppid": 20713,
+      "pgid": 20721,
+      "start": "Sat Dec  5 14:04:11 2026",
+      "program": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20733,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:11 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20751,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:12 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20759,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:13 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 20762,
+      "ppid": 20759,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:13 2026",
+      "program": "(esbuild)"
+    },
+    {
+      "pid": 20765,
+      "ppid": 20759,
+      "pgid": 20765,
+      "start": "Sat Dec  5 14:04:13 2026",
+      "program": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20777,
+      "ppid": 20713,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:14 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 20778,
+      "ppid": 20759,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:14 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 20785,
+      "ppid": 20713,
+      "pgid": 20785,
+      "start": "Sat Dec  5 14:04:14 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 20786,
+      "ppid": 20759,
+      "pgid": 20786,
+      "start": "Sat Dec  5 14:04:14 2026",
+      "program": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20787,
+      "ppid": 20713,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:14 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 20798,
+      "ppid": 20759,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:14 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 20799,
+      "ppid": 20713,
+      "pgid": 20799,
+      "start": "Sat Dec  5 14:04:14 2026",
+      "program": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20811,
+      "ppid": 20713,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:15 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 20812,
+      "ppid": 20759,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:15 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 20834,
+      "ppid": 20713,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:15 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 20835,
+      "ppid": 20759,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:15 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 20843,
+      "ppid": 20713,
+      "pgid": 20843,
+      "start": "Sat Dec  5 14:04:15 2026",
+      "program": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20844,
+      "ppid": 20759,
+      "pgid": 20844,
+      "start": "Sat Dec  5 14:04:15 2026",
+      "program": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20855,
+      "ppid": 20713,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:16 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 20856,
+      "ppid": 20759,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:16 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 20880,
+      "ppid": 20759,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:16 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 20881,
+      "ppid": 20713,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:16 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 20885,
+      "ppid": 20713,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:16 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 20887,
+      "ppid": 20759,
+      "pgid": 20887,
+      "start": "Sat Dec  5 14:04:16 2026",
+      "program": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20898,
+      "ppid": 20759,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:16 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 20900,
+      "ppid": 20713,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:17 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 20915,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:17 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20928,
+      "ppid": 20759,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:17 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 20933,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:17 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20935,
+      "ppid": 20759,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:17 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 20941,
+      "ppid": 20759,
+      "pgid": 20941,
+      "start": "Sat Dec  5 14:04:18 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 20949,
+      "ppid": 20759,
+      "pgid": 20949,
+      "start": "Sat Dec  5 14:04:18 2026",
+      "program": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20955,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:18 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20957,
+      "ppid": 20759,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:18 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 20965,
+      "ppid": 20759,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:18 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 20975,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:19 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20988,
+      "ppid": 20759,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:19 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 20993,
+      "ppid": 20759,
+      "pgid": 20993,
+      "start": "Sat Dec  5 14:04:19 2026",
+      "program": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 20995,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:19 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 21000,
+      "ppid": 20759,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:20 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 21009,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:20 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 21013,
+      "ppid": 21009,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:20 2026",
+      "program": "/Users/taowang/projects/tockteam/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 21017,
+      "ppid": 21009,
+      "pgid": 21017,
+      "start": "Sat Dec  5 14:04:20 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 21025,
+      "ppid": 21009,
+      "pgid": 21025,
+      "start": "Sat Dec  5 14:04:21 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 21026,
+      "ppid": 21009,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 21033,
+      "ppid": 21009,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:21 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 21036,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:21 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 21045,
+      "ppid": 21009,
+      "pgid": 21045,
+      "start": "Sat Dec  5 14:04:21 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 21058,
+      "ppid": 21009,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:22 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 21061,
+      "ppid": 21009,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:22 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 21077,
+      "ppid": 21009,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:23 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 21080,
+      "ppid": 21009,
+      "pgid": 21080,
+      "start": "Sat Dec  5 14:04:23 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 21098,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:23 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 21099,
+      "ppid": 21009,
+      "pgid": 21099,
+      "start": "Sat Dec  5 14:04:23 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 21100,
+      "ppid": 21009,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:23 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 21106,
+      "ppid": 21009,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:24 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 21114,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:24 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 21121,
+      "ppid": 21009,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:24 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 21151,
+      "ppid": 21009,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:24 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 21163,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:25 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 21165,
+      "ppid": 21009,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:25 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 21170,
+      "ppid": 21009,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:25 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 21172,
+      "ppid": 21163,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:25 2026",
+      "program": "(esbuild)"
+    },
+    {
+      "pid": 21180,
+      "ppid": 21163,
+      "pgid": 21180,
+      "start": "Sat Dec  5 14:04:25 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 21191,
+      "ppid": 21009,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:26 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 21197,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:26 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 21198,
+      "ppid": 20710,
+      "pgid": 20705,
+      "start": "Sat Dec  5 14:04:26 2026",
+      "program": "(node)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/run-artwork-feedback-source-IwZ6y0/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-artwork-feedback.noindex-cFBAWi/run-artwork-feedback-source-IwZ6y0/stderr.log"
+}

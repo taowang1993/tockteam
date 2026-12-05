@@ -1,0 +1,129 @@
+{
+  "archiveRevision": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "expectedArchive": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+  "signedRenderer": "6233b8e107e6c136f034fe9e0d2eafa26c00be9e0692ae88491ef740ef7d3998",
+  "sourceFixedRenderer": "c3352ac99d11f1675cbdc8f0ae94eb16d67a3096a21f485122760d2f1fb957ce",
+  "patchedRendererSource": "4884486de198e867e740e81b7c026a6369fc0930509d7f44e386710424373bfb",
+  "browser": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "imageDecoder": "Chromium",
+  "fixture": "shared alert after dark-to-light Artwork Recovery",
+  "results": [
+    {
+      "variant": "released-renderer",
+      "dark": {
+        "focus": true,
+        "role": "alert",
+        "text": "This action icon cannot be displayed.",
+        "actionError": true,
+        "detailError": true,
+        "mode": "dark",
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "skin": null
+      },
+      "light": {
+        "focus": true,
+        "role": "status",
+        "text": "",
+        "actionError": false,
+        "detailError": true,
+        "mode": "light",
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "skin": null
+      },
+      "repaired": {
+        "focus": true,
+        "role": "status",
+        "text": "",
+        "actionError": false,
+        "detailError": false,
+        "mode": "light",
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "skin": null
+      },
+      "png": null
+    },
+    {
+      "variant": "source-fixed-renderer",
+      "dark": {
+        "focus": true,
+        "role": "alert",
+        "text": "This action icon cannot be displayed.",
+        "actionError": true,
+        "detailError": true,
+        "mode": "dark",
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "skin": null
+      },
+      "light": {
+        "focus": true,
+        "role": "alert",
+        "text": "Some Detail metadata could not be displayed.",
+        "actionError": false,
+        "detailError": true,
+        "mode": "light",
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "skin": null
+      },
+      "repaired": {
+        "focus": true,
+        "role": "status",
+        "text": "",
+        "actionError": false,
+        "detailError": false,
+        "mode": "light",
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "skin": null
+      },
+      "png": {
+        "sha256": "47eec5ff0ffe81c2051264c03a538c31da67fba0e7472a597873f7d14ad86a47",
+        "width": 3024,
+        "height": 1898,
+        "path": "recovered-action-warning.png"
+      }
+    }
+  ],
+  "activeDesktopInput": false,
+  "contentRequestsOutsideFixture": 0,
+  "runtimeErrors": 0,
+  "knownConsoleDiagnostic": {
+    "message": "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element.",
+    "occurrences": 2,
+    "source": "unchanged packaged launcher HTML in a headless HTTP browser fixture"
+  },
+  "cleanup": [
+    {
+      "variant": "released-renderer",
+      "retiredProcessGroups": 1,
+      "profileRemoved": true
+    },
+    {
+      "variant": "source-fixed-renderer",
+      "retiredProcessGroups": 1,
+      "profileRemoved": true
+    }
+  ]
+}

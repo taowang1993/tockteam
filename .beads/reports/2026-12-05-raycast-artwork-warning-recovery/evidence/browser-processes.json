@@ -1,0 +1,115 @@
+{
+  "phase": "artwork-warning",
+  "configDigest": "7f89757178d2eefb1a0603e6323193a0dfb129c95792f0f5face10cf8b35913b",
+  "worker": "/private/var/tmp/tockteam-artwork-warning-chromium.noindex-bQ4r6N/browser-worker.mjs",
+  "workerSha256": "4b8dcdbbe5a6b6c782cd00570519005ce3e1f2dd2fec895cb6d6aa8fa451aad7",
+  "arguments": [
+    "e1f16250b27d00c7eca0cfca75d0a7350531d2a21d3d734cf3fb863facbf0c35"
+  ],
+  "started": "2026-12-05T06:04:57.575Z",
+  "ended": "2026-12-05T06:04:59.324Z",
+  "folder": "/private/var/tmp/tockteam-artwork-warning-chromium.noindex-bQ4r6N/run-artwork-warning-hwF4qI",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-KXcesn",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 12,
+  "actors": [
+    {
+      "pid": 21274,
+      "ppid": 21265,
+      "pgid": 21274,
+      "start": "Sat Dec  5 14:04:57 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 21277,
+      "ppid": 21274,
+      "pgid": 21274,
+      "start": "Sat Dec  5 14:04:57 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 21278,
+      "ppid": 21277,
+      "pgid": 21274,
+      "start": "Sat Dec  5 14:04:57 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 21284,
+      "ppid": 21278,
+      "pgid": 21284,
+      "start": "Sat Dec  5 14:04:58 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 21286,
+      "ppid": 21284,
+      "pgid": 21284,
+      "start": "Sat Dec  5 14:04:58 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 21287,
+      "ppid": 21284,
+      "pgid": 21284,
+      "start": "Sat Dec  5 14:04:58 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 21288,
+      "ppid": 21284,
+      "pgid": 21284,
+      "start": "Sat Dec  5 14:04:58 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 21299,
+      "ppid": 21278,
+      "pgid": 21299,
+      "start": "Sat Dec  5 14:04:58 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 21300,
+      "ppid": 21299,
+      "pgid": 21299,
+      "start": "Sat Dec  5 14:04:58 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 21301,
+      "ppid": 21299,
+      "pgid": 21299,
+      "start": "Sat Dec  5 14:04:58 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 21302,
+      "ppid": 21299,
+      "pgid": 21299,
+      "start": "Sat Dec  5 14:04:58 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 21311,
+      "ppid": 21278,
+      "pgid": 21274,
+      "start": "Sat Dec  5 14:04:58 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-artwork-warning-chromium.noindex-bQ4r6N/run-artwork-warning-hwF4qI/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-artwork-warning-chromium.noindex-bQ4r6N/run-artwork-warning-hwF4qI/stderr.log"
+}

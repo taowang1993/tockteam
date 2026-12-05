@@ -1,0 +1,60 @@
+{
+  "schema": "tockteam-signed-fallback-artwork-pixels/v1",
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "archiveSha256": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+  "signedRendererSha256": "6233b8e107e6c136f034fe9e0d2eafa26c00be9e0692ae88491ef740ef7d3998",
+  "clauses": [
+    110,
+    111
+  ],
+  "headlessChromium": true,
+  "controlledBridge": true,
+  "actualDecodeFailures": 14,
+  "sampledPositions": [
+    "List Item",
+    "Grid Item",
+    "Action",
+    "Detail Label",
+    "Detail Tag",
+    "Form Dropdown",
+    "Form Tag Picker"
+  ],
+  "sampledPaints": 21,
+  "unclippedControls": 7,
+  "retainedFocus": true,
+  "restoredDarkPaint": true,
+  "evidenceProcess": {
+    "path": "/private/var/tmp/tockteam-signed-fallback-mask.noindex-BOEtAc/run-signed-fallback-mask-dY53Nw/session.json",
+    "bytes": 2705,
+    "sha256": "f0468c68f48dceeed5136a4549bbf42eac24ab7e28f2e4562c41d81b32cf1cf2"
+  },
+  "browserFixture": {
+    "path": "/private/var/tmp/tockteam-signed-fallback-mask.noindex-BOEtAc/signed-fallback-mask.test.mjs",
+    "bytes": 20295,
+    "sha256": "5d5e9b79e9ccbb8e1ec0c8edcb24d35fb0928d39d592a76571d7a1ff6ae59bb7"
+  },
+  "nativeOrHumanAcceptanceVerified": false,
+  "wholeGoalComplete": false,
+  "receipts": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-current-fallback-mask-pixels/report.md",
+      "bytes": 1072,
+      "sha256": "671fbdf7137283d1325f91b000c6426a4bc32891faf9b5dbab4ada62dc98086b"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-current-fallback-mask-pixels/evidence/pixels.json",
+      "bytes": 10904,
+      "sha256": "efdae6eeff7f29c9d6fa8d0a38bf5678a3e2f6b9c39f28d7dfd54b0048cb8a2f"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-current-fallback-mask-pixels/evidence/chromium.tap",
+      "bytes": 428,
+      "sha256": "f85a93b2c974653f5598d6cdd7e7277f19f13bf1bca7ed19c8c45177f98527fe"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-current-fallback-mask-pixels/evidence/processes.json",
+      "bytes": 2705,
+      "sha256": "f0468c68f48dceeed5136a4549bbf42eac24ab7e28f2e4562c41d81b32cf1cf2"
+    }
+  ]
+}
