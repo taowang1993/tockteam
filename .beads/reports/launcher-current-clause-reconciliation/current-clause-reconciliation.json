@@ -7821,6 +7821,21 @@
       ],
       "observation": "Both macOS gates refused permission. The production controller using an in-memory bridge stopped before clipboard preparation.",
       "limit": "Live current installed Paste and owned receiver readback remain open."
+    },
+    "e52-distribution-hardened-runtime-rehearsal": {
+      "sourceRevision": "e52fc640017c410c764074b07173d201e064237b",
+      "tier": "mac-distribution-hardened-runtime-rehearsal",
+      "status": "ad-hoc-hardened-executable-checks-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-mac-hardened-runtime/proof.json",
+        "bytes": 2704,
+        "sha256": "cd1d71dead074415c99a31e98670e5c9989187bb1def00ce9116cb8051bb6bea"
+      },
+      "clauses": [
+        128
+      ],
+      "observation": "The pinned signer selected the exact runtime entitlements. Ad hoc re-signed copies of bundled Node and the Finder helper passed live CLI checks.",
+      "limit": "Normal Developer ID signing, notarization, Desktop and installed release acceptance remain open."
     }
   },
   "clauses": [
@@ -17657,7 +17672,8 @@
         "current-c6c4-source-and-citation-release-evidence",
         "current-29422-signed-submenu-and-inactive-installed",
         "current-29422-source-notices-and-release-evidence",
-        "current-e52-source-stage-notices-and-installed-release"
+        "current-e52-source-stage-notices-and-installed-release",
+        "e52-distribution-hardened-runtime-rehearsal"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -23095,6 +23111,20 @@
       "actualMacPermissionPreflight": true,
       "stoppedBeforeClipboardPreparation": true,
       "livePasteAcceptance": false,
+      "wholeGoalComplete": false
+    },
+    "macHardenedRuntimeE52": {
+      "product": "e52fc640017c410c764074b07173d201e064237b",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-mac-hardened-runtime/proof.json",
+        "bytes": 2704,
+        "sha256": "cd1d71dead074415c99a31e98670e5c9989187bb1def00ce9116cb8051bb6bea"
+      },
+      "adHocHardenedSignaturesVerified": true,
+      "nodeJitMainAndWorkerPassed": true,
+      "finderOwnedMetadataReadPassed": true,
+      "actualDeveloperIdSigning": false,
+      "appleNotarizationVerified": false,
       "wholeGoalComplete": false
     }
   },

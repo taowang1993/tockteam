@@ -1,0 +1,137 @@
+{
+  "schema": "tockteam-mac-hardened-runtime-rehearsal/v1",
+  "source": "e52fc640017c410c764074b07173d201e064237b",
+  "archivedApp": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/output/mac-arm64/TockTeam Desktop.app",
+  "archiveSha": "d16f2f6d02b80b75a27b1f3020a9d67d83596cf7b75942b0f05813ec35dac289",
+  "originalBundleUnchanged": true,
+  "originalExecutables": {
+    "node": {
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "signature": {
+        "codeDirectory": "CodeDirectory v=20500 size=945264 flags=0x10000(runtime) hashes=29529+7 location=embedded",
+        "hardenedRuntime": true,
+        "adHoc": false,
+        "teamPresent": true
+      }
+    },
+    "applications-helper": {
+      "bytes": 215280,
+      "sha256": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7",
+      "signature": {
+        "codeDirectory": "CodeDirectory v=20400 size=437 flags=0x2(adhoc) hashes=7+2 location=embedded",
+        "hardenedRuntime": false,
+        "adHoc": true,
+        "teamPresent": false
+      }
+    }
+  },
+  "signerConfigSources": {
+    "package.json": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318",
+    "scripts/electron-builder-mac-distribution.cjs": "fe8d4e9aa84cff5013f82efeb7259c1e9ec010ff7ab68c2fbec9af8b7cf7773d",
+    "src/version.ts": "21228097f10a42c8ba0ed81d458569df9352ee1fc224ddc456c96cf0df4ad788",
+    "assets/entitlements.mac-distribution.plist": "b01068a99e546de6e49c02521cc942febfa0941fe076e0acbedce397ee1fac81",
+    "assets/entitlements.mac-finder-helper.plist": "e91ee0ac7a6a43fbb90df0c670a7f12243e6e66b51e9620ce0bdf7b9008b499b"
+  },
+  "electronBuilderVersion": "26.15.3",
+  "macSigningHelperSourceSha256": "9001588db528cf418b56440f9ff374e1fb90691adb01cd74db9bc9554617bdaf",
+  "configuredHelperEntitlementSha256": "e91ee0ac7a6a43fbb90df0c670a7f12243e6e66b51e9620ce0bdf7b9008b499b",
+  "configuredLauncherEntitlementSha256": "b01068a99e546de6e49c02521cc942febfa0941fe076e0acbedce397ee1fac81",
+  "configuredLauncherEntitlementsInspected": {
+    "com.apple.security.cs.allow-jit": true,
+    "com.apple.security.cs.allow-unsigned-executable-memory": true,
+    "com.apple.security.cs.disable-library-validation": true,
+    "com.apple.security.automation.apple-events": true
+  },
+  "resigns": {
+    "node": {
+      "bytes": 121202720,
+      "sha256": "311c9d9bcde1042e8f7f2e15659a54e9844fdcfce68ef340bf5272a97908aa7a",
+      "signature": {
+        "codeDirectory": "CodeDirectory v=20500 size=236622 flags=0x10002(adhoc,runtime) hashes=7383+7 location=embedded",
+        "hardenedRuntime": true,
+        "adHoc": true,
+        "teamPresent": false
+      },
+      "entitlements": {
+        "com.apple.security.cs.allow-jit": true,
+        "com.apple.security.cs.allow-unsigned-executable-memory": true,
+        "com.apple.security.cs.disable-library-validation": true
+      },
+      "entitlementTemplateSha256": "ce67a72ed9ac8b1cc9386296cee2d710333f0d96f7ec1d7c1ba0ae131178c35b",
+      "entitlementTemplate": "templates/entitlements.mac.plist"
+    },
+    "applications-helper": {
+      "bytes": 215792,
+      "sha256": "b3c8305fe4ffc25fbaf9d6a1154f52d5227c697dcf73103cda4eed96e6f33004",
+      "signature": {
+        "codeDirectory": "CodeDirectory v=20500 size=605 flags=0x10002(adhoc,runtime) hashes=7+7 location=embedded",
+        "hardenedRuntime": true,
+        "adHoc": true,
+        "teamPresent": false
+      },
+      "entitlements": {
+        "com.apple.security.automation.apple-events": true
+      },
+      "entitlementTemplateSha256": "e91ee0ac7a6a43fbb90df0c670a7f12243e6e66b51e9620ce0bdf7b9008b499b",
+      "entitlementTemplate": "assets/entitlements.mac-finder-helper.plist"
+    }
+  },
+  "results": [
+    {
+      "mode": "original",
+      "originalVendorOrAdHocSignature": true,
+      "node": {
+        "main": {
+          "value": 69,
+          "optimizerStatus": 81
+        },
+        "thread": {
+          "value": 69,
+          "optimizerStatus": 81
+        },
+        "exit": 0,
+        "arch": "arm64",
+        "node": "v24.20.0"
+      },
+      "completedOptimizationTraces": 2,
+      "helperOwnedMetadata": {
+        "bundleId": "dev.tockteam.proof.mac.runtime",
+        "name": "Owned Metadata Fixture",
+        "pathMatched": true
+      },
+      "nodeExit": 0,
+      "helperExit": 0
+    },
+    {
+      "mode": "hardened",
+      "originalVendorOrAdHocSignature": false,
+      "node": {
+        "main": {
+          "value": 69,
+          "optimizerStatus": 81
+        },
+        "thread": {
+          "value": 69,
+          "optimizerStatus": 81
+        },
+        "exit": 0,
+        "arch": "arm64",
+        "node": "v24.20.0"
+      },
+      "completedOptimizationTraces": 2,
+      "helperOwnedMetadata": {
+        "bundleId": "dev.tockteam.proof.mac.runtime",
+        "name": "Owned Metadata Fixture",
+        "pathMatched": true
+      },
+      "nodeExit": 0,
+      "helperExit": 0
+    }
+  ],
+  "launchedDesktop": false,
+  "requestedAppleEvents": false,
+  "actualDeveloperIdSigning": false,
+  "actualNotarization": false,
+  "macOS": "26.6.2"
+}

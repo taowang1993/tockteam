@@ -1,0 +1,148 @@
+{
+  "securityAgentObserved": false,
+  "retiredScratch": true,
+  "originalOperationHandlesTerminal": true,
+  "actors": [
+    {
+      "action": "pin work branch",
+      "pid": 39219,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "verify original node",
+      "pid": 39220,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "inspect original node",
+      "pid": 39222,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "verify original applications-helper",
+      "pid": 39223,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "inspect original applications-helper",
+      "pid": 39224,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed package.json",
+      "pid": 39225,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed scripts/electron-builder-mac-distribution.cjs",
+      "pid": 39226,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed src/version.ts",
+      "pid": 39227,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed assets/entitlements.mac-distribution.plist",
+      "pid": 39228,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed assets/entitlements.mac-finder-helper.plist",
+      "pid": 39229,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed signing assets",
+      "pid": 39230,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "apply ad hoc Hardened Runtime to node",
+      "pid": 39232,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "verify hardened node",
+      "pid": 39234,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "inspect hardened node",
+      "pid": 39235,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read hardened node entitlements",
+      "pid": 39236,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "apply ad hoc Hardened Runtime to applications-helper",
+      "pid": 39238,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "verify hardened applications-helper",
+      "pid": 39240,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "inspect hardened applications-helper",
+      "pid": 39241,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read hardened applications-helper entitlements",
+      "pid": 39242,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "original Node main and worker JIT",
+      "pid": 39244,
+      "exit": 1,
+      "signal": null,
+      "returned": true
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: original Node main and worker JIT exited 1: file:///private/var/tmp/tockteam-hardened-runtime-e52.noindex-Rp5xI4/scratch/runtime-jit.mjs:7\n  for (let index = 0; index < 100; index++) assert.equal(tockHardenedRuntimeSum(index, 5), index + 5)\n                                                   ^\n\nReferenceError: OptimizeFunctionOnNextCall is not defined\n    at measure (file:///private/var/tmp/tockteam-hardened-runtime-e52.noindex-Rp5xI4/scratch/runtime-jit.mjs:7:52)\n    at file:///private/var/tmp/tockt"
+}

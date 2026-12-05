@@ -1,0 +1,176 @@
+{
+  "securityAgentObserved": false,
+  "retiredScratch": true,
+  "originalOperationHandlesTerminal": true,
+  "actors": [
+    {
+      "action": "pin work branch",
+      "pid": 39297,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "verify original node",
+      "pid": 39298,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "inspect original node",
+      "pid": 39299,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "verify original applications-helper",
+      "pid": 39300,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "inspect original applications-helper",
+      "pid": 39301,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed package.json",
+      "pid": 39302,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed scripts/electron-builder-mac-distribution.cjs",
+      "pid": 39303,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed src/version.ts",
+      "pid": 39304,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed assets/entitlements.mac-distribution.plist",
+      "pid": 39305,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed assets/entitlements.mac-finder-helper.plist",
+      "pid": 39306,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed signing assets",
+      "pid": 39307,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "apply ad hoc Hardened Runtime to node",
+      "pid": 39309,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "verify hardened node",
+      "pid": 39311,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "inspect hardened node",
+      "pid": 39312,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read hardened node entitlements",
+      "pid": 39313,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "apply ad hoc Hardened Runtime to applications-helper",
+      "pid": 39315,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "verify hardened applications-helper",
+      "pid": 39317,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "inspect hardened applications-helper",
+      "pid": 39318,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read hardened applications-helper entitlements",
+      "pid": 39319,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "original Node main and worker JIT",
+      "pid": 39321,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "original Finder helper metadata",
+      "pid": 39322,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "hardened Node main and worker JIT",
+      "pid": 39324,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "hardened Finder helper metadata",
+      "pid": 39325,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read OS version",
+      "pid": 39327,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    }
+  ],
+  "error": null
+}

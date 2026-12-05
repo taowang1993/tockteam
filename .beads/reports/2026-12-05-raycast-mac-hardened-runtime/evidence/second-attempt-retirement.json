@@ -1,0 +1,155 @@
+{
+  "securityAgentObserved": false,
+  "retiredScratch": true,
+  "originalOperationHandlesTerminal": true,
+  "actors": [
+    {
+      "action": "pin work branch",
+      "pid": 39260,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "verify original node",
+      "pid": 39261,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "inspect original node",
+      "pid": 39262,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "verify original applications-helper",
+      "pid": 39263,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "inspect original applications-helper",
+      "pid": 39264,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed package.json",
+      "pid": 39265,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed scripts/electron-builder-mac-distribution.cjs",
+      "pid": 39266,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed src/version.ts",
+      "pid": 39267,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed assets/entitlements.mac-distribution.plist",
+      "pid": 39268,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed assets/entitlements.mac-finder-helper.plist",
+      "pid": 39269,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read reviewed signing assets",
+      "pid": 39270,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "apply ad hoc Hardened Runtime to node",
+      "pid": 39272,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "verify hardened node",
+      "pid": 39274,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "inspect hardened node",
+      "pid": 39275,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read hardened node entitlements",
+      "pid": 39276,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "apply ad hoc Hardened Runtime to applications-helper",
+      "pid": 39278,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "verify hardened applications-helper",
+      "pid": 39280,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "inspect hardened applications-helper",
+      "pid": 39281,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "read hardened applications-helper entitlements",
+      "pid": 39282,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "original Node main and worker JIT",
+      "pid": 39284,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    },
+    {
+      "action": "original Finder helper metadata",
+      "pid": 39285,
+      "exit": 0,
+      "signal": null,
+      "returned": true
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    bundleId: 'dev.tockteam.proof.mac.runtime',\n+   name: 'Owned Metadata Fixture',\n-   localizedName: 'Owned Metadata Fixture',\n    path: '/private/var/tmp/tockteam-hardened-runtime-e52.noindex-8Zu1FC/scratch/Owned Metadata Fixture.app'\n  }\n"
+}

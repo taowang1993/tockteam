@@ -1,0 +1,74 @@
+{
+  "schema": "tockteam-mac-distribution-hardened-runtime-evidence/v1",
+  "date": "2026-12-05",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "clauses": [
+    128
+  ],
+  "electronBuilderVersion": "26.15.3",
+  "exactConfiguredRuntimeAndEntitlementTemplates": true,
+  "originalBundlePreserved": true,
+  "testedExecutables": [
+    "bundled Node",
+    "Finder applications helper"
+  ],
+  "adHocHardenedSignaturesVerified": true,
+  "nodeJitMainThreadPassed": true,
+  "nodeJitWorkerThreadPassed": true,
+  "finderOwnedMetadataReadPassed": true,
+  "actualDeveloperIdSigning": false,
+  "actualAppleNotarization": false,
+  "desktopOrInstalledAcceptance": false,
+  "wholeGoalComplete": false,
+  "finalObservedCommands": 24,
+  "originalAttempts": [
+    {
+      "cause": "The V8 test fixture needed a block before an intrinsic call.",
+      "retiredScratch": true,
+      "observedCommands": 20,
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-mac-hardened-runtime/evidence/first-attempt-retirement.json",
+        "bytes": 3674,
+        "sha256": "a2649426eda07612563c1ba6fd80aada32e975a0f5b398a2c2ce84822f4620f1"
+      }
+    },
+    {
+      "cause": "The native helper returns name for CFBundleName.",
+      "retiredScratch": true,
+      "observedCommands": 21,
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-mac-hardened-runtime/evidence/second-attempt-retirement.json",
+        "bytes": 3629,
+        "sha256": "409287b2c33be17a72a4ff3c36c48792f168bf8ffd9e5fad4cc2c580ae4cca94"
+      }
+    }
+  ],
+  "allScratchRemoved": true,
+  "evidence": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-mac-hardened-runtime/evidence/hardened-runtime-result.json",
+      "bytes": 5113,
+      "sha256": "7ed589cd9a06fea3172fbbe2d9312a1dc8c47381d0452d60c13354390432e8a0"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-mac-hardened-runtime/evidence/retirement.json",
+      "bytes": 3704,
+      "sha256": "b5d92cd7647459ebfeae007cda255331e387d2a65d3cbabc05ca922731346810"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-mac-hardened-runtime/evidence/runtime-jit.mjs",
+      "bytes": 973,
+      "sha256": "7f646145565a622150dc4fb2c4b6778b160b2d01dbbe0b015756d3609328c42e"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-mac-hardened-runtime/evidence/first-attempt-retirement.json",
+      "bytes": 3674,
+      "sha256": "a2649426eda07612563c1ba6fd80aada32e975a0f5b398a2c2ce84822f4620f1"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-mac-hardened-runtime/evidence/second-attempt-retirement.json",
+      "bytes": 3629,
+      "sha256": "409287b2c33be17a72a4ff3c36c48792f168bf8ffd9e5fad4cc2c580ae4cca94"
+    }
+  ]
+}
