@@ -1,0 +1,73 @@
+{
+  "phase": "tagged-mac-signing-green",
+  "configDigest": "426ca0030c51964668a6bd5570a7f7d779a89a17e1fcd0011faa748efa462bce",
+  "worker": "/private/var/tmp/tockteam-tagged-mac-signing.noindex-KRWyDc/verify-tagged-mac-workflow.mjs",
+  "workerSha256": "dea489565853f629415a5eca3e180d47c90f92988cf530662748c0a494184998",
+  "arguments": [
+    "green"
+  ],
+  "started": "2026-12-05T09:47:15.313Z",
+  "ended": "2026-12-05T09:47:16.570Z",
+  "folder": "/private/var/tmp/tockteam-tagged-mac-signing.noindex-KRWyDc/run-tagged-mac-signing-green-7ia061",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-F0eQOP",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 43195,
+      "ppid": 43186,
+      "pgid": 43195,
+      "start": "Sat Dec  5 17:47:15 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 43198,
+      "ppid": 43195,
+      "pgid": 43195,
+      "start": "Sat Dec  5 17:47:15 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 43199,
+      "ppid": 43198,
+      "pgid": 43195,
+      "start": "Sat Dec  5 17:47:15 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 43201,
+      "ppid": 43198,
+      "pgid": 43195,
+      "start": "Sat Dec  5 17:47:15 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 43202,
+      "ppid": 43201,
+      "pgid": 43195,
+      "start": "Sat Dec  5 17:47:15 2026",
+      "program": "/bin/bash"
+    },
+    {
+      "pid": 43205,
+      "ppid": 43202,
+      "pgid": 43195,
+      "start": "Sat Dec  5 17:47:15 2026",
+      "program": "/bin/sh"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-tagged-mac-signing.noindex-KRWyDc/run-tagged-mac-signing-green-7ia061/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-tagged-mac-signing.noindex-KRWyDc/run-tagged-mac-signing-green-7ia061/stderr.log"
+}

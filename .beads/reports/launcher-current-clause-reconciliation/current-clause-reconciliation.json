@@ -8105,6 +8105,21 @@
       ],
       "observation": "Two rebuilt receivers and packaged native files passed file verification. Four launch guards and 14 focused tests passed.",
       "limit": "Live selected text and Paste remain open."
+    },
+    "tagged-mac-distribution-workflow-configuration": {
+      "sourceRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "tier": "verified-workflow-configuration",
+      "status": "tested-offline",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-tagged-mac-signing/proof.json",
+        "bytes": 4501,
+        "sha256": "a66af772018ced19c5a1ce05b7e0f1a575b469c5a422ee4f837bdb5873af3175"
+      },
+      "clauses": [
+        128
+      ],
+      "observation": "The tagged macOS workflows select the existing Developer ID configuration for arm64 and x64. All 22 focused tests passed.",
+      "limit": "An authorized hosted build, Apple signatures and the stapled tickets remain pending."
     }
   },
   "clauses": [
@@ -17980,7 +17995,8 @@
         "current-action-composition-full-build-source-stage",
         "current-artwork-recovery-mac-release",
         "current-d7d9-release-acceptance-index",
-        "current-artwork-warning-release-readback"
+        "current-artwork-warning-release-readback",
+        "tagged-mac-distribution-workflow-configuration"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

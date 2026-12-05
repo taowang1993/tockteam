@@ -92,19 +92,16 @@ jobs:
           - name: macOS arm64
             id: macos-arm64
             os: macos-15
-            dist_script: dist:mac
             node_platform: darwin
             node_arch: arm64
           - name: macOS x64
             id: macos-x64
             os: macos-15-intel
-            dist_script: dist:mac:x64
             node_platform: darwin
             node_arch: x64
           - name: Linux x64
             id: linux-x64
             os: ubuntu-24.04
-            dist_script: dist:linux
             node_platform: linux
             node_arch: x64
           # Windows packaging remains outside this release matrix; dist:win
@@ -140,8 +137,45 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Package desktop distribution
-        run: pnpm run ${{ matrix.dist_script }}
+      - name: Build and stage macOS desktop distribution
+        if: matrix.node_platform == 'darwin'
+        run: |
+          node scripts/check-mac-architecture.mjs "$DSH_DESKTOP_NODE_ARCH"
+          pnpm run build
+          pnpm run build:dsh
+          pnpm run stage:dsh
+
+      - name: Sign and notarize macOS desktop distribution
+        if: matrix.node_platform == 'darwin'
+        shell: bash
+        env:
+          TOCKTEAM_MAC_DISTRIBUTION: '1'
+          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          set -euo pipefail
+          for credential in CSC_LINK CSC_KEY_PASSWORD APPLE_TEAM_ID APPLE_API_KEY_P8 APPLE_API_KEY_ID APPLE_API_ISSUER; do
+            if [[ -z "${!credential:-}" ]]; then
+              printf 'Missing macOS release credential %s\n' "$credential" >&2
+              exit 1
+            fi
+          done
+
+          umask 077
+          signing_dir="$(mktemp -d "$RUNNER_TEMP/tockteam-signing.XXXXXXXX")"
+          export APPLE_API_KEY="$signing_dir/AuthKey.p8"
+          trap 'rm -f "$APPLE_API_KEY"; rmdir "$signing_dir"' EXIT
+          printf '%s\n' "$APPLE_API_KEY_P8" > "$APPLE_API_KEY"
+          unset APPLE_API_KEY_P8
+          node scripts/build-mac.mjs "$DSH_DESKTOP_NODE_ARCH"
+
+      - name: Package Linux desktop distribution
+        if: matrix.node_platform == 'linux'
+        run: pnpm run dist:linux
 
       - name: Verify packaged artifact version
         run: node scripts/check-release-version.mjs --tag "$GITHUB_REF_NAME" --artifact dist/release-package.json

@@ -1,0 +1,114 @@
+{
+  "schema": "tockteam-tagged-mac-signing-workflow-verification/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "previousTopic": "b3476f6a05b30f3f8b73fa8436105225d6cad784",
+  "report": {
+    "path": ".beads/reports/2026-12-05-raycast-tagged-mac-signing/report.md",
+    "bytes": 1576,
+    "sha256": "9e5bd0b6ef96b8a86b1035b63c3a44c9b0a8b8a818f02647d0fd125c65866d8f"
+  },
+  "workflow": {
+    "path": ".github/workflows/release.yml",
+    "bytes": 7115,
+    "sha256": "7a8dd2f0bc0e56170a495e31ab4ba17464ae503ef058d0bef64297b3a7ab7fdb"
+  },
+  "test": {
+    "path": "tests/release-workflow.test.ts",
+    "bytes": 12208,
+    "sha256": "2aac2acfe8eef00c003edca10ac700a4bb89d54aac5ff74d096f9cb821d28d02"
+  },
+  "evidence": {
+    "red.json": {
+      "path": ".beads/reports/2026-12-05-raycast-tagged-mac-signing/evidence/red.json",
+      "bytes": 417,
+      "sha256": "4058940ec542d02ef4134e791fdb79505906d4d1991dd9dc9e5ea9a7d3b6528a"
+    },
+    "green.json": {
+      "path": ".beads/reports/2026-12-05-raycast-tagged-mac-signing/evidence/green.json",
+      "bytes": 416,
+      "sha256": "dd78c5660f6b9bdb24e37fb423ec6314f48215c93e63737fc8265af6a702fd92"
+    },
+    "red-processes.json": {
+      "path": ".beads/reports/2026-12-05-raycast-tagged-mac-signing/evidence/red-processes.json",
+      "bytes": 1381,
+      "sha256": "7a95ed9d9728b16d55fb1fb2fdb9996648564f88b8266a56f3d558637069286c"
+    },
+    "first-validation-processes.json": {
+      "path": ".beads/reports/2026-12-05-raycast-tagged-mac-signing/evidence/first-validation-processes.json",
+      "bytes": 2281,
+      "sha256": "ac8ed0fae5d9ce15c8086eaef40645ffbb1f4d09dcded91c8d1ed79a63035987"
+    },
+    "final-processes.json": {
+      "path": ".beads/reports/2026-12-05-raycast-tagged-mac-signing/evidence/final-processes.json",
+      "bytes": 2312,
+      "sha256": "2ee8dfcbbde447ee2de81bc2011512b6cadcd5648575e35955a9f4fc5a37952f"
+    },
+    "workflow-structure.json": {
+      "path": ".beads/reports/2026-12-05-raycast-tagged-mac-signing/evidence/workflow-structure.json",
+      "bytes": 366,
+      "sha256": "89581f48cfb9c4983fc154f87d9a536cf25a47c70bdeeefed195c122049868ca"
+    },
+    "builder-fixture.json": {
+      "path": ".beads/reports/2026-12-05-raycast-tagged-mac-signing/evidence/builder-fixture.json",
+      "bytes": 477,
+      "sha256": "f2e1e322751918f08f3ab4023e66a84ae9b8734b66965f4e2d0d526e50e90fbe"
+    },
+    "cleanup.json": {
+      "path": ".beads/reports/2026-12-05-raycast-tagged-mac-signing/evidence/cleanup.json",
+      "bytes": 94,
+      "sha256": "2dc259cd3d9324bcb97b3cd4c8c751e10535176d4c9b09a84deb02005bd6fcb8"
+    },
+    "redTap": {
+      "archive": {
+        "path": ".beads/reports/2026-12-05-raycast-tagged-mac-signing/evidence/red.tap.gz",
+        "bytes": 686,
+        "sha256": "76404e9e7fab766d21e291f875339025aa031df2adace9bfad54397ba45dbd75"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-tagged-mac-signing.noindex-KRWyDc/red.tap",
+        "bytes": 2397,
+        "sha256": "036e71c80e1e4ff28d99a1c9cdd74188fefa04fc2d1993796ee53698ac34fdc7"
+      }
+    },
+    "first-checkTap": {
+      "archive": {
+        "path": ".beads/reports/2026-12-05-raycast-tagged-mac-signing/evidence/first-check.tap.gz",
+        "bytes": 1628,
+        "sha256": "427bfc4b2b6bdc72c4eb6beccfc630d307a12ebe12dc0609676f21b10f59bdfe"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-tagged-mac-signing.noindex-KRWyDc/green.tap",
+        "bytes": 6006,
+        "sha256": "3077fcd8c3c1e5bf55ce0f6a609a7b6bdffea670b3fedb30ea1af1c410e4d2e7"
+      }
+    },
+    "greenTap": {
+      "archive": {
+        "path": ".beads/reports/2026-12-05-raycast-tagged-mac-signing/evidence/green.tap.gz",
+        "bytes": 1350,
+        "sha256": "30a605206e0aec0520530cc4574db0c315ed4e5701478cb3126cbbf353d4c64d"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-tagged-mac-signing.noindex-KRWyDc/green-final.tap",
+        "bytes": 5137,
+        "sha256": "da9e912bc7fe3b25bc887e62f2e36e39eaa9adbc77d4cdfb3b71760df4a98f91"
+      }
+    }
+  },
+  "tests": {
+    "regressionsBefore": 2,
+    "focusedAfter": 22,
+    "firstVerificationMissingFixture": "plugins/ui/package.json"
+  },
+  "signedMacArchitectures": [
+    "arm64",
+    "x64"
+  ],
+  "workflowWiredForSigning": true,
+  "hostedRunStarted": false,
+  "releasePublished": false,
+  "developerIDSignaturesVerified": false,
+  "notarizationTicketsVerified": false,
+  "realSecretsRead": false,
+  "wholeGoalComplete": false
+}

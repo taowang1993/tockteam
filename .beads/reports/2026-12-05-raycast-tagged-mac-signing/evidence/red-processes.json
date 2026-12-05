@@ -1,0 +1,38 @@
+{
+  "phase": "tagged-mac-signing-red",
+  "configDigest": "182a9a9f8fa8aadebeff071d58c7f1cb6d3b850125738728bf8d3b8b855e12a8",
+  "worker": "/private/var/tmp/tockteam-tagged-mac-signing.noindex-KRWyDc/verify-tagged-mac-workflow.mjs",
+  "workerSha256": "dea489565853f629415a5eca3e180d47c90f92988cf530662748c0a494184998",
+  "arguments": [
+    "red"
+  ],
+  "started": "2026-12-05T09:45:01.758Z",
+  "ended": "2026-12-05T09:45:02.089Z",
+  "folder": "/private/var/tmp/tockteam-tagged-mac-signing.noindex-KRWyDc/run-tagged-mac-signing-red-aAyXPv",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-Ewgjov",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 43038,
+      "ppid": 43029,
+      "pgid": 43038,
+      "start": "Sat Dec  5 17:45:01 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-tagged-mac-signing.noindex-KRWyDc/run-tagged-mac-signing-red-aAyXPv/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-tagged-mac-signing.noindex-KRWyDc/run-tagged-mac-signing-red-aAyXPv/stderr.log"
+}

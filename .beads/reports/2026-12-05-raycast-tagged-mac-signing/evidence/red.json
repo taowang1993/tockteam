@@ -1,0 +1,18 @@
+{
+  "phase": "red",
+  "args": [
+    "--experimental-strip-types",
+    "--test",
+    "--test-reporter=tap",
+    "--test-name-pattern=tagged Mac packages|tagged Mac builds|tagged Mac packaging",
+    "tests/release-workflow.test.ts"
+  ],
+  "exit": 1,
+  "tally": {
+    "tests": 2,
+    "pass": 0,
+    "fail": 2,
+    "skipped": 0
+  },
+  "releaseSha256": "667f77452395f633667002354287ca4925510d003a2c4f7a85f37f430e24c313"
+}

@@ -1,0 +1,21 @@
+{
+  "platforms": [
+    [
+      "darwin",
+      "arm64"
+    ],
+    [
+      "darwin",
+      "x64"
+    ],
+    [
+      "linux",
+      "x64"
+    ]
+  ],
+  "signingStep": "Sign and notarize macOS desktop distribution",
+  "artifactVersionBeforeUpload": true,
+  "existingValidationAndPublishJobsPreserved": true,
+  "secretScope": "macOS signing step",
+  "successful": true
+}

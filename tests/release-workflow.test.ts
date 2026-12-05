@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
@@ -133,4 +135,106 @@ test('tagged releases build and upload both TUI archive formats', () => {
   assert.match(readFileSync(join(root, 'scripts', 'build-windows.mjs'), 'utf8'), /windows-portable-archive\.mjs[\s\S]+TockTeam-Desktop-\$\{version\}-x64\.tar\.gz/u)
   assert.match(workflow, /fetch-depth: 0/)
   assert.match(workflow, /fetch-tags: true/)
+})
+
+function macSigningStep() {
+  const workflow = readFileSync(join(root, '.github', 'workflows', 'release.yml'), 'utf8').replace(/\r\n?/g, '\n')
+  const label = '      - name: Sign and notarize macOS desktop distribution'
+  const start = workflow.indexOf(label)
+  assert.notEqual(start, -1, 'Tagged Mac packaging must use the Developer ID distribution mode')
+  const nextStep = workflow.indexOf('\n      - name: ', start + label.length)
+  assert.ok(nextStep > start)
+  const step = workflow.slice(start, nextStep)
+  const [configuration, script] = step.split('\n        run: |\n')
+  assert.ok(configuration && script)
+  return { workflow, configuration, script: script.replace(/^ {10}/gmu, '') }
+}
+
+test('tagged Mac builds sign and notarize both architectures before uploading', () => {
+  const { workflow, configuration } = macSigningStep()
+  assert.match(configuration, /if: matrix\.node_platform == 'darwin'/u)
+  assert.match(configuration, /TOCKTEAM_MAC_DISTRIBUTION: '1'/u)
+  const credentials = {
+    CSC_LINK: 'MAC_CSC_LINK',
+    CSC_KEY_PASSWORD: 'MAC_CSC_KEY_PASSWORD',
+    APPLE_TEAM_ID: 'APPLE_TEAM_ID',
+    APPLE_API_KEY_P8: 'APPLE_API_KEY_P8',
+    APPLE_API_KEY_ID: 'APPLE_API_KEY_ID',
+    APPLE_API_ISSUER: 'APPLE_API_ISSUER',
+  }
+  for (const [variable, secret] of Object.entries(credentials)) {
+    const declaration = '          ' + variable + ': ${{ secrets.' + secret + ' }}'
+    assert.ok(configuration.includes(declaration), variable)
+    assert.equal(workflow.split(declaration).length, 2, variable)
+  }
+  const stage = workflow.slice(
+    workflow.indexOf('      - name: Build and stage macOS desktop distribution'),
+    workflow.indexOf('      - name: Sign and notarize macOS desktop distribution'),
+  )
+  assert.match(stage, /if: matrix\.node_platform == 'darwin'/u)
+  assert.match(stage, /node scripts\/check-mac-architecture\.mjs "\$DSH_DESKTOP_NODE_ARCH"\n {10}pnpm run build\n {10}pnpm run build:dsh\n {10}pnpm run stage:dsh/u)
+  assert.doesNotMatch(stage, /secrets\./u)
+  assert.match(workflow, /name: Package Linux desktop distribution\n        if: matrix\.node_platform == 'linux'\n        run: pnpm run dist:linux/u)
+  assert.ok(workflow.indexOf('Sign and notarize macOS desktop distribution') < workflow.indexOf('Verify packaged artifact version'))
+  assert.ok(workflow.indexOf('Verify packaged artifact version') < workflow.indexOf('Upload release artifacts'))
+})
+
+test('tagged Mac packaging cleans up its private key on success and on failure', {
+  skip: process.platform === 'win32' ? 'Requires the tagged Mac Bash runner' : false,
+}, t => {
+  const { script } = macSigningStep()
+  const runnerTemp = mkdtempSync(join(tmpdir(), 'tockteam-release-workflow-'))
+  t.after(() => rmSync(runnerTemp, { recursive: true, force: true }))
+  const bin = join(runnerTemp, 'test commands')
+  mkdirSync(bin)
+  writeFileSync(join(bin, 'node'), '#!/bin/sh\nexec "$TEST_NODE" "$TEST_PACKAGER" "$@"\n', { mode: 0o700 })
+  const stub = join(runnerTemp, 'packager.mjs')
+  writeFileSync(stub, `import { readFileSync, statSync } from 'node:fs'
+const key = process.env.APPLE_API_KEY
+process.stdout.write(JSON.stringify({
+  args: process.argv.slice(2),
+  mode: statSync(key).mode & 0o777,
+  keyMatches: readFileSync(key, 'utf8') === 'first fixture line\\nsecond fixture line\\n',
+  rawKeyUnset: !Object.hasOwn(process.env, 'APPLE_API_KEY_P8'),
+  distribution: process.env.TOCKTEAM_MAC_DISTRIBUTION,
+}))
+process.exitCode = Number(process.env.PACKAGER_EXIT)
+`)
+  const env = {
+    PATH: `${bin}:/usr/bin:/bin`,
+    RUNNER_TEMP: runnerTemp,
+    TEST_NODE: process.execPath,
+    TEST_PACKAGER: stub,
+    TOCKTEAM_MAC_DISTRIBUTION: '1',
+    CSC_LINK: 'test-certificate',
+    CSC_KEY_PASSWORD: 'test-password',
+    APPLE_TEAM_ID: 'TESTTEAM01',
+    APPLE_API_KEY_P8: 'first fixture line\nsecond fixture line',
+    APPLE_API_KEY_ID: 'TESTKEY001',
+    APPLE_API_ISSUER: 'test-issuer',
+  }
+  const files = readdirSync(runnerTemp)
+  for (const [arch, exit] of [['arm64', '0'], ['x64', '0'], ['x64', '7']]) {
+    const result = spawnSync('/bin/bash', ['-c', script], {
+      env: { ...env, DSH_DESKTOP_NODE_ARCH: arch, PACKAGER_EXIT: exit },
+      encoding: 'utf8',
+    })
+    assert.equal(result.status, Number(exit), result.stderr)
+    assert.deepEqual(JSON.parse(result.stdout), {
+      args: ['scripts/build-mac.mjs', arch],
+      mode: 0o600,
+      keyMatches: true,
+      rawKeyUnset: true,
+      distribution: '1',
+    })
+    assert.deepEqual(readdirSync(runnerTemp), files)
+  }
+  const missing = spawnSync('/bin/bash', ['-c', script], {
+    env: { ...env, DSH_DESKTOP_NODE_ARCH: 'arm64', CSC_KEY_PASSWORD: '' },
+    encoding: 'utf8',
+  })
+  assert.equal(missing.status, 1)
+  assert.equal(missing.stdout, '')
+  assert.match(missing.stderr, /Missing macOS release credential CSC_KEY_PASSWORD/u)
+  assert.deepEqual(readdirSync(runnerTemp), files)
 })

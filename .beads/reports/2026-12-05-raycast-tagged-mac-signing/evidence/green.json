@@ -1,0 +1,19 @@
+{
+  "phase": "green-final",
+  "args": [
+    "--experimental-strip-types",
+    "--test",
+    "--test-reporter=tap",
+    "tests/release-workflow.test.ts",
+    "tests/release-version.test.ts",
+    "tests/mac-distribution.test.ts"
+  ],
+  "exit": 0,
+  "tally": {
+    "tests": 22,
+    "pass": 22,
+    "fail": 0,
+    "skipped": 0
+  },
+  "releaseSha256": "7a8dd2f0bc0e56170a495e31ab4ba17464ae503ef058d0bef64297b3a7ab7fdb"
+}
