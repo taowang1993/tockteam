@@ -1,0 +1,31 @@
+{
+  "schema": "tockteam-installed-matrix-isolated-package-retirement/v1",
+  "product": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+  "package": {
+    "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/package-result.json",
+    "bytes": 3024,
+    "sha256": "d47c9a8739b3d63602e6320c335d799aaaae470c00adf0e3ba64960ca636542f"
+  },
+  "cleanup": {
+    "path": "/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/installed-profile-cleanup.json",
+    "bytes": 6778,
+    "sha256": "105ee2fe53ec7ef32708ac320713cdf93c7b8c26ae669919890e57f026cd4eac"
+  },
+  "app": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/output/mac-arm64/TockTeam Desktop.app",
+  "identity": {
+    "dev": 16777234,
+    "ino": 777443393,
+    "uid": 501
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "a6150e93683c3bb7ab99c781b7c216267f8cb95d87dd627e93da2ba1be8c3d09",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102562800
+  },
+  "removed": true,
+  "ordinarySignedAppPreserved": true,
+  "ipadCopyPreservedUnclaimed": true
+}

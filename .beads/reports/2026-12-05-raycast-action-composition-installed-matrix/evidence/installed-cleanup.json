@@ -1,0 +1,172 @@
+{
+  "product": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+  "sequence": {
+    "path": "/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-matrix-dlCLfM/suite-result.json",
+    "bytes": 6953,
+    "sha256": "7b24a6d9061ad24c1e9b93e984e400e4c5b0ccb95394cf9e3f623c8d6113a3eb"
+  },
+  "readback": {
+    "path": "/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/post-run-readback.json",
+    "bytes": 6918,
+    "sha256": "bf4c138c247161d2e63937458a2e0af144236f61813652896c74a2d488885509"
+  },
+  "rootOriginalToolTerminal": {
+    "exitCode": 0,
+    "chunk": "2c2d3e"
+  },
+  "profiles": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-j9uC0A/transition.noindex/user-data",
+      "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-j9uC0A/transition.noindex",
+      "rootIdentity": {
+        "dev": 16777234,
+        "ino": 777928006,
+        "uid": 501
+      },
+      "identity": {
+        "dev": 16777234,
+        "ino": 777928009,
+        "uid": 501
+      },
+      "seal": {
+        "entries": 1375,
+        "sha256": "18d1b1ff39da5dece7a130aabfc2aaeb6b0a8b9954420564953a3abbf69085dd"
+      },
+      "bytes": 61816163,
+      "removed": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6xpjbe/transition.noindex/user-data",
+      "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6xpjbe/transition.noindex",
+      "rootIdentity": {
+        "dev": 16777234,
+        "ino": 778228304,
+        "uid": 501
+      },
+      "identity": {
+        "dev": 16777234,
+        "ino": 778228307,
+        "uid": 501
+      },
+      "seal": {
+        "entries": 1619,
+        "sha256": "e52d8c23d698eb6e93fdb9979c59fcaf61e12b019904e659012456f6dfb3f47d"
+      },
+      "bytes": 92901919,
+      "removed": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-H96aW0/transition.noindex/user-data",
+      "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-H96aW0/transition.noindex",
+      "rootIdentity": {
+        "dev": 16777234,
+        "ino": 778528654,
+        "uid": 501
+      },
+      "identity": {
+        "dev": 16777234,
+        "ino": 778528657,
+        "uid": 501
+      },
+      "seal": {
+        "entries": 1616,
+        "sha256": "f7ae213874f3203e60bb33277133fef25b9629e90923218960a55d3c98abe63d"
+      },
+      "bytes": 92774837,
+      "removed": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M5egOK/transition.noindex/user-data",
+      "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M5egOK/transition.noindex",
+      "rootIdentity": {
+        "dev": 16777234,
+        "ino": 778831744,
+        "uid": 501
+      },
+      "identity": {
+        "dev": 16777234,
+        "ino": 778831747,
+        "uid": 501
+      },
+      "seal": {
+        "entries": 1413,
+        "sha256": "2d70384846a6a6d8aa2465607f6b8d4be43ec3ca596358e1de738d403d128a92"
+      },
+      "bytes": 50801327,
+      "removed": true
+    }
+  ],
+  "captures": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-j9uC0A/transition.noindex/unpublished/packaged-bundled-google-translate.png",
+      "bytes": 458853,
+      "sha256": "c69c5f89daf4e0b47cbaed95e09db2a821138eb14fdd3138183f6852f89d36c4",
+      "file": "packaged-bundled-google-translate.png",
+      "scene": "bundled",
+      "matchesPrior": true,
+      "priorSha256": "c69c5f89daf4e0b47cbaed95e09db2a821138eb14fdd3138183f6852f89d36c4"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-j9uC0A/transition.noindex/unpublished/packaged-bundled-kaomoji.png",
+      "bytes": 460287,
+      "sha256": "3f863e969e16de51cfceef6931131aa6c3093a3d331edfeb8f2c631b11656135",
+      "file": "packaged-bundled-kaomoji.png",
+      "scene": "bundled",
+      "matchesPrior": false,
+      "priorSha256": "3a4dc9c71d338c47eb83f6f9ee87c726fc9dcbe30705480714d99c3147bbc9ca"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-j9uC0A/transition.noindex/unpublished/packaged-bundled-can-i-use.png",
+      "bytes": 706692,
+      "sha256": "4beb26dcc3fa8e20dea2f7d34b9b80e88527f84924cb1366f8937f2dfbc247fe",
+      "file": "packaged-bundled-can-i-use.png",
+      "scene": "bundled",
+      "matchesPrior": false,
+      "priorSha256": "1687ca5db107ca1b7702a3fb0a6ea12bcdd1bead3c91c9a19d9a81f488a900c5"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6xpjbe/transition.noindex/unpublished/reviewed-google-chrome.png",
+      "bytes": 440543,
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14",
+      "file": "reviewed-google-chrome.png",
+      "scene": "views",
+      "matchesPrior": true,
+      "priorSha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6xpjbe/transition.noindex/unpublished/reviewed-google-translate.png",
+      "bytes": 478336,
+      "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f",
+      "file": "reviewed-google-translate.png",
+      "scene": "views",
+      "matchesPrior": true,
+      "priorSha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6xpjbe/transition.noindex/unpublished/reviewed-kill-process.png",
+      "bytes": 444190,
+      "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f",
+      "file": "reviewed-kill-process.png",
+      "scene": "views",
+      "matchesPrior": true,
+      "priorSha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6xpjbe/transition.noindex/unpublished/reviewed-visual-studio-code-recent-projects.png",
+      "bytes": 471432,
+      "sha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5",
+      "file": "reviewed-visual-studio-code-recent-projects.png",
+      "scene": "views",
+      "matchesPrior": true,
+      "priorSha256": "9e1aeda0234b64e07681bb40ef8551322e85bdaac0cef3d286760ec2933e62c5"
+    }
+  ],
+  "temporaryInstallationsRemoved": 4,
+  "scenarios": 15,
+  "appsQuit": 5,
+  "ownedProcessesRetired": 855,
+  "linkHandlersMatched": true,
+  "sharedDetachedPreserved": true,
+  "ordinarySignedAppPreserved": true,
+  "iPadCopyPreservedUnclaimed": true
+}

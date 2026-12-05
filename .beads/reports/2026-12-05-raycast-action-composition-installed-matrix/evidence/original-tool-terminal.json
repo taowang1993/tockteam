@@ -1,0 +1,37 @@
+[
+  {
+    "chunk_id": "91d0bd",
+    "wall_time_seconds": 1.003097,
+    "session_id": 65709,
+    "original_token_count": 73,
+    "output": "{\"phase\":\"isolated-installed-sequence-started\",\"folder\":\"/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-matrix-dlCLfM\",\"serialScenes\":[\"bundled\",\"views\",\"guards\",\"color\"]}\n{\"phase\":\"isolated-installed-scene-started\",\"scene\":\"bundled\"}\n"
+  },
+  {
+    "chunk_id": "57dc62",
+    "wall_time_seconds": 26.00287225,
+    "session_id": 65709,
+    "original_token_count": 211,
+    "output": "{\"phase\":\"isolated-installed-scene-passed\",\"scene\":\"bundled\",\"terminal\":{\"code\":0,\"signal\":null},\"out\":\"/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-matrix-dlCLfM/bundled.stdout\",\"err\":\"/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-matrix-dlCLfM/bundled.stderr\",\"supervisor\":\"/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-installed-bundled-tSxFl8/session.json\",\"outerGroupRetired\":true,\"app\":\"/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-j9uC0A/transition.noindex/result.json\",\"observedOwners\":261,\"privateTmpRemoved\":true,\"commands\":[\"can-i-use\",\"google-translate\",\"kaomoji-search\"]}\n{\"phase\":\"isolated-installed-scene-started\",\"scene\":\"views\"}\n"
+  },
+  {
+    "chunk_id": "3ce87b",
+    "wall_time_seconds": 26.002273167,
+    "session_id": 65709,
+    "original_token_count": 227,
+    "output": "{\"phase\":\"isolated-installed-scene-passed\",\"scene\":\"views\",\"terminal\":{\"code\":0,\"signal\":null},\"out\":\"/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-matrix-dlCLfM/views.stdout\",\"err\":\"/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-matrix-dlCLfM/views.stderr\",\"supervisor\":\"/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-installed-views-PHSpUw/session.json\",\"outerGroupRetired\":true,\"app\":\"/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-6xpjbe/transition.noindex/result.json\",\"observedOwners\":176,\"privateTmpRemoved\":true,\"commands\":[\"google-chrome/search-tab\",\"google-translate/translate\",\"kill-process/index\",\"visual-studio-code-recent-projects/index\"]}\n{\"phase\":\"isolated-installed-scene-started\",\"scene\":\"guards\"}\n"
+  },
+  {
+    "chunk_id": "3c0da9",
+    "wall_time_seconds": 26.002997333,
+    "session_id": 65709,
+    "original_token_count": 245,
+    "output": "{\"phase\":\"isolated-installed-scene-passed\",\"scene\":\"guards\",\"terminal\":{\"code\":0,\"signal\":null},\"out\":\"/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-matrix-dlCLfM/guards.stdout\",\"err\":\"/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-matrix-dlCLfM/guards.stderr\",\"supervisor\":\"/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-installed-guards-IVq1nk/session.json\",\"outerGroupRetired\":true,\"app\":\"/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-H96aW0/transition.noindex/result.json\",\"observedOwners\":208,\"privateTmpRemoved\":true,\"commands\":[\"brew/services-menu\",\"color-picker/pick-color\",\"google-chrome/new-window\",\"google-translate/instant-translate-copy\",\"notion/search-page\",\"slack/search\",\"spotify-player/nowPlayingMenuBar\"]}\n{\"phase\":\"isolated-installed-scene-started\",\"scene\":\"color\"}\n"
+  },
+  {
+    "chunk_id": "2c2d3e",
+    "wall_time_seconds": 16.932926792,
+    "exit_code": 0,
+    "original_token_count": 246,
+    "output": "{\"phase\":\"isolated-installed-scene-passed\",\"scene\":\"color\",\"terminal\":{\"code\":0,\"signal\":null},\"out\":\"/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-matrix-dlCLfM/color.stdout\",\"err\":\"/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-matrix-dlCLfM/color.stderr\",\"supervisor\":\"/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-installed-color-n1szHI/session.json\",\"outerGroupRetired\":true,\"app\":\"/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-M5egOK/transition.noindex/result.json\",\"observedOwners\":210,\"privateTmpRemoved\":true,\"commands\":[\"color-picker/menu-bar\"]}\n{\"phase\":\"isolated-installed-sequence-terminal\",\"result\":\"/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/run-isolated-current-matrix-dlCLfM/suite-result.json\",\"success\":true,\"passed\":4,\"failure\":null}\n"
+  }
+]

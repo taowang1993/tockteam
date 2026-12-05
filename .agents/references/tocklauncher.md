@@ -15,7 +15,7 @@ TockLauncher is TockTeam Desktop's native keystroke launcher. It selectively por
 
 The current compatibility ledger covers 37 Tinycast groups and 131 clauses. Desktop and installed observations each cover 124 clauses. The tracker has 15 unfinished compatibility items and 18 unfinished items overall. [Compatibility Ledger](../../.beads/reports/launcher-current-clause-reconciliation/report.md)
 
-The macOS arm64 candidate 6e3f2cbf passed 7,689 source cases, two full builds, staging, 51 notice paths, 629 references and 250 cited cases. Its full installed matrix is pending. All 15 inactive scenarios passed on e52fc640. [Current Release Evidence](../../.beads/reports/2026-12-05-raycast-action-composition-release/report.md) · [Earlier Installed Matrix](../../.beads/reports/2026-12-02-raycast-e52-source-release/report.md)
+The macOS arm64 candidate 6e3f2cbf passed 7,689 source cases, two full builds, staging, 51 notice paths, 629 references and 250 cited cases. All 15 controlled checks passed in the installed app. Live Mac and iPad acceptance, provider authorization and distribution signing remain open. [Source and Package Results](../../.beads/reports/2026-12-05-raycast-action-composition-release/report.md) · [Installed Mac Checks](../../.beads/reports/2026-12-05-raycast-action-composition-installed-matrix/report.md)
 
 All 15 controlled installed scenarios met their expected outcomes across four disposable installations. Five app sessions quit normally, all 815 observed processes retired, and both default link handlers matched. [Per-Command Results](../../.beads/reports/2026-12-02-raycast-current-source-release/command-outcomes.json)
 

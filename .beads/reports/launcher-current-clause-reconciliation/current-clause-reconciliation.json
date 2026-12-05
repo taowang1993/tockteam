@@ -7897,6 +7897,23 @@
       },
       "observation": "7,689 source passes, two reproducible builds, matching stage files and signed renderer bytes, 51 notice paths, 629 references and 250 cited tests.",
       "limit": "The full installed matrix on this build, Developer ID, notarization, live provider integration and remaining physical acceptance are open."
+    },
+    "current-action-composition-full-build-installed-matrix": {
+      "sourceRevision": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+      "clauses": [
+        126,
+        127,
+        129
+      ],
+      "tier": "current-full-build-inactive-installed-matrix",
+      "status": "verified-bounded-installed-evidence",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-action-composition-installed-matrix/proof.json",
+        "bytes": 8551,
+        "sha256": "6e73200d0c68f6813a0e37bc3eeec702087c1a885bf2adfc2fa398a511d35efd"
+      },
+      "observation": "Fifteen controlled commands passed, five normal quits, 855 observed processes retired, four profiles and the isolated app removed, both link handlers matched.",
+      "limit": "Physical access, live provider actions, Developer ID signing and notarization remain open."
     }
   },
   "clauses": [
@@ -17543,7 +17560,8 @@
         "current-c6c4-source-and-citation-release-evidence",
         "current-29422-signed-submenu-and-inactive-installed",
         "current-29422-source-notices-and-release-evidence",
-        "current-e52-source-stage-notices-and-installed-release"
+        "current-e52-source-stage-notices-and-installed-release",
+        "current-action-composition-full-build-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17634,7 +17652,8 @@
         "current-29422-signed-submenu-and-inactive-installed",
         "current-29422-source-notices-and-release-evidence",
         "current-29422-vscode-private-lookup",
-        "current-e52-source-stage-notices-and-installed-release"
+        "current-e52-source-stage-notices-and-installed-release",
+        "current-action-composition-full-build-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17846,7 +17865,8 @@
         "current-c6c4-source-and-citation-release-evidence",
         "current-29422-signed-submenu-and-inactive-installed",
         "current-29422-source-notices-and-release-evidence",
-        "current-e52-source-stage-notices-and-installed-release"
+        "current-e52-source-stage-notices-and-installed-release",
+        "current-action-composition-full-build-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20631,10 +20651,11 @@
     "latestProductSource": {
       "source": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
       "receipts": [
-        "current-action-composition-full-build-source-stage"
+        "current-action-composition-full-build-source-stage",
+        "current-action-composition-full-build-installed-matrix"
       ],
       "signedMacPackageAt": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
-      "installedAtThisSource": false,
+      "installedAtThisSource": true,
       "fullSuiteAtThisSource": true,
       "normalReleaseIdentityExercised": false,
       "wholeGoalComplete": false,
@@ -20644,7 +20665,12 @@
         "bytes": 30949,
         "sha256": "56300d563731957e1bdb735a1dae1a074ab35f542890ecf5f91e622def5b9cda"
       },
-      "stageAtThisSource": true
+      "stageAtThisSource": true,
+      "installedEvidenceAtThisSource": {
+        "path": ".beads/reports/2026-12-05-raycast-action-composition-installed-matrix/proof.json",
+        "bytes": 8551,
+        "sha256": "6e73200d0c68f6813a0e37bc3eeec702087c1a885bf2adfc2fa398a511d35efd"
+      }
     },
     "previousSignedVerification": {
       "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",

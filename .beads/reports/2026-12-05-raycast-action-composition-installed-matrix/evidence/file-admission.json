@@ -1,0 +1,25 @@
+{
+  "schema": "tockteam-action-ime-installed-file-preflight/v1",
+  "product": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+  "proof": {
+    "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/package-result.json",
+    "bytes": 3024,
+    "sha256": "d47c9a8739b3d63602e6320c335d799aaaae470c00adf0e3ba64960ca636542f"
+  },
+  "sceneCount": 4,
+  "commandCount": 15,
+  "appLaunched": false,
+  "installed": false,
+  "approvalClaimed": false,
+  "packagedMainMatched": true,
+  "bundledWorkersMatched": true,
+  "handlersUnchanged": true,
+  "sharedDetachedAppPreserved": true,
+  "ipadStagePreservedUnclaimed": true,
+  "foregroundAuthorized": false,
+  "plan": {
+    "path": "/private/var/tmp/tockteam-current-installed-action-build.noindex-SfgS0G63/matrix/isolated-selection-matrix.json",
+    "bytes": 15142,
+    "sha256": "46fa7adc168c10dbe5c8b1ae3edfb5a049a195e3cb0f37a1f65b9d6f821935f0"
+  }
+}
