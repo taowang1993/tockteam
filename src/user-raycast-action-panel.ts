@@ -203,7 +203,10 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
     setHidden(back, frames.length <= 1)
     search.maxLength = isRoot ? 256 : 16384; search.placeholder = isRoot ? 'Search Actions…' : 'Search…'
     search.setAttribute('aria-label', isRoot ? 'Search Actions' : `Search ${String(frame.node?.props.title ?? 'Submenu')}`)
-    search.value = frame.query; search.readOnly = blocked; setHidden(search, !hasSearch)
+    if (!hasSearch) composing = false
+    // Keep the input method's marked text and caret when the action list is repainted.
+    if (!composing && search.value !== frame.query) search.value = frame.query
+    search.readOnly = blocked; setHidden(search, !hasSearch)
     results.setAttribute('aria-busy', String(frame.node?.props.isLoading === true))
     empty.textContent = frame.node?.props.isLoading === true ? 'Loading…' : 'No Results'
     empty.hidden = visible.length > 0 && frame.node?.props.isLoading !== true
@@ -302,7 +305,11 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   back.addEventListener('click', pop)
   search.addEventListener('compositionstart', () => { composing = true })
   search.addEventListener('input', event => { if (!(event as InputEvent).isComposing && !composing) changed(search.value) })
-  search.addEventListener('compositionend', () => { composing = false; changed(search.value) })
+  search.addEventListener('compositionend', () => {
+    if (!composing) return
+    composing = false
+    changed(search.value)
+  })
   element.addEventListener('keydown', event => {
     if (!opened || event.defaultPrevented || event.isComposing || composing || event.keyCode === 229 || event.getModifierState('AltGraph') || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
     if (event.key === 'Escape') {
@@ -342,7 +349,7 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
           if (!match) { truncated = true; break }
           next.push({ ...old, node: match.node, ...(match.formId === undefined ? {} : { formId: match.formId }) })
         }
-        if (truncated) { clearSearchTimer(); routeGeneration++ }
+        if (truncated) { clearSearchTimer(); composing = false; routeGeneration++ }
         frames = next
         paint()
       }

@@ -1,0 +1,8 @@
+{
+  "initialContextCloseReturned": true,
+  "originalGroupReceiptVerified": false,
+  "knownProfileProcessNowPresent": false,
+  "ownedProfileRemoved": true,
+  "cleanupAssertionCause": "Original Playwright child was not registered with the repository process owner.",
+  "fixtureCorrection": "The launch packet now uses revision zero."
+}

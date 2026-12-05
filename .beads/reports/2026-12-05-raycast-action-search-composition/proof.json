@@ -1,0 +1,107 @@
+{
+  "schema": "tockteam-action-search-ime-composition-fix/v1",
+  "date": "2026-12-05",
+  "baselineProduct": "e52fc640017c410c764074b07173d201e064237b",
+  "parent": "451bdc7ba9fc5dbec7c833ecdf6500c64bd53e43",
+  "clauses": [
+    48
+  ],
+  "sourceChanges": [
+    {
+      "path": "src/user-raycast-action-panel.ts",
+      "originalSha256": "4c69f275cc444b6b026917bd36e647181424eea734197c97c7044b8db89573cd",
+      "bytes": 24979,
+      "sha256": "6c25ac0c5231092ee11252cf79c74a8327b5d1941ce5eddfe7f5165e8efca7b1"
+    },
+    {
+      "path": "tests/user-raycast-action-panel-boundaries.test.ts",
+      "originalSha256": "2f2dbace879889acf02cba936cc5b062a309acd4ddabcd108c56b10de69315d3",
+      "bytes": 8030,
+      "sha256": "3ecba1e4bb816f10edb437acaa1a23cc1768e8008363d3f69b3a53fbc40b6c77"
+    },
+    {
+      "path": "tests/user-raycast-action-panel-submenus.test.ts",
+      "originalSha256": "e4604c463085062a729d46adc39d1a9453b1982228fa86a01c86618497063d4e",
+      "bytes": 27739,
+      "sha256": "a55f8ca38244a2c589c92392d27989714a3108b33f8e539d676a1dafceedbc8b"
+    }
+  ],
+  "initialRegressionFailedForLostMarkedText": true,
+  "secondRegressionFailedForStaleSubmenuText": true,
+  "focusedTestsPassed": 53,
+  "typecheckPassed": true,
+  "independentReview": {
+    "confirmedFindings": 0,
+    "references": [
+      "simplification",
+      "security and hardening",
+      "performance"
+    ]
+  },
+  "exactSignedBaselineReproduced": true,
+  "rebuiltRendererPassed": true,
+  "trustedBrowserCompositionUpdateObserved": true,
+  "appScopedCommitObserved": true,
+  "activeSearchCaretPreserved": true,
+  "removedSubmenuRestoredParentQuery": true,
+  "observedCurrentRendererActions": 2,
+  "browserGroupsRetired": 2,
+  "verifiedRunProfilesRemoved": true,
+  "initialFailedProfileRemoved": true,
+  "initialBrowserGroupReceiptVerified": false,
+  "currentSignedPackageBuilt": false,
+  "livePhysicalInputObserved": false,
+  "wholeGoalComplete": false,
+  "evidence": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition/evidence/red.tap.gz",
+      "bytes": 546,
+      "sha256": "adf40ddc285ad83ee3e8a4dccfa0f1f003f1343c54f78ca136acedbc93a65fa4"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition/evidence/owner-red.tap.gz",
+      "bytes": 623,
+      "sha256": "9534b1a8a8c24b9c8e2164e24595b032cf0c69a560e8d614f96e5d76076697f8"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition/evidence/focused.tap.gz",
+      "bytes": 2436,
+      "sha256": "76c236607326ca1c747ccead7e7190bb9b83502b33980afdb4f0a197e51c0a75"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition/evidence/typecheck-fixed-export.log.gz",
+      "bytes": 20,
+      "sha256": "f1b651238a58fe290baec6c5e32f3bdb1943dd2bd582f02569231f7a757c7837"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition/evidence/browser-initial.tap.gz",
+      "bytes": 472,
+      "sha256": "dba1ad402a50f0b10addfa33b80ebd0a42b6f91b195aeb063fcb53b67312f481"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition/evidence/initial-browser-cleanup.json",
+      "bytes": 334,
+      "sha256": "f67972c7f59eb99a88133be9febfb12c10eea94e666a51927d31a206555872a4"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition/evidence/browser.tap.gz",
+      "bytes": 267,
+      "sha256": "5275a694c0e73a73546ec7c449a7c1935e615352c9fafb7cab92cdee9f08b043"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition/evidence/action-ime-browser-proof.json",
+      "bytes": 3527,
+      "sha256": "6733216dfc92938ca9368a70197a5e6e99a525043f4e970eee3ebdbc6ab2ff11"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition/evidence/action-ime-browser.test.mjs.gz",
+      "bytes": 5720,
+      "sha256": "b5ca430970a0716df537a309a7c267a96f1696e74b6817d3acec66318048c8fb"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition/evidence/action-ime-composition.png",
+      "bytes": 566297,
+      "sha256": "4bef5f0575e20a5160ef27b52fb4bdfc3a0e42bb918b3964f4eb1e834803477a"
+    }
+  ]
+}

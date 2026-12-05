@@ -1,0 +1,145 @@
+{
+  "archiveRevision": "e52fc640017c410c764074b07173d201e064237b",
+  "expectedArchive": "d16f2f6d02b80b75a27b1f3020a9d67d83596cf7b75942b0f05813ec35dac289",
+  "signedRenderer": "0df78a13065ca028b22128154cd6076b4fcf93e13fd22805839591a8f9bf97bc",
+  "correctedRenderer": "07f74055fc362c43811866170a89483e875bfdb3245fd691db17632cbcfc9147",
+  "results": [
+    {
+      "variant": "signed-baseline",
+      "marked": {
+        "value": "にほん",
+        "selectionStart": 1,
+        "selectionEnd": 2,
+        "focused": true
+      },
+      "after": {
+        "value": "Open",
+        "selectionStart": 4,
+        "selectionEnd": 4,
+        "focused": true
+      },
+      "panelRows": [
+        "Open Home"
+      ],
+      "compositionPreserved": false
+    },
+    {
+      "variant": "recompiled-fix",
+      "marked": {
+        "value": "にほん",
+        "selectionStart": 1,
+        "selectionEnd": 2,
+        "focused": true
+      },
+      "after": {
+        "value": "にほん",
+        "selectionStart": 1,
+        "selectionEnd": 2,
+        "focused": true
+      },
+      "panelRows": [
+        "Open Home"
+      ],
+      "compositionPreserved": true,
+      "editEvents": [
+        {
+          "type": "input",
+          "isComposing": false,
+          "inputType": "insertText",
+          "value": "Open",
+          "trusted": true
+        },
+        {
+          "type": "compositionstart",
+          "isComposing": null,
+          "inputType": null,
+          "value": "Open",
+          "trusted": true
+        },
+        {
+          "type": "input",
+          "isComposing": true,
+          "inputType": "insertCompositionText",
+          "value": "にほん",
+          "trusted": true
+        },
+        {
+          "type": "input",
+          "isComposing": true,
+          "inputType": "insertCompositionText",
+          "value": "日本",
+          "trusted": true
+        },
+        {
+          "type": "compositionend",
+          "isComposing": null,
+          "inputType": null,
+          "value": "日本",
+          "trusted": false
+        }
+      ],
+      "screenshot": {
+        "path": "/private/var/tmp/tockteam-action-composition-e52.noindex-pkwFC9/action-ime-composition.png",
+        "geometry": {
+          "viewport": [
+            1512,
+            949,
+            2
+          ],
+          "dark": "dark",
+          "skin": null
+        },
+        "sha256": "4bef5f0575e20a5160ef27b52fb4bdfc3a0e42bb918b3964f4eb1e834803477a"
+      }
+    },
+    {
+      "variant": "removed-submenu",
+      "parent": {
+        "value": "Continue",
+        "selectionStart": 8,
+        "selectionEnd": 8,
+        "focused": true
+      },
+      "editEvents": [
+        {
+          "type": "input",
+          "isComposing": false,
+          "inputType": "insertText",
+          "value": "Continue",
+          "trusted": true
+        },
+        {
+          "type": "compositionstart",
+          "isComposing": null,
+          "inputType": null,
+          "value": "",
+          "trusted": true
+        },
+        {
+          "type": "input",
+          "isComposing": true,
+          "inputType": "insertCompositionText",
+          "value": "にほん",
+          "trusted": true
+        }
+      ]
+    }
+  ],
+  "observedRendererActions": 2,
+  "cleanup": [
+    {
+      "variant": "signed-baseline",
+      "retiredProcessGroups": [
+        40416
+      ],
+      "profileRemoved": true
+    },
+    {
+      "variant": "recompiled-fix",
+      "retiredProcessGroups": [
+        40429
+      ],
+      "profileRemoved": true
+    }
+  ]
+}

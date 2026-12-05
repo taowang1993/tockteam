@@ -45,6 +45,34 @@ test('action panel keyboard handling leaves native editing, IME composition, and
   assert.ok(visiblePanel(f.document), 'IME Escape does not dismiss the panel')
 })
 
+test('an action update preserves marked search text and uses the current action when composition commits', async t => {
+  const f = await actionPanelFixture(t, detail(action('old', 'Open Current'), action('save', 'Save Entry')))
+  f.open()
+  f.search('Open')
+  const search = f.query()
+  search.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+  f.search('にほん', true)
+  search.setSelectionRange(1, 2)
+  f.emit(detail(action('home', 'Open Home'), action('next', '日本語を開く')))
+
+  assert.equal(f.query(), search)
+  assert.equal(f.document.activeElement, search)
+  assert.equal(search.value, 'にほん')
+  assert.equal(search.selectionStart, 1)
+  assert.equal(search.selectionEnd, 2)
+  assert.deepEqual(f.rows().map(row => row.getAttribute('aria-label')), ['Open Home'])
+  f.key('Enter', { isComposing: true })
+  await flush()
+  assert.deepEqual(f.events, [])
+
+  f.search('日本', true)
+  search.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true, data: '日本' }))
+  assert.deepEqual(f.rows().map(row => row.getAttribute('aria-label')), ['日本語を開く'])
+  f.key('Enter')
+  await flush()
+  assert.deepEqual(f.events, [{ sessionId: 'action-panel-session', revision: 2, eventId: 'next', kind: 'action' }])
+})
+
 test('detached action results cannot run after a view revision, selected row change, or screen change', async t => {
   const f = await actionPanelFixture(t, detail(action('old', 'Old Result')))
   f.open()

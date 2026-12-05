@@ -325,6 +325,29 @@ test('a pending nested shortcut stops when its current route is closed', { timeo
   assert.equal(f.panel.opened, false)
 })
 
+test('removing the searched submenu discards its composition and restores the parent query', t => {
+  const root = (...children: FieldNode[]): FieldNode => ({ type: 'raycast-action-panel', props: {}, children })
+  const more = submenu('more', 'Continue Later', action('child', 'Child Action'))
+  more.props.searchable = true
+  const f = fixture(root(more))
+  t.after(() => { f.panel.dispose(); f.dom.window.close() })
+  f.panel.toggle()
+  const panel = panelElement(f.document), search = input(panel, 'input[role="combobox"]')
+  setSearch(f.document, search, 'Continue')
+  button(panel, 'button[aria-label="Continue Later"]').click()
+  search.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+  setSearch(f.document, search, 'にほん', { isComposing: true })
+
+  f.panel.update([{ node: root(action('continue', 'Continue Task'), action('stop', 'Stop')) }], 'owner-1')
+  assert.equal(search.getAttribute('aria-label'), 'Search Actions')
+  assert.equal(search.value, 'Continue')
+  assert.equal(f.document.activeElement, search)
+  assert.deepEqual(visibleLabels(panel), ['Continue Task'])
+  search.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true, data: 'にほん' }))
+  key(f.document, search, 'Enter')
+  assert.deepEqual(f.invoked, ['continue'])
+})
+
 test('closing during composition lets a reopened submenu accept ordinary search input', async (t: TestContext) => {
   const node = submenu('submenu-0', 'More', action('child', 'Child'))
   node.props.searchable = true
