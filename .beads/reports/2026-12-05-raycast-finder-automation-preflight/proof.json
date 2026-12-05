@@ -1,0 +1,49 @@
+{
+  "schema": "tockteam-finder-automation-preflight-evidence/v1",
+  "date": "2026-12-05",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "clauses": [
+    81
+  ],
+  "actualMacPermissionPreflight": true,
+  "macOSStatus": -1744,
+  "permissionOutcome": "would-require-consent",
+  "productionFinderStatus": "permission",
+  "productionSourceHashes": {
+    "src/user-raycast-finder-selection.h": "9adc1d5e790840ca99a5db529b4a8f3cb0b8c310055d6d0f24354ab30eed91b0",
+    "src/user-raycast-process-target.h": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6",
+    "src/user-raycast-applications.m": "24889dafc75b3781bb46b3efe61fed8e1e7abed14814f1eca9eaa506e182ee55"
+  },
+  "compiledHarnessAdHocSigned": true,
+  "evidence": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-finder-automation-preflight/evidence/finder-preflight.json",
+      "bytes": 1391,
+      "sha256": "ffa2f121db1a7f571bd64269d9e1b1ed8cc38fa8f6d6b2b05f94fda47f342c1f"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-finder-automation-preflight/evidence/background-selection-fixture.json",
+      "bytes": 1597,
+      "sha256": "7c5f66b77d9fb8ae44598494481754c28c6a928c031e74a3f0e3a5991ddde673"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-finder-automation-preflight/evidence/background-identity-fixture-cleanup.json",
+      "bytes": 162,
+      "sha256": "d03bcdd4930b3471df4306bc8bb2f2058f8fffcce283d527d31dc1b50247a366"
+    }
+  ],
+  "appleEventSent": false,
+  "selectedPathsRead": false,
+  "transportConnected": false,
+  "promptRequested": false,
+  "foregroundSessionStarted": false,
+  "originalTestJobsRetired": true,
+  "otherAttempt": {
+    "type": "background-selected-text-fixture",
+    "outcome": "background-guard-refused-before-native-read",
+    "temporaryAppCopiesRemoved": true,
+    "backgroundStateIndependentlyConfirmed": false
+  },
+  "liveFinderSelectionAndRevealVerified": false,
+  "wholeGoalComplete": false
+}

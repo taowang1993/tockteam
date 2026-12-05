@@ -1,0 +1,44 @@
+{
+  "schema": "tockteam-background-owned-selection/v1",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "package": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/package-result.json",
+    "sha256": "93c6c61e2262006f68c28639db660e9120ec6e999fa9e367da2343d1108ddcaf"
+  },
+  "signedHelper": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+    "sha256": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7",
+    "strictSignatureVerified": true
+  },
+  "fixtureSource": {
+    "path": "/private/var/tmp/tockteam-background-native-selection-e52.noindex-bLhWzO/background-selection-fixture.m",
+    "sha256": "d3accf5d573fbef07df6e3ed386c9f905c1028e30b4d4a7b75029fd9382d6d64"
+  },
+  "sourceIdentity": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6",
+  "fixtureActivationProhibited": true,
+  "realProcessing": [
+    {
+      "mode": "selected",
+      "ready": false,
+      "terminated": {
+        "code": 6,
+        "signal": null
+      },
+      "errorBytes": 0
+    },
+    {
+      "mode": "empty",
+      "ready": false,
+      "terminated": {
+        "code": 6,
+        "signal": null
+      },
+      "errorBytes": 0
+    }
+  ],
+  "expectedSelectionSHA256": "009bbe617acb670252e68ad1881cd936ea0a4932f0d14bc5a6b791c842372e1b",
+  "allOriginalChildrenRetired": true,
+  "fixtureAppRemoved": true,
+  "securityAgentObserved": false,
+  "installedOperatorAcceptanceVerified": false
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "tockteam-finder-automation-permission-preflight/v1",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "sourceHashes": {
+    "src/user-raycast-finder-selection.h": "9adc1d5e790840ca99a5db529b4a8f3cb0b8c310055d6d0f24354ab30eed91b0",
+    "src/user-raycast-process-target.h": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6",
+    "src/user-raycast-applications.m": "24889dafc75b3781bb46b3efe61fed8e1e7abed14814f1eca9eaa506e182ee55"
+  },
+  "fixtureSourceSHA": "353d6479636e89a60175dd4f1f5edb9ea2c44a9fa16f2e422eda1849feb81487",
+  "compiledProgramSHA256": "b0fa09b5c855e7dcd553386f5a26a8975c7725832e42364b9904e70c8c2c3ed5",
+  "programSignatureVerified": true,
+  "actualFinderPermissionDenial": true,
+  "observed": {
+    "staleIdentityRefusedBeforePermission": true,
+    "systemStatus": -1744,
+    "permissionCalls": 1,
+    "sameFinderProcess": true,
+    "classification": "would-require-consent",
+    "finderReaderStatus": "permission",
+    "sendAttemptsTrapped": 0,
+    "askUserIfNeeded": false,
+    "targetAvailable": true
+  },
+  "actualAppleEventSent": false,
+  "noSendSymbolLinked": true,
+  "selectedPathsRead": false,
+  "foregroundChanged": false,
+  "temporaryProgramRemoved": true,
+  "backgroundJobRemoved": true,
+  "initialSelectionFixtureAppRemoved": true,
+  "originalProcessRetiredBeforeRemoval": true,
+  "fullFinderAcceptanceVerified": false
+}

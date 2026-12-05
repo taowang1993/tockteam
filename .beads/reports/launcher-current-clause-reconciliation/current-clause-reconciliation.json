@@ -7791,6 +7791,21 @@
       ],
       "observation": "The signed helper returned the macOS Accessibility refusal for an isolated stale target. The production reader reported the matching message. The canceled request sent no native call.",
       "limit": "Live selected text, Finder Automation, Paste and full installed acceptance remain open."
+    },
+    "e52-finder-automation-permission-preflight": {
+      "sourceRevision": "e52fc640017c410c764074b07173d201e064237b",
+      "tier": "native-finder-automation-permission-preflight",
+      "status": "real-no-prompt-consent-required",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-finder-automation-preflight/proof.json",
+        "bytes": 1951,
+        "sha256": "4e68c1085ed423f7bfd907ba6fc44eac2c7267867985edce4c78d697c569b0c2"
+      },
+      "clauses": [
+        81
+      ],
+      "observation": "macOS reported that Finder Automation would require consent. The production gate classified the response as permission. No Apple Event was sent.",
+      "limit": "Live Finder selection, Reveal, and actual operator consent remain open."
     }
   },
   "clauses": [
@@ -13644,7 +13659,8 @@
         "current-8d52-finder-and-reveal-file-readiness",
         "current-29422-finder-file-readiness",
         "current-29422-selection-paste-file-readiness",
-        "e52-native-selection-permission-refusal"
+        "e52-native-selection-permission-refusal",
+        "e52-finder-automation-permission-preflight"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -23038,6 +23054,19 @@
       "staleOwnedTargetOnly": true,
       "positiveSelectionVerified": false,
       "installedAppAcceptance": false,
+      "wholeGoalComplete": false
+    },
+    "finderAutomationPreflightE52": {
+      "product": "e52fc640017c410c764074b07173d201e064237b",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-finder-automation-preflight/proof.json",
+        "bytes": 1951,
+        "sha256": "4e68c1085ed423f7bfd907ba6fc44eac2c7267867985edce4c78d697c569b0c2"
+      },
+      "actualMacPermissionPreflight": true,
+      "permissionRequired": true,
+      "appleEventSent": false,
+      "liveFinderAcceptance": false,
       "wholeGoalComplete": false
     }
   },
