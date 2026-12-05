@@ -1,0 +1,121 @@
+{
+  "schema": "tockteam-current-sidecar-native-menu-readiness/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "issue": "tockteam-qwzg.8.14.2.1",
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "bytes": 4058,
+    "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+  },
+  "archiveSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+  "stagedBundleSha256": "8d2cf933ef3a01fdc9f3b91b183c35f4df9a004510987b0a2348b5a8807b2c98",
+  "signatureVerified": true,
+  "stage": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-1b.noindex-7pQAf9/staged-menu-copy.json",
+    "bytes": 3056,
+    "sha256": "414746a646bd39594a77ec31737b5241c25300bd8bca6abeac0d943b46e568ad"
+  },
+  "binding": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-1b.noindex-7pQAf9/approved-inputs-menu-current.json",
+    "bytes": 3895,
+    "sha256": "895526093baaef595eaf4df7a5c8d4e82b33ab46e416a7f15682501d2895f153"
+  },
+  "launch": {
+    "path": "/private/var/tmp/tockteam-sidecar-menu-1b.noindex-7pQAf9/supervise-ipad-menu-operator-current.mjs",
+    "bytes": 33417,
+    "sha256": "a45e408bcfbbd31d134e45d374f7f228775eb4e5ac090012d1d4b5daa8dfa1c9"
+  },
+  "checks": {
+    "check": {
+      "path": ".beads/reports/2026-12-05-raycast-current-sidecar-menu/evidence/file-check.json",
+      "bytes": 921,
+      "sha256": "6b8f90e5ea4cd415db9df66dc2772ed9424760c51c8b9ff19398097a0cfecb69"
+    },
+    "refusals": {
+      "path": ".beads/reports/2026-12-05-raycast-current-sidecar-menu/evidence/launch-refusals.json",
+      "bytes": 1867,
+      "sha256": "646ba7107ff8e5ff81d85e455b2c4410d8281ffe0d092deed0e9e8e8a43965ac"
+    },
+    "tests": {
+      "path": ".beads/reports/2026-12-05-raycast-current-sidecar-menu/evidence/display-tests.tap",
+      "bytes": 826,
+      "sha256": "cd4a1372dde108174253614df2380368547046192d50825920dda42443c06656"
+    },
+    "guide": {
+      "path": ".beads/reports/2026-12-05-raycast-current-sidecar-menu/operator-guide.md",
+      "bytes": 1509,
+      "sha256": "a1362d67053cda953b81993a05bbab91bffe42c17ee41d348036a02cd199cbd7"
+    }
+  },
+  "inputPins": 65,
+  "displayTestsPassed": 3,
+  "menuPayloads": [
+    {
+      "name": "menu-native.node",
+      "bytes": 1448448,
+      "sha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742"
+    },
+    {
+      "name": "api.mjs",
+      "bytes": 205056,
+      "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af"
+    }
+  ],
+  "acceptance": {
+    "sourceRevision": "d3140774",
+    "evidence": {
+      "path": ".beads/reports/2026-11-23-raycast-menu-interaction-decision/proof.json",
+      "bytes": 1076,
+      "sha256": "8ecc6556fd850b8e211734bcc5eb62d00b8c4a2dfa04c360976d3411031519b2"
+    },
+    "acceptedOctober29Interactions": 6,
+    "repeatFileChoiceAndCancel": false,
+    "finalScreenshotProduced": false
+  },
+  "phases": [
+    {
+      "phase": "current-menu-file-stage",
+      "observedProcesses": 8,
+      "remainingProcesses": 0,
+      "isolatedScratchRemoved": true,
+      "appProcessesObserved": false
+    },
+    {
+      "phase": "current-menu-file-check",
+      "observedProcesses": 12,
+      "remainingProcesses": 0,
+      "isolatedScratchRemoved": true,
+      "appProcessesObserved": false
+    }
+  ],
+  "phaseReceipts": [
+    {
+      "path": "/private/var/tmp/tockteam-sidecar-menu-1b.noindex-7pQAf9/run-current-menu-file-stage-Pa9KuC/session.json",
+      "bytes": 2432,
+      "sha256": "6740ad31a0ba1e27148f86cbc9a32c386ed2e074162fdf551bb8683a6816f3a6"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-sidecar-menu-1b.noindex-7pQAf9/run-current-menu-file-check-80YuCm/session.json",
+      "bytes": 3379,
+      "sha256": "7fbe06297cc7540a1bb2971af02d65e653c62dd2823ac2fbdfa211be2c0a56c9"
+    }
+  ],
+  "report": {
+    "path": ".beads/reports/2026-12-05-raycast-current-sidecar-menu/report.md",
+    "bytes": 955,
+    "sha256": "6f79e0d4354c185b24a743bd6edc476657e3302d8ac22903b9b9390709c1f709"
+  },
+  "previousCopyRetained": true,
+  "appLaunched": false,
+  "copyClaimed": false,
+  "popupCaptured": false,
+  "physicalKeysObserved": false,
+  "returnFocusObserved": false,
+  "voiceOverObserved": false,
+  "livePopupObserved": false,
+  "needsFreshForegroundApproval": true,
+  "popupNeedsSeparateScope": true,
+  "itemsClosed": 0,
+  "openItems": 18,
+  "wholeGoalComplete": false
+}

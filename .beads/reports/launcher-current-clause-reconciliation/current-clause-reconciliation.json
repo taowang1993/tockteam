@@ -8168,6 +8168,24 @@
       },
       "observation": "All four signed runtime files and 12 Host and fixture sources match the eight passing offline tests, including the loopback 307 and private diagnostic.",
       "limit": "The historical warning cause, live provider revocation, account, Keychain, and full acceptance remain unverified."
+    },
+    "current-1bcea8cf-sidecar-native-menu-readiness": {
+      "sourceRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "tier": "file-only-preparation",
+      "status": "file-verified-unclaimed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-current-sidecar-menu/proof.json",
+        "bytes": 4420,
+        "sha256": "13dad12a6a2607b07b89a2b51dd46ef52bae425df0b86c6eff18f43fa347ed11"
+      },
+      "clauses": [
+        94,
+        95,
+        96,
+        130
+      ],
+      "observation": "The current signed copy passed the file checks, launch refusals, and popup selection self-test. Six accepted October 29 interactions carry forward.",
+      "limit": "Physical keys, return focus, spoken VoiceOver, and live popup evidence remain open. Fresh approval applies to both foreground launch and any popup capture."
     }
   },
   "clauses": [
@@ -15069,7 +15087,8 @@
         ]
       },
       "otherReceipts": [
-        "current-29422-sidecar-native-menu-readiness"
+        "current-29422-sidecar-native-menu-readiness",
+        "current-1bcea8cf-sidecar-native-menu-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15140,7 +15159,8 @@
       "otherReceipts": [
         "accepted-six-mac-menu-interactions",
         "current-source-appkit-local-key-routing-d9fd",
-        "current-29422-sidecar-native-menu-readiness"
+        "current-29422-sidecar-native-menu-readiness",
+        "current-1bcea8cf-sidecar-native-menu-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15207,7 +15227,8 @@
       },
       "otherReceipts": [
         "current-source-appkit-local-key-routing-d9fd",
-        "current-29422-sidecar-native-menu-readiness"
+        "current-29422-sidecar-native-menu-readiness",
+        "current-1bcea8cf-sidecar-native-menu-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18276,7 +18297,8 @@
         "current-action-composition-full-build-source-stage",
         "current-artwork-recovery-mac-release",
         "current-d7d9-release-acceptance-index",
-        "current-artwork-warning-release-readback"
+        "current-artwork-warning-release-readback",
+        "current-1bcea8cf-sidecar-native-menu-readiness"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
