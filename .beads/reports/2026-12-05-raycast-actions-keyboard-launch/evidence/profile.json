@@ -1,0 +1,69 @@
+{
+  "profileRoot": "/private/tmp/raycast-packaged-desktop.noindex-f81bf7",
+  "identity": {
+    "dev": 16777234,
+    "ino": 787332271,
+    "uid": 501,
+    "mode": 16832
+  },
+  "userData": "/private/tmp/raycast-packaged-desktop.noindex-f81bf7/user-data",
+  "prepared": {
+    "fixture": "/private/tmp/raycast-packaged-desktop.noindex-f81bf7/first-party-command",
+    "gates": {
+      "refresh": "/private/tmp/raycast-packaged-desktop.noindex-f81bf7/refresh-actions",
+      "remove": "/private/tmp/raycast-packaged-desktop.noindex-f81bf7/remove-submenu"
+    },
+    "identity": {
+      "installationId": "legacy",
+      "extensionId": "installed-action-ime-proof",
+      "command": "composition",
+      "digest": "f4bb6c65d2b9a90f46903ecb283cccff83b18b280a45590dd4ec0803f0f239b2",
+      "sourceSeal": {
+        "schemaVersion": 1,
+        "sha256": "d616819eab3201209762f6388cf869fa9c6d509c0cf39ed8e69036e0425dd5c6",
+        "files": 2,
+        "directories": 1,
+        "symlinks": 0,
+        "bytes": 2018
+      }
+    },
+    "startupArgs": []
+  },
+  "members": [
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-f81bf7/first-party-command/composition.js",
+      "bytes": 1823,
+      "sha256": "c69c0272dd25177139c32a187e77d549fdff7e2616b5ff5563882103156c478f"
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-f81bf7/first-party-command/package.json",
+      "bytes": 195,
+      "sha256": "d7b579462bfcf26e777e616a028b10ba30c266848d930efda8ffee9175ef8ed6"
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-f81bf7/user-data/launcher/settings.json",
+      "bytes": 73,
+      "sha256": "ef1c9dbba77ab3e00448d3a30a14f74a8c95905d77d34bca719f23dd20046164"
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-f81bf7/user-data/launcher/user-raycast-install/current/composition.js",
+      "bytes": 1823,
+      "sha256": "c69c0272dd25177139c32a187e77d549fdff7e2616b5ff5563882103156c478f"
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-f81bf7/user-data/launcher/user-raycast-install/current/package.json",
+      "bytes": 195,
+      "sha256": "d7b579462bfcf26e777e616a028b10ba30c266848d930efda8ffee9175ef8ed6"
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-f81bf7/user-data/launcher/user-raycast-install/current/selection.json",
+      "bytes": 185,
+      "sha256": "deb5a018d44a2d636b239e81fe9ff97d6be291c5f89d2fa759129e214613f1e5"
+    },
+    {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-f81bf7/user-data/launcher/user-raycast-install/trust.json",
+      "bytes": 92,
+      "sha256": "6ad5d495d23af1770e14822cac22b04187ca7ad406ff3ee7d0543fbbe1216756"
+    }
+  ]
+}

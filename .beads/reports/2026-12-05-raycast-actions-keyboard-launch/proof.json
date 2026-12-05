@@ -1,0 +1,95 @@
+{
+  "schema": "tockteam-current-actions-keyboard-launch-binding/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "issue": "tockteam-qwzg.8.9.31",
+  "currentSignedArchive": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37365509,
+    "sha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+    "headerSha256": "63bb564e60589dde8c998f7051cef81a76e1577242bb49d2653260b45215e08b"
+  },
+  "config": {
+    "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-keyboard-config-reviewed.json",
+    "bytes": 5581,
+    "sha256": "6629bd3277dfe3e0b5f06ff0d6121ca316369476bb03aecf728898ab79c179f9"
+  },
+  "profile": {
+    "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-profile.json",
+    "bytes": 2706,
+    "sha256": "d43d7c6ec73bd679c6481e1a0fea14ab8920c85565d3f351765f319489893ecf"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/run-actions-keyboard-check.mjs",
+    "bytes": 18178,
+    "sha256": "191dd9dc0731de51d00e520329546c533a46740edf9355d411411f8d197cefd4"
+  },
+  "previousReadiness": {
+    "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-readiness/proof.json",
+    "bytes": 5367,
+    "sha256": "247e5f12bcd1f8ef8a544940ca870bfaa3a5d7594591fbc73732176cca4f52f1"
+  },
+  "testCases": 3,
+  "missingApprovalRefused": true,
+  "changedConfigurationRefused": true,
+  "approvalReceiptReservedForOneChallenge": true,
+  "supportedDisplayNames": [
+    "Sidecar Display",
+    "Sidecar Display (AirPlay)"
+  ],
+  "launchMode": "guarded-extended-display-denied-effects",
+  "profileFiles": 7,
+  "foregroundApprovalRequired": true,
+  "appLaunched": false,
+  "appCopyCreated": false,
+  "livePlacementVerified": false,
+  "physicalKeyboardVerified": false,
+  "normalQuitVerified": false,
+  "wholeGoalComplete": false,
+  "files": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-launch/report.md",
+      "bytes": 1351,
+      "sha256": "5f5cf958449715c82b95dea0cd2047e204de6383a3d8c77dfc2222ea7c33e358"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-launch/evidence/config.json",
+      "bytes": 5581,
+      "sha256": "6629bd3277dfe3e0b5f06ff0d6121ca316369476bb03aecf728898ab79c179f9"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-launch/evidence/profile.json",
+      "bytes": 2706,
+      "sha256": "d43d7c6ec73bd679c6481e1a0fea14ab8920c85565d3f351765f319489893ecf"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-launch/evidence/run-actions-keyboard-check.mjs",
+      "bytes": 18178,
+      "sha256": "191dd9dc0731de51d00e520329546c533a46740edf9355d411411f8d197cefd4"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-launch/evidence/actions-keyboard-check.test.mjs",
+      "bytes": 2280,
+      "sha256": "6a4aabb84336efbe1b76d5de93ecbeb8f90d0fd6a0cac0ed8128e732491fe27f"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-launch/evidence/actions-keyboard-run-consent.mjs",
+      "bytes": 1649,
+      "sha256": "c2788b9bac57eadf65a8594f96f093f80a24ffe5c6e0a402407cadcfa392f216"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-launch/evidence/actions-keyboard-run-consent.test.mjs",
+      "bytes": 1212,
+      "sha256": "cc7410f2411dd746e72b5d7285ef84d0e3999452860aab60dbffc2ec8f76e205"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-launch/evidence/prepare-guarded-actions-profile.mjs",
+      "bytes": 7270,
+      "sha256": "5da98390e27b944378fc58c26b70628bfe1ae3b557bb1b55e2558bdea2b547af"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-launch/evidence/file-checks.json",
+      "bytes": 7167,
+      "sha256": "f3b09343f976db5fd461df554e06b4b95d8110792b20a2ff5cccc433f39b71a2"
+    }
+  ]
+}
