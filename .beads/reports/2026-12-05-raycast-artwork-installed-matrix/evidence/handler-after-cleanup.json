@@ -1,0 +1,9 @@
+{
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "planSha256": "91d1e4a1ebdecda37f163c47a69d12fe8a2daab33d921c4231add11a6e1b942d",
+  "handlerIdentitiesMatchedAfterCleanup": true,
+  "schemeNames": [
+    "tockteam",
+    "tocktutor"
+  ]
+}

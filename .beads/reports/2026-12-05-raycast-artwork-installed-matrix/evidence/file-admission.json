@@ -1,0 +1,25 @@
+{
+  "schema": "tockteam-artwork-installed-file-preflight/v1",
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "proof": {
+    "path": "/private/var/tmp/tockteam-current-installed-artwork.noindex-v1iIAO/matrix-input/package-result.json",
+    "bytes": 3044,
+    "sha256": "3a1c16b626fc9573f9d72703dcd57f6c0d10ca89e42e19daeebeac0a8df917c1"
+  },
+  "sceneCount": 4,
+  "commandCount": 15,
+  "appLaunched": false,
+  "installed": false,
+  "approvalClaimed": false,
+  "packagedMainMatched": true,
+  "bundledWorkersMatched": true,
+  "handlersUnchanged": true,
+  "sharedDetachedAppPreserved": true,
+  "ipadStagePreservedUnclaimed": true,
+  "foregroundAuthorized": false,
+  "plan": {
+    "path": "/private/var/tmp/tockteam-current-installed-artwork.noindex-v1iIAO/matrix/isolated-selection-matrix.json",
+    "bytes": 15137,
+    "sha256": "91d1e4a1ebdecda37f163c47a69d12fe8a2daab33d921c4231add11a6e1b942d"
+  }
+}

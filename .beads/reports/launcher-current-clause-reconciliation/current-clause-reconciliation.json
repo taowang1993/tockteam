@@ -7949,6 +7949,23 @@
       },
       "observation": "7697 source passes, 208 reproducible files, 629 links, 250 cited cases, 51 notices, and nine image positions in the exact signed renderer.",
       "limit": "Full current installed matrix, Developer ID signing, notarization, and hands-on acceptance remain open."
+    },
+    "current-artwork-full-build-installed-matrix": {
+      "sourceRevision": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+      "clauses": [
+        126,
+        127,
+        129
+      ],
+      "tier": "current-full-build-inactive-installed-matrix",
+      "status": "verified-bounded-installed-evidence",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/proof.json",
+        "bytes": 9056,
+        "sha256": "eabaa1aa63ede2c479586bdbca2746ddff2c224c2c69ff4b18ff7b014e77de64"
+      },
+      "observation": "Fifteen controlled commands passed, five normal quits, 857 observed processes retired, four profiles and the isolated app removed, both link handlers matched.",
+      "limit": "Physical access, live provider actions, Developer ID signing and notarization remain open."
     }
   },
   "clauses": [
@@ -17601,7 +17618,8 @@
         "current-29422-source-notices-and-release-evidence",
         "current-e52-source-stage-notices-and-installed-release",
         "current-action-composition-full-build-installed-matrix",
-        "current-artwork-recovery-mac-release"
+        "current-artwork-recovery-mac-release",
+        "current-artwork-full-build-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17694,7 +17712,8 @@
         "current-29422-vscode-private-lookup",
         "current-e52-source-stage-notices-and-installed-release",
         "current-action-composition-full-build-installed-matrix",
-        "current-artwork-recovery-mac-release"
+        "current-artwork-recovery-mac-release",
+        "current-artwork-full-build-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17908,7 +17927,8 @@
         "current-29422-source-notices-and-release-evidence",
         "current-e52-source-stage-notices-and-installed-release",
         "current-action-composition-full-build-installed-matrix",
-        "current-artwork-recovery-mac-release"
+        "current-artwork-recovery-mac-release",
+        "current-artwork-full-build-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20694,7 +20714,8 @@
       "source": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
       "receipts": [
         "current-artwork-appearance-recovery",
-        "current-artwork-recovery-mac-release"
+        "current-artwork-recovery-mac-release",
+        "current-artwork-full-build-installed-matrix"
       ],
       "sourceFocused": true,
       "typecheck": true,
@@ -20705,7 +20726,7 @@
       },
       "fullSuiteAtThisSource": true,
       "signedMacPackageAt": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
-      "installedAtThisSource": false,
+      "installedAtThisSource": true,
       "stageAtThisSource": true,
       "citationsBoundToThisSource": true,
       "normalReleaseIdentityExercised": false,
@@ -20714,6 +20735,11 @@
         "path": ".beads/reports/2026-12-05-raycast-artwork-release/proof.json",
         "bytes": 5353,
         "sha256": "e91e379c04a9a3b1354ad9b134935a616f74d6daca6b7e699a39a01a98bf621e"
+      },
+      "installedEvidenceAtThisSource": {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/proof.json",
+        "bytes": 9056,
+        "sha256": "eabaa1aa63ede2c479586bdbca2746ddff2c224c2c69ff4b18ff7b014e77de64"
       }
     },
     "previousSignedVerification": {
