@@ -1,0 +1,59 @@
+{
+  "phases": {
+    "initial": {
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/run-collect-current-image-theme-packets-aUp4Gl/session.json",
+        "bytes": 1998,
+        "sha256": "50f684a53c12577ec4d645488193026cd9267a413bc83ccc89d38b92e0fcfc80"
+      },
+      "exit": {
+        "code": 1,
+        "signal": null
+      },
+      "processesObserved": 3,
+      "remainingProcesses": 0,
+      "privateScratchRemoved": true
+    },
+    "observed": {
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/run-collect-current-image-theme-packets-observed-XjpZMD/session.json",
+        "bytes": 2611,
+        "sha256": "6287c177366919f1b82613c7ae7dad3d5e04d4c56fed43e7fb58c51d078f2de8"
+      },
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "processesObserved": 6,
+      "remainingProcesses": 0,
+      "privateScratchRemoved": true
+    },
+    "repeat": {
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/run-collect-current-image-theme-packets-repeat-KCoYcL/session.json",
+        "bytes": 2071,
+        "sha256": "eb901ef6e6ae43823a658b4f55d0fce78d91f6b505521d85cf2b638f7ba006c2"
+      },
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "processesObserved": 4,
+      "remainingProcesses": 0,
+      "privateScratchRemoved": true
+    }
+  },
+  "browser": {
+    "receipt": {
+      "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/watch-xACyqI/watch.json",
+      "bytes": 886,
+      "sha256": "fa34f47b4b7d2b7fce3f2eca52e535a40fe32819b9cf8bebc46e52519f52dfc0"
+    },
+    "processesObserved": 5,
+    "browserProfileRemoved": true,
+    "remainingProcesses": 0
+  },
+  "initialTimeoutCauseKnown": false,
+  "unchangedRepeatPassed": true,
+  "browserSetupRetry": "Added the tracked guarded-system module to the private source export after a missing import stopped the first browser command before launch."
+}

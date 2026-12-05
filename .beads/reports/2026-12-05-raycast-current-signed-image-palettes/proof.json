@@ -1,0 +1,140 @@
+{
+  "schema": "tockteam-current-signed-image-palettes/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "archiveSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+  "exactRenderer": {
+    "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/launcher.js",
+    "bytes": 1187093,
+    "sha256": "a7d4405aff55f56f9c8c3922b14acc3cc7772f236ea4abe9a5a306a9edff6542"
+  },
+  "exactCss": {
+    "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/launcher.css",
+    "bytes": 1569346,
+    "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+  },
+  "clauses": [
+    110,
+    111
+  ],
+  "placements": [
+    "List Item",
+    "Action",
+    "Grid Item",
+    "Detail Label",
+    "Detail Tag",
+    "Form Dropdown",
+    "Form Tag Picker"
+  ],
+  "palettes": [
+    {
+      "mode": "light",
+      "skinId": null,
+      "phase": "initial",
+      "tint": "#0000ffff"
+    },
+    {
+      "mode": "dark",
+      "skinId": null,
+      "phase": "default-dark",
+      "tint": "#ff0000ff"
+    },
+    {
+      "mode": "dark",
+      "skinId": "tockteam-skin-navy",
+      "phase": "navy-dark",
+      "tint": "#ff2525ff"
+    },
+    {
+      "mode": "dark",
+      "skinId": "tockteam-skin-jade",
+      "phase": "jade-dark",
+      "tint": "#ff4545ff"
+    },
+    {
+      "mode": "dark",
+      "skinId": "tockteam-skin-ember",
+      "phase": "ember-dark",
+      "tint": "#ff0000ff"
+    },
+    {
+      "mode": "light",
+      "skinId": "tockteam-skin-navy",
+      "phase": "navy-light",
+      "tint": "#0000ffff"
+    },
+    {
+      "mode": "light",
+      "skinId": "tockteam-skin-jade",
+      "phase": "jade-light",
+      "tint": "#0000ffff"
+    },
+    {
+      "mode": "light",
+      "skinId": "tockteam-skin-ember",
+      "phase": "ember-light",
+      "tint": "#0000ffff"
+    },
+    {
+      "mode": "light",
+      "skinId": null,
+      "phase": "restored",
+      "tint": "#0000ffff"
+    }
+  ],
+  "distinctPalettes": 8,
+  "pixelObservations": 63,
+  "restoredDefaultLightCrops": 7,
+  "detailTagFocusPasses": 9,
+  "signedWorkerCollection": {
+    "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/exact-repeat/signed-packet-collection.json",
+    "bytes": 5336,
+    "sha256": "db389761c3e268607011d419e7ef85466a2f7d32fed91d74554e59e0c78d7791"
+  },
+  "screenshots": [
+    {
+      "reference": {
+        "path": ".beads/reports/2026-11-30-raycast-signed-image-palettes/images/signed-image-detail-ember-dark.png",
+        "bytes": 54462,
+        "sha256": "96e1062f86c9385a79b5dc674629bf8ff81165cacab8b2275aec234140aa416a"
+      },
+      "current": {
+        "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/run-T2HNYG/evidence/signed-image-detail-ember-dark.png",
+        "bytes": 54462,
+        "sha256": "96e1062f86c9385a79b5dc674629bf8ff81165cacab8b2275aec234140aa416a"
+      },
+      "identical": true
+    },
+    {
+      "reference": {
+        "path": ".beads/reports/2026-11-30-raycast-signed-image-palettes/images/signed-image-form-jade-light.png",
+        "bytes": 65968,
+        "sha256": "00766b3d9865543308c910f6a9431be2ac34afebb4e41a70745548ab7ebc66e2"
+      },
+      "current": {
+        "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/run-T2HNYG/evidence/signed-image-form-jade-light.png",
+        "bytes": 65968,
+        "sha256": "00766b3d9865543308c910f6a9431be2ac34afebb4e41a70745548ab7ebc66e2"
+      },
+      "identical": true
+    }
+  ],
+  "raw": {
+    "path": ".beads/reports/2026-12-05-raycast-current-signed-image-palettes/palette-result.json",
+    "bytes": 63365,
+    "sha256": "56e38de2bcf5924a311c47b85eadde0dd718a5ee00e9c95f7eda1d1884d94868"
+  },
+  "process": {
+    "path": ".beads/reports/2026-12-05-raycast-current-signed-image-palettes/evidence/process-readback.json",
+    "bytes": 2002,
+    "sha256": "6a3cdca9fb64e0810ee95c0d3a11c9927def48d5f3257f71720bcbfbab9215f3"
+  },
+  "report": {
+    "path": ".beads/reports/2026-12-05-raycast-current-signed-image-palettes/report.md",
+    "bytes": 1623,
+    "sha256": "31a4b9dc92ec547aefe19bfd3936695a97d86ed6287479f39247b1b1b6b0e6b2"
+  },
+  "appLaunched": false,
+  "nativeRendering": false,
+  "physicalAccessibility": false,
+  "wholeGoalComplete": false
+}

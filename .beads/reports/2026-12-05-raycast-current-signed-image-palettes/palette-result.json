@@ -1,0 +1,2379 @@
+{
+  "schema": "tockteam-signed-image-palettes-chromium/v1",
+  "observations": [
+    {
+      "command": "list",
+      "steps": [
+        {
+          "phase": "initial",
+          "mode": "light",
+          "skinId": null,
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "List Item",
+              "crop": [
+                662,
+                428,
+                40,
+                40
+              ],
+              "cropSha256": "490dfde9ce0d13c44253be17c227bbe1a7a7841c116412ba6d5474b479a8c68a",
+              "tinted": 1020,
+              "tintedPass": 1020,
+              "exactStrokeAtCenter": 1020,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 100,
+              "outsidePass": 100,
+              "unclippedPass": 100
+            },
+            {
+              "label": "Action",
+              "crop": [
+                2127,
+                432,
+                31,
+                32
+              ],
+              "cropSha256": "38aba55be656bbd01900714e06d66a5455b549335e758ca89f4867df5ec239d8",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 42,
+              "outsidePass": 42,
+              "unclippedPass": 42
+            }
+          ],
+          "decoded": [
+            {
+              "label": "List Item",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Action",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "default-dark",
+          "mode": "dark",
+          "skinId": null,
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "List Item",
+              "crop": [
+                662,
+                428,
+                40,
+                40
+              ],
+              "cropSha256": "c49b6c39bc04ffcbf7a840260b66efe94329909efa8abbeb4fdf1eeb1abe31c0",
+              "tinted": 56,
+              "tintedPass": 56,
+              "exactStrokeAtCenter": 56,
+              "untinted": 668,
+              "untintedPass": 668,
+              "outside": 100,
+              "outsidePass": 100,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Action",
+              "crop": [
+                2127,
+                432,
+                31,
+                32
+              ],
+              "cropSha256": "819f3a8c22ade35d2417d4d6dbe216c50e8d1e3708a1c5daaf6c6629495af047",
+              "tinted": 28,
+              "tintedPass": 28,
+              "exactStrokeAtCenter": 28,
+              "untinted": 399,
+              "untintedPass": 399,
+              "outside": 42,
+              "outsidePass": 42,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "List Item",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 0, 0)",
+              "alt": ""
+            },
+            {
+              "label": "Action",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 0, 0)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "navy-dark",
+          "mode": "dark",
+          "skinId": "tockteam-skin-navy",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "List Item",
+              "crop": [
+                662,
+                428,
+                40,
+                40
+              ],
+              "cropSha256": "7f84a255ba68e62edee1cb77a963b3c8d9429622aa0d07764dc6d0426cab3df3",
+              "tinted": 56,
+              "tintedPass": 56,
+              "exactStrokeAtCenter": 56,
+              "untinted": 668,
+              "untintedPass": 668,
+              "outside": 100,
+              "outsidePass": 100,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Action",
+              "crop": [
+                2127,
+                432,
+                31,
+                32
+              ],
+              "cropSha256": "b94dd036898c5edf2272ca722846dd7c9d3a642ee77799f1f0ca25388628a031",
+              "tinted": 28,
+              "tintedPass": 28,
+              "exactStrokeAtCenter": 28,
+              "untinted": 399,
+              "untintedPass": 399,
+              "outside": 42,
+              "outsidePass": 42,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "List Item",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 37, 37)",
+              "alt": ""
+            },
+            {
+              "label": "Action",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 37, 37)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "jade-dark",
+          "mode": "dark",
+          "skinId": "tockteam-skin-jade",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "List Item",
+              "crop": [
+                662,
+                428,
+                40,
+                40
+              ],
+              "cropSha256": "8cf4ec0233d2696d57a8ef2b1287c40d7ddfede698bd96a2912b5b311f247ca1",
+              "tinted": 56,
+              "tintedPass": 56,
+              "exactStrokeAtCenter": 56,
+              "untinted": 668,
+              "untintedPass": 668,
+              "outside": 100,
+              "outsidePass": 100,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Action",
+              "crop": [
+                2127,
+                432,
+                31,
+                32
+              ],
+              "cropSha256": "e192ce7500e804d43643efa2f093dcda2021d4a9473b0090ebc5a35616a7701f",
+              "tinted": 28,
+              "tintedPass": 28,
+              "exactStrokeAtCenter": 28,
+              "untinted": 399,
+              "untintedPass": 399,
+              "outside": 42,
+              "outsidePass": 42,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "List Item",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 69, 69)",
+              "alt": ""
+            },
+            {
+              "label": "Action",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 69, 69)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "ember-dark",
+          "mode": "dark",
+          "skinId": "tockteam-skin-ember",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "List Item",
+              "crop": [
+                662,
+                428,
+                40,
+                40
+              ],
+              "cropSha256": "fe2d225cc9bff3cdbd330b75eddd5bd20977f1310f5de9649061a33aa92f9365",
+              "tinted": 56,
+              "tintedPass": 56,
+              "exactStrokeAtCenter": 56,
+              "untinted": 668,
+              "untintedPass": 668,
+              "outside": 100,
+              "outsidePass": 100,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Action",
+              "crop": [
+                2127,
+                432,
+                31,
+                32
+              ],
+              "cropSha256": "63f2fa5373ef537f2d628f64f7ff198f7d2cb8e975ee62b95ff4475a306218ac",
+              "tinted": 28,
+              "tintedPass": 28,
+              "exactStrokeAtCenter": 28,
+              "untinted": 399,
+              "untintedPass": 399,
+              "outside": 42,
+              "outsidePass": 42,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "List Item",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 0, 0)",
+              "alt": ""
+            },
+            {
+              "label": "Action",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 0, 0)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "navy-light",
+          "mode": "light",
+          "skinId": "tockteam-skin-navy",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "List Item",
+              "crop": [
+                662,
+                428,
+                40,
+                40
+              ],
+              "cropSha256": "a7b972be1283d563afbb4a36544238eda881224df98cd543ad2241074f9b335b",
+              "tinted": 1020,
+              "tintedPass": 1020,
+              "exactStrokeAtCenter": 1020,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 100,
+              "outsidePass": 100,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Action",
+              "crop": [
+                2127,
+                432,
+                31,
+                32
+              ],
+              "cropSha256": "846319d517bfead4e3be982e8317aeee16a619f69942d379a31af712c77d19f8",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 42,
+              "outsidePass": 42,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "List Item",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Action",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "jade-light",
+          "mode": "light",
+          "skinId": "tockteam-skin-jade",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "List Item",
+              "crop": [
+                662,
+                428,
+                40,
+                40
+              ],
+              "cropSha256": "97b0d366693c379a405cf6186e9d4611b5ddb1e20169ed682e9a69047f7017c1",
+              "tinted": 1020,
+              "tintedPass": 1020,
+              "exactStrokeAtCenter": 1020,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 100,
+              "outsidePass": 100,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Action",
+              "crop": [
+                2127,
+                432,
+                31,
+                32
+              ],
+              "cropSha256": "cf86ba49ef88af8d35c0cae824b06a283168bbe1a9e380f47769074f5b7390e3",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 42,
+              "outsidePass": 42,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "List Item",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Action",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "ember-light",
+          "mode": "light",
+          "skinId": "tockteam-skin-ember",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "List Item",
+              "crop": [
+                662,
+                428,
+                40,
+                40
+              ],
+              "cropSha256": "863b8bd0c61e9ef685ad902e4648a3442a3ae50c97f0a24d682e748fd198124f",
+              "tinted": 1020,
+              "tintedPass": 1020,
+              "exactStrokeAtCenter": 1020,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 100,
+              "outsidePass": 100,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Action",
+              "crop": [
+                2127,
+                432,
+                31,
+                32
+              ],
+              "cropSha256": "510fb0994aa4038c532787eb3db97dda85f219d156430f86f3883825994630f9",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 42,
+              "outsidePass": 42,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "List Item",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Action",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "mode": "light",
+          "skinId": null,
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "List Item",
+              "crop": [
+                662,
+                428,
+                40,
+                40
+              ],
+              "cropSha256": "490dfde9ce0d13c44253be17c227bbe1a7a7841c116412ba6d5474b479a8c68a",
+              "tinted": 1020,
+              "tintedPass": 1020,
+              "exactStrokeAtCenter": 1020,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 100,
+              "outsidePass": 100,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Action",
+              "crop": [
+                2127,
+                432,
+                31,
+                32
+              ],
+              "cropSha256": "38aba55be656bbd01900714e06d66a5455b549335e758ca89f4867df5ec239d8",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 42,
+              "outsidePass": 42,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "List Item",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Action",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        }
+      ],
+      "exactRestoredLightPixels": true
+    },
+    {
+      "command": "grid",
+      "steps": [
+        {
+          "phase": "initial",
+          "mode": "light",
+          "skinId": null,
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Grid Item",
+              "crop": [
+                646,
+                394,
+                330,
+                330
+              ],
+              "cropSha256": "e2f1cafd3b5e3d15056de45a0a2169fa7d3304fcb456b1593e81f141cecebf38",
+              "tinted": 80995,
+              "tintedPass": 80995,
+              "exactStrokeAtCenter": 80995,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 11662,
+              "outsidePass": 11662,
+              "unclippedPass": 11662
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Grid Item",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": "Grid Image"
+            }
+          ]
+        },
+        {
+          "phase": "default-dark",
+          "mode": "dark",
+          "skinId": null,
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Grid Item",
+              "crop": [
+                646,
+                394,
+                330,
+                330
+              ],
+              "cropSha256": "b8373ab351a117beca5609059b606e33e0c2e14f82aa1cb366d344951b5d5ffe",
+              "tinted": 3375,
+              "tintedPass": 3375,
+              "exactStrokeAtCenter": 3375,
+              "untinted": 57004,
+              "untintedPass": 57004,
+              "outside": 11662,
+              "outsidePass": 11662,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Grid Item",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 0, 0)",
+              "alt": "Grid Image"
+            }
+          ]
+        },
+        {
+          "phase": "navy-dark",
+          "mode": "dark",
+          "skinId": "tockteam-skin-navy",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Grid Item",
+              "crop": [
+                646,
+                394,
+                330,
+                330
+              ],
+              "cropSha256": "77035b9165e6fa01fbcd8306e772184d7abd6b022ceb96fdd57b9c5b0ea9c0b2",
+              "tinted": 3375,
+              "tintedPass": 3375,
+              "exactStrokeAtCenter": 3375,
+              "untinted": 57004,
+              "untintedPass": 57004,
+              "outside": 11662,
+              "outsidePass": 11662,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Grid Item",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 37, 37)",
+              "alt": "Grid Image"
+            }
+          ]
+        },
+        {
+          "phase": "jade-dark",
+          "mode": "dark",
+          "skinId": "tockteam-skin-jade",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Grid Item",
+              "crop": [
+                646,
+                394,
+                330,
+                330
+              ],
+              "cropSha256": "263389ddb1bad708595516e6965de469d26391b6bea0875b11e7850b0af8b0d3",
+              "tinted": 3375,
+              "tintedPass": 3375,
+              "exactStrokeAtCenter": 3375,
+              "untinted": 57004,
+              "untintedPass": 57004,
+              "outside": 11662,
+              "outsidePass": 11662,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Grid Item",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 69, 69)",
+              "alt": "Grid Image"
+            }
+          ]
+        },
+        {
+          "phase": "ember-dark",
+          "mode": "dark",
+          "skinId": "tockteam-skin-ember",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Grid Item",
+              "crop": [
+                646,
+                394,
+                330,
+                330
+              ],
+              "cropSha256": "1ddbfa5cd1fe3856d982b165745399cd8b5936dc40902a4c9252748964e637df",
+              "tinted": 3375,
+              "tintedPass": 3375,
+              "exactStrokeAtCenter": 3375,
+              "untinted": 57004,
+              "untintedPass": 57004,
+              "outside": 11662,
+              "outsidePass": 11662,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Grid Item",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 0, 0)",
+              "alt": "Grid Image"
+            }
+          ]
+        },
+        {
+          "phase": "navy-light",
+          "mode": "light",
+          "skinId": "tockteam-skin-navy",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Grid Item",
+              "crop": [
+                646,
+                394,
+                330,
+                330
+              ],
+              "cropSha256": "f0ab340195c66558f2b7affed060e8cbdecbef42e83a4be013b450683e9a6c85",
+              "tinted": 80995,
+              "tintedPass": 80995,
+              "exactStrokeAtCenter": 80995,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 11662,
+              "outsidePass": 11662,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Grid Item",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": "Grid Image"
+            }
+          ]
+        },
+        {
+          "phase": "jade-light",
+          "mode": "light",
+          "skinId": "tockteam-skin-jade",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Grid Item",
+              "crop": [
+                646,
+                394,
+                330,
+                330
+              ],
+              "cropSha256": "871f6f6366f8c9154d9b3a1b1a2efca265fa71fd7c992cfa0c824005ba07879a",
+              "tinted": 80995,
+              "tintedPass": 80995,
+              "exactStrokeAtCenter": 80995,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 11662,
+              "outsidePass": 11662,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Grid Item",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": "Grid Image"
+            }
+          ]
+        },
+        {
+          "phase": "ember-light",
+          "mode": "light",
+          "skinId": "tockteam-skin-ember",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Grid Item",
+              "crop": [
+                646,
+                394,
+                330,
+                330
+              ],
+              "cropSha256": "677ba3774f6780904b0e579d4b20e4cc24bacd8f50ad0fab62b960524e98ea7c",
+              "tinted": 80995,
+              "tintedPass": 80995,
+              "exactStrokeAtCenter": 80995,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 11662,
+              "outsidePass": 11662,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Grid Item",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": "Grid Image"
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "mode": "light",
+          "skinId": null,
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Grid Item",
+              "crop": [
+                646,
+                394,
+                330,
+                330
+              ],
+              "cropSha256": "e2f1cafd3b5e3d15056de45a0a2169fa7d3304fcb456b1593e81f141cecebf38",
+              "tinted": 80995,
+              "tintedPass": 80995,
+              "exactStrokeAtCenter": 80995,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 11662,
+              "outsidePass": 11662,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Grid Item",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": "Grid Image"
+            }
+          ]
+        }
+      ],
+      "exactRestoredLightPixels": true
+    },
+    {
+      "command": "detail",
+      "steps": [
+        {
+          "phase": "initial",
+          "mode": "light",
+          "skinId": null,
+          "screenshot": null,
+          "tagFocusRetained": true,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Detail Label",
+              "crop": [
+                1541,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "6172d0ce5ff583077aedaf3ffe5167f7d46c83f5d9f9921a47ffb7f608220cc3",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 40
+            },
+            {
+              "label": "Detail Tag",
+              "crop": [
+                1559,
+                480,
+                32,
+                32
+              ],
+              "cropSha256": "e340e0ccfed66e6f14876994f9868da43ec9f4c732c65b802db1fa3bcfbcd337",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 40
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Detail Label",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Detail Tag",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "default-dark",
+          "mode": "dark",
+          "skinId": null,
+          "screenshot": null,
+          "tagFocusRetained": true,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Detail Label",
+              "crop": [
+                1541,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "4dae5c32af4da54823e6dbd0f34d5d28139e02e157143544fe149a06f17a423b",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 22,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Detail Tag",
+              "crop": [
+                1559,
+                480,
+                32,
+                32
+              ],
+              "cropSha256": "2cd388bb095ba18154cfcdf55b5e5d0dea233b859c8cbcfe62b4ee0bcc38fd17",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 22,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Detail Label",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 0, 0)",
+              "alt": ""
+            },
+            {
+              "label": "Detail Tag",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 0, 0)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "navy-dark",
+          "mode": "dark",
+          "skinId": "tockteam-skin-navy",
+          "screenshot": null,
+          "tagFocusRetained": true,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Detail Label",
+              "crop": [
+                1541,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "f664b0e1be28b46ac7df22ebabe6a114250ce2086231750189dad5893b6a3dad",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 22,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Detail Tag",
+              "crop": [
+                1559,
+                480,
+                32,
+                32
+              ],
+              "cropSha256": "fd563b22945b09ce0d469a4226a7985903a3b4093e26be5deb49a888d75d00f1",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 22,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Detail Label",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 37, 37)",
+              "alt": ""
+            },
+            {
+              "label": "Detail Tag",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 37, 37)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "jade-dark",
+          "mode": "dark",
+          "skinId": "tockteam-skin-jade",
+          "screenshot": null,
+          "tagFocusRetained": true,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Detail Label",
+              "crop": [
+                1541,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "c6b78f75cf336e52a5d14c915bbbe9504847730ebfcf737a7384209a02432977",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 22,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Detail Tag",
+              "crop": [
+                1559,
+                480,
+                32,
+                32
+              ],
+              "cropSha256": "eb587cbc4fcc0c08f94bdea4be5f1b15a529e99595b902c73a116f47d8bf0605",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 22,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Detail Label",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 69, 69)",
+              "alt": ""
+            },
+            {
+              "label": "Detail Tag",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 69, 69)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "ember-dark",
+          "mode": "dark",
+          "skinId": "tockteam-skin-ember",
+          "screenshot": "signed-image-detail-ember-dark.png",
+          "tagFocusRetained": true,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Detail Label",
+              "crop": [
+                1541,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "31a756356ea48b6a5556bbd03714712a45f2988d2eeece7dd926e51e445b8008",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 22,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Detail Tag",
+              "crop": [
+                1559,
+                480,
+                32,
+                32
+              ],
+              "cropSha256": "94af25dab1d185f07599c22abca1b4962f0362f37763f5c3550d2ed36d21a4f6",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 22,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Detail Label",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 0, 0)",
+              "alt": ""
+            },
+            {
+              "label": "Detail Tag",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 0, 0)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "navy-light",
+          "mode": "light",
+          "skinId": "tockteam-skin-navy",
+          "screenshot": null,
+          "tagFocusRetained": true,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Detail Label",
+              "crop": [
+                1541,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "395588fd0db543563183df9b9220314a0f22de2ecf885792885fafcf4e65abbb",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Detail Tag",
+              "crop": [
+                1559,
+                480,
+                32,
+                32
+              ],
+              "cropSha256": "eb5fd8b12a268e37ba85ce6bee92d1295152bbd42b35ffb97cf652c3e538c332",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Detail Label",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Detail Tag",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "jade-light",
+          "mode": "light",
+          "skinId": "tockteam-skin-jade",
+          "screenshot": null,
+          "tagFocusRetained": true,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Detail Label",
+              "crop": [
+                1541,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "abd90a8285f67b6ed802e99ec1b933733dff2a6dee9c08ae7c71c311a0b5a442",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Detail Tag",
+              "crop": [
+                1559,
+                480,
+                32,
+                32
+              ],
+              "cropSha256": "41682e3d217d3ce831e9f0cce204dfd16b9b963053231e165c1613351d42a72a",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Detail Label",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Detail Tag",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "ember-light",
+          "mode": "light",
+          "skinId": "tockteam-skin-ember",
+          "screenshot": null,
+          "tagFocusRetained": true,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Detail Label",
+              "crop": [
+                1541,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "eaee08bb5bda434cd620d75cf4272ba85044a2eac7dff014d68ce84ac7e84e28",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Detail Tag",
+              "crop": [
+                1559,
+                480,
+                32,
+                32
+              ],
+              "cropSha256": "9641f74f59165aec0ecae07082fc8c0bd743630348edc3c8f62f4c72fc986141",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Detail Label",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Detail Tag",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "mode": "light",
+          "skinId": null,
+          "screenshot": null,
+          "tagFocusRetained": true,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Detail Label",
+              "crop": [
+                1541,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "6172d0ce5ff583077aedaf3ffe5167f7d46c83f5d9f9921a47ffb7f608220cc3",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Detail Tag",
+              "crop": [
+                1559,
+                480,
+                32,
+                32
+              ],
+              "cropSha256": "e340e0ccfed66e6f14876994f9868da43ec9f4c732c65b802db1fa3bcfbcd337",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Detail Label",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Detail Tag",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        }
+      ],
+      "exactRestoredLightPixels": true
+    },
+    {
+      "command": "form",
+      "steps": [
+        {
+          "phase": "initial",
+          "mode": "light",
+          "skinId": null,
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Form Dropdown",
+              "crop": [
+                670,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "0c7f50d7787ec5c67edba0d13fca0fbfdf0df169e547116a37d650285481565f",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 40
+            },
+            {
+              "label": "Form Tag Picker",
+              "crop": [
+                684,
+                520,
+                32,
+                32
+              ],
+              "cropSha256": "0c7f50d7787ec5c67edba0d13fca0fbfdf0df169e547116a37d650285481565f",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 40
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Form Dropdown",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Form Tag Picker",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "default-dark",
+          "mode": "dark",
+          "skinId": null,
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Form Dropdown",
+              "crop": [
+                670,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "028237f58cb5efd5aa0e6d96b54e6bc4e468cc6859554965e54964a451fd8490",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 42,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Form Tag Picker",
+              "crop": [
+                684,
+                520,
+                32,
+                32
+              ],
+              "cropSha256": "028237f58cb5efd5aa0e6d96b54e6bc4e468cc6859554965e54964a451fd8490",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 42,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Form Dropdown",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 0, 0)",
+              "alt": ""
+            },
+            {
+              "label": "Form Tag Picker",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 0, 0)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "navy-dark",
+          "mode": "dark",
+          "skinId": "tockteam-skin-navy",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Form Dropdown",
+              "crop": [
+                670,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "4ef09ee4a5dbec290807ed971a5ae3fe111b9237c9a52ccb89319c4ce62ad82b",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 42,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Form Tag Picker",
+              "crop": [
+                684,
+                520,
+                32,
+                32
+              ],
+              "cropSha256": "0e3edb86857ca8683286e64e5bc1b8cc1599135d0d8fd6bdce6448de17ce45cf",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 42,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Form Dropdown",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 37, 37)",
+              "alt": ""
+            },
+            {
+              "label": "Form Tag Picker",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 37, 37)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "jade-dark",
+          "mode": "dark",
+          "skinId": "tockteam-skin-jade",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Form Dropdown",
+              "crop": [
+                670,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "8c60c159a14c2811923bbb77386757c620084af38e63c65f09319b6b67aabe8e",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 42,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Form Tag Picker",
+              "crop": [
+                684,
+                520,
+                32,
+                32
+              ],
+              "cropSha256": "203448da045f4ac92af5eaea54e8946455389d736dcdf5f57e752cefa9db2d32",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 42,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Form Dropdown",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 69, 69)",
+              "alt": ""
+            },
+            {
+              "label": "Form Tag Picker",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 69, 69)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "ember-dark",
+          "mode": "dark",
+          "skinId": "tockteam-skin-ember",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Form Dropdown",
+              "crop": [
+                670,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "05ebd843ab9a031a35eec16850d24ce57918ac022fb39c6449cd45e2dc7d9a47",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 42,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Form Tag Picker",
+              "crop": [
+                684,
+                520,
+                32,
+                32
+              ],
+              "cropSha256": "16b47a1122cb64f4051ee7efd0d4cd4fbb9cc5222df4e8abb7ce88a97b01a309",
+              "tinted": 42,
+              "tintedPass": 42,
+              "exactStrokeAtCenter": 42,
+              "untinted": 403,
+              "untintedPass": 403,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Form Dropdown",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 0, 0)",
+              "alt": ""
+            },
+            {
+              "label": "Form Tag Picker",
+              "pixels": [
+                24,
+                24
+              ],
+              "tint": "rgb(255, 0, 0)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "navy-light",
+          "mode": "light",
+          "skinId": "tockteam-skin-navy",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Form Dropdown",
+              "crop": [
+                670,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "58a03c24d0618c676fc6a8dd6d741742aa0bb27c828c12fdde0f0708856a478b",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Form Tag Picker",
+              "crop": [
+                684,
+                520,
+                32,
+                32
+              ],
+              "cropSha256": "1ca2fe0d5466d51f410ccef0db0d47f02b3701961c39a965acc93e41dfe253fd",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Form Dropdown",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Form Tag Picker",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "jade-light",
+          "mode": "light",
+          "skinId": "tockteam-skin-jade",
+          "screenshot": "signed-image-form-jade-light.png",
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Form Dropdown",
+              "crop": [
+                670,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "790bf96c35c26d09dab87a967b69b5daacb6d456e2c9612eecd3a79eeb65300c",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Form Tag Picker",
+              "crop": [
+                684,
+                520,
+                32,
+                32
+              ],
+              "cropSha256": "7e91c2f10656dfe9652a4fbb157719fb524a6e05eaa371611a07c1d2ecb93de0",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Form Dropdown",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Form Tag Picker",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "ember-light",
+          "mode": "light",
+          "skinId": "tockteam-skin-ember",
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Form Dropdown",
+              "crop": [
+                670,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "60160afbb7442a83ef8dffcd2beb8c2f9a373dd82a3c98c07966337b73e8d80b",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Form Tag Picker",
+              "crop": [
+                684,
+                520,
+                32,
+                32
+              ],
+              "cropSha256": "7f304a41d3e6cb6cacdb1e55a81a5b0d96914887e725975a5a670aea62c5e384",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Form Dropdown",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Form Tag Picker",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "mode": "light",
+          "skinId": null,
+          "screenshot": null,
+          "tagFocusRetained": null,
+          "geometry": [
+            3024,
+            1898
+          ],
+          "surfaces": [
+            {
+              "label": "Form Dropdown",
+              "crop": [
+                670,
+                370,
+                32,
+                32
+              ],
+              "cropSha256": "0c7f50d7787ec5c67edba0d13fca0fbfdf0df169e547116a37d650285481565f",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            },
+            {
+              "label": "Form Tag Picker",
+              "crop": [
+                684,
+                520,
+                32,
+                32
+              ],
+              "cropSha256": "0c7f50d7787ec5c67edba0d13fca0fbfdf0df169e547116a37d650285481565f",
+              "tinted": 616,
+              "tintedPass": 616,
+              "exactStrokeAtCenter": 616,
+              "untinted": 0,
+              "untintedPass": 0,
+              "outside": 40,
+              "outsidePass": 40,
+              "unclippedPass": 0
+            }
+          ],
+          "decoded": [
+            {
+              "label": "Form Dropdown",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            },
+            {
+              "label": "Form Tag Picker",
+              "pixels": [
+                1,
+                1
+              ],
+              "tint": "rgb(0, 0, 255)",
+              "alt": ""
+            }
+          ]
+        }
+      ],
+      "exactRestoredLightPixels": true
+    }
+  ],
+  "errors": [],
+  "outside": [],
+  "failed": [],
+  "badStatus": [],
+  "consoleErrors": [],
+  "viewport": [
+    1512,
+    949
+  ],
+  "deviceScale": 2,
+  "templateSampleToleranceDevicePixels": 1,
+  "geometry": [
+    3024,
+    1898
+  ],
+  "surfaces": 7,
+  "distinctPalettes": 8,
+  "themeChecks": 63,
+  "effects": 0,
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "inputs": {
+    "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/browser-inputs.json",
+    "sha256": "57381598f8e0a1359f73b82aadf0840391b30bd6ad77c0614e77f6bfc9e4d7f0"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37365509,
+    "sha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+    "headerSha256": "63bb564e60589dde8c998f7051cef81a76e1577242bb49d2653260b45215e08b"
+  },
+  "renderedCode": {
+    "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/launcher.js",
+    "bytes": 1187093,
+    "sha256": "a7d4405aff55f56f9c8c3922b14acc3cc7772f236ea4abe9a5a306a9edff6542"
+  },
+  "renderedCss": {
+    "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/launcher.css",
+    "bytes": 1569346,
+    "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+  },
+  "palettes": [
+    {
+      "mode": "light",
+      "skinId": null,
+      "phase": "initial",
+      "tint": "#0000ffff"
+    },
+    {
+      "mode": "dark",
+      "skinId": null,
+      "phase": "default-dark",
+      "tint": "#ff0000ff"
+    },
+    {
+      "mode": "dark",
+      "skinId": "tockteam-skin-navy",
+      "phase": "navy-dark",
+      "tint": "#ff2525ff"
+    },
+    {
+      "mode": "dark",
+      "skinId": "tockteam-skin-jade",
+      "phase": "jade-dark",
+      "tint": "#ff4545ff"
+    },
+    {
+      "mode": "dark",
+      "skinId": "tockteam-skin-ember",
+      "phase": "ember-dark",
+      "tint": "#ff0000ff"
+    },
+    {
+      "mode": "light",
+      "skinId": "tockteam-skin-navy",
+      "phase": "navy-light",
+      "tint": "#0000ffff"
+    },
+    {
+      "mode": "light",
+      "skinId": "tockteam-skin-jade",
+      "phase": "jade-light",
+      "tint": "#0000ffff"
+    },
+    {
+      "mode": "light",
+      "skinId": "tockteam-skin-ember",
+      "phase": "ember-light",
+      "tint": "#0000ffff"
+    },
+    {
+      "mode": "light",
+      "skinId": null,
+      "phase": "restored",
+      "tint": "#0000ffff"
+    }
+  ],
+  "artifactRoot": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/run-T2HNYG/evidence",
+  "chromium": {
+    "path": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "sha256": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36"
+  },
+  "appLaunched": false,
+  "nativeRendering": false,
+  "physicalInput": false,
+  "simulatedThemeSource": true,
+  "simulatedHostBridge": true,
+  "browserClosed": true,
+  "privateBrowserDirectoriesRemoved": true,
+  "wholeGoalComplete": false
+}

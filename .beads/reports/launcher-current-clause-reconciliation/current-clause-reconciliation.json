@@ -8186,6 +8186,22 @@
       ],
       "observation": "The current signed copy passed the file checks, launch refusals, and popup selection self-test. Six accepted October 29 interactions carry forward.",
       "limit": "Physical keys, return focus, spoken VoiceOver, and live popup evidence remain open. Fresh approval applies to both foreground launch and any popup capture."
+    },
+    "current-signed-image-palettes-1bcea8cf": {
+      "tier": "signed-renderer-and-worker-headless-pixels",
+      "status": "verified-in-scoped-headless-fixture",
+      "sourceRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "clauses": [
+        110,
+        111
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-current-signed-image-palettes/proof.json",
+        "bytes": 4233,
+        "sha256": "691a68e58b90df254e25e3acc28e109eac09196f85509a5e116790779b8629b1"
+      },
+      "observation": "The current signed renderer passed 63 pixel observations across seven placements and eight palettes, including return to Default Light. Detail tag focus persisted.",
+      "limit": "This covers the local PNG and fallback SVG fixture. Native rendering, the live Settings path, broader ImageLike fidelity, and hands-on accessibility stay open."
     }
   },
   "clauses": [
@@ -16648,7 +16664,8 @@
         "current-artwork-recovery-mac-release",
         "current-signed-fallback-mask-pixels-d7",
         "current-source-artwork-warning-recovery",
-        "current-signed-artwork-warning-candidate"
+        "current-signed-artwork-warning-candidate",
+        "current-signed-image-palettes-1bcea8cf"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16767,7 +16784,8 @@
         "current-artwork-recovery-mac-release",
         "current-signed-fallback-mask-pixels-d7",
         "current-source-artwork-warning-recovery",
-        "current-signed-artwork-warning-candidate"
+        "current-signed-artwork-warning-candidate",
+        "current-signed-image-palettes-1bcea8cf"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
