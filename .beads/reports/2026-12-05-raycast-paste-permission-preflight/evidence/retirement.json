@@ -1,0 +1,100 @@
+{
+  "label": "com.tockteam.paste-permission-check.0db743fc5ec1c37a21610230",
+  "nativeJobRetired": true,
+  "removedScratch": true,
+  "securityObserved": false,
+  "commands": [
+    {
+      "bin": "/usr/bin/git",
+      "action": "show",
+      "pid": 38397,
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "bin": "/usr/bin/clang",
+      "action": "-Werror",
+      "pid": 38398,
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "bin": "/usr/bin/codesign",
+      "action": "--sign",
+      "pid": 38401,
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "bin": "/usr/bin/codesign",
+      "action": "--verify",
+      "pid": 38402,
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "bin": "/usr/bin/nm",
+      "action": "-u",
+      "pid": 38403,
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "bin": "/bin/launchctl",
+      "action": "submit",
+      "pid": 38405,
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "bin": "/usr/bin/sw_vers",
+      "action": "-productVersion",
+      "pid": 38459,
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "bin": "/bin/launchctl",
+      "action": "remove",
+      "pid": 38460,
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "bin": "/bin/launchctl",
+      "action": "list",
+      "pid": 38461,
+      "exit": 113,
+      "signal": null
+    },
+    {
+      "bin": "/usr/bin/git",
+      "action": "show",
+      "pid": 38463,
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "bin": "/usr/bin/git",
+      "action": "show",
+      "pid": 38464,
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "bin": "/usr/bin/git",
+      "action": "show",
+      "pid": 38465,
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "bin": "/usr/bin/git",
+      "action": "show",
+      "pid": 38466,
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "error": null
+}

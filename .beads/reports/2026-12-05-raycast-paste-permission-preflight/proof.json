@@ -1,0 +1,51 @@
+{
+  "schema": "tockteam-paste-permission-preflight-evidence/v1",
+  "date": "2026-12-05",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "clauses": [
+    81
+  ],
+  "actualMacPermissionPreflight": true,
+  "accessibilityGranted": false,
+  "eventPostAccessGranted": false,
+  "usedExactNativePermissionPredicate": true,
+  "signedProbe": "ad hoc",
+  "usedInstalledNativePasteAddon": false,
+  "productionOrchestratorExercised": true,
+  "productionOrchestratorBoundary": "in-memory bridge driven by the actual OS result",
+  "refusalMessage": "macOS Accessibility permission is required for Paste",
+  "stoppedBeforeClipboardPreparation": true,
+  "canceledControlStoppedBeforeTargetLookup": true,
+  "allowedControlPassedWithInMemoryBridge": true,
+  "permissionRequested": false,
+  "nativeClipboardAccessed": false,
+  "foregroundChanged": false,
+  "keyEventSent": false,
+  "originalJobRetired": true,
+  "temporaryExecutableRemoved": true,
+  "livePasteVerified": false,
+  "installedAppAcceptance": false,
+  "wholeGoalComplete": false,
+  "evidence": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-paste-permission-preflight/evidence/paste-permission-probe.c",
+      "bytes": 635,
+      "sha256": "8061929209018f36ac7445b44e802b807ddb70400d33f6934a3a0a15bd733ead"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-paste-permission-preflight/evidence/native-paste-permission.json",
+      "bytes": 1122,
+      "sha256": "4a741a57b70dda776cb6dcf94aaf9fe33bcd691fbf98ae3cccebad14c13b50bb"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-paste-permission-preflight/evidence/paste-orchestration.json",
+      "bytes": 1231,
+      "sha256": "a77362c466253d204a0908dfc6d46cf599a4d04d0f5304060bef6f1b85a073d2"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-paste-permission-preflight/evidence/retirement.json",
+      "bytes": 1855,
+      "sha256": "4747ce8e6a15c65205883e01d0e095368f3b279a42862261be01c7b2a2745ef3"
+    }
+  ]
+}

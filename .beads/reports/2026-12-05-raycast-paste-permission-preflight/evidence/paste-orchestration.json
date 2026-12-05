@@ -1,0 +1,42 @@
+{
+  "schema": "tockteam-paste-preparation-denial/v1",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "sourceDigests": {
+    "src/user-raycast-paste.ts": "c51bca838ca1c67f4442e76493cf6573285acc8b74282e84ae76c9f46d40817c",
+    "src/user-raycast-clipboard-write.ts": "6ea1383faee89b74df95bedb26515ea793488ac62667b2397a784f50f2496b4f",
+    "src/user-raycast-mac-clipboard.ts": "77c014091016abb4bf5a564b627594cb807f3e3246ad87c7c36b0263b3210007",
+    "src/user-raycast-files.ts": "20ca8f457256089c811794ca395a90dfd8afa8cc8130febf97c54c0220151546"
+  },
+  "node": "v24.20.0",
+  "observedDenial": {
+    "calls": [
+      "read-owned-target",
+      "preflight"
+    ],
+    "message": "macOS Accessibility permission is required for Paste"
+  },
+  "canceledControl": {
+    "calls": [],
+    "message": "Paste is no longer current"
+  },
+  "allowedControl": {
+    "calls": [
+      "read-owned-target",
+      "preflight",
+      "prepare",
+      "activate",
+      "ready",
+      "commit",
+      "write",
+      "hide",
+      "discard",
+      "discard-target"
+    ],
+    "message": null
+  },
+  "inMemoryBridge": true,
+  "loadedPackagedNativeAddon": false,
+  "nativeClipboardTouched": false,
+  "keysSent": false,
+  "launcherOpened": false
+}

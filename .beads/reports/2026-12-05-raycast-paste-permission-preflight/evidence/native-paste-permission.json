@@ -1,0 +1,33 @@
+{
+  "schema": "tockteam-paste-no-prompt-mac-preflight/v1",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "headerPath": "src/user-raycast-paste-native.h",
+  "headerSha256": "79da743aab21c85915b9e5b9c224999d655405be57e3c7e947725893672f52a4",
+  "exactProductionPredicate": "static bool permitted() { return AXIsProcessTrusted() && CGPreflightPostEventAccess(); }",
+  "nativeMessage": "macOS Accessibility permission is required for Paste",
+  "sourceSha256": "8061929209018f36ac7445b44e802b807ddb70400d33f6934a3a0a15bd733ead",
+  "executableSha256": "2f4f494ed7e705cb923ce55b0ed446613d7ba1b94fad2894b0c6f818c0a1f705",
+  "symbols": [
+    "_AXIsProcessTrusted",
+    "_CGPreflightPostEventAccess",
+    "_getpid",
+    "_getppid",
+    "_getuid",
+    "_printf"
+  ],
+  "observation": {
+    "pid": 38406,
+    "parent": 1,
+    "uid": 501,
+    "accessibility": false,
+    "eventPostAccess": false,
+    "pastePermitted": false
+  },
+  "calledPermissionRequest": false,
+  "linkedInputDispatch": false,
+  "linkedPasteboard": false,
+  "macOS": "26.6.2",
+  "arch": "arm64",
+  "adHocSignatureVerified": true,
+  "terminalExit": 0
+}

@@ -7806,6 +7806,21 @@
       ],
       "observation": "macOS reported that Finder Automation would require consent. The production gate classified the response as permission. No Apple Event was sent.",
       "limit": "Live Finder selection, Reveal, and actual operator consent remain open."
+    },
+    "e52-native-paste-permission-preflight": {
+      "sourceRevision": "e52fc640017c410c764074b07173d201e064237b",
+      "tier": "native-paste-permission-preflight",
+      "status": "real-no-prompt-permission-denial",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-paste-permission-preflight/proof.json",
+        "bytes": 1966,
+        "sha256": "265c169abb7b7bfe3d015fea2d6f1467896d742119d256f87bf134f512491a9c"
+      },
+      "clauses": [
+        81
+      ],
+      "observation": "Both macOS gates refused permission. The production controller using an in-memory bridge stopped before clipboard preparation.",
+      "limit": "Live current installed Paste and owned receiver readback remain open."
     }
   },
   "clauses": [
@@ -13660,7 +13675,8 @@
         "current-29422-finder-file-readiness",
         "current-29422-selection-paste-file-readiness",
         "e52-native-selection-permission-refusal",
-        "e52-finder-automation-permission-preflight"
+        "e52-finder-automation-permission-preflight",
+        "e52-native-paste-permission-preflight"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -23067,6 +23083,18 @@
       "permissionRequired": true,
       "appleEventSent": false,
       "liveFinderAcceptance": false,
+      "wholeGoalComplete": false
+    },
+    "nativePastePermissionE52": {
+      "product": "e52fc640017c410c764074b07173d201e064237b",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-paste-permission-preflight/proof.json",
+        "bytes": 1966,
+        "sha256": "265c169abb7b7bfe3d015fea2d6f1467896d742119d256f87bf134f512491a9c"
+      },
+      "actualMacPermissionPreflight": true,
+      "stoppedBeforeClipboardPreparation": true,
+      "livePasteAcceptance": false,
       "wholeGoalComplete": false
     }
   },
