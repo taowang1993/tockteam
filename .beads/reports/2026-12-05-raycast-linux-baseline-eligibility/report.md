@@ -1,0 +1,7 @@
+# Linux Rollback Baseline Eligibility
+
+Both successful dispatches of the installed-evidence workflow uploaded a Linux x64 archive. Their installed Debian packages had 65 launcher assets. Current build 1bcea8cf requires 66, including the TockTeam logo. The current package comparison rejected each hosted inventory with an asset count of 65. Static inspection of the exact signed candidate verified all 66 assets. [Bootstrap Run](https://github.com/taowang1993/tockteam/actions/runs/35337301769) · [Full Hosted Run](https://github.com/taowang1993/tockteam/actions/runs/35339263744) · [Readback](evidence/eligibility-readback.json)
+
+The two runs are the complete list of successful workflow dispatches at the time of review. Their Linux jobs completed and the archive metadata is still available. The package comparison used their recorded install reports. No binary archive was downloaded or installed. [Hosted Reports and Artifact Metadata](evidence/observations.json)
+
+Published main at fa963e2b has the same package contract, asset inspection and installed workflow as the current release source. The Linux-only bootstrap input passes the workflow’s selection check with no prior run ID. The subsequent full run requires the successful bootstrap run ID and must verify the actual prior-package reinstall and settings recovery. The bootstrap and full verification remain pending. [Published Workflow](https://github.com/taowang1993/tockteam/blob/fa963e2b82b3eb514c06f22fe56c174e57b4532c/.github/workflows/tocklauncher-installed.yml)

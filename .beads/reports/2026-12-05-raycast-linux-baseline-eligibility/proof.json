@@ -1,0 +1,46 @@
+{
+  "schema": "tockteam-linux-release-baseline-eligibility/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "previous": {
+    "path": ".beads/reports/2026-12-05-raycast-tagged-release-prerequisites/proof.json",
+    "bytes": 1846,
+    "sha256": "836c65e1a9b8e8107187219b13f36e2ecb28ec1a95a78d55b7130095269fc4b8"
+  },
+  "assetCount": 66,
+  "successfulHistoricalRunsReviewed": 2,
+  "usableLinuxBaselines": 0,
+  "bootstrapSource": "fa963e2b82b3eb514c06f22fe56c174e57b4532c",
+  "bootstrapInput": {
+    "bootstrap_linux_prior": true,
+    "linux_prior_run_id": ""
+  },
+  "packageDownloaded": false,
+  "packageInstalled": false,
+  "hostedWorkStarted": false,
+  "freshHostedReportsPending": true,
+  "fullRollbackProof": false,
+  "wholeGoalComplete": false,
+  "remaining": 18,
+  "files": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-linux-baseline-eligibility/report.md",
+      "bytes": 1538,
+      "sha256": "73a0b7344e46dc2bc9e24bcbcad695322c93ae4f459da1da271cf075459ba5e6"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-linux-baseline-eligibility/evidence/observations.json",
+      "bytes": 32654,
+      "sha256": "09a97b3b5e68737873f7a0af13ebac13d7dd31fad3cbe77d21085830d86d00f3"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-linux-baseline-eligibility/evidence/eligibility-readback.json",
+      "bytes": 6196,
+      "sha256": "16fdc769511ff3e0ddf635cad3c7dc4eb662f053440e63e6e299b8fe29e42fd4"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-linux-baseline-eligibility/evidence/verify-linux-baseline-eligibility.mjs",
+      "bytes": 10127,
+      "sha256": "e2deceaf27093d2f41554f0c009d82079713b9ea3c3e10f9fad183883d203035"
+    }
+  ]
+}

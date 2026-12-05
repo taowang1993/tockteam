@@ -1,0 +1,189 @@
+{
+  "schema": "tockteam-current-linux-baseline-eligibility/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "topic": "8fe89604b45b3f0ad54283294f446f213e77ee50",
+  "sourcePins": [
+    {
+      "path": "scripts/launcher-packaged-smoke.mjs",
+      "bytes": 86484,
+      "sha256": "0fcd26c054fad28635de23e82c48aef73e90ae9b0df43f3290d8567ad3128837"
+    },
+    {
+      "path": "scripts/launcher-installed-smoke.mjs",
+      "bytes": 62137,
+      "sha256": "aac71a45dc89628eb5fb0a367d3dfdb037f5577db5dbf6390882a1af16617dcb"
+    },
+    {
+      "path": "scripts/check-installed-baseline-run.mjs",
+      "bytes": 2271,
+      "sha256": "d8ab132b9ff57ac72ebd721147df8d2720593aa83284ca2453281e42d7de67bd"
+    },
+    {
+      "path": "scripts/check-installed-report.mjs",
+      "bytes": 17147,
+      "sha256": "0658d8482f42c36a7b43bf555da3464be441524fd0143d87802d26ae240ac52f"
+    },
+    {
+      "path": "scripts/ueli/desktop-release-contract.json",
+      "bytes": 25925,
+      "sha256": "14dd90b64c0b6ff2aecb5f5760755e23aa95197ffdd78c2faaaa7902f0c2cf98"
+    }
+  ],
+  "package": {
+    "receipt": {
+      "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+      "bytes": 4058,
+      "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+    },
+    "archive": {
+      "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "bytes": 37365509,
+      "sha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+      "headerSha256": "63bb564e60589dde8c998f7051cef81a76e1577242bb49d2653260b45215e08b"
+    },
+    "inventory": {
+      "appId": "ai.deepseek.tockteam-desktop",
+      "productName": "TockTeam Desktop",
+      "version": "0.1.14",
+      "assetCount": 66,
+      "assetsVerified": true,
+      "noticesVerified": true
+    },
+    "staticOnly": true
+  },
+  "hostedCandidates": [
+    {
+      "id": 35337301769,
+      "sourceCommit": "655b25b5a001d4d758c901e9ec394f88bbea661f",
+      "archivedName": "TockTeam-Desktop-0.1.14-amd64.deb",
+      "assetCount": 65,
+      "workflowIdentityAdmitted": true,
+      "artifact": {
+        "id": 10543777676,
+        "name": "tocklauncher-installed-linux-x64-35337301769",
+        "bytes": 751821107,
+        "digest": "sha256:f781fdd6fb65fe962649c762ec2e2511814a7db43ddc435d2fdb94fc4cfca66c",
+        "expiresAt": "2026-12-17T10:58:17Z"
+      },
+      "rejection": {
+        "message": "installed launcher asset count drifted\n\n65 !== 66\n",
+        "actual": 65,
+        "expected": 66
+      },
+      "reportAssetFailureCount": 3,
+      "eligibleForCurrentRollback": false,
+      "packageInstalledInThisVerification": false,
+      "previouslyProvedRollback": false
+    },
+    {
+      "id": 35339263744,
+      "sourceCommit": "a6326d274358413e613c62854c424cabd37b1063",
+      "archivedName": "TockTeam-Desktop-0.1.14-amd64.deb",
+      "assetCount": 65,
+      "workflowIdentityAdmitted": true,
+      "artifact": {
+        "id": 10544902153,
+        "name": "tocklauncher-installed-linux-x64-35339263744",
+        "bytes": 751822132,
+        "digest": "sha256:cfe980837429028e6611d70e6327cd6595801d00d43f14354cfbb31721ff5478",
+        "expiresAt": "2026-12-17T11:21:55Z"
+      },
+      "rejection": {
+        "message": "installed launcher asset count drifted\n\n65 !== 66\n",
+        "actual": 65,
+        "expected": 66
+      },
+      "reportAssetFailureCount": 4,
+      "eligibleForCurrentRollback": false,
+      "packageInstalledInThisVerification": false,
+      "previouslyProvedRollback": true
+    }
+  ],
+  "currentEligibleCount": 0,
+  "preparedBootstrap": {
+    "ref": "main",
+    "observedCommit": "fa963e2b82b3eb514c06f22fe56c174e57b4532c",
+    "workflow": {
+      "status": 200,
+      "id": 360984583,
+      "name": "TockLauncher Installed Evidence",
+      "path": ".github/workflows/tocklauncher-installed.yml",
+      "state": "active"
+    },
+    "input": {
+      "bootstrap_linux_prior": true,
+      "linux_prior_run_id": ""
+    },
+    "launcherAssetCount": 66,
+    "newAsset": "dist/launcher-assets/tockteam-logo.svg",
+    "sharedPackageContract": [
+      {
+        "path": ".github/workflows/tocklauncher-installed.yml",
+        "bytes": 14592,
+        "sha256": "11b71378a00a9fe3b8f8b18f6ea43807293ddbddd57b035ddcdd194e666aabe8"
+      },
+      {
+        "path": "scripts/check-installed-baseline-run.mjs",
+        "bytes": 2271,
+        "sha256": "d8ab132b9ff57ac72ebd721147df8d2720593aa83284ca2453281e42d7de67bd"
+      },
+      {
+        "path": "scripts/check-installed-report.mjs",
+        "bytes": 17147,
+        "sha256": "0658d8482f42c36a7b43bf555da3464be441524fd0143d87802d26ae240ac52f"
+      },
+      {
+        "path": "scripts/launcher-installed-smoke.mjs",
+        "bytes": 62137,
+        "sha256": "aac71a45dc89628eb5fb0a367d3dfdb037f5577db5dbf6390882a1af16617dcb"
+      },
+      {
+        "path": "scripts/ueli/desktop-release-contract.json",
+        "bytes": 25925,
+        "sha256": "14dd90b64c0b6ff2aecb5f5760755e23aa95197ffdd78c2faaaa7902f0c2cf98"
+      },
+      {
+        "path": "assets/tockteam-logo.svg",
+        "bytes": 2580,
+        "sha256": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb"
+      },
+      {
+        "path": "package.json",
+        "bytes": 12397,
+        "sha256": "e5a87c33b11a48ab61e8892563a56d438ab9a007cb75a62537e7af3f29d39318"
+      }
+    ],
+    "assetInspectionSha256": "3705354e6ca091738171470e024eecf58581880a4af7a5142fb1122ceaddfdfc",
+    "selectionCases": [
+      {
+        "bootstrap": true,
+        "prior": "",
+        "admitted": true,
+        "status": 0
+      },
+      {
+        "bootstrap": true,
+        "prior": "35339263744",
+        "admitted": false,
+        "status": 1
+      },
+      {
+        "bootstrap": false,
+        "prior": "",
+        "admitted": false,
+        "status": 1
+      },
+      {
+        "bootstrap": false,
+        "prior": "35339263744",
+        "admitted": true,
+        "status": 0
+      }
+    ],
+    "linuxOnly": true,
+    "dispatchStarted": false,
+    "fullRollbackProof": false
+  },
+  "fullyVerifiedInstalledRelease": false,
+  "newSignedBinaryBuilt": false
+}
