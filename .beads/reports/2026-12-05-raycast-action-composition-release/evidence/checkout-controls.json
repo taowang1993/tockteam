@@ -1,0 +1,856 @@
+{
+  "schema": "tockteam-current-checkout-controls/v1",
+  "checkout": {
+    "path": "/Users/taowang/projects/tockteam",
+    "head": "e1d769e2272787424498f895c0530846eecdad81",
+    "cleanBeforeAndAfter": true
+  },
+  "comparisonCommit": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+  "tests": {
+    "paths": [
+      "tests/historical-runner.test.ts",
+      "tests/tocktutor-gallery.test.ts"
+    ],
+    "names": [
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "accounts for every gallery and supplemental capture without stale links"
+    ],
+    "exactPattern": "^(?:historical deterministic default-worker descendant control captures pending phases and cleans its entire tree|accounts for every gallery and supplemental capture without stale links)$",
+    "onlyNamedCasesPassed": true,
+    "counts": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "inputs": {
+    "count": 120,
+    "allTestBytesMatchTargetBeforeAndAfter": true,
+    "supervisorUsedFromPrivateCandidate": true,
+    "rows": [
+      {
+        "path": ".agents/uiux/tocktutor/comparison.md",
+        "type": "file",
+        "bytes": 1413,
+        "sha256": "6792ccbb22b31fbd55abf417995c5dd0975dd570f4cd7ab8cca4eaa6fb8b84d2"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/content-alignment.json",
+        "type": "file",
+        "bytes": 624061,
+        "sha256": "3a8d411479f564518f5dfe71f475b513c878aa4a4a8212ecc8814819f89f0ca2"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/content-alignment.md",
+        "type": "file",
+        "bytes": 64156,
+        "sha256": "4edc0a10151df09fe03c2c4ff15f5cf039080b278eec61b77cf29b4967993e87"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/latest-captures/2026-10-06/command-palette.png",
+        "type": "file",
+        "bytes": 158616,
+        "sha256": "90650bc0fdc23429e67f836047f7d36ca86cc4d22b591ea1938d77bc639e3002"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/latest-captures/2026-10-06/empty-tab.png",
+        "type": "file",
+        "bytes": 94462,
+        "sha256": "82afbffae966c9fb45e34110397310aa24cbe419c99276e243e84ad18fe9aee9"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/latest-captures/2026-10-06/obsidian-empty-tab.png",
+        "type": "file",
+        "bytes": 73264,
+        "sha256": "8a7dc9a1f4f730a849d3a3af82cdfb3e153b4acc17befd19d4d0a79f81bf6a68"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/latest-captures/2026-10-06/proof.json",
+        "type": "file",
+        "bytes": 13299,
+        "sha256": "a84bb96bd2df54bd436c387739b7d0968f7f2cef11979edb2a23814309098fc7"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-note-actions-note-wording/tocktutor-note-actions-menu.png",
+        "type": "file",
+        "bytes": 309747,
+        "sha256": "51e668e30d5c6561dfd55bfebd76b95f4fde00691553c50b2ea2fc9cb5c23f6f"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-note-actions-trash/tocktutor-note-actions-menu.png",
+        "type": "file",
+        "bytes": 308120,
+        "sha256": "6a1b543fa42ccf59a7778f6545d60f08885ebb6b302f6bbf63764a7234c6c0ea"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-attachments-embeds.png",
+        "type": "file",
+        "bytes": 237633,
+        "sha256": "c6eb477a063f16af0e1a2a58cf688a1b5580014f43eb89c3027c4227b5c8c022"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-backlinks-unlinked-expanded.png",
+        "type": "file",
+        "bytes": 313265,
+        "sha256": "c2bea3b2948f32a375c0d44e8e3df3c0469925dbcf70694abc3ff10f9b5e25e5"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-file-recovery.png",
+        "type": "file",
+        "bytes": 294632,
+        "sha256": "0dd6cf8c2fc8397ea528fb28e4cd6fd3be3dd323e68bf1d922f58ec55bc857b8"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-graph-global.png",
+        "type": "file",
+        "bytes": 144535,
+        "sha256": "1d6d2528ac71a03c1a4080334c4a1032a647f7bf5b8dbff15dd829e87f3f421d"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-graph.png",
+        "type": "file",
+        "bytes": 155585,
+        "sha256": "e7fe1068d854172da4c166bc85fec7f8492948382633dab0857969871bde14a0"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-properties.png",
+        "type": "file",
+        "bytes": 328681,
+        "sha256": "31af942090f026968d12132e6fa3459d42783bee261d075f7ab54ebf703a02c5"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/latest-captures/2026-10-07-remaining-comparisons/tocktutor-search.png",
+        "type": "file",
+        "bytes": 303963,
+        "sha256": "29001d9adc902611a0dbde1322158c45fba23032ebdb44c31b99524fde3bdedc"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/migration-fixtures/Diagrams.md",
+        "type": "file",
+        "bytes": 683,
+        "sha256": "597b0233cbdc406a87b75eac3595107a7102177ce895ef64cb8bb2ad96af8a27"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/migration-fixtures/Images.md",
+        "type": "file",
+        "bytes": 385,
+        "sha256": "3ebd9607851bc5e6855213ac1ec97fa3c77045596d3c2052bf08b13d41408878"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/migration-fixtures/Properties.md",
+        "type": "file",
+        "bytes": 438,
+        "sha256": "017cb9fdd48f73e7e354e7f17e4cbd20072258a04f9ac610f2137748480e3dc7"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/migration-fixtures/Viewer.md",
+        "type": "file",
+        "bytes": 235,
+        "sha256": "a0933dfb585d23c141bf5fa1fa151055276c97230577072d9113cfe3aac14463"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-assistant.png",
+        "type": "file",
+        "bytes": 278488,
+        "sha256": "0d8b6b156c77089f93773f73d30e1e2ed947bdfc7d7003f433baa30287888f73"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-attachments-embeds.png",
+        "type": "file",
+        "bytes": 213938,
+        "sha256": "9a80e504c2ebf66df4a91bddc235dae1b4c371ed2fc2ed136a1576887662ac89"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-backlinks-unlinked-expanded.png",
+        "type": "file",
+        "bytes": 269533,
+        "sha256": "c77977cf403b7fd611a9e10fe3cb4d9e65459bd6e4ce19adfcc0eb8f3d92744e"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-base.png",
+        "type": "file",
+        "bytes": 124153,
+        "sha256": "59e539ec93ba1973ff059fb43d034e219cb9b213d7fa66d8bbb51c72b333e6f5"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-bookmarks.png",
+        "type": "file",
+        "bytes": 195228,
+        "sha256": "990830e335903258b8048ae4b4f2fe89046069ebf44cb70b3a5d270dc509311e"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-canvas.png",
+        "type": "file",
+        "bytes": 138459,
+        "sha256": "ad64a2546cee12b440e23dc5e237217cae74354f2fac9e29c61aa9199308f2f5"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-command-palette.png",
+        "type": "file",
+        "bytes": 262245,
+        "sha256": "8833e31f6b3885f750029f2ae8ce162c90a35ffbc6de0eca24f1691c949b7498"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-file-recovery.png",
+        "type": "file",
+        "bytes": 295558,
+        "sha256": "ae8f9cbc5023cf36dd88e9188577fd30464e6569bf8f8dde25b8295fa5982d3a"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-graph-global.png",
+        "type": "file",
+        "bytes": 121556,
+        "sha256": "204c7ee69315270c1e93ba2ca8a67800c6452d196f71be96fd9b41a92ec84baa"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-graph-local.png",
+        "type": "file",
+        "bytes": 113472,
+        "sha256": "a24817e90019ff20308b67ee084f0bd48975c6fc570e0adc1bb31bb0d1928df4"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-image-resizing.png",
+        "type": "file",
+        "bytes": 552773,
+        "sha256": "0f6facd1f69a7de6a9b9b6c3bc003122fb8982c200a11ddea028eae289136a35"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-image-viewer.png",
+        "type": "file",
+        "bytes": 7188759,
+        "sha256": "ff17a09d1b236882acc3b233427e608540821a937cc05390c2e901f59d9bc945"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-imported-properties.png",
+        "type": "file",
+        "bytes": 244264,
+        "sha256": "22c5efa5ffe4dfa97c1a0f29b23dca62f3757c1dc0b9e1c64e3799c7044fa236"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-live-preview-lower.png",
+        "type": "file",
+        "bytes": 214381,
+        "sha256": "4231cf9d02613e731e9000cb2459359c240e3c909f9d8126db79e6612a4c623c"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-main-editor.png",
+        "type": "file",
+        "bytes": 209920,
+        "sha256": "daa9eb94e4651602736e27ac3be3fd3cffed7370401a8ea3c697fe4915fffa36"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-mermaid-editing.png",
+        "type": "file",
+        "bytes": 123849,
+        "sha256": "15c5292142e21b2f09e83247e77dcc897868039c846b2c288c7c0b38f4028975"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-new-note.png",
+        "type": "file",
+        "bytes": 90164,
+        "sha256": "347c50dd184b1ef28ac9c0466e6aee4348788b85c39ca07f2c55629742b8235b"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-note-actions.png",
+        "type": "file",
+        "bytes": 309979,
+        "sha256": "905955a1f28a5695eab6b6652912950fdb3cee26fe13c8d66c533a8160201288"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-note-tools.png",
+        "type": "file",
+        "bytes": 231979,
+        "sha256": "3f30581007db3b17733ba39d95c23387153a0625b6ecf6a7ab5ec265d1d64114"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-properties.png",
+        "type": "file",
+        "bytes": 256984,
+        "sha256": "fa987f76a48797f19707f33734398bf305eda53c8c24691e449bacf952d894bb"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-reading-view.png",
+        "type": "file",
+        "bytes": 253000,
+        "sha256": "4d4f8565f983eadfcc238af3851092c9a14bc28da6186d8b51484f3f07a0e543"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-search.png",
+        "type": "file",
+        "bytes": 245603,
+        "sha256": "b7a1f61049b6fb005354b12d2eabc56f4e0c47972307cbeff48a0345adf12eaf"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-settings-community-plugins.png",
+        "type": "file",
+        "bytes": 229780,
+        "sha256": "ea2785f94ac4731a40b6f22502f85520530b93ff175b603789ee56ea82181132"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-settings-general.png",
+        "type": "file",
+        "bytes": 260965,
+        "sha256": "8a656a2c352a02df037db235bcb84a5448a8f96be1eb2300eced6de5401ba0a0"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-source-mode.png",
+        "type": "file",
+        "bytes": 264471,
+        "sha256": "aba333f988d0abcb156a856237a67dfabaf55becbb14fa2dc9f8b953625d2ac9"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-tags.png",
+        "type": "file",
+        "bytes": 243192,
+        "sha256": "73e231f020aaad3a24ad13f8759ae0ce22bff9a95de7cbc0553b8549f50163ab"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-vault-switcher.png",
+        "type": "file",
+        "bytes": 105630,
+        "sha256": "f58cde64836f5b5e91142949b97a49f5caf21c394423d5467fbab64d8520764b"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-web-viewer.png",
+        "type": "file",
+        "bytes": 116458,
+        "sha256": "e7e1f12317d33479aef00a2e25647665887fd0195c44e37133d21d3ccbf33b34"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/obsidian-workspaces-panes.png",
+        "type": "file",
+        "bytes": 247568,
+        "sha256": "c7550e8bf635f0e15b3d8e72b2936788f7c4e62e0bb4daab734268c14deb3007"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-assistant.png",
+        "type": "file",
+        "bytes": 329740,
+        "sha256": "82b205274a1e9d9c438e47f48098a4a63ee75363b48e64660ff337d33cea7b74"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-attachments-embeds.png",
+        "type": "file",
+        "bytes": 246881,
+        "sha256": "7e4eb93c3a9eeede4c640da19d31df39fc45133518f4f0f46dcf1a542dd10d60"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-backlinks-unlinked-expanded.png",
+        "type": "file",
+        "bytes": 328762,
+        "sha256": "44e5478a22ff1fe566741a63a74f40e012e7c3ab0ba6fda2e0669d636bbd39a4"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-base.png",
+        "type": "file",
+        "bytes": 145716,
+        "sha256": "aa1a09fa8a160134e86de5df9d93460378197d0d05d8f6afa749ec9926849c3a"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-bookmarks.png",
+        "type": "file",
+        "bytes": 251458,
+        "sha256": "912750f81fb131d4d20a594ee7db80a37f54be31a3b242afb629470d61808308"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-canvas.png",
+        "type": "file",
+        "bytes": 156658,
+        "sha256": "517a66cfafcebb3f18cfd0162627ee56cc1d702fbf5a04ecc6850c74a644b30b"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-command-palette.png",
+        "type": "file",
+        "bytes": 258060,
+        "sha256": "c6060837ff5f479727bdcfd4bc6dd8d4efbcd0e6533eae94fc267b53edc746c3"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-editor-live-preview.png",
+        "type": "file",
+        "bytes": 254787,
+        "sha256": "d4205d92ce8403f59edd0d09e39ab0dc608d870bbfb3454331a8c4420dc99b5a"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-editor-reading.png",
+        "type": "file",
+        "bytes": 279328,
+        "sha256": "47255c478d6213a99737ef96b931bed778b135c2ae5438ce21fa2bde2414f393"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-editor-source.png",
+        "type": "file",
+        "bytes": 297661,
+        "sha256": "1e0a417297857eada8f3ad7bfbbfcef872ba522cedb24e3ad16ffbd50441e21a"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-file-recovery.png",
+        "type": "file",
+        "bytes": 301499,
+        "sha256": "426943cacf546d803c70de81fd464b7956daa4f0d97ec2864df630aba057ab0b"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-graph-global.png",
+        "type": "file",
+        "bytes": 155273,
+        "sha256": "16a70566b334b07928b039a3aa90f9c0ee30332dbfc820b1aea67e6b8bd5277b"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-graph.png",
+        "type": "file",
+        "bytes": 160668,
+        "sha256": "d50ed238381bb1d82598e64583fc97724073843bfa0f26b987c03ec5c0668242"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-image-resizing.png",
+        "type": "file",
+        "bytes": 619775,
+        "sha256": "acc4efe65a531110d23a460c1862b524270e78e9affe0f78646c15d6cd8ec185"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-image-viewer.png",
+        "type": "file",
+        "bytes": 5689840,
+        "sha256": "bd11c7edb1699a25c1fb9e507f6fa8b6b044ba0ceb4be622b585e034416a8344"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-imported-properties.png",
+        "type": "file",
+        "bytes": 346289,
+        "sha256": "b1f542750c1afee4590789f33c742b991aa1e16c59814bcd6d1a032959542a74"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-live-preview-lower.png",
+        "type": "file",
+        "bytes": 269628,
+        "sha256": "152985b89ed20a6075317850b198ab86949d112e403dc711f469190598afab1f"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-marketplace.png",
+        "type": "file",
+        "bytes": 197745,
+        "sha256": "8b484c040870bdd84f133ce29fecb93fd0d1577bd182e2ae5b2fa7efe4155e9e"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-mermaid-editing.png",
+        "type": "file",
+        "bytes": 186699,
+        "sha256": "5aed671e0747503d9b250c90879e7131448f768aaa696738880f543f62f9ad0e"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-mermaid-live-preview.png",
+        "type": "file",
+        "bytes": 170414,
+        "sha256": "c4ff04da3ffccf5e7bdd1cb0e1c957da90fbede5e1057c8400c58582a5dc0959"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-mermaid-reading.png",
+        "type": "file",
+        "bytes": 164571,
+        "sha256": "5bb406e545ccffd84b93eaaea08c0882c01921b67b94f2350e3a89e02137c47b"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-new-note.png",
+        "type": "file",
+        "bytes": 109153,
+        "sha256": "4de9656493ceaf666ffb7276579c324dd8e190a090a9c4af3f2e30a67c666792"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-note-actions-menu.png",
+        "type": "file",
+        "bytes": 337316,
+        "sha256": "2007b45be79f0ad0c1c10ef0c95efc6c407fc2fef9c813c90fe5e5e558cadd5d"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-note-tools.png",
+        "type": "file",
+        "bytes": 344400,
+        "sha256": "4e88d634c2d76e88d7b88028321a4fa06ec8b464adf361488598be8c6ccfa51e"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-properties.png",
+        "type": "file",
+        "bytes": 327205,
+        "sha256": "d8178a57f87a7d1ae83d5268ed1fb8cf06d1af4a25ac7fd483158ef95cbb7b61"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-reviews-actions.png",
+        "type": "file",
+        "bytes": 429551,
+        "sha256": "e539b83a2ba50708d11b8c5b31b3477abcd7d17c9cb2672226ecf967aced2a9b"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-search.png",
+        "type": "file",
+        "bytes": 276618,
+        "sha256": "eda3d9970d0213f55a791ff3cb96fd686d3dcf83d035ded41ea7a3cf1188e243"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-settings.png",
+        "type": "file",
+        "bytes": 201175,
+        "sha256": "12db4040f69bd91ddfff8065781af2ff81423ccff5280e58fc50e839e191ad10"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-tags.png",
+        "type": "file",
+        "bytes": 309554,
+        "sha256": "71e604ce56f3c6c53a4548fdec8368591aff5404b1b78e3bf8a02d0e1f2003a7"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-vault-switcher.png",
+        "type": "file",
+        "bytes": 271154,
+        "sha256": "46fe52165c64d8fa5f9f7b0e3d6512151f7c3ee4c07d497556f03bd1a893d10e"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-web-viewer-reader.png",
+        "type": "file",
+        "bytes": 406017,
+        "sha256": "a65a7849dbc3b9be9480ff34194f63720f97900b6cbe96d16d31ee3f6caa512e"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-web-viewer.png",
+        "type": "file",
+        "bytes": 329323,
+        "sha256": "a4a083772f9cc333dd78ecf88bb6e5eb2cc4af04ad7f6c673216675e6b0a88f7"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/screenshots/tocktutor-workspaces-panes.png",
+        "type": "file",
+        "bytes": 339555,
+        "sha256": "65d784a11ebf9097cc4d1af5f7caf62f13fc8bdc301e96221f362532cbef32b2"
+      },
+      {
+        "path": ".agents/uiux/tocktutor/tocktutor.html",
+        "type": "file",
+        "bytes": 71270,
+        "sha256": "3f661b13786e6efe6d7690322e80381cbaab37813466cdd07128da08255a7662"
+      },
+      {
+        "path": ".beads/reports/2026-09-29-tocktutor-migration-review.md",
+        "type": "file",
+        "bytes": 8426,
+        "sha256": "bb8d20ff4576bec280ad2a4ba6f832aa6d9f97428c545fc6dbbb8438905f7419"
+      },
+      {
+        "path": ".beads/reports/2026-09-30-tocktutor-image-alignment-and-diagram-reference.md",
+        "type": "file",
+        "bytes": 6299,
+        "sha256": "aad5b4fc133d811b4d12bb255176f0732c2d737d50072d939a207e9f8d967c9d"
+      },
+      {
+        "path": ".beads/reports/2026-10-01-tocktutor-imported-properties-reference.md",
+        "type": "file",
+        "bytes": 5139,
+        "sha256": "224d0affe1bf8dbe87ca1b0a41828d8b185b76986dacd2fef882086ce890c696"
+      },
+      {
+        "path": ".beads/reports/2026-10-01-tocktutor-imported-properties-retake.md",
+        "type": "file",
+        "bytes": 3981,
+        "sha256": "61037b3a56c26e9d877d2ae3a3bcba77b89a5008add09478ef7784175c7b7bcb"
+      },
+      {
+        "path": ".beads/reports/2026-10-02-tocktutor-titlebar-divider.md",
+        "type": "file",
+        "bytes": 5404,
+        "sha256": "e57f23641332333827d38f1cc43a2270468cb0ff7d5e3d59e0636e005a04ae6f"
+      },
+      {
+        "path": ".beads/reports/2026-10-03-tocktutor-completed-task/proof.json",
+        "type": "file",
+        "bytes": 9317,
+        "sha256": "4dd60a0e6626ab90e44670f6314f149e99175c8d272d77b86124f763877972b5"
+      },
+      {
+        "path": ".beads/reports/2026-10-03-tocktutor-inline-properties/proof.json",
+        "type": "file",
+        "bytes": 59033,
+        "sha256": "3e3559c078b7bd47844a1aeb8087a94124fc8607d115a3ea4ede8874bd9401e3"
+      },
+      {
+        "path": ".beads/reports/2026-10-04-tocktutor-property-accessories/proof.json",
+        "type": "file",
+        "bytes": 85873,
+        "sha256": "4c0718b531496c7bdba39dc3bc9c0e240648cf865dfd5912538a8abe038f54ad"
+      },
+      {
+        "path": ".beads/reports/2026-10-04-tocktutor-property-colors/proof.json",
+        "type": "file",
+        "bytes": 197571,
+        "sha256": "5919694e033b9303db002f7d813efdf785a41a9f014c00f2e02524e31df5ae26"
+      },
+      {
+        "path": ".beads/reports/2026-10-05-tocktutor-empty-properties/proof.json",
+        "type": "file",
+        "bytes": 9667,
+        "sha256": "d525efda646f6a4598c89b5ba44a1175a200ffdc2ade8bce7bd71f00f106e28b"
+      },
+      {
+        "path": ".beads/reports/2026-10-05-tocktutor-quote-color/proof.json",
+        "type": "file",
+        "bytes": 28631,
+        "sha256": "627e99d2802d363b760b9380a4022b8965a5db481d6cc0a66d5fb79af9a96dc8"
+      },
+      {
+        "path": ".beads/reports/2026-10-05-tocktutor-quote-thin/proof.json",
+        "type": "file",
+        "bytes": 31737,
+        "sha256": "9f9c4165fa51785ff8d72176510621cf153a29302c37b22ee5a56e76a9177265"
+      },
+      {
+        "path": ".beads/reports/2026-10-05-tocktutor-search-dividers/proof.json",
+        "type": "file",
+        "bytes": 51085,
+        "sha256": "182f9531ce844853e9b96b521bf1065a1c4edd414c2e5fd3438ff9b1b5f0e3b0"
+      },
+      {
+        "path": ".beads/reports/2026-10-05-tocktutor-source-retake/proof.json",
+        "type": "file",
+        "bytes": 27324,
+        "sha256": "526c87dac68e7b026c41a53b94bbb1ee1dab8149e944bcf19977282e9e6c122b"
+      },
+      {
+        "path": ".beads/reports/2026-10-07-tocktutor-note-actions-trash/proof.json",
+        "type": "file",
+        "bytes": 37392,
+        "sha256": "f8f48bec75a421fa4d0789dbfad58d0a7d98b6ee4e3e7233cbd24700888b5da4"
+      },
+      {
+        "path": ".beads/reports/2026-10-07-tocktutor-note-actions-wording/proof.json",
+        "type": "file",
+        "bytes": 57284,
+        "sha256": "9cfb5970ff0ee888ef0d5b49b3856acb51958f726424a726556a6b0becfdc951"
+      },
+      {
+        "path": ".beads/reports/2026-10-07-tocktutor-remaining-comparisons/proof.json",
+        "type": "file",
+        "bytes": 31981,
+        "sha256": "f1b2a778e6c0e299ad889e624d3196276afd753f6f264481393ce04b518422bf"
+      },
+      {
+        "path": ".beads/reports/2026-10-07-tocktutor-remaining-comparisons/report.md",
+        "type": "file",
+        "bytes": 7058,
+        "sha256": "6a48890414b5488f851b1d839e798c941142e408ac02bda69e1dba13e697dd37"
+      },
+      {
+        "path": ".beads/reports/2026-10-16-tocktutor-graph-focused-verification.md",
+        "type": "file",
+        "bytes": 8552,
+        "sha256": "dd2e1cec2f5be59880245cfa6d7670e8dc683b021ed9891be1addb98e00cdb32"
+      },
+      {
+        "path": ".beads/reports/2026-10-16-tocktutor-graph-queries-and-color-groups/graph-color-groups.png",
+        "type": "file",
+        "bytes": 258118,
+        "sha256": "76bbff2b59af7dea031684794e68e7655e4736bc5e9cca339af43c99fc105828"
+      },
+      {
+        "path": ".beads/reports/2026-10-16-tocktutor-graph-queries-and-color-groups/graph-path-query.png",
+        "type": "file",
+        "bytes": 189313,
+        "sha256": "6d12a9fef12b5e6b3ee86acc9c5bd433bf8e6bb6c421590cbc2f6881b92b3bdb"
+      },
+      {
+        "path": ".beads/reports/2026-10-16-tocktutor-graph-queries-and-color-groups/graph-query-error.png",
+        "type": "file",
+        "bytes": 211308,
+        "sha256": "7c398795abfaa61b3b705c538d9f158a4ffa5357aea84606473bfad60e4adee0"
+      },
+      {
+        "path": ".beads/reports/2026-10-16-tocktutor-graph-queries-and-color-groups/linked-graph-color-groups.png",
+        "type": "file",
+        "bytes": 205779,
+        "sha256": "d72febe54bd23b9b1defbd7ac9166e06ad3c522576b7f469da1dd5a6c231adcb"
+      },
+      {
+        "path": ".beads/reports/2026-10-16-tocktutor-graph-queries-and-color-groups/proof.json",
+        "type": "file",
+        "bytes": 84834,
+        "sha256": "43272345d16f0624f733fe8cea3de8665acc371b783bd40f86ece0b1f4e93d8e"
+      },
+      {
+        "path": "plugins/skins/src/skin-ids.ts",
+        "type": "file",
+        "bytes": 335,
+        "sha256": "78728216bda182e075c43c11729d1893c8cf920aa37fe190c1cd568a451de08e"
+      },
+      {
+        "path": "plugins/skins/src/skins.ts",
+        "type": "file",
+        "bytes": 14867,
+        "sha256": "db9ced9112ff1688bac68f3d0f1e40cf0f6152787118aaf4f5ff8a70af49b4be"
+      },
+      {
+        "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/owned-process-windows.ts",
+        "type": "file",
+        "bytes": 18937,
+        "sha256": "53ee0fc7b0862a8622212ca27ff49c3a4e267411ed16298202e27cf5721f7e19"
+      },
+      {
+        "path": "plugins/tocktutor/packages/tockbot-note-runtime/src/owned-process.ts",
+        "type": "file",
+        "bytes": 6259,
+        "sha256": "12913a93795bb72408d2ed8c2789a911128913fbe908c2d24fa6121e17b47a28"
+      },
+      {
+        "path": "plugins/tocktutor/parity/fixtures/vault",
+        "type": "directory",
+        "targetTree": "b39aa22e3a9275cc16ba4243e77e02202989ba4f",
+        "trackedEntries": 13,
+        "trackedFiles": 7,
+        "files": [
+          {
+            "path": "plugins/tocktutor/parity/fixtures/vault/.trash/Deleted.md",
+            "bytes": 46,
+            "sha256": "b810eaefd0143e037a15d8417bc29c114cf652928d214da9d6c1e689a12bd87e"
+          },
+          {
+            "path": "plugins/tocktutor/parity/fixtures/vault/Attachments/pixel.png",
+            "bytes": 68,
+            "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460"
+          },
+          {
+            "path": "plugins/tocktutor/parity/fixtures/vault/Bases/Lessons.base",
+            "bytes": 615,
+            "sha256": "28e19c6066f86fd84b56f2d71748069dad2a0d5d80bb686a02662789254319dd"
+          },
+          {
+            "path": "plugins/tocktutor/parity/fixtures/vault/Boards/Lesson.canvas",
+            "bytes": 667,
+            "sha256": "cd79b2a20ed9ce2b65921a3db8fc2031c49f94f0617d1ebf622981ddc1990170"
+          },
+          {
+            "path": "plugins/tocktutor/parity/fixtures/vault/Imports/Imported.md",
+            "bytes": 106,
+            "sha256": "adab27fd7c0c791552c39908febdd33ac690603af1785d35321572fd5cbd386b"
+          },
+          {
+            "path": "plugins/tocktutor/parity/fixtures/vault/Notes/Alias Target.md",
+            "bytes": 222,
+            "sha256": "a487cc40dd7e711233a178c2b7bda7620dfaddcd9e50f4bee9f17d2d7b208284"
+          },
+          {
+            "path": "plugins/tocktutor/parity/fixtures/vault/Notes/Welcome.md",
+            "bytes": 656,
+            "sha256": "d8604ce74b20976b7497542d67bfe8ab546c54140de77a450d19edad6f62181c"
+          }
+        ]
+      },
+      {
+        "path": "scripts/historical-runner-fixture.mjs",
+        "type": "file",
+        "bytes": 8010,
+        "sha256": "b1346b1c04e48eea01bcb2f9cdb171e9990fa2790d046593eef5c00762571e20"
+      },
+      {
+        "path": "scripts/historical-runner-reporter.mjs",
+        "type": "file",
+        "bytes": 7064,
+        "sha256": "50b844dc58bad41b7ae687dc7c0cbf662173da212ad5d77f11c4e2a4c00234f4"
+      },
+      {
+        "path": "scripts/historical-runner.mjs",
+        "type": "file",
+        "bytes": 34272,
+        "sha256": "0f51147e67c3ba6eb007fcc71ce3818c7aa5c931e2923edbfc566aaa72309f1a"
+      },
+      {
+        "path": "scripts/historical-sqlite-path-probe.mjs",
+        "type": "file",
+        "bytes": 7864,
+        "sha256": "822c063344259f5a2553f328465af52ed62ca4f5e19757685fe72fddfda9a1a3"
+      },
+      {
+        "path": "scripts/trusted-raycast-process.mjs",
+        "type": "supervisor",
+        "checkoutSha256": "97338f7afb0c6371954a08bd9783e617ed1dd26ad0545d059f9147c9e0663bc6",
+        "candidateSha256": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd"
+      },
+      {
+        "path": "tests/fixtures/historical-loader-composition.ts.gz",
+        "type": "file",
+        "bytes": 27662,
+        "sha256": "f31eb5d821fa587a9fbe48a70398840fffc796f19cbc7af6c2fb3a33fa9a55de"
+      },
+      {
+        "path": "tests/historical-runner.test.ts",
+        "type": "file",
+        "bytes": 39276,
+        "sha256": "4ef687abb4df55052cf50f479d0dc46dd9cb922d32ffd07bfd2dbcce832d3c14"
+      },
+      {
+        "path": "tests/tocktutor-gallery.test.ts",
+        "type": "file",
+        "bytes": 79430,
+        "sha256": "15b5105e1d7416d1097093ec5d7a93346bb10758bd0d4e5221c8624457db54b0"
+      }
+    ]
+  },
+  "defaultRun": {
+    "preparation": {
+      "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/suite/suite-preparation.json",
+      "sha256": "bddca1efa48ca9af580a9892b641a8ce50dcf5702fb116993f286cc17fb5e4a7"
+    },
+    "result": {
+      "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/suite/evidence/suite-2026-12-05T02-31-13-069Z.json",
+      "sha256": "e227a22de7768f1443801385371b6f114cbc62b408f6d908846ef0b91215d869"
+    },
+    "tap": {
+      "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/suite/evidence/suite-2026-12-05T02-31-13-069Z.tap",
+      "sha256": "9ef890c0374ec158adb00bc77016fb8b75d5cf3c7a42716690c762d06dd3f43e"
+    },
+    "statuses": {
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree": "failed",
+      "accounts for every gallery and supplemental capture without stale links": "failed"
+    }
+  },
+  "command": {
+    "executable": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node",
+    "args": [
+      "--test",
+      "--test-name-pattern=^(?:historical deterministic default-worker descendant control captures pending phases and cleans its entire tree|accounts for every gallery and supplemental capture without stale links)$",
+      "--test-timeout=90000",
+      "--test-reporter=tap",
+      "tests/historical-runner.test.ts",
+      "tests/tocktutor-gallery.test.ts"
+    ],
+    "cwd": "/Users/taowang/projects/tockteam",
+    "homePreserved": true
+  },
+  "startedAt": "2026-12-05T02:40:03.666Z",
+  "endedAt": "2026-12-05T02:40:10.708Z",
+  "elapsedMs": 7042,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "timedOut": false,
+  "observationError": null,
+  "childGroupRetired": true,
+  "tap": {
+    "counts": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "stderrBytes": 0,
+    "stdout": "/private/var/tmp/tt-checkout-controls-evidence-AhTsO0/checkout-controls-2026-12-05T02-40-03-665Z.tap",
+    "stderr": "/private/var/tmp/tt-checkout-controls-evidence-AhTsO0/checkout-controls-2026-12-05T02-40-03-665Z.stderr"
+  },
+  "temporary": {
+    "evidenceRoot": "/private/var/tmp/tt-checkout-controls-evidence-AhTsO0",
+    "testTmp": "/private/var/tmp/tt-checkout-controls-tmp-slXgKN",
+    "emptyTestTmpRemoved": true,
+    "entriesRemaining": 0,
+    "cleanupError": null
+  }
+}

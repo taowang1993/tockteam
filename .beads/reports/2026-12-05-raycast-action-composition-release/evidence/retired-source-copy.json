@@ -1,0 +1,20 @@
+{
+  "product": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+  "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/source",
+  "identity": {
+    "ino": 775287011,
+    "dev": 16777234,
+    "uid": 501,
+    "mode": 448
+  },
+  "sourceRemoved": true,
+  "stageAndPackageProof": {
+    "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/quick-stage/full-build-package-continuity.json",
+    "bytes": 41750,
+    "sha256": "2224618d10a3fefc646601833a74d3d1d2f96350b27177ba6f03d783664cc0fb"
+  },
+  "fullBuildSignedApp": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/package/TockTeam Desktop.app",
+  "earlierSignedApp": "/private/var/tmp/tockteam-action-composition-e52.noindex-pkwFC9/package/TockTeam Desktop.app",
+  "unclaimedIpadApp": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-ikeyZ7/transition.noindex/Applications/TockTeam Desktop.app",
+  "archivedBaselineSource": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/source"
+}

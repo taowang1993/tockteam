@@ -1,0 +1,32 @@
+{
+  "source": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/source",
+  "sourceIdentity": {
+    "ino": 775287011,
+    "dev": 16777234,
+    "uid": 501,
+    "mode": 448
+  },
+  "product": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+  "predecessor": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "baseline": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/accepted-build.json",
+    "bytes": 41923,
+    "sha256": "7fc79fec09f770f5115d7e9dc8fc4cd903c03030ca0ce6485f317ba993df10a7"
+  },
+  "preflight": {
+    "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/staged-source-preflight.json",
+    "bytes": 1653,
+    "sha256": "90f7ce95fd411cb932cdb71774b2de31e7180600454b0f48bc9d5e539e799991"
+  },
+  "sourceFilesVerified": 20625,
+  "privateNode": {
+    "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/source/.stage/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "buildScript": {
+    "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/source/scripts/build.mjs",
+    "bytes": 16989,
+    "sha256": "7523216fd957741ee2afe151cfa1a02d63ae2b8a8ae873a92ce39a6f22df3a13"
+  }
+}

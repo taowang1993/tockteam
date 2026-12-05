@@ -1,0 +1,10 @@
+{
+  "product": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+  "passed": true,
+  "flags": [
+    "--noEmit",
+    "--incremental",
+    "false"
+  ],
+  "verifiedFiles": 20625
+}

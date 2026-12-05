@@ -1,0 +1,47 @@
+{
+  "phase": "current-release-build-readback",
+  "configDigest": "dfdff5ec95a111096720ad6a70ba4c2229a8f1596a55b0dc8b118ab812e98176",
+  "worker": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/recover-full-build.mjs",
+  "workerSha256": "d91f72c8f6830c936a97c6d279c1f957a852ea8ca69e7b2b641651ad1c21eac4",
+  "arguments": [
+    "90f7ce95fd411cb932cdb71774b2de31e7180600454b0f48bc9d5e539e799991",
+    "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-reproducible-build-Izxlod/session.json",
+    "209757bb8d239d0b12ecde8a442b3df9e274f60e60abe6e30d0d355ce5d54fe8"
+  ],
+  "started": "2026-12-05T02:30:06.886Z",
+  "ended": "2026-12-05T02:30:18.900Z",
+  "folder": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-build-readback-Eh3cYV",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-vfYiVz",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 54887,
+      "ppid": 54878,
+      "pgid": 54887,
+      "start": "Sat Dec  5 10:30:06 2026",
+      "program": "<defunct>"
+    },
+    {
+      "pid": 54929,
+      "ppid": 54887,
+      "pgid": 54887,
+      "start": "Sat Dec  5 10:30:08 2026",
+      "program": "(node)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-build-readback-Eh3cYV/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-build-readback-Eh3cYV/stderr.log"
+}

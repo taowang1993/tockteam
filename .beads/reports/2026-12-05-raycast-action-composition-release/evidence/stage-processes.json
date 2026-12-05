@@ -1,0 +1,52 @@
+{
+  "phase": "current-release-quick-stage",
+  "configDigest": "1891f8ae766e27a1ec937a210e5dbd11efec94fa394bf8e87380fa31df2bf443",
+  "worker": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/quick-stage/verify-release-quick-stage.mjs",
+  "workerSha256": "8b18ed3d2d2d2ced8bce67cec89bfbde7587a92433695ca4c2445f4b6e278211",
+  "arguments": [
+    "847c3f2f08b3e8b175a414259a31c22362febbc7a1ad3c95c1dfd30464f29b05"
+  ],
+  "started": "2026-12-05T02:46:06.173Z",
+  "ended": "2026-12-05T02:47:57.494Z",
+  "folder": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-quick-stage-t3NO1X",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-d7cXT7",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 3,
+  "actors": [
+    {
+      "pid": 89907,
+      "ppid": 89885,
+      "pgid": 89907,
+      "start": "Sat Dec  5 10:46:06 2026",
+      "program": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 89912,
+      "ppid": 89907,
+      "pgid": 89907,
+      "start": "Sat Dec  5 10:46:06 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 90258,
+      "ppid": 89907,
+      "pgid": 89907,
+      "start": "Sat Dec  5 10:46:42 2026",
+      "program": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/source/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-quick-stage-t3NO1X/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-quick-stage-t3NO1X/stderr.log"
+}

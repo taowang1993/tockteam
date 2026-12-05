@@ -1,0 +1,66 @@
+{
+  "phase": "current-release-sign-full-build",
+  "configDigest": "a97771079aaacdab28aca425a578e711a08ce66384136ef3121a9f24e1cdb8b6",
+  "worker": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/package/refresh-full-build-renderer.mjs",
+  "workerSha256": "5eea63f7e8550ea0bd7604fb92ab240e68e119d7021d8416ec527ea10bc5ef67",
+  "arguments": [
+    "847c3f2f08b3e8b175a414259a31c22362febbc7a1ad3c95c1dfd30464f29b05"
+  ],
+  "started": "2026-12-05T02:31:12.880Z",
+  "ended": "2026-12-05T02:37:07.319Z",
+  "folder": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-sign-full-build-4usY39",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-t82d0M",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 55081,
+      "ppid": 55063,
+      "pgid": 55081,
+      "start": "Sat Dec  5 10:31:12 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 56870,
+      "ppid": 55081,
+      "pgid": 55081,
+      "start": "Sat Dec  5 10:31:55 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 64093,
+      "ppid": 55081,
+      "pgid": 55081,
+      "start": "Sat Dec  5 10:34:04 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 67943,
+      "ppid": 55081,
+      "pgid": 55081,
+      "start": "Sat Dec  5 10:35:27 2026",
+      "program": "(codesign)"
+    },
+    {
+      "pid": 69788,
+      "ppid": 55081,
+      "pgid": 55081,
+      "start": "Sat Dec  5 10:35:59 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-sign-full-build-4usY39/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-sign-full-build-4usY39/stderr.log"
+}

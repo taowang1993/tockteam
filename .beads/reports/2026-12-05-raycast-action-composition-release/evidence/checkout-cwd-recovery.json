@@ -1,0 +1,9 @@
+{
+  "attempt": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-checkout-controls-QDOPKl/session.json",
+  "attemptSha256": "cd3e9b237349af3b5809fd0da8798998dbd0388c2a04031b85fdb0853a8a55d8",
+  "stderrSha256": "173b0219a37f5a1c289ce17f3407fc59ff7bfcef1d365a018f95bdf36ddca128",
+  "temporary": "/private/var/tmp/tockteam-artwork-release-phase.noindex-ZttsSq",
+  "inode": 777404001,
+  "removedEmptyTemporary": true,
+  "correction": "run the bound controls from the canonical checkout"
+}

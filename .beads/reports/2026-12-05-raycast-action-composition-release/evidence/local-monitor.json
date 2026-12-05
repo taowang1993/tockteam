@@ -1,0 +1,676 @@
+{
+  "phase": "current-release-opt-in-local",
+  "configDigest": "b7e6a11728e90f6704df5472a00c0642e649395de26a22942178df9b5f31c760",
+  "worker": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/opt-ins/run-current-source-opt-ins.mjs",
+  "workerSha256": "5726710da048cbec89ccefd62ebfb4373e4913afd8dcbcd2c821a7abadebd4c8",
+  "arguments": [
+    "local",
+    "910d3e746abcb75ee1c48a8f5644a3ef89588a25da15cf07931fda23e175d5a8"
+  ],
+  "started": "2026-12-05T02:40:36.076Z",
+  "ended": "2026-12-05T02:45:41.837Z",
+  "folder": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-opt-in-local-3oeVnk",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-HDUrFO",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 92,
+  "actors": [
+    {
+      "pid": 82599,
+      "ppid": 82548,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:40:36 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 82620,
+      "ppid": 82599,
+      "pgid": 82620,
+      "start": "Sat Dec  5 10:40:36 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 82633,
+      "ppid": 82620,
+      "pgid": 82620,
+      "start": "Sat Dec  5 10:40:36 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 82634,
+      "ppid": 82620,
+      "pgid": 82620,
+      "start": "Sat Dec  5 10:40:36 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 82635,
+      "ppid": 82620,
+      "pgid": 82620,
+      "start": "Sat Dec  5 10:40:36 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 82640,
+      "ppid": 82635,
+      "pgid": 82620,
+      "start": "Sat Dec  5 10:40:36 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 83080,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:40:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 83110,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:40:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 83126,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:40:43 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 83436,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:40:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 83580,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:40:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 83680,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:40:54 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 83786,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:40:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 83876,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:00 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 83960,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84044,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84116,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84236,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:18 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84294,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84414,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:27 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84478,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:30 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84507,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:30 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84593,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:33 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84712,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84774,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84838,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:45 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84926,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85029,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:52 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85131,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:41:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85230,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:00 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85236,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85335,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85440,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85545,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85553,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85678,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:17 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85778,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85895,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:26 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85999,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:30 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 86149,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:35 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 86155,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:35 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 86302,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:41 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 86309,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:41 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 86474,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 86622,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:54 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 86728,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:42:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 86852,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:02 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 86950,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:06 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 87049,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:11 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 87153,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:15 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 87247,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:19 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 87353,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:23 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 87461,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:27 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 87571,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:31 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 87701,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:37 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 87830,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 87836,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 87842,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 87984,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 87990,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 88155,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:55 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 88161,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:55 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 88167,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:43:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 88306,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 88312,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 88405,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 88495,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 88587,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:14 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 88674,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:19 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 88786,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:23 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 88862,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:27 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 88902,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:30 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 88947,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89046,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89049,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89086,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:45 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89089,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:45 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89138,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:49 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89181,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:52 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89226,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89229,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:44:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89275,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:45:00 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89315,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:45:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89318,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:45:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89363,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:45:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89406,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:45:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89453,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:45:14 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89495,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:45:17 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89539,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:45:20 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89542,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:45:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89760,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:45:37 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 89798,
+      "ppid": 82599,
+      "pgid": 82599,
+      "start": "Sat Dec  5 10:45:40 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-opt-in-local-3oeVnk/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-opt-in-local-3oeVnk/stderr.log"
+}

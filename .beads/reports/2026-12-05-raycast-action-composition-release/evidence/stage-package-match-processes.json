@@ -1,0 +1,41 @@
+{
+  "phase": "current-release-stage-package-match",
+  "configDigest": "90dd30f3f504221f48bfc5babf8cfafd9bf9e0f66190b741e9b14b37d56979cb",
+  "worker": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/bind-stage-to-signed-package.mjs",
+  "workerSha256": "9b7f0de79e96efed1729b7a001fc2e06bf2d20561454a6089a18e749f4325937",
+  "arguments": [
+    "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-quick-stage-t3NO1X/session.json",
+    "9e1972967d8845f9e966a000ac0ccf017111d20374ea9ebb0dff7226d9c4de2b",
+    "6191f5d24134166340f4b2a786aeed8a9672bf059bf4af0d0debec7f161f61b2",
+    "6ac376f3e1913a8a5f03851cc633eec671786752ef15306708d4a06ee2780296"
+  ],
+  "started": "2026-12-05T02:48:04.583Z",
+  "ended": "2026-12-05T02:48:30.502Z",
+  "folder": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-stage-package-match-Bvnphs",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-SKxZrv",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 90943,
+      "ppid": 90934,
+      "pgid": 90943,
+      "start": "Sat Dec  5 10:48:04 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-stage-package-match-Bvnphs/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-stage-package-match-Bvnphs/stderr.log"
+}

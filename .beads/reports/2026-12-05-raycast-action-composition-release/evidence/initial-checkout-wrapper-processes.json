@@ -1,0 +1,44 @@
+{
+  "phase": "current-release-checkout-controls",
+  "configDigest": "06981fed57dedda9db7eb2e1d197626ad13d690269016011daf05a367b6e846e",
+  "worker": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/suite/verify-release-checkout-controls.mjs",
+  "workerSha256": "3c7b0643225da3ae2e4fd5e5079ac18d28aa6b0923119a7807a658a63a4b7aca",
+  "arguments": [
+    "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/suite/suite-preparation.json",
+    "bddca1efa48ca9af580a9892b641a8ce50dcf5702fb116993f286cc17fb5e4a7",
+    "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/suite/evidence/suite-2026-12-05T02-31-13-069Z.json",
+    "e227a22de7768f1443801385371b6f114cbc62b408f6d908846ef0b91215d869",
+    "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/suite/evidence/suite-2026-12-05T02-31-13-069Z.tap",
+    "9ef890c0374ec158adb00bc77016fb8b75d5cf3c7a42716690c762d06dd3f43e",
+    "--run"
+  ],
+  "started": "2026-12-05T02:39:38.484Z",
+  "ended": "2026-12-05T02:39:38.817Z",
+  "folder": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-checkout-controls-QDOPKl",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-ZttsSq",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 82084,
+      "ppid": 82075,
+      "pgid": 82084,
+      "start": "Sat Dec  5 10:39:38 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-checkout-controls-QDOPKl/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-checkout-controls-QDOPKl/stderr.log"
+}

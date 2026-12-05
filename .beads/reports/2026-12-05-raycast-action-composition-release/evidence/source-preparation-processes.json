@@ -1,0 +1,346 @@
+{
+  "phase": "current-release-source-preparation",
+  "configDigest": "08c3d4cdda83bc2e3834fc77e2225bcc23b601c6acc1d0ccf06e21f01a8eba3e",
+  "worker": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/stage-release-source.mjs",
+  "workerSha256": "2e4fb95044500a441ee2b6b39e9430293f920e02e7e479014e10d59121e06465",
+  "arguments": [
+    "--prepare"
+  ],
+  "started": "2026-12-05T02:26:03.679Z",
+  "ended": "2026-12-05T02:27:27.395Z",
+  "folder": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-source-preparation-VAUUG9",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-CyqgXV",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 45,
+  "actors": [
+    {
+      "pid": 52761,
+      "ppid": 52749,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:26:03 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 52766,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:26:03 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 52782,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:26:04 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 53393,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:11 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 53409,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:11 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53428,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:11 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53466,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:12 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53486,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:12 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53503,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:12 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53525,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:13 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53543,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:13 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53562,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:13 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53582,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:13 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53601,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:14 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53641,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:14 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53681,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:14 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53702,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:15 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53723,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:15 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53741,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:15 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53763,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:15 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53783,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:15 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53802,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:16 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53822,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:16 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53841,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:16 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53860,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:16 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53897,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:17 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53917,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:17 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53938,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:17 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53958,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:18 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 53978,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:18 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54022,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:18 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54041,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:18 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54061,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:19 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54080,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:19 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54100,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:19 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54118,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:19 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54139,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:20 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54159,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:20 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54179,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:20 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54274,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:21 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54295,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:21 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54314,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:22 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54334,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:22 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54354,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:22 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 54367,
+      "ppid": 52761,
+      "pgid": 52761,
+      "start": "Sat Dec  5 10:27:22 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-source-preparation-VAUUG9/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/run-current-release-source-preparation-VAUUG9/stderr.log"
+}

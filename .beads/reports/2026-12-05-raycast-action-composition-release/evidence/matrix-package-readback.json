@@ -1,0 +1,235 @@
+{
+  "product": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+  "ordinary": {
+    "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/package/signed-package.json",
+    "bytes": 4062,
+    "sha256": "5ca19a3672ff821cf35b68c7610061cfa2a710909f0b04018987b8972aa70501"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37364003,
+    "sha256": "62e8d0baa98914097669ac686f4f00d740985b41550e87949f637be94750afa3"
+  },
+  "originalAppPreserved": true,
+  "exactArchive": true,
+  "detachmentVerified": true,
+  "verifiedSignature": true,
+  "appLaunched": false,
+  "processResults": [
+    {
+      "command": "/bin/cp",
+      "args": [
+        "-cRpPn",
+        "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/package/TockTeam Desktop.app",
+        "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/output/mac-arm64/TockTeam Desktop.app"
+      ],
+      "label": "copy the signed candidate for isolated verification",
+      "pid": 84804,
+      "code": 0,
+      "signal": null,
+      "outputBytes": 0,
+      "stdout": "",
+      "stderr": "",
+      "processGroupRetired": true
+    },
+    {
+      "command": "/usr/bin/plutil",
+      "args": [
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/package/TockTeam Desktop.app/Contents/Info.plist"
+      ],
+      "label": "read application property list",
+      "pid": 86059,
+      "code": 0,
+      "signal": null,
+      "outputBytes": 2804,
+      "stdout": "{\"DTCompiler\":\"com.apple.compilers.llvm.clang.1_0\",\"CFBundleURLTypes\":[{\"CFBundleTypeRole\":\"Viewer\",\"CFBundleURLName\":\"TockTutor Link\",\"CFBundleURLSchemes\":[\"tocktutor\"]},{\"CFBundleTypeRole\":\"Viewer\",\"CFBundleURLName\":\"TockTeam Command Link\",\"CFBundleURLSchemes\":[\"tockteam\"]}],\"CFBundleInfoDictionaryVersion\":\"6.0\",\"NSDownloadsFolderUsageDescription\":\"TockTeam needs access to workspaces you select in Downloads.\",\"NSDocumentsFolderUsageDescription\":\"TockTeam needs access to workspaces you select in Documents.\",\"CFBundleIconFile\":\"icon.icns\",\"CFBundleName\":\"TockTeam Desktop\",\"DTSDKName\":\"macosx15.5\",\"NSAudioCaptureUsageDescription\":\"This app needs access to audio capture\",\"NSSupportsAutomaticGraphicsSwitching\":true,\"NSBluetoothAlwaysUsageDescription\":\"This app needs access to Bluetooth\",\"NSPrincipalClass\":\"AtomApplication\",\"LSApplicationCategoryType\":\"public.app-category.developer-tools\",\"NSDesktopFolderUsageDescription\":\"TockTeam needs access to workspaces you select on the Desktop.\",\"CFBundleDisplayName\":\"TockTeam Desktop\",\"NSHighResolutionCapable\":true,\"NSRequiresAquaSystemAppearance\":false,\"DTSDKBuild\":\"24F74\",\"NSCameraUsageDescription\":\"This app needs access to the camera\",\"CFBundleShortVersionString\":\"0.1.14\",\"CFBundlePackageType\":\"APPL\",\"NSBluetoothPeripheralUsageDescription\":\"This app needs access to Bluetooth\",\"DTXcodeBuild\":\"16F6\",\"NSPrefersDisplaySafeAreaCompatibilityMode\":false,\"CFBundleVersion\":\"0.1.14\",\"NSMainNibFile\":\"MainMenu\",\"NSMicrophoneUsageDescription\":\"This app needs access to the microphone\",\"CFBundleIdentifier\":\"ai.deepseek.tockteam-desktop\",\"LSEnvironment\":{\"MallocNanoZone\":\"0\"},\"ElectronAsarIntegrity\":{\"Resources\\/app.asar\":{\"hash\":\"947c09d5b6152fabd45f87e5524e499aad7d2c9a2b62d853140bc6434b0e5fb8\",\"algorithm\":\"SHA256\"},\"Resources\\/default_app.asar\":{\"hash\":\"553d6dd413d71a62ae1e67b1db59bd83fadf16ae529f015415dce85787ea437b\",\"algorithm\":\"SHA256\"}},\"DTXcode\":\"1640\",\"NSQuitAlwaysKeepsWindows\":false,\"NSAppTransportSecurity\":{\"NSExceptionDomains\":{\"127.0.0.1\":{\"NSTemporaryExceptionAllowsInsecureHTTPLoads\":true,\"NSTemporaryExceptionRequiresForwardSecrecy\":false,\"NSIncludesSubdomains\":false,\"NSTemporaryExceptionMinimumTLSVersion\":\"1.0\",\"NSTemporaryExceptionAllowsInsecureHTTPSLoads\":false},\"localhost\":{\"NSTemporaryExceptionAllowsInsecureHTTPLoads\":true,\"NSTemporaryExceptionRequiresForwardSecrecy\":false,\"NSIncludesSubdomains\":false,\"NSTemporaryExceptionMinimumTLSVersion\":\"1.0\",\"NSTemporaryExceptionAllowsInsecureHTTPSLoads\":false}},\"NSAllowsArbitraryLoads\":true,\"NSAllowsLocalNetworking\":true},\"CFBundleExecutable\":\"TockTeam Desktop\",\"LSMinimumSystemVersion\":\"12.0.0\",\"NSAppleEventsUsageDescription\":\"TockTeam uses Apple Events only when a TockTeam tool needs to interact with a Mac app.\",\"NSHumanReadableCopyright\":\"Copyright © 2026 dsh-external\"}",
+      "stderr": "",
+      "processGroupRetired": true
+    },
+    {
+      "command": "/usr/bin/plutil",
+      "args": [
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/output/mac-arm64/TockTeam Desktop.app/Contents/Info.plist"
+      ],
+      "label": "read application property list",
+      "pid": 86067,
+      "code": 0,
+      "signal": null,
+      "outputBytes": 2804,
+      "stdout": "{\"DTCompiler\":\"com.apple.compilers.llvm.clang.1_0\",\"CFBundleURLTypes\":[{\"CFBundleTypeRole\":\"Viewer\",\"CFBundleURLName\":\"TockTutor Link\",\"CFBundleURLSchemes\":[\"tocktutor\"]},{\"CFBundleTypeRole\":\"Viewer\",\"CFBundleURLName\":\"TockTeam Command Link\",\"CFBundleURLSchemes\":[\"tockteam\"]}],\"CFBundleInfoDictionaryVersion\":\"6.0\",\"NSDownloadsFolderUsageDescription\":\"TockTeam needs access to workspaces you select in Downloads.\",\"NSDocumentsFolderUsageDescription\":\"TockTeam needs access to workspaces you select in Documents.\",\"CFBundleIconFile\":\"icon.icns\",\"CFBundleName\":\"TockTeam Desktop\",\"DTSDKName\":\"macosx15.5\",\"NSAudioCaptureUsageDescription\":\"This app needs access to audio capture\",\"NSSupportsAutomaticGraphicsSwitching\":true,\"NSBluetoothAlwaysUsageDescription\":\"This app needs access to Bluetooth\",\"NSPrincipalClass\":\"AtomApplication\",\"LSApplicationCategoryType\":\"public.app-category.developer-tools\",\"NSDesktopFolderUsageDescription\":\"TockTeam needs access to workspaces you select on the Desktop.\",\"CFBundleDisplayName\":\"TockTeam Desktop\",\"NSHighResolutionCapable\":true,\"NSRequiresAquaSystemAppearance\":false,\"DTSDKBuild\":\"24F74\",\"NSCameraUsageDescription\":\"This app needs access to the camera\",\"CFBundleShortVersionString\":\"0.1.14\",\"CFBundlePackageType\":\"APPL\",\"NSBluetoothPeripheralUsageDescription\":\"This app needs access to Bluetooth\",\"DTXcodeBuild\":\"16F6\",\"NSPrefersDisplaySafeAreaCompatibilityMode\":false,\"CFBundleVersion\":\"0.1.14\",\"NSMainNibFile\":\"MainMenu\",\"NSMicrophoneUsageDescription\":\"This app needs access to the microphone\",\"CFBundleIdentifier\":\"ai.deepseek.tockteam-desktop\",\"LSEnvironment\":{\"MallocNanoZone\":\"0\"},\"ElectronAsarIntegrity\":{\"Resources\\/app.asar\":{\"hash\":\"947c09d5b6152fabd45f87e5524e499aad7d2c9a2b62d853140bc6434b0e5fb8\",\"algorithm\":\"SHA256\"},\"Resources\\/default_app.asar\":{\"hash\":\"553d6dd413d71a62ae1e67b1db59bd83fadf16ae529f015415dce85787ea437b\",\"algorithm\":\"SHA256\"}},\"DTXcode\":\"1640\",\"NSQuitAlwaysKeepsWindows\":false,\"NSAppTransportSecurity\":{\"NSExceptionDomains\":{\"127.0.0.1\":{\"NSTemporaryExceptionAllowsInsecureHTTPLoads\":true,\"NSTemporaryExceptionRequiresForwardSecrecy\":false,\"NSIncludesSubdomains\":false,\"NSTemporaryExceptionMinimumTLSVersion\":\"1.0\",\"NSTemporaryExceptionAllowsInsecureHTTPSLoads\":false},\"localhost\":{\"NSTemporaryExceptionAllowsInsecureHTTPLoads\":true,\"NSTemporaryExceptionRequiresForwardSecrecy\":false,\"NSIncludesSubdomains\":false,\"NSTemporaryExceptionMinimumTLSVersion\":\"1.0\",\"NSTemporaryExceptionAllowsInsecureHTTPSLoads\":false}},\"NSAllowsArbitraryLoads\":true,\"NSAllowsLocalNetworking\":true},\"CFBundleExecutable\":\"TockTeam Desktop\",\"LSMinimumSystemVersion\":\"12.0.0\",\"NSAppleEventsUsageDescription\":\"TockTeam uses Apple Events only when a TockTeam tool needs to interact with a Mac app.\",\"NSHumanReadableCopyright\":\"Copyright © 2026 dsh-external\"}",
+      "stderr": "",
+      "processGroupRetired": true
+    },
+    {
+      "command": "/usr/bin/plutil",
+      "args": [
+        "-replace",
+        "CFBundleIdentifier",
+        "-string",
+        "dev.tockteam.launcher.matrix.7d1fd1a67c73",
+        "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/output/mac-arm64/TockTeam Desktop.app/Contents/Info.plist"
+      ],
+      "label": "assign an isolated application identity",
+      "pid": 86075,
+      "code": 0,
+      "signal": null,
+      "outputBytes": 0,
+      "stdout": "",
+      "stderr": "",
+      "processGroupRetired": true
+    },
+    {
+      "command": "/usr/bin/plutil",
+      "args": [
+        "-remove",
+        "CFBundleURLTypes",
+        "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/output/mac-arm64/TockTeam Desktop.app/Contents/Info.plist"
+      ],
+      "label": "remove the test app link declaration",
+      "pid": 86082,
+      "code": 0,
+      "signal": null,
+      "outputBytes": 0,
+      "stdout": "",
+      "stderr": "",
+      "processGroupRetired": true
+    },
+    {
+      "command": "/usr/bin/plutil",
+      "args": [
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/output/mac-arm64/TockTeam Desktop.app/Contents/Info.plist"
+      ],
+      "label": "read application property list",
+      "pid": 86090,
+      "code": 0,
+      "signal": null,
+      "outputBytes": 2590,
+      "stdout": "{\"DTCompiler\":\"com.apple.compilers.llvm.clang.1_0\",\"CFBundleInfoDictionaryVersion\":\"6.0\",\"NSDownloadsFolderUsageDescription\":\"TockTeam needs access to workspaces you select in Downloads.\",\"NSDocumentsFolderUsageDescription\":\"TockTeam needs access to workspaces you select in Documents.\",\"CFBundleIconFile\":\"icon.icns\",\"CFBundleName\":\"TockTeam Desktop\",\"DTSDKName\":\"macosx15.5\",\"NSAudioCaptureUsageDescription\":\"This app needs access to audio capture\",\"NSSupportsAutomaticGraphicsSwitching\":true,\"NSBluetoothAlwaysUsageDescription\":\"This app needs access to Bluetooth\",\"NSPrincipalClass\":\"AtomApplication\",\"LSApplicationCategoryType\":\"public.app-category.developer-tools\",\"NSDesktopFolderUsageDescription\":\"TockTeam needs access to workspaces you select on the Desktop.\",\"CFBundleDisplayName\":\"TockTeam Desktop\",\"NSHighResolutionCapable\":true,\"NSRequiresAquaSystemAppearance\":false,\"DTSDKBuild\":\"24F74\",\"NSCameraUsageDescription\":\"This app needs access to the camera\",\"CFBundleShortVersionString\":\"0.1.14\",\"CFBundlePackageType\":\"APPL\",\"NSBluetoothPeripheralUsageDescription\":\"This app needs access to Bluetooth\",\"DTXcodeBuild\":\"16F6\",\"NSPrefersDisplaySafeAreaCompatibilityMode\":false,\"CFBundleVersion\":\"0.1.14\",\"NSMainNibFile\":\"MainMenu\",\"NSMicrophoneUsageDescription\":\"This app needs access to the microphone\",\"CFBundleIdentifier\":\"dev.tockteam.launcher.matrix.7d1fd1a67c73\",\"LSEnvironment\":{\"MallocNanoZone\":\"0\"},\"ElectronAsarIntegrity\":{\"Resources\\/app.asar\":{\"hash\":\"947c09d5b6152fabd45f87e5524e499aad7d2c9a2b62d853140bc6434b0e5fb8\",\"algorithm\":\"SHA256\"},\"Resources\\/default_app.asar\":{\"hash\":\"553d6dd413d71a62ae1e67b1db59bd83fadf16ae529f015415dce85787ea437b\",\"algorithm\":\"SHA256\"}},\"DTXcode\":\"1640\",\"NSQuitAlwaysKeepsWindows\":false,\"NSAppTransportSecurity\":{\"NSExceptionDomains\":{\"127.0.0.1\":{\"NSTemporaryExceptionAllowsInsecureHTTPLoads\":true,\"NSTemporaryExceptionRequiresForwardSecrecy\":false,\"NSIncludesSubdomains\":false,\"NSTemporaryExceptionMinimumTLSVersion\":\"1.0\",\"NSTemporaryExceptionAllowsInsecureHTTPSLoads\":false},\"localhost\":{\"NSTemporaryExceptionAllowsInsecureHTTPLoads\":true,\"NSTemporaryExceptionRequiresForwardSecrecy\":false,\"NSIncludesSubdomains\":false,\"NSTemporaryExceptionMinimumTLSVersion\":\"1.0\",\"NSTemporaryExceptionAllowsInsecureHTTPSLoads\":false}},\"NSAllowsArbitraryLoads\":true,\"NSAllowsLocalNetworking\":true},\"CFBundleExecutable\":\"TockTeam Desktop\",\"LSMinimumSystemVersion\":\"12.0.0\",\"NSAppleEventsUsageDescription\":\"TockTeam uses Apple Events only when a TockTeam tool needs to interact with a Mac app.\",\"NSHumanReadableCopyright\":\"Copyright © 2026 dsh-external\"}",
+      "stderr": "",
+      "processGroupRetired": true
+    },
+    {
+      "command": "/usr/bin/codesign",
+      "args": [
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/output/mac-arm64/TockTeam Desktop.app"
+      ],
+      "label": "ad hoc sign the isolated package",
+      "pid": 86099,
+      "code": 0,
+      "signal": null,
+      "outputBytes": 143,
+      "stdout": "",
+      "stderr": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/output/mac-arm64/TockTeam Desktop.app: replacing existing signature\n",
+      "processGroupRetired": true
+    },
+    {
+      "command": "/usr/bin/codesign",
+      "args": [
+        "--verify",
+        "--deep",
+        "--strict",
+        "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/output/mac-arm64/TockTeam Desktop.app"
+      ],
+      "label": "strictly verify the isolated app",
+      "pid": 87555,
+      "code": 0,
+      "signal": null,
+      "outputBytes": 0,
+      "stdout": "",
+      "stderr": "",
+      "processGroupRetired": true
+    },
+    {
+      "command": "/usr/bin/codesign",
+      "args": [
+        "--display",
+        "--verbose=4",
+        "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/output/mac-arm64/TockTeam Desktop.app"
+      ],
+      "label": "verify the isolated signing identity",
+      "pid": 88240,
+      "code": 0,
+      "signal": null,
+      "outputBytes": 974,
+      "stdout": "",
+      "stderr": "Executable=/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/output/mac-arm64/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop\nIdentifier=dev.tockteam.launcher.matrix.7d1fd1a67c73\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=322 flags=0x2(adhoc) hashes=3+3 location=embedded\nVersionPlatform=1\nVersionMin=786432\nVersionSDK=1704448\nHash type=sha256 size=32\nCandidateCDHash sha256=8f4eb1c4acab54805e8b3a720bf6076da6662627\nCandidateCDHashFull sha256=8f4eb1c4acab54805e8b3a720bf6076da6662627a70d9fce26cba561ab19148f\nHash choices=sha256\nCMSDigest=8f4eb1c4acab54805e8b3a720bf6076da6662627a70d9fce26cba561ab19148f\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=16384\nExecutable Segment flags=0x1\nPage size=16384\nCDHash=8f4eb1c4acab54805e8b3a720bf6076da6662627\nSignature=adhoc\nInfo.plist entries=36\nTeamIdentifier=not set\nSealed Resources version=2 rules=13 files=251732\nInternal requirements count=0 size=12\n",
+      "processGroupRetired": true
+    },
+    {
+      "command": "/usr/bin/codesign",
+      "args": [
+        "--remove-signature",
+        "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/executable-readback/source"
+      ],
+      "label": "read executable bytes without its signature",
+      "pid": 88275,
+      "code": 0,
+      "signal": null,
+      "outputBytes": 0,
+      "stdout": "",
+      "stderr": "",
+      "processGroupRetired": true
+    },
+    {
+      "command": "/usr/bin/codesign",
+      "args": [
+        "--remove-signature",
+        "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/executable-readback/verification"
+      ],
+      "label": "read executable bytes without its signature",
+      "pid": 88283,
+      "code": 0,
+      "signal": null,
+      "outputBytes": 0,
+      "stdout": "",
+      "stderr": "",
+      "processGroupRetired": true
+    },
+    {
+      "command": "/usr/bin/plutil",
+      "args": [
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/package/TockTeam Desktop.app/Contents/Info.plist"
+      ],
+      "label": "read application property list",
+      "pid": 88819,
+      "code": 0,
+      "signal": null,
+      "outputBytes": 2804,
+      "stdout": "{\"DTCompiler\":\"com.apple.compilers.llvm.clang.1_0\",\"CFBundleURLTypes\":[{\"CFBundleTypeRole\":\"Viewer\",\"CFBundleURLName\":\"TockTutor Link\",\"CFBundleURLSchemes\":[\"tocktutor\"]},{\"CFBundleTypeRole\":\"Viewer\",\"CFBundleURLName\":\"TockTeam Command Link\",\"CFBundleURLSchemes\":[\"tockteam\"]}],\"CFBundleInfoDictionaryVersion\":\"6.0\",\"NSDownloadsFolderUsageDescription\":\"TockTeam needs access to workspaces you select in Downloads.\",\"NSDocumentsFolderUsageDescription\":\"TockTeam needs access to workspaces you select in Documents.\",\"CFBundleIconFile\":\"icon.icns\",\"CFBundleName\":\"TockTeam Desktop\",\"DTSDKName\":\"macosx15.5\",\"NSAudioCaptureUsageDescription\":\"This app needs access to audio capture\",\"NSSupportsAutomaticGraphicsSwitching\":true,\"NSBluetoothAlwaysUsageDescription\":\"This app needs access to Bluetooth\",\"NSPrincipalClass\":\"AtomApplication\",\"LSApplicationCategoryType\":\"public.app-category.developer-tools\",\"NSDesktopFolderUsageDescription\":\"TockTeam needs access to workspaces you select on the Desktop.\",\"CFBundleDisplayName\":\"TockTeam Desktop\",\"NSHighResolutionCapable\":true,\"NSRequiresAquaSystemAppearance\":false,\"DTSDKBuild\":\"24F74\",\"NSCameraUsageDescription\":\"This app needs access to the camera\",\"CFBundleShortVersionString\":\"0.1.14\",\"CFBundlePackageType\":\"APPL\",\"NSBluetoothPeripheralUsageDescription\":\"This app needs access to Bluetooth\",\"DTXcodeBuild\":\"16F6\",\"NSPrefersDisplaySafeAreaCompatibilityMode\":false,\"CFBundleVersion\":\"0.1.14\",\"NSMainNibFile\":\"MainMenu\",\"NSMicrophoneUsageDescription\":\"This app needs access to the microphone\",\"CFBundleIdentifier\":\"ai.deepseek.tockteam-desktop\",\"LSEnvironment\":{\"MallocNanoZone\":\"0\"},\"ElectronAsarIntegrity\":{\"Resources\\/app.asar\":{\"hash\":\"947c09d5b6152fabd45f87e5524e499aad7d2c9a2b62d853140bc6434b0e5fb8\",\"algorithm\":\"SHA256\"},\"Resources\\/default_app.asar\":{\"hash\":\"553d6dd413d71a62ae1e67b1db59bd83fadf16ae529f015415dce85787ea437b\",\"algorithm\":\"SHA256\"}},\"DTXcode\":\"1640\",\"NSQuitAlwaysKeepsWindows\":false,\"NSAppTransportSecurity\":{\"NSExceptionDomains\":{\"127.0.0.1\":{\"NSTemporaryExceptionAllowsInsecureHTTPLoads\":true,\"NSTemporaryExceptionRequiresForwardSecrecy\":false,\"NSIncludesSubdomains\":false,\"NSTemporaryExceptionMinimumTLSVersion\":\"1.0\",\"NSTemporaryExceptionAllowsInsecureHTTPSLoads\":false},\"localhost\":{\"NSTemporaryExceptionAllowsInsecureHTTPLoads\":true,\"NSTemporaryExceptionRequiresForwardSecrecy\":false,\"NSIncludesSubdomains\":false,\"NSTemporaryExceptionMinimumTLSVersion\":\"1.0\",\"NSTemporaryExceptionAllowsInsecureHTTPSLoads\":false}},\"NSAllowsArbitraryLoads\":true,\"NSAllowsLocalNetworking\":true},\"CFBundleExecutable\":\"TockTeam Desktop\",\"LSMinimumSystemVersion\":\"12.0.0\",\"NSAppleEventsUsageDescription\":\"TockTeam uses Apple Events only when a TockTeam tool needs to interact with a Mac app.\",\"NSHumanReadableCopyright\":\"Copyright © 2026 dsh-external\"}",
+      "stderr": "",
+      "processGroupRetired": true
+    }
+  ],
+  "installedInput": {
+    "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/package-result.json",
+    "bytes": 3024,
+    "sha256": "d47c9a8739b3d63602e6320c335d799aaaae470c00adf0e3ba64960ca636542f"
+  },
+  "appIdentity": {
+    "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/matrix-input/output/mac-arm64/TockTeam Desktop.app",
+    "dev": "16777234",
+    "ino": "777443393",
+    "uid": "501",
+    "mode": 493
+  }
+}
