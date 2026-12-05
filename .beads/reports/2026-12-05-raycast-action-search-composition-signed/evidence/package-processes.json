@@ -1,0 +1,66 @@
+{
+  "phase": "sign-action-renderer",
+  "configDigest": "73da6d0d064e0f5e4cb13a2f538f53c3c00dd9b60ce332040ae42ef40727c5e3",
+  "worker": "/private/var/tmp/tockteam-action-composition-e52.noindex-pkwFC9/package/refresh-action-renderer.mjs",
+  "workerSha256": "84621505153d481ee64ea5bf33fd9756545145f36279d9129f75e1b321e2cbbd",
+  "arguments": [
+    "02d0a0c995b6b42f74347037eec4ade9fa7c54e9162c7de2c0f46b43f980ae69"
+  ],
+  "started": "2026-12-05T01:54:22.798Z",
+  "ended": "2026-12-05T01:57:48.927Z",
+  "folder": "/private/var/tmp/tockteam-action-composition-e52.noindex-pkwFC9/run-sign-action-renderer-WIMplt",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-action-composition-sign-phase.noindex-KAW7DC",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 41051,
+      "ppid": 41041,
+      "pgid": 41051,
+      "start": "Sat Dec  5 09:54:22 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 41359,
+      "ppid": 41051,
+      "pgid": 41051,
+      "start": "Sat Dec  5 09:54:56 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 41788,
+      "ppid": 41051,
+      "pgid": 41051,
+      "start": "Sat Dec  5 09:55:44 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 42283,
+      "ppid": 41051,
+      "pgid": 41051,
+      "start": "Sat Dec  5 09:56:42 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 42509,
+      "ppid": 41051,
+      "pgid": 41051,
+      "start": "Sat Dec  5 09:57:09 2026",
+      "program": "(codesign)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-action-composition-e52.noindex-pkwFC9/run-sign-action-renderer-WIMplt/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-action-composition-e52.noindex-pkwFC9/run-sign-action-renderer-WIMplt/stderr.log"
+}

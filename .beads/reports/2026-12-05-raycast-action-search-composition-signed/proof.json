@@ -1,0 +1,57 @@
+{
+  "schema": "tockteam-action-search-composition-signed-evidence/v1",
+  "date": "2026-12-05",
+  "product": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+  "baseline": "e52fc640017c410c764074b07173d201e064237b",
+  "clauses": [
+    48
+  ],
+  "earlierSourceAndBrowserProof": {
+    "path": ".beads/reports/2026-12-05-raycast-action-search-composition/proof.json",
+    "bytes": 4208,
+    "sha256": "4966b35a96cd33df77ccb30507b5b04f6159a49a2e7eb628bef1cc3986a398a9"
+  },
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-action-composition-e52.noindex-pkwFC9/package/signed-package.json",
+    "bytes": 3866,
+    "sha256": "1f3e3f120471bd9a29ebb93c5b803aeb0aa6eda916b5e948db77fb067402202d"
+  },
+  "rendererSha256": "07f74055fc362c43811866170a89483e875bfdb3245fd691db17632cbcfc9147",
+  "browserTestedRendererMatched": true,
+  "sourceMapOnlyProductChange": "src/user-raycast-action-panel.ts",
+  "rendererBuildsMatched": 2,
+  "verifiedArchiveMembers": 3896,
+  "adHocSignatureVerified": true,
+  "originalAppPreserved": true,
+  "isolatedProcessGroupRetired": true,
+  "observedCommands": 5,
+  "signingScratchRemoved": true,
+  "appLaunched": false,
+  "appInstalled": false,
+  "developerIdSigningVerified": false,
+  "actualNotarizationVerified": false,
+  "liveKeyboardObserved": false,
+  "wholeGoalComplete": false,
+  "evidence": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-signed/evidence/two-builds.json",
+      "bytes": 728,
+      "sha256": "02d0a0c995b6b42f74347037eec4ade9fa7c54e9162c7de2c0f46b43f980ae69"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-signed/evidence/signed-package.json",
+      "bytes": 3866,
+      "sha256": "1f3e3f120471bd9a29ebb93c5b803aeb0aa6eda916b5e948db77fb067402202d"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-signed/evidence/package-processes.json",
+      "bytes": 2011,
+      "sha256": "7252fbffb64111a6aeda1db6b66366e420311748bf9ac83ff4d8d574e22480ca"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-action-search-composition-signed/evidence/renderer-readback.json",
+      "bytes": 1021,
+      "sha256": "2002379e7ac0be411bfea35adf8233da671da4de2297f2a3b14f10be07259509"
+    }
+  ]
+}

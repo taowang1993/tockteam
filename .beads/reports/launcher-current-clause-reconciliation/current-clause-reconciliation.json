@@ -7851,6 +7851,21 @@
       ],
       "observation": "The rebuilt renderer preserves marked search text and its caret through a current extension update. Removing the submenu restores the parent query.",
       "limit": "Current signed Mac and live physical keyboard acceptance remain open."
+    },
+    "current-signed-action-search-ime-repaint": {
+      "sourceRevision": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+      "tier": "signed-renderer-package-readback",
+      "status": "ad-hoc-signed-renderer-verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-action-search-composition-signed/proof.json",
+        "bytes": 2252,
+        "sha256": "056ceec1e43ba08d88332734651279d8fb43eec5cc0a40c9b0394ef8960d5e64"
+      },
+      "clauses": [
+        48
+      ],
+      "observation": "The signed Mac archive contains the renderer that preserved marked input and restored the parent search in Chromium. Two builds and all 3896 archive entry checks matched.",
+      "limit": "Live installed keyboard acceptance and normal distribution signing remain open."
     }
   },
   "clauses": [
@@ -11261,7 +11276,8 @@
         ]
       },
       "otherReceipts": [
-        "current-action-search-ime-repaint"
+        "current-action-search-ime-repaint",
+        "current-signed-action-search-ime-repaint"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -23155,6 +23171,19 @@
       "typecheckPassed": true,
       "browserCompositionAndRouteRetirementVerified": true,
       "installedAcceptance": false,
+      "wholeGoalComplete": false
+    },
+    "signedActionSearchComposition": {
+      "product": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-action-search-composition-signed/proof.json",
+        "bytes": 2252,
+        "sha256": "056ceec1e43ba08d88332734651279d8fb43eec5cc0a40c9b0394ef8960d5e64"
+      },
+      "rendererMatchedBrowserProof": true,
+      "archiveMembersVerified": 3896,
+      "currentInstalledAcceptance": false,
+      "fullReleaseAccepted": false,
       "wholeGoalComplete": false
     }
   },

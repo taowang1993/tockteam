@@ -1,0 +1,19 @@
+{
+  "candidate": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+  "baseline": "e52fc640017c410c764074b07173d201e064237b",
+  "identicalOutputs": true,
+  "scope": "launcher-renderer-only",
+  "browserRendererSha256": "07f74055fc362c43811866170a89483e875bfdb3245fd691db17632cbcfc9147",
+  "output": [
+    {
+      "path": "/private/var/tmp/tockteam-action-composition-e52.noindex-pkwFC9/launcher.js.map",
+      "bytes": 2272207,
+      "sha256": "8f9ef486bcad936103b4654f42f08bae16f00031b10928b5a2c51ce5d28cc807"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-action-composition-e52.noindex-pkwFC9/launcher.js",
+      "bytes": 1191598,
+      "sha256": "07f74055fc362c43811866170a89483e875bfdb3245fd691db17632cbcfc9147"
+    }
+  ]
+}
