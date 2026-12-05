@@ -1,0 +1,66 @@
+{
+  "result": {
+    "path": "/private/var/tmp/tockteam-selection-refusal-e52.noindex-pSS8vj/selection-reader-denial.json",
+    "sha256": "cface51b697dc52f925bce4c2258f9bf82fd86af75ae14a18109852ba5f80cf0",
+    "bytes": 4005
+  },
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "scope": "Signed native denial through the production reader with an injected stale owned target",
+  "exactSourceTreeRemoved": true,
+  "backgroundJobRemoved": true,
+  "managerExit": 0,
+  "probeSha": "d01e4948c865201810fe87fc805c0ff10f66f50a1e4ad373f9fdc479677c0d50",
+  "proof": {
+    "schema": "tockteam-native-selection-reader-refusal/v1",
+    "product": "e52fc640017c410c764074b07173d201e064237b",
+    "nativeInput": {
+      "path": "/private/var/tmp/tockteam-selection-refusal-e52.noindex-pSS8vj/background-selection-reply.json",
+      "sha256": "fee60179291ee03d89dc400a6974cb175630dd2276b54ead429b46b21d94f176"
+    },
+    "signedHelper": {
+      "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+      "sha256": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7",
+      "strictSignatureVerified": true
+    },
+    "exactReleaseModuleHashes": {
+      "scripts/trusted-raycast-process.mjs": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd",
+      "src/launcher-command-aliases.ts": "2d8e4e079c97651078760871389315b4e0bc61ad7cab3e05b9ab9ffd382de7e8",
+      "src/launcher-command-fallbacks.ts": "7cf304f3debb7d6f6be3029982cbe7ccbf9ce4b8ae852b9dd966f45e36254913",
+      "src/launcher-command-shortcuts.ts": "74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c",
+      "src/launcher-extension-appearances.ts": "82a2a908d225abd04df149c755a577565477b9bc5c704a06d91bb2dc13cea3b9",
+      "src/user-raycast-application-helper.ts": "4b56eff96c03fdcc1cc72151da81de1df7e75f30a523b622f0e2f48766a3d559",
+      "src/user-raycast-command-alias-contract.ts": "fbc0401f816f4ad6f9de2814bb34f8a03be56b1ff2d598328d5d6a4d39bb36bf",
+      "src/user-raycast-command-shortcut-contract.ts": "328324376efb2b8249e8bc592718eacedfd83dcb2a3c0d8c9265a4a2461085be",
+      "src/user-raycast-command-visibility-contract.ts": "995f3880576972af88c34619d020b3138a9fdfc4572104db765c86926c656024",
+      "src/user-raycast-contract.ts": "5bc1823552a4c1093383297a403564d3740231d1c0fdba60bab99d5e7c2ba58b",
+      "src/user-raycast-date.ts": "bf462edfca110ca58b1cafcd3dfa1eb272519445adffb57afecae2ae33565cae",
+      "src/user-raycast-file-icon-contract.ts": "41f4379562da5258b0a61c6292094b033ccee38fb6605c9fbf5b33aafcb79927",
+      "src/user-raycast-files.ts": "20ca8f457256089c811794ca395a90dfd8afa8cc8130febf97c54c0220151546",
+      "src/user-raycast-hud-contract.ts": "f57656d380b4669f1a84a3f663bb3344d572dc2bd52715e1261e6dcaecd0c019",
+      "src/user-raycast-process.ts": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4",
+      "src/user-raycast-read.ts": "271f9f401b39800dadc2d1e5eb85db8c4b32cb4d2014c7200561a20c2ab7d53e",
+      "src/user-raycast-saved-text-actions-contract.ts": "b6c85a02dc04c72c8f35d05154e961c69a648f3be38d1b5e566516633ede2718",
+      "src/user-raycast-selected-text.ts": "66bedc7baf76b4c8349b3a080175dee70cb5676fa9140ae73d11d14fee96525c",
+      "src/user-raycast-selection-helper.ts": "1dbf2a6245e29df701e92cab519d0d29ce6071814379d95b225b3bc3a2fedfc5",
+      "src/user-raycast-selection.ts": "7ccd08395d67bacdd0b80b697555529b74620acaa89b6d15928e8bba26854828",
+      "src/user-raycast-shortcut.ts": "6ba3772c0df49b720d0935f7ebfd7f52cdbe112f347e8d810feb455cf53c19b6",
+      "src/user-raycast-source-limits.ts": "33c338751640c23a985bd392a2d0e4ad3df34a2983d148e7ea15a513450c21a1",
+      "src/user-raycast-source-url.ts": "fb13144f613362fd3f3eb7a22d7d1035feef4a16dbbd3b8f943b5fef3bd9a572",
+      "src/user-raycast-system-icon-contract.ts": "66be0de3d4d38c627c5ca87ead2e73aa292b50838aee0929921219b5c71fd0dc",
+      "src/user-raycast-toast-contract.ts": "4304327fbd0082f299d1b933f9d97dd679714ac8da5a60a77f808251e259eff4",
+      "src/user-raycast-window-contract.ts": "e4fb16bb9a0310e1bac9c3a28411a8e544b6b162e685fbebda4c2c2342d5911b"
+    },
+    "nativeStatus": "permission",
+    "readerMessage": "macOS Accessibility permission is required for selected text",
+    "actualNativeRequests": 1,
+    "syntheticTargetCaptures": 1,
+    "cancelledRequestSentToHelper": false,
+    "readerClosed": true,
+    "transportClosed": true,
+    "fixtureRetired": true,
+    "suppliedTargetWasDeliberatelyStale": true,
+    "externalTextRead": false,
+    "foregroundChanged": false,
+    "securityAgentObserved": false
+  }
+}

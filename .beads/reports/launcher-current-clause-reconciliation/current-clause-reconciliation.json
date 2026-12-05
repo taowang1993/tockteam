@@ -7776,6 +7776,21 @@
       },
       "observation": "7,687 source passes, two reproducible builds, matching refreshed stage files, 51 notice paths, 15 inactive installed scenarios and all 629 reference coordinates.",
       "limit": "Live macOS and provider integration, physical keyboard, manual accessibility, normal release signing and final human acceptance remain open."
+    },
+    "e52-native-selection-permission-refusal": {
+      "sourceRevision": "e52fc640017c410c764074b07173d201e064237b",
+      "tier": "signed-native-and-production-reader-background-proof",
+      "status": "verified-bounded-permission-refusal",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-signed-selection-denial/proof.json",
+        "sha256": "ab784a66f940ec010a4b80bb7a891d3b3bd40582eafe037907dadfb5c36b33f0",
+        "bytes": 2449
+      },
+      "clauses": [
+        81
+      ],
+      "observation": "The signed helper returned the macOS Accessibility refusal for an isolated stale target. The production reader reported the matching message. The canceled request sent no native call.",
+      "limit": "Live selected text, Finder Automation, Paste and full installed acceptance remain open."
     }
   },
   "clauses": [
@@ -13628,7 +13643,8 @@
         "current-8d52-external-selection-paste-preflight",
         "current-8d52-finder-and-reveal-file-readiness",
         "current-29422-finder-file-readiness",
-        "current-29422-selection-paste-file-readiness"
+        "current-29422-selection-paste-file-readiness",
+        "e52-native-selection-permission-refusal"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -23009,6 +23025,20 @@
         "bytes": 6058,
         "sha256": "831a7df0aeb65ce126c36a6fcf802964ab927ba2b5143c7e05bf932b91330ef9"
       }
+    },
+    "actualSelectionDenialE52": {
+      "product": "e52fc640017c410c764074b07173d201e064237b",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-signed-selection-denial/proof.json",
+        "sha256": "ab784a66f940ec010a4b80bb7a891d3b3bd40582eafe037907dadfb5c36b33f0",
+        "bytes": 2449
+      },
+      "realNativeNoPromptDenial": true,
+      "productionReaderMessageVerified": true,
+      "staleOwnedTargetOnly": true,
+      "positiveSelectionVerified": false,
+      "installedAppAcceptance": false,
+      "wholeGoalComplete": false
     }
   },
   "currentSignedSourceVerification": {

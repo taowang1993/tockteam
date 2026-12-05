@@ -1,0 +1,56 @@
+{
+  "schema": "tockteam-signed-selection-denial-acceptance/v1",
+  "date": "2026-12-05",
+  "product": "e52fc640017c410c764074b07173d201e064237b",
+  "clauseref": 81,
+  "package": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/package-result.json",
+    "sha256": "93c6c61e2262006f68c28639db660e9120ec6e999fa9e367da2343d1108ddcaf"
+  },
+  "helper": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+    "bytes": 215280,
+    "sha256": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7"
+  },
+  "strictSignatureVerified": true,
+  "evidence": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-signed-selection-denial/evidence/initial-native-context.json",
+      "sha256": "8b1224922ea0dd97c09f76e1ad8106bc2a64a95084159a9917ebd7bcd0cea245",
+      "bytes": 1559
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-signed-selection-denial/evidence/background-native-response.json",
+      "sha256": "fee60179291ee03d89dc400a6974cb175630dd2276b54ead429b46b21d94f176",
+      "bytes": 962
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-signed-selection-denial/evidence/background-job-retirement.json",
+      "sha256": "f71bcdd32542de73f0e137b21d6b428138a3f7f0020a34993a011599b4c1461f",
+      "bytes": 1471
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-signed-selection-denial/evidence/production-reader-response.json",
+      "sha256": "cface51b697dc52f925bce4c2258f9bf82fd86af75ae14a18109852ba5f80cf0",
+      "bytes": 4005
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-signed-selection-denial/evidence/reader-job-retirement.json",
+      "sha256": "f420ea4d5b664b532a9632afe2f4e834c30ed5e78b21265a0ad0cc18f49d7e2c",
+      "bytes": 4676
+    }
+  ],
+  "firstContext": "stale-target refusal",
+  "backgroundContext": "actual no-prompt macOS Accessibility denial",
+  "readerMessage": "macOS Accessibility permission is required for selected text",
+  "exactReleaseModules": 26,
+  "ownerTargetFixture": true,
+  "realNativePermissionRefusalObserved": true,
+  "selectedTextReadFromRealApp": false,
+  "clipboardOrPasteUsed": false,
+  "foregroundRequired": false,
+  "backgroundJobsRemoved": true,
+  "temporarySourceRemoved": true,
+  "releaseAndHumanAcceptanceComplete": false,
+  "wholeGoalComplete": false
+}

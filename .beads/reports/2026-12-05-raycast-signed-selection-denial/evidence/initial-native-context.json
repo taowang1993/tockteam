@@ -1,0 +1,42 @@
+{
+  "schema": "tockteam-signed-native-selection-refusal/v1",
+  "release": "e52fc640017c410c764074b07173d201e064237b",
+  "packageProof": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/package-result.json",
+    "sha256": "93c6c61e2262006f68c28639db660e9120ec6e999fa9e367da2343d1108ddcaf"
+  },
+  "binary": {
+    "path": "/private/var/tmp/tockteam-installed-date-e52.noindex-WYGWyAIc/detached/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+    "sha256": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7",
+    "strictSignatureVerified": true
+  },
+  "source": {
+    "src/user-raycast-applications.m": "24889dafc75b3781bb46b3efe61fed8e1e7abed14814f1eca9eaa506e182ee55",
+    "src/user-raycast-process-target.h": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6"
+  },
+  "controls": {
+    "malformed": {
+      "kind": "malformed",
+      "admissionRefused": true
+    },
+    "actual": {
+      "kind": "owned-ineligible-target",
+      "status": "target"
+    },
+    "fixtureWasPrivate": true,
+    "fixtureStartCannotMatch": true,
+    "fixtureBundleWasAbsent": true
+  },
+  "realNativeNoPromptPermissionDenial": false,
+  "ownedHelpersRetired": [
+    "malformed",
+    "owned-ineligible-target"
+  ],
+  "ownedFixtureRetired": true,
+  "onlyImpossibleOwnedTarget": true,
+  "externalSelectionRead": false,
+  "pasteAttempted": false,
+  "foregroundChanged": false,
+  "securityAgentObserved": false,
+  "installedUiAcceptanceVerified": false
+}
