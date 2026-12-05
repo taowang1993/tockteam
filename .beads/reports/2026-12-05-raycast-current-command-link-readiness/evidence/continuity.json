@@ -1,0 +1,146 @@
+{
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "priorProduct": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "priorPackage": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/signed-package.json",
+    "bytes": 3775,
+    "sha256": "e8d2afd304f9c756b8f68d8ee53c4e1a0065c95666808082dedf1247d3b2c613"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/signed-package.json",
+    "bytes": 4007,
+    "sha256": "2d7e657184c11f0bdc95c2286153241935c0f27abd202d9540c7d33bb8b0b37d"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37369477,
+    "sha256": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+    "headerSha256": "b49c3a6a5bf4f35ecc8552b0124beefd149e34fc6c39b565dd78b1dcc164443c"
+  },
+  "recipeOrigin": {
+    "checkout": "/Users/taowang/projects/tockteam",
+    "priorRunner": {
+      "path": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/run-command-link-pair-resumable.mjs",
+      "bytes": 22498,
+      "sha256": "d8a77d91f5f3765a854e800ad26ea8cde8c517ba055ba09d2811df9e1a63df67"
+    },
+    "priorBinding": {
+      "path": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/binding.json",
+      "bytes": 3259,
+      "sha256": "ec21480952ae24fa8919de1701df5d79b6f4399766fe188f08afba513f045984"
+    }
+  },
+  "members": [
+    {
+      "name": "dist/main.js",
+      "before": {
+        "bytes": 4540770,
+        "sha256": "700d9094bf0b86d27971f1ef11829bd8d72e775d061fcf053c7b37ac3877eabe"
+      },
+      "after": {
+        "bytes": 4540770,
+        "sha256": "700d9094bf0b86d27971f1ef11829bd8d72e775d061fcf053c7b37ac3877eabe"
+      },
+      "matches": true
+    },
+    {
+      "name": "dist/preload.cjs",
+      "before": {
+        "bytes": 169054,
+        "sha256": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a"
+      },
+      "after": {
+        "bytes": 169054,
+        "sha256": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a"
+      },
+      "matches": true
+    },
+    {
+      "name": "dist/launcher-preload.cjs",
+      "before": {
+        "bytes": 250180,
+        "sha256": "9e2997a31845790e7a52fe478b610cdbdf7d31e8d45bad954390c4911cde6971"
+      },
+      "after": {
+        "bytes": 250180,
+        "sha256": "9e2997a31845790e7a52fe478b610cdbdf7d31e8d45bad954390c4911cde6971"
+      },
+      "matches": true
+    },
+    {
+      "name": "dist/launcher.html",
+      "before": {
+        "bytes": 4232,
+        "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768"
+      },
+      "after": {
+        "bytes": 4232,
+        "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768"
+      },
+      "matches": true
+    },
+    {
+      "name": "dist/user-raycast/api.mjs",
+      "before": {
+        "bytes": 205056,
+        "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af"
+      },
+      "after": {
+        "bytes": 205056,
+        "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af"
+      },
+      "matches": true
+    },
+    {
+      "name": "dist/user-raycast/child.mjs",
+      "before": {
+        "bytes": 788224,
+        "sha256": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6"
+      },
+      "after": {
+        "bytes": 788224,
+        "sha256": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6"
+      },
+      "matches": true
+    }
+  ],
+  "bundledNode": [
+    {
+      "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  ],
+  "declaredSchemes": [
+    {
+      "CFBundleTypeRole": "Viewer",
+      "CFBundleURLName": "TockTutor Link",
+      "CFBundleURLSchemes": [
+        "tocktutor"
+      ]
+    },
+    {
+      "CFBundleTypeRole": "Viewer",
+      "CFBundleURLName": "TockTeam Command Link",
+      "CFBundleURLSchemes": [
+        "tockteam"
+      ]
+    }
+  ],
+  "schemeDeclarationsMatch": true,
+  "rendererArchiveChanged": true,
+  "firstPartyChildInputsIdentical": true,
+  "performedSystemDelivery": false,
+  "appLaunched": false,
+  "readOnlyPackageCheck": true,
+  "sourceState": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "bytes": 1460689,
+    "sha256": "497db6137ee6ab891dc466644be695ce984bf0af3679390945f64ab8b33e9026"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "tockteam-current-command-link-readiness/v1",
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "binding": {
+    "path": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/binding.json",
+    "bytes": 4490,
+    "sha256": "f872a61062f1a5dee3510c267b8e18b271010a2b5832165ef693d5043c9b9179"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/signed-package.json",
+    "bytes": 4007,
+    "sha256": "2d7e657184c11f0bdc95c2286153241935c0f27abd202d9540c7d33bb8b0b37d"
+  },
+  "pair": {
+    "path": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/pair-inputs-resumable.json",
+    "bytes": 3344,
+    "sha256": "70aa2b4ccddf2d4afb50d885331859e7378ced94e0c104f4f73f2c26cca8d73f"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/run-command-link-pair-resumable.mjs",
+    "bytes": 22496,
+    "sha256": "46f46e3fd316d4e7f3ecd9ed4b1b30e7ba29a3eee8b268e1c34fe7b5cf8b3e6b"
+  },
+  "continuity": {
+    "path": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/current-link-package-continuity.json",
+    "sha256": "990ba0cf7ab5c5475d5dce0f894679858741f9b07d032a85fc02934b62ad549f"
+  },
+  "preflight": {
+    "path": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/file-check-MzACEc/file-readiness.json",
+    "bytes": 1591,
+    "sha256": "2b99299d0b6a62ad5aec2752586d7bc625c16649ecb48ac4377c041b3908a025"
+  },
+  "focusedTests": {
+    "path": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/guard-tests.tap",
+    "bytes": 2698,
+    "sha256": "fa86fc56b2c2189577ca48bc4820d7b1e6fe2d674a91564b81312cfa2ae77463"
+  },
+  "focusedPasses": 11,
+  "cold": {
+    "path": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/file-check-MzACEc/cold.stdout",
+    "bytes": 10634,
+    "sha256": "d724fc72b1381bef190fdec9a763384b49ae4913737fafcaa46dc9fb6aed8132"
+  },
+  "warm": {
+    "path": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/file-check-MzACEc/warm.stdout",
+    "bytes": 515,
+    "sha256": "cf87f49e518c4dc20c08c802b0aa4d92fca291208d134fd6cfc3e65be8341a0d"
+  },
+  "stalePairRefusal": {
+    "path": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/stale-pair-refusal.log",
+    "bytes": 923,
+    "sha256": "0ba2fb7a3dd0970642dfe5a7deb7250c4d89f20c0a9d5828f61cd03c585c7ef3"
+  },
+  "missingColdRefusal": {
+    "path": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/missing-cold-refusal.log",
+    "bytes": 531,
+    "sha256": "68dbb58925ea8f97954650cad61be820ab2c0c640988384262ad3d00b2702fbc"
+  },
+  "handlerRecordsCompared": 2,
+  "handlersMatched": true,
+  "freshApprovalRequired": true,
+  "warmRequiresVerifiedCold": true,
+  "appLaunched": false,
+  "linkDelivered": false,
+  "appCopyCreated": false,
+  "approvalConsumed": false,
+  "previousKitPreserved": true,
+  "wholeGoalComplete": false
+}

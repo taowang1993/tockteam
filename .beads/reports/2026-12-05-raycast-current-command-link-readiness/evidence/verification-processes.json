@@ -1,0 +1,592 @@
+{
+  "phase": "verify-bound-command-links",
+  "configDigest": "daeb85fd5b16785fbc31138191692ce4cc94fa0af46d371709c9b9eb47f028a8",
+  "worker": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/verify-bound-command-links.mjs",
+  "workerSha256": "c14ce01d4f8a2e07ba41dedf453148bebfaa9c2ad4976b49dcd94a37fa1d511a",
+  "arguments": [
+    "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/binding.json",
+    "f872a61062f1a5dee3510c267b8e18b271010a2b5832165ef693d5043c9b9179"
+  ],
+  "started": "2026-12-05T05:41:26.902Z",
+  "ended": "2026-12-05T05:44:07.920Z",
+  "folder": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/run-verify-bound-command-links-ZtHDDl",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-FwVyIj",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 80,
+  "actors": [
+    {
+      "pid": 14958,
+      "ppid": 14949,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:41:26 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 14966,
+      "ppid": 14958,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:41:27 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 14970,
+      "ppid": 14966,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:41:27 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 14971,
+      "ppid": 14970,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:41:27 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 14981,
+      "ppid": 14958,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:41:27 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 14983,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:41:27 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 14993,
+      "ppid": 14981,
+      "pgid": 14993,
+      "start": "Sat Dec  5 13:41:28 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 15006,
+      "ppid": 14993,
+      "pgid": 14993,
+      "start": "Sat Dec  5 13:41:28 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 15019,
+      "ppid": 14993,
+      "pgid": 14993,
+      "start": "Sat Dec  5 13:41:28 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 15047,
+      "ppid": 14993,
+      "pgid": 14993,
+      "start": "Sat Dec  5 13:41:29 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 15064,
+      "ppid": 14993,
+      "pgid": 14993,
+      "start": "Sat Dec  5 13:41:29 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 15069,
+      "ppid": 15064,
+      "pgid": 14993,
+      "start": "Sat Dec  5 13:41:29 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/libexec/git-core/git"
+    },
+    {
+      "pid": 15086,
+      "ppid": 14993,
+      "pgid": 14993,
+      "start": "Sat Dec  5 13:41:29 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 15631,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15634,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15636,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15639,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15642,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15645,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15648,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15652,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15655,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15676,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:06 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15696,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:08 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15711,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:08 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15714,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15717,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15720,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15723,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15726,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15729,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15733,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15736,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15739,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:11 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15742,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:11 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15744,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:11 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15748,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:11 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15751,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:12 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15754,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:12 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15757,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:12 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15760,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:12 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15764,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15767,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15770,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15773,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15775,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:14 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15778,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:14 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15782,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:14 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15785,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:14 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15809,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:15 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 15962,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:27 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16267,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:49 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16308,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:53 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16355,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16394,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16407,
+      "ppid": 14981,
+      "pgid": 16407,
+      "start": "Sat Dec  5 13:42:59 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 16408,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:42:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16411,
+      "ppid": 16407,
+      "pgid": 16407,
+      "start": "Sat Dec  5 13:43:00 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 16414,
+      "ppid": 16411,
+      "pgid": 16407,
+      "start": "Sat Dec  5 13:43:00 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 16416,
+      "ppid": 16414,
+      "pgid": 16407,
+      "start": "Sat Dec  5 13:43:00 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 16464,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16473,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16512,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:06 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16550,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16584,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:12 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16618,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:15 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16655,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:18 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16689,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:20 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16805,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:29 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16840,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:32 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16878,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 16946,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:40 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 17014,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:46 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 17061,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 17095,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 17152,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:43:54 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 17230,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:44:00 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 17275,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:44:02 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 17343,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:44:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 17366,
+      "ppid": 14981,
+      "pgid": 14958,
+      "start": "Sat Dec  5 13:44:07 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/run-verify-bound-command-links-ZtHDDl/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/run-verify-bound-command-links-ZtHDDl/stderr.log"
+}

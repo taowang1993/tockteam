@@ -1,0 +1,91 @@
+{
+  "schema": "tockteam-current-command-link-file-acceptance/v1",
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "archiveSha256": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+  "issue": "tockteam-qwzg.8.13.10",
+  "priorProduct": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+  "priorEvidence": {
+    "path": ".beads/reports/2026-12-02-raycast-29422-command-link-readiness/proof.json",
+    "bytes": 6927,
+    "sha256": "b5d0c215b25959a96d85f725b1cb36342b1825ad07a773ae8672a205c4dc1718"
+  },
+  "releaseEvidence": {
+    "path": ".beads/reports/2026-12-05-raycast-current-release-index/proof.json",
+    "bytes": 9966,
+    "sha256": "74ab709dd30a042c2d69cd99bc25ff886c1aec5e6ceef6aa712c9032633d5e0a"
+  },
+  "currentInputs": {
+    "path": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/pair-inputs-resumable.json",
+    "bytes": 3344,
+    "sha256": "70aa2b4ccddf2d4afb50d885331859e7378ced94e0c104f4f73f2c26cca8d73f"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/run-command-link-pair-resumable.mjs",
+    "bytes": 22496,
+    "sha256": "46f46e3fd316d4e7f3ecd9ed4b1b30e7ba29a3eee8b268e1c34fe7b5cf8b3e6b"
+  },
+  "positiveFileChecks": 2,
+  "focusedPasses": 11,
+  "oldPairRefused": true,
+  "missingColdReceiptRefused": true,
+  "previousKitPreserved": true,
+  "defaultHandlersFileComparison": {
+    "compared": 2,
+    "matched": true
+  },
+  "processRetirement": {
+    "observed": 80,
+    "remaining": 0,
+    "privateTmpRemoved": true
+  },
+  "physicalAppLaunch": false,
+  "actualColdDelivery": false,
+  "actualWarmDelivery": false,
+  "actualLiveHandlerComparison": false,
+  "warmRequiresVerifiedCold": true,
+  "freshApprovalRequired": true,
+  "currentCopyCreated": false,
+  "wholeGoalComplete": false,
+  "receipts": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-current-command-link-readiness/report.md",
+      "bytes": 1174,
+      "sha256": "eb7c66c2889491eecbb98b307cb1ea4a7263310e0f95a40a3919998decf51749"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-current-command-link-readiness/evidence/continuity.json",
+      "bytes": 4951,
+      "sha256": "990ba0cf7ab5c5475d5dce0f894679858741f9b07d032a85fc02934b62ad549f"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-current-command-link-readiness/evidence/file-readiness.json",
+      "bytes": 1591,
+      "sha256": "2b99299d0b6a62ad5aec2752586d7bc625c16649ecb48ac4377c041b3908a025"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-current-command-link-readiness/evidence/cold-file-result.json",
+      "bytes": 10634,
+      "sha256": "d724fc72b1381bef190fdec9a763384b49ae4913737fafcaa46dc9fb6aed8132"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-current-command-link-readiness/evidence/warm-file-result.json",
+      "bytes": 515,
+      "sha256": "cf87f49e518c4dc20c08c802b0aa4d92fca291208d134fd6cfc3e65be8341a0d"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-current-command-link-readiness/evidence/guard-tests.tap",
+      "bytes": 2698,
+      "sha256": "fa86fc56b2c2189577ca48bc4820d7b1e6fe2d674a91564b81312cfa2ae77463"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-current-command-link-readiness/evidence/verification-processes.json",
+      "bytes": 13190,
+      "sha256": "cf4656482563a019594835ecec6127aa038c25e2c9bb39d861a7ec528e66ea83"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-current-command-link-readiness/evidence/verified-kit.json",
+      "bytes": 2861,
+      "sha256": "c770854004e04498e1fbd87b9c52103dba41f8a64dd90d4b6af8620df1a9a072"
+    }
+  ]
+}
