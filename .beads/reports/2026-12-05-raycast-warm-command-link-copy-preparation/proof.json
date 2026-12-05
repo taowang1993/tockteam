@@ -1,0 +1,191 @@
+{
+  "schema": "tockteam-current-warm-command-link-preparation/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "issueId": "tockteam-qwzg.8.13.10",
+  "previous": {
+    "path": ".beads/reports/2026-12-05-raycast-warning-command-link-readiness/proof.json",
+    "bytes": 4327,
+    "sha256": "e394d72048541971574a65ec365daa69bd21ab5a79f7cf2346db5352a9a0e540"
+  },
+  "appLaunched": false,
+  "linkDelivered": false,
+  "liveColdVerified": false,
+  "liveWarmVerified": false,
+  "wholeGoalComplete": false,
+  "coldFilePassed": true,
+  "warmFilePassed": true,
+  "handlerRecordsUnchanged": 2,
+  "receiptFreshnessMs": 120000,
+  "appCopyPreparedBeforeApproval": true,
+  "cleanupVerified": true,
+  "testsPassed": 14,
+  "requiresCurrentColdReceipt": true,
+  "requiresSeparateFreshWarmApproval": true,
+  "earlierRehearsalsRefused": 2,
+  "timing": {
+    "installToValidationMs": 297853,
+    "copyAndReadinessMs": 410371,
+    "start": {
+      "phase": "initial-installation",
+      "sequence": 2,
+      "recordedAt": "2026-12-05T08:53:46.298Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0002.json"
+    },
+    "ready": {
+      "phase": "warm-signed-copy-ready",
+      "sequence": 5,
+      "recordedAt": "2026-12-05T08:58:44.151Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0005.json"
+    },
+    "defaultApprovalFreshnessMs": 120000,
+    "mode": "rehearsal"
+  },
+  "openItemCount": 18,
+  "configuration": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/pair-inputs-after-warm-copy.json",
+    "bytes": 3718,
+    "sha256": "cc251e6d55579904abf9592f0161fc2bbab265add5d552afe68ea0084c4b3df4"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-after-warm-copy.mjs",
+    "bytes": 26119,
+    "sha256": "0f494f7d454635df350e6dfd58b5c02366924b3fca6d78de34ce5e76a9bc7fb4"
+  },
+  "files": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/report.md",
+      "bytes": 1872,
+      "sha256": "fdb2be8b23c3a526687399bffffd4d324d7b26753f2932a005d3666e4078057d"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/rehearsal.json",
+      "bytes": 3036,
+      "sha256": "9181b21bf8fcefc7b3f1c2d8906492aeedcc883826f9a7b73e1464f33b994fea"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/original-worker.json",
+      "bytes": 7333,
+      "sha256": "afe63eaa56de6b58ccd591d5d3acd6872e6044b83c02a1f9d065cd7d6475c104"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/ready.json",
+      "bytes": 1663,
+      "sha256": "d08faa9386d87e7079e35fcd3553a97ffdf935444437b41df47925d7c60e5fd1"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/supervisor.json",
+      "bytes": 22857,
+      "sha256": "caefb0a64a047d27b995302b05e98440111f8c89a1fb813a30655f22e66dcdd6"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/original-terminal.json",
+      "bytes": 474,
+      "sha256": "0079bcd9313e19985a77dd89b08b04d0b42fe862a4fc3d65a364a953796b4d48"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/retirement.json",
+      "bytes": 1258,
+      "sha256": "7c9711e0b751e423c72f0946dcb0dbdc5171b0df597b30a9fc1bfe96e13f83ba"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/timing.json",
+      "bytes": 643,
+      "sha256": "abbaebce4b93e9735653891587009f54299696d08001ba4761b21e5557a4573a"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/file-readiness.json",
+      "bytes": 1620,
+      "sha256": "3c33484eacdec7355be5b0c308140fc1e42f420a427bf7729547fee92d26f264"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/cold-file-result.json",
+      "bytes": 10719,
+      "sha256": "4a28121a7460ffeac066b6824b4b6e3ee7f5c76275a77b02cafc94a5d1876c5e"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/warm-file-result.json",
+      "bytes": 837,
+      "sha256": "5707527b650721a7e8076b79957a5630af78086d1d68efd72979ead21da1eb96"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/guard-tests.tap",
+      "bytes": 3402,
+      "sha256": "e7b409d9243c4726b0633c22f7b1c183e6179428053a2a6108ba57c681f095a3"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/approval-baseline.tap",
+      "bytes": 2306,
+      "sha256": "737e2980cfb9b83dc3966cccd505482fb849b7daedcc78d5a4de3701063d8976"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/entry-refusals.json",
+      "bytes": 2018,
+      "sha256": "49914b96ab23f1553a5f98702f3ca13019238f35d83e9998c7104b7f0e6685cb"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/initial-cleanup.json",
+      "bytes": 751,
+      "sha256": "ad9847ca0b26b505216e6136c810ea060d48d6528100110c9898f37ed5d8bc5f"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/initial-refusal.stderr",
+      "bytes": 1032,
+      "sha256": "6b124148aa2c20005b5e5126d77c64e58344a31ab34740b9f8e5b0a0e3635770"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/missing-fixture-result.json",
+      "bytes": 8008,
+      "sha256": "51245164093df70a4c56812c3e2131a4e1e6430739515b9d733fa08ebf0c2f8a"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/missing-fixture-cleanup.json",
+      "bytes": 522,
+      "sha256": "3e620b3956b9903fd328a19cee76b359acb24fdd6b36310cd379ac6e41d06282"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/command-link-admission-after-warm-copy.mjs",
+      "bytes": 5663,
+      "sha256": "fa6514c6e4ae76a0831b3d7548e34bb96fba29d8f4f2dc6023eab18cdd55f559"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/command-link-warm-copy-approval.test.mjs",
+      "bytes": 2274,
+      "sha256": "da6fc9ab38fef2bfe3988a2f612674cf181355c83fcabbbb0638367d6f3bede9"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/command-link-warm-copy-gate.mjs",
+      "bytes": 8549,
+      "sha256": "5214b941036a67c6c327f5b5805778e0c14bd7bc6de3d74658959a5fe4bcd105"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/pair-inputs-after-warm-copy.json",
+      "bytes": 3718,
+      "sha256": "cc251e6d55579904abf9592f0161fc2bbab265add5d552afe68ea0084c4b3df4"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/run-command-link-pair-after-warm-copy.mjs",
+      "bytes": 26119,
+      "sha256": "0f494f7d454635df350e6dfd58b5c02366924b3fca6d78de34ce5e76a9bc7fb4"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/supervise-warm-command-link-after-copy.mjs",
+      "bytes": 17046,
+      "sha256": "2fe360f54c759508dbbfdc5a8b75eb3c9aaf175e576a79666bd5ae38e6fe17ff"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/warm-command-link-after-copy.mjs",
+      "bytes": 181703,
+      "sha256": "538c50b5536501752a6c85092a07c0c5b92996b7a7ee5a68cbb5917c99ee1d63"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/warm-config-after-copy.json",
+      "bytes": 3047,
+      "sha256": "2f984cb711f8aeb24a559df15a239c812210fac2ae64e2119f42cbd1c36a5f78"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/evidence/rehearse-warm-link-copy.mjs",
+      "bytes": 5605,
+      "sha256": "ae68e8a1d944e2b4b52d9d9917a35c542a37354f21f034173feb2747545eefa0"
+    }
+  ]
+}

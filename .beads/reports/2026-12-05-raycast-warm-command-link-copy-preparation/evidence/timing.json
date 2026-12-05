@@ -1,0 +1,18 @@
+{
+  "installToValidationMs": 297853,
+  "copyAndReadinessMs": 410371,
+  "start": {
+    "phase": "initial-installation",
+    "sequence": 2,
+    "recordedAt": "2026-12-05T08:53:46.298Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0002.json"
+  },
+  "ready": {
+    "phase": "warm-signed-copy-ready",
+    "sequence": 5,
+    "recordedAt": "2026-12-05T08:58:44.151Z",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0005.json"
+  },
+  "defaultApprovalFreshnessMs": 120000,
+  "mode": "rehearsal"
+}

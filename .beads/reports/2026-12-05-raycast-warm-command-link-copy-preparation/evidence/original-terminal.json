@@ -1,0 +1,7 @@
+{
+  "chunk_id": "fc1ad4",
+  "wall_time_seconds": 32.484615208,
+  "exit_code": 0,
+  "original_token_count": 81,
+  "output": "{\"phase\":\"warm-copy-rehearsal-verified\",\"path\":\"/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/warm-copy-rehearsal-lU0Rhr/rehearsal-result.json\",\"elapsedMs\":513379,\"copyAndReadinessMs\":410371,\"appLaunched\":false,\"linkSent\":false,\"copyRemoved\":true,\"handlersUnchanged\":true,\"actorCount\":139,\"pathCount\":1}\n"
+}

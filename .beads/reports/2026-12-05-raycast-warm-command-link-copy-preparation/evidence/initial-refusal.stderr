@@ -1,0 +1,17 @@
+AssertionError [ERR_ASSERTION]: Private installs require a direct owned cache root
++ actual - expected
+
++ '/Users/taowang/projects/tockteam/.cache'
+- '/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/.cache'
+
+    at privateMacInstallation (file:///private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/scripts/raycast-private-installation.mjs:112:10)
+    at createPrivateMacInstallation (file:///private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/scripts/raycast-private-installation.mjs:90:10)
+    at main (file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/warm-command-link-after-copy.mjs:780:51)
+    at file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/warm-command-link-after-copy.mjs:1869:56 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '/Users/taowang/projects/tockteam/.cache',
+  expected: '/private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/.cache',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

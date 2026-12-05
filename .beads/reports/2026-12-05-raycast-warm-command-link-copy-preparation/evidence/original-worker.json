@@ -1,0 +1,175 @@
+{
+  "startedAt": "2026-12-05T08:53:46.162Z",
+  "sourceRevision": "e1d769e2272787424498f895c0530846eecdad81",
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97",
+    "sourceAsar": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "8d2cf933ef3a01fdc9f3b91b183c35f4df9a004510987b0a2348b5a8807b2c98",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102564789
+    }
+  },
+  "privateInstallation": {
+    "source": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app",
+    "destination": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/Applications/TockTeam Desktop.app",
+    "systemInstallation": false,
+    "singleInstall": true,
+    "sameArtifactReinstall": false,
+    "skippedTransitionRequest": "same-artifact-reinstall-and-forced-final-validation-rollback",
+    "transactions": [
+      {
+        "phase": "initial",
+        "destination": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/Applications/TockTeam Desktop.app",
+        "asarSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f"
+      }
+    ],
+    "removal": {
+      "temporaryInstallRemoved": true,
+      "backupsRemoved": true,
+      "sourcePreserved": true,
+      "profilePreserved": {
+        "entries": 11,
+        "sha256": "7df03ae7097ecef1f173a9ed44541531ba172e4c43b9d3b43a3e965296dd1ea7"
+      }
+    }
+  },
+  "systemUrlPermissionOnly": false,
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": false,
+  "nativeSVGArtworkOnly": false,
+  "nativeOwnerOnly": false,
+  "nativeQuitOnly": false,
+  "ownedFilePickerOnly": false,
+  "keyboardSessionOnly": false,
+  "confirmationCancelOnly": false,
+  "confirmationPrimaryOnly": false,
+  "sessions": [],
+  "captures": [],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": true,
+  "cleanupPassed": true,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-12-05T08:53:46.234Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0001.json"
+    },
+    {
+      "phase": "initial-installation",
+      "sequence": 2,
+      "recordedAt": "2026-12-05T08:53:46.298Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0002.json"
+    },
+    {
+      "phase": "launch-1-bundle-validation",
+      "sequence": 3,
+      "recordedAt": "2026-12-05T08:58:12.018Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0003.json"
+    },
+    {
+      "phase": "launch-1-starting",
+      "sequence": 4,
+      "recordedAt": "2026-12-05T08:58:44.151Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0004.json"
+    },
+    {
+      "phase": "warm-signed-copy-ready",
+      "sequence": 5,
+      "recordedAt": "2026-12-05T08:58:44.151Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0005.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 6,
+      "recordedAt": "2026-12-05T08:58:44.188Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0006.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 7,
+      "recordedAt": "2026-12-05T08:58:44.189Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0007.json"
+    },
+    {
+      "phase": "cleanup-remove-owned-copies",
+      "sequence": 8,
+      "recordedAt": "2026-12-05T08:58:44.236Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0008.json"
+    },
+    {
+      "phase": "cleanup-source-payload-validation",
+      "sequence": 9,
+      "recordedAt": "2026-12-05T09:00:10.520Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0009.json"
+    },
+    {
+      "phase": "cleanup-source-bundle-validation",
+      "sequence": 10,
+      "recordedAt": "2026-12-05T09:00:10.537Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0010.json"
+    },
+    {
+      "phase": "cleanup-protected-files",
+      "sequence": 11,
+      "recordedAt": "2026-12-05T09:00:22.823Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/proof-phase-0011.json"
+    }
+  ],
+  "openUrlCommandLink": {
+    "fixtures": {
+      "installationId": "legacy",
+      "digest": "5ed8673f1594b6cd7a78800ed8b6e170c61b10084495be04b289b1c39221dc2e",
+      "primary": "show",
+      "fixtureSeal": {
+        "schemaVersion": 1,
+        "sha256": "1f850151f932dc543f18c2b695ce1878a194bbebb3c29ef234012a4c56395920",
+        "files": 4,
+        "directories": 1,
+        "symlinks": 0,
+        "bytes": 3767
+      }
+    }
+  },
+  "warmCopyGate": {
+    "outcome": "rehearsed",
+    "ready": {
+      "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/warm-copy-rehearsal-lU0Rhr/ready-for-warm-approval.json",
+      "sha256": "d08faa9386d87e7079e35fcd3553a97ffdf935444437b41df47925d7c60e5fd1"
+    }
+  },
+  "remainingOwned": [],
+  "processTree": [],
+  "unownedGroupMatches": [],
+  "unownedMarkerMatches": [],
+  "asarUnchanged": true,
+  "nativeUnchanged": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "sourceBundleMatches": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": [],
+  "endedAt": "2026-12-05T09:00:26.656Z"
+}

@@ -1,0 +1,29 @@
+{
+  "removedEmptyDirectories": [
+    {
+      "path": "/private/tmp/tt-command-link-F4p2wN/jiti",
+      "dev": 16777234,
+      "ino": 787628655,
+      "uid": 501
+    },
+    {
+      "path": "/private/tmp/tt-command-link-F4p2wN",
+      "dev": 16777234,
+      "ino": 787628651,
+      "uid": 501
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-NKvA1p",
+      "dev": 16777234,
+      "ino": 787628700,
+      "uid": 501
+    }
+  ],
+  "removedFiles": 0,
+  "receipt": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/warm-copy-rehearsal-UaVcAh/runner-terminal.json",
+  "appCopied": false,
+  "appLaunched": false,
+  "linkSent": false,
+  "sourcePreserved": true,
+  "originalGroupsRetired": true
+}

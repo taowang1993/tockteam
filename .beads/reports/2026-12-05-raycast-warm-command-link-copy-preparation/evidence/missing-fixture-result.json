@@ -1,0 +1,148 @@
+{
+  "startedAt": "2026-12-05T08:40:55.209Z",
+  "sourceRevision": "e1d769e2272787424498f895c0530846eecdad81",
+  "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex",
+  "authorization": {
+    "text": "You can use the main display.",
+    "date": "2026-10-26",
+    "provider": "user-authorized-main-display",
+    "extendedDisplayGuardUsed": false
+  },
+  "packageProof": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97",
+    "sourceAsar": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "sourceNative": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "asar": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "asarSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+    "nativePath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/menu-native.node",
+    "nativeSha256": "934052097fa8e6e7c7c598576c8f3d691bb8d35dca9b6d7b7aaebb5434024742",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "8d2cf933ef3a01fdc9f3b91b183c35f4df9a004510987b0a2348b5a8807b2c98",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102564789
+    }
+  },
+  "privateInstallation": {
+    "source": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app",
+    "destination": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex/Applications/TockTeam Desktop.app",
+    "systemInstallation": false,
+    "singleInstall": true,
+    "sameArtifactReinstall": false,
+    "skippedTransitionRequest": "same-artifact-reinstall-and-forced-final-validation-rollback",
+    "transactions": [
+      {
+        "phase": "initial",
+        "destination": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex/Applications/TockTeam Desktop.app",
+        "asarSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f"
+      }
+    ],
+    "removal": {
+      "temporaryInstallRemoved": true,
+      "backupsRemoved": true,
+      "sourcePreserved": true,
+      "profilePreserved": {
+        "entries": 2,
+        "sha256": "79ff94ac199a53838b270ce013237091c835e1ee4ad2b5028e2cff3903ad385d"
+      }
+    }
+  },
+  "systemUrlPermissionOnly": false,
+  "storageOnly": false,
+  "imageOnly": false,
+  "nativeOnly": false,
+  "iconEditorOnly": false,
+  "artworkOnly": false,
+  "nativeSVGArtworkOnly": false,
+  "nativeOwnerOnly": false,
+  "nativeQuitOnly": false,
+  "ownedFilePickerOnly": false,
+  "keyboardSessionOnly": false,
+  "confirmationCancelOnly": false,
+  "confirmationPrimaryOnly": false,
+  "sessions": [],
+  "captures": [],
+  "errors": [],
+  "failedRequests": [],
+  "checksPassed": false,
+  "cleanupPassed": true,
+  "publication": false,
+  "progress": [
+    {
+      "phase": "prepared",
+      "sequence": 1,
+      "recordedAt": "2026-12-05T08:40:55.269Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex/proof-phase-0001.json"
+    },
+    {
+      "phase": "initial-installation",
+      "sequence": 2,
+      "recordedAt": "2026-12-05T08:40:55.305Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex/proof-phase-0002.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 3,
+      "recordedAt": "2026-12-05T08:45:49.828Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex/proof-phase-0003.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 4,
+      "recordedAt": "2026-12-05T08:45:49.828Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex/proof-phase-0004.json"
+    },
+    {
+      "phase": "cleanup-stop-processes",
+      "sequence": 5,
+      "recordedAt": "2026-12-05T08:45:49.870Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex/proof-phase-0005.json"
+    },
+    {
+      "phase": "cleanup-settle-installation",
+      "sequence": 6,
+      "recordedAt": "2026-12-05T08:45:49.870Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex/proof-phase-0006.json"
+    },
+    {
+      "phase": "cleanup-remove-owned-copies",
+      "sequence": 7,
+      "recordedAt": "2026-12-05T08:45:49.916Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex/proof-phase-0007.json"
+    },
+    {
+      "phase": "cleanup-source-payload-validation",
+      "sequence": 8,
+      "recordedAt": "2026-12-05T08:47:32.537Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex/proof-phase-0008.json"
+    },
+    {
+      "phase": "cleanup-source-bundle-validation",
+      "sequence": 9,
+      "recordedAt": "2026-12-05T08:47:32.554Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex/proof-phase-0009.json"
+    },
+    {
+      "phase": "cleanup-protected-files",
+      "sequence": 10,
+      "recordedAt": "2026-12-05T08:47:45.196Z",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE/transition.noindex/proof-phase-0010.json"
+    }
+  ],
+  "failure": "Error: Cannot find module '/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/raycast-cold-command-link-proof-scene.mjs' imported from /private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/warm-command-link-after-copy.mjs\n    at finalizeResolution (node:internal/modules/esm/resolve:272:11)\n    at moduleResolve (node:internal/modules/esm/resolve:879:10)\n    at defaultResolve (node:internal/modules/esm/resolve:1006:11)\n    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:705:20)\n    at ModuleLoader.#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)\n    at ModuleLoader.#resolve (node:internal/modules/esm/loader:687:17)\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)\n    at node:internal/modules/esm/loader:636:32\n    at TracingChannel.tracePromise (node:diagnostics_channel:361:14)\n    at ModuleLoader.import (node:internal/modules/esm/loader:632:21)\n    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:226:31)\n    at importModuleDynamicallyCallback (node:internal/modules/esm/utils:268:12)\n    at Object.load (file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/warm-command-link-after-copy.mjs:635:70)\n    at capture (file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/warm-command-link-after-copy.mjs:1456:37)\n    at superviseMainDisplayCapture (file:///private/var/tmp/tockteam-open-refusal-release.noindex-lUdr7C/source/scripts/tocktutor-main-display-proof.mjs:47:12)",
+  "remainingOwned": [],
+  "processTree": [],
+  "unownedGroupMatches": [],
+  "unownedMarkerMatches": [],
+  "asarUnchanged": true,
+  "nativeUnchanged": true,
+  "sourceAsarUnchanged": true,
+  "sourceNativeUnchanged": true,
+  "sourceBundleMatches": true,
+  "securityAgentAppeared": false,
+  "changedProtectedFiles": [],
+  "endedAt": "2026-12-05T08:47:49.091Z"
+}

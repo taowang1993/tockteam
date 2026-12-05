@@ -1,0 +1,35 @@
+{
+  "schema": "tockteam-command-link-warm-copy-ready/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "mode": "rehearsal",
+  "control": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/warm-copy-rehearsal-lU0Rhr/warm-copy-control.json",
+    "sha256": "723534cbd45d5065160369558ef0eb4213f3affdd635737090cf40c16780fde4"
+  },
+  "coldPrepared": null,
+  "coldResult": null,
+  "installation": {
+    "root": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex",
+    "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex/Applications/TockTeam Desktop.app",
+    "asarSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+    "bundleSha256": "8d2cf933ef3a01fdc9f3b91b183c35f4df9a004510987b0a2348b5a8807b2c98",
+    "package": {
+      "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+      "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+    },
+    "rootIdentity": {
+      "dev": 16777234,
+      "ino": 787922582,
+      "uid": 501,
+      "mode": 16832
+    },
+    "profileRoot": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi/transition.noindex"
+  },
+  "approvalPath": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/warm-copy-rehearsal-lU0Rhr/foreground-warm-approval.json",
+  "answer": "Run the Running-App Command-Link Check",
+  "readyAt": 1796461124151,
+  "signedCopyValidatedAt": 1796461124151,
+  "signedCopyValidated": true,
+  "appLaunched": false,
+  "linkSent": false
+}

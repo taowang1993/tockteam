@@ -1,0 +1,9 @@
+# Running-App Command-Link Preparation
+
+The running-app check verifies its signed app copy before asking for approval. It still requires a successful closed-app link delivery, normal quit, cleanup and matching default link handlers. A separate running-app approval is tied to that exact verified copy and expires after two minutes. The runner checks it again before opening the app and before sending the link.
+
+The rehearsal used the exact signed 1bcea8cf package. Copying and validation took 297.9 seconds. The app stayed closed and the runner sent no URL. It removed the app and retired all 139 observed processes. Both link handlers matched. The private test profile and scratch were removed after readback. [Verified Preparation](evidence/rehearsal.json) · [Cleanup](evidence/retirement.json)
+
+The first rehearsal stopped before copying because the archived installer rejected the current cache path. The second signed copy passed installation, then its test fixture failed to load from a missing relative path. The runner now loads the verified installer and fixture from the current checkout. The file-only check builds the first-party fixture and removes its scratch files. The runtime also validates that fixture before it copies the app. Both earlier attempts retired and their private data was removed. [Installer Refusal](evidence/initial-refusal.stderr) · [Fixture Refusal](evidence/missing-fixture-result.json) · [Cleanup](evidence/missing-fixture-cleanup.json)
+
+Both file-only checks and all 14 focused tests passed. The original guard accepted approval before the copy was ready and accepted readiness without a validated copy. Both regression checks pass with the new guard. The actual closed-app and running-app deliveries and their normal quits remain open. [Focused Results](evidence/guard-tests.tap) · [File Results](evidence/file-readiness.json)

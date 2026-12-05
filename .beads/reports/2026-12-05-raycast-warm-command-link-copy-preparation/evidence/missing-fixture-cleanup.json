@@ -1,0 +1,14 @@
+{
+  "original": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/warm-copy-missing-fixture-result.json",
+    "sha256": "51245164093df70a4c56812c3e2131a4e1e6430739515b9d733fa08ebf0c2f8a",
+    "bytes": 8008
+  },
+  "removedStage": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-CbYFFE",
+  "removedTemp": "/private/tmp/tt-command-link-NVVT08",
+  "copyHadBeenRemovedByWorker": true,
+  "profileRemoved": true,
+  "actors": 163,
+  "appLaunched": false,
+  "linkSent": false
+}

@@ -1,0 +1,62 @@
+{
+  "phase": "warm-command-link",
+  "worker": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/warm-command-link-after-copy.mjs",
+  "workerSha256": "538c50b5536501752a6c85092a07c0c5b92996b7a7ee5a68cbb5917c99ee1d63",
+  "args": [
+    "--main-display-authorized",
+    "--disposable-installed",
+    "--single-install",
+    "--open-url-command-link-only",
+    "--package-proof",
+    "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "--package-proof-sha256",
+    "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97",
+    "--playwright-module",
+    "/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json",
+    "--system-url-helper-proof",
+    "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/warm-isolated-fallback.noindex-HF5gJV/native-helper.noindex/helper-proof.json",
+    "--system-url-helper-proof-sha256",
+    "f4bac7176419e848df52d9d9296b501ef37b383b5124b899d8b0afe9ce2806fc",
+    "--system-url-delivery-approved"
+  ],
+  "cwd": "/Users/taowang/projects/tockteam",
+  "timeoutMs": 1500000,
+  "installer": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-installation.mjs",
+      "sha256": "940f12ec4b019598fb09f12802b7569adf9b2c4c83d73b692ca639f8cfffd722"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/install-mac.mjs",
+      "sha256": "a178629e0da316fd2ecc3afcee223f8d20812dd876868326ee0bb6a3a09c29f3"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/install-lock.mjs",
+      "sha256": "fcaf977acd16a972b7d029f4f90cf9a953127d4292667784d718e1bb40d782ca"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-bundle.mjs",
+      "sha256": "b8a5f4e6e8f897061863cb53c0e0fb06eb891160b5029c551b487c117f2c5f3b"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-cold-command-link-proof-scene.mjs",
+      "sha256": "a444d12f5634ba10fcf8e04a810b614852ff051e3f187ae69a15e409eaa126c4"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/user-raycast-command-owner-proof.mjs",
+      "sha256": "436f757df6d143c068a67ebfab3be0687827ec1f453ea33324f81d900ea253d3"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs",
+      "sha256": "0fcd26c054fad28635de23e82c48aef73e90ae9b0df43f3290d8567ad3128837"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-proof-mode.ts",
+      "sha256": "164d4d8783d9f2a222f81b9525d180eb5bb68c6dd05bfa2d6d28a64620e89802"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+      "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654"
+    }
+  ]
+}

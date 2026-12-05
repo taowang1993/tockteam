@@ -1,0 +1,17 @@
+{
+  "obsoleteConfigurationRefused": true,
+  "missingColdReceiptRefused": true,
+  "appLaunched": false,
+  "approvalRequested": false,
+  "copyCreated": false,
+  "obsolete": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "AssertionError [ERR_ASSERTION]: Input changed: pair-inputs-after-warm-copy.json\n+ actual - expected\n\n+ 'cc251e6d55579904abf9592f0161fc2bbab265add5d552afe68ea0084c4b3df4'\n- 'f8993341da5532cb0839815cbab7a461d5faa2e0c709a2d2579f4c78395975c9'\n\n    at readFile (file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-after-warm-copy.mjs:34:36)\n    at readJson (file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-after-warm-copy.mjs:38:30)\n    at main (file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-after-warm-copy.mjs:65:18)\n    at file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-after-warm-copy.mjs:460:7\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n"
+  },
+  "missing": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Error: ENOENT: no such file or directory, lstat '/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/paired-session-QUIu8x/suite-result.json'\n    at realpathSync (node:fs:2848:29)\n    at readFile (file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-after-warm-copy.mjs:24:16)\n    at readJson (file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-after-warm-copy.mjs:38:30)\n    at main (file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-after-warm-copy.mjs:221:17)\n    at async file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-after-warm-copy.mjs:460:1\n"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "removedRoot": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-zx6gzi",
+  "originalRootIdentity": {
+    "dev": 16777234,
+    "ino": 787922582,
+    "uid": 501,
+    "mode": 16832
+  },
+  "appAndPrivateProfileRemoved": true,
+  "sourcePreserved": true,
+  "workerResult": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/warm-copy-original-worker-result.json",
+    "bytes": 7333,
+    "sha256": "afe63eaa56de6b58ccd591d5d3acd6872e6044b83c02a1f9d065cd7d6475c104"
+  },
+  "originalSession": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-warm-command-link-p7zqxV/session.json",
+    "bytes": 22857,
+    "sha256": "caefb0a64a047d27b995302b05e98440111f8c89a1fb813a30655f22e66dcdd6"
+  },
+  "originalToolTerminal": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/warm-copy-final-original-terminal.json",
+    "bytes": 474,
+    "sha256": "0079bcd9313e19985a77dd89b08b04d0b42fe862a4fc3d65a364a953796b4d48"
+  },
+  "removedDirectories": 10,
+  "removedFiles": 25,
+  "removedLogicalBytes": 4148231,
+  "order": [
+    "verified original terminal",
+    "verified empty Applications and Backups",
+    "archived worker result",
+    "removed owned scratch"
+  ]
+}
