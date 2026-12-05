@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: distinct preference callers preserve separate evidence despite using the same command name
+ok 1 - distinct preference callers preserve separate evidence despite using the same command name
+  ---
+  duration_ms: 0.28275
+  type: 'test'
+  ...
+# Subtest: a completed first dialog remains available when the second visit is interrupted
+ok 2 - a completed first dialog remains available when the second visit is interrupted
+  ---
+  duration_ms: 0.227459
+  type: 'test'
+  ...
+# Subtest: an accidental duplicate screenshot cannot replace prior evidence
+ok 3 - an accidental duplicate screenshot cannot replace prior evidence
+  ---
+  duration_ms: 7.179458
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 362.928375

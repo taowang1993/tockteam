@@ -1,0 +1,9 @@
+Combined operator session stopped: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   '/private/var/tmp/tockteam-ipad-candidate-29422.noindex-LGGX7uMz/detached/package-result.json',
++   '91be4d596dad7d159b523a720cca635546b46d19f1c4756972b30da3dae0dcda'
+-   '/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/detached/package-result.json',
+-   'd659e80a40d4796de50daa7d92470bded06ab91790a259b30ae9362e12973b2d'
+  ]

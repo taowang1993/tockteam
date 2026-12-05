@@ -1,0 +1,151 @@
+{
+  "schema": "tockteam-current-mac-preferences-standby/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "archive": {
+    "bytes": 37365509,
+    "sha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f"
+  },
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "bytes": 4058,
+    "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+  },
+  "detachedPackage": {
+    "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/detached/package-result.json",
+    "bytes": 2982,
+    "sha256": "d659e80a40d4796de50daa7d92470bded06ab91790a259b30ae9362e12973b2d"
+  },
+  "copyStage": {
+    "path": "/private/var/tmp/tockteam-preferences-current-1b.noindex-me0aX7/prepared-preferences-copy.json",
+    "bytes": 2555,
+    "sha256": "38c0862d53dd9d06a236258266ece4de2edafa58477f789b78b7cb9ca467c6e0"
+  },
+  "localReadiness": {
+    "path": "/private/var/tmp/tockteam-preferences-current-1b.noindex-me0aX7/verified-mac-preferences-stage.json",
+    "bytes": 7340,
+    "sha256": "3b037e56b1daf441fcda7d039c22006b888954e86e0a8f1a80cd5731da140077"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-preferences-current-1b.noindex-me0aX7/run-reviewed-mac-preferences.mjs",
+    "bytes": 3148,
+    "sha256": "f42c9cb6589f538fabedf23bb3a12ba274e690f17512efadad97dd7072f8752a"
+  },
+  "runnerBinding": {
+    "path": "/private/var/tmp/tockteam-preferences-current-1b.noindex-me0aX7/runner-binding.json",
+    "bytes": 4696,
+    "sha256": "bec21c509004dcc2087b08621fe33cf7fda6322bcac203861196dc2488dd5eb9"
+  },
+  "profile": {
+    "path": "/private/tmp/raycast-packaged-desktop.noindex-WSpVto/operator-profile-prepared.json",
+    "bytes": 7777,
+    "sha256": "f03355305a6b8ef347369b86d4a08e3967bab0edd45a0d84ed1bc7e28795ab4e"
+  },
+  "profileInspection": {
+    "path": "/private/var/tmp/tockteam-preferences-current-1b.noindex-me0aX7/operator-profile-inspection.json",
+    "bytes": 33050,
+    "sha256": "4e8e0614ae1752784deac2ba76a415773d21d0b207d01c9f8d6e45f2bcd3a1b6"
+  },
+  "profileFixtures": 6,
+  "profilePaths": 92,
+  "earlierFileFolderAndAppSelectionsCarryForward": true,
+  "previousCopyRetained": true,
+  "otherPreparationsReadBack": [
+    {
+      "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/verified-stage.json",
+      "bytes": 6605,
+      "sha256": "4bb689a87b9b54540c28933a975c061383cab08b78b22a79fc4f46eb1146c674"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-sidecar-menu-29422.noindex-wHTjnh/staged-menu-copy.json",
+      "bytes": 2327,
+      "sha256": "0264525b624bcfa8033248e76d33e043f6e900e948a8651f0a6ba7a681fcdd26"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-current-mac-preferences-29422.noindex-MaWPaOXK/prepared-preferences-copy.json",
+      "bytes": 2374,
+      "sha256": "7ac84ac476d6ab737e6e8476041060fc3281fb2d2d23cec95f0f27ef51a6aada"
+    }
+  ],
+  "freshForegroundApprovalRequired": true,
+  "phases": [
+    {
+      "phase": "prepare-current-mac-preferences",
+      "exitCode": 0,
+      "observedProcesses": 11,
+      "remainingProcesses": 0,
+      "isolatedScratchRemoved": true,
+      "appProcessesObserved": false
+    },
+    {
+      "phase": "verify-current-mac-preferences",
+      "exitCode": 0,
+      "observedProcesses": 12,
+      "remainingProcesses": 0,
+      "isolatedScratchRemoved": true,
+      "appProcessesObserved": false
+    }
+  ],
+  "phaseReceipts": [
+    {
+      "path": "/private/var/tmp/tockteam-preferences-current-1b.noindex-me0aX7/run-prepare-current-mac-preferences-RiHnxO/session.json",
+      "bytes": 3156,
+      "sha256": "e4b7519ce1caa5407e0a0b26c66ff023c1eb23c31267e0fb1f9961e976fc3e16"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-preferences-current-1b.noindex-me0aX7/run-verify-current-mac-preferences-ak5cam/session.json",
+      "bytes": 3647,
+      "sha256": "ad282e3b2752114edd5de0772f4b74722e5c6b68b4c7c86ae50f4a6c89213f9f"
+    }
+  ],
+  "evidence": {
+    "packageReadback": {
+      "path": ".beads/reports/2026-12-05-raycast-current-mac-preferences/evidence/package-and-profile-readback.json",
+      "bytes": 3210,
+      "sha256": "1ac02c55ca0b3bb734c7b9d0c0f25cf2d5241324f5817c71cdeab6a9c7cc1c45"
+    },
+    "refusal": {
+      "path": ".beads/reports/2026-12-05-raycast-current-mac-preferences/evidence/noninteractive-refusal.log",
+      "bytes": 119,
+      "sha256": "ea1e3695026cc3e171d5795168e3be26086d9970bc71c4ea555fe7910822533b"
+    },
+    "oldPackageRefusal": {
+      "path": ".beads/reports/2026-12-05-raycast-current-mac-preferences/evidence/previous-package-refusal.log",
+      "bytes": 442,
+      "sha256": "91003197fca26843c9fcaf23b20a00bd2792498b3110f2e8e67a86d6eba11d2d"
+    },
+    "regressions": {
+      "path": ".beads/reports/2026-12-05-raycast-current-mac-preferences/evidence/preference-evidence-tests.tap",
+      "bytes": 797,
+      "sha256": "42f00811fced20fd94d291d85a66ebe6f4f126d05572d34792b2b550093efd90"
+    },
+    "importChangesRejected": [
+      {
+        "name": "direct.mjs",
+        "sameSizeChangeRejected": true
+      },
+      {
+        "name": "nested.mjs",
+        "sameSizeChangeRejected": true
+      }
+    ]
+  },
+  "report": {
+    "path": ".beads/reports/2026-12-05-raycast-current-mac-preferences/report.md",
+    "bytes": 908,
+    "sha256": "ea438562e2f36a8b2e67064e726cc5719f1338b1d5bb659e1cc8c92683d81256"
+  },
+  "items": [
+    "tockteam-qwzg.8.2.18",
+    "tockteam-qwzg.8.2.20",
+    "tockteam-qwzg.8.13.9.1"
+  ],
+  "itemsClosed": 0,
+  "openItems": 18,
+  "appLaunched": false,
+  "copyClaimed": false,
+  "nativeCancelVerified": false,
+  "physicalKeyboardVerified": false,
+  "spokenAnnouncementsVerified": false,
+  "liveSearchFallbackVerified": false,
+  "wholeGoalComplete": false
+}
