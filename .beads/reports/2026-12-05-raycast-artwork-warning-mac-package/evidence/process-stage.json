@@ -1,0 +1,45 @@
+{
+  "phase": "warning-quick-stage",
+  "configDigest": "7a77ee5dfdf6026cad69a45db68c2f82b5594c7243f0e7471302b4c9bf51d336",
+  "worker": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/quick-stage/verify-release-quick-stage.mjs",
+  "workerSha256": "cc5a51b194d0d6c8eff654303d5069f7b3c4f492c37d72f45d0f97b9f2688c2f",
+  "arguments": [
+    "d37cd8b4b2e13650bcd7e72ee69e1ae2032defc6e4eb7f308793726d62354acd"
+  ],
+  "started": "2026-12-05T06:13:07.964Z",
+  "ended": "2026-12-05T06:15:32.057Z",
+  "folder": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-quick-stage-2jdCcq",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-kaMwhs",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 24719,
+      "ppid": 24701,
+      "pgid": 24719,
+      "start": "Sat Dec  5 14:13:07 2026",
+      "program": "<defunct>"
+    },
+    {
+      "pid": 25324,
+      "ppid": 24719,
+      "pgid": 24719,
+      "start": "Sat Dec  5 14:13:43 2026",
+      "program": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/source/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-quick-stage-2jdCcq/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-quick-stage-2jdCcq/stderr.log"
+}

@@ -8017,6 +8017,22 @@
       },
       "observation": "The remaining artwork alert stays visible after either peer recovers. The signed baseline lost the alert in the controlled comparison. All 282 focused tests passed.",
       "limit": "Signed packaging of the fix, installed verification, and full appearance acceptance remain open."
+    },
+    "current-signed-artwork-warning-candidate": {
+      "sourceRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "clauses": [
+        110,
+        111
+      ],
+      "tier": "ad-hoc-signed-package-offline-stage-and-exact-renderer",
+      "status": "verified-scoped-package-and-browser",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/proof.json",
+        "bytes": 5110,
+        "sha256": "db7f1f6b1210d901a472530d3f6f48465385ab96ba4d7a9076c9d2d7e142e022"
+      },
+      "observation": "Two identical 208-file builds, TypeScript, stage and 51 notices passed. The exact signed renderer preserves the remaining artwork alert and passes 21 fallback paint checks.",
+      "limit": "Full installed, native and human acceptance, Developer ID signing and notarization remain open."
     }
   },
   "clauses": [
@@ -16462,7 +16478,8 @@
         "current-artwork-appearance-recovery",
         "current-artwork-recovery-mac-release",
         "current-signed-fallback-mask-pixels-d7",
-        "current-source-artwork-warning-recovery"
+        "current-source-artwork-warning-recovery",
+        "current-signed-artwork-warning-candidate"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16580,7 +16597,8 @@
         "current-artwork-appearance-recovery",
         "current-artwork-recovery-mac-release",
         "current-signed-fallback-mask-pixels-d7",
-        "current-source-artwork-warning-recovery"
+        "current-source-artwork-warning-recovery",
+        "current-signed-artwork-warning-candidate"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -23535,5 +23553,16 @@
         "sha256": "b160b0eeddca1d5ecd32dc6083e5cd3d62fdb06aff3d63d5e90e72f5b50839d4"
       }
     ]
+  },
+  "artworkWarningSignedCandidate": {
+    "date": "2026-12-05",
+    "source": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+    "priorSignedProduct": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+    "proof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/proof.json",
+      "bytes": 5110,
+      "sha256": "db7f1f6b1210d901a472530d3f6f48465385ab96ba4d7a9076c9d2d7e142e022"
+    },
+    "trackedItemsStillOpen": 18
   }
 }

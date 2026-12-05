@@ -1,0 +1,122 @@
+{
+  "schema": "tockteam-artwork-warning-mac-candidate/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "priorProduct": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "package": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "bytes": 4058,
+    "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37365509,
+    "sha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+    "headerSha256": "63bb564e60589dde8c998f7051cef81a76e1577242bb49d2653260b45215e08b"
+  },
+  "rendererSha256": "a7d4405aff55f56f9c8c3922b14acc3cc7772f236ea4abe9a5a306a9edff6542",
+  "exactSignedBrowser": true,
+  "adHocSignature": true,
+  "fullRootSuiteRechecked": false,
+  "typeCheckPassed": true,
+  "buildOutputs": 208,
+  "offlineStageEntries": 292382,
+  "archiveMembers": 3896,
+  "noticePaths": 51,
+  "focusedPasses": 282,
+  "browserCases": 2,
+  "paintChecks": 21,
+  "processesRetired": 123,
+  "sourceWorkspaceRemoved": true,
+  "installed": false,
+  "nativeAcceptance": false,
+  "developerID": false,
+  "notarized": false,
+  "wholeGoalComplete": false,
+  "files": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/report.md",
+      "bytes": 1253,
+      "sha256": "c72cfcadda8fac362b94047bc3099e3f26980497fd5c45000fc11777b0584f0b"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/build.json",
+      "bytes": 43124,
+      "sha256": "d37cd8b4b2e13650bcd7e72ee69e1ae2032defc6e4eb7f308793726d62354acd"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/types.json",
+      "bytes": 171,
+      "sha256": "55100589c24b7a42bc7d41acb79bf83bacaaff9db794c8124e2072d8d78aa9e9"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/stage.json",
+      "bytes": 4024,
+      "sha256": "76e3073c736495604be591451600467796c4fcdb6a83ca55bd850d074505f050"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/continuity.json",
+      "bytes": 54430,
+      "sha256": "d43fabeb3156e083118bc7fbf24a531e578af69611828b7e0f261f7d5d172bdf"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/signed-package.json",
+      "bytes": 4058,
+      "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/warning-browser.json",
+      "bytes": 3635,
+      "sha256": "ab764403df6550b6d02d779bd43d449d82897113937ca52c1c2d7f0c5431ba67"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/pixels.json",
+      "bytes": 10904,
+      "sha256": "e96bc8e20230ec94f24a379f9413e50e74d5ca52134d08326943c16db7530093"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/browser.tap",
+      "bytes": 694,
+      "sha256": "f7f38022f3f6db028431bbe20bcf9a5055c56b18c7fae4e0adfd75c275b80032"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/recovered-action-warning.png",
+      "bytes": 707448,
+      "sha256": "47eec5ff0ffe81c2051264c03a538c31da67fba0e7472a597873f7d14ad86a47"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/cleanup.json",
+      "bytes": 2002,
+      "sha256": "c30b5264322e563d9cb4d454b02a8abe0b067b5cc1147fad962ceb77a8a36ad3"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/process-preparation.json",
+      "bytes": 9841,
+      "sha256": "1b8df04df5b21476a857e90e9ae463a4dba9015457dea44351ea946c1b69d86e"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/process-build.json",
+      "bytes": 8791,
+      "sha256": "84493b9a926c8b9bee52a81974a1e728c7e9a386a3309f5b00d365c14e962d00"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/process-signing.json",
+      "bytes": 2094,
+      "sha256": "c53c9dfac91409fc1390a0cc9f7d0c064515e2d297269f6129f564fd585e6fbc"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/process-stage.json",
+      "bytes": 1648,
+      "sha256": "4072552f2a1ca2a65e00d4ca2571e1a8c4cbb1c8c8098c8e49a74190339f11b0"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/process-continuity.json",
+      "bytes": 1799,
+      "sha256": "cc81a8ecd48e8bc74c0aba155ace4afbb8bf170ef4d55c537184b7aed428d51e"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/process-browser.json",
+      "bytes": 4885,
+      "sha256": "b5d7dd722d3a59e7faa29017fe85113764f561ea26ea748beb80c1326d9bacb3"
+    }
+  ]
+}

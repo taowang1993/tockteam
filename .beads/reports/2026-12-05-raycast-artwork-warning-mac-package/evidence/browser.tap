@@ -1,0 +1,24 @@
+TAP version 13
+# Subtest: the current signed renderer paints tinted, masked fallback artwork after a real decode failure
+ok 1 - the current signed renderer paints tinted, masked fallback artwork after a real decode failure
+  ---
+  duration_ms: 4785.563833
+  type: 'test'
+  ...
+# {"scenes":4,"imagePositions":21,"groups":1}
+# Subtest: the updated Mac archive keeps the remaining artwork warning after recovery
+ok 2 - the updated Mac archive keeps the remaining artwork warning after recovery
+  ---
+  duration_ms: 938.79125
+  type: 'test'
+  ...
+# {"variants":2,"realDecode":true,"groups":2}
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6743.289667

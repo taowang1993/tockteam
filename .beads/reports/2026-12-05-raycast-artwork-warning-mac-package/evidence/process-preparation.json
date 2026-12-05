@@ -1,0 +1,451 @@
+{
+  "phase": "warning-source-prepare",
+  "configDigest": "66837bc7892b0bd88d1d1c0bd07fdcce6da190f1c4325681db4d428124608485",
+  "worker": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/stage-release-source.mjs",
+  "workerSha256": "6fb353c9a68c7cd443a3c976867318e16b2517c79c1158f713a3270863ca7ea2",
+  "arguments": [
+    "--prepare"
+  ],
+  "started": "2026-12-05T06:09:40.518Z",
+  "ended": "2026-12-05T06:11:10.188Z",
+  "folder": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-source-prepare-IWDwqK",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-8K2Ppj",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 60,
+  "actors": [
+    {
+      "pid": 21874,
+      "ppid": 21865,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:09:40 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 21894,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:09:40 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 22540,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:48 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22559,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:49 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22578,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:49 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22597,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:49 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22615,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:49 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22634,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:49 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22655,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:50 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22705,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:50 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22726,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:51 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22745,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:51 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22767,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:51 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22787,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:51 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22807,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:52 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22827,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:52 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22865,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:52 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22925,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:53 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22946,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:53 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 22967,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:53 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23009,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:54 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23030,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:54 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23049,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:54 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23068,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:55 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23088,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:55 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23109,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:55 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23150,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:55 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23172,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23193,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23214,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23235,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23256,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:57 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23277,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:57 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23312,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:57 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23331,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:58 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23350,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:58 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23370,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:58 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23430,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:59 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23450,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:59 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23471,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:59 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23493,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:10:59 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23514,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:00 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23555,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:00 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23574,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:00 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23593,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:01 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23612,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:01 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23631,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:01 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23651,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:01 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23669,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:01 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23690,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:02 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23713,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:02 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23735,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:02 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23756,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:02 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23776,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:03 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23799,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:03 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23821,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:03 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23900,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:04 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23921,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:04 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 23968,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:05 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 24012,
+      "ppid": 21874,
+      "pgid": 21874,
+      "start": "Sat Dec  5 14:11:05 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-source-prepare-IWDwqK/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-source-prepare-IWDwqK/stderr.log"
+}

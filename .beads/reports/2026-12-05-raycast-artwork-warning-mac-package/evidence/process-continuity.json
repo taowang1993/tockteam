@@ -1,0 +1,41 @@
+{
+  "phase": "warning-package-continuity",
+  "configDigest": "351b3022b9baceca6c0b39b62282227efa42ac2773bb7e21725925bec309d5b6",
+  "worker": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/bind-warning-stage-to-signed-package.mjs",
+  "workerSha256": "8e9873be109762f6aefbd7b6c6dd1e97d572f907de7af56d9ba0f32091d347a8",
+  "arguments": [
+    "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-quick-stage-2jdCcq/session.json",
+    "4072552f2a1ca2a65e00d4ca2571e1a8c4cbb1c8c8098c8e49a74190339f11b0",
+    "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-sign-mac-candidate-l8kMZu/session.json",
+    "c53c9dfac91409fc1390a0cc9f7d0c064515e2d297269f6129f564fd585e6fbc"
+  ],
+  "started": "2026-12-05T06:17:43.605Z",
+  "ended": "2026-12-05T06:17:44.190Z",
+  "folder": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-package-continuity-bkWK34",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-bnJ5lk",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 28042,
+      "ppid": 28025,
+      "pgid": 28042,
+      "start": "Sat Dec  5 14:17:43 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-package-continuity-bkWK34/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-package-continuity-bkWK34/stderr.log"
+}

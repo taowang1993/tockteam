@@ -1,0 +1,66 @@
+{
+  "phase": "warning-sign-mac-candidate",
+  "configDigest": "c91227518fe0514c13e3f24ada64e2764562415559d63f7fd642689a6f32c577",
+  "worker": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/refresh-warning-renderer.mjs",
+  "workerSha256": "c726115528988e1d242010d84101b2b0cee49282578461d6e6b7d81a75769b5b",
+  "arguments": [
+    "d37cd8b4b2e13650bcd7e72ee69e1ae2032defc6e4eb7f308793726d62354acd"
+  ],
+  "started": "2026-12-05T06:13:07.964Z",
+  "ended": "2026-12-05T06:16:58.476Z",
+  "folder": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-sign-mac-candidate-l8kMZu",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-s7Qzwy",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 24718,
+      "ppid": 24700,
+      "pgid": 24718,
+      "start": "Sat Dec  5 14:13:07 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 25366,
+      "ppid": 24718,
+      "pgid": 24718,
+      "start": "Sat Dec  5 14:13:45 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 26459,
+      "ppid": 24718,
+      "pgid": 24718,
+      "start": "Sat Dec  5 14:14:47 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 27365,
+      "ppid": 24718,
+      "pgid": 24718,
+      "start": "Sat Dec  5 14:15:50 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 27613,
+      "ppid": 24718,
+      "pgid": 24718,
+      "start": "Sat Dec  5 14:16:17 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-sign-mac-candidate-l8kMZu/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-sign-mac-candidate-l8kMZu/stderr.log"
+}

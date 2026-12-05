@@ -1,0 +1,144 @@
+{
+  "phase": "warning-signed-renderer",
+  "configDigest": "373c8e45944032fb31556a64c1f1c60b23f52fb68dc19997de6d1f713965dadd",
+  "worker": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/verified-signed-renderer/browser-worker.mjs",
+  "workerSha256": "778e854d435942d67cc2c0b4b04010404204bbda650f23dae971622c4e2aad38",
+  "arguments": [
+    "8bdfaa596805044ea26f0184b652eff94c7f97ffe15689705de42da1155251ae",
+    "63496bb1b6c39a408e27f100c1732aef9d01076d455bfff0e93619fd74a4cd72"
+  ],
+  "started": "2026-12-05T06:20:08.862Z",
+  "ended": "2026-12-05T06:20:15.767Z",
+  "folder": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-signed-renderer-CYDFnh",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-YUha5k",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 16,
+  "actors": [
+    {
+      "pid": 28291,
+      "ppid": 28282,
+      "pgid": 28291,
+      "start": "Sat Dec  5 14:20:08 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 28294,
+      "ppid": 28291,
+      "pgid": 28291,
+      "start": "Sat Dec  5 14:20:08 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 28295,
+      "ppid": 28294,
+      "pgid": 28291,
+      "start": "Sat Dec  5 14:20:08 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 28302,
+      "ppid": 28295,
+      "pgid": 28302,
+      "start": "Sat Dec  5 14:20:09 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 28303,
+      "ppid": 28302,
+      "pgid": 28302,
+      "start": "Sat Dec  5 14:20:09 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 28304,
+      "ppid": 28302,
+      "pgid": 28302,
+      "start": "Sat Dec  5 14:20:09 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 28305,
+      "ppid": 28302,
+      "pgid": 28302,
+      "start": "Sat Dec  5 14:20:09 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 28352,
+      "ppid": 28294,
+      "pgid": 28291,
+      "start": "Sat Dec  5 14:20:14 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 28358,
+      "ppid": 28352,
+      "pgid": 28358,
+      "start": "Sat Dec  5 14:20:14 2026",
+      "program": "(chrome-headless-)"
+    },
+    {
+      "pid": 28360,
+      "ppid": 28358,
+      "pgid": 28358,
+      "start": "Sat Dec  5 14:20:14 2026",
+      "program": "(chrome-headless-)"
+    },
+    {
+      "pid": 28361,
+      "ppid": 28358,
+      "pgid": 28358,
+      "start": "Sat Dec  5 14:20:14 2026",
+      "program": "(chrome-headless-)"
+    },
+    {
+      "pid": 28362,
+      "ppid": 28358,
+      "pgid": 28358,
+      "start": "Sat Dec  5 14:20:14 2026",
+      "program": "(chrome-headless-)"
+    },
+    {
+      "pid": 28373,
+      "ppid": 28352,
+      "pgid": 28373,
+      "start": "Sat Dec  5 14:20:15 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 28374,
+      "ppid": 28373,
+      "pgid": 28373,
+      "start": "Sat Dec  5 14:20:15 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 28375,
+      "ppid": 28373,
+      "pgid": 28373,
+      "start": "Sat Dec  5 14:20:15 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 28376,
+      "ppid": 28373,
+      "pgid": 28373,
+      "start": "Sat Dec  5 14:20:15 2026",
+      "program": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-signed-renderer-CYDFnh/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/run-warning-signed-renderer-CYDFnh/stderr.log"
+}

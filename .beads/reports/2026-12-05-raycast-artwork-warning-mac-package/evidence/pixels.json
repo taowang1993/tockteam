@@ -1,0 +1,542 @@
+{
+  "archiveRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "expectedArchive": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+  "signedRenderer": "a7d4405aff55f56f9c8c3922b14acc3cc7772f236ea4abe9a5a306a9edff6542",
+  "exactSignedRenderer": true,
+  "browser": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "imageDecoder": "Chromium",
+  "fixture": "one current ImageLike with a corrupt dark primary, opaque fallback, circle mask and per-appearance tint",
+  "displayGeometry": {
+    "css": [
+      1512,
+      949
+    ],
+    "deviceScaleFactor": 2,
+    "png": [
+      3024,
+      1898
+    ]
+  },
+  "imageResources": {
+    "light": "1460e63a893f37e64c06acfe61ee3a64c8a019607684272d5f10a97cdfec0bc2",
+    "damaged": "bcef75bf31421a24666f94357a4e4da14c1deff9a108892d260c8ed722f8d403",
+    "fallback": "49fe4e2fe0bf2bda8a4f0c147f5b554a95e90ec1cccf873eb30dcfd9a656c513"
+  },
+  "results": [
+    {
+      "id": "list",
+      "pixels": [
+        {
+          "surface": "List Item",
+          "mode": "dark",
+          "visit": 0,
+          "loadedSource": "fallback",
+          "center": [
+            30,
+            226,
+            181,
+            255
+          ],
+          "corner": [
+            56,
+            56,
+            56,
+            255
+          ]
+        },
+        {
+          "surface": "List Item",
+          "mode": "light",
+          "visit": 1,
+          "loadedSource": "primary",
+          "center": [
+            209,
+            28,
+            68,
+            255
+          ],
+          "corner": [
+            214,
+            214,
+            214,
+            255
+          ]
+        },
+        {
+          "surface": "List Item",
+          "mode": "dark",
+          "visit": 2,
+          "loadedSource": "fallback",
+          "center": [
+            30,
+            226,
+            181,
+            255
+          ],
+          "corner": [
+            56,
+            56,
+            56,
+            255
+          ]
+        }
+      ],
+      "realDarkDecodeFailures": 2,
+      "unclippedControls": [
+        {
+          "name": "0-corner",
+          "x": 53,
+          "y": 249,
+          "rgba": [
+            30,
+            226,
+            181,
+            255
+          ]
+        }
+      ],
+      "restoredDarkPixels": true,
+      "stableFocus": true,
+      "clientActionCalls": 0
+    },
+    {
+      "id": "grid",
+      "pixels": [
+        {
+          "surface": "Grid Item",
+          "mode": "dark",
+          "visit": 0,
+          "loadedSource": "fallback",
+          "center": [
+            30,
+            226,
+            181,
+            255
+          ],
+          "corner": [
+            56,
+            56,
+            56,
+            255
+          ]
+        },
+        {
+          "surface": "Grid Item",
+          "mode": "light",
+          "visit": 1,
+          "loadedSource": "primary",
+          "center": [
+            209,
+            28,
+            68,
+            255
+          ],
+          "corner": [
+            214,
+            214,
+            214,
+            255
+          ]
+        },
+        {
+          "surface": "Grid Item",
+          "mode": "dark",
+          "visit": 2,
+          "loadedSource": "fallback",
+          "center": [
+            30,
+            226,
+            181,
+            255
+          ],
+          "corner": [
+            56,
+            56,
+            56,
+            255
+          ]
+        }
+      ],
+      "realDarkDecodeFailures": 2,
+      "unclippedControls": [
+        {
+          "name": "0-corner",
+          "x": 134,
+          "y": 330,
+          "rgba": [
+            30,
+            226,
+            181,
+            255
+          ]
+        }
+      ],
+      "restoredDarkPixels": true,
+      "stableFocus": true,
+      "clientActionCalls": 0
+    },
+    {
+      "id": "detail",
+      "pixels": [
+        {
+          "surface": "Action",
+          "mode": "dark",
+          "visit": 0,
+          "loadedSource": "fallback",
+          "center": [
+            30,
+            226,
+            181,
+            255
+          ],
+          "corner": [
+            27,
+            27,
+            27,
+            255
+          ]
+        },
+        {
+          "surface": "Detail Label",
+          "mode": "dark",
+          "visit": 0,
+          "loadedSource": "fallback",
+          "center": [
+            30,
+            226,
+            181,
+            255
+          ],
+          "corner": [
+            27,
+            27,
+            27,
+            255
+          ]
+        },
+        {
+          "surface": "Detail Tag",
+          "mode": "dark",
+          "visit": 0,
+          "loadedSource": "fallback",
+          "center": [
+            30,
+            226,
+            181,
+            255
+          ],
+          "corner": [
+            27,
+            27,
+            27,
+            255
+          ]
+        },
+        {
+          "surface": "Action",
+          "mode": "light",
+          "visit": 1,
+          "loadedSource": "primary",
+          "center": [
+            209,
+            28,
+            68,
+            255
+          ],
+          "corner": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "surface": "Detail Label",
+          "mode": "light",
+          "visit": 1,
+          "loadedSource": "primary",
+          "center": [
+            209,
+            28,
+            68,
+            255
+          ],
+          "corner": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "surface": "Detail Tag",
+          "mode": "light",
+          "visit": 1,
+          "loadedSource": "primary",
+          "center": [
+            209,
+            28,
+            68,
+            255
+          ],
+          "corner": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "surface": "Action",
+          "mode": "dark",
+          "visit": 2,
+          "loadedSource": "fallback",
+          "center": [
+            30,
+            226,
+            181,
+            255
+          ],
+          "corner": [
+            27,
+            27,
+            27,
+            255
+          ]
+        },
+        {
+          "surface": "Detail Label",
+          "mode": "dark",
+          "visit": 2,
+          "loadedSource": "fallback",
+          "center": [
+            30,
+            226,
+            181,
+            255
+          ],
+          "corner": [
+            27,
+            27,
+            27,
+            255
+          ]
+        },
+        {
+          "surface": "Detail Tag",
+          "mode": "dark",
+          "visit": 2,
+          "loadedSource": "fallback",
+          "center": [
+            30,
+            226,
+            181,
+            255
+          ],
+          "corner": [
+            27,
+            27,
+            27,
+            255
+          ]
+        }
+      ],
+      "realDarkDecodeFailures": 6,
+      "unclippedControls": [
+        {
+          "name": "0-corner",
+          "x": 87,
+          "y": 525,
+          "rgba": [
+            30,
+            226,
+            181,
+            255
+          ]
+        },
+        {
+          "name": "1-corner",
+          "x": 1542,
+          "y": 301,
+          "rgba": [
+            30,
+            226,
+            181,
+            255
+          ]
+        },
+        {
+          "name": "2-corner",
+          "x": 1560,
+          "y": 411,
+          "rgba": [
+            30,
+            226,
+            181,
+            255
+          ]
+        }
+      ],
+      "restoredDarkPixels": true,
+      "stableFocus": true,
+      "clientActionCalls": 0
+    },
+    {
+      "id": "form",
+      "pixels": [
+        {
+          "surface": "Form Dropdown",
+          "mode": "dark",
+          "visit": 0,
+          "loadedSource": "fallback",
+          "center": [
+            30,
+            226,
+            181,
+            255
+          ],
+          "corner": [
+            27,
+            27,
+            27,
+            255
+          ]
+        },
+        {
+          "surface": "Form Tag Picker",
+          "mode": "dark",
+          "visit": 0,
+          "loadedSource": "fallback",
+          "center": [
+            30,
+            226,
+            181,
+            255
+          ],
+          "corner": [
+            27,
+            27,
+            27,
+            255
+          ]
+        },
+        {
+          "surface": "Form Dropdown",
+          "mode": "light",
+          "visit": 1,
+          "loadedSource": "primary",
+          "center": [
+            209,
+            28,
+            68,
+            255
+          ],
+          "corner": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "surface": "Form Tag Picker",
+          "mode": "light",
+          "visit": 1,
+          "loadedSource": "primary",
+          "center": [
+            209,
+            28,
+            68,
+            255
+          ],
+          "corner": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "surface": "Form Dropdown",
+          "mode": "dark",
+          "visit": 2,
+          "loadedSource": "fallback",
+          "center": [
+            30,
+            226,
+            181,
+            255
+          ],
+          "corner": [
+            27,
+            27,
+            27,
+            255
+          ]
+        },
+        {
+          "surface": "Form Tag Picker",
+          "mode": "dark",
+          "visit": 2,
+          "loadedSource": "fallback",
+          "center": [
+            30,
+            226,
+            181,
+            255
+          ],
+          "corner": [
+            27,
+            27,
+            27,
+            255
+          ]
+        }
+      ],
+      "realDarkDecodeFailures": 4,
+      "unclippedControls": [
+        {
+          "name": "0-corner",
+          "x": 61,
+          "y": 301,
+          "rgba": [
+            30,
+            226,
+            181,
+            255
+          ]
+        },
+        {
+          "name": "1-corner",
+          "x": 75,
+          "y": 451,
+          "rgba": [
+            30,
+            226,
+            181,
+            255
+          ]
+        }
+      ],
+      "restoredDarkPixels": true,
+      "stableFocus": true,
+      "clientActionCalls": 0
+    }
+  ],
+  "imagePositions": 21,
+  "activeDesktopInput": false,
+  "contentRequestsOutsideFixture": 0,
+  "runtimeErrors": 0,
+  "knownConsoleDiagnostic": {
+    "message": "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element.",
+    "occurrences": 4,
+    "source": "unchanged packaged launcher HTML in a headless HTTP browser fixture"
+  },
+  "cleanup": [
+    {
+      "variant": "signed-renderer",
+      "retiredProcessGroups": 1,
+      "profileRemoved": true
+    }
+  ]
+}
