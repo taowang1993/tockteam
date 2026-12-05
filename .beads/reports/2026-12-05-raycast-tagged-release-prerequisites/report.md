@@ -1,0 +1,9 @@
+# Current TockLauncher Tagged-Release Check
+
+The version check and package feasibility passed for Mac candidate 1bcea8cf. The installed-evidence audit validated the historical catalog, documentation, and workflow configuration. It found one confirmed issue before the packaging job. [Readback](evidence/release-prerequisite-readback.json)
+
+1. **Blocking. The installed-evidence catalog still points to an older build.** All 27 catalog entries refer to three reports from a6326d27 for macOS, Windows, and Linux. The audit reported 1,315 paths that changed after that build, including launcher and signing code. The tag workflow requires this audit to pass before it will package any platform. Keep the freshness check in place and update the catalog from new verified installed reports for the release source. [Release Workflow](../../../.github/workflows/release.yml) · [Installed Evidence Workflow](../../../.github/workflows/tocklauncher-installed.yml)
+
+The existing installed-evidence workflow validates its reports and requires a preserved compatible Linux Debian package for full rollback coverage. A GitHub read for workflow-dispatch runs on 1bcea8cf returned no runs. Access to the earlier run and its artifact metadata was unavailable, so the prior Debian package remains unverified. [GitHub Readback](evidence/hosted-evidence-lookup.json)
+
+The tag workflow uses ad hoc Mac packaging by default. Distribution still needs an authorized signing runner, verification of the app and disk image signatures, and Apple notarization. The local candidate retains its ad hoc signature. The local source and 15 controlled Mac install checks remain available as their own recorded evidence. [Current Mac Evidence](../2026-12-05-raycast-artwork-warning-full-source/report.md) · [Developer ID Preparation](../2026-12-02-raycast-mac-distribution-preflight/report.md)

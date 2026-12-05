@@ -1,0 +1,18 @@
+{
+  "currentDispatchLookup": {
+    "checked": true,
+    "workflowRuns": []
+  },
+  "previousArtifactLookup": {
+    "key": "previous-linux-run-artifacts",
+    "canVerify": false,
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/actions/artifacts#list-workflow-run-artifacts\",\"status\":\"404\"}"
+  },
+  "previousRunLookup": {
+    "key": "previous-run",
+    "verified": false,
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/actions/workflow-runs#get-a-workflow-run\",\"status\":\"404\"}"
+  },
+  "lookupWasReadOnly": true,
+  "hostedWorkStarted": false
+}

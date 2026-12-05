@@ -1,0 +1,52 @@
+{
+  "schema": "tockteam-tagged-release-readback/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "sourceEvidence": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/proof.json",
+    "bytes": 16964,
+    "sha256": "9ed2b71ae3c806d9a0cae18f7e44656a8f7e1dcbb24c9420f263eb1e0a7f88be"
+  },
+  "workflow": ".github/workflows/release.yml",
+  "installedEvidenceFreshness": {
+    "requiredByTaggedWorkflow": true,
+    "passed": false,
+    "reportedChangedPaths": 1315,
+    "affectedCatalogRows": 27,
+    "baseline": "a6326d274358413e613c62854c424cabd37b1063",
+    "platforms": [
+      "macOS",
+      "Windows",
+      "Linux"
+    ],
+    "requiredNextEvidence": "current hosted installed reports and verified Linux prior-package rollback"
+  },
+  "validation": {
+    "confirmedFindings": 1,
+    "versionPassed": true,
+    "packageFeasibilityPassed": true,
+    "historicalCatalogValid": true,
+    "workflowContractValid": true
+  },
+  "releasePreparedForDeveloperID": false,
+  "notarizationVerified": false,
+  "workflowDispatched": false,
+  "currentInstalledCompatibilityPreserved": true,
+  "wholeGoalComplete": false,
+  "files": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-tagged-release-prerequisites/report.md",
+      "bytes": 1862,
+      "sha256": "eb981cd5c13f01c9b1cb8fdc94a2a20a5a7282bd4a9e2b16dc4fd64fe3ce75aa"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-tagged-release-prerequisites/evidence/release-prerequisite-readback.json",
+      "bytes": 171372,
+      "sha256": "2231ed13551ef51d7b07027845e1ed2a16f66ff78d3b472604a1e0350caf95b4"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-tagged-release-prerequisites/evidence/hosted-evidence-lookup.json",
+      "bytes": 687,
+      "sha256": "5eb9111ecb3dd2edf34060e48f54085a437ae0e04e6b765a95b44ac1c67c105a"
+    }
+  ]
+}
