@@ -268,3 +268,35 @@ test('selected-item Detail Tag icons follow the selected row and retire old cont
     assert.equal((f.events.at(-1) as { eventId?: string }).eventId, 'action-0')
   } finally { f.close() }
 })
+
+test('recovering Detail artwork leaves the other image alert visible until that image recovers', async () => {
+  const run = async (last: 'action' | 'metadata') => {
+    const action = node('raycast-action', { title: 'Open Profile', actionEventId: 'action-0', ...imageProps() })
+    const picture = labelIcon()
+    const f = await setup(root(detail('Artwork warnings', metadata(picture), node('raycast-action-panel', {}, [action]))))
+    try {
+      const icons = {
+        action: '[data-slot="detail-actions"] [data-slot="action-icon"]',
+        metadata: '[data-slot="detail-metadata-icon"]',
+      }
+      const warning = {
+        action: 'This action icon cannot be displayed.',
+        metadata: 'Some Detail metadata could not be displayed.',
+      }
+      const other = last === 'action' ? 'metadata' : 'action'
+      const image = (kind: keyof typeof icons) => f.document.querySelector<HTMLImageElement>(icons[kind] + ' img')!
+      image(other).dispatchEvent(new f.dom.window.Event('error'))
+      image(last).dispatchEvent(new f.dom.window.Event('error'))
+      assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, warning[last])
+
+      f.applyTheme({ mode: 'light', skinId: null, revision: 1 })
+      await flush()
+      image(last).dispatchEvent(new f.dom.window.Event('load'))
+      assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, warning[other], 'restore the unresolved artwork warning')
+      image(other).dispatchEvent(new f.dom.window.Event('load'))
+      assert.equal(userRaycastUnhiddenAlert(f.document), null)
+    } finally { f.close() }
+  }
+  await run('metadata')
+  await run('action')
+})
