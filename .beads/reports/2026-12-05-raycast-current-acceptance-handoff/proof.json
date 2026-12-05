@@ -1,0 +1,470 @@
+{
+  "schema": "tockteam-current-acceptance-handoff/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "topicAtVerification": "c428b437b38af4f7f03b09d9f392183ec85c4134",
+  "previousReadiness": {
+    "path": ".beads/reports/2026-12-05-raycast-acceptance-readiness/proof.json",
+    "bytes": 9177,
+    "sha256": "94b55e450df5e6042ebce767394e7975f17e5a3103f807d95dca5c401b7ec0c8"
+  },
+  "leaves": [
+    {
+      "id": "tockteam-qwzg.10.4.5",
+      "title": "Verify Command Shortcuts on the Guarded Desktop",
+      "status": "open"
+    },
+    {
+      "id": "tockteam-qwzg.6.6",
+      "title": "Investigate the Linear Automatic Cleanup Warning Offline",
+      "status": "blocked"
+    },
+    {
+      "id": "tockteam-qwzg.7",
+      "title": "Publish measured compatibility and installed-release evidence",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.13.10",
+      "title": "Open Installed Commands From TockTeam Links",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.13.9.1",
+      "title": "Choose Installed Commands as Search Fallbacks",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.14.2.1",
+      "title": "Verify Native Mac Menu Presentation and Keyboard Behavior",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.2.15",
+      "title": "Implement Owned Confirmation Dialogs and Remembered Choices",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.2.18",
+      "title": "Edit Preferences for Installed Extensions",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.2.20",
+      "title": "Open an Extension’s Preferences From Its Command",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.5",
+      "title": "Complete Picker Search, Persistence and Rich Keyboard Behavior",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6.5",
+      "title": "Choose Full-Day or Timed Dates",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6.6",
+      "title": "Parse Date Phrases and Offer Date Suggestions",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.33",
+      "title": "Complete Owned Selected-Text Reads",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.34",
+      "title": "Complete Owned Finder Selection Reads",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.35",
+      "title": "Complete Owned Clipboard Paste",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.4",
+      "title": "Reconcile Remaining Tinycast Coverage and Source Ownership",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.5",
+      "title": "Conduct Raycast Compatibility to Verified Completion",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.9.31",
+      "title": "Search and Choose Current Extension Actions",
+      "status": "in_progress"
+    }
+  ],
+  "live": [
+    {
+      "stateKey": "currentCombinedIpadFocus1BStandby",
+      "phase": "file-verified-unclaimed",
+      "issues": [
+        "tockteam-qwzg.8.2.15",
+        "tockteam-qwzg.8.3.5",
+        "tockteam-qwzg.8.3.6.5",
+        "tockteam-qwzg.8.3.6.6"
+      ],
+      "proof": {
+        "commit": "8bda3a6a62219d576e1b887e2a7d08cd9eefd515",
+        "path": ".beads/reports/2026-12-05-raycast-current-ipad-standby/proof.json",
+        "bytes": 4146,
+        "sha256": "cc2af4c2cefcb45568c2711acaab7888f28bdd8681d3224a00ffa8f6f4f1948a"
+      },
+      "binding": {
+        "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/ready-launch-binding.json",
+        "bytes": 3784,
+        "sha256": "fd8d9a52b38b5d25083637795f2bd556c9b5e7dce652d0eb0d11385560cca3cc"
+      },
+      "title": "iPad Date, Confirmation and Pickers",
+      "copy": {
+        "stage": {
+          "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/verified-stage.json",
+          "bytes": 6605,
+          "sha256": "4bb689a87b9b54540c28933a975c061383cab08b78b22a79fc4f46eb1146c674"
+        },
+        "prepared": {
+          "schema": "private-mac-installation-prepared-reference/v1",
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rjxYQI/transition.noindex/prepared-installation.json",
+          "sha256": "1e9a7da62d27b783f7daba90fa6dafc982d0e886344909f0a848311912e81b8b",
+          "identity": {
+            "dev": 16777234,
+            "ino": 788809987,
+            "uid": 501,
+            "mode": 33152,
+            "size": 1529,
+            "mtimeMs": 1796465287330.2039,
+            "ctimeMs": 1796465287330.2039
+          }
+        },
+        "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rjxYQI/transition.noindex/Applications/TockTeam Desktop.app",
+        "appBundleSha256": "d2da05fc87a8b38503383fc08b1d596b502e9aaddf8aaddeead781a21f659b24",
+        "archiveSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+        "claimed": false
+      },
+      "guide": {
+        "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/keyboard-focus-on-ipad.md",
+        "bytes": 2280,
+        "sha256": "d05dd69a9e1f1cbf67193d8db3f80cf1c04f94ab05884721b019822304b51fe2"
+      },
+      "carriedForward": {
+        "choices": [
+          "Color",
+          "Tags",
+          "Record Search Choice",
+          "Record Primary",
+          "Record Secondary",
+          "initial saved dismissal",
+          "repeat confirmation",
+          "all-day Form Date",
+          "timed Action Date"
+        ],
+        "spokenVoiceOver": "passed-by-user-acceptance",
+        "spokenAnnouncementsVerified": false
+      }
+    },
+    {
+      "stateKey": "currentNativeMenuSidecar1BStandby",
+      "phase": "file-verified-unclaimed",
+      "issues": [
+        "tockteam-qwzg.8.14.2.1"
+      ],
+      "proof": {
+        "commit": "c428b437b38af4f7f03b09d9f392183ec85c4134",
+        "path": ".beads/reports/2026-12-05-raycast-current-sidecar-menu/proof.json",
+        "bytes": 4420,
+        "sha256": "13dad12a6a2607b07b89a2b51dd46ef52bae425df0b86c6eff18f43fa347ed11"
+      },
+      "binding": {
+        "path": "/private/var/tmp/tockteam-sidecar-menu-1b.noindex-7pQAf9/approved-inputs-menu-current.json",
+        "bytes": 3895,
+        "sha256": "895526093baaef595eaf4df7a5c8d4e82b33ab46e416a7f15682501d2895f153"
+      },
+      "title": "iPad Native Menu",
+      "copy": {
+        "stage": {
+          "path": "/private/var/tmp/tockteam-sidecar-menu-1b.noindex-7pQAf9/staged-menu-copy.json",
+          "bytes": 3056,
+          "sha256": "414746a646bd39594a77ec31737b5241c25300bd8bca6abeac0d943b46e568ad"
+        },
+        "prepared": {
+          "schema": "private-mac-installation-prepared-reference/v1",
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-x6IGmL/transition.noindex/prepared-installation.json",
+          "sha256": "ab5713ec73c6b3efe36ed9669a4fa0c68aa5c132bef9286cf564ad8e3f114901",
+          "identity": {
+            "dev": 16777234,
+            "ino": 789402322,
+            "uid": 501,
+            "mode": 33152,
+            "size": 1519,
+            "mtimeMs": 1796468213330.96,
+            "ctimeMs": 1796468213330.96
+          }
+        },
+        "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-x6IGmL/transition.noindex/Applications/TockTeam Desktop.app",
+        "appBundleSha256": "8d2cf933ef3a01fdc9f3b91b183c35f4df9a004510987b0a2348b5a8807b2c98",
+        "archiveSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+        "claimed": false
+      },
+      "guide": {
+        "path": "/private/var/tmp/tockteam-sidecar-menu-1b.noindex-7pQAf9/menu-operator-guide.md",
+        "bytes": 1509,
+        "sha256": "a1362d67053cda953b81993a05bbab91bffe42c17ee41d348036a02cd199cbd7"
+      },
+      "acceptedOctober29Interactions": 6,
+      "popupCaptureApprovalSeparate": true
+    },
+    {
+      "stateKey": "currentPreferencesFallback1BStandby",
+      "phase": "standby-file-check-passed",
+      "issues": [
+        "tockteam-qwzg.8.2.18",
+        "tockteam-qwzg.8.2.20",
+        "tockteam-qwzg.8.13.9.1"
+      ],
+      "proof": {
+        "commit": "6b5c4209e9407362c8b07aca56a695d343d9ccff",
+        "path": ".beads/reports/2026-12-05-raycast-current-mac-preferences/proof.json",
+        "bytes": 5753,
+        "sha256": "8fb2aac50c39441bc51603342630bec3be207024f762d635f61b1ecbef7346e6"
+      },
+      "binding": {
+        "path": "/private/var/tmp/tockteam-preferences-current-1b.noindex-me0aX7/verified-mac-preferences-stage.json",
+        "bytes": 7340,
+        "sha256": "3b037e56b1daf441fcda7d039c22006b888954e86e0a8f1a80cd5731da140077"
+      },
+      "title": "Mac Preferences and Search Fallback",
+      "copy": {
+        "stage": {
+          "path": "/private/var/tmp/tockteam-preferences-current-1b.noindex-me0aX7/prepared-preferences-copy.json",
+          "bytes": 2555,
+          "sha256": "38c0862d53dd9d06a236258266ece4de2edafa58477f789b78b7cb9ca467c6e0"
+        },
+        "prepared": {
+          "schema": "private-mac-installation-prepared-reference/v1",
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-aApc1K/transition.noindex/prepared-installation.json",
+          "sha256": "0a52e9d77daa08c256c7be846a99486e54dd6c3db167366cf14537f291c16cf4",
+          "identity": {
+            "dev": 16777234,
+            "ino": 789107328,
+            "uid": 501,
+            "mode": 33152,
+            "size": 1529,
+            "mtimeMs": 1796466912898.235,
+            "ctimeMs": 1796466912898.235
+          }
+        },
+        "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-aApc1K/transition.noindex/Applications/TockTeam Desktop.app",
+        "appBundleSha256": "d2da05fc87a8b38503383fc08b1d596b502e9aaddf8aaddeead781a21f659b24",
+        "archiveSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+        "claimed": false
+      },
+      "guide": {
+        "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/matrix-runtime-setup.noindex-gBRn3x/keyboard-preferences-fallback-current.noindex-FbaLzG/operator-guide.md",
+        "bytes": 1197,
+        "sha256": "3e677a207d06b0fcf68a68e4798041877d193754d210acc8a4d4836ad55717f3"
+      },
+      "acceptedEarlierChoices": [
+        "file",
+        "folder",
+        "app"
+      ]
+    },
+    {
+      "stateKey": "currentActionsKeyboardGuardedLaunch",
+      "phase": "signed-copy-and-profile-verified-unclaimed",
+      "issues": [
+        "tockteam-qwzg.8.9.31"
+      ],
+      "proof": {
+        "commit": "272df6303c8c4b8becd8c153a26539e8c755dcdb",
+        "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/proof.json",
+        "bytes": 5351,
+        "sha256": "62cc0de734515f469b159b2a032d2e8a82c1858acc6a7275f945940fccf7d967"
+      },
+      "binding": {
+        "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-keyboard-prepared-installation-config.json",
+        "bytes": 6359,
+        "sha256": "f2d54fdb31032ad1f4707fbe3e7bde0023b0cde993ebc64a29e3dfd926a55d79"
+      },
+      "title": "Actions Search on an Extended Display",
+      "copy": {
+        "stage": {
+          "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-installation-stage.json",
+          "bytes": 2065,
+          "sha256": "a843e9311bfeb195ffd387341df43ed0a4c87e7db5e84f9fa23450c453799c2c"
+        },
+        "prepared": {
+          "schema": "private-mac-installation-prepared-reference/v1",
+          "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DqcdGH/transition.noindex/prepared-installation.json",
+          "sha256": "4e2d4906691963826d0deae3a07977d6fad6eb2d447c0b3be8429e33f4ab7333",
+          "identity": {
+            "dev": 16777234,
+            "ino": 787626551,
+            "uid": 501,
+            "mode": 33152,
+            "size": 1519,
+            "mtimeMs": 1796458818056.0261,
+            "ctimeMs": 1796458818056.0261
+          }
+        },
+        "appPath": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DqcdGH/transition.noindex/Applications/TockTeam Desktop.app",
+        "appBundleSha256": "8d2cf933ef3a01fdc9f3b91b183c35f4df9a004510987b0a2348b5a8807b2c98",
+        "archiveSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+        "claimed": false
+      },
+      "extendedDisplayRequired": true
+    },
+    {
+      "stateKey": "currentCommandLinksOnDemand1B",
+      "phase": "signed-copy-rehearsal-verified",
+      "issues": [
+        "tockteam-qwzg.8.13.10"
+      ],
+      "proof": {
+        "commit": "8fe89604b45b3f0ad54283294f446f213e77ee50",
+        "path": ".beads/reports/2026-12-05-raycast-warm-command-link-copy-preparation/proof.json",
+        "bytes": 8427,
+        "sha256": "eaacf0e84dcbefc39c9085415823a806baf5d19b69be75129e460710234fb2ca"
+      },
+      "binding": {
+        "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/file-check-px6Inf/file-readiness.json",
+        "bytes": 1620,
+        "sha256": "3c33484eacdec7355be5b0c308140fc1e42f420a427bf7729547fee92d26f264"
+      },
+      "title": "Mac Command Links",
+      "launcherCopyPrepared": false,
+      "first": "closed-app link",
+      "second": "running-app link",
+      "warmRequiresVerifiedColdAndCleanup": true,
+      "validateWarmCopyBeforeFreshApproval": true
+    },
+    {
+      "stateKey": "currentFinderOnDemand1B",
+      "phase": "file-check-passed-live-approval-pending",
+      "issues": [
+        "tockteam-qwzg.8.34"
+      ],
+      "proof": {
+        "commit": "b3476f6a05b30f3f8b73fa8436105225d6cad784",
+        "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/proof.json",
+        "bytes": 7239,
+        "sha256": "92e9bd637f109af070c48cb9984d0c43e22695ff9873cfa1734205e3172e60d9"
+      },
+      "binding": {
+        "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/verified-finder-readiness.json",
+        "bytes": 3583,
+        "sha256": "2ba1ec2f26731b93aa61aed39f12c8df06223c3f9ef345851f0f393c2b4583ed"
+      },
+      "title": "Mac Finder Selection and Reveal",
+      "launcherCopyPrepared": false
+    },
+    {
+      "stateKey": "currentExternalOnDemand1B",
+      "phase": "file-check-passed-live-approval-pending",
+      "issues": [
+        "tockteam-qwzg.8.33",
+        "tockteam-qwzg.8.35"
+      ],
+      "proof": {
+        "commit": "b3476f6a05b30f3f8b73fa8436105225d6cad784",
+        "path": ".beads/reports/2026-12-05-raycast-current-native-receiver-readiness/proof.json",
+        "bytes": 7239,
+        "sha256": "92e9bd637f109af070c48cb9984d0c43e22695ff9873cfa1734205e3172e60d9"
+      },
+      "binding": {
+        "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/selection-paste/verified-external-readiness.json",
+        "bytes": 5770,
+        "sha256": "f37a961f0a495e18686e6a00344545138433dff350d3845fd2e06f1d5fd217f8"
+      },
+      "title": "Mac Selected Text and Paste",
+      "receivers": [
+        {
+          "purpose": "selection",
+          "prepared": {
+            "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/replacement-selection.noindex/prepared.json",
+            "bytes": 11009,
+            "sha256": "3c62d0566ade8759d605c53a18c9e9788d3b3864883d4231f2dabafdc7906266"
+          },
+          "app": "/private/tmp/raycast-packaged-desktop.noindex-L62FWf/owned-receiver/TockLauncher External Check.app",
+          "bundleId": "com.tockteam.ownedexternal.l62fwf",
+          "executable": "/private/tmp/raycast-packaged-desktop.noindex-L62FWf/owned-receiver/TockLauncher External Check.app/Contents/MacOS/Electron",
+          "executableBytes": 51936
+        },
+        {
+          "purpose": "paste",
+          "prepared": {
+            "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/replacement-paste.noindex/prepared.json",
+            "bytes": 11009,
+            "sha256": "bb535fd05e6c1309c36d154dad310a8b80ee52100cc95a7d29b3704e23293555"
+          },
+          "app": "/private/tmp/raycast-packaged-desktop.noindex-nlM9sl/owned-receiver/TockLauncher External Check.app",
+          "bundleId": "com.tockteam.ownedexternal.nlm9sl",
+          "executable": "/private/tmp/raycast-packaged-desktop.noindex-nlM9sl/owned-receiver/TockLauncher External Check.app/Contents/MacOS/Electron",
+          "executableBytes": 51936
+        }
+      ],
+      "clipboardReplacementRequiresApproval": true,
+      "stopBeforePasteIfSelectionPermissionDenied": true
+    }
+  ],
+  "other": [
+    {
+      "title": "Guarded Desktop Shortcuts",
+      "issues": [
+        "tockteam-qwzg.10.4.5"
+      ],
+      "prerequisite": "A connected guarded Extended Display tool and its supported native shortcut route."
+    },
+    {
+      "title": "Linear Cleanup",
+      "issues": [
+        "tockteam-qwzg.6.6"
+      ],
+      "proof": {
+        "commit": "83c3492ec3dc78cd8a62380fd88082061c1b58ef",
+        "path": ".beads/reports/2026-12-05-raycast-current-linear-offline/proof.json",
+        "bytes": 2613,
+        "sha256": "bf2ddac32b7016c399ce2d7eab56dd0104d2ea13e7212582c64d9d2dcb5ee3a9"
+      },
+      "prerequisite": "Evidence identifying the original September warning and authorized provider-side revocation evidence."
+    },
+    {
+      "title": "Compatibility Reviews and Release",
+      "issues": [
+        "tockteam-qwzg.8.4",
+        "tockteam-qwzg.8.5",
+        "tockteam-qwzg.7"
+      ],
+      "prerequisite": "Remaining live and provider results, fresh hosted installed reports including Linux rollback, and actual Mac signing and notarization.",
+      "baseline": {
+        "commit": "32f01ce59e6811c77a9e50c976c37986bf697ef2",
+        "path": ".beads/reports/2026-12-05-raycast-linux-baseline-eligibility/proof.json",
+        "bytes": 1701,
+        "sha256": "63c3969b293390022b9fac8fecfa4974940bff1c5c5c9645466612a5eb648ec2"
+      },
+      "gate": {
+        "commit": "6cdf4b7b749ac978390d62413073b77398b19902",
+        "path": ".beads/reports/2026-12-05-raycast-release-evidence-gate/proof.json",
+        "bytes": 4268,
+        "sha256": "c6765bff5df92ca70fa16ab4f44a388a7c01d591e114c50bcbddb85dc45e9d06"
+      }
+    }
+  ],
+  "hostedLookup": {
+    "path": ".beads/reports/2026-12-05-raycast-current-acceptance-handoff/evidence/hosted-readback.json",
+    "bytes": 315,
+    "sha256": "d1f808e567b4a5810553178aae84b07dae275eaed207f1c6e30076a501d358fb"
+  },
+  "observedCopiesUnclaimed": 4,
+  "verifiedReceivers": 2,
+  "liveIssueCount": 13,
+  "otherIssueCount": 5,
+  "itemsClosed": 0,
+  "wholeGoalComplete": false
+}
