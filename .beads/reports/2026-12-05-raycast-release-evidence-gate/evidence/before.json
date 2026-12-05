@@ -1,0 +1,22 @@
+{
+  "phase": "before",
+  "args": [
+    "--experimental-strip-types",
+    "--test",
+    "--test-reporter=tap",
+    "--test-name-pattern=tagged releases validate the package version|tagged releases require verified evidence|a baseline report cannot mark Linux rollback fully verified",
+    "tests/release-workflow.test.ts"
+  ],
+  "testExitCode": 1,
+  "tally": {
+    "tests": 3,
+    "pass": 0,
+    "fail": 3,
+    "skipped": 0
+  },
+  "sha256": {
+    ".github/workflows/release.yml": "7a8dd2f0bc0e56170a495e31ab4ba17464ae503ef058d0bef64297b3a7ab7fdb",
+    "scripts/ueli/installed-evidence.mjs": "c33778a9084e37dcf30b2ee9feb1d905fe84a8b154e1d2c65abcf1b703459fa4",
+    "tests/release-workflow.test.ts": "c71dee3c2bc152fbf3e59474108e5344e4512b5e9ddfde0daa069728ac4a9b5f"
+  }
+}

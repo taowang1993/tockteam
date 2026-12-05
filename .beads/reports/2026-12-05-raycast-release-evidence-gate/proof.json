@@ -1,0 +1,107 @@
+{
+  "schema": "tockteam-tagged-release-required-evidence-gate/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "tip": "8bda3a6a62219d576e1b887e2a7d08cd9eefd515",
+  "report": {
+    "path": ".beads/reports/2026-12-05-raycast-release-evidence-gate/report.md",
+    "bytes": 1528,
+    "sha256": "4a05e3c1e28e997505434588dcf491480635ab7d52e4b69173ba5631e784a8ea"
+  },
+  "checks": {
+    "before": {
+      "path": ".beads/reports/2026-12-05-raycast-release-evidence-gate/evidence/before.json",
+      "bytes": 769,
+      "sha256": "818bc91f810f238854c04588e2c924911295f970934471fbcd2614e91de59134"
+    },
+    "after": {
+      "path": ".beads/reports/2026-12-05-raycast-release-evidence-gate/evidence/after.json",
+      "bytes": 684,
+      "sha256": "d44fef77eeabad9110ab7bde8f4ca0d5cd2693235f49b91ff39661ba212fd7b3"
+    },
+    "cli": {
+      "path": ".beads/reports/2026-12-05-raycast-release-evidence-gate/evidence/cli-readback.json",
+      "bytes": 441,
+      "sha256": "7ce7ab3d4fd80ac0effed1ca2999cd2cc6663a428c10c413e642473f6868431c"
+    },
+    "typecheck": {
+      "path": ".beads/reports/2026-12-05-raycast-release-evidence-gate/evidence/typecheck.json",
+      "bytes": 405,
+      "sha256": "2646ca488ce8751eb54a90685d914740fe5437ee407cecd6f8b6d81966ce9bc6"
+    },
+    "beforeProcesses": {
+      "path": ".beads/reports/2026-12-05-raycast-release-evidence-gate/evidence/before-processes.json",
+      "bytes": 1414,
+      "sha256": "59e2d66b331221b56e72565a5a1af8a43bd0fc770750eecd0fc1a88592daef84"
+    },
+    "afterProcesses": {
+      "path": ".beads/reports/2026-12-05-raycast-release-evidence-gate/evidence/after-processes.json",
+      "bytes": 3490,
+      "sha256": "23c6298629c70109e38bcb255ef958e8d9aa1348b0de1ef408b3e7c0015e1e5d"
+    },
+    "cliProcesses": {
+      "path": ".beads/reports/2026-12-05-raycast-release-evidence-gate/evidence/cli-processes.json",
+      "bytes": 1833,
+      "sha256": "d735ef7fd284734f5de74067fe2556d5abd4d83806e537571baa0f8565058ab4"
+    },
+    "firstCliProcesses": {
+      "path": ".beads/reports/2026-12-05-raycast-release-evidence-gate/evidence/first-cli-processes.json",
+      "bytes": 1394,
+      "sha256": "8848b13e6154c5fd4b80ef004d32a13688c1d01e0033b17328204d4110494375"
+    },
+    "beforeTap": {
+      "archive": {
+        "path": ".beads/reports/2026-12-05-raycast-release-evidence-gate/evidence/before.tap.gz",
+        "bytes": 1592,
+        "sha256": "997d2ba4470bccb3911cc57f82446817561ba6029a86dfaba513b7c519045d19"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-release-evidence-gate.noindex-VRJGmt/before.tap",
+        "bytes": 6277,
+        "sha256": "9de4d511322b0d48cfaafe15fbaaf037ee079871cbcc2663f4dcdc6a2b3bd2ee"
+      }
+    },
+    "afterTap": {
+      "archive": {
+        "path": ".beads/reports/2026-12-05-raycast-release-evidence-gate/evidence/after.tap.gz",
+        "bytes": 1061,
+        "sha256": "a0eb642d2a52ba728de84d9877711542ac570a60d7263328452befac8b24c5fc"
+      },
+      "original": {
+        "path": "/private/var/tmp/tockteam-release-evidence-gate.noindex-VRJGmt/after-final.tap",
+        "bytes": 3986,
+        "sha256": "4a46095eb288b1c525b0dc2630e5d8c1b395b58396830b6431608187a0f93f10"
+      }
+    }
+  },
+  "changedFiles": {
+    "workflow": {
+      "path": ".github/workflows/release.yml",
+      "bytes": 7125,
+      "sha256": "1ad88d403910a90c2ec7e74e2c112a7704fc04d965b664c436567a6959b789e3"
+    },
+    "audit": {
+      "path": "scripts/ueli/installed-evidence.mjs",
+      "bytes": 24753,
+      "sha256": "1183d93f02118b3cc4be151fecdd8db07132488e11c27c9027ea0cf2aab11042"
+    },
+    "declaration": {
+      "path": "scripts/ueli/installed-evidence.d.mts",
+      "bytes": 861,
+      "sha256": "d74d86fec80452d812780fe11a408980c8c81099c0d647cdb843e48049710a5f"
+    },
+    "test": {
+      "path": "tests/release-workflow.test.ts",
+      "bytes": 17579,
+      "sha256": "c71dee3c2bc152fbf3e59474108e5344e4512b5e9ddfde0daa069728ac4a9b5f"
+    }
+  },
+  "regressionsReproduced": 3,
+  "focusedTestsPassed": 18,
+  "requiredRows": 27,
+  "localLinuxRollbackProofRequired": true,
+  "currentEvidenceFreshnessVerified": false,
+  "oversizedGitDiffReadSuccessfully": true,
+  "taggedReleaseRunStarted": false,
+  "hostedRunStarted": false,
+  "wholeGoalComplete": false
+}

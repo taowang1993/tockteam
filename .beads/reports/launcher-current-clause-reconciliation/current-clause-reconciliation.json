@@ -8137,6 +8137,21 @@
       ],
       "observation": "The current signed archive, first-party keyboard fixture and 17,846 protected files matched. The prepared app stayed closed.",
       "limit": "The iPad keyboard, Calendar and focus checks remain pending."
+    },
+    "tagged-release-complete-installed-evidence-gate": {
+      "sourceRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "tier": "verified-workflow-configuration",
+      "status": "tested-offline",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-release-evidence-gate/proof.json",
+        "bytes": 4268,
+        "sha256": "c6765bff5df92ca70fa16ab4f44a388a7c01d591e114c50bcbddb85dc45e9d06"
+      },
+      "clauses": [
+        129
+      ],
+      "observation": "The tagged release rejects missing or partial installed evidence and Linux baseline-only rollback. The real freshness scan enumerated the candidate’s changed files.",
+      "limit": "Current hosted install, rollback, human, and distribution acceptance remain open."
     }
   },
   "clauses": [
@@ -18129,7 +18144,8 @@
         "current-artwork-full-build-installed-matrix",
         "current-d7d9-release-acceptance-index",
         "current-artwork-warning-installed-matrix",
-        "current-artwork-warning-release-readback"
+        "current-artwork-warning-release-readback",
+        "tagged-release-complete-installed-evidence-gate"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

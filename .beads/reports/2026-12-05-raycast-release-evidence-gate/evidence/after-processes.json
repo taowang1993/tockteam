@@ -1,0 +1,129 @@
+{
+  "phase": "tagged-evidence-test-final",
+  "configDigest": "d18ebd6c67671962c1f5d71ee88b604e1f15a20fdcab15978bd40066e4c4a92a",
+  "worker": "/private/var/tmp/tockteam-release-evidence-gate.noindex-VRJGmt/run-final-audit-evidence-tests.mjs",
+  "workerSha256": "3cdf7648936f4671cdc841e0101997cfeac60b3aef4df02cc6ed893f30523d08",
+  "arguments": [
+    "after-final"
+  ],
+  "started": "2026-12-05T10:18:46.106Z",
+  "ended": "2026-12-05T10:18:48.778Z",
+  "folder": "/private/var/tmp/tockteam-release-evidence-gate.noindex-VRJGmt/run-tagged-evidence-test-final-odfmsA",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-LgnTz1",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 14,
+  "actors": [
+    {
+      "pid": 51707,
+      "ppid": 51688,
+      "pgid": 51707,
+      "start": "Sat Dec  5 18:18:46 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 51712,
+      "ppid": 51707,
+      "pgid": 51707,
+      "start": "Sat Dec  5 18:18:46 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 51713,
+      "ppid": 51712,
+      "pgid": 51707,
+      "start": "Sat Dec  5 18:18:46 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 51716,
+      "ppid": 51712,
+      "pgid": 51707,
+      "start": "Sat Dec  5 18:18:46 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 51717,
+      "ppid": 51713,
+      "pgid": 51707,
+      "start": "Sat Dec  5 18:18:46 2026",
+      "program": "/bin/bash"
+    },
+    {
+      "pid": 51718,
+      "ppid": 51717,
+      "pgid": 51707,
+      "start": "Sat Dec  5 18:18:46 2026",
+      "program": "/usr/bin/env"
+    },
+    {
+      "pid": 51733,
+      "ppid": 51716,
+      "pgid": 51707,
+      "start": "Sat Dec  5 18:18:46 2026",
+      "program": "/bin/bash"
+    },
+    {
+      "pid": 51736,
+      "ppid": 51733,
+      "pgid": 51707,
+      "start": "Sat Dec  5 18:18:46 2026",
+      "program": "/bin/sh"
+    },
+    {
+      "pid": 51764,
+      "ppid": 51713,
+      "pgid": 51707,
+      "start": "Sat Dec  5 18:18:47 2026",
+      "program": "/bin/bash"
+    },
+    {
+      "pid": 51765,
+      "ppid": 51764,
+      "pgid": 51707,
+      "start": "Sat Dec  5 18:18:47 2026",
+      "program": "/usr/bin/env"
+    },
+    {
+      "pid": 51790,
+      "ppid": 51713,
+      "pgid": 51707,
+      "start": "Sat Dec  5 18:18:48 2026",
+      "program": "/bin/bash"
+    },
+    {
+      "pid": 51791,
+      "ppid": 51790,
+      "pgid": 51707,
+      "start": "Sat Dec  5 18:18:48 2026",
+      "program": "/usr/bin/env"
+    },
+    {
+      "pid": 51794,
+      "ppid": 51790,
+      "pgid": 51707,
+      "start": "Sat Dec  5 18:18:48 2026",
+      "program": "(bash)"
+    },
+    {
+      "pid": 51795,
+      "ppid": 51794,
+      "pgid": 51707,
+      "start": "Sat Dec  5 18:18:48 2026",
+      "program": "(node)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-evidence-gate.noindex-VRJGmt/run-tagged-evidence-test-final-odfmsA/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-evidence-gate.noindex-VRJGmt/run-tagged-evidence-test-final-odfmsA/stderr.log"
+}

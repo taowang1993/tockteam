@@ -1,0 +1,36 @@
+{
+  "phase": "tagged-evidence-cli-check",
+  "configDigest": "4436d7bfb65ada4b5593eb543cec2fb1e03b0cf87a5fd34a7ec09715398e11ed",
+  "worker": "/private/var/tmp/tockteam-release-evidence-gate.noindex-VRJGmt/verify-actual-audit-command.mjs",
+  "workerSha256": "a30543e8fd0e4e78b22fad993aca736007b27f5c94b3bc43ac5933f900670a0a",
+  "arguments": [],
+  "started": "2026-12-05T10:16:26.443Z",
+  "ended": "2026-12-05T10:16:26.777Z",
+  "folder": "/private/var/tmp/tockteam-release-evidence-gate.noindex-VRJGmt/run-tagged-evidence-cli-check-xEf7M6",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-zIqGrj",
+  "privateTmpRemoved": false,
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 51497,
+      "ppid": 51488,
+      "pgid": 51497,
+      "start": "Sat Dec  5 18:16:26 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-evidence-gate.noindex-VRJGmt/run-tagged-evidence-cli-check-xEf7M6/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-evidence-gate.noindex-VRJGmt/run-tagged-evidence-cli-check-xEf7M6/stderr.log"
+}

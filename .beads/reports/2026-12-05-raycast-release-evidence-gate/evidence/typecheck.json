@@ -1,0 +1,22 @@
+{
+  "compiler": "Version 6.0.3",
+  "firstExit": 2,
+  "firstFixtureMissingImports": true,
+  "finalExit": 0,
+  "checked": [
+    "tests/release-workflow.test.ts",
+    "scripts/ueli/installed-evidence.d.mts"
+  ],
+  "args": [
+    "--noEmit",
+    "--strict",
+    "--skipLibCheck",
+    "--types",
+    "node",
+    "--allowImportingTsExtensions",
+    "--module",
+    "NodeNext",
+    "--target",
+    "ES2024"
+  ]
+}

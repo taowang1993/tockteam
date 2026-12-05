@@ -1,0 +1,17 @@
+{
+  "pnpmVersion": "12.23.0",
+  "command": [
+    "audit:installed-evidence",
+    "--release"
+  ],
+  "draftExit": 0,
+  "releaseExit": 1,
+  "unresolvedRowsRejected": 27,
+  "recordedCompleteRowsVerified": 27,
+  "candidateFreshnessStillFailed": true,
+  "candidate": "8bda3a6a62219d576e1b887e2a7d08cd9eefd515",
+  "gitChangeListBytes": 1922127,
+  "changedPaths": 20420,
+  "actualArtifactInstalled": false,
+  "actualHostedWorkflowStarted": false
+}

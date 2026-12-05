@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { test } from 'node:test'
-import { fileURLToPath } from 'node:url'
+import { test, type TestContext } from 'node:test'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { LAUNCHER_CSP } from '../src/launcher-security.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -106,7 +108,7 @@ test('tagged releases validate the package version and launcher audits before pa
   for (const command of [
     'pnpm test:ueli-package-feasibility',
     'pnpm audit:ueli-package-feasibility',
-    'pnpm audit:installed-evidence',
+    'pnpm audit:installed-evidence --release',
   ]) assert.match(validate, new RegExp(command.replaceAll('.', '\\.'), 'u'))
   assert.ok(workflow.indexOf('  validate:') < workflow.indexOf('  package:'))
   assert.ok(workflow.indexOf(validateTag) < workflow.indexOf('  package:'))
@@ -115,6 +117,103 @@ test('tagged releases validate the package version and launcher audits before pa
   assert.match(workflow, /launcher-package-smoke:[\s\S]*run: pnpm test:launcher:packaged/u)
   assert.match(workflow, /node scripts\/check-release-version\.mjs --tag "\$GITHUB_REF_NAME" --artifact dist\/release-package\.json/u)
   assert.match(workflow, /publish:\n    name:[\s\S]*needs: \[package, launcher-package-smoke\]/u)
+})
+
+function installEvidenceFixture(t: TestContext) {
+  const directory = mkdtempSync(join(tmpdir(), 'tockteam-release-evidence-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  for (const path of [
+    '.agents/references/architecture.md',
+    '.agents/references/usage.md',
+    '.github/workflows/tocklauncher-installed.yml',
+    'scripts/check-installed-report.mjs',
+    'scripts/path-identity.mjs',
+    'scripts/ueli/installed-evidence.mjs',
+    'src/launcher-security.ts',
+  ]) {
+    const destination = join(directory, path)
+    mkdirSync(dirname(destination), { recursive: true })
+    copyFileSync(join(root, path), destination)
+  }
+  const catalogPath = 'scripts/ueli/installed-evidence-catalog.json'
+  const catalog = JSON.parse(readFileSync(join(root, catalogPath), 'utf8'))
+  for (const row of catalog.rows) {
+    row.state = 'workflow-required'
+    row.evidence = null
+  }
+  return { catalog, directory, catalogPath: join(directory, catalogPath), auditPath: join(directory, 'scripts/ueli/installed-evidence.mjs') }
+}
+
+test('tagged releases require verified evidence for all required rows', async t => {
+  const { catalog, directory, catalogPath, auditPath } = installEvidenceFixture(t)
+  writeFileSync(catalogPath, JSON.stringify(catalog))
+  const audit = (...options: string[]) => spawnSync(process.execPath, [auditPath, ...options], { cwd: directory, encoding: 'utf8' })
+  const draft = audit()
+  assert.equal(draft.status, 0, draft.stderr)
+  const release = audit('--release')
+  assert.equal(release.status, 1, release.stdout + release.stderr)
+  assert.match(release.stderr, /release requires verified installed evidence: macOS:artifact-build \(workflow-required\)/u)
+  assert.match(release.stderr, /release requires verified installed evidence: Linux:reinstall-rollback-cleanup \(workflow-required\)/u)
+  const { inspectInstalledEvidenceCatalog } = await import(pathToFileURL(auditPath).href)
+  const reference = 'scripts/ueli/evidence/installed-linux.json'
+  const contents = readFileSync(join(root, reference))
+  const linux = JSON.parse(contents.toString())
+  mkdirSync(dirname(join(directory, reference)), { recursive: true })
+  writeFileSync(join(directory, reference), contents)
+  const rollback = catalog.rows.find(({ id }: { id: string }) => id === 'Linux:reinstall-rollback-cleanup')
+  rollback.state = 'partially-verified'
+  rollback.evidence = {
+    kind: 'checked-in-report', platform: 'linux', commit: linux.sourceCommit,
+    version: linux.version, identity: linux.appId, result: linux.result, reference,
+    reportSha256: createHash('sha256').update(contents).digest('hex'),
+  }
+  assert.deepEqual(inspectInstalledEvidenceCatalog(catalog).failures, [])
+  assert.ok(inspectInstalledEvidenceCatalog(catalog, { requireComplete: true }).failures.includes(
+    'release requires verified installed evidence: Linux:reinstall-rollback-cleanup (partially-verified)',
+  ))
+  rollback.state = 'hosted-verified'
+  assert.ok(!inspectInstalledEvidenceCatalog(catalog, { requireComplete: true }).failures.some(
+    (diagnostic: string) => diagnostic.includes('Linux:reinstall-rollback-cleanup'),
+  ))
+})
+
+test('a baseline report cannot mark Linux rollback fully verified', async t => {
+  const { catalog, directory, auditPath } = installEvidenceFixture(t)
+  const { inspectInstalledEvidenceCatalog } = await import(pathToFileURL(auditPath).href)
+  const linux = JSON.parse(readFileSync(join(root, 'scripts/ueli/evidence/installed-linux.json'), 'utf8'))
+  linux.sourceCommit = 'a'.repeat(40)
+  const { deb, appImage } = linux.installed
+  for (const inventory of [deb.package, deb.reinstall.package, deb.rollback.recovered.package, appImage.package]) {
+    inventory.assetCount = 66
+  }
+  for (const renderer of [deb.renderer, appImage.renderer]) renderer.launcher.csp = LAUNCHER_CSP
+  const recovery = deb.rollback
+  const reference = 'scripts/ueli/evidence/fixture-linux.json'
+  mkdirSync(dirname(join(directory, reference)), { recursive: true })
+  const row = catalog.rows.find(({ id }: { id: string }) => id === 'Linux:reinstall-rollback-cleanup')
+  const record = (report: unknown) => {
+    const bytes = JSON.stringify(report)
+    writeFileSync(join(directory, reference), bytes)
+    row.evidence = {
+      kind: 'checked-in-report', platform: 'linux', commit: linux.sourceCommit,
+      version: linux.version, identity: linux.appId, result: linux.result, reference,
+      reportSha256: createHash('sha256').update(bytes).digest('hex'),
+    }
+  }
+  deb.rollback = { state: 'workflow-required' }
+  record(linux)
+  row.state = 'partially-verified'
+  assert.deepEqual(inspectInstalledEvidenceCatalog(catalog).failures, [])
+  for (const state of ['hosted-verified', 'local-verified']) {
+    row.state = state
+    assert.deepEqual(inspectInstalledEvidenceCatalog(catalog).failures, ['Linux rollback row lacks prior-package recovery evidence'])
+  }
+  deb.rollback = { ...recovery, state: 'workflow-required' }
+  record(linux)
+  assert.deepEqual(inspectInstalledEvidenceCatalog(catalog).failures, ['Linux rollback row lacks prior-package recovery evidence'])
+  deb.rollback = recovery
+  record(linux)
+  assert.deepEqual(inspectInstalledEvidenceCatalog(catalog).failures, [])
 })
 
 test('tagged releases build and upload both TUI archive formats', () => {

@@ -1,0 +1,23 @@
+{
+  "phase": "after-final",
+  "args": [
+    "--experimental-strip-types",
+    "--test",
+    "--test-reporter=tap",
+    "tests/release-workflow.test.ts",
+    "tests/release-version.test.ts",
+    "tests/installed-baseline-run.test.mjs"
+  ],
+  "testExitCode": 0,
+  "tally": {
+    "tests": 18,
+    "pass": 18,
+    "fail": 0,
+    "skipped": 0
+  },
+  "sha256": {
+    ".github/workflows/release.yml": "1ad88d403910a90c2ec7e74e2c112a7704fc04d965b664c436567a6959b789e3",
+    "scripts/ueli/installed-evidence.mjs": "1183d93f02118b3cc4be151fecdd8db07132488e11c27c9027ea0cf2aab11042",
+    "tests/release-workflow.test.ts": "c71dee3c2bc152fbf3e59474108e5344e4512b5e9ddfde0daa069728ac4a9b5f"
+  }
+}
