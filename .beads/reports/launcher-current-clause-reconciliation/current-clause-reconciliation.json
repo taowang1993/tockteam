@@ -8120,6 +8120,23 @@
       ],
       "observation": "The tagged macOS workflows select the existing Developer ID configuration for arm64 and x64. All 22 focused tests passed.",
       "limit": "An authorized hosted build, Apple signatures and the stapled tickets remain pending."
+    },
+    "current-1b-ipad-keyboard-preparation": {
+      "sourceRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "tier": "verified-file-preparation",
+      "status": "ready-for-live-acceptance",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-current-ipad-standby/proof.json",
+        "bytes": 4146,
+        "sha256": "cc2af4c2cefcb45568c2711acaab7888f28bdd8681d3224a00ffa8f6f4f1948a"
+      },
+      "clauses": [
+        29,
+        30,
+        42
+      ],
+      "observation": "The current signed archive, first-party keyboard fixture and 17,846 protected files matched. The prepared app stayed closed.",
+      "limit": "The iPad keyboard, Calendar and focus checks remain pending."
     }
   },
   "clauses": [
@@ -10160,7 +10177,8 @@
         "action-date-popup-button-placement",
         "signed-action-date-buttons-e52fc640",
         "installed-action-date-buttons-e52fc640",
-        "current-e52-ipad-keyboard-preparation"
+        "current-e52-ipad-keyboard-preparation",
+        "current-1b-ipad-keyboard-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10256,7 +10274,8 @@
         "action-date-popup-button-placement",
         "signed-action-date-buttons-e52fc640",
         "installed-action-date-buttons-e52fc640",
-        "current-e52-ipad-keyboard-preparation"
+        "current-e52-ipad-keyboard-preparation",
+        "current-1b-ipad-keyboard-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -11118,7 +11137,8 @@
         "action-date-popup-button-placement",
         "signed-action-date-buttons-e52fc640",
         "installed-action-date-buttons-e52fc640",
-        "current-e52-ipad-keyboard-preparation"
+        "current-e52-ipad-keyboard-preparation",
+        "current-1b-ipad-keyboard-preparation"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

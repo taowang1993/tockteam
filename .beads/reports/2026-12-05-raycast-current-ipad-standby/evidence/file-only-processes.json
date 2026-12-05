@@ -1,0 +1,89 @@
+{
+  "phase": "verify-current-ipad-standby",
+  "configDigest": "b929b074358a1149fc72de945505ef108b73f723005905865e7a4c3046351b4e",
+  "worker": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/verify-and-bind-ipad-standby.mjs",
+  "workerSha256": "f7a5786c3fb05c424e258738e22b9dd5b539e3314b9a812d440fe76ce39bd68c",
+  "arguments": [
+    "55c36e808434faa1d7bf2f1c8b20296e0a195804ec368e45de8f9e1134f5d1cf",
+    "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/run-prepare-ipad-current-release-stage-jMVmmp/session.json",
+    "54f195b398e1b84f0c8f5cff4c8f6e6a2fafadfed7de7fe0e6874b0bd94706d1"
+  ],
+  "started": "2026-12-05T10:08:38.691Z",
+  "ended": "2026-12-05T10:09:13.803Z",
+  "folder": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/run-verify-current-ipad-standby-Y7zSlQ",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-qacXmw",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 8,
+  "actors": [
+    {
+      "pid": 50288,
+      "ppid": 50279,
+      "pgid": 50288,
+      "start": "Sat Dec  5 18:08:38 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 50291,
+      "ppid": 50288,
+      "pgid": 50288,
+      "start": "Sat Dec  5 18:08:38 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 50298,
+      "ppid": 50291,
+      "pgid": 50288,
+      "start": "Sat Dec  5 18:08:39 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 50324,
+      "ppid": 50291,
+      "pgid": 50288,
+      "start": "Sat Dec  5 18:08:42 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 50550,
+      "ppid": 50288,
+      "pgid": 50288,
+      "start": "Sat Dec  5 18:09:08 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 50552,
+      "ppid": 50550,
+      "pgid": 50288,
+      "start": "Sat Dec  5 18:09:09 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 50561,
+      "ppid": 50550,
+      "pgid": 50288,
+      "start": "Sat Dec  5 18:09:09 2026",
+      "program": "/usr/sbin/system_profiler"
+    },
+    {
+      "pid": 50562,
+      "ppid": 50561,
+      "pgid": 50562,
+      "start": "Sat Dec  5 18:09:09 2026",
+      "program": "/usr/sbin/system_profiler"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/run-verify-current-ipad-standby-Y7zSlQ/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/run-verify-current-ipad-standby-Y7zSlQ/stderr.log"
+}

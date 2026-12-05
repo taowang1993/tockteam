@@ -1,0 +1,109 @@
+{
+  "schema": "tockteam-current-signed-ipad-standby/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "previousProduct": "e52fc640017c410c764074b07173d201e064237b",
+  "report": {
+    "path": ".beads/reports/2026-12-05-raycast-current-ipad-standby/report.md",
+    "bytes": 916,
+    "sha256": "5f35898ee939373c7896dd1b338f93ca7308de989cf36edeb6c54851c67b972a"
+  },
+  "guide": {
+    "path": ".beads/reports/2026-12-05-raycast-current-ipad-standby/operator-guide.md",
+    "bytes": 2280,
+    "sha256": "d05dd69a9e1f1cbf67193d8db3f80cf1c04f94ab05884721b019822304b51fe2"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "bytes": 4058,
+    "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+  },
+  "archiveSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+  "detachedBundleId": "dev.tockteam.launcher.matrix.09269578bdcd",
+  "processEvidence": {
+    "detached": {
+      "path": ".beads/reports/2026-12-05-raycast-current-ipad-standby/evidence/detached-processes.json",
+      "bytes": 7478,
+      "sha256": "d1a17e80ecd2aac727293238ec0ba82726a7b9665c1e0f5d087fe2e1dbc3b781"
+    },
+    "stage": {
+      "path": ".beads/reports/2026-12-05-raycast-current-ipad-standby/evidence/stage-processes.json",
+      "bytes": 3039,
+      "sha256": "54f195b398e1b84f0c8f5cff4c8f6e6a2fafadfed7de7fe0e6874b0bd94706d1"
+    },
+    "fileOnly": {
+      "path": ".beads/reports/2026-12-05-raycast-current-ipad-standby/evidence/file-only-processes.json",
+      "bytes": 2861,
+      "sha256": "f44493ec4d2ab3adfe187a3cc7dbeb7182fcc52ef6195b0b3107eda69b1b9108"
+    }
+  },
+  "filesEvidence": {
+    "stage": {
+      "path": ".beads/reports/2026-12-05-raycast-current-ipad-standby/evidence/stage.json",
+      "bytes": 6605,
+      "sha256": "4bb689a87b9b54540c28933a975c061383cab08b78b22a79fc4f46eb1146c674"
+    },
+    "launcher": {
+      "path": ".beads/reports/2026-12-05-raycast-current-ipad-standby/evidence/file-only-launch.json",
+      "bytes": 2093,
+      "sha256": "3f5af9cba336a7591ee639402560078614f9445fb055bd58eade052b8733f9f7"
+    },
+    "binding": {
+      "path": ".beads/reports/2026-12-05-raycast-current-ipad-standby/evidence/ready-binding.json",
+      "bytes": 3784,
+      "sha256": "fd8d9a52b38b5d25083637795f2bd556c9b5e7dce652d0eb0d11385560cca3cc"
+    },
+    "config": {
+      "path": ".beads/reports/2026-12-05-raycast-current-ipad-standby/evidence/launch-config.json",
+      "bytes": 5559,
+      "sha256": "362b06420edde8d4f7a3a8e47e1da5851190d89d92c01ebef59a929e8d422745"
+    },
+    "package": {
+      "path": ".beads/reports/2026-12-05-raycast-current-ipad-standby/evidence/isolated-package.json",
+      "bytes": 2982,
+      "sha256": "d659e80a40d4796de50daa7d92470bded06ab91790a259b30ae9362e12973b2d"
+    },
+    "detachment": {
+      "path": ".beads/reports/2026-12-05-raycast-current-ipad-standby/evidence/detachment-readback.json",
+      "bytes": 19818,
+      "sha256": "22d41969e0d9dbf3d7779a5dea13d19b4beacb473bacfec8273e053bdb0dcbb6"
+    }
+  },
+  "protectedFiles": 17846,
+  "refusals": [
+    {
+      "label": "missing fresh approval receipt",
+      "status": 1,
+      "message": "Run mode requires a fresh scoped approval receipt and digest"
+    },
+    {
+      "label": "superseded configuration digest",
+      "status": 1,
+      "message": "Require the current prepared keyboard configuration"
+    }
+  ],
+  "carriedForward": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "approvedChoiceCount": 9,
+  "physicalFocusVerified": false,
+  "nativeCalendarVerified": false,
+  "spokenAnnouncementsVerified": false,
+  "appLaunched": false,
+  "copyClaimed": false,
+  "freshForegroundApprovalRequired": true,
+  "previousStagedCopyPreserved": true,
+  "wholeGoalComplete": false,
+  "observedActorsRetired": 58
+}

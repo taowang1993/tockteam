@@ -1,0 +1,102 @@
+{
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "stage": {
+    "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/verified-stage.json",
+    "bytes": 6605,
+    "sha256": "4bb689a87b9b54540c28933a975c061383cab08b78b22a79fc4f46eb1146c674"
+  },
+  "manifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rjxYQI/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "ba4dc3fab3cd41fa190399dc01c50b5082ce06bf6f900920257a8019825bf30b"
+  },
+  "config": {
+    "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/keyboard-live-config-extended-display.json",
+    "bytes": 5559,
+    "sha256": "362b06420edde8d4f7a3a8e47e1da5851190d89d92c01ebef59a929e8d422745"
+  },
+  "supervisor": {
+    "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/supervise-combined-ipad-extended-display.mjs",
+    "bytes": 16440,
+    "sha256": "0efebcdedfe9b08047c7f01cd6eb9ecca7ddabb63269b342377ec2732da908aa"
+  },
+  "guide": {
+    "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/keyboard-focus-on-ipad.md",
+    "bytes": 2280,
+    "sha256": "d05dd69a9e1f1cbf67193d8db3f80cf1c04f94ab05884721b019822304b51fe2"
+  },
+  "hardware": {
+    "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/keyboard-sidecar-readiness.mjs",
+    "bytes": 1099,
+    "sha256": "c7845eb6cbc7659068352f0b45a612a91224ea34a451f48dd37c7de550c7b22c"
+  },
+  "approval": {
+    "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/keyboard-operator-approval.mjs",
+    "bytes": 1989,
+    "sha256": "4e0705dccb6182009c630444f5c076554a70c89aac11686f3af8a518d6d33f55"
+  },
+  "detachment": {
+    "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/detached/detached-readback.json",
+    "bytes": 19818,
+    "sha256": "22d41969e0d9dbf3d7779a5dea13d19b4beacb473bacfec8273e053bdb0dcbb6"
+  },
+  "sourcePackage": {
+    "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/detached/package-result.json",
+    "bytes": 2982,
+    "sha256": "d659e80a40d4796de50daa7d92470bded06ab91790a259b30ae9362e12973b2d"
+  },
+  "packagePreparation": {
+    "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/run-prepare-current-ipad-detached-UzTn6I/session.json",
+    "bytes": 7478,
+    "sha256": "d1a17e80ecd2aac727293238ec0ba82726a7b9665c1e0f5d087fe2e1dbc3b781"
+  },
+  "stageMonitor": {
+    "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/run-prepare-ipad-current-release-stage-jMVmmp/session.json",
+    "bytes": 3039,
+    "sha256": "54f195b398e1b84f0c8f5cff4c8f6e6a2fafadfed7de7fe0e6874b0bd94706d1"
+  },
+  "pinnedProtectedFiles": 17846,
+  "sidecarNames": [
+    "Sidecar Display",
+    "Sidecar Display (AirPlay)"
+  ],
+  "earlierStagePreserved": true,
+  "approvalRequired": true,
+  "appSpawned": false,
+  "claimed": false,
+  "physicalKeyboardObserved": false,
+  "spokenVoiceOverObserved": false,
+  "carriedForward": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "operatorWindowMs": 2700000,
+  "refusals": [
+    {
+      "label": "missing fresh approval receipt",
+      "status": 1,
+      "message": "Run mode requires a fresh scoped approval receipt and digest"
+    },
+    {
+      "label": "superseded configuration digest",
+      "status": 1,
+      "message": "Require the current prepared keyboard configuration"
+    }
+  ],
+  "actualSidecarAtVerification": {
+    "name": "Sidecar Display",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  }
+}
