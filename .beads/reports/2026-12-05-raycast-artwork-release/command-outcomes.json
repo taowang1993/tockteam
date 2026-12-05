@@ -1,0 +1,200 @@
+[
+  {
+    "phase": "artwork-release-source-preparation",
+    "exitCode": 0,
+    "actorsRetired": 52,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/artwork-release-source-preparation-session.json",
+      "bytes": 8743,
+      "sha256": "813a7f1f7a820b54cf7f8606019c35a8348452aca6906ad5b94a1134feb50047"
+    }
+  },
+  {
+    "phase": "artwork-release-build",
+    "exitCode": 0,
+    "actorsRetired": 42,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/artwork-release-build-session.json",
+      "bytes": 9057,
+      "sha256": "37b3d515fe065a5c0792fd42a889162e647ff91d5753f5d2123b84dd2e5499c1"
+    }
+  },
+  {
+    "phase": "artwork-release-suite-preflight",
+    "exitCode": 0,
+    "actorsRetired": 1,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/artwork-release-suite-preflight-session.json",
+      "bytes": 1412,
+      "sha256": "d033bae467d206b120892aadf9ed21efebab1dceefbd0ec13c972b8cb1f19ea0"
+    }
+  },
+  {
+    "phase": "current-release-source-suite",
+    "exitCode": 1,
+    "actorsRetired": 4422,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/current-release-source-suite-session.json",
+      "bytes": 802157,
+      "sha256": "062c599a3999c2e67519abad26330226fbcd9b4346b0ac220c86bc98676267c5"
+    }
+  },
+  {
+    "phase": "current-release-checkout-controls",
+    "exitCode": 0,
+    "actorsRetired": 20,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/current-release-checkout-controls-session.json",
+      "bytes": 5110,
+      "sha256": "b72755e64218f4da82c129129d14af12f0c83ee8e54950265191133023cf0451"
+    }
+  },
+  {
+    "phase": "artwork-release-source-reconciliation",
+    "exitCode": 0,
+    "actorsRetired": 1,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/artwork-release-source-reconciliation-session.json",
+      "bytes": 1829,
+      "sha256": "89467c2a531176b07bf9d38051e8dc310e615d3f9fbb7a481224281dbfb687a9"
+    }
+  },
+  {
+    "phase": "artwork-release-sign-retry",
+    "exitCode": 0,
+    "actorsRetired": 5,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/artwork-release-sign-retry-session.json",
+      "bytes": 2000,
+      "sha256": "55fd4e4fa47d445148c3fd5b3fdb642ab080204cc1cf4455ac7b9d63b819d308"
+    }
+  },
+  {
+    "phase": "artwork-release-notices",
+    "exitCode": 0,
+    "actorsRetired": 3,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/artwork-release-notices-session.json",
+      "bytes": 1764,
+      "sha256": "30df2ba22fdce814d45bb3ddc15d143ccd467838efad84a5467539edb29b5857"
+    }
+  },
+  {
+    "phase": "artwork-release-citations-review",
+    "exitCode": 0,
+    "actorsRetired": 42,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/artwork-release-citations-review-session.json",
+      "bytes": 7289,
+      "sha256": "05aa18a1236291ea3e268c8c122866eca838ab0c6796445a7ff6b92d03d87a15"
+    }
+  },
+  {
+    "phase": "artwork-release-signed-browser",
+    "exitCode": 0,
+    "actorsRetired": 7,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/artwork-release-signed-browser-session.json",
+      "bytes": 2333,
+      "sha256": "31a9c820ebacd1ad68bb5ea09d62216dc26635f913321c224fef532cefa53acf"
+    }
+  },
+  {
+    "phase": "current-release-opt-in-core",
+    "exitCode": 0,
+    "actorsRetired": 92,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/current-release-opt-in-core-session.json",
+      "bytes": 18396,
+      "sha256": "1a8c8ab968dcfdd4a2f3fd7b0b36a2d4a9508153ab00c45d1fbd6f5129f171a0"
+    }
+  },
+  {
+    "phase": "current-release-opt-in-local",
+    "exitCode": 0,
+    "actorsRetired": 101,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/current-release-opt-in-local-session.json",
+      "bytes": 15978,
+      "sha256": "7c5d99dbdd6e33a8ca2820d857bd521854487af27cfa17e5c1b13c34f8154e5e"
+    }
+  },
+  {
+    "phase": "current-release-opt-in-artwork",
+    "exitCode": 0,
+    "actorsRetired": 33,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/current-release-opt-in-artwork-session.json",
+      "bytes": 7495,
+      "sha256": "9df4bf8ab78e1b958975f5bcb4dfe81fda77923abba5c531a3df2822e20169c2"
+    }
+  },
+  {
+    "phase": "current-release-opt-in-bundled",
+    "exitCode": 0,
+    "actorsRetired": 15,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/current-release-opt-in-bundled-session.json",
+      "bytes": 3933,
+      "sha256": "273f9f16e907fea0295b28541f6e6327f00ef50f2eb9e56cf435195c867a5d34"
+    }
+  },
+  {
+    "phase": "artwork-release-quick-stage",
+    "exitCode": 0,
+    "actorsRetired": 3,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/artwork-release-quick-stage-session.json",
+      "bytes": 1866,
+      "sha256": "4d084e9aae189c6cf086f4d35c4d7e2c6adc9bb5bca2cf3d64551748092937c1"
+    }
+  },
+  {
+    "phase": "artwork-release-opt-in-readback",
+    "exitCode": 0,
+    "actorsRetired": 2,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/artwork-release-opt-in-readback-session.json",
+      "bytes": 1693,
+      "sha256": "01eb8469859e3e1b0a7a8aae6f9893c09145bfa33e3d70fb06d39816bd942546"
+    }
+  },
+  {
+    "phase": "artwork-release-cited-cases",
+    "exitCode": 0,
+    "actorsRetired": 1,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/artwork-release-cited-cases-session.json",
+      "bytes": 1633,
+      "sha256": "e93a2dcfeac918f669366081a9fb02e6ff5fc76009055a653de6f71b9cea05c4"
+    }
+  },
+  {
+    "phase": "artwork-release-package-stage-match",
+    "exitCode": 0,
+    "actorsRetired": 1,
+    "privateTmpRemoved": true,
+    "record": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/artwork-release-package-stage-match-session.json",
+      "bytes": 1774,
+      "sha256": "7fb97b3b13447ef1f924737ebb0da930a523211878f318c1114c2d637bcb9f1c"
+    }
+  }
+]

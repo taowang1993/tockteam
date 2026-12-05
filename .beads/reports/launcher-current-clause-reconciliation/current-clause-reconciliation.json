@@ -7930,6 +7930,25 @@
       },
       "observation": "126 focused cases, TypeScript and nine Chromium positions with actual decode failures verified recovery, accessible fallbacks and retained focus.",
       "limit": "Current Mac packaging and live acceptance remain open."
+    },
+    "current-artwork-recovery-mac-release": {
+      "sourceRevision": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+      "clauses": [
+        110,
+        111,
+        126,
+        127,
+        129
+      ],
+      "tier": "current-source-stage-ad-hoc-package-and-exact-signed-browser",
+      "status": "verified-bounded-release-evidence",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-release/proof.json",
+        "bytes": 5353,
+        "sha256": "e91e379c04a9a3b1354ad9b134935a616f74d6daca6b7e699a39a01a98bf621e"
+      },
+      "observation": "7697 source passes, 208 reproducible files, 629 links, 250 cited cases, 51 notices, and nine image positions in the exact signed renderer.",
+      "limit": "Full current installed matrix, Developer ID signing, notarization, and hands-on acceptance remain open."
     }
   },
   "clauses": [
@@ -16372,7 +16391,8 @@
         "signed-3083-installed-tag-picker-dark-artwork",
         "dark-artwork-projection-regression-corrected",
         "current-d9fd-source-citations",
-        "current-artwork-appearance-recovery"
+        "current-artwork-appearance-recovery",
+        "current-artwork-recovery-mac-release"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16487,7 +16507,8 @@
         "destructive-action-symbol-warning-color",
         "current-c6c4-signed-action-icon-and-inactive-installed",
         "current-c6c4-source-and-citation-release-evidence",
-        "current-artwork-appearance-recovery"
+        "current-artwork-appearance-recovery",
+        "current-artwork-recovery-mac-release"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17579,7 +17600,8 @@
         "current-29422-signed-submenu-and-inactive-installed",
         "current-29422-source-notices-and-release-evidence",
         "current-e52-source-stage-notices-and-installed-release",
-        "current-action-composition-full-build-installed-matrix"
+        "current-action-composition-full-build-installed-matrix",
+        "current-artwork-recovery-mac-release"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17671,7 +17693,8 @@
         "current-29422-source-notices-and-release-evidence",
         "current-29422-vscode-private-lookup",
         "current-e52-source-stage-notices-and-installed-release",
-        "current-action-composition-full-build-installed-matrix"
+        "current-action-composition-full-build-installed-matrix",
+        "current-artwork-recovery-mac-release"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17884,7 +17907,8 @@
         "current-29422-signed-submenu-and-inactive-installed",
         "current-29422-source-notices-and-release-evidence",
         "current-e52-source-stage-notices-and-installed-release",
-        "current-action-composition-full-build-installed-matrix"
+        "current-action-composition-full-build-installed-matrix",
+        "current-artwork-recovery-mac-release"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20669,7 +20693,8 @@
     "latestProductSource": {
       "source": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
       "receipts": [
-        "current-artwork-appearance-recovery"
+        "current-artwork-appearance-recovery",
+        "current-artwork-recovery-mac-release"
       ],
       "sourceFocused": true,
       "typecheck": true,
@@ -20678,13 +20703,18 @@
         "bytes": 4288,
         "sha256": "927bda70f0eab61aa4651a656389679c9c4974545f68173f7e62f8c2c077d6c5"
       },
-      "fullSuiteAtThisSource": false,
-      "signedMacPackageAt": null,
+      "fullSuiteAtThisSource": true,
+      "signedMacPackageAt": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
       "installedAtThisSource": false,
-      "stageAtThisSource": false,
-      "citationsBoundToThisSource": false,
+      "stageAtThisSource": true,
+      "citationsBoundToThisSource": true,
       "normalReleaseIdentityExercised": false,
-      "wholeGoalComplete": false
+      "wholeGoalComplete": false,
+      "releaseEvidenceAtThisSource": {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-release/proof.json",
+        "bytes": 5353,
+        "sha256": "e91e379c04a9a3b1354ad9b134935a616f74d6daca6b7e699a39a01a98bf621e"
+      }
     },
     "previousSignedVerification": {
       "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",

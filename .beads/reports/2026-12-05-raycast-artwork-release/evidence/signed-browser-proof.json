@@ -1,0 +1,289 @@
+{
+  "archiveRevision": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "expectedArchive": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+  "signedRenderer": "6233b8e107e6c136f034fe9e0d2eafa26c00be9e0692ae88491ef740ef7d3998",
+  "exactSignedRenderer": true,
+  "browser": "/Users/taowang/Library/Caches/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "imageDecoder": "Chromium",
+  "fixture": "owned PNG with IDAT omitted for the dark appearance",
+  "displayGeometry": {
+    "css": [
+      1512,
+      949
+    ],
+    "deviceScaleFactor": 2,
+    "png": [
+      3024,
+      1898
+    ]
+  },
+  "imageResources": {
+    "light": "1460e63a893f37e64c06acfe61ee3a64c8a019607684272d5f10a97cdfec0bc2",
+    "damaged": "bcef75bf31421a24666f94357a4e4da14c1deff9a108892d260c8ed722f8d403"
+  },
+  "results": [
+    {
+      "id": "grid",
+      "title": "Grid Artwork Recovery",
+      "pixels": [
+        {
+          "name": "image-1",
+          "x": 521,
+          "y": 717,
+          "rgba": [
+            36,
+            122,
+            152,
+            255
+          ]
+        },
+        {
+          "name": "image-2",
+          "x": 990,
+          "y": 1238,
+          "rgba": [
+            36,
+            122,
+            152,
+            255
+          ]
+        }
+      ],
+      "before": {
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "mode": "dark",
+        "skin": null
+      },
+      "after": {
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "mode": "light",
+        "skin": null
+      },
+      "fallbackLabel": "Unsupported Grid Image",
+      "stableImageFrames": true,
+      "stableFocus": true,
+      "clientSelectionChanges": 0,
+      "extensionPatches": 0,
+      "screenshots": {
+        "unavailable": "decf00d2b87696d920af3672fe6ea0fbb6e71ed70f0a1c73daa81b0df6bf0099",
+        "recovered": "dda52075f3d261fc38d7ede0221a2da55bb9bd1d6cfae333200efd72f085f5a8"
+      }
+    },
+    {
+      "id": "list",
+      "title": "List Artwork Recovery",
+      "pixels": [
+        {
+          "name": "image-1",
+          "x": 72,
+          "y": 268,
+          "rgba": [
+            36,
+            122,
+            152,
+            255
+          ]
+        },
+        {
+          "name": "image-2",
+          "x": 2956,
+          "y": 268,
+          "rgba": [
+            36,
+            122,
+            152,
+            255
+          ]
+        }
+      ],
+      "before": {
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "mode": "dark",
+        "skin": null
+      },
+      "after": {
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "mode": "light",
+        "skin": null
+      },
+      "fallbackLabel": "Unsupported Icon",
+      "stableImageFrames": true,
+      "stableFocus": true,
+      "clientSelectionChanges": 0,
+      "extensionPatches": 0
+    },
+    {
+      "id": "filter",
+      "title": "Filter Artwork Recovery",
+      "pixels": [
+        {
+          "name": "image-1",
+          "x": 76,
+          "y": 268,
+          "rgba": [
+            36,
+            122,
+            152,
+            255
+          ]
+        },
+        {
+          "name": "image-2",
+          "x": 2320,
+          "y": 492,
+          "rgba": [
+            36,
+            122,
+            152,
+            255
+          ]
+        }
+      ],
+      "before": {
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "mode": "dark",
+        "skin": null
+      },
+      "after": {
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "mode": "light",
+        "skin": null
+      },
+      "stableImageFrames": true,
+      "stableFocus": true,
+      "clientSelectionChanges": 0,
+      "extensionPatches": 0
+    },
+    {
+      "id": "empty",
+      "title": "Empty View Artwork Recovery",
+      "pixels": [
+        {
+          "name": "image-1",
+          "x": 1512,
+          "y": 450,
+          "rgba": [
+            36,
+            122,
+            152,
+            255
+          ]
+        }
+      ],
+      "before": {
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "mode": "dark",
+        "skin": null
+      },
+      "after": {
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "mode": "light",
+        "skin": null
+      },
+      "stableImageFrames": true,
+      "stableFocus": true,
+      "clientSelectionChanges": 0,
+      "extensionPatches": 0
+    },
+    {
+      "id": "form-tags",
+      "title": "Form Tag Artwork Recovery",
+      "pixels": [
+        {
+          "name": "image-1",
+          "x": 90,
+          "y": 318,
+          "rgba": [
+            36,
+            122,
+            152,
+            255
+          ]
+        },
+        {
+          "name": "image-2",
+          "x": 2320,
+          "y": 452,
+          "rgba": [
+            36,
+            122,
+            152,
+            255
+          ]
+        }
+      ],
+      "before": {
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "mode": "dark",
+        "skin": null
+      },
+      "after": {
+        "css": [
+          1512,
+          949
+        ],
+        "deviceScaleFactor": 2,
+        "mode": "light",
+        "skin": null
+      },
+      "stableImageFrames": true,
+      "stableFocus": true,
+      "clientSelectionChanges": 0,
+      "extensionPatches": 0
+    }
+  ],
+  "imagePositions": 9,
+  "activeDesktopInput": false,
+  "contentRequestsOutsideFixture": 0,
+  "runtimeErrors": 0,
+  "knownConsoleDiagnostic": {
+    "message": "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element.",
+    "occurrences": 5,
+    "source": "unchanged packaged launcher HTML in a headless HTTP browser fixture"
+  },
+  "cleanup": [
+    {
+      "variant": "signed-renderer",
+      "retiredProcessGroups": [
+        61592
+      ],
+      "profileRemoved": true
+    }
+  ]
+}

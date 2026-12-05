@@ -1,0 +1,66 @@
+{
+  "phase": "artwork-release-sign-retry",
+  "configDigest": "45ba7be82e4721d1d7bc995b527e450aff32a45141cb810b8ae559777aa00442",
+  "worker": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/refresh-full-build-renderer.mjs",
+  "workerSha256": "1103cb316c7d386984a5a6be1d1f9453a4f8e6917aeba0d570b54eeca1f8450e",
+  "arguments": [
+    "be605aa3c7f1112d25614a9cef8bfb10c268c40b88d834afb2c14fb3022aecc3"
+  ],
+  "started": "2026-12-05T03:57:01.912Z",
+  "ended": "2026-12-05T04:03:01.165Z",
+  "folder": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/run-artwork-release-sign-retry-kn7G3K",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-HlppJQ",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 5,
+  "actors": [
+    {
+      "pid": 32877,
+      "ppid": 32874,
+      "pgid": 32877,
+      "start": "Sat Dec  5 11:57:01 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 34920,
+      "ppid": 32877,
+      "pgid": 32877,
+      "start": "Sat Dec  5 11:57:45 2026",
+      "program": "(cp)"
+    },
+    {
+      "pid": 43894,
+      "ppid": 32877,
+      "pgid": 32877,
+      "start": "Sat Dec  5 12:00:02 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 48091,
+      "ppid": 32877,
+      "pgid": 32877,
+      "start": "Sat Dec  5 12:01:26 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 49739,
+      "ppid": 32877,
+      "pgid": 32877,
+      "start": "Sat Dec  5 12:01:57 2026",
+      "program": "(codesign)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/run-artwork-release-sign-retry-kn7G3K/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/run-artwork-release-sign-retry-kn7G3K/stderr.log"
+}

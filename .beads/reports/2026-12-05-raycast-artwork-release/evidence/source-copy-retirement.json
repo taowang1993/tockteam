@@ -1,0 +1,28 @@
+{
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "disposableSourceCopies": [
+    {
+      "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/source",
+      "identity": {
+        "ino": 779138906,
+        "dev": 16777234,
+        "uid": 501,
+        "mode": 448
+      },
+      "removed": true
+    },
+    {
+      "path": "/private/var/tmp/tockteam-artwork-recovery.noindex-xeCeRFgs/source",
+      "identity": {
+        "ino": 779131311,
+        "dev": 16777234,
+        "uid": 501,
+        "mode": 493
+      },
+      "removed": true
+    }
+  ],
+  "signedCandidatePreserved": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/TockTeam Desktop.app",
+  "archiveSha256": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+  "scope": "only the two private source copies created for this artwork fix"
+}

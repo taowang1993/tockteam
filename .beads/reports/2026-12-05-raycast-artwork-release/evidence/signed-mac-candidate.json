@@ -1,0 +1,115 @@
+{
+  "schema": "tockteam-artwork-full-build-signed-package/v1",
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "baseProduct": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+  "baseReceipt": {
+    "path": "/private/var/tmp/tockteam-release-action-ime.noindex-qe0vHjiw/package/signed-package.json",
+    "bytes": 4062,
+    "sha256": "5ca19a3672ff821cf35b68c7610061cfa2a710909f0b04018987b8972aa70501"
+  },
+  "build": {
+    "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/accepted-build.json",
+    "bytes": 43083,
+    "sha256": "be605aa3c7f1112d25614a9cef8bfb10c268c40b88d834afb2c14fb3022aecc3"
+  },
+  "buildScope": "full-build-artifact",
+  "types": {
+    "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/accepted-types.json",
+    "bytes": 171,
+    "sha256": "54adfa3ef431c80366a36b4c981d16098a1a971a3447ffc46da6a9d7438ed745"
+  },
+  "app": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/TockTeam Desktop.app",
+  "appIdentity": {
+    "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/TockTeam Desktop.app",
+    "dev": "16777234",
+    "ino": "779615355",
+    "uid": "501",
+    "mode": 493
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "9dab0d40df29023c20f36665810c21e371c5f6332a8a1c58070ffa69a84870f6",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102568757
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37369477,
+    "sha256": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+    "headerSha256": "b49c3a6a5bf4f35ecc8552b0124beefd149e34fc6c39b565dd78b1dcc164443c"
+  },
+  "infoPlist": {
+    "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/TockTeam Desktop.app/Contents/Info.plist",
+    "bytes": 4697,
+    "sha256": "9495b395980758072a157022780eb901c69f56ab8408ee126974e82877e2bef5"
+  },
+  "physicalChanges": [
+    "Contents/Info.plist",
+    "Contents/MacOS/TockTeam Desktop",
+    "Contents/Resources/app.asar",
+    "Contents/_CodeSignature/CodeResources"
+  ],
+  "members": [
+    {
+      "name": "dist/launcher.js",
+      "from": {
+        "bytes": 1186757,
+        "sha256": "3573767cc1cabcd64a6f450246efb4b115cc6791018b4ea4db277605fe1f0835"
+      },
+      "to": {
+        "bytes": 1188831,
+        "sha256": "6233b8e107e6c136f034fe9e0d2eafa26c00be9e0692ae88491ef740ef7d3998"
+      }
+    },
+    {
+      "name": "dist/launcher.js.map",
+      "from": {
+        "bytes": 2267949,
+        "sha256": "e95ba288febb248884da0625135278178600b41786b565b3605d0a22e37bdc15"
+      },
+      "to": {
+        "bytes": 2271349,
+        "sha256": "4d3fc30c82694dc0412d80c489a84eb6d5bb0cad8173f3ac3d63daa2617a6443"
+      }
+    }
+  ],
+  "archiveMembersChecked": 3896,
+  "declaredSchemes": [
+    "tockteam",
+    "tocktutor"
+  ],
+  "architecture": "arm64",
+  "adHoc": true,
+  "signatureVerified": true,
+  "helper": {
+    "member": "dist/user-raycast/applications-helper",
+    "built": {
+      "bytes": 164944,
+      "sha256": "b4ad2b647381761bc66b2e90c8580a50f30d6fafe536f56d60c0e0591ca27ef1"
+    },
+    "base": {
+      "bytes": 164944,
+      "sha256": "b85194b60c4bcca52af3d48e9d0ed0c23a324233fb76d79e550684e449d7e9a2"
+    },
+    "signed": {
+      "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper",
+      "bytes": 215280,
+      "sha256": "80a87e887ed25f8fcf692a9803de7d9c7159e88e99fb1e7a83555fa8f88728a7"
+    }
+  },
+  "stylesheet": {
+    "path": "dist/launcher.css",
+    "bytes": 1569346,
+    "sha256": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611"
+  },
+  "byteIdenticalNoticeAndStagePayloads": true,
+  "originalBundlePreserved": true,
+  "installed": false,
+  "launched": false,
+  "notarized": false,
+  "published": false,
+  "normalReleaseSigningVerified": false,
+  "fullReleaseAccepted": false
+}

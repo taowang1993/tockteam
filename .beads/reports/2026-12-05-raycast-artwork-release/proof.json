@@ -1,0 +1,133 @@
+{
+  "schema": "tockteam-artwork-current-mac-build/v1",
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "earlierProduct": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+  "focusedArtwork": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/proof.json",
+    "bytes": 4288,
+    "sha256": "927bda70f0eab61aa4651a656389679c9c4974545f68173f7e62f8c2c077d6c5"
+  },
+  "source": {
+    "passed": 7697,
+    "skips": 11,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "checkoutRechecks": 2,
+    "citedCases": 250,
+    "referenceLinks": 629
+  },
+  "macCandidate": {
+    "adHoc": true,
+    "archive": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+    "packageVerified": true,
+    "archiveMembers": 3896,
+    "noticePaths": 51,
+    "reproducedBuildOutputs": 208,
+    "stageFilesMatched": 150,
+    "chromiumExactRenderer": true,
+    "artworkPositions": 9,
+    "foregroundAuthorized": false
+  },
+  "installedAtThisSource": false,
+  "normalReleaseIdentityVerified": false,
+  "notarized": false,
+  "physicalAcceptance": false,
+  "wholeGoalComplete": false,
+  "commands": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-release/command-outcomes.json",
+    "bytes": 6767,
+    "sha256": "e2b5e4ac10d3102761058194c74604160d15751bf0905743d47a2953bf2357d0"
+  },
+  "report": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-release/report.md",
+    "bytes": 1223,
+    "sha256": "a9eb3ce163d6c7ff1e39a9f9511734de42675fa7aac020c360bc92f09ef72e2d"
+  },
+  "capture": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/grid-artwork-dark-unavailable.png",
+      "bytes": 538658,
+      "sha256": "decf00d2b87696d920af3672fe6ea0fbb6e71ed70f0a1c73daa81b0df6bf0099"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/grid-artwork-light-recovered.png",
+      "bytes": 661981,
+      "sha256": "dda52075f3d261fc38d7ede0221a2da55bb9bd1d6cfae333200efd72f085f5a8"
+    }
+  ],
+  "evidence": {
+    "built": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/reproducible-build.json",
+      "bytes": 43083,
+      "sha256": "be605aa3c7f1112d25614a9cef8bfb10c268c40b88d834afb2c14fb3022aecc3"
+    },
+    "typeProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/typecheck.json",
+      "bytes": 171,
+      "sha256": "54adfa3ef431c80366a36b4c981d16098a1a971a3447ffc46da6a9d7438ed745"
+    },
+    "sourceProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/source-input.json",
+      "bytes": 1643,
+      "sha256": "e51e9391fb0c86094f94d2280d39c5162d6bc6873875e37f45af3dcbb7db801e"
+    },
+    "signedProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/signed-mac-candidate.json",
+      "bytes": 4007,
+      "sha256": "2d7e657184c11f0bdc95c2286153241935c0f27abd202d9540c7d33bb8b0b37d"
+    },
+    "noticeProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/signed-notices.json",
+      "bytes": 17122,
+      "sha256": "c60dc78eb75d893ba789792ef162afa25644ddebf83324a99f0432d823fa59cd"
+    },
+    "suiteProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/admitted-source-suite.json",
+      "bytes": 3582,
+      "sha256": "4e798ea6533bcb124e625df6faa44b847dd8b821e9d098ed79299645a1f579a0"
+    },
+    "optProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/opt-in-results.json",
+      "bytes": 17487,
+      "sha256": "95e36c547b79f6611e29f7c9548a8e4365763be998eb55c9a7fbdbd5864f3a90"
+    },
+    "references": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/citation-continuity.json",
+      "bytes": 2911,
+      "sha256": "a33fa35012baf566cc8116e6408ff7c4e712444b1c0d1f7f588843d865d0055f"
+    },
+    "citedProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/cited-source-cases.json",
+      "bytes": 134459,
+      "sha256": "989937b077835b247d4975c0c2cafb399228718cb70ae89ad6ac46f60f2d6834"
+    },
+    "stageProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/staging.json",
+      "bytes": 3952,
+      "sha256": "1e8172e5fdcbe880379b2f9c4aa735289ecbb95660e0138e8981ce437efb20bf"
+    },
+    "continuityProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/package-stage-continuity.json",
+      "bytes": 41709,
+      "sha256": "055ffd5c82ee41e671b576fcf34cb0bb4f4bab9aac506290b3fa5ba834136d47"
+    },
+    "browserProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/signed-browser-proof.json",
+      "bytes": 6142,
+      "sha256": "627fb0302abfde53b1375f2d22caea847321a9dee9a59af4d254013166d93e9d"
+    },
+    "browserDriver": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/signed-browser.test.mjs.gz",
+      "bytes": 6671,
+      "sha256": "892d0b819aeeac517703a93575844cf0e0eaee868c313bba6d43ad4a0bf9ba09"
+    },
+    "retirementProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/source-copy-retirement.json",
+      "bytes": 853,
+      "sha256": "e3cd913a5daa57f8ab65e959614ee5b418cccf87488a6b5469915b9ef6e344b9"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "phase": "artwork-release-signed-browser",
+  "configDigest": "571516f528aaf71495150b06f978b5da823292c0442edb1ca51f9045158972bc",
+  "worker": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/artwork-signed-browser.test.mjs",
+  "workerSha256": "0ec860b167d3db83a7e5e913fe34f5e2c91390fc2dd514e36765ff97b5eab1ee",
+  "arguments": [],
+  "started": "2026-12-05T04:07:13.635Z",
+  "ended": "2026-12-05T04:07:17.017Z",
+  "folder": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/run-artwork-release-signed-browser-N2ihlb",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-0irbgF",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 7,
+  "actors": [
+    {
+      "pid": 61583,
+      "ppid": 61581,
+      "pgid": 61583,
+      "start": "Sat Dec  5 12:07:13 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 61590,
+      "ppid": 61583,
+      "pgid": 61583,
+      "start": "Sat Dec  5 12:07:14 2026",
+      "program": "(pgrep)"
+    },
+    {
+      "pid": 61592,
+      "ppid": 61583,
+      "pgid": 61592,
+      "start": "Sat Dec  5 12:07:14 2026",
+      "program": "(chrome-headless-)"
+    },
+    {
+      "pid": 61594,
+      "ppid": 61592,
+      "pgid": 61592,
+      "start": "Sat Dec  5 12:07:14 2026",
+      "program": "(chrome-headless-)"
+    },
+    {
+      "pid": 61595,
+      "ppid": 61592,
+      "pgid": 61592,
+      "start": "Sat Dec  5 12:07:14 2026",
+      "program": "(chrome-headless-)"
+    },
+    {
+      "pid": 61596,
+      "ppid": 61592,
+      "pgid": 61592,
+      "start": "Sat Dec  5 12:07:14 2026",
+      "program": "(chrome-headless-)"
+    },
+    {
+      "pid": 61641,
+      "ppid": 61583,
+      "pgid": 61583,
+      "start": "Sat Dec  5 12:07:16 2026",
+      "program": "(pgrep)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/run-artwork-release-signed-browser-N2ihlb/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/run-artwork-release-signed-browser-N2ihlb/stderr.log"
+}
