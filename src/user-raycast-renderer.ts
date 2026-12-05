@@ -102,10 +102,12 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const rendered = document.createElement('div')
   rendered.className = 'min-h-0 overflow-auto'
   const gridColorError = 'This Grid color cannot be displayed.'
-  const gridImageError = 'This Grid image cannot be displayed.'
-  const itemIconError = 'This item icon cannot be displayed.'
+  const gridImageError = { selector: '[data-grid-image-error]', message: 'This Grid image cannot be displayed.' }
+  const gridAccessoryError = { selector: '[data-grid-accessory-error]', message: 'An extension Grid accessory could not be displayed.' }
+  const itemIconError = { selector: '[data-item-icon-error]', message: 'This item icon cannot be displayed.' }
+  const listAccessoryError = { selector: '[data-list-accessory-error]', message: 'These item accessories cannot be displayed.' }
+  const collectionArtworkErrors = [gridImageError, gridAccessoryError, itemIconError, listAccessoryError]
   const actionIconError = 'This action icon cannot be displayed.'
-  const listAccessoryError = 'These item accessories cannot be displayed.'
   let accessoryClock: ReturnType<typeof setInterval> | undefined
   const stopAccessoryClock = (): void => { clearInterval(accessoryClock); accessoryClock = undefined }
   const syncAccessoryClock = (): void => {
@@ -129,8 +131,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   feedback.setAttribute('role', 'status')
   feedback.setAttribute('aria-live', 'polite')
   let feedbackRevision = 0
+  let collectionArtworkFeedback: { revision: number; selector: string } | undefined
   let actionIconFeedbackRevision: number | undefined
-  let gridAccessoryFeedbackRevision: number | undefined
   let detailMetadataFeedbackRevision: number | undefined
   let dropdownIconFeedbackRevision: number | undefined
   let emptyImageFeedbackRevision: number | undefined
@@ -142,11 +144,18 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (role) feedback.setAttribute('role', role)
     if (visible) row?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
   }
+  const reportCollectionArtworkError = ({ message, selector }: typeof gridImageError): void => {
+    setFeedback(message, 'alert')
+    collectionArtworkFeedback = { revision: feedbackRevision, selector }
+  }
+  const reconcileCollectionArtworkFeedback = (content: ParentNode = rendered): void => {
+    if (collectionArtworkFeedback?.revision !== feedbackRevision || content.querySelector(collectionArtworkFeedback.selector)) return
+    const remaining = collectionArtworkErrors.find(({ selector }) => content.querySelector(selector))
+    if (remaining) reportCollectionArtworkError(remaining)
+    else setFeedback('', 'status')
+  }
   const clearActionIconFeedback = (): void => {
     if (actionIconFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-action-icon-error]') && !actionsMenu?.element.querySelector('[data-action-icon-error]')) setFeedback('', 'status')
-  }
-  const clearGridAccessoryFeedback = (): void => {
-    if (gridAccessoryFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-grid-accessory-error]')) setFeedback('', 'status')
   }
   const clearDetailMetadataFeedback = (): void => {
     if (detailMetadataFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-detail-metadata-error]')) setFeedback('', 'status')
@@ -1201,8 +1210,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         if (!field) {
           field = createUserRaycastField(document, node, sessionId, enqueueField, queryField); fields.set(id, field)
           const choiceField = field
-          if (field.input.tagName === 'SELECT') field.accessory = createUserRaycastSearchAccessory(document, field, () => enqueueField(choiceField, 'fieldChanged'), () => {
-            setFeedback('Some choice icons could not be displayed.', 'alert'); dropdownIconFeedbackRevision = feedbackRevision
+          if (field.input.tagName === 'SELECT') field.accessory = createUserRaycastSearchAccessory(document, field, () => enqueueField(choiceField, 'fieldChanged'), {
+            failed: () => { setFeedback('Some choice icons could not be displayed.', 'alert'); dropdownIconFeedbackRevision = feedbackRevision },
+            recovered: clearDropdownIconFeedback,
           }, 'form')
           if (node.props.fieldKind === 'date') {
             field.dateControl = createUserRaycastDateControl(document, field.input as HTMLInputElement, {
@@ -1265,7 +1275,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     reorder(rendered, [...liveForms].map(id => forms.get(id)!.element))
     clearActionIconFeedback()
-    clearGridAccessoryFeedback()
+    reconcileCollectionArtworkFeedback()
     clearDetailMetadataFeedback()
     clearDropdownIconFeedback()
     clearEmptyImageFeedback()
@@ -1555,8 +1565,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (!searchAccessory) {
         const field = createUserRaycastField(document, dropdown, active.sessionId, enqueueField, queryField)
         fields.set(dropdown.props.fieldEventId, field); searchAccessory = field
-        field.accessory = createUserRaycastSearchAccessory(document, field, () => enqueueField(field, 'fieldChanged'), () => {
-          setFeedback('Some filter icons could not be displayed.', 'alert'); dropdownIconFeedbackRevision = feedbackRevision
+        field.accessory = createUserRaycastSearchAccessory(document, field, () => enqueueField(field, 'fieldChanged'), {
+          failed: () => { setFeedback('Some filter icons could not be displayed.', 'alert'); dropdownIconFeedbackRevision = feedbackRevision },
+          recovered: clearDropdownIconFeedback,
         })
         const stored = restoringScreen ? screenPositions[nextDepth]?.accessory : undefined
         if (stored?.id === dropdown.props.fieldEventId) { field.searchText = field.search!.value = stored.query; field.seeded = stored.seeded }
@@ -1566,7 +1577,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if (!collection) {
       const details: Node[] = []; collect(root, 'raycast-detail', details)
-      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); clearActionIconFeedback(); clearGridAccessoryFeedback(); clearDetailMetadataFeedback(); clearDropdownIconFeedback(); clearEmptyImageFeedback(); restoreContentActionFocus(actionFocus); rendered.scrollTop = scroll; syncActions(); return }
+      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); clearActionIconFeedback(); reconcileCollectionArtworkFeedback(); clearDetailMetadataFeedback(); clearDropdownIconFeedback(); clearEmptyImageFeedback(); restoreContentActionFocus(actionFocus); rendered.scrollTop = scroll; syncActions(); return }
     }
     const isGrid = collection?.type === 'raycast-grid'
     const gridLayout = (section?: Node) => {
@@ -1704,15 +1715,19 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             icon.style.width = icon.style.height = '20px'; icon.className = 'flex shrink-0 items-center justify-center text-muted-foreground'
             const fail = (): void => {
               icon.dataset.itemIconError = 'true'
-              const fallback = document.createElement('span'); fallback.setAttribute('role', 'img'); fallback.setAttribute('aria-label', 'Unsupported Icon'); fallback.textContent = '?'
-              icon.replaceChildren(fallback); setFeedback(itemIconError, 'alert')
+              reportCollectionArtworkError(itemIconError)
             }
             try {
               const sessionId = active!.sessionId, props = userRaycastItemIconContent(item.props)
-              const image = createUserRaycastGridImage(document, { ...props, title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, fail)
-              if (!props.contentTooltip) image.setAttribute('aria-hidden', 'true')
+              const image = createUserRaycastGridImage(document, { ...props, title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, {
+                failed: fail,
+                recovered: () => { delete icon.dataset.itemIconError; reconcileCollectionArtworkFeedback() },
+              }, 'div', { decorative: !props.contentTooltip, unavailable: { label: 'Unsupported Icon' } })
               icon.append(image)
-            } catch { fail() }
+            } catch {
+              const fallback = document.createElement('span'); fallback.setAttribute('role', 'img'); fallback.setAttribute('aria-label', 'Unsupported Icon'); fallback.textContent = '?'
+              icon.replaceChildren(fallback); fail()
+            }
             row.append(icon)
           }
           if (isGrid && USER_RAYCAST_GRID_COLOR_FIELDS.some(key => Object.hasOwn(item.props, key))) {
@@ -1733,17 +1748,21 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             content.dataset.slot = 'grid-content'; content.setAttribute('role', 'gridcell'); content.className = 'box-border w-full shrink-0'
             content.style.aspectRatio = layout.aspectRatio; content.style.padding = layout.padding
             const fail = (): void => {
-              content.dataset.gridImageError = 'true'; content.textContent = 'Unsupported Grid Image'; setFeedback(gridImageError, 'alert')
+              content.dataset.gridImageError = 'true'
+              reportCollectionArtworkError(gridImageError)
             }
             try {
               const sessionId = active!.sessionId
-              const image = createUserRaycastGridImage(document, item.props, layout.fit, () => !disposed && active?.sessionId === sessionId, fail)
+              const image = createUserRaycastGridImage(document, item.props, layout.fit, () => !disposed && active?.sessionId === sessionId, {
+                failed: fail,
+                recovered: () => { delete content.dataset.gridImageError; reconcileCollectionArtworkFeedback() },
+              }, 'div', { unavailable: { label: 'Unsupported Grid Image', text: 'Unsupported Grid Image' } })
               // Intrinsic bitmap height must not enlarge the aspect-ratio box. The absolute padded canvas owns sizing.
               const canvas = document.createElement('div')
               content.style.position = 'relative'; canvas.style.position = 'absolute'; canvas.style.inset = '0'
               canvas.style.boxSizing = 'border-box'; canvas.style.padding = layout.padding
               canvas.append(image); content.append(canvas); row.style.aspectRatio = row.style.padding = ''
-            } catch { fail() }
+            } catch { content.textContent = 'Unsupported Grid Image'; fail() }
             row.append(content)
           }
           const accessories = !isGrid ? item.children.filter((child): child is Node => typeof child !== 'string' && child.type === 'raycast-list-accessory') : []
@@ -1758,8 +1777,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             icon.dataset.slot = 'grid-accessory'; icon.className = 'inline-flex shrink-0 items-center justify-center'
             icon.style.width = icon.style.height = '16px'
             const fail = (): void => {
-              icon.dataset.gridAccessoryError = 'true'; icon.textContent = '?'
-              setFeedback('An extension Grid accessory could not be displayed.', 'alert'); gridAccessoryFeedbackRevision = feedbackRevision
+              icon.dataset.gridAccessoryError = 'true'
+              reportCollectionArtworkError(gridAccessoryError)
             }
             try {
               const entry = gridAccessories[0]!
@@ -1768,9 +1787,12 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
               icon.title = tooltip
               if (tooltip) { icon.setAttribute('role', 'img'); icon.setAttribute('aria-label', tooltip) }
               else icon.setAttribute('aria-hidden', 'true')
-              const image = createUserRaycastGridImage(document, { ...userRaycastItemIconContent(entry.props), contentTooltip: '', title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, fail, 'span')
+              const image = createUserRaycastGridImage(document, { ...userRaycastItemIconContent(entry.props), contentTooltip: '', title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, {
+                failed: fail,
+                recovered: () => { delete icon.dataset.gridAccessoryError; reconcileCollectionArtworkFeedback() },
+              }, 'span')
               image.setAttribute('aria-hidden', 'true'); icon.append(image)
-            } catch { fail() }
+            } catch { icon.textContent = '?'; fail() }
             footer.append(icon)
           }
           const name = document.createElement('span'); name.dataset.slot = 'item-title'; if (labels === row) name.setAttribute('role', 'gridcell'); name.className = `min-w-0 break-words text-sm${hasIcon || accessories.length ? ' flex-1' : ''}`; name.textContent = String(item.props.title ?? ''); labels.append(name)
@@ -1778,13 +1800,16 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
           if (accessories.length) {
             const group = document.createElement('div'), sessionId = active!.sessionId
             group.dataset.slot = 'item-accessories'; group.setAttribute('role', 'gridcell'); group.className = 'flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2'
-            const fail = (entry: HTMLElement): void => { entry.dataset.listAccessoryError = 'true'; setFeedback(listAccessoryError, 'alert') }
+            const fail = (entry: HTMLElement): void => {
+              entry.dataset.listAccessoryError = 'true'
+              reportCollectionArtworkError(listAccessoryError)
+            }
             const unsupported = (): void => { const hint = document.createElement('span'); hint.textContent = 'Unsupported Accessory'; group.append(hint); fail(hint) }
             if (accessories.length > USER_RAYCAST_LIST_ACCESSORY_LIMIT) unsupported()
             else for (const entry of accessories) {
               try {
                 if (entry.children.length !== 0) throw Error('Invalid List accessory children')
-                group.append(createUserRaycastListAccessory(document, entry.props, () => !disposed && active?.sessionId === sessionId, fail))
+                group.append(createUserRaycastListAccessory(document, entry.props, () => !disposed && active?.sessionId === sessionId, fail, () => reconcileCollectionArtworkFeedback()))
               } catch { unsupported() }
             }
             row.append(group)
@@ -1800,10 +1825,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         }
         results.append(list)
       }
-      if ((!results.querySelector('[data-grid-color-error]') && feedback.textContent === gridColorError)
-        || (!results.querySelector('[data-grid-image-error]') && feedback.textContent === gridImageError)
-        || (!results.querySelector('[data-item-icon-error]') && feedback.textContent === itemIconError)
-        || (!results.querySelector('[data-list-accessory-error]') && feedback.textContent === listAccessoryError)) setFeedback('', 'status')
+      if (!results.querySelector('[data-grid-color-error]') && feedback.textContent === gridColorError) setFeedback('', 'status')
+      reconcileCollectionArtworkFeedback(results)
       if (!total && collection?.props.isLoading !== true) {
         const empty = collection?.children.find((child): child is Node => typeof child !== 'string' && child.type === 'raycast-empty')
         const actions: Node[] = [], sessionId = active!.sessionId, revision = active!.revision
@@ -1816,6 +1839,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             setActionPresentation(control, action.props); control.disabled = actionPending; return control
           },
           failed: () => { setFeedback('Some empty view artwork could not be displayed.', 'alert'); emptyImageFeedbackRevision = feedbackRevision },
+          recovered: clearEmptyImageFeedback,
         }))
       }
       if (pages > 1) {
@@ -1849,7 +1873,6 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       syncActions()
       syncAccessoryClock()
       clearActionIconFeedback()
-      clearGridAccessoryFeedback()
       clearDetailMetadataFeedback()
       clearDropdownIconFeedback()
       clearEmptyImageFeedback()
@@ -1902,7 +1925,6 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     rendered.scrollTop = scroll
     clearActionIconFeedback()
-    clearGridAccessoryFeedback()
     clearDetailMetadataFeedback()
     clearDropdownIconFeedback()
     clearEmptyImageFeedback()

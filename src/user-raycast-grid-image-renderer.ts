@@ -5,15 +5,18 @@ import type { UserRaycastMarkdownImageSize } from './user-raycast-markdown-image
 const painters = new WeakMap<HTMLElement, () => void>()
 export const paintUserRaycastGridImage = (frame: HTMLElement): void => painters.get(frame)?.()
 
-type ImageFailureFeedback = (() => void) | { failed(): void; recovered(): void }
+export type UserRaycastImageFeedback = { failed(): void; recovered(): void }
+type ImageFailureFeedback = (() => void) | UserRaycastImageFeedback
 
 /** Independently validate all resources before any load or CSS assignment. */
 export function createUserRaycastGridImage(document: Document, props: Record<string, unknown>, fit: string, current: () => boolean, feedback: ImageFailureFeedback, tagName: 'div' | 'span' = 'div', options: {
     natural?: UserRaycastMarkdownImageSize & { alt: string; title?: string }
     templateColor?: string
+    decorative?: boolean
+    unavailable?: { label: string; text?: string }
   } = {}): HTMLElement {
   if (!isUserRaycastGridImageProjection(props)) throw Error('Invalid Grid image projection')
-  const { natural, templateColor = 'var(--dsw-alias-label-primary)' } = options
+  const { natural, templateColor = 'var(--dsw-alias-label-primary)', decorative, unavailable } = options
   const sources: Record<string, ReturnType<typeof prepareUserRaycastBrowserImage>> = {}, templates = new Set<string>()
   for (const [key, rendering] of Object.entries(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS)) {
     if (!Object.hasOwn(props, key)) continue
@@ -38,10 +41,13 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
   let awaitingRecovery = false
   const showState = (state: 'loading' | 'unavailable'): void => {
     generation++; shownKey = undefined; shownPaint = undefined; shownSource = undefined
+    const placeholder = state === 'unavailable' ? unavailable : undefined
     frame.dataset.gridImageState = state; frame.setAttribute('role', 'img')
-    frame.setAttribute('aria-label', `${state === 'loading' ? 'Loading Image…' : 'Image Unavailable'}${alt ? ': ' + alt : ''}`)
+    if (placeholder) frame.removeAttribute('aria-hidden')
+    else if (decorative) frame.setAttribute('aria-hidden', 'true')
+    frame.setAttribute('aria-label', placeholder?.label ?? `${state === 'loading' ? 'Loading Image…' : 'Image Unavailable'}${alt ? ': ' + alt : ''}`)
     const marker = document.createElement('span'); marker.setAttribute('aria-hidden', 'true')
-    marker.textContent = state === 'loading' ? '…' : '?'
+    marker.textContent = state === 'loading' ? '…' : placeholder?.text ?? '?'
     Object.assign(marker.style, { display: 'grid', placeItems: 'center', width: '100%', height: '100%', overflow: 'hidden' })
     frame.replaceChildren(marker)
   }
@@ -62,6 +68,7 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
     const source = resolve(key), color = tintColor(), version = ++generation, image = document.createElement('img')
     shownKey = key; shownFallback = fallback; shownSource = source
     delete frame.dataset.gridImageState; frame.removeAttribute('role'); frame.removeAttribute('aria-label')
+    if (decorative) frame.setAttribute('aria-hidden', 'true')
     image.alt = alt; image.title = title
     image.style.width = image.style.height = '100%'; image.style.objectFit = fit; image.style.display = 'block'
     if (natural) {

@@ -603,3 +603,26 @@ test('existing bundled Grid images and non-color content keep their original pro
   } finally { if (previous !== undefined) process.env.TOCKTEAM_USER_RAYCAST_ID = previous }
   assert.equal(Object.hasOwn(tile('Image Remains Separate', { source: { light: 'Original Light', dark: 'Original Dark' } }).props, 'contentColorLight'), false)
 })
+
+test('a Grid image recovers when its other appearance decodes', async () => {
+  const f = await setup(frame([tile('Appearance Recovery', { source: { dark: rasterPNG, light: rasterGIF } })]))
+  try {
+    const row = f.document.querySelector<HTMLElement>('[data-item-id="Appearance Recovery"]')!
+    row.focus()
+    const dark = row.querySelector<HTMLImageElement>('img')!
+    dark.dispatchEvent(new f.dom.window.Event('error'))
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'This Grid image cannot be displayed.')
+    assert.equal(row.querySelector('[data-slot="grid-content"]')?.textContent, 'Unsupported Grid Image')
+
+    f.applyTheme({ mode: 'light', skinId: null, revision: 1 })
+    await flush()
+    const light = row.querySelector<HTMLImageElement>('img')
+    assert.ok(light, 'the valid light image must load without a new Grid frame from the extension')
+    assert.equal(light.src, rasterGIF)
+    dark.dispatchEvent(new f.dom.window.Event('load'))
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'This Grid image cannot be displayed.')
+    light.dispatchEvent(new f.dom.window.Event('load'))
+    assert.equal(userRaycastUnhiddenAlert(f.document), null)
+    assert.equal(f.document.activeElement, row)
+  } finally { f.close() }
+})

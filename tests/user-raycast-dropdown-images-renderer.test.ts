@@ -258,3 +258,63 @@ test('dropdown icon updates preserve pending field acknowledgement, search owner
     acknowledge(); await flush()
   } finally { f.close() }
 })
+
+test('filter dropdown artwork recovers when its other appearance decodes', async () => {
+  const initial = frame()
+  initial.children[0]!.children[0]!.children[0]!.props.iconLight = vector('#247a98')
+  const f = await setup(initial)
+  try {
+    const trigger = f.trigger()
+    trigger.click()
+    const search = f.search()
+    await flush()
+    assert.equal(f.document.activeElement, search)
+    const eventsBeforeTheme = f.events.length
+    const option = f.choices()[0]!
+    const descendants = [trigger, option]
+    const alert = () => userRaycastUnhiddenAlert(f.document, '[role="alert"][aria-live="polite"]')
+    for (const target of descendants) target.querySelector('img')!.dispatchEvent(new f.dom.window.Event('error'))
+    assert.equal(alert()?.textContent, 'Some filter icons could not be displayed.')
+
+    f.applyTheme({ mode: 'light', skinId: null, revision: 1 })
+    await flush()
+    const images = descendants.map(target => target.querySelector<HTMLImageElement>('img'))
+    for (const image of images) {
+      assert.ok(image, 'the trigger and open option must show the valid light icon')
+      assert.match(Buffer.from(image.src.split(',')[1]!, 'base64').toString(), /#247a98/i)
+    }
+    images[0]!.dispatchEvent(new f.dom.window.Event('load'))
+    assert.equal(alert()?.textContent, 'Some filter icons could not be displayed.', 'the still-loading option retains its error')
+    images[1]!.dispatchEvent(new f.dom.window.Event('load'))
+    assert.equal(alert(), null)
+    assert.equal(f.choices()[0], option)
+    assert.equal(f.document.activeElement, search)
+    assert.equal(f.events.length, eventsBeforeTheme)
+  } finally { f.close() }
+})
+
+test('a filter redraw retires the previous choice artwork error', async () => {
+  let acknowledgeFocus!: () => void
+  const focusAcknowledgement = new Promise<void>(resolve => { acknowledgeFocus = resolve })
+  const initial = frame()
+  initial.children[0]!.children[0]!.children[0]!.props.iconLight = vector('#247a98')
+  const f = await setup(initial, event => event.kind === 'fieldFocused' ? focusAcknowledgement : undefined)
+  try {
+    f.trigger().click()
+    await flush()
+    const oldImage = f.trigger().querySelector('img')!
+    const alert = () => userRaycastUnhiddenAlert(f.document, '[role="alert"][aria-live="polite"]')
+    oldImage.dispatchEvent(new f.dom.window.Event('error'))
+    assert.equal(alert()?.textContent, 'Some filter icons could not be displayed.')
+
+    f.applyTheme({ mode: 'light', skinId: null, revision: 1 })
+    acknowledgeFocus()
+    await flush()
+    const replacement = f.trigger().querySelector('img')
+    assert.ok(replacement)
+    assert.notEqual(replacement, oldImage)
+    assert.match(Buffer.from(replacement.src.split(',')[1]!, 'base64').toString(), /#247a98/i)
+    assert.equal(alert(), null)
+    assert.equal(f.document.activeElement, f.search())
+  } finally { acknowledgeFocus(); f.close() }
+})

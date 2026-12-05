@@ -16,7 +16,7 @@ export function formatUserRaycastAccessoryDate(value: string, now = Date.now()):
 }
 
 /** Inert, non-interactive accessory content; every icon uses the existing image admission. */
-export function createUserRaycastListAccessory(document: Document, props: Record<string, unknown>, current: () => boolean, fail: (element: HTMLElement) => void): HTMLElement {
+export function createUserRaycastListAccessory(document: Document, props: Record<string, unknown>, current: () => boolean, fail: (element: HTMLElement) => void, recovered?: () => void): HTMLElement {
   if (!isUserRaycastListAccessoryProjection(props)) throw Error('Invalid List accessory projection')
   const frame = document.createElement('span'), kind = props.kind, value = props.value as string | undefined
   frame.dataset.slot = 'list-accessory'; frame.className = 'inline-flex min-w-0 items-center gap-1 text-xs text-muted-foreground'
@@ -25,15 +25,19 @@ export function createUserRaycastListAccessory(document: Document, props: Record
   if (kind === 'tag' || kind === 'tag-date') {
     frame.dataset.accessoryTag = 'true'; frame.classList.add('rounded', 'bg-muted', 'px-1.5', 'py-0.5')
   }
-  let failed = false
-  const report = (): void => { if (!current()) return; failed = true; frame.dataset.listAccessoryError = 'true'; fail(frame) }
+  let colorFailed = false
+  const report = (): void => { if (!current()) return; frame.dataset.listAccessoryError = 'true'; fail(frame) }
   if (hasUserRaycastItemIcon(props)) {
     const icon = document.createElement('span'); icon.dataset.slot = 'accessory-icon'; icon.className = 'shrink-0'
     icon.style.width = icon.style.height = '16px'
-    const image = createUserRaycastGridImage(document, { ...userRaycastItemIconContent(props), title: '' }, 'contain', current, () => {
-      icon.textContent = '?'; icon.setAttribute('aria-label', 'Unsupported Icon'); icon.setAttribute('role', 'img'); report()
-    })
-    if (!props.iconTooltip) image.setAttribute('aria-hidden', 'true')
+    const image = createUserRaycastGridImage(document, { ...userRaycastItemIconContent(props), title: '' }, 'contain', current, {
+      failed: report,
+      recovered: () => {
+        if (colorFailed) return
+        delete frame.dataset.listAccessoryError
+        recovered?.()
+      },
+    }, 'div', { decorative: !props.iconTooltip, unavailable: { label: 'Unsupported Icon' } })
     icon.append(image); frame.append(icon)
   }
   const dated = kind === 'date' || kind === 'tag-date'
@@ -56,8 +60,8 @@ export function createUserRaycastListAccessory(document: Document, props: Record
     }
   }
   painters.set(frame, () => {
-    if (failed || !current() || !frame.isConnected) return
-    try { paint() } catch { frame.style.color = frame.style.backgroundColor = ''; report() }
+    if (colorFailed || !current() || !frame.isConnected) return
+    try { paint() } catch { colorFailed = true; frame.style.color = frame.style.backgroundColor = ''; report() }
   })
   paint()
   return frame

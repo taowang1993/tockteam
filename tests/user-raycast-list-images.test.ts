@@ -175,3 +175,48 @@ test('optional List icon wrappers admit null values and bound their own tooltip 
     { color: 'red' }, { value: png, tooltip: 'Safe', [Symbol('extra')]: true }]) assert.throws(() => item('Invalid', icon), /icon|image/iu)
   assert.equal(reads, 0)
 })
+
+test('a List icon recovers when its other appearance decodes', async () => {
+  const light = vector('#247a98')
+  const f = await setup(frame([item('Appearance Recovery', { source: { dark: png, light } })]))
+  try {
+    const row = f.document.querySelector<HTMLElement>('[data-item-id="Appearance Recovery"]')!
+    row.focus()
+    row.querySelector('img')!.dispatchEvent(new f.dom.window.Event('error'))
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'This item icon cannot be displayed.')
+    const fallback = row.querySelector('[role="img"][aria-label="Unsupported Icon"]')
+    assert.ok(fallback && !fallback.closest('[aria-hidden="true"]'), 'the decorative icon exposes its failure placeholder')
+
+    f.applyTheme({ mode: 'light', skinId: null, revision: 1 })
+    await flush()
+    const image = row.querySelector<HTMLImageElement>('img')
+    assert.ok(image, 'the mounted List row must show the valid light icon')
+    assert.match(Buffer.from(image.src.split(',')[1]!, 'base64').toString(), /#247a98/i)
+    image.dispatchEvent(new f.dom.window.Event('load'))
+    assert.equal(userRaycastUnhiddenAlert(f.document), null)
+    assert.ok(image.closest('[aria-hidden="true"]'), 'the recovered decorative icon is hidden from assistive technology')
+    assert.equal(f.document.activeElement, row)
+  } finally { f.close() }
+})
+
+test('recovering a List accessory keeps the remaining item icon error', async () => {
+  const light = vector('#247a98')
+  const row = item('Mixed Errors', { source: { dark: png, light } })
+  row.children.push({ type: 'raycast-list-accessory', props: { kind: 'icon', iconLight: light, iconDark: png }, children: [] })
+  const f = await setup(frame([row]))
+  try {
+    const icon = f.document.querySelector('[data-slot="item-icon"]')!
+    const accessory = f.document.querySelector('[data-slot="list-accessory"]')!
+    const error = () => userRaycastUnhiddenAlert(f.document)?.textContent
+    icon.querySelector('img')!.dispatchEvent(new f.dom.window.Event('error'))
+    accessory.querySelector('img')!.dispatchEvent(new f.dom.window.Event('error'))
+    assert.equal(error(), 'These item accessories cannot be displayed.')
+
+    f.applyTheme({ mode: 'light', skinId: null, revision: 1 })
+    await flush()
+    accessory.querySelector('img')!.dispatchEvent(new f.dom.window.Event('load'))
+    assert.equal(error(), 'This item icon cannot be displayed.')
+    icon.querySelector('img')!.dispatchEvent(new f.dom.window.Event('load'))
+    assert.equal(error(), undefined)
+  } finally { f.close() }
+})

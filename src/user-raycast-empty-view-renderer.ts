@@ -10,6 +10,7 @@ export function createUserRaycastEmptyView(document: Document, node: Node | unde
   actions: readonly Node[]
   createAction: (action: Node, visible: () => boolean) => HTMLButtonElement
   failed: () => void
+  recovered: () => void
 }): HTMLElement {
   const frame = document.createElement('div'), hint = document.createElement('h2')
   frame.dataset.slot = 'empty-view'; frame.className = 'flex min-h-48 min-w-0 flex-col items-center justify-center gap-3 py-8 text-center'
@@ -19,9 +20,12 @@ export function createUserRaycastEmptyView(document: Document, node: Node | unde
   else if (props && hasUserRaycastItemIcon(props)) {
     const artwork = document.createElement('span'); artwork.dataset.slot = 'empty-view-icon'; artwork.setAttribute('aria-hidden', 'true'); artwork.title = String(props.iconTooltip ?? '')
     artwork.className = 'inline-flex max-w-full shrink-0 items-center justify-center'; artwork.style.width = artwork.style.height = '128px'
-    const unavailable = (): void => { artwork.textContent = '?'; failed() }
-    try { artwork.append(createUserRaycastGridImage(document, { ...userRaycastItemIconContent(props), title: '', contentTooltip: '' }, 'contain', options.current, unavailable, 'span')) }
-    catch { unavailable() }
+    try {
+      artwork.append(createUserRaycastGridImage(document, { ...userRaycastItemIconContent(props), title: '', contentTooltip: '' }, 'contain', options.current, {
+        failed,
+        recovered: () => { delete frame.dataset.emptyImageError; options.recovered() },
+      }, 'span'))
+    } catch { artwork.textContent = '?'; failed() }
     frame.append(artwork)
   }
   hint.className = 'm-0 min-w-0 max-w-full break-words text-base font-medium text-foreground'

@@ -259,3 +259,26 @@ test('Grid accessory tiles keep selection and keyboard navigation while their ow
     assert.equal(action.disabled, false)
   } finally { f.close() }
 })
+
+test('a Grid accessory icon recovers when its other appearance decodes', async () => {
+  const f = await setup(frame([tile('Recovery', { contentLight: png, contentDark: png }, [
+    accessory('Artwork', { iconLight: vector('#247a98') }),
+  ])]))
+  try {
+    const row = f.document.querySelector<HTMLElement>('[data-item-id="Recovery"]')!
+    const icon = row.querySelector<HTMLElement>('[data-slot="grid-accessory"]')!
+    row.focus()
+    icon.querySelector('img')!.dispatchEvent(new f.dom.window.Event('error'))
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'An extension Grid accessory could not be displayed.')
+
+    f.applyTheme({ mode: 'light', skinId: null, revision: 1 })
+    await flush()
+    const image = icon.querySelector<HTMLImageElement>('img')
+    assert.ok(image, 'the accessory must show its valid light icon while the Grid remains mounted')
+    assert.match(Buffer.from(image.src.split(',')[1]!, 'base64').toString(), /#247a98/i)
+    image.dispatchEvent(new f.dom.window.Event('load'))
+    assert.equal(userRaycastUnhiddenAlert(f.document), null)
+    assert.equal(icon.getAttribute('aria-label'), 'Artwork')
+    assert.equal(f.document.activeElement, row)
+  } finally { f.close() }
+})

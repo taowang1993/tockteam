@@ -1,6 +1,7 @@
 import { Check, ChevronDown, X, type IconNode } from 'lucide'
 import { isUserRaycastFieldValue, type UserRaycastFieldEvent } from './user-raycast-contract.ts'
 import { createUserRaycastDropdownIcon } from './user-raycast-dropdown-icon-renderer.ts'
+import type { UserRaycastImageFeedback } from './user-raycast-grid-image-renderer.ts'
 import { placeUserRaycastFieldPopup } from './user-raycast-field-popup.ts'
 import type { UserRaycastDateControl } from './user-raycast-date-renderer.ts'
 
@@ -80,7 +81,7 @@ export function createUserRaycastField(document: Document, node: UserRaycastFiel
 }
 
 /** A DOM list, not an OS popup: keyboard and clicks share the owned field acknowledgement. */
-export function createUserRaycastSearchAccessory(document: Document, field: UserRaycastField, choose: () => boolean, iconFailed: () => void, presentation: 'filter' | 'form' = 'filter'): UserRaycastSearchAccessory {
+export function createUserRaycastSearchAccessory(document: Document, field: UserRaycastField, choose: () => boolean, iconFeedback: UserRaycastImageFeedback, presentation: 'filter' | 'form' = 'filter'): UserRaycastSearchAccessory {
   const select = field.input as HTMLSelectElement, search = field.search!, results = field.results!, row = field.row
   const trigger = document.createElement('button'), triggerLabel = document.createElement('span'), panel = document.createElement('div'), list = document.createElement('div')
   const form = presentation === 'form', multiple = select.multiple
@@ -102,7 +103,7 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     if (!option) return
     const node = field.choiceNodes?.get(option)
     if (!node) return
-    const image = createUserRaycastDropdownIcon(document, node.props, () => !disposed && field.choiceNodes?.get(option) === node, iconFailed)
+    const image = createUserRaycastDropdownIcon(document, node.props, () => !disposed && field.choiceNodes?.get(option) === node, iconFeedback)
     if (image) container.prepend(image)
   }
   const current = () => !disposed && row.isConnected
@@ -251,6 +252,7 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     search.setAttribute('aria-busy', String(field.node.props.isLoading === true))
     highlight()
     if (open) placePanel()
+    if (row.isConnected) iconFeedback.recovered()
   }
   const show = (preserveInput = false): void => {
     if (!current() || trigger.disabled) return
