@@ -1,0 +1,69 @@
+{
+  "schema": "tockteam-linear-offline-signed-continuity-proof/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "issue": "tockteam-qwzg.6.6",
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "bytes": 4058,
+    "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+  },
+  "archiveSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+  "matchedComponentFiles": 4,
+  "matchedSourceFiles": 12,
+  "originalOfflinePasses": 8,
+  "newTestsRun": 0,
+  "prior": {
+    "commit": "d767cf590baab73e345828cbf9dfd96b4b34f05a",
+    "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+    "report": {
+      "path": ".beads/reports/2026-12-02-raycast-c6-linear-offline/proof.json",
+      "bytes": 5112,
+      "sha256": "d7a73c350fd0a26eca00c35fa93cc56fc808785c1c059cba0e59eedd254d5196"
+    },
+    "preflight": {
+      "path": ".beads/reports/2026-12-02-raycast-c6-linear-offline/evidence/preflight.json",
+      "sha256": "4c3b5c610a0779fb4984576bf1c8ba990e00cf7d9835ee948633e6de522e1055",
+      "bytes": 6103
+    },
+    "testLog": {
+      "path": ".beads/reports/2026-12-02-raycast-c6-linear-offline/evidence/test-output.log.gz",
+      "sha256": "01f44033101cd80b4a69820dc1a10ee46689c44ba5974a40c1c16a076c5cfc9d",
+      "bytes": 1049
+    },
+    "loopback": {
+      "path": ".beads/reports/2026-12-02-raycast-c6-linear-offline/evidence/loopback.json",
+      "sha256": "9892312c9311f7681f2c25bd09fb1fa764ed1ab27da23e54c07af22c4722b187",
+      "bytes": 980
+    }
+  },
+  "evidence": {
+    "path": ".beads/reports/2026-12-05-raycast-current-linear-offline/evidence/signed-inputs.json",
+    "bytes": 6638,
+    "sha256": "ec9887034523127edc4454b279a28a356c22c9045442d0453cb18352de2ae855"
+  },
+  "report": {
+    "path": ".beads/reports/2026-12-05-raycast-current-linear-offline/report.md",
+    "bytes": 920,
+    "sha256": "f1b4c11d6c0fbfc26e3895c056aab6cbb89006d84da834f090ef479a2de3bdf2"
+  },
+  "processReceipt": {
+    "path": "/private/var/tmp/tockteam-linear-1b-continuity.noindex-pJwHfk/run-linear-signed-continuity-k2yy3v/session.json",
+    "bytes": 1537,
+    "sha256": "0aafad455f8237bc5d8471e72416551bc8e5aea9c2d52644851bd7d1778cc16d"
+  },
+  "process": {
+    "exit": {
+      "code": 0,
+      "signal": null
+    },
+    "observed": 2,
+    "remaining": [],
+    "scratchRemoved": true
+  },
+  "originalWarningCauseKnown": false,
+  "liveRevocationConfirmed": false,
+  "liveRunnerEnabled": false,
+  "launcherLaunched": false,
+  "actualProviderContact": false,
+  "wholeGoalComplete": false
+}

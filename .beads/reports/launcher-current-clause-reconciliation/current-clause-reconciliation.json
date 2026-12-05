@@ -8152,6 +8152,22 @@
       ],
       "observation": "The tagged release rejects missing or partial installed evidence and Linux baseline-only rollback. The real freshness scan enumerated the candidate’s changed files.",
       "limit": "Current hosted install, rollback, human, and distribution acceptance remain open."
+    },
+    "current-signed-linear-offline-continuity-1bcea8cf": {
+      "tier": "signed-runtime-byte-verification",
+      "status": "existing-offline-tests-match-this-signed-runtime",
+      "sourceRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "clauses": [
+        106,
+        108
+      ],
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-current-linear-offline/proof.json",
+        "bytes": 2613,
+        "sha256": "bf2ddac32b7016c399ce2d7eab56dd0104d2ea13e7212582c64d9d2dcb5ee3a9"
+      },
+      "observation": "All four signed runtime files and 12 Host and fixture sources match the eight passing offline tests, including the loopback 307 and private diagnostic.",
+      "limit": "The historical warning cause, live provider revocation, account, Keychain, and full acceptance remain unverified."
     }
   },
   "clauses": [
@@ -16198,7 +16214,8 @@
         "historical-linear-pkce-read-2026-09-30",
         "current-signed-linear-offline-fixture-78aa9a81",
         "current-signed-linear-offline-fixture-6c2a1de1",
-        "current-signed-linear-offline-continuity-ca191eed"
+        "current-signed-linear-offline-continuity-ca191eed",
+        "current-signed-linear-offline-continuity-1bcea8cf"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16398,7 +16415,8 @@
         "current-53b6-source-citations",
         "current-53b6-signed-offline-linear",
         "current-2a716-source-citations",
-        "current-dd11-source-citations"
+        "current-dd11-source-citations",
+        "current-signed-linear-offline-continuity-1bcea8cf"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

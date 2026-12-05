@@ -1,0 +1,177 @@
+{
+  "schema": "tockteam-current-signed-linear-offline-continuity/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "signedPackage": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "bytes": 4058,
+    "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+  },
+  "archiveSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+  "signedBundleSha256": "8d2cf933ef3a01fdc9f3b91b183c35f4df9a004510987b0a2348b5a8807b2c98",
+  "deepStrictSignatureVerified": true,
+  "previous": {
+    "commit": "d767cf590baab73e345828cbf9dfd96b4b34f05a",
+    "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+    "report": {
+      "path": ".beads/reports/2026-12-02-raycast-c6-linear-offline/proof.json",
+      "bytes": 5112,
+      "sha256": "d7a73c350fd0a26eca00c35fa93cc56fc808785c1c059cba0e59eedd254d5196"
+    },
+    "preflight": {
+      "path": ".beads/reports/2026-12-02-raycast-c6-linear-offline/evidence/preflight.json",
+      "sha256": "4c3b5c610a0779fb4984576bf1c8ba990e00cf7d9835ee948633e6de522e1055",
+      "bytes": 6103
+    },
+    "testLog": {
+      "path": ".beads/reports/2026-12-02-raycast-c6-linear-offline/evidence/test-output.log.gz",
+      "sha256": "01f44033101cd80b4a69820dc1a10ee46689c44ba5974a40c1c16a076c5cfc9d",
+      "bytes": 1049
+    },
+    "loopback": {
+      "path": ".beads/reports/2026-12-02-raycast-c6-linear-offline/evidence/loopback.json",
+      "sha256": "9892312c9311f7681f2c25bd09fb1fa764ed1ab27da23e54c07af22c4722b187",
+      "bytes": 980
+    }
+  },
+  "sources": [
+    {
+      "path": "src/user-raycast-manager.ts",
+      "blob": "fe217a3063367b951d0b2dd3ced3539209672831",
+      "bytes": 107222,
+      "sha256": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c"
+    },
+    {
+      "path": "src/user-raycast-install.ts",
+      "blob": "216f7632ded0dc51562fe7a55570be53906b160a",
+      "bytes": 62172,
+      "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654"
+    },
+    {
+      "path": "src/user-raycast-child.ts",
+      "blob": "c70fd01017c155f1548f979d181b8b9595a9b9a6",
+      "bytes": 71970,
+      "sha256": "63f82192c0b7d7ffa8c012e6f1cd54b59aa96921e8362b2e2b2726019561a84f"
+    },
+    {
+      "path": "src/trusted-raycast-compat-api.ts",
+      "blob": "6febcb7881871aad861854c237b65a6143ea85cf",
+      "bytes": 88520,
+      "sha256": "1c2a961d183f720f951f9fb53ed3b5be3cabfecf02854b9048a967b4facc2cc9"
+    },
+    {
+      "path": "src/user-raycast-oauth-client.ts",
+      "blob": "8c9020588fd11c09f802ab8d951f5821a2f9ede9",
+      "bytes": 18407,
+      "sha256": "8ccb18d92cbf2f2941c4463eb422bbeb6c09be21b0e32711ef2ba94870248468"
+    },
+    {
+      "path": "src/user-raycast-oauth.ts",
+      "blob": "390e15f948995582f4bddf4a8c89e849f83cca77",
+      "bytes": 15381,
+      "sha256": "dd9d329eaf8a03e35101d6c24ceba915f8d0b330643b3e7e4d46ba6972471c06"
+    },
+    {
+      "path": "src/user-raycast-contract.ts",
+      "blob": "d6f1ad46dfb24c9da3d39c7e627aa19adb52abae",
+      "bytes": 48856,
+      "sha256": "5bc1823552a4c1093383297a403564d3740231d1c0fdba60bab99d5e7c2ba58b"
+    },
+    {
+      "path": "src/trusted-raycast-artifact-admission.ts",
+      "blob": "d0cb7835779163faf9de961e31d669754b2d14f7",
+      "bytes": 10644,
+      "sha256": "e59b636693044bea1ad7c976a635a71ca95851585cec3cb39593fc43a0e33ad6"
+    },
+    {
+      "path": "src/trusted-raycast-descriptors.ts",
+      "blob": "6cd17296aa3d3e296ee80d1962e626d6d34a8451",
+      "bytes": 2648,
+      "sha256": "0cfd4354fa0bc95dc97321f3021bd11ba50f3dd304842879e23a0915d8868f0e"
+    },
+    {
+      "path": "src/user-raycast-process.ts",
+      "blob": "b4a9be63f5a370094fcb07920eca4a1645d6e4dd",
+      "bytes": 1068,
+      "sha256": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4"
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "blob": "1200843914b8ef82c83bf64510a1578cc03dd819",
+      "bytes": 14563,
+      "sha256": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd"
+    },
+    {
+      "path": "tests/fixtures/user-raycast-child-retirement.ts",
+      "blob": "5d1a8820cd2201c7cb1812232f12ac410bf2a5f4",
+      "bytes": 3982,
+      "sha256": "f7bf3f1b558f35481565b0e56e7d1e98c2bed427264785bde81853b25ab952f5"
+    }
+  ],
+  "components": [
+    {
+      "name": "api.mjs",
+      "relativePath": "app.asar.unpacked/dist/user-raycast/api.mjs",
+      "bytes": 205056,
+      "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af"
+    },
+    {
+      "name": "child.mjs",
+      "relativePath": "app.asar.unpacked/dist/user-raycast/child.mjs",
+      "bytes": 788224,
+      "sha256": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6"
+    },
+    {
+      "name": "dependency archive",
+      "relativePath": "app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    {
+      "name": "bundled Node",
+      "relativePath": "node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  ],
+  "earlierPassingCases": [
+    "the pinned Manager runtime completes one offline Linear read and clears local tokens",
+    "HTTP 401 remains unconfirmed after the SDK clears local tokens",
+    "Manager shutdown after token storage revokes both fake tokens while query is held",
+    "the live runner retains its private root when original-handle retirement proof fails",
+    "a one-use local page redirects only while its original owner is current",
+    "explicit invalidation fences the page before child shutdown",
+    "a current owner retains the one-use redirect and the second request is refused",
+    "signed Linear cleanup keeps a 307 private and sends no redirected request"
+  ],
+  "earlierLoopback": {
+    "requests": [
+      [
+        "POST",
+        "/revoke"
+      ]
+    ],
+    "warnings": [
+      {
+        "message": "Linear OAuth cleanup could not be confirmed; revoke access in Linear settings",
+        "reasons": [
+          "http-307"
+        ],
+        "counts": {
+          "attempted": 1,
+          "confirmed": 0,
+          "failed": 1
+        }
+      }
+    ],
+    "privateDiagnosticExcludedFromRenderer": true
+  },
+  "previousOfflineTestInputsMatched": true,
+  "newOfflineCasesRun": 0,
+  "liveRunnerEnabled": false,
+  "actualProviderContact": false,
+  "originalWarningCauseKnown": false,
+  "liveRevocationConfirmed": false,
+  "launcherLaunched": false,
+  "extensionExecuted": false,
+  "wholeGoalComplete": false
+}
