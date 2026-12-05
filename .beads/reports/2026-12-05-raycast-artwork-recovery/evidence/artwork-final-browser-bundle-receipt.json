@@ -1,0 +1,14 @@
+{
+  "phase": "artwork-final-browser-bundle",
+  "started": "2026-12-05T03:49:43.302Z",
+  "ended": "2026-12-05T03:49:43.679Z",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "observedActorsRetired": 1,
+  "ownedGroupRetired": true,
+  "remaining": [],
+  "securityAgentObserved": false,
+  "privateTempRemoved": true
+}

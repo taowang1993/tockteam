@@ -1,0 +1,128 @@
+{
+  "schema": "tockteam-artwork-appearance-recovery/v1",
+  "source": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "earlierPackage": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+  "sourceFiles": [
+    {
+      "path": "src/launcher-user-raycast-fields.ts",
+      "bytes": 30962,
+      "sha256": "5d0046ad985d202e73f140166e36c8d7d52706da05b873aa671f888e40c398d3"
+    },
+    {
+      "path": "src/user-raycast-dropdown-icon-renderer.ts",
+      "bytes": 1442,
+      "sha256": "33c2c9fcfe73bdbfbf9027248c3beb7645c9b2d5ad34cf0b195b6599059bdef4"
+    },
+    {
+      "path": "src/user-raycast-empty-view-renderer.ts",
+      "bytes": 2949,
+      "sha256": "b8e082400521d1738f2b836db27ee2db693c2133720d632bea83cb028ce6ab97"
+    },
+    {
+      "path": "src/user-raycast-grid-image-renderer.ts",
+      "bytes": 8076,
+      "sha256": "7887e1e49858dbabda15d5ff5639c46720349c0d7f436c5c4a1eabc29838a49f"
+    },
+    {
+      "path": "src/user-raycast-list-accessory-renderer.ts",
+      "bytes": 4201,
+      "sha256": "6ffb93b0e5e889475173ab7f19448096af49c7d673ddb2fe7ff86ec86186e499"
+    },
+    {
+      "path": "src/user-raycast-renderer.ts",
+      "bytes": 161018,
+      "sha256": "3597a0996260d0f70e563d43e06b9c01bbc65eca90a848e3d9fd5c5525c8ce29"
+    },
+    {
+      "path": "tests/user-raycast-dropdown-images-renderer.test.ts",
+      "bytes": 20532,
+      "sha256": "e3157b19093fc35eb38ca1d5064db7dc294b8b8fa6f344c97a6b72c32c71fbbd"
+    },
+    {
+      "path": "tests/user-raycast-empty-images-renderer.test.ts",
+      "bytes": 23312,
+      "sha256": "92b9996300b6d6d8ef9d49afd1a81650ec31c14e258ec676a92da3ac007c7df4"
+    },
+    {
+      "path": "tests/user-raycast-grid-accessory-renderer.test.ts",
+      "bytes": 20057,
+      "sha256": "21ccc5863e03949541dd20ee545c13ccb6a69bb04316423f510b2f6d29c07fa6"
+    },
+    {
+      "path": "tests/user-raycast-grid-content.test.ts",
+      "bytes": 47255,
+      "sha256": "b5f008426eb4e311e02bef95a94d9334a73ce12c55b0897f43ca369aa3a48e3c"
+    },
+    {
+      "path": "tests/user-raycast-list-accessory-renderer.test.ts",
+      "bytes": 17603,
+      "sha256": "89bf3f64078dfa07d7079389bd688a4e3e945fb0478d47800bf6db1a96763b59"
+    },
+    {
+      "path": "tests/user-raycast-list-images.test.ts",
+      "bytes": 15785,
+      "sha256": "ac5671b754ef7cb0dd11a3b9a70b2b5d58cd6afe7321a9f6beeb5eb95cb73653"
+    }
+  ],
+  "focused": {
+    "passed": 126,
+    "failed": 0,
+    "skip": 0,
+    "typecheck": true
+  },
+  "chromium": {
+    "scenes": 5,
+    "artworkPositions": 9,
+    "actualImageDecode": true,
+    "rendererSha256": "70242831fce1af6531605c5c16e318b769cb0569087738c19d42e0f7d63fca6a",
+    "displayGeometry": {
+      "css": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "png": [
+        3024,
+        1898
+      ]
+    },
+    "fallbackLabels": true,
+    "stableFocus": true
+  },
+  "report": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/report.md",
+    "bytes": 1572,
+    "sha256": "81f092ecce198f20af9ec59a201033c324a6d70780931de749def0228598e0e4"
+  },
+  "commands": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/command-outcomes.json",
+    "bytes": 7569,
+    "sha256": "f13a3953697212f822ecfa88c07031f5bddfbe97562e9af4ea048e413d8441f7"
+  },
+  "imageProof": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-browser-proof.json",
+    "bytes": 6201,
+    "sha256": "aba954b40e92b4112f2bf1ceeba1bcf7a308d91374334a67ba4595e7b46bebb1"
+  },
+  "driver": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-browser.test.mjs.gz",
+    "bytes": 6720,
+    "sha256": "f8b3287b48603d09f742149a2d475cc88ef003eaedca33c52a238e96c8bcf215"
+  },
+  "screenshots": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/grid-artwork-dark-unavailable.png",
+      "bytes": 538658,
+      "sha256": "decf00d2b87696d920af3672fe6ea0fbb6e71ed70f0a1c73daa81b0df6bf0099"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/grid-artwork-light-recovered.png",
+      "bytes": 661981,
+      "sha256": "dda52075f3d261fc38d7ede0221a2da55bb9bd1d6cfae333200efd72f085f5a8"
+    }
+  ],
+  "physicalAcceptance": false,
+  "installedAtThisSource": false,
+  "currentPackageVerified": false,
+  "wholeGoalComplete": false
+}

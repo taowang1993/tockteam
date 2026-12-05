@@ -1,0 +1,14 @@
+{
+  "phase": "artwork-dropdown-redraw-red",
+  "started": "2026-12-05T03:41:26.053Z",
+  "ended": "2026-12-05T03:41:26.858Z",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "observedActorsRetired": 3,
+  "ownedGroupRetired": true,
+  "remaining": [],
+  "securityAgentObserved": false,
+  "privateTempRemoved": true
+}

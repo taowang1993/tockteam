@@ -7914,6 +7914,22 @@
       },
       "observation": "Fifteen controlled commands passed, five normal quits, 855 observed processes retired, four profiles and the isolated app removed, both link handlers matched.",
       "limit": "Physical access, live provider actions, Developer ID signing and notarization remain open."
+    },
+    "current-artwork-appearance-recovery": {
+      "clauses": [
+        110,
+        111
+      ],
+      "sourceRevision": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+      "tier": "focused-source-and-browser-artwork",
+      "status": "mounted-appearance-recovery-corrected-and-verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/proof.json",
+        "bytes": 4288,
+        "sha256": "927bda70f0eab61aa4651a656389679c9c4974545f68173f7e62f8c2c077d6c5"
+      },
+      "observation": "126 focused cases, TypeScript and nine Chromium positions with actual decode failures verified recovery, accessible fallbacks and retained focus.",
+      "limit": "Current Mac packaging and live acceptance remain open."
     }
   },
   "clauses": [
@@ -16355,7 +16371,8 @@
         "implicit-dark-asset-source-and-browser",
         "signed-3083-installed-tag-picker-dark-artwork",
         "dark-artwork-projection-regression-corrected",
-        "current-d9fd-source-citations"
+        "current-d9fd-source-citations",
+        "current-artwork-appearance-recovery"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -16469,7 +16486,8 @@
         "dark-artwork-projection-regression-corrected",
         "destructive-action-symbol-warning-color",
         "current-c6c4-signed-action-icon-and-inactive-installed",
-        "current-c6c4-source-and-citation-release-evidence"
+        "current-c6c4-source-and-citation-release-evidence",
+        "current-artwork-appearance-recovery"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -20649,28 +20667,24 @@
     "physicalKeyboardAndSpokenVoiceOverComplete": false,
     "fullGoalAccepted": false,
     "latestProductSource": {
-      "source": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+      "source": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
       "receipts": [
-        "current-action-composition-full-build-source-stage",
-        "current-action-composition-full-build-installed-matrix"
+        "current-artwork-appearance-recovery"
       ],
-      "signedMacPackageAt": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
-      "installedAtThisSource": true,
-      "fullSuiteAtThisSource": true,
-      "normalReleaseIdentityExercised": false,
-      "wholeGoalComplete": false,
-      "citationsBoundToThisSource": true,
-      "releaseEvidenceAtThisSource": {
-        "path": ".beads/reports/2026-12-05-raycast-action-composition-release/proof.json",
-        "bytes": 30949,
-        "sha256": "56300d563731957e1bdb735a1dae1a074ab35f542890ecf5f91e622def5b9cda"
+      "sourceFocused": true,
+      "typecheck": true,
+      "browserEvidenceAtThisSource": {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/proof.json",
+        "bytes": 4288,
+        "sha256": "927bda70f0eab61aa4651a656389679c9c4974545f68173f7e62f8c2c077d6c5"
       },
-      "stageAtThisSource": true,
-      "installedEvidenceAtThisSource": {
-        "path": ".beads/reports/2026-12-05-raycast-action-composition-installed-matrix/proof.json",
-        "bytes": 8551,
-        "sha256": "6e73200d0c68f6813a0e37bc3eeec702087c1a885bf2adfc2fa398a511d35efd"
-      }
+      "fullSuiteAtThisSource": false,
+      "signedMacPackageAt": null,
+      "installedAtThisSource": false,
+      "stageAtThisSource": false,
+      "citationsBoundToThisSource": false,
+      "normalReleaseIdentityExercised": false,
+      "wholeGoalComplete": false
     },
     "previousSignedVerification": {
       "source": "c0dd8e5fa5bea89ac863302f17ee3a8aeeacb3d4",
@@ -23277,6 +23291,30 @@
         "sha256": "cbda47090003b3f03cf25917fbe44623aec60d737f03945a25e1eb08a757fbca"
       },
       "stageAtThisSource": true
+    },
+    "previousProductSource6e3f2cbf": {
+      "source": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+      "receipts": [
+        "current-action-composition-full-build-source-stage",
+        "current-action-composition-full-build-installed-matrix"
+      ],
+      "signedMacPackageAt": "6e3f2cbf3b2d0945a97467d3954c4db8cae47e9e",
+      "installedAtThisSource": true,
+      "fullSuiteAtThisSource": true,
+      "normalReleaseIdentityExercised": false,
+      "wholeGoalComplete": false,
+      "citationsBoundToThisSource": true,
+      "releaseEvidenceAtThisSource": {
+        "path": ".beads/reports/2026-12-05-raycast-action-composition-release/proof.json",
+        "bytes": 30949,
+        "sha256": "56300d563731957e1bdb735a1dae1a074ab35f542890ecf5f91e622def5b9cda"
+      },
+      "stageAtThisSource": true,
+      "installedEvidenceAtThisSource": {
+        "path": ".beads/reports/2026-12-05-raycast-action-composition-installed-matrix/proof.json",
+        "bytes": 8551,
+        "sha256": "6e73200d0c68f6813a0e37bc3eeec702087c1a885bf2adfc2fa398a511d35efd"
+      }
     }
   },
   "currentSignedSourceVerification": {

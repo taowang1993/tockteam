@@ -1,0 +1,203 @@
+[
+  {
+    "name": "artwork-grid-red",
+    "expected": 1,
+    "exitCode": 1,
+    "node": "v24.20.0",
+    "arguments": [
+      "--test",
+      "--test-name-pattern=^a Grid image recovers when its other appearance decodes$",
+      "tests/user-raycast-grid-content.test.ts"
+    ],
+    "observedActorsRetired": 3,
+    "privateTempRemoved": true,
+    "stdout": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-grid-red.stdout.gz",
+      "bytes": 511,
+      "sha256": "84e495cc91a550007ce6aad2deb5d48ffded5617d3e827ba9dd9c89f11a0f863"
+    },
+    "session": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-grid-red-receipt.json",
+      "bytes": 311,
+      "sha256": "bc829c7684d805106d3b1f8bfc8226231c13dfc92579db7a816b7a0f5b584828"
+    }
+  },
+  {
+    "name": "artwork-consumers-red",
+    "expected": 1,
+    "exitCode": 1,
+    "node": "v24.20.0",
+    "arguments": [
+      "--test",
+      "--test-concurrency=4",
+      "--test-name-pattern=recovers when its other appearance decodes",
+      "tests/user-raycast-list-images.test.ts",
+      "tests/user-raycast-list-accessory-renderer.test.ts",
+      "tests/user-raycast-grid-accessory-renderer.test.ts",
+      "tests/user-raycast-empty-images-renderer.test.ts",
+      "tests/user-raycast-dropdown-images-renderer.test.ts"
+    ],
+    "observedActorsRetired": 7,
+    "privateTempRemoved": true,
+    "stdout": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-consumers-red.stdout.gz",
+      "bytes": 782,
+      "sha256": "ac3d8704da2a8050c315861e00bb6a6ce95fc44a30da67380e1e928e840401d1"
+    },
+    "session": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-consumers-red-receipt.json",
+      "bytes": 316,
+      "sha256": "a6706a96414653eab50545d62a5e3c589674a7d8e01f32be9cd813b867b895dd"
+    }
+  },
+  {
+    "name": "artwork-dropdown-redraw-red",
+    "expected": 1,
+    "exitCode": 1,
+    "node": "v24.20.0",
+    "arguments": [
+      "--test",
+      "--test-name-pattern=filter dropdown artwork recovers|filter redraw retires",
+      "tests/user-raycast-dropdown-images-renderer.test.ts"
+    ],
+    "observedActorsRetired": 3,
+    "privateTempRemoved": true,
+    "stdout": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-dropdown-redraw-red.stdout.gz",
+      "bytes": 633,
+      "sha256": "06b4c2e53723ea2fde6c31a59f63db2d1b5960c1fc57d39a02aa293c7e549970"
+    },
+    "session": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-dropdown-redraw-red-receipt.json",
+      "bytes": 322,
+      "sha256": "92345396877c81a639b786d5b1848020cfd96abe7662370b48c103adb9786eed"
+    }
+  },
+  {
+    "name": "artwork-review-regressions-red",
+    "expected": 1,
+    "exitCode": 1,
+    "node": "v24.20.0",
+    "arguments": [
+      "--test",
+      "--test-name-pattern=appearance decodes|recovering a List accessory keeps",
+      "tests/user-raycast-list-images.test.ts",
+      "tests/user-raycast-list-accessory-renderer.test.ts",
+      "tests/user-raycast-grid-content.test.ts"
+    ],
+    "observedActorsRetired": 5,
+    "privateTempRemoved": true,
+    "stdout": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-review-regressions-red.stdout.gz",
+      "bytes": 808,
+      "sha256": "c11820a6c018dcc1b8b3cd35b700bb8bfa94eec8d479f129f064ff2f2adddec9"
+    },
+    "session": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-review-regressions-red-receipt.json",
+      "bytes": 325,
+      "sha256": "d6f08a2d3215123fc52110653ff0a85b85e4fa0da07bcaec2256062633fda011"
+    }
+  },
+  {
+    "name": "artwork-final-related",
+    "expected": 0,
+    "exitCode": 0,
+    "node": "v24.20.0",
+    "arguments": [
+      "--test",
+      "--test-concurrency=4",
+      "tests/user-raycast-grid-content.test.ts",
+      "tests/user-raycast-list-images.test.ts",
+      "tests/user-raycast-list-accessory-renderer.test.ts",
+      "tests/user-raycast-list-accessory-child.test.ts",
+      "tests/user-raycast-grid-accessory-renderer.test.ts",
+      "tests/user-raycast-empty-images-renderer.test.ts",
+      "tests/user-raycast-dropdown-images-renderer.test.ts",
+      "tests/user-raycast-form-choice-picker-renderer.test.ts",
+      "tests/user-raycast-action-images.test.ts",
+      "tests/user-raycast-detail-images-renderer.test.ts",
+      "tests/user-raycast-remote-image-packets.test.ts"
+    ],
+    "observedActorsRetired": 15,
+    "privateTempRemoved": true,
+    "stdout": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-final-related.stdout.gz",
+      "bytes": 4894,
+      "sha256": "24f8e4b25d5c90a8fb7c2de56394723077f34c8079c1585982ec8971ec9b4fa2"
+    },
+    "session": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-final-related-receipt.json",
+      "bytes": 317,
+      "sha256": "e945b23ae6cff9b62b610de8085fe4e0361db74be75857ac492c8fbfa7bd4ca3"
+    }
+  },
+  {
+    "name": "artwork-final-types",
+    "expected": 0,
+    "exitCode": 0,
+    "node": "v24.20.0",
+    "arguments": [
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--incremental",
+      "false"
+    ],
+    "observedActorsRetired": 2,
+    "privateTempRemoved": true,
+    "stdout": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-final-types.stdout.gz",
+      "bytes": 20,
+      "sha256": "abfbb86f9f5ddfbd9fc1a72c43ab384702ce8bae86b60f3324748485e235e61e"
+    },
+    "session": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-final-types-receipt.json",
+      "bytes": 314,
+      "sha256": "c5ec266d8589d8ef519a42a50b94b8d8119e313b311235ac7130276f965428a4"
+    }
+  },
+  {
+    "name": "artwork-final-browser-bundle",
+    "expected": 0,
+    "exitCode": 0,
+    "node": "v24.20.0",
+    "arguments": [
+      "--input-type=module",
+      "-e",
+      "import {build} from 'esbuild'; await build({bundle:true,entryPoints:['src/launcher.ts'],outfile:\"/private/var/tmp/tockteam-artwork-recovery.noindex-xeCeRFgs/launcher-final.js\",platform:'browser',format:'esm',target:'es2022',sourcemap:true,logLevel:'info'})"
+    ],
+    "observedActorsRetired": 1,
+    "privateTempRemoved": true,
+    "stdout": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-final-browser-bundle.stdout.gz",
+      "bytes": 20,
+      "sha256": "abfbb86f9f5ddfbd9fc1a72c43ab384702ce8bae86b60f3324748485e235e61e"
+    },
+    "session": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-final-browser-bundle-receipt.json",
+      "bytes": 323,
+      "sha256": "ddfb184f16a47f96ddeaba3036db7d064a47741ccd2a3aa3fd0a8ae23eaf4cb6"
+    }
+  },
+  {
+    "name": "artwork-final-chromium",
+    "expected": 0,
+    "exitCode": 0,
+    "node": "v24.20.0",
+    "arguments": [
+      "--test",
+      "/private/var/tmp/tockteam-artwork-recovery.noindex-xeCeRFgs/artwork-browser.test.mjs"
+    ],
+    "observedActorsRetired": 8,
+    "privateTempRemoved": true,
+    "stdout": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-final-chromium.stdout.gz",
+      "bytes": 215,
+      "sha256": "731d952e19b14daab109e8cb07cad5c4384999514e2a5be98b0b013d4fd52f98"
+    },
+    "session": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/evidence/artwork-final-chromium-receipt.json",
+      "bytes": 317,
+      "sha256": "460af1443b653130c50b40b19bf3489510988baf6bc2e0c1602c4aa764b5ff2d"
+    }
+  }
+]
