@@ -1,0 +1,84 @@
+{
+  "schema": "tockteam-actions-keyboard-profile/v1",
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "package": {
+    "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/signed-package.json",
+    "sha256": "2d7e657184c11f0bdc95c2286153241935c0f27abd202d9540c7d33bb8b0b37d",
+    "app": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/TockTeam Desktop.app",
+    "archive": {
+      "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "bytes": 37369477,
+      "sha256": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+      "headerSha256": "b49c3a6a5bf4f35ecc8552b0124beefd149e34fc6c39b565dd78b1dcc164443c"
+    }
+  },
+  "fixture": {
+    "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/first-party-action-fixture.mjs",
+    "bytes": 3677,
+    "sha256": "7aebea7790eb25b91273dbc6ee14d632362b525f865953b38fd56bd91a14df6a"
+  },
+  "profile": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/profile",
+  "userData": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/profile/user-data",
+  "prepared": {
+    "fixture": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/profile/first-party-command",
+    "gates": {
+      "refresh": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/profile/refresh-actions",
+      "remove": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/profile/remove-submenu"
+    },
+    "identity": {
+      "installationId": "legacy",
+      "extensionId": "installed-action-ime-proof",
+      "command": "composition",
+      "digest": "b93e1b7503570c669458367c5b5e325aa5af0efebbc67d65bfdd5c277d339c77",
+      "sourceSeal": {
+        "schemaVersion": 1,
+        "sha256": "29f4d50a9c9a4e5d26d7b67086da89bac660cb6c867f9575c3a72a478703ab26",
+        "files": 2,
+        "directories": 1,
+        "symlinks": 0,
+        "bytes": 2044
+      }
+    },
+    "startupArgs": []
+  },
+  "files": [
+    {
+      "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/profile/first-party-command/composition.js",
+      "bytes": 1849,
+      "sha256": "e9c41c1a70e7d745073d04ed1fb721e6ad1243363886d46e8d0d5d93f5fd9537"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/profile/first-party-command/package.json",
+      "bytes": 195,
+      "sha256": "d7b579462bfcf26e777e616a028b10ba30c266848d930efda8ffee9175ef8ed6"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/profile/user-data/launcher/settings.json",
+      "bytes": 73,
+      "sha256": "ef1c9dbba77ab3e00448d3a30a14f74a8c95905d77d34bca719f23dd20046164"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/profile/user-data/launcher/user-raycast-install/current/composition.js",
+      "bytes": 1849,
+      "sha256": "e9c41c1a70e7d745073d04ed1fb721e6ad1243363886d46e8d0d5d93f5fd9537"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/profile/user-data/launcher/user-raycast-install/current/package.json",
+      "bytes": 195,
+      "sha256": "d7b579462bfcf26e777e616a028b10ba30c266848d930efda8ffee9175ef8ed6"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/profile/user-data/launcher/user-raycast-install/current/selection.json",
+      "bytes": 185,
+      "sha256": "a722edbd230db2214c5850f4f7a762be3e1e41308df478dc2243fccb5cf4046a"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/profile/user-data/launcher/user-raycast-install/trust.json",
+      "bytes": 92,
+      "sha256": "2b2ecd3ef91f86f3c6bd3b512d7ef70b9aabf1fc247ccfe01ac0ff49c17d4786"
+    }
+  ],
+  "appLaunched": false,
+  "appCopyCreated": false,
+  "foregroundPermissionRequested": false
+}

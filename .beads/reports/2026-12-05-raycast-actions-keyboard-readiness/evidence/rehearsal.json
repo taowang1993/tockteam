@@ -1,0 +1,31 @@
+{
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "archiveSha256": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+  "rendererSha256": "6233b8e107e6c136f034fe9e0d2eafa26c00be9e0692ae88491ef740ef7d3998",
+  "result": {
+    "draftAndSelectionPreserved": true,
+    "parentQueryRestored": true,
+    "callbacks": {
+      "previous": 0,
+      "current": 1,
+      "parent": 1
+    },
+    "trustedEnterEvents": {
+      "current": 1,
+      "parent": 1
+    }
+  },
+  "phases": [
+    "actions-keyboard-ready",
+    "actions-keyboard-refresh-observed",
+    "actions-keyboard-current-invoked",
+    "actions-keyboard-parent-restored",
+    "actions-keyboard-complete"
+  ],
+  "retiredBrowserGroups": 1,
+  "browserProfileRemoved": true,
+  "physicalKeyboardObserved": false,
+  "launchedTockTeam": false,
+  "syntheticCompositionOnly": true,
+  "staleOwnerRefused": true
+}

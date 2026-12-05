@@ -1,0 +1,126 @@
+{
+  "schema": "tockteam-actions-keyboard-readiness/v1",
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "issue": "tockteam-qwzg.8.9.31",
+  "clause": 48,
+  "earlierInstalledEvidence": "b8ddcae9",
+  "package": {
+    "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/signed-package.json",
+    "sha256": "2d7e657184c11f0bdc95c2286153241935c0f27abd202d9540c7d33bb8b0b37d",
+    "app": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/TockTeam Desktop.app",
+    "archive": {
+      "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "bytes": 37369477,
+      "sha256": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+      "headerSha256": "b49c3a6a5bf4f35ecc8552b0124beefd149e34fc6c39b565dd78b1dcc164443c"
+    }
+  },
+  "readyProfile": {
+    "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/prepared-actions-profile.json",
+    "bytes": 3838,
+    "sha256": "3443057676b57e2d5628e59e4998457db495ad9cc3c3c35b4d87e5f45b7f3705"
+  },
+  "observer": {
+    "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/actions-keyboard-observer.mjs",
+    "bytes": 7498,
+    "sha256": "d1773e73d55dea6fc709c53c88c1ac16c6ccf5474564e10234ce1c8b92cfc0e8"
+  },
+  "fixture": {
+    "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/first-party-action-fixture.mjs",
+    "bytes": 3677,
+    "sha256": "7aebea7790eb25b91273dbc6ee14d632362b525f865953b38fd56bd91a14df6a"
+  },
+  "rehearsal": {
+    "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/observer-browser-rehearsal.json",
+    "bytes": 879,
+    "sha256": "a06e08c891b0505f501837eda4e60a2d01db613e84b6c849a0f2f659d360e3c3"
+  },
+  "firstAttemptCleanup": {
+    "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/first-rehearsal-profile-retirement.json",
+    "bytes": 314,
+    "sha256": "d08ffcb633a3de1c4014cc0e434b937c40011d178c20824411e3d391a2ceecf3"
+  },
+  "recordedRehearsalFailures": [
+    {
+      "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/observer-red.tap",
+      "bytes": 1693,
+      "sha256": "694531ee2487f64cb3d894476b33a3129b91234c29b890d3c26c1b4919b50985"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/observer-green.tap",
+      "bytes": 3020,
+      "sha256": "54d3ae105e6949a2052a7cf3583aae4848035c85e63768013c6f452f82fb24b1"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/observer-retry.tap",
+      "bytes": 1152,
+      "sha256": "025042c0a25e90a776fd3c741a35ea9dfb70c313bd81718e12192fb0f5d73423"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/observer-corrected-rehearsal.tap",
+      "bytes": 1216,
+      "sha256": "17ba1d064287abae560f2a4825d398cbc29431027c056a76ff6b67d28c22bf74"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/observer-outcome-rehearsal.tap",
+      "bytes": 2768,
+      "sha256": "3e5b0f10419b1f3daf8e38953b01913588df3b12aeebe1cae3fd11ed55c848bf"
+    }
+  ],
+  "stagedFiles": 7,
+  "exactSignedRendererChecked": true,
+  "previousCallbackCount": 0,
+  "currentCallbackCount": 1,
+  "parentCallbackCount": 1,
+  "foregroundRequested": false,
+  "appLaunched": false,
+  "appCopyCreated": false,
+  "physicalKeyboardVerified": false,
+  "guardedDisplayVerified": false,
+  "nativeApprovalRequired": true,
+  "guardedLaunchBindingPending": true,
+  "remainingLeaves": 18,
+  "wholeGoalComplete": false,
+  "trackedEvidence": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-readiness/report.md",
+      "bytes": 2508,
+      "sha256": "1f43fb78b41d2554809e27693e5c1a2b3face96f1fe46e2d261d8f09e56db8d5"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-readiness/evidence/profile.json",
+      "bytes": 3838,
+      "sha256": "3443057676b57e2d5628e59e4998457db495ad9cc3c3c35b4d87e5f45b7f3705"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-readiness/evidence/first-party-fixture.mjs",
+      "bytes": 3677,
+      "sha256": "7aebea7790eb25b91273dbc6ee14d632362b525f865953b38fd56bd91a14df6a"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-readiness/evidence/actions-keyboard-observer.mjs",
+      "bytes": 7498,
+      "sha256": "d1773e73d55dea6fc709c53c88c1ac16c6ccf5474564e10234ce1c8b92cfc0e8"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-readiness/evidence/actions-keyboard-observer.test.mjs",
+      "bytes": 11784,
+      "sha256": "a406644685759c0068ae30184668f786b2af3536090557a539491780e8b067ca"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-readiness/evidence/rehearsal.json",
+      "bytes": 879,
+      "sha256": "a06e08c891b0505f501837eda4e60a2d01db613e84b6c849a0f2f659d360e3c3"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-readiness/evidence/rehearsal.tap",
+      "bytes": 225,
+      "sha256": "ffe7c19270e0b384b666be33065b0efb43e072d406571430bde5021f2b6d06a7"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-readiness/evidence/first-profile-cleanup.json",
+      "bytes": 314,
+      "sha256": "d08ffcb633a3de1c4014cc0e434b937c40011d178c20824411e3d391a2ceecf3"
+    }
+  ]
+}

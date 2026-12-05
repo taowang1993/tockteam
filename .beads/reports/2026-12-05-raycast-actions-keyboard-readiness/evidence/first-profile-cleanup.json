@@ -1,0 +1,8 @@
+{
+  "removed": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/observer-rehearsal-c8W5DO",
+  "profileInode": 782989589,
+  "openFilesObserved": 0,
+  "liveProcessBoundToProfile": false,
+  "firstAttemptFullProcessGroupUnverified": true,
+  "cause": "The old checkout helper rejected the macOS nobody UID"
+}
