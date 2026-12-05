@@ -1,0 +1,1515 @@
+{
+  "phase": "isolated-current-installed-views",
+  "configDigest": "78dd982a5345922180ae4bdaf2d8c9306793e3da3d8230bcd27363c1fbbd577e",
+  "worker": "/private/var/tmp/tockteam-installed-artwork-warning.noindex-ZZj3by/matrix/driver/scripts/raycast-packaged-desktop-proof.mjs",
+  "workerSha256": "4f7ccb9f3fd22fc00829ab9e8874a1fbd1074e8d31234591505ae388d6c71945",
+  "arguments": [
+    "--main-display-authorized",
+    "--reviewed-runtime-approved",
+    "--disposable-installed",
+    "--single-install",
+    "--reviewed-installed-only",
+    "--package-proof=/private/var/tmp/tockteam-installed-artwork-warning.noindex-ZZj3by/matrix-input/package-result.json",
+    "--package-proof-sha256=96a8a2c78d989ddb253a0f7fc468ac807ac3c52ba48e23ccd3ecc2424682a0e2",
+    "--playwright-module=/Users/taowang/Library/pnpm/store/v11/links/@/playwright/1.65.0-alpha-2026-10-30/d72ee6213a63470f46c4b5cf1e0abb5d4273cb09518e01a1947899b872644db3/node_modules/playwright/package.json"
+  ],
+  "started": "2026-12-05T06:37:20.653Z",
+  "ended": "2026-12-05T06:44:56.853Z",
+  "folder": "/private/var/tmp/tockteam-installed-artwork-warning.noindex-ZZj3by/matrix/run-isolated-current-installed-views-Lf7YCD",
+  "homePreserved": true,
+  "privateTmp": "/private/tmp/tockteam-78-HaHnw7",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 211,
+  "actors": [
+    {
+      "pid": 41664,
+      "ppid": 41661,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:37:20 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 42088,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:37:54 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 42619,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:36 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 42622,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:36 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 42648,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:38 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42669,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42690,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:40 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42710,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42732,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:43 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42753,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:44 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42773,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:45 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42793,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:46 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42814,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42853,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:50 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42874,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42895,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:52 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42915,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:53 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42936,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:55 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42957,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42978,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 42997,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:38:58 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43018,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:00 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43039,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43060,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:02 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43082,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43247,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:15 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43254,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:15 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 43277,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:17 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 43305,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:18 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43330,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:20 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43354,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43378,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:22 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 43408,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:24 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43428,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:25 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 43456,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:27 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43480,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:28 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43504,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:30 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43532,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:31 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43556,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:33 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43583,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43606,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:36 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43631,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:37 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43658,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43706,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:41 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43731,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:43 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43759,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:44 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43810,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:47 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43834,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:49 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43859,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:50 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43882,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 43908,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:53 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 43933,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:54 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 43957,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:56 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 43984,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44008,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:39:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44032,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:00 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44057,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:02 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 44081,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:03 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 44110,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44133,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:06 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44158,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44177,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:09 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 44186,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44207,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44232,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:12 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44251,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44272,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:14 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44297,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:15 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 44317,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:16 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 44340,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:18 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44358,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:19 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 44399,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:21 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 44421,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:23 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 44446,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:24 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44467,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:25 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44489,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:26 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44510,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:28 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44527,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:29 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44547,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:30 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44568,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:31 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44605,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:33 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 44626,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44648,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:40:36 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 44997,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:04 2026",
+      "program": "(codesign)"
+    },
+    {
+      "pid": 45002,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45027,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45047,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45072,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:08 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45095,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45119,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:11 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45144,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:12 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45164,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45188,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:15 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45209,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:16 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45234,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:17 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45255,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:19 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45276,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:20 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45319,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:22 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 45321,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:22 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45342,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:24 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45363,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:25 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45385,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:26 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 45409,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:27 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45430,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:29 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 45453,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:41:30 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 46047,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:12 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46319,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:32 2026",
+      "program": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/scheme-handler-receipts.noindex-Gpfnox/scheme-handlers"
+    },
+    {
+      "pid": 46323,
+      "ppid": 41664,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:42:32 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xX1hhy/transition.noindex/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop"
+    },
+    {
+      "pid": 46332,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:33 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46357,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46381,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:36 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 46405,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:37 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46422,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:38 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46439,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46456,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:40 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46473,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:41 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46492,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:42 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 46508,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:43 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46525,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:44 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46542,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:45 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46559,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:46 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 46578,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:47 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 46594,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46618,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:50 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46646,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46670,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:53 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46695,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:54 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 46723,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46747,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46770,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:58 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46773,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:42:58 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xX1hhy/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper"
+    },
+    {
+      "pid": 46775,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:42:58 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xX1hhy/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper.app/Contents/MacOS/TockTeam Desktop Helper"
+    },
+    {
+      "pid": 46782,
+      "ppid": 46323,
+      "pgid": 46782,
+      "start": "Sat Dec  5 14:42:59 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xX1hhy/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 46786,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:59 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 46787,
+      "ppid": 46786,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:59 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 46789,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:42:59 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xX1hhy/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer)"
+    },
+    {
+      "pid": 46796,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:42:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46803,
+      "ppid": 46323,
+      "pgid": 46803,
+      "start": "Sat Dec  5 14:42:59 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xX1hhy/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 46804,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:42:59 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 46813,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:42:59 2026",
+      "program": "/usr/sbin/lsof"
+    },
+    {
+      "pid": 46815,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:42:59 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 46820,
+      "ppid": 46323,
+      "pgid": 46820,
+      "start": "Sat Dec  5 14:43:00 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xX1hhy/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 46829,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:00 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46845,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:01 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 46846,
+      "ppid": 46845,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:01 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 46868,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:01 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 46869,
+      "ppid": 46868,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:02 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 46874,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:02 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46883,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:02 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xX1hhy/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer)"
+    },
+    {
+      "pid": 46887,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:02 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 46888,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:02 2026",
+      "program": "/usr/bin/mdfind"
+    },
+    {
+      "pid": 47083,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:02 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47084,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:02 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47085,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:02 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47086,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:02 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47087,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:02 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47088,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:02 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47089,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:02 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47136,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xX1hhy/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer)"
+    },
+    {
+      "pid": 47138,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(mdfind)"
+    },
+    {
+      "pid": 47328,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 47346,
+      "ppid": 47328,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(lsof)"
+    },
+    {
+      "pid": 47347,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 47348,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 47349,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 47350,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 47351,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 47352,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 47353,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 47354,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 47447,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47448,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47449,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47450,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47451,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47452,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47453,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47454,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47455,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 47540,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 47541,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:03 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 47624,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47625,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47626,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47627,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47628,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47629,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47635,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xX1hhy/transition.noindex/Applications/TockTeam Desktop.app/Contents/Frameworks/TockTeam Desktop Helper (Renderer).app/Contents/MacOS/TockTeam Desktop Helper (Renderer)"
+    },
+    {
+      "pid": 47812,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "(plutil)"
+    },
+    {
+      "pid": 47813,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "(plutil)"
+    },
+    {
+      "pid": 47814,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "(plutil)"
+    },
+    {
+      "pid": 47815,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "(plutil)"
+    },
+    {
+      "pid": 47918,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47920,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47921,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 47922,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:04 2026",
+      "program": "(sips)"
+    },
+    {
+      "pid": 48024,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:05 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 48025,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:05 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 48026,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:05 2026",
+      "program": "(defaults)"
+    },
+    {
+      "pid": 48042,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:05 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 48046,
+      "ppid": 46323,
+      "pgid": 48046,
+      "start": "Sat Dec  5 14:43:05 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 48049,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:05 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 48067,
+      "ppid": 46323,
+      "pgid": 48067,
+      "start": "Sat Dec  5 14:43:06 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xX1hhy/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 48081,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:07 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 48101,
+      "ppid": 46323,
+      "pgid": 48101,
+      "start": "Sat Dec  5 14:43:08 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xX1hhy/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 48119,
+      "ppid": 46323,
+      "pgid": 48119,
+      "start": "Sat Dec  5 14:43:08 2026",
+      "program": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-xX1hhy/transition.noindex/Applications/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node"
+    },
+    {
+      "pid": 48120,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:08 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 48125,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:08 2026",
+      "program": "/bin/ps"
+    },
+    {
+      "pid": 48132,
+      "ppid": 46323,
+      "pgid": 46323,
+      "start": "Sat Dec  5 14:43:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 48147,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 48568,
+      "ppid": 41664,
+      "pgid": 41664,
+      "start": "Sat Dec  5 14:43:43 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-installed-artwork-warning.noindex-ZZj3by/matrix/run-isolated-current-installed-views-Lf7YCD/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-installed-artwork-warning.noindex-ZZj3by/matrix/run-isolated-current-installed-views-Lf7YCD/stderr.log"
+}

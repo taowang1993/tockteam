@@ -8033,6 +8033,23 @@
       },
       "observation": "Two identical 208-file builds, TypeScript, stage and 51 notices passed. The exact signed renderer preserves the remaining artwork alert and passes 21 fallback paint checks.",
       "limit": "Full installed, native and human acceptance, Developer ID signing and notarization remain open."
+    },
+    "current-artwork-warning-installed-matrix": {
+      "sourceRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "clauses": [
+        126,
+        127,
+        129
+      ],
+      "tier": "current-full-build-inactive-installed-matrix",
+      "status": "verified-bounded-installed-evidence",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-installed-matrix/proof.json",
+        "bytes": 9325,
+        "sha256": "fd4776b5e20f52ddda525a5da3b3efa026ee9133011d48060c334e870e2ad496"
+      },
+      "observation": "Fifteen controlled commands passed, five normal quits, 896 observed processes retired, four profiles and the isolated app removed, both link handlers matched.",
+      "limit": "Physical access, live provider actions, Developer ID signing and notarization remain open."
     }
   },
   "clauses": [
@@ -17693,7 +17710,8 @@
         "current-action-composition-full-build-installed-matrix",
         "current-artwork-recovery-mac-release",
         "current-artwork-full-build-installed-matrix",
-        "current-d7d9-release-acceptance-index"
+        "current-d7d9-release-acceptance-index",
+        "current-artwork-warning-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17788,7 +17806,8 @@
         "current-action-composition-full-build-installed-matrix",
         "current-artwork-recovery-mac-release",
         "current-artwork-full-build-installed-matrix",
-        "current-d7d9-release-acceptance-index"
+        "current-d7d9-release-acceptance-index",
+        "current-artwork-warning-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18006,7 +18025,8 @@
         "current-action-composition-full-build-installed-matrix",
         "current-artwork-recovery-mac-release",
         "current-artwork-full-build-installed-matrix",
-        "current-d7d9-release-acceptance-index"
+        "current-d7d9-release-acceptance-index",
+        "current-artwork-warning-installed-matrix"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -23564,5 +23584,21 @@
       "sha256": "db7f1f6b1210d901a472530d3f6f48465385ab96ba4d7a9076c9d2d7e142e022"
     },
     "trackedItemsStillOpen": 18
+  },
+  "artworkWarningInstalledCandidate": {
+    "source": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+    "previousFullSource": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+    "testScope": "15 approved inactive installed command scenarios",
+    "sourceProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/proof.json",
+      "bytes": 5110,
+      "sha256": "db7f1f6b1210d901a472530d3f6f48465385ab96ba4d7a9076c9d2d7e142e022"
+    },
+    "installedProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-installed-matrix/proof.json",
+      "bytes": 9325,
+      "sha256": "fd4776b5e20f52ddda525a5da3b3efa026ee9133011d48060c334e870e2ad496"
+    },
+    "wholeGoalComplete": false
   }
 }
