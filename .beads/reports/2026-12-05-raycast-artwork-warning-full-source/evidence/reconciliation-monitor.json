@@ -1,0 +1,41 @@
+{
+  "phase": "warning-source-reconciliation",
+  "configDigest": "a09806f5e59310da5e5c5db63ed0264babddc95a0e4dd5d82fbb76f5c4486481",
+  "worker": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/reconcile-warning-source.mjs",
+  "workerSha256": "98089eeb8349a9abea02f19380d8f97295ce9f029a658bdd7a33c523b847b2f4",
+  "arguments": [
+    "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-source-suite-4gmRZB/session.json",
+    "33ff0dcf33ec63a91cbed2fd1684d69e95ac78638136f4da15a60c9e5bba95fd",
+    "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-checkout-controls-ieSyp3/session.json",
+    "8ed000a551d19d2bcc09d9f2ae0be7af4cb82c75a7df45380f367939ed80ed66"
+  ],
+  "started": "2026-12-05T07:24:08.714Z",
+  "ended": "2026-12-05T07:24:09.291Z",
+  "folder": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-source-reconciliation-ikoFBr",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-TDmrYG",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 851,
+      "ppid": 839,
+      "pgid": 851,
+      "start": "Sat Dec  5 15:24:08 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-source-reconciliation-ikoFBr/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-source-reconciliation-ikoFBr/stderr.log"
+}

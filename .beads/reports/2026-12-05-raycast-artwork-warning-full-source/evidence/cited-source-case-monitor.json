@@ -1,0 +1,40 @@
+{
+  "phase": "warning-cited-cases-current",
+  "configDigest": "55a463aeaca5f69ab2771bc5b51788f0904329714c38618c871ba4bfbd14e49c",
+  "worker": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/citations/verify-cited-test-results.mjs",
+  "workerSha256": "5b725222d0f767d0e545fdc8dcb995006808f049adccf0a1a39108e7255f686c",
+  "arguments": [
+    "69d7e57cea292f0a796d14b33e38ec7a0a2326cb2902b0d76544b323c09f34d8",
+    "814f64336217155d5e764e774bce1f3741de3f096151132acd923a3cb1115f06",
+    "fee0543d3f7b700dbdab6df7a7591ccb590c5b4a37bb53a418129bbc8965c079"
+  ],
+  "started": "2026-12-05T07:30:09.676Z",
+  "ended": "2026-12-05T07:30:10.022Z",
+  "folder": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-cited-cases-current-w0Np0x",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-ei9pmN",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 5992,
+      "ppid": 5982,
+      "pgid": 5992,
+      "start": "Sat Dec  5 15:30:09 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-cited-cases-current-w0Np0x/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-cited-cases-current-w0Np0x/stderr.log"
+}

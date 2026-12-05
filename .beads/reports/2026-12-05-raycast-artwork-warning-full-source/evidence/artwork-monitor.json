@@ -1,0 +1,284 @@
+{
+  "phase": "current-release-opt-in-artwork",
+  "configDigest": "465a8113ac8963ca31cfc12d79475825823cc121d8da3cfe358ee8ef908bb05a",
+  "worker": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/run-current-source-opt-ins.mjs",
+  "workerSha256": "5726710da048cbec89ccefd62ebfb4373e4913afd8dcbcd2c821a7abadebd4c8",
+  "arguments": [
+    "artwork",
+    "fdea557130ca46d9836eba3affc16a5f4265d780aa5a748aae31aa68de8f5498"
+  ],
+  "started": "2026-12-05T07:24:28.041Z",
+  "ended": "2026-12-05T07:24:39.809Z",
+  "folder": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-opt-in-artwork-iQYZMR",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-ErwpC2",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 36,
+  "actors": [
+    {
+      "pid": 912,
+      "ppid": 876,
+      "pgid": 912,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 936,
+      "ppid": 912,
+      "pgid": 936,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 944,
+      "ppid": 936,
+      "pgid": 936,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 946,
+      "ppid": 936,
+      "pgid": 936,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 947,
+      "ppid": 936,
+      "pgid": 936,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 949,
+      "ppid": 936,
+      "pgid": 936,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 958,
+      "ppid": 949,
+      "pgid": 958,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 960,
+      "ppid": 947,
+      "pgid": 960,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 962,
+      "ppid": 944,
+      "pgid": 962,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 963,
+      "ppid": 946,
+      "pgid": 963,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 969,
+      "ppid": 962,
+      "pgid": 962,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 970,
+      "ppid": 963,
+      "pgid": 963,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 971,
+      "ppid": 960,
+      "pgid": 960,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 972,
+      "ppid": 958,
+      "pgid": 958,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 1087,
+      "ppid": 958,
+      "pgid": 958,
+      "start": "Sat Dec  5 15:24:30 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 1102,
+      "ppid": 960,
+      "pgid": 960,
+      "start": "Sat Dec  5 15:24:30 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 1103,
+      "ppid": 958,
+      "pgid": 958,
+      "start": "Sat Dec  5 15:24:30 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 1125,
+      "ppid": 963,
+      "pgid": 963,
+      "start": "Sat Dec  5 15:24:30 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 1134,
+      "ppid": 963,
+      "pgid": 963,
+      "start": "Sat Dec  5 15:24:30 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 1145,
+      "ppid": 962,
+      "pgid": 962,
+      "start": "Sat Dec  5 15:24:30 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 1216,
+      "ppid": 949,
+      "pgid": 1216,
+      "start": "Sat Dec  5 15:24:31 2026",
+      "program": "/private/var/tmp/tt-root.noindex-DQQ02g/tockteam-raycast-svg-coverage-x9nfd6.noindex/coverage"
+    },
+    {
+      "pid": 1217,
+      "ppid": 947,
+      "pgid": 1217,
+      "start": "Sat Dec  5 15:24:31 2026",
+      "program": "/private/var/tmp/tt-root.noindex-DQQ02g/tockteam-raycast-svg-fixed-geometry-sPfpHa.noindex/geometry"
+    },
+    {
+      "pid": 1246,
+      "ppid": 946,
+      "pgid": 936,
+      "start": "Sat Dec  5 15:24:32 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1255,
+      "ppid": 946,
+      "pgid": 1255,
+      "start": "Sat Dec  5 15:24:32 2026",
+      "program": "/private/var/tmp/tt-root.noindex-DQQ02g/tockteam-svg-arcs-coverage-nGdchj.noindex/arcs"
+    },
+    {
+      "pid": 1261,
+      "ppid": 944,
+      "pgid": 1261,
+      "start": "Sat Dec  5 15:24:32 2026",
+      "program": "/private/var/tmp/tt-root.noindex-DQQ02g/tockteam-menu-artwork-pixels-6CcxU7.noindex/artwork-pixels"
+    },
+    {
+      "pid": 1296,
+      "ppid": 936,
+      "pgid": 936,
+      "start": "Sat Dec  5 15:24:32 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1306,
+      "ppid": 1296,
+      "pgid": 1306,
+      "start": "Sat Dec  5 15:24:32 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 1307,
+      "ppid": 1306,
+      "pgid": 1306,
+      "start": "Sat Dec  5 15:24:32 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 1315,
+      "ppid": 912,
+      "pgid": 912,
+      "start": "Sat Dec  5 15:24:33 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1340,
+      "ppid": 947,
+      "pgid": 936,
+      "start": "Sat Dec  5 15:24:33 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1399,
+      "ppid": 1306,
+      "pgid": 1306,
+      "start": "Sat Dec  5 15:24:34 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 1500,
+      "ppid": 1306,
+      "pgid": 1306,
+      "start": "Sat Dec  5 15:24:35 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 1510,
+      "ppid": 1296,
+      "pgid": 1510,
+      "start": "Sat Dec  5 15:24:36 2026",
+      "program": "/private/var/tmp/tt-root.noindex-DQQ02g/tockteam-raycast-svg-text-render-qLZEkU.noindex/text-render"
+    },
+    {
+      "pid": 1548,
+      "ppid": 912,
+      "pgid": 912,
+      "start": "Sat Dec  5 15:24:36 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1566,
+      "ppid": 912,
+      "pgid": 912,
+      "start": "Sat Dec  5 15:24:36 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1733,
+      "ppid": 912,
+      "pgid": 912,
+      "start": "Sat Dec  5 15:24:39 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-opt-in-artwork-iQYZMR/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-opt-in-artwork-iQYZMR/stderr.log"
+}

@@ -1,0 +1,151 @@
+{
+  "phase": "current-release-opt-in-bundled",
+  "configDigest": "cb9ec2e3fea67ca13f76ce8bcdebd5602caf6ad6b0990f3ddbab10de14ca229a",
+  "worker": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/run-current-source-opt-ins.mjs",
+  "workerSha256": "5726710da048cbec89ccefd62ebfb4373e4913afd8dcbcd2c821a7abadebd4c8",
+  "arguments": [
+    "bundled",
+    "fdea557130ca46d9836eba3affc16a5f4265d780aa5a748aae31aa68de8f5498"
+  ],
+  "started": "2026-12-05T07:24:28.041Z",
+  "ended": "2026-12-05T07:24:40.758Z",
+  "folder": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-opt-in-bundled-hpkxfT",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-PhLzXx",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 17,
+  "actors": [
+    {
+      "pid": 916,
+      "ppid": 878,
+      "pgid": 916,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 942,
+      "ppid": 916,
+      "pgid": 942,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 956,
+      "ppid": 942,
+      "pgid": 942,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 957,
+      "ppid": 942,
+      "pgid": 942,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 961,
+      "ppid": 957,
+      "pgid": 942,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 977,
+      "ppid": 956,
+      "pgid": 942,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 988,
+      "ppid": 956,
+      "pgid": 942,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 989,
+      "ppid": 957,
+      "pgid": 942,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 1009,
+      "ppid": 957,
+      "pgid": 942,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 1029,
+      "ppid": 956,
+      "pgid": 1029,
+      "start": "Sat Dec  5 15:24:29 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1035,
+      "ppid": 957,
+      "pgid": 942,
+      "start": "Sat Dec  5 15:24:29 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1377,
+      "ppid": 916,
+      "pgid": 916,
+      "start": "Sat Dec  5 15:24:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1390,
+      "ppid": 916,
+      "pgid": 916,
+      "start": "Sat Dec  5 15:24:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1691,
+      "ppid": 916,
+      "pgid": 916,
+      "start": "Sat Dec  5 15:24:38 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1713,
+      "ppid": 916,
+      "pgid": 916,
+      "start": "Sat Dec  5 15:24:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1771,
+      "ppid": 956,
+      "pgid": 1771,
+      "start": "Sat Dec  5 15:24:40 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 1772,
+      "ppid": 956,
+      "pgid": 942,
+      "start": "Sat Dec  5 15:24:40 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-opt-in-bundled-hpkxfT/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-opt-in-bundled-hpkxfT/stderr.log"
+}

@@ -1,0 +1,575 @@
+{
+  "phase": "warning-citation-coordinates",
+  "configDigest": "38e773c5d7316ec920e84c994c5b2920e67eefc0c6973e8df94f6eae633f6c4e",
+  "worker": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/citations/check-warning-citations.cjs",
+  "workerSha256": "511d092cfc0cc9618116006a2147e576b63d53066ce0a8be4b94b8f442becaf8",
+  "arguments": [],
+  "started": "2026-12-05T07:13:47.556Z",
+  "ended": "2026-12-05T07:14:08.362Z",
+  "folder": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-citation-coordinates-nqj4G5",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-ZyHKei",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 78,
+  "actors": [
+    {
+      "pid": 74478,
+      "ppid": 74468,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:47 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 74499,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:47 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74527,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:48 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74551,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:48 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74581,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:48 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74606,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:48 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74632,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:49 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74662,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:49 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74690,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:49 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74722,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:49 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74752,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:50 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74775,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:50 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74800,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:50 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74825,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:50 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74854,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:51 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74884,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:51 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74908,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:51 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74938,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:51 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74967,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:52 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 74995,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:52 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75019,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:52 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75043,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:52 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75069,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:53 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75099,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:53 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75123,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:53 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75156,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:53 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75183,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:54 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75218,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:54 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75255,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:54 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75285,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:55 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75314,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:55 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75349,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:55 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75381,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:55 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75407,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75457,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75489,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75515,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:57 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75539,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:57 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75569,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:57 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75595,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:57 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75620,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:58 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75642,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:58 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75669,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:58 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75701,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:58 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75735,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:59 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75756,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:59 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75784,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:59 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75815,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:13:59 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75838,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:00 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75869,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:00 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75894,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:00 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75923,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:00 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75949,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:01 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 75973,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:01 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76005,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:01 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76027,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:01 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76055,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:02 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76085,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:02 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76113,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:02 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76145,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:03 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76173,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:03 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76195,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:03 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76225,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:03 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76259,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:04 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76281,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:04 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76309,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:04 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76340,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:04 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76366,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:05 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76395,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:05 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76446,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:05 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76473,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:06 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76500,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:06 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76528,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:06 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76554,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:06 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76589,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:07 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76617,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:07 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76641,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:07 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 76667,
+      "ppid": 74478,
+      "pgid": 74478,
+      "start": "Sat Dec  5 15:14:07 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-citation-coordinates-nqj4G5/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-citation-coordinates-nqj4G5/stderr.log"
+}

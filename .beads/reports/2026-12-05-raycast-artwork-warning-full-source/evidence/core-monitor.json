@@ -1,0 +1,620 @@
+{
+  "phase": "current-release-opt-in-core",
+  "configDigest": "565f38a1cb3a91bb2c03009411ccb5e8b029008809ee9d5019250d65c843d8ac",
+  "worker": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/run-current-source-opt-ins.mjs",
+  "workerSha256": "5726710da048cbec89ccefd62ebfb4373e4913afd8dcbcd2c821a7abadebd4c8",
+  "arguments": [
+    "core",
+    "fdea557130ca46d9836eba3affc16a5f4265d780aa5a748aae31aa68de8f5498"
+  ],
+  "started": "2026-12-05T07:24:28.041Z",
+  "ended": "2026-12-05T07:24:55.475Z",
+  "folder": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-opt-in-core-gKL9It",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-ewEO7s",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 84,
+  "actors": [
+    {
+      "pid": 914,
+      "ppid": 875,
+      "pgid": 914,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 938,
+      "ppid": 914,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 945,
+      "ppid": 938,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 948,
+      "ppid": 938,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 950,
+      "ppid": 938,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 951,
+      "ppid": 938,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 978,
+      "ppid": 945,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 983,
+      "ppid": 948,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 984,
+      "ppid": 950,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 990,
+      "ppid": 945,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 993,
+      "ppid": 950,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 994,
+      "ppid": 948,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:28 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 1013,
+      "ppid": 945,
+      "pgid": 1013,
+      "start": "Sat Dec  5 15:24:29 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1016,
+      "ppid": 950,
+      "pgid": 1016,
+      "start": "Sat Dec  5 15:24:29 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1017,
+      "ppid": 948,
+      "pgid": 1017,
+      "start": "Sat Dec  5 15:24:29 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1060,
+      "ppid": 951,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:29 2026",
+      "program": "(esbuild)"
+    },
+    {
+      "pid": 1061,
+      "ppid": 951,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:29 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 1070,
+      "ppid": 951,
+      "pgid": 1070,
+      "start": "Sat Dec  5 15:24:29 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1131,
+      "ppid": 950,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:30 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1146,
+      "ppid": 950,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:30 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 1150,
+      "ppid": 948,
+      "pgid": 1150,
+      "start": "Sat Dec  5 15:24:31 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1152,
+      "ppid": 945,
+      "pgid": 1152,
+      "start": "Sat Dec  5 15:24:31 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1155,
+      "ppid": 950,
+      "pgid": 1155,
+      "start": "Sat Dec  5 15:24:31 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 1197,
+      "ppid": 951,
+      "pgid": 1197,
+      "start": "Sat Dec  5 15:24:31 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1279,
+      "ppid": 950,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:32 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1290,
+      "ppid": 948,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:32 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 1291,
+      "ppid": 945,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:32 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 1308,
+      "ppid": 948,
+      "pgid": 1308,
+      "start": "Sat Dec  5 15:24:33 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1309,
+      "ppid": 945,
+      "pgid": 1309,
+      "start": "Sat Dec  5 15:24:33 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1310,
+      "ppid": 950,
+      "pgid": 1310,
+      "start": "Sat Dec  5 15:24:33 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1347,
+      "ppid": 951,
+      "pgid": 1347,
+      "start": "Sat Dec  5 15:24:33 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1388,
+      "ppid": 914,
+      "pgid": 914,
+      "start": "Sat Dec  5 15:24:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1415,
+      "ppid": 945,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1416,
+      "ppid": 948,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1429,
+      "ppid": 945,
+      "pgid": 1429,
+      "start": "Sat Dec  5 15:24:34 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1432,
+      "ppid": 948,
+      "pgid": 1432,
+      "start": "Sat Dec  5 15:24:34 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1441,
+      "ppid": 950,
+      "pgid": 1441,
+      "start": "Sat Dec  5 15:24:34 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1476,
+      "ppid": 951,
+      "pgid": 1476,
+      "start": "Sat Dec  5 15:24:35 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1555,
+      "ppid": 945,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:36 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 1558,
+      "ppid": 948,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:36 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 1563,
+      "ppid": 945,
+      "pgid": 1563,
+      "start": "Sat Dec  5 15:24:36 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1564,
+      "ppid": 948,
+      "pgid": 1564,
+      "start": "Sat Dec  5 15:24:36 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1571,
+      "ppid": 950,
+      "pgid": 1571,
+      "start": "Sat Dec  5 15:24:36 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1596,
+      "ppid": 951,
+      "pgid": 1596,
+      "start": "Sat Dec  5 15:24:37 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1657,
+      "ppid": 945,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:38 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1670,
+      "ppid": 948,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:38 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 1682,
+      "ppid": 945,
+      "pgid": 1682,
+      "start": "Sat Dec  5 15:24:38 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1684,
+      "ppid": 948,
+      "pgid": 1684,
+      "start": "Sat Dec  5 15:24:38 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1686,
+      "ppid": 950,
+      "pgid": 1686,
+      "start": "Sat Dec  5 15:24:38 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1704,
+      "ppid": 951,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:39 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 1711,
+      "ppid": 914,
+      "pgid": 914,
+      "start": "Sat Dec  5 15:24:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1718,
+      "ppid": 951,
+      "pgid": 1718,
+      "start": "Sat Dec  5 15:24:39 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1728,
+      "ppid": 914,
+      "pgid": 914,
+      "start": "Sat Dec  5 15:24:39 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1817,
+      "ppid": 948,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:40 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 1818,
+      "ppid": 945,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:40 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 1827,
+      "ppid": 948,
+      "pgid": 1827,
+      "start": "Sat Dec  5 15:24:40 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1828,
+      "ppid": 945,
+      "pgid": 1828,
+      "start": "Sat Dec  5 15:24:40 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1833,
+      "ppid": 950,
+      "pgid": 1833,
+      "start": "Sat Dec  5 15:24:40 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1844,
+      "ppid": 951,
+      "pgid": 1844,
+      "start": "Sat Dec  5 15:24:41 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1881,
+      "ppid": 948,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1882,
+      "ppid": 945,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:42 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1894,
+      "ppid": 945,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:42 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 1898,
+      "ppid": 948,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:42 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 1904,
+      "ppid": 945,
+      "pgid": 1904,
+      "start": "Sat Dec  5 15:24:42 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1906,
+      "ppid": 948,
+      "pgid": 1906,
+      "start": "Sat Dec  5 15:24:42 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1913,
+      "ppid": 951,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:42 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 1917,
+      "ppid": 951,
+      "pgid": 1917,
+      "start": "Sat Dec  5 15:24:42 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 1943,
+      "ppid": 914,
+      "pgid": 914,
+      "start": "Sat Dec  5 15:24:43 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1954,
+      "ppid": 948,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:44 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1965,
+      "ppid": 948,
+      "pgid": 1965,
+      "start": "Sat Dec  5 15:24:44 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 1969,
+      "ppid": 951,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:44 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 1979,
+      "ppid": 951,
+      "pgid": 1979,
+      "start": "Sat Dec  5 15:24:44 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 2022,
+      "ppid": 948,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:46 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 2025,
+      "ppid": 948,
+      "pgid": 2025,
+      "start": "Sat Dec  5 15:24:46 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 2041,
+      "ppid": 951,
+      "pgid": 2041,
+      "start": "Sat Dec  5 15:24:46 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 2080,
+      "ppid": 948,
+      "pgid": 938,
+      "start": "Sat Dec  5 15:24:47 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 2086,
+      "ppid": 948,
+      "pgid": 2086,
+      "start": "Sat Dec  5 15:24:47 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 2099,
+      "ppid": 914,
+      "pgid": 914,
+      "start": "Sat Dec  5 15:24:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 2104,
+      "ppid": 951,
+      "pgid": 2104,
+      "start": "Sat Dec  5 15:24:48 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 2133,
+      "ppid": 951,
+      "pgid": 2133,
+      "start": "Sat Dec  5 15:24:49 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 2156,
+      "ppid": 948,
+      "pgid": 2156,
+      "start": "Sat Dec  5 15:24:49 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 2204,
+      "ppid": 948,
+      "pgid": 2204,
+      "start": "Sat Dec  5 15:24:51 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 2228,
+      "ppid": 914,
+      "pgid": 914,
+      "start": "Sat Dec  5 15:24:52 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 2255,
+      "ppid": 948,
+      "pgid": 2255,
+      "start": "Sat Dec  5 15:24:53 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-opt-in-core-gKL9It/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-opt-in-core-gKL9It/stderr.log"
+}

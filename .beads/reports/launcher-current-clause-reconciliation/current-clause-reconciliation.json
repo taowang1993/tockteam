@@ -8050,6 +8050,25 @@
       },
       "observation": "Fifteen controlled commands passed, five normal quits, 896 observed processes retired, four profiles and the isolated app removed, both link handlers matched.",
       "limit": "Physical access, live provider actions, Developer ID signing and notarization remain open."
+    },
+    "current-artwork-warning-release-readback": {
+      "sourceRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "clauses": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "tier": "admitted-source-and-inactive-installed-readback",
+      "status": "verified-bounded-release-evidence",
+      "receipt": {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/proof.json",
+        "bytes": 16964,
+        "sha256": "9ed2b71ae3c806d9a0cae18f7e44656a8f7e1dcbb24c9420f263eb1e0a7f88be"
+      },
+      "observation": "The current ad hoc signed candidate has 7,698 admitted source passes, 250 cited passing results and 15 controlled installed outcomes.",
+      "limit": "Hands-on Mac and iPad, live provider and distribution acceptance remain open."
     }
   },
   "clauses": [
@@ -17711,7 +17730,8 @@
         "current-artwork-recovery-mac-release",
         "current-artwork-full-build-installed-matrix",
         "current-d7d9-release-acceptance-index",
-        "current-artwork-warning-installed-matrix"
+        "current-artwork-warning-installed-matrix",
+        "current-artwork-warning-release-readback"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17723,11 +17743,11 @@
       ],
       "releaseGate": {
         "remaining": "Final release acceptance depends on the remaining live, physical and distribution checks.",
-        "candidate": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+        "candidate": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
         "evidence": {
-          "path": ".beads/reports/2026-12-05-raycast-current-release-index/proof.json",
-          "bytes": 9966,
-          "sha256": "74ab709dd30a042c2d69cd99bc25ff886c1aec5e6ceef6aa712c9032633d5e0a"
+          "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/proof.json",
+          "bytes": 16964,
+          "sha256": "9ed2b71ae3c806d9a0cae18f7e44656a8f7e1dcbb24c9420f263eb1e0a7f88be"
         }
       }
     },
@@ -17807,7 +17827,8 @@
         "current-artwork-recovery-mac-release",
         "current-artwork-full-build-installed-matrix",
         "current-d7d9-release-acceptance-index",
-        "current-artwork-warning-installed-matrix"
+        "current-artwork-warning-installed-matrix",
+        "current-artwork-warning-release-readback"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17819,11 +17840,11 @@
       ],
       "releaseGate": {
         "remaining": "Provider-backed results and live macOS effects require the corresponding authorized sessions.",
-        "candidate": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+        "candidate": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
         "evidence": {
-          "path": ".beads/reports/2026-12-05-raycast-current-release-index/proof.json",
-          "bytes": 9966,
-          "sha256": "74ab709dd30a042c2d69cd99bc25ff886c1aec5e6ceef6aa712c9032633d5e0a"
+          "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/proof.json",
+          "bytes": 16964,
+          "sha256": "9ed2b71ae3c806d9a0cae18f7e44656a8f7e1dcbb24c9420f263eb1e0a7f88be"
         }
       }
     },
@@ -17914,7 +17935,8 @@
         "e52-distribution-hardened-runtime-rehearsal",
         "current-action-composition-full-build-source-stage",
         "current-artwork-recovery-mac-release",
-        "current-d7d9-release-acceptance-index"
+        "current-d7d9-release-acceptance-index",
+        "current-artwork-warning-release-readback"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17926,11 +17948,11 @@
       ],
       "releaseGate": {
         "remaining": "Eleven skips and three held files keep their recorded scope. The final release package and signing still require acceptance.",
-        "candidate": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+        "candidate": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
         "evidence": {
-          "path": ".beads/reports/2026-12-05-raycast-current-release-index/proof.json",
-          "bytes": 9966,
-          "sha256": "74ab709dd30a042c2d69cd99bc25ff886c1aec5e6ceef6aa712c9032633d5e0a"
+          "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/proof.json",
+          "bytes": 16964,
+          "sha256": "9ed2b71ae3c806d9a0cae18f7e44656a8f7e1dcbb24c9420f263eb1e0a7f88be"
         }
       }
     },
@@ -18026,7 +18048,8 @@
         "current-artwork-recovery-mac-release",
         "current-artwork-full-build-installed-matrix",
         "current-d7d9-release-acceptance-index",
-        "current-artwork-warning-installed-matrix"
+        "current-artwork-warning-installed-matrix",
+        "current-artwork-warning-release-readback"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18038,11 +18061,11 @@
       ],
       "releaseGate": {
         "remaining": "Physical keyboard, VoiceOver, guarded Desktop and live native checks still require their recorded acceptance.",
-        "candidate": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+        "candidate": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
         "evidence": {
-          "path": ".beads/reports/2026-12-05-raycast-current-release-index/proof.json",
-          "bytes": 9966,
-          "sha256": "74ab709dd30a042c2d69cd99bc25ff886c1aec5e6ceef6aa712c9032633d5e0a"
+          "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/proof.json",
+          "bytes": 16964,
+          "sha256": "9ed2b71ae3c806d9a0cae18f7e44656a8f7e1dcbb24c9420f263eb1e0a7f88be"
         }
       }
     },
@@ -18138,7 +18161,8 @@
         "current-e52-source-stage-notices-and-installed-release",
         "current-action-composition-full-build-source-stage",
         "current-artwork-recovery-mac-release",
-        "current-d7d9-release-acceptance-index"
+        "current-d7d9-release-acceptance-index",
+        "current-artwork-warning-release-readback"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18150,11 +18174,11 @@
       ],
       "releaseGate": {
         "remaining": "Live native effects, human accessibility, authorized Developer ID signing and notarization remain open.",
-        "candidate": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+        "candidate": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
         "evidence": {
-          "path": ".beads/reports/2026-12-05-raycast-current-release-index/proof.json",
-          "bytes": 9966,
-          "sha256": "74ab709dd30a042c2d69cd99bc25ff886c1aec5e6ceef6aa712c9032633d5e0a"
+          "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/proof.json",
+          "bytes": 16964,
+          "sha256": "9ed2b71ae3c806d9a0cae18f7e44656a8f7e1dcbb24c9420f263eb1e0a7f88be"
         }
       }
     }
@@ -20656,21 +20680,21 @@
       "originalSignedProduct": "5ef65a4c28e5888a85da7a2b77ebe5c4d8b63390"
     },
     "sourceAndSignedPackage": {
-      "source": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+      "source": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
       "version": "0.1.14",
       "platform": "macOS arm64",
       "receipts": [
-        "current-artwork-recovery-mac-release",
-        "current-d7d9-release-acceptance-index"
+        "current-signed-artwork-warning-candidate",
+        "current-artwork-warning-release-readback"
       ],
       "controlledInstalledLaunchVerified": true,
       "build": {
         "reproducible": true,
         "matchingOutputs": 208,
         "receipt": {
-          "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/reproducible-build.json",
-          "bytes": 43083,
-          "sha256": "be605aa3c7f1112d25614a9cef8bfb10c268c40b88d834afb2c14fb3022aecc3"
+          "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/matching-build.json",
+          "bytes": 41536,
+          "sha256": "a884e0ef94b0ebbe94c4e68f6713d27e8dc4d37aa4267897b1a6771612e1ff7e"
         }
       },
       "package": {
@@ -20678,53 +20702,53 @@
         "signature": "ad hoc",
         "notarized": false,
         "published": false,
-        "archiveSHA256": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
-        "bundleSHA256": "9dab0d40df29023c20f36665810c21e371c5f6332a8a1c58070ffa69a84870f6",
+        "archiveSHA256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+        "bundleSHA256": "8d2cf933ef3a01fdc9f3b91b183c35f4df9a004510987b0a2348b5a8807b2c98",
         "retainedNoticesVerified": true,
         "archiveMembersChecked": 3896,
         "noticePaths": 51,
         "stageReadback": {
-          "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/package-stage-continuity.json",
-          "bytes": 41709,
-          "sha256": "055ffd5c82ee41e671b576fcf34cb0bb4f4bab9aac506290b3fa5ba834136d47"
+          "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/evidence/continuity.json",
+          "bytes": 54430,
+          "sha256": "d43fabeb3156e083118bc7fbf24a531e578af69611828b7e0f261f7d5d172bdf"
         }
       },
       "sourceTests": {
-        "tests": 7708,
-        "pass": 7697,
+        "tests": 7709,
+        "pass": 7698,
         "fail": 0,
         "skipped": 11,
         "heldFiles": 3,
-        "receipt": "current-artwork-recovery-mac-release"
+        "receipt": "current-artwork-warning-release-readback"
       },
       "fullCurrentReleaseGate": false
     },
     "installedCommandMatrix": {
-      "source": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+      "source": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
       "receipts": [
-        "current-artwork-full-build-installed-matrix",
-        "current-d7d9-release-acceptance-index"
+        "current-artwork-warning-installed-matrix",
+        "current-artwork-warning-release-readback"
       ],
       "proof": {
-        "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/proof.json",
-        "bytes": 9056,
-        "sha256": "eabaa1aa63ede2c479586bdbca2746ddff2c224c2c69ff4b18ff7b014e77de64"
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-installed-matrix/proof.json",
+        "bytes": 9325,
+        "sha256": "fd4776b5e20f52ddda525a5da3b3efa026ee9133011d48060c334e870e2ad496"
       },
       "outcomeTable": {
-        "path": ".beads/reports/2026-12-05-raycast-current-release-index/report.md",
-        "bytes": 6226,
-        "sha256": "d0abafa4c2d1dc1dca96c1c32363c8feb13f6fb07c1f4464210d300d63af29fe"
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-installed-matrix/report.md",
+        "bytes": 1473,
+        "sha256": "0dc7e2f1a8ae7ad8ce1a77b7fd634f996929fec7d20a92e8238ef20755fc6077"
       },
       "commandReceipts": {
-        "path": ".beads/reports/2026-12-05-raycast-current-release-index/command-outcomes.json",
-        "bytes": 29132,
-        "sha256": "b464032b7a944db156d5e1c8acd32b8c1c597bb628b1d388ea7058a743a96329"
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-installed-matrix/command-outcomes.json",
+        "bytes": 45915,
+        "sha256": "58177f4363c67e9eea3fc4ef78a582f9f0b21cf4117f1bb2b10b09e3cfa86cdd"
       },
       "scenes": 4,
       "installations": 4,
       "caseCount": 15,
       "normalQuits": 5,
-      "observedProcesses": 857,
+      "observedProcesses": 896,
       "profilesRemoved": 4,
       "defaultHandlersMatched": true,
       "normalReleaseIdentityExercised": false,
@@ -20802,41 +20826,41 @@
     "physicalKeyboardAndSpokenVoiceOverComplete": false,
     "fullGoalAccepted": false,
     "latestProductSource": {
-      "source": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+      "source": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
       "receipts": [
-        "current-artwork-appearance-recovery",
-        "current-artwork-recovery-mac-release",
-        "current-artwork-full-build-installed-matrix",
-        "current-d7d9-release-acceptance-index"
+        "current-source-artwork-warning-recovery",
+        "current-signed-artwork-warning-candidate",
+        "current-artwork-warning-installed-matrix",
+        "current-artwork-warning-release-readback"
       ],
       "sourceFocused": true,
       "typecheck": true,
       "browserEvidenceAtThisSource": {
-        "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/proof.json",
-        "bytes": 4288,
-        "sha256": "927bda70f0eab61aa4651a656389679c9c4974545f68173f7e62f8c2c077d6c5"
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/proof.json",
+        "bytes": 5110,
+        "sha256": "db7f1f6b1210d901a472530d3f6f48465385ab96ba4d7a9076c9d2d7e142e022"
       },
       "fullSuiteAtThisSource": true,
-      "signedMacPackageAt": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+      "signedMacPackageAt": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
       "installedAtThisSource": true,
       "stageAtThisSource": true,
       "citationsBoundToThisSource": true,
       "normalReleaseIdentityExercised": false,
       "wholeGoalComplete": false,
       "releaseEvidenceAtThisSource": {
-        "path": ".beads/reports/2026-12-05-raycast-artwork-release/proof.json",
-        "bytes": 5353,
-        "sha256": "e91e379c04a9a3b1354ad9b134935a616f74d6daca6b7e699a39a01a98bf621e"
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/proof.json",
+        "bytes": 16964,
+        "sha256": "9ed2b71ae3c806d9a0cae18f7e44656a8f7e1dcbb24c9420f263eb1e0a7f88be"
       },
       "installedEvidenceAtThisSource": {
-        "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/proof.json",
-        "bytes": 9056,
-        "sha256": "eabaa1aa63ede2c479586bdbca2746ddff2c224c2c69ff4b18ff7b014e77de64"
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-installed-matrix/proof.json",
+        "bytes": 9325,
+        "sha256": "fd4776b5e20f52ddda525a5da3b3efa026ee9133011d48060c334e870e2ad496"
       },
       "releaseAcceptanceIndex": {
-        "path": ".beads/reports/2026-12-05-raycast-current-release-index/proof.json",
-        "bytes": 9966,
-        "sha256": "74ab709dd30a042c2d69cd99bc25ff886c1aec5e6ceef6aa712c9032633d5e0a"
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/proof.json",
+        "bytes": 16964,
+        "sha256": "9ed2b71ae3c806d9a0cae18f7e44656a8f7e1dcbb24c9420f263eb1e0a7f88be"
       }
     },
     "previousSignedVerification": {
@@ -23470,9 +23494,146 @@
       }
     },
     "releaseAcceptanceIndex": {
-      "path": ".beads/reports/2026-12-05-raycast-current-release-index/proof.json",
-      "bytes": 9966,
-      "sha256": "74ab709dd30a042c2d69cd99bc25ff886c1aec5e6ceef6aa712c9032633d5e0a"
+      "candidate": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "proof": {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/proof.json",
+        "bytes": 16964,
+        "sha256": "9ed2b71ae3c806d9a0cae18f7e44656a8f7e1dcbb24c9420f263eb1e0a7f88be"
+      },
+      "report": {
+        "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/report.md",
+        "bytes": 2241,
+        "sha256": "5f4c3a3a5eefee0e866a70c897306c953a2ed2b5a6ed40c294d7c013c8a6a0f8"
+      },
+      "clauses": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "fullReleaseAccepted": false
+    },
+    "previousProductSourceD7D9": {
+      "latestProductSource": {
+        "source": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+        "receipts": [
+          "current-artwork-appearance-recovery",
+          "current-artwork-recovery-mac-release",
+          "current-artwork-full-build-installed-matrix",
+          "current-d7d9-release-acceptance-index"
+        ],
+        "sourceFocused": true,
+        "typecheck": true,
+        "browserEvidenceAtThisSource": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-recovery/proof.json",
+          "bytes": 4288,
+          "sha256": "927bda70f0eab61aa4651a656389679c9c4974545f68173f7e62f8c2c077d6c5"
+        },
+        "fullSuiteAtThisSource": true,
+        "signedMacPackageAt": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+        "installedAtThisSource": true,
+        "stageAtThisSource": true,
+        "citationsBoundToThisSource": true,
+        "normalReleaseIdentityExercised": false,
+        "wholeGoalComplete": false,
+        "releaseEvidenceAtThisSource": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-release/proof.json",
+          "bytes": 5353,
+          "sha256": "e91e379c04a9a3b1354ad9b134935a616f74d6daca6b7e699a39a01a98bf621e"
+        },
+        "installedEvidenceAtThisSource": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/proof.json",
+          "bytes": 9056,
+          "sha256": "eabaa1aa63ede2c479586bdbca2746ddff2c224c2c69ff4b18ff7b014e77de64"
+        },
+        "releaseAcceptanceIndex": {
+          "path": ".beads/reports/2026-12-05-raycast-current-release-index/proof.json",
+          "bytes": 9966,
+          "sha256": "74ab709dd30a042c2d69cd99bc25ff886c1aec5e6ceef6aa712c9032633d5e0a"
+        }
+      },
+      "sourceAndSignedPackage": {
+        "source": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+        "version": "0.1.14",
+        "platform": "macOS arm64",
+        "receipts": [
+          "current-artwork-recovery-mac-release",
+          "current-d7d9-release-acceptance-index"
+        ],
+        "controlledInstalledLaunchVerified": true,
+        "build": {
+          "reproducible": true,
+          "matchingOutputs": 208,
+          "receipt": {
+            "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/reproducible-build.json",
+            "bytes": 43083,
+            "sha256": "be605aa3c7f1112d25614a9cef8bfb10c268c40b88d834afb2c14fb3022aecc3"
+          }
+        },
+        "package": {
+          "signatureVerified": true,
+          "signature": "ad hoc",
+          "notarized": false,
+          "published": false,
+          "archiveSHA256": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+          "bundleSHA256": "9dab0d40df29023c20f36665810c21e371c5f6332a8a1c58070ffa69a84870f6",
+          "retainedNoticesVerified": true,
+          "archiveMembersChecked": 3896,
+          "noticePaths": 51,
+          "stageReadback": {
+            "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/package-stage-continuity.json",
+            "bytes": 41709,
+            "sha256": "055ffd5c82ee41e671b576fcf34cb0bb4f4bab9aac506290b3fa5ba834136d47"
+          }
+        },
+        "sourceTests": {
+          "tests": 7708,
+          "pass": 7697,
+          "fail": 0,
+          "skipped": 11,
+          "heldFiles": 3,
+          "receipt": "current-artwork-recovery-mac-release"
+        },
+        "fullCurrentReleaseGate": false
+      },
+      "installedCommandMatrix": {
+        "source": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+        "receipts": [
+          "current-artwork-full-build-installed-matrix",
+          "current-d7d9-release-acceptance-index"
+        ],
+        "proof": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/proof.json",
+          "bytes": 9056,
+          "sha256": "eabaa1aa63ede2c479586bdbca2746ddff2c224c2c69ff4b18ff7b014e77de64"
+        },
+        "outcomeTable": {
+          "path": ".beads/reports/2026-12-05-raycast-current-release-index/report.md",
+          "bytes": 6226,
+          "sha256": "d0abafa4c2d1dc1dca96c1c32363c8feb13f6fb07c1f4464210d300d63af29fe"
+        },
+        "commandReceipts": {
+          "path": ".beads/reports/2026-12-05-raycast-current-release-index/command-outcomes.json",
+          "bytes": 29132,
+          "sha256": "b464032b7a944db156d5e1c8acd32b8c1c597bb628b1d388ea7058a743a96329"
+        },
+        "scenes": 4,
+        "installations": 4,
+        "caseCount": 15,
+        "normalQuits": 5,
+        "observedProcesses": 857,
+        "profilesRemoved": 4,
+        "defaultHandlersMatched": true,
+        "normalReleaseIdentityExercised": false,
+        "finalReleaseAcceptance": false,
+        "additionalArtwork": true
+      },
+      "releaseAcceptanceIndex": {
+        "path": ".beads/reports/2026-12-05-raycast-current-release-index/proof.json",
+        "bytes": 9966,
+        "sha256": "74ab709dd30a042c2d69cd99bc25ff886c1aec5e6ceef6aa712c9032633d5e0a"
+      }
     }
   },
   "currentSignedSourceVerification": {

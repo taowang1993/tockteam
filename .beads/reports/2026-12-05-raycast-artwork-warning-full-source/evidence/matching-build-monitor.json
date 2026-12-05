@@ -1,0 +1,192 @@
+{
+  "phase": "warning-full-source-rebuild",
+  "configDigest": "c7653e2939659ba543aef246d69f43324e67dbfb67ac4ccb086b226d31059f24",
+  "worker": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/rebuild-test-source.mjs",
+  "workerSha256": "e2ade4b72a717785bd1c4b2eaae56a70412355e059c207cec92c81ea7a6b3690",
+  "arguments": [
+    "db27cbe8b80467372bd728e62d963f08ce8ccd16da14f34fa896557a7226be52"
+  ],
+  "started": "2026-12-05T07:09:24.050Z",
+  "ended": "2026-12-05T07:09:42.238Z",
+  "folder": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-full-source-rebuild-yBA9WI",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-EpfZcN",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 23,
+  "actors": [
+    {
+      "pid": 68014,
+      "ppid": 68005,
+      "pgid": 68014,
+      "start": "Sat Dec  5 15:09:24 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 68018,
+      "ppid": 68014,
+      "pgid": 68014,
+      "start": "Sat Dec  5 15:09:24 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 68027,
+      "ppid": 68014,
+      "pgid": 68014,
+      "start": "Sat Dec  5 15:09:24 2026",
+      "program": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 68051,
+      "ppid": 68027,
+      "pgid": 68014,
+      "start": "Sat Dec  5 15:09:27 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 68054,
+      "ppid": 1,
+      "pgid": 68014,
+      "start": "Sat Dec  5 15:09:27 2026",
+      "program": "(esbuild)"
+    },
+    {
+      "pid": 68058,
+      "ppid": 68027,
+      "pgid": 68014,
+      "start": "Sat Dec  5 15:09:27 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 68061,
+      "ppid": 68027,
+      "pgid": 68061,
+      "start": "Sat Dec  5 15:09:27 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 68062,
+      "ppid": 68061,
+      "pgid": 68061,
+      "start": "Sat Dec  5 15:09:28 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 68069,
+      "ppid": 68061,
+      "pgid": 68061,
+      "start": "Sat Dec  5 15:09:28 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 68072,
+      "ppid": 68061,
+      "pgid": 68061,
+      "start": "Sat Dec  5 15:09:28 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 68083,
+      "ppid": 68027,
+      "pgid": 68014,
+      "start": "Sat Dec  5 15:09:29 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 68084,
+      "ppid": 68083,
+      "pgid": 68014,
+      "start": "Sat Dec  5 15:09:29 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 68124,
+      "ppid": 68083,
+      "pgid": 68014,
+      "start": "Sat Dec  5 15:09:33 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 68127,
+      "ppid": 68083,
+      "pgid": 68014,
+      "start": "Sat Dec  5 15:09:33 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 68159,
+      "ppid": 68083,
+      "pgid": 68014,
+      "start": "Sat Dec  5 15:09:36 2026",
+      "program": "(lipo)"
+    },
+    {
+      "pid": 68160,
+      "ppid": 68027,
+      "pgid": 68160,
+      "start": "Sat Dec  5 15:09:36 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 68161,
+      "ppid": 68160,
+      "pgid": 68160,
+      "start": "Sat Dec  5 15:09:36 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 68180,
+      "ppid": 68160,
+      "pgid": 68160,
+      "start": "Sat Dec  5 15:09:37 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 68196,
+      "ppid": 68027,
+      "pgid": 68196,
+      "start": "Sat Dec  5 15:09:38 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 68198,
+      "ppid": 68196,
+      "pgid": 68196,
+      "start": "Sat Dec  5 15:09:38 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 68207,
+      "ppid": 68196,
+      "pgid": 68196,
+      "start": "Sat Dec  5 15:09:38 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 68214,
+      "ppid": 68196,
+      "pgid": 68196,
+      "start": "Sat Dec  5 15:09:39 2026",
+      "program": "(ld)"
+    },
+    {
+      "pid": 68228,
+      "ppid": 68027,
+      "pgid": 68014,
+      "start": "Sat Dec  5 15:09:40 2026",
+      "program": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/source/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-full-source-rebuild-yBA9WI/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-full-source-rebuild-yBA9WI/stderr.log"
+}

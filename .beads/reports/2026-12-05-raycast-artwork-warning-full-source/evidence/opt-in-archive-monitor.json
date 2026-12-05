@@ -1,0 +1,38 @@
+{
+  "phase": "warning-opt-in-evidence-archive",
+  "configDigest": "bae294f7e19403bf7105396e4389a954b2c136041c217c91c8b4487df2419579",
+  "worker": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/archive-warning-opt-ins.mjs",
+  "workerSha256": "90636e0d1e794bfcf36e68015bc6bed7b9fbc9810839de1d692c6d2bb7a9510f",
+  "arguments": [
+    "fdea557130ca46d9836eba3affc16a5f4265d780aa5a748aae31aa68de8f5498"
+  ],
+  "started": "2026-12-05T07:29:53.674Z",
+  "ended": "2026-12-05T07:29:54.238Z",
+  "folder": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-opt-in-evidence-archive-vn71Ay",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-jz5sl1",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 1,
+  "actors": [
+    {
+      "pid": 5952,
+      "ppid": 5943,
+      "pgid": 5952,
+      "start": "Sat Dec  5 15:29:53 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-opt-in-evidence-archive-vn71Ay/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-opt-in-evidence-archive-vn71Ay/stderr.log"
+}

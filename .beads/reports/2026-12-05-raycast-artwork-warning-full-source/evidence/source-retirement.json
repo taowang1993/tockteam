@@ -1,0 +1,123 @@
+{
+  "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/source",
+  "identity": {
+    "ino": 785467222,
+    "dev": 16777234,
+    "uid": 501,
+    "mode": 448
+  },
+  "removed": true,
+  "originalSource": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/source",
+  "originalSourcePreserved": true,
+  "signedArchivePreserved": true,
+  "sessions": {
+    "preparation": {
+      "actors": 67,
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-full-source-preparation-Iwy5Ow/session.json",
+        "bytes": 10911,
+        "sha256": "01d172a7d659aa6978ab6d0d2522f03d4cfab81bb2ce57ff6249797c5761e164"
+      },
+      "exit": 0
+    },
+    "build": {
+      "actors": 23,
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-full-source-rebuild-yBA9WI/session.json",
+        "bytes": 5375,
+        "sha256": "767e887852cbaf20e25712515cf88800c74552891dfc1d22a5b1674cfc42313c"
+      },
+      "exit": 0
+    },
+    "coordinates": {
+      "actors": 78,
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-citation-coordinates-nqj4G5/session.json",
+        "bytes": 12415,
+        "sha256": "1cc5f1fb13be8ae383ac0f4dd615f1eee380835e774fc4967de16e3022b0cdb3"
+      },
+      "exit": 0
+    },
+    "default": {
+      "actors": 5256,
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-source-suite-4gmRZB/session.json",
+        "bytes": 930690,
+        "sha256": "33ff0dcf33ec63a91cbed2fd1684d69e95ac78638136f4da15a60c9e5bba95fd"
+      },
+      "exit": 1
+    },
+    "checkout": {
+      "actors": 24,
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-checkout-controls-ieSyp3/session.json",
+        "bytes": 5613,
+        "sha256": "8ed000a551d19d2bcc09d9f2ae0be7af4cb82c75a7df45380f367939ed80ed66"
+      },
+      "exit": 0
+    },
+    "reconciliation": {
+      "actors": 1,
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-source-reconciliation-ikoFBr/session.json",
+        "bytes": 1785,
+        "sha256": "c2d025b1329961e95d51bd34cd62c752b623ae1558f3bde5f18a9c3b6174dc9b"
+      },
+      "exit": 0
+    },
+    "opt-in-archive": {
+      "actors": 1,
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-opt-in-evidence-archive-vn71Ay/session.json",
+        "bytes": 1484,
+        "sha256": "006fc176d28e77a65bce8b5f6c6340a68e3e8e239d0fd361076b077c896a1c36"
+      },
+      "exit": 0
+    },
+    "citations": {
+      "actors": 1,
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-warning-cited-cases-current-w0Np0x/session.json",
+        "bytes": 1616,
+        "sha256": "0bc9e03139ed7992fc92f5f05c05a1482807b007173d0e2d9e5c6860ad348514"
+      },
+      "exit": 0
+    },
+    "core": {
+      "actors": 84,
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-opt-in-core-gKL9It/session.json",
+        "bytes": 17180,
+        "sha256": "c0e4aa38fd0326b705f0704bba4de7ec8a92766a7c050d78b88a84eb9020a019"
+      },
+      "exit": 0
+    },
+    "local": {
+      "actors": 102,
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-opt-in-local-s60jTw/session.json",
+        "bytes": 15705,
+        "sha256": "4a5e2715dce001f6b9258bd17c5271931eae7d6aeb377cfff42efd79f6656774"
+      },
+      "exit": 0
+    },
+    "artwork": {
+      "actors": 36,
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-opt-in-artwork-iQYZMR/session.json",
+        "bytes": 7900,
+        "sha256": "f8ff454389ccdbcf4b52bc6ff781e7c55577987e8988ba53c52068c10dafa593"
+      },
+      "exit": 0
+    },
+    "bundled": {
+      "actors": 17,
+      "receipt": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/run-current-release-opt-in-bundled-hpkxfT/session.json",
+        "bytes": 4401,
+        "sha256": "6fb1f23d1594982bc79a692ebd8384c7201568761b11737d85a2955918e6ae9c"
+      },
+      "exit": 0
+    }
+  }
+}

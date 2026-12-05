@@ -1,0 +1,148 @@
+{
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "proof": {
+    "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/opt-in-proof.json",
+    "bytes": 17699,
+    "sha256": "814f64336217155d5e764e774bce1f3741de3f096151132acd923a3cb1115f06"
+  },
+  "trackedProof": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/opt-in-proof.json",
+    "bytes": 17699,
+    "sha256": "814f64336217155d5e764e774bce1f3741de3f096151132acd923a3cb1115f06"
+  },
+  "tally": {
+    "total": 7709,
+    "pass": 7698,
+    "skip": 11,
+    "fail": 0,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "observedActors": 239,
+  "cleanupRoots": 4,
+  "entries": [
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/original-terminals.json",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/original-terminals.json",
+        "bytes": 1114,
+        "sha256": "5915f318bda23e259cdda8800ec2acfedb00074308c7414166f69220abf529cf"
+      }
+    },
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/core-result.json",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/core-result.json",
+        "bytes": 14664,
+        "sha256": "4045dcb0a04860909c9905d3b94006199e0d126283828e2454d51f1132290ef7"
+      }
+    },
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/core-monitor.json",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/core-monitor.json",
+        "bytes": 17180,
+        "sha256": "c0e4aa38fd0326b705f0704bba4de7ec8a92766a7c050d78b88a84eb9020a019"
+      }
+    },
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/core-suite.tap.gz",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/core-suite.tap.gz",
+        "bytes": 2212,
+        "sha256": "7076dd929edf897c692268ab96c1e29302f17f1073bb69fee474f55bb5d79140"
+      }
+    },
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/local-result.json",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/local-result.json",
+        "bytes": 4653,
+        "sha256": "be70808443dc0bfe499059f359d6386c4e0dea84ea3c6b8afca16bc22b30e28c"
+      }
+    },
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/local-monitor.json",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/local-monitor.json",
+        "bytes": 15705,
+        "sha256": "4a5e2715dce001f6b9258bd17c5271931eae7d6aeb377cfff42efd79f6656774"
+      }
+    },
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/local-suite.tap.gz",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/local-suite.tap.gz",
+        "bytes": 426,
+        "sha256": "832201bf97acce112cb86fc0cc4396c187d986a8a01d089711fd27cdd225c701"
+      }
+    },
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/artwork-result.json",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/artwork-result.json",
+        "bytes": 4982,
+        "sha256": "23e600f6d86b338b40f107bd8bb92da3dcc353056d98e9f92c8fa7b9e38da799"
+      }
+    },
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/artwork-monitor.json",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/artwork-monitor.json",
+        "bytes": 7900,
+        "sha256": "f8ff454389ccdbcf4b52bc6ff781e7c55577987e8988ba53c52068c10dafa593"
+      }
+    },
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/artwork-suite.tap.gz",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/artwork-suite.tap.gz",
+        "bytes": 77643,
+        "sha256": "78b788a0db5eddf78dce9a559d04d013b6f2b8c2eec84146b430bd9ed6ab36d2"
+      }
+    },
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/bundled-result.json",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/bundled-result.json",
+        "bytes": 2915,
+        "sha256": "dfbbb2b91fe043f80a59396e7eece967cba86e935faa1a1ce9273132e3efb860"
+      }
+    },
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/bundled-monitor.json",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/bundled-monitor.json",
+        "bytes": 4401,
+        "sha256": "6fb1f23d1594982bc79a692ebd8384c7201568761b11737d85a2955918e6ae9c"
+      }
+    },
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/bundled-suite.tap.gz",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/bundled-suite.tap.gz",
+        "bytes": 424,
+        "sha256": "41e8e9d550850c89abc5dfff1b80b5aaa8be481125781811c4b395c62dc86b83"
+      }
+    },
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/bundled-kaomoji-runtime.json",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/bundled-kaomoji-runtime.json",
+        "bytes": 2955,
+        "sha256": "6515c34f6df1c327f02f24dd8bc2e7e06429dd62fad91898c52bf7688a1f6ca5"
+      }
+    },
+    {
+      "tracked": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/opt-in-proof.json",
+      "local": {
+        "path": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/opt-ins/publication/opt-in-proof.json",
+        "bytes": 17699,
+        "sha256": "814f64336217155d5e764e774bce1f3741de3f096151132acd923a3cb1115f06"
+      }
+    }
+  ]
+}

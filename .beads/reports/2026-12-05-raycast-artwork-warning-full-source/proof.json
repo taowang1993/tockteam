@@ -1,0 +1,390 @@
+{
+  "schema": "tockteam-artwork-warning-current-release-evidence/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "previousIndex": {
+    "path": ".beads/reports/2026-12-05-raycast-current-release-index/proof.json",
+    "bytes": 9966,
+    "sha256": "74ab709dd30a042c2d69cd99bc25ff886c1aec5e6ceef6aa712c9032633d5e0a"
+  },
+  "report": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/report.md",
+    "bytes": 2241,
+    "sha256": "5f4c3a3a5eefee0e866a70c897306c953a2ed2b5a6ed40c294d7c013c8a6a0f8"
+  },
+  "package": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-warning-mac-package/proof.json",
+    "bytes": 5110,
+    "sha256": "db7f1f6b1210d901a472530d3f6f48465385ab96ba4d7a9076c9d2d7e142e022"
+  },
+  "installed": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-warning-installed-matrix/proof.json",
+    "bytes": 9325,
+    "sha256": "fd4776b5e20f52ddda525a5da3b3efa026ee9133011d48060c334e870e2ad496"
+  },
+  "archiveSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+  "commands": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-warning-installed-matrix/command-outcomes.json",
+    "bytes": 45915,
+    "sha256": "58177f4363c67e9eea3fc4ef78a582f9f0b21cf4117f1bb2b10b09e3cfa86cdd"
+  },
+  "sourceTests": {
+    "total": 7709,
+    "pass": 7698,
+    "skip": 11,
+    "fail": 0,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "sourceFiles": 1085,
+  "build": {
+    "matchingOutputs": 208,
+    "archiveMembers": 3896,
+    "noticePaths": 51,
+    "paintChecks": 21
+  },
+  "sourceReadback": {
+    "files": 217,
+    "coordinates": 510,
+    "links": 629,
+    "namedPassingTests": 250
+  },
+  "tracker": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/remaining-items.json",
+    "bytes": 2627,
+    "sha256": "780caf09a33802c35982876b8ca21ab586ff4823d404db67b522b00d5057f6f2"
+  },
+  "clauses": [
+    126,
+    127,
+    128,
+    129,
+    130
+  ],
+  "evidence": {
+    "acceptance": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/source-reconciliation.json",
+      "bytes": 3606,
+      "sha256": "69d7e57cea292f0a796d14b33e38ec7a0a2326cb2902b0d76544b323c09f34d8"
+    },
+    "defaultProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/default-suite.json",
+      "bytes": 8907,
+      "sha256": "7f6df9b1195557947817148014466559709f2be912473acc89fa717964979819"
+    },
+    "defaultTap": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/default-suite.tap.gz",
+      "bytes": 369784,
+      "sha256": "2837c8a9e819e6fa568d4f4cfa42725941dfd376a8e42dd978e16b5932771dd0"
+    },
+    "defaultMonitor": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/default-monitor.json",
+      "bytes": 930690,
+      "sha256": "33ff0dcf33ec63a91cbed2fd1684d69e95ac78638136f4da15a60c9e5bba95fd"
+    },
+    "checkoutProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/checkout-rechecks.json",
+      "bytes": 33275,
+      "sha256": "dc722b5f31f62767d18013b415854f70ddba4e26b210e4be7311382d4944d67e"
+    },
+    "checkoutTap": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/checkout-rechecks.tap.gz",
+      "bytes": 295,
+      "sha256": "2e85144a469e51d28917e28ff4e75f5c7b34b472ac4d3f526a09a7186ad2c435"
+    },
+    "checkoutMonitor": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/checkout-monitor.json",
+      "bytes": 5613,
+      "sha256": "8ed000a551d19d2bcc09d9f2ae0be7af4cb82c75a7df45380f367939ed80ed66"
+    },
+    "inventory": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/source-inventory.json",
+      "bytes": 423556,
+      "sha256": "88cc19f49065ef4764ee3cbc2d805b521f586922d1828cd34ddf69c75a2828b8"
+    },
+    "sourcePreparation": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/source-preflight.json",
+      "bytes": 1651,
+      "sha256": "db27cbe8b80467372bd728e62d963f08ce8ccd16da14f34fa896557a7226be52"
+    },
+    "admission": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/test-admission.json",
+      "bytes": 554,
+      "sha256": "0cc0ef4e92b2be1bae43b729ea52005d32e6b3869a3511f2b6929d2f603ba054"
+    },
+    "build": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/matching-build.json",
+      "bytes": 41536,
+      "sha256": "a884e0ef94b0ebbe94c4e68f6713d27e8dc4d37aa4267897b1a6771612e1ff7e"
+    },
+    "coordinates": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/citation-continuity.json",
+      "bytes": 2911,
+      "sha256": "fee0543d3f7b700dbdab6df7a7591ccb590c5b4a37bb53a418129bbc8965c079"
+    },
+    "namedCases": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/cited-source-cases.json",
+      "bytes": 135460,
+      "sha256": "9fa414b4e08ba9decdcb1e7006a0c77100b07900c0a0534d7434cbbcc720e36c"
+    },
+    "sourcePreparationMonitor": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/source-preparation-monitor.json",
+      "bytes": 10911,
+      "sha256": "01d172a7d659aa6978ab6d0d2522f03d4cfab81bb2ce57ff6249797c5761e164"
+    },
+    "reconciliationMonitor": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/reconciliation-monitor.json",
+      "bytes": 1785,
+      "sha256": "c2d025b1329961e95d51bd34cd62c752b623ae1558f3bde5f18a9c3b6174dc9b"
+    },
+    "optArchiveMonitor": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/opt-in-archive-monitor.json",
+      "bytes": 1484,
+      "sha256": "006fc176d28e77a65bce8b5f6c6340a68e3e8e239d0fd361076b077c896a1c36"
+    },
+    "buildMonitor": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/matching-build-monitor.json",
+      "bytes": 5375,
+      "sha256": "767e887852cbaf20e25712515cf88800c74552891dfc1d22a5b1674cfc42313c"
+    },
+    "coordinateMonitor": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/citation-coordinate-monitor.json",
+      "bytes": 12415,
+      "sha256": "1cc5f1fb13be8ae383ac0f4dd615f1eee380835e774fc4967de16e3022b0cdb3"
+    },
+    "citationCaseMonitor": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/cited-source-case-monitor.json",
+      "bytes": 1616,
+      "sha256": "0bc9e03139ed7992fc92f5f05c05a1482807b007173d0e2d9e5c6860ad348514"
+    },
+    "optPlan": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/opt-in-plan.json",
+      "bytes": 20420,
+      "sha256": "fdea557130ca46d9836eba3affc16a5f4265d780aa5a748aae31aa68de8f5498"
+    },
+    "optProof": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/opt-in-proof.json",
+      "bytes": 17699,
+      "sha256": "814f64336217155d5e764e774bce1f3741de3f096151132acd923a3cb1115f06"
+    },
+    "optManifest": {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/opt-in-archive-manifest.json",
+      "bytes": 6501,
+      "sha256": "39701e93da32cc2d347f1ddab7d0d6f74f3329d1b979059b007be5e6891e1ef0"
+    }
+  },
+  "retirement": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/source-retirement.json",
+    "bytes": 4362,
+    "sha256": "dac5e69ac8faa904b5206efaabbe408660d5613729b2ad6fa6f07bf5dd6596d5"
+  },
+  "availableForRemainingChecks": true,
+  "normalReleaseIdentityExercised": false,
+  "physicalAcceptance": false,
+  "nativeAcceptanceComplete": false,
+  "liveProviderVerified": false,
+  "developerID": false,
+  "notarized": false,
+  "published": false,
+  "fullReleaseAccepted": false,
+  "wholeGoalComplete": false,
+  "files": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/original-terminals.json",
+      "bytes": 1114,
+      "sha256": "5915f318bda23e259cdda8800ec2acfedb00074308c7414166f69220abf529cf"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/core-result.json",
+      "bytes": 14664,
+      "sha256": "4045dcb0a04860909c9905d3b94006199e0d126283828e2454d51f1132290ef7"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/core-monitor.json",
+      "bytes": 17180,
+      "sha256": "c0e4aa38fd0326b705f0704bba4de7ec8a92766a7c050d78b88a84eb9020a019"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/core-suite.tap.gz",
+      "bytes": 2212,
+      "sha256": "7076dd929edf897c692268ab96c1e29302f17f1073bb69fee474f55bb5d79140"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/local-result.json",
+      "bytes": 4653,
+      "sha256": "be70808443dc0bfe499059f359d6386c4e0dea84ea3c6b8afca16bc22b30e28c"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/local-monitor.json",
+      "bytes": 15705,
+      "sha256": "4a5e2715dce001f6b9258bd17c5271931eae7d6aeb377cfff42efd79f6656774"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/local-suite.tap.gz",
+      "bytes": 426,
+      "sha256": "832201bf97acce112cb86fc0cc4396c187d986a8a01d089711fd27cdd225c701"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/artwork-result.json",
+      "bytes": 4982,
+      "sha256": "23e600f6d86b338b40f107bd8bb92da3dcc353056d98e9f92c8fa7b9e38da799"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/artwork-monitor.json",
+      "bytes": 7900,
+      "sha256": "f8ff454389ccdbcf4b52bc6ff781e7c55577987e8988ba53c52068c10dafa593"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/artwork-suite.tap.gz",
+      "bytes": 77643,
+      "sha256": "78b788a0db5eddf78dce9a559d04d013b6f2b8c2eec84146b430bd9ed6ab36d2"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/bundled-result.json",
+      "bytes": 2915,
+      "sha256": "dfbbb2b91fe043f80a59396e7eece967cba86e935faa1a1ce9273132e3efb860"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/bundled-monitor.json",
+      "bytes": 4401,
+      "sha256": "6fb1f23d1594982bc79a692ebd8384c7201568761b11737d85a2955918e6ae9c"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/bundled-suite.tap.gz",
+      "bytes": 424,
+      "sha256": "41e8e9d550850c89abc5dfff1b80b5aaa8be481125781811c4b395c62dc86b83"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/bundled-kaomoji-runtime.json",
+      "bytes": 2955,
+      "sha256": "6515c34f6df1c327f02f24dd8bc2e7e06429dd62fad91898c52bf7688a1f6ca5"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/opt-in-proof.json",
+      "bytes": 17699,
+      "sha256": "814f64336217155d5e764e774bce1f3741de3f096151132acd923a3cb1115f06"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/source-reconciliation.json",
+      "bytes": 3606,
+      "sha256": "69d7e57cea292f0a796d14b33e38ec7a0a2326cb2902b0d76544b323c09f34d8"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/default-suite.json",
+      "bytes": 8907,
+      "sha256": "7f6df9b1195557947817148014466559709f2be912473acc89fa717964979819"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/default-suite.tap.gz",
+      "bytes": 369784,
+      "sha256": "2837c8a9e819e6fa568d4f4cfa42725941dfd376a8e42dd978e16b5932771dd0"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/default-monitor.json",
+      "bytes": 930690,
+      "sha256": "33ff0dcf33ec63a91cbed2fd1684d69e95ac78638136f4da15a60c9e5bba95fd"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/checkout-rechecks.json",
+      "bytes": 33275,
+      "sha256": "dc722b5f31f62767d18013b415854f70ddba4e26b210e4be7311382d4944d67e"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/checkout-rechecks.tap.gz",
+      "bytes": 295,
+      "sha256": "2e85144a469e51d28917e28ff4e75f5c7b34b472ac4d3f526a09a7186ad2c435"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/checkout-monitor.json",
+      "bytes": 5613,
+      "sha256": "8ed000a551d19d2bcc09d9f2ae0be7af4cb82c75a7df45380f367939ed80ed66"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/source-inventory.json",
+      "bytes": 423556,
+      "sha256": "88cc19f49065ef4764ee3cbc2d805b521f586922d1828cd34ddf69c75a2828b8"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/source-preflight.json",
+      "bytes": 1651,
+      "sha256": "db27cbe8b80467372bd728e62d963f08ce8ccd16da14f34fa896557a7226be52"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/test-admission.json",
+      "bytes": 554,
+      "sha256": "0cc0ef4e92b2be1bae43b729ea52005d32e6b3869a3511f2b6929d2f603ba054"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/matching-build.json",
+      "bytes": 41536,
+      "sha256": "a884e0ef94b0ebbe94c4e68f6713d27e8dc4d37aa4267897b1a6771612e1ff7e"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/citation-continuity.json",
+      "bytes": 2911,
+      "sha256": "fee0543d3f7b700dbdab6df7a7591ccb590c5b4a37bb53a418129bbc8965c079"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/cited-source-cases.json",
+      "bytes": 135460,
+      "sha256": "9fa414b4e08ba9decdcb1e7006a0c77100b07900c0a0534d7434cbbcc720e36c"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/source-preparation-monitor.json",
+      "bytes": 10911,
+      "sha256": "01d172a7d659aa6978ab6d0d2522f03d4cfab81bb2ce57ff6249797c5761e164"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/reconciliation-monitor.json",
+      "bytes": 1785,
+      "sha256": "c2d025b1329961e95d51bd34cd62c752b623ae1558f3bde5f18a9c3b6174dc9b"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/opt-in-archive-monitor.json",
+      "bytes": 1484,
+      "sha256": "006fc176d28e77a65bce8b5f6c6340a68e3e8e239d0fd361076b077c896a1c36"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/matching-build-monitor.json",
+      "bytes": 5375,
+      "sha256": "767e887852cbaf20e25712515cf88800c74552891dfc1d22a5b1674cfc42313c"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/citation-coordinate-monitor.json",
+      "bytes": 12415,
+      "sha256": "1cc5f1fb13be8ae383ac0f4dd615f1eee380835e774fc4967de16e3022b0cdb3"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/cited-source-case-monitor.json",
+      "bytes": 1616,
+      "sha256": "0bc9e03139ed7992fc92f5f05c05a1482807b007173d0e2d9e5c6860ad348514"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/opt-in-plan.json",
+      "bytes": 20420,
+      "sha256": "fdea557130ca46d9836eba3affc16a5f4265d780aa5a748aae31aa68de8f5498"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/opt-in-archive-manifest.json",
+      "bytes": 6501,
+      "sha256": "39701e93da32cc2d347f1ddab7d0d6f74f3329d1b979059b007be5e6891e1ef0"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/remaining-items.json",
+      "bytes": 2627,
+      "sha256": "780caf09a33802c35982876b8ca21ab586ff4823d404db67b522b00d5057f6f2"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/report.md",
+      "bytes": 2241,
+      "sha256": "5f4c3a3a5eefee0e866a70c897306c953a2ed2b5a6ed40c294d7c013c8a6a0f8"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/evidence/source-retirement.json",
+      "bytes": 4362,
+      "sha256": "dac5e69ac8faa904b5206efaabbe408660d5613729b2ad6fa6f07bf5dd6596d5"
+    }
+  ]
+}

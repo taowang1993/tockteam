@@ -1,0 +1,95 @@
+{
+  "records": 31,
+  "leaves": [
+    {
+      "id": "tockteam-qwzg.10.4.5",
+      "status": "open",
+      "title": "Verify Command Shortcuts on the Guarded Desktop"
+    },
+    {
+      "id": "tockteam-qwzg.6.6",
+      "status": "blocked",
+      "title": "Investigate the Linear Automatic Cleanup Warning Offline"
+    },
+    {
+      "id": "tockteam-qwzg.7",
+      "status": "in_progress",
+      "title": "Publish measured compatibility and installed-release evidence"
+    },
+    {
+      "id": "tockteam-qwzg.8.13.10",
+      "status": "in_progress",
+      "title": "Open Installed Commands From TockTeam Links"
+    },
+    {
+      "id": "tockteam-qwzg.8.13.9.1",
+      "status": "in_progress",
+      "title": "Choose Installed Commands as Search Fallbacks"
+    },
+    {
+      "id": "tockteam-qwzg.8.14.2.1",
+      "status": "in_progress",
+      "title": "Verify Native Mac Menu Presentation and Keyboard Behavior"
+    },
+    {
+      "id": "tockteam-qwzg.8.2.15",
+      "status": "in_progress",
+      "title": "Implement Owned Confirmation Dialogs and Remembered Choices"
+    },
+    {
+      "id": "tockteam-qwzg.8.2.18",
+      "status": "in_progress",
+      "title": "Edit Preferences for Installed Extensions"
+    },
+    {
+      "id": "tockteam-qwzg.8.2.20",
+      "status": "in_progress",
+      "title": "Open an Extension’s Preferences From Its Command"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.5",
+      "status": "in_progress",
+      "title": "Complete Picker Search, Persistence and Rich Keyboard Behavior"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6.5",
+      "status": "in_progress",
+      "title": "Choose Full-Day or Timed Dates"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6.6",
+      "status": "in_progress",
+      "title": "Parse Date Phrases and Offer Date Suggestions"
+    },
+    {
+      "id": "tockteam-qwzg.8.33",
+      "status": "in_progress",
+      "title": "Complete Owned Selected-Text Reads"
+    },
+    {
+      "id": "tockteam-qwzg.8.34",
+      "status": "in_progress",
+      "title": "Complete Owned Finder Selection Reads"
+    },
+    {
+      "id": "tockteam-qwzg.8.35",
+      "status": "in_progress",
+      "title": "Complete Owned Clipboard Paste"
+    },
+    {
+      "id": "tockteam-qwzg.8.4",
+      "status": "in_progress",
+      "title": "Reconcile Remaining Tinycast Coverage and Source Ownership"
+    },
+    {
+      "id": "tockteam-qwzg.8.5",
+      "status": "in_progress",
+      "title": "Conduct Raycast Compatibility to Verified Completion"
+    },
+    {
+      "id": "tockteam-qwzg.8.9.31",
+      "status": "in_progress",
+      "title": "Search and Choose Current Extension Actions"
+    }
+  ]
+}

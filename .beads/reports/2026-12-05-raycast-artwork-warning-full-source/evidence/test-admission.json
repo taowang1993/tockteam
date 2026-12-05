@@ -1,0 +1,11 @@
+{
+  "schema": "tockteam-action-ime-full-source-preparation/v1",
+  "status": "prepared-not-executed",
+  "root": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c",
+  "target": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "sourceRoot": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/source",
+  "inventory": "/private/var/tmp/tockteam-warning-full-source.noindex-jxvq2c/suite/inventory.json",
+  "inventorySha256": "88cc19f49065ef4764ee3cbc2d805b521f586922d1828cd34ddf69c75a2828b8",
+  "selectedFiles": 1085,
+  "testFiles": 1088
+}

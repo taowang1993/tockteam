@@ -1,0 +1,110 @@
+{
+  "schema": "tockteam-file-only-citation-continuity/v1",
+  "target": {
+    "commit": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+    "requested": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07"
+  },
+  "product": {
+    "commit": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+    "requested": "29422c838435575bbc2dabfad1957a5f5e38bcc4"
+  },
+  "pinnedReadback": {
+    "spec": "231b3bb6:.beads/reports/2026-12-02-raycast-current-source-release/evidence/current-citation-readback.json",
+    "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+    "files": 217,
+    "reviewedReplacementIds": [
+      "e52",
+      "e53",
+      "e425",
+      "e426",
+      "e438"
+    ]
+  },
+  "priorReceipt": {
+    "spec": "729b12b1:.beads/reports/2026-12-01-raycast-action-icon-current-source/evidence/current-citation-coordinates.json",
+    "sha256": "e1fff617424b7e05c44b7eff9188e74c854926ec9418c853b30fdf0a0d9f001b",
+    "bytes": 221480,
+    "product": "c6c4b2d30f6f2b1e49de1e35a432516306ce0dfe",
+    "files": 217,
+    "anchors": 510,
+    "links": 629
+  },
+  "checks": {
+    "fileHashesAtProduct": {
+      "count": 217,
+      "passed": 217,
+      "failed": []
+    },
+    "coordinatesAtTarget": {
+      "count": 510,
+      "passed": 510,
+      "failed": []
+    },
+    "linkTally": {
+      "expected": 629,
+      "actual": 629,
+      "ok": true
+    },
+    "reviewedReplacements": {
+      "expected": [
+        "e52",
+        "e53",
+        "e425",
+        "e426",
+        "e438"
+      ],
+      "pinnedReadback": [
+        "e52",
+        "e53",
+        "e425",
+        "e426",
+        "e438"
+      ],
+      "priorCarried": 4,
+      "readbackIds": [
+        "e52",
+        "e425",
+        "e426",
+        "e438",
+        "e53"
+      ],
+      "ok": true
+    }
+  },
+  "conclusion": {
+    "filePinsOk": true,
+    "coordinatesOk": true,
+    "linkTallyOk": true,
+    "replacementsOk": true,
+    "allChecksPassed": true
+  },
+  "limitations": "Citation continuity only; no test result is asserted.",
+  "artworkRecoveryReadback": [
+    {
+      "id": "e40",
+      "path": "src/user-raycast-list-accessory-renderer.ts",
+      "clauses": [
+        11
+      ],
+      "links": 1,
+      "priorLine": 19,
+      "targetLine": 19,
+      "priorTextSha256": "707eaabfc4936cccf8fe3572640c4690ee9acffc6ed141fbc50666a5c4938367",
+      "targetTextSha256": "f2c96b584c1680f882f7af071cf6456b08020f4481324ac4875f9e36382a26f5",
+      "reason": "The accessory retains its optional recovery callback."
+    },
+    {
+      "id": "e92",
+      "path": "src/launcher-user-raycast-fields.ts",
+      "clauses": [
+        27
+      ],
+      "links": 1,
+      "priorLine": 105,
+      "targetLine": 106,
+      "priorTextSha256": "a1977fe5fb542e3b090016e7f8a0ad371382dd18ba604bae68c6de9f85db819e",
+      "targetTextSha256": "89a6f090a1c882abeeace51f6d5d72e2b4c6840366e68533055d02214bc02aea",
+      "reason": "The choice retains image failure and recovery callbacks."
+    }
+  ]
+}

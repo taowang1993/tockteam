@@ -2,7 +2,7 @@
 
 ## Current macOS Candidate
 
-The d7d9d15f release index ties 7,697 source passes, the signed package, 51 notice paths and all 15 controlled installed checks to the same candidate. It lists each command’s boot, render, action and effect, and links the five final release clauses to their current evidence. Live Mac and iPad checks, provider authorization and distribution remain open. [Current Release Evidence](../2026-12-05-raycast-current-release-index/report.md)
+The 1bcea8cf release readback ties 7,698 source passes, 250 cited passing tests, the signed Mac package, 51 notice paths and 15 installed checks to the same candidate. Individual command outcomes and the remaining live and distribution checks are linked in the report. [Current Release Evidence](../2026-12-05-raycast-artwork-warning-full-source/report.md)
 
 ## December 1 Corrected Candidate
 
