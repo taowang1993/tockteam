@@ -1,0 +1,272 @@
+{
+  "schema": "tockteam-current-release-acceptance-index/v1",
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "archiveSha256": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+  "releaseGates": [
+    {
+      "index": 126,
+      "observed": "Three bundled commands and twelve approved commands from nine reviewed builds passed their controlled checks.",
+      "remaining": "Final release acceptance depends on the remaining live, physical and distribution checks.",
+      "evidence": [
+        {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/proof.json",
+          "bytes": 9056,
+          "sha256": "eabaa1aa63ede2c479586bdbca2746ddff2c224c2c69ff4b18ff7b014e77de64"
+        },
+        {
+          "path": ".beads/reports/2026-12-05-raycast-current-release-index/command-outcomes.json",
+          "bytes": 29132,
+          "sha256": "b464032b7a944db156d5e1c8acd32b8c1c597bb628b1d388ea7058a743a96329"
+        }
+      ]
+    },
+    {
+      "index": 127,
+      "observed": "All fifteen command rows separately record boot, render, action and effect, with the evidence selectors and limits for each.",
+      "remaining": "Provider-backed results and live macOS effects require the corresponding authorized sessions.",
+      "evidence": [
+        {
+          "path": ".beads/reports/2026-12-05-raycast-current-release-index/command-outcomes.json",
+          "bytes": 29132,
+          "sha256": "b464032b7a944db156d5e1c8acd32b8c1c597bb628b1d388ea7058a743a96329"
+        }
+      ]
+    },
+    {
+      "index": 128,
+      "observed": "The admitted suite, typecheck, two matching builds and offline staging are verified for this candidate.",
+      "remaining": "Eleven skips and three held files keep their recorded scope. The final release package and signing still require acceptance.",
+      "evidence": [
+        {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-release/proof.json",
+          "bytes": 5353,
+          "sha256": "e91e379c04a9a3b1354ad9b134935a616f74d6daca6b7e699a39a01a98bf621e"
+        },
+        {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/opt-in-results.json",
+          "bytes": 17487,
+          "sha256": "95e36c547b79f6611e29f7c9548a8e4365763be998eb55c9a7fbdbd5864f3a90"
+        },
+        {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/staging.json",
+          "bytes": 3952,
+          "sha256": "1e8172e5fdcbe880379b2f9c4aa735289ecbb95660e0138e8981ce437efb20bf"
+        }
+      ]
+    },
+    {
+      "index": 129,
+      "observed": "Four inactive disposable installations passed the current matrix and retired all observed test processes.",
+      "remaining": "Physical keyboard, VoiceOver, guarded Desktop and live native checks still require their recorded acceptance.",
+      "evidence": [
+        {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/proof.json",
+          "bytes": 9056,
+          "sha256": "eabaa1aa63ede2c479586bdbca2746ddff2c224c2c69ff4b18ff7b014e77de64"
+        }
+      ]
+    },
+    {
+      "index": 130,
+      "observed": "Fifty-one packaged notice paths, the citation index and all 250 cited TAP rows are verified for this candidate.",
+      "remaining": "Live native effects, human accessibility, authorized Developer ID signing and notarization remain open.",
+      "evidence": [
+        {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/signed-notices.json",
+          "bytes": 17122,
+          "sha256": "c60dc78eb75d893ba789792ef162afa25644ddebf83324a99f0432d823fa59cd"
+        },
+        {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/citation-continuity.json",
+          "bytes": 2911,
+          "sha256": "a33fa35012baf566cc8116e6408ff7c4e712444b1c0d1f7f588843d865d0055f"
+        },
+        {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-release/evidence/cited-source-cases.json",
+          "bytes": 134459,
+          "sha256": "989937b077835b247d4975c0c2cafb399228718cb70ae89ad6ac46f60f2d6834"
+        }
+      ]
+    }
+  ],
+  "sourceAndBuild": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-release/proof.json",
+    "bytes": 5353,
+    "sha256": "e91e379c04a9a3b1354ad9b134935a616f74d6daca6b7e699a39a01a98bf621e"
+  },
+  "installed": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/proof.json",
+    "bytes": 9056,
+    "sha256": "eabaa1aa63ede2c479586bdbca2746ddff2c224c2c69ff4b18ff7b014e77de64"
+  },
+  "commands": {
+    "path": ".beads/reports/2026-12-05-raycast-current-release-index/command-outcomes.json",
+    "bytes": 29132,
+    "sha256": "b464032b7a944db156d5e1c8acd32b8c1c597bb628b1d388ea7058a743a96329"
+  },
+  "readback": {
+    "path": ".beads/reports/2026-12-05-raycast-current-release-index/readback.json",
+    "bytes": 3344,
+    "sha256": "0f793bbc257a34823ac0d112c6eb00b50a0aba28b06d8873e207db122339cdba"
+  },
+  "report": {
+    "path": ".beads/reports/2026-12-05-raycast-current-release-index/report.md",
+    "bytes": 6226,
+    "sha256": "d0abafa4c2d1dc1dca96c1c32363c8feb13f6fb07c1f4464210d300d63af29fe"
+  },
+  "previous": {
+    "ledger": {
+      "path": ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json",
+      "bytes": 1106372,
+      "sha256": "ae438913790385521f7a9f324a6f57e890045a54f5ba6498a176cd13f75467d7",
+      "revision": "8484f0dcfeb6510e3ebc4a2c9cc9f91c2cf61ffa"
+    },
+    "gates": [
+      {
+        "index": 126,
+        "releaseGate": {
+          "remaining": "Final release acceptance for the measured bundled and reviewed command set.",
+          "candidate": "ca191eed16a16ede94571a8e86d8207de3748f96",
+          "evidence": {
+            "path": ".beads/reports/2026-11-30-raycast-current-signed-release-index/proof.json",
+            "bytes": 4274,
+            "sha256": "2a68b1662bccb60bfdefa6d8d3ac4b08333b43d89178970fe18a9a3ca348738d"
+          }
+        }
+      },
+      {
+        "index": 127,
+        "releaseGate": {
+          "remaining": "Live provider authorization and physical macOS effects remain pending.",
+          "candidate": "ca191eed16a16ede94571a8e86d8207de3748f96",
+          "evidence": {
+            "path": ".beads/reports/2026-11-30-raycast-current-signed-release-index/proof.json",
+            "bytes": 4274,
+            "sha256": "2a68b1662bccb60bfdefa6d8d3ac4b08333b43d89178970fe18a9a3ca348738d"
+          }
+        }
+      },
+      {
+        "index": 128,
+        "releaseGate": {
+          "remaining": "The current bounded source and build receipts are indexed. The coordinated final release gate remains open.",
+          "candidate": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+          "evidence": {
+            "path": ".beads/reports/2026-12-01-raycast-dd11-release-index/proof.json",
+            "bytes": 3618,
+            "sha256": "a5c07b5dfc78e8924db98ee6a6ac0c517ce7b17aa83964de9fc0198b9be91a81"
+          }
+        }
+      },
+      {
+        "index": 129,
+        "releaseGate": {
+          "remaining": "Normal release identity, remaining native integrations, physical keyboard and human acceptance remain open.",
+          "candidate": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+          "evidence": {
+            "path": ".beads/reports/2026-12-01-raycast-dd11-release-index/proof.json",
+            "bytes": 3618,
+            "sha256": "a5c07b5dfc78e8924db98ee6a6ac0c517ce7b17aa83964de9fc0198b9be91a81"
+          }
+        }
+      },
+      {
+        "index": 130,
+        "releaseGate": {
+          "remaining": "The notice and reference readbacks are verified for the candidate. Native delivery and remaining human accessibility decisions stay open.",
+          "candidate": "dd11354723cf4b282018cb9ebcc55b3812a851d5",
+          "evidence": {
+            "path": ".beads/reports/2026-12-01-raycast-dd11-release-index/proof.json",
+            "bytes": 3618,
+            "sha256": "a5c07b5dfc78e8924db98ee6a6ac0c517ce7b17aa83964de9fc0198b9be91a81"
+          }
+        }
+      }
+    ],
+    "overviewDate": "2026-12-01",
+    "source": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c",
+    "installed": "d9fd4fd5c9e60ed2be4061e4c44aca1a4e7b7d0c"
+  },
+  "tracking": {
+    "openLeaves": [
+      {
+        "id": "tockteam-qwzg.10.4.5",
+        "status": "open"
+      },
+      {
+        "id": "tockteam-qwzg.6.6",
+        "status": "blocked"
+      },
+      {
+        "id": "tockteam-qwzg.7",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.13.10",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.13.9.1",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.14.2.1",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.2.15",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.2.18",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.2.20",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.3.5",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.3.6.5",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.3.6.6",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.33",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.34",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.35",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.4",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.5",
+        "status": "in_progress"
+      },
+      {
+        "id": "tockteam-qwzg.8.9.31",
+        "status": "in_progress"
+      }
+    ],
+    "complete": false
+  },
+  "liveProviderAcceptance": false,
+  "physicalAcceptance": false,
+  "normalDistributionSigning": false,
+  "notarized": false,
+  "wholeGoalComplete": false
+}

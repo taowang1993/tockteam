@@ -1,0 +1,701 @@
+{
+  "schema": "tockteam-current-installed-command-results/v1",
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "archiveSha256": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+  "bundledCommands": 3,
+  "reviewedCommands": 12,
+  "reviewedBuilds": 9,
+  "rows": [
+    {
+      "scene": "bundled",
+      "command": "can-i-use",
+      "title": "Can I Use",
+      "identity": {
+        "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "childSha256": "1509bfea69734f30f4376dc768238ec5db3b89e020dc26e4323405ce3229566d",
+        "command": "index",
+        "extensionId": "can-i-use",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "react": "19.0.0",
+        "reconciler": "0.31.0",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "5e0d70580f8dcd1d4b729f03a4d69d892548e08983a169319b219050a4dbfd5d"
+      },
+      "boot": "Bundled worker opened Details and reopened with the same exact artifact.",
+      "render": "The Node.textContent detail displayed 14 browser rows.",
+      "action": "Opened the detail, requested Open in Browser, and returned to search.",
+      "effect": "Browser opening was refused in the fixture. The query and preferences survived reopening.",
+      "remaining": "The ordinary browser launch is outside this controlled case.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-bundled.json",
+          "bytes": 84334,
+          "sha256": "240b794a5d923124aa9021e96763ad67e0c408e43e8c15f1c8973794b4ae246f"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-bundled-processes.json",
+          "bytes": 44291,
+          "sha256": "3439c07d9218cf7c032873e14260ac6a822558b7e67d9d90b6429f6f870f4281"
+        },
+        "boot": [
+          "bundledInstalled.sessions[0].observed[4]",
+          "bundledInstalled.sessions[0].observed[5]",
+          "bundledInstalled.sessions[1].observed[1]"
+        ],
+        "render": [
+          "captures[2].state.text"
+        ],
+        "action": [
+          "bundledInstalled.sessions[0].canIUseBrowserDenial",
+          "bundledInstalled.sessions[0].canIUse.backPreservedQuery"
+        ],
+        "effect": [
+          "bundledInstalled.sessions[0].canIUseBrowserDenial",
+          "bundledInstalled.sessions[0].canIUse.preferencesPersisted"
+        ]
+      }
+    },
+    {
+      "scene": "bundled",
+      "command": "google-translate",
+      "title": "Google Translate",
+      "identity": {
+        "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "childSha256": "9fa877aaef6cbae75d7fffcb87d810518a270955ff05d4e75d65581835dfb0aa",
+        "command": "translate",
+        "extensionId": "google-translate",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "react": "19.0.0",
+        "reconciler": "0.31.0",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "3dc49fe54f936241eab803fd79da540e609e32e54de88a02d491f6e96d8e1839"
+      },
+      "boot": "Bundled worker opened cold and reopened after a private app restart.",
+      "render": "The translation view displayed the saved French language set.",
+      "action": "Added the French language set and reopened the command after restart.",
+      "effect": "The French language set persisted in the private profile.",
+      "remaining": "The case covers local language preferences.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-bundled.json",
+          "bytes": 84334,
+          "sha256": "240b794a5d923124aa9021e96763ad67e0c408e43e8c15f1c8973794b4ae246f"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-bundled-processes.json",
+          "bytes": 44291,
+          "sha256": "3439c07d9218cf7c032873e14260ac6a822558b7e67d9d90b6429f6f870f4281"
+        },
+        "boot": [
+          "bundledInstalled.sessions[0].observed[0]",
+          "bundledInstalled.sessions[0].observed[1]",
+          "bundledInstalled.sessions[1].observed[0]"
+        ],
+        "render": [
+          "captures[0].state.text"
+        ],
+        "action": [
+          "bundledInstalled.sessions[0].translateLanguageSetAdded"
+        ],
+        "effect": [
+          "bundledInstalled.sessions[1].translateLanguageSetPersisted"
+        ]
+      }
+    },
+    {
+      "scene": "bundled",
+      "command": "kaomoji-search",
+      "title": "Kaomoji Search",
+      "identity": {
+        "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "childSha256": "8db5303b01bf0085219de77af6cc36a8a9045c4fde5485fb3ed5d4ede132d2d8",
+        "command": "index",
+        "extensionId": "kaomoji-search",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "react": "19.0.0",
+        "reconciler": "0.31.0",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "7dc61dc3dc900c625dc75ea79ff48df921fec7d47215609c78889a0d7fc4a9bc"
+      },
+      "boot": "Bundled worker started cold and reopened warm. The app also restarted.",
+      "render": "The query selected the Upside Down Lenny fixture result.",
+      "action": "Searched, requested Copy, and disabled the private command.",
+      "effect": "The clipboard guard refused Copy. The command stayed disabled after restart.",
+      "remaining": "A live clipboard write is outside this controlled case.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-bundled.json",
+          "bytes": 84334,
+          "sha256": "240b794a5d923124aa9021e96763ad67e0c408e43e8c15f1c8973794b4ae246f"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-bundled-processes.json",
+          "bytes": 44291,
+          "sha256": "3439c07d9218cf7c032873e14260ac6a822558b7e67d9d90b6429f6f870f4281"
+        },
+        "boot": [
+          "bundledInstalled.sessions[0].observed[2]",
+          "bundledInstalled.sessions[0].observed[3]"
+        ],
+        "render": [
+          "captures[1].state.text"
+        ],
+        "action": [
+          "bundledInstalled.sessions[0].kaomojiSearchAndCopyDenial",
+          "bundledInstalled.sessions[1].restart.disabledCommandSetup"
+        ],
+        "effect": [
+          "bundledInstalled.sessions[0].kaomojiSearchAndCopyDenial",
+          "bundledInstalled.sessions[1].restart.trust.states.kaomoji-search.enabled"
+        ]
+      }
+    },
+    {
+      "scene": "views",
+      "command": "google-chrome/search-tab",
+      "title": "Search Tabs",
+      "identity": {
+        "extensionId": "google-chrome",
+        "command": "search-tab",
+        "mode": "view",
+        "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e"
+      },
+      "boot": "The approved worker started and retired.",
+      "render": "Fixture Tab.",
+      "action": "Opened the command from launcher search.",
+      "effect": "The tab fixture supplied its result and the guard refused Fetch.",
+      "remaining": "Real browser tabs and browser actions require their ordinary macOS authority.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-views.json",
+          "bytes": 57163,
+          "sha256": "842f778c640bad5c898d69544239d58c8cfbd140c5dd68a8d23b9845cca365f4"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-views-processes.json",
+          "bytes": 34314,
+          "sha256": "74295f2f6c353df8651ba3e441db51dda2806a48b1b2e8a92af3ce93e0b7152b"
+        },
+        "boot": [
+          "reviewedInstalled.views[0].child",
+          "reviewedInstalled.views[0].retired"
+        ],
+        "render": [
+          "reviewedInstalled.views[0].projection",
+          "captures[0].state.text"
+        ],
+        "action": [
+          "reviewedInstalled.views[0].receipt",
+          "reviewedInstalled.views[0].projection"
+        ],
+        "effect": [
+          "reviewedInstalled.views[0].controls",
+          "reviewedInstalled.views[0].projection",
+          "captures[0].state.text"
+        ]
+      }
+    },
+    {
+      "scene": "views",
+      "command": "google-translate/translate",
+      "title": "Translate",
+      "identity": {
+        "extensionId": "translate",
+        "command": "translate",
+        "mode": "view",
+        "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741"
+      },
+      "boot": "The approved worker started and retired.",
+      "render": "你好.",
+      "action": "Opened the command from launcher search.",
+      "effect": "Four controlled requests received translation-fixture responses.",
+      "remaining": "Live translation-provider responses are outside this case.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-views.json",
+          "bytes": 57163,
+          "sha256": "842f778c640bad5c898d69544239d58c8cfbd140c5dd68a8d23b9845cca365f4"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-views-processes.json",
+          "bytes": 34314,
+          "sha256": "74295f2f6c353df8651ba3e441db51dda2806a48b1b2e8a92af3ce93e0b7152b"
+        },
+        "boot": [
+          "reviewedInstalled.views[1].child",
+          "reviewedInstalled.views[1].retired"
+        ],
+        "render": [
+          "reviewedInstalled.views[1].projection",
+          "captures[1].state.text"
+        ],
+        "action": [
+          "reviewedInstalled.views[1].receipt",
+          "reviewedInstalled.views[1].projection"
+        ],
+        "effect": [
+          "reviewedInstalled.views[1].controls",
+          "reviewedInstalled.views[1].projection",
+          "captures[1].state.text"
+        ]
+      }
+    },
+    {
+      "scene": "views",
+      "command": "kill-process/index",
+      "title": "Kill Process",
+      "identity": {
+        "extensionId": "kill-process",
+        "command": "index",
+        "mode": "view",
+        "digest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f"
+      },
+      "boot": "The approved worker started and retired.",
+      "render": "FixtureProcess.",
+      "action": "Opened the command from launcher search.",
+      "effect": "The controlled ps response supplied the process list.",
+      "remaining": "Termination of a real process is outside this case.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-views.json",
+          "bytes": 57163,
+          "sha256": "842f778c640bad5c898d69544239d58c8cfbd140c5dd68a8d23b9845cca365f4"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-views-processes.json",
+          "bytes": 34314,
+          "sha256": "74295f2f6c353df8651ba3e441db51dda2806a48b1b2e8a92af3ce93e0b7152b"
+        },
+        "boot": [
+          "reviewedInstalled.views[2].child",
+          "reviewedInstalled.views[2].retired"
+        ],
+        "render": [
+          "reviewedInstalled.views[2].projection",
+          "captures[2].state.text"
+        ],
+        "action": [
+          "reviewedInstalled.views[2].receipt",
+          "reviewedInstalled.views[2].projection"
+        ],
+        "effect": [
+          "reviewedInstalled.views[2].controls",
+          "reviewedInstalled.views[2].projection",
+          "captures[2].state.text"
+        ]
+      }
+    },
+    {
+      "scene": "views",
+      "command": "visual-studio-code-recent-projects/index",
+      "title": "Search Recent Projects",
+      "identity": {
+        "extensionId": "visual-studio-code",
+        "command": "index",
+        "mode": "view",
+        "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2"
+      },
+      "boot": "The approved worker started and retired.",
+      "render": "Fixture Project and the app-lookup warning.",
+      "action": "Opened the command from launcher search.",
+      "effect": "The catalog fixture supplied the project. The app lookup returned the recorded warning.",
+      "remaining": "Live application lookup and opening a project need ordinary app authority.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-views.json",
+          "bytes": 57163,
+          "sha256": "842f778c640bad5c898d69544239d58c8cfbd140c5dd68a8d23b9845cca365f4"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-views-processes.json",
+          "bytes": 34314,
+          "sha256": "74295f2f6c353df8651ba3e441db51dda2806a48b1b2e8a92af3ce93e0b7152b"
+        },
+        "boot": [
+          "reviewedInstalled.views[3].child",
+          "reviewedInstalled.views[3].retired"
+        ],
+        "render": [
+          "reviewedInstalled.views[3].projection",
+          "captures[3].state.text",
+          "captures[3].state.text"
+        ],
+        "action": [
+          "reviewedInstalled.views[3].receipt",
+          "reviewedInstalled.views[3].projection"
+        ],
+        "effect": [
+          "reviewedInstalled.views[3].controls",
+          "reviewedInstalled.views[3].projection",
+          "captures[3].state.text",
+          "captures[3].state.text"
+        ]
+      }
+    },
+    {
+      "scene": "guards",
+      "command": "brew/services-menu",
+      "title": "Services Menu Bar",
+      "identity": {
+        "extensionId": "brew",
+        "command": "services-menu",
+        "mode": "menu-bar",
+        "digest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba"
+      },
+      "boot": "The approved worker started and reached Ready.",
+      "render": "The controlled Homebrew Services projection included Start for fixture-service.",
+      "action": "Selected Start for the fixture service.",
+      "effect": "The fixture handled Start, then the local guard refused HUD.",
+      "remaining": "Actual Homebrew service changes are outside this controlled case.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-guards.json",
+          "bytes": 72136,
+          "sha256": "4e899edcd542e3f2e6d543b71cc34c5d7988b99122e7801ca6db5a05deb5d818"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-guards-processes.json",
+          "bytes": 32165,
+          "sha256": "147f45801e283d8116f1c2b4670f01e817eeb70c297c7389c2de1594c9e5d9a2"
+        },
+        "boot": [
+          "reviewedInstalledGuards.runs[6].frames[0]",
+          "reviewedInstalledGuards.runs[6].frames[1]",
+          "reviewedInstalledGuards.runs[6].frames[2]"
+        ],
+        "render": [
+          "reviewedInstalledGuards.runs[6].frames[3]",
+          "reviewedInstalledGuards.brewMenu[1]"
+        ],
+        "action": [
+          "reviewedInstalledGuards.runs[6].evidence.action",
+          "reviewedInstalledGuards.brewMenu[2]"
+        ],
+        "effect": [
+          "reviewedInstalledGuards.runs[6].controls[3]",
+          "reviewedInstalledGuards.runs[6].evidence.hud.response",
+          "reviewedInstalledGuards.runs[6].evidence.outcome"
+        ]
+      }
+    },
+    {
+      "scene": "guards",
+      "command": "color-picker/pick-color",
+      "title": "Pick Color",
+      "identity": {
+        "extensionId": "color-picker",
+        "command": "pick-color",
+        "mode": "no-view",
+        "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b"
+      },
+      "boot": "The approved worker started and reached Ready.",
+      "render": "The command reported No View.",
+      "action": "Requested window closure before sampling a color.",
+      "effect": "The owner guard refused window closure.",
+      "remaining": "System color sampling requires a live authorized macOS run.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-guards.json",
+          "bytes": 72136,
+          "sha256": "4e899edcd542e3f2e6d543b71cc34c5d7988b99122e7801ca6db5a05deb5d818"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-guards-processes.json",
+          "bytes": 32165,
+          "sha256": "147f45801e283d8116f1c2b4670f01e817eeb70c297c7389c2de1594c9e5d9a2"
+        },
+        "boot": [
+          "reviewedInstalledGuards.runs[1].frames[0]",
+          "reviewedInstalledGuards.runs[1].frames[1]",
+          "reviewedInstalledGuards.runs[1].frames[2]"
+        ],
+        "render": [
+          "reviewedInstalledGuards.runs[1].row.mode"
+        ],
+        "action": [
+          "reviewedInstalledGuards.runs[1].evidence.guard.request"
+        ],
+        "effect": [
+          "reviewedInstalledGuards.runs[1].evidence.guard.response",
+          "reviewedInstalledGuards.runs[1].evidence.outcome"
+        ]
+      }
+    },
+    {
+      "scene": "guards",
+      "command": "google-chrome/new-window",
+      "title": "Create New Window",
+      "identity": {
+        "extensionId": "google-chrome",
+        "command": "new-window",
+        "mode": "no-view",
+        "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e"
+      },
+      "boot": "The approved worker started and reached Ready.",
+      "render": "The command reported No View.",
+      "action": "Requested window closure and HUD while trying to open a Chrome window.",
+      "effect": "The owner guards refused window closure and HUD.",
+      "remaining": "An ordinary Chrome window and its HUD remain outside this case.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-guards.json",
+          "bytes": 72136,
+          "sha256": "4e899edcd542e3f2e6d543b71cc34c5d7988b99122e7801ca6db5a05deb5d818"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-guards-processes.json",
+          "bytes": 32165,
+          "sha256": "147f45801e283d8116f1c2b4670f01e817eeb70c297c7389c2de1594c9e5d9a2"
+        },
+        "boot": [
+          "reviewedInstalledGuards.runs[0].frames[0]",
+          "reviewedInstalledGuards.runs[0].frames[1]",
+          "reviewedInstalledGuards.runs[0].frames[2]"
+        ],
+        "render": [
+          "reviewedInstalledGuards.runs[0].row.mode"
+        ],
+        "action": [
+          "reviewedInstalledGuards.runs[0].evidence.guard.request",
+          "reviewedInstalledGuards.runs[0].evidence.hud.request"
+        ],
+        "effect": [
+          "reviewedInstalledGuards.runs[0].evidence.guard.response",
+          "reviewedInstalledGuards.runs[0].evidence.outcome",
+          "reviewedInstalledGuards.runs[0].evidence.hud.response"
+        ]
+      }
+    },
+    {
+      "scene": "guards",
+      "command": "google-translate/instant-translate-copy",
+      "title": "Instant Translate Copy",
+      "identity": {
+        "extensionId": "translate",
+        "command": "instant-translate-copy",
+        "mode": "no-view",
+        "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741"
+      },
+      "boot": "The approved worker started and reached Ready.",
+      "render": "The command reported No View.",
+      "action": "Requested selected text and HUD.",
+      "effect": "The owner guards refused selected-text access and HUD.",
+      "remaining": "Live cross-app selection and clipboard effects are separate checks.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-guards.json",
+          "bytes": 72136,
+          "sha256": "4e899edcd542e3f2e6d543b71cc34c5d7988b99122e7801ca6db5a05deb5d818"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-guards-processes.json",
+          "bytes": 32165,
+          "sha256": "147f45801e283d8116f1c2b4670f01e817eeb70c297c7389c2de1594c9e5d9a2"
+        },
+        "boot": [
+          "reviewedInstalledGuards.runs[2].frames[0]",
+          "reviewedInstalledGuards.runs[2].frames[1]",
+          "reviewedInstalledGuards.runs[2].frames[2]"
+        ],
+        "render": [
+          "reviewedInstalledGuards.runs[2].row.mode"
+        ],
+        "action": [
+          "reviewedInstalledGuards.runs[2].evidence.guard.request",
+          "reviewedInstalledGuards.runs[2].evidence.hud.request"
+        ],
+        "effect": [
+          "reviewedInstalledGuards.runs[2].evidence.guard.response",
+          "reviewedInstalledGuards.runs[2].evidence.outcome",
+          "reviewedInstalledGuards.runs[2].evidence.hud.response"
+        ]
+      }
+    },
+    {
+      "scene": "guards",
+      "command": "notion/search-page",
+      "title": "Search Notion",
+      "identity": {
+        "extensionId": "notion",
+        "command": "search-page",
+        "mode": "view",
+        "digest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4"
+      },
+      "boot": "The approved worker started and reached credential lookup.",
+      "render": "Credential refusal occurred before Ready.",
+      "action": "Requested the provider credentials.",
+      "effect": "The local guard refused credential access.",
+      "remaining": "A provider-authorized live session is needed for account-backed results.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-guards.json",
+          "bytes": 72136,
+          "sha256": "4e899edcd542e3f2e6d543b71cc34c5d7988b99122e7801ca6db5a05deb5d818"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-guards-processes.json",
+          "bytes": 32165,
+          "sha256": "147f45801e283d8116f1c2b4670f01e817eeb70c297c7389c2de1594c9e5d9a2"
+        },
+        "boot": [
+          "reviewedInstalledGuards.runs[4].frames[0]",
+          "reviewedInstalledGuards.runs[4].frames[1]"
+        ],
+        "render": [
+          "reviewedInstalledGuards.runs[4].evidence.error",
+          "reviewedInstalledGuards.runs[4].frames"
+        ],
+        "action": [
+          "reviewedInstalledGuards.runs[4].evidence.oauth.request"
+        ],
+        "effect": [
+          "reviewedInstalledGuards.runs[4].evidence.oauth.response"
+        ]
+      }
+    },
+    {
+      "scene": "guards",
+      "command": "slack/search",
+      "title": "Open Channel",
+      "identity": {
+        "extensionId": "slack",
+        "command": "search",
+        "mode": "view",
+        "digest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01"
+      },
+      "boot": "The approved worker started and reached credential lookup.",
+      "render": "Credential refusal occurred before Ready.",
+      "action": "Requested the provider credentials.",
+      "effect": "The local guard refused credential access.",
+      "remaining": "A provider-authorized live session is needed for account-backed results.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-guards.json",
+          "bytes": 72136,
+          "sha256": "4e899edcd542e3f2e6d543b71cc34c5d7988b99122e7801ca6db5a05deb5d818"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-guards-processes.json",
+          "bytes": 32165,
+          "sha256": "147f45801e283d8116f1c2b4670f01e817eeb70c297c7389c2de1594c9e5d9a2"
+        },
+        "boot": [
+          "reviewedInstalledGuards.runs[3].frames[0]",
+          "reviewedInstalledGuards.runs[3].frames[1]"
+        ],
+        "render": [
+          "reviewedInstalledGuards.runs[3].evidence.error",
+          "reviewedInstalledGuards.runs[3].frames"
+        ],
+        "action": [
+          "reviewedInstalledGuards.runs[3].evidence.oauth.request"
+        ],
+        "effect": [
+          "reviewedInstalledGuards.runs[3].evidence.oauth.response"
+        ]
+      }
+    },
+    {
+      "scene": "guards",
+      "command": "spotify-player/nowPlayingMenuBar",
+      "title": "Menu Bar Player",
+      "identity": {
+        "extensionId": "spotify-player",
+        "command": "nowPlayingMenuBar",
+        "mode": "menu-bar",
+        "digest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b"
+      },
+      "boot": "The approved worker started and reached credential lookup.",
+      "render": "Credential refusal occurred before Ready.",
+      "action": "Requested the provider credentials.",
+      "effect": "The local guard refused credential access.",
+      "remaining": "A provider-authorized live session is needed for account-backed results.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-guards.json",
+          "bytes": 72136,
+          "sha256": "4e899edcd542e3f2e6d543b71cc34c5d7988b99122e7801ca6db5a05deb5d818"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-guards-processes.json",
+          "bytes": 32165,
+          "sha256": "147f45801e283d8116f1c2b4670f01e817eeb70c297c7389c2de1594c9e5d9a2"
+        },
+        "boot": [
+          "reviewedInstalledGuards.runs[5].frames[0]",
+          "reviewedInstalledGuards.runs[5].frames[1]"
+        ],
+        "render": [
+          "reviewedInstalledGuards.runs[5].evidence.error",
+          "reviewedInstalledGuards.runs[5].frames"
+        ],
+        "action": [
+          "reviewedInstalledGuards.runs[5].evidence.oauth.request"
+        ],
+        "effect": [
+          "reviewedInstalledGuards.runs[5].evidence.oauth.response"
+        ]
+      }
+    },
+    {
+      "scene": "color",
+      "command": "color-picker/menu-bar",
+      "title": "Menu Bar Color Picker",
+      "identity": {
+        "extensionId": "color-picker",
+        "command": "menu-bar",
+        "mode": "menu-bar",
+        "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b"
+      },
+      "boot": "The approved menu worker started and reached Ready.",
+      "render": "The menu projection contained saved color #3B82F6 and a disabled picker.",
+      "action": "Selected the saved color and requested Copy.",
+      "effect": "The copied-color request matched the fixture and the owner guard refused clipboard Copy.",
+      "remaining": "The native status item, color sampling and clipboard effects require live checks.",
+      "evidence": {
+        "app": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-color.json",
+          "bytes": 37635,
+          "sha256": "13987f1cee2ab8844c8ead72ab9c4ac0a54ce114e4fdca95ef14178a62b902da"
+        },
+        "processes": {
+          "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-color-processes.json",
+          "bytes": 31525,
+          "sha256": "ea20992a670c3515d4e1f40abcb897f70b29414f41d97a1598ef6cfab31c16c9"
+        },
+        "boot": [
+          "reviewedInstalledColorMenu.runs[0].frames[0]",
+          "reviewedInstalledColorMenu.runs[0].frames[1]",
+          "reviewedInstalledColorMenu.runs[0].frames[2]"
+        ],
+        "render": [
+          "reviewedInstalledColorMenu.runs[0].frames[3]",
+          "reviewedInstalledColorMenu.colorMenu[5]"
+        ],
+        "action": [
+          "reviewedInstalledColorMenu.runs[0].evidence.action",
+          "reviewedInstalledColorMenu.runs[0].evidence.copy.request"
+        ],
+        "effect": [
+          "reviewedInstalledColorMenu.runs[0].evidence.copy.response",
+          "reviewedInstalledColorMenu.runs[0].evidence.outcome"
+        ]
+      }
+    }
+  ],
+  "rawOutcomes": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/command-outcomes.json",
+    "bytes": 40489,
+    "sha256": "4f139dc79dac850dc9330eb4b211d703541d51dcf5ea353a257c2d94b89c3bc2"
+  },
+  "reviewedBuildInputs": {
+    "path": ".beads/reports/2026-10-29-raycast-reviewed-builds.json",
+    "bytes": 5157637,
+    "sha256": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b"
+  },
+  "gate": {
+    "scopedInactiveAcceptanceVerified": true,
+    "liveProviderAcceptance": false,
+    "normalReleaseAcceptance": false
+  }
+}

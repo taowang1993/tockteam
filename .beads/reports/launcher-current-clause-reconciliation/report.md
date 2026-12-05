@@ -2,7 +2,7 @@
 
 ## Current macOS Candidate
 
-The 29422c83 release index connects 7,687 source passes, two matching builds, 51 verified notice paths, 629 citation links and 15 inactive installed outcomes. It records 11 skips, three held files and the remaining live and hands-on acceptance. [Current Release Evidence](../2026-12-02-raycast-current-source-release/report.md)
+The d7d9d15f release index ties 7,697 source passes, the signed package, 51 notice paths and all 15 controlled installed checks to the same candidate. It lists each command’s boot, render, action and effect, and links the five final release clauses to their current evidence. Live Mac and iPad checks, provider authorization and distribution remain open. [Current Release Evidence](../2026-12-05-raycast-current-release-index/report.md)
 
 ## December 1 Corrected Candidate
 

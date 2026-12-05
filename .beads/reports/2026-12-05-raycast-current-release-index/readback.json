@@ -1,0 +1,95 @@
+{
+  "product": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "productEvidence": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-release/proof.json",
+    "bytes": 5353,
+    "sha256": "e91e379c04a9a3b1354ad9b134935a616f74d6daca6b7e699a39a01a98bf621e"
+  },
+  "installedEvidence": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/proof.json",
+    "bytes": 9056,
+    "sha256": "eabaa1aa63ede2c479586bdbca2746ddff2c224c2c69ff4b18ff7b014e77de64"
+  },
+  "outcomes": {
+    "path": "/private/var/tmp/tockteam-final-release-index.noindex-QZDczq/command-results.json",
+    "bytes": 29132,
+    "sha256": "b464032b7a944db156d5e1c8acd32b8c1c597bb628b1d388ea7058a743a96329"
+  },
+  "fileAdmission": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/file-admission.json",
+    "bytes": 909,
+    "sha256": "e1e20fe4be1ca3e60ab02f173ecc950daa6e6d1d50703946d433c2ddd8e5c0aa"
+  },
+  "installedPlan": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-installed-matrix/evidence/installed-plan.json",
+    "bytes": 15137,
+    "sha256": "91d1e4a1ebdecda37f163c47a69d12fe8a2daab33d921c4231add11a6e1b942d"
+  },
+  "archiveSha256": "0fc3130ec212fdacdc2bf8804f7a5859dcb054997dd4d2fa61ec8a7a9cdc15e4",
+  "bundleSha256": "9dab0d40df29023c20f36665810c21e371c5f6332a8a1c58070ffa69a84870f6",
+  "tests": {
+    "passed": 7697,
+    "skips": 11,
+    "held": [
+      "tests/tocktutor-graph-validation-contrast.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ],
+    "checkoutRechecks": 2,
+    "optInPasses": 38
+  },
+  "lifecycle": {
+    "scenarios": 15,
+    "appsQuit": 5,
+    "observedProcessesRetired": 857,
+    "profilesRemoved": 4,
+    "defaultHandlersMatched": true,
+    "verificationAppRemoved": true
+  },
+  "licensePaths": 51,
+  "licenseSourcesRechecked": 46,
+  "citationLinks": 629,
+  "citedTapRowsReadBack": 250,
+  "citedTapFiles": [
+    {
+      "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/suite/evidence/suite-2026-12-05T03-56-52-077Z.tap",
+      "bytes": 2230707,
+      "sha256": "7cdc4f354694964d1dea91726f29310ad869e079ac0289eaed6fcadd3c906a2a"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/opt-ins/run-core-7byPfZ/suite.tap",
+      "bytes": 11119,
+      "sha256": "9c8b00870f41a55c47676baf160002f8f1df8fa2c8355be6e7a7c8946e3ae124"
+    }
+  ],
+  "changedReferences": [
+    {
+      "path": "src/user-raycast-list-accessory-renderer.ts",
+      "line": 19,
+      "id": "e40",
+      "sha256": "f2c96b584c1680f882f7af071cf6456b08020f4481324ac4875f9e36382a26f5"
+    },
+    {
+      "path": "src/launcher-user-raycast-fields.ts",
+      "line": 106,
+      "id": "e92",
+      "sha256": "89a6f090a1c882abeeace51f6d5d72e2b4c6840366e68533055d02214bc02aea"
+    }
+  ],
+  "matchingBuildOutputs": 208,
+  "stagedFilesMatched": 150,
+  "typecheckPassed": true,
+  "archiveMembersVerified": 3896,
+  "signing": {
+    "adHoc": true,
+    "developerIdVerified": false,
+    "notarized": false
+  },
+  "physicalAcceptance": false,
+  "providerAcceptance": false,
+  "wholeGoalComplete": false,
+  "validatedExistingReceipts": true,
+  "newAppLaunched": false,
+  "whereChecked": "8484f0dcfeb6510e3ebc4a2c9cc9f91c2cf61ffa",
+  "stateSha256": "53a265e498e7976ec7ba0676b72d4f159823ff28bc1b92abe24dafaeeb7c97cb"
+}
