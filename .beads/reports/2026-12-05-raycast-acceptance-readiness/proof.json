@@ -1,0 +1,257 @@
+{
+  "schema": "tockteam-acceptance-readiness/v1",
+  "date": "2026-12-05",
+  "checkedSource": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "branchAtReadback": "2e4bf836f54ebefe7dd3f3440d6064bb5106e5f8",
+  "sourceBuildEvidence": "9260a05e613d6652629c21c5a37e2c5f59c393a8",
+  "installedMacEvidence": "2e4bf836f54ebefe7dd3f3440d6064bb5106e5f8",
+  "openItemCount": 18,
+  "openItems": [
+    {
+      "id": "tockteam-qwzg.10.4.5",
+      "title": "Verify Command Shortcuts on the Guarded Desktop",
+      "status": "open"
+    },
+    {
+      "id": "tockteam-qwzg.6.6",
+      "title": "Investigate the Linear Automatic Cleanup Warning Offline",
+      "status": "blocked"
+    },
+    {
+      "id": "tockteam-qwzg.7",
+      "title": "Publish measured compatibility and installed-release evidence",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.13.10",
+      "title": "Open Installed Commands From TockTeam Links",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.13.9.1",
+      "title": "Choose Installed Commands as Search Fallbacks",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.14.2.1",
+      "title": "Verify Native Mac Menu Presentation and Keyboard Behavior",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.2.15",
+      "title": "Implement Owned Confirmation Dialogs and Remembered Choices",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.2.18",
+      "title": "Edit Preferences for Installed Extensions",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.2.20",
+      "title": "Open an Extension’s Preferences From Its Command",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.5",
+      "title": "Complete Picker Search, Persistence and Rich Keyboard Behavior",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6.5",
+      "title": "Choose Full-Day or Timed Dates",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6.6",
+      "title": "Parse Date Phrases and Offer Date Suggestions",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.33",
+      "title": "Complete Owned Selected-Text Reads",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.34",
+      "title": "Complete Owned Finder Selection Reads",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.35",
+      "title": "Complete Owned Clipboard Paste",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.4",
+      "title": "Reconcile Remaining Tinycast Coverage and Source Ownership",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.5",
+      "title": "Conduct Raycast Compatibility to Verified Completion",
+      "status": "in_progress"
+    },
+    {
+      "id": "tockteam-qwzg.8.9.31",
+      "title": "Search and Choose Current Extension Actions",
+      "status": "in_progress"
+    }
+  ],
+  "acceptanceSessions": [
+    {
+      "name": "iPad Date, Confirmation and Pickers",
+      "proof": "e52fc640 · da1ea6f4 / e18abde1 / 91a70d4a",
+      "pending": "Physical Calendar and Escape focus, confirmation and picker key routing. Carry forward the recorded choices and dates and the user-accepted VoiceOver result.",
+      "issueIds": [
+        "tockteam-qwzg.8.2.15",
+        "tockteam-qwzg.8.3.5",
+        "tockteam-qwzg.8.3.6.5",
+        "tockteam-qwzg.8.3.6.6"
+      ]
+    },
+    {
+      "name": "iPad Native Menu",
+      "proof": "29422c83 · 5e36ba50",
+      "pending": "Menu key routing, focus return, spoken labels and live popup placement. Carry forward the six accepted interactions.",
+      "issueIds": [
+        "tockteam-qwzg.8.14.2.1"
+      ]
+    },
+    {
+      "name": "Mac Preferences and Search Fallback",
+      "proof": "29422c83 · recovered profile in this report",
+      "pending": "One combined keyboard and VoiceOver session for both command-owned dialogs, the editor’s Cancel focus and fallback choice. Carry forward the file, folder and app selections.",
+      "issueIds": [
+        "tockteam-qwzg.8.2.18",
+        "tockteam-qwzg.8.2.20",
+        "tockteam-qwzg.8.13.9.1"
+      ]
+    },
+    {
+      "name": "Mac Actions Search",
+      "proof": "6e3f2cbf · b8ddcae9",
+      "pending": "Physical keyboard acceptance, including composition and return to the parent search. The older iPad setup predates the Actions composition fix.",
+      "issueIds": [
+        "tockteam-qwzg.8.9.31"
+      ]
+    },
+    {
+      "name": "Mac Command Links",
+      "proof": "29422c83 · abd080ca",
+      "pending": "Deliver the closed-app link, record cleanup and compare handlers. A verified cold receipt and matching handlers enable the separate running-app check.",
+      "issueIds": [
+        "tockteam-qwzg.8.13.10"
+      ]
+    },
+    {
+      "name": "Mac Native Integrations",
+      "proof": "e52fc640 · ac10815d / e6d7cd31 / 0cd76995",
+      "pending": "Verify Finder selection and Reveal, and use an owned receiver for selected text and Paste. Earlier permission queries returned Accessibility denial or Finder consent required.",
+      "issueIds": [
+        "tockteam-qwzg.8.33",
+        "tockteam-qwzg.8.34",
+        "tockteam-qwzg.8.35"
+      ]
+    },
+    {
+      "name": "Guarded Desktop Shortcuts",
+      "proof": "ca191eed · 031f38bf / 53f93dc8",
+      "pending": "The Extended Display tool connection and a guarded route for physical shortcut registration, error presentation, and focus.",
+      "issueIds": [
+        "tockteam-qwzg.10.4.5"
+      ]
+    },
+    {
+      "name": "Linear Cleanup",
+      "proof": "c6c4b2d3 · d767cf59 / 5c8ca8d0",
+      "pending": "The original September warning has no retained cause. Live revocation and any authorized provider audit record remain open.",
+      "issueIds": [
+        "tockteam-qwzg.6.6"
+      ]
+    },
+    {
+      "name": "Compatibility Reviews and Release",
+      "proof": "d7d9d15f · 9260a05e / 2e4bf836",
+      "pending": "Reconcile the remaining acceptance receipts against the pinned scope and finish the coordinated release, including Developer ID signing and Apple notarization on an authorized runner.",
+      "issueIds": [
+        "tockteam-qwzg.8.4",
+        "tockteam-qwzg.8.5",
+        "tockteam-qwzg.7"
+      ]
+    }
+  ],
+  "confirmedPreparations": [
+    {
+      "label": "iPad Date, Confirmation and Pickers",
+      "product": "e52fc640017c410c764074b07173d201e064237b",
+      "stage": {
+        "path": "/private/var/tmp/tockteam-ipad-standby-e52.noindex-7nzQRj/verified-stage.json",
+        "bytes": 6617,
+        "sha256": "7d6ef74c5f6d752d179ff79e6bec129ac981ef7fc0038aca4962531c7e8e2835"
+      },
+      "appClaimed": false,
+      "launchApprovalRequired": true
+    },
+    {
+      "label": "iPad Native Menu",
+      "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "stage": {
+        "path": "/private/var/tmp/tockteam-sidecar-menu-29422.noindex-wHTjnh/staged-menu-copy.json",
+        "bytes": 2327,
+        "sha256": "0264525b624bcfa8033248e76d33e043f6e900e948a8651f0a6ba7a681fcdd26"
+      },
+      "appClaimed": false,
+      "launchApprovalRequired": true
+    },
+    {
+      "label": "Mac Command Links",
+      "product": "29422c838435575bbc2dabfad1957a5f5e38bcc4",
+      "readiness": {
+        "path": "/private/var/tmp/tockteam-command-links-29422.noindex-FSn22sGZ/verified-command-link-readiness.json",
+        "bytes": 2872,
+        "sha256": "3caebfa5ac629426ce42747189f6ef07a1c81cd72d3884f39b17be802456c4b7"
+      },
+      "actualLinksDelivered": false,
+      "warmRequiresVerifiedCold": true
+    }
+  ],
+  "macPreferencesRecovery": {
+    "proof": {
+      "path": "/private/var/tmp/tockteam-mac-preferences-recovery.noindex-KTwL4I/verified-profile-recovery.json",
+      "bytes": 5315,
+      "sha256": "63fb80b5b69ba194f473ab37ccb3f33cc907914ed53d780110cdfe7fcee1425e"
+    },
+    "profile": {
+      "path": "/private/tmp/raycast-packaged-desktop.noindex-FXu3el/operator-profile-prepared.json",
+      "bytes": 7777,
+      "sha256": "613720abb676b9cb27ad8358ab18796a7aabc9dd7c3a842de3036920d7bcc85a",
+      "inode": "782988289"
+    },
+    "inspection": {
+      "path": "/private/var/tmp/tockteam-mac-preferences-recovery.noindex-KTwL4I/operator-profile-inspection.json",
+      "bytes": 33050,
+      "sha256": "ed380a51145590251a8a0ea8d1cb9a63874f2855ff4b61461e4396dabd98ed3e",
+      "inode": "782988290"
+    },
+    "fixtures": 6,
+    "profilePaths": 92,
+    "appReused": true,
+    "newTerminal": {
+      "path": "/private/var/tmp/tockteam-mac-preferences-recovery.noindex-KTwL4I/run-recover-mac-preferences-profile-LGYhyV/session.json",
+      "bytes": 2123,
+      "sha256": "d6a6db7759f96838827a9d626cba21faeb1cffe31892047816672fac7227f85c"
+    },
+    "firstAttemptRetirement": {
+      "path": "/private/var/tmp/tockteam-mac-preferences-recovery.noindex-lHMenE/first-attempt-retirement.json",
+      "bytes": 667,
+      "sha256": "ffcafb4ed7717acec79ea3ed7c752ac76fde7cb8384b3222fddca7b87eef052b"
+    },
+    "observedProcessesRetired": 6,
+    "foregroundOpened": false,
+    "nativeCancelled": false,
+    "physicalAcceptance": false
+  },
+  "itemsClosed": 0,
+  "wholeGoalComplete": false
+}
