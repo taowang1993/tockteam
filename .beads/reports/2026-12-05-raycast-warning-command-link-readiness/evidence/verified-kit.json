@@ -1,0 +1,70 @@
+{
+  "schema": "tockteam-current-command-link-readiness/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "binding": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/current-binding.json",
+    "bytes": 4589,
+    "sha256": "b81595d554cc9a14e62b4a981e0bd8596f2d451aa23a191fbdb6599d30788bf4"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "bytes": 4058,
+    "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+  },
+  "pair": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/pair-inputs-resumable.json",
+    "bytes": 3473,
+    "sha256": "f8993341da5532cb0839815cbab7a461d5faa2e0c709a2d2579f4c78395975c9"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-resumable.mjs",
+    "bytes": 22496,
+    "sha256": "3c2b1375777fd462a04215ee30d86c2d27d260f439dffa866e5a3e142bf915a3"
+  },
+  "continuity": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/current-link-package-continuity.json",
+    "bytes": 5400,
+    "sha256": "08b680c234a5aa5264f4dec59bdd07f10981bbf82654a314ac3eb273d09d1de5"
+  },
+  "preflight": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/file-check-ch2mNC/file-readiness.json",
+    "bytes": 1614,
+    "sha256": "47110eca138fd19c54ddb6d024cf10e8400f514e38bbac6fef87b8a8a312219a"
+  },
+  "focusedTests": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/guard-tests.tap",
+    "bytes": 2698,
+    "sha256": "06ba6514660ab1fe2c950dcb19998ebce5b1b6f26b114f758ff14b8d4c68caf1"
+  },
+  "focusedPasses": 11,
+  "cold": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/file-check-ch2mNC/cold.stdout",
+    "bytes": 10719,
+    "sha256": "4a28121a7460ffeac066b6824b4b6e3ee7f5c76275a77b02cafc94a5d1876c5e"
+  },
+  "warm": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/file-check-ch2mNC/warm.stdout",
+    "bytes": 515,
+    "sha256": "40b3651015888bcc7b2487201bceaaca8c9a2a524c4a39641b23c940f16b7926"
+  },
+  "stalePairRefusal": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/stale-pair-refusal.log",
+    "bytes": 943,
+    "sha256": "043ff658927712c068a5ae65881079b94253ced3ea4c5da4ed04e9b053f84b4d"
+  },
+  "missingColdRefusal": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/missing-cold-refusal.log",
+    "bytes": 551,
+    "sha256": "541b4922964cb97aee8fd39a66fa62ee051c4498aa8d07e5e7973e65b0f0cea0"
+  },
+  "handlerRecordsCompared": 2,
+  "handlersMatched": true,
+  "freshApprovalRequired": true,
+  "warmRequiresVerifiedCold": true,
+  "appLaunched": false,
+  "linkDelivered": false,
+  "appCopyCreated": false,
+  "approvalConsumed": false,
+  "previousKitPreserved": true,
+  "wholeGoalComplete": false
+}

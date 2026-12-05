@@ -1,0 +1,31 @@
+{
+  "originalTerminal": {
+    "chunk_id": "23daa4",
+    "wall_time_seconds": 0.000007084,
+    "exit_code": 1,
+    "original_token_count": 222,
+    "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '5ac8bd1a7848e141b6fb6cb1040c7945d745a3b1aef3ae9e01b1259d76ffcfd3'\n- '497db6137ee6ab891dc466644be695ce984bf0af3679390945f64ab8b33e9026'\n\n    at file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/supervise-file-phase.mjs:37:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: '5ac8bd1a7848e141b6fb6cb1040c7945d745a3b1aef3ae9e01b1259d76ffcfd3',\n  expected: '497db6137ee6ab891dc466644be695ce984bf0af3679390945f64ab8b33e9026',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n"
+  },
+  "beforeChildSpawn": true,
+  "emptyStdoutStderr": true,
+  "sessionDirectory": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-verify-bound-command-links-L0yoqk",
+    "device": "16777234",
+    "inode": "787330644",
+    "birth": "1796456272964087378",
+    "owner": 501,
+    "mode": 448,
+    "entries": 2
+  },
+  "ownedEmptyScratch": {
+    "path": "/private/var/tmp/tockteam-artwork-release-phase.noindex-oessmL",
+    "device": "16777234",
+    "inode": "787330645",
+    "birth": "1796456272964147462",
+    "owner": 501,
+    "mode": 448,
+    "entries": 0
+  },
+  "birthGapNs": "60084",
+  "scratchRemoved": true
+}

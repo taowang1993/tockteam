@@ -1,0 +1,347 @@
+{
+  "phase": "verify-bound-command-links",
+  "configDigest": "38aefc152b62d2c11e4f021f8012d0ebda3c1c5523e4920f77dc5cee10a32135",
+  "worker": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/verify-bound-command-links.mjs",
+  "workerSha256": "1e3065109b82713069a9fe28a25b0653773edcb453d55309f68054f26347b63c",
+  "arguments": [
+    "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/current-binding.json",
+    "b81595d554cc9a14e62b4a981e0bd8596f2d451aa23a191fbdb6599d30788bf4"
+  ],
+  "started": "2026-12-05T07:39:21.099Z",
+  "ended": "2026-12-05T07:41:18.969Z",
+  "folder": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-verify-bound-command-links-aH3ai8",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-rQIxYD",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 45,
+  "actors": [
+    {
+      "pid": 7593,
+      "ppid": 7584,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:39:21 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7601,
+      "ppid": 7593,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:39:21 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7603,
+      "ppid": 7601,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:39:21 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 7612,
+      "ppid": 7593,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:39:21 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7622,
+      "ppid": 7612,
+      "pgid": 7622,
+      "start": "Sat Dec  5 15:39:21 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 7623,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:39:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 7642,
+      "ppid": 7622,
+      "pgid": 7622,
+      "start": "Sat Dec  5 15:39:21 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 7685,
+      "ppid": 7622,
+      "pgid": 7622,
+      "start": "Sat Dec  5 15:39:22 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 7718,
+      "ppid": 7622,
+      "pgid": 7622,
+      "start": "Sat Dec  5 15:39:22 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 7761,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:39:24 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 7844,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:39:30 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 7940,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:39:36 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8028,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:39:41 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8078,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:39:44 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8150,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:39:50 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8187,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:39:53 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8224,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:39:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8274,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:39:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8317,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:02 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8377,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:06 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8414,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:09 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8420,
+      "ppid": 7612,
+      "pgid": 8420,
+      "start": "Sat Dec  5 15:40:09 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 8424,
+      "ppid": 8420,
+      "pgid": 8420,
+      "start": "Sat Dec  5 15:40:09 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 8457,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8461,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8524,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:14 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8561,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:17 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8598,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:20 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8673,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:26 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8710,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:29 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8759,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:32 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8798,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:35 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8832,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:38 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8871,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:41 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8912,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:44 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 8985,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:50 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 9059,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 9097,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:40:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 9133,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:41:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 9171,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:41:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 9208,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:41:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 9246,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:41:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 9283,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:41:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 9325,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:41:16 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 9351,
+      "ppid": 7612,
+      "pgid": 7593,
+      "start": "Sat Dec  5 15:41:18 2026",
+      "program": "(scheme-handlers)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-verify-bound-command-links-aH3ai8/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-verify-bound-command-links-aH3ai8/stderr.log"
+}

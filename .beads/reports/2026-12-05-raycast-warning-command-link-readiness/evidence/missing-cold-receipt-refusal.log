@@ -1,0 +1,5 @@
+Error: ENOENT: no such file or directory, lstat '/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/paired-session-Absent'
+    at lstatSync (node:fs:1771:25)
+    at ownerDir (file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-resumable.mjs:50:16)
+    at main (file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-resumable.mjs:196:5)
+    at async file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-resumable.mjs:401:1

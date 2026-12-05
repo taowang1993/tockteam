@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: Input changed: pair-inputs-resumable.json
++ actual - expected
+
++ 'f8993341da5532cb0839815cbab7a461d5faa2e0c709a2d2579f4c78395975c9'
+- '70aa2b4ccddf2d4afb50d885331859e7378ced94e0c104f4f73f2c26cca8d73f'
+
+    at readFile (file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-resumable.mjs:33:36)
+    at readJson (file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-resumable.mjs:37:30)
+    at main (file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-resumable.mjs:64:18)
+    at file:///private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-resumable.mjs:401:7
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)

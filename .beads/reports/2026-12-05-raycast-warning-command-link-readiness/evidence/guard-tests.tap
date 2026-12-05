@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: refuses an otherwise recent approval that predates this paired session
+ok 1 - refuses an otherwise recent approval that predates this paired session
+  ---
+  duration_ms: 1.302791
+  type: 'test'
+  ...
+# Subtest: accepts exact approval after readiness and refuses expired, future and wrong configuration
+ok 2 - accepts exact approval after readiness and refuses expired, future and wrong configuration
+  ---
+  duration_ms: 0.317459
+  type: 'test'
+  ...
+# Subtest: the warm result binds to the newly staged receipt, independently of paths of earlier checks
+ok 3 - the warm result binds to the newly staged receipt, independently of paths of earlier checks
+  ---
+  duration_ms: 0.989541
+  type: 'test'
+  ...
+# Subtest: the warm step refuses a cold callback without the marker, normal quit or cleanup
+ok 4 - the warm step refuses a cold callback without the marker, normal quit or cleanup
+  ---
+  duration_ms: 0.203375
+  type: 'test'
+  ...
+# Subtest: requests owned cleanup on SIGINT or SIGTERM without exiting before cleanup
+ok 5 - requests owned cleanup on SIGINT or SIGTERM without exiting before cleanup
+  ---
+  duration_ms: 0.425792
+  type: 'test'
+  ...
+# Subtest: an expired approval after clean cold delivery preserves cold without entering warm
+ok 6 - an expired approval after clean cold delivery preserves cold without entering warm
+  ---
+  duration_ms: 1.181375
+  type: 'test'
+  ...
+# Subtest: resuming warm requires the same current handlers and never invokes cold again
+ok 7 - resuming warm requires the same current handlers and never invokes cold again
+  ---
+  duration_ms: 0.673625
+  type: 'test'
+  ...
+# Subtest: a possible warm launch or different source receipt cannot authorize a warm-only start
+ok 8 - a possible warm launch or different source receipt cannot authorize a warm-only start
+  ---
+  duration_ms: 0.480375
+  type: 'test'
+  ...
+# Subtest: the resumed check requires new consent for the exact cold result and ready receipt
+ok 9 - the resumed check requires new consent for the exact cold result and ready receipt
+  ---
+  duration_ms: 1.048583
+  type: 'test'
+  ...
+# Subtest: an unlocked Mac and a current approval are both required before warm starts
+ok 10 - an unlocked Mac and a current approval are both required before warm starts
+  ---
+  duration_ms: 0.065125
+  type: 'test'
+  ...
+# Subtest: only a retired warm supervisor with the exact prelaunch refusal proves nothing was launched
+ok 11 - only a retired warm supervisor with the exact prelaunch refusal proves nothing was launched
+  ---
+  duration_ms: 0.073375
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 42.189292

@@ -1,0 +1,106 @@
+{
+  "schema": "tockteam-current-command-link-file-acceptance/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "archiveSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+  "issue": "tockteam-qwzg.8.13.10",
+  "priorProduct": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "priorEvidence": {
+    "path": ".beads/reports/2026-12-05-raycast-current-command-link-readiness/proof.json",
+    "bytes": 3605,
+    "sha256": "f289d2d6eae678b853a91da1a9da3629387ef5f07a9f77fba0c27a42a1a95f4d"
+  },
+  "releaseEvidence": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/proof.json",
+    "bytes": 16964,
+    "sha256": "9ed2b71ae3c806d9a0cae18f7e44656a8f7e1dcbb24c9420f263eb1e0a7f88be"
+  },
+  "currentInputs": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/pair-inputs-resumable.json",
+    "bytes": 3473,
+    "sha256": "f8993341da5532cb0839815cbab7a461d5faa2e0c709a2d2579f4c78395975c9"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/run-command-link-pair-resumable.mjs",
+    "bytes": 22496,
+    "sha256": "3c2b1375777fd462a04215ee30d86c2d27d260f439dffa866e5a3e142bf915a3"
+  },
+  "positiveFileChecks": 2,
+  "focusedPasses": 11,
+  "oldPairRefused": true,
+  "missingColdReceiptRefused": true,
+  "previousKitPreserved": true,
+  "defaultHandlersFileComparison": {
+    "compared": 2,
+    "matched": true
+  },
+  "processRetirement": {
+    "observed": 45,
+    "remaining": 0,
+    "privateTmpRemoved": true
+  },
+  "physicalAppLaunch": false,
+  "actualColdDelivery": false,
+  "actualWarmDelivery": false,
+  "actualLiveHandlerComparison": false,
+  "warmRequiresVerifiedCold": true,
+  "freshApprovalRequired": true,
+  "currentCopyCreated": false,
+  "wholeGoalComplete": false,
+  "receipts": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warning-command-link-readiness/report.md",
+      "bytes": 1416,
+      "sha256": "2f70fa49a3db4e391843857f36c49dfd6306f0bbb462babc4202c6818f6e28b5"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warning-command-link-readiness/evidence/continuity.json",
+      "bytes": 5400,
+      "sha256": "08b680c234a5aa5264f4dec59bdd07f10981bbf82654a314ac3eb273d09d1de5"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warning-command-link-readiness/evidence/file-readiness.json",
+      "bytes": 1614,
+      "sha256": "47110eca138fd19c54ddb6d024cf10e8400f514e38bbac6fef87b8a8a312219a"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warning-command-link-readiness/evidence/cold-file-result.json",
+      "bytes": 10719,
+      "sha256": "4a28121a7460ffeac066b6824b4b6e3ee7f5c76275a77b02cafc94a5d1876c5e"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warning-command-link-readiness/evidence/warm-file-result.json",
+      "bytes": 515,
+      "sha256": "40b3651015888bcc7b2487201bceaaca8c9a2a524c4a39641b23c940f16b7926"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warning-command-link-readiness/evidence/guard-tests.tap",
+      "bytes": 2698,
+      "sha256": "06ba6514660ab1fe2c950dcb19998ebce5b1b6f26b114f758ff14b8d4c68caf1"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warning-command-link-readiness/evidence/verification-processes.json",
+      "bytes": 8019,
+      "sha256": "cac885832fbab6ab1be347341bfb73d34358c6187a0faf0319c91a48ad76bd8e"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warning-command-link-readiness/evidence/verified-kit.json",
+      "bytes": 2946,
+      "sha256": "78ab0cffb35039f14051b376548b88ae62d491ef663ec9a6c9133b4b287b5c13"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warning-command-link-readiness/evidence/prelaunch-refusal.json",
+      "bytes": 1718,
+      "sha256": "1e76024780fb5b91383537d63979118238f71b6eb078b5ff9b812d918743c609"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warning-command-link-readiness/evidence/previous-pair-refusal.log",
+      "bytes": 943,
+      "sha256": "043ff658927712c068a5ae65881079b94253ced3ea4c5da4ed04e9b053f84b4d"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-warning-command-link-readiness/evidence/missing-cold-receipt-refusal.log",
+      "bytes": 551,
+      "sha256": "541b4922964cb97aee8fd39a66fa62ee051c4498aa8d07e5e7973e65b0f0cea0"
+    }
+  ]
+}

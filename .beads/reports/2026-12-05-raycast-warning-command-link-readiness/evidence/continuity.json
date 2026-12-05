@@ -1,0 +1,156 @@
+{
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "priorProduct": "d7d9d15faec3da97bccb6314f905d32ff81afa6b",
+  "archive": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37365509,
+    "sha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+    "headerSha256": "63bb564e60589dde8c998f7051cef81a76e1577242bb49d2653260b45215e08b"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "bytes": 4058,
+    "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+  },
+  "priorPackage": {
+    "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/signed-package.json",
+    "bytes": 4007,
+    "sha256": "2d7e657184c11f0bdc95c2286153241935c0f27abd202d9540c7d33bb8b0b37d"
+  },
+  "priorKit": {
+    "proof": {
+      "path": ".beads/reports/2026-12-05-raycast-current-command-link-readiness/proof.json",
+      "bytes": 3605,
+      "sha256": "f289d2d6eae678b853a91da1a9da3629387ef5f07a9f77fba0c27a42a1a95f4d"
+    },
+    "runner": {
+      "path": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/run-command-link-pair-resumable.mjs",
+      "bytes": 22496,
+      "sha256": "46f46e3fd316d4e7f3ecd9ed4b1b30e7ba29a3eee8b268e1c34fe7b5cf8b3e6b"
+    },
+    "pair": {
+      "path": "/private/var/tmp/tockteam-command-links-d7.noindex-TE9uWg/pair-inputs-resumable.json",
+      "bytes": 3344,
+      "sha256": "70aa2b4ccddf2d4afb50d885331859e7378ced94e0c104f4f73f2c26cca8d73f"
+    }
+  },
+  "releaseEvidence": {
+    "path": ".beads/reports/2026-12-05-raycast-artwork-warning-full-source/proof.json",
+    "bytes": 16964,
+    "sha256": "9ed2b71ae3c806d9a0cae18f7e44656a8f7e1dcbb24c9420f263eb1e0a7f88be",
+    "revision": "93ac6a176f499a32a37415913afcf37c83b71400"
+  },
+  "workState": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "bytes": 1474747,
+    "sha256": "5ac8bd1a7848e141b6fb6cb1040c7945d745a3b1aef3ae9e01b1259d76ffcfd3"
+  },
+  "members": [
+    {
+      "name": "dist/main.js",
+      "before": {
+        "bytes": 4540770,
+        "sha256": "700d9094bf0b86d27971f1ef11829bd8d72e775d061fcf053c7b37ac3877eabe"
+      },
+      "after": {
+        "bytes": 4540770,
+        "sha256": "700d9094bf0b86d27971f1ef11829bd8d72e775d061fcf053c7b37ac3877eabe"
+      },
+      "matches": true
+    },
+    {
+      "name": "dist/preload.cjs",
+      "before": {
+        "bytes": 169054,
+        "sha256": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a"
+      },
+      "after": {
+        "bytes": 169054,
+        "sha256": "89a08da694448b83c70e4bd7e883a69242adfb100d56122e6569a2cff687758a"
+      },
+      "matches": true
+    },
+    {
+      "name": "dist/launcher-preload.cjs",
+      "before": {
+        "bytes": 250180,
+        "sha256": "9e2997a31845790e7a52fe478b610cdbdf7d31e8d45bad954390c4911cde6971"
+      },
+      "after": {
+        "bytes": 250180,
+        "sha256": "9e2997a31845790e7a52fe478b610cdbdf7d31e8d45bad954390c4911cde6971"
+      },
+      "matches": true
+    },
+    {
+      "name": "dist/launcher.html",
+      "before": {
+        "bytes": 4232,
+        "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768"
+      },
+      "after": {
+        "bytes": 4232,
+        "sha256": "962990b8cdc8f1ba0ca23785f1e60348a7d9abd3eb77f3aa6e4f64ede9ebc768"
+      },
+      "matches": true
+    },
+    {
+      "name": "dist/user-raycast/api.mjs",
+      "before": {
+        "bytes": 205056,
+        "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af"
+      },
+      "after": {
+        "bytes": 205056,
+        "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af"
+      },
+      "matches": true
+    },
+    {
+      "name": "dist/user-raycast/child.mjs",
+      "before": {
+        "bytes": 788224,
+        "sha256": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6"
+      },
+      "after": {
+        "bytes": 788224,
+        "sha256": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6"
+      },
+      "matches": true
+    }
+  ],
+  "bundledNode": [
+    {
+      "path": "/private/var/tmp/tockteam-release-artwork.noindex-2XZmyI/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  ],
+  "declaredSchemes": [
+    {
+      "CFBundleTypeRole": "Viewer",
+      "CFBundleURLName": "TockTutor Link",
+      "CFBundleURLSchemes": [
+        "tocktutor"
+      ]
+    },
+    {
+      "CFBundleTypeRole": "Viewer",
+      "CFBundleURLName": "TockTeam Command Link",
+      "CFBundleURLSchemes": [
+        "tockteam"
+      ]
+    }
+  ],
+  "schemeDeclarationsMatch": true,
+  "rendererArchiveChanged": true,
+  "firstPartyChildInputsIdentical": true,
+  "appLaunched": false,
+  "performedSystemDelivery": false,
+  "readOnlyPackageCheck": true
+}
