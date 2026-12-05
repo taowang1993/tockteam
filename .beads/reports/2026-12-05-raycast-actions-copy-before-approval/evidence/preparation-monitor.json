@@ -1,0 +1,92 @@
+{
+  "phase": "prepare-actions-private-installation",
+  "configDigest": "be6c187f2ac382034e9bff9292707abd79b00ed04ecedddeb1ecb27f7d2218ca",
+  "worker": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/prepare-actions-installation.mjs",
+  "workerSha256": "511278f6e46fa42cf77a23d65b43dd7e47e45a2a1e63535f917e6b9355cae679",
+  "arguments": [],
+  "started": "2026-12-05T08:14:24.615Z",
+  "ended": "2026-12-05T08:20:33.161Z",
+  "folder": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/run-prepare-actions-private-installation-yAiVLK",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-3yoDPh",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 9,
+  "actors": [
+    {
+      "pid": 13576,
+      "ppid": 13567,
+      "pgid": 13576,
+      "start": "Sat Dec  5 16:14:24 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 13882,
+      "ppid": 13576,
+      "pgid": 13576,
+      "start": "Sat Dec  5 16:14:58 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 13884,
+      "ppid": 13882,
+      "pgid": 13576,
+      "start": "Sat Dec  5 16:14:58 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 14017,
+      "ppid": 13576,
+      "pgid": 13576,
+      "start": "Sat Dec  5 16:15:10 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 15227,
+      "ppid": 13576,
+      "pgid": 13576,
+      "start": "Sat Dec  5 16:17:21 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 15679,
+      "ppid": 13576,
+      "pgid": 13576,
+      "start": "Sat Dec  5 16:18:14 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 16244,
+      "ppid": 13576,
+      "pgid": 13576,
+      "start": "Sat Dec  5 16:19:18 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 16246,
+      "ppid": 13576,
+      "pgid": 13576,
+      "start": "Sat Dec  5 16:19:18 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 16398,
+      "ppid": 13576,
+      "pgid": 13576,
+      "start": "Sat Dec  5 16:19:36 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/run-prepare-actions-private-installation-yAiVLK/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/run-prepare-actions-private-installation-yAiVLK/stderr.log"
+}

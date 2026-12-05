@@ -1,0 +1,139 @@
+{
+  "schema": "tockteam-owned-actions-keyboard-check/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "statePath": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+  "stage": {
+    "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-profile.json",
+    "bytes": 2706,
+    "sha256": "d43d7c6ec73bd679c6481e1a0fea14ab8920c85565d3f351765f319489893ecf"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+    "bytes": 4058,
+    "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "8d2cf933ef3a01fdc9f3b91b183c35f4df9a004510987b0a2348b5a8807b2c98",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102564789
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37365509,
+    "sha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+    "headerSha256": "63bb564e60589dde8c998f7051cef81a76e1577242bb49d2653260b45215e08b"
+  },
+  "helpers": {
+    "fixture": {
+      "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/first-party-action-fixture.mjs",
+      "bytes": 3677,
+      "sha256": "7aebea7790eb25b91273dbc6ee14d632362b525f865953b38fd56bd91a14df6a"
+    },
+    "observer": {
+      "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/actions-keyboard-observer.mjs",
+      "bytes": 7498,
+      "sha256": "d1773e73d55dea6fc709c53c88c1ac16c6ccf5474564e10234ce1c8b92cfc0e8"
+    },
+    "stageApproval": {
+      "path": "/private/var/tmp/tockteam-ipad-standby-e52.noindex-7nzQRj/keyboard-operator-approval.mjs",
+      "bytes": 1989,
+      "sha256": "4e0705dccb6182009c630444f5c076554a70c89aac11686f3af8a518d6d33f55"
+    },
+    "displayReadiness": {
+      "path": "/private/var/tmp/tockteam-ipad-standby-e52.noindex-7nzQRj/keyboard-sidecar-readiness.mjs",
+      "bytes": 1099,
+      "sha256": "c7845eb6cbc7659068352f0b45a612a91224ea34a451f48dd37c7de550c7b22c"
+    },
+    "packageReader": {
+      "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/read-current-package.mjs",
+      "bytes": 6330,
+      "sha256": "1b58a5ca70ff0e3aab4c8a9edcafb0f164e60169538a8a7f4a57ca9b485a4511"
+    },
+    "handlers": {
+      "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/scheme-handler-receipts.noindex-Gpfnox/scheme-handlers",
+      "bytes": 96064,
+      "sha256": "22e63708c39b60612c71d2ac9d7252b9c9fadfc8044f463b4c1ff9ecf6dd45c7"
+    },
+    "consentRecord": {
+      "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-keyboard-run-consent.mjs",
+      "bytes": 1649,
+      "sha256": "c2788b9bac57eadf65a8594f96f093f80a24ffe5c6e0a402407cadcfa392f216"
+    },
+    "preparedCopyConsent": {
+      "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-keyboard-prepared-copy-consent.mjs",
+      "sha256": "ea4657646c61e6275490dbc033fa2a759486c6d83436a3215b6263a9851284f5",
+      "bytes": 1683
+    },
+    "approvalAfterPreparation": {
+      "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-approval-after-preparation.mjs",
+      "sha256": "a5c6a8c5a745852d99be50d488f621b196043f505cb2fb202e0aea17bfccc34f",
+      "bytes": 740
+    }
+  },
+  "dependencies": [
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/launcher-packaged-smoke.mjs",
+      "bytes": 86484,
+      "sha256": "0fcd26c054fad28635de23e82c48aef73e90ae9b0df43f3290d8567ad3128837"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-installation.mjs",
+      "bytes": 16177,
+      "sha256": "940f12ec4b019598fb09f12802b7569adf9b2c4c83d73b692ca639f8cfffd722"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-private-bundle.mjs",
+      "bytes": 13735,
+      "sha256": "b8a5f4e6e8f897061863cb53c0e0fb06eb891160b5029c551b487c117f2c5f3b"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/scripts/raycast-keyboard-session-consent.mjs",
+      "bytes": 4677,
+      "sha256": "26aa8b06b163fbc34082b7da2a210c7696df23c493bf5ce20ef19329b2c44df8"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/launcher-proof-mode.ts",
+      "bytes": 32621,
+      "sha256": "164d4d8783d9f2a222f81b9525d180eb5bb68c6dd05bfa2d6d28a64620e89802"
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/src/user-raycast-install.ts",
+      "bytes": 62172,
+      "sha256": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654"
+    }
+  ],
+  "canonicalProcess": {
+    "path": "/Users/taowang/projects/tockteam/scripts/trusted-raycast-process.mjs",
+    "bytes": 14316,
+    "sha256": "97338f7afb0c6371954a08bd9783e617ed1dd26ad0545d059f9147c9e0663bc6"
+  },
+  "currentProcess": {
+    "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/trusted-raycast-process.mjs",
+    "bytes": 14563,
+    "sha256": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd"
+  },
+  "approvedAnswer": "Open the Actions Keyboard Check",
+  "previousProfile": {
+    "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/prepared-actions-profile.json",
+    "bytes": 3838,
+    "sha256": "3443057676b57e2d5628e59e4998457db495ad9cc3c3c35b4d87e5f45b7f3705"
+  },
+  "observerAlreadyRehearsed": {
+    "path": "/private/var/tmp/tockteam-actions-operator.noindex-SUGymS/observer-browser-rehearsal.json",
+    "bytes": 879,
+    "sha256": "a06e08c891b0505f501837eda4e60a2d01db613e84b6c849a0f2f659d360e3c3"
+  },
+  "supportedDisplayNames": [
+    "Sidecar Display",
+    "Sidecar Display (AirPlay)"
+  ],
+  "preparedInstallation": {
+    "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-installation-stage.json",
+    "bytes": 2065,
+    "sha256": "a843e9311bfeb195ffd387341df43ed0a4c87e7db5e84f9fa23450c453799c2c"
+  }
+}

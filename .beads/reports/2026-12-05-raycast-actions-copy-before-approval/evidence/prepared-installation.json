@@ -1,0 +1,48 @@
+{
+  "schema": "tockteam-actions-installation-standby/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "config": {
+    "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-keyboard-config-reviewed.json",
+    "bytes": 5581,
+    "sha256": "6629bd3277dfe3e0b5f06ff0d6121ca316369476bb03aecf728898ab79c179f9"
+  },
+  "profile": {
+    "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-profile.json",
+    "bytes": 2706,
+    "sha256": "d43d7c6ec73bd679c6481e1a0fea14ab8920c85565d3f351765f319489893ecf"
+  },
+  "signatureVerified": true,
+  "installRoot": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DqcdGH",
+  "sourceApp": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app",
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DqcdGH/transition.noindex/Applications/TockTeam Desktop.app",
+  "installationReference": {
+    "schema": "private-mac-installation-prepared-reference/v1",
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DqcdGH/transition.noindex/prepared-installation.json",
+    "sha256": "4e2d4906691963826d0deae3a07977d6fad6eb2d447c0b3be8429e33f4ab7333",
+    "identity": {
+      "dev": 16777234,
+      "ino": 787626551,
+      "uid": 501,
+      "mode": 33152,
+      "size": 1519,
+      "mtimeMs": 1796458818056.0261,
+      "ctimeMs": 1796458818056.0261
+    }
+  },
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "8d2cf933ef3a01fdc9f3b91b183c35f4df9a004510987b0a2348b5a8807b2c98",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102564789
+  },
+  "asarSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+  "installationSourceSha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97",
+  "appLaunched": false,
+  "copyClaimed": false,
+  "preservedOriginalProfile": true,
+  "startedAt": 1796458498533,
+  "copyAndValidationMs": 248149,
+  "preparationMs": 334317
+}

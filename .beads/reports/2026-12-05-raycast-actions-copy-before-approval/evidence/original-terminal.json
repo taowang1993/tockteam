@@ -1,0 +1,16 @@
+{
+  "phase": "prepare-actions-private-installation",
+  "receipt": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/run-prepare-actions-private-installation-yAiVLK/session.json",
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "stopReason": null,
+  "cleanupError": null,
+  "actors": 9,
+  "remaining": 0,
+  "securityAtEnd": false,
+  "privateTmpRemoved": true,
+  "exit_code": 0,
+  "output": "{\"phase\":\"prepare-actions-private-installation\",\"receipt\":\"/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/run-prepare-actions-private-installation-yAiVLK/session.json\",\"terminal\":{\"code\":0,\"signal\":null},\"stopReason\":null,\"cleanupError\":null,\"actors\":9,\"remaining\":0,\"securityAtEnd\":false,\"privateTmpRemoved\":true}\n"
+}

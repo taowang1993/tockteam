@@ -1,0 +1,118 @@
+{
+  "schema": "tockteam-actions-wait-for-prepared-copy/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "issue": "tockteam-qwzg.8.9.31",
+  "previous": {
+    "path": ".beads/reports/2026-12-05-raycast-actions-keyboard-launch/proof.json",
+    "bytes": 4004,
+    "sha256": "5003f19959f898503555a54f14f4fec8a11a29fc4f7c6256ce6f1082ad9b36e0"
+  },
+  "config": {
+    "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-keyboard-prepared-installation-config.json",
+    "bytes": 6359,
+    "sha256": "f2d54fdb31032ad1f4707fbe3e7bde0023b0cde993ebc64a29e3dfd926a55d79"
+  },
+  "preparedInstallation": {
+    "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-installation-stage.json",
+    "bytes": 2065,
+    "sha256": "a843e9311bfeb195ffd387341df43ed0a4c87e7db5e84f9fa23450c453799c2c"
+  },
+  "profile": {
+    "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-profile.json",
+    "bytes": 2706,
+    "sha256": "d43d7c6ec73bd679c6481e1a0fea14ab8920c85565d3f351765f319489893ecf"
+  },
+  "launcher": {
+    "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/run-prepared-actions-keyboard-check.mjs",
+    "bytes": 21990,
+    "sha256": "3f47a69a558d3eca463bbc4c783e4a4b6bdc1823214cf501003cff6fcb23a3d4"
+  },
+  "privateApp": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-DqcdGH/transition.noindex/Applications/TockTeam Desktop.app",
+  "earlierInstallMs": 213902,
+  "copyAndValidationMs": 248149,
+  "receiptFreshnessMs": 120000,
+  "testCases": 5,
+  "copyPrepared": true,
+  "copyClaimed": false,
+  "foregroundApprovalRequested": false,
+  "appLaunched": false,
+  "authenticDisplayAndKeyboardVerified": false,
+  "wholeGoalComplete": false,
+  "files": [
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/report.md",
+      "bytes": 1227,
+      "sha256": "eb0e371bb3ceec28540817d170b00a5f2ea21ceb91689c84aff2c86794602c73"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/evidence/prepared-installation.json",
+      "bytes": 2065,
+      "sha256": "a843e9311bfeb195ffd387341df43ed0a4c87e7db5e84f9fa23450c453799c2c"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/evidence/install-transition.json",
+      "bytes": 1519,
+      "sha256": "4e2d4906691963826d0deae3a07977d6fad6eb2d447c0b3be8429e33f4ab7333"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/evidence/preparation-monitor.json",
+      "bytes": 2789,
+      "sha256": "7e638138cf07cd192bce39e9ec7e7acff8afa5c1c6e3cc588e6f68a47d53e634"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/evidence/original-terminal.json",
+      "bytes": 781,
+      "sha256": "920135ad6d96ae8efa1f82a5a2c301fbd6f9593c3a970cfcc5a037123c36fe5a"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/evidence/config.json",
+      "bytes": 6359,
+      "sha256": "f2d54fdb31032ad1f4707fbe3e7bde0023b0cde993ebc64a29e3dfd926a55d79"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/evidence/run-prepared-actions-keyboard-check.mjs",
+      "bytes": 21990,
+      "sha256": "3f47a69a558d3eca463bbc4c783e4a4b6bdc1823214cf501003cff6fcb23a3d4"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/evidence/approval-timing-tests.json",
+      "bytes": 4588,
+      "sha256": "5fd78f0fed0ae9eeb0a4581b7f8d5d73516c446322786d96e7ac976d7e4e05e0"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/evidence/prepare-actions-installation.mjs",
+      "bytes": 6247,
+      "sha256": "511278f6e46fa42cf77a23d65b43dd7e47e45a2a1e63535f917e6b9355cae679"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/evidence/supervise-actions-installation-preparation.mjs",
+      "bytes": 6101,
+      "sha256": "a1ce645e80532262826ba236112b5b5d4c27a9e7033fcd234ae2a8da55db815b"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/evidence/actions-approval-after-preparation.mjs",
+      "bytes": 740,
+      "sha256": "a5c6a8c5a745852d99be50d488f621b196043f505cb2fb202e0aea17bfccc34f"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/evidence/actions-approval-after-preparation.test.mjs",
+      "bytes": 1378,
+      "sha256": "4fa6732823c047dd0224a553cefada8db6a1a48ef7bb59845be9fa01671a838a"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/evidence/actions-keyboard-prepared-copy-consent.mjs",
+      "bytes": 1683,
+      "sha256": "ea4657646c61e6275490dbc033fa2a759486c6d83436a3215b6263a9851284f5"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/evidence/actions-keyboard-prepared-copy-consent.test.mjs",
+      "bytes": 1222,
+      "sha256": "88bd0065abf0523316bdb261cb3b479efe34bf9cf150625dd0dad6e132b76f5e"
+    },
+    {
+      "path": ".beads/reports/2026-12-05-raycast-actions-copy-before-approval/evidence/actions-prepared-copy-launch.test.mjs",
+      "bytes": 2597,
+      "sha256": "c568d807f2c67a7ddf0fa4634973ddb7675660b8b7471811c076b0eb5f7986b1"
+    }
+  ]
+}
