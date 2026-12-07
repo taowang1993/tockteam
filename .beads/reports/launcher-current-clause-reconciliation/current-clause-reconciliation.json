@@ -8202,6 +8202,23 @@
       },
       "observation": "The current signed renderer passed 63 pixel observations across seven placements and eight palettes, including return to Default Light. Detail tag focus persisted.",
       "limit": "This covers the local PNG and fallback SVG fixture. Native rendering, the live Settings path, broader ImageLike fidelity, and hands-on accessibility stay open."
+    },
+    "current-1b-ipad-keyboard-timeout": {
+      "sourceRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "tier": "live-operator-attempt",
+      "status": "expired-without-new-steps",
+      "receipt": {
+        "path": ".beads/reports/2026-12-07-raycast-ipad-keyboard-timeout/proof.json",
+        "bytes": 2736,
+        "sha256": "9e84425ac93121aa1435d810257479d4d56a00bb45a77a6a7acc5d9481c49fb1"
+      },
+      "clauses": [
+        29,
+        30,
+        42
+      ],
+      "observation": "The signed app opened on the extended iPad display. No new keys or extension callbacks were recorded during the 45-minute window. Cleanup passed.",
+      "limit": "The earlier choices and user-accepted VoiceOver carry forward. Physical keyboard, Calendar, confirmation and picker focus acceptance remain open."
     }
   },
   "clauses": [
@@ -10243,7 +10260,8 @@
         "signed-action-date-buttons-e52fc640",
         "installed-action-date-buttons-e52fc640",
         "current-e52-ipad-keyboard-preparation",
-        "current-1b-ipad-keyboard-preparation"
+        "current-1b-ipad-keyboard-preparation",
+        "current-1b-ipad-keyboard-timeout"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10340,7 +10358,8 @@
         "signed-action-date-buttons-e52fc640",
         "installed-action-date-buttons-e52fc640",
         "current-e52-ipad-keyboard-preparation",
-        "current-1b-ipad-keyboard-preparation"
+        "current-1b-ipad-keyboard-preparation",
+        "current-1b-ipad-keyboard-timeout"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -11203,7 +11222,8 @@
         "signed-action-date-buttons-e52fc640",
         "installed-action-date-buttons-e52fc640",
         "current-e52-ipad-keyboard-preparation",
-        "current-1b-ipad-keyboard-preparation"
+        "current-1b-ipad-keyboard-preparation",
+        "current-1b-ipad-keyboard-timeout"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

@@ -1,0 +1,76 @@
+{
+  "schema": "tockteam-current-ipad-keyboard-timeout/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "checkout": "e1d769e2272787424498f895c0530846eecdad81",
+  "report": {
+    "path": ".beads/reports/2026-12-07-raycast-ipad-keyboard-timeout/report.md",
+    "bytes": 946,
+    "sha256": "734797899e29812539bb386fe31df0ee4dcd09d17606aa9302ddd9c83c62b5a0"
+  },
+  "originals": {
+    "approval": {
+      "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/live-approval-uRMvr7/approval.json",
+      "bytes": 421,
+      "sha256": "d5b142e768f480fa17e123f544c7d0486e760f6dc34a5e1636da1a8107fdfa25"
+    },
+    "stage": {
+      "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/verified-stage.json",
+      "bytes": 6605,
+      "sha256": "4bb689a87b9b54540c28933a975c061383cab08b78b22a79fc4f46eb1146c674"
+    },
+    "worker": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-rjxYQI/transition.noindex/result.json",
+      "bytes": 40316,
+      "sha256": "70ecd04948cca3a318d331a24c62478f643de69657b5287f2587a2062b7d1ba0"
+    },
+    "terminal": {
+      "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/run-operator-ipad-date-confirmation-I74Csv/session.json",
+      "bytes": 357495,
+      "sha256": "6f154901d1f73ca15cd4a479300a1ff3e93dc7dd6cfc6ad211594de88e424b61"
+    },
+    "events": {
+      "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/run-operator-ipad-date-confirmation-I74Csv/stdout.log",
+      "bytes": 4892,
+      "sha256": "90110b216a14fbe9dbc454f12aef602c48ae44f388d984aa77c385909bf8ddb7"
+    },
+    "cleanup": {
+      "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/live-approval-uRMvr7/expiry-cleanup.json",
+      "bytes": 681,
+      "sha256": "161aa376237f146a11b03440c8779282827a427d8da28128a0bd03aad28c867e"
+    }
+  },
+  "operatorWindow": {
+    "openedAt": 1796634568984,
+    "deadlineAt": 1796637268984
+  },
+  "display": {
+    "name": "Sidecar Display",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  },
+  "formOpened": true,
+  "recordedKeyboardSteps": 0,
+  "recordedExtensionCallbacks": 0,
+  "normalQuitObserved": false,
+  "newVoiceOverSpeechObserved": false,
+  "previousVoiceOverAcceptedByUser": true,
+  "carriedChoiceCount": 9,
+  "finalScreenshotCaptured": false,
+  "failure": "AggregateError: Capture or cleanup failed",
+  "terminal": {
+    "code": 1,
+    "signal": null
+  },
+  "cleanupPassed": true,
+  "appRemoved": true,
+  "profileRemoved": true,
+  "scratchRemoved": true,
+  "remainingActors": 0,
+  "observedActorsRetired": 2464,
+  "linkHandlersMatched": true,
+  "protectedFilesChanged": [],
+  "openItems": 18,
+  "itemsClosed": 0,
+  "wholeGoalComplete": false
+}
