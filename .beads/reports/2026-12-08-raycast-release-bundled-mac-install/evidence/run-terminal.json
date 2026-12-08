@@ -1,0 +1,50 @@
+{
+  "schema": "tockteam-current-bundled-mac-result/v1",
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "plan": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/bundled-run-owned-runtime-plan.json",
+    "sha256": "dbd0e28d0343490d95bca655f2f0190d639c08afd8c23bd08c7f57a30ef2a8cc",
+    "bytes": 11823
+  },
+  "attempt": {
+    "terminal": {
+      "code": 0,
+      "signal": null
+    },
+    "out": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-bundled-installed-Pcf6Bn/supervisor.stdout",
+    "err": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-bundled-installed-Pcf6Bn/supervisor.stderr",
+    "supervisorRetired": true,
+    "supervisor": {
+      "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-bundled-release-installed-owned-runtime-OhIWMp/session.json",
+      "sha256": "bd46165eee91714ce65f82d8746af6315aa1c42d560643cb8398ba3be8c75eee",
+      "bytes": 42487
+    },
+    "app": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-5kXzTc/transition.noindex/result.json",
+      "sha256": "6e332c403b14e0fdaea3fd55a27b4bc33f416d797876568f471cc0d251370d28",
+      "bytes": 86664
+    }
+  },
+  "outcome": {
+    "app": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-5kXzTc/transition.noindex/result.json",
+      "sha256": "6e332c403b14e0fdaea3fd55a27b4bc33f416d797876568f471cc0d251370d28",
+      "bytes": 86664
+    },
+    "monitor": {
+      "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-bundled-release-installed-owned-runtime-OhIWMp/session.json",
+      "sha256": "bd46165eee91714ce65f82d8746af6315aa1c42d560643cb8398ba3be8c75eee",
+      "bytes": 42487
+    },
+    "processCount": 252,
+    "normalQuits": 2,
+    "commandCount": 3,
+    "workerCount": 8
+  },
+  "handlersMatched": true,
+  "supervisorRetired": true,
+  "allOwnedRetired": true,
+  "success": true,
+  "failure": null,
+  "foregroundAuthorized": false
+}

@@ -8498,6 +8498,22 @@
       ],
       "observation": "Three exact worker inputs matched the most recently observed build. The packaged Node and its descendant received socket denials under the worker profile.",
       "limit": "The current installed scene still needs the exact archive binding, launcher integration and an actual app run. The wider host policy remains unverified."
+    },
+    "current-release-bundled-mac-installed": {
+      "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "tier": "current-arm64-inactive-private-install-bundled-commands",
+      "status": "three-bundled-mac-commands-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/proof.json",
+        "bytes": 12277,
+        "sha256": "df01cf19500229e8b5a3437c06ace76a8c1dca884e6479ff88c7da0aab8ac77d"
+      },
+      "clauses": [
+        128,
+        129
+      ],
+      "observation": "Google Translate, Kaomoji Search and Can I Use passed. Their proof completes the 15 controlled installation scenarios for f0703077.",
+      "limit": "Hosted installation reports, standard Mac signing, hands-on checks and live provider evidence remain open."
     }
   },
   "clauses": [
@@ -18414,7 +18430,8 @@
         "current-offline-mac-stage-and-bundle-continuity",
         "current-release-headless-mac-renderer",
         "current-release-reviewed-mac-installed-subset",
-        "current-release-bundled-worker-confinement-preflight"
+        "current-release-bundled-worker-confinement-preflight",
+        "current-release-bundled-mac-installed"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18542,7 +18559,8 @@
         "current-offline-mac-stage-and-bundle-continuity",
         "current-release-headless-mac-renderer",
         "current-release-reviewed-mac-installed-subset",
-        "current-release-bundled-worker-confinement-preflight"
+        "current-release-bundled-worker-confinement-preflight",
+        "current-release-bundled-mac-installed"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

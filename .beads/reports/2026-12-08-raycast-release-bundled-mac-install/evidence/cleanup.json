@@ -1,0 +1,111 @@
+{
+  "schema": "tockteam-current-bundled-mac-cleanup/v1",
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "plan": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/bundled-run-owned-runtime-plan.json",
+    "bytes": 11823,
+    "sha256": "dbd0e28d0343490d95bca655f2f0190d639c08afd8c23bd08c7f57a30ef2a8cc"
+  },
+  "terminal": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-bundled-installed-Pcf6Bn/suite-result.json",
+    "bytes": 2045,
+    "sha256": "a0e3d9d6ae1b7751724cc89a73ad2c9600e3a19348d661f4da346a31489c4cf3"
+  },
+  "outcome": {
+    "app": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-5kXzTc/transition.noindex/result.json",
+      "sha256": "6e332c403b14e0fdaea3fd55a27b4bc33f416d797876568f471cc0d251370d28",
+      "bytes": 86664
+    },
+    "monitor": {
+      "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-bundled-release-installed-owned-runtime-OhIWMp/session.json",
+      "sha256": "bd46165eee91714ce65f82d8746af6315aa1c42d560643cb8398ba3be8c75eee",
+      "bytes": 42487
+    },
+    "processCount": 252,
+    "normalQuits": 2,
+    "commandCount": 3,
+    "workerCount": 8
+  },
+  "captures": [
+    {
+      "file": "packaged-bundled-google-translate.png",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-5kXzTc/transition.noindex/unpublished/packaged-bundled-google-translate.png",
+      "bytes": 458871,
+      "sha256": "6d875ef46f84ef37bdee113cb1f4ec6d948ada446733790096adf8f57fd4ff47"
+    },
+    {
+      "file": "packaged-bundled-kaomoji.png",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-5kXzTc/transition.noindex/unpublished/packaged-bundled-kaomoji.png",
+      "bytes": 460292,
+      "sha256": "a2f3ed38071ac0cb0749aca43bd6c138188eb38d522adf5a5dc68fa641606d13"
+    },
+    {
+      "file": "packaged-bundled-can-i-use.png",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-5kXzTc/transition.noindex/unpublished/packaged-bundled-can-i-use.png",
+      "bytes": 706678,
+      "sha256": "e268acc96f68328060b8c38918be657495041e9688e06bdde024b3288e35a4da"
+    }
+  ],
+  "guards": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-5kXzTc/transition.noindex/bundled-entry-1.jsonl",
+      "bytes": 5849,
+      "sha256": "ddda76ced44f2c870a58d681de3ead6a349a11597a8817a1c8cdc47480965a21",
+      "workers": 6,
+      "startupWorkers": 3,
+      "rendererSessions": 4,
+      "runtimeOrigins": 1,
+      "runtimeRetirements": 1,
+      "localRuntimeRequests": 35,
+      "loopbackLookups": 11,
+      "directProxyLookups": 2,
+      "refusedHostRequests": 0,
+      "refusedRendererRequests": 0
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-5kXzTc/transition.noindex/bundled-entry-2.jsonl",
+      "bytes": 3841,
+      "sha256": "cf0274d8bfb4af0aa6f3feaab8c8ba6ea307cc815051770c0c72d354bce571dd",
+      "workers": 2,
+      "startupWorkers": 0,
+      "rendererSessions": 4,
+      "runtimeOrigins": 1,
+      "runtimeRetirements": 1,
+      "localRuntimeRequests": 31,
+      "loopbackLookups": 11,
+      "directProxyLookups": 1,
+      "refusedHostRequests": 0,
+      "refusedRendererRequests": 0
+    }
+  ],
+  "failures": [
+    {
+      "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/bundled-startup-failure-cleanup.json",
+      "bytes": 1142,
+      "sha256": "f67fd05d773051c3b54c95ec799090bf08452fad4e1934f2219515300e9430c6"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/bundled-origin-failure-cleanup.json",
+      "bytes": 1151,
+      "sha256": "7374e8974f8743eaaa1056b67e98d74ee1eb8761b930156889f10648baaf8100"
+    }
+  ],
+  "temporaryInstallationRemoved": true,
+  "profile": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-5kXzTc/transition.noindex/user-data",
+    "ino": "797511836",
+    "dev": "16777234",
+    "uid": "501",
+    "mode": 448,
+    "seal": {
+      "entries": 1375,
+      "sha256": "f01e391df6985fdab2985a63f3e5fec7e170b75daa17dc5104baf476309353b1",
+      "bytes": 61813982
+    },
+    "removed": true
+  },
+  "detachedAppRemoved": true,
+  "ordinaryCandidatePreserved": true,
+  "defaultHandlersMatched": true
+}

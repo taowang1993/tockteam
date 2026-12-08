@@ -1,0 +1,36 @@
+{
+  "app": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Naooth/transition.noindex/result.json",
+    "bytes": 30220,
+    "sha256": "6b000906d8826df5694ae14864c1bcac2f0eeb09cce995c56f5baf5a8deaecfa"
+  },
+  "supervisor": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-bundled-release-installed-retry-Scali6/session.json",
+    "bytes": 52940,
+    "sha256": "facfc6e02ce5c17759585be9258ac670a897ca92e12cb0c1c462e9ae22d07338"
+  },
+  "retired": 343,
+  "profile": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Naooth/transition.noindex/user-data",
+    "ino": "797214185",
+    "dev": "16777234",
+    "uid": "501",
+    "mode": 448,
+    "seal": {
+      "entries": 1289,
+      "sha256": "10aff732a05dc7f6ffb6bb4c192721d385fe0e120ad5c56559a26518e85c02db",
+      "bytes": 23857045
+    },
+    "removed": true
+  },
+  "privateTmp": {
+    "path": "/private/tmp/tockteam-78-8nxhiN",
+    "ino": "797214156",
+    "dev": "16777234",
+    "uid": "501",
+    "mode": 448,
+    "emptyWhenRemoved": true,
+    "removed": true
+  },
+  "handlersMatched": true
+}

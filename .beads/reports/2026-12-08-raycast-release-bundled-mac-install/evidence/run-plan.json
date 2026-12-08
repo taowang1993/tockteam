@@ -1,0 +1,249 @@
+{
+  "schema": "tockteam-current-bundled-offline-installed-v1",
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "evidenceTip": "a3dd3cbad7e32bb244c2797c9532d79c19958c32",
+  "currentBinding": {
+    "target": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+    "proofSha256": "12272a81ae080e2aed3ccf75cc47c9f900055b5c5456859dba70b6ee0a1f40bf",
+    "asarSha256": "e50ed650b89403d7c60fb5d44801cb3ae02e6d39a063ebc49699635d68d74c0c",
+    "bundleSha256": "5e67eca521f8559d395b5e0ff1ab60b7be0a11ad2f2ec012331d2b5d46ef0003"
+  },
+  "package": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/matrix-input/package-result.json",
+    "bytes": 3041,
+    "sha256": "12272a81ae080e2aed3ccf75cc47c9f900055b5c5456859dba70b6ee0a1f40bf"
+  },
+  "detachedApp": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/matrix-input/output/mac-arm64/TockTeam Desktop.app",
+    "dev": "16777234",
+    "ino": "796623359",
+    "uid": "501",
+    "mode": 493
+  },
+  "ordinaryApp": {
+    "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app",
+    "dev": "16777234",
+    "ino": "793616547",
+    "uid": "501",
+    "mode": 493
+  },
+  "archiveInputs": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/current-bundled-admission-preflight.json",
+    "bytes": 9787,
+    "sha256": "1610873d7f8c9d0e5b6924c033266843bef610b4a160047d9b56573fe795f8b0"
+  },
+  "detachment": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/matrix-input/detached-readback.json",
+    "bytes": 20017,
+    "sha256": "7f5595d7989421dce235855405e16487ba2022e4b87aea48e717f694913487b2"
+  },
+  "detachMonitor": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-detach-bundled-release-package-wiqzBE/session.json",
+    "bytes": 8033,
+    "sha256": "d03d6b3cc4b3518d16a28a76b85d2064f3d766fa758d0f5e7ba03c90350748b6"
+  },
+  "guardTest": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/bundled-runtime-origin-green.tap",
+    "bytes": 788,
+    "sha256": "8d216500daa4ce04f72e2c45c5673ba0c8a59f09ec93210d8874293646493360"
+  },
+  "fixture": {
+    "path": "/private/var/tmp/tockteam-bundled-review.noindex-vC8Tj4/worker-launch-exact-args-proof.json",
+    "bytes": 1342,
+    "sha256": "4780542d60c3ee98b48dd25be5f6cdaa4d1a3357565fd21d3de17f7e926fdcbf"
+  },
+  "privatePins": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/driver-owned-runtime/scripts/current-bundled-test-pins.json",
+    "bytes": 2247,
+    "sha256": "b3182b5b86c0db0f82ff0f5b674b8d7273cca408b3d5ff3de9bf5f4a5ecf2e1e"
+  },
+  "hook": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/bundled-before-entry-owned-runtime.cjs",
+    "bytes": 9182,
+    "sha256": "00cda1439ff29762b3c801cc435aaa34e6fd89b8b44344eb1c93c4a3cf6e1213"
+  },
+  "workerGuard": {
+    "path": "/private/var/tmp/tockteam-bundled-review.noindex-vC8Tj4/bundled-worker-guard.mjs",
+    "bytes": 2237,
+    "sha256": "c3a64ab8a5e3b2437dbaa81a801c3d9d83bfc76bb681da9e25d59bb841002477"
+  },
+  "profile": {
+    "path": "/private/var/tmp/tockteam-bundled-review.noindex-vC8Tj4/direct-runtime-check/bundled-worker-no-network.sb",
+    "bytes": 44,
+    "sha256": "5c358b8d847211333e7ba22df82d84f796b5f30a41a2682209a949d783adbd08"
+  },
+  "sandbox": {
+    "path": "/usr/bin/sandbox-exec",
+    "bytes": 102368,
+    "sha256": "abc5bb136d6b5cce8fa85d789f78e3326c51ca60cae637b2064adfb67a1dcd9a"
+  },
+  "helper": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/driver-owned-runtime/scripts/current-bundled-test-binding.mjs",
+    "bytes": 4325,
+    "sha256": "9082a2dd557e88e81f59c0068c9197d08347f57e4d245c774bf72aeaaf5cf5a2"
+  },
+  "identities": {
+    "google-translate": {
+      "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "childSha256": "9fa877aaef6cbae75d7fffcb87d810518a270955ff05d4e75d65581835dfb0aa",
+      "command": "translate",
+      "extensionId": "google-translate",
+      "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+      "react": "19.0.0",
+      "reconciler": "0.31.0",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "metadataSha256": "3dc49fe54f936241eab803fd79da540e609e32e54de88a02d491f6e96d8e1839"
+    },
+    "kaomoji-search": {
+      "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "childSha256": "8db5303b01bf0085219de77af6cc36a8a9045c4fde5485fb3ed5d4ede132d2d8",
+      "command": "index",
+      "extensionId": "kaomoji-search",
+      "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+      "react": "19.0.0",
+      "reconciler": "0.31.0",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "metadataSha256": "7dc61dc3dc900c625dc75ea79ff48df921fec7d47215609c78889a0d7fc4a9bc"
+    },
+    "can-i-use": {
+      "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "childSha256": "1509bfea69734f30f4376dc768238ec5db3b89e020dc26e4323405ce3229566d",
+      "command": "index",
+      "extensionId": "can-i-use",
+      "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+      "react": "19.0.0",
+      "reconciler": "0.31.0",
+      "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "metadataSha256": "5e0d70580f8dcd1d4b729f03a4d69d892548e08983a169319b219050a4dbfd5d"
+    }
+  },
+  "driverPatches": [
+    {
+      "original": {
+        "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/driver-loopback/scripts/raycast-archived-matrix-package.mjs",
+        "bytes": 6928,
+        "sha256": "1a6860780e98da9748402e7ff04829e0c8deb24a0153e3a5a96cb9b3452e6d6a"
+      },
+      "adapted": {
+        "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/driver-owned-runtime/scripts/raycast-archived-matrix-package.mjs",
+        "bytes": 6928,
+        "sha256": "1a6860780e98da9748402e7ff04829e0c8deb24a0153e3a5a96cb9b3452e6d6a"
+      }
+    },
+    {
+      "original": {
+        "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/driver-loopback/scripts/raycast-bundled-installed-proof-scene.mjs",
+        "bytes": 11683,
+        "sha256": "3cd9c4435944dd6d673de7df28b6aaffa10078281d3c832730eadeee78263d2e"
+      },
+      "adapted": {
+        "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/driver-owned-runtime/scripts/raycast-bundled-installed-proof-scene.mjs",
+        "bytes": 11683,
+        "sha256": "3cd9c4435944dd6d673de7df28b6aaffa10078281d3c832730eadeee78263d2e"
+      }
+    },
+    {
+      "original": {
+        "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/driver-loopback/scripts/raycast-packaged-desktop-proof.mjs",
+        "bytes": 181128,
+        "sha256": "9d4db18d4ad0029b09504730051b4e16574fe678dff265f2bc2eb678ec0db70e"
+      },
+      "adapted": {
+        "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/driver-owned-runtime/scripts/raycast-packaged-desktop-proof.mjs",
+        "bytes": 181232,
+        "sha256": "d6db0e6590e3071e7aaaa228b8956ec9d3f3752a8bb7c9e5bdfc00559c7e9984"
+      }
+    }
+  ],
+  "config": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/installed-bundled-owned-runtime-config.json",
+    "bytes": 920,
+    "sha256": "aa4daa1fe735fb5742f0e5f9656f0c67727f1ade3903f9da2f8fb37441d1bbdf"
+  },
+  "supervisor": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/matrix-runtime-supervisor.mjs",
+    "bytes": 5772,
+    "sha256": "9db8228532a50d99aedcf16465b5dac4b23630f7f1a8775c60ba945e4be5b31f"
+  },
+  "observer": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/remaining-compatibility.noindex-MOmGTR/forms-compatibility.noindex-Xno1L6/launchservices-integration.noindex-20261122/scheme-handler-receipts.noindex-Gpfnox/scheme-handlers",
+    "bytes": 96064,
+    "sha256": "22e63708c39b60612c71d2ac9d7252b9c9fadfc8044f463b4c1ff9ecf6dd45c7"
+  },
+  "handlers": {
+    "tockteam": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    },
+    "tocktutor": {
+      "identityDigest": "92c315255ab702653d436430eab37b9cf41932af7978ff76254684cb902d3f8e",
+      "registered": true
+    }
+  },
+  "authority": {
+    "mode": "owned-inactive-app-scoped",
+    "foreground": false,
+    "selectedBundledOutputs": 3,
+    "priorTestArtifactArchivesPreserved": true,
+    "workerKernelConfinement": true,
+    "hostProofRequestGuards": true,
+    "appLaunched": false
+  },
+  "startupCorrection": {
+    "originalPlan": {
+      "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/bundled-run-plan.json",
+      "bytes": 8814,
+      "sha256": "df8efb620b54b49e2395a2cb2dfa4173b939d7eaa04a57017f28889ec3a6df79"
+    },
+    "terminal": {
+      "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-bundled-installed-7EokNi/suite-result.json",
+      "bytes": 1612,
+      "sha256": "8c3f1a98189616cfd856fbe062278a76f9feabea646ada0bd6a1895149bfd204"
+    },
+    "app": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Aus1p6/transition.noindex/result.json",
+      "bytes": 18414,
+      "sha256": "6e04d080421813976f32189c96ab679ed8adc3ea9ac7a13266f5ef127197dda9"
+    },
+    "monitor": {
+      "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-bundled-release-installed-wa4QKn/session.json",
+      "bytes": 49590,
+      "sha256": "ee4ef35d2aee3d483ca70b729aea50d53f6701dd775ccb88457c2492bd9b333a"
+    },
+    "red": {
+      "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/bundled-loopback-red.tap",
+      "bytes": 5724,
+      "sha256": "647ef83cc4c03c8c11a44ed1dacd1ad42f7906122710e438774b3187c7d33d79"
+    },
+    "loopbackPlan": {
+      "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/bundled-run-loopback-plan.json",
+      "bytes": 10158,
+      "sha256": "dcca13161f0e9c218f175530093a7974096dded191c54385773cf7168c8a8a9c"
+    },
+    "latestTerminal": {
+      "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-bundled-installed-OloZXC/suite-result.json",
+      "bytes": 1637,
+      "sha256": "2c3609457b9dfe1a2d0e86e15dceded2b9c25b20681474bb9861802760c11f36"
+    },
+    "latestApp": {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-Naooth/transition.noindex/result.json",
+      "bytes": 30220,
+      "sha256": "6b000906d8826df5694ae14864c1bcac2f0eeb09cce995c56f5baf5a8deaecfa"
+    },
+    "latestMonitor": {
+      "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-bundled-release-installed-retry-Scali6/session.json",
+      "bytes": 52940,
+      "sha256": "facfc6e02ce5c17759585be9258ac670a897ca92e12cb0c1c462e9ae22d07338"
+    },
+    "originRed": {
+      "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/bundled-runtime-origin-exact-red.tap",
+      "bytes": 1077,
+      "sha256": "b5084071e2137b3c5359de0e2ebbec7bd5b471fc4a87929f96cc3bb5dcab9a48"
+    }
+  },
+  "runtimeCli": {
+    "path": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/matrix-input/output/mac-arm64/TockTeam Desktop.app/Contents/Resources/dsh-runtime/lib/bin.js",
+    "bytes": 8021,
+    "sha256": "dc23f6c5dd7df8834e3e38bdb9609d77b459834681ae9b7133b417b0c35f3166"
+  }
+}

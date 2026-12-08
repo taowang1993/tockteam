@@ -1,0 +1,307 @@
+{
+  "schema": "tockteam-current-release-bundled-mac-installed/v1",
+  "source": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "architecture": "arm64",
+  "clauses": [
+    128,
+    129
+  ],
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/report.md",
+    "bytes": 1573,
+    "sha256": "f178b9e1b8643b118931cf3a9dad9473af04f6a0084943a16567f3bbd896db61"
+  },
+  "archiveSha256": "e50ed650b89403d7c60fb5d44801cb3ae02e6d39a063ebc49699635d68d74c0c",
+  "detachedBundleSha256": "5e67eca521f8559d395b5e0ff1ab60b7be0a11ad2f2ec012331d2b5d46ef0003",
+  "combined": {
+    "scenarios": 15,
+    "normalQuits": 5,
+    "observedProcessesRetired": 861,
+    "reviewedCommit": "a6ec32fc803dd6d2c39b31045f6140846bd4a14c"
+  },
+  "bundled": {
+    "commands": 3,
+    "normalQuits": 2,
+    "observedProcessesRetired": 252,
+    "stages": [
+      {
+        "id": "google-translate",
+        "stage": "cold"
+      },
+      {
+        "id": "google-translate",
+        "stage": "warm"
+      },
+      {
+        "id": "kaomoji-search",
+        "stage": "cold"
+      },
+      {
+        "id": "kaomoji-search",
+        "stage": "warm"
+      },
+      {
+        "id": "can-i-use",
+        "stage": "details"
+      },
+      {
+        "id": "can-i-use",
+        "stage": "warm"
+      },
+      {
+        "id": "google-translate",
+        "stage": "restart"
+      },
+      {
+        "id": "can-i-use",
+        "stage": "restart"
+      }
+    ],
+    "guards": [
+      {
+        "workers": 6,
+        "startupWorkers": 3,
+        "localRuntimeRequests": 35,
+        "runtimeOrigins": 1,
+        "runtimeRetirements": 1,
+        "directProxyLookups": 2
+      },
+      {
+        "workers": 2,
+        "startupWorkers": 0,
+        "localRuntimeRequests": 31,
+        "runtimeOrigins": 1,
+        "runtimeRetirements": 1,
+        "directProxyLookups": 1
+      }
+    ],
+    "identities": {
+      "google-translate": {
+        "artifactSha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "childSha256": "9fa877aaef6cbae75d7fffcb87d810518a270955ff05d4e75d65581835dfb0aa",
+        "command": "translate",
+        "extensionId": "google-translate",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "react": "19.0.0",
+        "reconciler": "0.31.0",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "3dc49fe54f936241eab803fd79da540e609e32e54de88a02d491f6e96d8e1839"
+      },
+      "kaomoji-search": {
+        "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "childSha256": "8db5303b01bf0085219de77af6cc36a8a9045c4fde5485fb3ed5d4ede132d2d8",
+        "command": "index",
+        "extensionId": "kaomoji-search",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "react": "19.0.0",
+        "reconciler": "0.31.0",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "7dc61dc3dc900c625dc75ea79ff48df921fec7d47215609c78889a0d7fc4a9bc"
+      },
+      "can-i-use": {
+        "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "childSha256": "1509bfea69734f30f4376dc768238ec5db3b89e020dc26e4323405ce3229566d",
+        "command": "index",
+        "extensionId": "can-i-use",
+        "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+        "react": "19.0.0",
+        "reconciler": "0.31.0",
+        "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+        "metadataSha256": "5e0d70580f8dcd1d4b729f03a4d69d892548e08983a169319b219050a4dbfd5d"
+      }
+    },
+    "journals": [
+      {
+        "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/pre-entry-session-1.jsonl",
+        "bytes": 5849,
+        "sha256": "ddda76ced44f2c870a58d681de3ead6a349a11597a8817a1c8cdc47480965a21"
+      },
+      {
+        "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/pre-entry-session-2.jsonl",
+        "bytes": 3841,
+        "sha256": "cf0274d8bfb4af0aa6f3feaab8c8ba6ea307cc815051770c0c72d354bce571dd"
+      }
+    ]
+  },
+  "fixtureTestsPassed": 3,
+  "failedStartupAttempts": 2,
+  "temporaryInstallationRemoved": true,
+  "profilesRemoved": 3,
+  "detachedAppRemoved": true,
+  "sourceAppPreserved": true,
+  "defaultHandlersMatched": true,
+  "appScopedInactive": true,
+  "providerWorkflowVerified": false,
+  "hostedInstallReportsCurrent": false,
+  "normalReleaseSigningVerified": false,
+  "wholeGoalComplete": false,
+  "captures": [
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/packaged-bundled-google-translate.png",
+      "bytes": 458871,
+      "sha256": "6d875ef46f84ef37bdee113cb1f4ec6d948ada446733790096adf8f57fd4ff47"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/packaged-bundled-kaomoji.png",
+      "bytes": 460292,
+      "sha256": "a2f3ed38071ac0cb0749aca43bd6c138188eb38d522adf5a5dc68fa641606d13"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/packaged-bundled-can-i-use.png",
+      "bytes": 706678,
+      "sha256": "e268acc96f68328060b8c38918be657495041e9688e06bdde024b3288e35a4da"
+    }
+  ],
+  "evidence": [
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/cleanup.json",
+      "bytes": 4398,
+      "sha256": "a61b80536a5d3f7b15ef197a8e1d941536f19e4c3dbbe15b9854c40a368a9415"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/run-plan.json",
+      "bytes": 11823,
+      "sha256": "dbd0e28d0343490d95bca655f2f0190d639c08afd8c23bd08c7f57a30ef2a8cc"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/run-terminal.json",
+      "bytes": 2045,
+      "sha256": "a0e3d9d6ae1b7751724cc89a73ad2c9600e3a19348d661f4da346a31489c4cf3"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/app-result.json",
+      "bytes": 86664,
+      "sha256": "6e332c403b14e0fdaea3fd55a27b4bc33f416d797876568f471cc0d251370d28"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/process-monitor.json",
+      "bytes": 42487,
+      "sha256": "bd46165eee91714ce65f82d8746af6315aa1c42d560643cb8398ba3be8c75eee"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/detached-package.json",
+      "bytes": 3041,
+      "sha256": "12272a81ae080e2aed3ccf75cc47c9f900055b5c5456859dba70b6ee0a1f40bf"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/detached-readback.json",
+      "bytes": 20017,
+      "sha256": "7f5595d7989421dce235855405e16487ba2022e4b87aea48e717f694913487b2"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/detach-monitor.json",
+      "bytes": 8033,
+      "sha256": "d03d6b3cc4b3518d16a28a76b85d2064f3d766fa758d0f5e7ba03c90350748b6"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/artifacts.json",
+      "bytes": 9787,
+      "sha256": "1610873d7f8c9d0e5b6924c033266843bef610b4a160047d9b56573fe795f8b0"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/worker-launch-guard.json",
+      "bytes": 1342,
+      "sha256": "4780542d60c3ee98b48dd25be5f6cdaa4d1a3357565fd21d3de17f7e926fdcbf"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/guard-tests-passing.tap",
+      "bytes": 788,
+      "sha256": "8d216500daa4ce04f72e2c45c5673ba0c8a59f09ec93210d8874293646493360"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/startup-failure-cleanup.json",
+      "bytes": 1142,
+      "sha256": "f67fd05d773051c3b54c95ec799090bf08452fad4e1934f2219515300e9430c6"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/origin-failure-cleanup.json",
+      "bytes": 1151,
+      "sha256": "7374e8974f8743eaaa1056b67e98d74ee1eb8761b930156889f10648baaf8100"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/startup-regression.tap.gz",
+      "bytes": 1099,
+      "sha256": "135a9e30a6e3a1eeafc1db3ac3801cecf1a38a453a5b3ef228a84656284b2d4e"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/origin-regression.tap.gz",
+      "bytes": 553,
+      "sha256": "1e0d3ddadfb699aa620732b53cec6a6076867f92644194a0d9fdd3a4680cfc39"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/pre-entry-session-1.jsonl",
+      "bytes": 5849,
+      "sha256": "ddda76ced44f2c870a58d681de3ead6a349a11597a8817a1c8cdc47480965a21"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/pre-entry-session-2.jsonl",
+      "bytes": 3841,
+      "sha256": "cf0274d8bfb4af0aa6f3feaab8c8ba6ea307cc815051770c0c72d354bce571dd"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/packaged-bundled-google-translate.png",
+      "bytes": 458871,
+      "sha256": "6d875ef46f84ef37bdee113cb1f4ec6d948ada446733790096adf8f57fd4ff47"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/packaged-bundled-kaomoji.png",
+      "bytes": 460292,
+      "sha256": "a2f3ed38071ac0cb0749aca43bd6c138188eb38d522adf5a5dc68fa641606d13"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/packaged-bundled-can-i-use.png",
+      "bytes": 706678,
+      "sha256": "e268acc96f68328060b8c38918be657495041e9688e06bdde024b3288e35a4da"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/before-entry.cjs.gz",
+      "bytes": 3189,
+      "sha256": "30ec0cdcd712163ff7d8ed6aa0385e48ebd0ef4b3b188e18ec41f276229f8aee"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/command-binding.mjs.gz",
+      "bytes": 1394,
+      "sha256": "f2f43d23d73cd166fd0b9a42a5676e881276dff0e36c5db4b91b46d9d051ae8b"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/installed-runner.mjs.gz",
+      "bytes": 40616,
+      "sha256": "d0aa1a4c40332530e069e4014b9f9fc3e1a1af54c5d8acfee70661d2e3241190"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/controller.mjs.gz",
+      "bytes": 4831,
+      "sha256": "0da6adf18ea2f128be4dff9c5ac845239800e2f975e860fb8c438f5820f66a40"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/runtime-supervisor.mjs.gz",
+      "bytes": 2467,
+      "sha256": "786371fb1a7fcd024795c779bd2d032eb220ec700444888389c5cfac5e61649b"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/private-pins.json.gz",
+      "bytes": 912,
+      "sha256": "d9a155deb5522f4c8f04aa0f244eeae909764190c29cafd4031658881798874b"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/guard-origin.test.mjs.gz",
+      "bytes": 2099,
+      "sha256": "3c05df864399fee3ef738f616f9b212353d3dce83a0a70ac399b8b0ebac90ada"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/guard-loopback.test.mjs.gz",
+      "bytes": 2095,
+      "sha256": "60b077eaf6bfddc804ff90a8e6b717709db8fcd7f14d761a89f714a04aaac4d5"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/evidence/guard-test-host.mjs.gz",
+      "bytes": 1430,
+      "sha256": "add28eb5eff62835588bbedc9488edbc8aa7181cbf5d91282830cd128a30703b"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/report.md",
+      "bytes": 1573,
+      "sha256": "f178b9e1b8643b118931cf3a9dad9473af04f6a0084943a16567f3bbd896db61"
+    }
+  ]
+}

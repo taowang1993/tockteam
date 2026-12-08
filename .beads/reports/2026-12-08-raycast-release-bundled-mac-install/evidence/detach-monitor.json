@@ -1,0 +1,360 @@
+{
+  "phase": "detach-bundled-release-package",
+  "configDigest": "574f588e043326f6056a55d2a9ccef6c1ac323eac537d898eb4aab0082526af1",
+  "worker": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/matrix-input/prepare-isolated-package.mjs",
+  "workerSha256": "779c06e07b41cc566f3519dd07e6262c1015a24a7a4ab46681271cf07fd67aa6",
+  "arguments": [
+    "7007847f059e2b149f67805725f542c9b345d725e69df7944ee048d4ee5c14d0"
+  ],
+  "started": "2026-12-08T10:14:26.863Z",
+  "ended": "2026-12-08T10:17:36.778Z",
+  "folder": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-detach-bundled-release-package-wiqzBE",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-lLL9qi",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 47,
+  "actors": [
+    {
+      "pid": 38064,
+      "ppid": 38055,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:14:26 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 38380,
+      "ppid": 38064,
+      "pgid": 38380,
+      "start": "Tue Dec  8 18:14:58 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 38393,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:14:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 38427,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:02 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 38462,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:04 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 38496,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 38543,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 38577,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 38613,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:16 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 38667,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:19 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 38707,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:22 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 38745,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:25 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 38787,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:28 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 38824,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:31 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 38864,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:34 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 38949,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:40 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39019,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:46 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39036,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:46 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39054,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:46 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39058,
+      "ppid": 38064,
+      "pgid": 39058,
+      "start": "Tue Dec  8 18:15:46 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 39098,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:50 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39110,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:50 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39173,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:54 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39232,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:15:59 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39284,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39287,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:03 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39338,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:07 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39372,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:10 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39416,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:13 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39462,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:16 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39507,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:18 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39541,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:21 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39579,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:24 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39613,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:27 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39648,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:29 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39682,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:32 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39829,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:43 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39836,
+      "ppid": 38064,
+      "pgid": 39836,
+      "start": "Tue Dec  8 18:16:43 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 39888,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:48 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39935,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:51 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 39990,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:16:56 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40065,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:17:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40068,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:17:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40133,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:17:06 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40200,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:17:11 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 40204,
+      "ppid": 38064,
+      "pgid": 40204,
+      "start": "Tue Dec  8 18:17:11 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 40219,
+      "ppid": 38064,
+      "pgid": 38064,
+      "start": "Tue Dec  8 18:17:12 2026",
+      "program": "(ps)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-detach-bundled-release-package-wiqzBE/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-bundled-installed.noindex-uOewZA/run-detach-bundled-release-package-wiqzBE/stderr.log"
+}
