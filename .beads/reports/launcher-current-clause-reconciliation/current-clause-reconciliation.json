@@ -8219,6 +8219,22 @@
       ],
       "observation": "The signed app opened on the extended iPad display. No new keys or extension callbacks were recorded during the 45-minute window. Cleanup passed.",
       "limit": "The earlier choices and user-accepted VoiceOver carry forward. Physical keyboard, Calendar, confirmation and picker focus acceptance remain open."
+    },
+    "hosted-linux-bootstrap-build-correction": {
+      "sourceRevision": "cc91daa98a9f658da28855b38dc21d9eaf3b3e1b",
+      "tier": "hosted-failure-and-local-source-build",
+      "status": "fixed-locally-hosted-rerun-pending",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-hosted-linux-build/proof.json",
+        "bytes": 5562,
+        "sha256": "726f097f07c55f17736f2ede8f8c27fef45e6cf23708605cc4c0ac2adcb21e1b"
+      },
+      "clauses": [
+        128,
+        129
+      ],
+      "observation": "The published bootstrap failed at stylesheet resolution. Both corrections and the isolated 66-asset source build passed locally.",
+      "limit": "No hosted package, rollback or current signed release evidence was produced by this attempt."
     }
   },
   "clauses": [
@@ -18108,7 +18124,8 @@
         "current-artwork-recovery-mac-release",
         "current-d7d9-release-acceptance-index",
         "current-artwork-warning-release-readback",
-        "tagged-mac-distribution-workflow-configuration"
+        "tagged-mac-distribution-workflow-configuration",
+        "hosted-linux-bootstrap-build-correction"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18222,7 +18239,8 @@
         "current-d7d9-release-acceptance-index",
         "current-artwork-warning-installed-matrix",
         "current-artwork-warning-release-readback",
-        "tagged-release-complete-installed-evidence-gate"
+        "tagged-release-complete-installed-evidence-gate",
+        "hosted-linux-bootstrap-build-correction"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

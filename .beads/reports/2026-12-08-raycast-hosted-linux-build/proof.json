@@ -1,0 +1,133 @@
+{
+  "schema": "tockteam-hosted-linux-build-correction/v1",
+  "commits": {
+    "stylesheet": "caec4e436578931575b6cac9ec8835293b6e1a1c",
+    "macProcess": "cc91daa98a9f658da28855b38dc21d9eaf3b3e1b",
+    "macProcessSource": "6c2a1de1a76a43fd48a3e36e62ccf0a606d11963"
+  },
+  "hosted": {
+    "runId": 47980691363,
+    "workflowId": 360984583,
+    "jobId": 147189010106,
+    "revision": "fa963e2b82b3eb514c06f22fe56c174e57b4532c",
+    "url": "https://github.com/taowang1993/tockteam/actions/runs/47980691363",
+    "conclusion": "failure",
+    "failure": "Error: Can't resolve '../../../tocktutor/packages/tockteam-tocktutor-workbench/node_modules/@milkdown/crepe/lib/theme/common/style.css' in '/home/runner/work/tockteam/tockteam/plugins/skins/src/client'",
+    "gate": {
+      "ueliGates": "success",
+      "installedSmoke": "failure",
+      "reportCheck": "skipped"
+    },
+    "containedBaseline": false,
+    "terminal": {
+      "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/run-47980691363/terminal.json",
+      "bytes": 4798,
+      "sha256": "ef2bf08d3e3521c5e70c6dea54069e3779582fd3c0eeeccd740f34fe58d13ef1"
+    },
+    "artifacts": {
+      "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/run-47980691363/artifacts.json",
+      "bytes": 808,
+      "sha256": "4bc403a094dbcb1e9ed69d8ea4312676f7f23634a64eaba56647e79103ddcf97"
+    },
+    "gateFile": {
+      "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/run-47980691363/failed-upload/tockteam-installed-launcher-gate-47980691363.json",
+      "bytes": 88,
+      "sha256": "5710b1cb9f90097aba29caa5a97e22c7d1fdfcd779e56d0fd9c02e6c0b25153f"
+    },
+    "failedLog": {
+      "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/run-47980691363/job-147189010106-failed.log",
+      "bytes": 14043,
+      "sha256": "0415e673ecc567b7e8ed155ac7662385a3bb8127d2a69a9429ec35c9454502db"
+    }
+  },
+  "local": {
+    "tailwind": {
+      "red": {
+        "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/stylesheet-regression-red.log",
+        "bytes": 3577,
+        "sha256": "37e6795a0b6df645a2bfe69baa93c9be8852764bc5461c6c3e4f18958e0e6ef2"
+      },
+      "green": {
+        "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/stylesheet-focused.log",
+        "bytes": 1507,
+        "sha256": "631633ecaa35361acc220a7b334ff6b15c8d55aaf45b95e9628d9159b9582d54"
+      },
+      "focusedPassed": 14,
+      "comparison": {
+        "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/stylesheet-byte-comparison.json",
+        "bytes": 734,
+        "sha256": "eda61ad521f871318154bf8fd57572783b727d9a7ed53b00ed30c6460f657ff6"
+      },
+      "identicalFontFiles": 60,
+      "onlyChangedStylesheetText": "KaTeX version label 0.18.7 to 0.18.9"
+    },
+    "process": {
+      "red": {
+        "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/process-census-red.log",
+        "bytes": 3845,
+        "sha256": "9787b3cf2b8568b1a14f1a703a73d4001182a9f4fae7945d7c0a2e64c63d764e"
+      },
+      "green": {
+        "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/process-census-green.log",
+        "bytes": 7861,
+        "sha256": "5e1ee9a22856fee11687af937437cb5bbaa74697896e1d0a5b41eb87a6b65570"
+      },
+      "focusedPassed": 28
+    },
+    "package": {
+      "tests": {
+        "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/package-tests.log",
+        "bytes": 1740,
+        "sha256": "5cf3f7847f3bee7cd685e9f60c09b18c5ad437d0bc1a1d8eb629e1d3fd58fff0"
+      },
+      "focusedPassed": 16,
+      "audit": {
+        "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/package-audit-recheck.log",
+        "bytes": 93,
+        "sha256": "11c0574301cefc3559f87a5ae577967ced9b4d568aa07629f68f59954644026d"
+      },
+      "typecheck": {
+        "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/typecheck-final.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "typecheckPassed": true
+    },
+    "builds": {
+      "firstFailure": {
+        "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/source-build.log",
+        "bytes": 3063,
+        "sha256": "5ea9bc4a4b9a3b45dacfb1f9998f55d850f7160ad81924751709abcc61bf1f4e"
+      },
+      "retry": {
+        "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/source-build-retry-terminal.json",
+        "bytes": 317,
+        "sha256": "2d0e4770664280d68a9a85a498910470c49a296e5cacaee3db83831a4338d1d2"
+      },
+      "outputs": {
+        "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/source-build-retry-outputs.txt",
+        "bytes": 255,
+        "sha256": "8624343ce6e03801cb5b0d4361bb8e788906d5e60d7196306b06a433a17fc1c3"
+      },
+      "cleanup": {
+        "path": "/private/var/tmp/tockteam-hosted-linux-dec8.noindex-FGAoWl/source-build-copies-cleanup.json",
+        "bytes": 666,
+        "sha256": "e3d82cc9e5de13b68ca5c746c042534f4180cdffb420dcc35fafcede32964268"
+      },
+      "generatedFiles": 208,
+      "launcherAssets": 66,
+      "originalFirstCleanupVerified": false
+    }
+  },
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-hosted-linux-build/report.md",
+    "bytes": 1606,
+    "sha256": "dd71a4ccfd656a8115a60f472c7e1ebff192220b6495d18427ae53ace63599d9"
+  },
+  "publishedCorrections": false,
+  "baselineVerified": false,
+  "rollbackVerified": false,
+  "openItems": 18,
+  "itemsClosed": 0,
+  "wholeGoalComplete": false
+}
