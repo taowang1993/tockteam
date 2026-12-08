@@ -1,0 +1,98 @@
+{
+  "schema": "tockteam-bundled-worker-guard-preflight/v1",
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "baseline": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "clauses": [
+    128,
+    129
+  ],
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/report.md",
+    "bytes": 1506,
+    "sha256": "b27e380745b8a8405177e1f02be8c904c7e68119af0f83beb78a2b760724af90"
+  },
+  "bundledArchivesVerified": 3,
+  "bundledChildrenVerified": 3,
+  "currentArchiveAdmitted": false,
+  "installedRuntimeVerified": false,
+  "shippedNodeDirectBaselinePassed": true,
+  "shippedNodeDirectSandboxPassed": true,
+  "launchGuardChecks": 9,
+  "descendantNetworkDenied": true,
+  "actualMainNetworkIsolationVerified": false,
+  "hostedReadback": {
+    "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/evidence/hosted-readback.json",
+    "bytes": 2693,
+    "sha256": "ec292c21a1ca8e9e74847772b51024e5d6c19f7976964281f55d6de83633ad8b"
+  },
+  "appLaunched": false,
+  "bundledCommandExecuted": false,
+  "wholeGoalComplete": false,
+  "evidence": [
+    {
+      "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/report.md",
+      "bytes": 1506,
+      "sha256": "b27e380745b8a8405177e1f02be8c904c7e68119af0f83beb78a2b760724af90"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/evidence/current-bundled-inputs.json",
+      "bytes": 9787,
+      "sha256": "1610873d7f8c9d0e5b6924c033266843bef610b4a160047d9b56573fe795f8b0"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/evidence/worker-launch.json",
+      "bytes": 1342,
+      "sha256": "4780542d60c3ee98b48dd25be5f6cdaa4d1a3357565fd21d3de17f7e926fdcbf"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/evidence/direct-network-probe.json",
+      "bytes": 1786,
+      "sha256": "f0090067764cbb6d68a7d404200218b74b63884033519edc6ba170a2a9b6e383"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/evidence/standalone-network-probe.json",
+      "bytes": 1950,
+      "sha256": "d6712422fa4b11ff88de9e045cf31ed54e90cc8bf72474dd32c0a331eebdec09"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/evidence/hosted-readback.json",
+      "bytes": 2693,
+      "sha256": "ec292c21a1ca8e9e74847772b51024e5d6c19f7976964281f55d6de83633ad8b"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/evidence/bundled-worker-guard.mjs.gz",
+      "bytes": 948,
+      "sha256": "3ccf85b1eb13511aeb9f56bd01c66c5b629a6aa3413e61648bc2429f890a4a97"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/evidence/verify-bundled-release-admission.mjs.gz",
+      "bytes": 3691,
+      "sha256": "2559be7e8c4feecab6dc8299613508b3a8e2216f77205ebeb8bc283d06a0e005"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/evidence/verify-bundled-worker-exact-args.mjs.gz",
+      "bytes": 1939,
+      "sha256": "f53411d043879c1a86ece1af3b1b1442b7720fe946df8d329ae7d3248cebc905"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/evidence/verify-bundled-worker-network-staged-node.mjs.gz",
+      "bytes": 1640,
+      "sha256": "e28748bd4aa12e479d047238c193d3f3c3a7ee240450153ef8e52f6347ac08a5"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/evidence/verify-shipped-node-network-guard.mjs.gz",
+      "bytes": 1597,
+      "sha256": "3f7fc20152d5217956ebf4f82a9c144704778706858b5b939f22d1e25d1d238a"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/evidence/probe-connection.mjs.gz",
+      "bytes": 868,
+      "sha256": "143b61435ec879d9e70f30314df5fa42911da9dba47e828f982c8897736aa1fb"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/evidence/bundled-worker-no-network.sb",
+      "bytes": 44,
+      "sha256": "5c358b8d847211333e7ba22df82d84f796b5f30a41a2682209a949d783adbd08"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "tockteam-bundled-worker-launch-guard-proof/v1",
+  "directRuntimeNetworkProbe": {
+    "path": "/private/var/tmp/tockteam-bundled-review.noindex-vC8Tj4/direct-runtime-check/worker-network-guard-proof.json",
+    "bytes": 1786,
+    "sha256": "f0090067764cbb6d68a7d404200218b74b63884033519edc6ba170a2a9b6e383"
+  },
+  "workerGuard": {
+    "path": "/private/var/tmp/tockteam-bundled-review.noindex-vC8Tj4/bundled-worker-guard.mjs",
+    "bytes": 2237,
+    "sha256": "c3a64ab8a5e3b2437dbaa81a801c3d9d83bfc76bb681da9e25d59bb841002477"
+  },
+  "profile": {
+    "path": "/private/var/tmp/tockteam-bundled-review.noindex-vC8Tj4/direct-runtime-check/bundled-worker-no-network.sb",
+    "bytes": 44,
+    "sha256": "5c358b8d847211333e7ba22df82d84f796b5f30a41a2682209a949d783adbd08"
+  },
+  "node": {
+    "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+    "bytes": 121911744,
+    "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "fixtureBindingChecks": 9,
+  "fixtureSpawnArgumentsUnchanged": true,
+  "driverWrapperVerified": true,
+  "guardedChildDeniedSocket": true,
+  "guardedDescendantDeniedSocket": true,
+  "cleanupVerified": true,
+  "packageOrExtensionLaunched": false,
+  "applicationRoutingPatched": false
+}

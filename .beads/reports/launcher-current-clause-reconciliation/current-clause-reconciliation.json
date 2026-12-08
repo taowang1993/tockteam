@@ -8482,6 +8482,22 @@
       ],
       "observation": "Four reviewed command views, seven guarded actions and the Color Picker menu passed in three private installations. All 609 observed processes retired.",
       "limit": "Three bundled scenarios, hands-on Mac and iPad checks, hosted reports and normal release signing remain open."
+    },
+    "current-release-bundled-worker-confinement-preflight": {
+      "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "tier": "signed-bundled-worker-file-readback-and-first-party-confinement-fixture",
+      "status": "current-worker-identities-and-confinement-fixture-verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-bundled-worker-guard/proof.json",
+        "bytes": 4023,
+        "sha256": "6953c3a0d7528596ab0a9cb0d4c76ca5564fa3ca2ecfa44a9e03a056fa507115"
+      },
+      "clauses": [
+        128,
+        129
+      ],
+      "observation": "Three exact worker inputs matched the most recently observed build. The packaged Node and its descendant received socket denials under the worker profile.",
+      "limit": "The current installed scene still needs the exact archive binding, launcher integration and an actual app run. The wider host policy remains unverified."
     }
   },
   "clauses": [
@@ -18397,7 +18413,8 @@
         "current-private-mac-bundle-and-installer-verification",
         "current-offline-mac-stage-and-bundle-continuity",
         "current-release-headless-mac-renderer",
-        "current-release-reviewed-mac-installed-subset"
+        "current-release-reviewed-mac-installed-subset",
+        "current-release-bundled-worker-confinement-preflight"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18524,7 +18541,8 @@
         "current-private-mac-bundle-and-installer-verification",
         "current-offline-mac-stage-and-bundle-continuity",
         "current-release-headless-mac-renderer",
-        "current-release-reviewed-mac-installed-subset"
+        "current-release-reviewed-mac-installed-subset",
+        "current-release-bundled-worker-confinement-preflight"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

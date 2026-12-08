@@ -1,0 +1,79 @@
+{
+  "schema": "tockteam-selected-hosted-release-readback/v1",
+  "repository": "taowang1993/tockteam",
+  "checkedAt": "2026-12-08 10:08:55 UTC",
+  "checkedEvent": "workflow_dispatch",
+  "currentMain": "fa963e2b82b3eb514c06f22fe56c174e57b4532c",
+  "exactCandidates": [
+    {
+      "role": "release-verification",
+      "sha": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "dispatchedRuns": 0
+    },
+    {
+      "role": "prior-linux-baseline",
+      "sha": "8d528be374c2daf381e7f7def5856bd3d460b18b",
+      "dispatchedRuns": 0
+    }
+  ],
+  "currentMainRun": {
+    "id": 47980691363,
+    "conclusion": "failure",
+    "artifacts": [
+      {
+        "id": 16132617514,
+        "name": "tocklauncher-installed-linux-x64-47980691363",
+        "bytes": 300,
+        "expired": false,
+        "digest": "sha256:2476b502c6b7aeefd760f42ab83592d0d24ed677f650ce6360de0c4389b09fc8",
+        "head": "fa963e2b82b3eb514c06f22fe56c174e57b4532c"
+      },
+      {
+        "id": 16132268532,
+        "name": "tocklauncher-installed-linux-x64-diagnostics-47980691363",
+        "bytes": 18981,
+        "expired": false,
+        "digest": "sha256:03a3603d50e5a80c8c5fca1631737145739317b3da895d3eab3b930ea023be46",
+        "head": "fa963e2b82b3eb514c06f22fe56c174e57b4532c"
+      }
+    ]
+  },
+  "olderArtifactsStillListed": [
+    {
+      "id": 10543777676,
+      "name": "tocklauncher-installed-linux-x64-35337301769",
+      "bytes": 751821107,
+      "expired": false,
+      "digest": "sha256:f781fdd6fb65fe962649c762ec2e2511814a7db43ddc435d2fdb94fc4cfca66c",
+      "head": "655b25b5a001d4d758c901e9ec394f88bbea661f"
+    },
+    {
+      "id": 10545605149,
+      "name": "tocklauncher-installed-macos-arm64-35339263744",
+      "bytes": 7658,
+      "expired": false,
+      "digest": "sha256:14fb37be35f610841bfcdb325e9c551af6205e247e5994494775880fddf0163d",
+      "head": "a6326d274358413e613c62854c424cabd37b1063"
+    },
+    {
+      "id": 10544902153,
+      "name": "tocklauncher-installed-linux-x64-35339263744",
+      "bytes": 751822132,
+      "expired": false,
+      "digest": "sha256:cfe980837429028e6611d70e6327cd6595801d00d43f14354cfbb31721ff5478",
+      "head": "a6326d274358413e613c62854c424cabd37b1063"
+    },
+    {
+      "id": 10544487959,
+      "name": "tocklauncher-installed-windows-x64-35339263744",
+      "bytes": 590440128,
+      "expired": false,
+      "digest": "sha256:ababa056601ee164b7489dc1edf039b632d044b62b35105c597cfe5c71d2051e",
+      "head": "a6326d274358413e613c62854c424cabd37b1063"
+    }
+  ],
+  "priorEligibilityProof": "32f01ce59e6811c77a9e50c976c37986bf697ef2",
+  "workflowWideInventoryRetrieved": false,
+  "releaseOrDispatchPerformed": false,
+  "artifactDownloadsPerformed": false
+}
