@@ -1,0 +1,87 @@
+{
+  "schema": "tockteam-linux-installed-rehearsal/v2",
+  "currentBranch": "refs/heads/codex/raycast-linux-baseline",
+  "source": "495a46c77901858b78d5a2a5ba1c68c68d4c57e7",
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-linux-installed-rehearsal/report.md",
+    "bytes": 1044,
+    "sha256": "663aed50e67944d75013cd07fd64df952fcf35938bbb6e7d573403bc13675e3b"
+  },
+  "checks": {
+    "temporaryRoots": {
+      "red": {
+        "path": "/private/var/tmp/tockteam-linux-installed-rehearsal.noindex-4wWRDw/red.log",
+        "bytes": 2228,
+        "sha256": "6775a1874ce74b9be2f8e57f5b60edbc29d369f95a8d46f7af9b418a3ce03f9a"
+      },
+      "green": {
+        "path": "/private/var/tmp/tockteam-linux-installed-rehearsal.noindex-4wWRDw/green-packaged.log",
+        "bytes": 2615,
+        "sha256": "cd73fab5480c80f87ccf8acc8559bf3787ab473efbaceda36db91832a979e0d8"
+      },
+      "passedTests": 24,
+      "fix": "821c555d88565e4f0631c6da75806d05dc8cd431"
+    },
+    "bridgeContract": {
+      "red": {
+        "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-Va4sEz/red-contract.log",
+        "bytes": 5426,
+        "sha256": "05d352e00c854854b3fdd4c05a748ec768e9c4609979331da7056e9507e53fbe"
+      },
+      "green": {
+        "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-Va4sEz/green-contract-final.log",
+        "bytes": 2991,
+        "sha256": "07a05231e31ad028337e21274e2a2a3024af5987981e6e4633e8637f3ba1f1f1"
+      },
+      "typecheck": {
+        "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-Va4sEz/contract-typecheck-retry.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "comparison": {
+        "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-Va4sEz/preload-contract-reconciliation.json",
+        "bytes": 3557,
+        "sha256": "1517465316c1fd4339e810f107718b6721c76bbf7a64d6f78f4f49e12f238267"
+      },
+      "passedTests": 28,
+      "skippedTests": 1,
+      "keys": 56,
+      "fix": "495a46c77901858b78d5a2a5ba1c68c68d4c57e7"
+    }
+  },
+  "runs": [
+    {
+      "terminal": {
+        "path": "/private/var/tmp/tockteam-linux-installed-rehearsal.noindex-4wWRDw/terminal.json",
+        "bytes": 2079,
+        "sha256": "4d848780ecd07e7d1acba2773ead9a22733931bf19e7dd3763ce13398b8abe49"
+      },
+      "log": {
+        "path": "/private/var/tmp/tockteam-linux-installed-rehearsal.noindex-4wWRDw/container.log",
+        "bytes": 60902,
+        "sha256": "dee1949349ea0761a0ae4f90017e98dd61949de5b1d9d920ca24f450f049e975"
+      },
+      "exit": 1
+    },
+    {
+      "terminal": {
+        "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-GLPog3/terminal.json",
+        "bytes": 2056,
+        "sha256": "8af5bb1253fd7e2fbef7fb6eb0368aa3c223716ff0a6fa4ddc845b09f760f7f9"
+      },
+      "log": {
+        "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-GLPog3/container.log",
+        "bytes": 95356,
+        "sha256": "145170252b6be846184941cc9694865d3d996150d881eba63b01dae6ecef8da2"
+      },
+      "exit": 1
+    }
+  ],
+  "localInstalledBaselinePassed": false,
+  "finalRetryFinished": false,
+  "published": false,
+  "hostedDebianBaselineVerified": false,
+  "rollbackVerified": false,
+  "openLeaves": 18,
+  "wholeGoalComplete": false
+}

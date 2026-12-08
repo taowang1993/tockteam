@@ -8336,6 +8336,22 @@
       ],
       "observation": "The repository’s Actions secret list contained none of the six reviewed inputs.",
       "limit": "Normal Developer ID signing and notarization require the entries and a hosted run."
+    },
+    "linux-installed-local-baseline-495a46c7": {
+      "sourceRevision": "495a46c77901858b78d5a2a5ba1c68c68d4c57e7",
+      "tier": "local-linux-x64-rehearsal",
+      "status": "regressions-passed-installed-retry-pending",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-linux-installed-rehearsal/proof.json",
+        "bytes": 3324,
+        "sha256": "d273422061f6a50b0741d98ddb767a14eb40f5227f3c5a4d6e1da1e65a9f3d90"
+      },
+      "clauses": [
+        128,
+        129
+      ],
+      "observation": "The clean local retry at 495a46c7 is pending.",
+      "limit": "Hosted delivery and recovery using a prior package remain open."
     }
   },
   "clauses": [
@@ -18240,7 +18256,8 @@
         "hosted-linux-bootstrap-build-correction",
         "local-linux-baseline-source-build",
         "main-complete-installed-release-gate",
-        "checked-mac-release-signing-inputs"
+        "checked-mac-release-signing-inputs",
+        "linux-installed-local-baseline-495a46c7"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18358,7 +18375,8 @@
         "hosted-linux-bootstrap-build-correction",
         "local-linux-baseline-source-build",
         "main-complete-installed-release-gate",
-        "checked-mac-release-signing-inputs"
+        "checked-mac-release-signing-inputs",
+        "linux-installed-local-baseline-495a46c7"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
