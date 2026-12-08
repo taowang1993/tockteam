@@ -1,0 +1,110 @@
+{
+  "schema": "tockteam-signed-main-application-mode-proof/v1",
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "checkout": "75d895dc6b418ba96d75e45bebd97fa93d2b64db",
+  "evidenceTip": "5048c33bd2435f8ab804c8719f007632445d502b",
+  "package": {
+    "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/candidate.json",
+    "sha256": "7007847f059e2b149f67805725f542c9b345d725e69df7944ee048d4ee5c14d0",
+    "bytes": 3970
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37365509,
+    "sha256": "e50ed650b89403d7c60fb5d44801cb3ae02e6d39a063ebc49699635d68d74c0c"
+  },
+  "main": {
+    "name": "dist/main.js",
+    "sha256": "700d9094bf0b86d27971f1ef11829bd8d72e775d061fcf053c7b37ac3877eabe",
+    "bytes": 4540770
+  },
+  "contract": {
+    "path": "/Users/taowang/projects/tockteam/src/user-raycast-contract.ts",
+    "bytes": 48856,
+    "sha256": "5bc1823552a4c1093383297a403564d3740231d1c0fdba60bab99d5e7c2ba58b"
+  },
+  "fragments": {
+    "reader": {
+      "sha256": "4a1d4069d7bad9a8f6fd4958b01a28e1990a534a9fe248c03854b23f3bbcaf62",
+      "bytes": 5547,
+      "line": 36121
+    },
+    "roots": {
+      "sha256": "0e8eed0df38980130510712e0ef6abc44773303e320be5b806b6033dfce5ecc3",
+      "bytes": 678,
+      "line": 36108
+    },
+    "lookup": {
+      "sha256": "7ed0cf0f10372311828aeab5dc90a446fd2c394d96a8f87f39a968b8aa7a250f",
+      "bytes": 3078,
+      "line": 109498
+    },
+    "capture": {
+      "sha256": "f4122b201809a564933ab5ff8603ebf3417342681b6682b7de8a182067c29451",
+      "bytes": 567,
+      "line": 110176
+    },
+    "beforeShow": {
+      "sha256": "57ed04ac7e36c0ea7f9d453d75f8d3bde0dab30a68e3f9c83a495b496fab0b6e",
+      "bytes": 32,
+      "line": 110190
+    }
+  },
+  "observations": {
+    "modes": {
+      "view": "captured",
+      "noView": "captured",
+      "menuBar": "current",
+      "queries": [
+        {
+          "kind": "frontmost"
+        },
+        {
+          "kind": "frontmost",
+          "excludeProcessId": 71523
+        }
+      ],
+      "ownerWindowRequiredForView": true
+    },
+    "pendingLookup": {
+      "cancelled": true,
+      "nativePortSignalAborted": true,
+      "lateResultDelivered": false
+    },
+    "replaceCapture": {
+      "olderCaptureAborted": true,
+      "newerCaptureKept": true,
+      "lateCaptureRecorded": false
+    },
+    "inactiveProofMode": {
+      "captures": 0,
+      "deniedModes": [
+        "view",
+        "no-view",
+        "menu-bar"
+      ]
+    },
+    "wrongOwner": {
+      "wrongOwnerDenied": true,
+      "replacedWindowDenied": true,
+      "destroyedContentsDenied": true,
+      "quitDenied": true
+    }
+  },
+  "positiveCases": 5,
+  "mutationChecks": {
+    "fixedViewModeRejected": true,
+    "droppedCancellationCheckRejected": true
+  },
+  "scope": "exact packaged Main fragments and source request validation with fixture app identities",
+  "actualNativePortInvoked": false,
+  "electronLaunched": false,
+  "installedAppVerified": false,
+  "liveAcceptanceVerified": false,
+  "nativeShortcutChanged": false,
+  "fullGoalCompleted": false,
+  "coverageClauses": [
+    80,
+    84
+  ]
+}

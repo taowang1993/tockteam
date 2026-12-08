@@ -1,0 +1,57 @@
+{
+  "schema": "tockteam-current-release-signed-application-modes/v1",
+  "source": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "archiveSha256": "e50ed650b89403d7c60fb5d44801cb3ae02e6d39a063ebc49699635d68d74c0c",
+  "mainSha256": "700d9094bf0b86d27971f1ef11829bd8d72e775d061fcf053c7b37ac3877eabe",
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-current-signed-application-modes/report.md",
+    "bytes": 959,
+    "sha256": "8c04709698a8901da8125db56571e501a768e7504d87f559cbda216850cb7138"
+  },
+  "main": {
+    "path": ".beads/reports/2026-12-08-raycast-current-signed-application-modes/main-readback.json",
+    "bytes": 3197,
+    "sha256": "1c91acbee0b22695bd331c04fed03c15fae485455d096b941bd8f76841860c7b"
+  },
+  "sdk": {
+    "path": ".beads/reports/2026-12-08-raycast-current-signed-application-modes/sdk-readback.json",
+    "bytes": 2816,
+    "sha256": "5bf5961aa888109dfb9c49c2f0215caf718bef92345c6f8f91b503b4dbbf5253"
+  },
+  "scripts": [
+    {
+      "path": ".beads/reports/2026-12-08-raycast-current-signed-application-modes/verify-main-application-modes.mjs.gz",
+      "bytes": 5097,
+      "sha256": "04c12084404b4e9c24450fd81cc467a6e6a3dfbb0cb7fbe19725b69642ee42db"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-current-signed-application-modes/prepare-signed-main-lookup-fixture.mjs.gz",
+      "bytes": 581,
+      "sha256": "3eb12282d910407947f7716de382a501c02bea877abb55191ebb0faae2078d05"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-current-signed-application-modes/signed-main-lookup-fixture.mjs.gz",
+      "bytes": 3694,
+      "sha256": "b549a683f778e3c6670e989fcc7b8d786ea5edd3ac525f61796e2392c42dc443"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-current-signed-application-modes/verify-signed-sdk-application-modes.mjs.gz",
+      "bytes": 4746,
+      "sha256": "2889c7137bb3d7c10fbdce3a1c5adde6524a7af62e0b08b0b0bfb937c791890c"
+    }
+  ],
+  "clauses": [
+    80,
+    84
+  ],
+  "mainChecks": 5,
+  "regressionControls": 2,
+  "sdkModes": 3,
+  "sdkWorkersRetired": 3,
+  "fixtureApplicationPort": true,
+  "actualNativeLookupVerified": false,
+  "installedMacVerified": false,
+  "liveAcceptanceVerified": false,
+  "itemsClosed": 0,
+  "wholeGoalComplete": false
+}

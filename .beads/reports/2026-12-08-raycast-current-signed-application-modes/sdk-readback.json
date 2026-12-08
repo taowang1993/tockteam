@@ -1,0 +1,71 @@
+{
+  "schema": "tockteam-signed-sdk-main-lookup-modes/v1",
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "sourceProof": {
+    "path": "/private/var/tmp/tockteam-current-main-application-modes.noindex-Og8SN8/verified-main-application-modes.json",
+    "bytes": 3197,
+    "sha256": "1c91acbee0b22695bd331c04fed03c15fae485455d096b941bd8f76841860c7b"
+  },
+  "fixtureBinding": {
+    "path": "/private/var/tmp/tockteam-current-main-application-modes.noindex-Og8SN8/signed-main-lookup-fixture.mjs",
+    "bytes": 9264,
+    "sha256": "3c007291e1002c01c89398662f44f21a21e33e3f01667f7d81c46b4566b5c9ca"
+  },
+  "packagePins": [
+    {
+      "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "bytes": 205056,
+      "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "bytes": 788224,
+      "sha256": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    }
+  ],
+  "results": [
+    {
+      "mode": "view",
+      "result": "captured-fixture-target",
+      "sdkReads": 1,
+      "applicationMetadataInPublicFrames": false,
+      "lateReplyDiscarded": false
+    },
+    {
+      "mode": "no-view",
+      "result": "captured-fixture-target",
+      "sdkReads": 1,
+      "applicationMetadataInPublicFrames": false,
+      "lateReplyDiscarded": false
+    },
+    {
+      "mode": "menu-bar",
+      "result": "fresh-fixture-target",
+      "sdkReads": 2,
+      "applicationMetadataInPublicFrames": false,
+      "lateReplyDiscarded": true
+    }
+  ],
+  "sandboxProfile": {
+    "path": "/private/var/tmp/tockteam-bundled-review.noindex-vC8Tj4/direct-runtime-check/bundled-worker-no-network.sb",
+    "bytes": 44,
+    "sha256": "5c358b8d847211333e7ba22df82d84f796b5f30a41a2682209a949d783adbd08"
+  },
+  "workers": 3,
+  "workersRetired": 3,
+  "privateTmpRemoved": true,
+  "actualNativeHelperInvoked": false,
+  "electronLaunched": false,
+  "installedAppVerified": false,
+  "liveAcceptanceVerified": false
+}

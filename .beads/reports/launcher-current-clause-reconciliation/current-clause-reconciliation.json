@@ -8514,6 +8514,22 @@
       ],
       "observation": "Google Translate, Kaomoji Search and Can I Use passed. Their proof completes the 15 controlled installation scenarios for f0703077.",
       "limit": "Hosted installation reports, standard Mac signing, hands-on checks and live provider evidence remain open."
+    },
+    "current-release-signed-main-and-sdk-application-modes": {
+      "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "tier": "signed-main-fragments-and-packaged-sdk-with-fixture-application-port",
+      "status": "captured-view-and-current-menu-routing-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-current-signed-application-modes/proof.json",
+        "bytes": 2235,
+        "sha256": "bef4a61c1549682bc646e2fafaac4c1ef5c444090b0d6c7c5047288076e18fde"
+      },
+      "clauses": [
+        80,
+        84
+      ],
+      "observation": "View and no-view kept the captured fixture app. Menu-bar observed the newer fixture app. A canceled menu lookup discarded its late reply in both Main and SDK worker coverage.",
+      "limit": "Actual native application metadata, installed macOS capture and live acceptance remain open."
     }
   },
   "clauses": [
@@ -14307,7 +14323,8 @@
         "owned-external-selection-and-paste-native-results",
         "current-8d52-external-selection-paste-preflight",
         "current-29422-selection-paste-file-readiness",
-        "current-1b-selection-paste-file-readiness"
+        "current-1b-selection-paste-file-readiness",
+        "current-release-signed-main-and-sdk-application-modes"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -14602,7 +14619,8 @@
         "receipts": []
       },
       "otherReceipts": [
-        "signed-application-modes"
+        "signed-application-modes",
+        "current-release-signed-main-and-sdk-application-modes"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
