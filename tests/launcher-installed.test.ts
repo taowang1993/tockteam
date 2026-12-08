@@ -40,10 +40,12 @@ import {
 import {
   assertPackageParity,
   installerBuildPlan,
+  linuxDebInstallArgs,
   macApplicationLaunchArgs,
   macMainProcessPids,
   recoverDebTransition,
   runProcess as runInstalledProcess,
+  verifyWorkbenchSetting,
   withInstalledSession,
   withMacApplicationRegistration,
   writeInstalledSmokeDiagnostics,
@@ -112,7 +114,8 @@ test('TockTeam exposes an executable installed-artifact smoke and audit', () => 
   assert.match(installedSmoke, /--enable-logging=stderr/u)
   assert.match(installedSmoke, /--disable-gpu/u, 'Linux installed smoke must avoid hosted-runner GPU initialization')
   assert.match(installedSmoke, /> echo tockteam-installed-smoke/u, 'Windows terminal policy evidence must use a valid inert command query')
-  assert.ok(installedSmoke.indexOf('const appImageEvidence = await runLinuxAppImageSmoke(appImage, artifact)') < installedSmoke.indexOf("await dpkg(['--install', deb])"))
+  const appImageSmoke = installedSmoke.indexOf('const appImageEvidence = await runLinuxAppImageSmoke(appImage, artifact)')
+  assert.ok(appImageSmoke >= 0 && appImageSmoke < installedSmoke.indexOf('await installDeb(deb)'))
   assert.match(installedSmoke, /sha256/u)
   assert.match(mainSource, /process\.stderr\.write/u)
   assert.match(mainSource, /resolveTrustedLauncherOsExecutable/u)
@@ -265,6 +268,32 @@ test('macOS installed smoke balances temporary Launch Services registration', as
   calls.length = 0
   await assert.rejects(withMacApplicationRegistration(app, async () => { throw new Error('verification failed') }, run), /verification failed/u)
   assert.deepEqual(calls.at(-1)?.[1], ['-u', app])
+})
+
+test('Linux deb install includes the generated changelog when Debian excludes documentation', () => {
+  assert.deepEqual(linuxDebInstallArgs('/tmp/older TockTeam.deb', 'tockteam-desktop'), [
+    '--path-include=/usr/share/doc/tockteam-desktop/changelog.gz',
+    '--install',
+    '/tmp/older TockTeam.deb',
+  ])
+})
+
+test('Linux deb rollback can save and recover a setting from an untouched profile', async () => {
+  let storedValue: number | null = null
+  const workbench = {
+    async evaluate(script: string) {
+      if (script.includes('updateSetting(')) {
+        assert.match(script, /updateSetting\("searchEngine\.fuzziness", 0\.6\)/u)
+        storedValue = 0.6
+        return
+      }
+      assert.match(script, /getSnapshot\(\)/u)
+      return storedValue
+    },
+  }
+  assert.equal(await verifyWorkbenchSetting(workbench, 'searchEngine.fuzziness', 0.6, true), 0.6)
+  assert.equal(await verifyWorkbenchSetting(workbench, 'searchEngine.fuzziness', 0.6), 0.6)
+  await assert.rejects(verifyWorkbenchSetting(workbench, 'searchEngine.fuzziness', 0.6, true), /must change/u)
 })
 
 test('Linux deb recovery reinstalls and validates the preserved prior artifact', async () => {

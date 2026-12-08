@@ -519,6 +519,12 @@ export function macMainProcessPids(output, executable) {
   }))
 }
 
+export function linuxDebInstallArgs(artifact, packageName) {
+  // Debian containers can exclude documentation during unpacking. Keep the
+  // package's generated changelog so its checksum can still be verified.
+  return [`--path-include=/usr/share/doc/${packageName}/changelog.gz`, '--install', artifact]
+}
+
 export async function recoverDebTransition({ candidate, prior, install, validatePrior, validateCandidate, validateRecovery }) {
   await install(prior)
   await validatePrior?.()
@@ -605,6 +611,19 @@ export function assertPackageParity(expected, actual) {
   assert.deepEqual(actual.extraResources.roots, expected.extraResources.roots, 'installed extra-resource roots drifted')
 }
 
+export async function verifyWorkbenchSetting(workbench, key, expected, write = false) {
+  const read = () => workbench.evaluate(`(async () => (await window.dshDesktop?.launcher?.settings?.getSnapshot())?.values?.[${JSON.stringify(key)}] ?? null)()`)
+  if (write) {
+    const initial = await read()
+    assert.ok(initial === null || Number.isFinite(initial), 'the prior deb stored setting must be numeric when present')
+    assert.notEqual(initial, expected, 'the prior deb setting must change before testing recovery')
+    await workbench.evaluate(`(async () => await window.dshDesktop.launcher.settings.updateSetting(${JSON.stringify(key)}, ${JSON.stringify(expected)}))()`)
+  }
+  const value = write ? await waitFor(read, value => value === expected) : await read()
+  assert.deepEqual(value, expected)
+  return value
+}
+
 async function checkPersistedSetting(executable, userData, target, key, expected, installRoot, { write = false } = {}) {
   const port = await freePort()
   const launched = await launchPackaged(
@@ -616,15 +635,7 @@ async function checkPersistedSetting(executable, userData, target, key, expected
   )
   return await withInstalledSession({ launched }, async session => {
     const workbench = session.launched.workbench
-    const read = () => workbench.evaluate(`(async () => (await window.dshDesktop?.launcher?.settings?.getSnapshot())?.values?.[${JSON.stringify(key)}] ?? null)()`)
-    if (write) {
-      const initial = await read()
-      assert.equal(typeof initial, 'number', 'the prior deb must expose the original numeric setting')
-      assert.notEqual(initial, expected, 'the prior deb setting must change before testing recovery')
-      await workbench.evaluate(`(async () => await window.dshDesktop.launcher.settings.updateSetting(${JSON.stringify(key)}, ${JSON.stringify(expected)}))()`)
-    }
-    const value = write ? await waitFor(read, value => value === expected) : await read()
-    assert.deepEqual(value, expected)
+    const value = await verifyWorkbenchSetting(workbench, key, expected, write)
     await session.launched.launcher.evaluate('(async () => await window.tockteamLauncher?.dismiss())()')
     return Object.freeze({ processTreesGone: true, restored: value, runtimeReady: await workbench.evaluate('(async () => (await window.dshDesktop?.getRuntimeSnapshot())?.status)()') })
   }, session => closeInstalledSession(session, executable, installRoot))
@@ -929,6 +940,7 @@ async function runNonMacInstalledSmoke(artifact) {
     const installRoot = join('/opt', contract.identity.productName)
     assert.equal(existsSync(installRoot), false, 'Linux deb install root already exists on the disposable runner')
     const dpkg = async args => await runProcess('/usr/bin/sudo', ['-n', '/usr/bin/dpkg', ...args], { disposableRoot: artifact.rootPath, timeoutMs: 600_000 })
+    const installDeb = async path => { await dpkg(linuxDebInstallArgs(path, packageName)) }
     const dpkgQuery = async args => await runProcess('/usr/bin/dpkg-query', args, { disposableRoot: artifact.rootPath })
     const queryInstalledField = async field => {
       try { return (await dpkgQuery([`--showformat=${field}`, '--show', packageName])).stdout.trim() } catch { return undefined }
@@ -987,7 +999,7 @@ async function runNonMacInstalledSmoke(artifact) {
         const controlledFailure = await recoverDebTransition({
           candidate: deb,
           prior: configuredPriorDeb,
-          install: async packageArtifact => { await dpkg(['--install', packageArtifact]) },
+          install: installDeb,
           validatePrior: async () => {
             // The older package comes from a successful run of its own release gate.
             priorPayload = await inspectPriorInstall()
@@ -1016,7 +1028,7 @@ async function runNonMacInstalledSmoke(artifact) {
           recovered: Object.freeze({ ...recoveredPayload, settings: recoveredSettings }),
         })
       }
-      await dpkg(['--install', deb])
+      await installDeb(deb)
       assert.equal(await installedStatus(), 'install ok installed', 'Linux deb package is not configured')
       assert.equal(await installedVersion(), packageVersion, 'Linux deb package registration/version mismatch')
       installedInventory = await inspectPackage(installRoot, artifact.target)
@@ -1028,7 +1040,7 @@ async function runNonMacInstalledSmoke(artifact) {
         await session.launched.workbench.evaluate(`(async () => await window.dshDesktop?.launcher?.settings?.updateSetting('searchEngine.fuzziness', ${String(persistedValue)}))()`)
       }, session => closeInstalledSession(session, installedInventory.executable, installRoot))
       debProcessTreesGone = true
-      await dpkg(['--install', deb])
+      await installDeb(deb)
       assert.equal(await installedStatus(), 'install ok installed', 'Linux deb reinstall is not configured')
       assert.equal(await installedVersion(), packageVersion, 'Linux deb reinstall/version mismatch')
       reinstalledInventory = await inspectPackage(installRoot, artifact.target)
