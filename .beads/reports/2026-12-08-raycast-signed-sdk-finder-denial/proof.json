@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "releaseRuntimeRevision": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "date": "2026-12-08T14:31:46.305Z",
+  "clauses": [
+    81
+  ],
+  "actualMacOsStatus": -1744,
+  "actualMacOsPermissionQueries": 1,
+  "classifiedFinderPermissionDenial": "would-require-consent",
+  "packagedSdkError": "macOS Automation permission is required for Finder selection",
+  "packagedSdkObservedExpectedRefusal": true,
+  "staleTargetStoppedBeforePermission": true,
+  "actualPositiveFinderSelection": false,
+  "actualReveal": false,
+  "appleEventsSent": 0,
+  "macOsPromptRequested": false,
+  "bothDirectBackgroundJobsRetired": true,
+  "sdkWorkerRetired": true,
+  "failedFixtureAttempts": [
+    "capture-stopped-before-permission",
+    "nested-native-identity-lookup-timed-out"
+  ],
+  "temporarySourceExportsRemoved": 3,
+  "liveFinderAcceptanceComplete": false,
+  "openItems": 18,
+  "liveItems": 13,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "report.md": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-finder-denial/report.md",
+      "bytes": 1588,
+      "sha256": "9dcd69cff6a169b3677cfa0560461cc5881a34cb9c899d6d1e3bf0df55180aa8"
+    },
+    "evidence/direct-job-observations.json": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-finder-denial/evidence/direct-job-observations.json",
+      "bytes": 514,
+      "sha256": "3079af47580ddfb4002ad91cf6e37dbb3227b9cef48a52d9a3c7a0910331323f"
+    },
+    "evidence/finder-preflight-fixture.m": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-finder-denial/evidence/finder-preflight-fixture.m",
+      "bytes": 5117,
+      "sha256": "1dc55a397d93d9e95e6ddd82b1f1b7b52c464b3285a2d5827d0a1373fd551afa"
+    },
+    "evidence/finder-preflight-observation.json": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-finder-denial/evidence/finder-preflight-observation.json",
+      "bytes": 295,
+      "sha256": "0b6a1e48bdf016b3d5ed6d95134d6d552a4a427d527831e021cbd0a07bf93580"
+    },
+    "evidence/finder-sdk-permission-receipt.json": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-finder-denial/evidence/finder-sdk-permission-receipt.json",
+      "bytes": 3449,
+      "sha256": "83e7f70c2a4955e2554733a40fe0fba87c2dfb72c890650d253df234f2c3710e"
+    },
+    "evidence/initial-capture.stderr": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-finder-denial/evidence/initial-capture.stderr",
+      "bytes": 431,
+      "sha256": "043d425e222a7104e7d77d90ab677dc7a864bd7e9787292cc9432a52b6e8a4cf"
+    },
+    "evidence/native-symbols.txt": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-finder-denial/evidence/native-symbols.txt",
+      "bytes": 1252,
+      "sha256": "dd20cae67266c06fe18ec85450376c314f17696b437654713378b8fe8b3318c8"
+    },
+    "evidence/native-terminal-state.txt": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-finder-denial/evidence/native-terminal-state.txt",
+      "bytes": 818,
+      "sha256": "1b711f5633025d890285486553744adb0ffdd5251c25aa26796f7089cc9e6018"
+    },
+    "evidence/nested-capture-timeout.stderr": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-finder-denial/evidence/nested-capture-timeout.stderr",
+      "bytes": 1741,
+      "sha256": "7b1f1df78e92071efc0511f1dafc9003caf9344c8f3e4401f7f389e478620387"
+    },
+    "evidence/scratch-cleanup.json": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-finder-denial/evidence/scratch-cleanup.json",
+      "bytes": 350,
+      "sha256": "107dfc0d1989d366526cccaed28e0d8499f496f3a914f9a8b6cbaec64a5d2ae8"
+    },
+    "evidence/sdk-terminal-state.txt": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-finder-denial/evidence/sdk-terminal-state.txt",
+      "bytes": 898,
+      "sha256": "5d1bc368cd2833843e5e3ec6bdd2f16cf50ff55f6aebc2405438caf4578417a7"
+    },
+    "evidence/verify-finder-sdk.mjs": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-finder-denial/evidence/verify-finder-sdk.mjs",
+      "bytes": 14845,
+      "sha256": "08fb729e45b5b13f9b33eadaec7cfe9deb6f8b3a4244078b0b0bab4c9a4c272f"
+    }
+  }
+}

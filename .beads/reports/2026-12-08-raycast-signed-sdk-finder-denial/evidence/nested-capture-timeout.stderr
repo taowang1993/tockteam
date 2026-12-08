@@ -1,0 +1,30 @@
+node:internal/child_process:1160
+    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
+                   ^
+
+<ref *1> Error: spawnSync /private/var/tmp/tockteam-signed-sdk-finder-retry.noindex-sXzdg3/finder-preflight-fixture ETIMEDOUT
+    at Object.spawnSync (node:internal/child_process:1160:20)
+    at spawnSync (node:child_process:928:24)
+    at execFileSync (node:child_process:971:15)
+    at nativeRead (file:///private/var/tmp/tockteam-signed-sdk-finder-retry.noindex-sXzdg3/verify-finder-sdk.mjs:94:18)
+    at query (file:///private/var/tmp/tockteam-signed-sdk-finder-retry.noindex-sXzdg3/verify-finder-sdk.mjs:117:26)
+    at file:///private/var/tmp/tockteam-signed-sdk-finder-retry.noindex-sXzdg3/source/src/user-raycast-selected-text.ts:56:140
+    at file:///private/var/tmp/tockteam-signed-sdk-finder-retry.noindex-sXzdg3/source/src/user-raycast-selected-text.ts:51:26
+    at async target (file:///private/var/tmp/tockteam-signed-sdk-finder-retry.noindex-sXzdg3/source/src/user-raycast-selected-text.ts:58:19)
+    at async Object.capture (file:///private/var/tmp/tockteam-signed-sdk-finder-retry.noindex-sXzdg3/source/src/user-raycast-selected-text.ts:87:26)
+    at async file:///private/var/tmp/tockteam-signed-sdk-finder-retry.noindex-sXzdg3/verify-finder-sdk.mjs:215:3 {
+  errno: -60,
+  code: 'ETIMEDOUT',
+  syscall: 'spawnSync /private/var/tmp/tockteam-signed-sdk-finder-retry.noindex-sXzdg3/finder-preflight-fixture',
+  path: '/private/var/tmp/tockteam-signed-sdk-finder-retry.noindex-sXzdg3/finder-preflight-fixture',
+  spawnargs: [ '--target' ],
+  error: [Circular *1],
+  status: null,
+  signal: 'SIGTERM',
+  output: [ null, '', '' ],
+  pid: 12977,
+  stdout: '',
+  stderr: ''
+}
+
+Node.js v24.20.0

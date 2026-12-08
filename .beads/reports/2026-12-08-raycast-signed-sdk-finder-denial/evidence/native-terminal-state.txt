@@ -1,0 +1,21 @@
+{
+	"StandardOutPath" = "/private/var/tmp/tockteam-signed-sdk-finder-bridge.noindex-BOQLOq/native.stdout";
+	"LimitLoadToSessionType" = "Aqua";
+	"StandardErrorPath" = "/private/var/tmp/tockteam-signed-sdk-finder-bridge.noindex-BOQLOq/native.stderr";
+	"Label" = "local.tockteam.finder-native-proof.BOQLOq";
+	"OnDemand" = false;
+	"LastExitStatus" = 0;
+	"Program" = "/usr/bin/env";
+	"ProgramArguments" = (
+		"/usr/bin/env";
+		"-i";
+		"HOME=/Users/taowang";
+		"USER=taowang";
+		"LOGNAME=taowang";
+		"PATH=/usr/bin:/bin:/usr/sbin:/sbin";
+		"LC_ALL=C";
+		"TMPDIR=/private/var/tmp/tockteam-signed-sdk-finder-bridge.noindex-BOQLOq/runtime-tmp";
+		"/private/var/tmp/tockteam-signed-sdk-finder-bridge.noindex-BOQLOq/finder-preflight-fixture";
+		"/private/var/tmp/tockteam-signed-sdk-finder-bridge.noindex-BOQLOq/exchange";
+	);
+};

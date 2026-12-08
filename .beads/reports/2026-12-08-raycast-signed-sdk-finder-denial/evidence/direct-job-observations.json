@@ -1,0 +1,17 @@
+{
+  "targetResolved": true,
+  "targetIdentityValidatedAndOmittedFromReport": true,
+  "nativeObservation": {
+    "staleIdentityRefusedBeforePermission": true,
+    "systemStatus": -1744,
+    "permissionCalls": 1,
+    "sameFinderProcess": true,
+    "classification": "would-require-consent",
+    "finderReaderStatus": "permission",
+    "sendAttemptsTrapped": 0,
+    "askUserIfNeeded": false,
+    "targetAvailable": true
+  },
+  "nativeJobRemovedAfterSuccessfulExit": true,
+  "sdkJobRemovedAfterSuccessfulExit": true
+}

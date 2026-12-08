@@ -8577,6 +8577,21 @@
       ],
       "observation": "The pinned release archive routine and macOS extraction returned an identical signed application bundle, preserving file content, permissions, and symlink targets.",
       "limit": "Developer ID, notarization, hosted release and live acceptance remain open."
+    },
+    "f070-signed-sdk-finder-automation-refusal": {
+      "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "tier": "signed-sdk-production-finder-gate-background-test",
+      "status": "verified-bounded-permission-refusal",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-signed-sdk-finder-denial/proof.json",
+        "sha256": "6d193a8e0194963240c4d60be3a9c154fda2849de9a181438ccd19bd7566845b",
+        "bytes": 4153
+      },
+      "clauses": [
+        81
+      ],
+      "observation": "The actual no-prompt Finder Automation refusal reached the packaged SDK through the production manager and reader when the direct native test fixture used the current Finder identity.",
+      "limit": "Live Finder selection and Reveal remain open."
     }
   },
   "clauses": [
@@ -14460,7 +14475,8 @@
         "e52-native-paste-permission-preflight",
         "current-1b-finder-file-readiness",
         "current-1b-selection-paste-file-readiness",
-        "f070-signed-sdk-selection-permission-refusal"
+        "f070-signed-sdk-selection-permission-refusal",
+        "f070-signed-sdk-finder-automation-refusal"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -24270,6 +24286,20 @@
       "developerIdSigningVerified": false,
       "notarizationVerified": false,
       "installedAcceptance": false,
+      "wholeGoalComplete": false
+    },
+    "signedSdkFinderDenialF070": {
+      "product": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-signed-sdk-finder-denial/proof.json",
+        "sha256": "6d193a8e0194963240c4d60be3a9c154fda2849de9a181438ccd19bd7566845b",
+        "bytes": 4153
+      },
+      "actualMacOsStatus": -1744,
+      "packagedSdkObservedExpectedRefusal": true,
+      "nativeNoPrompt": true,
+      "positiveFinderSelectionVerified": false,
+      "revealVerified": false,
       "wholeGoalComplete": false
     }
   },
