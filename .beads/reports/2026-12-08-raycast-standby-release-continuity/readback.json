@@ -1,0 +1,265 @@
+{
+  "schema": "tockteam-acceptance-release-runtime-continuity/v1",
+  "base": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "checkout": "75d895dc6b418ba96d75e45bebd97fa93d2b64db",
+  "evidenceTip": "3db67a927c7003b8c516015e06aa86d62e92276a",
+  "sourceApps": {
+    "standby": {
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/baseline-package.json",
+        "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97",
+        "bytes": 4058
+      },
+      "archive": {
+        "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+        "bytes": 37365509,
+        "sha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+        "headerSha256": "63bb564e60589dde8c998f7051cef81a76e1577242bb49d2653260b45215e08b"
+      },
+      "bundle": {
+        "schemaVersion": 1,
+        "sha256": "8d2cf933ef3a01fdc9f3b91b183c35f4df9a004510987b0a2348b5a8807b2c98",
+        "files": 233158,
+        "directories": 41012,
+        "symlinks": 18845,
+        "bytes": 3102564789
+      }
+    },
+    "candidate": {
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/candidate.json",
+        "sha256": "7007847f059e2b149f67805725f542c9b345d725e69df7944ee048d4ee5c14d0",
+        "bytes": 3970
+      },
+      "archive": {
+        "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+        "bytes": 37365509,
+        "sha256": "e50ed650b89403d7c60fb5d44801cb3ae02e6d39a063ebc49699635d68d74c0c"
+      },
+      "bundle": {
+        "schemaVersion": 1,
+        "sha256": "a9cae8139a342d9aa34fef0cc12af362608391444ed1990f4e961943db0e22fb",
+        "files": 233158,
+        "directories": 41012,
+        "symlinks": 18845,
+        "bytes": 3102564789
+      }
+    }
+  },
+  "signedBundleEntries": 293015,
+  "checkedArchiveMembers": 3896,
+  "changedEntries": [
+    "Contents/Info.plist",
+    "Contents/MacOS/TockTeam Desktop",
+    "Contents/Resources/app.asar",
+    "Contents/Resources/dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+    "Contents/_CodeSignature/CodeResources"
+  ],
+  "changedArchiveMembers": [
+    "dist/launcher.css",
+    "dist/splash.html"
+  ],
+  "executable": {
+    "unsignedPrefixBytes": 33552,
+    "unsignedPrefixSha256": "46fa9ee5c169fe7b9537c669a77b0dd3b6e63d63acad9aad7c148d1883f8b3cd",
+    "signatureRegionBytes": 18368
+  },
+  "otherPlistFieldsMatch": true,
+  "payloadVersionLabels": [
+    {
+      "path": "dist/launcher.css",
+      "fromArchive": true,
+      "offset": 1512036,
+      "before": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+      "after": "ce68dacb58d3f82e145a9d57a4b58f58e296362a805df95b25a4c572aa5f3411",
+      "fromVersion": "0.18.7",
+      "toVersion": "0.18.9",
+      "selector": ".katex-version:after"
+    },
+    {
+      "path": "dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+      "fromArchive": false,
+      "offset": 1888926,
+      "before": "31c47b659ce8c9d990673443de94140926495553c01bf581fce70a95d0be36f0",
+      "after": "ab9b7ad5f2bec419c596564eef5ae644443a774aec02a94dc8c1e4b6af004d66",
+      "fromVersion": "0.18.7",
+      "toVersion": "0.18.9",
+      "selector": ".katex-version:after"
+    },
+    {
+      "path": "dist/splash.html",
+      "fromArchive": true,
+      "offset": 1483344,
+      "before": "add105dc29bbe2081d5d7f316dd289ed77c9a14c465412de702988b9e4e0341d",
+      "after": "45b11cf9716e50cd7dcdb6e5d2ea1939087183c63f53937f9db743ba33e09026",
+      "fromVersion": "0.18.7",
+      "toVersion": "0.18.9",
+      "selector": ".katex-version:after"
+    }
+  ],
+  "signaturesVerified": true,
+  "priorAcceptance": {
+    "path": ".beads/reports/2026-12-05-raycast-current-acceptance-handoff/proof.json",
+    "sha256": "f1d0b3d0eec051a2bc750f2582798e8e7aea0e94fe9c27e04b1ce7d7bcfa3349",
+    "bytes": 18864
+  },
+  "latestIpadStage": {
+    "path": ".beads/reports/2026-12-08-raycast-ipad-standby-replacement/proof.json",
+    "sha256": "5077cd3f2d30f23c8ef6184e439140d13853b759d40bca23e30b0284afca1cb9",
+    "bytes": 3420
+  },
+  "latestMacStandby": {
+    "path": ".beads/reports/2026-12-08-raycast-mac-standbys-and-signing-metadata/proof.json",
+    "sha256": "840c1e55f62b279a721d67231ba271c2b9f451e030120dfcd43e78ba95cfd147",
+    "bytes": 6570
+  },
+  "renderer": {
+    "path": ".beads/reports/2026-12-08-raycast-release-renderer/proof.json",
+    "sha256": "aa5de3984315b58501ed15f82280b1ccce5ca369a37fcb7a336fc845adfab3ae",
+    "bytes": 3744
+  },
+  "installed": {
+    "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/proof.json",
+    "sha256": "df01cf19500229e8b5a3437c06ace76a8c1dca884e6479ff88c7da0aab8ac77d",
+    "bytes": 12277
+  },
+  "groups": [
+    {
+      "title": "iPad Date, Confirmation and Pickers",
+      "stateKey": "currentCombinedIpadFocus1BStandby",
+      "issues": [
+        "tockteam-qwzg.8.2.15",
+        "tockteam-qwzg.8.3.5",
+        "tockteam-qwzg.8.3.6.5",
+        "tockteam-qwzg.8.3.6.6"
+      ],
+      "phase": "file-verified-unclaimed",
+      "binding": {
+        "path": "/private/var/tmp/tockteam-ipad-resume-1b.noindex-wLv2w0/verified-stage.json",
+        "bytes": 6603,
+        "sha256": "0caf5007a1e8ca5fdc262d5943c1938a6e7d9a1eaccbbbc26dd68dafb8db4031"
+      },
+      "stagedProduct": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "liveObservationRecorded": false
+    },
+    {
+      "title": "iPad Native Menu",
+      "stateKey": "currentNativeMenuSidecar1BStandby",
+      "issues": [
+        "tockteam-qwzg.8.14.2.1"
+      ],
+      "phase": "file-verified-unclaimed",
+      "binding": {
+        "path": "/private/var/tmp/tockteam-sidecar-menu-1b.noindex-7pQAf9/staged-menu-copy.json",
+        "bytes": 3056,
+        "sha256": "414746a646bd39594a77ec31737b5241c25300bd8bca6abeac0d943b46e568ad"
+      },
+      "stagedProduct": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "liveObservationRecorded": false
+    },
+    {
+      "title": "Mac Preferences and Search Fallback",
+      "stateKey": "currentPreferencesFallback1BStandby",
+      "issues": [
+        "tockteam-qwzg.8.2.18",
+        "tockteam-qwzg.8.2.20",
+        "tockteam-qwzg.8.13.9.1"
+      ],
+      "phase": "standby-file-check-passed",
+      "binding": {
+        "path": "/private/var/tmp/tockteam-mac-standby-revalidation.noindex-epxDpi/preferences/runner-binding.json",
+        "bytes": 12535,
+        "sha256": "e6ac3ffc238349f927bf96a0102b31f377ab21bd05da965c5f4da6af95b0fe38"
+      },
+      "stagedProduct": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "liveObservationRecorded": false
+    },
+    {
+      "title": "Actions Search on an Extended Display",
+      "stateKey": "currentActionsKeyboardGuardedLaunch",
+      "issues": [
+        "tockteam-qwzg.8.9.31"
+      ],
+      "phase": "signed-copy-and-profile-verified-unclaimed",
+      "binding": {
+        "path": "/private/var/tmp/tockteam-mac-standby-revalidation.noindex-epxDpi/actions-keyboard-prepared-installation-config.json",
+        "bytes": 6359,
+        "sha256": "032d56355c59990a771adc8ebbd0348e6feca045e3937b603763ac8a49990bb0"
+      },
+      "stagedProduct": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "liveObservationRecorded": false
+    },
+    {
+      "title": "Mac Command Links",
+      "stateKey": "currentCommandLinksOnDemand1B",
+      "issues": [
+        "tockteam-qwzg.8.13.10"
+      ],
+      "phase": "signed-copy-rehearsal-verified",
+      "binding": {
+        "path": "/private/var/tmp/tockteam-command-links-warning.noindex-HcFrpd/file-check-px6Inf/file-readiness.json",
+        "bytes": 1620,
+        "sha256": "3c33484eacdec7355be5b0c308140fc1e42f420a427bf7729547fee92d26f264"
+      },
+      "stagedProduct": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "liveObservationRecorded": false
+    },
+    {
+      "title": "Mac Finder Selection and Reveal",
+      "stateKey": "currentFinderOnDemand1B",
+      "issues": [
+        "tockteam-qwzg.8.34"
+      ],
+      "phase": "file-check-passed-live-approval-pending",
+      "binding": {
+        "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/current-native-kit-inputs.json",
+        "bytes": 10093,
+        "sha256": "657f4783190b0752a488d94729189387b781471a9e689e1f33b4fe52f2009dac"
+      },
+      "stagedProduct": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "liveObservationRecorded": false
+    },
+    {
+      "title": "Mac Selected Text and Paste",
+      "stateKey": "currentExternalOnDemand1B",
+      "issues": [
+        "tockteam-qwzg.8.33",
+        "tockteam-qwzg.8.35"
+      ],
+      "phase": "file-check-passed-live-approval-pending",
+      "binding": {
+        "path": "/private/var/tmp/tockteam-native-current-1b.noindex-kiB6h1/rebuilt-native-kits.json",
+        "bytes": 1598,
+        "sha256": "5c25d49c50cf9190ef585e57061e1a834fb67c08bc45264d8d3c5ed271c446d9"
+      },
+      "stagedProduct": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "liveObservationRecorded": false
+    }
+  ],
+  "carriedForward": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "acceptedMenuReceipt": "d3140774",
+  "acceptedPreferencesPrepared": true,
+  "appsLaunched": 0,
+  "appsCopied": 0,
+  "liveChecksCompleted": 0,
+  "liveChecksRemaining": 13,
+  "openItems": 18,
+  "hostedAcceptanceVerified": false,
+  "normalSigningVerified": false,
+  "wholeGoalComplete": false
+}

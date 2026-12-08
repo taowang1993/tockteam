@@ -1,0 +1,38 @@
+{
+  "schema": "tockteam-standby-release-continuity-proof/v1",
+  "base": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-standby-release-continuity/report.md",
+    "bytes": 2132,
+    "sha256": "39a09fd1c236b322a60acd492dc24b97408e6e4eeaf4dfbdc3be9ef102522a41"
+  },
+  "readback": {
+    "path": ".beads/reports/2026-12-08-raycast-standby-release-continuity/readback.json",
+    "bytes": 9786,
+    "sha256": "0ccd5da5f45468133daefb85a3ab794388aebd6771f55ae2ee89d76e9de4f3fa"
+  },
+  "verifier": {
+    "path": ".beads/reports/2026-12-08-raycast-standby-release-continuity/verify-acceptance-runtime-continuity.mjs.gz",
+    "bytes": 4781,
+    "sha256": "88fb22fb731920bfff41eb48d672c812b70e21998f5984b37fc54437bea5ff95"
+  },
+  "priorAcceptance": {
+    "path": ".beads/reports/2026-12-05-raycast-current-acceptance-handoff/proof.json",
+    "bytes": 18864,
+    "sha256": "f1d0b3d0eec051a2bc750f2582798e8e7aea0e94fe9c27e04b1ce7d7bcfa3349"
+  },
+  "localReleaseIndex": {
+    "path": ".beads/reports/2026-12-08-raycast-local-release-index/proof.json",
+    "bytes": 5330,
+    "sha256": "6921a652e58e95b910c91465f4a9cbccd1ed11706500c61f48fafae7cbff3a1b"
+  },
+  "liveChecks": 13,
+  "openItems": 18,
+  "launches": 0,
+  "itemsClosed": 0,
+  "liveMacVerified": false,
+  "liveIpadVerified": false,
+  "hostedVerified": false,
+  "wholeGoalComplete": false
+}
