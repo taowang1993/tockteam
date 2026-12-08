@@ -1,10 +1,38 @@
 import assert from 'node:assert/strict'
-import { existsSync, mkdtempSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { test } from 'node:test'
 import { buildTailwindCss } from '../scripts/tailwind.mjs'
+
+test('shared Tailwind CSS includes the editor styles with only the root workspace install', async () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+  const fixture = mkdtempSync(join(tmpdir(), 'tocktutor-tailwind-root.noindex-'))
+  const skins = join('plugins', 'skins')
+  const css = join(skins, 'src', 'client', 'tailwind.css')
+  const workbench = join('plugins', 'tocktutor', 'packages', 'tockteam-tocktutor-workbench')
+  try {
+    for (const file of ['package.json', join(skins, 'package.json'), join(workbench, 'package.json'), css]) {
+      mkdirSync(dirname(join(fixture, file)), { recursive: true })
+      copyFileSync(join(root, file), join(fixture, file))
+    }
+    for (const directory of ['node_modules', join(skins, 'node_modules')]) {
+      symlinkSync(join(root, directory), join(fixture, directory), 'junction')
+    }
+    assert.equal(existsSync(join(fixture, workbench, 'node_modules')), false)
+
+    const dependencies: string[] = []
+    const compiled = await buildTailwindCss(fixture, [], event => {
+      if (event.kind === 'dependency') dependencies.push(event.path)
+    })
+
+    assert.ok(dependencies.some(path => /[/\\]@milkdown[/\\]crepe[/\\]lib[/\\]theme[/\\]common[/\\]style\.css$/u.test(path)))
+    assert.ok(compiled.includes('url(data:font/'), 'the compiled editor fonts are embedded')
+  } finally {
+    rmSync(fixture, { recursive: true, force: true })
+  }
+})
 
 test('private palette CSS exposes its observed inputs without changing the stylesheet', async () => {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..')
