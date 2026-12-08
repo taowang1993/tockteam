@@ -1,0 +1,48 @@
+{
+  "archive": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+  "archiveSha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+  "signedRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "published": false,
+  "releaseRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "stylesheets": {
+    "versionChangedFrom": "0.18.7",
+    "versionChangedTo": "0.18.9",
+    "changes": [
+      {
+        "path": "launcher.css",
+        "installed": "dist/launcher.css",
+        "baseline": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+        "current": "ce68dacb58d3f82e145a9d57a4b58f58e296362a805df95b25a4c572aa5f3411",
+        "changedBytes": 1,
+        "firstDifference": 1512036
+      },
+      {
+        "path": "plugins/skins/client.js",
+        "installed": "dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+        "baseline": "31c47b659ce8c9d990673443de94140926495553c01bf581fce70a95d0be36f0",
+        "current": "ab9b7ad5f2bec419c596564eef5ae644443a774aec02a94dc8c1e4b6af004d66",
+        "changedBytes": 1,
+        "firstDifference": 1888926
+      },
+      {
+        "path": "splash.html",
+        "installed": "dist/splash.html",
+        "baseline": "add105dc29bbe2081d5d7f316dd289ed77c9a14c465412de702988b9e4e0341d",
+        "current": "45b11cf9716e50cd7dcdb6e5d2ea1939087183c63f53937f9db743ba33e09026",
+        "changedBytes": 1,
+        "firstDifference": 1483344
+      }
+    ]
+  },
+  "priorComparison": {
+    "baselineSource": "495a46c77901858b78d5a2a5ba1c68c68d4c57e7",
+    "inputs": [
+      "/private/var/tmp/tockteam-linux-installed-retry.noindex-NBWvpO/report.json",
+      "/private/var/tmp/tockteam-release-linux-install.noindex-Ac2AYc/report.json"
+    ],
+    "contractsEqual": true,
+    "assets": 66,
+    "preloadKeys": 56,
+    "actualRollbackVerified": false
+  }
+}

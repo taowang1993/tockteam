@@ -1,0 +1,14 @@
+{
+  "phase": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-current-release-checkout-controls-hjJrOU/session.json",
+  "sha256": "496370811c1581c842af28274fd441001f7a64c97cf641dfce782b29da0e356e",
+  "staleSupervisorPinRejected": true,
+  "actualSupervisorSha256": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd",
+  "testsLaunched": false,
+  "retiredActors": 9,
+  "privateTmp": {
+    "path": "/private/var/tmp/tockteam-artwork-release-phase.noindex-DQDMDP",
+    "device": 16777234,
+    "inode": 793561816,
+    "removed": true
+  }
+}

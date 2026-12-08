@@ -1,0 +1,577 @@
+{
+  "phase": "prepare-release-source",
+  "configDigest": "3e5cdb702bd275ddb531380b39ab6cb4ebf36f5bb56c478d5087a78bf402a832",
+  "worker": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/stage-release-source.mjs",
+  "workerSha256": "7bcbdbc73d9ceadfb89ecca5dc6df0934af437c31a8ee3f7ba777183bfc46554",
+  "arguments": [
+    "--prepare"
+  ],
+  "started": "2026-12-08T07:15:25.918Z",
+  "ended": "2026-12-08T07:17:02.098Z",
+  "folder": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-prepare-release-source-Glgrzx",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-z4rk1Q",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 78,
+  "actors": [
+    {
+      "pid": 33685,
+      "ppid": 33683,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:15:25 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 33705,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:15:26 2026",
+      "program": "(cp)"
+    },
+    {
+      "pid": 34439,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:34 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34460,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:35 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34484,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:35 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34503,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:35 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34544,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:35 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34586,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:36 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34606,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:36 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34626,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:36 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34646,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:37 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34687,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:37 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34704,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:37 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34725,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:38 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34744,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:38 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34763,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:38 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34805,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:38 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34834,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:39 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34897,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:39 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34936,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:40 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 34956,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:40 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35018,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:41 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35040,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:41 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35061,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:41 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35082,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:41 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35103,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:42 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35124,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:42 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35143,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:42 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35163,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:42 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35182,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:43 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35222,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:43 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35242,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:43 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35273,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:44 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35323,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:44 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35345,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:44 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35366,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:44 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35388,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:45 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35410,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:45 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35449,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:45 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35467,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:46 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35485,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:46 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35504,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:46 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35525,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:46 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35564,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:47 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35586,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:47 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35608,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:47 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35629,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:47 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35652,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:48 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35674,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:48 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35693,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:48 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35713,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:48 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35733,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:49 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35754,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:49 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35773,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:49 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35792,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:49 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35852,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:50 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35874,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:50 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35916,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:51 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35939,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:51 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35958,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:51 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35978,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:51 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 35998,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:52 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36039,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:52 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36059,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:52 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36079,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:52 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36116,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:53 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36162,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:53 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36180,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:54 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36201,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:54 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36301,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:55 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36322,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:55 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36345,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:55 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36368,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36391,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36438,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:56 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36461,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:57 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36485,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:57 2026",
+      "program": "(git)"
+    },
+    {
+      "pid": 36507,
+      "ppid": 33685,
+      "pgid": 33685,
+      "start": "Tue Dec  8 15:16:57 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-prepare-release-source-Glgrzx/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-prepare-release-source-Glgrzx/stderr.log"
+}

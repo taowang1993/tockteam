@@ -1,0 +1,151 @@
+{
+  "phase": "current-release-opt-in-bundled",
+  "configDigest": "87e3f935ac0c450f8fc3f5070601d9d8a720b83e96f2833cd77ff2dc73eebe4e",
+  "worker": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/opt-ins/run-current-source-opt-ins.mjs",
+  "workerSha256": "5726710da048cbec89ccefd62ebfb4373e4913afd8dcbcd2c821a7abadebd4c8",
+  "arguments": [
+    "bundled",
+    "033ef59043d4d950961a50b6f9b8923700abc948494f4b8321b8a5ba42d0ee88"
+  ],
+  "started": "2026-12-08T07:39:51.064Z",
+  "ended": "2026-12-08T07:40:03.743Z",
+  "folder": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-current-release-opt-in-bundled-S48HSi",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-8xcPIH",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 17,
+  "actors": [
+    {
+      "pid": 84350,
+      "ppid": 84302,
+      "pgid": 84350,
+      "start": "Tue Dec  8 15:39:51 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 84375,
+      "ppid": 84350,
+      "pgid": 84375,
+      "start": "Tue Dec  8 15:39:51 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 84387,
+      "ppid": 84375,
+      "pgid": 84375,
+      "start": "Tue Dec  8 15:39:51 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 84390,
+      "ppid": 84375,
+      "pgid": 84375,
+      "start": "Tue Dec  8 15:39:51 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 84400,
+      "ppid": 84390,
+      "pgid": 84375,
+      "start": "Tue Dec  8 15:39:51 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 84401,
+      "ppid": 84387,
+      "pgid": 84375,
+      "start": "Tue Dec  8 15:39:51 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 84410,
+      "ppid": 84387,
+      "pgid": 84375,
+      "start": "Tue Dec  8 15:39:51 2026",
+      "program": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 84422,
+      "ppid": 84387,
+      "pgid": 84422,
+      "start": "Tue Dec  8 15:39:51 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 84428,
+      "ppid": 84390,
+      "pgid": 84375,
+      "start": "Tue Dec  8 15:39:51 2026",
+      "program": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 84441,
+      "ppid": 84390,
+      "pgid": 84375,
+      "start": "Tue Dec  8 15:39:52 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 84456,
+      "ppid": 84387,
+      "pgid": 84456,
+      "start": "Tue Dec  8 15:39:52 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 84459,
+      "ppid": 84390,
+      "pgid": 84459,
+      "start": "Tue Dec  8 15:39:52 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 84462,
+      "ppid": 84390,
+      "pgid": 84375,
+      "start": "Tue Dec  8 15:39:52 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 84816,
+      "ppid": 84350,
+      "pgid": 84350,
+      "start": "Tue Dec  8 15:39:57 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85100,
+      "ppid": 84350,
+      "pgid": 84350,
+      "start": "Tue Dec  8 15:40:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85120,
+      "ppid": 84350,
+      "pgid": 84350,
+      "start": "Tue Dec  8 15:40:01 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 85191,
+      "ppid": 84387,
+      "pgid": 84375,
+      "start": "Tue Dec  8 15:40:03 2026",
+      "program": "(bsdtar)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-current-release-opt-in-bundled-S48HSi/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-current-release-opt-in-bundled-S48HSi/stderr.log"
+}

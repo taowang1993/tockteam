@@ -1,0 +1,45 @@
+{
+  "phase": "verify-release-source-after",
+  "configDigest": "0966b15e0437eba7f8db5c6e1b47e3adeb51b7826c855ffb6ebfb35cfd40e309",
+  "worker": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/stage-release-source.mjs",
+  "workerSha256": "7bcbdbc73d9ceadfb89ecca5dc6df0934af437c31a8ee3f7ba777183bfc46554",
+  "arguments": [
+    "--verify-after"
+  ],
+  "started": "2026-12-08T07:45:11.064Z",
+  "ended": "2026-12-08T07:45:15.353Z",
+  "folder": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-verify-release-source-after-9J5Eg0",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-wBBvQT",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 89315,
+      "ppid": 89291,
+      "pgid": 89315,
+      "start": "Tue Dec  8 15:45:11 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 89339,
+      "ppid": 89315,
+      "pgid": 89315,
+      "start": "Tue Dec  8 15:45:11 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-verify-release-source-after-9J5Eg0/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-verify-release-source-after-9J5Eg0/stderr.log"
+}

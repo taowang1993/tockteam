@@ -1,0 +1,25 @@
+{
+  "attempt": "parallel default suite retained a private test worker for over eight minutes",
+  "lastIndependentResult": "the identical test file passed all nine cases",
+  "test": {
+    "pid": 39462,
+    "ppid": 37019,
+    "pgid": 37019,
+    "start": "Tue Dec  8 15:18:34 2026",
+    "executable": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+  },
+  "stuck": {
+    "pid": 39545,
+    "ppid": 39462,
+    "pgid": 39545,
+    "start": "Tue Dec  8 15:18:37 2026",
+    "executable": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+  },
+  "workerPath": "/private/var/tmp/tt-root.noindex-R9ObnK/tockteam-user-raycast-BeW2hi",
+  "sourceFingerprint": "4b743b001561549b7e5100fe8bf1c0a452eaa8af6a8412ddda544a2f2289f0de",
+  "isolatedReceipt": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-recheck-submenu-fixture-05Vnlc/session.json",
+  "receiptSha256": "bcfc0abf2a88693cd32b051e153c4c590653b8fcaa49a542d1136519ab813c54",
+  "signal": "SIGTERM",
+  "signalTarget": 39545,
+  "requestedAt": "2026-12-08T07:27:22.290Z"
+}

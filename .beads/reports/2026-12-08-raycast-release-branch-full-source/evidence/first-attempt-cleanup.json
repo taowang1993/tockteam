@@ -1,0 +1,43 @@
+{
+  "source": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "initialTestCounts": {
+    "tests": 7717,
+    "pass": 7663,
+    "fail": 5,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "originalMonitorError": "Owned child census timed out",
+  "groupRetirementConfirmed": true,
+  "observedActorsNoLongerPresent": 4016,
+  "firstAttemptMonitoredActors": 4016,
+  "outerRemoved": {
+    "path": "/private/var/tmp/tockteam-artwork-release-phase.noindex-0VYsd9",
+    "dev": 16777234,
+    "ino": 790792766,
+    "removed": true
+  },
+  "fixtureRemoved": {
+    "path": "/private/var/tmp/tt-root.noindex-R9ObnK",
+    "dev": 16777234,
+    "ino": 790792771,
+    "allocatedBytes": 61120512,
+    "entries": 4057,
+    "inventorySha256": "428f0440136b46cffb4e5e304e01f053b57484be0ab90e5579d2e2776121d97c",
+    "removed": true
+  },
+  "originalMonitor": {
+    "path": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-current-release-source-suite-OvLvgU/session.json",
+    "bytes": 742742,
+    "sha256": "2d7880fb455f522b08d3694fba3009197e7739d3af1a780494e939cc8949a1e6"
+  },
+  "originalResult": {
+    "path": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/suite/evidence/suite-2026-12-08T07-17-30-845Z.json",
+    "bytes": 8869,
+    "sha256": "62a4d75fc5b0bc654e6f10982d61f98545b026f86753492e087b75bc42c2b755"
+  },
+  "originalTap": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/suite/evidence/suite-2026-12-08T07-17-30-845Z.tap",
+  "separateSubmenuResult": "nine cases passed after the first full suite stalled",
+  "wholeGoalComplete": false
+}

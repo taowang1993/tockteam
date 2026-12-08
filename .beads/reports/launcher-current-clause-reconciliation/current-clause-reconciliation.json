@@ -8384,6 +8384,22 @@
       ],
       "observation": "The exact candidate delivered AppImage and Debian lifecycle evidence and passed the candidate report checker.",
       "limit": "Actual hosted reports, prior-package rollback, Developer ID signing and live Mac acceptance remain open."
+    },
+    "current-release-branch-full-source-verification": {
+      "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "tier": "macOS-isolated-current-release-source",
+      "status": "admitted-source-and-reproducible-build-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-release-branch-full-source/proof.json",
+        "bytes": 12774,
+        "sha256": "5ddebb95522efddafcd5822f38bcab355b52f7c4cae603e3df5ae01b3a106fd9"
+      },
+      "clauses": [
+        128,
+        129
+      ],
+      "observation": "Two complete source builds agreed. The admitted default and four approved opt-in groups passed after exact checkout controls.",
+      "limit": "Held source files, hosted reports, prior-package rollback, Developer ID signing and live acceptance remain open."
     }
   },
   "clauses": [
@@ -18291,7 +18307,8 @@
         "checked-mac-release-signing-inputs",
         "linux-installed-local-baseline-495a46c7",
         "local-release-verification-branch-f0703077",
-        "current-release-branch-local-linux-installed"
+        "current-release-branch-local-linux-installed",
+        "current-release-branch-full-source-verification"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18412,7 +18429,8 @@
         "checked-mac-release-signing-inputs",
         "linux-installed-local-baseline-495a46c7",
         "local-release-verification-branch-f0703077",
-        "current-release-branch-local-linux-installed"
+        "current-release-branch-local-linux-installed",
+        "current-release-branch-full-source-verification"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

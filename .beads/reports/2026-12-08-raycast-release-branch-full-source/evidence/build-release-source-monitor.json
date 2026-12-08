@@ -1,0 +1,325 @@
+{
+  "phase": "build-release-source",
+  "configDigest": "ac17f461b473728c643240993b1d59c6fa73bc3208223824767ff1ca3e794c6c",
+  "worker": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/rebuild-test-source.mjs",
+  "workerSha256": "ffbf75bd191b5700f791b28de30eaf52d365aa4eae7fb0994908ceb86b2af73c",
+  "arguments": [
+    "e8ef947550339ace5df47fb228adf7ca3408041d0e584bbc76ed53387d12e43d"
+  ],
+  "started": "2026-12-08T07:17:02.169Z",
+  "ended": "2026-12-08T07:17:29.943Z",
+  "folder": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-build-release-source-r42dqN",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-0HO5tU",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 42,
+  "actors": [
+    {
+      "pid": 36598,
+      "ppid": 36596,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:02 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 36602,
+      "ppid": 36598,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:02 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 36611,
+      "ppid": 36598,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:02 2026",
+      "program": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 36633,
+      "ppid": 36611,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:04 2026",
+      "program": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 36641,
+      "ppid": 36611,
+      "pgid": 36641,
+      "start": "Tue Dec  8 15:17:05 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36642,
+      "ppid": 36641,
+      "pgid": 36641,
+      "start": "Tue Dec  8 15:17:05 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36650,
+      "ppid": 36641,
+      "pgid": 36641,
+      "start": "Tue Dec  8 15:17:06 2026",
+      "program": "(ld)"
+    },
+    {
+      "pid": 36652,
+      "ppid": 36641,
+      "pgid": 36641,
+      "start": "Tue Dec  8 15:17:06 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36658,
+      "ppid": 36611,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:06 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 36663,
+      "ppid": 36611,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:06 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 36664,
+      "ppid": 36663,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:06 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36692,
+      "ppid": 36663,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:10 2026",
+      "program": "(ld)"
+    },
+    {
+      "pid": 36695,
+      "ppid": 36663,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:10 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36736,
+      "ppid": 36663,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:13 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 36740,
+      "ppid": 36611,
+      "pgid": 36740,
+      "start": "Tue Dec  8 15:17:13 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 36741,
+      "ppid": 36740,
+      "pgid": 36740,
+      "start": "Tue Dec  8 15:17:13 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36747,
+      "ppid": 36740,
+      "pgid": 36740,
+      "start": "Tue Dec  8 15:17:14 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36752,
+      "ppid": 36740,
+      "pgid": 36740,
+      "start": "Tue Dec  8 15:17:14 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 36759,
+      "ppid": 36611,
+      "pgid": 36759,
+      "start": "Tue Dec  8 15:17:14 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 36761,
+      "ppid": 36759,
+      "pgid": 36759,
+      "start": "Tue Dec  8 15:17:14 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36770,
+      "ppid": 36759,
+      "pgid": 36759,
+      "start": "Tue Dec  8 15:17:15 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 36806,
+      "ppid": 36611,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:16 2026",
+      "program": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 36809,
+      "ppid": 36598,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:17 2026",
+      "program": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 36812,
+      "ppid": 36809,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:17 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 36814,
+      "ppid": 36809,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:17 2026",
+      "program": "(esbuild)"
+    },
+    {
+      "pid": 36819,
+      "ppid": 36809,
+      "pgid": 36819,
+      "start": "Tue Dec  8 15:17:17 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36820,
+      "ppid": 36819,
+      "pgid": 36819,
+      "start": "Tue Dec  8 15:17:17 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36825,
+      "ppid": 36819,
+      "pgid": 36819,
+      "start": "Tue Dec  8 15:17:17 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36836,
+      "ppid": 36809,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:18 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 36837,
+      "ppid": 36836,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:18 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36864,
+      "ppid": 36836,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:21 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 36866,
+      "ppid": 36836,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:21 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36897,
+      "ppid": 36809,
+      "pgid": 36897,
+      "start": "Tue Dec  8 15:17:25 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 36898,
+      "ppid": 36897,
+      "pgid": 36897,
+      "start": "Tue Dec  8 15:17:25 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36903,
+      "ppid": 36897,
+      "pgid": 36897,
+      "start": "Tue Dec  8 15:17:25 2026",
+      "program": "(ld)"
+    },
+    {
+      "pid": 36905,
+      "ppid": 36897,
+      "pgid": 36897,
+      "start": "Tue Dec  8 15:17:25 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36939,
+      "ppid": 36809,
+      "pgid": 36939,
+      "start": "Tue Dec  8 15:17:26 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 36940,
+      "ppid": 36809,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:26 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 36941,
+      "ppid": 36939,
+      "pgid": 36939,
+      "start": "Tue Dec  8 15:17:26 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36950,
+      "ppid": 36939,
+      "pgid": 36939,
+      "start": "Tue Dec  8 15:17:26 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 36959,
+      "ppid": 36809,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:27 2026",
+      "program": "(ps)"
+    },
+    {
+      "pid": 36969,
+      "ppid": 36809,
+      "pgid": 36598,
+      "start": "Tue Dec  8 15:17:28 2026",
+      "program": "(node)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-build-release-source-r42dqN/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/run-build-release-source-r42dqN/stderr.log"
+}
