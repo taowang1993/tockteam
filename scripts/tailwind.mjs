@@ -17,19 +17,22 @@ async function tailwindModules(root) {
 export async function buildTailwindCss(root = defaultRoot, sources, observe) {
   const input = join(root, 'plugins', 'skins', 'src', 'client', 'tailwind.css')
   const { compile, optimize, Scanner } = await tailwindModules(root)
+  const requireRoot = createRequire(join(root, 'package.json'))
+  const requireWorkbench = createRequire(requireRoot.resolve('@tockteam/tocktutor-workbench/package.json'))
   observe?.({ kind: 'css', path: input })
   const compiler = await compile(await readFile(input, 'utf8'), {
     base: dirname(input),
     from: input,
     onDependency: path => observe?.({ kind: 'dependency', path }),
+    // The root install supplies the Workbench and its pinned editor dependency.
+    customCssResolver: async id => id === '@milkdown/crepe/theme/common/style.css' ? requireWorkbench.resolve(id) : undefined,
   })
   const scanSources = sources ?? compiler.sources
   const scanner = new Scanner({ sources: scanSources })
   const candidates = scanner.scan()
   observe?.({ kind: 'scanner', sources: scanSources.map(source => ({ ...source })), files: [...scanner.files] })
   const css = optimize(compiler.build(candidates), { file: input, minify: true }).code
-  const resolve = createRequire(join(root, 'plugins', 'tocktutor', 'packages', 'tockteam-tocktutor-workbench', 'package.json')).resolve
-  const fontRoot = join(dirname(createRequire(resolve('@milkdown/crepe')).resolve('katex/package.json')), 'dist', 'fonts')
+  const fontRoot = join(dirname(createRequire(requireWorkbench.resolve('@milkdown/crepe')).resolve('katex/package.json')), 'dist', 'fonts')
   const fonts = [...css.matchAll(/url\((?:\.\/)?fonts\/(KaTeX_[\w-]+\.(?:woff2?|ttf))\)/gu)]
   const encoded = await Promise.all(fonts.map(async ([, name, ext]) => {
     const path = join(fontRoot, name)

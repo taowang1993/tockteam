@@ -2,7 +2,7 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' source(none);
 /* Pinned Crepe-generated DOM: vendor layout only; TockTeam owns its semantic theme below. */
-@import '../../../tocktutor/packages/tockteam-tocktutor-workbench/node_modules/@milkdown/crepe/lib/theme/common/style.css';
+@import '@milkdown/crepe/theme/common/style.css';
 
 @source '../../../../src/client.ts';
 @source '../../../../src/desktop-onboarding.ts';
