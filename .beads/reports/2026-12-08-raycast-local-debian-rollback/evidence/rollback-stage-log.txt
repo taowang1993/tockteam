@@ -1,0 +1,15 @@
+STAGE installing disposable Debian builder and runtime dependencies
+STAGE installing frozen dependencies for baseline
+STAGE building repository Debian package for baseline
+LOCAL_DEBIAN_BUILT {"role":"baseline","revision":"8d528be374c2daf381e7f7def5856bd3d460b18b","debSHA256":"4bc86bb69bfc078c50a2ff794c8ea13288deb585e0db4c4b5c0c0f6095db46b2","appAsarSHA256":"51de4db89e92f72775ab0e19698c14af12d1cb2100840c94898c0abe82d83a10"}
+STAGE installing frozen dependencies for release
+STAGE building repository Debian package for release
+LOCAL_DEBIAN_BUILT {"role":"release","revision":"f0703077e582d129c77b35f0fbeb70d73e4dbdd4","debSHA256":"d70569ae6f2bc4a29067569f6de9ec1d43a015514b60993c999a71c4f7b94d8c","appAsarSHA256":"94ab07150e0a8c6fe71618fec81fd1f6e17db6d27a365424813cbe86a6edfba8"}
+STAGE testing real Debian rollback under Xvfb
++ 'missing     /usr/share/doc/tockteam-desktop/changelog.gz'
+ROLLBACK_DIAGNOSTIC_HOLD 1
+ROLLBACK_STAGE {"stage":"prior-installed","revision":"8d528be374c2daf381e7f7def5856bd3d460b18b","appAsarSha256":"51de4db89e92f72775ab0e19698c14af12d1cb2100840c94898c0abe82d83a10","status":"install ok installed\t0.1.14","packageFileVerificationPassed":true,"runtime":"ready","startingValue":0.5,"storedStartingValue":null,"setting":"searchEngine.fuzziness","value":0.6,"preloadKeys":56,"rendererNodeAccess":false,"processTreeStopped":true}
+ROLLBACK_STAGE {"stage":"candidate-installed","revision":"f0703077e582d129c77b35f0fbeb70d73e4dbdd4","appAsarSha256":"94ab07150e0a8c6fe71618fec81fd1f6e17db6d27a365424813cbe86a6edfba8","status":"install ok installed\t0.1.14","packageFileVerificationPassed":true,"runtime":"ready","startingValue":0.6,"storedStartingValue":0.6,"setting":"searchEngine.fuzziness","value":0.6,"preloadKeys":56,"rendererNodeAccess":false,"processTreeStopped":true}
+ROLLBACK_STAGE {"stage":"prior-restored","revision":"8d528be374c2daf381e7f7def5856bd3d460b18b","appAsarSha256":"51de4db89e92f72775ab0e19698c14af12d1cb2100840c94898c0abe82d83a10","status":"install ok installed\t0.1.14","packageFileVerificationPassed":true,"runtime":"ready","startingValue":0.6,"storedStartingValue":0.6,"setting":"searchEngine.fuzziness","value":0.6,"preloadKeys":56,"rendererNodeAccess":false,"processTreeStopped":true}
+LOCAL_DEBIAN_ROLLBACK_PASSED
+LOCAL_DEBIAN_ROLLBACK_WORK_REMOVED

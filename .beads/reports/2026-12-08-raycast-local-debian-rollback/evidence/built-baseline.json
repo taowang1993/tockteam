@@ -1,0 +1,36 @@
+{
+  "revision": "8d528be374c2daf381e7f7def5856bd3d460b18b",
+  "role": "baseline",
+  "metadata": {
+    "packageName": "tockteam-desktop",
+    "version": "0.1.14",
+    "architecture": "amd64"
+  },
+  "artifact": {
+    "path": "/tmp/tockteam-local-rollback.dRrOX7/baseline.deb",
+    "bytes": 447152144,
+    "sha256": "4bc86bb69bfc078c50a2ff794c8ea13288deb585e0db4c4b5c0c0f6095db46b2"
+  },
+  "builtApplication": {
+    "path": "/tmp/tockteam-local-rollback.dRrOX7/package-baseline/package/linux-unpacked/resources/app.asar",
+    "bytes": 37294245,
+    "sha256": "51de4db89e92f72775ab0e19698c14af12d1cb2100840c94898c0abe82d83a10"
+  },
+  "packageContract": {
+    "appId": "ai.deepseek.tockteam-desktop",
+    "productName": "TockTeam Desktop",
+    "assetCount": 66,
+    "assetsVerified": true,
+    "noticesVerified": true,
+    "resources": [
+      "dsh-runtime",
+      "node-runtime",
+      "tockteam-desktop.png",
+      "lib/tockteam/cli.js",
+      "lib/tockteam/package.json",
+      "bin/tockteam",
+      "bin/tockteam.cmd"
+    ]
+  },
+  "packagedWithRepositoryConfiguration": true
+}

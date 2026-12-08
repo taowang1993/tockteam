@@ -1,0 +1,6 @@
+9e1a03452794532cda1f6ac677b72579dff48dfc upstream/DSH-better-sidebar
+8f1444a2627fab01682e679a0e44de8989b66f77 upstream/dsh-TUI
+94fdf81e775e8d884af4dfb64a94b617c3751936 upstream/dsh-TUI/dsh-auth
+d28c267fe7fd775428ec2dccd65b0b7efd4dacee upstream/dsh-TUI/dsh-ecosystem-spec
+614dfa1ac168db79fcf4577cf0ebb34e2e3b944b upstream/dsh-TUI/vendor/dsh-std
+614dfa1ac168db79fcf4577cf0ebb34e2e3b944b upstream/dsh-TUI/dsh-ecosystem-spec/vendor/dsh-std

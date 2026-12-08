@@ -8400,6 +8400,22 @@
       ],
       "observation": "Two complete source builds agreed. The admitted default and four approved opt-in groups passed after exact checkout controls.",
       "limit": "Held source files, hosted reports, prior-package rollback, Developer ID signing and live acceptance remain open."
+    },
+    "current-release-local-debian-rollback": {
+      "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "tier": "local-linux-x64-real-dpkg-rollback",
+      "status": "built-distinct-packages-and-recovered-prior",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/proof.json",
+        "bytes": 6140,
+        "sha256": "5b8edc21b7e527778719c846914181cc48247fd943b827747f84a115fa2a1704"
+      },
+      "clauses": [
+        128,
+        129
+      ],
+      "observation": "The exact candidate ran before controlled validation failed. The actual prior package was restored and kept the private setting.",
+      "limit": "Hosted prior-run provenance, hosted rollback, Apple signing, and live acceptance remain open."
     }
   },
   "clauses": [
@@ -18308,7 +18324,8 @@
         "linux-installed-local-baseline-495a46c7",
         "local-release-verification-branch-f0703077",
         "current-release-branch-local-linux-installed",
-        "current-release-branch-full-source-verification"
+        "current-release-branch-full-source-verification",
+        "current-release-local-debian-rollback"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18430,7 +18447,8 @@
         "linux-installed-local-baseline-495a46c7",
         "local-release-verification-branch-f0703077",
         "current-release-branch-local-linux-installed",
-        "current-release-branch-full-source-verification"
+        "current-release-branch-full-source-verification",
+        "current-release-local-debian-rollback"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

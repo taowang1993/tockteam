@@ -1,0 +1,143 @@
+{
+  "schema": "tockteam-local-debian-rollback/v1",
+  "platform": "linux",
+  "architecture": "x64",
+  "method": "reinstall-preserved-prior-deb",
+  "atomic": false,
+  "builtFromLocalPinnedSources": true,
+  "baseline": {
+    "revision": "8d528be374c2daf381e7f7def5856bd3d460b18b",
+    "role": "baseline",
+    "metadata": {
+      "packageName": "tockteam-desktop",
+      "version": "0.1.14",
+      "architecture": "amd64"
+    },
+    "artifact": {
+      "path": "/tmp/tockteam-local-rollback.dRrOX7/baseline.deb",
+      "bytes": 447152144,
+      "sha256": "4bc86bb69bfc078c50a2ff794c8ea13288deb585e0db4c4b5c0c0f6095db46b2"
+    },
+    "builtApplication": {
+      "path": "/tmp/tockteam-local-rollback.dRrOX7/package-baseline/package/linux-unpacked/resources/app.asar",
+      "bytes": 37294245,
+      "sha256": "51de4db89e92f72775ab0e19698c14af12d1cb2100840c94898c0abe82d83a10"
+    },
+    "packageContract": {
+      "appId": "ai.deepseek.tockteam-desktop",
+      "productName": "TockTeam Desktop",
+      "assetCount": 66,
+      "assetsVerified": true,
+      "noticesVerified": true,
+      "resources": [
+        "dsh-runtime",
+        "node-runtime",
+        "tockteam-desktop.png",
+        "lib/tockteam/cli.js",
+        "lib/tockteam/package.json",
+        "bin/tockteam",
+        "bin/tockteam.cmd"
+      ]
+    },
+    "packagedWithRepositoryConfiguration": true
+  },
+  "release": {
+    "revision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+    "role": "release",
+    "metadata": {
+      "packageName": "tockteam-desktop",
+      "version": "0.1.14",
+      "architecture": "amd64"
+    },
+    "artifact": {
+      "path": "/tmp/tockteam-local-rollback.dRrOX7/release.deb",
+      "bytes": 447167528,
+      "sha256": "d70569ae6f2bc4a29067569f6de9ec1d43a015514b60993c999a71c4f7b94d8c"
+    },
+    "builtApplication": {
+      "path": "/tmp/tockteam-local-rollback.dRrOX7/package-release/package/linux-unpacked/resources/app.asar",
+      "bytes": 37364197,
+      "sha256": "94ab07150e0a8c6fe71618fec81fd1f6e17db6d27a365424813cbe86a6edfba8"
+    },
+    "packageContract": {
+      "appId": "ai.deepseek.tockteam-desktop",
+      "productName": "TockTeam Desktop",
+      "assetCount": 66,
+      "assetsVerified": true,
+      "noticesVerified": true,
+      "resources": [
+        "dsh-runtime",
+        "node-runtime",
+        "tockteam-desktop.png",
+        "lib/tockteam/cli.js",
+        "lib/tockteam/package.json",
+        "bin/tockteam",
+        "bin/tockteam.cmd"
+      ]
+    },
+    "packagedWithRepositoryConfiguration": true
+  },
+  "observations": [
+    {
+      "stage": "prior-installed",
+      "revision": "8d528be374c2daf381e7f7def5856bd3d460b18b",
+      "appAsarSha256": "51de4db89e92f72775ab0e19698c14af12d1cb2100840c94898c0abe82d83a10",
+      "status": "install ok installed\t0.1.14",
+      "packageFileVerificationPassed": true,
+      "runtime": "ready",
+      "startingValue": 0.5,
+      "storedStartingValue": null,
+      "setting": "searchEngine.fuzziness",
+      "value": 0.6,
+      "preloadKeys": 56,
+      "rendererNodeAccess": false,
+      "processTreeStopped": true
+    },
+    {
+      "stage": "candidate-installed",
+      "revision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "appAsarSha256": "94ab07150e0a8c6fe71618fec81fd1f6e17db6d27a365424813cbe86a6edfba8",
+      "status": "install ok installed\t0.1.14",
+      "packageFileVerificationPassed": true,
+      "runtime": "ready",
+      "startingValue": 0.6,
+      "storedStartingValue": 0.6,
+      "setting": "searchEngine.fuzziness",
+      "value": 0.6,
+      "preloadKeys": 56,
+      "rendererNodeAccess": false,
+      "processTreeStopped": true
+    },
+    {
+      "stage": "prior-restored",
+      "revision": "8d528be374c2daf381e7f7def5856bd3d460b18b",
+      "appAsarSha256": "51de4db89e92f72775ab0e19698c14af12d1cb2100840c94898c0abe82d83a10",
+      "status": "install ok installed\t0.1.14",
+      "packageFileVerificationPassed": true,
+      "runtime": "ready",
+      "startingValue": 0.6,
+      "storedStartingValue": 0.6,
+      "setting": "searchEngine.fuzziness",
+      "value": 0.6,
+      "preloadKeys": 56,
+      "rendererNodeAccess": false,
+      "processTreeStopped": true
+    }
+  ],
+  "changes": [
+    "baseline",
+    "release",
+    "baseline"
+  ],
+  "testFailureWasInducedAfterCandidateRan": true,
+  "priorAppRestoredByteForByte": true,
+  "privateSettingRetained": true,
+  "cleanup": {
+    "packagePurged": true,
+    "installRemoved": true,
+    "profileRemoved": true,
+    "allAppProcessesStopped": true
+  },
+  "hosted": false,
+  "hostedGateSatisfied": false
+}

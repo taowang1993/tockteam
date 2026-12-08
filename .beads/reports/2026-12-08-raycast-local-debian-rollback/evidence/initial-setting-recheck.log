@@ -1,0 +1,10 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+undefined !== 0.5
+
+    at errors (file:///tools/test-recovery-with-docs.mjs:84:14)
+    at withInstalledSession (file:///tmp/tockteam-local-rollback.dRrOX7/source-release/scripts/launcher-installed-smoke.mjs:483:12)
+    at inspectSetting (file:///tools/test-recovery-with-docs.mjs:76:14)
+    at install (file:///tools/test-recovery-with-docs.mjs:119:29)
+    at recoverDebTransition (file:///tmp/tockteam-local-rollback.dRrOX7/source-release/scripts/launcher-installed-smoke.mjs:523:3)
+    at file:///tools/test-recovery-with-docs.mjs:109:17

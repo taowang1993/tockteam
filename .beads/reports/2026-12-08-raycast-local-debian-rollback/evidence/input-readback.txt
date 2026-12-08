@@ -1,0 +1,10 @@
+/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/baseline/inputs/source.tar.gz: OK
+/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/baseline/inputs/source-commit.txt: OK
+/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/baseline/inputs/source-submodules.txt: OK
+/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/release/inputs/source.tar.gz: OK
+/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/release/inputs/source-commit.txt: OK
+/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/release/inputs/source-submodules.txt: OK
+/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/tools/pnpm-11.21.0.tgz: OK
+/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/tools/build-and-test.sh: OK
+/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/tools/build-debian.mjs: OK
+/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/tools/test-recovery.mjs: OK

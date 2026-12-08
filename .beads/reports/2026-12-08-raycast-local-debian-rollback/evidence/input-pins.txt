@@ -1,0 +1,10 @@
+5b5a61f0b330808e4b5eddb65a7f97172cd3f41b373cc3584c9d83581f4fe8a0  /private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/baseline/inputs/source.tar.gz
+a49e71ed2af906387e51538e16b81a7110bb7d4dd662a1830c945d5a5a9235ec  /private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/baseline/inputs/source-commit.txt
+dd23147568ed249aa7cdadb271553407a979f5001426d8c859a3d4b5220ecc4c  /private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/baseline/inputs/source-submodules.txt
+f03f2c41cee85eb402576b76cff936d98ca3f4266bdafc70fcd14379a488e2e9  /private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/release/inputs/source.tar.gz
+f38bd03dd06a30d213db0eac92ae5a9210db9891ba724db40f616effa803db4b  /private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/release/inputs/source-commit.txt
+dd23147568ed249aa7cdadb271553407a979f5001426d8c859a3d4b5220ecc4c  /private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/release/inputs/source-submodules.txt
+87237d37eadb79dc626a0576eb3a52d23d70422c323ae5e00fc05c91f4323780  /private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/tools/pnpm-11.21.0.tgz
+be57d113144f7b2c4c456bf09182f68ec093451d86f90d68d6a1e4e6cd17ffc5  /private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/tools/build-and-test.sh
+065b3b23aba9092ba8729fa8e7093cdb8e0da57b8a440119e16e37715d869690  /private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/tools/build-debian.mjs
+913ba0f49242f6d4fc43b3a0ca3820238de8a715c2c6c5f6d3517ef9004f89b2  /private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/tools/test-recovery.mjs

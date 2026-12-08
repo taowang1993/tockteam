@@ -1,0 +1,7 @@
+# dpkg -S '/usr/share/doc/*'
+path-exclude /usr/share/doc/*
+# dpkg -S '/usr/share/doc/kde/HTML/*/*'
+#  dpkg-query: no path found matching pattern /usr/share/doc/kde/HTML/*/*
+path-exclude /usr/share/doc/kde/HTML/*/*
+path-include /usr/share/doc/*/copyright
+path-include /usr/share/doc/kde/HTML/C/*

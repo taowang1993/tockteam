@@ -1,0 +1,17 @@
+{
+  "containerId": "4594e904c1004fbaffe4001bca180d66862299fdb62aaa5d8820686baf000f0d",
+  "exit": 0,
+  "containerScoped": true,
+  "log": {
+    "path": "/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/rollback-final.log",
+    "bytes": 1382,
+    "sha256": "c04b354063c2eca1d33ed7b18e616f182621713546f1bb99026241501db8cc67"
+  },
+  "retryScript": {
+    "path": "/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/tools/test-recovery-actual-default.mjs",
+    "bytes": 8672,
+    "sha256": "a39dfc4d78687c2137df0be65b6db70f40a39e3e539e08b0ceafaad3cc9d29a7"
+  },
+  "observed": 3,
+  "recordedAt": "2026-12-08T08:26:21.592Z"
+}

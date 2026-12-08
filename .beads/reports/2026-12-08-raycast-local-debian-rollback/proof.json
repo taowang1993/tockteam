@@ -1,0 +1,143 @@
+{
+  "schema": "tockteam-current-release-local-debian-rollback/v1",
+  "source": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "baseline": "8d528be374c2daf381e7f7def5856bd3d460b18b",
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/report.md",
+    "bytes": 1350,
+    "sha256": "822660abb9abac77621a2ce1d9b8f6b2b8473e1841a3bd5476b2add778ab0899"
+  },
+  "initialContainerExit": 1,
+  "retryExit": 0,
+  "oldAppAsar": "51de4db89e92f72775ab0e19698c14af12d1cb2100840c94898c0abe82d83a10",
+  "candidateAppAsar": "94ab07150e0a8c6fe71618fec81fd1f6e17db6d27a365424813cbe86a6edfba8",
+  "restoredAppAsar": "51de4db89e92f72775ab0e19698c14af12d1cb2100840c94898c0abe82d83a10",
+  "settingRetained": 0.6,
+  "cleanup": {
+    "packagePurged": true,
+    "installRemoved": true,
+    "profileRemoved": true,
+    "allAppProcessesStopped": true,
+    "containerRemoved": true,
+    "sourceExportsRemoved": true
+  },
+  "localRollbackPassed": true,
+  "hostedRollbackPassed": false,
+  "wholeGoalComplete": false,
+  "repositoryRecoveryCodeSha256": "aac71a45dc89628eb5fb0a367d3dfdb037f5577db5dbf6390882a1af16617dcb",
+  "scriptInputs": [
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/tools-build-debian.mjs.gz",
+      "originalSha256": "065b3b23aba9092ba8729fa8e7093cdb8e0da57b8a440119e16e37715d869690",
+      "originalBytes": 3509
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/tools-test-recovery.mjs.gz",
+      "originalSha256": "913ba0f49242f6d4fc43b3a0ca3820238de8a715c2c6c5f6d3517ef9004f89b2",
+      "originalBytes": 8496
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/tools-build-and-test.sh.gz",
+      "originalSha256": "be57d113144f7b2c4c456bf09182f68ec093451d86f90d68d6a1e4e6cd17ffc5",
+      "originalBytes": 3416
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/test-recovery-actual-default.mjs.gz",
+      "originalSha256": "a39dfc4d78687c2137df0be65b6db70f40a39e3e539e08b0ceafaad3cc9d29a7",
+      "originalBytes": 8672
+    }
+  ],
+  "evidence": [
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/report.md",
+      "bytes": 1350,
+      "sha256": "822660abb9abac77621a2ce1d9b8f6b2b8473e1841a3bd5476b2add778ab0899"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/rollback.json",
+      "bytes": 4538,
+      "sha256": "5159b9cef56799afcdbad31fadb1f02dca47c8abeea59ba022edad5d3f5c4569"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/built-baseline.json",
+      "bytes": 1076,
+      "sha256": "ee7651fc69e8673286fcf0147e9d3e43400b54c9337c967d3a7135323cb4de79"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/built-release.json",
+      "bytes": 1073,
+      "sha256": "0eee7a6e58f02a197d79137e5b2740e4879df84275fd2563080224829ba90c9e"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/terminal.json",
+      "bytes": 1456,
+      "sha256": "75bf8b395a4abf3a83bc217d8fda2f8111c8e53290b9b6da16c26d0734c92afe"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/input-pins.txt",
+      "bytes": 1555,
+      "sha256": "6e8be1009ac78c288a0f7b69de06d17cd2056790ec1383df1512deffd1f7da05"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/input-readback.txt",
+      "bytes": 935,
+      "sha256": "4079ed2f3c8e00b68792b435b5a7374c24b62e56d80105ca652595073300725a"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/tools-build-debian.mjs.gz",
+      "bytes": 1494,
+      "sha256": "91a207ae68b4475fb1847cce12fb7269a6eae3e9209a68e30852165909fd0a20"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/tools-test-recovery.mjs.gz",
+      "bytes": 2998,
+      "sha256": "413b0d168df0ce153b258af170922431eb1b516cb846d575fecbeff04181f9e0"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/tools-build-and-test.sh.gz",
+      "bytes": 1672,
+      "sha256": "34df0c9534189f79c0bb90f4661534ee471ae4e5a2643502fdc06613661ce700"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/baseline-inputs-source-submodules.txt",
+      "bytes": 436,
+      "sha256": "dd23147568ed249aa7cdadb271553407a979f5001426d8c859a3d4b5220ecc4c"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/release-inputs-source-submodules.txt",
+      "bytes": 436,
+      "sha256": "dd23147568ed249aa7cdadb271553407a979f5001426d8c859a3d4b5220ecc4c"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/container-state.json",
+      "bytes": 224,
+      "sha256": "d07110ce8cd8124a354bedb133637981b3785bc506b28a1f73f41107105b4920"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/retry-terminal.json",
+      "bytes": 637,
+      "sha256": "c92cd24b59ad4f3e75b18f1993bc5042e4248d584c6b35edefd1f2a325d6a564"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/documentation-filter.txt",
+      "bytes": 295,
+      "sha256": "0c3a7ae1e101e8687900c38b3302dcd122dde8dfb0c18020ea6f016abfe5658d"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/test-recovery-actual-default.mjs.gz",
+      "bytes": 3089,
+      "sha256": "4da29f2a441bc58da0f39278562ec29d15fb01bbec3b65ac9d3aa10b40296632"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/initial-setting-recheck.log",
+      "bytes": 611,
+      "sha256": "67abc172e92e0f73522ddcaac5ce8c453edbe94ffc80db7fe26fcb0014c0100f"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/evidence/rollback-stage-log.txt",
+      "bytes": 2299,
+      "sha256": "b5effcc33ae0bb12174327e833c53d9c801ac63b01f2926292f7748dad1daf00"
+    }
+  ],
+  "remaining": 18
+}

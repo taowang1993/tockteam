@@ -1,0 +1,40 @@
+{
+  "schema": "tockteam-local-rollback-terminal/v1",
+  "source": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "baseline": "8d528be374c2daf381e7f7def5856bd3d460b18b",
+  "containerId": "4594e904c1004fbaffe4001bca180d66862299fdb62aaa5d8820686baf000f0d",
+  "context": "orbstack",
+  "terminalExit": 1,
+  "oomKilled": false,
+  "containerRemoved": true,
+  "sourceExportsRemoved": true,
+  "bootstrapRemoved": true,
+  "image": {
+    "before": "created",
+    "after": "removed"
+  },
+  "pins": {
+    "rollback.json": {
+      "path": "/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/rollback.json",
+      "bytes": 4538,
+      "sha256": "5159b9cef56799afcdbad31fadb1f02dca47c8abeea59ba022edad5d3f5c4569"
+    },
+    "built-baseline.json": {
+      "path": "/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/built-baseline.json",
+      "bytes": 1076,
+      "sha256": "ee7651fc69e8673286fcf0147e9d3e43400b54c9337c967d3a7135323cb4de79"
+    },
+    "built-release.json": {
+      "path": "/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/built-release.json",
+      "bytes": 1073,
+      "sha256": "0eee7a6e58f02a197d79137e5b2740e4879df84275fd2563080224829ba90c9e"
+    },
+    "container.log": {
+      "path": "/private/var/tmp/tockteam-local-deb-rollback.noindex-zxghtj/container.log",
+      "bytes": 148806,
+      "sha256": "2a4e7a6f114cd55fd56a3f97ad53c6ac82c8b0ac804b35f7b4c7cced66bf6ac7"
+    }
+  },
+  "hosted": false,
+  "published": false
+}
