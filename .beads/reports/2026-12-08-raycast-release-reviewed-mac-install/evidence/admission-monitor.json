@@ -1,0 +1,43 @@
+{
+  "phase": "bind-current-reviewed-package",
+  "configDigest": "8629e364c24fd3feff08301e10631487c9e4c893b565d658368153e4366c6bc7",
+  "worker": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/bind-current-reviewed-package.mjs",
+  "workerSha256": "7099f46766f595416744e40451c61c22cbc49c1cfa807dd5806e60e93e955a70",
+  "arguments": [],
+  "started": "2026-12-08T09:23:09.621Z",
+  "ended": "2026-12-08T09:23:11.118Z",
+  "folder": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-bind-current-reviewed-package-Eg9q7X",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-Wunfcx",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 11797,
+      "ppid": 11788,
+      "pgid": 11797,
+      "start": "Tue Dec  8 17:23:09 2026",
+      "program": "/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 11800,
+      "ppid": 11797,
+      "pgid": 11797,
+      "start": "Tue Dec  8 17:23:09 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-bind-current-reviewed-package-Eg9q7X/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-bind-current-reviewed-package-Eg9q7X/stderr.log"
+}

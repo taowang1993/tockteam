@@ -1,0 +1,112 @@
+{
+  "schema": "tockteam-current-reviewed-release-mac-result/v1",
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "plan": {
+    "path": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/reviewed-release-mac-plan.json",
+    "sha256": "6fcbac609c2b2bf1b5ec9e76109bf7d48e915f872c70b59757e8152a1d244f89",
+    "bytes": 9489
+  },
+  "attempts": [
+    {
+      "scene": "views",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-installed-PlH6vr/views.stdout",
+      "err": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-installed-PlH6vr/views.stderr",
+      "outerGroupRetired": true,
+      "supervisor": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-release-installed-views-XoYFCM/session.json",
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-fXg2Wp/transition.noindex/result.json"
+    },
+    {
+      "scene": "guards",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-installed-PlH6vr/guards.stdout",
+      "err": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-installed-PlH6vr/guards.stderr",
+      "outerGroupRetired": true,
+      "supervisor": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-release-installed-guards-utJv2Q/session.json",
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-OAbcLF/transition.noindex/result.json"
+    },
+    {
+      "scene": "color",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-installed-PlH6vr/color.stdout",
+      "err": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-installed-PlH6vr/color.stderr",
+      "outerGroupRetired": true,
+      "supervisor": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-release-installed-color-QNwSzH/session.json",
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-iVLLwM/transition.noindex/result.json"
+    }
+  ],
+  "completed": [
+    {
+      "scene": "views",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-installed-PlH6vr/views.stdout",
+      "err": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-installed-PlH6vr/views.stderr",
+      "outerGroupRetired": true,
+      "supervisor": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-release-installed-views-XoYFCM/session.json",
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-fXg2Wp/transition.noindex/result.json",
+      "commands": [
+        "google-chrome/search-tab",
+        "google-translate/translate",
+        "kill-process/index",
+        "visual-studio-code-recent-projects/index"
+      ],
+      "actors": 204
+    },
+    {
+      "scene": "guards",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-installed-PlH6vr/guards.stdout",
+      "err": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-installed-PlH6vr/guards.stderr",
+      "outerGroupRetired": true,
+      "supervisor": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-release-installed-guards-utJv2Q/session.json",
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-OAbcLF/transition.noindex/result.json",
+      "commands": [
+        "brew/services-menu",
+        "color-picker/pick-color",
+        "google-chrome/new-window",
+        "google-translate/instant-translate-copy",
+        "notion/search-page",
+        "slack/search",
+        "spotify-player/nowPlayingMenuBar"
+      ],
+      "actors": 203
+    },
+    {
+      "scene": "color",
+      "terminal": {
+        "code": 0,
+        "signal": null
+      },
+      "out": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-installed-PlH6vr/color.stdout",
+      "err": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-installed-PlH6vr/color.stderr",
+      "outerGroupRetired": true,
+      "supervisor": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-release-installed-color-QNwSzH/session.json",
+      "app": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-iVLLwM/transition.noindex/result.json",
+      "commands": [
+        "color-picker/menu-bar"
+      ],
+      "actors": 202
+    }
+  ],
+  "handlersMatched": true,
+  "allOwnedRetired": true,
+  "success": true,
+  "failure": null,
+  "foregroundAuthorized": false,
+  "bundledSceneIncluded": false
+}

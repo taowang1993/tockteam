@@ -1,0 +1,172 @@
+{
+  "schema": "tockteam-reviewed-current-mac-cleanup/v1",
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "plan": {
+    "path": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/reviewed-release-mac-plan.json",
+    "bytes": 9489,
+    "sha256": "6fcbac609c2b2bf1b5ec9e76109bf7d48e915f872c70b59757e8152a1d244f89"
+  },
+  "terminal": {
+    "path": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-installed-PlH6vr/suite-result.json",
+    "bytes": 5098,
+    "sha256": "c43baad81533f708c4568188bfd4b92cc69402c4c0c09801020fe8e879e3b0d4"
+  },
+  "results": [
+    {
+      "scene": "views",
+      "commands": [
+        "google-chrome/search-tab",
+        "google-translate/translate",
+        "kill-process/index",
+        "visual-studio-code-recent-projects/index"
+      ],
+      "result": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-fXg2Wp/transition.noindex/result.json",
+        "bytes": 56901,
+        "sha256": "11a5f09a43882d8f4f5898c53e54b3b10a6a8687d74a43334271e7b7ff24bf37"
+      },
+      "monitor": {
+        "path": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-release-installed-views-XoYFCM/session.json",
+        "bytes": 33665,
+        "sha256": "7cbfeba27c2a85b6e7ea39e36a5f48dfa9660028ad941557f034bf76fb47777d"
+      },
+      "processesRetired": 204,
+      "checkedOutDriver": "75d895dc6b418ba96d75e45bebd97fa93d2b64db",
+      "temporaryInstallationRemoved": true,
+      "focusableWindows": 0,
+      "focusedWindows": 0
+    },
+    {
+      "scene": "guards",
+      "commands": [
+        "brew/services-menu",
+        "color-picker/pick-color",
+        "google-chrome/new-window",
+        "google-translate/instant-translate-copy",
+        "notion/search-page",
+        "slack/search",
+        "spotify-player/nowPlayingMenuBar"
+      ],
+      "result": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-OAbcLF/transition.noindex/result.json",
+        "bytes": 72155,
+        "sha256": "84005bccfca493c77c5a1895a31f3d2d701b2f20f731286d1f4873c6da072499"
+      },
+      "monitor": {
+        "path": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-release-installed-guards-utJv2Q/session.json",
+        "bytes": 33651,
+        "sha256": "e3212dbff773a54e9a7d4474f8160156633cb2c076d3102bdc7c15ff5345fd4d"
+      },
+      "processesRetired": 203,
+      "checkedOutDriver": "75d895dc6b418ba96d75e45bebd97fa93d2b64db",
+      "temporaryInstallationRemoved": true,
+      "focusableWindows": 0,
+      "focusedWindows": 0
+    },
+    {
+      "scene": "color",
+      "commands": [
+        "color-picker/menu-bar"
+      ],
+      "result": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-iVLLwM/transition.noindex/result.json",
+        "bytes": 38311,
+        "sha256": "890d02a845cf10e3f9843d2472a173b0d79c8b41cce19a5053bbc8bd8f6622e9"
+      },
+      "monitor": {
+        "path": "/private/var/tmp/tockteam-release-reviewed-checks.noindex-CHvI8A/run-reviewed-release-installed-color-QNwSzH/session.json",
+        "bytes": 32415,
+        "sha256": "1af814c848787c6c5c0c11051f8bb42e65cb329e58bccaaff3e9308dd90347a5"
+      },
+      "processesRetired": 202,
+      "checkedOutDriver": "75d895dc6b418ba96d75e45bebd97fa93d2b64db",
+      "temporaryInstallationRemoved": true,
+      "focusableWindows": 0,
+      "focusedWindows": 0
+    }
+  ],
+  "profiles": [
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-fXg2Wp/transition.noindex/user-data",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-fXg2Wp/transition.noindex/user-data",
+        "dev": "16777234",
+        "ino": "795719710",
+        "uid": "501",
+        "mode": 448
+      },
+      "seal": {
+        "entries": 1618,
+        "sha256": "9c7b292d0b4be4bfe876904c3a27ea64761c7888d6eea945bc23e69119a3c093",
+        "bytes": 92901378
+      },
+      "removed": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-OAbcLF/transition.noindex/user-data",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-OAbcLF/transition.noindex/user-data",
+        "dev": "16777234",
+        "ino": "796021201",
+        "uid": "501",
+        "mode": 448
+      },
+      "seal": {
+        "entries": 1615,
+        "sha256": "e00bee345217e2567f675808d34e1bd588a5be3971257ad6e231af76d6843d9e",
+        "bytes": 92760384
+      },
+      "removed": true
+    },
+    {
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-iVLLwM/transition.noindex/user-data",
+      "identity": {
+        "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-iVLLwM/transition.noindex/user-data",
+        "dev": "16777234",
+        "ino": "796324146",
+        "uid": "501",
+        "mode": 448
+      },
+      "seal": {
+        "entries": 1411,
+        "sha256": "b3c3d723e47ba60ffa2de3adea6296ed0ec358aec8a62470205d96f7f4e39516",
+        "bytes": 50799343
+      },
+      "removed": true
+    }
+  ],
+  "captures": [
+    {
+      "file": "reviewed-google-chrome.png",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-fXg2Wp/transition.noindex/unpublished/reviewed-google-chrome.png",
+      "bytes": 440543,
+      "sha256": "629a80408f9922dd99b75bca80d196693759b8494c4a24abc03bb947b1cb8b14"
+    },
+    {
+      "file": "reviewed-google-translate.png",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-fXg2Wp/transition.noindex/unpublished/reviewed-google-translate.png",
+      "bytes": 478336,
+      "sha256": "7fec1f6d25866c1cad005c601c7a9bb8b42799bc816e5a76e205dc56b4e2296f"
+    },
+    {
+      "file": "reviewed-kill-process.png",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-fXg2Wp/transition.noindex/unpublished/reviewed-kill-process.png",
+      "bytes": 444190,
+      "sha256": "be9596c6588d44770530c4a865b4ef50ea4cc9316cd36764bf6571ea9599c95f"
+    },
+    {
+      "file": "reviewed-visual-studio-code-recent-projects.png",
+      "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-fXg2Wp/transition.noindex/unpublished/reviewed-visual-studio-code-recent-projects.png",
+      "bytes": 471427,
+      "sha256": "bfbb5139ab7e53ae20c0ca383812b7d8598ed3a7cca5a90b47e9cc31baaf349e"
+    }
+  ],
+  "detachedAppRemoved": true,
+  "normalSignedCandidatePreserved": true,
+  "activeAppTaken": false,
+  "linkHandlersMatched": true,
+  "scenarios": 12,
+  "normalQuits": 3,
+  "ownedProcessesRetired": 609,
+  "bundledSceneCovered": false
+}

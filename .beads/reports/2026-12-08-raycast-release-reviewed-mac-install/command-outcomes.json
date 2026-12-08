@@ -1,0 +1,74 @@
+[
+  {
+    "command": "google-chrome/search-tab",
+    "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+    "scene": "views",
+    "outcome": "reviewed-fixture-view-rendered"
+  },
+  {
+    "command": "google-translate/translate",
+    "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+    "scene": "views",
+    "outcome": "reviewed-fixture-view-rendered"
+  },
+  {
+    "command": "kill-process/index",
+    "digest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+    "scene": "views",
+    "outcome": "reviewed-fixture-view-rendered"
+  },
+  {
+    "command": "visual-studio-code-recent-projects/index",
+    "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+    "scene": "views",
+    "outcome": "reviewed-fixture-view-rendered"
+  },
+  {
+    "command": "google-chrome/new-window",
+    "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+    "scene": "guards",
+    "outcome": "window-close-refused"
+  },
+  {
+    "command": "color-picker/pick-color",
+    "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+    "scene": "guards",
+    "outcome": "window-close-refused"
+  },
+  {
+    "command": "google-translate/instant-translate-copy",
+    "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+    "scene": "guards",
+    "outcome": "selection-refused"
+  },
+  {
+    "command": "slack/search",
+    "digest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+    "scene": "guards",
+    "outcome": "oauth-credentials-refused"
+  },
+  {
+    "command": "notion/search-page",
+    "digest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+    "scene": "guards",
+    "outcome": "oauth-credentials-refused"
+  },
+  {
+    "command": "spotify-player/nowPlayingMenuBar",
+    "digest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+    "scene": "guards",
+    "outcome": "oauth-credentials-refused"
+  },
+  {
+    "command": "brew/services-menu",
+    "digest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+    "scene": "guards",
+    "outcome": "brew-fixture-action"
+  },
+  {
+    "command": "color-picker/menu-bar",
+    "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+    "scene": "color",
+    "outcome": "saved-color-copy-refused"
+  }
+]

@@ -8466,6 +8466,22 @@
       ],
       "observation": "All 63 headless observations and two sample images matched the earlier signed build. The current stylesheet showed KaTeX 0.18.9.",
       "limit": "The Mac app stayed closed. Native presentation, installed runtime and human acceptance remain open."
+    },
+    "current-release-reviewed-mac-installed-subset": {
+      "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "tier": "current-arm64-inactive-private-install-reviewed-command-fixtures",
+      "status": "twelve-current-reviewed-command-checks-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-release-reviewed-mac-install/proof.json",
+        "bytes": 9615,
+        "sha256": "7ef0a558422bc5c1084f3d329bfeb34542d2c7f223f660dae20862a416d84384"
+      },
+      "clauses": [
+        128,
+        129
+      ],
+      "observation": "Four reviewed command views, seven guarded actions and the Color Picker menu passed in three private installations. All 609 observed processes retired.",
+      "limit": "Three bundled scenarios, hands-on Mac and iPad checks, hosted reports and normal release signing remain open."
     }
   },
   "clauses": [
@@ -18380,7 +18396,8 @@
         "current-release-local-debian-rollback",
         "current-private-mac-bundle-and-installer-verification",
         "current-offline-mac-stage-and-bundle-continuity",
-        "current-release-headless-mac-renderer"
+        "current-release-headless-mac-renderer",
+        "current-release-reviewed-mac-installed-subset"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18506,7 +18523,8 @@
         "current-release-local-debian-rollback",
         "current-private-mac-bundle-and-installer-verification",
         "current-offline-mac-stage-and-bundle-continuity",
-        "current-release-headless-mac-renderer"
+        "current-release-headless-mac-renderer",
+        "current-release-reviewed-mac-installed-subset"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
