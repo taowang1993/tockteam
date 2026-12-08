@@ -8338,19 +8338,19 @@
       "limit": "Normal Developer ID signing and notarization require the entries and a hosted run."
     },
     "linux-installed-local-baseline-495a46c7": {
-      "sourceRevision": "495a46c77901858b78d5a2a5ba1c68c68d4c57e7",
+      "sourceRevision": "8d528be374c2daf381e7f7def5856bd3d460b18b",
       "tier": "local-linux-x64-rehearsal",
-      "status": "regressions-passed-installed-retry-pending",
+      "status": "verified-baseline-only",
       "receipt": {
         "path": ".beads/reports/2026-12-08-raycast-linux-installed-rehearsal/proof.json",
-        "bytes": 3324,
-        "sha256": "d273422061f6a50b0741d98ddb767a14eb40f5227f3c5a4d6e1da1e65a9f3d90"
+        "bytes": 6431,
+        "sha256": "4f5af69ad9fac37f03b9ddd293f0d1a2be8e5c45f047062477a3f89036ab429d"
       },
       "clauses": [
         128,
         129
       ],
-      "observation": "The clean local retry at 495a46c7 is pending.",
+      "observation": "The local AppImage and Debian smoke passed on 495a46c7, including Debian reinstall and removal, 66 assets in each package, and stopped app process trees. The workflow command stopped at its stale report checker. The corrected checker at 8d528be3 passed the same captured report and retains the legacy contract for the existing hash-pinned historical reports. Sixty focused tests and TypeScript passed, with one skip.",
       "limit": "Hosted delivery and recovery using a prior package remain open."
     }
   },

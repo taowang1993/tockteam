@@ -1,11 +1,11 @@
 {
   "schema": "tockteam-linux-installed-rehearsal/v2",
   "currentBranch": "refs/heads/codex/raycast-linux-baseline",
-  "source": "495a46c77901858b78d5a2a5ba1c68c68d4c57e7",
+  "source": "8d528be374c2daf381e7f7def5856bd3d460b18b",
   "report": {
     "path": ".beads/reports/2026-12-08-raycast-linux-installed-rehearsal/report.md",
-    "bytes": 1044,
-    "sha256": "663aed50e67944d75013cd07fd64df952fcf35938bbb6e7d573403bc13675e3b"
+    "bytes": 1609,
+    "sha256": "3c547f4a24e1de8bf47de3b61d94ba35c9e0f53fc2975212032794e0d2852743"
   },
   "checks": {
     "temporaryRoots": {
@@ -75,10 +75,86 @@
         "sha256": "145170252b6be846184941cc9694865d3d996150d881eba63b01dae6ecef8da2"
       },
       "exit": 1
+    },
+    {
+      "terminal": {
+        "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-Va4sEz/terminal.json",
+        "bytes": 1819,
+        "sha256": "1fff1cd2dc256518bd3c0f838326254e8640d04a4f7ff63bfb7344fe3d977535"
+      },
+      "log": {
+        "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-Va4sEz/container.log",
+        "bytes": 60120,
+        "sha256": "a749403fa3e72f1e337c902f993c91b288104b462c21c27c85f416b043d2e554"
+      },
+      "exit": 1
+    },
+    {
+      "terminal": {
+        "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-4ELy22/terminal.json",
+        "bytes": 1819,
+        "sha256": "bdfc3c824b9be4e246a19f39275b76b6c2e91fb91a0709bf72965cd3321720cf"
+      },
+      "log": {
+        "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-4ELy22/container.log",
+        "bytes": 59609,
+        "sha256": "d14eddba699302e06782c2868902b706ec4069f3cc0d40f9a64d623c9e686c90"
+      },
+      "exit": 1
+    },
+    {
+      "terminal": {
+        "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-NBWvpO/terminal.json",
+        "bytes": 2047,
+        "sha256": "7847e448b5bb5d19baa9d0d74c70fbda1432719963a6c66f22d890c959b1a585"
+      },
+      "log": {
+        "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-NBWvpO/container.log",
+        "bytes": 119479,
+        "sha256": "30ad582976829b38c63ab9b2e4405080b248101a76a51e3081e4db6f3212ab74"
+      },
+      "exit": 1
     }
   ],
-  "localInstalledBaselinePassed": false,
-  "finalRetryFinished": false,
+  "finalReport": {
+    "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-NBWvpO/report.json",
+    "bytes": 13975,
+    "sha256": "f5ed3864c7af53cf6e343be76cc16c8d754fed1049dfb1b3563b2fda781714a5"
+  },
+  "reportValidation": {
+    "checker": "8d528be374c2daf381e7f7def5856bd3d460b18b",
+    "packageSource": "495a46c77901858b78d5a2a5ba1c68c68d4c57e7",
+    "before": {
+      "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-Va4sEz/captured-report-before.log",
+      "bytes": 313,
+      "sha256": "0a781ab338411b73e5077623def2b2efb4933988110a26d560e762c709eac946"
+    },
+    "after": {
+      "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-Va4sEz/captured-report-after.log",
+      "bytes": 196,
+      "sha256": "8677f470e859e4917a47c05522105042fa9b36791cc17fd545e4a93d194e59d1"
+    },
+    "tests": {
+      "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-Va4sEz/green-all-report-contract-tests.log",
+      "bytes": 5954,
+      "sha256": "ea2197aa647f75adad4937188da8683104e411b1c45382fcca337a46cf8f6caa"
+    },
+    "typecheck": {
+      "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-Va4sEz/report-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "testsPassed": 60,
+    "skipped": 1
+  },
+  "appSource": "495a46c77901858b78d5a2a5ba1c68c68d4c57e7",
+  "bootstrapArchive": {
+    "path": "/private/var/tmp/tockteam-linux-installed-retry.noindex-NBWvpO/inputs/pnpm-11.21.0.tgz",
+    "bytes": 8799855,
+    "sha256": "87237d37eadb79dc626a0576eb3a52d23d70422c323ae5e00fc05c91f4323780"
+  },
+  "localInstalledBaselinePassed": true,
+  "finalRetryFinished": true,
   "published": false,
   "hostedDebianBaselineVerified": false,
   "rollbackVerified": false,
