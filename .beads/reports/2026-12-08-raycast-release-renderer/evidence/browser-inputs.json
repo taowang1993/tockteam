@@ -1,0 +1,56 @@
+{
+  "product": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "members": {
+    "launcher.js": {
+      "path": "/private/var/tmp/tockteam-release-renderer.noindex-aYLavw/launcher.js",
+      "bytes": 1187093,
+      "sha256": "a7d4405aff55f56f9c8c3922b14acc3cc7772f236ea4abe9a5a306a9edff6542"
+    },
+    "launcher.css": {
+      "path": "/private/var/tmp/tockteam-release-renderer.noindex-aYLavw/launcher.css",
+      "bytes": 1569346,
+      "sha256": "ce68dacb58d3f82e145a9d57a4b58f58e296362a805df95b25a4c572aa5f3411"
+    },
+    "fixture.js": {
+      "path": "/private/var/tmp/tockteam-release-renderer.noindex-aYLavw/fixture.js",
+      "bytes": 38739,
+      "sha256": "1d127083a1facfe76af9ec546ced62956df6f9f9f6af70e3130961d39f873c58"
+    },
+    "index.html": {
+      "path": "/private/var/tmp/tockteam-release-renderer.noindex-aYLavw/index.html",
+      "bytes": 763,
+      "sha256": "45b57e8591198b80372fb23d6e399ece943676dab57da455217030a783caaf53"
+    }
+  },
+  "fixtureSource": {
+    "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/capture-fixture.ts",
+    "bytes": 5419,
+    "sha256": "2f2a8e224a96354a0968608929a4598a9c417fb839a53189c719872409879f3c"
+  },
+  "pixelVerifier": {
+    "path": "/private/var/tmp/tockteam-release-renderer.noindex-aYLavw/verify-palettes.mjs",
+    "bytes": 9697,
+    "sha256": "b3706b726132091fe88ec1c5a8982b176b084ccf217a0dd11527734cc440c74d"
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37365509,
+    "sha256": "e50ed650b89403d7c60fb5d44801cb3ae02e6d39a063ebc49699635d68d74c0c"
+  },
+  "collection": {
+    "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/exact-repeat/signed-packet-collection.json",
+    "bytes": 5336,
+    "sha256": "db389761c3e268607011d419e7ef85466a2f7d32fed91d74554e59e0c78d7791"
+  },
+  "collector": {
+    "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/run-collect-current-image-theme-packets-repeat-KCoYcL/session.json",
+    "bytes": 2071,
+    "sha256": "eb901ef6e6ae43823a658b4f55d0fce78d91f6b505521d85cf2b638f7ba006c2"
+  },
+  "workerPackets": {
+    "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/exact-repeat/signed-packets.json",
+    "sha256": "f35f2cc5ee5fffa1fc8535db5a8715f667a152c6dda40e1eee011b56b789a471",
+    "bytes": 16563
+  },
+  "expectedKatexVersion": "0.18.9"
+}

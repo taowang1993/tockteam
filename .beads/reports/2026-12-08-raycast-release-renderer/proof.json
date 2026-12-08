@@ -1,0 +1,94 @@
+{
+  "schema": "tockteam-release-headless-mac-renderer/v1",
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "baseline": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "clauses": [
+    110,
+    111,
+    128,
+    129
+  ],
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-release-renderer/report.md",
+    "bytes": 844,
+    "sha256": "f8399b08886fa4358aa65944450cbab32e504357b783edcd098fe6793773c171"
+  },
+  "inputArchive": {
+    "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37365509,
+    "sha256": "e50ed650b89403d7c60fb5d44801cb3ae02e6d39a063ebc49699635d68d74c0c"
+  },
+  "pixelObservations": 63,
+  "placements": 7,
+  "distinctPalettes": 8,
+  "renderedKatexVersion": "0.18.9",
+  "priorObservationContinuity": true,
+  "images": [
+    {
+      "path": ".beads/reports/2026-11-30-raycast-signed-image-palettes/images/signed-image-detail-ember-dark.png",
+      "bytes": 54462,
+      "sha256": "96e1062f86c9385a79b5dc674629bf8ff81165cacab8b2275aec234140aa416a",
+      "current": "/private/var/tmp/tockteam-release-renderer.noindex-aYLavw/run-TWsr5P/evidence/signed-image-detail-ember-dark.png"
+    },
+    {
+      "path": ".beads/reports/2026-11-30-raycast-signed-image-palettes/images/signed-image-form-jade-light.png",
+      "bytes": 65968,
+      "sha256": "00766b3d9865543308c910f6a9431be2ac34afebb4e41a70745548ab7ebc66e2",
+      "current": "/private/var/tmp/tockteam-release-renderer.noindex-aYLavw/run-TWsr5P/evidence/signed-image-form-jade-light.png"
+    }
+  ],
+  "processesRetired": 5,
+  "privateBrowserRootsRemoved": true,
+  "activeAppChanged": false,
+  "appLaunched": false,
+  "nativeRendering": false,
+  "installedRuntimeVerified": false,
+  "wholeGoalComplete": false,
+  "evidence": [
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-renderer/report.md",
+      "bytes": 844,
+      "sha256": "f8399b08886fa4358aa65944450cbab32e504357b783edcd098fe6793773c171"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-renderer/evidence/preflight.json",
+      "bytes": 4808,
+      "sha256": "84f83c2a99cb7787fac3123d23a87eb24141a98a5b22ddb0252b197bf3393403"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-renderer/evidence/browser-inputs.json",
+      "bytes": 2435,
+      "sha256": "dc4db9a97c66bded72d3daf0b3c2e2c1ce1b931d4a2ee164aa5e75b3e4a9a4d6"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-renderer/evidence/process-readback.json",
+      "bytes": 877,
+      "sha256": "3735a0e92c94b13189377c12eaab0b490c7eb97f35b0a7abc1abcedf6a36b218"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-renderer/evidence/palette-result.json",
+      "bytes": 63305,
+      "sha256": "632bd1a8a19ac470ab493d611099917af99728b40f34e0561e6f336308dc8de4"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-renderer/evidence/prepare-release-renderer.mjs.gz",
+      "bytes": 3315,
+      "sha256": "33428f9054012d7d10bcc433fefab96589dd722c1d13546efa7e4278b5d0ab7f"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-renderer/evidence/run-image-palettes.mjs.gz",
+      "bytes": 2964,
+      "sha256": "977388f7d9cb3483891bb99a48b065d7e90d14b8da1daae19b18941734eda9bf"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-renderer/evidence/watch-image-palettes.mjs.gz",
+      "bytes": 2561,
+      "sha256": "9486e1cbabdaaa2f540d22769539a2b8d6e1538c582867c7c244dd9a74e54ea7"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-release-renderer/evidence/verify-palettes.mjs.gz",
+      "bytes": 3692,
+      "sha256": "56522384504d368c76d9e91556ef21154d24eb85066b9b382541252f8f165cdb"
+    }
+  ]
+}

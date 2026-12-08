@@ -8448,6 +8448,24 @@
       ],
       "observation": "A fresh build matched both certified builds. The pinned offline stage and signed bundle passed inventory and packaged member comparisons.",
       "limit": "The app stayed closed. Installed runtime, release signing, hosted verification and hands-on acceptance remain open."
+    },
+    "current-release-headless-mac-renderer": {
+      "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "tier": "signed-Mac-renderer-headless-pixel-check",
+      "status": "current-signed-renderer-continuity-verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-release-renderer/proof.json",
+        "bytes": 3744,
+        "sha256": "aa5de3984315b58501ed15f82280b1ccce5ca369a37fcb7a336fc845adfab3ae"
+      },
+      "clauses": [
+        110,
+        111,
+        128,
+        129
+      ],
+      "observation": "All 63 headless observations and two sample images matched the earlier signed build. The current stylesheet showed KaTeX 0.18.9.",
+      "limit": "The Mac app stayed closed. Native presentation, installed runtime and human acceptance remain open."
     }
   },
   "clauses": [
@@ -16925,7 +16943,8 @@
         "current-signed-fallback-mask-pixels-d7",
         "current-source-artwork-warning-recovery",
         "current-signed-artwork-warning-candidate",
-        "current-signed-image-palettes-1bcea8cf"
+        "current-signed-image-palettes-1bcea8cf",
+        "current-release-headless-mac-renderer"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -17045,7 +17064,8 @@
         "current-signed-fallback-mask-pixels-d7",
         "current-source-artwork-warning-recovery",
         "current-signed-artwork-warning-candidate",
-        "current-signed-image-palettes-1bcea8cf"
+        "current-signed-image-palettes-1bcea8cf",
+        "current-release-headless-mac-renderer"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18359,7 +18379,8 @@
         "current-release-branch-full-source-verification",
         "current-release-local-debian-rollback",
         "current-private-mac-bundle-and-installer-verification",
-        "current-offline-mac-stage-and-bundle-continuity"
+        "current-offline-mac-stage-and-bundle-continuity",
+        "current-release-headless-mac-renderer"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18484,7 +18505,8 @@
         "current-release-branch-full-source-verification",
         "current-release-local-debian-rollback",
         "current-private-mac-bundle-and-installer-verification",
-        "current-offline-mac-stage-and-bundle-continuity"
+        "current-offline-mac-stage-and-bundle-continuity",
+        "current-release-headless-mac-renderer"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

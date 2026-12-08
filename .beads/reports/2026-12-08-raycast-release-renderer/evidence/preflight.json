@@ -1,0 +1,113 @@
+{
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "baseline": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "state": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/native-file-lifecycle.noindex-YLQ8m8/preference-picker-capability.noindex-EighV0/live-execution-state.json",
+    "bytes": 1559003,
+    "sha256": "b7eb9c41d43e4aa4c465c4c6eda0012d89dd3a2bf9855f776216134b067dcf16"
+  },
+  "signed": {
+    "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/mac-candidate.json",
+    "bytes": 3970,
+    "sha256": "7007847f059e2b149f67805725f542c9b345d725e69df7944ee048d4ee5c14d0"
+  },
+  "configuration": {
+    "path": "/private/var/tmp/tockteam-release-renderer.noindex-aYLavw/browser-inputs.json",
+    "bytes": 2435,
+    "sha256": "dc4db9a97c66bded72d3daf0b3c2e2c1ce1b931d4a2ee164aa5e75b3e4a9a4d6"
+  },
+  "runner": {
+    "path": "/private/var/tmp/tockteam-release-renderer.noindex-aYLavw/run-image-palettes.mjs",
+    "bytes": 7091,
+    "sha256": "21e44c64c295a85217b3deed46777961e2f1884f49a8794856841242ff11e63d"
+  },
+  "monitor": {
+    "path": "/private/var/tmp/tockteam-release-renderer.noindex-aYLavw/watch-image-palettes.mjs",
+    "bytes": 6861,
+    "sha256": "d54564a76a046bcb7be711183af8d4563b57ee448a5100e70ddeb00bcc078734"
+  },
+  "approvedEarlierWidgetPackets": {
+    "path": "/private/var/tmp/tockteam-signed-palettes-1b.noindex-h7CPha/exact-repeat/signed-packets.json",
+    "sha256": "f35f2cc5ee5fffa1fc8535db5a8715f667a152c6dda40e1eee011b56b789a471",
+    "bytes": 16563
+  },
+  "workerReadback": [
+    {
+      "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs",
+      "bytes": 205056,
+      "sha256": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs",
+      "bytes": 788224,
+      "sha256": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar",
+      "bytes": 9031680,
+      "sha256": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    {
+      "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node",
+      "bytes": 121911744,
+      "sha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+    }
+  ],
+  "fixtureSources": [
+    {
+      "path": "plugins/skins/src/skins.ts",
+      "sha256": "db9ced9112ff1688bac68f3d0f1e40cf0f6152787118aaf4f5ff8a70af49b4be"
+    },
+    {
+      "path": "plugins/skins/src/skin-ids.ts",
+      "sha256": "78728216bda182e075c43c11729d1893c8cf920aa37fe190c1cd568a451de08e"
+    },
+    {
+      "path": "plugins/shared/guarded-system.ts",
+      "sha256": "11b53c34b5db593b8497ada5978021890d3a417615f55e966fa7eb4d76c312c0"
+    },
+    {
+      "path": "src/user-raycast-image-tint.ts",
+      "sha256": "eeba1650ceb5f90fb50c8234b97518703efb25868248a75e6cd4013623731501"
+    },
+    {
+      "path": "src/launcher-theme.ts",
+      "sha256": "2354ac38b8a4238ddf26042444ef12cfb84e32302efabe812f0ea9921c77166a"
+    },
+    {
+      "path": "src/user-raycast-image-color.ts",
+      "sha256": "e626333384089a451523ea6fd1a210ebc2c597fb6e01d0b59e49d6d59c953afe"
+    },
+    {
+      "path": "src/user-raycast-css-color.ts",
+      "sha256": "c7a3d9fd73cb506471849c7d0ea78d7f8b622ba84de9f574e94330dfa44fd910"
+    },
+    {
+      "path": "src/user-raycast-svg-palette.ts",
+      "sha256": "2dffad15345a5a9493356dc5e3e84b07b9a4e2e1db0b44a609a9d4b7d6b6af81"
+    },
+    {
+      "path": "src/launcher-focus-proof.ts",
+      "sha256": "7eafd80ee3143d9534d538d23c2db97f60f8ec6b5aab029fad36bc40a334bafb"
+    },
+    {
+      "path": "scripts/trusted-raycast-process.mjs",
+      "sha256": "96813c5d315009672419c256fda83fb2f7079c3be1673368a19e482b295d14cd"
+    },
+    {
+      "path": "scripts/trusted-raycast-focus-proof-client.ts",
+      "sha256": "69104f7c98a9b418744d0f2a40565075feee23f08cfade597edf66a69a37b372"
+    }
+  ],
+  "packagedCssChange": {
+    "path": "launcher.css",
+    "installed": "dist/launcher.css",
+    "baseline": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+    "current": "ce68dacb58d3f82e145a9d57a4b58f58e296362a805df95b25a4c572aa5f3411",
+    "changedBytes": 1,
+    "firstDifference": 1512036
+  },
+  "appItselfLaunched": false,
+  "abilityToTakeFocus": false,
+  "executionScope": "headless renderer plus prior byte-matched first-party fixture packets"
+}
