@@ -1,0 +1,140 @@
+{
+  "schema": "tockteam-local-release-verification-index/v1",
+  "source": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-local-release-index/report.md",
+    "bytes": 2250,
+    "sha256": "b351fc7262b3ae1819a08fd28691c946c46d8afa714e0795bb1d1e9ee9a874af"
+  },
+  "commands": {
+    "path": ".beads/reports/2026-12-08-raycast-local-release-index/commands.json",
+    "bytes": 7028,
+    "sha256": "aba7d39e35ff5f2af86aa3d8cf617aa6b2643ec6ca87160202a21b591291eab1"
+  },
+  "reference": {
+    "path": ".agents/references/tocklauncher.md",
+    "bytes": 160614,
+    "sha256": "cfe206e840897f93156865e3732455c8763ec3cbcdef9d404906c733d41cccea"
+  },
+  "evidence": {
+    "source": {
+      "commit": "fc7d76fbf4b340c415113d2f65d25d05026456dc",
+      "report": {
+        "path": ".beads/reports/2026-12-08-raycast-release-branch-full-source/report.md",
+        "bytes": 1328,
+        "sha256": "97a21baa00eac82b6aa4a62f9dc5724e40cdc021546fc82e9bdc5afce4d52c2b"
+      },
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-release-branch-full-source/proof.json",
+        "bytes": 12774,
+        "sha256": "5ddebb95522efddafcd5822f38bcab355b52f7c4cae603e3df5ae01b3a106fd9"
+      }
+    },
+    "linuxInstall": {
+      "commit": "8686c83d5f635ce7c2d62e9db7a2d905891db88e",
+      "report": {
+        "path": ".beads/reports/2026-12-08-raycast-release-branch-local-linux-install/report.md",
+        "bytes": 954,
+        "sha256": "f93446cd8a8ed55a702be2485f430eaa7db9856d9c1957e9b050f963adb42348"
+      },
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-release-branch-local-linux-install/proof.json",
+        "bytes": 1688,
+        "sha256": "b4cbc487d9d7556cd9ea3e9a8a2a9be069a50a34fc36c338ee58b3b83f165733"
+      }
+    },
+    "debianRollback": {
+      "commit": "17d3cae9b30034e173c4ab56206253bda376a838",
+      "report": {
+        "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/report.md",
+        "bytes": 1350,
+        "sha256": "822660abb9abac77621a2ce1d9b8f6b2b8473e1841a3bd5476b2add778ab0899"
+      },
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-local-debian-rollback/proof.json",
+        "bytes": 6140,
+        "sha256": "5b8edc21b7e527778719c846914181cc48247fd943b827747f84a115fa2a1704"
+      }
+    },
+    "macStage": {
+      "commit": "3fee166a5f7cfa0e3cf8a32f3dea32b086d2e91a",
+      "report": {
+        "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/report.md",
+        "bytes": 1110,
+        "sha256": "0b2760f5dd2612e89c96e44ab7679a2fdfd964dca34459d509f1e886aeb61525"
+      },
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/proof.json",
+        "bytes": 6939,
+        "sha256": "93aa41bef645384e3335e9cb55871117ac18363b1818fdab25566afc5152d93c"
+      }
+    },
+    "macRenderer": {
+      "commit": "12d77960507e6bdbcd781e30da0e3d8efefc7f88",
+      "report": {
+        "path": ".beads/reports/2026-12-08-raycast-release-renderer/report.md",
+        "bytes": 844,
+        "sha256": "f8399b08886fa4358aa65944450cbab32e504357b783edcd098fe6793773c171"
+      },
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-release-renderer/proof.json",
+        "bytes": 3744,
+        "sha256": "aa5de3984315b58501ed15f82280b1ccce5ca369a37fcb7a336fc845adfab3ae"
+      }
+    },
+    "macReplacement": {
+      "commit": "3a2379e479a93a22a50a5b29ce3491126e2e9583",
+      "report": {
+        "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/report.md",
+        "bytes": 1093,
+        "sha256": "cc0470b1d1d8436f09972985e55f425459a6383a8eaa4befcfa4649f942a9d23"
+      },
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/proof.json",
+        "bytes": 5509,
+        "sha256": "eddc4eed03db8bad224b7d918dc21acb76a29bf26acb183465929e99220f45d4"
+      }
+    },
+    "macReviewed": {
+      "commit": "a6ec32fc803dd6d2c39b31045f6140846bd4a14c",
+      "report": {
+        "path": ".beads/reports/2026-12-08-raycast-release-reviewed-mac-install/report.md",
+        "bytes": 1324,
+        "sha256": "f1e250beabd360ee2f27952597e49f50a402081bce627f98aa5d57007cefe304"
+      },
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-release-reviewed-mac-install/proof.json",
+        "bytes": 9615,
+        "sha256": "7ef0a558422bc5c1084f3d329bfeb34542d2c7f223f660dae20862a416d84384"
+      }
+    },
+    "macBundled": {
+      "commit": "5012925d5cd1e06429e054d73878fe065cc96b4c",
+      "report": {
+        "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/report.md",
+        "bytes": 1573,
+        "sha256": "f178b9e1b8643b118931cf3a9dad9473af04f6a0084943a16567f3bbd896db61"
+      },
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-release-bundled-mac-install/proof.json",
+        "bytes": 12277,
+        "sha256": "df01cf19500229e8b5a3437c06ace76a8c1dca884e6479ff88c7da0aab8ac77d"
+      }
+    }
+  },
+  "results": {
+    "sourcePassed": 7706,
+    "macScenarios": 15,
+    "macQuits": 5,
+    "macActorsRetired": 861,
+    "linuxInstalled": true,
+    "localDebianRollback": true
+  },
+  "pending": {
+    "hostedReports": true,
+    "normalReleaseSigning": true,
+    "handsOnMacIpad": true,
+    "liveProvider": true
+  },
+  "goalComplete": false
+}
