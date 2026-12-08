@@ -7,7 +7,9 @@ import { existsSync, readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { parseArgs } from 'node:util'
 import { inspectInstalledReport } from '../check-installed-report.mjs'
+import { canonicalPathSync } from '../path-identity.mjs'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const defaultRepoRoot = path.resolve(scriptDir, '../..')
@@ -23,6 +25,7 @@ const HISTORICAL_REPORT_HASHES = Object.freeze({
   linux: '8fc2422cfbfe2b6ad6da22b3ab05d1eade1898b1a1c8b21f438ddde95a623e34',
 })
 const STATES = Object.freeze(['local-verified', 'hosted-verified', 'partially-verified', 'workflow-required', 'unverified', 'not-applicable'])
+const VERIFIED_STATES = new Set(['local-verified', 'hosted-verified'])
 export const REQUIRED_INSTALLED_EVIDENCE_ROWS = Object.freeze([
   'macOS:artifact-build',
   'macOS:identity-and-resources',
@@ -121,14 +124,16 @@ function validateCheckedInEvidence(failures, row) {
     const launch = report?.installed?.secondInstance
     failure(failures, launch?.launchPath === 'macOS Launch Services (/usr/bin/open)' && launch?.persistentAppProcesses === 1 && launch?.toggleDelivered === true, 'macOS shortcut row lacks native application-launch evidence')
   }
-  if (row.id === 'Linux:reinstall-rollback-cleanup' && row.state === 'hosted-verified') {
+  if (row.id === 'Linux:reinstall-rollback-cleanup' && VERIFIED_STATES.has(row.state)) {
     const rollback = report?.installed?.deb?.rollback
-    failure(failures, rollback?.atomic === false && rollback?.mechanism === 'reinstall-preserved-prior-deb' && rollback?.validationFailureRecovered === true, 'Linux rollback row lacks prior-package recovery evidence')
+    failure(failures, rollback?.state !== 'workflow-required'
+      && rollback?.atomic === false && rollback?.mechanism === 'reinstall-preserved-prior-deb'
+      && rollback?.validationFailureRecovered === true, 'Linux rollback row lacks prior-package recovery evidence')
   }
   failure(failures, reportHash === evidence.reportSha256, `verified row report hash differs: ${String(row.id)}`)
 }
 
-export function inspectInstalledEvidenceCatalog(catalog) {
+export function inspectInstalledEvidenceCatalog(catalog, { requireComplete = false } = {}) {
   const failures = []
   failure(failures, catalog?.schemaVersion === 1, 'installed evidence catalog schemaVersion must be 1')
   failure(failures, catalog?.issue === 'tockteam-tl.15', 'installed evidence catalog must belong to tockteam-tl.15')
@@ -155,7 +160,9 @@ export function inspectInstalledEvidenceCatalog(catalog) {
     const expectedOwner = WORKFLOW_OWNER_ROWS.has(row.id) ? '.github/workflows/tocklauncher-installed.yml' : 'scripts/launcher-installed-smoke.mjs'
     failure(failures, row.owner === expectedOwner, `installed evidence row owner is incorrect: ${String(row.id)}`)
     failure(failures, STATES.includes(row.state), `installed evidence row has an unknown state: ${String(row.id)}`)
-    if (row.state === 'local-verified' || row.state === 'hosted-verified' || row.state === 'partially-verified') validateCheckedInEvidence(failures, row)
+    const verified = VERIFIED_STATES.has(row.state)
+    failure(failures, !requireComplete || verified, `release requires verified installed evidence: ${String(row.id)} (${String(row.state)})`)
+    if (verified || row.state === 'partially-verified') validateCheckedInEvidence(failures, row)
     else {
       failure(failures, row.state === 'workflow-required', `unexecuted evidence row must remain workflow-required: ${String(row.id)}`)
       failure(failures, row.evidence === null || row.evidence === undefined, `unexecuted evidence row must not claim evidence: ${String(row.id)}`)
@@ -165,11 +172,15 @@ export function inspectInstalledEvidenceCatalog(catalog) {
   for (const id of REQUIRED_INSTALLED_EVIDENCE_ROWS) failure(failures, byId.has(id), `required installed evidence row is missing: ${id}`)
   for (const id of byId.keys()) failure(failures, REQUIRED_INSTALLED_EVIDENCE_ROWS.includes(id), `installed evidence catalog contains an unapproved row: ${id}`)
   for (const platform of PLATFORMS) failure(failures, rows.some(row => row?.platform === platform), `installed evidence has no ${platform} rows`)
-  return Object.freeze({ failures, summary: Object.freeze({ rows: rows.length, platforms: PLATFORMS, verified: rows.filter(row => row?.state === 'local-verified' || row?.state === 'hosted-verified').length }) })
+  return Object.freeze({ failures, summary: Object.freeze({ rows: rows.length, platforms: PLATFORMS, verified: rows.filter(row => VERIFIED_STATES.has(row?.state)).length }) })
 }
 
 function defaultRunGit(args, repoRoot) {
-  const result = spawnSync('git', ['--no-replace-objects', '-C', repoRoot, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+  const result = spawnSync('git', ['--no-replace-objects', '-C', repoRoot, ...args], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+    maxBuffer: 16 * 1024 * 1024,
+  })
   return { status: result.status, stdout: result.stdout ?? '' }
 }
 
@@ -182,7 +193,7 @@ export function inspectInstalledEvidenceFreshness(catalog, { head = 'HEAD', repo
       failures.push(`installed evidence commit is not an ancestor of ${head}: ${commit}`)
       continue
     }
-    const diff = runGit(['diff', '--name-only', `${commit}..${head}`], repoRoot)
+    const diff = runGit(['diff', '--name-only', '--no-renames', `${commit}..${head}`], repoRoot)
     if (diff.status !== 0) {
       failures.push(`installed evidence freshness diff failed: ${commit}`)
       continue
@@ -300,9 +311,10 @@ export async function loadInstalledEvidenceInputs({ repoRoot = defaultRepoRoot }
   })
 }
 
-export async function main() {
+export async function main(args = process.argv.slice(2)) {
+  const { values } = parseArgs({ args, options: { release: { type: 'boolean', default: false } } })
   const inputs = await loadInstalledEvidenceInputs()
-  const catalogResult = inspectInstalledEvidenceCatalog(inputs.catalog)
+  const catalogResult = inspectInstalledEvidenceCatalog(inputs.catalog, { requireComplete: values.release })
   const docsResult = inspectInstalledEvidenceDocs(inputs)
   const freshnessResult = inspectInstalledEvidenceFreshness(inputs.catalog)
   const workflowResult = inspectInstalledEvidenceWorkflow(inputs.workflow)
@@ -312,10 +324,16 @@ export async function main() {
     process.exitCode = 1
     return
   }
-  console.log(`TockTeam installed evidence contract passed: ${catalogResult.summary.rows} rows; checked-in reports are required before platform proof is promoted.`)
+  const { rows, verified } = catalogResult.summary
+  if (values.release) {
+    console.log(`TockTeam installed evidence release gate passed: ${verified} of ${rows} required rows verified.`)
+    return
+  }
+  console.log(`TockTeam installed evidence contract passed: ${rows} rows; checked-in reports are required before platform proof is promoted.`)
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+const entryPath = canonicalPathSync(process.argv[1])
+if (entryPath !== undefined && entryPath === canonicalPathSync(fileURLToPath(import.meta.url))) {
   main().catch(error => {
     assert(error instanceof Error)
     console.error(error.message)

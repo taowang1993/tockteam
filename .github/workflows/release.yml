@@ -46,7 +46,7 @@ jobs:
         run: pnpm audit:ueli-package-feasibility
 
       - name: Audit installed evidence catalog and claims
-        run: pnpm audit:installed-evidence
+        run: pnpm audit:installed-evidence --release
 
   launcher-package-smoke:
     name: Gate release on packaged TockLauncher smoke

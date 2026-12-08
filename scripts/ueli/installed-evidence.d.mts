@@ -1,6 +1,6 @@
 export const REQUIRED_INSTALLED_EVIDENCE_ROWS: readonly string[]
 
-export function inspectInstalledEvidenceCatalog(catalog: unknown): Readonly<{
+export function inspectInstalledEvidenceCatalog(catalog: unknown, options?: Readonly<{ requireComplete?: boolean }>): Readonly<{
   failures: readonly string[]
   summary: Readonly<{ rows: number; platforms: readonly string[]; verified: number }>
 }>
