@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "priorProduct": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "currentProduct": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "changedPaths": [
+    ".github/workflows/tocklauncher-installed.yml",
+    "scripts/check-installed-report.mjs",
+    "scripts/launcher-installed-smoke.d.mts",
+    "scripts/launcher-installed-smoke.mjs",
+    "scripts/ueli/installed-evidence.mjs",
+    "tests/launcher-installed.test.ts"
+  ],
+  "currentTrackedFilesVerified": 21058,
+  "currentCleanBuilds": 2,
+  "buildOutputsCompared": 208,
+  "exactOutputsWithoutNormalization": 207,
+  "normalizedNoticeInventoryPath": "user-raycast/third-party-notices/inventory.json",
+  "allOutputsMatchWithSourcePathNormalized": true,
+  "priorReceipt": {
+    "commit": "6faa57eca893960ac1eb4c5353e58076ed10fc44",
+    "path": ".beads/reports/2026-12-08-raycast-release-branch-full-source/evidence/reproducible-build.json",
+    "sha256": "3941b12592fdf12f438d35d365cfbee4ee4bd482cf072eedf7fa5e56d1e85a42"
+  },
+  "currentReceipt": {
+    "path": "accepted-build.json",
+    "sha256": "b447ec517b8c4ad236d1f0d12e67b6b52b88a9afec87393a9c33b8830dbbb24f"
+  }
+}

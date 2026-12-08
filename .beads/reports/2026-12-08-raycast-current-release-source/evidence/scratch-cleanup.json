@@ -1,0 +1,55 @@
+{
+  "sourceClone": {
+    "path": "/private/var/tmp/tockteam-final-release-source.noindex-L9gTGP/source",
+    "identity": {
+      "ino": 797889363,
+      "dev": 16777234,
+      "uid": 501,
+      "mode": 448
+    },
+    "removed": true
+  },
+  "retainedSource": {
+    "path": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/source",
+    "identity": {
+      "ino": 762389585,
+      "dev": 16777234,
+      "uid": 501,
+      "mode": 448
+    },
+    "preserved": true
+  },
+  "currentPrivateSourceProcessMarkersBeforeRemoval": 0,
+  "allObservedProcessesRetiredInOriginalRuns": true,
+  "runScratchRemoved": [
+    {
+      "path": "/private/var/tmp/tockteam-artwork-release-phase.noindex-5tphw1",
+      "dev": 16777234,
+      "ino": 798333312,
+      "uid": 501,
+      "originalMonitor": {
+        "path": "/private/var/tmp/tockteam-final-release-source.noindex-L9gTGP/run-current-release-source-suite-uHzE0H/session.json",
+        "bytes": 749625,
+        "sha256": "ad3baf4c46b0c3f161bdeb682ee23165e4068ed067907a3c101817fa4803d7a3"
+      },
+      "removed": true,
+      "empty": true
+    },
+    {
+      "path": "/private/var/tmp/tt-root.noindex-M6UvaK",
+      "dev": 16777234,
+      "ino": 798333317,
+      "uid": 501,
+      "originalMonitor": {
+        "path": "/private/var/tmp/tockteam-final-release-source.noindex-L9gTGP/run-current-release-source-suite-uHzE0H/session.json",
+        "bytes": 749625,
+        "sha256": "ad3baf4c46b0c3f161bdeb682ee23165e4068ed067907a3c101817fa4803d7a3"
+      },
+      "removed": true,
+      "topEntries": 219,
+      "allocatedBytes": 25214976,
+      "entries": 1491,
+      "inventorySha256": "09e93817c7d8e0b1222db1235cc9146e049fe4408479335a2dd691c947570dbe"
+    }
+  ]
+}

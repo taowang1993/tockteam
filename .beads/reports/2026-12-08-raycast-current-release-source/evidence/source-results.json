@@ -1,0 +1,144 @@
+{
+  "currentSource": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "defaultArchive": {
+    "tests": 7721,
+    "pass": 7670,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 49,
+    "todo": 0
+  },
+  "checkoutControls": {
+    "matchedInputs": 120,
+    "recheckedPasses": 2,
+    "originalFailureNames": [
+      "historical deterministic default-worker descendant control captures pending phases and cleans its entire tree",
+      "accounts for every gallery and supplemental capture without stale links"
+    ]
+  },
+  "currentSourceValidatedPasses": 7672,
+  "earlierOptInPassedWithMatchingInputs": 38,
+  "separateBaselineWorkflowTestsPassed": 3,
+  "totalsWithEarlierOptIns": {
+    "passed": 7710,
+    "skipped": 11,
+    "total": 7721
+  },
+  "remainingSkips": [
+    {
+      "name": "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+      "reason": "requires a Linux /proc/self/fd parent anchor"
+    },
+    {
+      "name": "Linux trash deletion is bounded, home-derived, and no-follow",
+      "reason": null
+    },
+    {
+      "name": "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+      "reason": null
+    },
+    {
+      "name": "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+      "reason": null
+    },
+    {
+      "name": "Linux trash deletion observes cancellation and does not leak descriptors",
+      "reason": null
+    },
+    {
+      "name": "Linux trash deletion rejects a symlinked fixed directory",
+      "reason": null
+    },
+    {
+      "name": "Linux Trash capability stays fail-closed when an open root is moved outside",
+      "reason": null
+    },
+    {
+      "name": "foreground FilePicker mode rejects unsupported hosts before child spawn",
+      "reason": null
+    },
+    {
+      "name": "a signal during successful consumer finalization cannot publish acceptance",
+      "reason": null
+    },
+    {
+      "name": "configured unchanged component translates interactive input and revokes owner",
+      "reason": "set TRUSTED_RAYCAST_ARTIFACT_TAR for real Google integration"
+    },
+    {
+      "name": "the packaged macOS read helper and its bounded Host executor handle controlled data",
+      "reason": "Requires a separately authorized owned macOS verification run"
+    }
+  ],
+  "heldFiles": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "monitors": [
+    {
+      "phase": "prepare-release-source",
+      "exitCode": 0,
+      "observedActors": 77,
+      "ownedGroupRetired": true,
+      "remainingActors": 0,
+      "receiptSha256": "793d9888e47a5a66c8bbaf373b48575de251802a25a96749dafe01f2900d4605"
+    },
+    {
+      "phase": "build-release-source",
+      "exitCode": 0,
+      "observedActors": 43,
+      "ownedGroupRetired": true,
+      "remainingActors": 0,
+      "receiptSha256": "1e01cb5986b88e713e6ccffaa2e720d95a8f33de89c8287cb211275f55f42d03"
+    },
+    {
+      "phase": "admit-release-tests",
+      "exitCode": 0,
+      "observedActors": 1,
+      "ownedGroupRetired": true,
+      "remainingActors": 0,
+      "receiptSha256": "8a442592249c2f72ff025297ce0b1e513d3840667aedb1da019d6aa84f90bd76"
+    },
+    {
+      "phase": "current-release-source-suite",
+      "exitCode": 1,
+      "observedActors": 4086,
+      "ownedGroupRetired": true,
+      "remainingActors": 0,
+      "receiptSha256": "ad3baf4c46b0c3f161bdeb682ee23165e4068ed067907a3c101817fa4803d7a3"
+    },
+    {
+      "phase": "verified-release-typecheck",
+      "exitCode": 0,
+      "observedActors": 10,
+      "ownedGroupRetired": true,
+      "remainingActors": 0,
+      "receiptSha256": "32a461cd814f5b0c1de12a723027eee23e4216dca3b2aa14068cd3f8f25f0f70"
+    },
+    {
+      "phase": "verified-release-checkout-controls",
+      "exitCode": 0,
+      "observedActors": 23,
+      "ownedGroupRetired": true,
+      "remainingActors": 0,
+      "receiptSha256": "da669bbc875913c958587f33f3d87dc33dfeb68daa459ff81469bd4718fcda16"
+    },
+    {
+      "phase": "reconcile-release-source",
+      "exitCode": 0,
+      "observedActors": 1,
+      "ownedGroupRetired": true,
+      "remainingActors": 0,
+      "receiptSha256": "9b3ad87feed73f8d5257368b6db117be5120d586fdf0aacb7c090cbbde3dd580"
+    },
+    {
+      "phase": "verify-release-source-after",
+      "exitCode": 0,
+      "observedActors": 1,
+      "ownedGroupRetired": true,
+      "remainingActors": 0,
+      "receiptSha256": "6bfb5490fbcd6bbd7b852ff18655f3a5d8be0a535a3a77b07986ba3f66d003c4"
+    }
+  ]
+}

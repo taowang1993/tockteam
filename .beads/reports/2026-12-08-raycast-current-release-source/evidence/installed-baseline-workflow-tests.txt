@@ -1,0 +1,11 @@
+✔ the rollback baseline rejects successful PR and other-workflow runs before downloading artifacts (809.616084ms)
+✔ the rollback baseline accepts one marker artifact from a successful installed-evidence dispatch run (624.623875ms)
+✔ the pure baseline validator fails closed on malformed or non-trusted run metadata (0.311666ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1468.866042

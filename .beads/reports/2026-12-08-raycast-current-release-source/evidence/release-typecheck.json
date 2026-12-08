@@ -1,0 +1,16 @@
+{
+  "source": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "typecheck": "passed",
+  "installedBaselineWorkflowTests": "passed",
+  "commands": [
+    [
+      "--test",
+      "tests/installed-baseline-run.test.mjs"
+    ],
+    [
+      "/private/var/tmp/tockteam-final-release-source.noindex-L9gTGP/source/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/bin/tsc",
+      "--noEmit"
+    ]
+  ],
+  "buildReceiptSha256": "b447ec517b8c4ad236d1f0d12e67b6b52b88a9afec87393a9c33b8830dbbb24f"
+}

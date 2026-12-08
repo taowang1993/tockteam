@@ -8545,6 +8545,23 @@
       ],
       "observation": "One actual macOS Accessibility denial reached the packaged selected-text API through the production manager and reader for an owned stale target.",
       "limit": "Positive selection, Paste, Finder and full installed acceptance remain open."
+    },
+    "current-0c51-release-source-verification": {
+      "sourceRevision": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+      "tier": "private-exact-release-source-build-and-test",
+      "status": "verified-source-gate",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-current-release-source/proof.json",
+        "sha256": "c8a8fcbb821a347d1392048c6912954f95871fa15f2c1a8f780751f31492323f",
+        "bytes": 4807
+      },
+      "clauses": [
+        128,
+        129,
+        130
+      ],
+      "observation": "The exact current source recorded 7,672 passes, 38 matched earlier opt-ins, two identical builds across 208 output files and checked retirement across eight phases.",
+      "limit": "Hosted installers, normal Mac signing and notarization, and live acceptance remain open."
     }
   },
   "clauses": [
@@ -18465,7 +18482,8 @@
         "current-release-headless-mac-renderer",
         "current-release-reviewed-mac-installed-subset",
         "current-release-bundled-worker-confinement-preflight",
-        "current-release-bundled-mac-installed"
+        "current-release-bundled-mac-installed",
+        "current-0c51-release-source-verification"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18594,7 +18612,8 @@
         "current-release-headless-mac-renderer",
         "current-release-reviewed-mac-installed-subset",
         "current-release-bundled-worker-confinement-preflight",
-        "current-release-bundled-mac-installed"
+        "current-release-bundled-mac-installed",
+        "current-0c51-release-source-verification"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18708,7 +18727,8 @@
         "current-artwork-recovery-mac-release",
         "current-d7d9-release-acceptance-index",
         "current-artwork-warning-release-readback",
-        "current-1bcea8cf-sidecar-native-menu-readiness"
+        "current-1bcea8cf-sidecar-native-menu-readiness",
+        "current-0c51-release-source-verification"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -24204,6 +24224,21 @@
       "syntheticRetainedLease": true,
       "positiveSelectionVerified": false,
       "installedAppAcceptance": false,
+      "wholeGoalComplete": false
+    },
+    "currentReleaseSource0C51": {
+      "product": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-current-release-source/proof.json",
+        "sha256": "c8a8fcbb821a347d1392048c6912954f95871fa15f2c1a8f780751f31492323f",
+        "bytes": 4807
+      },
+      "currentSourcePasses": 7672,
+      "earlierOptInPassesWithMatchingInputs": 38,
+      "matchingBuildOutputs": 208,
+      "verifiedTrackedFiles": 21058,
+      "liveAcceptanceComplete": false,
+      "hostedReleaseVerified": false,
       "wholeGoalComplete": false
     }
   },
