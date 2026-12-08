@@ -1,0 +1,19 @@
+{
+  "source": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "priorSource": "655b25b5a001d4d758c901e9ec394f88bbea661f",
+  "priorRun": 35337301769,
+  "archivedDebSha256": "d420127b0739812240dd5888626ae73ceecf4bfb2185ae30bdbed115050b66e1",
+  "archivedAsarSha256": "7ac2769828ac6da283f36f71286ffad821d306ed9ba2cf23f446e68e2d2fe864",
+  "basename": "TockTeam-Desktop-0.1.14-amd64.deb",
+  "recoveredSetting": 0.6,
+  "priorArchiveAndInstalledAsarMatched": true,
+  "installedAssetCount": 66,
+  "appImageAssetCount": 66,
+  "cleanup": {
+    "processTreesGone": true,
+    "smokeRootRemoved": true,
+    "temporaryInstallRemoved": true
+  },
+  "installedPackagePurged": true,
+  "freshHostedRun": false
+}

@@ -1,0 +1,13 @@
+{
+  "firstOriginalWaitRetired": true,
+  "retryOriginalWaitRetired": true,
+  "appProcessTreesGone": true,
+  "mirrorOwnerExitedNormally": true,
+  "smokeRootRemoved": true,
+  "temporaryInstallationPurged": true,
+  "guestWorkRootRemoved": true,
+  "ownedContainerRemoved": true,
+  "containerImage": "removed",
+  "hostInputArchivesRemoved": true,
+  "originalArchivedDebianPackagePreservedAndVerified": true
+}

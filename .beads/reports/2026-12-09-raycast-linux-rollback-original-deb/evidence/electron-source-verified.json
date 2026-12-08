@@ -1,0 +1,16 @@
+{
+  "upstream": "https://github.com/electron/electron/releases/download/v42.3.0/",
+  "release": "42.3.0",
+  "zip": {
+    "name": "electron-v42.3.0-linux-x64.zip",
+    "size": 118813109,
+    "hash": "487a667ca6a734b958c16cff1df74d9d44d2c18a6cccdb4dd51f6301a356c420"
+  },
+  "checksums": {
+    "name": "SHASUMS256.txt",
+    "size": 7610,
+    "hash": "d657324903da9e661601ef0c337eb643fc5eceee8c86b837f25cd9a6691a407a"
+  },
+  "packageDigestMatchesPublishedChecksum": true,
+  "storage": "release-assets.githubusercontent.com"
+}

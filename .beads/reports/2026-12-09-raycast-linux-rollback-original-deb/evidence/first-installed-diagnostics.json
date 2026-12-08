@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "result": "failed",
+  "platform": "linux",
+  "architecture": "x64",
+  "version": "0.1.14",
+  "sourceCommit": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "errorTail": "error: TimeoutError: Timeout awaiting 'request' for 600000ms\nerror.stack:\nRequestError: Timeout awaiting 'request' for 600000ms\n    at ClientRequest.<anonymous> (/tmp/tockteam-exact-deb-rollback.noindex-rJ66bw/source-release/node_modules/.pnpm/got@11.8.6/node_modules/got/dist/source/core/index.js:970:65)\n    at ClientRequest.wrapper (node:events:639:12)\n    at ClientRequest.emit (node:events:526:24)\n    at ClientRequest.origin.emit (/tmp/tockteam-exact-deb-rollback.noindex-rJ66bw/source-release/node_modules/.pnpm/@szmarczak+http-timer@4.0.6/node_modules/@szmarczak/http-timer/dist/source/index.js:43:20)\n    at emitErrorEvent (node:_http_client:114:11)\n    at TLSSocket.socketErrorListener (node:_http_client:774:5)\n    at TLSSocket.emit (node:events:514:28)\n    at emitErrorNT (node:internal/streams/destroy:170:8)\n    at emitErrorCloseNT (node:internal/streams/destroy:129:3)\n    at processTicksAndRejections (node:internal/process/task_queues:90:21)\n    at Timeout.timeoutHandler [as _onTimeout] (/tmp/tockteam-exact-deb-rollback.noindex-rJ66bw/source-release/node_modules/.pnpm/got@11.8.6/node_modules/got/dist/source/core/utils/timed-out.js:36:25)\n    at listOnTimeout (node:internal/timers:687:11)\n    at processTimers (node:internal/timers:618:7)\n"
+}

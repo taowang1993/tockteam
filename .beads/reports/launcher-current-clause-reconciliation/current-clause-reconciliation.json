@@ -8623,6 +8623,21 @@
       ],
       "observation": "The exact prior hosted Debian installer was recovered and verified against a later hosted rollback receipt. Its application archive matches the baseline used for the local current Linux test.",
       "limit": "A fresh hosted release run and live acceptance remain open."
+    },
+    "current-0c51-linux-rollback-original-deb": {
+      "sourceRevision": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+      "tier": "linux-local-installed-rollback-with-hosted-prior-artifact",
+      "status": "verified-controlled-installed-rollback",
+      "receipt": {
+        "path": ".beads/reports/2026-12-09-raycast-linux-rollback-original-deb/proof.json",
+        "bytes": 4778,
+        "sha256": "4b60a6b6c24b2b23e5d3c29ac474afec353335cb1c069d8629aa2f14e16d1104"
+      },
+      "clauses": [
+        129
+      ],
+      "observation": "Local Linux candidate installed and started both formats, then recovered the exact archived Debian payload and saved setting after a controlled validation failure.",
+      "limit": "Fresh hosted release and live acceptance remain open."
     }
   },
   "clauses": [
@@ -18679,7 +18694,8 @@
         "current-release-bundled-worker-confinement-preflight",
         "current-release-bundled-mac-installed",
         "current-0c51-release-source-verification",
-        "hosted-linux-debian-rollback-baseline-35337301769"
+        "hosted-linux-debian-rollback-baseline-35337301769",
+        "current-0c51-linux-rollback-original-deb"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -24362,6 +24378,21 @@
       },
       "previousApplicationArchiveMatches": true,
       "originalPackageRetained": true,
+      "currentHostedReleaseVerified": false,
+      "wholeGoalComplete": false
+    },
+    "currentLinuxRollbackWithHostedDeb0C51": {
+      "sourceRevision": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+      "priorArchiveRun": 35337301769,
+      "receipt": {
+        "path": ".beads/reports/2026-12-09-raycast-linux-rollback-original-deb/proof.json",
+        "bytes": 4778,
+        "sha256": "4b60a6b6c24b2b23e5d3c29ac474afec353335cb1c069d8629aa2f14e16d1104"
+      },
+      "exactPriorPackageUsed": true,
+      "recoveredAsarVerified": true,
+      "restoredSetting": 0.6,
+      "containerRemoved": true,
       "currentHostedReleaseVerified": false,
       "wholeGoalComplete": false
     }

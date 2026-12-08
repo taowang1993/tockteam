@@ -1,0 +1,37 @@
+{
+  "Id": "cb396033e49a5917cc0f3ad79267c9b36c40447f3233b9021f9b7916d834bfff",
+  "Image": "sha256:e0e989b967dacc279681ed81774b2ce9eeebbb0efb8e0c427573235bebf1eda1",
+  "State": {
+    "Status": "created"
+  },
+  "Name": "/tockteam-exact-deb-rollback-t7g6fj",
+  "Mounts": [
+    {
+      "Source": "/private/var/tmp/tockteam-exact-hosted-deb-rollback.noindex-t7G6Fj/evidence",
+      "Destination": "/evidence",
+      "RW": true,
+      "Type": "bind"
+    },
+    {
+      "Source": "/private/var/tmp/tockteam-exact-hosted-deb-rollback.noindex-t7G6Fj/inputs-release",
+      "Destination": "/inputs-release",
+      "RW": false,
+      "Type": "bind"
+    },
+    {
+      "Source": "/private/var/tmp/tockteam-exact-hosted-deb-rollback.noindex-t7G6Fj/tools",
+      "Destination": "/tools",
+      "RW": false,
+      "Type": "bind"
+    },
+    {
+      "Source": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hosted-linux-debian-baseline-35337301769.noindex/TockTeam-Desktop-0.1.14-amd64.deb",
+      "Destination": "/baseline/original.deb",
+      "RW": false,
+      "Type": "bind"
+    }
+  ],
+  "NetworkMode": "bridge",
+  "Init": true,
+  "Privileged": false
+}

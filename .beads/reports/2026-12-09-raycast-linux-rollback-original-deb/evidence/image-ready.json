@@ -1,0 +1,12 @@
+{
+  "Id": "sha256:e0e989b967dacc279681ed81774b2ce9eeebbb0efb8e0c427573235bebf1eda1",
+  "RepoDigests": [
+    "node@sha256:e0e989b967dacc279681ed81774b2ce9eeebbb0efb8e0c427573235bebf1eda1"
+  ],
+  "RepoTags": [
+    "node@sha256:e0e989b967dacc279681ed81774b2ce9eeebbb0efb8e0c427573235bebf1eda1"
+  ],
+  "Os": "linux",
+  "Architecture": "amd64",
+  "Size": 328365673
+}

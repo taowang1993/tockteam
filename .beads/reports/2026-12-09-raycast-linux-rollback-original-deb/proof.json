@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "releaseSource": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "priorSource": "655b25b5a001d4d758c901e9ec394f88bbea661f",
+  "priorArchiveRun": 35337301769,
+  "previousArchiveProofCommit": "075d9e4eeb6cad21f685377154bdc05661d089b7",
+  "exactArchivedPackageSha256": "d420127b0739812240dd5888626ae73ceecf4bfb2185ae30bdbed115050b66e1",
+  "recoveredAsarSha256": "7ac2769828ac6da283f36f71286ffad821d306ed9ba2cf23f446e68e2d2fe864",
+  "restoredSetting": {
+    "name": "searchEngine.fuzziness",
+    "value": 0.6
+  },
+  "packageChecks": {
+    "passed": 16,
+    "failed": 0
+  },
+  "localLinuxInstalled": {
+    "appImageAssets": 66,
+    "debianAssets": 66,
+    "rollbackVerified": true
+  },
+  "isolatedRun": {
+    "platform": "linux/amd64",
+    "node": "24.22.3",
+    "pnpm": "11.21.0",
+    "xvfb": true,
+    "firstExit": 1,
+    "retryExit": 0,
+    "originalElectronRequestTimedOut": true,
+    "retryReusedPreparedDependencies": true,
+    "verifiedElectronLoopback": true
+  },
+  "cleanup": {
+    "firstOriginalWaitRetired": true,
+    "retryOriginalWaitRetired": true,
+    "appProcessTreesGone": true,
+    "mirrorOwnerExitedNormally": true,
+    "smokeRootRemoved": true,
+    "temporaryInstallationPurged": true,
+    "guestWorkRootRemoved": true,
+    "ownedContainerRemoved": true,
+    "containerImage": "removed",
+    "hostInputArchivesRemoved": true,
+    "originalArchivedDebianPackagePreservedAndVerified": true
+  },
+  "verifiedCurrentHostedRelease": false,
+  "openItems": 18,
+  "liveItems": 13,
+  "wholeGoalComplete": false,
+  "artifacts": {
+    "report.md": {
+      "path": "report.md",
+      "bytes": 1734,
+      "sha256": "2251c3eaabe4951e3a6b08dc55a0a3d615e7a4f496c6221acd9c707addb38e56"
+    },
+    "evidence/installed.json": {
+      "path": "evidence/installed.json",
+      "bytes": 14951,
+      "sha256": "7513903b69921c1fa3388779330f47516896cbf8d231bd47ac2c74e5cf7ea273"
+    },
+    "evidence/verified-rollback.json": {
+      "path": "evidence/verified-rollback.json",
+      "bytes": 689,
+      "sha256": "02b4e74faec5426d80f284229aecb0eb1cba44c44a4ae996b232f0f3921b5a68"
+    },
+    "evidence/first-installed-diagnostics.json": {
+      "path": "evidence/first-installed-diagnostics.json",
+      "bytes": 1475,
+      "sha256": "60c59a7d4b5e10b6f67b65e54e8484b9372194f589709ed9f75e542d49531381"
+    },
+    "evidence/first-container-terminal.json": {
+      "path": "evidence/first-container-terminal.json",
+      "bytes": 198,
+      "sha256": "912daa1d3e688c4fc4c10b52d6e7d51c119f6108c587b47dbfb0b4cb64354eeb"
+    },
+    "evidence/retry-container-terminal.json": {
+      "path": "evidence/retry-container-terminal.json",
+      "bytes": 198,
+      "sha256": "1a152738e60f3c6dc5a2b2533da2bd3ce6139c2a18641220d570632d42e3257f"
+    },
+    "evidence/first-container.log.gz": {
+      "path": "evidence/first-container.log.gz",
+      "bytes": 18763,
+      "sha256": "4d6916a3ae52168b1dfd805809e58e64140f29c8277071a7df0598d330311df3"
+    },
+    "evidence/retry-container.log.gz": {
+      "path": "evidence/retry-container.log.gz",
+      "bytes": 15882,
+      "sha256": "5aaa00e9d5104c42d38a03c596658e9a0e98692be9029da1df3b347199476f9f"
+    },
+    "evidence/electron-source-verified.json": {
+      "path": "evidence/electron-source-verified.json",
+      "bytes": 522,
+      "sha256": "0dd0db73d91b28e1d504ae5407bc7909a4419659d5bd1576e7253321d783709b"
+    },
+    "evidence/electron-mirror-requests.jsonl": {
+      "path": "evidence/electron-mirror-requests.jsonl",
+      "bytes": 183,
+      "sha256": "09c5e9f511a4be668f615c4d91d627bae5be3caf8ab27f86dbc7a308c22113a0"
+    },
+    "evidence/cleanup.json": {
+      "path": "evidence/cleanup.json",
+      "bytes": 403,
+      "sha256": "f7ab59ff9d25867db806f8833a55b9d9361080a41b7f7530246a064d0ead8b5d"
+    },
+    "evidence/image-ready.json": {
+      "path": "evidence/image-ready.json",
+      "bytes": 362,
+      "sha256": "b221349b28e30977e84e8d58aa027d29a77c63e3d634584f5d0650c207c831ce"
+    },
+    "evidence/container-claim.json": {
+      "path": "evidence/container-claim.json",
+      "bytes": 1145,
+      "sha256": "1ea417624a9211d173557d2eb55771af2f45d78c72756b22a0e973b49b92f950"
+    },
+    "evidence/retry-driver-terminal.txt": {
+      "path": "evidence/retry-driver-terminal.txt",
+      "bytes": 11,
+      "sha256": "532e0120b18a29772e8ee0bed0f5ef9579ea8c8e0e9fb532a7f1bf1a2a49c897"
+    },
+    "evidence/source-inputs-sha256.txt": {
+      "path": "evidence/source-inputs-sha256.txt",
+      "bytes": 252,
+      "sha256": "fce87feb95deacd5a7ed98c6a03e300b99353396b9751a988e405cbc8e8ffbba"
+    },
+    "evidence/source-submodules.txt": {
+      "path": "evidence/source-submodules.txt",
+      "bytes": 436,
+      "sha256": "dd23147568ed249aa7cdadb271553407a979f5001426d8c859a3d4b5220ecc4c"
+    }
+  }
+}
