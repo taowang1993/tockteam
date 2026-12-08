@@ -284,6 +284,38 @@ test('a completed root PID or PGID reused by an unowned row is never signaled an
   assert.equal(h.events.includes('lease.release'), false, 'Uncertain cleanup must retain the workspace lease')
 })
 
+test('macOS cleanup accepts an unrelated process with a signed nobody UID', async () => {
+  const h = await makeHarness({ complete: false, descendant: true })
+  const child = h.helper.spawnOwnedChild('/fake/tool', [], { detached: true })
+  const nobody = { pid: 43000, ppid: 1, pgid: 43000, uid: -2, lstart: 'Fri Oct 31 17:00:00 2026', sess: 'd4e5f6' }
+  h.rows.push(nobody)
+
+  await h.helper.stopOwnedChild(child, 0, true)
+
+  assert.equal(h.helper.hasOwnedChildRetired(child, { group: true }), true)
+  assert.deepEqual(h.rows, [nobody])
+  assert.ok(h.numericCalls.some(call => call.pid === 42001 && call.signal !== 0))
+  assert.equal(h.numericCalls.some(call => call.pid === nobody.pid), false)
+})
+
+test('macOS cleanup keeps custody when a nobody process is still in the owned group', async () => {
+  const h = await makeHarness({ complete: false })
+  const child = h.helper.spawnOwnedChild('/fake/tool', [], { detached: true })
+  const nobody = { pid: 43000, ppid: child.pid, pgid: child.pid, uid: -2, lstart: 'Fri Oct 31 18:01:00 2026', sess: 'a1b2c3' }
+  h.rows.push(nobody)
+
+  await h.helper.observeOwnedChild(child)
+  await assert.rejects(h.helper.stopOwnedChild(child, 0, true), error => {
+    assert.match(error.message, /Trusted command cleanup did not finish/)
+    assert.deepEqual(Array.from(error.errors, cause => cause.message), ['Trusted command descendants did not stop or their ownership is unknown'])
+    return true
+  })
+
+  assert.equal(h.helper.hasOwnedChildRetired(child, { group: true }), false)
+  assert.deepEqual(h.rows, [nobody])
+  assert.deepEqual(h.numericCalls, [])
+})
+
 test('canceling a live build stops its root through the retained child handle only', async () => {
   const h = await makeHarness({ complete: false })
   const lease = makeLease(h.events)
