@@ -8432,6 +8432,22 @@
       ],
       "observation": "The private arm64 bundle matched three measured build changes. The production copy, promotion, restoration and backup paths passed.",
       "limit": "The app remained closed. Live acceptance, Developer ID signing, notarization and hosted evidence stay open."
+    },
+    "current-offline-mac-stage-and-bundle-continuity": {
+      "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "tier": "macOS-arm64-offline-stage-and-signed-bundle-readback",
+      "status": "offline-stage-and-private-bundle-continuity-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/proof.json",
+        "bytes": 6939,
+        "sha256": "93aa41bef645384e3335e9cb55871117ac18363b1818fdab25566afc5152d93c"
+      },
+      "clauses": [
+        128,
+        129
+      ],
+      "observation": "A fresh build matched both certified builds. The pinned offline stage and signed bundle passed inventory and packaged member comparisons.",
+      "limit": "The app stayed closed. Installed runtime, release signing, hosted verification and hands-on acceptance remain open."
     }
   },
   "clauses": [
@@ -18342,7 +18358,8 @@
         "current-release-branch-local-linux-installed",
         "current-release-branch-full-source-verification",
         "current-release-local-debian-rollback",
-        "current-private-mac-bundle-and-installer-verification"
+        "current-private-mac-bundle-and-installer-verification",
+        "current-offline-mac-stage-and-bundle-continuity"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18466,7 +18483,8 @@
         "current-release-branch-local-linux-installed",
         "current-release-branch-full-source-verification",
         "current-release-local-debian-rollback",
-        "current-private-mac-bundle-and-installer-verification"
+        "current-private-mac-bundle-and-installer-verification",
+        "current-offline-mac-stage-and-bundle-continuity"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

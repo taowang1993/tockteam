@@ -1,0 +1,168 @@
+{
+  "schema": "tockteam-offline-mac-stage-proof/v1",
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "baseline": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "architecture": "arm64",
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/report.md",
+    "bytes": 1110,
+    "sha256": "0b2760f5dd2612e89c96e44ab7679a2fdfd964dca34459d509f1e886aeb61525"
+  },
+  "buildOutputs": 208,
+  "matchedPriorBuilds": 2,
+  "stageEntries": 292382,
+  "verifiedPackagedBuilds": 150,
+  "notices": 51,
+  "localStageVerified": true,
+  "exactAppBound": true,
+  "processCleanupVerified": true,
+  "sourceRemoved": true,
+  "appLaunched": false,
+  "normalReleaseSigned": false,
+  "hostedReportsVerified": false,
+  "wholeGoalComplete": false,
+  "retainedApp": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app",
+  "retainedBundle": {
+    "schemaVersion": 1,
+    "sha256": "a9cae8139a342d9aa34fef0cc12af362608391444ed1990f4e961943db0e22fb",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102564789
+  },
+  "archive": {
+    "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar",
+    "bytes": 37365509,
+    "sha256": "e50ed650b89403d7c60fb5d44801cb3ae02e6d39a063ebc49699635d68d74c0c"
+  },
+  "evidence": [
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/report.md",
+      "bytes": 1110,
+      "sha256": "0b2760f5dd2612e89c96e44ab7679a2fdfd964dca34459d509f1e886aeb61525"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/source-preflight.json",
+      "bytes": 1647,
+      "sha256": "f9ef32ce1a841e9968e7b10c993a225566b4586428ee72fe6b534a75db4083d3"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/build.json",
+      "bytes": 41615,
+      "sha256": "68ef08a205f21d9ba72845679282b7ca237f80420f70b86e9cf84d3dbd51373f"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/build-comparison.json",
+      "bytes": 361,
+      "sha256": "44f98d3601ff5878796140b5325271fe362926a5ed70741bb143353582df0284"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/quick-stage.json",
+      "bytes": 4532,
+      "sha256": "a999d5d417e1db41b1021f87b6e3d1fe1ce33a21cbe7e3f2b775f0107e3ddc51"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/bundle-continuity.json",
+      "bytes": 52640,
+      "sha256": "2dff5d4a70dd1dba2c5b2a1854246d987a72a2b895af7285363a2017facf1e83"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/cleanup.json",
+      "bytes": 452,
+      "sha256": "a9c90aaf9bc03aadf9c769630fe3d13fa17abbf79d02b5647046c5ddacbbd639"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/prepare-mac-stage-source.json",
+      "bytes": 13455,
+      "sha256": "c2ae72e7930e648e62d04e72a25b26476150ba871249021fc5d5e2de41c73a03"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/rebuild-certified-mac-stage.json",
+      "bytes": 5482,
+      "sha256": "9a8f67271ead01593ab45b41bb188ba2a8b1c596ca881e4ac7d12b8e904d506f"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/verify-current-offline-mac-stage.json",
+      "bytes": 1661,
+      "sha256": "509f420a71fb0f7bb5b8fd91cb2acaea85225d545847ab68c5c6eb3669aeae73"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/bind-current-stage-to-mac-bundle.json",
+      "bytes": 1505,
+      "sha256": "231c3e9cadc7971ad2a7631b6f43735e8df4399e0da5e9b1c8fcd370c11fda7f"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/stage-release-source.mjs.gz",
+      "bytes": 4258,
+      "sha256": "2203edd86d9a54a9ba2b2e61ab340f2c66468c2a9cdfab6cfce898f4f8abaa22"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/rebuild-stage-source.mjs.gz",
+      "bytes": 2429,
+      "sha256": "6490d056dac33b178aae4d920a5c1d7b44f93a25dcbf653e9fd451b52acbc706"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/stage-driver.mjs.gz",
+      "bytes": 610,
+      "sha256": "e07f5e6dbcd4b4786f14e2bcf02897e351783695fb9e94af5dfbb1c6b7679cca"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/verify-release-quick-stage.mjs.gz",
+      "bytes": 6020,
+      "sha256": "88cb711b7187f07c33746e4b279e723c078d4438afba22a558291edaab1289b1"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/verify-stage-to-mac-bundle.mjs.gz",
+      "bytes": 2728,
+      "sha256": "47e018d376d60c300f96d431cfc0dcd57ed1949e6ba8e4d3a31cbd43a7ab3bd4"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/supervise-file-stage.mjs.gz",
+      "bytes": 2536,
+      "sha256": "584a6b8881cfe560a888b833b68907449f2e68f08bd962c15b9a384ed744bf01"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/supervise-quick-stage.mjs.gz",
+      "bytes": 2539,
+      "sha256": "154728e7a6b9c638dcde27386d6d537bcf630645bf8788570d0fd85813a9e80e"
+    }
+  ],
+  "scripts": [
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/stage-release-source.mjs.gz",
+      "sha256": "b111c841fba9996047df76cc3f5aa1d1e3ccd6b5564b81ba5b62bfa7ff12164d",
+      "bytes": 12310
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/rebuild-stage-source.mjs.gz",
+      "sha256": "cde6b16e1d6190ce360d67f61865ed9365c62ea01d772f22cc47cf9676cd85cd",
+      "bytes": 5109
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/stage-driver.mjs.gz",
+      "sha256": "b6c867d35e42a5fe0edfef7194d6bc94330f17b7d687240cd0e126a69fdedd47",
+      "bytes": 1242
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/verify-release-quick-stage.mjs.gz",
+      "sha256": "de3bf1687cd40a554c8e5932cf995933e1f543fc753c15c71bb77f5e2e7cdddf",
+      "bytes": 19357
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/verify-stage-to-mac-bundle.mjs.gz",
+      "sha256": "e5a6567935095f6ad1ad3c8d07f40d675c301e1704287d76a15282acfb572292",
+      "bytes": 7061
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/supervise-file-stage.mjs.gz",
+      "sha256": "1b432d5eac11d050e8eab175ce99bc95955514b557e9b25b15e97542afb46a30",
+      "bytes": 6131
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-offline-mac-stage/evidence/supervise-quick-stage.mjs.gz",
+      "sha256": "c2237bf51150bf7513f89cccc21d8b8d7a0eaaf2ebdb06ee60c60fda182e6400",
+      "bytes": 6094
+    }
+  ],
+  "remaining": 18
+}

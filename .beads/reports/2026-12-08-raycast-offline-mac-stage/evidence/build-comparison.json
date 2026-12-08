@@ -1,0 +1,11 @@
+{
+  "source": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "combinedBuilds": 3,
+  "exactOutputs": 208,
+  "noticePathRebased": true,
+  "buildCertificate": {
+    "path": "/private/var/tmp/tockteam-release-source-suite.noindex-iXfCTX/accepted-build.json",
+    "bytes": 41593,
+    "sha256": "3941b12592fdf12f438d35d365cfbee4ee4bd482cf072eedf7fa5e56d1e85a42"
+  }
+}

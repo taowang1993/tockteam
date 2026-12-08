@@ -1,0 +1,45 @@
+{
+  "phase": "verify-current-offline-mac-stage",
+  "configDigest": "6f930973a258e74afe12bba17f98b16f78e695a5b9c02f24ba23abbbff098601",
+  "worker": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/quick-stage/verify-release-quick-stage.mjs",
+  "workerSha256": "de3bf1687cd40a554c8e5932cf995933e1f543fc753c15c71bb77f5e2e7cdddf",
+  "arguments": [
+    "68ef08a205f21d9ba72845679282b7ca237f80420f70b86e9cf84d3dbd51373f"
+  ],
+  "started": "2026-12-08T08:59:19.170Z",
+  "ended": "2026-12-08T09:01:07.028Z",
+  "folder": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/run-verify-current-offline-mac-stage-wwEgpy",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-7K2lTb",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 2,
+  "actors": [
+    {
+      "pid": 6061,
+      "ppid": 6059,
+      "pgid": 6061,
+      "start": "Tue Dec  8 16:59:19 2026",
+      "program": "(node)"
+    },
+    {
+      "pid": 6348,
+      "ppid": 6061,
+      "pgid": 6061,
+      "start": "Tue Dec  8 16:59:52 2026",
+      "program": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/source/.stage/node-runtime/bin/node"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/run-verify-current-offline-mac-stage-wwEgpy/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/run-verify-current-offline-mac-stage-wwEgpy/stderr.log"
+}

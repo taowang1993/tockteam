@@ -1,0 +1,192 @@
+{
+  "phase": "rebuild-certified-mac-stage",
+  "configDigest": "c00b91e449a5a2f3b97a5cd77b338b6d7fd4d23d1354d1f99bc6cab602ba8584",
+  "worker": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/rebuild-stage-source.mjs",
+  "workerSha256": "cde6b16e1d6190ce360d67f61865ed9365c62ea01d772f22cc47cf9676cd85cd",
+  "arguments": [
+    "f9ef32ce1a841e9968e7b10c993a225566b4586428ee72fe6b534a75db4083d3"
+  ],
+  "started": "2026-12-08T08:59:02.690Z",
+  "ended": "2026-12-08T08:59:19.100Z",
+  "folder": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/run-rebuild-certified-mac-stage-krENQ2",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-IwojPQ",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 23,
+  "actors": [
+    {
+      "pid": 5809,
+      "ppid": 5807,
+      "pgid": 5809,
+      "start": "Tue Dec  8 16:59:02 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 5813,
+      "ppid": 5809,
+      "pgid": 5809,
+      "start": "Tue Dec  8 16:59:02 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 5822,
+      "ppid": 5809,
+      "pgid": 5809,
+      "start": "Tue Dec  8 16:59:03 2026",
+      "program": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 5851,
+      "ppid": 5822,
+      "pgid": 5809,
+      "start": "Tue Dec  8 16:59:05 2026",
+      "program": "/usr/bin/tar"
+    },
+    {
+      "pid": 5854,
+      "ppid": 5822,
+      "pgid": 5809,
+      "start": "Tue Dec  8 16:59:05 2026",
+      "program": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/source/node_modules/.pnpm/@esbuild+darwin-arm64@0.25.12/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+    },
+    {
+      "pid": 5860,
+      "ppid": 5822,
+      "pgid": 5809,
+      "start": "Tue Dec  8 16:59:05 2026",
+      "program": "(bsdtar)"
+    },
+    {
+      "pid": 5863,
+      "ppid": 5822,
+      "pgid": 5863,
+      "start": "Tue Dec  8 16:59:06 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 5864,
+      "ppid": 5863,
+      "pgid": 5863,
+      "start": "Tue Dec  8 16:59:06 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 5871,
+      "ppid": 5863,
+      "pgid": 5863,
+      "start": "Tue Dec  8 16:59:06 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 5873,
+      "ppid": 5863,
+      "pgid": 5863,
+      "start": "Tue Dec  8 16:59:06 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 5877,
+      "ppid": 5863,
+      "pgid": 5863,
+      "start": "Tue Dec  8 16:59:07 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/ld"
+    },
+    {
+      "pid": 5884,
+      "ppid": 5822,
+      "pgid": 5809,
+      "start": "Tue Dec  8 16:59:07 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 5885,
+      "ppid": 5884,
+      "pgid": 5809,
+      "start": "Tue Dec  8 16:59:07 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 5944,
+      "ppid": 5884,
+      "pgid": 5809,
+      "start": "Tue Dec  8 16:59:11 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 5972,
+      "ppid": 5884,
+      "pgid": 5809,
+      "start": "Tue Dec  8 16:59:14 2026",
+      "program": "(ld)"
+    },
+    {
+      "pid": 5975,
+      "ppid": 5822,
+      "pgid": 5975,
+      "start": "Tue Dec  8 16:59:14 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 5976,
+      "ppid": 5975,
+      "pgid": 5975,
+      "start": "Tue Dec  8 16:59:14 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 5983,
+      "ppid": 5975,
+      "pgid": 5975,
+      "start": "Tue Dec  8 16:59:14 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 5995,
+      "ppid": 5822,
+      "pgid": 5995,
+      "start": "Tue Dec  8 16:59:15 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang++"
+    },
+    {
+      "pid": 5997,
+      "ppid": 5995,
+      "pgid": 5995,
+      "start": "Tue Dec  8 16:59:15 2026",
+      "program": "/Library/Developer/CommandLineTools/usr/bin/clang"
+    },
+    {
+      "pid": 6005,
+      "ppid": 5995,
+      "pgid": 5995,
+      "start": "Tue Dec  8 16:59:16 2026",
+      "program": "(clang)"
+    },
+    {
+      "pid": 6040,
+      "ppid": 5822,
+      "pgid": 5809,
+      "start": "Tue Dec  8 16:59:17 2026",
+      "program": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 6043,
+      "ppid": 5809,
+      "pgid": 5809,
+      "start": "Tue Dec  8 16:59:17 2026",
+      "program": "(git)"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/run-rebuild-certified-mac-stage-krENQ2/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/run-rebuild-certified-mac-stage-krENQ2/stderr.log"
+}

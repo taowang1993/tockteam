@@ -1,0 +1,13 @@
+{
+  "source": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/source",
+  "identity": {
+    "ino": 794790783,
+    "dev": 16777234,
+    "uid": 501,
+    "mode": 448
+  },
+  "sourceRemoved": true,
+  "originalPreserved": "/private/var/tmp/tockteam-submenu-package.noindex-oNWQCSTQ/source",
+  "retainedApp": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app",
+  "endedAt": "2026-12-08T09:06:50.467Z"
+}

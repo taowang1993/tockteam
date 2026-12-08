@@ -1,0 +1,111 @@
+{
+  "schema": "tockteam-artwork-quick-stage-verification/v1",
+  "status": "verified",
+  "target": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "source": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/source",
+  "build": {
+    "path": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/accepted-build.json",
+    "sha256": "68ef08a205f21d9ba72845679282b7ca237f80420f70b86e9cf84d3dbd51373f",
+    "input": {
+      "path": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/test-build-input.json",
+      "bytes": 957,
+      "sha256": "9d1d5dc14a3f219cc38aad7bc76b9f65b7526fd2ecbcd1a935922939960a3e41"
+    }
+  },
+  "sourcePreflight": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/staged-source-preflight.json",
+  "sourceIdentity": {
+    "ino": 794790783,
+    "dev": 16777234,
+    "uid": 501,
+    "mode": 448
+  },
+  "dsh": {
+    "specPath": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/source/dsh-source.json",
+    "specSha256": "67bdce1144bf2085f4368f121cf7a4b6402a1d6a5dc0e30481f64f33a6e59b0b",
+    "specBlob": "56a4d87a1e198269fe9f59333abc83abe5e470d4",
+    "sourceIdentity": "npm:0.1.2-rc.1:sha512-RPq48TzxvwpdT9/7W1tbhZDBMmeK+bxDrX9cqQC27Wx/LqtgJF8PSa3b3xriU8oxtvhwYmk21w2cej3uMQrnVA==",
+    "pinnedTarball": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/source/.cache/dsh-source/npm-0.1.2-rc.1/0.1.2-rc.1.tgz",
+    "integrity": "sha512-RPq48TzxvwpdT9/7W1tbhZDBMmeK+bxDrX9cqQC27Wx/LqtgJF8PSa3b3xriU8oxtvhwYmk21w2cej3uMQrnVA==",
+    "independentCopyCreated": true,
+    "networkFallbackBlocked": true,
+    "cache": {
+      "beforeEntries": 0,
+      "afterCopyEntries": 3,
+      "afterRunEntries": 17,
+      "afterRunInventorySha256": "6b923c9f3acd60b0e60ca140de5825fd54add307d458892cfc91632b9cfb0da1"
+    }
+  },
+  "stage": {
+    "path": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/source/.stage",
+    "dev": 16777234,
+    "ino": 794909359,
+    "mode": 448,
+    "beforeEntries": 292382,
+    "afterEntries": 292382,
+    "beforeInventorySha256": "4b59f86fdce2e9b01995bafcf9554604ce6ebdc1f862f5c6b21c9cddc19e2f7d",
+    "afterInventorySha256": "6b9559e8ef1997afa106d466c812825c85c99dad7d92b70ec9c21d8b9d2627f6",
+    "changedEntries": [
+      {
+        "path": "dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+        "before": [
+          "dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+          "file",
+          420,
+          1954715,
+          "82fa92da4e5e6d14698d66450f4cc6f5c2a64bbaa7cd8aefe68b60203f808786"
+        ],
+        "after": [
+          "dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+          "file",
+          420,
+          1954742,
+          "ab9b7ad5f2bec419c596564eef5ae644443a774aec02a94dc8c1e4b6af004d66"
+        ]
+      },
+      {
+        "path": "dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+        "before": [
+          "dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+          "file",
+          420,
+          133698,
+          "30327c9b5c1d61c7f3b778f19e9df4b5e9f9db27f2f5963ec53b72dbb35e3db4"
+        ],
+        "after": [
+          "dsh-runtime/node_modules/@tockteam/trusted-raycast/dist/runtime.js",
+          "file",
+          420,
+          133839,
+          "545f4f8496ed37a866c78da37c3beba5a9a4823bbacf57f7e31894b45d92a2f9"
+        ]
+      }
+    ],
+    "node": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/source/.stage/node-runtime/bin/node",
+    "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "marker": "/private/var/tmp/tockteam-mac-offline-stage.noindex-oqUNZm/source/.stage/dsh-runtime/.tockteam-dsh-source"
+  },
+  "dist": {
+    "inputs": 208,
+    "unchanged": true
+  },
+  "trackedSource": {
+    "gitBlobs": 21058,
+    "unchanged": true
+  },
+  "priorStageComparison": {
+    "checkedEntries": 292382,
+    "onlyChangedPath": "dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+    "originalAfterInventorySha256": "57657366f56e1251ea912542009ffe8cb19069c587a7169a299e28da7c1ba28a",
+    "normalizedCurrentSha256": "57657366f56e1251ea912542009ffe8cb19069c587a7169a299e28da7c1ba28a",
+    "beforeSkinSha256": "31c47b659ce8c9d990673443de94140926495553c01bf581fce70a95d0be36f0",
+    "currentSkinSha256": "ab9b7ad5f2bec419c596564eef5ae644443a774aec02a94dc8c1e4b6af004d66",
+    "sameExceptVerifiedSkin": true
+  },
+  "startedAt": "2026-12-08T08:59:52.531Z",
+  "endedAt": "2026-12-08T09:01:06.667Z",
+  "terminal": {
+    "status": 0,
+    "signal": null,
+    "error": null
+  }
+}
