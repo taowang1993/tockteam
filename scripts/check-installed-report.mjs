@@ -9,7 +9,7 @@ import { LAUNCHER_CSP } from '../src/launcher-security.ts'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const EXPECTED_ROOTS = Object.freeze(['dsh-runtime', 'node-runtime', 'tockteam-desktop.png', 'lib/tockteam/cli.js', 'lib/tockteam/package.json', 'bin/tockteam', 'bin/tockteam.cmd'])
-const { launcherPreloadKeys } = JSON.parse(await readFile(join(root, 'scripts/ueli/desktop-release-contract.json'), 'utf8'))
+const { identity, launcherPreloadKeys } = JSON.parse(await readFile(join(root, 'scripts/ueli/desktop-release-contract.json'), 'utf8'))
 const EXPECTED_LAUNCHER_API_KEYS = Object.freeze([...launcherPreloadKeys])
 
 function failure(failures, condition, message) {
@@ -90,12 +90,21 @@ function inspectLinuxRollback(failures, rollback, installRoot, expected) {
   if (rollback?.state === 'workflow-required') return
   failure(failures, object(rollback), 'Linux deb rollback evidence is missing')
   if (!object(rollback)) return
+  const { prior, recovered } = rollback
   failure(failures, rollback.atomic === false && rollback.mechanism === 'reinstall-preserved-prior-deb', 'Linux deb rollback must report the non-atomic prior-package reinstall mechanism')
   failure(failures, rollback.validationFailureRecovered === true, 'Linux deb rollback did not recover the controlled validation failure')
-  failure(failures, /\.deb$/iu.test(rollback.prior?.artifact ?? '') && /^[0-9a-f]{64}$/u.test(rollback.prior?.sha256 ?? ''), 'Linux prior deb artifact evidence is missing')
-  failure(failures, typeof rollback.prior?.packageName === 'string' && rollback.prior.packageName.length > 0 && typeof rollback.prior?.version === 'string' && rollback.prior.version.length > 0 && /^\d+$/u.test(rollback.prior?.sourceRun ?? ''), 'Linux prior deb identity/version evidence is missing')
-  failure(failures, rollback.recovered?.version === rollback.prior?.version, 'Linux recovered deb version differs from the preserved prior artifact')
-  inspectSettings(failures, rollback.recovered, installRoot, { ...expected, version: rollback.prior?.version })
+  failure(failures, /\.deb$/iu.test(prior?.artifact ?? '') && /^[0-9a-f]{64}$/u.test(prior?.sha256 ?? ''), 'Linux prior deb artifact evidence is missing')
+  failure(failures, prior?.packageName === identity.executableName && typeof prior.version === 'string' && prior.version.length > 0 && /^\d+$/u.test(prior.sourceRun ?? ''), 'Linux prior deb identity/version evidence is missing')
+  failure(failures, recovered?.version === prior?.version, 'Linux recovered deb version differs from the preserved prior artifact')
+  if (prior?.asarSha256 === undefined && recovered?.asarSha256 === undefined) {
+    // Previously recorded rollback reports validated the prior package against the candidate inventory.
+    inspectSettings(failures, recovered, installRoot, { ...expected, version: prior?.version })
+    return
+  }
+  failure(failures, /^[0-9a-f]{64}$/u.test(prior?.asarSha256 ?? '') && recovered?.asarSha256 === prior.asarSha256, 'Linux recovered deb ASAR differs from the preserved prior payload')
+  failure(failures, /^[a-z0-9][a-z0-9-]*$/u.test(prior?.architecture ?? '') && recovered?.architecture === prior.architecture, 'Linux recovered deb architecture differs from the preserved prior artifact')
+  failure(failures, prior?.setting === 0.6 && recovered?.settings?.restored === prior.setting, 'Linux recovered deb setting differs from the saved value')
+  failure(failures, recovered?.settings?.runtimeReady === 'ready' && recovered?.settings?.processTreesGone === true, 'Linux recovered deb runtime or process cleanup was not verified')
 }
 
 function inspectLinuxProvider(failures, provider) {

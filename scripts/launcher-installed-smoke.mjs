@@ -4,10 +4,10 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { execFile, spawn } from 'node:child_process'
 import { createReadStream, existsSync } from 'node:fs'
-import { mkdir, mkdtemp, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises'
+import { lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
-import { dirname, isAbsolute, join, resolve } from 'node:path'
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { build } from 'electron-builder'
@@ -519,8 +519,9 @@ export function macMainProcessPids(output, executable) {
   }))
 }
 
-export async function recoverDebTransition({ candidate, prior, install, validateCandidate, validateRecovery }) {
+export async function recoverDebTransition({ candidate, prior, install, validatePrior, validateCandidate, validateRecovery }) {
   await install(prior)
+  await validatePrior?.()
   let candidateError
   try {
     await install(candidate)
@@ -604,7 +605,7 @@ export function assertPackageParity(expected, actual) {
   assert.deepEqual(actual.extraResources.roots, expected.extraResources.roots, 'installed extra-resource roots drifted')
 }
 
-async function readPersistedSetting(executable, userData, target, key, expected, installRoot = undefined) {
+async function checkPersistedSetting(executable, userData, target, key, expected, installRoot, { write = false } = {}) {
   const port = await freePort()
   const launched = await launchPackaged(
     executable,
@@ -614,10 +615,18 @@ async function readPersistedSetting(executable, userData, target, key, expected,
     { flag: smokeFlag, env: { TOCKTEAM_INSTALLED_SMOKE: '1' } },
   )
   return await withInstalledSession({ launched }, async session => {
-    const value = await session.launched.workbench.evaluate(`(async () => (await window.dshDesktop?.launcher?.settings?.getSnapshot())?.values?.[${JSON.stringify(key)}] ?? null)()`)
+    const workbench = session.launched.workbench
+    const read = () => workbench.evaluate(`(async () => (await window.dshDesktop?.launcher?.settings?.getSnapshot())?.values?.[${JSON.stringify(key)}] ?? null)()`)
+    if (write) {
+      const initial = await read()
+      assert.equal(typeof initial, 'number', 'the prior deb must expose the original numeric setting')
+      assert.notEqual(initial, expected, 'the prior deb setting must change before testing recovery')
+      await workbench.evaluate(`(async () => await window.dshDesktop.launcher.settings.updateSetting(${JSON.stringify(key)}, ${JSON.stringify(expected)}))()`)
+    }
+    const value = write ? await waitFor(read, value => value === expected) : await read()
     assert.deepEqual(value, expected)
     await session.launched.launcher.evaluate('(async () => await window.tockteamLauncher?.dismiss())()')
-    return Object.freeze({ processTreesGone: true, restored: value, runtimeReady: await session.launched.workbench.evaluate('(async () => (await window.dshDesktop?.getRuntimeSnapshot())?.status)()') })
+    return Object.freeze({ processTreesGone: true, restored: value, runtimeReady: await workbench.evaluate('(async () => (await window.dshDesktop?.getRuntimeSnapshot())?.status)()') })
   }, session => closeInstalledSession(session, executable, installRoot))
 }
 
@@ -778,7 +787,7 @@ async function runMacInstalledSmoke(artifact) {
   const reinstalledIdentity = await inspectMacBundle(destination)
   const reinstalledInventory = await inspectPackage(destination, artifact.target, { executable: reinstalledIdentity.executable })
   assertPackageParity(artifact.inventory, reinstalledInventory)
-  const restored = await readPersistedSetting(
+  const restored = await checkPersistedSetting(
     destination + '/Contents/MacOS/TockTeam Desktop',
     artifact.userData,
     artifact.target,
@@ -884,7 +893,7 @@ async function runNonMacInstalledSmoke(artifact) {
     await replaceWindowsPortableArchive({ archive: portable.archive, destination: installDir, backupDirectory, extractArchive, validateInstall })
     const reinstalledInventory = await inspectPackage(installDir, artifact.target, { executable })
     assertPackageParity(artifact.inventory, reinstalledInventory)
-    const reinstall = await readPersistedSetting(executable, artifact.userData, artifact.target, 'searchEngine.fuzziness', persistedValue, installDir)
+    const reinstall = await checkPersistedSetting(executable, artifact.userData, artifact.target, 'searchEngine.fuzziness', persistedValue, installDir)
     const beforeRollback = await hashFile(installedInventory.appPath)
     await assert.rejects(replaceWindowsPortableArchive({ archive: portable.archive, destination: installDir, backupDirectory, extractArchive, validateInstall: async path => { await validateInstall(path); if (resolve(path) === resolve(installDir)) throw new Error('portable rollback validation failure') } }), /portable rollback validation failure/u)
     const afterRollback = await hashFile(join(installDir, 'win-unpacked', 'resources', 'app.asar'))
@@ -925,6 +934,7 @@ async function runNonMacInstalledSmoke(artifact) {
       try { return (await dpkgQuery([`--showformat=${field}`, '--show', packageName])).stdout.trim() } catch { return undefined }
     }
     const installedVersion = async () => await queryInstalledField('${Version}')
+    const installedArchitecture = async () => await queryInstalledField('${Architecture}')
     const installedStatus = async () => await queryInstalledField('${Status}')
     assert.equal(await installedStatus(), undefined, 'Linux deb package is already registered on the disposable runner')
     const configuredPriorDeb = process.env.TOCKTEAM_LINUX_ROLLBACK_DEB?.trim()
@@ -944,27 +954,45 @@ async function runNonMacInstalledSmoke(artifact) {
         assert.notEqual(resolve(configuredPriorDeb), resolve(deb), 'Linux rollback prior and candidate artifacts must be distinct files')
         const priorPackageName = (await runProcess('/usr/bin/dpkg-deb', ['-f', configuredPriorDeb, 'Package'], { disposableRoot: artifact.rootPath })).stdout.trim()
         const priorVersion = (await runProcess('/usr/bin/dpkg-deb', ['-f', configuredPriorDeb, 'Version'], { disposableRoot: artifact.rootPath })).stdout.trim()
+        const priorArchitecture = (await runProcess('/usr/bin/dpkg-deb', ['-f', configuredPriorDeb, 'Architecture'], { disposableRoot: artifact.rootPath })).stdout.trim()
+        const candidateArchitecture = (await runProcess('/usr/bin/dpkg-deb', ['-f', deb, 'Architecture'], { disposableRoot: artifact.rootPath })).stdout.trim()
         const sourceRun = process.env.TOCKTEAM_LINUX_ROLLBACK_SOURCE_RUN?.trim()
         assert.equal(priorPackageName, packageName, 'Linux rollback prior package identity differs from the candidate')
+        assert.ok(priorVersion !== '' && priorArchitecture !== '', 'Linux rollback prior version or architecture is missing')
+        assert.equal(priorArchitecture, candidateArchitecture, 'Linux rollback prior architecture differs from the candidate')
         assert.match(sourceRun ?? '', /^\d+$/u, 'Linux rollback prior source run is missing')
-        const priorExpected = Object.freeze({ ...artifact.inventory, version: priorVersion })
+        const priorSha256 = await hashFile(configuredPriorDeb)
+        assert.notEqual(await hashFile(deb), priorSha256, 'Linux rollback prior and candidate archives must differ')
+        const executable = join(installRoot, contract.identity.executableName)
+        const asarPath = join(installRoot, 'resources', 'app.asar')
+        const inspectPriorInstall = async () => {
+          assert.equal(await installedStatus(), 'install ok installed', 'Linux prior deb package is not configured')
+          assert.equal(await installedVersion(), priorVersion, 'Linux prior deb package registration/version mismatch')
+          const architecture = await installedArchitecture()
+          assert.equal(architecture, priorArchitecture, 'Linux prior deb package registration/architecture mismatch')
+          const verification = await dpkg(['--verify', packageName])
+          assert.equal(verification.stdout.trim(), '', 'Linux installed prior files differ from their Debian checksums')
+          const canonicalInstallRoot = await realpath(installRoot)
+          for (const path of [executable, asarPath]) {
+            assert.equal((await lstat(path)).isFile(), true, 'Linux prior deb payload file is missing or is a symlink')
+            assert.equal(await realpath(path), join(canonicalInstallRoot, relative(installRoot, path)), 'Linux prior deb payload file escaped its installed path')
+          }
+          return Object.freeze({ architecture, asarSha256: await hashFile(asarPath), version: priorVersion })
+        }
         const rollbackUserData = join(artifact.userData, 'deb-rollback')
-        await dpkg(['--install', configuredPriorDeb])
-        assert.equal(await installedStatus(), 'install ok installed', 'Linux prior deb package is not configured')
-        assert.equal(await installedVersion(), priorVersion, 'Linux prior deb package registration/version mismatch')
-        const priorInventory = await inspectPackage(installRoot, artifact.target)
-        assertPackageParity(priorExpected, priorInventory)
-        const priorSmoke = await installedSession(priorInventory.executable, rollbackUserData, priorInventory, artifact.target, { args: ['--no-sandbox', '--disable-gpu'], installRoot })
-        const rollbackSetting = await withInstalledSession(priorSmoke, async session => {
-          const value = session.renderer.settingsRoundTrip.changed
-          await session.launched.workbench.evaluate(`(async () => await window.dshDesktop?.launcher?.settings?.updateSetting('searchEngine.fuzziness', ${String(value)}))()`)
-          return value
-        }, session => closeInstalledSession(session, priorInventory.executable, installRoot))
-        let recoveredInventory
+        const rollbackSetting = 0.6
+        let priorPayload
+        let recoveredPayload
+        let recoveredSettings
         const controlledFailure = await recoverDebTransition({
           candidate: deb,
           prior: configuredPriorDeb,
           install: async packageArtifact => { await dpkg(['--install', packageArtifact]) },
+          validatePrior: async () => {
+            // The older package comes from a successful run of its own release gate.
+            priorPayload = await inspectPriorInstall()
+            await checkPersistedSetting(executable, rollbackUserData, artifact.target, 'searchEngine.fuzziness', rollbackSetting, installRoot, { write: true })
+          },
           validateCandidate: async () => {
             assert.equal(await installedStatus(), 'install ok installed', 'Linux candidate transition is not configured')
             assert.equal(await installedVersion(), packageVersion, 'Linux candidate transition version mismatch')
@@ -972,21 +1000,20 @@ async function runNonMacInstalledSmoke(artifact) {
             throw new Error('controlled candidate validation failure after installed package verification')
           },
           validateRecovery: async () => {
-            assert.equal(await installedStatus(), 'install ok installed', 'Linux recovered prior package is not configured')
-            assert.equal(await installedVersion(), priorVersion, 'Linux recovered prior package version mismatch')
-            recoveredInventory = await inspectPackage(installRoot, artifact.target)
-            assertPackageParity(priorExpected, recoveredInventory)
+            assert.equal(await hashFile(configuredPriorDeb), priorSha256, 'Linux preserved deb archive changed during rollback')
+            recoveredPayload = await inspectPriorInstall()
+            assert.equal(recoveredPayload.asarSha256, priorPayload.asarSha256, 'Linux recovered deb ASAR differs from the preserved prior payload')
+            recoveredSettings = await checkPersistedSetting(executable, rollbackUserData, artifact.target, 'searchEngine.fuzziness', rollbackSetting, installRoot)
           },
         })
         assert.match(String(controlledFailure), /controlled candidate validation failure/u)
-        const recoveredSettings = await readPersistedSetting(recoveredInventory.executable, rollbackUserData, artifact.target, 'searchEngine.fuzziness', rollbackSetting, installRoot)
         rollbackProcessTreesGone = recoveredSettings.processTreesGone === true
         rollback = Object.freeze({
           atomic: false,
           mechanism: 'reinstall-preserved-prior-deb',
           validationFailureRecovered: true,
-          prior: Object.freeze({ artifact: configuredPriorDeb, packageName: priorPackageName, sha256: await hashFile(configuredPriorDeb), sourceRun, version: priorVersion }),
-          recovered: Object.freeze({ package: recoveredInventory, settings: recoveredSettings, version: priorVersion }),
+          prior: Object.freeze({ ...priorPayload, artifact: configuredPriorDeb, packageName: priorPackageName, setting: rollbackSetting, sha256: priorSha256, sourceRun }),
+          recovered: Object.freeze({ ...recoveredPayload, settings: recoveredSettings }),
         })
       }
       await dpkg(['--install', deb])
@@ -1006,7 +1033,7 @@ async function runNonMacInstalledSmoke(artifact) {
       assert.equal(await installedVersion(), packageVersion, 'Linux deb reinstall/version mismatch')
       reinstalledInventory = await inspectPackage(installRoot, artifact.target)
       assertPackageParity(artifact.inventory, reinstalledInventory)
-      debReinstall = await readPersistedSetting(reinstalledInventory.executable, artifact.userData, artifact.target, 'searchEngine.fuzziness', persistedValue, installRoot)
+      debReinstall = await checkPersistedSetting(reinstalledInventory.executable, artifact.userData, artifact.target, 'searchEngine.fuzziness', persistedValue, installRoot)
     } catch (error) {
       debFailure = error
     } finally {

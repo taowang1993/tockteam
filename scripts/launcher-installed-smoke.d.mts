@@ -28,6 +28,7 @@ export function recoverDebTransition(options: Readonly<{
   candidate: string
   prior: string
   install: (artifact: string) => void | Promise<void>
+  validatePrior?: () => void | Promise<void>
   validateCandidate: () => void | Promise<void>
   validateRecovery: () => void | Promise<void>
 }>): Promise<unknown>
