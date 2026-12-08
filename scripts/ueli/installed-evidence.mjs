@@ -9,6 +9,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { inspectInstalledReport } from '../check-installed-report.mjs'
+import { canonicalPathSync } from '../path-identity.mjs'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const defaultRepoRoot = path.resolve(scriptDir, '../..')
@@ -332,7 +333,8 @@ export async function main(args = process.argv.slice(2)) {
   console.log(`TockTeam installed evidence contract passed: ${rows} rows; checked-in reports are required before platform proof is promoted.`)
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+const entryPath = canonicalPathSync(process.argv[1])
+if (entryPath !== undefined && entryPath === canonicalPathSync(fileURLToPath(import.meta.url))) {
   main().catch(error => {
     assert(error instanceof Error)
     console.error(error.message)

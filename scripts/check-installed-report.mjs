@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { dirname, join, posix, resolve, win32 } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { pathContainedSync } from './path-identity.mjs'
+import { canonicalPathSync, pathContainedSync } from './path-identity.mjs'
 import { LAUNCHER_CSP } from '../src/launcher-security.ts'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -216,7 +216,8 @@ export async function main() {
   console.log(`Installed report contract passed: ${report.platform} ${report.version} ${report.appId}`)
 }
 
-if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+const entryPath = canonicalPathSync(process.argv[1])
+if (entryPath !== undefined && entryPath === canonicalPathSync(fileURLToPath(import.meta.url))) {
   main().catch(error => {
     assert(error instanceof Error)
     console.error(error.message)

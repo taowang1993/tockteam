@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { test, type TestContext } from 'node:test'
@@ -126,8 +126,10 @@ function installEvidenceFixture(t: TestContext) {
     '.agents/references/architecture.md',
     '.agents/references/usage.md',
     '.github/workflows/tocklauncher-installed.yml',
+    'package.json',
     'scripts/check-installed-report.mjs',
     'scripts/path-identity.mjs',
+    'scripts/ueli/desktop-release-contract.json',
     'scripts/ueli/installed-evidence.mjs',
     'src/launcher-security.ts',
   ]) {
@@ -147,10 +149,13 @@ function installEvidenceFixture(t: TestContext) {
 test('tagged releases require verified evidence for all required rows', async t => {
   const { catalog, directory, catalogPath, auditPath } = installEvidenceFixture(t)
   writeFileSync(catalogPath, JSON.stringify(catalog))
-  const audit = (...options: string[]) => spawnSync(process.execPath, [auditPath, ...options], { cwd: directory, encoding: 'utf8' })
-  const draft = audit()
+  const audit = (entry: string, ...options: string[]) => spawnSync(process.execPath, [entry, ...options], { cwd: directory, encoding: 'utf8' })
+  const draft = audit(realpathSync(auditPath))
   assert.equal(draft.status, 0, draft.stderr)
-  const release = audit('--release')
+  assert.match(draft.stdout, /TockTeam installed evidence contract passed/u)
+  const linkedScripts = join(directory, 'linked-scripts')
+  symlinkSync(join(directory, 'scripts'), linkedScripts, 'junction')
+  const release = audit(join(linkedScripts, 'ueli', 'installed-evidence.mjs'), '--release')
   assert.equal(release.status, 1, release.stdout + release.stderr)
   assert.match(release.stderr, /release requires verified installed evidence: macOS:artifact-build \(workflow-required\)/u)
   assert.match(release.stderr, /release requires verified installed evidence: Linux:reinstall-rollback-cleanup \(workflow-required\)/u)
@@ -186,7 +191,11 @@ test('a baseline report cannot mark Linux rollback fully verified', async t => {
   for (const inventory of [deb.package, deb.reinstall.package, deb.rollback.recovered.package, appImage.package]) {
     inventory.assetCount = 66
   }
-  for (const renderer of [deb.renderer, appImage.renderer]) renderer.launcher.csp = LAUNCHER_CSP
+  const { launcherPreloadKeys } = JSON.parse(readFileSync(join(root, 'scripts/ueli/desktop-release-contract.json'), 'utf8')) as { launcherPreloadKeys: string[] }
+  for (const renderer of [deb.renderer, appImage.renderer]) {
+    renderer.launcher.csp = LAUNCHER_CSP
+    renderer.launcher.apiKeys = launcherPreloadKeys
+  }
   const recovery = deb.rollback
   const reference = 'scripts/ueli/evidence/fixture-linux.json'
   mkdirSync(dirname(join(directory, reference)), { recursive: true })
@@ -214,6 +223,17 @@ test('a baseline report cannot mark Linux rollback fully verified', async t => {
   deb.rollback = recovery
   record(linux)
   assert.deepEqual(inspectInstalledEvidenceCatalog(catalog).failures, [])
+})
+
+test('an installed report checker invoked through a linked directory still rejects invalid evidence', t => {
+  const { directory } = installEvidenceFixture(t)
+  const linkedScripts = join(directory, 'linked-scripts')
+  symlinkSync(join(directory, 'scripts'), linkedScripts, 'junction')
+  const report = join(directory, 'invalid-report.json')
+  writeFileSync(report, '{}')
+  const result = spawnSync(process.execPath, [join(linkedScripts, 'check-installed-report.mjs'), report], { cwd: directory, encoding: 'utf8' })
+  assert.equal(result.status, 1, result.stdout + result.stderr)
+  assert.match(result.stderr, /installed report did not pass/u)
 })
 
 test('tagged releases build and upload both TUI archive formats', () => {
