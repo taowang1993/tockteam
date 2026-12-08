@@ -1,0 +1,16 @@
+{
+  "packageName": "tockteam-desktop",
+  "version": "0.1.14",
+  "architecture": "amd64",
+  "debianFormat": "2.0",
+  "members": [
+    "debian-binary",
+    "control.tar.xz",
+    "data.tar.xz"
+  ],
+  "applicationArchive": {
+    "bytes": 28284603,
+    "sha256": "7ac2769828ac6da283f36f71286ffad821d306ed9ba2cf23f446e68e2d2fe864"
+  },
+  "installedOrLaunchedLocally": false
+}

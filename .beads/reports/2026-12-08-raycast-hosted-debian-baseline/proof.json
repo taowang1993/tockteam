@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "currentReleaseSource": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "archivedRun": {
+    "id": 35337301769,
+    "source": "655b25b5a001d4d758c901e9ec394f88bbea661f",
+    "artifactId": 10543777676,
+    "expiresAt": "2026-12-17T10:58:17Z"
+  },
+  "independentlyVerifiedByHostedRun": 35339263744,
+  "archivedInstaller": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hosted-linux-debian-baseline-35337301769.noindex/TockTeam-Desktop-0.1.14-amd64.deb",
+    "bytes": 414186044,
+    "sha256": "d420127b0739812240dd5888626ae73ceecf4bfb2185ae30bdbed115050b66e1",
+    "mode": "0400"
+  },
+  "historicalReportContractPassed": true,
+  "currentBaselineRunIdentityCheckPassed": true,
+  "previousLocalRollback": {
+    "evidenceCommit": "7f081d3a",
+    "productSource": "78e0404c7963c8551fdc1f2ce06079ee5f5cf053",
+    "settingRestored": 0.6,
+    "rebuiltDebianArchiveSha256": "0cb272fc034df1d22a4265c44cd9993e038f411e41a3abded7fd83c8845bc102",
+    "applicationArchive": {
+      "bytes": 28284603,
+      "sha256": "7ac2769828ac6da283f36f71286ffad821d306ed9ba2cf23f446e68e2d2fe864"
+    },
+    "archivedApplicationArchiveMatchesRebuilt": true
+  },
+  "fullZipTransferCompleted": false,
+  "originalDebianPackageChecksumVerified": true,
+  "downloadedInstallerExecuted": false,
+  "currentHostedReleaseGateSatisfied": false,
+  "pendingItems": 18,
+  "liveItems": 13,
+  "wholeGoalComplete": false,
+  "artifacts": {
+    "report.md": {
+      "path": "report.md",
+      "bytes": 1886,
+      "sha256": "ce913eb517bf4c96d6c40550000942565f74ce9db1d0e7d3704c1da9d3960262"
+    },
+    "evidence/archive-directory.json": {
+      "path": "evidence/archive-directory.json",
+      "bytes": 1141,
+      "sha256": "5060ab044c3459b6a296c46411c4411561e3fe7416fa3b16a1e203b298af88a1"
+    },
+    "evidence/archive-package-readback.json": {
+      "path": "evidence/archive-package-readback.json",
+      "bytes": 370,
+      "sha256": "0f107cb32617d5b0c6090bb96431a2265f4bcaebf77edb1e8861f0e7fabcea7c"
+    },
+    "evidence/custody.json": {
+      "path": "evidence/custody.json",
+      "bytes": 761,
+      "sha256": "8557d380f5e85d54d6dd4f4217cee9d55385b0898385562bc9bd12482655deaf"
+    },
+    "evidence/github-artifact-metadata.json": {
+      "path": "evidence/github-artifact-metadata.json",
+      "bytes": 749,
+      "sha256": "ee94d3acffb7511f59dd6545d129c0ee74d044d85013c58bdf8b1649f1a87b49"
+    },
+    "evidence/historic-report-readback.json": {
+      "path": "evidence/historic-report-readback.json",
+      "bytes": 1185,
+      "sha256": "9f3acb1f4be057e9170500bd2f1493d63f82fede0c51f97d2876888fad3b0205"
+    },
+    "evidence/hosted-run-provenance.json": {
+      "path": "evidence/hosted-run-provenance.json",
+      "bytes": 490,
+      "sha256": "2ac96f6dde59572fc29a707629da7082aeb5324bca2bdf2a0dd3b0fba4e292e6"
+    },
+    "evidence/recovered-deb.json": {
+      "path": "evidence/recovered-deb.json",
+      "bytes": 1241,
+      "sha256": "0c78be3639648d82874693f219956b592f685e06bd726f15d5c2f76e1388b8f7"
+    },
+    "evidence/tockteam-installed-launcher-gate-35337301769.json": {
+      "path": "evidence/tockteam-installed-launcher-gate-35337301769.json",
+      "bytes": 88,
+      "sha256": "624e706cb7072113063e1b5ca8b2bda2d051b221e9489456a056fe92c11f292d"
+    },
+    "evidence/tockteam-installed-launcher-smoke-35337301769.json": {
+      "path": "evidence/tockteam-installed-launcher-smoke-35337301769.json",
+      "bytes": 10468,
+      "sha256": "e1af1b379fb5ccd8071ce3d807da0cbb037ec5398dea014d1ce2682926bb9262"
+    }
+  }
+}

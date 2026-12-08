@@ -1,0 +1,37 @@
+{
+  "run": 35337301769,
+  "historicalSource": "655b25b5a001d4d758c901e9ec394f88bbea661f",
+  "currentWorkflowSource": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "acceptedWorkflowId": 360984583,
+  "historicalReportContractPassed": true,
+  "debAssetCount": 65,
+  "appImageAssetCount": 65,
+  "historicalGateStatuses": {
+    "ueliGates": "success",
+    "installedSmoke": "success",
+    "reportCheck": "success"
+  },
+  "currentHostedReleaseGateSatisfied": false,
+  "checkedInputs": [
+    {
+      "path": "historical-source/package.json",
+      "bytes": 11640,
+      "sha256": "0abc38d0953ccfca41c60a90eafa0a252ab6a6472455b7ca0588779db06d230f"
+    },
+    {
+      "path": "historical-source/scripts/check-installed-report.mjs",
+      "bytes": 17179,
+      "sha256": "e7a64ba2f907a03ff4233c909bd96531bbd38e637e902699d62b9105ad3ad421"
+    },
+    {
+      "path": "historical-source/scripts/path-identity.mjs",
+      "bytes": 2520,
+      "sha256": "23947905e6d1b4cece50b9a0bd3d7cefa2f9b85eb713862fc1a5cf60f710945e"
+    },
+    {
+      "path": "check-installed-baseline-run.mjs",
+      "bytes": 2271,
+      "sha256": "d8ab132b9ff57ac72ebd721147df8d2720593aa83284ca2453281e42d7de67bd"
+    }
+  ]
+}

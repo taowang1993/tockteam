@@ -1,0 +1,44 @@
+{
+  "archiveBytes": 751821107,
+  "storageOrigin": "productionresultssa12.blob.core.windows.net",
+  "directoryStart": 751820628,
+  "directoryBytes": 457,
+  "entries": [
+    {
+      "name": "tockteam-installed-launcher-gate-35337301769.json",
+      "flags": 8,
+      "method": 0,
+      "crc32": 4156360702,
+      "compressedBytes": 88,
+      "bytes": 88,
+      "offset": 0
+    },
+    {
+      "name": "tockteam-installed-launcher-smoke-jJyZ6a/installer/TockTeam-Desktop-0.1.14-amd64.deb",
+      "flags": 8,
+      "method": 0,
+      "crc32": 3691909232,
+      "compressedBytes": 414186044,
+      "bytes": 414186044,
+      "offset": 183
+    },
+    {
+      "name": "tockteam-installed-launcher-smoke-35337301769.json",
+      "flags": 8,
+      "method": 0,
+      "crc32": 1625863547,
+      "compressedBytes": 10468,
+      "bytes": 10468,
+      "offset": 414186357
+    },
+    {
+      "name": "tockteam-installed-launcher-smoke-jJyZ6a/installer/TockTeam-Desktop-0.1.14-x86_64.AppImage",
+      "flags": 8,
+      "method": 0,
+      "crc32": 834168382,
+      "compressedBytes": 337623571,
+      "bytes": 337623571,
+      "offset": 414196921
+    }
+  ]
+}

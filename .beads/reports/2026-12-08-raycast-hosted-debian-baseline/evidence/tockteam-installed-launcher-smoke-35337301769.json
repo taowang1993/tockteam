@@ -1,0 +1,314 @@
+{
+  "installerDir": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-jJyZ6a/installer",
+  "formats": [
+    "deb",
+    "AppImage"
+  ],
+  "installed": {
+    "appImage": {
+      "artifact": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-jJyZ6a/installer/TockTeam-Desktop-0.1.14-x86_64.AppImage",
+      "installRoot": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-jJyZ6a/appimage/squashfs-root",
+      "package": {
+        "appId": "ai.deepseek.tockteam-desktop",
+        "appPath": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-jJyZ6a/appimage/squashfs-root/resources/app.asar",
+        "version": "0.1.14",
+        "appPathUsesAsar": true,
+        "assetCount": 65,
+        "executable": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-jJyZ6a/appimage/squashfs-root/tockteam-desktop",
+        "electron": {
+          "architecture": "x64",
+          "version": "42.3.0"
+        },
+        "node": {
+          "architecture": "x64",
+          "version": "v24.20.0"
+        },
+        "productName": "TockTeam Desktop",
+        "assetsVerified": true,
+        "noticesVerified": true,
+        "vendorScan": {
+          "scope": "bounded-no-follow",
+          "maxDepth": 2,
+          "maxEntries": 4096,
+          "checkedEntries": 250,
+          "forbiddenSourceFound": false,
+          "launcherSourceAbsent": true
+        },
+        "extraResources": {
+          "checkedEntries": 250,
+          "roots": [
+            "dsh-runtime",
+            "node-runtime",
+            "tockteam-desktop.png",
+            "lib/tockteam/cli.js",
+            "lib/tockteam/package.json",
+            "bin/tockteam",
+            "bin/tockteam.cmd"
+          ],
+          "vendorScan": {
+            "scope": "bounded-no-follow",
+            "maxDepth": 2,
+            "maxEntries": 4096,
+            "checkedEntries": 250,
+            "forbiddenSourceFound": false
+          }
+        }
+      },
+      "renderer": {
+        "launcher": {
+          "apiKeys": [
+            "cancelAction",
+            "dismiss",
+            "getLocalExtensionSettings",
+            "getSurfaceSettings",
+            "getTheme",
+            "getTrustedRaycastTrust",
+            "invokeAction",
+            "onLocale",
+            "onTheme",
+            "onTrustedRaycastView",
+            "openSettings",
+            "recordSearch",
+            "search",
+            "trustedRaycastClose",
+            "trustedRaycastEvent",
+            "trustedRaycastFirstUse",
+            "trustedRaycastTrustAction"
+          ],
+          "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'",
+          "href": "file:///home/runner/work/_temp/tockteam-installed-launcher-smoke-jJyZ6a/appimage/squashfs-root/resources/app.asar/dist/launcher.html",
+          "hasNodeProcess": false,
+          "hasRequire": false,
+          "notificationPermission": "denied",
+          "ready": "true",
+          "title": "TockLauncher"
+        },
+        "canIUse": {
+          "verified": false,
+          "reason": "Trusted compatibility invocation is macOS-only"
+        },
+        "runtimeArchitecture": "x64",
+        "security": {
+          "appPath": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-jJyZ6a/appimage/squashfs-root/resources/app.asar",
+          "appPathUsesAsar": true,
+          "launcherSessionPartition": "persist:tockteam-launcher",
+          "sessionMatches": true
+        },
+        "search": {
+          "actionId": "launcher-action:5b5abd54-ff31-4392-b67b-3cb7b6000793",
+          "id": "ueli-local:Base64Conversion",
+          "sourceExtension": "Base64Conversion"
+        },
+        "settingsRoundTrip": {
+          "restored": 0.5,
+          "changed": 0.6
+        },
+        "workbench": {
+          "href": "http://127.0.0.1:33691/tockcoder",
+          "marker": "workbench-before-dismiss",
+          "title": "TockCoder"
+        }
+      },
+      "provider": {
+        "customBrowser": "system-browser-only",
+        "fileSearch": "unsupported",
+        "providerCount": 24,
+        "terminal": "unsupported"
+      },
+      "secondInstance": {
+        "singleInstance": true,
+        "permissions": "renderer-permission-denied"
+      },
+      "runtime": {
+        "runtimeReady": true
+      }
+    },
+    "deb": {
+      "artifact": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-jJyZ6a/installer/TockTeam-Desktop-0.1.14-amd64.deb",
+      "installRoot": "/opt/TockTeam Desktop",
+      "package": {
+        "appId": "ai.deepseek.tockteam-desktop",
+        "appPath": "/opt/TockTeam Desktop/resources/app.asar",
+        "version": "0.1.14",
+        "appPathUsesAsar": true,
+        "assetCount": 65,
+        "executable": "/opt/TockTeam Desktop/tockteam-desktop",
+        "electron": {
+          "architecture": "x64",
+          "version": "42.3.0"
+        },
+        "node": {
+          "architecture": "x64",
+          "version": "v24.20.0"
+        },
+        "productName": "TockTeam Desktop",
+        "assetsVerified": true,
+        "noticesVerified": true,
+        "vendorScan": {
+          "scope": "bounded-no-follow",
+          "maxDepth": 2,
+          "maxEntries": 4096,
+          "checkedEntries": 251,
+          "forbiddenSourceFound": false,
+          "launcherSourceAbsent": true
+        },
+        "extraResources": {
+          "checkedEntries": 251,
+          "roots": [
+            "dsh-runtime",
+            "node-runtime",
+            "tockteam-desktop.png",
+            "lib/tockteam/cli.js",
+            "lib/tockteam/package.json",
+            "bin/tockteam",
+            "bin/tockteam.cmd"
+          ],
+          "vendorScan": {
+            "scope": "bounded-no-follow",
+            "maxDepth": 2,
+            "maxEntries": 4096,
+            "checkedEntries": 251,
+            "forbiddenSourceFound": false
+          }
+        }
+      },
+      "renderer": {
+        "launcher": {
+          "apiKeys": [
+            "cancelAction",
+            "dismiss",
+            "getLocalExtensionSettings",
+            "getSurfaceSettings",
+            "getTheme",
+            "getTrustedRaycastTrust",
+            "invokeAction",
+            "onLocale",
+            "onTheme",
+            "onTrustedRaycastView",
+            "openSettings",
+            "recordSearch",
+            "search",
+            "trustedRaycastClose",
+            "trustedRaycastEvent",
+            "trustedRaycastFirstUse",
+            "trustedRaycastTrustAction"
+          ],
+          "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'",
+          "href": "file:///opt/TockTeam%20Desktop/resources/app.asar/dist/launcher.html",
+          "hasNodeProcess": false,
+          "hasRequire": false,
+          "notificationPermission": "denied",
+          "ready": "true",
+          "title": "TockLauncher"
+        },
+        "canIUse": {
+          "verified": false,
+          "reason": "Trusted compatibility invocation is macOS-only"
+        },
+        "runtimeArchitecture": "x64",
+        "security": {
+          "appPath": "/opt/TockTeam Desktop/resources/app.asar",
+          "appPathUsesAsar": true,
+          "launcherSessionPartition": "persist:tockteam-launcher",
+          "sessionMatches": true
+        },
+        "search": {
+          "actionId": "launcher-action:c511d594-33ff-473c-9876-06c631edf881",
+          "id": "ueli-local:Base64Conversion",
+          "sourceExtension": "Base64Conversion"
+        },
+        "settingsRoundTrip": {
+          "restored": 0.5,
+          "changed": 0.6
+        },
+        "workbench": {
+          "href": "http://127.0.0.1:44379/tockcoder",
+          "marker": "workbench-before-dismiss",
+          "title": "TockCoder"
+        }
+      },
+      "provider": {
+        "customBrowser": "system-browser-only",
+        "fileSearch": "unsupported",
+        "providerCount": 24,
+        "terminal": "unsupported"
+      },
+      "secondInstance": {
+        "singleInstance": true,
+        "permissions": "renderer-permission-denied"
+      },
+      "reinstall": {
+        "package": {
+          "appId": "ai.deepseek.tockteam-desktop",
+          "appPath": "/opt/TockTeam Desktop/resources/app.asar",
+          "version": "0.1.14",
+          "appPathUsesAsar": true,
+          "assetCount": 65,
+          "executable": "/opt/TockTeam Desktop/tockteam-desktop",
+          "electron": {
+            "architecture": "x64",
+            "version": "42.3.0"
+          },
+          "node": {
+            "architecture": "x64",
+            "version": "v24.20.0"
+          },
+          "productName": "TockTeam Desktop",
+          "assetsVerified": true,
+          "noticesVerified": true,
+          "vendorScan": {
+            "scope": "bounded-no-follow",
+            "maxDepth": 2,
+            "maxEntries": 4096,
+            "checkedEntries": 251,
+            "forbiddenSourceFound": false,
+            "launcherSourceAbsent": true
+          },
+          "extraResources": {
+            "checkedEntries": 251,
+            "roots": [
+              "dsh-runtime",
+              "node-runtime",
+              "tockteam-desktop.png",
+              "lib/tockteam/cli.js",
+              "lib/tockteam/package.json",
+              "bin/tockteam",
+              "bin/tockteam.cmd"
+            ],
+            "vendorScan": {
+              "scope": "bounded-no-follow",
+              "maxDepth": 2,
+              "maxEntries": 4096,
+              "checkedEntries": 251,
+              "forbiddenSourceFound": false
+            }
+          }
+        },
+        "settings": {
+          "processTreesGone": true,
+          "restored": 0.6,
+          "runtimeReady": "ready"
+        }
+      },
+      "rollback": {
+        "state": "workflow-required",
+        "reason": "a preserved compatible prior deb was not supplied; dpkg has no atomic rollback transaction"
+      },
+      "uninstall": "dpkg-purge-passed"
+    },
+    "processTreesGone": true
+  },
+  "temporaryInstallRemoved": true,
+  "appId": "ai.deepseek.tockteam-desktop",
+  "architecture": "x64",
+  "version": "0.1.14",
+  "platform": "linux",
+  "productName": "TockTeam Desktop",
+  "result": "passed",
+  "sourceCommit": "655b25b5a001d4d758c901e9ec394f88bbea661f",
+  "cleanup": {
+    "processTreesGone": true,
+    "smokeRootRemoved": false,
+    "temporaryInstallRemoved": true
+  }
+}

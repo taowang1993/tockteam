@@ -1,0 +1,38 @@
+{
+  "runId": 35337301769,
+  "artifactId": 10543777676,
+  "storageOrigin": "productionresultssa12.blob.core.windows.net",
+  "archiveBytes": 751821107,
+  "member": "tockteam-installed-launcher-smoke-jJyZ6a/installer/TockTeam-Desktop-0.1.14-amd64.deb",
+  "installer": {
+    "file": "TockTeam-Desktop-0.1.14-amd64.deb",
+    "bytes": 414186044,
+    "sha256": "d420127b0739812240dd5888626ae73ceecf4bfb2185ae30bdbed115050b66e1",
+    "crc32": 3691909232
+  },
+  "independentPin": {
+    "source": "refs/remotes/origin/main:scripts/ueli/evidence/installed-linux.json",
+    "gitBlob": "c699cfbc338517de33329ca289533fecb6ee32ea",
+    "sourceRun": "35337301769",
+    "verifiedByHostedRollbackRun": 35339263744
+  },
+  "reports": [
+    {
+      "name": "tockteam-installed-launcher-gate-35337301769.json",
+      "bytes": 88,
+      "sha256": "624e706cb7072113063e1b5ca8b2bda2d051b221e9489456a056fe92c11f292d"
+    },
+    {
+      "name": "tockteam-installed-launcher-smoke-35337301769.json",
+      "bytes": 10468,
+      "sha256": "e1af1b379fb5ccd8071ce3d807da0cbb037ec5398dea014d1ce2682926bb9262"
+    }
+  ],
+  "requests": {
+    "ranges": 108,
+    "retries": 1
+  },
+  "resumedBytes": 0,
+  "fullZipSha256Verified": false,
+  "exactInstallerDigestVerified": true
+}

@@ -1,0 +1,27 @@
+{
+  "fullArchive": {
+    "retired": true,
+    "exitCode": 1,
+    "timeoutCode": 23,
+    "partialArchiveRemoved": true
+  },
+  "rangeTransfer": {
+    "retired": true,
+    "exitCode": 0,
+    "exactDebianPackageRetained": true,
+    "transferPiecesRemoved": true
+  },
+  "terminalChecks": {
+    "historicalReportExitCode": 0,
+    "packageReadbackExitCode": 0,
+    "temporaryAsarRemoved": true
+  },
+  "payload": {
+    "path": "/Users/taowang/Documents/Codex/2026-10-31/read/work/hosted-linux-debian-baseline-35337301769.noindex/TockTeam-Desktop-0.1.14-amd64.deb",
+    "bytes": 414186044,
+    "sha256": "d420127b0739812240dd5888626ae73ceecf4bfb2185ae30bdbed115050b66e1",
+    "mode": "0400"
+  },
+  "installerExecuted": false,
+  "githubWorkflowChangedOrStarted": false
+}

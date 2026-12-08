@@ -8608,6 +8608,21 @@
       ],
       "observation": "Both packaged Paste entry points surfaced a real macOS permission denial through the test adapter. The pinned release signer discovered and signed both native add-on slices in a disposable ad hoc fixture.",
       "limit": "Live Paste and receiver readback, Developer ID signing and notarization, and hosted acceptance remain open."
+    },
+    "hosted-linux-debian-rollback-baseline-35337301769": {
+      "sourceRevision": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+      "tier": "archived-hosted-linux-rollback-input",
+      "status": "verified-preserved-prior-package",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-hosted-debian-baseline/proof.json",
+        "bytes": 3551,
+        "sha256": "341afe6dc3b0d018fee683f986b0f59137f444e5fb2f02bde7febc16a7ed34ee"
+      },
+      "clauses": [
+        129
+      ],
+      "observation": "The exact prior hosted Debian installer was recovered and verified against a later hosted rollback receipt. Its application archive matches the baseline used for the local current Linux test.",
+      "limit": "A fresh hosted release run and live acceptance remain open."
     }
   },
   "clauses": [
@@ -18663,7 +18678,8 @@
         "current-release-reviewed-mac-installed-subset",
         "current-release-bundled-worker-confinement-preflight",
         "current-release-bundled-mac-installed",
-        "current-0c51-release-source-verification"
+        "current-0c51-release-source-verification",
+        "hosted-linux-debian-rollback-baseline-35337301769"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -24333,6 +24349,20 @@
       "signerDiscoveredBothSlicesInAdHocFixture": true,
       "livePasteVerified": false,
       "developerIdSigningAndNotarizationVerified": false,
+      "wholeGoalComplete": false
+    },
+    "hostedLinuxDebianRollbackBaseline": {
+      "sourceRevision": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+      "archiveRun": 35337301769,
+      "verificationRun": 35339263744,
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-hosted-debian-baseline/proof.json",
+        "bytes": 3551,
+        "sha256": "341afe6dc3b0d018fee683f986b0f59137f444e5fb2f02bde7febc16a7ed34ee"
+      },
+      "previousApplicationArchiveMatches": true,
+      "originalPackageRetained": true,
+      "currentHostedReleaseVerified": false,
       "wholeGoalComplete": false
     }
   },
