@@ -1,0 +1,21 @@
+{
+  "revision": "655b25b5a001d4d758c901e9ec394f88bbea661f",
+  "assetCount": 65,
+  "assetHashesVerified": true,
+  "noticesVerified": true,
+  "metadata": {
+    "packageName": "tockteam-desktop",
+    "version": "0.1.14",
+    "architecture": "amd64"
+  },
+  "artifact": {
+    "bytes": 401068780,
+    "sha256": "0cb272fc034df1d22a4265c44cd9993e038f411e41a3abded7fd83c8845bc102"
+  },
+  "applicationArchive": {
+    "bytes": 28284603,
+    "sha256": "7ac2769828ac6da283f36f71286ffad821d306ed9ba2cf23f446e68e2d2fe864"
+  },
+  "hostedArtifact": false,
+  "archivedWorkflowSourceRun": 35337301769
+}

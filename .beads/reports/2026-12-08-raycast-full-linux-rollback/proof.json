@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "result": "passed",
+  "source": "78e0404c7963c8551fdc1f2ce06079ee5f5cf053",
+  "priorSource": "655b25b5a001d4d758c901e9ec394f88bbea661f",
+  "priorAssetCount": 65,
+  "candidateAssetCount": 66,
+  "appImageAssetCount": 66,
+  "matchingPriorAsar": "7ac2769828ac6da283f36f71286ffad821d306ed9ba2cf23f446e68e2d2fe864",
+  "recoveredSetting": 0.6,
+  "temporaryInstallRemoved": true,
+  "smokeRootRemoved": true,
+  "processesGone": true,
+  "priorArchiveOrigin": "rebuilt locally from the source of archived run 35337301769",
+  "hostedArtifactDownloaded": false,
+  "hostedRequiredEvidenceSatisfied": false,
+  "branch": "refs/heads/codex/raycast-prior-deb-verification",
+  "priorArchiveSha256": "0cb272fc034df1d22a4265c44cd9993e038f411e41a3abded7fd83c8845bc102",
+  "reportContractPassed": true,
+  "buildContainerRemoved": true,
+  "sourceRegressionsFailedBeforeFix": 2,
+  "focusedSourceTestsPassed": 64,
+  "plannedHostedPriorRun": 35337301769,
+  "hostedWorkflowDispatched": false,
+  "remainingLeaves": 18,
+  "liveMacOrIpad": 13,
+  "wholeGoalComplete": false,
+  "evidence": [
+    {
+      "path": "report.md",
+      "bytes": 1941,
+      "sha256": "320792ad66655590685a041979e13fd4740a422c8d1ab6ee0075b823b2b99d1c"
+    },
+    {
+      "path": "installed-linux.json",
+      "bytes": 14874,
+      "sha256": "ad3195b2f3fb4c0b677c4760ebf614437a857083f102488cd6286f5503cf9e38"
+    },
+    {
+      "path": "built-prior.json",
+      "bytes": 584,
+      "sha256": "a0e9ec74a880096fbbef70b2964347c0b205820f58e5fe5e6b4268dbb7d3f0d9"
+    },
+    {
+      "path": "verified-rollback.json",
+      "bytes": 598,
+      "sha256": "22e75d6a7436cb4b0d839b4ea8884795c3962f4d1e2d570a48afce0485bc7239"
+    },
+    {
+      "path": "source-tests.tap",
+      "bytes": 6115,
+      "sha256": "c96b738ab9f0ee0f150a9377bba436c9323224ac2a9fc9c94ba8c939d10f8a77"
+    },
+    {
+      "path": "source-regressions.tap.gz",
+      "bytes": 836,
+      "sha256": "d7b895b208d47f7c6f104739449a422013673f1ed14fd5915bad16f7f6ae5fb1"
+    },
+    {
+      "path": "run.json",
+      "bytes": 2226,
+      "sha256": "4e34b685a25d681cf40dc3804826220e580395fcaf8d1b72ee22b7edfd8b6259"
+    },
+    {
+      "path": "initial-build.log.gz",
+      "bytes": 14152,
+      "sha256": "75bc96ebd2c9c5ed3607f5e48dbb1ff981a3ba8b818b7aa807471844af38ad52"
+    },
+    {
+      "path": "installed-build.log.gz",
+      "bytes": 12435,
+      "sha256": "1b4ae1ddefbecf6e895ac5c5a007a293784d8de2f5ff103bdf47ba5d393402fd"
+    },
+    {
+      "path": "export-sources.zsh.gz",
+      "bytes": 1033,
+      "sha256": "59fcaf24bb3365d27bbd886e752e465eca0a91a66f15b4dcf3760d80092a0b43"
+    },
+    {
+      "path": "build-prior-deb.mjs.gz",
+      "bytes": 1425,
+      "sha256": "f6b91b6140f3b944f6ee0fd0c2525b5958b38cd8d7359beeb41a81d35f4576ca"
+    },
+    {
+      "path": "installed-build.sh.gz",
+      "bytes": 1784,
+      "sha256": "af26b2206d21deb32593730b5889d3ea0c4f68211bf5a444760e13ec1c120399"
+    },
+    {
+      "path": "verify-local-report.mjs.gz",
+      "bytes": 1076,
+      "sha256": "2f0edcffb1d249f5ea61944497dea9ddb35f81516338e5fa2bab07b6183afa30"
+    }
+  ]
+}

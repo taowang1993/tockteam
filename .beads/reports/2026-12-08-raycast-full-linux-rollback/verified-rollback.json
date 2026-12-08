@@ -1,0 +1,16 @@
+{
+  "result": "passed",
+  "source": "78e0404c7963c8551fdc1f2ce06079ee5f5cf053",
+  "priorSource": "655b25b5a001d4d758c901e9ec394f88bbea661f",
+  "priorAssetCount": 65,
+  "candidateAssetCount": 66,
+  "appImageAssetCount": 66,
+  "matchingPriorAsar": "7ac2769828ac6da283f36f71286ffad821d306ed9ba2cf23f446e68e2d2fe864",
+  "recoveredSetting": 0.6,
+  "temporaryInstallRemoved": true,
+  "smokeRootRemoved": true,
+  "processesGone": true,
+  "priorArchiveOrigin": "rebuilt locally from the source of archived run 35337301769",
+  "hostedArtifactDownloaded": false,
+  "hostedRequiredEvidenceSatisfied": false
+}

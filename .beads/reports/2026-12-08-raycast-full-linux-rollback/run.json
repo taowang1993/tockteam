@@ -1,0 +1,41 @@
+{
+  "initialAttempt": {
+    "source": "78e0404c7963c8551fdc1f2ce06079ee5f5cf053",
+    "startedAt": "2026-12-08T12:20:45.193669581Z",
+    "exitCode": 1,
+    "stage": "build-prior-deb",
+    "reason": "The older smoke runner did not create its private temporary directory before calling pnpm.",
+    "originalOwnerRetired": true,
+    "containerRemoved": true
+  },
+  "retry": {
+    "source": "78e0404c7963c8551fdc1f2ce06079ee5f5cf053",
+    "terminal": {
+      "Status": "exited",
+      "Running": false,
+      "ExitCode": 0,
+      "OOMKilled": false,
+      "StartedAt": "2026-12-08T12:33:39.431180448Z",
+      "FinishedAt": "2026-12-08T13:06:31.962295256Z",
+      "Error": ""
+    },
+    "originalOwnerRetired": true,
+    "containerRemoved": true,
+    "dependencySnapshotRemoved": true,
+    "baseImageRemoved": true,
+    "workingFilesRemoved": true,
+    "installedPackagePurged": true,
+    "appProcessesRetired": true,
+    "image": "docker.io/library/node@sha256:e0e989b967dacc279681ed81774b2ce9eeebbb0efb8e0c427573235bebf1eda1",
+    "pnpm": {
+      "version": "11.21.0",
+      "archiveSha256": "87237d37eadb79dc626a0576eb3a52d23d70422c323ae5e00fc05c91f4323780"
+    },
+    "node": "24.22.3"
+  },
+  "inputArchives": {
+    "prior": "c2c5f3bd07ab9d86ab0318d692e01366e0d834d41f4a0bdef605465f3c8d6fd2  source.tar.gz\ndd23147568ed249aa7cdadb271553407a979f5001426d8c859a3d4b5220ecc4c  source-submodules.txt\n95abefc83ba8f6c80a02added4015e43b5c8d5cfcbc7c47f2127a0041e38e540  source-commit.txt\n",
+    "release": "07d9f58769980e5dd2218476c38da138cdc52e5e2f1568fa4e189a23a3e6963f  source.tar.gz\ndd23147568ed249aa7cdadb271553407a979f5001426d8c859a3d4b5220ecc4c  source-submodules.txt\n36f6dbb7b45321f619d5c8dc13bde594dd5f5ce11b2d05300870746cd11014c7  source-commit.txt\n",
+    "submodules": "9e1a03452794532cda1f6ac677b72579dff48dfc upstream/DSH-better-sidebar\n8f1444a2627fab01682e679a0e44de8989b66f77 upstream/dsh-TUI\n94fdf81e775e8d884af4dfb64a94b617c3751936 upstream/dsh-TUI/dsh-auth\nd28c267fe7fd775428ec2dccd65b0b7efd4dacee upstream/dsh-TUI/dsh-ecosystem-spec\n614dfa1ac168db79fcf4577cf0ebb34e2e3b944b upstream/dsh-TUI/vendor/dsh-std\n614dfa1ac168db79fcf4577cf0ebb34e2e3b944b upstream/dsh-TUI/dsh-ecosystem-spec/vendor/dsh-std\n"
+  }
+}
