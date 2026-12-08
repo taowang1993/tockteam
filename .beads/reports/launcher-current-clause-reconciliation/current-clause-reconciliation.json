@@ -8368,6 +8368,22 @@
       ],
       "observation": "Frozen dependencies, source build, exact launcher assets and main/preload/launcher binaries, and the release gate regressions passed.",
       "limit": "Current hosted install and rollback, normal signing and human verification remain pending."
+    },
+    "current-release-branch-local-linux-installed": {
+      "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "tier": "local-linux-x64-current-release",
+      "status": "local-installed-and-report-check-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-release-branch-local-linux-install/proof.json",
+        "bytes": 1688,
+        "sha256": "b4cbc487d9d7556cd9ea3e9a8a2a9be069a50a34fc36c338ee58b3b83f165733"
+      },
+      "clauses": [
+        128,
+        129
+      ],
+      "observation": "The exact candidate delivered AppImage and Debian lifecycle evidence and passed the candidate report checker.",
+      "limit": "Actual hosted reports, prior-package rollback, Developer ID signing and live Mac acceptance remain open."
     }
   },
   "clauses": [
@@ -18274,7 +18290,8 @@
         "main-complete-installed-release-gate",
         "checked-mac-release-signing-inputs",
         "linux-installed-local-baseline-495a46c7",
-        "local-release-verification-branch-f0703077"
+        "local-release-verification-branch-f0703077",
+        "current-release-branch-local-linux-installed"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18394,7 +18411,8 @@
         "main-complete-installed-release-gate",
         "checked-mac-release-signing-inputs",
         "linux-installed-local-baseline-495a46c7",
-        "local-release-verification-branch-f0703077"
+        "local-release-verification-branch-f0703077",
+        "current-release-branch-local-linux-installed"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

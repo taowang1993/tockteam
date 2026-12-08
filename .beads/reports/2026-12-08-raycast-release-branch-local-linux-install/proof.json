@@ -1,0 +1,43 @@
+{
+  "schema": "tockteam-current-release-source-linux-installed/v1",
+  "branch": "refs/heads/codex/raycast-release-verification",
+  "source": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "previousLocalBaseline": "8d528be374c2daf381e7f7def5856bd3d460b18b",
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-release-branch-local-linux-install/report.md",
+    "bytes": 954,
+    "sha256": "f93446cd8a8ed55a702be2485f430eaa7db9856d9c1957e9b050f963adb42348"
+  },
+  "stoppedContainer": {
+    "path": "/private/var/tmp/tockteam-release-linux-install.noindex-Ac2AYc/terminal.json",
+    "bytes": 2047,
+    "sha256": "6db69d042b5c417f13bcbc711d5c8d21bd7dc441c7638161db029f63c5c008ee"
+  },
+  "installedReport": {
+    "path": "/private/var/tmp/tockteam-release-linux-install.noindex-Ac2AYc/report.json",
+    "bytes": 13975,
+    "sha256": "5f8280b2ab7167eff9ad69c469a9c3e459b303cf56b325b3fafd7cb5617349ae"
+  },
+  "processLog": {
+    "path": "/private/var/tmp/tockteam-release-linux-install.noindex-Ac2AYc/container.log",
+    "bytes": 120179,
+    "sha256": "7c9edb1313856cf9e480f751531d696bbe56ea3756ed2fd4fa4c9e853069ee8f"
+  },
+  "mergePreview": {
+    "path": "/private/var/tmp/tockteam-release-linux-install.noindex-Ac2AYc/merge-preview.json",
+    "bytes": 469,
+    "sha256": "453560d0e430c7a133edff9bf0735c750f461d50b01707430622a3ff04e9e108"
+  },
+  "exactPackageVersion": "0.1.14",
+  "assetCount": 66,
+  "preloadKeys": 56,
+  "debianRestored": true,
+  "debianPurged": true,
+  "processCleanupVerified": true,
+  "localInstalledPass": true,
+  "rollbackVerified": false,
+  "hostedReportCurrent": false,
+  "signedReleasePublished": false,
+  "remainingLeaves": 18,
+  "wholeGoalComplete": false
+}
