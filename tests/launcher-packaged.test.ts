@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import childProcess, { type ChildProcess } from 'node:child_process'
+import childProcess, { type ChildProcess, type SpawnSyncOptions } from 'node:child_process'
 import { EventEmitter } from 'node:events'
-import { readFileSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -18,9 +18,33 @@ import { LAUNCHER_WORKFLOW_ASSETS } from '../src/launcher-workflow-assets.ts'
 import { LAUNCHER_CSP } from '../src/launcher-security.ts'
 import { LAUNCHER_INSTALLED_FIRST_USE_FLAG, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
 import { hasOwnedChildRetired } from '../src/user-raycast-process.ts'
-import { currentTarget, launchPackaged, packagedBuilderConfig, resolvePackagedLaunchEnvironment, smokeEnvironment, stopPackagedChild } from '../scripts/launcher-packaged-smoke.mjs'
+import { currentTarget, launchPackaged, packagedBuilderConfig, preparePackagedArtifact, resolvePackagedLaunchEnvironment, smokeEnvironment, stopPackagedChild } from '../scripts/launcher-packaged-smoke.mjs'
 
 const { CdpPage, assertForegroundManualFilePickerLaunch } = await import(new URL('../scripts/launcher-packaged-smoke.mjs', import.meta.url).href)
+
+test('the first package build receives existing private temporary and home directories', async t => {
+  const smokeRoot = await mkdtemp(join(tmpdir(), 'tockteam-build-environment-'))
+  const reachedFirstBuild = new Error('Reached the first package build')
+  t.mock.method(childProcess, 'spawnSync', ((executable: string, args: string[], options: SpawnSyncOptions) => {
+    assert.equal(executable, process.execPath)
+    assert.deepEqual(args.slice(1), ['run', 'build'])
+    const privateTemp = join(smokeRoot, 'tmp')
+    const privateHome = join(smokeRoot, 'home')
+    assert.deepEqual([options.env?.TMPDIR, options.env?.TEMP, options.env?.TMP], [privateTemp, privateTemp, privateTemp])
+    assert.equal(options.env?.HOME, privateHome)
+    assert.ok(statSync(privateTemp).isDirectory())
+    assert.ok(statSync(privateHome).isDirectory())
+    throw reachedFirstBuild
+  }) as typeof childProcess.spawnSync)
+  syncBuiltinESMExports()
+  try {
+    await assert.rejects(preparePackagedArtifact({ smokeRoot }), error => error === reachedFirstBuild)
+  } finally {
+    t.mock.restoreAll()
+    syncBuiltinESMExports()
+    await rm(smokeRoot, { recursive: true, force: true })
+  }
+})
 
 test('approved main-display launches override both display selectors after smoke defaults', () => {
   const bounded = smokeEnvironment({}, '/tmp/tockteam-private-workbench')
