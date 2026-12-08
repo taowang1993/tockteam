@@ -9,7 +9,8 @@ import { LAUNCHER_CSP } from '../src/launcher-security.ts'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const EXPECTED_ROOTS = Object.freeze(['dsh-runtime', 'node-runtime', 'tockteam-desktop.png', 'lib/tockteam/cli.js', 'lib/tockteam/package.json', 'bin/tockteam', 'bin/tockteam.cmd'])
-const EXPECTED_LAUNCHER_API_KEYS = Object.freeze(['cancelAction', 'dismiss', 'getLocalExtensionSettings', 'getSurfaceSettings', 'getTheme', 'getTrustedRaycastTrust', 'invokeAction', 'onLocale', 'onTheme', 'onTrustedRaycastView', 'openSettings', 'recordSearch', 'search', 'trustedRaycastClose', 'trustedRaycastEvent', 'trustedRaycastFirstUse', 'trustedRaycastTrustAction'])
+const { launcherPreloadKeys } = JSON.parse(await readFile(join(root, 'scripts/ueli/desktop-release-contract.json'), 'utf8'))
+const EXPECTED_LAUNCHER_API_KEYS = Object.freeze([...launcherPreloadKeys])
 
 function failure(failures, condition, message) {
   if (!condition) failures.push(message)
@@ -63,7 +64,7 @@ function inspectPackage(failures, packageInventory, renderer, installRoot, expec
   const launcher = renderer.launcher
   const security = renderer.security
   failure(failures, security?.appPath === packageInventory?.appPath && security?.appPathUsesAsar === true && security?.launcherSessionPartition === 'persist:tockteam-launcher' && security?.sessionMatches === true, 'installed renderer security evidence is incomplete')
-  failure(failures, JSON.stringify(launcher?.apiKeys) === JSON.stringify(EXPECTED_LAUNCHER_API_KEYS), 'installed renderer bridge differs from the exact contract')
+  failure(failures, JSON.stringify(launcher?.apiKeys) === JSON.stringify(expected.launcherPreloadKeys ?? EXPECTED_LAUNCHER_API_KEYS), 'installed renderer bridge differs from the exact contract')
   failure(failures, launcher?.csp === (expected.launcherCsp ?? LAUNCHER_CSP) && launcher?.hasNodeProcess === false && launcher?.hasRequire === false, 'installed renderer security boundary differs from the exact contract')
   failure(failures, launcher?.notificationPermission === 'denied' && launcher?.ready === 'true' && launcher?.title === 'TockLauncher', 'installed renderer launcher evidence is incomplete')
   failure(failures, renderer.search?.sourceExtension === 'Base64Conversion', 'installed renderer action evidence is incomplete')
