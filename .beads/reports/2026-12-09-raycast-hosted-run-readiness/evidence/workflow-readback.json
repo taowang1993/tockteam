@@ -1,0 +1,57 @@
+{
+  "candidateSource": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "candidateRef": "refs/heads/codex/raycast-prior-deb-verification",
+  "candidatePublished": false,
+  "workflowId": 360984583,
+  "workflowSha256": "d3ebfe1a3880247e1e53ec8587c9334a1627e7493913bf653aa5f3d1ecbaf96c",
+  "originalPriorRun": 35337301769,
+  "originalArchiveArtifact": 10543777676,
+  "originalArchiveExpiresAt": "2026-12-17T10:58:17Z",
+  "originalPriorRunIdentityValid": true,
+  "localRollbackReportValid": true,
+  "archivedDebSha256": "d420127b0739812240dd5888626ae73ceecf4bfb2185ae30bdbed115050b66e1",
+  "currentHostedVerificationComplete": false,
+  "fullWorkflowInputs": {
+    "linux_prior_run_id": "35337301769",
+    "bootstrap_linux_prior": false
+  },
+  "ifArchiveUnavailable": {
+    "branch": "refs/heads/codex/raycast-linux-baseline",
+    "source": "8d528be374c2daf381e7f7def5856bd3d460b18b",
+    "inputs": {
+      "linux_prior_run_id": "",
+      "bootstrap_linux_prior": true
+    }
+  },
+  "selectionChecks": [
+    {
+      "label": "full run with original archive",
+      "bootstrap_linux_prior": false,
+      "linux_prior_run_id": "35337301769",
+      "exit": 0
+    },
+    {
+      "label": "replacement baseline",
+      "bootstrap_linux_prior": true,
+      "linux_prior_run_id": "",
+      "exit": 0
+    },
+    {
+      "label": "replacement baseline with a prior run selected",
+      "bootstrap_linux_prior": true,
+      "linux_prior_run_id": "35337301769",
+      "exit": 1
+    },
+    {
+      "label": "full run without a prior archive",
+      "bootstrap_linux_prior": false,
+      "linux_prior_run_id": "",
+      "exit": 1
+    }
+  ],
+  "expectedHostedReportArtifacts": [
+    "tocklauncher-installed-macos-arm64-<run-id>",
+    "tocklauncher-installed-windows-x64-report-<run-id>",
+    "tocklauncher-installed-linux-x64-report-<run-id>"
+  ]
+}

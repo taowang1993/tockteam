@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "phase": "hosted-run-inputs-verified-awaiting-publication",
+  "releaseSource": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "releaseRef": "refs/heads/codex/raycast-prior-deb-verification",
+  "workflowId": 360984583,
+  "fullWorkflowInputs": {
+    "linux_prior_run_id": "35337301769",
+    "bootstrap_linux_prior": false
+  },
+  "prior": {
+    "run": 35337301769,
+    "artifact": 10543777676,
+    "expiresAt": "2026-12-17T10:58:17Z",
+    "debSha256": "d420127b0739812240dd5888626ae73ceecf4bfb2185ae30bdbed115050b66e1"
+  },
+  "historicalBaselineEligibility": "32f01ce59e6811c77a9e50c976c37986bf697ef2",
+  "localOriginalDebianRollback": "7343a45d689f8b00206b199e494c3d6ad5f139fa",
+  "ifArchiveUnavailable": {
+    "branch": "refs/heads/codex/raycast-linux-baseline",
+    "source": "8d528be374c2daf381e7f7def5856bd3d460b18b",
+    "inputs": {
+      "linux_prior_run_id": "",
+      "bootstrap_linux_prior": true
+    }
+  },
+  "selectionChecks": [
+    {
+      "label": "full run with original archive",
+      "bootstrap_linux_prior": false,
+      "linux_prior_run_id": "35337301769",
+      "exit": 0
+    },
+    {
+      "label": "replacement baseline",
+      "bootstrap_linux_prior": true,
+      "linux_prior_run_id": "",
+      "exit": 0
+    },
+    {
+      "label": "replacement baseline with a prior run selected",
+      "bootstrap_linux_prior": true,
+      "linux_prior_run_id": "35337301769",
+      "exit": 1
+    },
+    {
+      "label": "full run without a prior archive",
+      "bootstrap_linux_prior": false,
+      "linux_prior_run_id": "",
+      "exit": 1
+    }
+  ],
+  "expectedReports": [
+    "tocklauncher-installed-macos-arm64-<run-id>",
+    "tocklauncher-installed-windows-x64-report-<run-id>",
+    "tocklauncher-installed-linux-x64-report-<run-id>"
+  ],
+  "releaseCandidatePublished": false,
+  "currentHostedReportsVerified": false,
+  "developerIdVerified": false,
+  "notarizationVerified": false,
+  "openItems": 18,
+  "liveItems": 13,
+  "wholeGoalComplete": false,
+  "artifacts": {
+    "report.md": {
+      "path": "report.md",
+      "bytes": 1897,
+      "sha256": "f37cceb42e0b1285532aac0dbc29968b749e09031b33aec6cbfde298ba05f8ba"
+    },
+    "evidence/github-readback.json": {
+      "path": "evidence/github-readback.json",
+      "bytes": 888,
+      "sha256": "49a7d33aac3e492ded0813bacfb80e577dd0b0f24fd4c61702559c5a28c7732d"
+    },
+    "evidence/workflow-readback.json": {
+      "path": "evidence/workflow-readback.json",
+      "bytes": 1826,
+      "sha256": "e740a8cba17404d4fd4bcb7cb6c64ee47e78eb3ef41ee4835502b1432ef0021d"
+    }
+  }
+}

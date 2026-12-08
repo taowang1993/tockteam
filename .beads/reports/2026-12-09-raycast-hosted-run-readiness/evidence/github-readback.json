@@ -1,0 +1,33 @@
+{
+  "observedAt": "2026-12-08T16:33:37.249Z",
+  "repository": "taowang1993/tockteam",
+  "releaseCandidate": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "defaultBranch": "main",
+  "workflow": {
+    "id": 360984583,
+    "path": ".github/workflows/tocklauncher-installed.yml",
+    "state": "active"
+  },
+  "prior": {
+    "id": 35337301769,
+    "head": "655b25b5a001d4d758c901e9ec394f88bbea661f",
+    "event": "workflow_dispatch",
+    "conclusion": "success"
+  },
+  "artifact": {
+    "id": 10543777676,
+    "name": "tocklauncher-installed-linux-x64-35337301769",
+    "archiveBytes": 751821107,
+    "expired": false,
+    "expiresAt": "2026-12-17T10:58:17Z"
+  },
+  "releaseRef": {
+    "apiStatus": 404,
+    "publishedHead": null
+  },
+  "releaseCommit": {
+    "apiStatus": 422,
+    "publishedSha": null,
+    "message": "No commit found for SHA: 0c51f1c48164a5fabcadc0c58eea27fef9f71775"
+  }
+}
