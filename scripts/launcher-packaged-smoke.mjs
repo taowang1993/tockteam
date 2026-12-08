@@ -97,25 +97,7 @@ function resolveWindowsGitExecutable(environment = process.env) {
 }
 
 const trustedWindowsGitPath = process.platform === 'win32' ? resolveWindowsGitExecutable() : undefined
-const launcherApiKeys = Object.freeze([
-  'cancelAction',
-  'dismiss',
-  'getLocalExtensionSettings',
-  'getSurfaceSettings',
-  'getTheme',
-  'getTrustedRaycastTrust',
-  'invokeAction',
-  'onLocale',
-  'onTheme',
-  'onTrustedRaycastView',
-  'openSettings',
-  'recordSearch',
-  'search',
-  'trustedRaycastClose',
-  'trustedRaycastEvent',
-  'trustedRaycastFirstUse',
-  'trustedRaycastTrustAction',
-])
+const launcherApiKeys = Object.freeze(contract.launcherPreloadKeys)
 
 const smokeOverrideKeys = Object.freeze([
   'TOCKTEAM_RESOURCES_ROOT',

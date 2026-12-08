@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import childProcess, { type ChildProcess, type SpawnSyncOptions } from 'node:child_process'
 import { EventEmitter } from 'node:events'
 import { readFileSync, statSync } from 'node:fs'
-import { mkdtemp, rm } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -15,18 +15,21 @@ import { LAUNCHER_NETWORK_ASSETS } from '../src/launcher-network-assets.ts'
 import { LAUNCHER_OS_ASSETS } from '../src/launcher-os-assets.ts'
 import { LAUNCHER_TERMINAL_ASSETS } from '../src/launcher-terminal-assets.ts'
 import { LAUNCHER_WORKFLOW_ASSETS } from '../src/launcher-workflow-assets.ts'
-import { LAUNCHER_CSP } from '../src/launcher-security.ts'
+import { LAUNCHER_CSP, LAUNCHER_SESSION_PARTITION } from '../src/launcher-security.ts'
+import { createLauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import { LAUNCHER_INSTALLED_FIRST_USE_FLAG, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
 import { hasOwnedChildRetired } from '../src/user-raycast-process.ts'
-import { currentTarget, launchPackaged, packagedBuilderConfig, preparePackagedArtifact, resolvePackagedLaunchEnvironment, smokeEnvironment, stopPackagedChild } from '../scripts/launcher-packaged-smoke.mjs'
+import { currentTarget, launchPackaged, packagedBuilderConfig, preparePackagedArtifact, resolvePackagedLaunchEnvironment, runRendererSmoke, smokeEnvironment, stopPackagedChild } from '../scripts/launcher-packaged-smoke.mjs'
 
 const { CdpPage, assertForegroundManualFilePickerLaunch } = await import(new URL('../scripts/launcher-packaged-smoke.mjs', import.meta.url).href)
 
 test('the first package build receives existing private temporary and home directories', async t => {
   const smokeRoot = await mkdtemp(join(tmpdir(), 'tockteam-build-environment-'))
   const reachedFirstBuild = new Error('Reached the first package build')
-  t.mock.method(childProcess, 'spawnSync', ((executable: string, args: string[], options: SpawnSyncOptions) => {
+  t.mock.method(childProcess, 'spawnSync', (executable: string, args?: readonly string[] | SpawnSyncOptions, options?: SpawnSyncOptions) => {
     assert.equal(executable, process.execPath)
+    assert.ok(Array.isArray(args))
+    assert.ok(options)
     assert.deepEqual(args.slice(1), ['run', 'build'])
     const privateTemp = join(smokeRoot, 'tmp')
     const privateHome = join(smokeRoot, 'home')
@@ -35,13 +38,52 @@ test('the first package build receives existing private temporary and home direc
     assert.ok(statSync(privateTemp).isDirectory())
     assert.ok(statSync(privateHome).isDirectory())
     throw reachedFirstBuild
-  }) as typeof childProcess.spawnSync)
+  })
   syncBuiltinESMExports()
   try {
     await assert.rejects(preparePackagedArtifact({ smokeRoot }), error => error === reachedFirstBuild)
   } finally {
     t.mock.restoreAll()
     syncBuiltinESMExports()
+    await rm(smokeRoot, { recursive: true, force: true })
+  }
+})
+
+test('the packaged renderer accepts exactly the launcher preload bridge operations', async () => {
+  const smokeRoot = await mkdtemp(join(tmpdir(), 'tockteam-renderer-contract-'))
+  const appPath = join(smokeRoot, 'app.asar')
+  const securityPath = join(smokeRoot, 'launcher', 'packaged-smoke-security.json')
+  const inventory = { appPath, appPathUsesAsar: true }
+  const reachedWorkbench = new Error('Reached the workbench checks')
+  const workbench = { evaluate: async () => { throw reachedWorkbench } }
+  const keys = Object.keys(createLauncherPreloadBridge({ invoke: async () => undefined })).sort()
+  const launcher = (apiKeys: string[]) => ({
+    async evaluate() {
+      return {
+        apiKeys,
+        csp: LAUNCHER_CSP,
+        hasNodeProcess: false,
+        hasRequire: false,
+        href: 'file:///owned/app.asar/dist/launcher.html',
+        notificationPermission: 'denied',
+        ready: 'true',
+        title: 'TockLauncher',
+      }
+    },
+  })
+  try {
+    await mkdir(join(smokeRoot, 'launcher'))
+    await writeFile(appPath, '')
+    await writeFile(securityPath, JSON.stringify({
+      appPath, appPathUsesAsar: true, launcherSessionPartition: LAUNCHER_SESSION_PARTITION, sessionMatches: true,
+    }))
+    await assert.rejects(runRendererSmoke(workbench, launcher(keys), inventory, smokeRoot),
+      error => error === reachedWorkbench)
+    await assert.rejects(runRendererSmoke(workbench, launcher([...keys, 'unexpectedOperation']), inventory, smokeRoot),
+      { code: 'ERR_ASSERTION' })
+    await assert.rejects(runRendererSmoke(workbench, launcher(keys.slice(1)), inventory, smokeRoot),
+      { code: 'ERR_ASSERTION' })
+  } finally {
     await rm(smokeRoot, { recursive: true, force: true })
   }
 })
