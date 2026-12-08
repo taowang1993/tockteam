@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "currentRelease": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "stagedRelease": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "currentBuildProof": {
+    "commit": "ce138e0c137d320f2c8d394f934a49c17fea4414",
+    "path": ".beads/reports/2026-12-08-raycast-current-release-source/evidence/build-continuity.json",
+    "sha256": "ae9b6a38421fea210feab04d52d3e56bb2dccdc9f5525069520b87d27434ef51"
+  },
+  "archiver": {
+    "package": "app-builder-lib",
+    "version": "26.15.3",
+    "format": "zip",
+    "worker": "ArchiveTarget archive function",
+    "archiveOptions": {
+      "compression": "normal",
+      "withoutDir": false,
+      "preserveSymlinks": true
+    }
+  },
+  "extraction": "/usr/bin/ditto -x -k",
+  "actualArchive": {
+    "bytes": 916926549,
+    "sha256": "af4d08bf05b4c7345d80b7d90ecdfb89b16cc3de5af156aaa4a60643efdc9c85"
+  },
+  "originalBundle": {
+    "schemaVersion": 1,
+    "sha256": "a9cae8139a342d9aa34fef0cc12af362608391444ed1990f4e961943db0e22fb",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102564789
+  },
+  "restoredBundle": {
+    "schemaVersion": 1,
+    "sha256": "a9cae8139a342d9aa34fef0cc12af362608391444ed1990f4e961943db0e22fb",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102564789
+  },
+  "actualRestoredAsar": {
+    "bytes": 37365509,
+    "sha256": "e50ed650b89403d7c60fb5d44801cb3ae02e6d39a063ebc49699635d68d74c0c"
+  },
+  "identicalBundleSeal": true,
+  "strictRestoredSignaturePassed": true,
+  "strictRestoredHelperSignaturePassed": true,
+  "signature": {
+    "Identifier": "ai.deepseek.tockteam-desktop",
+    "Format": "app bundle with Mach-O thin (arm64)",
+    "CDHash": "ee5845672ea8e21ce11806f5aed20fce1c12801e",
+    "Signature": "adhoc",
+    "TeamIdentifier": "not set"
+  },
+  "helperSignature": {
+    "Identifier": "applications-helper-55554944c5d54eef569b3aaabc8ca82ec70257d9",
+    "Format": "Mach-O universal (x86_64 arm64)",
+    "CDHash": "ac6fca803ee9846cd2b681213e928e2be0167cbc",
+    "Signature": "adhoc",
+    "TeamIdentifier": "not set"
+  },
+  "originalBundleSealVerifiedAfterArchive": true,
+  "privateScratch": {
+    "path": "/private/var/tmp/tockteam-artwork-release-phase.noindex-XTpbnQ",
+    "dev": "16777234",
+    "ino": "799713219",
+    "uid": "501",
+    "mode": 448
+  },
+  "stagedSourcePreserved": true,
+  "archiveLaunchedAnApplication": false,
+  "developerIdSigningVerified": false,
+  "notarizationVerified": false,
+  "hostedVerification": false,
+  "packagePins": {
+    "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/mac-candidate.json": "7007847f059e2b149f67805725f542c9b345d725e69df7944ee048d4ee5c14d0",
+    "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/source-modules/raycast-private-bundle.mjs": "b8a5f4e6e8f897061863cb53c0e0fb06eb891160b5029c551b487c117f2c5f3b",
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/package.json": "3abe63010a62a67512f1dedaae48747081dfe22e22e4f197767bf2f4c51b60f9",
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/targets/ArchiveTarget.js": "13e856e38bc5d75a31a219c107f3cc75252bf0f88610cec6633b22851f50b956",
+    "/Users/taowang/projects/tockteam/node_modules/.pnpm/app-builder-lib@26.15.3_dmg-builder@26.15.3_electron-builder-squirrel-windows@26.15.3_supports-color@7.2.0/node_modules/app-builder-lib/out/targets/archive.js": "ba5047276b5847b3b19b8e4850fed564c659289af518c15866dc9fbbb5327590",
+    "/usr/bin/zip": "b3b76e1a55d6099f39f137637b92e8eef9dcaf337fb7dd1e90db0cb409f8ab98",
+    "/usr/bin/ditto": "638df9b6d1454be2405dbc3c69c28ac75405bb5b21c9e878166be92f8b3a1c4d",
+    "/usr/bin/codesign": "844d30a12929b59c9f2215e2a308c3e1db572831a478f35906e452a54025603e"
+  }
+}

@@ -1,0 +1,5 @@
+{"phase":"validating-retained-bundle"}
+{"phase":"archiving-signed-app","bundleBytes":3102564789}
+{"phase":"extracting-zip","archiveBytes":916926549}
+{"phase":"verifying-extracted-bundle"}
+{"phase":"mac-zip-round-trip-verified","receipt":"/private/var/tmp/tockteam-release-mac-zip.noindex-uUTPQb/mac-zip-receipt.json","sha256":"5d87df4456c80c92f5e3c714dc4a33ddfcca5f487f465c788f561ced86a7233f","files":233158,"symlinks":18845}

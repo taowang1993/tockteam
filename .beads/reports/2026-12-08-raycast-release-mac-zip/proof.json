@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "sourceRevision": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "stagedSourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "date": "2026-12-08T14:17:49.747Z",
+  "clauses": [
+    128
+  ],
+  "archive": {
+    "bytes": 916926549,
+    "sha256": "af4d08bf05b4c7345d80b7d90ecdfb89b16cc3de5af156aaa4a60643efdc9c85"
+  },
+  "equivalentBundle": {
+    "schemaVersion": 1,
+    "sha256": "a9cae8139a342d9aa34fef0cc12af362608391444ed1990f4e961943db0e22fb",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102564789
+  },
+  "appSignature": "strict-ad-hoc-verified-and-matched",
+  "helperSignature": "strict-ad-hoc-verified-and-matched",
+  "buildInputComparison": {
+    "commit": "ce138e0c137d320f2c8d394f934a49c17fea4414",
+    "path": ".beads/reports/2026-12-08-raycast-current-release-source/evidence/build-continuity.json",
+    "sha256": "ae9b6a38421fea210feab04d52d3e56bb2dccdc9f5525069520b87d27434ef51"
+  },
+  "observedProcesses": 8,
+  "observedProcessesRetired": true,
+  "temporaryZipAndExtractedBundleRemoved": true,
+  "developerIdSigningVerified": false,
+  "notarizationVerified": false,
+  "hostedInstallerVerification": false,
+  "openItems": 18,
+  "liveItems": 13,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "report.md": {
+      "path": ".beads/reports/2026-12-08-raycast-release-mac-zip/report.md",
+      "sha256": "36013b4526a53cc134a28d23764ab28a5851b164615fd4f98b9a7d8cb80ac315",
+      "bytes": 1347
+    },
+    "evidence/mac-zip-receipt.json": {
+      "path": ".beads/reports/2026-12-08-raycast-release-mac-zip/evidence/mac-zip-receipt.json",
+      "sha256": "5d87df4456c80c92f5e3c714dc4a33ddfcca5f487f465c788f561ced86a7233f",
+      "bytes": 3979
+    },
+    "evidence/verify-mac-zip.mjs": {
+      "path": ".beads/reports/2026-12-08-raycast-release-mac-zip/evidence/verify-mac-zip.mjs",
+      "sha256": "925d6804c32280f37375a95f14f30083c3b9590b56965cb06bae0411facd7e66",
+      "bytes": 9316
+    },
+    "evidence/process-and-cleanup.json": {
+      "path": ".beads/reports/2026-12-08-raycast-release-mac-zip/evidence/process-and-cleanup.json",
+      "sha256": "b560f36729afced706467dfc0471cc709090ae35732943d4cc67702849cae5b7",
+      "bytes": 2445
+    },
+    "evidence/archive-verification.log": {
+      "path": ".beads/reports/2026-12-08-raycast-release-mac-zip/evidence/archive-verification.log",
+      "sha256": "6620e08b61a62f1dba1ec6172af43b0be661a33e44d5de33aa3dcc2efbf4ca89",
+      "bytes": 426
+    }
+  }
+}

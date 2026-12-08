@@ -1,0 +1,85 @@
+{
+  "phase": "verify-release-mac-zip",
+  "configDigest": "33312a9e98591a5c0ee7a8da94e0d2ee82dbae0ce6910b21d1d08c12ea18b7c4",
+  "worker": "/private/var/tmp/tockteam-release-mac-zip.noindex-uUTPQb/verify-mac-zip.mjs",
+  "workerSha256": "925d6804c32280f37375a95f14f30083c3b9590b56965cb06bae0411facd7e66",
+  "arguments": [],
+  "started": "2026-12-08T14:11:31.236Z",
+  "ended": "2026-12-08T14:16:29.551Z",
+  "folder": "/private/var/tmp/tockteam-release-mac-zip.noindex-uUTPQb/run-verify-release-mac-zip-MdDOKl",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-XTpbnQ",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 8,
+  "actors": [
+    {
+      "pid": 9752,
+      "ppid": 9737,
+      "pgid": 9752,
+      "start": "Tue Dec  8 22:11:31 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 9757,
+      "ppid": 9752,
+      "pgid": 9752,
+      "start": "Tue Dec  8 22:11:31 2026",
+      "program": "/Applications/Xcode.app/Contents/Developer/usr/bin/git"
+    },
+    {
+      "pid": 9771,
+      "ppid": 9752,
+      "pgid": 9752,
+      "start": "Tue Dec  8 22:11:31 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 9997,
+      "ppid": 9752,
+      "pgid": 9752,
+      "start": "Tue Dec  8 22:11:58 2026",
+      "program": "(codesign)"
+    },
+    {
+      "pid": 10236,
+      "ppid": 9752,
+      "pgid": 9752,
+      "start": "Tue Dec  8 22:12:25 2026",
+      "program": "zip"
+    },
+    {
+      "pid": 11034,
+      "ppid": 9752,
+      "pgid": 9752,
+      "start": "Tue Dec  8 22:13:55 2026",
+      "program": "/usr/bin/ditto"
+    },
+    {
+      "pid": 11969,
+      "ppid": 9752,
+      "pgid": 9752,
+      "start": "Tue Dec  8 22:15:33 2026",
+      "program": "(codesign)"
+    },
+    {
+      "pid": 12195,
+      "ppid": 9752,
+      "pgid": 9752,
+      "start": "Tue Dec  8 22:15:59 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-release-mac-zip.noindex-uUTPQb/run-verify-release-mac-zip-MdDOKl/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-release-mac-zip.noindex-uUTPQb/run-verify-release-mac-zip-MdDOKl/stderr.log"
+}

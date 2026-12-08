@@ -8562,6 +8562,21 @@
       ],
       "observation": "The exact current source recorded 7,672 passes, 38 matched earlier opt-ins, two identical builds across 208 output files and checked retirement across eight phases.",
       "limit": "Hosted installers, normal Mac signing and notarization, and live acceptance remain open."
+    },
+    "current-0c51-macos-zip-round-trip": {
+      "sourceRevision": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+      "tier": "macos-local-release-zip-file-readback",
+      "status": "verified-controlled-archive",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-release-mac-zip/proof.json",
+        "sha256": "1195cd1ccf3fb4dcaefdc43ab002b86b7b4a26009c8b404aa9ead06207167738",
+        "bytes": 2479
+      },
+      "clauses": [
+        128
+      ],
+      "observation": "The pinned release archive routine and macOS extraction returned an identical signed application bundle, preserving file content, permissions, and symlink targets.",
+      "limit": "Developer ID, notarization, hosted release and live acceptance remain open."
     }
   },
   "clauses": [
@@ -18483,7 +18498,8 @@
         "current-release-reviewed-mac-installed-subset",
         "current-release-bundled-worker-confinement-preflight",
         "current-release-bundled-mac-installed",
-        "current-0c51-release-source-verification"
+        "current-0c51-release-source-verification",
+        "current-0c51-macos-zip-round-trip"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -24239,6 +24255,21 @@
       "verifiedTrackedFiles": 21058,
       "liveAcceptanceComplete": false,
       "hostedReleaseVerified": false,
+      "wholeGoalComplete": false
+    },
+    "currentReleaseMacZip0C51": {
+      "product": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+      "stagedProduct": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-release-mac-zip/proof.json",
+        "sha256": "1195cd1ccf3fb4dcaefdc43ab002b86b7b4a26009c8b404aa9ead06207167738",
+        "bytes": 2479
+      },
+      "identicalBundleSeal": true,
+      "privateArchiveRemoved": true,
+      "developerIdSigningVerified": false,
+      "notarizationVerified": false,
+      "installedAcceptance": false,
       "wholeGoalComplete": false
     }
   },
