@@ -1,0 +1,7 @@
+# Mac Verification Readiness and Release Signing
+
+The existing signed 1bcea8cf copies for Sidecar Menu, Actions Search, and Mac Preferences with Search Fallback passed closed verification using the local 75d895dc tool checkout. Each held copy passed strict deep signature validation and remained unclaimed. A replacement or additional app copy was unnecessary. Menu rejected the wrong configuration digest, exercised the popup selector, and found an extended, unlocked Sidecar session. Actions rejected the wrong digest and verified its seven private profile files. Preferences passed its package and profile checks for six fixtures and 92 profile paths. All three focused Preferences regressions passed. The old host binding refused the new checkout.
+
+The six previously accepted menu interactions and the earlier Preferences file, folder and app choices carry forward. The remaining live observations and foreground approvals are still required. Popup capture needs its own consent. Both verification groups retired every observed process and removed their runner scratch directories. The signed apps stayed closed.
+
+On December 8, GitHub listed zero of the six repository Actions secret entries used by the reviewed Apple signing and notarization step at 25ac4396. The personal repository has no Actions environments, and the reviewed workflow selects none. The check read names only. The normal tagged Mac release, hosted Linux baseline, and installed rollback remain pending.

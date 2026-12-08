@@ -1,0 +1,167 @@
+{
+  "schema": "tockteam-current-mac-standby-rebind/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "toolCheckout": "75d895dc6b418ba96d75e45bebd97fa93d2b64db",
+  "previousToolCheckout": "e1d769e2272787424498f895c0530846eecdad81",
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-mac-standbys-and-signing-metadata/report.md",
+    "bytes": 1481,
+    "sha256": "3c5ac76da2c4d7df91424d01de51bcfb132f8b84ffb2a8d55acc55a53cf79531"
+  },
+  "signingMetadata": {
+    "path": ".beads/reports/2026-12-08-raycast-mac-standbys-and-signing-metadata/signing-input-metadata.json",
+    "bytes": 939,
+    "sha256": "572f8d9aa7d2422655c28b1c2fb3ddc8339e34b8535f0e69b71772cdfdfcb88e"
+  },
+  "binding": {
+    "path": "/private/var/tmp/tockteam-mac-standby-revalidation.noindex-epxDpi/binding.json",
+    "bytes": 6115,
+    "sha256": "4b891f8b174c2e48e15d19cceb768cedbb4bbee212652181800902ab9bd813cc"
+  },
+  "preferencesBinding": {
+    "path": "/private/var/tmp/tockteam-mac-standby-revalidation.noindex-epxDpi/preferences/runner-binding.json",
+    "bytes": 12535,
+    "sha256": "e6ac3ffc238349f927bf96a0102b31f377ab21bd05da965c5f4da6af95b0fe38"
+  },
+  "phases": [
+    {
+      "terminal": {
+        "path": "/private/var/tmp/tockteam-mac-standby-revalidation.noindex-epxDpi/run-mac-closed-launch-checks-3zxQ49/session.json",
+        "bytes": 3622,
+        "sha256": "e43fe5992f982da74b03d81524361ad5d976e42ec3e306220a9459215f248851"
+      },
+      "output": {
+        "path": "/private/var/tmp/tockteam-mac-standby-revalidation.noindex-epxDpi/run-mac-closed-launch-checks-3zxQ49/stdout.log",
+        "bytes": 2500,
+        "sha256": "2e5d059d3d6226d3f47930f627f0c49492d181caca6b2178a9e433ceceef7588"
+      },
+      "retired": 13
+    },
+    {
+      "terminal": {
+        "path": "/private/var/tmp/tockteam-mac-standby-revalidation.noindex-epxDpi/run-mac-preferences-closed-launch-check-71GGT2/session.json",
+        "bytes": 3112,
+        "sha256": "0b9a32725dea2c13ef9d7fccfb9b3da978da6af5d44d04820afe61ae6ca48d87"
+      },
+      "output": {
+        "path": "/private/var/tmp/tockteam-mac-standby-revalidation.noindex-epxDpi/run-mac-preferences-closed-launch-check-71GGT2/stdout.log",
+        "bytes": 474,
+        "sha256": "acbd730ae3672d5b8c28a7dd46e57f10e4af8b621294cdf374b004a113cf0895"
+      },
+      "retired": 9
+    }
+  ],
+  "checks": {
+    "menu": {
+      "check": "menu",
+      "result": {
+        "sidecar": {
+          "name": "Sidecar Display",
+          "displayCount": 2,
+          "mirrored": false,
+          "primary": false
+        },
+        "macUnlocked": true,
+        "phase": "native-menu-operator-file-check",
+        "inputPins": true,
+        "appLaunched": false,
+        "claimed": false,
+        "popupSelfTest": "selection-tests-passed",
+        "signedProduct": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+        "preparedStateSha256": "ab5713ec73c6b3efe36ed9669a4fa0c68aa5c132bef9286cf564ad8e3f114901",
+        "pinCount": 65,
+        "wrongPreparedDigestRejected": true,
+        "captureWithoutScopeArmed": false,
+        "menuStartupAsarVerified": true,
+        "display": "Sidecar Display",
+        "bundleSha256": "8d2cf933ef3a01fdc9f3b91b183c35f4df9a004510987b0a2348b5a8807b2c98",
+        "worker": "/private/var/tmp/tockteam-sidecar-menu-1b.noindex-7pQAf9/run-native-menu-operator-bound-current.mjs",
+        "scene": "/private/var/tmp/tockteam-sidecar-menu-1b.noindex-7pQAf9/menu-operator-scene-current.mjs"
+      },
+      "wrongConfigurationDigestRejected": true,
+      "deepStrictInstalledSignature": true,
+      "installationUnclaimed": true,
+      "approvalUsed": false,
+      "newCopyMade": false
+    },
+    "actions": {
+      "check": "actions",
+      "result": {
+        "phase": "actions-keyboard-file-verified",
+        "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+        "config": {
+          "path": "/private/var/tmp/tockteam-mac-standby-revalidation.noindex-epxDpi/actions-keyboard-prepared-installation-config.json",
+          "bytes": 6359,
+          "sha256": "032d56355c59990a771adc8ebbd0348e6feca045e3937b603763ac8a49990bb0"
+        },
+        "profile": {
+          "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-profile.json",
+          "bytes": 2706,
+          "sha256": "d43d7c6ec73bd679c6481e1a0fea14ab8920c85565d3f351765f319489893ecf"
+        },
+        "identity": {
+          "installationId": "legacy",
+          "extensionId": "installed-action-ime-proof",
+          "command": "composition",
+          "digest": "f4bb6c65d2b9a90f46903ecb283cccff83b18b280a45590dd4ec0803f0f239b2",
+          "sourceSeal": {
+            "schemaVersion": 1,
+            "sha256": "d616819eab3201209762f6388cf869fa9c6d509c0cf39ed8e69036e0425dd5c6",
+            "files": 2,
+            "directories": 1,
+            "symlinks": 0,
+            "bytes": 2018
+          }
+        },
+        "fixtureFiles": 7,
+        "extendedDisplayRequired": true,
+        "supportedDisplayNames": [
+          "Sidecar Display",
+          "Sidecar Display (AirPlay)"
+        ],
+        "deniedEffectsRequired": true,
+        "appCopyCreated": false,
+        "preparedCopyVerified": true,
+        "preparedInstallation": {
+          "path": "/private/var/tmp/tockteam-actions-keyboard-current.noindex-xF2QBT/actions-installation-stage.json",
+          "bytes": 2065,
+          "sha256": "a843e9311bfeb195ffd387341df43ed0a4c87e7db5e84f9fa23450c453799c2c"
+        },
+        "appLaunched": false,
+        "approvalConsumed": false
+      },
+      "wrongConfigurationDigestRejected": true,
+      "deepStrictInstalledSignature": true,
+      "installationUnclaimed": true,
+      "approvalUsed": false,
+      "newCopyMade": false
+    },
+    "preferences": {
+      "check": "preferences",
+      "sourceHead": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "hostCheckout": "75d895dc6b418ba96d75e45bebd97fa93d2b64db",
+      "earlierCheckoutRefused": true,
+      "profileInspectionPassed": true,
+      "packageInputsPassed": true,
+      "profilePaths": 92,
+      "fixtures": 6,
+      "focusedRegressionsPassed": 3,
+      "deepStrictInstalledSignature": true,
+      "installationUnclaimed": true,
+      "earlierSelectionsPreserved": true,
+      "appLaunched": false,
+      "nativeChooserOpened": false,
+      "approvalUsed": false,
+      "newCopyMade": false
+    }
+  },
+  "standbyCopies": 3,
+  "newCopies": 0,
+  "appLaunched": false,
+  "claimsMade": false,
+  "liveAcceptanceCompleted": false,
+  "releasePublished": false,
+  "itemClosures": 0,
+  "remainingLeaves": 18,
+  "wholeGoalComplete": false
+}

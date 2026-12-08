@@ -1,0 +1,37 @@
+{
+  "schema": "tockteam-mac-release-signing-metadata/v1",
+  "checkedAt": "2026-12-08T04:54:24.729Z",
+  "repository": "taowang1993/tockteam",
+  "repositoryMetadata": {
+    "defaultBranch": "main",
+    "ownerKind": "User",
+    "private": false
+  },
+  "environmentCount": 0,
+  "jobUsesEnvironment": false,
+  "reviewedWorkflow": {
+    "commit": "25ac439689c584a999f8d58e1987d38574b26acd",
+    "path": ".github/workflows/release.yml",
+    "sha256": "7a8dd2f0bc0e56170a495e31ab4ba17464ae503ef058d0bef64297b3a7ab7fdb"
+  },
+  "needed": [
+    "APPLE_API_ISSUER",
+    "APPLE_API_KEY_ID",
+    "APPLE_API_KEY_P8",
+    "APPLE_TEAM_ID",
+    "MAC_CSC_KEY_PASSWORD",
+    "MAC_CSC_LINK"
+  ],
+  "listed": [],
+  "missing": [
+    "APPLE_API_ISSUER",
+    "APPLE_API_KEY_ID",
+    "APPLE_API_KEY_P8",
+    "APPLE_TEAM_ID",
+    "MAC_CSC_KEY_PASSWORD",
+    "MAC_CSC_LINK"
+  ],
+  "secretValuesRead": false,
+  "settingsChanged": false,
+  "releaseDispatched": false
+}

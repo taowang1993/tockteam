@@ -8300,6 +8300,42 @@
       ],
       "observation": "Main now requires complete installed evidence and refuses the stale catalog. Eleven workflow tests and TypeScript passed.",
       "limit": "Fresh hosted reports, installed rollback, signing, notarization and human acceptance remain required."
+    },
+    "current-1b-main-host-menu-action-preferences-file-checks": {
+      "sourceRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "tier": "signed-fixture-file-preparation",
+      "status": "three-rebound-copies-verified-unclaimed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-mac-standbys-and-signing-metadata/proof.json",
+        "bytes": 6570,
+        "sha256": "840c1e55f62b279a721d67231ba271c2b9f451e030120dfcd43e78ba95cfd147"
+      },
+      "clauses": [
+        48,
+        49,
+        66,
+        67,
+        95,
+        96
+      ],
+      "observation": "The existing three verified signed copies passed closed checks with the admitted local tool checkout.",
+      "limit": "The live keyboard, focus, popup, Preferences route and Search Fallback checks are pending."
+    },
+    "checked-mac-release-signing-inputs": {
+      "sourceRevision": "25ac439689c584a999f8d58e1987d38574b26acd",
+      "tier": "distribution-prerequisite-metadata",
+      "status": "six-required-entry-names-absent",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-mac-standbys-and-signing-metadata/signing-input-metadata.json",
+        "bytes": 939,
+        "sha256": "572f8d9aa7d2422655c28b1c2fb3ddc8339e34b8535f0e69b71772cdfdfcb88e"
+      },
+      "clauses": [
+        128,
+        129
+      ],
+      "observation": "The repository’s Actions secret list contained none of the six reviewed inputs.",
+      "limit": "Normal Developer ID signing and notarization require the entries and a hosted run."
     }
   },
   "clauses": [
@@ -11723,7 +11759,8 @@
       "otherReceipts": [
         "current-action-search-ime-repaint",
         "current-signed-action-search-ime-repaint",
-        "current-installed-action-search-composition"
+        "current-installed-action-search-composition",
+        "current-1b-main-host-menu-action-preferences-file-checks"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -11800,7 +11837,8 @@
         "current-dd11-ipad-focus-preparation",
         "current-29422-ipad-keyboard-preparation",
         "current-29422-ipad-timed-out-progress-recovery",
-        "current-e52-ipad-keyboard-preparation"
+        "current-e52-ipad-keyboard-preparation",
+        "current-1b-main-host-menu-action-preferences-file-checks"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -12971,7 +13009,8 @@
         "retained-signed-preferences-refresh",
         "native-preference-picker-partial-outcomes",
         "packaged-application-preferences-across-command-restarts",
-        "browser-preference-chooser-keyboard-focus"
+        "browser-preference-chooser-keyboard-focus",
+        "current-1b-main-host-menu-action-preferences-file-checks"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13072,7 +13111,8 @@
         "source-preferences-dialog-close-order",
         "signed-2a716ecf-preferences-dialog-close-order",
         "current-2a716-inactive-installed-preferences-close-order",
-        "current-29422-mac-preferences-fallback-readiness"
+        "current-29422-mac-preferences-fallback-readiness",
+        "current-1b-main-host-menu-action-preferences-file-checks"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15282,7 +15322,8 @@
         "accepted-six-mac-menu-interactions",
         "current-source-appkit-local-key-routing-d9fd",
         "current-29422-sidecar-native-menu-readiness",
-        "current-1bcea8cf-sidecar-native-menu-readiness"
+        "current-1bcea8cf-sidecar-native-menu-readiness",
+        "current-1b-main-host-menu-action-preferences-file-checks"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -15350,7 +15391,8 @@
       "otherReceipts": [
         "current-source-appkit-local-key-routing-d9fd",
         "current-29422-sidecar-native-menu-readiness",
-        "current-1bcea8cf-sidecar-native-menu-readiness"
+        "current-1bcea8cf-sidecar-native-menu-readiness",
+        "current-1b-main-host-menu-action-preferences-file-checks"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18197,7 +18239,8 @@
         "tagged-mac-distribution-workflow-configuration",
         "hosted-linux-bootstrap-build-correction",
         "local-linux-baseline-source-build",
-        "main-complete-installed-release-gate"
+        "main-complete-installed-release-gate",
+        "checked-mac-release-signing-inputs"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18314,7 +18357,8 @@
         "tagged-release-complete-installed-evidence-gate",
         "hosted-linux-bootstrap-build-correction",
         "local-linux-baseline-source-build",
-        "main-complete-installed-release-gate"
+        "main-complete-installed-release-gate",
+        "checked-mac-release-signing-inputs"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
