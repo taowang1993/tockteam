@@ -1,0 +1,20 @@
+{
+	"StandardOutPath" = "/private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/native.stdout";
+	"LimitLoadToSessionType" = "Aqua";
+	"StandardErrorPath" = "/private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/native.stderr";
+	"Label" = "local.tockteam.paste-permission-native.t0zkFw";
+	"OnDemand" = false;
+	"LastExitStatus" = 0;
+	"Program" = "/usr/bin/env";
+	"ProgramArguments" = (
+		"/usr/bin/env";
+		"-i";
+		"HOME=/Users/taowang";
+		"USER=taowang";
+		"LOGNAME=taowang";
+		"PATH=/usr/bin:/bin:/usr/sbin:/sbin";
+		"LC_ALL=C";
+		"TMPDIR=/private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/runtime-tmp";
+		"/private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/paste-permission-probe";
+	);
+};

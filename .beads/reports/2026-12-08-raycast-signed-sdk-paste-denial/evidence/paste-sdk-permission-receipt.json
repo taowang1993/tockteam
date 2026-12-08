@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "source": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "clause": 81,
+  "hostPermissionObservation": {
+    "accessibility": false,
+    "eventPostAccess": false,
+    "pastePermitted": false
+  },
+  "permissionMessage": "macOS Accessibility permission is required for Paste",
+  "outputs": [
+    {
+      "title": "Clipboard Paste",
+      "sdkOutcome": "permission-denied",
+      "message": "Error: macOS Accessibility permission is required for Paste"
+    },
+    {
+      "title": "Paste Action",
+      "sdkOutcome": "permission-denied",
+      "message": "Error: macOS Accessibility permission is required for Paste"
+    }
+  ],
+  "targetFixture": "stale-and-absent",
+  "productionControllerTrace": [
+    "capture-test-target",
+    "forward-paste-request",
+    "apply-os-permission-refusal",
+    "forward-paste-request",
+    "apply-os-permission-refusal"
+  ],
+  "prepareClipboardCalls": 0,
+  "clipboardPublications": 0,
+  "keyDispatches": 0,
+  "successCallbacks": 0,
+  "signedAddonUsedForPermissions": false,
+  "workerRetired": true,
+  "privateWorkspaceRemoved": true,
+  "pins": {
+    "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar": "e50ed650b89403d7c60fb5d44801cb3ae02e6d39a063ebc49699635d68d74c0c",
+    "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/api.mjs": "2fed8aae4ab04eae9cbdc9d382a3775791dc73f1ba1b49cff019cc0d2e9ec8af",
+    "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/child.mjs": "7a07a9f75a603b106a74c346d135a104dda31650cf7971d041ee8d63d2e5c5b6",
+    "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/trusted-raycast/artifact.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+    "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/clipboard-native.node": "9af0eea4a71847e0c03a9883e999971ccc6ff45d841f760af7d5ac7e82b104c8",
+    "/private/var/tmp/tockteam-bundled-review.noindex-vC8Tj4/direct-runtime-check/bundled-worker-no-network.sb": "5c358b8d847211333e7ba22df82d84f796b5f30a41a2682209a949d783adbd08",
+    "/usr/bin/sandbox-exec": "abc5bb136d6b5cce8fa85d789f78e3326c51ca60cae637b2064adfb67a1dcd9a",
+    "/private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/paste-permission-probe": "edd69f58bae9a15fbbe49442129e7952c016a01153ff595137adf82308cd4442",
+    "/private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/native-symbols.txt": "78a8e63e4c7970199fd152c8f36fefa9bae4b24d51d60ec0488657da5670b011",
+    "/private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/native.stdout": "dc4e295b97283991979b2703794c39cda9fdcf7849da00f682762562af765813",
+    "/private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/native-terminal-state.txt": "0bfbb40910cce0cb0fa799397fa6ed300e1409059f0db65c4e95ec6aef864300",
+    "/private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/source/src/user-raycast-paste-native.h": "79da743aab21c85915b9e5b9c224999d655405be57e3c7e947725893672f52a4",
+    "/private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/source/src/user-raycast-paste.ts": "c51bca838ca1c67f4442e76493cf6573285acc8b74282e84ae76c9f46d40817c"
+  }
+}

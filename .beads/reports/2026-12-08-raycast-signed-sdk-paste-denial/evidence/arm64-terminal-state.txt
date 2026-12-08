@@ -1,0 +1,22 @@
+{
+	"StandardOutPath" = "/private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/arm64.stdout";
+	"LimitLoadToSessionType" = "Aqua";
+	"StandardErrorPath" = "/private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/arm64.stderr";
+	"Label" = "local.tockteam.paste-sdk-arm64.t0zkFw";
+	"OnDemand" = false;
+	"LastExitStatus" = 0;
+	"Program" = "/usr/bin/env";
+	"ProgramArguments" = (
+		"/usr/bin/env";
+		"-i";
+		"HOME=/Users/taowang";
+		"USER=taowang";
+		"LOGNAME=taowang";
+		"PATH=/usr/bin:/bin:/usr/sbin:/sbin";
+		"LC_ALL=C";
+		"TMPDIR=/private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/runtime-tmp";
+		"/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node";
+		"--experimental-strip-types";
+		"/private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/verify-paste-sdk-arm64.mjs";
+	);
+};

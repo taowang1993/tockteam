@@ -8592,6 +8592,22 @@
       ],
       "observation": "The actual no-prompt Finder Automation refusal reached the packaged SDK through the production manager and reader when the direct native test fixture used the current Finder identity.",
       "limit": "Live Finder selection and Reveal remain open."
+    },
+    "f070-signed-sdk-paste-permission-refusal": {
+      "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "tier": "signed-sdk-paste-permission-and-release-signing-fixture",
+      "status": "verified-bounded-permission-refusal",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-signed-sdk-paste-denial/proof.json",
+        "bytes": 4534,
+        "sha256": "c9ba5c11bd547d0dbcad09ee225b457818991bed19d30b9eb0dc81d38e275340"
+      },
+      "clauses": [
+        81,
+        128
+      ],
+      "observation": "Both packaged Paste entry points surfaced a real macOS permission denial through the test adapter. The pinned release signer discovered and signed both native add-on slices in a disposable ad hoc fixture.",
+      "limit": "Live Paste and receiver readback, Developer ID signing and notarization, and hosted acceptance remain open."
     }
   },
   "clauses": [
@@ -14476,7 +14492,8 @@
         "current-1b-finder-file-readiness",
         "current-1b-selection-paste-file-readiness",
         "f070-signed-sdk-selection-permission-refusal",
-        "f070-signed-sdk-finder-automation-refusal"
+        "f070-signed-sdk-finder-automation-refusal",
+        "f070-signed-sdk-paste-permission-refusal"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18515,7 +18532,8 @@
         "current-release-bundled-worker-confinement-preflight",
         "current-release-bundled-mac-installed",
         "current-0c51-release-source-verification",
-        "current-0c51-macos-zip-round-trip"
+        "current-0c51-macos-zip-round-trip",
+        "f070-signed-sdk-paste-permission-refusal"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -24300,6 +24318,21 @@
       "nativeNoPrompt": true,
       "positiveFinderSelectionVerified": false,
       "revealVerified": false,
+      "wholeGoalComplete": false
+    },
+    "signedSdkPasteDenialF070": {
+      "product": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "release": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-signed-sdk-paste-denial/proof.json",
+        "bytes": 4534,
+        "sha256": "c9ba5c11bd547d0dbcad09ee225b457818991bed19d30b9eb0dc81d38e275340"
+      },
+      "sdkPasteRoutesVerified": 2,
+      "realMacOsPermissionDenial": true,
+      "signerDiscoveredBothSlicesInAdHocFixture": true,
+      "livePasteVerified": false,
+      "developerIdSigningAndNotarizationVerified": false,
       "wholeGoalComplete": false
     }
   },

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "releaseSource": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "signer": "electron-osx-sign 1.3.3",
+  "patchedSignerPaths": {
+    "dist/cjs/util.js": "d6a8d1f6e5cb5079f753d34e240186468ca5bc898144de350d9d62f3827cdefc",
+    "dist/esm/util.js": "965510393e24146eef3612f7b5c92538aa924da513961568efad74202c698ee9"
+  },
+  "originalAddOnSha256": "9af0eea4a71847e0c03a9883e999971ccc6ff45d841f760af7d5ac7e82b104c8",
+  "originalArm64SignatureVerified": true,
+  "originalIntelSliceUnsigned": true,
+  "signTargets": [
+    "Contents/Resources/app.asar.unpacked/dist/user-raycast/clipboard-native.node",
+    "Contents/MacOS/SigningFixture",
+    "."
+  ],
+  "bothAdHocSignedFixtureArchitecturesVerified": true,
+  "originalAddOnDigestMatchedAfterwards": true,
+  "codesignOnly": true,
+  "AppleDeveloperIdUsed": false,
+  "privateSigningFixtureRemoved": true
+}

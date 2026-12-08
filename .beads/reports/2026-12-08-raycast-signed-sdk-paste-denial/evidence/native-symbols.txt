@@ -1,0 +1,6 @@
+_AXIsProcessTrusted
+_CGPreflightPostEventAccess
+_getpid
+_getppid
+_getuid
+_printf

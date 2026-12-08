@@ -1,0 +1,50 @@
+node:internal/errors:986
+  const err = new Error(message);
+              ^
+
+Error: Command failed: /usr/bin/codesign --verify --strict /private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/clipboard-native.node
+/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/app.asar.unpacked/dist/user-raycast/clipboard-native.node: code object is not signed at all
+
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:942:11)
+    at execFileSync (node:child_process:978:15)
+    at file:///private/var/tmp/tockteam-signed-sdk-paste-denial.noindex-t0zkFw/verify-paste-sdk.mjs:61:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(205) [Uint8Array] [
+       47, 112, 114, 105, 118,  97, 116, 101,  47, 118,  97, 114,
+       47, 116, 109, 112,  47, 116, 111,  99, 107, 116, 101,  97,
+      109,  45, 109,  97,  99,  45, 114, 101, 112, 108,  97,  99,
+      101, 109, 101, 110, 116,  45, 112, 114, 111, 111, 102,  46,
+      110, 111, 105, 110, 100, 101, 120,  45, 108, 112, 112,  76,
+      104,  54,  47,  99,  97, 110, 100, 105, 100,  97, 116, 101,
+       47,  84, 111,  99, 107,  84, 101,  97, 109,  32,  68, 101,
+      115, 107, 116, 111, 112,  46,  97, 112, 112,  47,  67, 111,
+      110, 116, 101, 110,
+      ... 105 more items
+    ]
+  ],
+  pid: 13921,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(205) [Uint8Array] [
+     47, 112, 114, 105, 118,  97, 116, 101,  47, 118,  97, 114,
+     47, 116, 109, 112,  47, 116, 111,  99, 107, 116, 101,  97,
+    109,  45, 109,  97,  99,  45, 114, 101, 112, 108,  97,  99,
+    101, 109, 101, 110, 116,  45, 112, 114, 111, 111, 102,  46,
+    110, 111, 105, 110, 100, 101, 120,  45, 108, 112, 112,  76,
+    104,  54,  47,  99,  97, 110, 100, 105, 100,  97, 116, 101,
+     47,  84, 111,  99, 107,  84, 101,  97, 109,  32,  68, 101,
+    115, 107, 116, 111, 112,  46,  97, 112, 112,  47,  67, 111,
+    110, 116, 101, 110,
+    ... 105 more items
+  ]
+}
+
+Node.js v24.20.0

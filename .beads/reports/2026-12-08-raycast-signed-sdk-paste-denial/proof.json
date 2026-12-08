@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "releaseRevision": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "clauses": [
+    81,
+    128
+  ],
+  "date": "2026-12-08T14:45:52.816Z",
+  "measuredMacOsPermission": {
+    "accessibility": false,
+    "eventPostAccess": false,
+    "pastePermitted": false
+  },
+  "sdkOutcomes": [
+    {
+      "title": "Clipboard Paste",
+      "sdkOutcome": "permission-denied",
+      "message": "Error: macOS Accessibility permission is required for Paste"
+    },
+    {
+      "title": "Paste Action",
+      "sdkOutcome": "permission-denied",
+      "message": "Error: macOS Accessibility permission is required for Paste"
+    }
+  ],
+  "productionPasteControllerReached": true,
+  "testBridgeUsedToPropagatePermission": true,
+  "observedClipboardPreparations": 0,
+  "observedClipboardWrites": 0,
+  "observedKeyDispatches": 0,
+  "observedSuccessCallbacks": 0,
+  "initialRetainedPackageArm64SignatureValid": true,
+  "initialRetainedPackageIntelSliceUnsigned": true,
+  "releaseSignerDiscoveredAndSignedBothSlicesInFixture": true,
+  "signerRehearsalIdentity": "ad-hoc",
+  "livePasteVerified": false,
+  "macReleaseSigningAndNotarizationVerified": false,
+  "observedWorkerRetired": true,
+  "ownedScratchRemoved": true,
+  "openItems": 18,
+  "liveItems": 13,
+  "wholeGoalComplete": false,
+  "evidence": {
+    "report.md": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-paste-denial/report.md",
+      "bytes": 1566,
+      "sha256": "f3f294b2b3534670d01879c519aaaf02981b0ff61b8364d68a7c7b5d24eb560c"
+    },
+    "evidence/arm64-terminal-state.txt": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-paste-denial/evidence/arm64-terminal-state.txt",
+      "bytes": 902,
+      "sha256": "9efd283e4776746e925bc5b19a07f369b9601dd885618ef7a26382f9d22572f4"
+    },
+    "evidence/clipboard-signing-reviewed.json": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-paste-denial/evidence/clipboard-signing-reviewed.json",
+      "bytes": 860,
+      "sha256": "8beade274bf6f1370fbed6777cd18505a9d626c13c349d78790bc448a5c061bb"
+    },
+    "evidence/initial-sdk-precheck.stderr": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-paste-denial/evidence/initial-sdk-precheck.stderr",
+      "bytes": 2400,
+      "sha256": "f926a3663d507f3b906eee66a1ff720ef0a29afe4151661d66bc451ee267c38a"
+    },
+    "evidence/native-permission-observation.json": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-paste-denial/evidence/native-permission-observation.json",
+      "bytes": 212,
+      "sha256": "a3926d8fd735ff3365e4c0de5d20ae4ba665cd2339f57e6349711e5bfa4b7217"
+    },
+    "evidence/native-symbols.txt": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-paste-denial/evidence/native-symbols.txt",
+      "bytes": 81,
+      "sha256": "78a8e63e4c7970199fd152c8f36fefa9bae4b24d51d60ec0488657da5670b011"
+    },
+    "evidence/native-terminal-state.txt": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-paste-denial/evidence/native-terminal-state.txt",
+      "bytes": 736,
+      "sha256": "0bfbb40910cce0cb0fa799397fa6ed300e1409059f0db65c4e95ec6aef864300"
+    },
+    "evidence/paste-permission-probe.c": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-paste-denial/evidence/paste-permission-probe.c",
+      "bytes": 635,
+      "sha256": "8061929209018f36ac7445b44e802b807ddb70400d33f6934a3a0a15bd733ead"
+    },
+    "evidence/paste-sdk-permission-receipt.json": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-paste-denial/evidence/paste-sdk-permission-receipt.json",
+      "bytes": 3730,
+      "sha256": "75430c6559dcf33890fcfb9e8c9a35191ad9abefb9857810ab8916f008d440fb"
+    },
+    "evidence/scratch-cleanup.json": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-paste-denial/evidence/scratch-cleanup.json",
+      "bytes": 279,
+      "sha256": "c23d032fc64ac001194a80084d2e1162769a03bf639b6df96020129b51951e5a"
+    },
+    "evidence/verify-clipboard-signing-reviewed.mjs": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-paste-denial/evidence/verify-clipboard-signing-reviewed.mjs",
+      "bytes": 7646,
+      "sha256": "93856728961c4f61cfd965b6060e63a12084337a807fa02d7f5f9659c4de8e33"
+    },
+    "evidence/verify-paste-sdk-arm64.mjs": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-paste-denial/evidence/verify-paste-sdk-arm64.mjs",
+      "bytes": 13478,
+      "sha256": "71563e6a3861bbef6f7dc7e0e11819abc55819b7a3f063266172b5be3ac974ae"
+    }
+  }
+}

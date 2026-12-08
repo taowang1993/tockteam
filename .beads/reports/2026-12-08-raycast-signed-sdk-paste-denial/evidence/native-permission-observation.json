@@ -1,0 +1,10 @@
+{
+  "measuredByNoPromptNativeProbe": true,
+  "directBackgroundProcess": true,
+  "exitedNormally": true,
+  "recorded": {
+    "accessibility": false,
+    "eventPostAccess": false,
+    "pastePermitted": false
+  }
+}

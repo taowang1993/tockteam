@@ -1,0 +1,9 @@
+{
+  "originalSourceFilesCheckedBeforeRemoval": 787,
+  "disposableSourceExportRemoved": true,
+  "disposableRuntimeRemoved": true,
+  "nativeProbeRemoved": true,
+  "isolatedSigningFixtureRemoved": true,
+  "rawProcessMetadataRemoved": true,
+  "originalBackgroundJobsRetired": true
+}
