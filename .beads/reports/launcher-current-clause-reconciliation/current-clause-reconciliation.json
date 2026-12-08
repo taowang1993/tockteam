@@ -8267,6 +8267,39 @@
       },
       "observation": "Both signed Paste files match the inputs from the successful November 19 Mac receiver run.",
       "limit": "Shared routing changed and signed 1bcea8cf still needs its own end-to-end Paste receipt."
+    },
+    "current-1b-ipad-replacement-standby": {
+      "sourceRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "tier": "signed-fixture-file-preparation",
+      "status": "file-verified-unclaimed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-ipad-standby-replacement/proof.json",
+        "bytes": 3420,
+        "sha256": "5077cd3f2d30f23c8ef6184e439140d13853b759d40bca23e30b0284afca1cb9"
+      },
+      "clauses": [
+        29,
+        30,
+        42
+      ],
+      "observation": "One current signed iPad copy verified its signature, 17,846 protected files and the same fixture. Nine choices carry forward.",
+      "limit": "Physical keyboard and Calendar observations and a freshly approved launch remain pending."
+    },
+    "main-complete-installed-release-gate": {
+      "sourceRevision": "75d895dc6b418ba96d75e45bebd97fa93d2b64db",
+      "tier": "source-release-gate",
+      "status": "verified-current-catalog-rejected",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-main-installed-gate/proof.json",
+        "bytes": 1780,
+        "sha256": "6be037f75f4b37457ea923965788d66fcf6e9c9237cd698013f7aa336dce8ef8"
+      },
+      "clauses": [
+        128,
+        129
+      ],
+      "observation": "Main now requires complete installed evidence and refuses the stale catalog. Eleven workflow tests and TypeScript passed.",
+      "limit": "Fresh hosted reports, installed rollback, signing, notarization and human acceptance remain required."
     }
   },
   "clauses": [
@@ -10309,7 +10342,8 @@
         "installed-action-date-buttons-e52fc640",
         "current-e52-ipad-keyboard-preparation",
         "current-1b-ipad-keyboard-preparation",
-        "current-1b-ipad-keyboard-timeout"
+        "current-1b-ipad-keyboard-timeout",
+        "current-1b-ipad-replacement-standby"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -10407,7 +10441,8 @@
         "installed-action-date-buttons-e52fc640",
         "current-e52-ipad-keyboard-preparation",
         "current-1b-ipad-keyboard-preparation",
-        "current-1b-ipad-keyboard-timeout"
+        "current-1b-ipad-keyboard-timeout",
+        "current-1b-ipad-replacement-standby"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -11272,7 +11307,8 @@
         "installed-action-date-buttons-e52fc640",
         "current-e52-ipad-keyboard-preparation",
         "current-1b-ipad-keyboard-preparation",
-        "current-1b-ipad-keyboard-timeout"
+        "current-1b-ipad-keyboard-timeout",
+        "current-1b-ipad-replacement-standby"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18160,7 +18196,8 @@
         "current-artwork-warning-release-readback",
         "tagged-mac-distribution-workflow-configuration",
         "hosted-linux-bootstrap-build-correction",
-        "local-linux-baseline-source-build"
+        "local-linux-baseline-source-build",
+        "main-complete-installed-release-gate"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18276,7 +18313,8 @@
         "current-artwork-warning-release-readback",
         "tagged-release-complete-installed-evidence-gate",
         "hosted-linux-bootstrap-build-correction",
-        "local-linux-baseline-source-build"
+        "local-linux-baseline-source-build",
+        "main-complete-installed-release-gate"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",

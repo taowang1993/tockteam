@@ -1,0 +1,45 @@
+{
+  "schema": "tockteam-main-installed-evidence-release-gate/v1",
+  "checkout": "75d895dc6b418ba96d75e45bebd97fa93d2b64db",
+  "reviewedSource": "6cdf4b7b749ac978390d62413073b77398b19902",
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-main-installed-gate/report.md",
+    "bytes": 735,
+    "sha256": "0c0049d36a2a5806ae0315635a60bdb17137874c3ededfad8ec763dc176223e9"
+  },
+  "checks": {
+    "before": {
+      "path": "/private/var/tmp/tockteam-ipad-resume-1b.noindex-wLv2w0/installed-gate-red.log",
+      "bytes": 5688,
+      "sha256": "1dc680f216744f0cad668809d0ee627a46d257dd2bf9e7366e69dd8db9e45821"
+    },
+    "linkedEntryBefore": {
+      "path": "/private/var/tmp/tockteam-ipad-resume-1b.noindex-wLv2w0/installed-gate-linked-entry-red.log",
+      "bytes": 944,
+      "sha256": "b8f52de2cadaffc3d0fc2e82aadd00b9e63d906ac324c6e2ff130ebd2d3060a5"
+    },
+    "after": {
+      "path": "/private/var/tmp/tockteam-ipad-resume-1b.noindex-wLv2w0/installed-gate-green.log",
+      "bytes": 1032,
+      "sha256": "97415c8ef04dc6a81cdb4fdde41e017145d9a830078fa84f9e7b255765aa3a8c"
+    },
+    "typecheck": {
+      "path": "/private/var/tmp/tockteam-ipad-resume-1b.noindex-wLv2w0/installed-gate-typecheck-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "passedTests": 11
+  },
+  "catalog": {
+    "ref": {
+      "path": "/private/var/tmp/tockteam-ipad-resume-1b.noindex-wLv2w0/installed-gate-catalog.stderr",
+      "bytes": 73426,
+      "sha256": "db681a7e58da7ae5154ab11da06112cf3863a0ec472c37283bfefad541de73fb"
+    },
+    "exitCode": 1,
+    "reason": "installed evidence report predates runtime changes"
+  },
+  "releasePublished": false,
+  "fullReleaseAccepted": false,
+  "wholeGoalComplete": false
+}

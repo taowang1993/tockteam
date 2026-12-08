@@ -1,0 +1,88 @@
+{
+  "schema": "tockteam-current-ipad-keyboard-replacement/v1",
+  "product": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "checkout": "75d895dc6b418ba96d75e45bebd97fa93d2b64db",
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-ipad-standby-replacement/report.md",
+    "bytes": 942,
+    "sha256": "5a88235ae0a5608a1a5944514625be74531edaea1158e693293d72ef8af6cfad"
+  },
+  "ready": {
+    "path": "/private/var/tmp/tockteam-ipad-resume-1b.noindex-wLv2w0/ready-launch-binding.json",
+    "bytes": 3952,
+    "sha256": "264330dc24fcbe50e2880c89be9c6a49f9c9eadcd4c979fdf26eb3734781c58c"
+  },
+  "stage": {
+    "path": "/private/var/tmp/tockteam-ipad-resume-1b.noindex-wLv2w0/verified-stage.json",
+    "bytes": 6603,
+    "sha256": "0caf5007a1e8ca5fdc262d5943c1938a6e7d9a1eaccbbbc26dd68dafb8db4031"
+  },
+  "manifest": {
+    "path": "/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-8rQHAs/transition.noindex/prepared-keyboard-session.json",
+    "sha256": "8693f66dbc05969e91498076983dbd036f589bc9fc0ed77d08a84e0a322963c2"
+  },
+  "plan": {
+    "path": "/private/var/tmp/tockteam-ipad-resume-1b.noindex-wLv2w0/replacement-plan.json",
+    "bytes": 3724,
+    "sha256": "c3de4ba9d43e5a797f8300e9bbc7055fe0374c18250191186745b211f10231e0"
+  },
+  "sourcePackage": {
+    "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/detached/package-result.json",
+    "bytes": 2982,
+    "sha256": "d659e80a40d4796de50daa7d92470bded06ab91790a259b30ae9362e12973b2d"
+  },
+  "earlierConsumedStage": {
+    "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/verified-stage.json",
+    "bytes": 6605,
+    "sha256": "4bb689a87b9b54540c28933a975c061383cab08b78b22a79fc4f46eb1146c674"
+  },
+  "earlierTerminal": {
+    "path": "/private/var/tmp/tockteam-ipad-current-1b.noindex-0OyaSt/run-operator-ipad-date-confirmation-I74Csv/session.json",
+    "bytes": 357495,
+    "sha256": "6f154901d1f73ca15cd4a479300a1ff3e93dc7dd6cfc6ad211594de88e424b61"
+  },
+  "preparation": {
+    "path": "/private/var/tmp/tockteam-ipad-resume-1b.noindex-wLv2w0/run-prepare-ipad-current-release-stage-JRL9MZ/session.json",
+    "bytes": 3085,
+    "sha256": "4edad27c4947cd56aea3511ba182979a11ec7e18ae5c6b63ff79509650294406"
+  },
+  "verifier": {
+    "path": "/private/var/tmp/tockteam-ipad-resume-1b.noindex-wLv2w0/run-verify-current-ipad-replacement-UHUR6O/session.json",
+    "bytes": 2726,
+    "sha256": "6c34d7776b4deb127f4b2133115bc30a85551a87c5e65d9237c5e0d9850c45e6"
+  },
+  "fileOnly": {
+    "path": "/private/var/tmp/tockteam-ipad-resume-1b.noindex-wLv2w0/file-only.stdout",
+    "bytes": 2089,
+    "sha256": "e0a38941d8720e688c5ff466e630cbaf0720471708eb0459b08f3010a912b5ee"
+  },
+  "signatureVerified": true,
+  "protectedFiles": 17846,
+  "observedProcessesRetired": 14,
+  "carriedForward": {
+    "choices": [
+      "Color",
+      "Tags",
+      "Record Search Choice",
+      "Record Primary",
+      "Record Secondary",
+      "initial saved dismissal",
+      "repeat confirmation",
+      "all-day Form Date",
+      "timed Action Date"
+    ],
+    "spokenVoiceOver": "passed-by-user-acceptance",
+    "spokenAnnouncementsVerified": false
+  },
+  "sidecarAtVerification": {
+    "name": "Sidecar Display",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  },
+  "foregroundApprovalRequired": true,
+  "appSpawned": false,
+  "copyClaimed": false,
+  "physicalObservations": false,
+  "wholeGoalComplete": false
+}
