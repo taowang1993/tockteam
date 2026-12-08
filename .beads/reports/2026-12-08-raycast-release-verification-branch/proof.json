@@ -1,0 +1,131 @@
+{
+  "schema": "tockteam-release-source-verification/v1",
+  "branch": "refs/heads/codex/raycast-release-verification",
+  "tip": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "base": "6cdf4b7b749ac978390d62413073b77398b19902",
+  "ports": [
+    {
+      "source": "6f1484fe6c08813a78d840037e58ec439841c09c",
+      "commit": "693bd0ac7076d1798f4f3144f39f738a63fb92ba",
+      "files": [
+        "plugins/skins/src/client/tailwind.css",
+        "scripts/tailwind.mjs",
+        "tests/tocktutor-gallery-palette-proof.test.ts"
+      ]
+    },
+    {
+      "source": "821c555d88565e4f0631c6da75806d05dc8cd431",
+      "commit": "65b4be23ab8ffa524ca6d3c6c8ae0a9421298f95",
+      "files": [
+        "scripts/launcher-packaged-smoke.mjs",
+        "tests/launcher-packaged.test.ts"
+      ]
+    },
+    {
+      "source": "495a46c77901858b78d5a2a5ba1c68c68d4c57e7",
+      "commit": "f327b8e764c04e343165f1130744f7bd724a191b",
+      "files": [
+        "scripts/launcher-packaged-smoke.mjs",
+        "scripts/ueli/desktop-release-contract.json",
+        "tests/launcher-packaged.test.ts",
+        "tests/launcher-preload-bridge.test.ts"
+      ]
+    },
+    {
+      "source": "8d528be374c2daf381e7f7def5856bd3d460b18b",
+      "commit": "350bd4d5a24fd997e96098c1d0125b18fee2b904",
+      "files": [
+        "scripts/check-installed-report.d.mts",
+        "scripts/check-installed-report.mjs",
+        "scripts/launcher-electron-smoke.mjs",
+        "scripts/ueli/installed-evidence.mjs",
+        "tests/launcher-installed.test.ts"
+      ]
+    }
+  ],
+  "aliasFix": {
+    "commit": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+    "files": [
+      "scripts/check-installed-report.mjs",
+      "scripts/ueli/installed-evidence.mjs",
+      "tests/release-workflow.test.ts"
+    ]
+  },
+  "main": "75d895dc6b418ba96d75e45bebd97fa93d2b64db",
+  "signedProduct": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-release-verification-branch/report.md",
+    "bytes": 1299,
+    "sha256": "a74fcc5d175fe18e80d826d729e299dbee0be48c881851774b922e48cebb8e1a"
+  },
+  "priorLinuxBaseline": "8d528be374c2daf381e7f7def5856bd3d460b18b",
+  "sourceExport": {
+    "path": "/private/var/tmp/tockteam-release-validation.noindex-okwYcM/candidate-final.json",
+    "bytes": 1815,
+    "sha256": "4966b16bc29c84f7d45e1005a8cff48dbf3b1f57c7d4c1fb80734ffaa65b7b09"
+  },
+  "pinnedSubmodules": {
+    "path": "/private/var/tmp/tockteam-release-validation.noindex-okwYcM/submodules.txt",
+    "bytes": 436,
+    "sha256": "dd23147568ed249aa7cdadb271553407a979f5001426d8c859a3d4b5220ecc4c"
+  },
+  "inputHashes": {
+    "path": "/private/var/tmp/tockteam-release-validation.noindex-okwYcM/input-hashes.txt",
+    "bytes": 588,
+    "sha256": "254cb075564156137753f0cf29bac3a2964e4e66f32e28a514f575d2a7a5312d"
+  },
+  "frozenInstall": {
+    "path": "/private/var/tmp/tockteam-release-validation.noindex-okwYcM/frozen-install-retry.log",
+    "bytes": 4587,
+    "sha256": "b51b35a20dc58a7c10458682d09fac67d020aa154afa80b00b094c9495776eab"
+  },
+  "build": {
+    "path": "/private/var/tmp/tockteam-release-validation.noindex-okwYcM/build-final.log",
+    "bytes": 3271,
+    "sha256": "e0ca1a1cc0ca5adbbaa40d3d68c1b85b692daf3b2c741117bad50e29c58698e9"
+  },
+  "buildFiles": 208,
+  "typecheck": {
+    "path": "/private/var/tmp/tockteam-release-validation.noindex-okwYcM/typecheck-final.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "packageAudit": {
+    "path": "/private/var/tmp/tockteam-release-validation.noindex-okwYcM/package-audit-final.log",
+    "bytes": 93,
+    "sha256": "11c0574301cefc3559f87a5ae577967ced9b4d568aa07629f68f59954644026d"
+  },
+  "coverage": {
+    "focused": {
+      "path": "/private/var/tmp/tockteam-release-validation.noindex-okwYcM/focused-tests-final.log",
+      "bytes": 18211,
+      "sha256": "d9a27ca9e5c6b8231d6cfe198c8a9e17c8599983f2b8e36b0be37bd9982eb594"
+    },
+    "passed": 106,
+    "skipped": 1,
+    "aliasedGateRed": {
+      "path": "/private/var/tmp/tockteam-release-validation.noindex-okwYcM/aliased-gates-red.log",
+      "bytes": 2096,
+      "sha256": "773c0f19e530fafe7f45751ce309e5c7d09e52a580cbd82a74f577934c0a2384"
+    }
+  },
+  "parity": {
+    "path": "/private/var/tmp/tockteam-release-validation.noindex-okwYcM/candidate-final-parity.json",
+    "bytes": 101058,
+    "sha256": "b33eae3ac6c071b31f96bae3073c3f7d35a5e8b6aea1e32213b4d8fcaca9f229"
+  },
+  "cssComparison": {
+    "path": "/private/var/tmp/tockteam-release-validation.noindex-okwYcM/launcher-css-parity.json",
+    "bytes": 769,
+    "sha256": "958b10f803c3737d1cd8586cfe63aa933330c28324f2b2ce9c6b43a53a588f9d"
+  },
+  "matchedAssets": 66,
+  "matchingRuntimeEntries": 5,
+  "onlyStylesheetDifference": "KaTeX version label 0.18.7 to 0.18.9",
+  "currentHostedAcceptances": false,
+  "appLaunched": false,
+  "distributionSigned": false,
+  "published": false,
+  "openItems": 18,
+  "wholeGoalComplete": false
+}

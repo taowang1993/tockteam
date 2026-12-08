@@ -8352,6 +8352,22 @@
       ],
       "observation": "The local AppImage and Debian smoke passed on 495a46c7, including Debian reinstall and removal, 66 assets in each package, and stopped app process trees. The workflow command stopped at its stale report checker. The corrected checker at 8d528be3 passed the same captured report and retains the legacy contract for the existing hash-pinned historical reports. Sixty focused tests and TypeScript passed, with one skip.",
       "limit": "Hosted delivery and recovery using a prior package remain open."
+    },
+    "local-release-verification-branch-f0703077": {
+      "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "tier": "local-release-source",
+      "status": "local-source-and-gate-checks-verified",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-release-verification-branch/proof.json",
+        "bytes": 4946,
+        "sha256": "89b3c693d70ab7b80047fbf16887d2bbf60f3faa526a3d17c497d25be0b89180"
+      },
+      "clauses": [
+        128,
+        129
+      ],
+      "observation": "Frozen dependencies, source build, exact launcher assets and main/preload/launcher binaries, and the release gate regressions passed.",
+      "limit": "Current hosted install and rollback, normal signing and human verification remain pending."
     }
   },
   "clauses": [
@@ -18257,7 +18273,8 @@
         "local-linux-baseline-source-build",
         "main-complete-installed-release-gate",
         "checked-mac-release-signing-inputs",
-        "linux-installed-local-baseline-495a46c7"
+        "linux-installed-local-baseline-495a46c7",
+        "local-release-verification-branch-f0703077"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18376,7 +18393,8 @@
         "local-linux-baseline-source-build",
         "main-complete-installed-release-gate",
         "checked-mac-release-signing-inputs",
-        "linux-installed-local-baseline-495a46c7"
+        "linux-installed-local-baseline-495a46c7",
+        "local-release-verification-branch-f0703077"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
