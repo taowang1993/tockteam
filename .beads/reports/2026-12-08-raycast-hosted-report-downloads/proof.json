@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "result": "passed",
+  "commit": "0c51f1c48164a5fabcadc0c58eea27fef9f71775",
+  "parent": "78e0404c7963c8551fdc1f2ce06079ee5f5cf053",
+  "localVerificationBranch": "refs/heads/codex/raycast-prior-deb-verification",
+  "changedPaths": [
+    ".github/workflows/tocklauncher-installed.yml",
+    "scripts/ueli/installed-evidence.mjs",
+    "tests/launcher-installed.test.ts"
+  ],
+  "workflow": {
+    "historicalSuccessfulRun": 35339263744,
+    "historicalArtifacts": [
+      {
+        "id": 10545605149,
+        "name": "tocklauncher-installed-macos-arm64-35339263744",
+        "archiveBytes": 7658,
+        "digest": "sha256:14fb37be35f610841bfcdb325e9c551af6205e247e5994494775880fddf0163d",
+        "expired": false,
+        "expiresAt": "2026-12-17T11:21:55Z"
+      },
+      {
+        "id": 10544902153,
+        "name": "tocklauncher-installed-linux-x64-35339263744",
+        "archiveBytes": 751822132,
+        "digest": "sha256:cfe980837429028e6611d70e6327cd6595801d00d43f14354cfbb31721ff5478",
+        "expired": false,
+        "expiresAt": "2026-12-17T11:21:55Z"
+      },
+      {
+        "id": 10544487959,
+        "name": "tocklauncher-installed-windows-x64-35339263744",
+        "archiveBytes": 590440128,
+        "digest": "sha256:ababa056601ee164b7489dc1edf039b632d044b62b35105c597cfe5c71d2051e",
+        "expired": false,
+        "expiresAt": "2026-12-17T11:21:55Z"
+      }
+    ],
+    "observedConnectorArchiveLimitBytes": 536870912,
+    "macosDownloadReturnedFileReference": true,
+    "newReportArtifacts": [
+      "tocklauncher-installed-windows-x64-report-<run-id>",
+      "tocklauncher-installed-linux-x64-report-<run-id>"
+    ],
+    "validatedYamlStructure": true,
+    "gateOrderingVerified": true,
+    "exactReportPathsVerified": true,
+    "reportOnlyUploadVerified": true,
+    "plannedPriorRun": 35337301769,
+    "newHostedWorkflowDispatched": false
+  },
+  "sourceTests": {
+    "regressionFailuresBefore": 2,
+    "passedAfter": 66,
+    "command": [
+      "node",
+      "--test",
+      "tests/launcher-installed.test.ts",
+      "tests/release-workflow.test.ts",
+      "tests/ueli-package-feasibility.test.ts"
+    ],
+    "passingReceipt": {
+      "path": "source-tests.tap",
+      "bytes": 6271,
+      "sha256": "6e7e414d31071da9882e76c819d60a3dd66a7987180e3f50030f815d82f82ec2"
+    },
+    "failingReceipt": {
+      "path": "source-regressions.tap.gz",
+      "bytes": 597,
+      "sha256": "c3a413a187b579a9a8410e8a4ed437f455ac2ecbafb5225c7537f78f40760f22"
+    }
+  },
+  "localLinuxRuntimeProof": {
+    "source": "78e0404c7963c8551fdc1f2ce06079ee5f5cf053",
+    "evidenceCommit": "7f081d3a900521614ca0fcf6b7169f1150216203"
+  },
+  "hostedReportGateSatisfied": false,
+  "remainingLeaves": 18,
+  "liveMacOrIpad": 13,
+  "wholeGoalComplete": false
+}
