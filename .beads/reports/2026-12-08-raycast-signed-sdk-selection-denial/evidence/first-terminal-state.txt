@@ -1,0 +1,22 @@
+{
+	"StandardOutPath" = "/private/var/tmp/tockteam-signed-selection-sdk.noindex-KSLe3m/probe.stdout";
+	"LimitLoadToSessionType" = "Aqua";
+	"StandardErrorPath" = "/private/var/tmp/tockteam-signed-selection-sdk.noindex-KSLe3m/probe.stderr";
+	"Label" = "local.tockteam.selection-sdk-proof.KSLe3m";
+	"OnDemand" = false;
+	"LastExitStatus" = 256;
+	"Program" = "/usr/bin/env";
+	"ProgramArguments" = (
+		"/usr/bin/env";
+		"-i";
+		"HOME=/Users/taowang";
+		"USER=taowang";
+		"LOGNAME=taowang";
+		"PATH=/usr/bin:/bin:/usr/sbin:/sbin";
+		"LC_ALL=C";
+		"TMPDIR=/private/var/tmp/tockteam-signed-selection-sdk.noindex-KSLe3m/runtime-tmp";
+		"/Users/taowang/projects/tockteam/.stage/node-runtime/bin/node";
+		"--experimental-strip-types";
+		"/private/var/tmp/tockteam-signed-selection-sdk.noindex-KSLe3m/verify-selection-sdk.mjs";
+	);
+};

@@ -8530,6 +8530,21 @@
       ],
       "observation": "View and no-view kept the captured fixture app. Menu-bar observed the newer fixture app. A canceled menu lookup discarded its late reply in both Main and SDK worker coverage.",
       "limit": "Actual native application metadata, installed macOS capture and live acceptance remain open."
+    },
+    "f070-signed-sdk-selection-permission-refusal": {
+      "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "tier": "signed-sdk-production-manager-native-background-test",
+      "status": "verified-bounded-permission-refusal",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-signed-sdk-selection-denial/proof.json",
+        "sha256": "1aa397fb9d90153b4ed8a444765fdb600bf8a0cc793fe8a2b23e25d00e0c0026",
+        "bytes": 2842
+      },
+      "clauses": [
+        81
+      ],
+      "observation": "One actual macOS Accessibility denial reached the packaged selected-text API through the production manager and reader for an owned stale target.",
+      "limit": "Positive selection, Paste, Finder and full installed acceptance remain open."
     }
   },
   "clauses": [
@@ -14412,7 +14427,8 @@
         "e52-finder-automation-permission-preflight",
         "e52-native-paste-permission-preflight",
         "current-1b-finder-file-readiness",
-        "current-1b-selection-paste-file-readiness"
+        "current-1b-selection-paste-file-readiness",
+        "f070-signed-sdk-selection-permission-refusal"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -24174,6 +24190,20 @@
       },
       "fileChecksPassed": true,
       "liveAcceptance": false,
+      "wholeGoalComplete": false
+    },
+    "signedSdkSelectionDenialF070": {
+      "product": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-signed-sdk-selection-denial/proof.json",
+        "sha256": "1aa397fb9d90153b4ed8a444765fdb600bf8a0cc793fe8a2b23e25d00e0c0026",
+        "bytes": 2842
+      },
+      "actualMacOsPermissionDenial": true,
+      "packagedSdkObservedExpectedRefusal": true,
+      "syntheticRetainedLease": true,
+      "positiveSelectionVerified": false,
+      "installedAppAcceptance": false,
       "wholeGoalComplete": false
     }
   },

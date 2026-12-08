@@ -1,0 +1,12 @@
+file:///private/var/tmp/tockteam-signed-selection-sdk.noindex-KSLe3m/source/scripts/trusted-raycast-process.mjs:53
+  if (!state?.detached) throw Error('Detached child ownership was not registered at spawn')
+                              ^
+
+Error: Detached child ownership was not registered at spawn
+    at watchTrackedChild (file:///private/var/tmp/tockteam-signed-selection-sdk.noindex-KSLe3m/source/scripts/trusted-raycast-process.mjs:53:31)
+    at isolateFixtureWorker (file:///private/var/tmp/tockteam-signed-selection-sdk.noindex-KSLe3m/verify-selection-sdk.mjs:157:16)
+    at spawnOwnedChild (file:///private/var/tmp/tockteam-signed-selection-sdk.noindex-KSLe3m/source/scripts/trusted-raycast-process.mjs:26:26)
+    at UserRaycastManager.start (file:///private/var/tmp/tockteam-signed-selection-sdk.noindex-KSLe3m/source/src/user-raycast-manager.ts:313:21)
+    at file:///private/var/tmp/tockteam-signed-selection-sdk.noindex-KSLe3m/verify-selection-sdk.mjs:171:17
+
+Node.js v24.20.0

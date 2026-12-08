@@ -1,0 +1,22 @@
+{
+	"StandardOutPath" = "/private/var/tmp/tockteam-signed-selection-sdk-retry.noindex-j66CDZ/probe.stdout";
+	"LimitLoadToSessionType" = "Aqua";
+	"StandardErrorPath" = "/private/var/tmp/tockteam-signed-selection-sdk-retry.noindex-j66CDZ/probe.stderr";
+	"Label" = "local.tockteam.selection-sdk-proof.j66CDZ";
+	"OnDemand" = false;
+	"LastExitStatus" = 0;
+	"Program" = "/usr/bin/env";
+	"ProgramArguments" = (
+		"/usr/bin/env";
+		"-i";
+		"HOME=/Users/taowang";
+		"USER=taowang";
+		"LOGNAME=taowang";
+		"PATH=/usr/bin:/bin:/usr/sbin:/sbin";
+		"LC_ALL=C";
+		"TMPDIR=/private/var/tmp/tockteam-signed-selection-sdk-retry.noindex-j66CDZ/runtime-tmp";
+		"/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app/Contents/Resources/node-runtime/bin/node";
+		"--experimental-strip-types";
+		"/private/var/tmp/tockteam-signed-selection-sdk-retry.noindex-j66CDZ/verify-selection-sdk.mjs";
+	);
+};

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "date": "2026-12-08T13:37:08.493Z",
+  "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "clauses": [
+    81
+  ],
+  "tier": "signed-sdk-production-manager-native-background-test",
+  "actualMacOsPermissionDenial": true,
+  "packagedSdkObservedExpectedRefusal": true,
+  "helperRequests": 1,
+  "syntheticRetainedSelectionLease": true,
+  "expectedSdkMessage": "macOS Accessibility permission is required for selected text",
+  "liveUserSelectionRead": false,
+  "clipboardUsed": false,
+  "pasteObserved": false,
+  "finderAutomationObserved": false,
+  "foregroundOperationRequested": false,
+  "liveInstalledAcceptance": false,
+  "firstAttempt": {
+    "fixtureFailure": "worker-monitor-before-registration",
+    "exitCode": 1,
+    "nativeResponseRecorded": false,
+    "workerGroupRetirementVerified": false,
+    "subsequentCurrentPrivateWorkerMarkers": 0
+  },
+  "retry": {
+    "exitCode": 0,
+    "workerAndTargetGroupsRetired": true,
+    "nativeHelperTransportClosed": true,
+    "runtimeWorkspaceRemoved": true,
+    "launchdJobRemoved": true,
+    "standardErrorBytes": 0,
+    "standardOutputBytes": 0
+  },
+  "acceptance": {
+    "openItems": 18,
+    "liveItems": 13,
+    "clause81": "full-acceptance-unverified",
+    "wholeGoalComplete": false
+  },
+  "evidence": {
+    "evidence/first-attempt.stderr": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-selection-denial/evidence/first-attempt.stderr",
+      "bytes": 990,
+      "sha256": "585d73aca1e6707e5ad8f0852179fff2f4825446419d4efd3cf5c5ef8331a0ef"
+    },
+    "evidence/first-terminal-state.txt": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-selection-denial/evidence/first-terminal-state.txt",
+      "bytes": 821,
+      "sha256": "8d19fc20195eec4e934c3e99589855c4734b8350a236d1f4023f09487fa32cdf"
+    },
+    "evidence/retry-terminal-state.txt": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-selection-denial/evidence/retry-terminal-state.txt",
+      "bytes": 916,
+      "sha256": "22cce2f7c3ca97cf01d4ca2b7d9494424bb02e14785357c0e64abedd5c0ad785"
+    },
+    "evidence/sdk-permission-receipt.json": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-selection-denial/evidence/sdk-permission-receipt.json",
+      "bytes": 2236,
+      "sha256": "79a97d6ded39203be7723a32f543e4122b43a4924e6ac273e5bf3acaabaae050"
+    },
+    "evidence/verify-selection-sdk.mjs": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-selection-denial/evidence/verify-selection-sdk.mjs",
+      "bytes": 10676,
+      "sha256": "4a4d20a64fd03c78b67e4c7fc072f2e15a744f58c29978818fd9c58ece25a19b"
+    },
+    "report.md": {
+      "path": ".beads/reports/2026-12-08-raycast-signed-sdk-selection-denial/report.md",
+      "bytes": 1643,
+      "sha256": "d011dfca0b52d35d2f0e99f964c9c8f03f267ecab44e479f1784b29f31ba601f"
+    }
+  }
+}
