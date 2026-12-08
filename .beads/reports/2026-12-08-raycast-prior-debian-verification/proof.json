@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "reason": "The prior Debian package required the current package’s logo, builder and renderer contract.",
+  "branch": "refs/heads/codex/raycast-prior-deb-verification",
+  "source": "2a9e6f161b42a882c5307cbfdd308ee28f514bdc",
+  "parent": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "previousSourceTests": {
+    "regressionsSeen": 2,
+    "originalSource": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4"
+  },
+  "sourceTests": {
+    "node": "24.20.0",
+    "command": [
+      "node",
+      "--test",
+      "tests/launcher-installed.test.ts",
+      "tests/release-workflow.test.ts",
+      "tests/ueli-package-feasibility.test.ts"
+    ],
+    "passed": 62,
+    "failed": 0,
+    "evidence": {
+      "path": "source-tests.tap",
+      "bytes": 5919,
+      "sha256": "bc908c89c3f264b67c6f3b583f5f76cdc27792fcbfccb65303c998f4f8a1bb55"
+    }
+  },
+  "packageFeasibilityPassed": true,
+  "currentReleaseAudit": "Refused older hosted reports because the release contains later runtime changes.",
+  "hosted": {
+    "metadataVerifiedAt": "2026-12-08T12:08:41.067Z",
+    "workflowId": 360984583,
+    "selectedPriorRun": 35337301769,
+    "originalPriorDebSha256": "d420127b0739812240dd5888626ae73ceecf4bfb2185ae30bdbed115050b66e1",
+    "priorDebSha256SourceRun": 35339263744,
+    "priorDebAssetCount": 65,
+    "candidateAssetCount": 66,
+    "priorRun": {
+      "source": "655b25b5a001d4d758c901e9ec394f88bbea661f",
+      "conclusion": "success",
+      "artifact": {
+        "id": 10543777676,
+        "name": "tocklauncher-installed-linux-x64-35337301769",
+        "sha256": "f781fdd6fb65fe962649c762ec2e2511814a7db43ddc435d2fdb94fc4cfca66c",
+        "expiresAt": "2026-12-17T10:58:17Z",
+        "bytes": 751821107,
+        "expired": false
+      }
+    },
+    "comparisonRun": {
+      "id": 35339263744,
+      "source": "a6326d274358413e613c62854c424cabd37b1063",
+      "conclusion": "success",
+      "artifact": {
+        "id": 10544902153,
+        "name": "tocklauncher-installed-linux-x64-35339263744",
+        "sha256": "cfe980837429028e6611d70e6327cd6595801d00d43f14354cfbb31721ff5478",
+        "expiresAt": "2026-12-17T11:21:55Z",
+        "bytes": 751822132,
+        "expired": false
+      }
+    },
+    "inputs": {
+      "linux_prior_run_id": "35337301769",
+      "bootstrap_linux_prior": false
+    },
+    "branchPushed": false,
+    "workflowDispatched": false,
+    "archivedPackageInstalledWithFix": false,
+    "currentRollbackVerified": false
+  },
+  "tracker": {
+    "remainingLeaves": 18,
+    "liveMacOrIpad": 13,
+    "closedInThisPass": 0
+  },
+  "wholeGoalComplete": false,
+  "packageManagerFixture": {
+    "passed": true,
+    "scope": "Debian package manager with two small local fixtures",
+    "versions": [
+      "1.0.0",
+      "2.0.0",
+      "1.0.0"
+    ],
+    "priorPayloadSha256": "5f6afad4ab04fcefb3755b03a2d3d0bfe539e7a932584421e8009ac1249bd992",
+    "candidatePayloadSha256": "977c053b2d75a5d7df601a8df38dca833fab111b86d2890f4f407bfb5109d074",
+    "restoredPayloadMatches": true,
+    "dpkgVerificationPassed": true,
+    "packagePurged": true,
+    "containerAndPulledImagesRemoved": true,
+    "evidence": {
+      "path": "debian-fixture.json",
+      "bytes": 7895,
+      "sha256": "acbfc746040f273ccb20a541b901097485e79d507961a0f9ecea9d80711158dd"
+    }
+  }
+}

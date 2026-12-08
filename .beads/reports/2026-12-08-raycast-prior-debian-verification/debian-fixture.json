@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "result": "passed",
+  "scope": "disposable Debian/Node fixture only; no Electron, GUI, hosted artifact, or full build",
+  "image": "node@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+  "sourceReference": "/private/var/tmp/tockteam-deb-rollback.noindex-KMjt0w/scripts/launcher-installed-smoke.mjs:522-538",
+  "functionBody": "recoverDebTransition body reproduced verbatim from the specified working copy for isolated execution",
+  "packageName": "tockteam-deb-rollback-fixture",
+  "packageFiles": {
+    "prior": {
+      "path": "prior.deb",
+      "sha256": "b221c7b524433d32cb468f1b73bf18c8eab8b966774da344110a6b2122fd69fe",
+      "version": "1.0.0"
+    },
+    "candidate": {
+      "path": "candidate.deb",
+      "sha256": "67e2c1d211c0b95ce1b5760eaebbf9446373d86dbf06ce7687c4b5e6d0299b5d",
+      "version": "2.0.0"
+    }
+  },
+  "payloadSha256": {
+    "originalPrior": "5f6afad4ab04fcefb3755b03a2d3d0bfe539e7a932584421e8009ac1249bd992",
+    "candidate": "977c053b2d75a5d7df601a8df38dca833fab111b86d2890f4f407bfb5109d074"
+  },
+  "candidateError": "Error: controlled candidate validation failure: candidate ASAR differs from preserved prior (977c053b2d75a5d7df601a8df38dca833fab111b86d2890f4f407bfb5109d074 != 5f6afad4ab04fcefb3755b03a2d3d0bfe539e7a932584421e8009ac1249bd992)",
+  "transition": [
+    "install:prior.deb",
+    "validatePrior",
+    "install:candidate.deb",
+    "validateCandidate",
+    "install:prior.deb",
+    "validateRecovery"
+  ],
+  "install": [
+    {
+      "artifact": "prior.deb",
+      "status": 0,
+      "stdout": "Selecting previously unselected package tockteam-deb-rollback-fixture.\n(Reading database ... 6090 files and directories currently installed.)\nPreparing to unpack .../prior.deb ...\nUnpacking tockteam-deb-rollback-fixture (1.0.0) ...\nSetting up tockteam-deb-rollback-fixture (1.0.0) ...\n",
+      "stderr": ""
+    },
+    {
+      "artifact": "candidate.deb",
+      "status": 0,
+      "stdout": "(Reading database ... 6094 files and directories currently installed.)\nPreparing to unpack .../candidate.deb ...\nUnpacking tockteam-deb-rollback-fixture (2.0.0) over (1.0.0) ...\nSetting up tockteam-deb-rollback-fixture (2.0.0) ...\n",
+      "stderr": ""
+    },
+    {
+      "artifact": "prior.deb",
+      "status": 0,
+      "stdout": "(Reading database ... 6094 files and directories currently installed.)\nPreparing to unpack .../prior.deb ...\nUnpacking tockteam-deb-rollback-fixture (1.0.0) over (2.0.0) ...\nSetting up tockteam-deb-rollback-fixture (1.0.0) ...\n",
+      "stderr": "dpkg: warning: downgrading tockteam-deb-rollback-fixture from 2.0.0 to 1.0.0\n"
+    }
+  ],
+  "version": {
+    "prior": {
+      "status": 0,
+      "value": "install ok installed 1.0.0"
+    },
+    "candidate": {
+      "status": 0,
+      "value": "install ok installed 2.0.0"
+    },
+    "recovery": {
+      "status": 0,
+      "value": "install ok installed 1.0.0"
+    }
+  },
+  "dpkgVerify": {
+    "prior": {
+      "status": 0,
+      "stdout": "",
+      "stderr": "",
+      "combined": ""
+    },
+    "candidate": {
+      "status": 0,
+      "stdout": "",
+      "stderr": "",
+      "combined": ""
+    },
+    "recovery": {
+      "status": 0,
+      "stdout": "",
+      "stderr": "",
+      "combined": ""
+    }
+  },
+  "installedPayloadSha256": {
+    "originalPrior": "5f6afad4ab04fcefb3755b03a2d3d0bfe539e7a932584421e8009ac1249bd992",
+    "candidate": "977c053b2d75a5d7df601a8df38dca833fab111b86d2890f4f407bfb5109d074",
+    "restored": "5f6afad4ab04fcefb3755b03a2d3d0bfe539e7a932584421e8009ac1249bd992",
+    "restoredMatchesOriginal": true
+  },
+  "cleanup": {
+    "purgeStatus": 0,
+    "purgeStdout": "(Reading database ... 6094 files and directories currently installed.)\nRemoving tockteam-deb-rollback-fixture (1.0.0) ...\n",
+    "purgeStderr": "dpkg: warning: while removing tockteam-deb-rollback-fixture, directory '/opt' not empty so not removed\n",
+    "postPurgeQueryStatus": 1,
+    "postPurgeQueryStdout": "",
+    "payloadExistsAfterCleanup": false,
+    "fixtureRootInsideContainer": "/tmp/tockteam-deb-rollback-fixture"
+  },
+  "commands": [
+    {
+      "command": "dpkg-deb --build --root-owner-group /tmp/tockteam-deb-rollback-fixture/prior /tmp/tockteam-deb-rollback-fixture/prior.deb",
+      "status": 0,
+      "signal": null,
+      "stdout": "dpkg-deb: building package 'tockteam-deb-rollback-fixture' in '/tmp/tockteam-deb-rollback-fixture/prior.deb'.\n",
+      "stderr": ""
+    },
+    {
+      "command": "dpkg-deb --build --root-owner-group /tmp/tockteam-deb-rollback-fixture/candidate /tmp/tockteam-deb-rollback-fixture/candidate.deb",
+      "status": 0,
+      "signal": null,
+      "stdout": "dpkg-deb: building package 'tockteam-deb-rollback-fixture' in '/tmp/tockteam-deb-rollback-fixture/candidate.deb'.\n",
+      "stderr": ""
+    },
+    {
+      "command": "dpkg --install /tmp/tockteam-deb-rollback-fixture/prior.deb",
+      "status": 0,
+      "signal": null,
+      "stdout": "Selecting previously unselected package tockteam-deb-rollback-fixture.\n(Reading database ... 6090 files and directories currently installed.)\nPreparing to unpack .../prior.deb ...\nUnpacking tockteam-deb-rollback-fixture (1.0.0) ...\nSetting up tockteam-deb-rollback-fixture (1.0.0) ...\n",
+      "stderr": ""
+    },
+    {
+      "command": "dpkg-query -W -f=${Status} ${Version}\n tockteam-deb-rollback-fixture",
+      "status": 0,
+      "signal": null,
+      "stdout": "install ok installed 1.0.0\n",
+      "stderr": ""
+    },
+    {
+      "command": "dpkg --verify tockteam-deb-rollback-fixture",
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "dpkg --install /tmp/tockteam-deb-rollback-fixture/candidate.deb",
+      "status": 0,
+      "signal": null,
+      "stdout": "(Reading database ... 6094 files and directories currently installed.)\nPreparing to unpack .../candidate.deb ...\nUnpacking tockteam-deb-rollback-fixture (2.0.0) over (1.0.0) ...\nSetting up tockteam-deb-rollback-fixture (2.0.0) ...\n",
+      "stderr": ""
+    },
+    {
+      "command": "dpkg-query -W -f=${Status} ${Version}\n tockteam-deb-rollback-fixture",
+      "status": 0,
+      "signal": null,
+      "stdout": "install ok installed 2.0.0\n",
+      "stderr": ""
+    },
+    {
+      "command": "dpkg --verify tockteam-deb-rollback-fixture",
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "dpkg --install /tmp/tockteam-deb-rollback-fixture/prior.deb",
+      "status": 0,
+      "signal": null,
+      "stdout": "(Reading database ... 6094 files and directories currently installed.)\nPreparing to unpack .../prior.deb ...\nUnpacking tockteam-deb-rollback-fixture (1.0.0) over (2.0.0) ...\nSetting up tockteam-deb-rollback-fixture (1.0.0) ...\n",
+      "stderr": "dpkg: warning: downgrading tockteam-deb-rollback-fixture from 2.0.0 to 1.0.0\n"
+    },
+    {
+      "command": "dpkg-query -W -f=${Status} ${Version}\n tockteam-deb-rollback-fixture",
+      "status": 0,
+      "signal": null,
+      "stdout": "install ok installed 1.0.0\n",
+      "stderr": ""
+    },
+    {
+      "command": "dpkg --verify tockteam-deb-rollback-fixture",
+      "status": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "dpkg --purge tockteam-deb-rollback-fixture",
+      "status": 0,
+      "signal": null,
+      "stdout": "(Reading database ... 6094 files and directories currently installed.)\nRemoving tockteam-deb-rollback-fixture (1.0.0) ...\n",
+      "stderr": "dpkg: warning: while removing tockteam-deb-rollback-fixture, directory '/opt' not empty so not removed\n"
+    },
+    {
+      "command": "dpkg-query -W tockteam-deb-rollback-fixture",
+      "status": 1,
+      "signal": null,
+      "stdout": "",
+      "stderr": "dpkg-query: no packages found matching tockteam-deb-rollback-fixture\n"
+    }
+  ]
+}
