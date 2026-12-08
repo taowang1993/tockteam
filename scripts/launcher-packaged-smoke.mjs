@@ -1589,6 +1589,7 @@ export async function preparePackagedArtifact({ target = currentTarget(), smokeR
   const appDir = join(rootPath, 'app-input')
   const outputDir = join(rootPath, 'package')
   try {
+    await prepareSmokeEnvironmentRoots(rootPath)
     for (const step of PACKAGED_PREPARATION_PLAN) {
       runPnpm(step.args, { disposableRoot: rootPath })
     }
