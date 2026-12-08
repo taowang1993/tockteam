@@ -239,6 +239,13 @@ export function inspectInstalledEvidenceWorkflow(workflow) {
     const reportPath = '${{ runner.temp }}/tockteam-installed-launcher-smoke-${{ github.run_id }}.json'
     const gatePath = '${{ runner.temp }}/tockteam-installed-launcher-gate-${{ github.run_id }}.json'
     const diagnosticsPath = '${{ runner.temp }}/tockteam-installed-launcher-diagnostics-${{ github.run_id }}.json'
+    const platform = job === 'windows-x64' ? 'Windows' : 'Linux'
+    const stepSection = name => {
+      const start = section.indexOf(`      - name: ${name}`)
+      if (start < 0) return ''
+      const end = section.indexOf('      - name: ', start + 1)
+      return section.slice(start, end >= 0 ? end : undefined)
+    }
     const uploadPathLines = uploadSection => {
       const pathStart = uploadSection.indexOf('          path:')
       const pathEnd = uploadSection.indexOf('          if-no-files-found:', pathStart)
@@ -247,20 +254,22 @@ export function inspectInstalledEvidenceWorkflow(workflow) {
       const inlinePath = lines[0]?.replace(/^path:\s*/u, '').trim()
       return inlinePath !== undefined && inlinePath !== '' && inlinePath !== '|' ? [inlinePath] : lines.slice(1)
     }
-    const evidenceUploadStart = section.indexOf(`      - name: Upload ${job === 'windows-x64' ? 'Windows' : 'Linux'} installed evidence`)
-    const evidenceUploadEnd = evidenceUploadStart >= 0 ? section.indexOf('      - name: ', evidenceUploadStart + 1) : -1
-    const evidenceUploadSection = evidenceUploadStart >= 0
-      ? section.slice(evidenceUploadStart, evidenceUploadEnd >= evidenceUploadStart ? evidenceUploadEnd : undefined)
-      : ''
+    const evidenceUploadSection = stepSection(`Upload ${platform} installed evidence`)
     const pathLines = uploadPathLines(evidenceUploadSection)
     const expectedPaths = [...installerGlobs, reportPath, gatePath]
     failure(failures, JSON.stringify(pathLines) === JSON.stringify(expectedPaths), `${job} upload paths must contain only distributable files, report JSON, and gate log`)
+    const reportUploadSection = stepSection(`Upload ${platform} installed report`)
+    const reportArtifactName = `tocklauncher-installed-${job}-report-` + '${{ github.run_id }}'
+    const lastCheck = job === 'linux-x64' ? 'Verify Rollback Proof or Explicit Baseline-Only Result' : 'Verify the installed report identity and version'
+    const lastCheckStart = section.indexOf(`      - name: ${lastCheck}`)
+    failure(failures, reportUploadSection !== '' && lastCheckStart >= 0 && section.indexOf(reportUploadSection) > lastCheckStart, `${job} must upload the separate installed report after its required checks`)
+    failure(failures, /^        if: success\(\)$/mu.test(reportUploadSection)
+      && /^          if-no-files-found: error$/mu.test(reportUploadSection), `${job} separate report upload must require success and an existing report`)
+    failure(failures, reportUploadSection.includes(`          name: ${reportArtifactName}\n`)
+      && /^        uses: actions\/upload-artifact@[0-9a-f]{40}/mu.test(reportUploadSection), `${job} must name the report artifact by platform and run`)
+    failure(failures, JSON.stringify(uploadPathLines(reportUploadSection)) === JSON.stringify([reportPath]), `${job} report artifact must contain only the exact report JSON`)
     failure(failures, section.includes(`TOCKTEAM_INSTALLED_SMOKE_DIAGNOSTICS: ${diagnosticsPath}`), `${job} must write diagnostics to the exact run path`)
-    const diagnosticsUploadStart = section.indexOf(`      - name: Upload ${job === 'windows-x64' ? 'Windows' : 'Linux'} installed smoke diagnostics`)
-    const diagnosticsUploadEnd = diagnosticsUploadStart >= 0 ? section.indexOf('      - name: ', diagnosticsUploadStart + 1) : -1
-    const diagnosticsSection = diagnosticsUploadStart >= 0
-      ? section.slice(diagnosticsUploadStart, diagnosticsUploadEnd >= diagnosticsUploadStart ? diagnosticsUploadEnd : undefined)
-      : ''
+    const diagnosticsSection = stepSection(`Upload ${platform} installed smoke diagnostics`)
     const diagnosticsPathLines = uploadPathLines(diagnosticsSection)
     const expectedDiagnosticsPaths = job === 'linux-x64' ? [diagnosticsPath, '${{ runner.temp }}/tockteam-installed-kernel-diagnostics-${{ github.run_id }}.txt'] : [diagnosticsPath]
     failure(failures, JSON.stringify(diagnosticsPathLines) === JSON.stringify(expectedDiagnosticsPaths), `${job} must upload exact failure diagnostics paths`)

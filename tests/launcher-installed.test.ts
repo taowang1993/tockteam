@@ -1093,3 +1093,31 @@ test('release and platform workflows retain ordered package and installed gates'
   const unpackedUpload = installedWorkflow.replaceAll('/installer/*.tar.gz', '/installer/**').replaceAll('/installer/*.deb', '/installer/**').replaceAll('/installer/*.AppImage', '/installer/**')
   assert.ok(inspectInstalledEvidenceWorkflow(unpackedUpload).failures.some(failure => failure.includes('only distributable files')))
 })
+
+for (const [platform, job, requiredCheck] of [
+  ['Windows', 'windows-x64', 'Verify the installed report identity and version'],
+  ['Linux', 'linux-x64', 'Verify Rollback Proof or Explicit Baseline-Only Result'],
+] as const) {
+  test(`${platform} workflow uploads the verified installed report separately`, () => {
+    const uploadHeading = `      - name: Upload ${platform} installed report\n`
+    const uploadStart = installedWorkflow.indexOf(uploadHeading)
+    assert.ok(uploadStart >= 0, `${job} is missing its separate report upload`)
+    const nextStep = installedWorkflow.indexOf('      - name: ', uploadStart + uploadHeading.length)
+    const upload = installedWorkflow.slice(uploadStart, nextStep >= 0 ? nextStep : undefined)
+    const withoutUpload = installedWorkflow.replace(upload, '')
+    assert.ok(inspectInstalledEvidenceWorkflow(withoutUpload).failures.includes(`${job} must upload the separate installed report after its required checks`))
+
+    const earlierUpload = withoutUpload.replace(`      - name: ${requiredCheck}\n`, `${upload}      - name: ${requiredCheck}\n`)
+    assert.ok(inspectInstalledEvidenceWorkflow(earlierUpload).failures.includes(`${job} must upload the separate installed report after its required checks`))
+
+    const uncheckedReport = installedWorkflow.replace(upload, upload.replace('if: success()', 'if: always()'))
+    assert.ok(inspectInstalledEvidenceWorkflow(uncheckedReport).failures.includes(`${job} separate report upload must require success and an existing report`))
+
+    const combinedUpload = upload.replace(/^          path: (.*)$/mu, '          path: |\n            $1\n            installer/*.deb')
+    const bundledReport = installedWorkflow.replace(upload, combinedUpload)
+    assert.ok(inspectInstalledEvidenceWorkflow(bundledReport).failures.includes(`${job} report artifact must contain only the exact report JSON`))
+
+    const collidingName = installedWorkflow.replace(upload, upload.replace('-report-', '-'))
+    assert.ok(inspectInstalledEvidenceWorkflow(collidingName).failures.includes(`${job} must name the report artifact by platform and run`))
+  })
+}
