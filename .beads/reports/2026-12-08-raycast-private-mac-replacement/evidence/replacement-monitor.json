@@ -1,0 +1,129 @@
+{
+  "phase": "verify-mac-file-replacement",
+  "configDigest": "56c332ced4c81a9d9fd13a05d89d761de1f2e15144daa00ca02689641f3dc8e5",
+  "worker": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/exercise-mac-installer.mjs",
+  "workerSha256": "a5bec98704c807537f0fc2f1a96823d0c2f69ad0c70206071b4caf7e2a50f069",
+  "arguments": [
+    "7007847f059e2b149f67805725f542c9b345d725e69df7944ee048d4ee5c14d0"
+  ],
+  "started": "2026-12-08T08:38:43.479Z",
+  "ended": "2026-12-08T08:51:40.508Z",
+  "folder": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/run-verify-mac-file-replacement-IihJJX",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-dwbQbR",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 14,
+  "actors": [
+    {
+      "pid": 94886,
+      "ppid": 94876,
+      "pgid": 94886,
+      "start": "Tue Dec  8 16:38:43 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 94889,
+      "ppid": 94886,
+      "pgid": 94886,
+      "start": "Tue Dec  8 16:38:43 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 95109,
+      "ppid": 94886,
+      "pgid": 94886,
+      "start": "Tue Dec  8 16:39:09 2026",
+      "program": "/usr/bin/ditto"
+    },
+    {
+      "pid": 95944,
+      "ppid": 94886,
+      "pgid": 94886,
+      "start": "Tue Dec  8 16:40:47 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 96171,
+      "ppid": 94886,
+      "pgid": 94886,
+      "start": "Tue Dec  8 16:41:14 2026",
+      "program": "(codesign)"
+    },
+    {
+      "pid": 96608,
+      "ppid": 94886,
+      "pgid": 94886,
+      "start": "Tue Dec  8 16:42:03 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 96879,
+      "ppid": 94886,
+      "pgid": 94886,
+      "start": "Tue Dec  8 16:42:31 2026",
+      "program": "(ditto)"
+    },
+    {
+      "pid": 97746,
+      "ppid": 94886,
+      "pgid": 94886,
+      "start": "Tue Dec  8 16:44:11 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 98015,
+      "ppid": 94886,
+      "pgid": 94886,
+      "start": "Tue Dec  8 16:44:38 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 98953,
+      "ppid": 94886,
+      "pgid": 94886,
+      "start": "Tue Dec  8 16:46:25 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 99350,
+      "ppid": 94886,
+      "pgid": 94886,
+      "start": "Tue Dec  8 16:46:50 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 99590,
+      "ppid": 94886,
+      "pgid": 94886,
+      "start": "Tue Dec  8 16:47:17 2026",
+      "program": "/usr/bin/ditto"
+    },
+    {
+      "pid": 768,
+      "ppid": 94886,
+      "pgid": 94886,
+      "start": "Tue Dec  8 16:48:57 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 1025,
+      "ppid": 94886,
+      "pgid": 94886,
+      "start": "Tue Dec  8 16:49:23 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/run-verify-mac-file-replacement-IihJJX/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/run-verify-mac-file-replacement-IihJJX/stderr.log"
+}

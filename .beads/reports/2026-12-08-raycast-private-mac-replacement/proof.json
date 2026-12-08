@@ -1,0 +1,132 @@
+{
+  "schema": "tockteam-current-private-mac-installer-proof/v1",
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "baseline": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "architecture": "arm64",
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/report.md",
+    "bytes": 1093,
+    "sha256": "cc0470b1d1d8436f09972985e55f425459a6383a8eaa4befcfa4649f942a9d23"
+  },
+  "previousArchive": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+  "candidateArchive": "e50ed650b89403d7c60fb5d44801cb3ae02e6d39a063ebc49699635d68d74c0c",
+  "restoredArchive": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+  "retainedApp": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/candidate/TockTeam Desktop.app",
+  "retainedBundle": {
+    "schemaVersion": 1,
+    "sha256": "a9cae8139a342d9aa34fef0cc12af362608391444ed1990f4e961943db0e22fb",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102564789
+  },
+  "payloadChanges": [
+    {
+      "path": "launcher.css",
+      "installed": "dist/launcher.css",
+      "baseline": "ea6691c1f612b8bd7d06fecb90c6bdf361b11c81d4161b8a96b76a5b71f9e611",
+      "current": "ce68dacb58d3f82e145a9d57a4b58f58e296362a805df95b25a4c572aa5f3411",
+      "changedBytes": 1,
+      "firstDifference": 1512036
+    },
+    {
+      "path": "plugins/skins/client.js",
+      "installed": "dsh-runtime/node_modules/@tockteam/skins/dist/client.js",
+      "baseline": "31c47b659ce8c9d990673443de94140926495553c01bf581fce70a95d0be36f0",
+      "current": "ab9b7ad5f2bec419c596564eef5ae644443a774aec02a94dc8c1e4b6af004d66",
+      "changedBytes": 1,
+      "firstDifference": 1888926
+    },
+    {
+      "path": "splash.html",
+      "installed": "dist/splash.html",
+      "baseline": "add105dc29bbe2081d5d7f316dd289ed77c9a14c465412de702988b9e4e0341d",
+      "current": "45b11cf9716e50cd7dcdb6e5d2ea1939087183c63f53937f9db743ba33e09026",
+      "changedBytes": 1,
+      "firstDifference": 1483344
+    }
+  ],
+  "archiveMembersVerified": 3896,
+  "localFileReplacementPassed": true,
+  "adHocSignatureVerified": true,
+  "packageCopiesRemoved": true,
+  "appLaunched": false,
+  "developerIDVerified": false,
+  "hostedReportsVerified": false,
+  "wholeGoalComplete": false,
+  "evidence": [
+    {
+      "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/report.md",
+      "bytes": 1093,
+      "sha256": "cc0470b1d1d8436f09972985e55f425459a6383a8eaa4befcfa4649f942a9d23"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/candidate.json",
+      "bytes": 3970,
+      "sha256": "7007847f059e2b149f67805725f542c9b345d725e69df7944ee048d4ee5c14d0"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/installer-rehearsal.json",
+      "bytes": 2064,
+      "sha256": "ba4488d2f3cda361053317b0bb76115b1947ebafadfe798e92a750a54badda1e"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/assembly-monitor.json",
+      "bytes": 2185,
+      "sha256": "6c6be7c1b14cff1046737df33c7bfb1c31f5b83cfda63d6901b8c0679024d6aa"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/replacement-monitor.json",
+      "bytes": 3490,
+      "sha256": "af9d426de19f20892067d71742028169691038c1bef46b82ca5239267797ecc4"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/compiled-delta.json",
+      "bytes": 1915,
+      "sha256": "28c4480e53628a441d7a44894889dbb51aa0e21afd8a13d454aeabdba63e46d7"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/baseline-package.json",
+      "bytes": 4058,
+      "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/current-build.json",
+      "bytes": 41593,
+      "sha256": "3941b12592fdf12f438d35d365cfbee4ee4bd482cf072eedf7fa5e56d1e85a42"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/assemble-current-mac-candidate.mjs.gz",
+      "bytes": 3925,
+      "sha256": "e451c7fdc53e0849201db030dddd38972ab18722f612a06dd98dc7d92cbb9033"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/exercise-mac-installer.mjs.gz",
+      "bytes": 2409,
+      "sha256": "3af23b543fee481fccdb352a7744e8e1e9a2f5bd60dc3cb169c09917e5d6d5b0"
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/supervise-mac-file-phase.mjs.gz",
+      "bytes": 2535,
+      "sha256": "794ee4ffa6d567dcc2c3f4a4b66e2103e9d9776943326fa7497b2425d43f5823"
+    }
+  ],
+  "scripts": [
+    {
+      "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/assemble-current-mac-candidate.mjs.gz",
+      "sha256": "a3438b97db8c42ff82a176625a453c067bb90e92637c3e505fbce75764fd1538",
+      "bytes": 10304
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/exercise-mac-installer.mjs.gz",
+      "sha256": "a5bec98704c807537f0fc2f1a96823d0c2f69ad0c70206071b4caf7e2a50f069",
+      "bytes": 7830
+    },
+    {
+      "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/evidence/supervise-mac-file-phase.mjs.gz",
+      "sha256": "17f1cb88b7c4cb361a88fdff42f0755a2cfe83809f21fb73836dc697014ca1f8",
+      "bytes": 6131
+    }
+  ],
+  "remaining": 18
+}

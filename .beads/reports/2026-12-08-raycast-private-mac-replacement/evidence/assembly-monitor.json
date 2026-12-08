@@ -1,0 +1,71 @@
+{
+  "phase": "assemble-current-mac-bundle",
+  "configDigest": "f8cc1167c9f584eb0e5a18abe687cbf9e9333e4bd42d5aca29eb90b4a67f4285",
+  "worker": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/assemble-current-mac-candidate.mjs",
+  "workerSha256": "a3438b97db8c42ff82a176625a453c067bb90e92637c3e505fbce75764fd1538",
+  "arguments": [],
+  "started": "2026-12-08T08:34:46.370Z",
+  "ended": "2026-12-08T08:38:29.795Z",
+  "folder": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/run-assemble-current-mac-bundle-SkMQjw",
+  "homePreserved": true,
+  "privateTmp": "/private/var/tmp/tockteam-artwork-release-phase.noindex-AU6Mdf",
+  "privateTmpRemoved": true,
+  "terminal": {
+    "code": 0,
+    "signal": null
+  },
+  "launchError": null,
+  "stopReason": null,
+  "cleanupError": null,
+  "securityAtStart": false,
+  "securityAtEnd": false,
+  "ownedGroupRetired": true,
+  "observedActors": 6,
+  "actors": [
+    {
+      "pid": 92796,
+      "ppid": 92784,
+      "pgid": 92796,
+      "start": "Tue Dec  8 16:34:46 2026",
+      "program": "/private/var/tmp/tockteam-release-dd11.noindex-ZsddTOX5/source/.stage/node-runtime/bin/node"
+    },
+    {
+      "pid": 92808,
+      "ppid": 92796,
+      "pgid": 92796,
+      "start": "Tue Dec  8 16:34:46 2026",
+      "program": "(codesign)"
+    },
+    {
+      "pid": 93308,
+      "ppid": 92796,
+      "pgid": 92796,
+      "start": "Tue Dec  8 16:35:40 2026",
+      "program": "/bin/cp"
+    },
+    {
+      "pid": 93767,
+      "ppid": 92796,
+      "pgid": 92796,
+      "start": "Tue Dec  8 16:36:29 2026",
+      "program": "/usr/bin/codesign"
+    },
+    {
+      "pid": 94321,
+      "ppid": 92796,
+      "pgid": 92796,
+      "start": "Tue Dec  8 16:37:26 2026",
+      "program": "(codesign)"
+    },
+    {
+      "pid": 94545,
+      "ppid": 92796,
+      "pgid": 92796,
+      "start": "Tue Dec  8 16:37:53 2026",
+      "program": "/usr/bin/codesign"
+    }
+  ],
+  "remaining": [],
+  "stdout": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/run-assemble-current-mac-bundle-SkMQjw/stdout.log",
+  "stderr": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/run-assemble-current-mac-bundle-SkMQjw/stderr.log"
+}

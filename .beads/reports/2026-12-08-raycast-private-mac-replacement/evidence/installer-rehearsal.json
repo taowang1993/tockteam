@@ -1,0 +1,58 @@
+{
+  "schema": "tockteam-current-mac-file-replacement/v1",
+  "release": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+  "baseline": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+  "candidate": {
+    "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/mac-candidate.json",
+    "bytes": 3970,
+    "sha256": "7007847f059e2b149f67805725f542c9b345d725e69df7944ee048d4ee5c14d0"
+  },
+  "architecture": "arm64",
+  "installHelper": "replaceMacBundle",
+  "copyTool": "/usr/bin/ditto",
+  "operations": [
+    {
+      "step": "initial-install",
+      "archive": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+      "signatureVerified": true,
+      "previousBackup": false
+    },
+    {
+      "step": "post-promotion-rollback",
+      "candidateValidatedBeforeFailure": true,
+      "priorIdentityRestored": true,
+      "candidateArchive": "e50ed650b89403d7c60fb5d44801cb3ae02e6d39a063ebc49699635d68d74c0c",
+      "restoredArchive": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+      "signatureVerified": true
+    },
+    {
+      "step": "successful-update",
+      "archive": "e50ed650b89403d7c60fb5d44801cb3ae02e6d39a063ebc49699635d68d74c0c",
+      "backupArchive": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+      "signatureVerified": true
+    }
+  ],
+  "flags": {
+    "realCodeSignVerification": true,
+    "onlyPrivateFiles": true,
+    "candidateOpened": false,
+    "developerID": false
+  },
+  "oldFixturePreserved": {
+    "sha256": "45c44d25e42dbc9344a189bc307681ab6988217f3ff3a4a851f6085f2b8ed8bc",
+    "kind": "private file adjacent to the installed bundle"
+  },
+  "temporary": {
+    "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/install-rehearsal-vhipTq",
+    "identity": {
+      "path": "/private/var/tmp/tockteam-mac-replacement-proof.noindex-lppLh6/install-rehearsal-vhipTq",
+      "dev": "16777234",
+      "ino": "793909931",
+      "uid": "501",
+      "mode": 448
+    },
+    "removed": true
+  },
+  "latestCandidateRetained": true,
+  "sourceAppPreserved": true
+}

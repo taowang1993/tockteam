@@ -8416,6 +8416,22 @@
       ],
       "observation": "The exact candidate ran before controlled validation failed. The actual prior package was restored and kept the private setting.",
       "limit": "Hosted prior-run provenance, hosted rollback, Apple signing, and live acceptance remain open."
+    },
+    "current-private-mac-bundle-and-installer-verification": {
+      "sourceRevision": "f0703077e582d129c77b35f0fbeb70d73e4dbdd4",
+      "tier": "macOS-arm64-file-only-installer-recovery",
+      "status": "ad-hoc-bundle-and-private-replacement-passed",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-private-mac-replacement/proof.json",
+        "bytes": 5509,
+        "sha256": "eddc4eed03db8bad224b7d918dc21acb76a29bf26acb183465929e99220f45d4"
+      },
+      "clauses": [
+        128,
+        129
+      ],
+      "observation": "The private arm64 bundle matched three measured build changes. The production copy, promotion, restoration and backup paths passed.",
+      "limit": "The app remained closed. Live acceptance, Developer ID signing, notarization and hosted evidence stay open."
     }
   },
   "clauses": [
@@ -18325,7 +18341,8 @@
         "local-release-verification-branch-f0703077",
         "current-release-branch-local-linux-installed",
         "current-release-branch-full-source-verification",
-        "current-release-local-debian-rollback"
+        "current-release-local-debian-rollback",
+        "current-private-mac-bundle-and-installer-verification"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18448,7 +18465,8 @@
         "local-release-verification-branch-f0703077",
         "current-release-branch-local-linux-installed",
         "current-release-branch-full-source-verification",
-        "current-release-local-debian-rollback"
+        "current-release-local-debian-rollback",
+        "current-private-mac-bundle-and-installer-verification"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
