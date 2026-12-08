@@ -10,9 +10,10 @@ import { ensureElectronInstalled } from './electron-runtime.mjs'
 import { stopChildProcess } from './process-cleanup.mjs'
 import { observeOwnedChild, spawnOwnedChild as spawn, watchTrackedChild } from './trusted-raycast-process.mjs'
 import { proveTrustedRaycast } from './trusted-raycast-electron-proof.mjs'
+import { LAUNCHER_CSP } from '../src/launcher-security.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const launcherCsp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'"
+const { launcherPreloadKeys } = JSON.parse(await readFile(join(root, 'scripts/ueli/desktop-release-contract.json'), 'utf8'))
 
 function sleep(milliseconds) {
   return new Promise(resolve => setTimeout(resolve, milliseconds))
@@ -420,9 +421,9 @@ try {
     require: 'undefined',
     dshDesktop: 'undefined',
     electronAPI: 'undefined',
-    launcherApiKeys: ['cancelAction', 'dismiss', 'getLocalExtensionSettings', 'getSurfaceSettings', 'getTheme', 'getTrustedRaycastTrust', 'invokeAction', 'onLocale', 'onTheme', 'onTrustedRaycastView', 'openSettings', 'recordSearch', 'search', 'trustedRaycastClose', 'trustedRaycastEvent', 'trustedRaycastFirstUse', 'trustedRaycastTrustAction'],
+    launcherApiKeys: launcherPreloadKeys,
     launcherApiFrozen: true,
-    csp: launcherCsp,
+    csp: LAUNCHER_CSP,
     fitsViewport: true,
   })
   assert.equal(facts.fitsViewport, true, 'launcher content must fit horizontally and remain vertically reachable')
