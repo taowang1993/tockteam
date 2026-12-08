@@ -1,0 +1,142 @@
+{
+  "schema": "tockteam-signed-paste-file-continuity/v1",
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-signed-paste-continuity/report.md",
+    "bytes": 602,
+    "sha256": "8cfb183ff6645fbf0b8162d6fbca97d44f9133affbcbf0e9ebff40145766459c"
+  },
+  "rawReadback": {
+    "path": "/private/var/tmp/tockteam-linux-baseline-verification.noindex-ZpwEpq/paste-continuity.json",
+    "bytes": 4321,
+    "sha256": "d2749319c7f268ab2c71f414b69370614e645c34a422e3da070e2b8647b3e8a3"
+  },
+  "checkedAt": "2026-12-08T04:15:40.427Z",
+  "issue": "tockteam-qwzg.8.35",
+  "historical": {
+    "source": "268b9520b3b7c5401d72e241231b8989610f57e7",
+    "recordCommit": "4f9a7078837008a3f0998f2418fb51502d3bab0d",
+    "folder": ".beads/reports/2026-11-19-raycast-external-selection-paste",
+    "approvedLaunch": {
+      "size": 4626,
+      "sha256": "e1fc0a45b61e044fc5c42dcf1c29a3ed58076c2e55401341dc3fad973e58f1f7"
+    },
+    "proof": {
+      "size": 20259,
+      "sha256": "e32e925dfb7f867d45bc40b0ae6a822e3e8a8794935bd5098525c42de6691444"
+    },
+    "files": [
+      {
+        "file": "receipts/p9-result.json.gz",
+        "compressed": {
+          "size": 718714,
+          "sha256": "9a4bea947602cb2f4348b8feaa91edefb7a08e62a3627456ea6d143d14a49787"
+        },
+        "original": {
+          "size": 4182921,
+          "sha256": "48b1ee15f5eb03bfaf53e022cc0e766ff19c19f1891adc0f38ca680da87d6d00"
+        }
+      },
+      {
+        "file": "receipts/p9-manager-proof.json.gz",
+        "compressed": {
+          "size": 823,
+          "sha256": "a6a81d0101c1c99fd17c02259b258b2e40a93a17a7d5339810de8edd4be77602"
+        },
+        "original": {
+          "size": 3920,
+          "sha256": "14f3bfd0ba5a743c9775b8f0a21f4c67f1b9adfdfa61f7568fbb694229c6b221"
+        }
+      }
+    ],
+    "actualPasteReadback": true,
+    "normalQuit": true
+  },
+  "signed": {
+    "source": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+    "metadata": {
+      "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/signed-package.json",
+      "size": 4058,
+      "sha256": "9a2cfaff14ecad9443ab0638fcd3dd0e9a09413834841c1f134d2b5963dd3a97"
+    },
+    "archive": {
+      "path": "/private/var/tmp/tockteam-artwork-warning-package.noindex-cgyLdv/package/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "size": 37365509,
+      "sha256": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f"
+    },
+    "members": [
+      {
+        "path": "dist/user-raycast/clipboard-native.node",
+        "size": 184952,
+        "sha256": "9af0eea4a71847e0c03a9883e999971ccc6ff45d841f760af7d5ac7e82b104c8",
+        "matchesApprovedP9Input": true,
+        "matchesCurrentBuildPin": true
+      },
+      {
+        "path": "dist/user-raycast/clipboard-preparer.mjs",
+        "size": 1450,
+        "sha256": "98dc15e6dd4cbf58766a2d1920dca25fe700473e3512175ca14a1049773b3f74",
+        "matchesApprovedP9Input": true,
+        "matchesCurrentBuildPin": true
+      }
+    ]
+  },
+  "unchangedSource": [
+    {
+      "path": "src/user-raycast-paste.ts",
+      "size": 4759,
+      "sha256": "c51bca838ca1c67f4442e76493cf6573285acc8b74282e84ae76c9f46d40817c"
+    },
+    {
+      "path": "src/user-raycast-clipboard-api.ts",
+      "size": 5030,
+      "sha256": "6665aa3cdbf5aee1a52c06df10e224bcc57911fc241536ab21e1bacd344ecf12"
+    },
+    {
+      "path": "src/user-raycast-clipboard-write.ts",
+      "size": 5593,
+      "sha256": "6ea1383faee89b74df95bedb26515ea793488ac62667b2397a784f50f2496b4f"
+    },
+    {
+      "path": "src/user-raycast-mac-clipboard.ts",
+      "size": 4666,
+      "sha256": "77c014091016abb4bf5a564b627594cb807f3e3246ad87c7c36b0263b3210007"
+    },
+    {
+      "path": "src/user-raycast-clipboard-native.mm",
+      "size": 5885,
+      "sha256": "2c6cfde4202ce694b961a38794cad029f7e1d426cb13d7ac76231e16810e5974"
+    },
+    {
+      "path": "src/user-raycast-paste-native.h",
+      "size": 9683,
+      "sha256": "79da743aab21c85915b9e5b9c224999d655405be57e3c7e947725893672f52a4"
+    },
+    {
+      "path": "src/user-raycast-paste-dispatch.h",
+      "size": 417,
+      "sha256": "f33fc33acac971fdf0589c6b78958b4bc50b97981c42e4d6392edb0611c62906"
+    },
+    {
+      "path": "src/user-raycast-manager.ts",
+      "size": 107222,
+      "sha256": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c"
+    },
+    {
+      "path": "src/user-raycast-process-target.h",
+      "size": 3928,
+      "sha256": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6"
+    }
+  ],
+  "changedSharedSource": [
+    "src/main.ts",
+    "src/trusted-raycast-child.ts",
+    "src/trusted-raycast-compat-api.ts",
+    "src/user-raycast-applications.m",
+    "src/user-raycast-child.ts"
+  ],
+  "currentInstalledPasteObserved": false,
+  "allAcceptanceComplete": false,
+  "newPasteOrClipboardAccess": false,
+  "openItems": 18,
+  "wholeGoalComplete": false
+}

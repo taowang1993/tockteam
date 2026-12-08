@@ -1,0 +1,81 @@
+{
+  "schema": "tockteam-linux-baseline-local-build/v1",
+  "report": {
+    "path": ".beads/reports/2026-12-08-raycast-linux-baseline-branch/report.md",
+    "bytes": 1161,
+    "sha256": "95aa0a1875939fc087d778254c80fa0876c8dc1fce43f1ae08acf290ac2f56fd"
+  },
+  "branch": {
+    "ref": "refs/heads/codex/raycast-linux-baseline",
+    "commit": "6f1484fe6c08813a78d840037e58ec439841c09c",
+    "base": "fa963e2b82b3eb514c06f22fe56c174e57b4532c",
+    "stylesheetFix": "caec4e436578931575b6cac9ec8835293b6e1a1c",
+    "path": "/private/var/tmp/tockteam-linux-baseline-verification.noindex-ZpwEpq",
+    "deltaPaths": 3,
+    "aheadOfPublishedMain": 1,
+    "pushed": false
+  },
+  "receipts": {
+    "branch": {
+      "path": "/private/var/tmp/tockteam-linux-baseline-verification.noindex-ZpwEpq/verification-branch.json",
+      "bytes": 377,
+      "sha256": "f693516e70ef9d0368229bd1755c73dc503509b6e92d6b59344480032665fb76"
+    },
+    "first": {
+      "path": "/private/var/tmp/tockteam-linux-baseline-verification.noindex-ZpwEpq/container-terminal.json",
+      "bytes": 171,
+      "sha256": "edd1b0b2457b1f95c4eabcc5205ec180f790ecbfdbfbc966a360563748c81237"
+    },
+    "firstLog": {
+      "path": "/private/var/tmp/tockteam-linux-baseline-verification.noindex-ZpwEpq/linux-build.log",
+      "bytes": 488846,
+      "sha256": "478ac697f86f09707b5d0fa8b13e10aae4c64e1e4228724fd7d876e6b6f7266d"
+    },
+    "terminal": {
+      "path": "/private/var/tmp/tockteam-linux-baseline-verification.noindex-ZpwEpq/retry-container-terminal.json",
+      "bytes": 171,
+      "sha256": "4b932b70040c12dfb0c019d64be882af08b53ea0fdf698017a3bf4522ce6d5b2"
+    },
+    "verifiedLog": {
+      "path": "/private/var/tmp/tockteam-linux-baseline-verification.noindex-ZpwEpq/linux-build-retry.log",
+      "bytes": 38547,
+      "sha256": "de4dc41ed1a90f929d1bcf743f746cd4d8e1a75f1de966e1725d6d323162263d"
+    },
+    "ownedContainer": {
+      "path": "/private/var/tmp/tockteam-linux-baseline-verification.noindex-ZpwEpq/retry-container-owner.json",
+      "bytes": 420,
+      "sha256": "42f468f115c97779e17089898a03574db542c4b8db7f0483c868b5b1f30ef419"
+    },
+    "cleanup": {
+      "path": "/private/var/tmp/tockteam-linux-baseline-verification.noindex-ZpwEpq/linux-cleanup.json",
+      "bytes": 200,
+      "sha256": "66ea8ed262ec652026b6581d4b92a5e29efcdcb0c97fab802c4b53387bed04d8"
+    }
+  },
+  "verification": {
+    "platform": "linux/x64",
+    "containerDistribution": "Debian bookworm",
+    "node": "24.22.3",
+    "pnpm": "11.21.0",
+    "workspaceProjects": 22,
+    "sourceBuildFiles": 203,
+    "launcherAssets": 66,
+    "packageTests": 16,
+    "stylesheetTests": 4,
+    "frozenInstallPassed": true,
+    "nestedWorkspaceInstalled": false
+  },
+  "workflow": {
+    "id": 360984583,
+    "previousFailedRun": 47980691363,
+    "ref": "codex/raycast-linux-baseline",
+    "inputs": {
+      "bootstrap_linux_prior": true
+    }
+  },
+  "branchPublished": false,
+  "hostedDebianBaselineVerified": false,
+  "rollbackVerified": false,
+  "openItems": 18,
+  "wholeGoalComplete": false
+}

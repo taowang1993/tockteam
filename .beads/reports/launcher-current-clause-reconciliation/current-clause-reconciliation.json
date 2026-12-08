@@ -8235,6 +8235,38 @@
       ],
       "observation": "The published bootstrap failed at stylesheet resolution. Both corrections and the isolated 66-asset source build passed locally.",
       "limit": "No hosted package, rollback or current signed release evidence was produced by this attempt."
+    },
+    "local-linux-baseline-source-build": {
+      "clauses": [
+        128,
+        129
+      ],
+      "sourceRevision": "6f1484fe6c08813a78d840037e58ec439841c09c",
+      "tier": "clean-linux-source-build",
+      "status": "verified-local",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-linux-baseline-branch/proof.json",
+        "bytes": 3035,
+        "sha256": "3427d7d680afaa1b064a5300b3de2ec76ff97937f14c4098291293bc28cdf4b0"
+      },
+      "observation": "The one-commit baseline branch built in an isolated Linux x64 container after a frozen dependency install.",
+      "limit": "The hosted Debian baseline and installed rollback are pending."
+    },
+    "current-1b-paste-native-file-continuity": {
+      "clauses": [
+        41,
+        78
+      ],
+      "sourceRevision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+      "tier": "signed-file-continuity",
+      "status": "verified-narrow",
+      "receipt": {
+        "path": ".beads/reports/2026-12-08-raycast-signed-paste-continuity/proof.json",
+        "bytes": 4857,
+        "sha256": "ddfa24ff9c3f6923ca2eaffeca78f4b680a4ec408141da54f3563ff11a00d73f"
+      },
+      "observation": "Both signed Paste files match the inputs from the successful November 19 Mac receiver run.",
+      "limit": "Shared routing changed and signed 1bcea8cf still needs its own end-to-end Paste receipt."
     }
   },
   "clauses": [
@@ -11143,7 +11175,8 @@
         "signed-bundled-translate-copy-78aa",
         "current-8d52-external-selection-paste-preflight",
         "current-29422-selection-paste-file-readiness",
-        "current-1b-selection-paste-file-readiness"
+        "current-1b-selection-paste-file-readiness",
+        "current-1b-paste-native-file-continuity"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -13874,7 +13907,8 @@
         "signed-bundled-translate-copy-78aa",
         "current-8d52-external-selection-paste-preflight",
         "current-29422-selection-paste-file-readiness",
-        "current-1b-selection-paste-file-readiness"
+        "current-1b-selection-paste-file-readiness",
+        "current-1b-paste-native-file-continuity"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18125,7 +18159,8 @@
         "current-d7d9-release-acceptance-index",
         "current-artwork-warning-release-readback",
         "tagged-mac-distribution-workflow-configuration",
-        "hosted-linux-bootstrap-build-correction"
+        "hosted-linux-bootstrap-build-correction",
+        "local-linux-baseline-source-build"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
@@ -18240,7 +18275,8 @@
         "current-artwork-warning-installed-matrix",
         "current-artwork-warning-release-readback",
         "tagged-release-complete-installed-evidence-gate",
-        "hosted-linux-bootstrap-build-correction"
+        "hosted-linux-bootstrap-build-correction",
+        "local-linux-baseline-source-build"
       ],
       "exclusion": false,
       "requirementAcceptance": "full-acceptance-unverified",
