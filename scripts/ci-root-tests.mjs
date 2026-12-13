@@ -44,19 +44,23 @@ const posixOnly = new Set([
   'tocktutor-graph-prepare-copy', 'tocktutor-graph-runtime-copy',
   'tocktutor-main-display-proof', 'tocktutor-native-flow-proof',
   'trusted-raycast-kaomoji-runtime', 'trusted-raycast-paste-compat',
+  'user-raycast-build-ipc', 'user-raycast-clipboard-write-api', 'user-raycast-paste-api',
+  'user-raycast-detail-api', 'user-raycast-menu-api', 'user-raycast-file-icon-channel',
 ])
 
 function supportsWindows(name) {
   if (posixOnly.has(name)) return false
   if (name.startsWith('user-raycast-')) {
     // User extension installation and child supervision require POSIX.
-    return name.endsWith('-contract') || name.endsWith('-renderer')
+    return /-(?:api|channel|contract|document|ipc|preload|renderer|view)$/u.test(name)
+      || /^user-raycast-svg(?:-(?:color|declarations|font-values|geometry|model|path|prolog|style|values))?$/u.test(name)
+      || /^user-raycast-(?:calendar|date-expression|date-suggestions|menu-action-keys|menu-projection|finder-selection-reader)$/u.test(name)
       || name === 'user-raycast-selected-text' || name === 'user-raycast-selected-text-lease'
       || name === 'user-raycast-window-launcher' || name === 'user-raycast-hud-launcher'
   }
   if (name.startsWith('raycast-')) {
     // Signed app proof scenarios use private Mac installation and profile roots.
-    return /^(?:raycast-(?:compatibility-matrix|action-panel-image-visibility|proof-waits|native-(?:svg-)?artwork-(?:fixtures|pixels)))$/u.test(name)
+    return /^raycast-(?:compatibility-matrix|action-panel-image-visibility|proof-waits|system-url-delivery-mode|icon-editor-proof-interactions|native-(?:svg-)?artwork-(?:fixtures|pixels))$/u.test(name)
   }
   return true
 }

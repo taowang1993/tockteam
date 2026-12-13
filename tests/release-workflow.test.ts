@@ -82,6 +82,9 @@ test('every root test has a CI host, including native Cache and the staged Graph
     assert.ok(suite.includes('user-raycast-selected-text.test.ts'))
     assert.ok(suite.includes('launcher-file-search.test.ts'))
     assert.ok(suite.includes('launcher-result-images-renderer.test.ts'))
+    for (const file of ['user-raycast-toast-api', 'user-raycast-window-channel', 'user-raycast-form-ipc', 'user-raycast-svg-model', 'user-raycast-date-expression', 'user-raycast-finder-selection-reader', 'raycast-system-url-delivery-mode']) {
+      assert.ok(suite.includes(file + '.test.ts'), file)
+    }
     for (const file of staged) assert.equal(suite.includes(file), false)
     for (const file of ['raycast-owned-preference-picker-preparation', 'raycast-preference-picker-prelaunch', 'raycast-preference-picker-stage-lifecycle', 'user-raycast-main-display-proof', 'user-raycast-native-interaction-proof']) {
       assert.equal(suite.includes(file + '.test.ts'), suite === arm || suite === intel, file)
