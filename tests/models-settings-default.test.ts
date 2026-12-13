@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
-import { linkSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { linkSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -10,9 +10,10 @@ import { Script } from 'node:vm'
 import { prioritizeOpenRouterModelsSettings } from '../scripts/models-settings-default.mjs'
 
 const repository = join(dirname(fileURLToPath(import.meta.url)), '..')
-const store = join(repository, 'node_modules', '.pnpm')
-const installed = join(store, readdirSync(store).find(name => name.startsWith('@deepseek-ai+dsh-client-ui-settings-models@0.1.2-rc.1_'))!, 'node_modules', '@deepseek-ai', 'dsh-client-ui-settings-models')
+// pnpm shortens virtual-store names on Windows. Use the hoisted package link.
+const installed = join(repository, 'node_modules', '.pnpm', 'node_modules', '@deepseek-ai', 'dsh-client-ui-settings-models')
 const manifest = readFileSync(join(installed, 'package.json'), 'utf8')
+assert.equal(JSON.parse(manifest).version, '0.1.2-rc.1')
 const original = readFileSync(join(installed, 'lib', 'client.js'), 'utf8')
 const originalDigest = createHash('sha256').update(original).digest('hex')
 
