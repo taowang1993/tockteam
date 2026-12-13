@@ -136,7 +136,7 @@ test('completed user-driven command switches do not accumulate a permanent start
   await f.open(); let current = await f.ready(); const seen = new Set([current.sessionId])
   for (let index = 0; index < 10; index++) {
     await f.owner.send({ webContentsId: 61 }, { sessionId: current.sessionId, revision: current.revision, eventId: 'action-0', kind: 'action' })
-    current = await f.wait(message => message.type === 'ready' && !seen.has(message.sessionId)); seen.add(current.sessionId)
+    current = await f.wait(message => message.type === 'ready' && !seen.has(message.sessionId), false, 15_000); seen.add(current.sessionId)
     assert.equal(f.owner.liveCommandCount, 1)
   }
   assert.equal(seen.size, 11); assert.equal(f.managers.length, 11); assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
@@ -144,7 +144,7 @@ test('completed user-driven command switches do not accumulate a permanent start
 
 test('unresolved real ESM startup handoffs retain a finite pending-transaction bound', { timeout: 60_000 }, async t => {
   const f = await commandOwnerFixture(t, { module: `let limited=false;try{await api.launchCommand({name:'source',type:api.LaunchType.UserInitiated})}catch(error){if(error.message!=='Command launching is busy. Try again.')throw error;limited=true}export default async function(){if(!limited)throw Error('Retired caller resumed');await api.updateCommandMetadata({subtitle:'Startup Chain Limited'})}` }, 'no-view')
-  await f.open(); await f.wait(message => message.type === 'metadata' && message.subtitle === 'Startup Chain Limited')
+  await f.open(); await f.wait(message => message.type === 'metadata' && message.subtitle === 'Startup Chain Limited', false, 30_000)
   assert.equal(f.managers.length, 8); assert.ok(f.owner.liveCommandCount <= 2); await f.owner.close(); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
 })
 

@@ -19,7 +19,7 @@ function targetInstall(root: string, module?: string, mode: 'view' | 'no-view' =
   return { directory, install, selected }
 }
 
-test('an actual separately approved target starts only after exact Host permission and uses its own environment and private state', { timeout: 20000 }, async t => {
+test('an actual separately approved target starts only after exact Host permission and uses its own environment and private state', { timeout: 45_000 }, async t => {
   let target: ReturnType<typeof targetInstall> | undefined
   const permissions: UserRaycastCommandLaunchApproval[] = [], namespaces: unknown[] = []
   const f = await commandOwnerFixture(t, source, 'view', {
@@ -32,7 +32,7 @@ test('an actual separately approved target starts only after exact Host permissi
   f.holdApplications(() => { lookup.resolve(); return release.promise }); t.after(() => release.resolve([]))
   await f.open(); const initial = await f.ready(), sourcePid = f.managers[0]!.childPid
   await f.invoke('Launch Other Extension')
-  const acknowledged = await f.wait(message => message.type === 'metadata' && message.command === 'source')
+  const acknowledged = await f.wait(message => message.type === 'metadata' && message.command === 'source', false, 15_000)
   assert.equal(acknowledged.subtitle, 'Source Acknowledged', acknowledged.subtitle ?? undefined)
   await lookup.promise
   assert.equal(f.owner.liveCommandCount, 2); assert.equal(f.managers[0]!.childPid, sourcePid)
@@ -41,7 +41,7 @@ test('an actual separately approved target starts only after exact Host permissi
   assert.equal(permissions[0]!.source.extensionId, f.selected.extensionId); assert.equal(permissions[0]!.source.digest, f.selected.digest); assert.equal(permissions[0]!.source.sessionId, initial.sessionId)
   assert.equal(permissions[0]!.target.extensionId, target.selected.extensionId); assert.equal(permissions[0]!.target.digest, target.selected.digest); assert.equal(permissions[0]!.target.title, 'External Target')
   assert.ok(!JSON.stringify(permissions).includes(f.root)); assert.ok(!JSON.stringify(permissions).includes('Target 文')); assert.ok(Object.isFrozen(permissions[0]!) && Object.isFrozen(permissions[0]!.source) && Object.isFrozen(permissions[0]!.target))
-  release.resolve([]); await f.wait(message => message.type === 'metadata' && message.extensionId === 'other-extension' && message.subtitle === 'Target Finished')
+  release.resolve([]); await f.wait(message => message.type === 'metadata' && message.extensionId === 'other-extension' && message.subtitle === 'Target Finished', false, 15_000)
   assert.equal((await f.waitRuntime(message => message.type === 'outcome' && message.extensionId === 'other-extension' && message.eventId === 'run')).succeeded, true)
   const typed = JSON.parse(readFileSync(target.install.statePath(target.selected.extensionId) + '.local-storage.v1.json', 'utf8')); assert.equal(typed.values['Target Private'], 'Owned Target')
   assert.equal(readFileSync(sourceState, 'utf8'), '{"Source Private":"Keep Source Bytes"}')

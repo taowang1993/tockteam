@@ -116,6 +116,8 @@ test('Mac CPU, native compiler and SQLite recovery probes run alone without drop
     assert.ok(isolated.includes('user-raycast-menu-build.test.ts'))
     assert.ok(isolated.includes('user-raycast-roster-benchmark.test.ts'))
     assert.ok(isolated.includes('user-raycast-clipboard-write-native.test.ts'))
+    assert.ok(isolated.includes('user-raycast-command-owner-runtime.test.ts'))
+    assert.ok(isolated.includes('user-raycast-cross-command.test.ts'))
     assert.equal(isolated.includes('user-raycast-durable-cache.test.ts'), arch === 'arm64')
   }
 })
