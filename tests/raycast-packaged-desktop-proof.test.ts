@@ -1,3 +1,4 @@
+import { proofCliOptions } from './fixtures/raycast-proof-cli.ts'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { chmodSync, existsSync, linkSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
@@ -932,7 +933,7 @@ test('packaged icon editor proof admits a direct signed app or one disposable in
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const proof = join(root, 'result.json')
   const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--icon-editor-only', ...args, '--package-proof=' + proof], { encoding: 'utf8', timeout: 5000 })
+    '--main-display-authorized', '--icon-editor-only', ...args, '--package-proof=' + proof], proofCliOptions)
   const assertReadsMissingProof = (result: ReturnType<typeof run>) => {
     assert.equal(result.status, 1)
     assert.match(result.stderr, /ENOENT/u)
@@ -959,7 +960,7 @@ test('packaged saved menu restore refuses disposable installation before reading
   if (process.platform !== 'darwin') return
   const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
     '--main-display-authorized', '--saved-menu-restore-only', '--disposable-installed',
-    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+    '--package-proof=/absent/result.json'], proofCliOptions)
   assert.equal(result.status, 1)
   assert.match(result.stderr, /requires the direct private signed app/u)
 })
@@ -972,7 +973,7 @@ test('packaged background refresh admits a direct signed app or one disposable i
   if (process.platform !== 'darwin') return
   const run = (...flags: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
     '--main-display-authorized', '--background-refresh-only', '--package-proof=/absent/result.json', ...flags],
-  { encoding: 'utf8', timeout: 5000 })
+  proofCliOptions)
   for (const result of [run(), run('--disposable-installed', '--single-install')]) {
     assert.equal(result.status, 1)
     assert.match(result.stderr, /Require a private package proof/u)
@@ -1004,7 +1005,7 @@ test('packaged owned window close admits a direct signed app or one disposable i
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const proof = join(root, 'result.json')
   const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--owned-window-close-only', ...args, '--package-proof=' + proof], { encoding: 'utf8', timeout: 5000 })
+    '--main-display-authorized', '--owned-window-close-only', ...args, '--package-proof=' + proof], proofCliOptions)
 
   for (const result of [run(), run('--disposable-installed', '--single-install')]) {
     assert.equal(result.status, 1)
@@ -1024,7 +1025,7 @@ test('packaged command preferences requires one disposable installation and an e
   if (process.platform !== 'darwin') return
   for (const flags of [[], ['--disposable-installed']]) {
     const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-      '--main-display-authorized', '--command-preferences-only', ...flags, '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+      '--main-display-authorized', '--command-preferences-only', ...flags, '--package-proof=/absent/result.json'], proofCliOptions)
     assert.equal(result.status, 1)
     assert.match(result.stderr, /Command preferences requires --disposable-installed and --single-install/u)
     assert.doesNotMatch(result.stderr, /ENOENT|\/absent\/result\.json/u)
@@ -1039,7 +1040,7 @@ test('packaged install approval selects an exclusive direct signed proof scene',
   if (process.platform !== 'darwin') return
   const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
     '--main-display-authorized', '--install-approval-only', '--disposable-installed',
-    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+    '--package-proof=/absent/result.json'], proofCliOptions)
   assert.equal(result.status, 1)
   assert.match(result.stderr, /requires the direct private signed app/u)
 })
@@ -1050,7 +1051,7 @@ test('packaged collection viewport requires an exclusive direct signed proof sce
   if (process.platform !== 'darwin') return
   const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
     '--main-display-authorized', '--collection-viewport-only', '--disposable-installed',
-    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+    '--package-proof=/absent/result.json'], proofCliOptions)
   assert.equal(result.status, 1)
   assert.match(result.stderr, /requires the direct private signed app/u)
   assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
@@ -1062,7 +1063,7 @@ test('packaged window options select an exclusive signed scene with a single-ins
   if (process.platform !== 'darwin') return
   const run = (...flags: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
     '--main-display-authorized', '--owned-window-options-only', '--package-proof=/absent/result.json', ...flags],
-    { encoding: 'utf8', timeout: 5000 })
+    proofCliOptions)
   for (const result of [run(), run('--disposable-installed', '--single-install')]) {
     assert.equal(result.status, 1)
     assert.match(result.stderr, /Require a private package proof/u)
@@ -1094,7 +1095,7 @@ test('packaged collection grid accepts an exclusive signed app or one disposable
   if (process.platform !== 'darwin') return
   const run = (scene: string, ...flags: string[]) => spawnSync(process.execPath,
     [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), '--main-display-authorized', scene,
-      '--package-proof=/absent/result.json', ...flags], { encoding: 'utf8', timeout: 5000 })
+      '--package-proof=/absent/result.json', ...flags], proofCliOptions)
   const grid = '--collection-grid-only', disposable = '--disposable-installed', single = '--single-install'
   for (const result of [run(grid), run(grid, disposable, single)]) {
     assert.equal(result.status, 1)
@@ -1116,7 +1117,7 @@ test('packaged Grid artwork selects a dedicated direct signed proof for its seal
   const run = (...flags: string[]) => spawnSync(process.execPath,
     [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'), '--main-display-authorized',
       '--collection-grid-artwork-source=/absent/fixture', '--package-proof=/absent/result.json', ...flags],
-    { encoding: 'utf8', timeout: 5000 })
+    proofCliOptions)
   const direct = run()
   assert.equal(direct.status, 1)
   assert.match(direct.stderr, /Require a private package proof/u)
@@ -1151,7 +1152,7 @@ test('packaged search fallbacks select one exclusive signed private scene', () =
   if (process.platform !== 'darwin') return
   const run = (...flags: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
     '--main-display-authorized', '--search-fallbacks-only', '--package-proof=/absent/result.json', ...flags],
-    { encoding: 'utf8', timeout: 5000 })
+    proofCliOptions)
   const multiple = run('--disposable-installed')
   assert.equal(multiple.status, 1)
   assert.match(multiple.stderr, /Search fallbacks disposable installation requires --single-install/u)
@@ -1171,7 +1172,7 @@ test('packaged command nicknames admit a direct signed app or one disposable ins
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const proof = join(root, 'result.json')
   const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--command-nicknames-only', ...args, '--package-proof=' + proof], { encoding: 'utf8', timeout: 5000 })
+    '--main-display-authorized', '--command-nicknames-only', ...args, '--package-proof=' + proof], proofCliOptions)
   const assertReadsMissingProof = (result: ReturnType<typeof run>) => {
     assert.equal(result.status, 1)
     assert.match(result.stderr, /ENOENT/u)
@@ -1195,7 +1196,7 @@ test('packaged command visibility and order admit a direct signed app or one dis
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const proof = join(root, 'result.json')
   const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--command-visibility-only', ...args, '--package-proof=' + proof], { encoding: 'utf8', timeout: 5000 })
+    '--main-display-authorized', '--command-visibility-only', ...args, '--package-proof=' + proof], proofCliOptions)
   const assertReadsMissingProof = (result: ReturnType<typeof run>) => {
     assert.equal(result.status, 1)
     assert.match(result.stderr, /ENOENT/u)
@@ -1232,7 +1233,7 @@ test('packaged Detail requires an exclusive direct signed proof scene', () => {
   if (process.platform !== 'darwin') return
   const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
     '--main-display-authorized', '--detail-only', '--disposable-installed', '--single-install',
-    '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+    '--package-proof=/absent/result.json'], proofCliOptions)
   assert.equal(result.status, 1)
   assert.match(result.stderr, /requires the direct private signed app/u)
   assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
@@ -1245,7 +1246,7 @@ test('packaged Detail Media accepts a direct signed app or one disposable instal
   }
   if (process.platform !== 'darwin') return
   const run = (...flags: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--detail-media-only', '--package-proof=/absent/result.json', ...flags], { encoding: 'utf8', timeout: 5000 })
+    '--main-display-authorized', '--detail-media-only', '--package-proof=/absent/result.json', ...flags], proofCliOptions)
   for (const result of [run(), run('--disposable-installed', '--single-install')]) {
     assert.equal(result.status, 1)
     assert.match(result.stderr, /Require a private package proof/u)
@@ -1264,7 +1265,7 @@ test('packaged no-view lifecycle selects one exclusive signed private scene', ()
   if (process.platform !== 'darwin') return
   const run = (...flags: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
     '--main-display-authorized', '--no-view-lifecycle-only', '--package-proof=/absent/result.json', ...flags],
-  { encoding: 'utf8', timeout: 5000 })
+  proofCliOptions)
   const multiple = run('--disposable-installed')
   assert.equal(multiple.status, 1)
   assert.match(multiple.stderr, /No-view lifecycle disposable installation requires --single-install/u)
@@ -1281,7 +1282,7 @@ test('packaged bundled installed scene is exclusive and requires disposable sing
   }
   if (process.platform !== 'darwin') return
   const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--bundled-installed-only', '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+    '--main-display-authorized', '--bundled-installed-only', '--package-proof=/absent/result.json'], proofCliOptions)
   assert.equal(result.status, 1)
   assert.match(result.stderr, /requires --disposable-installed and --single-install/u)
 })
@@ -1349,7 +1350,7 @@ test('packaged reviewed installed view is an exclusive scene', () => {
 test('packaged reviewed installed view flags are gated before package access', () => {
   if (process.platform !== 'darwin') return
   const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', ...args, '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+    '--main-display-authorized', ...args, '--package-proof=/absent/result.json'], proofCliOptions)
   const assertRefusedBeforePackage = (args: string[], message: RegExp) => {
     const result = run(...args)
     assert.equal(result.status, 1)
@@ -1377,7 +1378,7 @@ test('packaged reviewed installed guard scene is exclusive', () => {
 test('packaged reviewed installed guard flags require disposable single-install and runtime approval', () => {
   if (process.platform !== 'darwin') return
   const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', ...args, '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+    '--main-display-authorized', ...args, '--package-proof=/absent/result.json'], proofCliOptions)
   const assertRefusedBeforePackage = (args: string[], message: RegExp) => {
     const result = run(...args)
     assert.equal(result.status, 1)
@@ -1407,7 +1408,7 @@ test('packaged reviewed installed color menu scene is exclusive', () => {
 test('packaged reviewed installed color menu flags require disposable single-install and runtime approval', () => {
   if (process.platform !== 'darwin') return
   const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', ...args, '--package-proof=/absent/result.json'], { encoding: 'utf8', timeout: 5000 })
+    '--main-display-authorized', ...args, '--package-proof=/absent/result.json'], proofCliOptions)
   const assertRefusedBeforePackage = (args: string[], message: RegExp) => {
     const result = run(...args)
     assert.equal(result.status, 1)
@@ -1437,7 +1438,7 @@ test('packaged Notion default proof requires an exclusive approved scene and its
   const display = '--main-display-authorized', approved = '--reviewed-runtime-approved'
   const refuse = (args: string[], reason: RegExp) => {
     const result = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-      '--reviewed-installed-notion-default-only', '--package-proof=/absent/result.json', ...args], { encoding: 'utf8', timeout: 5000 })
+      '--reviewed-installed-notion-default-only', '--package-proof=/absent/result.json', ...args], proofCliOptions)
     assert.equal(result.status, 1)
     assert.match(result.stderr, reason)
     assert.doesNotMatch(result.stderr, /ENOENT|absent\/result\.json/u)
@@ -1452,7 +1453,7 @@ test('packaged Notion default proof requires an exclusive approved scene and its
   assert.equal(existsSync(missing), false)
   const currentPackage = spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
     '--reviewed-installed-notion-default-only', display, approved, ...installed,
-    '--package-proof=' + missing, '--package-proof-sha256=' + current], { encoding: 'utf8', timeout: 5000 })
+    '--package-proof=' + missing, '--package-proof-sha256=' + current], proofCliOptions)
   assert.equal(currentPackage.status, 1)
   assert.match(currentPackage.stderr, /ENOENT/u)
 })
@@ -1563,7 +1564,7 @@ function assertCommandLinkInstallAdmission(scene: string, label: string): void {
   if (process.platform !== 'darwin') return
   const run = (...flags: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
     '--main-display-authorized', `--${scene}-only`, '--package-proof=/absent/result.json', ...flags],
-  { encoding: 'utf8', timeout: 5000 })
+  proofCliOptions)
   for (const result of [run(), run('--disposable-installed', '--single-install')]) {
     assert.equal(result.status, 1)
     assert.match(result.stderr, /Require a private package proof/u)
@@ -1628,7 +1629,7 @@ test('packaged SDK Toast Menu selects an exclusive scene and guards install mode
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const proof = join(root, 'result.json')
   const run = (...flags: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', '--sdk-toast-menu-only', ...flags, '--package-proof=' + proof], { encoding: 'utf8', timeout: 5000 })
+    '--main-display-authorized', '--sdk-toast-menu-only', ...flags, '--package-proof=' + proof], proofCliOptions)
   for (const flags of [[], ['--disposable-installed']]) {
     const result = run(...flags)
     assert.equal(result.status, 1)
@@ -1680,7 +1681,7 @@ for (const { title, label, scene, flag, otherScenes } of [
     const digest = createHash('sha256').update(unsigned).digest('hex')
     const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
       '--main-display-authorized', '--' + scene + '-only', '--package-proof=' + proof, '--package-proof-sha256=' + digest,
-      ...args], { encoding: 'utf8', timeout: 5000 })
+      ...args], proofCliOptions)
 
     for (const args of [[], ['--disposable-installed']]) {
       const result = run(...args)
@@ -1699,7 +1700,7 @@ test('packaged date appearance options are scoped, allowlisted, and admit a dire
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const proof = join(root, 'result.json')
   const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', ...args, '--package-proof=' + proof], { encoding: 'utf8', timeout: 5000 })
+    '--main-display-authorized', ...args, '--package-proof=' + proof], proofCliOptions)
   const assertReadsMissingProof = (result: ReturnType<typeof run>) => {
     assert.equal(result.status, 1)
     assert.match(result.stderr, /ENOENT/u)
@@ -1737,7 +1738,7 @@ test('packaged remaining date callbacks use the shared exclusive date scene admi
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const proof = join(root, 'result.json')
   const run = (...args: string[]) => spawnSync(process.execPath, [resolve(repo, 'scripts/raycast-packaged-desktop-proof.mjs'),
-    '--main-display-authorized', ...args, '--package-proof=' + proof], { encoding: 'utf8', timeout: 5000 })
+    '--main-display-authorized', ...args, '--package-proof=' + proof], proofCliOptions)
   const assertReadsMissingProof = (result: ReturnType<typeof run>) => {
     assert.equal(result.status, 1)
     assert.match(result.stderr, /ENOENT/u)

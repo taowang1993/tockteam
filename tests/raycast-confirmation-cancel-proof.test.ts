@@ -1,3 +1,4 @@
+import { proofCliOptions } from './fixtures/raycast-proof-cli.ts'
 import assert from 'node:assert/strict'
 import childProcess from 'node:child_process'
 import { mkdtempSync, mkdirSync, realpathSync, rmSync } from 'node:fs'
@@ -150,7 +151,7 @@ test('confirmation cancel CLI refuses invalid modes before reading a package', (
   const runner = fileURLToPath(new URL('../scripts/raycast-packaged-desktop-proof.mjs', import.meta.url))
   const run = (flags: string[]) => childProcess.spawnSync(process.execPath, [runner,
     '--main-display-authorized', '--owned-finder-confirmation-cancel-only', ...flags,
-    '--package-proof=/absent/confirmation-cancel-proof.json'], { encoding: 'utf8', timeout: 5000 })
+    '--package-proof=/absent/confirmation-cancel-proof.json'], proofCliOptions)
   for (const flags of [[], ['--detail-only']]) {
     const result = run(flags)
     assert.equal(result.status, 1)

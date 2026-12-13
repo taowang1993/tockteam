@@ -1,3 +1,4 @@
+import { proofCliOptions } from './fixtures/raycast-proof-cli.ts'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { spawnSync } from 'node:child_process'
@@ -28,7 +29,7 @@ test('Grid Color and SVG refuses disposable-install modes before reading a packa
     const result = spawnSync(process.execPath, [
       resolve(import.meta.dirname, '../scripts/raycast-packaged-desktop-proof.mjs'),
       '--main-display-authorized', '--collection-grid-color-svg-only', '--package-proof=/absent/result.json', ...flags,
-    ], { encoding: 'utf8', timeout: 5000 })
+    ], proofCliOptions)
     t.diagnostic(JSON.stringify({ status: result.status, signal: result.signal, flags }))
     assert.equal(result.status, 1)
     assert.match(result.stderr, /Grid Color and SVG requires the direct private signed app/u)

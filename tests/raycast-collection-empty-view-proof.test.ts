@@ -1,3 +1,4 @@
+import { proofCliOptions } from './fixtures/raycast-proof-cli.ts'
 import assert from 'node:assert/strict'
 import { after, test } from 'node:test'
 import { createHash } from 'node:crypto'
@@ -47,7 +48,7 @@ test('collection Empty View refuses disposable-install modes before reading a pa
     const result = spawnSync(process.execPath, [
       resolve(import.meta.dirname, '../scripts/raycast-packaged-desktop-proof.mjs'),
       '--main-display-authorized', '--collection-empty-view-only', '--package-proof=/absent/empty-view-proof.json', ...flags,
-    ], { encoding: 'utf8', timeout: 5000 })
+    ], proofCliOptions)
     t.diagnostic(JSON.stringify({ status: result.status, signal: result.signal, flags }))
     assert.equal(result.status, 1)
     assert.match(result.stderr, /Collection Empty View.*direct private signed app/u)

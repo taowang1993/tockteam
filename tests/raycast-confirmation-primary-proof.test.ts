@@ -1,3 +1,4 @@
+import { proofCliOptions } from './fixtures/raycast-proof-cli.ts'
 import assert from 'node:assert/strict'
 import childProcess from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -91,7 +92,7 @@ test('confirmation primary CLI refuses invalid modes before reading a package', 
   const runner = fileURLToPath(new URL('../scripts/raycast-packaged-desktop-proof.mjs', import.meta.url))
   const run = (flags: string[]) => childProcess.spawnSync(process.execPath, [runner,
     '--main-display-authorized', '--owned-finder-confirmation-primary-only', ...flags,
-    '--package-proof=/absent/confirmation-primary-proof.json'], { encoding: 'utf8', timeout: 5000 })
+    '--package-proof=/absent/confirmation-primary-proof.json'], proofCliOptions)
 
   for (const flags of [[], ['--detail-only']]) {
     const result = run(flags)

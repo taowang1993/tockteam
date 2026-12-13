@@ -1,3 +1,4 @@
+import { proofCliOptions } from './fixtures/raycast-proof-cli.ts'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { spawnSync } from 'node:child_process'
@@ -41,7 +42,7 @@ test('installed collection choices require both installation guards before readi
     const result = spawnSync(process.execPath, [
       resolve(import.meta.dirname, '../scripts/raycast-packaged-desktop-proof.mjs'),
       '--main-display-authorized', '--collection-choices-only', '--package-proof=/absent/result.json', ...flags,
-    ], { encoding: 'utf8', timeout: 5000 })
+    ], proofCliOptions)
     t.diagnostic(JSON.stringify({ pid: result.pid, status: result.status, signal: result.signal, flags }))
     assert.equal(result.status, 1)
     assert.match(result.stderr, flags.includes('--single-install')

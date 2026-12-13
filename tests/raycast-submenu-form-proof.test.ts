@@ -1,3 +1,4 @@
+import { proofCliOptions } from './fixtures/raycast-proof-cli.ts'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { spawnSync } from 'node:child_process'
@@ -23,7 +24,7 @@ test('installed submenu/Form proof refuses missing installation guards before re
     const result = spawnSync(process.execPath, [
       resolve(import.meta.dirname, '../scripts/raycast-packaged-desktop-proof.mjs'),
       '--main-display-authorized', '--submenu-form-only', '--package-proof=/absent/result.json', ...flags,
-    ], { encoding: 'utf8', timeout: 5000 })
+    ], proofCliOptions)
     assert.equal(result.status, 1)
     assert.match(result.stderr, /Submenu and Form verification requires --disposable-installed and --single-install/u)
     assert.doesNotMatch(result.stderr, /ENOENT|Require a private package proof/u)
