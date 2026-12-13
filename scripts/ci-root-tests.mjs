@@ -27,7 +27,7 @@ const macOnly = new Set([
 const posixOnly = new Set([
   'desktop-package-notices', 'keyboard-session-launch-contract',
   'launcher-command-removal-display', 'launcher-command-shortcut-intents',
-  'launcher-command-shortcut-settings-lifecycle', 'launcher-command-transport',
+  'launcher-command-shortcut-roundtrip', 'launcher-command-shortcut-settings-lifecycle', 'launcher-command-transport',
   'launcher-extension-recovery-publication', 'launcher-fallback-persistence',
   'launcher-owned-application-open-proof-mode', 'launcher-owned-clipboard-proof-mode',
   'launcher-packaged-smoke.preference-pickers',

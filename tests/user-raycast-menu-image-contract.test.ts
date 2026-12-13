@@ -82,7 +82,13 @@ test('saved menu codec roundtrips structured icons, keeps legacy version-one rec
   const root = mkdtempSync(join(tmpdir(), 'tockteam-menu-image-contract-')), stateDirectory = join(root, 'state')
   mkdirSync(stateDirectory, { mode: 0o700 })
   t.after(() => { rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false) })
-  const store = createUserRaycastMenuState(join(stateDirectory, 'menu.json'), 'image-fixture')
+  const open = () => createUserRaycastMenuState(join(stateDirectory, 'menu.json'), 'image-fixture')
+  if (process.platform === 'win32') {
+    assert.throws(open, /Saved menu state is unavailable/)
+    assert.equal(existsSync(join(stateDirectory, 'menu.json')), false)
+    return
+  }
+  const store = open()
   const digest = 'a'.repeat(64), legacyDigest = 'b'.repeat(64)
   const structured = { command: 'menu', digest, launch: { launchType: 'userInitiated' as const, arguments: {} }, button: {
     title: 'Structured', tooltip: 'Tip', icon: '', iconLight: fileIconPNG, iconDark: fileIconPNG,
