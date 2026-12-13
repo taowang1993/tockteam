@@ -42,5 +42,9 @@ test('an explicit SDK date reset clears an invalid unacknowledged native draft e
  })
  await wait(()=>Boolean(document.querySelector('[data-user-raycast-action="open"]')));document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click();await wait(()=>Boolean(document.querySelector('input[aria-label="Day"]')))
  const day=document.querySelector<HTMLInputElement>('input[aria-label="Day"]')!,expression=document.querySelector<HTMLInputElement>('input[aria-label="Day Date Expression"]')!;document.querySelector<HTMLButtonElement>('[aria-label="Show Calendar for Day"]')!.click();assert.equal(document.activeElement,expression);day.focus();assert.equal(day.value,'2026-10-02');day.value='2026-11-02';day.dispatchEvent(new dom.window.Event('input',{bubbles:true}));await wait(()=>day.getAttribute('aria-invalid')==='true');assert.equal(day.value,'2026-11-02')
- document.querySelector<HTMLButtonElement>('form button[aria-label="Reset Date"]')!.click();try{await wait(()=>day.value==='2026-10-02')}catch{assert.equal(day.value,'2026-10-02','Explicit SDK reset must overwrite the rejected native draft')};assert.equal(day.getAttribute('aria-invalid'),'false');assert.equal(document.activeElement,expression);assert.equal(errors.length,0)
+ document.querySelector<HTMLButtonElement>('form button[aria-label="Reset Date"]')!.click()
+ // The child can publish reset and focus in separate view updates.
+ await wait(() => day.value === '2026-10-02' && document.activeElement === expression)
+ assert.equal(day.getAttribute('aria-invalid'), 'false')
+ assert.equal(errors.length, 0)
 })
