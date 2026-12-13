@@ -28,6 +28,15 @@ test('public internal open rejects malformed or other owned schemes before an in
   assert.equal(calls, 0)
 })
 
+test('internal links reject an application before reading its name or resolving a host path', async () => {
+  let reads = 0, calls = 0
+  api.configureCompatibility({ ...base, openInternalLink: () => { calls++ } })
+  const application = { get name() { reads++; return 'Fixture' }, get path() { reads++; return '/Applications/Fixture.app' } }
+  await assert.rejects(api.open('raycast://', application), /cannot choose an application/)
+  assert.equal(reads, 0)
+  assert.equal(calls, 0)
+})
+
 test('invalid internal providers do not execute accessors or replace the current provider', async () => {
   let calls = 0, reads = 0
   api.configureCompatibility({ ...base, openInternalLink: () => { calls++ } })

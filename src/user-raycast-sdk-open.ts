@@ -21,13 +21,13 @@ function applicationSelection(application: unknown): UserRaycastApplication {
 
 /** Internal aliases never reach the operating system's URL handler or an explicit application. */
 export async function openUserRaycastSdkTarget(target: string, application: unknown, native: (request: OpenEffect) => Promise<void>, internal: (url: string) => Promise<void>): Promise<void> {
-  const selected = application === undefined ? undefined : applicationSelection(application)
   if (typeof target !== 'string' || !target || target.length > 4096 || !target.isWellFormed() || target.includes('\0') || Buffer.byteLength(target) > 4096) throw new Error('Only bounded HTTP(S) browser or local filesystem targets are supported')
   if (isUserRaycastInternalLink(target)) {
-    if (selected) throw Error('Internal command links cannot choose an application')
+    if (application !== undefined) throw Error('Internal command links cannot choose an application')
     parseUserRaycastInternalLink(target)
     return internal(target)
   }
+  const selected = application === undefined ? undefined : applicationSelection(application)
   if (isUserRaycastWebUrl(target)) return native(selected ? { kind: 'openApplication', target: new URL(target).href, application: selected } : { kind: 'openWeb', url: new URL(target).href })
   if (/^\s*[a-z][a-z\d+.-]*:/i.test(target) && !/^file:/i.test(target)) throw new Error('Only bounded HTTP(S) browser or local filesystem targets are supported')
   let value: string = target
