@@ -10,6 +10,8 @@ test('startup feedback is bounded by message count while accepted messages keep 
   try {
     await f.open()
     await f.wait(message => message.type === 'metadata' && message.command === 'source')
+    // A startup promise confirms queue admission. Delivery follows the first ready render.
+    await f.wait(message => message.type === 'toast' && message.title === 'Queued 31')
     const accepted = f.messages.filter(message => message.type === 'toast')
     assert.equal(accepted.length, 32)
     assert.deepEqual(accepted.map(message => message.title), Array.from({ length: 32 }, (_, i) => `Queued ${i}`))
@@ -23,9 +25,10 @@ test('Unicode startup payloads hit the byte bound before the queue reaches its i
   try {
     await f.open()
     const metadata = await f.wait(message => message.type === 'metadata' && message.command === 'source')
-    const accepted = f.messages.filter(message => message.type === 'toast')
     const count = Number(metadata.subtitle)
     assert.ok(count > 0 && count < 16, `accepted ${count} of 16 messages before exceeding the byte bound`)
+    await f.wait(message => message.type === 'toast' && message.title === `界${count - 1}`)
+    const accepted = f.messages.filter(message => message.type === 'toast')
     assert.equal(accepted.length, count)
     assert.ok(accepted.every(message => message.message?.startsWith('界') === true))
     assert.equal(f.nativeCalls(), 0)
@@ -38,6 +41,7 @@ test('invalid feedback rejects locally and a later valid startup message still a
     await f.open()
     const metadata = await f.wait(message => message.type === 'metadata' && message.command === 'source')
     assert.equal(metadata.subtitle, '3')
+    await f.wait(message => message.type === 'toast' && message.title === 'Healthy After Invalid')
     assert.deepEqual(f.messages.filter(message => message.type === 'toast').map(message => message.title), ['Healthy After Invalid'])
     assert.equal(f.nativeCalls(), 0)
   } finally { await f.owner.close() }
