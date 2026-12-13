@@ -18,7 +18,16 @@ const macOnly = new Set([
   'raycast-grid-color-svg-proof', 'raycast-native-owner-proof', 'raycast-native-quit-proof',
   'raycast-owned-application-open-runtime', 'raycast-owned-application-open-installation',
   'raycast-owned-external-effects-proof', 'raycast-owned-workbench-effects-proof',
+  // These require the canonical /private/tmp proof directory or the native Mac menu.
+  'raycast-owned-preference-picker-preparation', 'raycast-preference-picker-prelaunch',
+  'raycast-preference-picker-stage-lifecycle', 'user-raycast-main-display-proof',
+  'user-raycast-native-interaction-proof',
   'tocktutor-installed-proof', 'user-raycast-application-open',
+])
+
+// Runtime smoke builds and stages the pinned DSH theme before running these checks.
+const stagedRuntime = new Set([
+  'tocktutor-graph-validation-contrast', 'user-raycast-detail-proof', 'user-raycast-detail-markdown-proof',
 ])
 
 // These use POSIX file modes, no-follow directories, process groups or Unix
@@ -56,8 +65,7 @@ export function rootTestFiles(platform, arch) {
   return readdirSync(new URL('../tests/', import.meta.url)).filter(file => {
     if (!file.endsWith('.test.ts')) return false
     const name = file.slice(0, -'.test.ts'.length)
-    // Runs separately against the staged theme under Xvfb in Runtime smoke.
-    if (name === 'tocktutor-graph-validation-contrast') return false
+    if (stagedRuntime.has(name)) return false
     if (packagedCache.has(name)) return platform === 'darwin' && arch === 'arm64'
     if (macOnly.has(name)) return platform === 'darwin'
     return platform !== 'win32' || supportsWindows(name)

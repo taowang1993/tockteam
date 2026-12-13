@@ -205,6 +205,9 @@ jobs:
       - name: Stage the pinned runtime
         run: pnpm run stage:dsh
 
+      - name: Check Detail previews against the staged theme
+        run: node --test tests/user-raycast-detail-proof.test.ts tests/user-raycast-detail-markdown-proof.test.ts
+
       - name: Check Graph contrast in an isolated Electron window
         timeout-minutes: 5
         run: |

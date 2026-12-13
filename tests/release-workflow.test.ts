@@ -76,17 +76,21 @@ test('every root test has a CI host, including native Cache and the staged Graph
   const linux: string[] = rootTestFiles('linux', 'x64')
   const windows: string[] = rootTestFiles('win32', 'x64')
   const intel: string[] = rootTestFiles('darwin', 'x64')
-  const graph = 'tocktutor-graph-validation-contrast.test.ts'
-  assert.deepEqual([...arm, graph].sort(), all)
+  const staged = ['tocktutor-graph-validation-contrast.test.ts', 'user-raycast-detail-proof.test.ts', 'user-raycast-detail-markdown-proof.test.ts']
+  assert.deepEqual([...arm, ...staged].sort(), all)
   for (const suite of [arm, linux, windows, intel]) {
     assert.ok(suite.includes('user-raycast-selected-text.test.ts'))
     assert.ok(suite.includes('launcher-file-search.test.ts'))
     assert.ok(suite.includes('launcher-result-images-renderer.test.ts'))
-    assert.equal(suite.includes(graph), false)
+    for (const file of staged) assert.equal(suite.includes(file), false)
+    for (const file of ['raycast-owned-preference-picker-preparation', 'raycast-preference-picker-prelaunch', 'raycast-preference-picker-stage-lifecycle', 'user-raycast-main-display-proof', 'user-raycast-native-interaction-proof']) {
+      assert.equal(suite.includes(file + '.test.ts'), suite === arm || suite === intel, file)
+    }
     assert.equal(suite.includes('user-raycast-durable-cache.test.ts'), suite === arm)
     assert.equal(suite.includes('user-raycast-action-image-boundaries.test.ts'), suite !== windows)
   }
   const workflow = readFileSync(join(root, '.github/workflows/ci.yml'), 'utf8')
+  assert.match(workflow, /run: pnpm run stage:dsh[\s\S]*run: node --test tests\/user-raycast-detail-proof\.test\.ts tests\/user-raycast-detail-markdown-proof\.test\.ts/u)
   assert.match(workflow, /run: pnpm run stage:dsh[\s\S]*xvfb-run -a node --test tests\/tocktutor-graph-validation-contrast\.test\.ts/u)
 })
 
