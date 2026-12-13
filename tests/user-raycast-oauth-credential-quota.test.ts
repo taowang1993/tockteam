@@ -22,7 +22,8 @@ test('public clients cannot create more than thirty-two provider credential file
   const identify = f.catalog.idOf.bind(f.catalog)
   t.mock.method(f.catalog, 'idOf', (install: Parameters<typeof identify>[0]) => { lookups++; return identify(install) })
   await f.open()
-  const result = await f.waitRuntime(message => (message.type === 'ready' || message.type === 'patch') && JSON.stringify(message.root).includes('accepted'))
+  // The final patch follows 33 sequential writes, a removal, a replacement and readbacks.
+  const result = await f.waitRuntime(message => (message.type === 'ready' || message.type === 'patch') && JSON.stringify(message.root).includes('accepted'), 20_000)
   const rows = (result.root as { children: Array<{ children: Array<{ props: { subtitle: string } }> }> }).children[0]!.children
   assert.deepEqual(JSON.parse(rows[0]!.props.subtitle), { accepted: 32, failed: true, retained: true, removed: true, replaced: true })
   assert.equal(readdirSync(join(f.root, 'installed', 'state')).filter(name => name.includes('.oauth.')).length, 32)
