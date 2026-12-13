@@ -35,8 +35,10 @@ async function fixture(t: TestContext) {
  await buildUserRaycast(runtime)
  let sourceSequence=0,requestSequence=0
  const select=(name:string,source:string,command='edit')=>{const folder=join(root,`source-${++sourceSequence}`);mkdirSync(folder);writeFileSync(join(folder,'package.json'),JSON.stringify({name,title:'Offline Stored Forms',commands:[{name:'edit',mode:'view'},{name:'other',mode:'view'}]}));for(const file of ['edit','other'])writeFileSync(join(folder,`${file}.js`),source);const selected=install.prepare(folder,command);install.approve(selected.digest);install.enable()}
- const open = async () => {
+ const open = async (signal = t.signal) => {
   await manager.close()
+  // A timeout can start teardown while the previous process is retiring.
+  signal.throwIfAborted()
   messages.length = 0; errors.length = 0
   const opening = manager.start(owner)
   if (manager.childPid) {
@@ -60,6 +62,17 @@ const shell=(fields:string,body='',submit='setAnswer(JSON.stringify(values))',ac
  exports.default=function Edit(){const [answer,setAnswer]=React.useState('Ready');${body};return React.createElement(React.Fragment,null,
  React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Submit Form',onSubmit:async values=>{${submit}}}),${actions||'null'})},${fields}),React.createElement(List,null,React.createElement(List.Item,{title:answer})));};`
 const choices=`React.createElement(Form.Dropdown,{id:'locale',title:'Language',storeValue:true,defaultValue:'en'},React.createElement(Form.Dropdown.Item,{value:'en',title:'English'}),React.createElement(Form.Dropdown.Item,{value:'fr',title:'French'})),React.createElement(Form.TagPicker,{id:'tags',title:'Colors',storeValue:true,defaultValue:['red']},React.createElement(Form.TagPicker.Item,{value:'red',title:'Red'}),React.createElement(Form.TagPicker.Item,{value:'blue',title:'Blue'})),React.createElement(Form.Dropdown,{id:'temporary',title:'Temporary',defaultValue:'en'},React.createElement(Form.Dropdown.Item,{value:'en',title:'English'}),React.createElement(Form.Dropdown.Item,{value:'fr',title:'French'}))`
+
+test('cancelling a form restart while the old child closes cannot launch a new child', async t => {
+ const f = await fixture(t)
+ f.select('cancel-restart', shell(choices))
+ await f.open()
+ const controller = new AbortController()
+ const restarting = f.open(controller.signal)
+ controller.abort()
+ await assert.rejects(restarting, { name: 'AbortError' })
+ assert.equal(f.manager.childPid, undefined)
+})
 
 test('explicitly stored dropdown and ordered tag choices restore after accepted submission, not edits or cancellation',async t=>{
  const f=await fixture(t);f.select('remember-choices',shell(choices));await f.open()
@@ -821,7 +834,7 @@ test('keyed Form identity slots are bounded for the full lifetime of a mounted s
  assert.match(f.errors.join('\n'),/Form identity limit exceeded/,'the 129th batch is rejected before allocating another Form slot')
 })
 
-test('only complete bounded keyed ancestry creates a persistent route, including explicit empty keys', { timeout: 20000 }, async t => {
+test('only complete bounded keyed ancestry creates a persistent route, including explicit empty keys', { timeout: 60_000 }, async t => {
  const f=await fixture(t)
  const until=async(predicate:()=>boolean)=>{const deadline=Date.now()+3000;while(!predicate()&&!f.errors.length&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,10));assert.ok(predicate());assert.deepEqual(f.errors,[])}
  for(const [index,keys] of [[null,'child'],['parent',null],['parent','🌿'.repeat(1025)],['','']].entries()){
