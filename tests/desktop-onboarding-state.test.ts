@@ -17,7 +17,9 @@ test('Desktop onboarding finishes once without changing an existing model key', 
     assert.equal(readFileSync(credential, 'utf8'), 'example-key-record\n')
     const marker = readdirSync(home).find(file => file !== '.credentials.yaml')
     assert.ok(marker)
-    assert.equal(lstatSync(join(home, marker)).mode & 0o777, 0o600)
+    const saved = lstatSync(join(home, marker))
+    assert.ok(saved.isFile())
+    if (process.platform !== 'win32') assert.equal(saved.mode & 0o777, 0o600)
   } finally { rmSync(home, { recursive: true, force: true }) }
 })
 

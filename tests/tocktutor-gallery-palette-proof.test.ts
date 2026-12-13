@@ -57,7 +57,7 @@ test('private palette CSS exposes its observed inputs without changing the style
     assert.deepEqual(observations.filter(event => event.kind === 'css').map(event => event.path), [
       join(root, 'plugins', 'skins', 'src', 'client', 'tailwind.css'),
     ])
-    const dependencies = observations.filter(event => event.kind === 'dependency').map(event => event.path!)
+    const dependencies = observations.filter(event => event.kind === 'dependency').map(event => event.path!.replaceAll('\\', '/'))
     assert.ok(dependencies.some(path => path.endsWith('/tailwindcss/theme.css')))
     assert.ok(dependencies.some(path => path.endsWith('/tailwindcss/utilities.css')))
     assert.ok(dependencies.some(path => path.endsWith('/@milkdown/crepe/lib/theme/common/style.css')))
@@ -67,7 +67,7 @@ test('private palette CSS exposes its observed inputs without changing the style
     assert.ok(scan.files?.every(path => !path.startsWith(root)), 'declared root/Raycast sources were not scanned')
     const fonts = observations.filter(event => event.kind === 'font')
     assert.ok(fonts.length > 0)
-    assert.ok(fonts.every(event => /\/katex\/dist\/fonts\/KaTeX_[\w-]+\.(?:woff2?|ttf)$/u.test(event.path!)))
+    assert.ok(fonts.every(event => /\/katex\/dist\/fonts\/KaTeX_[\w-]+\.(?:woff2?|ttf)$/u.test(event.path!.replaceAll('\\', '/'))))
     assert.equal(await buildTailwindCss(root, sources), observedCss, 'the observer does not change CSS bytes')
     const baseline = process.env.TOCKTUTOR_PALETTE_TAILWIND_BASELINE
     if (baseline) {

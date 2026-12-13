@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { LAUNCHER_COMPOSITION } from '../src/launcher-contract.ts'
 import { LAUNCHER_LOCAL_EXTENSION_IMAGE_KEYS } from '../src/launcher-local-extension-assets.ts'
@@ -26,9 +26,9 @@ test('approved main-display launches override both display selectors after smoke
   const bounded = smokeEnvironment({}, '/tmp/tockteam-private-workbench')
   const original = { ...bounded }
   const resolved = resolvePackagedLaunchEnvironment({ authorization: 'user-approved-main-display' }, bounded)
-  assert.equal(resolved.HOME, '/tmp/tockteam-private-workbench/home')
-  assert.equal(resolved.XDG_CONFIG_HOME, '/tmp/tockteam-private-workbench/xdg/config')
-  assert.equal(resolved.TMPDIR, '/tmp/tockteam-private-workbench/tmp')
+  assert.equal(resolved.HOME, resolve('/tmp/tockteam-private-workbench/home'))
+  assert.equal(resolved.XDG_CONFIG_HOME, resolve('/tmp/tockteam-private-workbench/xdg/config'))
+  assert.equal(resolved.TMPDIR, resolve('/tmp/tockteam-private-workbench/tmp'))
   assert.deepEqual(resolved, {
     ...bounded,
     TOCKTEAM_LAUNCHER_SMOKE_EXTENDED_DISPLAY: '0',
@@ -51,7 +51,7 @@ test('authorized inactive package checks can preserve HOME while isolating app a
   assert.equal(result.HOME, process.env.HOME)
   assert.equal(result.TMPDIR, bounded.TMPDIR)
   assert.equal(result.XDG_CONFIG_HOME, bounded.XDG_CONFIG_HOME)
-  assert.equal(bounded.HOME, '/tmp/tockteam-home-preserving-proof/home')
+  assert.equal(bounded.HOME, resolve('/tmp/tockteam-home-preserving-proof/home'))
   assert.throws(() => resolvePackagedLaunchEnvironment({ inactiveVisualProof: true, preserveHome: true }, bounded), /preserving HOME/i)
   assert.throws(() => resolvePackagedLaunchEnvironment({ ...approved, inactiveVisualProof: false }, bounded), /preserving HOME/i)
 })
@@ -74,7 +74,7 @@ test('workbench-only launches require explicit main-display approval and authent
   }, bounded).TOCKTEAM_LAUNCHER_SMOKE_REQUIRE_EXTENDED_DISPLAY, '0')
 })
 
-test('foreground manual FilePicker launch requires the exact isolated first-use contract', () => {
+test('foreground manual FilePicker launch requires the exact isolated first-use contract', { skip: process.platform === 'win32' && 'macOS profile paths' }, () => {
   const userData='/private/tmp/raycast-packaged-desktop.noindex-A1b2C3/user-data'
   const launchOptions={authorization:'user-approved-main-display',foregroundManualFilePicker:true,inactiveVisualProof:false,
     workbenchOnly:true,preserveHome:true,flag:'--tockteam-launcher-installed-smoke',env:{TOCKTEAM_INSTALLED_SMOKE:'1'}}
@@ -106,7 +106,7 @@ test('foreground manual FilePicker launch requires the exact isolated first-use 
   assert.throws(() => resolvePackagedLaunchEnvironment({...launchOptions,foregroundManualFilePicker:false,env:{TOCKTEAM_INSTALLED_SMOKE:'1',[LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV]:'1'}},bounded), /Foreground FilePicker marker/u)
 })
 
-test('extended display is opt-in only for the approved foreground manual FilePicker launch', () => {
+test('extended display is opt-in only for the approved foreground manual FilePicker launch', { skip: process.platform === 'win32' && 'macOS profile paths' }, () => {
   const userData='/private/tmp/raycast-packaged-desktop.noindex-A1b2C3/user-data'
   const launchOptions={authorization:'user-approved-main-display',foregroundManualFilePicker:true,inactiveVisualProof:false,
     workbenchOnly:true,preserveHome:true,flag:'--tockteam-launcher-installed-smoke',env:{TOCKTEAM_INSTALLED_SMOKE:'1'}}
@@ -148,7 +148,7 @@ test('extended display is opt-in only for the approved foreground manual FilePic
   ]) assert.throws(() => assertForegroundManualFilePickerLaunch({...input,...patch}), /foreground|FilePicker|private profile|dedicated proof argument|valid loopback port/iu)
 })
 
-test('file sheet observation admits only its separately selected owned loopback inspector', () => {
+test('file sheet observation admits only its separately selected owned loopback inspector', { skip: process.platform === 'win32' && 'macOS profile paths' }, () => {
   const userData = '/private/tmp/raycast-packaged-desktop.noindex-A1b2C3/user-data'
   const launchOptions = { authorization: 'user-approved-main-display', foregroundManualFilePicker: true,
     nativeFilePickerObservation: true, inactiveVisualProof: false, workbenchOnly: true, preserveHome: true,

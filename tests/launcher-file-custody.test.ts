@@ -142,7 +142,10 @@ for (const edit of ['valid', 'invalid'] as const) test(`external settings select
       assert.ok(selectedOpens >= 3, 'the editor changed the already-read file')
       assert.equal(repository.getSetting('general.language', ''), 'zh-CN')
       assert.equal(fs.statSync(selected).ino, original.ino)
-      await repository.updateSetting('window.alwaysOnTop', false)
+      if (process.platform === 'win32') {
+        await assert.rejects(repository.updateSetting('window.alwaysOnTop', false), /external settings writes are unavailable/)
+        assert.equal(fs.readFileSync(selected, 'utf8'), changed)
+      } else await repository.updateSetting('window.alwaysOnTop', false)
       assert.equal(JSON.parse(fs.readFileSync(selected, 'utf8'))['general.language'], 'zh-CN')
     } else {
       await assert.rejects(repository.grantExternalSettingsFile(selected), /invalid/)

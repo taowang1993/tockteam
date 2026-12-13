@@ -26,7 +26,8 @@ test('custom browser startup rejects a grant replaced by a FIFO without waiting 
     let replaced = false
     fs.lstat = async (...args) => {
       const selected = await originalLstat(...args)
-      if (String(args[0]) === grant && !replaced) {
+      // Linux looks up the grant relative to its open directory descriptor.
+      if (!replaced && String(args[0]).endsWith('/custom-browser-grant.json') && await fs.realpath(args[0]) === grant) {
         replaced = true
         await fs.rename(grant, grant + '.original')
         assert.equal(spawnSync('/usr/bin/mkfifo', [grant]).status, 0)

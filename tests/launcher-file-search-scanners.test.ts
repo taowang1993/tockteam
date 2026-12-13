@@ -308,7 +308,7 @@ test('Simple File Search enforces the real queued-directory cap', async () => {
     }))
     const results = await scanSimpleFileSearchFolder({
       folder: { id: 'root', path: root, recursive: true, searchFor: 'files' },
-      homePath: home, maxResults: 1, maxVisitedEntries: 10_000, signal: signal(),
+      homePath: home, maxResults: 1, maxVisitedEntries: 10_000, scanTimeoutMs: 60_000, signal: signal(),
     })
     assert.equal(results.some(entry => entry.path.endsWith('late.txt')), false)
   } finally { await rm(home, { force: true, recursive: true }) }

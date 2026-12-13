@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
+import { resolve } from 'node:path'
 import test from 'node:test'
 import { parseTockTutorProtocol, resolveTockTutorProtocolRequest } from '../src/desktop-native-policy.ts'
 import { tockTutorNoteLink } from '../plugins/tocktutor/packages/tockteam-tocktutor-workbench/src/note-link.ts'
 
 const vaultId = `vault:${'a'.repeat(64)}`
 const known = [
-  { id: vaultId, generation: 12, name: 'Research', path: '/fixture/first' },
-  { id: `vault:${'b'.repeat(64)}`, generation: 14, name: 'Research', path: '/fixture/second' },
+  { id: vaultId, generation: 12, name: 'Research', path: resolve('/fixture/first') },
+  { id: `vault:${'b'.repeat(64)}`, generation: 14, name: 'Research', path: resolve('/fixture/second') },
 ]
 
 test('opens a registered vault by its stable ID even when vault names collide', () => {
@@ -47,5 +48,5 @@ test('unknown ID selectors never fall back to an active or similarly named vault
 test('preserves legacy named and absolute-path selectors and rejects ambiguous names', () => {
   assert.equal(resolveTockTutorProtocolRequest({ action: 'open', vault: 'Research', file: 'Note.md' }, known, known[0]), null)
   assert.ok(resolveTockTutorProtocolRequest({ action: 'open', vault: 'Research', file: 'Note.md' }, [known[0]!], known[0]))
-  assert.ok(resolveTockTutorProtocolRequest({ action: 'open', vault: '/fixture/first', file: 'Note.md' }, known, known[1]))
+  assert.ok(resolveTockTutorProtocolRequest({ action: 'open', vault: known[0]!.path, file: 'Note.md' }, known, known[1]))
 })

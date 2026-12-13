@@ -36,9 +36,10 @@ test('home-contained folders beginning with two dots remain searchable and opena
     enabledExtensionIds: () => ['FileSearch', 'SimpleFileSearch'],
     getSetting: <T>(key: string, fallback: T): T => key === 'extension[SimpleFileSearch].folders'
       ? [{ id: 'notes', path: folder, recursive: false, excludeHiddenFiles: false, searchFor: 'files' }] as T
-      : fallback,
-    homePath: home, platform: 'macOS',
+      : key === 'extension[FileSearch].everythingCliFilePath' ? 'C:\\Program Files\\Everything\\es.exe' as T : fallback,
+    homePath: home, platform: process.platform === 'win32' ? 'Windows' : 'macOS',
     scanners: createLauncherFileSearchScanners({
+      validateEverythingCliPath: async () => ({ dev: '1', ino: '1' }),
       runFile: async () => ({ stdout: [target, home, join(home, '..', 'outside.md')].join('\n') }),
     }),
   })
