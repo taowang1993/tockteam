@@ -223,13 +223,24 @@ test('artifact reads preserve binary bytes and enforce exact size bounds', () =>
   } finally { fs.rmSync(root, { recursive: true, force: true }) }
 })
 
-test('artifact admission refuses an in-place revision made while opening the selected file', t => {
+test('artifact admission refuses an in-place revision made while opening the selected file', async t => {
   const root = fs.mkdtempSync(join(tmpdir(), 'artifact-revision-contract-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
   const selected = join(root, 'artifact.bin')
   fs.writeFileSync(selected, '1234')
   const fixedTime = new Date('2024-01-02T03:04:05Z')
   fs.utimesSync(selected, fixedTime, fixedTime)
   const before = fs.lstatSync(selected, { bigint: true })
+  // The edit restores mtime. Wait for a distinct ctime tick on the same
+  // filesystem before making the edit, even on coarse Windows clocks.
+  const clock = join(root, 'clock')
+  const deadline = performance.now() + 3000
+  fs.writeFileSync(clock, '')
+  while (fs.lstatSync(clock, { bigint: true }).ctimeNs <= before.ctimeNs) {
+    assert.ok(performance.now() < deadline, 'The fixture filesystem did not advance its change time')
+    await new Promise(resolve => setTimeout(resolve, 10))
+    fs.appendFileSync(clock, '.')
+  }
   const nativeOpen = fs.openSync, nativeRead = fs.readSync
   let opened: number | undefined, bytesRead = 0
   t.mock.method(fs, 'openSync', (path: fs.PathLike, flags: fs.OpenMode, mode?: fs.Mode) => {
@@ -261,7 +272,6 @@ test('artifact admission refuses an in-place revision made while opening the sel
   } finally {
     t.mock.restoreAll()
     syncBuiltinESMExports()
-    fs.rmSync(root, { recursive: true, force: true })
   }
 })
 
