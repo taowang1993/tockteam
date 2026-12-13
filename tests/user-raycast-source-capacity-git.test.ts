@@ -28,10 +28,10 @@ test('rate-limited Git fallback retains an exact 512-file review and rejects 513
   t.diagnostic(`Owned source-capacity fixture: ${JSON.stringify({ path: root, dev: rootStat.dev, ino: rootStat.ino })}`)
   const repo = join(root, 'repo'), selected = join(repo, 'extensions', 'capacity-fixture')
   mkdirSync(join(selected, 'src'), { recursive: true }); mkdirSync(join(selected, 'vendor'), { recursive: true })
-  const env = { PATH: '/opt/homebrew/bin:/usr/bin:/bin', HOME: root, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null', GIT_TERMINAL_PROMPT: '0', GIT_TEMPLATE_DIR: join(root, 'template') }
+  const env = { PATH: '/usr/bin:/bin', HOME: root, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null', GIT_TERMINAL_PROMPT: '0', GIT_TEMPLATE_DIR: join(root, 'template') }
   mkdirSync(env.GIT_TEMPLATE_DIR, { mode: 0o700 })
-  const git = (...args: string[]): string => execFileSync('/opt/homebrew/bin/git', ['-C', repo, '-c', 'user.name=TockTeam Test', '-c', 'user.email=test@example.invalid', ...args], { env, encoding: 'utf8', timeout: 20000 }).trim()
-  execFileSync('/opt/homebrew/bin/git', ['init', '-b', 'main', repo], { env, timeout: 20000 })
+  const git = (...args: string[]): string => execFileSync('/usr/bin/git', ['-C', repo, '-c', 'user.name=TockTeam Test', '-c', 'user.email=test@example.invalid', ...args], { env, encoding: 'utf8', timeout: 20000 }).trim()
+  execFileSync('/usr/bin/git', ['init', '-b', 'main', repo], { env, timeout: 20000 })
   const packageBytes = JSON.stringify({ name: 'capacity-fixture', title: 'Capacity Fixture', license: 'MIT', commands: [{ name: 'generate', mode: 'no-view' }] })
   const lockBytes = JSON.stringify({ name: 'capacity-fixture', lockfileVersion: 3, packages: { '': { name: 'capacity-fixture' } } })
   const commandBytes = `export default () => { throw Error('unapproved source executed') }\n`
@@ -49,7 +49,7 @@ test('rate-limited Git fallback retains an exact 512-file review and rejects 513
   })
   const address = server.address()
   assert.ok(address && typeof address !== 'string')
-  const registry = new UserRaycastRegistry(join(root, 'registry'), { baseUrl: `http://127.0.0.1:${address.port}`, repositoryUrl: pathToFileURL(repo).href, gitPath: '/opt/homebrew/bin/git' })
+  const registry = new UserRaycastRegistry(join(root, 'registry'), { baseUrl: `http://127.0.0.1:${address.port}`, repositoryUrl: pathToFileURL(repo).href, gitPath: '/usr/bin/git' })
   const first = await registry.prepare('capacity-fixture', 'generate'), directory = registry.sourceDirectory(first.digest)
   const counts = sourceData(directory)
   assert.equal(apiRequests, 1); assert.equal(first.revision, revision); assert.equal(first.tree, tree)

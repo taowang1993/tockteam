@@ -110,9 +110,9 @@ test('rate-limited Git fallback preserves executable helper mode and rejects sym
   const selected = join(repo, 'extensions', 'helper-mode-fixture')
   mkdirSync(join(selected, 'src'), { recursive: true })
   mkdirSync(join(selected, 'assets'), { recursive: true })
-  const env = { PATH: '/opt/homebrew/bin:/usr/bin:/bin', HOME: root, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0' }
-  const git = (...args: string[]): string => execFileSync('/opt/homebrew/bin/git', ['-C', repo, '-c', 'user.name=TockTeam Test', '-c', 'user.email=test@example.invalid', ...args], { env, encoding: 'utf8', timeout: 15_000 }).trim()
-  execFileSync('/opt/homebrew/bin/git', ['init', '-b', 'main', repo], { env, timeout: 15_000 })
+  const env = { PATH: '/usr/bin:/bin', HOME: root, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0' }
+  const git = (...args: string[]): string => execFileSync('/usr/bin/git', ['-C', repo, '-c', 'user.name=TockTeam Test', '-c', 'user.email=test@example.invalid', ...args], { env, encoding: 'utf8', timeout: 15_000 }).trim()
+  execFileSync('/usr/bin/git', ['init', '-b', 'main', repo], { env, timeout: 15_000 })
   const helper = Buffer.from('#!/bin/sh\nprintf helper\n')
   writeFileSync(join(selected, 'package.json'), JSON.stringify({ name: 'helper-mode-fixture', title: 'Helper Mode Fixture', license: 'MIT', commands: [{ name: 'show', mode: 'no-view' }] }))
   writeFileSync(join(selected, 'package-lock.json'), JSON.stringify({ name: 'helper-mode-fixture', lockfileVersion: 3, packages: { '': { name: 'helper-mode-fixture' } } }))
@@ -129,7 +129,7 @@ test('rate-limited Git fallback preserves executable helper mode and rejects sym
   })
   const address = server.address()
   assert.ok(address && typeof address !== 'string')
-  const registry = new UserRaycastRegistry(join(root, 'registry'), { baseUrl: `http://127.0.0.1:${address.port}`, repositoryUrl: pathToFileURL(repo).href, gitPath: '/opt/homebrew/bin/git' })
+  const registry = new UserRaycastRegistry(join(root, 'registry'), { baseUrl: `http://127.0.0.1:${address.port}`, repositoryUrl: pathToFileURL(repo).href, gitPath: '/usr/bin/git' })
 
   const executable = await registry.prepare('helper-mode-fixture', 'show')
   const executablePath = join(registry.sourceDirectory(executable.digest), 'assets/helper')

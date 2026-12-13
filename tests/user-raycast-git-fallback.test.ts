@@ -12,9 +12,9 @@ test('a rate-limited GitHub API falls back to one pinned public Git tree without
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-git-fixture-'))
   const repo = join(root, 'repo'), selected = join(repo, 'extensions', 'uuid-generator')
   mkdirSync(join(selected, 'src'), { recursive: true }); mkdirSync(join(selected, 'vendor', '@scope', 'utility'), { recursive: true })
-  const env = { PATH: '/opt/homebrew/bin:/usr/bin:/bin', HOME: root, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0' }
-  const git = (...args: string[]): string => execFileSync('/opt/homebrew/bin/git', ['-C', repo, '-c', 'user.name=TockTeam Test', '-c', 'user.email=test@example.invalid', ...args], { env, encoding: 'utf8', timeout: 15000 }).trim()
-  execFileSync('/opt/homebrew/bin/git', ['init', '-b', 'main', repo], { env, timeout: 15000 })
+  const env = { PATH: '/usr/bin:/bin', HOME: root, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0' }
+  const git = (...args: string[]): string => execFileSync('/usr/bin/git', ['-C', repo, '-c', 'user.name=TockTeam Test', '-c', 'user.email=test@example.invalid', ...args], { env, encoding: 'utf8', timeout: 15000 }).trim()
+  execFileSync('/usr/bin/git', ['init', '-b', 'main', repo], { env, timeout: 15000 })
   writeFileSync(join(selected, 'package.json'), JSON.stringify({ name: 'uuid-generator', title: 'UUID Generator', license: 'MIT', commands: [{ name: 'generate', mode: 'no-view' }] }))
   writeFileSync(join(selected, 'package-lock.json'), JSON.stringify({ name: 'uuid-generator', lockfileVersion: 3, packages: { '': { name: 'uuid-generator' } } }))
   writeFileSync(join(selected, 'src/generate.tsx'), `export default () => { throw Error('unapproved source was executed') }`)
@@ -27,7 +27,7 @@ test('a rate-limited GitHub API falls back to one pinned public Git tree without
   t.after(async () => { await new Promise<void>(resolve => server.close(() => resolve())); rmSync(root, { recursive: true, force: true }) })
   const address = server.address()
   assert.ok(address && typeof address !== 'string')
-  const registry = new UserRaycastRegistry(join(root, 'registry'), { baseUrl: `http://127.0.0.1:${address.port}`, repositoryUrl: pathToFileURL(repo).href, gitPath: '/opt/homebrew/bin/git' })
+  const registry = new UserRaycastRegistry(join(root, 'registry'), { baseUrl: `http://127.0.0.1:${address.port}`, repositoryUrl: pathToFileURL(repo).href, gitPath: '/usr/bin/git' })
   const first = await registry.prepare('uuid-generator', 'generate')
   assert.equal(first.revision, originalRevision)
   assert.equal(first.tree, originalTree)
