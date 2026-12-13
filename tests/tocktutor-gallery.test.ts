@@ -13,6 +13,11 @@ const images = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gu)].map(match => m
 const links = [...html.matchAll(/<a class="screenshot-link" href="([^"]+)"/gu)].map(match => match[1]!)
 const sha256 = (bytes: string | Buffer): string => createHash('sha256').update(bytes).digest('hex')
 const imagePath = (source: string): string => resolve(root, decodeURIComponent(source.split('?', 1)[0]!))
+const resolveRecordedPath = (path: string, ...segments: string[]): string => {
+  // Preserve the original capture records, but look up their assets in this checkout.
+  const relative = path.replaceAll('\\', '/').replace(/^.*\/(?=\.(?:beads\/reports|agents\/uiux)\/)/u, '')
+  return resolve(relative, ...segments)
+}
 const imageName = (source: string): string => basename(decodeURIComponent(new URL(source, 'https://gallery.invalid').pathname))
 const imageNames = images.map(imageName)
 const hasImage = (name: string): boolean => imageNames.includes(name)
@@ -31,7 +36,7 @@ const archivedGalleryCapture = (name: string, expectedSha256: string) => {
   }
   const recovery = proof.fileRecoveryDialogRefresh?.previousCaptures[name]
   if (recovery?.sha256 === expectedSha256) {
-    return { capture: recovery, path: resolve(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png') }
+    return { capture: recovery, path: resolveRecordedPath(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png') }
   }
   const newNote = proof.newNoteRefresh?.previousCaptures[name]
   if (newNote?.sha256 === expectedSha256) {
@@ -318,8 +323,8 @@ test('accounts for every gallery and supplemental capture without stale links', 
       capture = latestProof.captures.find((item: { path: string }) => item.path === name)
     } else if (pathname === proof.gallery.newTabSurface.obsidian) capture = latestProof.newTabComparison.obsidian
     else if (target === resolve(wordingProof.capture.publishedPath)) capture = wordingProof.capture
-    else capture = remainingProof.captures.find((item: { destination: string }) => item.destination === target)
-      ?? graphProof.captures.find((item: { publishedPath: string }) => item.publishedPath === target)
+    else capture = remainingProof.captures.find((item: { destination: string }) => resolveRecordedPath(item.destination) === target)
+      ?? graphProof.captures.find((item: { publishedPath: string }) => resolveRecordedPath(item.publishedPath) === target)
     assert.ok(capture, `The current gallery reference has saved capture metadata: ${source}`)
     assert.equal(sha256(bytes), capture.sha256, source)
     if ('bytes' in capture) assert.equal(bytes.length, capture.bytes, source)
@@ -942,7 +947,7 @@ test('retakes only Note Actions with verified icons, open fill, and eight appear
     const recoveryPrevious = proof.fileRecoveryDialogRefresh?.previousCaptures[name]
     const archived = archivedGalleryCapture(name, saved.sha256)
     const previous = newNotePrevious ?? recoveryPrevious ?? archived?.capture
-    const image = newNotePrevious ? resolve(proof.newNoteRefresh.previousScreenshot) : recoveryPrevious ? resolve(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png')
+    const image = newNotePrevious ? resolve(proof.newNoteRefresh.previousScreenshot) : recoveryPrevious ? resolveRecordedPath(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png')
       : archived?.path ?? resolve(root, 'screenshots', name)
     assert.equal(sha256(readFileSync(image)), saved.sha256, name)
     assert.equal(sha256(JSON.stringify(previous ?? proof.captures[name])), saved.metadataSha256, name)
@@ -981,7 +986,7 @@ test('retakes only Source Mode with current Desktop evidence and matching refere
     const archived = archivedGalleryCapture(name, value.sha256)
     const noteActionsPrevious = proof.noteActionsPolishRefresh?.previousCaptures[name]
     const previous = newNotePrevious ?? recoveryPrevious ?? noteActionsPrevious ?? archived?.capture
-    const image = newNotePrevious ? resolve(proof.newNoteRefresh.previousScreenshot) : recoveryPrevious ? resolve(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png')
+    const image = newNotePrevious ? resolve(proof.newNoteRefresh.previousScreenshot) : recoveryPrevious ? resolveRecordedPath(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png')
       : noteActionsPrevious ? resolve(proof.noteActionsPolishRefresh.captureProof, '..', 'previous-menu.png')
         : archived?.path ?? resolve(root, 'screenshots', name)
     assert.equal(sha256(readFileSync(image)), value.sha256, name)
@@ -1168,7 +1173,7 @@ test('matches the quote bar to purple links and checked icons at Obsidian’s th
     const noteActionsPrevious = proof.noteActionsPolishRefresh?.previousCaptures[name]
     const archived = archivedGalleryCapture(name, prior.sha256)
     const previous = newNotePrevious ?? recoveryPrevious ?? sourcePrevious ?? noteActionsPrevious ?? archived?.capture
-    const image = newNotePrevious ? resolve(proof.newNoteRefresh.previousScreenshot) : recoveryPrevious ? resolve(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png')
+    const image = newNotePrevious ? resolve(proof.newNoteRefresh.previousScreenshot) : recoveryPrevious ? resolveRecordedPath(proof.fileRecoveryDialogRefresh.captureProof, '..', 'previous-recovery.png')
       : sourcePrevious ? resolve(proof.sourceModeRefresh.captureProof, '..', 'previous-source.png')
         : noteActionsPrevious ? resolve(proof.noteActionsPolishRefresh.captureProof, '..', 'previous-menu.png')
           : archived?.path ?? resolve(root, 'screenshots', name)
@@ -1187,7 +1192,7 @@ test('retakes only File Recovery as a centered dialog with verified recovery, fo
   const section = /<section class="surface" id="recovery">([\s\S]*?)<\/section>/u.exec(html)?.[1] ?? ''
   assert.match(section, /<h2>File Recovery<\/h2>/u)
   assert.match(section, /<span class="badge">October 7<\/span>/u)
-  const verified = JSON.parse(readFileSync(resolve(refresh.captureProof), 'utf8'))
+  const verified = JSON.parse(readFileSync(resolveRecordedPath(refresh.captureProof), 'utf8'))
   const capture = proof.captures[refresh.publicationAllowlist[0]]
   assert.deepEqual(capture, verified.capture)
   const bytes = readFileSync(resolve(root, 'screenshots', refresh.publicationAllowlist[0]))
