@@ -102,6 +102,14 @@ async function evaluate(name, imports, globals = {}) {
     context, identifier: temporaryIdentifier,
     initializeImportMeta(meta, currentModule) { meta.url = currentModule.identifier },
   })
+  // Exercise the same compiler lifecycle as the real Clipboard build. All
+  // filesystem, child-process and timer operations still use this VM's fakes.
+  if (name === 'clipboardBuild') {
+    modules.set('./user-raycast-applications-build.mjs', new SourceTextModule(source.applicationsBuild, {
+      context, identifier: 'file:///fake/repo/scripts/user-raycast-applications-build.mjs',
+      initializeImportMeta(meta, currentModule) { meta.url = currentModule.identifier },
+    }))
+  }
   const selectionModule = new SourceTextModule(selectionSource, {
     context, identifier: 'file:///fake/repo/src/user-raycast-selection-helper.ts',
     initializeImportMeta(meta, currentModule) { meta.url = currentModule.identifier },
@@ -190,7 +198,6 @@ const fakePath = {
   join: (...parts) => parts.join('/').replace(/\/+/g, '/'),
 }
 const fakeUrl = { fileURLToPath: () => '/fake/first-party-source.mm' }
-const fakeToolchain = { userRaycastMacToolchain: () => ['/fake/clang', '/fake/sdk'] }
 function fixture({ psFailure = false } = {}) {
   const timeline = [], fs = fakeFs(timeline), spawned = fakeSpawn({ timeline }), processSignals = []
   spawned.state.psFailure = psFailure
@@ -220,9 +227,6 @@ function gitImports(fs) {
   }
 }
 function applicationsImports(fs) { return { ...fsImports(fs), 'node:path': fakePath, 'node:url': fakeUrl } }
-function clipboardImports(fs) {
-  return { ...fsImports(fs), 'node:path': fakePath, 'node:url': fakeUrl, './user-raycast-applications-build.mjs': fakeToolchain }
-}
 
 test('Git source retains its private temp root on stop failure, retries before new work, then cleans before allocating again', async () => {
   const f = fixture({ psFailure: true })
@@ -248,7 +252,7 @@ test('Git source retains its private temp root on stop failure, retries before n
 
 for (const [label, moduleName, buildName, imports] of [
   ['Applications', 'applicationsBuild', 'buildUserRaycastApplications', applicationsImports],
-  ['Clipboard', 'clipboardBuild', 'buildUserRaycastMacClipboard', clipboardImports],
+  ['Clipboard', 'clipboardBuild', 'buildUserRaycastMacClipboard', applicationsImports],
 ]) {
   test(`${label} builder retains compiler temp after stop failure and retries cleanup before new work`, async () => {
     const f = fixture({ psFailure: true })
