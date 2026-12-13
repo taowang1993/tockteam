@@ -138,6 +138,21 @@ test('close aborts work immediately, waits for actual helper retirement and prev
   gate.resolve('Late'); await rejected; await closing; assert.equal(stopped, true)
 })
 
+test('Windows startup accepts the packaged helper path without enabling native selection', async t => {
+  const helperPath = String.raw`D:\a\_temp\portable\TockTeam Desktop\resources\app.asar.unpacked\dist\user-raycast\applications-helper`
+  let calls = 0
+  const query = async () => { calls++; throw Error('Unexpected native query') }
+  const r = createUserRaycastSelectedTextReader({ helperPath, platform: 'win32', query })
+  t.after(() => r.close())
+  await r.capture()
+  await assert.rejects(r.forSession('menu-bar')(input, current, signal()), /unsupported/)
+  assert.equal(calls, 0)
+  for (const invalid of ['D:relative', helperPath + '\0', helperPath + '\ud800', helperPath + '李'.repeat(1400)]) {
+    assert.throws(() => createUserRaycastSelectedTextReader({ helperPath: invalid, platform: 'win32', query }), /helper path/)
+  }
+  assert.throws(() => createUserRaycastSelectedTextReader({ helperPath, platform: 'darwin', query }), /helper path/)
+})
+
 test('unsupported platforms and invalid fixed helper identities never run a native query', async () => {
   let calls = 0
   const r = createUserRaycastSelectedTextReader({ helperPath: '/fixture/applications-helper', platform: 'linux', query: async () => { calls++; throw Error('No native query') } })

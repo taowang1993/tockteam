@@ -1,5 +1,5 @@
 import { isUserRaycastFilePath } from './user-raycast-contract.ts'
-import { resolve } from 'node:path'
+import { posix, win32 } from 'node:path'
 import { createUserRaycastApplicationHelper } from './user-raycast-application-helper.ts'
 import type { UserRaycastSelectionCapture, UserRaycastSelectionLease } from './user-raycast-selection-helper.ts'
 import { isUserRaycastSelectionRequest, snapshotUserRaycastSelectionResult, type UserRaycastSelectionRequest, type UserRaycastSelectionResult } from './user-raycast-selection.ts'
@@ -23,14 +23,18 @@ export function snapshotUserRaycastSelectionTarget(value: unknown): UserRaycastS
   if (!Number.isSafeInteger(fields.pid) || (fields.pid as number) < 1 || (fields.pid as number) > 0x7fffffff
     || !Number.isSafeInteger(fields.startedAt) || (fields.startedAt as number) <= 0
     || typeof fields.bundleId !== 'string' || !fields.bundleId.length || !fields.bundleId.isWellFormed() || Buffer.byteLength(fields.bundleId) > 256 || /[\u0000-\u001f\u007f]/u.test(fields.bundleId)
-    || !isUserRaycastFilePath(fields.path) || resolve(fields.path) !== fields.path || !fields.path.endsWith('.app')) return
+    || !isUserRaycastFilePath(fields.path) || posix.resolve(fields.path) !== fields.path || !fields.path.endsWith('.app')) return
   return Object.freeze(fields) as UserRaycastSelectionTarget
 }
 
 /** Desktop owns the target and helper. A child can request a selection, never choose a process or native object. */
 export function createUserRaycastSelectedTextReader(options: Options): Readonly<{ capture: () => Promise<void>; clear: () => void; close: () => Promise<void>; targetForSession: (mode: 'view' | 'no-view' | 'menu-bar', launchType?: 'userInitiated' | 'background') => UserRaycastSelectionTargetReader; forSession: (mode: 'view' | 'no-view' | 'menu-bar', launchType?: 'userInitiated' | 'background') => Read }> {
-  if (!isUserRaycastFilePath(options.helperPath)) throw Error('Invalid selected text helper path')
   const platform = options.platform ?? process.platform, ownProcessId = options.ownProcessId ?? process.pid
+  // Main constructs the reader on every host. Only the helper uses host paths.
+  const { helperPath } = options
+  const paths = platform === 'win32' ? win32 : posix
+  if (typeof helperPath !== 'string' || !paths.isAbsolute(helperPath) || !helperPath.isWellFormed()
+    || helperPath.includes('\0') || Buffer.byteLength(helperPath) > 4096) throw Error('Invalid selected text helper path')
   if (!Number.isSafeInteger(ownProcessId) || ownProcessId < 1 || ownProcessId > 0x7fffffff) throw Error('Invalid selected text owner process')
   const helper = options.query ? undefined : createUserRaycastApplicationHelper(options.helperPath)
   const query = options.query ?? helper!.query
