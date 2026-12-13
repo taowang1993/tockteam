@@ -10,9 +10,12 @@ import { Script } from 'node:vm'
 import { prioritizeOpenRouterModelsSettings } from '../scripts/models-settings-default.mjs'
 
 const repository = join(dirname(fileURLToPath(import.meta.url)), '..')
-// pnpm shortens virtual-store names on Windows. Use the hoisted package link.
-const installed = join(repository, 'node_modules', '.pnpm', 'node_modules', '@deepseek-ai', 'dsh-client-ui-settings-models')
+// Resolve through the declaring package. pnpm shortens virtual-store names on Windows.
+const tui = createRequire(join(repository, 'upstream/dsh-TUI/package.json'))
+const webApp = createRequire(tui.resolve('@deepseek-ai/dsh-web-app/package.json'))
+const installed = dirname(webApp.resolve('@deepseek-ai/dsh-client-ui-settings-models/package.json'))
 const manifest = readFileSync(join(installed, 'package.json'), 'utf8')
+assert.equal(JSON.parse(manifest).name, '@deepseek-ai/dsh-client-ui-settings-models')
 assert.equal(JSON.parse(manifest).version, '0.1.2-rc.1')
 const original = readFileSync(join(installed, 'lib', 'client.js'), 'utf8')
 const originalDigest = createHash('sha256').update(original).digest('hex')

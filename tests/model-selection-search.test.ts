@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -9,9 +10,12 @@ import { Script } from 'node:vm'
 import { addModelSelectionSearch } from '../scripts/model-selection-search.mjs'
 
 const repository = join(dirname(fileURLToPath(import.meta.url)), '..')
-// pnpm shortens virtual-store names on Windows. Use the hoisted package link.
-const installed = join(repository, 'node_modules', '.pnpm', 'node_modules', '@deepseek-ai', 'dsh-client-ui-model-selection')
+// Resolve through the declaring package. pnpm shortens virtual-store names on Windows.
+const tui = createRequire(join(repository, 'upstream/dsh-TUI/package.json'))
+const webApp = createRequire(tui.resolve('@deepseek-ai/dsh-web-app/package.json'))
+const installed = dirname(webApp.resolve('@deepseek-ai/dsh-client-ui-model-selection/package.json'))
 const manifest = readFileSync(join(installed, 'package.json'), 'utf8')
+assert.equal(JSON.parse(manifest).name, '@deepseek-ai/dsh-client-ui-model-selection')
 assert.equal(JSON.parse(manifest).version, '0.1.2-rc.1')
 const original = readFileSync(join(installed, 'lib', 'client.js'), 'utf8')
 
