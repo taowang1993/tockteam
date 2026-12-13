@@ -254,7 +254,8 @@ test('the first-party universal clipboard bridge compiles privately and refuses 
           const read=(chunk:Buffer)=>{size+=chunk.length;if(size>65536)reject(Error('CPU probe exceeded its output bound'))}
           child.stdout.on('data',read);child.stderr.on('data',read);child.once('error',reject)
           child.once('close',(code,signal)=>resolve({code,signal}))
-          timer=setTimeout(()=>reject(Error('Native CPU limit did not terminate its worker')),6000)
+          // The native limit measures CPU time. Allow for time descheduled on a shared runner.
+          timer=setTimeout(()=>reject(Error('Native CPU limit did not terminate its worker')),15_000)
         })
         assert.equal(result.code,null);assert.ok(['SIGXCPU','SIGKILL'].includes(result.signal!))
         t.diagnostic('Native CPU probe termination: '+result.signal)

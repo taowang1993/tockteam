@@ -76,11 +76,32 @@ export function rootTestFiles(platform, arch) {
   }).sort()
 }
 
+export function rootTestBatches(platform, arch) {
+  const files = rootTestFiles(platform, arch)
+  if (platform !== 'darwin') return [{ concurrency: 4, files }]
+  // Keep unrelated compilers off the CPU during the real CPU-limit probe
+  // and the single-commit SQLite interruption. The menu bridge also builds
+  // both Mac architectures under a single compiler deadline.
+  const isolated = new Set([
+    'user-raycast-clipboard-write-native.test.ts',
+    'user-raycast-durable-cache.test.ts',
+    'user-raycast-menu-build.test.ts',
+  ])
+  return [
+    { concurrency: 1, files: files.filter(file => isolated.has(file)) },
+    { concurrency: 3, files: files.filter(file => !isolated.has(file)) },
+  ]
+}
+
 if (import.meta.main) {
-  const files = rootTestFiles(process.platform, process.arch).map(file => join('tests', file))
-  if (!files.length) throw Error('No root tests found')
-  console.log('Root test files:', files.length, process.platform, process.arch)
-  const child = spawnSync(process.execPath, ['--test', '--test-concurrency=4', ...process.argv.slice(2), ...files], { stdio: 'inherit' })
-  if (child.error) throw child.error
-  process.exitCode = child.status ?? 1
+  for (const { concurrency, files } of rootTestBatches(process.platform, process.arch)) {
+    if (!files.length) throw Error('No root tests found')
+    console.log('Root test files:', files.length, process.platform, process.arch, 'concurrency', concurrency)
+    const child = spawnSync(process.execPath, [
+      '--test', '--test-concurrency=' + concurrency, ...process.argv.slice(2), ...files.map(file => join('tests', file)),
+    ], { stdio: 'inherit' })
+    if (child.error) throw child.error
+    if (child.signal) throw Error('Root test process interrupted by ' + child.signal)
+    if (child.status !== 0) process.exitCode = child.status ?? 1
+  }
 }

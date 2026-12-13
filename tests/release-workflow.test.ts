@@ -98,6 +98,23 @@ test('every root test has a CI host, including native Cache and the staged Graph
   assert.match(workflow, /run: pnpm run stage:dsh[\s\S]*xvfb-run -a node --test tests\/tocktutor-graph-validation-contrast\.test\.ts/u)
 })
 
+test('Mac CPU, native compiler and SQLite recovery probes run alone without dropping or duplicating tests', async () => {
+  // @ts-expect-error The CI runner is a standalone Node script.
+  const { rootTestFiles, rootTestBatches } = await import('../scripts/ci-root-tests.mjs')
+  for (const [platform, arch] of [['darwin', 'arm64'], ['darwin', 'x64'], ['win32', 'x64'], ['linux', 'x64']] as const) {
+    const batches: { concurrency: number; files: string[] }[] = rootTestBatches(platform, arch)
+    assert.deepEqual(batches.flatMap(batch => batch.files).sort(), rootTestFiles(platform, arch))
+    if (platform !== 'darwin') {
+      assert.equal(batches.length, 1)
+      continue
+    }
+    const isolated = batches.filter(batch => batch.concurrency === 1).flatMap(batch => batch.files)
+    assert.ok(isolated.includes('user-raycast-menu-build.test.ts'))
+    assert.ok(isolated.includes('user-raycast-clipboard-write-native.test.ts'))
+    assert.equal(isolated.includes('user-raycast-durable-cache.test.ts'), arch === 'arm64')
+  }
+})
+
 test('CI actions are immutable and release write access is publish-only', () => {
   for (const name of ['ci.yml', 'release.yml']) {
     const workflow = readFileSync(join(root, '.github', 'workflows', name), 'utf8')
