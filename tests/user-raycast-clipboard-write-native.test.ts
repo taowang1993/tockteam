@@ -113,6 +113,7 @@ test('clipboard compiler observer failure closes its process group and removes p
     } catch (error) { console.log('BUILD_REJECTED=' + error.message) }
     console.log('OUTPUT_ENTRIES=' + JSON.stringify(readdirSync(output)))
     console.log('COMPILER_CHILD_RECORDED=' + Boolean(compilerChild))
+    console.log('COMPILER_EXIT=' + compilerChild?.exitCode)
     console.log('COMPILER_RETIRED=' + Boolean(compilerChild && hasOwnedChildRetired(compilerChild, { group: true })))
   `
   const outer = spawnOwnedChild(process.execPath, ['--input-type=module', '-e', childSource], { detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
@@ -131,6 +132,7 @@ test('clipboard compiler observer failure closes its process group and removes p
     assert.match(output, /COMPILER_PID=\d+/)
     assert.match(output, /OUTPUT_ENTRIES=\[\]/)
     assert.match(output, /COMPILER_CHILD_RECORDED=true/)
+    assert.match(output, /COMPILER_EXIT=0\n/, 'the driver must finish reaping its workers before the observer failure is returned')
     assert.match(output, /COMPILER_RETIRED=true/)
     assert.equal(result.code, 0, `observer child exited ${result.code ?? result.signal}\n${output}`)
     proofPassed = true

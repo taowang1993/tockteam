@@ -55,6 +55,7 @@ test('the universal applications helper build owns compiler cleanup and rejects 
     assert.deepEqual(readdirSync(root), [])
     const observerChild = compilerChildren[0]
     assert.ok(observerChild)
+    assert.equal(observerChild.exitCode, 0, 'observer failure must let the compiler driver reap its own workers')
     assert.equal(hasOwnedChildRetired(observerChild, { group: true }), true)
 
     await buildUserRaycastApplications(root, { onProcess(_pid: number, child: ChildProcess) { compilerChildren.push(child) } })

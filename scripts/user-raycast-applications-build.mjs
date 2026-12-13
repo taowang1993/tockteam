@@ -17,6 +17,22 @@ export function userRaycastMacToolchain() {
   return toolchain
 }
 
+// A failed observer must prevent publication. Let the compiler driver reap its
+// own workers before propagating that failure, even if the observer throws at
+// spawn. Compiler errors and the original deadline still trigger immediate cleanup.
+export async function waitForMacCompiler(child, completed, onProcess, timeoutMessage) {
+  const observed = Promise.resolve().then(() => onProcess?.(child.pid, child))
+    .then(() => undefined, error => ({ error }))
+  let timer
+  try {
+    const [, failure] = await Promise.race([
+      Promise.all([completed, observed]),
+      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(timeoutMessage)), 60_000) }),
+    ])
+    if (failure) throw failure.error
+  } finally { clearTimeout(timer) }
+}
+
 /** Build one first-party, read-only macOS helper; never compile selected extension code. */
 export async function buildUserRaycastApplications(output, options = {}) {
   return cleanupGate.run(async retain => {
@@ -26,7 +42,7 @@ export async function buildUserRaycastApplications(output, options = {}) {
     mkdirSync(output, { recursive: true })
     const temporary = mkdtempSync(join(output, '.applications-build-'))
     const ownedTemporary = createUserRaycastOwnedTemporary(temporary)
-    let child, timer, retirement
+    let child, retirement
     const retire = () => child ? retirement ??= stopOwnedChild(child, 250, true) : Promise.resolve()
     retain(async phase => {
       if (phase === 'retry') retirement = undefined
@@ -52,10 +68,7 @@ export async function buildUserRaycastApplications(output, options = {}) {
       child.once('error', reject)
       child.once('close', code => code === 0 ? resolve() : reject(new Error(`Application helper compiler failed (${code}): ${diagnostics}`)))
     })
-    try {
-      await Promise.race([Promise.all([completed, Promise.resolve().then(() => options.onProcess?.(child.pid, child))]),
-        new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Application helper compilation timed out')), 60_000) })])
-    } finally { clearTimeout(timer) }
+    await waitForMacCompiler(child, completed, options.onProcess, 'Application helper compilation timed out')
     await retire()
     chmodSync(binary, 0o755)
     renameSync(binary, join(output, 'applications-helper'))

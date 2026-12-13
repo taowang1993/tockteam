@@ -1,7 +1,7 @@
 import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, renameSync } from 'node:fs'
 import { dirname, isAbsolute, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { userRaycastMacToolchain } from './user-raycast-applications-build.mjs'
+import { userRaycastMacToolchain, waitForMacCompiler } from './user-raycast-applications-build.mjs'
 import { stopOwnedChild, spawnOwnedChild as spawn, createOwnedChildCleanupGate } from './trusted-raycast-process.mjs'
 import { createUserRaycastOwnedTemporary } from './user-raycast-owned-temporary.mjs'
 const cleanupGate = createOwnedChildCleanupGate()
@@ -18,7 +18,7 @@ export async function buildUserRaycastMacClipboard(output, options = {}) {
     mkdirSync(output, { recursive: true })
     const temporary = mkdtempSync(join(output, '.clipboard-build-'))
     const ownedTemporary = createUserRaycastOwnedTemporary(temporary)
-    let child, timer, retirement
+    let child, retirement
     const retire = () => child ? retirement ??= stopOwnedChild(child, 250, true) : Promise.resolve()
     retain(async phase => {
       if (phase === 'retry') retirement = undefined
@@ -40,11 +40,7 @@ export async function buildUserRaycastMacClipboard(output, options = {}) {
       child.once('error', reject)
       child.once('close', code => code === 0 ? resolve() : reject(Error(`Clipboard compiler failed (${code}): ${diagnostics}`)))
     })
-    try {
-      // Attach both rejection handlers before an observer can fail and trigger compiler cleanup.
-      await Promise.race([Promise.all([completed, Promise.resolve().then(() => options.onProcess?.(child.pid, child))]),
-        new Promise((_, reject) => { timer = setTimeout(() => reject(Error('Clipboard compilation timed out')), 60_000) })])
-    } finally { clearTimeout(timer) }
+    await waitForMacCompiler(child, completed, options.onProcess, 'Clipboard compilation timed out')
     await retire()
     chmodSync(binary, 0o755); renameSync(binary, join(output, 'clipboard-native.node'))
     copyFileSync(fileURLToPath(new URL('./user-raycast-clipboard-preparer.mjs', import.meta.url)), join(output, 'clipboard-preparer.mjs'))
