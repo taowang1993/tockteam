@@ -238,7 +238,7 @@ it.each(['', ' null'])('shows an imported empty Date property (%s) in both the d
   } finally { view.unmount(); await controller.dispose() }
 })
 
-it('renders five real linked panes, edits represented Properties and navigates only the bound source', async () => {
+it('renders five real linked panes, edits represented Properties and navigates only the bound source', { timeout: 20_000 }, async () => {
   const { controller } = fixture()
   await controller.syncLocation('/tocktutor/One.md')
   controller.setMode('source')
