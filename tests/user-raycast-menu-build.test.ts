@@ -5,13 +5,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { createUserRaycastMacMenu } from '../src/user-raycast-mac-menu.ts'
-const { buildUserRaycastMacMenu } = await import(new URL('../scripts/user-raycast-menu-build.mjs', import.meta.url).href)
+const { buildUserRaycastMacMenu, MAC_MENU_COMPILE_TIMEOUT_MS } = await import(new URL('../scripts/user-raycast-menu-build.mjs', import.meta.url).href)
 
 test('the native menu loader refuses a plain Node caller before reading any module or opening a menu', () => {
   assert.throws(() => createUserRaycastMacMenu('/private/not-a-menu/menu-native.node', () => { throw Error('Unexpected native callback') }, () => { throw Error('Unexpected tracking') }), /Desktop Main/)
 })
 
-test('the first-party universal bridge compiles in isolation and refuses to create an application in plain Node', { skip: process.platform !== 'darwin', timeout: 90000 }, async t => {
+test('the first-party universal bridge compiles in isolation and refuses to create an application in plain Node', { skip: process.platform !== 'darwin', timeout: MAC_MENU_COMPILE_TIMEOUT_MS + 30_000 }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-menu-build.noindex-')), identity = statSync(root)
   try {
     await assert.rejects(buildUserRaycastMacMenu('relative'), /absolute/)
