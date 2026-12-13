@@ -336,6 +336,7 @@ test('a waiting item action keeps its mounted identity when a selection callback
   assert.equal(intended.props.actionEventId, eventId, 'An acknowledged selection cannot rebind the displayed action to its new preceding sibling')
   f.manager.send(f.owner, { sessionId: current.sessionId, revision: current.revision, eventId, kind: 'action' })
   await f.wait(() => f.title()[0] === 'Intended Action')
+  await f.wait(() => f.messages.some(message => message.type === 'outcome' && message.eventId === eventId && message.revision === current.revision && message.succeeded))
   await f.invoke('Retire')
   const replacement = f.latest()
   assert.throws(() => f.manager.send(f.owner, { sessionId: replacement.sessionId, revision: replacement.revision, eventId, kind: 'action' }), /action is stale/)

@@ -205,7 +205,7 @@ test('background no-view work rejects preferences before reaching the provider o
     presentHud: async () => { hudCalls++; return { closed: Promise.resolve(), close: () => {} } },
   })
   await manager.start({ webContentsId: 901 }, { launchType: 'background' })
-  await waitFor(f, () => existsSync(join(f.root, marker)), 'The background command caught the unavailable preferences request')
+  await waitFor(f, () => existsSync(join(f.root, marker)) && f.messages.some(message => message.type === 'outcome'), 'The background command handled the unavailable preferences request and finished')
   assert.ok(f.retirements.size > 0, 'The actual background child process group is recorded for teardown')
   assert.match(readFileSync(join(f.root, marker), 'utf8'), /no longer current|active user command/iu)
   assert.equal(providerCalls, 0, 'Background refresh cannot invoke a settings UI provider')
