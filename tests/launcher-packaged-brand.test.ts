@@ -43,7 +43,8 @@ async function withPackagedFixture<T>(mutateAssets: AssetMutation | undefined, i
   const temporaryRoot = await mkdtemp(join(tmpdir(), 'tockteam-packaged-brand-'))
 
   try {
-    const outputDir = join(temporaryRoot, 'output')
+    // The outer folder can itself look like an app. Inspect the bundle containing the ASAR.
+    const outputDir = join(temporaryRoot, 'output.app')
     const appPath = join(outputDir, 'TockTeam Desktop.app')
     const contents = join(appPath, 'Contents')
     const resources = join(contents, 'Resources')

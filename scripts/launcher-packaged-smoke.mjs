@@ -1156,7 +1156,8 @@ export async function inspectPackage(outputDir, target, options = {}) {
   const archiveInventory = await assertArchiveInventory(files, asar, noticeText, asarPath)
   const extraResources = await inspectExtraResources(asarPath)
   if (target.key === 'mac') {
-    const appRoot = asarPath.slice(0, asarPath.indexOf('.app/') + 4)
+    const appRoot = dirname(dirname(dirname(asarPath)))
+    assert.ok(appRoot.endsWith('.app') && asarPath === join(appRoot, 'Contents', 'Resources', 'app.asar'), 'unexpected Mac archive path')
     const infoPlist = await readFile(join(appRoot, 'Contents', 'Info.plist'), 'utf8')
     assert.match(infoPlist, new RegExp(contract.identity.appId.replaceAll('.', '\\.'), 'u'))
     assert.match(infoPlist, new RegExp(contract.identity.productName.replaceAll(' ', '\\s+'), 'u'))

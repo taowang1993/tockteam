@@ -44,9 +44,14 @@ test('unapproved display requests preserve the complete ordinary smoke environme
   }
 })
 
-test('authorized inactive package checks can preserve HOME while isolating app and temporary data', () => {
+test('authorized inactive package checks can preserve HOME while isolating app and temporary data', t => {
   const bounded = smokeEnvironment({}, '/tmp/tockteam-home-preserving-proof')
   const approved = { authorization: 'user-approved-main-display', inactiveVisualProof: true, preserveHome: true }
+  const original = process.env.HOME
+  t.after(() => { if (original === undefined) delete process.env.HOME; else process.env.HOME = original })
+  delete process.env.HOME
+  assert.throws(() => resolvePackagedLaunchEnvironment(approved, bounded), /preserving HOME/i)
+  process.env.HOME = resolve('/fixture/home')
   const result = resolvePackagedLaunchEnvironment(approved, bounded)
   assert.equal(result.HOME, process.env.HOME)
   assert.equal(result.TMPDIR, bounded.TMPDIR)
