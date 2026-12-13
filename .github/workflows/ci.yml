@@ -102,6 +102,8 @@ jobs:
       - name: Run tests
         if: matrix.name != 'Linux x64'
         timeout-minutes: 45
+        env:
+          NODE_COMPILE_CACHE: ${{ runner.temp }}/core-compile-cache
         run: node scripts/ci-root-tests.mjs
 
       - name: Upload root-suite coverage
