@@ -87,12 +87,19 @@ test('owned FilePicker timeout rejects a stale timeout message before arming or 
   assert.equal(evidence.nativeSheetObserved, false)
 })
 
-test('owned FilePicker timeout cannot pass when the timeout text appears without an observed pending sheet', async () => {
+test('owned FilePicker timeout cannot pass when the timeout text appears without an observed pending sheet', async t => {
+  // Make the second read land on the deadline even if the real timer wakes early.
+  let now = 0
+  t.mock.method(Date, 'now', () => now)
   const proof = setup({
     waitMs: 30,
-    observe: async operation => ownerResult(operation, snapshot()),
+    observe: async operation => {
+      if (operation === 'read') now += 15
+      return ownerResult(operation, snapshot())
+    },
   })
-  const { evidence } = await rejectedEvidence(proof.run)
+  const { evidence, caught } = await rejectedEvidence(proof.run)
+  assert.match(caught.message, /original native file sheet was not observed pending/)
   assert.equal(proof.clicks(), 1)
   assert.deepEqual(proof.operations, ['arm', 'read', 'read', 'release'])
   assert.equal(evidence.nativeSheetObserved, false)
