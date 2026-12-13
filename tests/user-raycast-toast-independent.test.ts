@@ -4,7 +4,7 @@ import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
 
-const click = (toast: UserRaycastMessage): UserRaycastEvent => ({ sessionId: toast.sessionId, revision: toast.revision, eventId: toast.primaryAction!.eventId, kind: 'toastAction', toastId: toast.toastId!, toastRevision: toast.toastRevision! })
+const click = (toast: UserRaycastMessage, revision = toast.revision): UserRaycastEvent => ({ sessionId: toast.sessionId, revision, eventId: toast.primaryAction!.eventId, kind: 'toastAction', toastId: toast.toastId!, toastRevision: toast.toastRevision! })
 
 test('a view action waiting for its Toast reply can complete through the original action lane', { timeout: 15000 }, async t => {
   const f = await commandOwnerFixture(t, `exports.default=()=>React.createElement(api.List,null,React.createElement(api.List.Item,{title:'Choice',actions:React.createElement(api.ActionPanel,null,React.createElement(api.Action,{title:'Ask',onAction:async()=>{let release;const chosen=new Promise(resolve=>release=resolve);await api.showToast({title:'View Choice',primaryAction:{title:'Choose',onAction:async toast=>{await toast.hide();release()}}});await chosen;await api.updateCommandMetadata({subtitle:'Origin Finished'})}}))}))`)
@@ -21,13 +21,34 @@ test('a view action waiting for its Toast reply can complete through the origina
 })
 
 test('a field callback can receive its Toast reply before its field acknowledgement', { timeout: 15000 }, async t => {
-  const f = await commandOwnerFixture(t, `exports.default=()=>React.createElement(api.Form,null,React.createElement(api.Form.TextField,{id:'choice',title:'Choice',onChange:async()=>{let release;const chosen=new Promise(resolve=>release=resolve);await api.showToast({title:'Field Choice',primaryAction:{title:'Choose',onAction:async toast=>{await toast.hide();release()}}});await chosen;await api.updateCommandMetadata({subtitle:'Field Finished'})}}))`)
+  const f = await commandOwnerFixture(t, `
+    exports.default = () => {
+      const [title, setTitle] = React.useState('Choice')
+      return React.createElement(api.Form, null, React.createElement(api.Form.TextField, {
+        id: 'choice', title,
+        onChange: async () => {
+          let release
+          const chosen = new Promise(resolve => release = resolve)
+          await api.showToast({ title: 'Field Choice', primaryAction: {
+            title: 'Choose', onAction: async toast => { await toast.hide(); release() }
+          } })
+          setTitle('Waiting for Choice')
+          await chosen
+          await api.updateCommandMetadata({ subtitle: 'Field Finished' })
+        }
+      }))
+    }
+  `)
   await f.open(); const ready = await f.ready()
   const fields: any[] = [], walk = (node: any): void => { if (!node || typeof node === 'string') return; if (node.props.fieldEventId) fields.push(node); for (const child of node.children) walk(child) }; walk(ready.root)
   assert.equal(fields.length, 1)
   const pending = Promise.resolve(f.owner.send({ webContentsId: 61 }, { sessionId: ready.sessionId, revision: ready.revision, eventId: fields[0].props.fieldEventId, kind: 'fieldChanged', requestId: 'field-choice-1', value: 'Choose' })); void pending.catch(() => {})
   const toast = await f.waitRuntime(message => message.type === 'toast')
-  assert.doesNotThrow(() => f.owner.send({ webContentsId: 61 }, click(toast)))
+  const active = await f.wait(message => message.type === 'patch' && message.sessionId === toast.sessionId && JSON.stringify(message.root).includes('Waiting for Choice'))
+  assert.ok(active.revision > toast.revision)
+  assert.throws(() => f.owner.send({ webContentsId: 61 }, click(toast)), /stale or busy/)
+  // The renderer uses the current view revision and the original Toast identity.
+  assert.doesNotThrow(() => f.owner.send({ webContentsId: 61 }, click(toast, active.revision)))
   await pending
   assert.equal((await f.wait(message => message.type === 'metadata')).subtitle, 'Field Finished')
   assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
