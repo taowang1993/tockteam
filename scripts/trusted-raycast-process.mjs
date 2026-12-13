@@ -82,6 +82,8 @@ const live = (child, state) => !state.closed && child.exitCode === null && child
 const same = (a, b) => !!a.birth && a.pid === b.pid && a.uid === b.uid && a.birth === b.birth && a.pgid === b.pgid
   && (!a.session || !b.session || a.session === b.session)
 
+class InvalidCensusRow extends Error {}
+
 function parseCensus(output) {
   const rows = new Map()
   if (typeof output !== 'string' || Buffer.byteLength(output) > 2 * 1024 * 1024) throw Error('Owned child census exceeded its bound')
@@ -93,7 +95,7 @@ function parseCensus(output) {
     if (fields.slice(0, 3).some(value => !/^\d+$/.test(value))
       || (!macNobody && !/^\d+$/.test(fields[3]))
       || !(fields.length === 6 && birth === '-' || fields.length === 10 && /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2} \d{2}:\d{2}:\d{2} \d{4}$/.test(birth))
-      || !/^[0-9a-f]+$/i.test(fields.at(-1))) throw Error('Owned child census is invalid')
+      || !/^[0-9a-f]+$/i.test(fields.at(-1))) throw new InvalidCensusRow('Owned child census is invalid')
     const [pid, ppid, pgid, uid] = fields.slice(0, 4).map(Number)
     if ([pid, ppid, pgid, uid].some(value => !Number.isSafeInteger(value)) || rows.has(pid) || rows.size >= 32768) throw Error('Owned child census is invalid')
     const token = fields.at(-1).replace(/^0+/, '').toLowerCase()
@@ -103,8 +105,19 @@ function parseCensus(output) {
   return rows
 }
 
+function census() {
+  const snapshot = queryCensus()
+  if (process.platform !== 'linux') return snapshot
+  // Discard the entire malformed listing. One fresh, independently validated
+  // snapshot may succeed during process churn. Never retry a timeout or limit.
+  return snapshot.catch(error => {
+    if (!(error instanceof InvalidCensusRow)) throw error
+    return queryCensus()
+  })
+}
+
 /** Share only an in-flight metadata query, and never reuse a query begun before an owned mutation. */
-async function census() {
+async function queryCensus() {
   const required = mutation
   for (;;) {
     if (censusPending) {

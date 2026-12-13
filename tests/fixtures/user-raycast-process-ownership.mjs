@@ -37,10 +37,11 @@ class FakeAbortSignal {
 async function makeHarness(scenario = {}) {
   const events = [], numericCalls = [], spawnCalls = [], timers = new Map(), moduleCache = new Map()
   let nextTimer = 1, child, releaseFirstSnapshot, snapshotsBeforeReap
+  let malformedSnapshots = scenario.malformedSnapshots ?? 0
   const groupPid = 42000
   const rows = []
   const processFake = {
-    platform: 'darwin',
+    platform: scenario.platform ?? 'darwin',
     getuid: () => 501,
     kill(pid, signal) {
       numericCalls.push({ pid, signal }); events.push(`process.kill:${pid}:${signal}`)
@@ -79,7 +80,8 @@ async function makeHarness(scenario = {}) {
     const done = typeof options === 'function' ? options : callback
     events.push(`execFile:${file}:${args.join(' ')}`)
     assert.equal(file, '/bin/ps')
-    assert.deepEqual(Array.from(args), ['-A', '-o', 'pid=,ppid=,pgid=,uid=,lstart=,sess='])
+    assert.deepEqual(Array.from(args), ['-A', '-o', processFake.platform === 'linux'
+      ? 'pid=,ppid=,pgid=,uid=,lstart=,sid=' : 'pid=,ppid=,pgid=,uid=,lstart=,sess='])
     assert.equal(options.timeout, 1000)
     assert.equal(options.maxBuffer, 2 * 1024 * 1024)
     const query = Object.assign(new EventEmitter(), { exitCode: null, signalCode: null,
@@ -96,7 +98,7 @@ async function makeHarness(scenario = {}) {
       queueMicrotask(() => { done(error, '', ''); query.exitCode = 1; query.emit('close', 1, null) })
       return query
     }
-    const text = snapshotText()
+    const text = snapshotText() + (malformedSnapshots-- > 0 ? '\nincomplete row' : '')
     events.push(rows.length ? 'ps.snapshot:rows' : 'ps.snapshot:empty')
     if (snapshotsBeforeReap !== undefined && --snapshotsBeforeReap === 0) {
       rows.splice(rows.findIndex(row => row.pid === 42001), 1)
@@ -282,6 +284,27 @@ test('a completed root PID or PGID reused by an unowned row is never signaled an
   assert.equal(h.numericCalls.length, 0, 'A foreign row in a reused group must never receive signals or group-0 probes')
   assert.equal(h.events.includes('writer.stopped'), false, 'Uncertain cleanup must retain the writer custody fence')
   assert.equal(h.events.includes('lease.release'), false, 'Uncertain cleanup must retain the workspace lease')
+})
+
+test('Linux observers share one fresh listing after an unreadable process row', async () => {
+  const h = await makeHarness({ platform: 'linux', complete: false, descendant: true, malformedSnapshots: 1 })
+  const child = h.helper.spawnOwnedChild('/fake/tool', [], { detached: true })
+  await Promise.all([h.helper.observeOwnedChild(child), h.helper.observeOwnedChild(child)])
+  assert.equal(h.events.filter(event => event.startsWith('execFile:')).length, 2)
+  assert.deepEqual(h.numericCalls, [])
+  await h.helper.stopOwnedChild(child, 0, true)
+  assert.equal(h.helper.hasOwnedChildRetired(child, { group: true }), true)
+  assert.deepEqual(h.rows, [])
+})
+
+test('a second invalid Linux listing is rejected without using partial ownership data', async () => {
+  const h = await makeHarness({ platform: 'linux', complete: false, descendant: true, malformedSnapshots: Infinity })
+  const child = h.helper.spawnOwnedChild('/fake/tool', [], { detached: true })
+  await assert.rejects(h.helper.observeOwnedChild(child), /Owned child census is invalid/)
+  assert.equal(h.events.filter(event => event.startsWith('execFile:')).length, 2)
+  await assert.rejects(h.helper.stopOwnedChild(child, 0, true), /Trusted command cleanup did not finish/)
+  assert.equal(h.helper.hasOwnedChildRetired(child, { group: true }), false)
+  assert.deepEqual(h.numericCalls, [])
 })
 
 test('macOS cleanup accepts an unrelated process with a signed nobody UID', async () => {
