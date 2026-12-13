@@ -69,6 +69,8 @@ test('a presentation-only Form submits no values and changes cannot replace anot
   f.open(); await wait(() => Boolean(f.document.querySelector('input[aria-label="Second Name"]')))
   assert.equal(f.document.querySelectorAll('form').length, 2)
   f.action('Submit Empty Form'); await wait(() => f.document.querySelector('form')!.textContent!.includes('{}'))
+  // The response can render before the action outcome re-enables both forms.
+  await wait(() => Boolean(f.document.querySelector('input[aria-label="Second Name"]:enabled')))
   const input = f.document.querySelector<HTMLInputElement>('input[aria-label="Second Name"]')!; input.focus()
   input.value = 'Changed'; input.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
   await wait(() => f.document.querySelector('form')!.textContent!.includes('Updated'))
