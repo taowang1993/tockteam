@@ -81,11 +81,13 @@ export function rootTestBatches(platform, arch) {
   if (platform !== 'darwin') return [{ concurrency: 4, files }]
   // Keep unrelated compilers off the CPU during the real CPU-limit probe
   // and the single-commit SQLite interruption. The menu bridge also builds
-  // both Mac architectures under a single compiler deadline.
+  // both Mac architectures under a single compiler deadline. Measure the
+  // full roster fixture without competing for disk and CPU with other tests.
   const isolated = new Set([
     'user-raycast-clipboard-write-native.test.ts',
     'user-raycast-durable-cache.test.ts',
     'user-raycast-menu-build.test.ts',
+    'user-raycast-roster-benchmark.test.ts',
   ])
   return [
     { concurrency: 1, files: files.filter(file => isolated.has(file)) },

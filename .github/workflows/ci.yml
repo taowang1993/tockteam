@@ -20,7 +20,7 @@ jobs:
   core:
     name: Core checks (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
@@ -101,7 +101,7 @@ jobs:
 
       - name: Run tests
         if: matrix.name != 'Linux x64'
-        timeout-minutes: 45
+        timeout-minutes: 60
         env:
           NODE_COMPILE_CACHE: ${{ runner.temp }}/core-compile-cache
         run: node scripts/ci-root-tests.mjs

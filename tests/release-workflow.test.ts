@@ -62,7 +62,8 @@ test('Linux core CI publishes the root-suite coverage report once as an artifact
   assert.match(core, /node-version: 24\.20\.0/u)
   assert.match(core, /run: pnpm run build\n[\s\S]+run: node scripts\/prepare-core-tests\.mjs\n[\s\S]+name: Run tests/u)
   assert.match(core, /name: Run tests with root-suite coverage\n        if: matrix\.name == 'Linux x64'\n        timeout-minutes: 45\n        run: pnpm run test:coverage/u)
-  assert.match(core, /name: Run tests\n        if: matrix\.name != 'Linux x64'\n        timeout-minutes: 45\n        env:\n          NODE_COMPILE_CACHE: \$\{\{ runner\.temp \}\}\/core-compile-cache\n        run: node scripts\/ci-root-tests\.mjs/u)
+  assert.match(core, /^    timeout-minutes: 75$/mu)
+  assert.match(core, /name: Run tests\n        if: matrix\.name != 'Linux x64'\n        timeout-minutes: 60\n        env:\n          NODE_COMPILE_CACHE: \$\{\{ runner\.temp \}\}\/core-compile-cache\n        run: node scripts\/ci-root-tests\.mjs/u)
   assert.equal((core.match(/NODE_COMPILE_CACHE:/gu) ?? []).length, 1, 'Linux coverage must keep normal compilation')
   assert.match(core, /uses: actions\/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4\.6\.2/u)
   assert.match(core, /name: root-suite-coverage\n          path: coverage\/lcov\.info\n          if-no-files-found: error\n          retention-days: 7/u)
@@ -110,6 +111,7 @@ test('Mac CPU, native compiler and SQLite recovery probes run alone without drop
     }
     const isolated = batches.filter(batch => batch.concurrency === 1).flatMap(batch => batch.files)
     assert.ok(isolated.includes('user-raycast-menu-build.test.ts'))
+    assert.ok(isolated.includes('user-raycast-roster-benchmark.test.ts'))
     assert.ok(isolated.includes('user-raycast-clipboard-write-native.test.ts'))
     assert.equal(isolated.includes('user-raycast-durable-cache.test.ts'), arch === 'arm64')
   }
