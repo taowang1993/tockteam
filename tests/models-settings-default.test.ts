@@ -366,10 +366,10 @@ test('breaks a staged hardlink without modifying its original source', () => {
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
-test('validates every staged copy before modifying any', () => {
+for (const folder of ['@deepseek-ai+dsh-client-ui-settings-models@0.1.2-rc.1', '@deepseek-ai+dsh-client-ui-_' + 'a'.repeat(32)]) test(`validates every staged copy before modifying any (${folder})`, () => {
   const { root, client } = fixture()
   try {
-    const second = join(root, 'node_modules', '.pnpm', '@deepseek-ai+dsh-client-ui-settings-models@0.1.2-rc.1', 'node_modules', '@deepseek-ai', 'dsh-client-ui-settings-models')
+    const second = join(root, 'node_modules', '.pnpm', folder, 'node_modules', '@deepseek-ai', 'dsh-client-ui-settings-models')
     mkdirSync(join(second, 'lib'), { recursive: true })
     writeFileSync(join(second, 'package.json'), manifest)
     writeFileSync(join(second, 'lib', 'client.js'), original + '\n// drift')

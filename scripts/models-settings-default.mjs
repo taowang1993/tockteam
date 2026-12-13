@@ -209,12 +209,20 @@ const CHANGES = [
 
 function count(source, fragment) { return source.split(fragment).length - 1 }
 
+function storedModelPackages(root) {
+  const store = join(root, 'node_modules', '.pnpm')
+  if (!existsSync(store)) return []
+  // pnpm shortens the outer folder on Windows. The actual package name,
+  // browser export and pinned client digest do not depend on that spelling.
+  return readdirSync(store, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && entry.name.startsWith('@deepseek-ai+dsh-client-ui'))
+    .map(entry => join(store, entry.name, 'node_modules', NAME))
+    .filter(existsSync)
+}
+
 function pristineClientForPreviousStage() {
-  const store = join(fileURLToPath(new URL('..', import.meta.url)), 'node_modules', '.pnpm')
-  if (!existsSync(store)) throw new Error(`${NAME}: previous staged copy requires a full restage`)
-  for (const entry of readdirSync(store)) {
-    if (!entry.startsWith(`@deepseek-ai+dsh-client-ui-settings-models@${VERSION}_`)) continue
-    const source = readFileSync(join(store, entry, 'node_modules', NAME, 'lib', 'client.js'), 'utf8')
+  for (const packageRoot of storedModelPackages(fileURLToPath(new URL('..', import.meta.url)))) {
+    const source = readFileSync(join(packageRoot, 'lib', 'client.js'), 'utf8')
     if (createHash('sha256').update(source).digest('hex') === ORIGINAL_SHA256) return source
   }
   throw new Error(`${NAME}: previous staged copy requires a full restage`)
@@ -242,15 +250,7 @@ function adapt(source) {
 /** Make OpenRouter the first Models row and credential step in the runtime copy. */
 export function prioritizeOpenRouterModelsSettings(runtimeRoot) {
   const root = realpathSync(runtimeRoot)
-  const candidates = [join(root, 'node_modules', NAME)]
-  const store = join(root, 'node_modules', '.pnpm')
-  if (existsSync(store)) {
-    for (const entry of readdirSync(store, { withFileTypes: true })) {
-      if (entry.isDirectory() && entry.name.startsWith('@deepseek-ai+dsh-client-ui-settings-models@')) {
-        candidates.push(join(store, entry.name, 'node_modules', NAME))
-      }
-    }
-  }
+  const candidates = [join(root, 'node_modules', NAME), ...storedModelPackages(root)]
   const packages = [...new Set(candidates.filter(existsSync).map(path => realpathSync(path)))]
   if (packages.length === 0) throw new Error(`${NAME}: pinned staged package missing`)
   const updates = packages.map(packageRoot => {
