@@ -167,7 +167,7 @@ test('current client proof binds full bytes and actual observed owned-origin mod
 
 test('Playwright preflight refuses unrelated modules and records exact physical API dependencies', () => {
   assert.throws(() => resolvePlaywrightBinding('relative.js'), /installed/i)
-  assert.throws(() => resolvePlaywrightBinding(new URL('../package.json', import.meta.url).pathname), /non-Playwright/i)
+  assert.throws(() => resolvePlaywrightBinding(fileURLToPath(new URL('../package.json', import.meta.url))), /non-Playwright/i)
   if (!process.env.TOCKTEAM_CAPTURE_PLAYWRIGHT_MODULE) return
   const binding = resolvePlaywrightBinding(process.env.TOCKTEAM_CAPTURE_PLAYWRIGHT_MODULE)
   assert.equal(typeof binding.chromium.connectOverCDP, 'function')

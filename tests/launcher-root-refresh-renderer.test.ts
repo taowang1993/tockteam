@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -6,7 +7,7 @@ import { buildSync } from 'esbuild'
 import { parseLauncherSurfaceSettings } from '../src/launcher-contract.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
-const renderer = buildSync({ entryPoints: [new URL('../src/launcher.ts', import.meta.url).pathname], bundle: true, format: 'iife', platform: 'browser', write: false }).outputFiles[0]!.text
+const renderer = buildSync({ entryPoints: [fileURLToPath(new URL('../src/launcher.ts', import.meta.url))], bundle: true, format: 'iife', platform: 'browser', write: false }).outputFiles[0]!.text
 
 const refreshRows = [
   { id: 'refresh:on', name: 'Refresh On', description: 'Enabled row', details: 'Owner · extension', sourceExtension: 'UserRaycast', defaultAction: { actionId: 'launcher-action:refresh-on', description: 'Run Refresh On' }, additionalActions: [{ actionId: 'launcher-action:disable-refresh', description: 'Disable Background Refresh' }], backgroundRefresh: { state: 'on' } },

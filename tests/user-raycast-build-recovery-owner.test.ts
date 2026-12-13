@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { EventEmitter } from 'node:events'
 import { spawn, type ChildProcess } from 'node:child_process'
@@ -240,7 +241,7 @@ test('retained children keep an error listener alive through failed-stop retries
 
 test('the actual packaged worker and owner complete the fresh admission and terminal journal flow', async t => {
   const f = fixture(t), children: ChildProcess[] = []
-  const worker = buildSync({ entryPoints: [new URL('../src/user-raycast-build-recovery-worker.ts', import.meta.url).pathname], bundle: true,
+  const worker = buildSync({ entryPoints: [fileURLToPath(new URL('../src/user-raycast-build-recovery-worker.ts', import.meta.url))], bundle: true,
     platform: 'node', format: 'esm', target: 'node24', write: false }).outputFiles![0]!.contents
   writeFileSync(join(f.root, 'build-recovery-worker.mjs'), worker, { flag: 'wx', mode: 0o600 })
   const owner = f.owner({ launch: (file, args, options) => { const child = spawn(file, args, options); children.push(child); return child } }, true)

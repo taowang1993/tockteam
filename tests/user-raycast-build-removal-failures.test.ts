@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { spawn, type ChildProcess } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
@@ -30,7 +31,7 @@ function fixture(t: TestContext) {
 
 async function instrument(f: ReturnType<typeof fixture>, body: string) {
   const shim = `import * as native from 'node:fs';\nimport { dirname, resolve } from 'node:path';\nexport * from 'node:fs';\nconst source = ${JSON.stringify(f.lease.workspace)};\n${body}\n`
-  const built = await build({ entryPoints: [new URL('../src/user-raycast-build-recovery-worker.ts', import.meta.url).pathname], bundle: true, write: false,
+  const built = await build({ entryPoints: [fileURLToPath(new URL('../src/user-raycast-build-recovery-worker.ts', import.meta.url))], bundle: true, write: false,
     platform: 'node', format: 'esm', target: 'node24', logLevel: 'silent', plugins: [{ name: 'private-first-party-fs-proof', setup(ctx) {
       ctx.onResolve({ filter: /^node:fs$/ }, args => args.namespace === 'private-fs-proof' ? { path: 'node:fs', external: true } : { path: 'fs', namespace: 'private-fs-proof' })
       ctx.onLoad({ filter: /^fs$/, namespace: 'private-fs-proof' }, () => ({ contents: shim, loader: 'js' }))

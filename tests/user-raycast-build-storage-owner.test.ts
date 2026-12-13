@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import type { ChildProcess } from 'node:child_process'
 import { EventEmitter } from 'node:events'
@@ -43,7 +44,7 @@ function respond(child: ChildProcess, transform: (request: UserRaycastBuildStora
 test('the real fixed worker counts a private recorded tree and retires before returning', { timeout: 10_000 }, async t => {
   const f = fixture(t), file = join(f.lease.workspace, 'file.txt'), nested = join(f.lease.workspace, 'source')
   mkdirSync(nested, { mode: 0o700 }); writeFileSync(file, 'five!'); writeFileSync(join(nested, 'leaf'), 'seven!!')
-  await build({ entryPoints: [new URL('../src/user-raycast-build-storage-worker.ts', import.meta.url).pathname], outfile: f.workerPath,
+  await build({ entryPoints: [fileURLToPath(new URL('../src/user-raycast-build-storage-worker.ts', import.meta.url))], outfile: f.workerPath,
     bundle: true, format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' })
   const children: ChildProcess[] = []
   const owner = f.owner({ launch: (file, args, options) => {

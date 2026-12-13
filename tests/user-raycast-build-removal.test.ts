@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { spawn, type ChildProcess } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
@@ -20,7 +21,7 @@ test('the actual fixed worker removes its claimed private tree and preserves sym
   const outside = join(root, 'outside-canary'); writeFileSync(outside, 'keep symlink target')
   symlinkSync(outside, join(nested, 'link'))
   const unrelated = join(dirname(lease.workspace), 'unrecognized-folder'); mkdirSync(unrelated, { mode: 0o700 }); writeFileSync(join(unrelated, 'canary'), 'keep unrelated folder')
-  const worker = buildSync({ entryPoints: [new URL('../src/user-raycast-build-recovery-worker.ts', import.meta.url).pathname], bundle: true,
+  const worker = buildSync({ entryPoints: [fileURLToPath(new URL('../src/user-raycast-build-recovery-worker.ts', import.meta.url))], bundle: true,
     platform: 'node', format: 'esm', target: 'node24', write: false }).outputFiles![0]!.contents
   writeFileSync(workerPath, worker, { mode: 0o600, flag: 'wx' })
   const children: ChildProcess[] = [], claim = store.claimRecovery(store.inspectRecovery(lease.id))

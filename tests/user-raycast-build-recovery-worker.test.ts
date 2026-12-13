@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { spawn, type ChildProcess } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
@@ -26,7 +27,7 @@ const customFrame = (json: string): Buffer => { const bytes = Buffer.from(json),
 function harness(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-build-recovery-worker-test-'))
   const workerPath = join(root, 'build-recovery-worker.mjs')
-  const bundled = buildSync({ entryPoints: [new URL('../src/user-raycast-build-recovery-worker.ts', import.meta.url).pathname], bundle: true,
+  const bundled = buildSync({ entryPoints: [fileURLToPath(new URL('../src/user-raycast-build-recovery-worker.ts', import.meta.url))], bundle: true,
     platform: 'node', format: 'esm', target: 'node24', write: false }).outputFiles![0]!.text
   writeFileSync(workerPath, bundled, { flag: 'wx', mode: 0o600 })
   const workers: RunningWorker[] = []

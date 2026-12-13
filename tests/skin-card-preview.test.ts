@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
@@ -9,7 +10,7 @@ const requireFromUi = createRequire(new URL('../plugins/ui/package.json', import
 const react = requireFromUi('react')
 const render = requireFromUi('react-dom/server').renderToStaticMarkup
 const bundle = buildSync({
-  entryPoints: [new URL('../plugins/skins/src/client/plugin.tsx', import.meta.url).pathname],
+  entryPoints: [fileURLToPath(new URL('../plugins/skins/src/client/plugin.tsx', import.meta.url))],
   bundle: true,
   external: ['react', 'react/*', '@tockteam/ui/*', '@deepseek-ai/dsh-client-store', 'lucide-react'],
   format: 'cjs',

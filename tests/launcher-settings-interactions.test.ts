@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import test from 'node:test'
@@ -13,7 +14,7 @@ const bundle = buildSync({ stdin: { contents: `
   export { LauncherLocalSettings } from '../../src/launcher-local-settings.tsx'
   export { LauncherNetworkSettings } from '../../src/launcher-network-settings.tsx'
   export { LauncherWorkflowSettings } from '../../src/launcher-workflow-settings.tsx'
-`, resolveDir: new URL('../plugins/ui', import.meta.url).pathname, loader: 'tsx' }, bundle: true, nodePaths: [new URL('../plugins/ui/node_modules', import.meta.url).pathname], format: 'iife', globalName: 'SettingsTest', platform: 'browser', jsx: 'automatic', write: false }).outputFiles[0]!.text
+`, resolveDir: fileURLToPath(new URL('../plugins/ui', import.meta.url)), loader: 'tsx' }, bundle: true, nodePaths: [fileURLToPath(new URL('../plugins/ui/node_modules', import.meta.url))], format: 'iife', globalName: 'SettingsTest', platform: 'browser', jsx: 'automatic', write: false }).outputFiles[0]!.text
 
 async function mount(component: string, values: Record<string, unknown>, platform = 'MacIntel') {
   const dom = new JSDOM('<!doctype html><body><main></main></body>', { pretendToBeVisual: true, runScripts: 'outside-only' })

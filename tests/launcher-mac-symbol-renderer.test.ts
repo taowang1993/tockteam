@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { types } from 'node:util'
@@ -8,7 +9,7 @@ import test from 'node:test'
 
 const nativePath = '/private/fixture/menu-native.node'
 const adapterBuild = await build({
-  entryPoints: [new URL('../src/launcher-mac-symbol-renderer.ts', import.meta.url).pathname],
+  entryPoints: [fileURLToPath(new URL('../src/launcher-mac-symbol-renderer.ts', import.meta.url))],
   bundle: true,
   platform: 'node',
   format: 'cjs',

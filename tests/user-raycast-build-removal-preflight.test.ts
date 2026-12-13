@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { spawn, type ChildProcess } from 'node:child_process'
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -12,7 +13,7 @@ import type { UserRaycastBuildRemovalLimits } from '../src/user-raycast-build-re
 
 let workerBundle: Uint8Array | undefined
 function bundledWorker() {
-  return workerBundle ??= buildSync({ entryPoints: [new URL('../src/user-raycast-build-recovery-worker.ts', import.meta.url).pathname], bundle: true,
+  return workerBundle ??= buildSync({ entryPoints: [fileURLToPath(new URL('../src/user-raycast-build-recovery-worker.ts', import.meta.url))], bundle: true,
     platform: 'node', format: 'esm', target: 'node24', write: false }).outputFiles![0]!.contents
 }
 async function limitedFixture(t: import('node:test').TestContext, limits: UserRaycastBuildRemovalLimits, populate: (workspace: string) => void) {
@@ -66,7 +67,7 @@ test('a known entry limit preserves the original tree before any holding-directo
   const lease = store.create({ digest: 'b'.repeat(64), command: 'run', title: 'Preflight Fixture' })
   mkdirSync(join(lease.workspace, 'nested'), { mode: 0o700 }); writeFileSync(join(lease.workspace, 'nested', 'canary'), 'keep every byte'); lease.release()
   const claim = store.claimRecovery(store.inspectRecovery(lease.id)), children: ChildProcess[] = []
-  const built = buildSync({ entryPoints: [new URL('../src/user-raycast-build-recovery-worker.ts', import.meta.url).pathname], bundle: true,
+  const built = buildSync({ entryPoints: [fileURLToPath(new URL('../src/user-raycast-build-recovery-worker.ts', import.meta.url))], bundle: true,
     platform: 'node', format: 'esm', target: 'node24', write: false }).outputFiles![0]!.contents
   writeFileSync(workerPath, built, { flag: 'wx', mode: 0o600 })
   owner = createUserRaycastBuildRecoveryOwner({ nodePath: process.execPath, workerPath, registryRoot, temporaryRoot, store,

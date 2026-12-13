@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import type { ChildProcess } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -28,7 +29,7 @@ async function fixture(t: TestContext) {
     for (const child of children) await retire(child)
     rmSync(root, { recursive: true, force: true })
   })
-  await build({ entryPoints: [new URL('../src/user-raycast-build-storage-worker.ts', import.meta.url).pathname], outfile: workerPath,
+  await build({ entryPoints: [fileURLToPath(new URL('../src/user-raycast-build-storage-worker.ts', import.meta.url))], outfile: workerPath,
     bundle: true, format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' })
   const request = { version: 1 as const, nonce: 'b'.repeat(32), registryRoot, temporaryRoot, targets: [store.inspect(lease.id).pin], limits: USER_RAYCAST_BUILD_STORAGE_LIMITS }
   const launch = () => {

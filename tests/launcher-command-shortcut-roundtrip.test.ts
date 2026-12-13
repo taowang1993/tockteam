@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { test, type TestContext } from 'node:test'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -26,7 +27,7 @@ import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastRootInput } from '../src/user-raycast-contract.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
-const bundle = (name: string, globalName?: string) => buildSync({ entryPoints: [new URL(`../src/${name}.ts`, import.meta.url).pathname], bundle: true, format: 'iife', ...(globalName ? { globalName } : {}), platform: 'browser', write: false }).outputFiles![0]!.text
+const bundle = (name: string, globalName?: string) => buildSync({ entryPoints: [fileURLToPath(new URL(`../src/${name}.ts`, import.meta.url))], bundle: true, format: 'iife', ...(globalName ? { globalName } : {}), platform: 'browser', write: false }).outputFiles![0]!.text
 const renderer = bundle('launcher'), preload = bundle('launcher-preload-bridge', 'ShortcutPreload')
 const tick = async () => { for (let index = 0; index < 20; index++) await new Promise<void>(resolve => setImmediate(resolve)) }
 const settings = parseLauncherSurfaceSettings({ fuzziness: 0.5, history: [], historyEnabled: true, historyLimit: 10, maxSearchResultItems: 50, searchEngineId: 'fuzzysort' })

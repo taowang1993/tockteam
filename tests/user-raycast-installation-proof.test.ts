@@ -302,7 +302,7 @@ test('the independent-installation proof uses actual production catalog, selecti
 test('the selected production preference proof compiles privately without starting Electron', async () => {
   try {
     const main = commandOwnerMain('/private/owned-proof', { installationSelection: true, scene: '/private/owned-proof/scene', files: [], nodePath: '/private/owned-proof/node', deadline: Date.now() + 60000 })
-    const compiled = await build({ stdin: { contents: main, resolveDir: new URL('..', import.meta.url).pathname, loader: 'ts' }, bundle: true, platform: 'node', format: 'esm', external: ['electron'], write: false, metafile: true, logLevel: 'silent' })
+    const compiled = await build({ stdin: { contents: main, resolveDir: fileURLToPath(new URL('..', import.meta.url)), loader: 'ts' }, bundle: true, platform: 'node', format: 'esm', external: ['electron'], write: false, metafile: true, logLevel: 'silent' })
     assert.ok(compiled.metafile!.inputs['src/user-raycast-preference-contract.ts'])
     assert.ok(compiled.metafile!.inputs['src/user-raycast-preference-store.ts'])
     assert.ok(compiled.outputFiles![0]!.contents.length > 0)

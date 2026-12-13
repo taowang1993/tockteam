@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
@@ -16,7 +17,7 @@ type BuildStorageProof = Readonly<{
 const { prepareBuildStorageProof }: { prepareBuildStorageProof: (userData: string) => BuildStorageProof } = await import('../scripts/raycast-build-storage-proof-scene.mjs')
 const { createUserRaycastBuildWorkspaceStore } = await import('../src/user-raycast-build-workspaces.ts')
 
-const repo = new URL('..', import.meta.url).pathname
+const repo = fileURLToPath(new URL('..', import.meta.url))
 const fixtureKeys: FixtureKey[] = ['finished', 'live', 'pending', 'unknown']
 
 test('Build Storage proof fixtures expose safe public activity and refuse profile reuse', async t => {

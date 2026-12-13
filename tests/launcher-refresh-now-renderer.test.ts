@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -7,7 +8,7 @@ import { LauncherActionStore } from '../src/launcher-actions.ts'
 import { parseLauncherSearchResponse, parseLauncherSurfaceSettings } from '../src/launcher-contract.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
-const renderer = buildSync({ entryPoints: [new URL('../src/launcher.ts', import.meta.url).pathname], bundle: true, format: 'iife', platform: 'browser', write: false }).outputFiles[0]!.text
+const renderer = buildSync({ entryPoints: [fileURLToPath(new URL('../src/launcher.ts', import.meta.url))], bundle: true, format: 'iife', platform: 'browser', write: false }).outputFiles[0]!.text
 const owner = { role: 'launcher' as const, webContentsId: 61 }
 const row = { id: 'user-raycast:legacy:source', name: 'Refresh Fixture', description: 'Saved Inputs', sourceExtension: 'User Extensions',
   commandInput: 'command' as const, defaultAction: { argument: '{}', description: 'Open Command', handlerKey: 'user-raycast-command', acceptsCommandInput: true as const },

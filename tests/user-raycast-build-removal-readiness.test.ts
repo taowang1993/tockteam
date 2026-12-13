@@ -25,7 +25,7 @@ test('removal refuses a still-present recorded build tool before launching any c
     queries.push(query)
     return query.pid === toolPid ? 'present' : 'absent'
   }
-  const built = buildSync({ entryPoints: [new URL('../src/user-raycast-build-recovery-worker.ts', import.meta.url).pathname], bundle: true,
+  const built = buildSync({ entryPoints: [fileURLToPath(new URL('../src/user-raycast-build-recovery-worker.ts', import.meta.url))], bundle: true,
     platform: 'node', format: 'esm', target: 'node24', write: false }).outputFiles![0]!.contents
   writeFileSync(workerPath, built, { flag: 'wx', mode: 0o600 })
   owner = createUserRaycastBuildRecoveryOwner({ nodePath: process.execPath, workerPath, registryRoot, temporaryRoot, store, ...{ probe },
