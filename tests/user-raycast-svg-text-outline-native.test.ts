@@ -410,7 +410,7 @@ test('synthetic SVG text outline shapes strict models through the ordinary walk'
     return model
   })
   const input = `${models.map((model, index) => `${JSON.stringify({ model, reserveFailure: vectors[index]!.reserveFailure ?? false, malformedPath: vectors[index]!.malformedPath ?? false, malformedGlyphs: vectors[index]!.malformedGlyphs ?? null, ligature: vectors[index]!.ligature ?? false, overlapGlyphs: vectors[index]!.overlapGlyphs ?? false, deferredGlyphs: vectors[index]!.deferredGlyphs ?? false, glyphFault: vectors[index]!.glyphFault ?? null })}\n`).join('')}`
-  const temporary = mkdtempSync(join(tmpdir(), 'tockteam-raycast-svg-text-outline-')), root = `${temporary}.noindex`
+  const temporary = mkdtempSync(join(realpathSync(tmpdir()), 'tockteam-raycast-svg-text-outline-')), root = `${temporary}.noindex`
   renameSync(temporary, root); chmodSync(root, 0o700)
   const identity = lstatSync(root), compilerPids: number[] = [], readerPids: number[] = []
   const ownedChildren: ChildProcess[] = []
