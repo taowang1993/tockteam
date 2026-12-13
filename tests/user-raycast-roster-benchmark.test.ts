@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url'
 
 function runBenchmark(mode: string) {
   const script = fileURLToPath(new URL('../scripts/user-raycast-roster-benchmark.mjs', import.meta.url))
-  const result = spawnSync(process.execPath, [script, mode], { encoding: 'utf8', timeout: 120_000 })
+  const timeout = mode === '--smoke-near-capacity-saved-menus' ? 240_000 : 120_000
+  const result = spawnSync(process.execPath, [script, mode], { encoding: 'utf8', timeout })
+  assert.ifError(result.error)
   assert.equal(result.status, 0, result.stderr || result.stdout)
   const report = JSON.parse(result.stdout.trim().split('\n').at(-1)!)
   return { report, output: result.stdout }

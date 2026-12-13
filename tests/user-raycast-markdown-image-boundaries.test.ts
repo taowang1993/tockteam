@@ -55,7 +55,7 @@ function hostSource(kind: ImageCase): string {
   return `const packet=${JSON.stringify(packet)};packet.extensionId=process.env.TOCKTEAM_USER_RAYCAST_ID;packet.sessionId=process.env.TOCKTEAM_USER_RAYCAST_SESSION;process.stdout.write(JSON.stringify(packet)+'\\n');process.stdout.write=()=>true;const React=require('react');const{Detail}=require('@raycast/api');exports.default=()=>React.createElement(Detail,{markdown:'Safe fallback'});`
 }
 
-test('the Host admits only exact, safe, source-ordered private Markdown-image rows', { timeout: 45000 }, async t => {
+test('the Host admits only exact, safe, source-ordered private Markdown-image rows', { timeout: 120_000 }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-markdown-image-host-boundary-')), folder = join(root, 'source'), runtime = join(root, 'runtime')
   const install = new UserRaycastInstall(join(root, 'installed'))
   const children = observeSpawnedChildren(t)

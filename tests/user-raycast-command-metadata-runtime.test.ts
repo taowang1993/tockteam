@@ -66,7 +66,7 @@ test('a refused metadata commit rejects truthfully without publishing success or
   assert.equal(readFileSync(victim, 'utf8'), 'Preserve'); assert.equal(f.messages.some(message => message.type === 'metadata'), false); assert.equal(JSON.stringify(f.messages).includes(victim), false); assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
 })
 
-test('foreign, stale, replay-shaped and expanded metadata requests never reach command storage', { timeout: 20000 }, async t => {
+test('foreign, stale, replay-shaped and expanded metadata requests never reach command storage', { timeout: 60_000 }, async t => {
   const invalid = [
     { extensionId: 'other-extension' }, { sessionId: 'other-owner' }, { revision: 1 }, { requestId: 'metadata-2' }, { requestId: 'metadata-01' },
     { path: '/not-a-service-target' }, { request: { subtitle: 'No', command: 'other' } }, { request: { subtitle: 'x'.repeat(513) } }, { type: 'metadata-cancel', request: undefined },

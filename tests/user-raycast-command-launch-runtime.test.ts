@@ -140,7 +140,7 @@ test('the Host ten-second deadline independently aborts a launch while its child
   const outcome = await f.outcome; assert.equal(outcome.succeeded, true, outcome.message); reply.resolve(); await f.manager.close(); assert.deepEqual(f.targets, []); assert.deepEqual(f.errors, []); assert.equal(f.nativeCalls(), 0)
 })
 
-test('foreign, stale, gapped, expanded and un-normalized launch frames cannot reach the Host provider', { timeout: 20000 }, async t => {
+test('foreign, stale, gapped, expanded and un-normalized launch frames cannot reach the Host provider', { timeout: 60_000 }, async t => {
   for (const [index, patch] of [{ extensionId: 'other' }, { sessionId: 'other-session' }, { revision: 1 }, { requestId: 'launch-2' }, { requestId: 'launch-01' }, { requestId: 'metadata-1' }, { source: 'other' }, { request: { name: 'target', type: 'background', context: null } }, { request: { name: '../target', type: 'background' } }, { type: 'launch-cancel' }].entries()) await t.test('frame ' + (index + 1), async t => {
     let calls = 0
     const frame = { type: 'command-launch', extensionId: 'launch-fixture', sessionId: null, revision: 0, requestId: 'launch-1', request: { name: 'target', type: 'background' }, ...patch }

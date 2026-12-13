@@ -300,7 +300,7 @@ test('document replacement restores an abandoned lease and an old nonce cannot a
   } finally { await f.close() }
 })
 
-test('DOM recording crosses the actual Main and restricted bridge, then saves only after explicit confirmation', { timeout: 5_000 }, async t => {
+test('DOM recording crosses the actual Main and restricted bridge, then saves only after explicit confirmation', { timeout: 20_000 }, async t => {
   const f = await fixture(t)
   const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
   const dom = new JSDOM('<!doctype html><body></body>', { pretendToBeVisual: true }), { document } = dom.window

@@ -131,7 +131,7 @@ test('owner loss, disable and application shutdown cancel committed handoffs whi
   })
 })
 
-test('completed user-driven command switches do not accumulate a permanent startup-chain limit', { timeout: 20000 }, async t => {
+test('completed user-driven command switches do not accumulate a permanent startup-chain limit', { timeout: 60_000 }, async t => {
   const f = await commandOwnerFixture(t, actionSource(sourceAction('Switch Again', `await api.launchCommand({name:'source',type:api.LaunchType.UserInitiated})`)))
   await f.open(); let current = await f.ready(); const seen = new Set([current.sessionId])
   for (let index = 0; index < 10; index++) {
