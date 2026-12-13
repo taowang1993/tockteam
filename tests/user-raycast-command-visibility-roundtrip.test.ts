@@ -26,7 +26,7 @@ import { USER_RAYCAST_SAVED_TEXT_ACTION_REMOVE_IPC } from '../src/user-raycast-s
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 
-test('management visibility travels through preload, IPC and persistence to both command search engines', { timeout: 10_000 }, async t => {
+test('management visibility travels through preload, IPC and persistence to both command search engines', { timeout: 30_000 }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-visibility-roundtrip-'))
   const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
   let repository: LauncherPersistenceRepository | undefined

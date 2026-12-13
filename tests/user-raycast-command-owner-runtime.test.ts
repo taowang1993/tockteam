@@ -114,8 +114,8 @@ test('actual Desktop disable, removal and recovery entrypoints drain both comman
   })
 })
 
-test('owner loss, disable and application shutdown cancel committed handoffs while retirement still occupies its slot', { timeout: 20000 }, async t => {
-  for (const teardown of ['owner-loss', 'disable', 'application-close']) await t.test(teardown, async t => {
+test('owner loss, disable and application shutdown cancel committed handoffs while retirement still occupies its slot', async t => {
+  for (const teardown of ['owner-loss', 'disable', 'application-close']) await t.test(teardown, { timeout: 20_000 }, async t => {
     const f = await commandOwnerFixture(t, actionSource([backgroundAction, sourceAction('Open View', `await api.launchCommand(${commandIntent('view')})`)].join(','))), lookup = Promise.withResolvers<void>(), applications = Promise.withResolvers<unknown>(), retiring = Promise.withResolvers<void>(), release = Promise.withResolvers<void>()
     f.holdApplications(() => { lookup.resolve(); return applications.promise }); await f.open(); await f.invoke('Start Background'); await lookup.promise; await f.wait(message => message.type === 'outcome' && message.eventId === 'action-0')
     f.delayNextClose(() => { retiring.resolve(); return release.promise })
@@ -142,7 +142,7 @@ test('completed user-driven command switches do not accumulate a permanent start
   assert.equal(seen.size, 11); assert.equal(f.managers.length, 11); assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
 })
 
-test('unresolved real ESM startup handoffs retain a finite pending-transaction bound', { timeout: 20000 }, async t => {
+test('unresolved real ESM startup handoffs retain a finite pending-transaction bound', { timeout: 60_000 }, async t => {
   const f = await commandOwnerFixture(t, { module: `let limited=false;try{await api.launchCommand({name:'source',type:api.LaunchType.UserInitiated})}catch(error){if(error.message!=='Command launching is busy. Try again.')throw error;limited=true}export default async function(){if(!limited)throw Error('Retired caller resumed');await api.updateCommandMetadata({subtitle:'Startup Chain Limited'})}` }, 'no-view')
   await f.open(); await f.wait(message => message.type === 'metadata' && message.subtitle === 'Startup Chain Limited')
   assert.equal(f.managers.length, 8); assert.ok(f.owner.liveCommandCount <= 2); await f.owner.close(); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])

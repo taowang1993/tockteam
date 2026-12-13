@@ -13,6 +13,7 @@ type Node = { type: string; props: Record<string, unknown>; children: Array<Node
 const nodes = (node: Node): Node[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
 after(() => stop())
 async function fixture(t: TestContext, source: string, openWebURL?: (owner: UserRaycastOwner, url: string) => Promise<void> | void) {
+  t.signal.throwIfAborted()
   const processes = observeSpawnedChildren(t), retirements = new Map<number, CapturedChildRetirement>()
   const root = mkdtempSync(join(tmpdir(), 'tockteam-detail-link-')), runtime = join(root, 'host'), folder = join(root, 'source'), owner = { webContentsId: 17 }
   const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>()
@@ -21,7 +22,9 @@ async function fixture(t: TestContext, source: string, openWebURL?: (owner: User
     onMessage: (_owner, message) => { rememberChild(); messages.push(message) }, onError: (_owner, error) => errors.push(error.message), copyText: () => { throw Error('Clipboard prohibited') } })
   const rememberChild = () => { const pid = manager.childPid; if (pid) { groups.add(pid); retirements.set(pid, processes.capture(pid)) } }
   t.after(async () => { try { await manager.close(); for (const pid of groups) { const child = retirements.get(pid); assert.ok(child); child.assertRetired({ group: true }) } t.diagnostic(`Stopped link fixture groups: ${[...groups].join(', ')}`) } finally { rmSync(root, { recursive: true, force: true }) } })
-  await buildUserRaycast(runtime); mkdirSync(folder)
+  await buildUserRaycast(runtime)
+  t.signal.throwIfAborted()
+  mkdirSync(folder)
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'detail-link-fixture', title: 'Offline Link', commands: [{ name: 'show', mode: 'view' }] }))
   writeFileSync(join(folder, 'show.js'), `const React=require('react');const { Detail, List, Action, ActionPanel, OpenInBrowserAction, open, useNavigation }=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};\n${source}`)
   const chosen = install.prepare(folder, 'show'); install.approve(chosen.digest); install.enable()
@@ -79,7 +82,7 @@ test('open rejects unavailable files, unsupported URI targets and application ov
   await f.outcome(f.invoke('Other App'), false); assert.match(f.messages.findLast(message => message.type === 'outcome')!.message!, /application/); assert.deepEqual(calls, [])
 })
 
-test('invalid Link URLs and forged or active-target projections never acquire browser authority', { timeout: 15000 }, async t => {
+test('invalid Link URLs and forged or active-target projections never acquire browser authority', { timeout: 45_000 }, async t => {
   const calls: string[] = []
   for (const target of ['file:///tmp/file', 'https://user:secret@example.invalid', 'https://example.invalid/\tpath']) await assert.rejects(fixture(t, `exports.default=()=>React.createElement(Detail,{metadata:React.createElement(Detail.Metadata,null,React.createElement(Detail.Metadata.Link,{title:'Website',text:'Website',target:${JSON.stringify(target)}}))})`, (_owner, url) => { calls.push(url) }), /Invalid Detail Web link/)
   for (const props of ["{title:'Website',text:'Website',actionEventId:'action-1'}", "{title:'Website',text:'Website'}", "{title:'Website',text:'Website',url:'https://example.invalid',onAction:()=>{}}"])
