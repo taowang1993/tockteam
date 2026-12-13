@@ -105,6 +105,9 @@ test('Mac CPU, native compiler and SQLite recovery probes run alone without drop
   for (const [platform, arch] of [['darwin', 'arm64'], ['darwin', 'x64'], ['win32', 'x64'], ['linux', 'x64']] as const) {
     const batches: { concurrency: number; files: string[] }[] = rootTestBatches(platform, arch)
     assert.deepEqual(batches.flatMap(batch => batch.files).sort(), rootTestFiles(platform, arch))
+    const coverage = rootTestBatches(platform, arch, { coverage: true })
+    assert.equal(coverage.length, 1, 'A second Node process would overwrite the first coverage report')
+    assert.deepEqual(coverage[0].files, rootTestFiles(platform, arch))
     if (platform !== 'darwin') {
       assert.equal(batches.length, 1)
       continue

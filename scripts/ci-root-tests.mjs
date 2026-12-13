@@ -76,9 +76,11 @@ export function rootTestFiles(platform, arch) {
   }).sort()
 }
 
-export function rootTestBatches(platform, arch) {
+export function rootTestBatches(platform, arch, { coverage = false } = {}) {
   const files = rootTestFiles(platform, arch)
   if (platform !== 'darwin') return [{ concurrency: 4, files }]
+  // Node truncates the LCOV destination each time a test process starts.
+  if (coverage) return [{ concurrency: 3, files }]
   // Keep unrelated compilers off the CPU during the real CPU-limit probe
   // and the single-commit SQLite interruption. The menu bridge also builds
   // both Mac architectures under a single compiler deadline. Measure the
@@ -96,11 +98,13 @@ export function rootTestBatches(platform, arch) {
 }
 
 if (import.meta.main) {
-  for (const { concurrency, files } of rootTestBatches(process.platform, process.arch)) {
+  const args = process.argv.slice(2)
+  const coverage = args.includes('--experimental-test-coverage')
+  for (const { concurrency, files } of rootTestBatches(process.platform, process.arch, { coverage })) {
     if (!files.length) throw Error('No root tests found')
     console.log('Root test files:', files.length, process.platform, process.arch, 'concurrency', concurrency)
     const child = spawnSync(process.execPath, [
-      '--test', '--test-concurrency=' + concurrency, ...process.argv.slice(2), ...files.map(file => join('tests', file)),
+      '--test', '--test-concurrency=' + concurrency, ...args, ...files.map(file => join('tests', file)),
     ], { stdio: 'inherit' })
     if (child.error) throw child.error
     if (child.signal) throw Error('Root test process interrupted by ' + child.signal)
