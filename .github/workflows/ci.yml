@@ -20,7 +20,7 @@ jobs:
   core:
     name: Core checks (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -54,7 +54,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: 24
+          node-version: 24.20.0
           architecture: ${{ matrix.node_architecture }}
           cache: pnpm
           cache-dependency-path: |
@@ -84,19 +84,25 @@ jobs:
       - name: Type check
         run: pnpm run typecheck
 
+      - name: Build
+        run: pnpm run build
+
+      - name: Prepare the packaged Node and test cache
+        run: node scripts/prepare-core-tests.mjs
+
       - name: Run Windows portability tests
         if: runner.os == 'Windows'
         run: node --test --test-timeout=30000 tests/desktop-native-caller-abort.test.ts tests/desktop-picker-*.test.ts
 
       - name: Run tests with root-suite coverage
         if: matrix.name == 'Linux x64'
-        timeout-minutes: 5
+        timeout-minutes: 45
         run: pnpm run test:coverage
 
       - name: Run tests
         if: matrix.name != 'Linux x64'
-        timeout-minutes: 5
-        run: pnpm test
+        timeout-minutes: 45
+        run: node scripts/ci-root-tests.mjs
 
       - name: Upload root-suite coverage
         if: matrix.name == 'Linux x64'
@@ -106,9 +112,6 @@ jobs:
           path: coverage/lcov.info
           if-no-files-found: error
           retention-days: 7
-
-      - name: Build
-        run: pnpm run build
 
   nix:
     name: Nix package smoke
@@ -201,6 +204,20 @@ jobs:
 
       - name: Stage the pinned runtime
         run: pnpm run stage:dsh
+
+      - name: Check Graph contrast in an isolated Electron window
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          check=$(mktemp -d "$RUNNER_TEMP/graph-contrast.XXXXXXXX")
+          trap 'rm -rf -- "$check"' EXIT
+          # Keep this CI-only driver independent of the shipped dependency graph.
+          curl -fsSL --retry 3 https://registry.npmjs.org/playwright-core/-/playwright-core-1.59.1.tgz -o "$check/driver.tgz"
+          test "$(openssl dgst -sha512 -binary "$check/driver.tgz" | openssl base64 -A)" = "HBV/RJg81z5BiiZ9yPzIiClYV/QMsDCKUyogwH9p3MCP6IYjUFu/MActgYAvK0oWyV9NlwM3GLBjADyWgydVyg=="
+          tar -xzf "$check/driver.tgz" -C "$check"
+          node scripts/electron-runtime.mjs
+          export TOCKTEAM_GRAPH_CI_ROOT="$check"
+          xvfb-run -a node --test tests/tocktutor-graph-validation-contrast.test.ts
 
       - name: Verify authenticated Desktop page routes
         run: node --test tests/desktop-page-routes.integration.ts

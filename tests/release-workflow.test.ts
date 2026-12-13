@@ -59,10 +59,35 @@ test('Linux core CI publishes the root-suite coverage report once as an artifact
 
   assert.equal((core.match(/pnpm run test:coverage/gu) ?? []).length, 1)
   assert.equal((core.match(/actions\/upload-artifact@/gu) ?? []).length, 1)
-  assert.match(core, /name: Run tests with root-suite coverage\n        if: matrix\.name == 'Linux x64'\n        timeout-minutes: 5\n        run: pnpm run test:coverage/u)
-  assert.match(core, /name: Run tests\n        if: matrix\.name != 'Linux x64'\n        timeout-minutes: 5\n        run: pnpm test/u)
+  assert.match(core, /node-version: 24\.20\.0/u)
+  assert.match(core, /run: pnpm run build\n[\s\S]+run: node scripts\/prepare-core-tests\.mjs\n[\s\S]+name: Run tests/u)
+  assert.match(core, /name: Run tests with root-suite coverage\n        if: matrix\.name == 'Linux x64'\n        timeout-minutes: 45\n        run: pnpm run test:coverage/u)
+  assert.match(core, /name: Run tests\n        if: matrix\.name != 'Linux x64'\n        timeout-minutes: 45\n        run: node scripts\/ci-root-tests\.mjs/u)
   assert.match(core, /uses: actions\/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4\.6\.2/u)
   assert.match(core, /name: root-suite-coverage\n          path: coverage\/lcov\.info\n          if-no-files-found: error\n          retention-days: 7/u)
+})
+
+test('every root test has a CI host, including native Cache and the staged Graph check', async () => {
+  // @ts-expect-error The CI runner is a standalone Node script.
+  const { rootTestFiles } = await import('../scripts/ci-root-tests.mjs')
+  const { readdirSync } = await import('node:fs')
+  const all = readdirSync(join(root, 'tests')).filter(file => file.endsWith('.test.ts')).sort()
+  const arm: string[] = rootTestFiles('darwin', 'arm64')
+  const linux: string[] = rootTestFiles('linux', 'x64')
+  const windows: string[] = rootTestFiles('win32', 'x64')
+  const intel: string[] = rootTestFiles('darwin', 'x64')
+  const graph = 'tocktutor-graph-validation-contrast.test.ts'
+  assert.deepEqual([...arm, graph].sort(), all)
+  for (const suite of [arm, linux, windows, intel]) {
+    assert.ok(suite.includes('user-raycast-selected-text.test.ts'))
+    assert.ok(suite.includes('launcher-file-search.test.ts'))
+    assert.ok(suite.includes('launcher-result-images-renderer.test.ts'))
+    assert.equal(suite.includes(graph), false)
+    assert.equal(suite.includes('user-raycast-durable-cache.test.ts'), suite === arm)
+    assert.equal(suite.includes('user-raycast-action-image-boundaries.test.ts'), suite !== windows)
+  }
+  const workflow = readFileSync(join(root, '.github/workflows/ci.yml'), 'utf8')
+  assert.match(workflow, /run: pnpm run stage:dsh[\s\S]*xvfb-run -a node --test tests\/tocktutor-graph-validation-contrast\.test\.ts/u)
 })
 
 test('CI actions are immutable and release write access is publish-only', () => {

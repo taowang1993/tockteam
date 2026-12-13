@@ -9,11 +9,17 @@ import { buildTailwindCss } from '../scripts/tailwind.mjs'
 const { resolvePlaywrightBinding } = await import(new URL('../scripts/capture-tocktutor.mjs', import.meta.url).href)
 
 // Actual shared Field recipes + Graph components + pinned DSH sheets, rendered
-// only in the caller's owned Electron. This is a component contrast regression,
+// only in the caller's owned Electron or an isolated Linux CI instance.
+// This is a component contrast regression,
 // not Host, persistence, installed-runtime or human visual acceptance.
 test('Graph invalid labels and error messages remain readable in all eight appearances', async () => {
-  const root = join(import.meta.dirname, '..'), privateRoot = process.env.TOCKTEAM_OWNED_CHECK_ROOT
-  assert.ok(privateRoot && process.env.TOCKTEAM_OWNED_CDP, 'Require an extended_display-owned check runner')
+  const ciRoot = process.env.TOCKTEAM_GRAPH_CI_ROOT
+  const root = join(import.meta.dirname, '..'), privateRoot = ciRoot ?? process.env.TOCKTEAM_OWNED_CHECK_ROOT
+  if (ciRoot) {
+    assert.equal(process.platform, 'linux')
+    assert.equal(process.env.GITHUB_ACTIONS, 'true')
+  }
+  assert.ok(privateRoot && (ciRoot || process.env.TOCKTEAM_OWNED_CDP), 'Require an owned check runner')
   const require = createRequire(join(root, 'plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json'))
   const React = require('react'), { renderToStaticMarkup } = require('react-dom/server')
   const compile = (file: string): Record<string, any> => {
@@ -33,9 +39,22 @@ test('Graph invalid labels and error messages remain readable in all eight appea
     assert.equal(sheets.length, 6)
     writeFileSync(join(privateRoot, 'validation.css'), [...sheets, await buildTailwindCss(root)].join('\n'), { flag: 'wx' })
     writeFileSync(join(privateRoot, 'validation.html'), `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="validation.css"></head><body>${markup}</body></html>`, { flag: 'wx' })
-    const binding = resolvePlaywrightBinding(process.env.TOCKTEAM_PLAYWRIGHT_MODULE)
-    browser = await binding.chromium.connectOverCDP(process.env.TOCKTEAM_OWNED_CDP, { timeout: 10000 })
-    const page = browser.contexts().flatMap((context: any) => context.pages())[0]
+    let page: any
+    if (ciRoot) {
+      // Playwright owns the whole app. Never attach to an existing desktop session.
+      const entry = join(ciRoot, 'graph.cjs')
+      writeFileSync(entry, "const { app, BrowserWindow } = require('electron'); let win; app.whenReady().then(() => { win = new BrowserWindow({ show: false }); win.loadURL('about:blank') })", { flag: 'wx' })
+      const { _electron } = require(join(ciRoot, 'package'))
+      browser = await _electron.launch({
+        executablePath: createRequire(import.meta.url)('electron'),
+        args: ['--user-data-dir=' + join(ciRoot, 'profile'), entry], timeout: 30_000,
+      })
+      page = await browser.firstWindow({ timeout: 15_000 })
+    } else {
+      const binding = resolvePlaywrightBinding(process.env.TOCKTEAM_PLAYWRIGHT_MODULE)
+      browser = await binding.chromium.connectOverCDP(process.env.TOCKTEAM_OWNED_CDP, { timeout: 10000 })
+      page = browser.contexts().flatMap((context: any) => context.pages())[0]
+    }
     assert.ok(page)
     await page.goto(pathToFileURL(join(privateRoot, 'validation.html')).href)
     assert.equal(await page.getByRole('alert').count(), 3)

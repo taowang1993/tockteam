@@ -1,0 +1,74 @@
+import { spawnSync } from 'node:child_process'
+import { readdirSync } from 'node:fs'
+import { join } from 'node:path'
+
+// These exercise the exact, digest-checked arm64 Mac binary. Other Cache
+// contract and runtime tests still run on both macOS architectures and Linux.
+const packagedCache = new Set([
+  'user-raycast-cache-admission',
+  'user-raycast-cache-publication',
+  'user-raycast-durable-cache',
+])
+
+// The packaged proof CLI requires Darwin, including when testing rejected modes.
+// The installed inspector checks the listener with macOS /usr/sbin/lsof.
+const macOnly = new Set([
+  'raycast-collection-choices-proof', 'raycast-collection-empty-view-proof',
+  'raycast-confirmation-cancel-proof', 'raycast-confirmation-primary-proof',
+  'raycast-grid-color-svg-proof', 'raycast-native-owner-proof', 'raycast-native-quit-proof',
+  'raycast-owned-application-open-runtime', 'raycast-owned-application-open-installation',
+  'raycast-owned-external-effects-proof', 'raycast-owned-workbench-effects-proof',
+  'tocktutor-installed-proof', 'user-raycast-application-open',
+])
+
+// These use POSIX file modes, no-follow directories, process groups or Unix
+// paths in a Mac-specific launch contract. Keep Windows tests for native
+// launcher behavior and the portable parts of the extension API.
+const posixOnly = new Set([
+  'desktop-package-notices', 'keyboard-session-launch-contract',
+  'launcher-command-removal-display', 'launcher-command-shortcut-intents',
+  'launcher-command-shortcut-settings-lifecycle', 'launcher-command-transport',
+  'launcher-extension-recovery-publication', 'launcher-fallback-persistence',
+  'launcher-owned-application-open-proof-mode', 'launcher-owned-clipboard-proof-mode',
+  'launcher-packaged-smoke.preference-pickers',
+  'tocktutor-capture-artifact', 'tocktutor-graph-capture-handoff',
+  'tocktutor-graph-prepare-copy', 'tocktutor-graph-runtime-copy',
+  'tocktutor-main-display-proof', 'tocktutor-native-flow-proof',
+  'trusted-raycast-kaomoji-runtime', 'trusted-raycast-paste-compat',
+])
+
+function supportsWindows(name) {
+  if (posixOnly.has(name)) return false
+  if (name.startsWith('user-raycast-')) {
+    // User extension installation and child supervision require POSIX.
+    return name.endsWith('-contract') || name.endsWith('-renderer')
+      || name === 'user-raycast-selected-text' || name === 'user-raycast-selected-text-lease'
+      || name === 'user-raycast-window-launcher' || name === 'user-raycast-hud-launcher'
+  }
+  if (name.startsWith('raycast-')) {
+    // Signed app proof scenarios use private Mac installation and profile roots.
+    return /^(?:raycast-(?:compatibility-matrix|action-panel-image-visibility|proof-waits|native-(?:svg-)?artwork-(?:fixtures|pixels)))$/u.test(name)
+  }
+  return true
+}
+
+export function rootTestFiles(platform, arch) {
+  return readdirSync(new URL('../tests/', import.meta.url)).filter(file => {
+    if (!file.endsWith('.test.ts')) return false
+    const name = file.slice(0, -'.test.ts'.length)
+    // Runs separately against the staged theme under Xvfb in Runtime smoke.
+    if (name === 'tocktutor-graph-validation-contrast') return false
+    if (packagedCache.has(name)) return platform === 'darwin' && arch === 'arm64'
+    if (macOnly.has(name)) return platform === 'darwin'
+    return platform !== 'win32' || supportsWindows(name)
+  }).sort()
+}
+
+if (import.meta.main) {
+  const files = rootTestFiles(process.platform, process.arch).map(file => join('tests', file))
+  if (!files.length) throw Error('No root tests found')
+  console.log('Root test files:', files.length, process.platform, process.arch)
+  const child = spawnSync(process.execPath, ['--test', '--test-concurrency=4', ...process.argv.slice(2), ...files], { stdio: 'inherit' })
+  if (child.error) throw child.error
+  process.exitCode = child.status ?? 1
+}
