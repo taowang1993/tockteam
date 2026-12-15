@@ -198,7 +198,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
 export function createUserRaycastPreferencesDialog(document: Document, bridge: LauncherPreloadBridge, options: Readonly<{ saved?: () => void; closed?: () => void }> = {}) {
   const element = document.createElement('dialog'), heading = document.createElement('h2')
   element.dataset.userRaycastPreferencesDialog = 'true'
-  element.className = 'm-auto box-border max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg border border-border bg-overlay p-4 text-foreground shadow-xl backdrop:bg-black/40'
+  element.className = 'm-auto box-border max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg border border-border bg-overlay p-4 text-foreground shadow-xl backdrop:bg-[#0006]'
   heading.id = `user-preference-dialog-${++nextEditorId}`; heading.className = 'm-0 break-words text-lg font-semibold'; heading.tabIndex = -1
   element.setAttribute('aria-labelledby', heading.id)
   let active: UserRaycastPreferencePresentation | undefined, previousFocus: HTMLElement | null = null

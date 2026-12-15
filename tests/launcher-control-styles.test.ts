@@ -129,4 +129,5 @@ test('the packaged stylesheet includes the preferences dialog and its overlay co
   assert.ok(scanned.has(join(root, 'src/launcher-user-raycast-preferences.ts')), 'scan the preference editor itself')
   assert.match(css, /\.bg-overlay\{background-color:var\(--dsw-alias-bg-overlay\)/u)
   assert.match(css, /\.box-border\{box-sizing:border-box/u)
+  assert.ok(css.includes('::backdrop{background-color:#0006}'), 'the launcher palette must compile the 40% scrim')
 })

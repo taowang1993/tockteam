@@ -455,7 +455,7 @@ async function bootstrap(): Promise<void> {
   commandPanel.append(commandInputs.element); searchForm.after(commandPanel)
   const shortcutDialog = document.createElement('dialog'), shortcutHeading = document.createElement('h2'), shortcutMessage = document.createElement('p')
   shortcutDialog.dataset.launcherCommandShortcut = 'true'
-  shortcutDialog.className = 'm-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg border border-border bg-background p-4 text-foreground shadow-xl backdrop:bg-black/40'
+  shortcutDialog.className = 'm-auto box-border max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg border border-border bg-overlay p-4 text-foreground shadow-xl backdrop:bg-[#0006]'
   shortcutHeading.id = 'launcher-command-shortcut-heading'; shortcutHeading.className = 'm-0 break-words text-lg font-semibold'; shortcutHeading.tabIndex = -1
   shortcutDialog.setAttribute('aria-labelledby', shortcutHeading.id)
   shortcutMessage.className = 'my-3 text-sm text-muted-foreground'; shortcutMessage.setAttribute('role', 'status'); shortcutMessage.setAttribute('aria-live', 'polite')

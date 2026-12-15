@@ -141,6 +141,8 @@ test('a buffered shortcut reaches the real Root input form through Main, IPC and
   const f = await fixture(t, { arguments: true, buffered: true })
   const dialog = f.document.querySelector<HTMLDialogElement>('[data-launcher-command-shortcut]')
   assert.ok(dialog?.open, 'shortcut arguments require their own input dialog')
+  assert.ok(dialog.classList.contains('bg-overlay'), 'shortcut arguments must obscure the results underneath')
+  assert.ok(dialog.classList.contains('box-border'), 'include padding and border in the dialog size')
   assert.equal(f.searches, 0); assert.equal(f.commandInfos, 0); assert.equal(f.starts.length, 0)
   const query = dialog.querySelector<HTMLInputElement>('[name="query"]')!, secret = dialog.querySelector<HTMLInputElement>('[name="secret"]')!, style = dialog.querySelector<HTMLSelectElement>('[name="style"]')!
   dialog.querySelector<HTMLButtonElement>('[data-command-shortcut-run]')!.click(); await tick()
