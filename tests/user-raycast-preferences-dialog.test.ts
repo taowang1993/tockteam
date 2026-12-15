@@ -205,3 +205,30 @@ test('two dialogs in one document use distinct labelled heading identifiers', t 
   assert.equal(f.document.getElementById(firstHeading!)?.tagName, 'H2')
   assert.equal(f.document.getElementById(secondHeading!)?.tagName, 'H2')
 })
+
+test('the built-in launcher keeps command preferences opaque over search results', async t => {
+  const { dialog, emit } = dialogFixture(t)
+  await emit(presentation)
+  assert.ok(dialog.element.open)
+  assert.ok(dialog.element.classList.contains('bg-overlay'), 'the dialog needs the launcher overlay color')
+  assert.ok(dialog.element.classList.contains('box-border'), 'the height and width limits must include padding and borders')
+})
+
+test('the command dialog uses one named heading as its initial focus target', async t => {
+  const f = dialogFixture(t)
+  await f.emit(presentation)
+  const dialog = f.dialog.element
+  const heading = dialog.querySelector('h2')!
+  assert.equal(dialog.querySelectorAll('h2, h3').length, 1)
+  assert.equal(heading.textContent, '<Caller & Settings> Preferences')
+  assert.equal(dialog.getAttribute('aria-labelledby'), heading.id)
+  assert.equal(f.document.activeElement, heading)
+  assert.ok(dialog.querySelector('section[aria-label="Extension Preferences"]'))
+})
+
+test('an extension name that already includes Preferences is preserved verbatim', async t => {
+  const f = dialogFixture(t)
+  const title = 'Owned Command Preferences Proof'
+  await f.emit({ ...presentation, title })
+  assert.equal(f.dialog.element.querySelector('h2')?.textContent, title)
+})

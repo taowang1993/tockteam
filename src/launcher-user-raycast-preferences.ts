@@ -7,6 +7,7 @@ let nextEditorId = 0
 
 /** A persistent settings form. Extension modules and saved password values never enter this renderer. */
 export function createUserRaycastPreferencesEditor(document: Document, bridge: LauncherPreloadBridge, options: Readonly<{
+  dialogHeading?: HTMLHeadingElement
   busy: (busy: boolean, operation: 'load' | 'save' | 'pick') => void; saved: () => void; closed: () => void
 }>) {
   const editorId = ++nextEditorId
@@ -15,10 +16,16 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
   element.style.display = 'none'
   element.className = 'flex min-w-0 flex-col gap-3 rounded-md border border-border p-4 text-sm'
   element.setAttribute('aria-label', 'Extension Preferences')
-  const heading = document.createElement('h3'); heading.textContent = 'Extension Preferences'; heading.className = 'm-0 text-base font-semibold'; heading.tabIndex = -1
+  const heading = options.dialogHeading ?? document.createElement('h3')
+  if (!options.dialogHeading) {
+    heading.textContent = 'Extension Preferences'
+    heading.className = 'm-0 text-base font-semibold'
+    heading.tabIndex = -1
+    element.append(heading)
+  }
   const content = document.createElement('div'); content.className = 'flex min-w-0 flex-col gap-4'
   const feedback = document.createElement('p'); feedback.className = 'm-0 text-sm text-muted-foreground'; feedback.setAttribute('role', 'status'); feedback.setAttribute('aria-live', 'polite')
-  element.append(heading, feedback, content)
+  element.append(feedback, content)
   let generation = 0, disposed = false, pending = false, blocked = false
   let operation: 'load' | 'save' | 'pick' = 'load'
   let target: UserRaycastPreferenceRequest | undefined, snapshot: UserRaycastPreferenceView | undefined
@@ -191,7 +198,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
 export function createUserRaycastPreferencesDialog(document: Document, bridge: LauncherPreloadBridge, options: Readonly<{ saved?: () => void; closed?: () => void }> = {}) {
   const element = document.createElement('dialog'), heading = document.createElement('h2')
   element.dataset.userRaycastPreferencesDialog = 'true'
-  element.className = 'm-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg border border-border bg-background p-4 text-foreground shadow-xl backdrop:bg-black/40'
+  element.className = 'm-auto box-border max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg border border-border bg-overlay p-4 text-foreground shadow-xl backdrop:bg-black/40'
   heading.id = `user-preference-dialog-${++nextEditorId}`; heading.className = 'm-0 break-words text-lg font-semibold'; heading.tabIndex = -1
   element.setAttribute('aria-labelledby', heading.id)
   let active: UserRaycastPreferencePresentation | undefined, previousFocus: HTMLElement | null = null
@@ -206,9 +213,10 @@ export function createUserRaycastPreferencesDialog(document: Document, bridge: L
     if (focus?.isConnected) focus.focus(); else options.closed?.()
   }
   const editor = createUserRaycastPreferencesEditor(document, bridge, {
+    dialogHeading: heading,
     busy: (busy, operation) => { saving = busy && operation === 'save' }, saved: () => options.saved?.(), closed: () => { if (!opening && !closing) close() },
   })
-  editor.element.classList.remove('rounded-md', 'border', 'border-border', 'p-4'); editor.element.classList.add('mt-4')
+  editor.element.classList.remove('rounded-md', 'border', 'border-border', 'p-4'); editor.element.classList.add('mt-1')
   element.append(heading, editor.element)
   element.addEventListener('cancel', event => { event.preventDefault(); if (!saving) close() })
   element.addEventListener('close', () => close())
@@ -226,7 +234,7 @@ export function createUserRaycastPreferencesDialog(document: Document, bridge: L
     }
     const view = message
     active = view; previousFocus = document.activeElement as HTMLElement | null
-    heading.textContent = `${view.title} Preferences`
+    heading.textContent = /\bpreferences\b/iu.test(view.title) ? view.title : `${view.title} Preferences`
     try {
       if (!element.isConnected) throw Error('Preferences dialog is detached')
       element.showModal(); heading.focus()

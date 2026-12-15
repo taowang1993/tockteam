@@ -120,3 +120,13 @@ test('launcher styles hide hidden control panels without overriding visible pane
     dom.window.close()
   }
 })
+
+test('the packaged stylesheet includes the preferences dialog and its overlay color', async () => {
+  const scanned = new Set<string>()
+  const css = await buildTailwindCss(root, launcherSources(), event => {
+    if (event.kind === 'scanner') for (const file of event.files) scanned.add(file)
+  })
+  assert.ok(scanned.has(join(root, 'src/launcher-user-raycast-preferences.ts')), 'scan the preference editor itself')
+  assert.match(css, /\.bg-overlay\{background-color:var\(--dsw-alias-bg-overlay\)/u)
+  assert.match(css, /\.box-border\{box-sizing:border-box/u)
+})
