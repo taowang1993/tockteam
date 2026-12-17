@@ -300,3 +300,24 @@ test('Enter activates the first EmptyView action from collection search and leav
     assert.equal(f.events.at(-1)?.eventId, 'secondary', 'the secondary button keeps its own action handle')
   } finally { f.close() }
 })
+
+test('EmptyView artwork recovers when its other appearance decodes', async () => {
+  const f = await setup(frame([empty('recovery', { iconLight: vector('#247a98'), iconDark: png })]))
+  try {
+    const control = f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="recovery"]')!
+    const icon = f.document.querySelector<HTMLElement>('[data-slot="empty-view-icon"]')!
+    control.focus()
+    icon.querySelector('img')!.dispatchEvent(new f.dom.window.Event('error'))
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'Some empty view artwork could not be displayed.')
+
+    f.applyTheme({ mode: 'light', skinId: null, revision: 1 })
+    await flush()
+    const image = icon.querySelector<HTMLImageElement>('img')
+    assert.ok(image, 'the empty view must show its valid light artwork without a new frame')
+    assert.match(Buffer.from(image.src.split(',')[1]!, 'base64').toString(), /#247a98/i)
+    image.dispatchEvent(new f.dom.window.Event('load'))
+    assert.equal(userRaycastUnhiddenAlert(f.document), null)
+    assert.equal(f.document.activeElement, control)
+    assert.equal(f.events.length, 0)
+  } finally { f.close() }
+})

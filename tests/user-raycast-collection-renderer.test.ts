@@ -595,6 +595,87 @@ async function appearanceIcon(missing: Appearance) {
   } finally { resources.close() }
 }
 
+for (const grid of [false, true]) for (const empty of [false, true]) for (const missing of ['dark', 'light'] as const) {
+  test(`${grid ? 'Grid' : 'List'} ${empty ? 'empty view' : 'row'} recovers shared icons when the ${missing} file lookup fails`, async () => {
+    const { userRaycastItemIconContent } = await import('../src/user-raycast-item-icon.ts')
+    const { launcherOriginalThemeTokens } = await import('../src/launcher-theme.ts')
+    const { icon, fileIconPNG, mask } = await appearanceIcon(missing)
+    const healthy = missing === 'dark' ? 'light' : 'dark'
+    const fallback = (mode: Appearance) => mode === 'dark' ? icon.iconFallbackDark : icon.iconFallbackLight
+    const tree = (props: Record<string, unknown>) => {
+      const filter: Node = { type: 'raycast-dropdown', props: { fieldKind: 'dropdown', fieldEventId: 'filter', value: 'image',
+        tooltip: 'Filter by Type', focusRequest: 0, seedSelection: false, filtering: true },
+        children: [{ type: 'raycast-dropdown-item', props: { value: 'image', title: 'Images', ...props }, children: [] }] }
+      const action: Node = { type: 'raycast-action', props: { title: 'Inspect', actionEventId: 'inspect', ...props }, children: [] }
+      const accessory: Node = { type: grid ? 'raycast-grid-accessory' : 'raycast-list-accessory', props: { kind: 'icon', tooltip: 'Sample', ...props }, children: [] }
+      const entry: Node = empty
+        ? { type: 'raycast-empty', props: { title: 'No Images', ...props }, children: [action] }
+        : { ...item('Sample', { id: 'example', ...(grid ? userRaycastItemIconContent(props) : props) }, grid), children: [accessory, action] }
+      return frame([filter, entry], {}, grid)
+    }
+    const f = await setup(tree({ iconStateLight: 'loading', iconStateDark: 'loading' }))
+    try {
+      const { document, dom } = f
+      const theme = async (mode: Appearance) => {
+        const style = document.documentElement.style
+        style.colorScheme = mode
+        for (const [key, value] of Object.entries(launcherOriginalThemeTokens(mode))) style.setProperty(key, value)
+        await flush()
+      }
+      const images = () => [...document.querySelectorAll<HTMLElement>('[data-grid-image-light]')]
+      const trigger = () => document.querySelector<HTMLButtonElement>('button[aria-haspopup="listbox"]')!
+      const alert = () => userRaycastUnhiddenAlert(document)?.textContent ?? ''
+      const inspect = (mode: Appearance, expected: unknown) => {
+        const search = document.activeElement as HTMLInputElement
+        assert.equal(search.getAttribute('aria-label'), 'Search Filter by Type')
+        assert.equal(search.value, 'Ima')
+        assert.equal(trigger().getAttribute('aria-expanded'), 'true')
+        const slots = images().map(image => image.closest<HTMLElement>('[data-slot]')?.dataset.slot)
+        const content = empty ? ['empty-view-icon'] : grid ? ['grid-content', 'grid-accessory'] : ['item-icon', 'accessory-icon']
+        assert.deepEqual(slots.sort(), [...content, 'action-icon', 'dropdown-icon', 'dropdown-icon'].sort())
+        for (const frame of images()) {
+          const image = frame.querySelector('img')!, paint = frame.querySelector<HTMLElement>('[data-grid-image-tint]')!
+          assert.equal(image.src, expected)
+          assert.equal(frame.style.borderRadius, mask === 'circle' ? '50%' : '12%')
+          assert.equal(image.style.borderRadius, frame.style.borderRadius)
+          assert.equal(paint.style.backgroundColor, mode === 'light' ? 'rgb(26, 88, 137)' : 'rgb(211, 138, 82)')
+          assert.equal(paint.style.maskImage, `url("${image.src}")`)
+          assert.equal(paint.style.maskMode, 'alpha')
+        }
+      }
+      await theme(missing)
+      trigger().click(); await flush()
+      const search = document.activeElement as HTMLInputElement
+      search.value = 'Ima'; search.dispatchEvent(new dom.window.Event('input', { bubbles: true })); await flush()
+      assert.equal(images().length, empty ? 4 : 5)
+      assert.ok(images().every(image => image.dataset.gridImageState === 'loading'))
+      const eventCount = f.events.length
+      f.emit(tree(icon)); await flush()
+      inspect(missing, fallback(missing))
+      const stale = images().map(image => image.querySelector('img')!)
+      await theme(healthy)
+      for (const image of stale) { assert.equal(image.isConnected, false); image.dispatchEvent(new dom.window.Event('error')) }
+      inspect(healthy, fileIconPNG)
+      assert.equal(alert(), '')
+      for (const frame of images()) frame.querySelector('img')!.dispatchEvent(new dom.window.Event('error'))
+      inspect(healthy, fallback(healthy))
+      for (const frame of images()) frame.querySelector('img')!.dispatchEvent(new dom.window.Event('error'))
+      assert.ok(images().every(image => image.dataset.gridImageState === 'unavailable'))
+      assert.ok(alert())
+      await theme(missing)
+      inspect(missing, fallback(missing))
+      const recovering = images().reverse()
+      for (const [index, image] of recovering.entries()) {
+        image.querySelector('img')!.dispatchEvent(new dom.window.Event('load'))
+        assert.equal(Boolean(alert()), index < recovering.length - 1, 'feedback stays until all affected placements recover')
+      }
+      await theme(healthy)
+      inspect(healthy, fileIconPNG)
+      assert.equal(f.events.length, eventCount)
+    } finally { f.close() }
+  })
+}
+
 for (const grid of [false, true]) test(`${grid ? 'Grid' : 'List'} keeps collection action focus scoped to its toolbar on an image patch`, async () => {
   const { fileIconPNG } = await import('./fixtures/user-raycast-file-icon.ts')
   const tree = (id: string, ready: boolean, moved = false) => {

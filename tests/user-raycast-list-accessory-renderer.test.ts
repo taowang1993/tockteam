@@ -209,3 +209,31 @@ test('accessory content preserves the selected row action and keyboard navigatio
     assert.equal(f.document.querySelectorAll('[data-slot="list-accessory"] button,[data-slot="list-accessory"] [tabindex]').length, 0)
   } finally { f.close() }
 })
+
+test('a List accessory icon recovers when its other appearance decodes', async () => {
+  const light = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1" fill="#247a98"/></svg>').toString('base64')}`
+  const f = await setup(frame([item('Recovery', [accessory({ kind: 'text', value: 'Available', iconLight: light, iconDark: png })])]))
+  try {
+    const row = f.document.querySelector<HTMLElement>('[data-item-id="Recovery"]')!
+    const signal = row.querySelector<HTMLElement>('[data-slot="list-accessory"]')!
+    row.focus()
+    signal.querySelector('img')!.dispatchEvent(new f.dom.window.Event('error'))
+    const message = 'These item accessories cannot be displayed.'
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, message)
+    const fallback = signal.querySelector('[role="img"][aria-label="Unsupported Icon"]')
+    assert.ok(fallback && !fallback.closest('[aria-hidden="true"]'), 'the decorative accessory exposes its failure placeholder')
+
+    f.applyTheme({ mode: 'light', skinId: null, revision: 1 })
+    await flush()
+    const image = signal.querySelector<HTMLImageElement>('img')
+    assert.ok(image, 'the accessory must show its valid light icon without changing the List row')
+    assert.match(Buffer.from(image.src.split(',')[1]!, 'base64').toString(), /#247a98/i)
+    f.outcome(message)
+    image.dispatchEvent(new f.dom.window.Event('load'))
+    assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, message, 'a matching message from an action remains owned by the action')
+    assert.equal(signal.hasAttribute('data-list-accessory-error'), false)
+    assert.ok(image.closest('[aria-hidden="true"]'), 'the recovered decorative accessory is hidden from assistive technology')
+    assert.ok(signal.textContent?.includes('Available'))
+    assert.equal(f.document.activeElement, row)
+  } finally { f.close() }
+})
