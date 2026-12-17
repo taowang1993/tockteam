@@ -158,6 +158,13 @@ test('the real selected editor persists a shortcut, confirms registration, and c
 test('a Mac exclusive claim blocks a shared shortcut even when Electron would accept it', async t => {
   const f = await fixture(t)
   const accelerator = 'Control+Shift+J'
+  const opened: unknown[] = []
+  f.context.commandShortcutIntents = {
+    revalidate: () => {},
+    open: async (binding: unknown, isCurrent: () => boolean, signal: AbortSignal) => {
+      opened.push({ binding, current: isCurrent(), aborted: signal.aborted })
+    },
+  }
   f.context.canRegisterMacCommandShortcut = (_path: string, key: string) => key !== accelerator
   const saved = await f.bridge.userRaycastCommandShortcutUpdate({
     id: f.approved.id, digest: f.candidate.digest, command: 'run', accelerator, previousAccelerator: '',
@@ -170,9 +177,15 @@ test('a Mac exclusive claim blocks a shared shortcut even when Electron would ac
   f.context.canRegisterMacCommandShortcut = () => true
   assert.equal(await reload(), 'registered')
   const callback = f.keys.get(accelerator)
-  assert.equal(typeof callback, 'function')
+  assert.ok(callback)
   assert.equal(await reload(), 'registered')
   assert.equal(f.keys.get(accelerator), callback, 'reloading preserves a live registration')
+  assert.deepEqual(opened, [], 'saving and retrying must not run the command')
+  callback()
+  await new Promise<void>(resolve => setImmediate(resolve))
+  assert.deepEqual(opened, [{
+    binding: { installationId: f.approved.id, command: 'run', accelerator }, current: true, aborted: false,
+  }])
   assert.deepEqual(f.stored(), [{ installationId: f.approved.id, command: 'run', accelerator }])
   assert.equal(existsSync(f.marker), false)
 })

@@ -89,6 +89,7 @@ async function fixture(t: TestContext, options: { arguments?: boolean; mode?: 'v
     launcherOwnerGeneration: 3, launcherOwnerReady: Promise.resolve(), launcherSession: session, BrowserWindow: { getAllWindows: () => [window] },
     launcherWindowRegistry: { roleOf: () => 'launcher' }, urlPolicy: { isAllowed: () => true },
     nextController: { prepare: async () => window, show: async (current: () => boolean) => { if (current()) visible = true } }, captureCommandOrigin: async () => { originReads++ },
+    join, trustedCandidateRoot: root, canRegisterMacCommandShortcut: () => true,
     globalShortcut: { isRegistered: (key: string) => keys.has(key), register: (key: string, callback: () => void) => { keys.set(key, callback); return true }, unregister: (key: string) => { keys.delete(key) } },
     launcherGuard: { assert: () => owner }, ipcMain, appendLog: () => {}, restoreUserRaycastMenus: () => {},
     notifyCommandShortcutFailure: async (record: unknown) => { failureNotices.push(record) },
@@ -161,6 +162,27 @@ for (const mode of ['view', 'no-view'] as const) test(`a buffered ${mode} shortc
   assert.equal(f.visible, mode === 'view')
   assert.equal(f.originReads, mode === 'no-view' ? 1 : 0)
   assert.equal(f.historyWrites, 0); assert.equal(f.commandInfos, 0); assert.equal(existsSync(f.marker), false)
+})
+
+test('a failed Mac probe on resume leaves the shortcut unavailable until a successful retry and a fresh press', async t => {
+  const f = await fixture(t, { mode: 'view' })
+  const registrations = f.context.commandShortcutRegistrations
+  const status = () => registrations.states()[0].status
+  assert.equal(status(), 'registered')
+  registrations.setPaused(true)
+  f.context.canRegisterMacCommandShortcut = () => { throw Error('Mac shortcut availability is unknown') }
+  registrations.setPaused(false)
+  assert.equal(status(), 'unavailable')
+  assert.equal(f.context.globalShortcut.isRegistered(f.chosen[0]!.accelerator), false)
+  f.context.canRegisterMacCommandShortcut = () => true
+  f.context.syncCommandShortcuts()
+  assert.equal(status(), 'registered')
+  await tick()
+  assert.equal(f.starts.length, 0)
+  await f.trigger()
+  assert.equal(f.starts.length, 1)
+  assert.equal(f.visible, true)
+  assert.equal(existsSync(f.marker), false)
 })
 
 test('an expired shortcut refreshes a new review frame and clears its password without automatically running', async t => {
