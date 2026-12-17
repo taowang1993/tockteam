@@ -95,7 +95,8 @@ test('the packaged macOS read helper and its bounded Host executor handle contro
     assert.equal(readFileSync(join(contents, 'Info.plist'), 'utf8'), info)
   })
   await t.test('the production pipe executor delivers JSON and drains its exact child on cancellation', async () => {
-    const fake = join(root, 'fake-applications-helper'), started = join(root, 'fake-started')
+    // The test root may inherit "type": "module" from the checkout. This helper uses require().
+    const fake = join(root, 'fake-applications-helper.cjs'), started = join(root, 'fake-started')
     const code = `#!${process.execPath}\nconst fs=require('node:fs');let input='';process.stdin.setEncoding('utf8');process.stdin.on('data',value=>input+=value);process.stdin.on('end',()=>{const request=JSON.parse(input);if(request.kind==='frontmost'){fs.writeFileSync(${JSON.stringify(started)},'ready');setInterval(()=>{},1000)}else process.stdout.write(JSON.stringify([${JSON.stringify(expected)}]))});\n`
     writeFileSync(fake, code); chmodSync(fake, 0o700)
     const pipe = createUserRaycastApplicationReader({ helperPath: fake, roots: () => [apps] }); t.after(() => pipe.close())
