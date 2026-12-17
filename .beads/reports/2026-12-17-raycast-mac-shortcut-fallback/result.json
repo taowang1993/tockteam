@@ -1,0 +1,474 @@
+{
+  "source": "a2ceaedeb944d32aafae77ae455502514250f5e8",
+  "appVersion": "0.1.14",
+  "electron": {
+    "architecture": "arm64",
+    "version": "42.3.0"
+  },
+  "officialAcceptance": false,
+  "extendedTool": false,
+  "localAdHocSigning": true,
+  "schemeHandlersDetached": true,
+  "notificationUnavailableSimulated": true,
+  "buildChange": {
+    "revision": "a2ceaedeb944d32aafae77ae455502514250f5e8",
+    "originalSHA256": "26a685e8ce1ac374acd7ee5a0606feb5a8776d001b6f250887413cc95cb43cd3",
+    "testSHA256": "dd3cf553a615b5ce2abb9fd38575045bfbab8dfdfb36e86929225848c5d3b56c",
+    "productionFallbackUnchanged": true,
+    "notificationSupport": false,
+    "probe": "Only the test shortcut failure. App-owned begin and end events.",
+    "fromSource": "if (Notification.isSupported()) { new Notification({ title, body, silent: true }).show(); return }",
+    "toSource": "const canNotifyInFixture = () => {\n        const mark = (stage: string) => process.stdout.write('\\nTL_FALLBACK_SHEET_' + stage + '\\n')\n        window.once('sheet-begin', () => mark('BEGIN'))\n        window.once('sheet-end', () => mark('END'))\n        mark('UNSUPPORTED')\n        return false\n      }\n      if (canNotifyInFixture()) { new Notification({ title, body, silent: true }).show(); return }"
+  },
+  "matchingFiles": 206,
+  "changedFiles": [
+    "main.js",
+    "main.js.map"
+  ],
+  "archiveSHA256": "695eeb78949fd9c717103cc9e0d03de0bf140ca264f08c17534459c41be0d441",
+  "nativeModuleSHA256": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c",
+  "testBundleSHA256": "82a262351679c6189569bea456d3d51ee2381e69b0611abd075574ac38c59f12",
+  "fixtureBasis": "12511ede1efe4429481c11760c8f1c38b9e81670",
+  "failSHA256": "75515d3641297b52898a0467efc623e3f500640cef8da4d8973a2a258a0fec6c",
+  "focusedTestsPassed": 28,
+  "simulatedScenariosPerVersion": 8,
+  "manualHeading": "Command Could Not Run",
+  "observations": {
+    "sheetPoints": [
+      260,
+      234
+    ],
+    "sheetOnLauncher": true,
+    "retryPanelFits": true,
+    "openCommandDisabled": true,
+    "initialCancelFocus": true,
+    "lastObservedCancelFocus": false,
+    "activationCount": 1,
+    "sessionCount": 1,
+    "expectedFailureCount": 1,
+    "nativeSheetCount": 1,
+    "nativeSheetOpenMs": 17512,
+    "postDismissalMs": 4950
+  },
+  "rawLogSHA256": "946dc261d5e9cbfcfdc6ab4d276b1819a14403b32ee0ce3eb5e579318c628d0d",
+  "negativeControlsRejected": [
+    "missing native window",
+    "missing retry panel",
+    "enabled failed action",
+    "missing initial focus",
+    "other shortcut",
+    "repeated activation",
+    "wrong session",
+    "missing notification condition",
+    "missing sheet start",
+    "missing dismissal",
+    "mirrored display",
+    "visible launcher before shortcut",
+    "failed quit",
+    "profile retained"
+  ],
+  "cleanup": {
+    "groupsRetired": 11,
+    "appExit": 0,
+    "launcherErrors": 0,
+    "linkHandlersUnchanged": true,
+    "shortcutsReleased": true,
+    "temporaryBuildRemoved": true,
+    "temporaryAppRemoved": true,
+    "temporaryProfileRemoved": true,
+    "idleChecked": true,
+    "completed": "2026-12-17T23:35:32+08:00"
+  },
+  "events": [
+    {
+      "at": "2026-12-17T15:33:28.937Z",
+      "step": "preflight",
+      "screen": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      },
+      "before": {
+        "Y": "available",
+        "R": "available"
+      },
+      "homePreserved": true,
+      "installedSmoke": false
+    },
+    {
+      "at": "2026-12-17T15:33:29.289Z",
+      "step": "started",
+      "profileIsolated": true
+    },
+    {
+      "at": "2026-12-17T15:33:50.596Z",
+      "step": "listener-owned",
+      "loopback": true
+    },
+    {
+      "at": "2026-12-17T15:33:55.945Z",
+      "step": "geometry",
+      "x": 1820,
+      "y": 149,
+      "screen": [
+        1512,
+        30,
+        1366,
+        1024
+      ],
+      "css": [
+        750,
+        475
+      ],
+      "pixels": [
+        1500,
+        950
+      ],
+      "scale": 2,
+      "focused": true,
+      "visible": true,
+      "ready": true
+    },
+    {
+      "at": "2026-12-17T15:33:56.227Z",
+      "step": "geometry",
+      "x": 1820,
+      "y": 149,
+      "screen": [
+        1512,
+        30,
+        1366,
+        1024
+      ],
+      "css": [
+        750,
+        475
+      ],
+      "pixels": [
+        1500,
+        950
+      ],
+      "scale": 2,
+      "focused": true,
+      "visible": true,
+      "ready": true
+    },
+    {
+      "at": "2026-12-17T15:33:57.565Z",
+      "step": "ready-for-fallback",
+      "rows": {
+        "view": [
+          "",
+          "unassigned"
+        ],
+        "no-view": [
+          "",
+          "unassigned"
+        ],
+        "menu": [
+          "",
+          "unassigned"
+        ],
+        "fail": [
+          "Control+Shift+Y",
+          "registered"
+        ]
+      },
+      "base": {
+        "active": true,
+        "launcher": [],
+        "other": [
+          [
+            0,
+            1512,
+            30,
+            1366,
+            994
+          ]
+        ]
+      },
+      "durationMinutes": 16,
+      "expectedFailure": true
+    },
+    {
+      "at": "2026-12-17T15:33:57.756Z",
+      "step": "in-app",
+      "open": false
+    },
+    {
+      "at": "2026-12-17T15:33:57.786Z",
+      "step": "native",
+      "active": true,
+      "launcher": [],
+      "other": [
+        [
+          0,
+          1512,
+          30,
+          1366,
+          994
+        ]
+      ],
+      "during": "waiting"
+    },
+    {
+      "at": "2026-12-17T15:34:17.817Z",
+      "step": "frames",
+      "queue": [
+        {
+          "kind": "shortcut",
+          "type": "open",
+          "time": 23753,
+          "activation": "automatic",
+          "command": "fail"
+        },
+        {
+          "kind": "sdk",
+          "type": "launching",
+          "time": 23836,
+          "session": 1,
+          "fixture": true,
+          "revision": 0,
+          "mode": "no-view"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T15:34:17.962Z",
+      "step": "fallback",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "at": "2026-12-17T15:34:17.974Z",
+      "step": "frames",
+      "queue": [
+        {
+          "kind": "sdk",
+          "type": "error",
+          "time": 23890,
+          "session": 1,
+          "fixture": true,
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T15:34:18.004Z",
+      "step": "native",
+      "active": true,
+      "launcher": [],
+      "other": [
+        [
+          0,
+          1512,
+          30,
+          1366,
+          994
+        ]
+      ],
+      "during": "UNSUPPORTED"
+    },
+    {
+      "at": "2026-12-17T15:34:18.004Z",
+      "step": "expected-failure",
+      "activationCount": 1
+    },
+    {
+      "at": "2026-12-17T15:34:18.068Z",
+      "step": "fallback",
+      "status": "BEGIN"
+    },
+    {
+      "at": "2026-12-17T15:34:18.384Z",
+      "step": "native",
+      "active": true,
+      "launcher": [
+        [
+          3,
+          1820,
+          149,
+          750,
+          475
+        ]
+      ],
+      "other": [
+        [
+          3,
+          2065,
+          269,
+          260,
+          234
+        ],
+        [
+          0,
+          1512,
+          30,
+          1366,
+          994
+        ]
+      ],
+      "during": "BEGIN"
+    },
+    {
+      "at": "2026-12-17T15:34:31.292Z",
+      "step": "native",
+      "active": false,
+      "launcher": [
+        [
+          3,
+          1820,
+          149,
+          750,
+          475
+        ]
+      ],
+      "other": [
+        [
+          3,
+          2065,
+          269,
+          260,
+          234
+        ],
+        [
+          0,
+          1512,
+          30,
+          1366,
+          994
+        ]
+      ],
+      "during": "BEGIN"
+    },
+    {
+      "at": "2026-12-17T15:34:35.580Z",
+      "step": "fallback",
+      "status": "END"
+    },
+    {
+      "at": "2026-12-17T15:34:35.600Z",
+      "step": "in-app",
+      "open": true,
+      "heading": true,
+      "retry": true,
+      "disabled": true,
+      "focus": true,
+      "fit": true,
+      "bounds": [
+        39,
+        164,
+        672,
+        148
+      ]
+    },
+    {
+      "at": "2026-12-17T15:34:35.635Z",
+      "step": "native",
+      "active": true,
+      "launcher": [
+        [
+          3,
+          1820,
+          149,
+          750,
+          475
+        ]
+      ],
+      "other": [
+        [
+          0,
+          1512,
+          30,
+          1366,
+          994
+        ]
+      ],
+      "during": "END"
+    },
+    {
+      "at": "2026-12-17T15:34:35.635Z",
+      "step": "sheet-closed",
+      "afterFailure": true,
+      "signals": [
+        "UNSUPPORTED",
+        "BEGIN",
+        "END"
+      ]
+    },
+    {
+      "at": "2026-12-17T15:34:39.614Z",
+      "step": "in-app",
+      "open": true,
+      "heading": true,
+      "retry": true,
+      "disabled": true,
+      "focus": false,
+      "fit": true,
+      "bounds": [
+        39,
+        164,
+        672,
+        148
+      ]
+    },
+    {
+      "at": "2026-12-17T15:34:40.530Z",
+      "step": "observations-ended",
+      "elapsed": 42964,
+      "signals": [
+        "UNSUPPORTED",
+        "BEGIN",
+        "END"
+      ],
+      "shown": true,
+      "extraWindowSamples": 57,
+      "events": 3,
+      "errors": 0
+    },
+    {
+      "at": "2026-12-17T15:34:40.531Z",
+      "step": "geometry",
+      "x": 1820,
+      "y": 149,
+      "screen": [
+        1512,
+        30,
+        1366,
+        1024
+      ],
+      "css": [
+        750,
+        475
+      ],
+      "pixels": [
+        1500,
+        950
+      ],
+      "scale": 2,
+      "focused": true,
+      "visible": true,
+      "ready": true
+    },
+    {
+      "at": "2026-12-17T15:34:42.184Z",
+      "step": "app-closed",
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "at": "2026-12-17T15:34:42.567Z",
+      "step": "retired",
+      "retired": true,
+      "removed": true,
+      "errors": 0,
+      "after": {
+        "Y": "available",
+        "R": "available"
+      },
+      "exit": 0,
+      "signal": null,
+      "keysRestored": true
+    }
+  ]
+}
