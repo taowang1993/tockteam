@@ -964,3 +964,95 @@ test('invalid choice icons announce owned feedback and a corrected patch clears 
     assert.equal(f.document.querySelector('[role="alert"][aria-live="polite"]')?.textContent, 'Some choice icons could not be displayed.', 'correcting icons does not clear unrelated submission feedback')
   } finally { f.close() }
 })
+
+for (const finished of [false, true]) {
+  const when = finished ? 'after compositionend' : 'before compositionend'
+  for (const inputType of ['insertText', 'insertFromPaste', 'insertCompositionText']) {
+    test('closed tag search distinguishes ' + inputType + ' after dismissal ' + when, async () => {
+      const f = await setup()
+      try {
+        const tags = f.picker('Colors'), { CompositionEvent, InputEvent, KeyboardEvent } = f.dom.window
+        const finish = () => tags.dispatchEvent(new CompositionEvent('compositionend', { data: 'Re', bubbles: true }))
+        tags.focus(); tags.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }))
+        tags.value = 'Re'
+        tags.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText', data: 'Re', isComposing: true, bubbles: true }))
+        if (finished) finish()
+        tags.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }))
+        tags.blur()
+        if (!finished) finish()
+        await flush()
+        assert.equal(tags.getAttribute('aria-expanded'), 'false')
+        assert.equal(tags.value, '')
+        // Refocus without clicking the control. Only a new edit should reopen it.
+        tags.focus()
+        const late = inputType === 'insertCompositionText'
+        const before = new InputEvent('beforeinput', { inputType, data: 'Bl', bubbles: true, cancelable: !late })
+        tags.dispatchEvent(before)
+        assert.equal(before.defaultPrevented, false)
+        // Emulate the native edit, including a non-cancellable trailing IME input.
+        tags.value = 'Bl'
+        tags.dispatchEvent(new InputEvent('input', { inputType, data: 'Bl', bubbles: true }))
+        await flush()
+        assert.equal(tags.getAttribute('aria-expanded'), String(!late))
+        assert.equal(tags.value, late ? '' : 'Bl')
+        assert.deepEqual(f.options('Colors').map(item => item.textContent), late ? ['Red', 'Blue'] : ['Blue'])
+        assert.deepEqual(chipLabels(f.document), ['Red'])
+        assert.equal(f.document.activeElement, tags)
+        assert.equal(f.events.some(event => event.kind === 'fieldChanged'), false)
+      } finally { f.close() }
+    })
+  }
+}
+
+for (const [title, target] of [['Colors', 'trigger'], ['Colors', 'chip'], ['Language', 'trigger']] as const) {
+  test(`composing Tab dismisses ${title} when Chromium moves focus to its ${target}`, async () => {
+    const f = await setup()
+    try {
+      const input = f.picker(title), tag = title === 'Colors'
+      const host = input.closest('[data-slot="form-picker"]')!
+      const destination = host.querySelector<HTMLButtonElement>(target === 'chip' ? 'button[aria-label="Remove Red"]' : 'button[aria-haspopup="listbox"]')!
+      assert.ok(destination)
+      const { CompositionEvent, KeyboardEvent, InputEvent } = f.dom.window
+      input.focus()
+      input.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }))
+      input.value = tag ? 'Re' : 'Fr'
+      input.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText', isComposing: true, bubbles: true }))
+      const tab = new KeyboardEvent('keydown', { key: 'Tab', shiftKey: target === 'chip', isComposing: true, cancelable: true, bubbles: true })
+      input.dispatchEvent(tab)
+      assert.equal(tab.defaultPrevented, false)
+      assert.equal(f.document.activeElement, input)
+      input.dispatchEvent(new CompositionEvent('compositionend', { data: input.value, bubbles: true }))
+      assert.equal(input.getAttribute('aria-expanded'), 'true')
+      destination.focus()
+      await flush()
+      assert.equal(f.document.activeElement, destination)
+      assert.equal(input.getAttribute('aria-expanded'), 'false')
+      assert.equal(input.value, tag ? '' : 'English')
+      assert.deepEqual(chipLabels(f.document), ['Red'])
+      assert.equal(f.events.some(event => event.kind === 'fieldChanged'), false)
+    } finally { f.close() }
+  })
+}
+
+for (const route of ['prevented', 'released']) {
+  test(`a ${route} composing Tab does not dismiss the query on a later chip focus`, async () => {
+    const f = await setup()
+    try {
+      const tags = f.picker('Colors')
+      const { CompositionEvent, KeyboardEvent } = f.dom.window
+      tags.focus()
+      tags.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }))
+      if (route === 'prevented') tags.addEventListener('keydown', event => event.preventDefault(), { once: true })
+      const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true, isComposing: true })
+      tags.dispatchEvent(tab)
+      assert.equal(tab.defaultPrevented, route === 'prevented')
+      if (route === 'released') tags.dispatchEvent(new KeyboardEvent('keyup', { key: 'Tab', bubbles: true }))
+      tags.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }))
+      const chip = f.document.querySelector<HTMLButtonElement>('button[aria-label="Remove Red"]')!
+      chip.focus()
+      await flush()
+      assert.equal(f.document.activeElement, chip)
+      assert.equal(tags.getAttribute('aria-expanded'), 'true')
+    } finally { f.close() }
+  })
+}

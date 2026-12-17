@@ -67,7 +67,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   if (options.presentation === 'feedback') element.dataset.userRaycastFeedback = 'true'
   else element.dataset.userRaycast = 'true'
   const title = document.createElement('h2')
-  title.className = 'm-0 min-w-0 break-words text-base font-semibold'
+  title.className = 'm-0 min-w-0 truncate text-sm font-semibold'
   title.textContent = 'Raycast-Compatible Extensions'
   const subtitle = document.createElement('p')
   subtitle.className = 'm-0 text-sm text-muted-foreground'
@@ -100,7 +100,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const controls = document.createElement('div')
   controls.className = 'flex flex-wrap gap-2'
   const rendered = document.createElement('div')
-  rendered.className = 'min-h-0 overflow-auto'
+  rendered.className = options.presentation ? '-mx-1 min-h-0 overflow-auto px-1 py-1' : 'min-h-0 overflow-auto'
   const gridColorError = 'This Grid color cannot be displayed.'
   const gridImageError = 'This Grid image cannot be displayed.'
   const itemIconError = 'This item icon cannot be displayed.'
@@ -125,7 +125,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   })
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] })
   const feedback = document.createElement('p')
-  feedback.className = 'm-0 text-sm text-muted-foreground'
+  feedback.className = 'm-0 text-sm text-muted-foreground empty:-mb-3'
   feedback.setAttribute('role', 'status')
   feedback.setAttribute('aria-live', 'polite')
   let feedbackRevision = 0
@@ -158,7 +158,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (emptyImageFeedbackRevision === feedbackRevision && !rendered.querySelector('[data-empty-image-error]')) setFeedback('', 'status')
   }
   const close = document.createElement('button')
-  close.type = 'button'; close.textContent = 'Back to Search'; close.className = 'rounded-md border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
+  close.type = 'button'; close.textContent = 'Back to Search'; close.className = 'launcher-command-footer-action'
+  const header = document.createElement('header')
+  header.className = 'launcher-command-header -mx-4 -mt-4 justify-between'
+  header.append(title, close)
   close.addEventListener('click', () => goBack())
   const argumentInputs = createUserRaycastArguments(document, () => controls.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')?.click())
   let preferencesBusy = false, recordingBusy = false, storageBusy = false
@@ -324,8 +327,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     })
   }, reloadDetails)
   if (options.presentation === 'feedback') element.append(feedback)
-  else if (options.presentation === 'command') element.append(close, title, commandSubtitle, preferences.element, feedback, rendered)
-  else element.append(close, title, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, buildStorage.element, launcherVisibility.element, savedTextActions.element, commandVisibility.element, commandAliases.element, commandShortcuts.element, appearanceRegion, refreshSettings.element, preferences.element, feedback, rendered)
+  else if (options.presentation === 'command') element.append(header, commandSubtitle, preferences.element, feedback, rendered)
+  else element.append(header, subtitle, warning, installations.element, sourceInputs, sourceSummary, summary, commandSubtitle, argumentInputs.element, controls, buildStorage.element, launcherVisibility.element, savedTextActions.element, commandVisibility.element, commandAliases.element, commandShortcuts.element, appearanceRegion, refreshSettings.element, preferences.element, feedback, rendered)
   let state: UserRaycastStatus = { digest: '', enabled: false, hasPrevious: false, installed: false }
   let busy = false, selecting = false, acceptViews = true
   let operationRevision = 0
@@ -376,6 +379,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const forms = new Map<string, { element: HTMLFormElement; group: HTMLElement; actions: HTMLElement; initialFocusPending: boolean }>()
   type FormFocus = { control: HTMLElement; formId: string; sessionId: string }
   let lastFormFocus: FormFocus | undefined
+  let pendingFormActionFocus: { sessionId: string; screen: number; formId: string; actions: HTMLElement; actionId: string } | undefined
   const createButton = (text: string, action: string, onClick: () => void, disabled = false): HTMLButtonElement => {
     const result = document.createElement('button')
     result.type = 'button'; result.textContent = text; result.dataset.userRaycastAction = action
@@ -682,7 +686,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (invalidDraft) field.dateModeError = true
       input.type = type; input.value = value
     }
-    field.fullDay = fullDay; allDay.input.checked = fullDay; allDay.element.hidden = dated
+    field.fullDay = fullDay; allDay.input.checked = fullDay; allDay.setHidden(dated)
     allDay.input.disabled = dated || fieldDisabled(field)
     input.step = 'any'; input.min = dateControlValue(node.props.min, type).value; input.max = dateControlValue(node.props.max, type).value
   }
@@ -958,6 +962,15 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const setActionPending = (pending: boolean): void => {
     actionPending = pending
+    if (pending) {
+      const owner = formFocusOwner(document.activeElement), actionId = owner?.control.dataset.userRaycastAction
+      const actions = owner && forms.get(owner.formId)?.actions
+      if (owner && actionId && actions?.contains(owner.control)) {
+        pendingFormActionFocus = { sessionId: owner.sessionId, screen: navigationKey, formId: owner.formId, actions, actionId }
+        // Disabling or rebuilding the action button can otherwise send focus to the page body.
+        element.focus({ preventScroll: true })
+      }
+    }
     actionsMenu?.setBlocked(pending || busy || storageBusy || preferencesBusy || preferences.opened || !active)
     if (pending) actionsMenu?.close(false)
     toasts.setBlocked(storageBusy || !active || preferences.opened)
@@ -970,6 +983,15 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (!pending) {
       for (const field of fields.values()) if (field.searchPending && !field.searchTimer) flushSearch(field)
       seedSearchAccessory()
+      const returning = pendingFormActionFocus
+      pendingFormActionFocus = undefined
+      if (returning && document.activeElement === element && active?.sessionId === returning.sessionId && navigationKey === returning.screen) {
+        const actions = forms.get(returning.formId)?.actions
+        const replacement = actions === returning.actions && Array.from(actions.querySelectorAll<HTMLButtonElement>('button[data-user-raycast-action]'))
+          .find(button => button.dataset.userRaycastAction === returning.actionId)
+        if (replacement && formFocusOwner(replacement)?.formId === returning.formId) replacement.focus({ preventScroll: true })
+        else focus()
+      }
     }
   }
   let closeDatePicker: (() => void) | undefined
@@ -1009,7 +1031,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (action.props.pickDateType === undefined) return runAction(id, sessionId, submitForm, isVisible)
     if (actionPending || active?.sessionId !== sessionId || !control.isConnected || control.closest('[hidden], [inert], [aria-hidden="true"]') || isVisible && !isVisible()) return
     closeDatePicker?.()
-    const revision = active.revision, type = action.props.pickDateType, group = document.createElement('div'), label = document.createElement('label'), caption = document.createElement('span'), input = document.createElement('input'), error = document.createElement('p'), actions = document.createElement('div')
+    const revision = active.revision, type = action.props.pickDateType, group = document.createElement('div'), label = document.createElement('label'), caption = document.createElement('span'), input = document.createElement('input'), error = document.createElement('p'), footer = document.createElement('div'), actions = document.createElement('div')
     let fullDay = false, dateControl: UserRaycastDateControl | undefined
     group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Pick a Date'); group.className = 'flex min-w-0 flex-col gap-2 rounded-md border border-border bg-surface p-3'; group.dataset.dateActionPicker = 'true'
     caption.textContent = type === 'date' ? 'Date' : 'Date and Time'; label.className = 'flex min-w-0 flex-col gap-1 text-sm text-foreground'
@@ -1026,8 +1048,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       for (const key of ['min', 'max'] as const) input[key] = dateControlValue(action.props[key], input.type).value
       dateControl?.reset(); dateControl?.update(); validate()
     })
-    allDay.input.setAttribute('aria-label', 'All Day'); allDay.element.hidden = type === 'date'; allDay.input.disabled = type === 'date'
-    actions.className = 'flex flex-wrap gap-2'; label.append(caption, input); group.append(label, allDay.element, error, actions)
+    allDay.input.setAttribute('aria-label', 'All Day'); allDay.setHidden(type === 'date'); allDay.input.disabled = type === 'date'
+    footer.className = 'flex min-w-0 flex-col gap-2'; actions.className = 'flex flex-wrap gap-2'
+    label.append(caption, input); footer.append(allDay.element, error, actions); group.append(label, footer)
     const current = () => !disposed && active?.sessionId === sessionId && active.revision === revision && group.isConnected && control.isConnected && !control.closest('[hidden], [inert], [aria-hidden="true"]') && (!isVisible || isVisible())
     const dismiss = () => { const restore = current(); dateControl?.dispose(); group.remove(); if (closeDatePicker === dismiss) closeDatePicker = undefined; if (restore) control.focus() }; closeDatePicker = dismiss
     const read = (): string => {
@@ -1047,6 +1070,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       value: () => { try { return read() } catch { return null } }, current, disabled: () => actionPending,
       choose: value => { if (!current()) return false; void send(value).catch(failure => { if (!disposed && active?.sessionId === sessionId) setFeedback(failure instanceof Error ? failure.message : String(failure), 'alert') }); return true },
       changed() {},
+      commitDraftOnLeave: false,
+      popupBottomBoundary: footer,
     })
     label.htmlFor = dateControl.control.id
     group.addEventListener('keydown', event => {
@@ -1293,7 +1318,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     region.setAttribute('aria-label', 'Extension Detail'); region.setAttribute('aria-busy', String(node.props.isLoading === true))
     region.className = 'flex min-w-0 flex-col gap-3 rounded-md border border-border p-3'
-    format.dataset.slot = 'detail-format'; format.className = 'text-xs font-medium text-muted-foreground'; format.textContent = 'Markdown'
+    format.dataset.slot = 'detail-format'; format.className = 'sr-only'; format.textContent = 'Markdown'
     text.dataset.slot = 'detail-text'
     loading.className = 'm-0 text-sm text-muted-foreground'; loading.setAttribute('role', 'status'); loading.textContent = 'Loading…'; loading.hidden = node.props.isLoading !== true
     const content = document.createElement('div'), body = document.createElement('div')
@@ -1356,7 +1381,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     toasts.clear()
     completedRun = undefined
     closeDatePicker?.()
-    lastFormFocus = undefined
+    lastFormFocus = pendingFormActionFocus = undefined
     actionRoot = undefined; actionsMenu?.update([], '')
     for (const field of fields.values()) retireField(field)
     selectionInFlight = undefined
@@ -1645,7 +1670,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         if (!selected.length) continue
         if (group.section && group.section.props.title) {
           const heading = document.createElement('h3'); heading.dataset.slot = 'collection-section'
-          heading.className = 'mb-1 mt-3 text-sm font-medium text-muted-foreground'; heading.textContent = String(group.section.props.title); results.append(heading)
+          heading.className = 'mb-1 mt-3 text-xs font-semibold text-muted-foreground first:mt-0'; heading.textContent = String(group.section.props.title); results.append(heading)
         }
         const list = document.createElement('ul'); list.className = isGrid ? 'm-0 grid list-none gap-2 p-0' : 'm-0 flex list-none flex-col gap-1 p-0'
         const layout = gridLayout(group.section)
@@ -1653,8 +1678,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         list.setAttribute('role', 'grid'); list.setAttribute('aria-label', String(group.section?.props.title ?? 'Extension Results'))
         for (const { item } of selected) {
           const row = document.createElement('li'), id = itemIds.get(item)!
-          const recipe = isGrid ? 'flex min-w-0 flex-col items-stretch justify-center gap-2 rounded-md border border-border p-0 text-center' : 'flex flex-wrap items-center justify-between gap-2 rounded-md border border-border p-2'
+          const recipe = isGrid ? 'flex min-w-0 flex-col items-stretch justify-center gap-2 rounded-md border border-border p-0 text-center' : 'flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg p-2'
           row.className = `${recipe} ${id === selectedItem ? 'bg-[var(--dsw-alias-bg-layer-3,color-mix(in_srgb,CanvasText_16%,Canvas))] text-accent-foreground' : ''}`
+          if (!isGrid) row.dataset.slot = 'list-row'
           if (isGrid) { row.style.aspectRatio = layout.aspectRatio; row.style.padding = layout.padding }
           row.dataset.itemId = id; row.setAttribute('role', 'row'); row.setAttribute('aria-selected', String(id === selectedItem)); row.tabIndex = id === selectedItem ? 0 : -1
           row.addEventListener('click', event => { if (!(event.target as HTMLElement).closest('button')) selectItem(id) })
@@ -1735,6 +1761,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             footer.append(icon)
           }
           const name = document.createElement('span'); name.dataset.slot = 'item-title'; if (labels === row) name.setAttribute('role', 'gridcell'); name.className = `min-w-0 break-words text-sm${hasIcon || accessories.length ? ' flex-1' : ''}`; name.textContent = String(item.props.title ?? ''); labels.append(name)
+          if (!isGrid) name.classList.add('basis-40', 'font-medium')
           if (item.props.subtitle && !detailPane) { const subtitle = document.createElement('span'); if (labels === row) subtitle.setAttribute('role', 'gridcell'); subtitle.className = 'min-w-0 break-words text-xs text-muted-foreground'; if (labels !== row) subtitle.classList.add('block'); subtitle.textContent = String(item.props.subtitle); labels.append(subtitle) }
           if (accessories.length) {
             const group = document.createElement('div'), sessionId = active!.sessionId
@@ -1751,7 +1778,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             row.append(group)
           }
           const actions: Node[] = []; collect(item, 'raycast-action', actions, 'raycast-detail')
-          const actionCell = document.createElement('div'); actionCell.setAttribute('role', 'gridcell'); actionCell.className = 'flex flex-wrap gap-2'
+          const actionCell = document.createElement('div'); actionCell.setAttribute('role', 'gridcell'); actionCell.dataset.slot = 'item-actions'
+          actionCell.className = 'flex min-w-0 max-w-full flex-wrap gap-1.5'
+          if (detailPane) actionCell.classList.add('w-full')
+          if (isGrid) actionCell.classList.add('justify-center', 'pb-2')
           for (const action of actions.slice(0, 4)) if (typeof action.props.actionEventId === 'string') {
             const id = action.props.actionEventId, sessionId = active!.sessionId
             const run = button(String(action.props.title ?? 'Run Action'), id, () => activateAction(action, run, sessionId, undefined, action.props.pickDateType === undefined ? undefined : () => actionCell.isConnected && row.dataset.itemId === selectedItem)); setActionPresentation(run, action.props); run.disabled = actionPending; actionCell.append(run)

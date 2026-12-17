@@ -44,10 +44,47 @@ test('date action Cancel and Escape are inert, while Clear sends a typed null an
   } finally { f.close() }
 })
 
+test('Cancel discards a typed date draft when focus or pointer moves to the button', async () => {
+  const f = await setup()
+  try {
+    const trigger = f.button('Choose a Date')
+    for (const navigation of ['focus', 'tab', 'pointer'] as const) {
+      trigger.click()
+      await flush()
+      const draft = f.document.querySelector<HTMLInputElement>('[aria-label="Date and Time Date Expression"]')
+      assert.ok(draft)
+      assert.equal(f.document.activeElement, draft)
+      draft.value = 'tomorrow at 10am'
+      draft.dispatchEvent(new f.dom.window.InputEvent('input', { bubbles: true }))
+      assert.ok(f.document.querySelector('[data-date-suggestion="expression"]'))
+
+      const cancel = f.button('Cancel')
+      if (navigation === 'tab') draft.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }))
+      if (navigation === 'pointer') cancel.dispatchEvent(new f.dom.window.MouseEvent('pointerdown', { bubbles: true, cancelable: true }))
+      cancel.focus()
+      await flush()
+      assert.deepEqual(f.events, [], navigation + ' must keep the typed date unsubmitted')
+      assert.equal(f.document.activeElement, cancel)
+
+      cancel.click()
+      await flush()
+      assert.equal(f.document.querySelector('[aria-label="Pick a Date"]'), null)
+      assert.equal(f.document.activeElement, trigger)
+      assert.deepEqual(f.events, [])
+    }
+  } finally { f.close() }
+})
+
 test('date action day mode has inclusive day bounds and Enter applies only a valid local draft', async () => {
   const previous = process.env.TZ; process.env.TZ = 'UTC'; const f = await setup()
   try {
     f.emit(1, tree({ pickDateType: 'date', min: '2026-10-09T23:00:00.000Z', max: '2026-10-11T01:00:00.000Z' })); f.button('Choose a Date').click(); await flush()
+    const allDay = f.document.querySelector<HTMLInputElement>('[aria-label="Pick a Date"] [aria-label="All Day"]')!
+    const allDayLabel = allDay.closest('label')!
+    assert.equal(allDayLabel.hidden, true)
+    assert.equal(allDayLabel.classList.contains('hidden'), true)
+    assert.equal(allDayLabel.classList.contains('flex'), false)
+    assert.equal(allDay.disabled, true)
     f.button('Show Calendar for Date').click()
     const input = f.document.querySelector<HTMLInputElement>('[aria-label="Pick a Date"] input[aria-label="Date"]')!; assert.equal(input.type, 'date'); assert.equal(input.min, '2026-10-09'); assert.equal(input.max, '2026-10-11'); assert.equal(f.button('Apply Date').disabled, true)
     input.value = '2026-10-08'; input.dispatchEvent(new f.dom.window.Event('input', { bubbles: true })); assert.equal(f.button('Apply Date').disabled, true); assert.equal(input.getAttribute('aria-invalid'), 'true'); assert.match(f.document.querySelector('[aria-label="Pick a Date"]')!.textContent!, /outside the allowed range/)

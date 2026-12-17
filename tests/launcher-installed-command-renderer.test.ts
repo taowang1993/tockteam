@@ -621,6 +621,49 @@ test('an installed Form keeps its entry focus when the launch reply arrives', as
   } finally { launchReply.resolve(); await drain(); f.dom.window.close() }
 })
 
+test('holding Escape after closing the date calendar leaves the installed Form open', async () => {
+  const identity = { extensionId: 'fixture', sessionId: 'session-numeric-date', revision: 0 }
+  const f = await launcher(async () => {
+    f.emit({ type: 'launching', ...identity, mode: 'view', launch: info.launch })
+    return { ok: true }
+  })
+  try {
+    f.document.querySelector<HTMLInputElement>('[name="query"]')!.value = 'Dates'
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await drain()
+    assert.equal(f.actions.length, 1)
+    f.emit({ type: 'ready', ...identity, root: {
+      type: 'root', props: {}, children: [{ type: 'raycast-form', props: { formId: 'date-proof' }, children: [
+        { type: 'raycast-text-field', props: { id: 'when', title: 'When', fieldKind: 'date', dateType: 'date_time',
+          fieldEventId: 'date-field', value: '2026-10-22T12:34:56.789Z' }, children: [] },
+      ] }],
+    } })
+    await drain()
+    const expression = f.document.querySelector<HTMLInputElement>('input[aria-label="When Date Expression"]')!
+    const numeric = f.document.querySelector<HTMLInputElement>('input[aria-label="When"]')!
+    const toggle = f.document.querySelector<HTMLButtonElement>('[aria-label="Show Calendar for When"]')!
+    const escape = (target: HTMLElement, repeat = false) => target.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', {
+      key: 'Escape', bubbles: true, cancelable: true, repeat,
+    }))
+    toggle.click()
+    numeric.focus()
+    assert.equal(f.document.activeElement, numeric)
+    escape(numeric)
+    assert.equal(toggle.getAttribute('aria-expanded'), 'false')
+    assert.equal(f.document.activeElement, expression)
+
+    escape(expression, true)
+    await drain()
+    assert.equal(expression.isConnected, true, 'auto-repeat should keep the Form open')
+    assert.equal(f.document.activeElement, expression)
+
+    escape(expression)
+    await drain()
+    assert.equal(expression.isConnected, false)
+    assert.equal(f.document.activeElement, f.search)
+  } finally { f.dom.window.close() }
+})
+
 test('no-view launch keeps the launcher root visible and blocks a second invocation while pending', async () => {
   let release!: () => void
   const gate = new Promise<void>(resolve => { release = resolve })

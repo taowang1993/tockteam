@@ -12,6 +12,66 @@ const form = (value: string | null, props: Node['props'] = {}): Node => ({ type:
   action('submit', 'Submit Dates', { submitForm: true }),
 ] })
 
+test('Escape from the numeric date input closes only the Form calendar and restores the date field', async t => {
+  const f = await actionPanelFixture(t, form('2026-10-22T12:34:56.789Z'))
+  const numeric = f.document.querySelector<HTMLInputElement>('input[aria-label="When"]')!
+  const expression = f.document.querySelector<HTMLInputElement>('input[aria-label="When Date Expression"]')!
+  const calendar = f.document.querySelector<HTMLButtonElement>('[aria-label="Show Calendar for When"]')!
+  calendar.click()
+  numeric.focus()
+  const value = numeric.value
+  assert.equal(f.document.activeElement, numeric)
+  assert.equal(calendar.getAttribute('aria-expanded'), 'true')
+  assert.equal(f.key('ArrowLeft', {}, numeric).defaultPrevented, false)
+  f.key('Escape', { isComposing: true }, numeric)
+  assert.equal(calendar.getAttribute('aria-expanded'), 'true')
+
+  f.key('Escape', {}, numeric)
+  await flush()
+  assert.equal(f.closed(), 0, 'closing the calendar must not leave the Form command')
+  assert.equal(calendar.getAttribute('aria-expanded'), 'false')
+  assert.equal(f.document.activeElement, expression)
+  assert.equal(numeric.value, value)
+  assert.equal(f.events.filter(event => event.kind === 'fieldChanged' || event.kind === 'action').length, 0)
+
+  f.key('Escape', { repeat: true })
+  await flush()
+  assert.equal(f.closed(), 0)
+  f.key('Escape')
+  await flush()
+  assert.equal(f.closed(), 1)
+})
+
+test('Escape from the numeric date input closes the calendar before it cancels Pick Date', async t => {
+  const f = await actionPanelFixture(t, detail(action('pick-date', 'Choose a Date', { pickDateType: 'date_time' })))
+  const trigger = f.document.querySelector<HTMLButtonElement>('button[data-user-raycast-action="pick-date"]')!
+  trigger.click()
+  await flush()
+  const picker = f.document.querySelector<HTMLElement>('[data-date-action-picker]')!
+  const numeric = picker.querySelector<HTMLInputElement>('input[aria-label="Date and Time"]')!
+  const expression = picker.querySelector<HTMLInputElement>('input[aria-label="Date and Time Date Expression"]')!
+  const calendar = picker.querySelector<HTMLButtonElement>('[aria-label="Show Calendar for Date and Time"]')!
+  calendar.click()
+  numeric.focus()
+  assert.equal(f.document.activeElement, numeric)
+  assert.equal(calendar.getAttribute('aria-expanded'), 'true')
+  f.key('Escape', { isComposing: true }, numeric)
+  assert.equal(calendar.getAttribute('aria-expanded'), 'true')
+
+  f.key('Escape', {}, numeric)
+  await flush()
+  assert.equal(picker.isConnected, true, 'closing the calendar must keep the action picker open')
+  assert.equal(calendar.getAttribute('aria-expanded'), 'false')
+  assert.equal(f.document.activeElement, expression)
+  assert.equal(f.events.filter(event => event.kind === 'datePicked').length, 0)
+
+  f.key('Escape')
+  await flush()
+  assert.equal(picker.isConnected, false)
+  assert.equal(f.document.activeElement, trigger)
+  assert.equal(f.events.filter(event => event.kind === 'datePicked').length, 0)
+})
+
 test('All Day preserves the local calendar day and returning to a time emits an exact midnight instant', async t => {
   const previous = process.env.TZ; process.env.TZ = 'America/New_York'
   try {
@@ -43,8 +103,12 @@ test('an empty All Day preference is local until a date is chosen and reset or d
   assert.equal(f.events.filter(event => event.kind === 'fieldChanged').at(-1)?.value, null); assert.equal(allDay.checked, true)
   f.emit(form(null, { resetRequest: 1 })); assert.equal(allDay.checked, false); assert.equal(date.type, 'datetime-local')
   f.emit(form('2026-10-22', { dateType: 'date', resetRequest: 1 })); assert.equal(date.type, 'date'); assert.equal(allDay.closest('label')!.hidden, true); assert.equal(allDay.disabled, true)
+  assert.equal(allDay.closest('label')!.classList.contains('hidden'), true)
+  assert.equal(allDay.closest('label')!.classList.contains('flex'), false)
   const before = f.events.length; allDay.click(); await flush(); assert.equal(f.events.length, before)
   f.emit(form('2026-10-22', { resetRequest: 1 })); assert.equal(allDay.checked, true); assert.equal(allDay.closest('label')!.hidden, false); assert.equal(allDay.disabled, false)
+  assert.equal(allDay.closest('label')!.classList.contains('hidden'), false)
+  assert.equal(allDay.closest('label')!.classList.contains('flex'), true)
 })
 
 test('All Day Return is focused, composition-safe and repeat-safe while Tab still visits the date choice and next field', async t => {

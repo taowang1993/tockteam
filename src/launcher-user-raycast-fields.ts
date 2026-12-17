@@ -1,6 +1,7 @@
 import { Check, ChevronDown, X, type IconNode } from 'lucide'
 import { isUserRaycastFieldValue, type UserRaycastFieldEvent } from './user-raycast-contract.ts'
 import { createUserRaycastDropdownIcon } from './user-raycast-dropdown-icon-renderer.ts'
+import { placeUserRaycastFieldPopup } from './user-raycast-field-popup.ts'
 import type { UserRaycastDateControl } from './user-raycast-date-renderer.ts'
 
 export type UserRaycastFieldNode = { type: string; props: Record<string, string | number | boolean | null | readonly string[]>; children: Array<UserRaycastFieldNode | string> }
@@ -8,7 +9,7 @@ export type UserRaycastSearchAccessory = { readonly control: HTMLInputElement | 
 export type UserRaycastFieldInteraction = UserRaycastFieldEvent['kind'] | 'fileRequested' | 'dateModeChanged'
 export type UserRaycastField = { input: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement; fileNames?: HTMLElement; filePending?: boolean; row: HTMLElement; title: HTMLElement; label: HTMLLabelElement; info: HTMLElement; error: HTMLElement; node: UserRaycastFieldNode; sessionId: string; formId?: string; dateError?: string | undefined; dateModeError?: boolean; dateControl?: UserRaycastDateControl; dateChoice?: string | null; resetRequest?: number; allDay?: UserRaycastAllDayControl; fullDay?: boolean; emptyFullDay?: boolean; version: number; dirty?: number; focused: number; autoFocused: boolean; selection?: readonly string[]; search?: HTMLInputElement; results?: HTMLElement; searchTimer?: ReturnType<typeof setTimeout>; searchPending?: boolean; searchText?: string; seeded?: boolean; accessory?: UserRaycastSearchAccessory; choiceNodes?: WeakMap<HTMLOptionElement, UserRaycastFieldNode> }
 
-type UserRaycastAllDayControl = { element: HTMLLabelElement; input: HTMLInputElement }
+type UserRaycastAllDayControl = { element: HTMLLabelElement; input: HTMLInputElement; setHidden(hidden: boolean): void }
 /** Both date surfaces use the same accessible choice and native Space/owned Return behavior. */
 export function createUserRaycastAllDayControl(document: Document, change: () => void): UserRaycastAllDayControl {
   const element = document.createElement('label'), input = document.createElement('input'), text = document.createElement('span')
@@ -21,7 +22,12 @@ export function createUserRaycastAllDayControl(document: Document, change: () =>
     event.preventDefault(); event.stopPropagation()
     if (!event.repeat && document.activeElement === input && input.isConnected && !input.disabled && !input.closest('[hidden], [inert], [aria-hidden="true"]')) input.click()
   })
-  return { element, input }
+  const setHidden = (hidden: boolean): void => {
+    element.hidden = hidden
+    element.classList.toggle('hidden', hidden)
+    element.classList.toggle('flex', !hidden)
+  }
+  return { element, input, setHidden }
 }
 
 /** The same inert field controls back forms and collection accessories. */
@@ -157,18 +163,7 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
     else search.removeAttribute('aria-activedescendant')
   }
   const placePanel = (): void => {
-    const viewport = document.defaultView!
-    const bounds = (form ? control : trigger).getBoundingClientRect()
-    const inset = 8, gap = 4
-    const below = Math.max(0, viewport.innerHeight - inset - bounds.bottom - gap)
-    const above = Math.max(0, bounds.top - gap - inset)
-    const width = Math.min(360, Math.max(0, viewport.innerWidth - 2 * inset))
-    panel.style.width = `${width}px`
-    panel.style.left = `${Math.max(inset, Math.min(bounds.right - width, viewport.innerWidth - width - inset))}px`
-    panel.style.maxHeight = `${Math.min(320, Math.max(above, below))}px`
-    const height = panel.getBoundingClientRect().height
-    const opensUp = height > below && above > below
-    panel.style.top = `${opensUp ? bounds.top - gap - height : bounds.bottom + gap}px`
+    const opensUp = placeUserRaycastFieldPopup(form ? control : trigger, panel, 360, 320, 'right')
     chevron.style.transform = opensUp ? 'rotate(180deg)' : ''
   }
   const paint = (): void => {
@@ -279,17 +274,34 @@ export function createUserRaycastSearchAccessory(document: Document, field: User
       if (composition !== 'dismissed' || open) return false
       // Focus loss can finish composition after dismissal. Retire those edits
       // before the field query handler sees the restored selected label.
-      event.stopImmediatePropagation(); paint(); return true
+      event.stopImmediatePropagation()
+      if (multiple) search.value = ''
+      paint(); return true
     }
     search.addEventListener('beforeinput', event => {
       if ((event.isComposing || event.inputType.includes('Composition')) && dismissedInput(event)) { if (event.cancelable) event.preventDefault(); return }
+      // A tag field reopens on input, so let a fresh edit retire the previous composition.
+      if (!event.defaultPrevented && multiple && composition === 'dismissed') composition = 'idle'
       if (!multiple && !open && !event.defaultPrevented) show()
     }, true)
     search.addEventListener('input', event => { if (!dismissedInput(event) && !event.isComposing) show(true) }, true)
     // A final input may follow compositionend, even after a subsequent close.
     search.addEventListener('compositionend', event => { if (!dismissedInput(event)) show(true) }, true)
+    // An IME may consume Tab. Dismiss only if the unhandled key actually moves focus.
+    let composingTab: KeyboardEvent | undefined
+    search.addEventListener('keyup', () => { composingTab = undefined })
+    search.addEventListener('blur', () => {
+      const tab = composingTab
+      composingTab = undefined
+      if (open && tab && !tab.defaultPrevented) close(false)
+    })
     search.addEventListener('keydown', event => {
-      if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.metaKey || event.ctrlKey || event.altKey || event.getModifierState('AltGraph')) return
+      composingTab = undefined
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.getModifierState('AltGraph')) return
+      if (event.isComposing || event.keyCode === 229) {
+        if (event.key === 'Tab') composingTab = event
+        return
+      }
       if (event.shiftKey) return
       if (!open && event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); if (!event.repeat) show() }
       else if (multiple && event.key === 'Backspace' && !search.value) {

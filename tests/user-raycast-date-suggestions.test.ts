@@ -5,7 +5,7 @@ import { createUserRaycastDateControl } from '../src/user-raycast-date-renderer.
 import { createUserRaycastLocalDateCalendar, type UserRaycastDateExpressionContext } from '../src/user-raycast-date-expression.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
-type State = { now: number; type: 'date' | 'date_time'; min?: string; max?: string; current: boolean; disabled: boolean }
+type State = { now: number; type: 'date' | 'date_time'; min?: string; max?: string; current: boolean; disabled: boolean; value?: string | null }
 
 function fixture(t: TestContext) {
   const previous = process.env.TZ
@@ -17,7 +17,7 @@ function fixture(t: TestContext) {
   const chosen: Array<string | null> = []
   let changed = 0
   const context = (): UserRaycastDateExpressionContext => ({ now: state.now, calendar: createUserRaycastLocalDateCalendar('mdy'), type: state.type, ...(state.min === undefined ? {} : { min: state.min }), ...(state.max === undefined ? {} : { max: state.max }) })
-  const date = createUserRaycastDateControl(document, input, { label: () => 'When', context, value: () => null, current: () => state.current, disabled: () => state.disabled, choose: value => { chosen.push(value); return true }, changed: () => { changed++ } })
+  const date = createUserRaycastDateControl(document, input, { label: () => 'When', context, value: () => state.value ?? null, current: () => state.current, disabled: () => state.disabled, choose: value => { chosen.push(value); return true }, changed: () => { changed++ } })
   t.after(() => {
     date.dispose()
     dom.window.close()
@@ -33,6 +33,62 @@ function fixture(t: TestContext) {
   }
   return { dom, document, input, date, state, chosen, rows, row, key, get changed() { return changed } }
 }
+
+test('the closed date expression exposes its selected value without treating it as a draft', t => {
+  const f = fixture(t)
+  const control = f.date.control
+  const instant = '2026-10-19T10:35:15.123Z'
+  const formatted = new Intl.DateTimeFormat(undefined, {
+    weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+  }).format(new Date(instant))
+  f.input.type = 'datetime-local'
+  f.state.value = instant
+  f.date.update()
+  control.focus()
+  assert.equal(control.value, formatted)
+  assert.equal(f.date.error(), undefined)
+  assert.equal(f.date.commit(), true)
+  assert.equal(f.key('Escape').defaultPrevented, false)
+
+  f.key('ArrowDown')
+  assert.equal(control.value, '')
+  assert.ok(f.row('tomorrow'), 'The selected date must not filter the suggestions')
+  assert.equal(f.key('Escape').defaultPrevented, true)
+  assert.equal(control.value, formatted)
+  assert.equal(f.key('Tab').defaultPrevented, false)
+  f.document.querySelector<HTMLButtonElement>('#outside')!.focus()
+  assert.deepEqual(f.chosen, [])
+  assert.equal(control.value, formatted)
+
+  f.state.value = null
+  f.date.update()
+  assert.equal(control.value, '')
+  assert.equal(control.placeholder, 'No Date')
+})
+
+test('closing empty date suggestions restores the existing selection', t => {
+  const f = fixture(t)
+  const control = f.date.control
+  f.state.value = '2026-10-19'
+  f.date.update()
+  const selected = control.value
+  assert.ok(selected)
+  control.focus()
+  const deletion = new f.dom.window.InputEvent('beforeinput', {
+    inputType: 'deleteContentBackward', bubbles: true, cancelable: true,
+  })
+  assert.equal(control.dispatchEvent(deletion), false)
+  assert.equal(control.value, selected)
+  for (const text of ['tom', '']) {
+    control.value = text
+    control.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+  }
+  assert.equal(control.getAttribute('aria-expanded'), 'true')
+  f.dom.window.dispatchEvent(new f.dom.window.Event('resize'))
+  assert.equal(control.getAttribute('aria-expanded'), 'false')
+  assert.equal(control.value, selected)
+  assert.deepEqual(f.chosen, [])
+})
 
 test('presets stay ordered, range filtering updates rows, and replaced results cannot be replayed', t => {
   const f = fixture(t)
@@ -229,4 +285,75 @@ test('a valid phrase outside the allowed dates has a range error rather than a s
   f.date.control.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
   assert.equal(f.date.commit(), false); assert.deepEqual(f.chosen, [])
   assert.equal(f.date.error(), 'The date is outside the allowed range.')
+})
+
+function dateLayout(f: ReturnType<typeof fixture>, panel: HTMLElement, fieldTop: number, naturalHeight: () => number, windowHeight = 475) {
+  const { window } = f.dom
+  Object.defineProperties(window, { innerHeight: { value: windowHeight }, innerWidth: { value: 750 } })
+  const field = f.date.control.parentElement!
+  field.getBoundingClientRect = () => new window.DOMRect(40, fieldTop, 360, 32)
+  // JSDOM has no layout engine. Model the popup's border box and its scrollable content separately.
+  Object.defineProperty(panel, 'scrollHeight', { get: () => naturalHeight() - 2 })
+  panel.getBoundingClientRect = () => new window.DOMRect(parseFloat(panel.style.left), parseFloat(panel.style.top),
+    parseFloat(panel.style.width), Math.min(naturalHeight(), parseFloat(panel.style.maxHeight || 'Infinity')))
+  return field
+}
+
+test('the full date suggestions leave the field visible when the larger space is below', t => {
+  const f = fixture(t), panel = f.document.querySelector<HTMLElement>('[data-slot="date-suggestions"]')!
+  const field = dateLayout(f, panel, 150, () => 16 + f.rows().length * 32)
+  f.date.control.focus()
+  f.key('ArrowDown')
+  const bounds = panel.getBoundingClientRect()
+  assert.equal(bounds.top, field.getBoundingClientRect().bottom + 4)
+  assert.equal(bounds.bottom, f.dom.window.innerHeight - 8)
+  assert.equal(f.document.activeElement, f.date.control)
+  f.key('ArrowUp'); f.key('Enter')
+  assert.equal(f.chosen.length, 1)
+})
+
+test('an open date suggestion list returns below the field after its allowed dates narrow', t => {
+  const f = fixture(t), panel = f.document.querySelector<HTMLElement>('[data-slot="date-suggestions"]')!
+  const field = dateLayout(f, panel, 330, () => 16 + f.rows().length * 32)
+  f.date.control.focus()
+  f.date.open()
+  assert.ok(panel.getBoundingClientRect().top < field.getBoundingClientRect().top)
+  f.state.min = '2026-10-20'; f.state.max = '2026-10-20'
+  f.date.update()
+  assert.equal(panel.getBoundingClientRect().top, field.getBoundingClientRect().bottom + 4)
+  assert.deepEqual(f.rows().map(row => row.dataset.dateSuggestion), ['none', 'tomorrow'])
+  assert.equal(f.document.activeElement, f.date.control)
+  f.key('ArrowDown'); f.key('Enter')
+  assert.deepEqual(f.chosen, ['2026-10-20'])
+})
+
+test('the calendar uses the larger space above the field in a short launcher', t => {
+  const f = fixture(t), editor = f.document.querySelector<HTMLElement>('[id$="-calendar"]')!
+  const field = dateLayout(f, editor, 270, () => 384)
+  f.document.querySelector<HTMLButtonElement>('[aria-label="Show Calendar for When"]')!.click()
+  const bounds = editor.getBoundingClientRect()
+  assert.equal(bounds.top, 8)
+  assert.equal(bounds.bottom, field.getBoundingClientRect().top - 4)
+  assert.equal(f.date.control.getAttribute('aria-haspopup'), 'grid')
+  assert.equal(f.document.activeElement, f.date.control)
+  f.key('Escape')
+  assert.equal(editor.hidden, true)
+})
+
+test('range feedback repositions the keyboard calendar as it grows and shrinks', t => {
+  const f = fixture(t), editor = f.document.querySelector<HTMLElement>('[id$="-calendar"]')!
+  const feedback = editor.querySelector<HTMLElement>('[role="status"]')!
+  const field = dateLayout(f, editor, 510, () => feedback.hidden ? 380 : 416, 949)
+  f.state.min = '2026-10-20'
+  f.document.querySelector<HTMLButtonElement>('[aria-label="Show Calendar for When"]')!.click()
+  assert.equal(editor.getBoundingClientRect().top, field.getBoundingClientRect().bottom + 4)
+  f.key('Enter')
+  assert.equal(feedback.hidden, false)
+  assert.deepEqual(f.chosen, [])
+  assert.equal(editor.getBoundingClientRect().bottom, field.getBoundingClientRect().top - 4)
+  f.key('ArrowRight')
+  assert.equal(feedback.hidden, true)
+  assert.equal(editor.getBoundingClientRect().top, field.getBoundingClientRect().bottom + 4)
+  f.key('Enter')
+  assert.deepEqual(f.chosen, ['2026-10-20'])
 })

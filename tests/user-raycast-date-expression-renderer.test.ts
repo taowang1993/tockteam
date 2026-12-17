@@ -78,7 +78,11 @@ test('a Form can choose Tomorrow or No Date from an incomplete matching word', a
     assert.ok(row, 'a matching preset remains selectable while typing')
     row.click(); await flush()
     assert.equal(f.events.filter(event => event.kind === 'fieldChanged').at(-1)?.value, expected)
-    assert.equal(query.value, ''); assert.equal(query.getAttribute('aria-invalid'), 'false')
+    const selected = expected === null ? '' : new Intl.DateTimeFormat(undefined, {
+      weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',
+    }).format(new Date(expected))
+    assert.equal(query.value, selected)
+    assert.equal(query.getAttribute('aria-invalid'), 'false')
   }
 })
 
@@ -129,3 +133,60 @@ for (const surface of ['Form', 'PickDate']) test('competing clocks stay editable
   f.key('Enter', {}, query); await flush()
   assert.deepEqual(changes().map(event => [event.kind, event.value]), [[inline ? 'datePicked' : 'fieldChanged', '2026-10-20T09:00:00.000Z']])
 })
+
+for (const surface of ['Form', 'PickDate']) {
+  test(`${surface} hides suggestions when composing Tab transfers focus to Calendar`, async t => {
+    const inline = surface === 'PickDate'
+    const f = await actionPanelFixture(t, inline ? detail(action('pick', 'Choose a Date', { pickDateType: 'date_time' })) : form(null),
+      undefined, { dateNow: () => Date.parse('2026-10-19T10:35:15.123Z') })
+    if (inline) { f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="pick"]')!.click(); await flush() }
+    const root = f.document.querySelector<HTMLElement>('[data-slot="date-control"]')!
+    const query = root.querySelector<HTMLInputElement>('input[role="combobox"]')!
+    const calendar = root.querySelector<HTMLButtonElement>('button[aria-haspopup="grid"]')!
+    const { CompositionEvent, InputEvent, KeyboardEvent } = f.document.defaultView!
+    query.focus()
+    query.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }))
+    query.value = 'tomorrow'
+    query.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText', isComposing: true, bubbles: true }))
+    const tab = new KeyboardEvent('keydown', { key: 'Tab', isComposing: true, cancelable: true, bubbles: true })
+    query.dispatchEvent(tab)
+    assert.equal(tab.defaultPrevented, false)
+    assert.equal(f.document.activeElement, query)
+    query.dispatchEvent(new CompositionEvent('compositionend', { data: query.value, bubbles: true }))
+    assert.equal(query.getAttribute('aria-expanded'), 'true')
+    calendar.focus()
+    await flush()
+    assert.equal(f.document.activeElement, calendar)
+    assert.equal(query.getAttribute('aria-expanded'), 'false')
+    assert.equal(query.hasAttribute('aria-activedescendant'), false)
+    assert.equal(query.value, 'tomorrow')
+    assert.equal(f.events.some(event => event.kind === 'fieldChanged' || event.kind === 'datePicked'), false)
+  })
+}
+
+for (const surface of ['Form', 'PickDate']) {
+  test(`${surface} keeps date suggestions through a delayed focus scroll but closes them if the field moves`, async t => {
+    const inline = surface === 'PickDate'
+    const f = await actionPanelFixture(t, inline ? detail(action('pick', 'Choose a Date', { pickDateType: 'date_time' })) : form(null))
+    if (inline) { f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="pick"]')!.click(); await flush() }
+    const field = f.document.querySelector<HTMLInputElement>('[data-slot="date-control"] input[role="combobox"]')!
+    const line = field.parentElement!, host = line.closest('section')!
+    const { DOMRect, Event, InputEvent } = f.document.defaultView!
+    let top = 180
+    line.getBoundingClientRect = () => new DOMRect(16, top, 460, 38)
+    field.focus()
+    field.value = 'tomorrow at 10am'
+    field.dispatchEvent(new InputEvent('input', { bubbles: true }))
+    const active = field.getAttribute('aria-activedescendant')
+    assert.ok(active && f.document.getElementById(active))
+    host.dispatchEvent(new Event('scroll'))
+    assert.equal(field.getAttribute('aria-expanded'), 'true', 'A queued scroll did not move the field after the popup opened')
+    assert.equal(field.getAttribute('aria-activedescendant'), active)
+    top -= 12
+    host.dispatchEvent(new Event('scroll'))
+    assert.equal(field.getAttribute('aria-expanded'), 'false')
+    assert.equal(field.hasAttribute('aria-activedescendant'), false)
+    assert.equal(field.value, 'tomorrow at 10am')
+    assert.equal(f.events.some(e => e.kind === 'fieldChanged' || e.kind === 'datePicked'), false)
+  })
+}

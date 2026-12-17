@@ -691,6 +691,24 @@
   }
 }
 
+/* Give dense extension rows the same rhythm as the search results. */
+#launcher-root [data-slot='list-row'] {
+  box-sizing: border-box;
+  &[aria-selected='true'] {
+    background: color-mix(in srgb, var(--dsw-alias-brand-primary, CanvasText) 7%, var(--dsw-alias-interactive-bg-active, transparent));
+  }
+  &:hover:not([aria-selected='true']) { background: var(--dsw-alias-interactive-bg-hover, transparent); }
+}
+
+#launcher-root [data-slot='item-actions'] > button {
+  min-height: 1.875rem;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
 @utility launcher-date-choice-highlight {
   background-color: var(--dsw-alias-bg-layer-3, color-mix(in srgb, CanvasText 16%, Canvas));
 }
