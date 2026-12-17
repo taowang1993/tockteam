@@ -72,7 +72,7 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   results.id = id+'-results'; results.setAttribute('role', 'listbox'); results.setAttribute('aria-label', 'Available Actions'); results.className = 'min-h-0 overflow-y-auto p-2'
   empty.textContent = 'No Results'; empty.hidden = true; empty.setAttribute('role', 'status'); empty.className = 'm-0 px-3 py-2 text-center text-sm text-muted-foreground'
   search.type = 'text'; search.maxLength = 16384; search.placeholder = 'Search Actions…'; search.setAttribute('aria-label', 'Search Actions'); search.setAttribute('role', 'combobox'); search.setAttribute('aria-autocomplete', 'list'); search.setAttribute('aria-controls', results.id); search.setAttribute('aria-expanded', 'true')
-  search.className = 'mx-2 mb-2 min-w-0 shrink-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--dsw-alias-brand-primary,CanvasText)]'
+  search.className = 'mx-2 mb-2 min-w-0 shrink-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--dsw-alias-brand-text,CanvasText)]'
   panel.append(header, results, empty, search); element.append(trigger, panel); setHidden(element, true)
 
   let source: Entry[] = [], scopes: readonly Scope[] = [], context = '', generation = 0, routeGeneration = 0

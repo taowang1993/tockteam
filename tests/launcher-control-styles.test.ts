@@ -59,6 +59,30 @@ test('launcher control editors retain their compiled layout and selected-color s
   for (const editor of editors) assert.ok(scanned.has(join(root, editor)), `${editor} contributes its actual styles to the launcher`)
 })
 
+test('compiled launcher review text and keyboard focus use the readable foreground in both modes', async () => {
+  const css = await buildTailwindCss(root, launcherSources())
+  // The solid button fill is too dark to double as small text or a thin outline in dark mode.
+  const foreground = 'var(--dsw-alias-brand-text,CanvasText)'
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/gu)]
+  const declarations = (selector: string) => rules
+    .filter(([, selectors]) => selectors!.split(',').some(part => part.trim() === selector))
+    .map(match => match[2]).join(';')
+  const firstUse = '#launcher-root [data-view=extension-first-use]'
+  assert.ok(declarations(firstUse + ' .extension-first-use-eyebrow').includes('color:' + foreground))
+  for (const selector of [
+    '.launcher-command-control', '.launcher-command-row', '.launcher-command-footer-action',
+    '.launcher-command-menu-item', '.launcher-command-select-item', firstUse + ' .extension-first-use-primary',
+  ]) {
+    const styles = declarations(selector + ':focus-visible')
+    assert.ok(styles.includes('outline:2px solid ' + foreground), selector)
+    assert.doesNotMatch(styles, /outline:none/u)
+  }
+  const setup = declarations('#launcher-root [data-view=preference-setup] .launcher-command-control:focus-visible')
+  assert.ok(setup.includes('border-color:var(--dsw-alias-brand-text,'), 'setup uses a contrasting border for keyboard focus')
+  assert.ok(css.includes('outline-color:' + foreground), 'inline utility classes also use the foreground')
+  assert.ok(!css.includes('outline-color:var(--dsw-alias-brand-primary,CanvasText)'))
+})
+
 test('the packaged Launcher stylesheet makes Markdown code blocks scroll horizontally', async () => {
   const scanned = new Set<string>()
   const css = await buildTailwindCss(root, launcherSources(), event => {

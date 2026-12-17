@@ -234,6 +234,7 @@ test('owned browser components use Tailwind utilities in markup', () => {
     [
       'tockteam-no-button-hints', 'tockteam-model-picker', 'tockteam-pane-divider', 'tocktutor-icons', 'tocktutor-note-links',
       'launcher-settings-nav-row', 'launcher-command-surface', 'launcher-command-header', 'launcher-command-search', 'launcher-command-content', 'launcher-command-list',
+      'launcher-search-feedback', 'launcher-search-notice',
       'launcher-command-field', 'launcher-command-control', 'launcher-command-select-content', 'launcher-command-select-item', 'launcher-command-status', 'launcher-command-empty', 'launcher-command-error', 'launcher-command-group-title',
       'launcher-command-row', 'launcher-command-row-icon', 'launcher-command-footer', 'launcher-command-footer-identity', 'launcher-command-footer-actions', 'launcher-command-footer-action',
       'launcher-command-menu', 'launcher-command-menu-item',
