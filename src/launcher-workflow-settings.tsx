@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@tockteam/ui/alert-dialog'
+import { AlertDialog, AlertDialogCancel, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@tockteam/ui/alert-dialog'
+import { LauncherConfirmation, LauncherDestructiveAction } from './launcher-settings-confirmation.tsx'
 import { Button } from '@tockteam/ui/button'
 import { Checkbox } from '@tockteam/ui/checkbox'
 import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from '@tockteam/ui/field'
@@ -198,15 +199,15 @@ export function LauncherWorkflowSettings({ busy, save, snapshot }: WorkflowSetti
   return (
     <div className="mt-3" data-testid="tocklauncher-workflows">
       <AlertDialog open={pendingSelection !== null} onOpenChange={open => { if (!open) setPendingSelection(null) }}>
-        <AlertDialogContent data-testid="tocklauncher-workflow-discard-dialog" onCloseAutoFocus={event => { event.preventDefault(); selectionTriggerRef.current?.focus() }}>
-          <AlertDialogHeader><AlertDialogTitle>{fixed('Discard Unsaved Changes?')}</AlertDialogTitle><AlertDialogDescription className="text-popover-foreground">{fixed('Your unsaved changes will be lost.')}</AlertDialogDescription></AlertDialogHeader>
+        <LauncherConfirmation data-testid="tocklauncher-workflow-discard-dialog" onCloseAutoFocus={event => { event.preventDefault(); selectionTriggerRef.current?.focus() }}>
+          <AlertDialogHeader><AlertDialogTitle>{fixed('Discard Unsaved Changes?')}</AlertDialogTitle><AlertDialogDescription className="text-foreground">{fixed('Your unsaved changes will be lost.')}</AlertDialogDescription></AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel data-testid="tocklauncher-workflow-discard-cancel">{fixed('Keep Editing')}</AlertDialogCancel>
-            <AlertDialogAction onClick={() => { if (pendingSelection?.workflow) selectWorkflow(pendingSelection.workflow); else addWorkflow(); setPendingSelection(null) }}>{fixed('Discard Changes')}</AlertDialogAction>
+            <LauncherDestructiveAction onClick={() => { if (pendingSelection?.workflow) selectWorkflow(pendingSelection.workflow); else addWorkflow(); setPendingSelection(null) }}>{fixed('Discard Changes')}</LauncherDestructiveAction>
           </AlertDialogFooter>
-        </AlertDialogContent>
+        </LauncherConfirmation>
       </AlertDialog>
-      <p className="mb-3 text-xs leading-5 text-muted-foreground">{launcherFixedText('Every action receives exact native approval. Commands use the trusted Desktop home, are time and output bounded, cancellable, and audited without command text or output.')}</p>
+      <p className="mb-3 text-xs leading-5 text-muted-foreground">{launcherFixedText('Review each action before it runs. Commands start in your home folder and have time and output limits. You can cancel them. Logs omit command text and output.')}</p>
       <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-[minmax(10rem,0.8fr)_minmax(0,1.8fr)]">
         <div aria-label={fixed('Saved Workflows')} className="min-w-0 rounded-md border border-border/60 p-2">
           <div className="mb-2 flex items-center justify-between gap-2">
@@ -216,7 +217,7 @@ export function LauncherWorkflowSettings({ busy, save, snapshot }: WorkflowSetti
           <div className="flex min-w-0 flex-col gap-1" role="list">
             {workflows.length === 0 ? <p className="px-2 py-3 text-xs text-muted-foreground">{fixed('No saved workflows.')}</p> : workflows.map(workflow => (
               <div key={workflow.id} role="listitem">
-                <Button unstyled aria-current={workflow.id === selectedId ? 'true' : undefined} className="w-full min-w-0 rounded px-2 py-2 text-left text-sm hover:bg-muted" disabled={busy || saving} type="button" onClick={event => requestSelection(workflow, event.currentTarget)}>
+                <Button unstyled aria-current={workflow.id === selectedId ? 'true' : undefined} className="box-border w-full min-w-0 cursor-pointer rounded-md border-0 bg-transparent px-2 py-2 text-left text-sm text-foreground hover:bg-muted aria-current:bg-accent" disabled={busy || saving} type="button" onClick={event => requestSelection(workflow, event.currentTarget)}>
                   <span className="block truncate" title={workflow.name}>{workflow.name}</span>
                   <span className="block text-xs text-muted-foreground">{workflow.actions.length} {fixed(workflow.actions.length === 1 ? 'action' : 'actions')}</span>
                 </Button>
@@ -235,7 +236,7 @@ export function LauncherWorkflowSettings({ busy, save, snapshot }: WorkflowSetti
               <Field data-invalid={draft.name.trim().length === 0 || draft.name.length > 128}>
                 <FieldLabel htmlFor="tocklauncher-workflow-name">{fixed('Workflow Name')}</FieldLabel>
                 <Input id="tocklauncher-workflow-name" aria-describedby="tocklauncher-workflow-name-help" aria-invalid={draft.name.trim().length === 0 || draft.name.length > 128} disabled={busy || saving} maxLength={128} value={draft.name} onChange={updateDraftName} />
-                <FieldDescription id="tocklauncher-workflow-name-help" className="text-xs">{fixed('Use 1–128 characters; the name is shown only as bounded display text.')}</FieldDescription>
+                <FieldDescription id="tocklauncher-workflow-name-help" className="text-xs">{fixed('Use 1–128 characters.')}</FieldDescription>
               </Field>
               <Field orientation="horizontal">
                 <Checkbox id="tocklauncher-workflow-confirmation" aria-label={fixed('Workflow Requires Confirmation')} checked={draft.requiresConfirmation} disabled={busy || saving} onCheckedChange={checked => { dirtyRef.current = true; setDraft(previous => previous === null ? previous : { ...previous, requiresConfirmation: checked === true }) }} />
@@ -243,8 +244,8 @@ export function LauncherWorkflowSettings({ busy, save, snapshot }: WorkflowSetti
               </Field>
 
               <div>
-                <h5 className="mb-2 text-sm font-medium text-foreground">{fixed('Ordered Actions')}</h5>
-                {draft.actions.length === 0 ? <p className="text-xs text-muted-foreground">{fixed('No actions yet. Add one below.')}</p> : <ol className="grid gap-2 pl-5">
+                <h5 className="mt-0 mb-2 text-sm font-medium text-foreground">{fixed('Ordered Actions')}</h5>
+                {draft.actions.length === 0 ? <p className="text-xs text-muted-foreground">{fixed('No actions yet. Add one below.')}</p> : <ol className="m-0 grid gap-2 pl-0">
                   {draft.actions.map((action, index) => <li className="flex min-w-0 items-center justify-between gap-2 text-sm" key={action.id}>
                     <span className="min-w-0 truncate"><span className="mr-1 text-muted-foreground">{index + 1}.</span>{action.name || fixed('Unnamed Action')} · {actionLabel(action.handlerId)}</span>
                     <Button aria-label={`${fixed('Remove')} ${action.name || `${fixed('action')} ${index + 1}`}`} size="sm" type="button" variant="outline" disabled={busy || saving} onClick={() => { dirtyRef.current = true; setDraft(previous => previous === null ? previous : { ...previous, actions: previous.actions.filter(candidate => candidate.id !== action.id) }) }}>{fixed('Remove')}</Button>
@@ -255,8 +256,8 @@ export function LauncherWorkflowSettings({ busy, save, snapshot }: WorkflowSetti
               <FieldSet className="grid gap-2 rounded-md border border-border/60 p-2">
                 <FieldLegend className="px-1 text-xs text-foreground" variant="label">{fixed('New Action')}</FieldLegend>
                 <Label htmlFor="tocklauncher-workflow-action-name">{fixed('Action Name')}</Label>
-                <Input id="tocklauncher-workflow-action-name" aria-describedby="tocklauncher-workflow-action-name-help" aria-invalid={pendingAction.name.trim().length === 0 || pendingAction.name.length > 128} disabled={busy || saving} maxLength={128} value={pendingAction.name} onChange={event => { dirtyRef.current = true; setPendingAction(previous => ({ ...previous, name: event.target.value })) }} />
-                <p id="tocklauncher-workflow-action-name-help" className="text-xs text-muted-foreground">{fixed('Action names are required and bounded to 128 characters.')}</p>
+                <Input id="tocklauncher-workflow-action-name" aria-describedby="tocklauncher-workflow-action-name-help" aria-required="true" aria-invalid={pendingAction.name.length > 0 && pendingAction.name.trim().length === 0} disabled={busy || saving} maxLength={128} value={pendingAction.name} onChange={event => { dirtyRef.current = true; setPendingAction(previous => ({ ...previous, name: event.target.value })) }} />
+                <p id="tocklauncher-workflow-action-name-help" className="m-0 text-xs text-muted-foreground">{fixed('Enter a name of up to 128 characters to add an action.')}</p>
                 <Label htmlFor="tocklauncher-workflow-action-type">{fixed('Action Type')}</Label>
                 <NativeSelect id="tocklauncher-workflow-action-type" aria-label={fixed('New Action Type')} value={pendingAction.handlerId} disabled={busy || saving} onChange={event => { dirtyRef.current = true; setPendingAction(previous => ({ ...previous, handlerId: event.target.value as DraftAction['handlerId'] })) }}>
                   {ACTION_TYPES.map(([id]) => <NativeSelectOption key={id} value={id}>{actionLabel(id)}</NativeSelectOption>)}
@@ -290,16 +291,16 @@ export function LauncherWorkflowSettings({ busy, save, snapshot }: WorkflowSetti
                 {selectedWorkflow === undefined ? null : (
                   <AlertDialog open={deletePending} onOpenChange={setDeletePending}>
                     <AlertDialogTrigger asChild><Button ref={deleteTriggerRef} data-testid="tocklauncher-workflow-delete" size="sm" type="button" variant="outline" disabled={busy || saving}>{launcherFixedText('Delete')}</Button></AlertDialogTrigger>
-                    <AlertDialogContent data-testid="tocklauncher-workflow-delete-dialog">
+                    <LauncherConfirmation data-testid="tocklauncher-workflow-delete-dialog">
                       <AlertDialogHeader>
                         <AlertDialogTitle>{fixed('Confirm Workflow Deletion')}</AlertDialogTitle>
                         <AlertDialogDescription>{fixed('This permanently removes the selected workflow from launcher settings.')}</AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
                         <AlertDialogCancel data-testid="tockteam-workflow-delete-cancel" size="sm" disabled={busy || saving}>{launcherFixedText('Cancel')}</AlertDialogCancel>
-                        <AlertDialogAction data-testid="tocklauncher-workflow-confirm-delete" size="sm" variant="destructive" disabled={busy || saving} onClick={() => { void persist(workflows.filter(workflow => workflow.id !== draft.id), workflows.find(workflow => workflow.id !== draft.id)?.id ?? '').finally(() => requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('[data-testid="tocklauncher-workflow-add"]')?.focus())) }}>{fixed('Delete Workflow')}</AlertDialogAction>
+                        <LauncherDestructiveAction data-testid="tocklauncher-workflow-confirm-delete" size="sm" disabled={busy || saving} onClick={() => { void persist(workflows.filter(workflow => workflow.id !== draft.id), workflows.find(workflow => workflow.id !== draft.id)?.id ?? '').finally(() => requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('[data-testid="tocklauncher-workflow-add"]')?.focus())) }}>{fixed('Delete Workflow')}</LauncherDestructiveAction>
                       </AlertDialogFooter>
-                    </AlertDialogContent>
+                    </LauncherConfirmation>
                   </AlertDialog>
                 )}
                 <Button data-testid="tocklauncher-workflow-save" size="sm" type="button" disabled={busy || saving || !validWorkflow(draft, currentPlatform)} onClick={() => {

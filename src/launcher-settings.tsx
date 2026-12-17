@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Check, Database, Globe2, KeyRound, Keyboard, Palette, RefreshCw, RotateCcw, ShieldCheck, Trash2, Upload, Download, MonitorCog } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@tockteam/ui/alert'
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@tockteam/ui/alert-dialog'
+import { AlertDialog, AlertDialogCancel, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@tockteam/ui/alert-dialog'
+import { LauncherConfirmation, LauncherDestructiveAction } from './launcher-settings-confirmation.tsx'
 import { Badge } from '@tockteam/ui/badge'
 import { Button } from '@tockteam/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@tockteam/ui/card'
@@ -357,42 +358,42 @@ function LauncherSettingsContents({ locale, navigation }: SettingsSectionProps):
       </div>
       {TRUSTED_RAYCAST_EXTENSION_IDS.map(id => <LauncherTrustedExtensionSettings key={id} id={id} active={!showGlobal && selectedExtension === id} settings={settings} />)}
       <div hidden={!showGlobal}><div className="flex flex-col gap-5">
-      <SectionCard icon={<MonitorCog aria-hidden="true" className="size-4" />} title={t('sectionSearch')} description="Tune the matching surface without exposing launcher internals.">
-        <Field title="Search Engine" description="The selected matcher is applied to the next search.">
+      <SectionCard icon={<MonitorCog aria-hidden="true" className="size-4" />} title={t('sectionSearch')} description="Choose how TockLauncher finds results and saves searches.">
+        <Field title="Search Engine" description="Changes apply to your next search.">
           <NativeSelect aria-label={launcherFixedText('Search Engine')} size="sm" value={state.preferences.searchEngineId} disabled={busy} onChange={event => { void save('searchEngine.id', event.target.value) }}>
             <NativeSelectOption value="fuzzysort">fuzzysort</NativeSelectOption>
             <NativeSelectOption value="Fuse.js">Fuse.js</NativeSelectOption>
           </NativeSelect>
         </Field>
-        <Field title={`${launcherFixedText('Fuzziness')} (${fuzzinessDraft.toFixed(1)})`} description="Higher values broaden fuzzy matching.">
+        <Field title={`${launcherFixedText('Fuzziness')} (${fuzzinessDraft.toFixed(1)})`} description="Higher values include more approximate matches.">
           <Slider aria-label={launcherFixedText('Search Fuzziness')} className="w-52 max-w-full" min={0} max={1} step={0.1} disabled={busy} value={[fuzzinessDraft]} onValueChange={([value]) => { setFuzzinessDraft(value!) }} onValueCommit={([value]) => { void save('searchEngine.fuzziness', value!) }} />
         </Field>
-        <Field title="Maximum Results" description="Keep result lists concise while retaining pinned items.">
+        <Field title="Maximum Results" description="Pinned items stay in the list.">
           <Input aria-label={launcherFixedText('Maximum Results')} className="w-24" type="number" min="1" max="200" disabled={busy} value={state.preferences.maxSearchResultItems} onChange={event => { const value = Math.min(200, Math.max(1, Number(event.target.value) || 50)); void save('searchEngine.maxResultLength', value) }} />
         </Field>
-        <Field title="Search History" description="History is stored in the Desktop-owned launcher repository.">
+        <Field title="Search History" description="Save recent searches on this device.">
           <Switch aria-label={launcherFixedText('Enable Search History')} checked={state.preferences.historyEnabled} disabled={busy} onCheckedChange={checked => { void save('general.searchHistory.enabled', checked) }} />
         </Field>
         <Field title="History Limit" description={launcherCountText(localeTag(locale), 'savedSearches', state.history.length, `${state.history.length} saved searches currently visible to TockLauncher.`)}>
           <Input aria-label={launcherFixedText('History Limit')} className="w-24" type="number" min="1" max="100" disabled={busy} value={state.preferences.historyLimit} onChange={event => { const value = Math.min(100, Math.max(1, Number(event.target.value) || 10)); void save('general.searchHistory.limit', value) }} />
         </Field>
-        <Field title="Saved Searches" description="Clear persisted history without changing provider settings.">
+        <Field title="Saved Searches" description="Clear your searches and keep your search settings.">
           <Button aria-label={launcherFixedText('Clear Search History')} size="sm" variant="outline" disabled={busy || state.history.length === 0} onClick={clearHistory}><Trash2 aria-hidden="true" />{launcherFixedText('Clear History')}</Button>
         </Field>
         <Accordion type="multiple"><AccordionItem value="history"><AccordionTrigger>{launcherFixedText('Recent Search Entries')}</AccordionTrigger><AccordionContent forceMount>{state.history.length === 0 ? <p className="mt-2 text-xs text-muted-foreground">{launcherFixedText('No Recent Searches')}</p> : <ul className="mt-2 max-h-32 min-w-0 list-disc overflow-auto pl-5 text-xs text-muted-foreground">{state.history.map(query => <li key={query} className="min-w-0 break-words" title={query}>{query}</li>)}</ul>}</AccordionContent></AccordionItem></Accordion>
         <LauncherSurfaceSettingsSection busy={busy} platform={rendererPlatform} save={save} section="search" snapshot={snapshot} />
       </SectionCard>
 
-      <SectionCard icon={<Palette aria-hidden="true" className="size-4" />} title={t('sectionAppearance')} description="Search presentation follows the shared TockTeam appearance owner and remains keyboard accessible.">
+      <SectionCard icon={<Palette aria-hidden="true" className="size-4" />} title={t('sectionAppearance')} description="Customize the search bar and results. Colors follow TockTeam.">
         <LauncherSurfaceSettingsSection busy={busy} platform={rendererPlatform} save={save} section="appearance" snapshot={snapshot} />
       </SectionCard>
 
-      <SectionCard icon={<MonitorCog aria-hidden="true" className="size-4" />} title={t('sectionDesktop')} description="Window and shell behavior is applied by Electron main. Launch on Start remains in its existing TockTeam Preferences owner.">
-        <Field title="Appearance Source" description={`${launcherFixedText('Compatibility mode is')} ${launcherFixedText(state.preferences.themeSource)}; ${launcherFixedText('active mode and skin follow the DSH TockTeam Appearance owner.')}`}><Badge variant="outline">{launcherFixedText('Follows TockTeam Appearance')}</Badge></Field>
-        <Field title="Launch on Start" description="Uses the single TockTeam login-item owner; it is not duplicated in launcher settings.">
+      <SectionCard icon={<MonitorCog aria-hidden="true" className="size-4" />} title={t('sectionDesktop')} description="Choose when the launcher opens and where it appears.">
+        <Field title="Appearance Source" description={`${launcherFixedText('Your saved preference is')} ${launcherFixedText(state.preferences.themeSource)}. ${launcherFixedText('TockTeam controls the active theme.')}`}><Badge variant="outline">{launcherFixedText('Follows TockTeam Appearance')}</Badge></Field>
+        <Field title="Launch on Start" description="Open TockTeam when you sign in.">
           <Switch aria-label={launcherFixedText('Launch on Start')} checked={launchOnStart === true} disabled={busy || launchOnStart === null} onCheckedChange={checked => { setBusy(true); void bridge.launchOnStart.set(checked).then(value => { setLaunchOnStart(value); setStatus(launcherFixedText('Launch on Start saved.')) }).catch(() => setStatus(launcherFixedText('Launch on Start could not be saved.'))).finally(() => setBusy(false)) }} />
         </Field>
-        <Field title="Show TockLauncher on Startup" description="TockTeam defaults to opt-in startup visibility.">
+        <Field title="Show TockLauncher on Startup" description="Show the launcher when TockTeam starts.">
           <Switch aria-label={launcherFixedText('Show TockLauncher on Startup')} checked={state.preferences.showOnStartup} disabled={busy} onCheckedChange={checked => { void save('window.showOnStartup', checked) }} />
         </Field>
         <Field title="Keep TockLauncher Always on Top"><Switch aria-label={launcherFixedText('Keep TockLauncher Always on Top')} checked={state.preferences.alwaysOnTop} disabled={busy} onCheckedChange={checked => { void save('window.alwaysOnTop', checked) }} /></Field>
@@ -402,13 +403,13 @@ function LauncherSettingsContents({ locale, navigation }: SettingsSectionProps):
         <LauncherSurfaceSettingsSection busy={busy} platform={rendererPlatform} save={save} section="window" snapshot={snapshot} />
       </SectionCard>
 
-      <SectionCard icon={<Keyboard aria-hidden="true" className="size-4" />} title={t('sectionKeyboard')} description="Choose selection behavior without exposing paths or other authority.">
+      <SectionCard icon={<Keyboard aria-hidden="true" className="size-4" />} title={t('sectionKeyboard')} description="Choose how to select and open results.">
         <LauncherSurfaceSettingsSection busy={busy} platform={rendererPlatform} save={save} section="keyboard" snapshot={snapshot} />
       </SectionCard>
 
-      <SectionCard icon={<Globe2 aria-hidden="true" className="size-4" />} title={t('sectionBrowser')} description="Browser grants and global shortcut ownership remain in Electron main.">
+      <SectionCard icon={<Globe2 aria-hidden="true" className="size-4" />} title={t('sectionBrowser')} description="Choose your browser and manage the launcher shortcut.">
         <LauncherSurfaceSettingsSection busy={busy} platform={rendererPlatform} save={save} section="browser" snapshot={snapshot} />
-        <Field title="Language" description="The DSH locale service owns launcher language selection.">
+        <Field title="Language" description="TockLauncher uses the language set in TockTeam.">
           <NativeSelect aria-label={launcherFixedText('Language')} size="sm" disabled={busy} value={locale.getSnapshot().active} onChange={event => { if (event.target.value === 'en' || event.target.value === 'zh') locale.setLocale(event.target.value) }}>
             <NativeSelectOption value="en">{launcherFixedText('English')}</NativeSelectOption>
             <NativeSelectOption value="zh">简体中文</NativeSelectOption>
@@ -443,11 +444,11 @@ function LauncherSettingsContents({ locale, navigation }: SettingsSectionProps):
       </div>
 
       <div hidden={!showGlobal}>
-      <SectionCard icon={<Database aria-hidden="true" className="size-4" />} title={t('sectionStorage')} description="Managed files and external grants are owned by Electron main; no filesystem path crosses this page.">
+      <SectionCard icon={<Database aria-hidden="true" className="size-4" />} title={t('sectionStorage')} description="Manage settings files, browser access and secure storage.">
         <Field title="Settings Source" description={launcherFixedText(statusLabel(snapshot))}><Badge variant={snapshot.settingsSource === 'external' ? 'default' : 'secondary'}>{launcherFixedText(snapshot.settingsSource === 'external' ? 'External' : 'Managed')}</Badge></Field>
-        <Field title="External Write Capability" description="Unsupported platforms stay readable and revocable but reject writes before touching the file."><Badge variant={snapshot.externalWriteAvailable === false ? 'outline' : 'secondary'}>{launcherFixedText(snapshot.externalWriteAvailable === false ? 'Read-Only' : 'Available')}</Badge></Field>
-        <Field title="Recovery" description={snapshot.recoveredArtifacts?.length ? `${launcherFixedText('Recovered Artifacts')}: ${snapshot.recoveredArtifacts.join(', ')}.` : launcherFixedText('Each settings, index, and log artifact has an independent managed backup.')}><Badge variant={snapshot.recoveredArtifacts?.length ? 'default' : 'secondary'}>{launcherFixedText(snapshot.recoveredArtifacts?.length ? 'Recovered' : 'Healthy')}</Badge></Field>
-        <Field title="Secure Storage" description="Sensitive values are encrypted in Electron main and are never hydrated into this renderer."><Badge variant={snapshot.secureStorageAvailable === false ? 'outline' : 'secondary'}>{launcherFixedText(snapshot.secureStorageAvailable === false ? 'Unavailable' : 'Available')}</Badge></Field>
+        <Field title="External Write Capability" description="Read-only access lets you load external settings and revoke access at any time."><Badge variant={snapshot.externalWriteAvailable === false ? 'outline' : 'secondary'}>{launcherFixedText(snapshot.externalWriteAvailable === false ? 'Read-Only' : 'Available')}</Badge></Field>
+        <Field title="Recovery" description={snapshot.recoveredArtifacts?.length ? `${launcherFixedText('Recovered Artifacts')}: ${snapshot.recoveredArtifacts.join(', ')}.` : launcherFixedText('Settings, indexes and logs have separate backups.')}><Badge variant={snapshot.recoveredArtifacts?.length ? 'default' : 'secondary'}>{launcherFixedText(snapshot.recoveredArtifacts?.length ? 'Recovered' : 'Healthy')}</Badge></Field>
+        <Field title="Secure Storage" description="Saved keys are encrypted and stay hidden here."><Badge variant={snapshot.secureStorageAvailable === false ? 'outline' : 'secondary'}>{launcherFixedText(snapshot.secureStorageAvailable === false ? 'Unavailable' : 'Available')}</Badge></Field>
         <Field title="Settings Files">
           <div className="flex flex-wrap justify-end gap-2">
             <Button size="sm" variant="outline" disabled={busy} onClick={() => { void operation('Import', settings.importSettings, true, true) }}><Upload aria-hidden="true" />{launcherFixedText('Import')}</Button>
@@ -456,61 +457,61 @@ function LauncherSettingsContents({ locale, navigation }: SettingsSectionProps):
             <Button size="sm" variant="outline" disabled={busy || snapshot.externalGrantStatus === 'none'} onClick={() => { void operation('External revocation', settings.revokeExternalSettings, true, true) }}>{launcherFixedText('Revoke External File')}</Button>
           </div>
         </Field>
-        <Field title="Custom Browser" description={rendererPlatform === 'macOS' ? 'The native browser grant is status-only in the renderer; the selected target never crosses this page.' : `${rendererPlatform} always uses the system browser; custom browser selection is unavailable.`}>
+        <Field title="Custom Browser" description={rendererPlatform === 'macOS' ? 'Choose which browser opens links from TockLauncher.' : `${rendererPlatform} always uses the system browser; custom browser selection is unavailable.`}>
           <div className="flex flex-wrap justify-end gap-2">
             <Button aria-label={launcherFixedText('Choose Custom Browser')} data-testid="tockteam-custom-browser-choose" size="sm" variant="outline" disabled={busy || rendererPlatform !== 'macOS'} onClick={event => { const target = event.currentTarget; void operation('Custom browser selection', settings.selectCustomBrowser, true, false, target).finally(() => { setTimeout(() => target.focus(), 50) }) }}>{launcherFixedText('Choose Custom Browser')}</Button>
             <Button aria-label={launcherFixedText('Revoke Custom Browser')} data-testid="tockteam-custom-browser-revoke" size="sm" variant="outline" disabled={busy || rendererPlatform !== 'macOS' || snapshot.customBrowserStatus === 'none'} onClick={event => { const target = event.currentTarget; void operation('Custom browser revocation', settings.revokeCustomBrowser, true, false, target).finally(() => { setTimeout(() => target.focus(), 50) }) }}>{launcherFixedText('Revoke Custom Browser')}</Button>
           </div>
         </Field>
-        <Field title="Reset TockLauncher Settings" description="Clears overrides, favorites, exclusions, history, and the custom-browser grant, then securely relaunches Desktop.">
+        <Field title="Reset TockLauncher Settings" description="Restore the default settings and restart TockTeam. You can review what will be cleared first.">
           <AlertDialog open={resetPending} onOpenChange={setResetPending}>
             <AlertDialogTrigger asChild><Button data-testid="tocklauncher-reset-trigger" ref={resetTriggerRef} size="sm" variant="outline" disabled={busy}><RotateCcw aria-hidden="true" />{launcherFixedText('Reset')}</Button></AlertDialogTrigger>
-            <AlertDialogContent data-testid="tocklauncher-reset-dialog">
+            <LauncherConfirmation data-testid="tocklauncher-reset-dialog">
               <AlertDialogHeader>
                 <AlertDialogTitle>{launcherFixedText('Reset TockLauncher Settings?')}</AlertDialogTitle>
-                <AlertDialogDescription>{launcherFixedText('This clears launcher overrides, favorites, exclusions, history, and the custom-browser grant.')}</AlertDialogDescription>
+                <AlertDialogDescription>{launcherFixedText('This clears your launcher settings, favorites, exclusions and history, revokes custom browser access and restarts TockTeam.')}</AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel data-testid="tocklauncher-reset-cancel" size="sm" disabled={busy}>{launcherFixedText('Cancel')}</AlertDialogCancel>
-                <AlertDialogAction size="sm" variant="destructive" disabled={busy} onClick={() => { void operation('Reset', settings.resetSettings, true, true, resetTriggerRef.current ?? undefined) }}><Trash2 aria-hidden="true" />{launcherFixedText('Confirm Reset')}</AlertDialogAction>
+                <LauncherDestructiveAction size="sm" disabled={busy} onClick={() => { void operation('Reset', settings.resetSettings, true, true, resetTriggerRef.current ?? undefined) }}><Trash2 aria-hidden="true" />{launcherFixedText('Confirm Reset')}</LauncherDestructiveAction>
               </AlertDialogFooter>
-            </AlertDialogContent>
+            </LauncherConfirmation>
           </AlertDialog>
         </Field>
       </SectionCard>
 
       </div>
       <div hidden={showGlobal || selectedExtension !== 'DeeplTranslator'}>
-      <SectionCard icon={<KeyRound aria-hidden="true" className="size-4" />} title={launcherFixedText('DeepL API Key')} description="Secrets are write-only. A missing or unavailable key is never represented by ciphertext or an error payload.">
-        <Field title="DeepL API Key" description="Enter a new key to encrypt it with the operating system secure-storage backend.">
+      <SectionCard icon={<KeyRound aria-hidden="true" className="size-4" />} title={launcherFixedText('DeepL API Key')} description="You can replace a saved key. Its value stays hidden.">
+        <Field title="DeepL API Key" description="Your device encrypts the key when you save it.">
           <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
             <Label htmlFor="tocklauncher-deepl-key" className="sr-only">{launcherFixedText('DeepL API Key')}</Label>
             <Input id="tocklauncher-deepl-key" aria-label={launcherFixedText('DeepL API Key')} autoComplete="new-password" className="w-full max-w-sm min-w-0" maxLength={8192} type="password" value={secret} disabled={busy || snapshot.secureStorageAvailable === false} onChange={event => setSecret(event.target.value)} />
             <Button size="sm" variant="outline" disabled={busy || secret.length === 0 || snapshot.secureStorageAvailable === false} onClick={() => { const value = secret; void save('extension[DeeplTranslator].apiKey', value).then(saved => { if (saved) setSecret('') }) }}>{launcherFixedText('Save Key')}</Button>
           </div>
         </Field>
-        <Alert role="status" aria-live="polite"><ShieldCheck aria-hidden="true" /><AlertTitle>{launcherFixedText('Protected Secret')}</AlertTitle><AlertDescription>{snapshot.missingSensitiveKeys.includes('extension[DeeplTranslator].apiKey') ? launcherFixedText('No usable DeepL key is stored.') : launcherFixedText('A usable DeepL key is stored with secure storage.')}</AlertDescription></Alert>
+        <Alert role="status" aria-live="polite" className="box-border"><ShieldCheck aria-hidden="true" /><AlertTitle>{launcherFixedText('Protected Secret')}</AlertTitle><AlertDescription>{snapshot.missingSensitiveKeys.includes('extension[DeeplTranslator].apiKey') ? launcherFixedText('No usable DeepL key is stored.') : launcherFixedText('A usable DeepL key is stored with secure storage.')}</AlertDescription></Alert>
       </SectionCard>
 
       </div>
       <div hidden={!showGlobal}><div className="flex flex-col gap-5">
-      <SectionCard icon={<RefreshCw aria-hidden="true" className="size-4" />} title={t('sectionUpdates')} description="Automatic updates remain owned by the existing Electron updater state machine.">
+      <SectionCard icon={<RefreshCw aria-hidden="true" className="size-4" />} title={t('sectionUpdates')} description="TockLauncher updates with TockTeam.">
         {updater ? <>
           <Field title="Update Status" description={updater.message === null ? `${launcherFixedText('Current Version')} ${updater.currentVersion}` : launcherFixedText(updater.message)}><Badge variant={updater.status === 'error' ? 'destructive' : 'secondary'}>{launcherUpdaterStatusLabel(updater.status)}</Badge></Field>
           <Field title="Update Actions"><div className="flex flex-wrap gap-2"><Button size="sm" variant="outline" disabled={busy || !updater.canRetry} onClick={() => { void changeUpdater(() => bridge.appUpdate.check(), 'Check') }}><RefreshCw aria-hidden="true" />{launcherFixedText('Check')}</Button><Button size="sm" variant="outline" disabled={busy || updater.status !== 'available'} onClick={() => { void changeUpdater(() => bridge.appUpdate.download(), 'Download') }}>{launcherFixedText('Download')}</Button><Button size="sm" variant="outline" disabled={busy || updater.status !== 'downloaded'} onClick={() => { void changeUpdater(() => bridge.appUpdate.install(), 'Install') }}>{launcherFixedText('Install')}</Button></div></Field>
         </> : <p className="text-sm text-muted-foreground">{launcherFixedText('Updater state is unavailable.')}</p>}
       </SectionCard>
 
-      <SectionCard icon={<Check aria-hidden="true" className="size-4" />} title={t('sectionAbout')} description="Compatibility inventory is explicit even while provider slices are staged.">
-        <Field title="Catalog Coverage" description="The settings catalog is generated from the pinned Ueli parity manifest."><Badge variant="secondary">{launcherCountText(localeTag(locale), 'catalogRows', LAUNCHER_SETTING_CATALOG_COUNT, `${LAUNCHER_SETTING_CATALOG_COUNT} Rows · ${LAUNCHER_RUNTIME_SETTING_KEY_COUNT} Runtime Keys`)}</Badge></Field>
-        <Field title="Appearance Ownership" description={launcherFixedText('The compatibility appearance.themeSource value is retained, but the active mode and skin follow the DSH TockTeam Appearance owner.')}><Badge variant="outline">{launcherFixedText('Follows TockTeam Appearance')}</Badge></Field>
-        <Field title="Browser Grant" description="Custom-browser identity is status-only here; selection and revocation are native operations."><Badge variant="secondary">{launcherCustomBrowserStatusLabel(snapshot.customBrowserStatus ?? 'none')}</Badge></Field>
-        <Field title="Diagnostics" description="Bounded launcher diagnostics are retained without secret or path material."><span className="max-w-full truncate text-xs text-muted-foreground">{snapshot.logs.at(-1) ?? launcherFixedText('No launcher diagnostics.')}</span></Field>
+      <SectionCard icon={<Check aria-hidden="true" className="size-4" />} title={t('sectionAbout')} description="Review compatible settings, permissions and diagnostics.">
+        <Field title="Catalog Coverage" description="These settings correspond to options in Ueli."><Badge variant="secondary">{launcherCountText(localeTag(locale), 'catalogRows', LAUNCHER_SETTING_CATALOG_COUNT, `${LAUNCHER_SETTING_CATALOG_COUNT} Rows · ${LAUNCHER_RUNTIME_SETTING_KEY_COUNT} Runtime Keys`)}</Badge></Field>
+        <Field title="Appearance Ownership" description={launcherFixedText('The compatibility appearance.themeSource value is retained, but the TockTeam controls the active theme.')}><Badge variant="outline">{launcherFixedText('Follows TockTeam Appearance')}</Badge></Field>
+        <Field title="Browser Grant" description="Change browser access in Storage and Privacy."><Badge variant="secondary">{launcherCustomBrowserStatusLabel(snapshot.customBrowserStatus ?? 'none')}</Badge></Field>
+        <Field title="Diagnostics" description="Diagnostic logs omit keys and file paths."><span className="max-w-full truncate text-xs text-muted-foreground">{snapshot.logs.at(-1) ?? launcherFixedText('No launcher diagnostics.')}</span></Field>
         <LauncherSurfaceSettingsSection busy={busy} platform={rendererPlatform} save={save} section="compatibility" snapshot={snapshot} />
       </SectionCard>
 
       </div></div>
-      <p aria-live="polite" className="px-1 text-sm text-muted-foreground" role="status">{status}</p>
+      <p aria-live="polite" className={status === t('ready') ? 'sr-only' : 'px-1 text-sm text-muted-foreground'} role="status">{status}</p>
     </div>
   )
 }

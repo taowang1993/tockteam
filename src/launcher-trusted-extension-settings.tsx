@@ -91,7 +91,7 @@ export function LauncherTrustedExtensionSettings({ id, active, settings }: Reado
           void settings.setExtensionEnabled(id, checked).then(next => { if (alive.current) setSnapshot(previous => previous ? { ...previous, state: next.state } : next) }).catch(() => setError(fixed('Extension enablement could not be changed.'))).finally(() => { if (alive.current) setBusy(false) })
         }} />
       </Field>
-      {(!state.installed || !state.digestApproved || state.recovery !== '') && <Alert role="note"><ShieldCheck aria-hidden="true" /><AlertTitle>{fixed('Explicit Setup Required')}</AlertTitle><AlertDescription>{fixed('Use Extensions in TockLauncher to review, approve, or recover this extension. Preferences can be saved before setup.')}</AlertDescription></Alert>}
+      {(!state.installed || !state.digestApproved || state.recovery !== '') && <Alert role="note" className="box-border"><ShieldCheck aria-hidden="true" /><AlertTitle>{fixed('Explicit Setup Required')}</AlertTitle><AlertDescription>{fixed('Use Extensions in TockLauncher to review, approve, or recover this extension. Preferences can be saved before setup.')}</AlertDescription></Alert>}
       <div className="flex flex-col gap-1 text-sm text-muted-foreground">
         <p className="m-0">{fixed('Changes apply the next time you open this extension.')}</p>
         {id === 'google-translate' && <p className="m-0">{fixed('Language defaults do not replace your saved language sets.')}</p>}

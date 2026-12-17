@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@tockteam/ui/alert-dialog'
+import { AlertDialog, AlertDialogCancel, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@tockteam/ui/alert-dialog'
+import { LauncherConfirmation, LauncherDestructiveAction } from './launcher-settings-confirmation.tsx'
 import { createLauncherDraftTracker, LauncherDraftContext } from './launcher-settings-dirty.ts'
 import { launcherFixedText as fixed } from './launcher-i18n.ts'
 
@@ -40,13 +41,13 @@ export function LauncherSettingsDraftBoundary({ children, close }: Readonly<{ ch
   return <LauncherDraftContext.Provider value={tracker}>
     <div ref={root}>{children}</div>
     <AlertDialog open={pending} onOpenChange={open => { setPending(open); if (!open) action.current = undefined }}>
-      <AlertDialogContent data-testid="tocklauncher-discard-dialog">
+      <LauncherConfirmation data-testid="tocklauncher-discard-dialog">
         <AlertDialogHeader><AlertDialogTitle>{fixed('Discard Unsaved Changes?')}</AlertDialogTitle><AlertDialogDescription>{fixed('Some edits have not been saved. Stay to correct them, or discard them and leave settings.')}</AlertDialogDescription></AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>{fixed('Keep Editing')}</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={() => { const leave = action.current; tracker.clear(); action.current = undefined; setPending(false); queueMicrotask(() => leave?.()) }}>{fixed('Discard and Leave')}</AlertDialogAction>
+          <LauncherDestructiveAction onClick={() => { const leave = action.current; tracker.clear(); action.current = undefined; setPending(false); queueMicrotask(() => leave?.()) }}>{fixed('Discard and Leave')}</LauncherDestructiveAction>
         </AlertDialogFooter>
-      </AlertDialogContent>
+      </LauncherConfirmation>
     </AlertDialog>
   </LauncherDraftContext.Provider>
 }

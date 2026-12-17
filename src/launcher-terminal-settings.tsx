@@ -79,7 +79,7 @@ export function LauncherTerminalSettings({ busy, save, snapshot }: LauncherTermi
         </div>
         <Input aria-describedby={error ? 'tocklauncher-terminal-prefix-help tocklauncher-terminal-prefix-error' : 'tocklauncher-terminal-prefix-help'} aria-invalid={error !== undefined} aria-label={launcherFixedText('Terminal Launcher Command Prefix')} className="w-24" disabled={busy} maxLength={32} value={prefix} onChange={event => setPrefix(event.target.value)} onBlur={savePrefix} />
       </div>
-      <p className="text-xs text-muted-foreground" id="tocklauncher-terminal-prefix-help">{launcherFixedText('The command runs in the main-owned home directory through the selected terminal.')}</p>
+      <p className="text-xs text-muted-foreground" id="tocklauncher-terminal-prefix-help">{launcherFixedText('Commands start in your home folder in the selected terminal.')}</p>
       {definitions.map(definition => (
         <div className="flex items-center justify-between border-b border-border/60 py-3 last:border-b-0" key={definition.id}>
           <span className="text-sm text-foreground">{definition.name}</span>
