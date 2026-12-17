@@ -2,7 +2,17 @@
 
 TockLauncher now keeps **Control–Shift–J** saved as **Unavailable** when another process owns the shortcut. Once the other process releases it, **Reload Shortcuts** switches the saved binding to **Active**. The user can continue without another recording or save.
 
-An isolated Mac run verified the change on December 17, 2026 at revision `f498a0e3`. The [results](result.json) include the native checks, test counts, screenshot hashes and cleanup checks. The physical keyboard test is still open.
+**The physical keyboard check passed on December 17, 2026.** A fresh, locally signed build of `308f72b8` ran on the extended Sidecar display. The [physical results](physical.json) include build identifiers, event times, shortcut delivery, focus and cleanup. The earlier [automated results](result.json) cover the isolated editor at `f498a0e3`.
+
+## Physical Keyboard Check
+
+The operator used a Mac keyboard. The test driver opened the editor, saved the recorded shortcut, selected **Reload Shortcuts** after the other process released the key, and quit the temporary app. It generated no keystrokes. The other process registered only Control–Shift–J and counted its own shortcut activations.
+
+1. **Record Shortcut** captured Control–Shift–J for **Check Shortcut View**. The editor showed **Not Set** until the driver selected **Save Shortcut**.
+2. The operator and the editor both reported **Unavailable**. One activation reached the other process while it held the exclusive registration. TockLauncher opened no dialog.
+3. After release and reload, the saved shortcut showed **Active**. The next press opened **Check Shortcut View** exactly once. The empty **Test Passphrase** field had focus and fit fully inside the dialog. No passphrase was submitted.
+
+The build took 9 minutes and 19 seconds from source preparation to a ready editor. The launcher measured 750 × 475 CSS pixels at 2×. The temporary app exited with code 0 and no launcher errors. All supervised processes stopped. The build, test copy and profile were removed. Control–Shift–J and Option–Space were available again, and the default link handlers were unchanged.
 
 ## Findings
 
@@ -41,6 +51,6 @@ The package manager began refreshing dependencies during an earlier type check. 
 
 ## Scope
 
-The Mac check used Electron 42.3.0 with a temporary profile, the production native module, extracted Main handlers, the shortcut editor, and a private settings database. Playwright operated only the offscreen test page. The fixture supplied the selected command, visibility, focus and a counter for command attempts. The test observed a connected Sidecar display. No desktop keys were sent or monitored. There was no change to the installed app or its settings.
+The earlier automated check used Electron 42.3.0 with a temporary profile, the production native module, extracted Main handlers, the shortcut editor, and a private settings database. Playwright operated only the offscreen test page. The fixture supplied the selected command, visibility, focus and a counter for command attempts. The subsequent physical check used the packaged launcher with the same native module. Neither check changed the installed app or its settings.
 
-The probe checks availability at registration time. It does not monitor subsequent system changes. Callback tests exercise the command path separately from macOS hardware input. Physical recording and delivery across the hold and release still need a guarded run on a fresh build. This evidence leaves the remaining menu, fallback and restoration checks unchanged under `tockteam-qwzg.10.4.5`.
+The probe checks availability at registration time. It does not monitor subsequent system changes. The physical run verified recording and delivery across this hold and release. The dedicated extended-display tool was unavailable, so the separate formal run remains open under `tockteam-qwzg.10.4.5`, along with the menu, native fallback and restoration timing checks.

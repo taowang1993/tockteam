@@ -1,0 +1,99 @@
+{
+  "check": "Mac Shortcut Conflict and Recording",
+  "scope": "Physical Mac keyboard on extended Sidecar display",
+  "result": "pass",
+  "revision": "308f72b8f4d357543ced063718839535679e49b3",
+  "appVersion": "0.1.14",
+  "electron": {
+    "architecture": "arm64",
+    "version": "42.3.0"
+  },
+  "package": {
+    "adHocSignatureVerified": true,
+    "privateBundleIdentifier": true,
+    "linkHandlerDeclarationsRemoved": true,
+    "sourceSHA256": "affe99bcbe14b3b2b52151dff12f0363e2ac5631b243854cf80a365c7599562a",
+    "testCopySHA256": "bd4e7008dff5ba2a96e2a0faedb400e7c8fe0fc972d6f8f455f93a6512e58847",
+    "archiveSHA256": "f4bde098768902dd2564b689482258a351d49456f82be98bcd9368a71670f0cb",
+    "nativeBridgeSHA256": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c"
+  },
+  "fixtureRevision": "12511ede1efe4429481c11760c8f1c38b9e81670",
+  "secondsToEditor": 559,
+  "display": {
+    "name": "Sidecar Display",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  },
+  "launcher": {
+    "x": 1820,
+    "y": 149,
+    "css": [
+      750,
+      475
+    ],
+    "pixels": [
+      1500,
+      950
+    ],
+    "scale": 2
+  },
+  "shortcut": "Control+Shift+J",
+  "command": "Check Shortcut View",
+  "draft": {
+    "recorderPrompt": true,
+    "expectedCombination": true,
+    "savedBeforeSubmit": false
+  },
+  "conflict": {
+    "status": "Unavailable",
+    "operatorConfirmed": true,
+    "holderActivations": 1,
+    "launcherOpenings": 0,
+    "savePromptCleared": true
+  },
+  "afterRelease": {
+    "reloaded": true,
+    "status": "Active",
+    "savedKeyUnchanged": true,
+    "launcherOpenings": 1,
+    "dialog": [
+      39,
+      100,
+      672,
+      276
+    ],
+    "field": [
+      56,
+      245,
+      638,
+      36
+    ],
+    "empty": true,
+    "focused": true,
+    "passphraseSubmitted": false
+  },
+  "timeline": {
+    "record-ready": "2026-12-17T14:35:03.114Z",
+    "recorded": "2026-12-17T14:35:59.073Z",
+    "held-ready": "2026-12-17T14:35:59.802Z",
+    "holder-activation": "2026-12-17T14:36:26.793Z",
+    "held-confirmed": "2026-12-17T14:36:27.709Z",
+    "active-ready": "2026-12-17T14:36:28.000Z",
+    "frames": "2026-12-17T14:36:45.691Z",
+    "physical-pass": "2026-12-17T14:36:46.842Z",
+    "app-closed": "2026-12-17T14:36:53.692Z",
+    "retired": "2026-12-17T14:36:54.040Z"
+  },
+  "eventLogSHA256": "2a2fd916b4792e9925a4261eb811e244dabd3162bfd064106da9ae11ad52387d",
+  "teardown": {
+    "exit": 0,
+    "launcherErrors": 0,
+    "allProcessGroupsRetired": true,
+    "testPathsRemoved": true,
+    "linkHandlersUnchanged": true,
+    "shortcutAndOptionSpaceAvailable": true,
+    "checkedAt": "2026-12-17T22:37:42+08:00"
+  },
+  "formalGuardedRun": false
+}
