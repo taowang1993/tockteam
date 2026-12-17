@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
 import { buildSync } from 'esbuild'
+import { LauncherActionExpiredError, LauncherActionStore } from '../src/launcher-actions.ts'
 import { parseLauncherSurfaceSettings } from '../src/launcher-contract.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastEvent, UserRaycastRootCommandInfo, UserRaycastRootInput } from '../src/user-raycast-contract.ts'
@@ -238,6 +239,226 @@ test('the primary pointer keeps a composing search from replacing its visible ac
         if (fallback) assert.deepEqual(f.recorded, [])
       } finally { f.dom.window.close() }
     })
+  }
+})
+
+test('an expired installed command reloads its inputs without running the selected action', async () => {
+  const f = await launcher()
+  try {
+    const bridge = f.dom.window.tockteamLauncher
+    const original = bridge.commandInfo
+    const start = f.searchTerms.length
+    let attempts = 0
+    bridge.commandInfo = async () => {
+      if (++attempts === 1) throw new Error('Operation failed')
+      const command = await original()
+      return f.dom.window.JSON.parse(JSON.stringify({ ...command, launch: { ...command.launch, arguments: [] } }))
+    }
+    f.search.focus()
+    const term = 'Check Test Finder Selection'
+    f.editSearch(term)
+    await drain()
+    const panel = f.document.querySelector<HTMLElement>('[data-launcher-command-inputs]')!
+    assert.doesNotMatch(panel.textContent!, /Command inputs could not be loaded/)
+    assert.ok(panel.hidden)
+    assert.deepEqual(f.searchTerms.slice(start), [term, term])
+    assert.equal(f.search.value, term)
+    assert.equal(f.document.activeElement, f.search)
+    assert.equal(f.actions.length, 0)
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await drain()
+    assert.equal(f.actions.length, 1)
+    assert.equal(f.actions[0]?.actionId, `launcher-action:${start + 2}`)
+    assert.equal(f.actions[0]?.input?.fallbackText, undefined)
+  } finally { f.dom.window.close() }
+})
+
+test('an expired fallback reloads its form once and waits for a separate user submission', async () => {
+  const f = await launcher(undefined, true)
+  try {
+    const owner = { role: 'launcher' as const, webContentsId: 5 }
+    let now = 0, expired = 0
+    const store = new LauncherActionStore({ now: () => now, execute: async () => assert.fail('Metadata never invokes a command') })
+    const bridge = f.dom.window.tockteamLauncher
+    const terms: string[] = []
+    const main = '  Fallback Café 資料  '
+    bridge.search = async (term: string) => {
+      terms.push(term)
+      const { items, resultSetId } = store.publish({ owner, items: ['peer', 'run'].map(command => ({
+        id: 'user-raycast-fallback:' + info.installationId + ':' + command,
+        name: command === 'peer' ? 'Packaged Fallback Peer' : 'Packaged Fallback View',
+        description: 'Test', sourceExtension: 'User Extensions', commandInput: 'fallback' as const,
+        defaultAction: { handlerKey: 'test', description: 'Use Search Text', acceptsCommandInput: true as const, argument: command },
+      })) })
+      return { before: [], after: items, sections: [{ id: 'fallbacks', items }], resultSetId,
+        status: { indexedItemCount: 2, rescanStatus: 'idle' } }
+    }
+    bridge.commandInfo = async (actionId: string, resultSetId: string) => {
+      try {
+        const { argument } = store.inspect({ actionId, owner, resultSetId })
+        const args = argument === 'peer' ? [] : [{ name: 'note', type: 'text', placeholder: 'Proof Note', required: true }]
+        return f.dom.window.JSON.parse(JSON.stringify({ ...info, fallback: true, launch: { ...info.launch, command: argument, arguments: args } }))
+      } catch (error) {
+        assert.ok(error instanceof LauncherActionExpiredError)
+        expired++
+        throw new Error('Operation failed')
+      }
+    }
+    f.search.focus()
+    f.editSearch(main)
+    await drain()
+    now += 31_000
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }))
+    await drain()
+    assert.equal(expired, 1)
+    assert.deepEqual(terms, [main, main])
+    assert.equal(f.search.value, main)
+    assert.equal(f.document.activeElement, f.search)
+    assert.match(f.document.querySelector('[aria-selected="true"]')!.textContent!, /Packaged Fallback View/)
+    assert.equal(f.actions.length, 0)
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }))
+    const note = f.document.querySelector<HTMLInputElement>('[placeholder="Proof Note"]')
+    assert.ok(note)
+    assert.equal(f.document.activeElement, note)
+    note.value = 'Separate Fixture Note'
+    note.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await drain()
+    assert.equal(f.actions.length, 1)
+    assert.equal(f.actions[0]?.input?.fallbackText, main)
+    assert.equal(f.actions[0]?.input?.arguments.note, 'Separate Fixture Note')
+    assert.deepEqual(f.recorded, [])
+  } finally { f.dom.window.close() }
+})
+
+for (const fallback of [false, true]) test(`persistent ${fallback ? 'fallback' : 'command'} errors stop after one refresh and keep the command inactive`, async () => {
+  const f = await launcher(undefined, fallback)
+  try {
+    const start = f.searchTerms.length
+    let calls = 0
+    f.dom.window.tockteamLauncher.commandInfo = async () => {
+      // Make a runaway retry fail quickly instead of starving the test runner.
+      if (++calls > 3) return undefined
+      throw new Error('private metadata error')
+    }
+    f.editSearch('Fallback query')
+    await drain()
+    assert.equal(calls, 2)
+    assert.deepEqual(f.searchTerms.slice(start), ['Fallback query', 'Fallback query'])
+    const panel = f.document.querySelector('[data-launcher-command-inputs]')!
+    assert.match(panel.textContent!, /Command inputs could not be loaded/)
+    assert.doesNotMatch(panel.textContent!, /private metadata error/)
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await drain()
+    assert.equal(f.actions.length, 0)
+    assert.deepEqual(f.recorded, [])
+  } finally { f.dom.window.close() }
+})
+
+test('a retry cannot keep searching when the top result changes on every refresh', async () => {
+  const f = await launcher()
+  try {
+    const bridge = f.dom.window.tockteamLauncher
+    const search = bridge.search
+    const start = f.searchTerms.length
+    bridge.search = async (query: string) => {
+      const reply = await search(query)
+      const row = { ...reply.after[0]!, id: `command-${f.searchTerms.length}` }
+      return { ...reply, after: [row], sections: [{ id: 'results', items: [row] }] }
+    }
+    const original = bridge.commandInfo
+    let calls = 0
+    bridge.commandInfo = async (actionId: string, resultSetId: string) => {
+      if (++calls < 4) throw new Error('temporarily unavailable')
+      return original(actionId, resultSetId)
+    }
+    f.editSearch('Find')
+    await drain()
+    assert.deepEqual(f.searchTerms.slice(start), ['Find', 'Find'])
+    assert.equal(calls, 2)
+    assert.ok(f.document.querySelector('[data-launcher-command-inputs] button'))
+    assert.deepEqual(f.actions, [])
+  } finally { f.dom.window.close() }
+})
+
+test('a new query gets its own retry even when the same result is still selected', async () => {
+  const f = await launcher()
+  try {
+    const bridge = f.dom.window.tockteamLauncher
+    const start = f.searchTerms.length
+    bridge.commandInfo = async () => { throw new Error('temporarily unavailable') }
+    f.editSearch('Find')
+    await drain()
+    f.editSearch('Finder')
+    await drain()
+    assert.deepEqual(f.searchTerms.slice(start), ['Find', 'Find', 'Finder', 'Finder'])
+    assert.deepEqual(f.actions, [])
+  } finally { f.dom.window.close() }
+})
+
+for (const fallback of [false, true]) test(`one ${fallback ? 'fallback' : 'command'} result offers a focusable retry that only reloads inputs`, async () => {
+  const f = await launcher(undefined, fallback)
+  try {
+    const bridge = f.dom.window.tockteamLauncher
+    const commandInfo = bridge.commandInfo
+    const term = 'Café 資料'
+    bridge.commandInfo = async () => { throw new Error('private lookup details') }
+    f.editSearch(term)
+    await drain()
+    const panel = f.document.querySelector('[data-launcher-command-inputs]')!
+    const button = panel.querySelector<HTMLButtonElement>('button')
+    assert.ok(button && !button.hidden, 'Retry must be visible when there is only one row')
+    assert.equal(button.textContent, 'Try Again')
+    const tab = () => f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }))
+    tab()
+    assert.equal(f.document.activeElement, button)
+    const start = f.searchTerms.length
+    button.click()
+    button.click()
+    await drain()
+    assert.deepEqual(f.searchTerms.slice(start), [term], 'Only one deliberate retry until the next result arrives')
+    assert.equal(f.document.activeElement, f.search)
+    assert.equal(f.search.value, term)
+    assert.doesNotMatch(panel.textContent!, /private lookup details/)
+    bridge.commandInfo = commandInfo
+    tab()
+    assert.equal(f.document.activeElement?.textContent, 'Try Again')
+    ;(f.document.activeElement as HTMLButtonElement).click()
+    await drain()
+    assert.deepEqual(f.searchTerms.slice(start), [term, term])
+    assert.equal(f.document.activeElement, f.search)
+    assert.doesNotMatch(panel.textContent!, /could not be loaded|Try Again/)
+    tab()
+    assert.equal(f.document.activeElement, panel.querySelector('[name="query"]'))
+    button.click()
+    await drain()
+    assert.equal(f.searchTerms.length, start + 2, 'The previous retry is no longer active')
+    assert.deepEqual(f.actions, [])
+    assert.deepEqual(f.recorded, [])
+  } finally { f.dom.window.close() }
+})
+
+for (const fallback of [false, true]) test(`a failed ${fallback ? 'fallback' : 'command'} lookup cannot refresh over a newer query or uncommitted composition`, async () => {
+  for (const composing of [false, true]) {
+    const f = await launcher(undefined, fallback)
+    try {
+      const bridge = f.dom.window.tockteamLauncher
+      const original = bridge.commandInfo
+      const pending = Promise.withResolvers<never>()
+      const start = f.searchTerms.length
+      bridge.commandInfo = () => pending.promise
+      f.editSearch('Old query')
+      await drain()
+      bridge.commandInfo = original
+      if (composing) f.compose('compositionstart')
+      f.editSearch('新的', composing)
+      await drain()
+      pending.reject(new Error('Expired'))
+      await drain()
+      assert.deepEqual(f.searchTerms.slice(start), composing ? ['Old query'] : ['Old query', '新的'])
+      assert.equal(f.search.value, '新的')
+      assert.equal(f.actions.length, 0)
+      if (!composing) assert.ok(f.document.querySelector('[placeholder="Search Query"]'))
+    } finally { f.dom.window.close() }
   }
 })
 

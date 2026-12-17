@@ -9,6 +9,7 @@ type Options = Readonly<{
   search: HTMLInputElement
   bridge: Pick<LauncherPreloadBridge, 'commandInfo'>
   submit: () => void
+  refreshResults?: (reason: 'automatic' | 'manual') => Promise<void>
   onReady?: (item: LauncherPublicResultItem, resultSetId: string, info: UserRaycastRootCommandInfo) => void
 }>
 const textBytes = (value: string): number => new TextEncoder().encode(value).byteLength
@@ -62,10 +63,38 @@ export function createLauncherCommandInputs(options: Options) {
       if (Object.hasOwn(draft.values, field.name)) field.value = draft.values[field.name]!
     }
   }
-  const showUnavailable = (text: string): void => {
+  const unavailable = document.createElement('div')
+  unavailable.className = 'flex min-w-0 items-center justify-between gap-3'
+  const showUnavailable = (text: string, allowRetry: boolean): void => {
     metadata = undefined; targetKey = undefined; loading = false
     status.textContent = ''
-    argumentsForm.update(undefined, true, text)
+    argumentsForm.update(undefined, true)
+    const message = document.createElement('p')
+    message.className = 'm-0 text-sm text-destructive'
+    message.setAttribute('role', 'alert')
+    message.textContent = text
+    unavailable.replaceChildren(message)
+    const refresh = options.refreshResults
+    if (allowRetry && refresh) {
+      // A lone result can't be reselected. Request a fresh result set without
+      // invoking an action, replaying a shortcut, or submitting the user's text.
+      const token = epoch
+      const retry = document.createElement('button')
+      retry.type = 'button'
+      retry.className = 'shrink-0 rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
+      retry.textContent = 'Try Again'
+      retry.addEventListener('click', async () => {
+        if (disposed || token !== epoch || busy || loading || retry.disabled) return
+        retry.disabled = true
+        search.focus()
+        try {
+          if (!disposed && token === epoch) await refresh('manual')
+        } catch { /* Keep the error and allow another explicit retry. */ }
+        finally { if (!disposed && token === epoch) retry.disabled = false }
+      })
+      unavailable.append(retry)
+    }
+    element.append(unavailable)
     element.hidden = false
   }
   const select = (item: LauncherPublicResultItem | undefined, resultSetId: string, seedInfo?: UserRaycastRootCommandInfo): void => {
@@ -75,6 +104,7 @@ export function createLauncherCommandInputs(options: Options) {
     const sameRow = Boolean(item && selected && selected.itemId === item.id && selected.mode === item.commandInput)
     saveDraft()
     const token = ++epoch
+    unavailable.remove()
     const previous = sameRow ? metadata : undefined
     if (previous) status.textContent = 'Refreshing command inputs…'
     else {
@@ -92,7 +122,7 @@ export function createLauncherCommandInputs(options: Options) {
     const target: SelectedCommand = Object.freeze({ actionId: item.defaultAction.actionId, resultSetId, itemId: item.id, mode: item.commandInput })
     selected = target; loading = true
     if (!previous) {
-      argumentsForm.update(undefined, true, 'Loading command inputs…')
+      status.textContent = 'Loading command inputs…'
       element.hidden = false
     }
     void (async () => {
@@ -105,7 +135,7 @@ export function createLauncherCommandInputs(options: Options) {
         const seededTargetMatches = seedInfo === undefined || target.mode === 'command' && info !== undefined
           && target.itemId === `user-raycast:${info.installationId}:${info.launch.command}`
         if (!info || info.fallback !== (target.mode === 'fallback') || !seededTargetMatches) {
-          showUnavailable('Command inputs are unavailable. Select the command again to retry.')
+          showUnavailable('Command inputs are unavailable.', seedInfo === undefined)
           return
         }
         const nextKey = definitionKey(info), sameMetadata = previous !== undefined && targetKey === nextKey
@@ -119,7 +149,13 @@ export function createLauncherCommandInputs(options: Options) {
         try { options.onReady?.(item!, target.resultSetId, info) } catch { /* Readiness observers cannot invalidate a valid input form. */ }
       } catch {
         if (disposed || token !== epoch || selected !== target) return
-        showUnavailable('Command inputs could not be loaded. Select the command again to retry.')
+        // A row may outlive its action while the user reads the results. Ask for
+        // fresh results once. Only a new selection may supply the replacement form.
+        if (loading && seedInfo === undefined && options.refreshResults) {
+          try { await options.refreshResults('automatic') } catch { /* Keep the normal unavailable state. */ }
+          if (disposed || token !== epoch || selected !== target) return
+        }
+        showUnavailable('Command inputs could not be loaded.', seedInfo === undefined)
       }
     })()
   }
@@ -162,11 +198,14 @@ export function createLauncherCommandInputs(options: Options) {
   const clear = (): void => {
     if (disposed) return
     epoch++; selected = undefined; metadata = undefined; targetKey = undefined; loading = false; busy = false
+    unavailable.remove()
     drafts.clear(); cacheBytes = 0; status.textContent = ''
     argumentsForm.update(undefined, true); element.hidden = true
   }
   const focusArgument = (edge: 'first' | 'last'): boolean => {
     if (disposed || busy || loading) return false
+    const retry = unavailable.parentElement && unavailable.querySelector<HTMLButtonElement>('button:not(:disabled)')
+    if (retry) { retry.focus(); return true }
     const fields = [...argumentsForm.element.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')].filter(field => !field.disabled)
     const target = edge === 'first' ? fields[0] : fields.at(-1)
     if (!target) return false

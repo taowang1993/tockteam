@@ -288,6 +288,7 @@ async function bootstrap(): Promise<void> {
   let currentItems: RenderedLauncherItem[] = []
   let currentSections: RenderedLauncherSection[] = []
   let currentResultSetId = ''
+  let retriedInputActionId: string | undefined
   let pendingImageSearchRevision = 0
   const pendingResultImagePatches = new Map<string, LauncherResultImagePatch>()
   let actionMenuOpen = false
@@ -456,6 +457,10 @@ async function bootstrap(): Promise<void> {
   const commandInputs = createLauncherCommandInputs({ document, search, bridge, submit: () => {
     const item = selectedItem()
     if (item) void invoke(item.defaultAction)
+  }, refreshResults: async reason => {
+    if (displayedTerm !== committedSearchTerm || pendingImageSearchRevision !== 0) return
+    if (reason === 'automatic' && selectedItem()?.defaultAction.actionId === retriedInputActionId) return
+    await renderSearch('input-retry')
   }, onReady: (item, resultSetId) => {
     const frame = commandShortcut
     if (!frame || frame.resultSetId !== resultSetId || frame.item.defaultAction.actionId !== item.defaultAction.actionId) return
@@ -1441,9 +1446,9 @@ async function bootstrap(): Promise<void> {
     updateSelection()
   }
 
-  async function renderSearch(mode: 'interactive' | 'owned-command' | 'background' = 'interactive'): Promise<boolean> {
+  async function renderSearch(mode: 'interactive' | 'owned-command' | 'background' | 'input-retry' = 'interactive'): Promise<boolean> {
     const term = committedSearchTerm
-    const passive = mode === 'background'
+    const passive = mode === 'background' || mode === 'input-retry'
     const blocked = () => workflowInteractionBlocked() && !(mode === 'owned-command' && invokingInstalledCommand && !invokingWorkflow && activeCancellation === undefined && !cancellationPending)
     if (blocked() || passive && !canRefreshSearch()) return false
     if (commandShortcut) {
@@ -1480,6 +1485,8 @@ async function bootstrap(): Promise<void> {
       pendingImageSearchRevision = 0
       if (pendingPatch) applyResultImagePatch(pendingPatch)
       selectedItemId = launcherSelectedResultId(currentItems, previous, term !== displayedTerm)
+      // Limit retries to one round even when the refreshed list selects a different row.
+      retriedInputActionId = mode === 'input-retry' ? selectedItem()?.defaultAction.actionId : undefined
       displayedTerm = term
       search.setAttribute('aria-expanded', String(currentItems.length > 0))
       renderResults()
