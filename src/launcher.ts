@@ -275,6 +275,16 @@ async function bootstrap(): Promise<void> {
   let refreshSearchPending = false
   let selectedItemId = ''
   let displayedTerm = ''
+  // An input method may display marked text before it commits the next search.
+  let committedSearchTerm = search.value
+  let composingSearch = false
+  let compositionEcho: number | undefined
+  const setSearchValue = (value: string): void => {
+    search.value = value
+    committedSearchTerm = value
+    composingSearch = false
+    compositionEcho = undefined
+  }
   let currentItems: RenderedLauncherItem[] = []
   let currentSections: RenderedLauncherSection[] = []
   let currentResultSetId = ''
@@ -489,7 +499,7 @@ async function bootstrap(): Promise<void> {
   const cancelCommandShortcut = (): void => {
     if (!commandShortcut) return
     void closeCommandShortcut(true).then(() => {
-      if (!commandShortcut && !workflowInteractionBlocked()) void renderSearch(search.value).then(restoreSearchFocus)
+      if (!commandShortcut && !workflowInteractionBlocked()) void renderSearch().then(restoreSearchFocus)
     }).catch(() => setStatus('The command inputs could not be closed. Use the shortcut again.', 'error'))
   }
   const needsShortcutDialog = (frame: LauncherCommandShortcutOpenFrame): boolean =>
@@ -556,7 +566,7 @@ async function bootstrap(): Promise<void> {
     historyPanel.hidden = true
     historyToggle.setAttribute('aria-expanded', 'false')
     historyToggle.hidden = !surfaceSettings.historyEnabled
-    void renderSearch(search.value).finally(restoreSearchFocus)
+    void renderSearch().finally(restoreSearchFocus)
   }
 
   const preferencesDialog = createUserRaycastPreferencesDialog(document, bridge, {
@@ -565,11 +575,11 @@ async function bootstrap(): Promise<void> {
   root.append(preferencesDialog.element)
   window.addEventListener('pagehide', () => preferencesDialog.dispose(), { once: true })
 
-  const canRefreshSearch = (): boolean => !invoking && !workflowInteractionBlocked() && !searchForm.hidden
+  const canRefreshSearch = (): boolean => !composingSearch && !invoking && !workflowInteractionBlocked() && !searchForm.hidden
     && !commandShortcut && !historyOpen && !actionMenuOpen && !preferencesDialog.element.open
     && !details.contains(document.activeElement) && !results.contains(document.activeElement)
   const refreshSearchWhenReady = (): void => {
-    if (refreshSearchPending && canRefreshSearch()) void renderSearch(search.value, 'background')
+    if (refreshSearchPending && canRefreshSearch()) void renderSearch('background')
   }
 
   const hideLauncherControls = (): void => {
@@ -615,8 +625,8 @@ async function bootstrap(): Promise<void> {
         if (!owned() || !owner) return 'discarded'
         const options = message.type === 'window-close' ? message.windowOptions! : message.hudOptions!
         if (options.clearRootSearch) {
-          search.value = ''; results.scrollTop = 0
-          const rendered = renderSearch('', 'owned-command')
+          setSearchValue(''); results.scrollTop = 0
+          const rendered = renderSearch('owned-command')
           if (message.type === 'window-close') {
             if (!await rendered || !owned()) return 'discarded'
           } else void rendered
@@ -785,11 +795,11 @@ async function bootstrap(): Promise<void> {
       button.title = query
       button.addEventListener('click', () => {
         if (invokingWorkflow) return
-        search.value = query
+        setSearchValue(query)
         historyOpen = false
         historyPanel.hidden = true
         historyToggle.setAttribute('aria-expanded', 'false')
-        void renderSearch(query)
+        void renderSearch()
         restoreSearchFocus()
       })
       historyPanel.append(button)
@@ -817,13 +827,13 @@ async function bootstrap(): Promise<void> {
     historyPanel.hidden = true
     historyToggle.setAttribute('aria-expanded', 'false')
     if (invokingWorkflow) return
-    const focusedSearchValue = search.value
+    const focusedSearchValue = committedSearchTerm
     void bridge.getSurfaceSettings().then(current => {
       surfaceSettings = current
       history = current.historyEnabled ? [...current.history] : []
       applySurfaceSettings()
       renderHistory()
-      if (search.value === focusedSearchValue && currentItems.length === 0 && document.documentElement.dataset.launcherReady === 'true') void renderSearch(search.value)
+      if (committedSearchTerm === focusedSearchValue && currentItems.length === 0 && document.documentElement.dataset.launcherReady === 'true') void renderSearch()
     }).catch(() => { renderHistory() })
     renderDetails()
     restoreSearchFocus()
@@ -831,7 +841,7 @@ async function bootstrap(): Promise<void> {
   }
 
   const rememberSearch = async (): Promise<void> => {
-    const raw = search.value
+    const raw = committedSearchTerm
     if (raw.trim().length === 0) return
     try {
       surfaceSettings = await bridge.recordSearch(raw)
@@ -842,7 +852,7 @@ async function bootstrap(): Promise<void> {
     }
   }
 
-  const invocationSearchTerm = (action: LauncherPublicAction): string => surfaceSettings.preserveUserInput || action.preserveUserInput ? search.value : ''
+  const invocationSearchTerm = (action: LauncherPublicAction): string => surfaceSettings.preserveUserInput || action.preserveUserInput ? committedSearchTerm : ''
 
   const actionLabel = (action: LauncherPublicAction): string => (
     action.keyboardShortcut === undefined
@@ -860,8 +870,10 @@ async function bootstrap(): Promise<void> {
     if (invocationShortcut && shortcutUnavailable) return
     const candidate = selectedItem()
     const fallbackResult = currentSections.some(section => section.id === 'fallbacks' && section.items.some(item => item.id === candidate?.id))
-    const commandInput = commandInputs.collect(action.actionId, search.value)
+    const commandInput = commandInputs.collect(action.actionId, committedSearchTerm)
     if (commandInput === false) return
+    // A successful action uses the displayed result before focus leaves Search.
+    if (composingSearch) setSearchValue(committedSearchTerm)
     const isInstalledCommand = candidate?.commandInput !== undefined && candidate.defaultAction.actionId === action.actionId
     const setupCommand = trustedRaycastCommands.find(command => candidate?.defaultAction.actionId === action.actionId && candidate.id === trustedRaycastSetupId(command.extensionId))
     const runtimeCommand = trustedRaycastCommands.find(command => candidate?.defaultAction.actionId === action.actionId && candidate.id === command.id)
@@ -883,7 +895,7 @@ async function bootstrap(): Promise<void> {
     const fileSearchTool = candidate?.id === 'file-search:invoke'
       && candidate.sourceExtension === 'FileSearch'
       && action.actionId === candidate.defaultAction.actionId
-    const fileSearchQuery = fileSearchTool ? search.value.trim() : ''
+    const fileSearchQuery = fileSearchTool ? committedSearchTerm.trim() : ''
     const networkTool = candidate !== undefined
       && (candidate.id === 'ueli-network:DeeplTranslator' || candidate.id === 'ueli-network:WebSearch')
       && candidate.sourceExtension === (candidate.id.endsWith('DeeplTranslator') ? 'DeeplTranslator' : 'WebSearch')
@@ -956,7 +968,7 @@ async function bootstrap(): Promise<void> {
           shortcutMessage.textContent = 'These inputs were refreshed. Review them and run the command again.'
           return
         }
-        const refreshed = await renderSearch(search.value)
+        const refreshed = await renderSearch()
         if (refreshed) setStatus(messages().refreshed, 'muted')
         restoreSearchFocus()
         return
@@ -972,13 +984,13 @@ async function bootstrap(): Promise<void> {
         }
       }
       if (invocationShortcut) {
-        if (!commandShortcut) await renderSearch(search.value)
+        if (!commandShortcut) await renderSearch()
         restoreSearchFocus()
         return
       }
       if (trustedView !== undefined) { trustedView.focus(); return }
       if (setupCommand) { openFirstUse(setupCommand.extensionId); return }
-      if (!surfaceSettings.preserveUserInput && !action.preserveUserInput) search.value = ''
+      if (!surfaceSettings.preserveUserInput && !action.preserveUserInput) setSearchValue('')
       if (toolId !== undefined) {
         await openLocalTool(toolId)
         return
@@ -995,8 +1007,8 @@ async function bootstrap(): Promise<void> {
         openTrustedRaycastTrustView()
         return
       }
-      search.value = invocationSearchTerm(action)
-      await renderSearch(search.value)
+      setSearchValue(invocationSearchTerm(action))
+      await renderSearch()
       restoreSearchFocus()
     } catch {
       if (sequence !== toolSequence) return
@@ -1009,7 +1021,7 @@ async function bootstrap(): Promise<void> {
           for (const element of [searchForm, commandPanel, providerStatuses, results, footer]) { element.hidden = false; element.classList.remove('hidden') }
         }
         commandInputs.failed()
-      } else search.value = invocationSearchTerm(action)
+      } else setSearchValue(invocationSearchTerm(action))
       if (invocationShortcut) {
         if (commandShortcut === invocationShortcut) {
           shortcutUnavailable = true; shortcutRun.disabled = true
@@ -1023,7 +1035,7 @@ async function bootstrap(): Promise<void> {
         setStatus(messages().invokeFailed(action.description), 'error')
         return
       }
-      await renderSearch(search.value).catch(() => undefined)
+      await renderSearch().catch(() => undefined)
       setStatus(cancellationRequested && isWorkflowAction ? messages().canceled : messages().invokeFailed(action.description), cancellationRequested && isWorkflowAction ? 'muted' : 'error')
       restoreSearchFocus()
     } finally {
@@ -1039,7 +1051,7 @@ async function bootstrap(): Promise<void> {
         cancellationRequested = false
         setWorkflowBusy(false)
         renderDetails()
-        if (invocationShortcut && !commandShortcut && currentResultSetId === '') void renderSearch(search.value)
+        if (invocationShortcut && !commandShortcut && currentResultSetId === '') void renderSearch()
         else refreshSearchWhenReady()
       }
     }
@@ -1179,6 +1191,10 @@ async function bootstrap(): Promise<void> {
     const fallbackResult = currentSections.some(section => section.id === 'fallbacks' && section.items.some(row => row.id === item.id))
     openText.textContent = item.commandInput || fallbackResult ? item.defaultAction.description : item.sourceExtension === 'Calculator' ? messages().copyAnswer : messages().openCommand
     open.append(openText, createLauncherShortcut('Enter'))
+    open.addEventListener('pointerdown', event => {
+      // Moving focus finalizes marked text and can replace the pressed button before click.
+      if (event.button === 0 && composingSearch && document.activeElement === search) event.preventDefault()
+    })
     open.addEventListener('click', () => {
       if (workflowInteractionBlocked()) return
       void invoke(item.defaultAction)
@@ -1425,7 +1441,8 @@ async function bootstrap(): Promise<void> {
     updateSelection()
   }
 
-  async function renderSearch(term: string, mode: 'interactive' | 'owned-command' | 'background' = 'interactive'): Promise<boolean> {
+  async function renderSearch(mode: 'interactive' | 'owned-command' | 'background' = 'interactive'): Promise<boolean> {
+    const term = committedSearchTerm
     const passive = mode === 'background'
     const blocked = () => workflowInteractionBlocked() && !(mode === 'owned-command' && invokingInstalledCommand && !invokingWorkflow && activeCancellation === undefined && !cancellationPending)
     if (blocked() || passive && !canRefreshSearch()) return false
@@ -1539,9 +1556,28 @@ async function bootstrap(): Promise<void> {
       scrollbarHideTimers.delete(target)
     }, 300))
   }, { capture: true, passive: true })
-  search.addEventListener('input', () => {
-    if (workflowInteractionBlocked()) return
-    void renderSearch(search.value)
+  const commitSearchInput = (): void => {
+    committedSearchTerm = search.value
+    if (!workflowInteractionBlocked()) void renderSearch()
+  }
+  search.addEventListener('compositionstart', () => {
+    composingSearch = true
+    compositionEcho = undefined
+  })
+  search.addEventListener('compositionend', () => {
+    if (!composingSearch) return
+    composingSearch = false
+    // Some input methods send a final input event after compositionend.
+    const echo = window.setTimeout(() => { if (compositionEcho === echo) compositionEcho = undefined }, 0)
+    compositionEcho = echo
+    if (committedSearchTerm !== search.value) commitSearchInput()
+    else refreshSearchWhenReady()
+  })
+  search.addEventListener('input', event => {
+    if (composingSearch || event.isComposing) return
+    const isEcho = compositionEcho !== undefined && event instanceof InputEvent && committedSearchTerm === search.value
+    compositionEcho = undefined
+    if (!isEcho) commitSearchInput()
   })
   // Preserve native composition before any root, menu, or nested tool shortcut.
   root.addEventListener('keydown', event => {
@@ -1708,7 +1744,7 @@ async function bootstrap(): Promise<void> {
     if (event.type === 'open') presentCommandShortcut(event)
     else if (commandShortcut?.intentId === event.intentId) {
       void closeCommandShortcut(false).then(() => {
-        if (!commandShortcut && !workflowInteractionBlocked()) void renderSearch(search.value).then(restoreSearchFocus)
+        if (!commandShortcut && !workflowInteractionBlocked()) void renderSearch().then(restoreSearchFocus)
       })
     }
   })
@@ -1722,7 +1758,7 @@ async function bootstrap(): Promise<void> {
     root.removeEventListener('focusin', refreshSearchWhenReady)
     void closeCommandShortcut(false)
   }, { once: true })
-  if (!commandShortcut) await renderSearch('')
+  if (!commandShortcut) await renderSearch()
   setReady(true)
   if (!commandShortcut) search.focus()
 }

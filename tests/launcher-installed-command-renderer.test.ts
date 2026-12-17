@@ -27,16 +27,18 @@ async function launcher(onInvoke: (actionId: string, input?: UserRaycastRootInpu
   const document = dom.window.document as Document
   Object.defineProperty(dom.window.navigator, 'platform', { value: 'MacIntel' })
   Object.defineProperty(dom.window, 'TextEncoder', { value: TextEncoder })
-  let searches = 0
+  const searchTerms: string[] = []
+  const refreshListeners = new Set<() => void>()
   const actions: Array<{ actionId: string; input?: UserRaycastRootInput }> = [], recorded: string[] = [], events: UserRaycastEvent[] = [], viewListeners = new Set<(message: UserRaycastMessage) => void>()
   let commandInfoCalls = 0
   dom.window.tockteamLauncher = {
     onTheme() {}, onLocale() {}, onTrustedRaycastView() {}, onUserRaycastPreferencesView() { return () => {} },
     onUserRaycastView(listener: (message: UserRaycastMessage) => void) { viewListeners.add(listener); return () => viewListeners.delete(listener) },
+    onRefreshSearch(listener: () => void) { refreshListeners.add(listener); return () => refreshListeners.delete(listener) },
     getTheme: async () => ({ mode: 'dark', skinId: null, revision: 0 }), getSurfaceSettings: async () => ({ ...settings, historyEnabled: fallback }),
     recordSearch: async (query: string) => { recorded.push(query); return settings },
     search: async (query: string) => {
-      searches++
+      const searches = searchTerms.push(query)
       const item = { ...(unavailable ? {} : { commandInput: fallback ? 'fallback' : 'command' }), id: (fallback ? 'user-raycast-fallback:' : 'user-raycast:') + 'a'.repeat(64) + ':run', name: 'Installed Command', description: 'Safe Summary', sourceExtension: 'User Extensions', defaultAction: { actionId: `launcher-action:${searches}`, description: unavailable ? 'Remove From Fallbacks' : 'Open Command' } }
       const rows = fallback && !query.trim() ? [] : [item]
       return { before: [], after: rows, sections: rows.length ? [{ id: fallback ? 'fallbacks' : 'results', items: rows }] : [], resultSetId: `launcher-results:${searches}`, status: { indexedItemCount: 1, rescanStatus: 'idle' } }
@@ -54,7 +56,17 @@ async function launcher(onInvoke: (actionId: string, input?: UserRaycastRootInpu
     const projected = dom.window.JSON.parse(JSON.stringify(message)) as UserRaycastMessage
     for (const listener of [...viewListeners]) listener(projected)
   }
-  return { dom, document, search, actions, recorded, events, emit, get searches() { return searches }, get commandInfoCalls() { return commandInfoCalls } }
+  const editSearch = (value: string, isComposing = false): void => {
+    search.value = value
+    search.dispatchEvent(new dom.window.InputEvent('input', {
+      bubbles: true, isComposing, inputType: isComposing ? 'insertCompositionText' : 'insertText',
+    }))
+  }
+  const compose = (type: 'compositionstart' | 'compositionend', data = ''): void => {
+    search.dispatchEvent(new dom.window.CompositionEvent(type, { bubbles: true, data }))
+  }
+  const refresh = (): void => { for (const listener of refreshListeners) listener() }
+  return { dom, document, search, actions, recorded, events, emit, searchTerms, editSearch, compose, refresh, get commandInfoCalls() { return commandInfoCalls } }
 }
 
 async function startForegroundNoView(f: Awaited<ReturnType<typeof launcher>>): Promise<void> {
@@ -83,6 +95,151 @@ function openLocalExtensions(f: Awaited<ReturnType<typeof launcher>>): HTMLButto
   button.click()
   return button
 }
+
+test('installed fallbacks search once after the input method commits the query', async t => {
+  for (const order of ['final input before compositionend', 'final input after compositionend']) {
+    await t.test(order, async () => {
+      const f = await launcher(undefined, true)
+      try {
+        const start = f.searchTerms.length
+        f.compose('compositionstart')
+        f.editSearch('n', true)
+        f.editSearch('ni')
+        const accept = new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', keyCode: 229, bubbles: true, cancelable: true })
+        f.search.dispatchEvent(accept)
+        await drain()
+        assert.deepEqual(f.searchTerms.slice(start), [])
+        assert.deepEqual(f.actions, [])
+        assert.equal(accept.defaultPrevented, false)
+        assert.doesNotMatch(f.document.querySelector('#launcher-results')!.textContent!, /Use Search Text With/)
+
+        f.search.value = '你'
+        if (order === 'final input before compositionend') f.editSearch('你', true)
+        f.compose('compositionend', '你')
+        if (order === 'final input after compositionend') f.editSearch('你')
+        await drain()
+        assert.deepEqual(f.searchTerms.slice(start), ['你'])
+        assert.match(f.document.querySelector('#launcher-results')!.textContent!, /Use Search Text With/)
+        assert.equal(f.document.activeElement, f.search)
+        assert.deepEqual(f.recorded, [])
+        f.editSearch('你好')
+        await drain()
+        assert.deepEqual(f.searchTerms.slice(start), ['你', '你好'])
+        f.editSearch('你好')
+        await drain()
+        assert.deepEqual(f.searchTerms.slice(start), ['你', '你好', '你好'], 'An ordinary same-value input requests a fresh result')
+      } finally { f.dom.window.close() }
+    })
+  }
+})
+
+test('the next same-value edit still refreshes after an input method sends no trailing event', async () => {
+  const f = await launcher()
+  try {
+    const start = f.searchTerms.length
+    f.compose('compositionstart')
+    f.editSearch('你', true)
+    f.compose('compositionend', '你')
+    await new Promise<void>(resolve => f.dom.window.setTimeout(resolve, 0))
+    f.editSearch('你')
+    await drain()
+    assert.deepEqual(f.searchTerms.slice(start), ['你', '你'])
+  } finally { f.dom.window.close() }
+})
+
+test('root search coalesces a pending refresh with the end of composition', async t => {
+  const previous = 'Original Search'
+  for (const { name, refresh, finalValue, expected } of [
+    { name: 'cancel without a refresh', refresh: false, finalValue: previous, expected: [] },
+    { name: 'cancel with a refresh', refresh: true, finalValue: previous, expected: [previous] },
+    { name: 'commit with a refresh', refresh: true, finalValue: '你', expected: ['你'] },
+  ]) {
+    await t.test(name, async () => {
+      const f = await launcher()
+      try {
+        f.editSearch(previous)
+        await drain()
+        const start = f.searchTerms.length
+        f.compose('compositionstart')
+        f.editSearch('ni', true)
+        if (refresh) f.refresh()
+        await drain()
+        assert.deepEqual(f.searchTerms.slice(start), [])
+        f.editSearch(finalValue, true)
+        f.compose('compositionend', finalValue === previous ? '' : finalValue)
+        f.editSearch(finalValue)
+        await drain()
+        assert.deepEqual(f.searchTerms.slice(start), expected)
+      } finally { f.dom.window.close() }
+    })
+  }
+})
+
+test('a visible fallback receives only the committed query when clicked during composition', async () => {
+  const f = await launcher(undefined, true)
+  try {
+    const committed = '  Search 李  '
+    f.editSearch(committed)
+    await drain()
+    const argument = f.document.querySelector<HTMLInputElement>('[data-launcher-command-panel] [name="query"]')!
+    argument.value = 'Separate Argument'
+    argument.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+    const button = f.document.querySelector<HTMLButtonElement>('#launcher-footer button[aria-label="Open Command"]')!
+    f.search.focus()
+    f.compose('compositionstart')
+    f.editSearch('Uncommitted Draft', true)
+    button.click()
+    await drain()
+    assert.equal(f.actions.length, 1)
+    assert.equal(f.actions[0]?.input?.fallbackText, committed)
+    assert.equal(f.actions[0]?.input?.arguments.query, 'Separate Argument')
+    assert.equal(f.searchTerms.includes('Uncommitted Draft'), false)
+    assert.deepEqual(f.recorded, [])
+  } finally { f.dom.window.close() }
+})
+
+test('the primary pointer keeps a composing search from replacing its visible action', async t => {
+  for (const fallback of [false, true]) {
+    await t.test(fallback ? 'saved fallback' : 'ordinary command', async () => {
+      const f = await launcher(undefined, fallback)
+      try {
+        const committed = '  Search 李  '
+        f.editSearch(committed)
+        await drain()
+        const argument = f.document.querySelector<HTMLInputElement>('[data-launcher-command-panel] [name="query"]')!
+        argument.value = 'Separate Argument'
+        argument.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+        const button = f.document.querySelector<HTMLButtonElement>('#launcher-footer button[aria-label="Open Command"]')!
+        const pointerDefault = (which: number) => button.dispatchEvent(new f.dom.window.MouseEvent('pointerdown', {
+          bubbles: true, cancelable: true, button: which,
+        }))
+        f.search.focus()
+        assert.equal(pointerDefault(0), true, 'ordinary clicks retain their default focus behavior')
+        f.compose('compositionstart')
+        f.editSearch(committed + 'ni', true)
+        assert.equal(pointerDefault(2), true, 'a secondary click keeps its default behavior')
+        if (pointerDefault(0)) {
+          // Chromium finalizes marked text on pointer focus transfer. JSDOM requires explicit events.
+          f.compose('compositionend', 'ni')
+          button.focus()
+          await drain()
+        }
+        assert.equal(button.isConnected, true, 'the pressed action must survive until click')
+        assert.equal(f.document.activeElement, f.search)
+        assert.equal(f.actions.length, 0)
+        button.click()
+        // Launching can finalize the active input method as the search field loses focus.
+        f.compose('compositionend', 'ni')
+        await drain()
+        assert.equal(f.actions.length, 1)
+        assert.equal(f.actions[0]?.input?.arguments.query, 'Separate Argument')
+        assert.equal(f.actions[0]?.input?.fallbackText, fallback ? committed : undefined)
+        assert.equal(f.searchTerms.includes(committed + 'ni'), false)
+        if (fallback) assert.deepEqual(f.recorded, [])
+      } finally { f.dom.window.close() }
+    })
+  }
+})
 
 test('a fallback sends the original search text transiently without adding it to enabled history', async () => {
   const f = await launcher(undefined, true)
