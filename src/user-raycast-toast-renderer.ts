@@ -18,7 +18,7 @@ export function createUserRaycastToasts(document: Document, options: {
   const clock = options.clock ?? { now: () => window.performance.now(), setTimer: (callback: () => void, delay: number) => window.setTimeout(callback, delay), clearTimer: (timer: number) => window.clearTimeout(timer) }
   const element = document.createElement('section')
   element.setAttribute('aria-label', 'Extension Notifications'); element.hidden = true
-  element.className = 'sticky bottom-0 z-20 flex min-w-0 flex-col gap-2 bg-background py-2'
+  element.className = 'sticky bottom-0 z-20 flex max-h-44 min-h-0 min-w-0 shrink-0 flex-col gap-1.5 overflow-y-auto'
   const rows = new Map<string, Row>()
   const pending = new Map<string, { eventId: string }>()
   let blocked = false, disposed = false
@@ -87,13 +87,15 @@ export function createUserRaycastToasts(document: Document, options: {
     if (!row) {
       if (frame.toastOperation !== 'show' || rows.size >= USER_RAYCAST_TOAST_LIMIT) return 'discarded'
       const card = document.createElement('article'), title = document.createElement('p'), message = document.createElement('p'), status = document.createElement('span'), actions = document.createElement('div'), dismiss = document.createElement('button')
-      card.dataset.toastId = frame.toastId; card.className = 'flex min-w-0 flex-col gap-2 rounded-md border border-border bg-popover p-3 text-popover-foreground shadow-sm'
+      card.dataset.toastId = frame.toastId; card.className = 'relative flex min-w-0 shrink-0 flex-col gap-1 rounded-md border border-border bg-overlay py-2 pr-24 pl-3 text-foreground'
       card.setAttribute('aria-live', 'polite'); card.setAttribute('aria-atomic', 'true')
-      title.className = 'm-0 whitespace-pre-wrap break-words text-sm font-medium'
-      message.className = 'm-0 whitespace-pre-wrap break-words text-sm text-muted-foreground'
-      status.className = 'text-xs text-muted-foreground'; actions.className = 'flex flex-wrap gap-2'
+      const heading = document.createElement('div')
+      heading.className = 'flex min-w-0 items-baseline gap-2'
+      title.className = 'm-0 min-w-0 whitespace-pre-wrap break-words text-sm font-medium'
+      message.className = 'm-0 whitespace-pre-wrap break-words text-xs text-muted-foreground'
+      status.className = 'inline-flex shrink-0 items-center text-xs text-muted-foreground'; actions.className = 'mt-1 flex flex-wrap gap-2'
       dismiss.type = 'button'; dismiss.textContent = 'Dismiss'; dismiss.setAttribute('aria-label', 'Dismiss Notification'); dismiss.dataset.toastDismiss = ''
-      dismiss.className = 'self-end rounded-md border border-border px-2 py-1 text-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
+      dismiss.className = 'absolute top-2 right-3 rounded-md border border-border bg-surface px-2 py-1 text-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
       dismiss.addEventListener('click', () => {
         const currentRow = rows.get(frame.toastId)
         if (currentRow) requestDismiss(currentRow)
@@ -102,7 +104,8 @@ export function createUserRaycastToasts(document: Document, options: {
       card.addEventListener('mouseleave', () => { const current = rows.get(frame.toastId); if (current?.card === card) { current.hovered = false; schedule(current) } })
       card.addEventListener('focusin', () => { const current = rows.get(frame.toastId); if (current?.card === card) schedule(current) })
       card.addEventListener('focusout', () => queueMicrotask(() => { const current = rows.get(frame.toastId); if (current?.card === card) schedule(current) }))
-      card.append(status, title, message, actions, dismiss); row = { frame, card, title, message, status, actions, dismiss, controls: new Map(), hovered: false, remaining: USER_RAYCAST_TOAST_VISIBLE_MS, expiryFailed: false }; rows.set(frame.toastId, row); element.append(card)
+      heading.append(status, title)
+      card.append(heading, message, actions, dismiss); row = { frame, card, title, message, status, actions, dismiss, controls: new Map(), hovered: false, remaining: USER_RAYCAST_TOAST_VISIBLE_MS, expiryFailed: false }; rows.set(frame.toastId, row); element.append(card)
     }
     pause(row); row.remaining = USER_RAYCAST_TOAST_VISIBLE_MS; row.expiryFailed = false
     row.frame = frame; row.title.textContent = frame.title ?? ''; row.message.textContent = frame.message ?? ''; row.message.hidden = !frame.message

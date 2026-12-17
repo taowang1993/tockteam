@@ -691,7 +691,7 @@ async function bootstrap(): Promise<void> {
           if (userFeedback === feedback) clearUserFeedback()
         }, { presentation: 'feedback' })
         userFeedback = feedback
-        root.append(feedback.element); feedback.update(message)
+        footer.before(feedback.element); feedback.update(message)
         userHudOwner = { extensionId: message.extensionId, sessionId: message.sessionId, revision: 0, suspended: false, popped: true }
         installedInvocationSession = message.sessionId
         return

@@ -126,7 +126,9 @@ test('the packaged stylesheet includes the preferences dialog and its overlay co
   const css = await buildTailwindCss(root, launcherSources(), event => {
     if (event.kind === 'scanner') for (const file of event.files) scanned.add(file)
   })
-  assert.ok(scanned.has(join(root, 'src/launcher-user-raycast-preferences.ts')), 'scan the preference editor itself')
+  for (const source of ['launcher-user-raycast-preferences', 'launcher-command-inputs', 'launcher-user-raycast-arguments', 'user-raycast-toast-renderer']) {
+    assert.ok(scanned.has(join(root, 'src', source + '.ts')), 'include the styles from ' + source)
+  }
   assert.match(css, /\.bg-overlay\{background-color:var\(--dsw-alias-bg-overlay\)/u)
   assert.match(css, /\.box-border\{box-sizing:border-box/u)
   assert.ok(css.includes('::backdrop{background-color:#0006}'), 'the launcher palette must compile the 40% scrim')

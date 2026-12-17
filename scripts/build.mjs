@@ -73,6 +73,21 @@ const launcherTailwindCss = await buildTailwindCss(root, [
   {
     base: root,
     negated: false,
+    pattern: 'src/user-raycast-toast-renderer.ts',
+  },
+  {
+    base: root,
+    negated: false,
+    pattern: 'src/launcher-command-inputs.ts',
+  },
+  {
+    base: root,
+    negated: false,
+    pattern: 'src/launcher-user-raycast-arguments.ts',
+  },
+  {
+    base: root,
+    negated: false,
     pattern: 'src/user-raycast-detail-markdown.ts',
   },
   {
