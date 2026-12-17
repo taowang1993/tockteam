@@ -165,6 +165,15 @@ test('a Mac exclusive claim blocks a shared shortcut even when Electron would ac
   assert.equal(saved.commandShortcuts?.find(row => row.command === 'run')?.status, 'unavailable')
   assert.deepEqual(f.stored(), [{ installationId: f.approved.id, command: 'run', accelerator }])
   assert.equal(f.keys.has(accelerator), false)
+  const reload = async () => (await f.bridge.userRaycastState()).commandShortcuts?.find(row => row.command === 'run')?.status
+  assert.equal(await reload(), 'unavailable')
+  f.context.canRegisterMacCommandShortcut = () => true
+  assert.equal(await reload(), 'registered')
+  const callback = f.keys.get(accelerator)
+  assert.equal(typeof callback, 'function')
+  assert.equal(await reload(), 'registered')
+  assert.equal(f.keys.get(accelerator), callback, 'reloading preserves a live registration')
+  assert.deepEqual(f.stored(), [{ installationId: f.approved.id, command: 'run', accelerator }])
   assert.equal(existsSync(f.marker), false)
 })
 

@@ -3833,6 +3833,9 @@ function initializeLauncher(): void {
     const status = snapshot ?? await userRaycastSelection?.state(current) ?? { digest: '', enabled: false, hasPrevious: false, installed: false }
     if (!current()) throw new Error('Extension state owner changed')
     const sourceCandidate = userRaycastRegistry?.inspect()
+    // Reload Shortcuts can recover a saved choice after an external app releases it.
+    if (!snapshot && status.enabled && status.commandShortcuts?.length && commandShortcutRegistrations?.states()
+      .some(row => row.installationId === status.selectedId && row.status === 'unavailable')) syncCommandShortcuts()
     const presented = presentCommandShortcuts(status)
     return sourceCandidate ? { ...presented, sourceCandidate } : presented
   }
