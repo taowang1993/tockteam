@@ -423,8 +423,13 @@ async function bootstrap(): Promise<void> {
     currentItems.find(item => item.id === selectedItemId)
   )
 
+  const focusShortcutDialog = (): void => {
+    if (shortcutUnavailable) shortcutCancel.focus()
+    else if (!commandInputs.focusFirst()) shortcutRun.focus()
+  }
+
   const restoreSearchFocus = (): void => {
-    if (shortcutDialog.open) { if (!commandInputs.focusFirst()) shortcutRun.focus(); return }
+    if (shortcutDialog.open) { focusShortcutDialog(); return }
     if (firstUseView !== undefined) { firstUseView.focus(); return }
     if (trustedView !== undefined) { trustedView.focus(); return }
     if (userView !== undefined) { userView.focus(); return }
@@ -447,7 +452,7 @@ async function bootstrap(): Promise<void> {
     if (frame.activation === 'automatic' && !shortcutUnavailable && shortcutAutomaticAction !== item.defaultAction.actionId) {
       shortcutAutomaticAction = item.defaultAction.actionId
       void invoke(item.defaultAction)
-    } else if (shortcutDialog.open) { if (!commandInputs.focusFirst()) shortcutRun.focus() }
+    } else if (shortcutDialog.open) focusShortcutDialog()
   } })
   const commandPanel = document.createElement('div')
   commandPanel.dataset.launcherCommandPanel = 'true'; commandPanel.hidden = true
@@ -466,14 +471,13 @@ async function bootstrap(): Promise<void> {
   }
   shortcutCancel.textContent = 'Cancel'; shortcutCancel.dataset.commandShortcutCancel = 'true'; shortcutRun.dataset.commandShortcutRun = 'true'
   shortcutButtons.append(shortcutCancel, shortcutRun); shortcutDialog.append(shortcutHeading, shortcutMessage, shortcutButtons); root.append(shortcutDialog)
-  let closingShortcutDialog = false, shortcutPreviousFocus: HTMLElement | null = null
+  let shortcutPreviousFocus: HTMLElement | null = null
   const closeCommandShortcut = (notify: boolean): Promise<void> => {
     const frame = commandShortcut
     if (!frame) return Promise.resolve()
     commandShortcut = undefined; commandShortcutEpoch++; shortcutAutomaticAction = ''; shortcutUnavailable = false
     revision++; pendingImageSearchRevision = 0; pendingResultImagePatches.clear()
-    closingShortcutDialog = true
-    try { if (shortcutDialog.open) shortcutDialog.close() } finally { closingShortcutDialog = false }
+    if (shortcutDialog.open) shortcutDialog.close()
     commandInputs.clear(); commandInputs.element.classList.add('px-5', 'pb-3'); commandPanel.append(commandInputs.element)
     if (currentResultSetId === frame.resultSetId) {
       currentItems = []; currentSections = []; currentResultSetId = ''; selectedItemId = ''; renderResults()
@@ -488,6 +492,8 @@ async function bootstrap(): Promise<void> {
       if (!commandShortcut && !workflowInteractionBlocked()) void renderSearch(search.value).then(restoreSearchFocus)
     }).catch(() => setStatus('The command inputs could not be closed. Use the shortcut again.', 'error'))
   }
+  const needsShortcutDialog = (frame: LauncherCommandShortcutOpenFrame): boolean =>
+    frame.activation === 'review' || frame.info.launch.arguments.length > 0
   const presentCommandShortcut = (frame: LauncherCommandShortcutOpenFrame): void => {
     if (workflowInteractionBlocked()) { void bridge.commandShortcutDismiss({ intentId: frame.intentId, resultSetId: frame.resultSetId }).catch(() => {}); return }
     const wasOpen = shortcutDialog.open
@@ -500,20 +506,24 @@ async function bootstrap(): Promise<void> {
     shortcutHeading.textContent = frame.item.name; shortcutRun.textContent = frame.item.defaultAction.description; shortcutRun.disabled = false
     shortcutMessage.textContent = frame.activation === 'review' && !frame.info.launch.arguments.length ? 'Review this command before running it.' : 'Enter the command inputs, then run it.'
     renderResults()
-    if (frame.activation === 'review' || frame.info.launch.arguments.length) {
+    if (needsShortcutDialog(frame)) {
       commandInputs.element.classList.remove('px-5', 'pb-3'); shortcutButtons.before(commandInputs.element)
       try { if (!shortcutDialog.open) shortcutDialog.showModal(); shortcutHeading.focus() }
       catch { cancelCommandShortcut() }
     } else if (wasOpen) {
-      closingShortcutDialog = true
-      try { shortcutDialog.close() } finally { closingShortcutDialog = false }
+      shortcutDialog.close()
       commandPanel.append(commandInputs.element)
     }
   }
   shortcutRun.addEventListener('click', () => { if (commandShortcut && !shortcutUnavailable) void invoke(commandShortcut.item.defaultAction) })
   shortcutCancel.addEventListener('click', cancelCommandShortcut)
   shortcutDialog.addEventListener('cancel', event => { event.preventDefault(); cancelCommandShortcut() })
-  shortcutDialog.addEventListener('close', () => { if (!closingShortcutDialog) cancelCommandShortcut() })
+  shortcutDialog.addEventListener('close', () => {
+    // A queued close can arrive after another review opens or a command starts without a dialog.
+    if (!shortcutDialog.open && commandShortcut && (shortcutUnavailable || needsShortcutDialog(commandShortcut))) {
+      cancelCommandShortcut()
+    }
+  })
   shortcutDialog.addEventListener('keydown', event => {
     event.stopPropagation()
     if (event.key === 'Escape' && !event.isComposing) { event.preventDefault(); cancelCommandShortcut() }
@@ -1006,8 +1016,9 @@ async function bootstrap(): Promise<void> {
           shortcutMessage.textContent = 'Could not run this command. Use the shortcut again to retry.'
           if (!shortcutDialog.open) {
             commandInputs.element.classList.remove('px-5', 'pb-3'); shortcutButtons.before(commandInputs.element)
-            try { shortcutDialog.showModal(); shortcutCancel.focus() } catch { cancelCommandShortcut() }
+            try { shortcutDialog.showModal() } catch { cancelCommandShortcut() }
           }
+          if (shortcutDialog.open) focusShortcutDialog()
         }
         setStatus(messages().invokeFailed(action.description), 'error')
         return
