@@ -31,20 +31,21 @@ function labeled(document: Document, labelText: string, control: HTMLElement): H
 }
 class LocalToolLimitError extends Error {}
 
-function setError(output: HTMLTextAreaElement, error: HTMLElement, message: string, status?: HTMLElement, locale?: LauncherLocale): void {
+function setError(output: HTMLTextAreaElement, error: HTMLElement, message: string, status?: HTMLElement): void {
   output.value = ''
   error.textContent = message
   error.hidden = false
-  if (status !== undefined) status.textContent = launcherText(locale, 'toolUnavailable', 'The tool could not produce output.')
+  if (status) { status.textContent = ''; status.hidden = true }
 }
 function setOutput(output: HTMLTextAreaElement, error: HTMLElement, value: string, status?: HTMLElement, locale?: LauncherLocale): void {
   if (value.length > MAX_LOCAL_TOOL_OUTPUT_LENGTH) {
-    setError(output, error, launcherText(locale, 'outputTooLong', 'Output exceeds the 16,384 character limit.'), status, locale)
+    setError(output, error, launcherText(locale, 'outputTooLong', 'Output exceeds the 16,384 character limit.'), status)
   } else {
     output.value = value
     error.textContent = ''
     error.hidden = true
-    if (status !== undefined) status.textContent = value.length === 0 ? launcherText(locale, 'outputEmpty', 'Output is empty.') : launcherText(locale, 'outputReady', 'Output is ready.')
+    if (status) status.hidden = false
+    if (status) status.textContent = value.length === 0 ? launcherText(locale, 'outputEmpty', 'Output is empty.') : launcherText(locale, 'outputReady', 'Output is ready.')
   }
 }
 function assertLength(value: string, max: number, label: string): void {
@@ -104,40 +105,44 @@ function parsePattern(input: string): RowlandToken[] {
   }
   return result
 }
+// Preserve the public text formatter's error strings while giving the editor a distinct failure path.
 function rowland(input: string, pattern: string, rowSeparator: string, columnSeparator: string): string {
-  assertLength(input, MAX_LOCAL_TOOL_INPUT_LENGTH, 'Input')
-  assertLength(pattern, MAX_ROWLAND_PATTERN_LENGTH, 'Pattern')
   try {
-    const rowSep = unescape(rowSeparator); const columnSep = unescape(columnSeparator); const tokens = parsePattern(pattern)
-    const rows = rowSep === '' ? [input] : input.split(rowSep)
-    const evaluate = (items: RowlandToken[], columns: string[]): string => {
-      let output = ''
-      for (const token of items) {
-        let value: string
-        if (token.type === 'literal') value = token.value
-        else if (token.type === 'column') value = columns[token.index] ?? ''
-        else {
-          const params = token.params.map(param => evaluate(param, columns)); const name = token.name.toUpperCase()
-          if (name === 'GETDATE') { const date = new Date(); const format = params[0] || 'yyyy-MM-ddTHH:mm:ss.000Z'; value = format.replace(/yyyy/g, String(date.getFullYear())).replace(/MM/g, String(date.getMonth() + 1).padStart(2, '0')).replace(/dd/g, String(date.getDate()).padStart(2, '0')).replace(/HH/g, String(date.getHours()).padStart(2, '0')).replace(/mm/g, String(date.getMinutes()).padStart(2, '0')).replace(/ss/g, String(date.getSeconds()).padStart(2, '0')).replace(/SSS/g, String(date.getMilliseconds()).padStart(3, '0')) }
-          else if (name === 'SUBSTRING') { if (params.length < 3) throw new Error('SUBSTRING function requires at least 3 parameters: string, start, length'); if (Number.isNaN(Number(params[1])) || Number.isNaN(Number(params[2]))) throw new Error('Start and length parameters must be valid numbers'); value = params[0]!.substring(Number(params[1]), Number(params[2])) }
-          else if (name === 'UUID') { const format = (params[0] || 'D').trim().toUpperCase(); const version = (params[1] || 'v4').toLowerCase(); const generated = version === 'v6' ? uuidv6() : version === 'v7' ? uuidv7() : uuidv4(); const compact = generated.replace(/-/g, ''); const dashed = `${compact.slice(0, 8)}-${compact.slice(8, 12)}-${compact.slice(12, 16)}-${compact.slice(16, 20)}-${compact.slice(20)}`; if (format === 'N') value = compact; else if (format === 'D') value = dashed; else if (format === 'B') value = `{${dashed}}`; else if (format === 'P') value = `(${dashed})`; else if (format.length !== 1) throw new Error(`Invalid UUID format: '${params[0]}'. Format must be a single character (N, D, B or P).`); else throw new Error(`Invalid UUID format character: '${format}'. Valid formats are: N, D, B, or P.`) }
-          else throw new Error(`Unknown function: ${token.name}`)
-        }
-        output = appendBounded(output, value)
-      }
-      return output
-    }
-    let output = ''
-    for (let index = 0; index < rows.length; index += 1) {
-      if (index > 0) output = appendBounded(output, rowSep)
-      const row = rows[index]!
-      output = appendBounded(output, evaluate(tokens, columnSep === '' ? [row] : row.split(columnSep)))
-    }
-    return output
+    return formatRows(input, pattern, rowSeparator, columnSeparator)
   } catch (error) {
     if (error instanceof LocalToolLimitError) throw error
     return String(error)
   }
+}
+function formatRows(input: string, pattern: string, rowSeparator: string, columnSeparator: string): string {
+  assertLength(input, MAX_LOCAL_TOOL_INPUT_LENGTH, 'Input')
+  assertLength(pattern, MAX_ROWLAND_PATTERN_LENGTH, 'Pattern')
+  const rowSep = unescape(rowSeparator); const columnSep = unescape(columnSeparator); const tokens = parsePattern(pattern)
+  const rows = rowSep === '' ? [input] : input.split(rowSep)
+  const evaluate = (items: RowlandToken[], columns: string[]): string => {
+    let output = ''
+    for (const token of items) {
+      let value: string
+      if (token.type === 'literal') value = token.value
+      else if (token.type === 'column') value = columns[token.index] ?? ''
+      else {
+        const params = token.params.map(param => evaluate(param, columns)); const name = token.name.toUpperCase()
+        if (name === 'GETDATE') { const date = new Date(); const format = params[0] || 'yyyy-MM-ddTHH:mm:ss.000Z'; value = format.replace(/yyyy/g, String(date.getFullYear())).replace(/MM/g, String(date.getMonth() + 1).padStart(2, '0')).replace(/dd/g, String(date.getDate()).padStart(2, '0')).replace(/HH/g, String(date.getHours()).padStart(2, '0')).replace(/mm/g, String(date.getMinutes()).padStart(2, '0')).replace(/ss/g, String(date.getSeconds()).padStart(2, '0')).replace(/SSS/g, String(date.getMilliseconds()).padStart(3, '0')) }
+        else if (name === 'SUBSTRING') { if (params.length < 3) throw new Error('SUBSTRING function requires at least 3 parameters: string, start, length'); if (Number.isNaN(Number(params[1])) || Number.isNaN(Number(params[2]))) throw new Error('Start and length parameters must be valid numbers'); value = params[0]!.substring(Number(params[1]), Number(params[2])) }
+        else if (name === 'UUID') { const format = (params[0] || 'D').trim().toUpperCase(); const version = (params[1] || 'v4').toLowerCase(); const generated = version === 'v6' ? uuidv6() : version === 'v7' ? uuidv7() : uuidv4(); const compact = generated.replace(/-/g, ''); const dashed = `${compact.slice(0, 8)}-${compact.slice(8, 12)}-${compact.slice(12, 16)}-${compact.slice(16, 20)}-${compact.slice(20)}`; if (format === 'N') value = compact; else if (format === 'D') value = dashed; else if (format === 'B') value = `{${dashed}}`; else if (format === 'P') value = `(${dashed})`; else if (format.length !== 1) throw new Error(`Invalid UUID format: '${params[0]}'. Format must be a single character (N, D, B or P).`); else throw new Error(`Invalid UUID format character: '${format}'. Valid formats are: N, D, B, or P.`) }
+        else throw new Error(`Unknown function: ${token.name}`)
+      }
+      output = appendBounded(output, value)
+    }
+    return output
+  }
+  let output = ''
+  for (let index = 0; index < rows.length; index += 1) {
+    if (index > 0) output = appendBounded(output, rowSep)
+    const row = rows[index]!
+    output = appendBounded(output, evaluate(tokens, columnSep === '' ? [row] : row.split(columnSep)))
+  }
+  return output
 }
 
 type UuidToolVersion = 'v4' | 'v6' | 'v7'
@@ -177,21 +182,30 @@ export function createLauncherLocalTool(options: Readonly<{
   header.append(title, close); tool.append(header)
   const content = element(document, 'div', 'launcher-command-content'); tool.append(content)
   const error = element(document, 'p', 'launcher-command-error'); error.setAttribute('role', 'alert'); error.hidden = true
-  const outputStatus = element(document, 'p', 'launcher-command-status'); outputStatus.setAttribute('role', 'status'); outputStatus.setAttribute('aria-live', 'polite'); outputStatus.textContent = text('outputReady', 'Output is ready.')
+  const outputStatus = element(document, 'p', 'launcher-command-status'); outputStatus.setAttribute('role', 'status'); outputStatus.setAttribute('aria-live', 'polite'); outputStatus.textContent = text('outputEmpty', 'Output is empty.')
   content.append(error, outputStatus)
 
   if (extensionId === 'Base64Conversion') {
     const operation = element(document, 'select'); operation.setAttribute('aria-label', text('base64Operation', 'Base64 Operation')); for (const [value, label] of [['encode', text('encode', 'Encode')], ['decode', text('decode', 'Decode')]] as const) { const option = element(document, 'option'); option.value = value; option.textContent = label; operation.append(option) }
     const input = element(document, 'textarea'); input.setAttribute('aria-label', text('base64Input', 'Base64 Input')); input.maxLength = MAX_LOCAL_TOOL_INPUT_LENGTH; input.rows = 5
     const output = element(document, 'textarea'); output.setAttribute('aria-label', text('base64Output', 'Base64 Output')); output.readOnly = true; output.rows = 5
-    const update = () => { try { setOutput(output, error, operation.value === 'decode' ? base64Decode(input.value) : base64Encode(input.value), outputStatus, options.locale) } catch (caught) { setError(output, error, caught instanceof LocalToolLimitError ? caught.message : text('base64DecodeError', 'Base64 input could not be decoded.'), outputStatus, options.locale) } }
+    const update = () => { try { setOutput(output, error, operation.value === 'decode' ? base64Decode(input.value) : base64Encode(input.value), outputStatus, options.locale) } catch (caught) { setError(output, error, caught instanceof LocalToolLimitError ? caught.message : text('base64DecodeError', 'Base64 input could not be decoded.'), outputStatus) } }
     operation.addEventListener('change', update); input.addEventListener('input', update); content.append(labeled(document, text('base64Operation', 'Operation'), operation), labeled(document, text('base64Input', 'Input'), input), labeled(document, text('base64Output', 'Output'), output)); queueMicrotask(() => input.focus()); return tool
   }
   if (extensionId === 'RowlandTextEditor') {
     const input = element(document, 'textarea'); input.setAttribute('aria-label', text('rowlandInput', 'Rowland Input')); input.maxLength = MAX_LOCAL_TOOL_INPUT_LENGTH; input.rows = 4
     const pattern = element(document, 'input'); pattern.type = 'text'; pattern.setAttribute('aria-label', text('rowlandPattern', 'Rowland Pattern')); pattern.maxLength = MAX_ROWLAND_PATTERN_LENGTH
     const output = element(document, 'textarea'); output.setAttribute('aria-label', text('rowlandOutput', 'Rowland Output')); output.readOnly = true; output.rows = 4
-    const update = () => { try { setOutput(output, error, rowland(input.value, pattern.value, settings.RowlandTextEditor.rowSeparator, settings.RowlandTextEditor.columnSeparator), outputStatus, options.locale) } catch (caught) { setError(output, error, text('rowlandError', 'Rowland output could not be generated.'), outputStatus, options.locale) } }
+    const update = () => {
+      try {
+        const { rowSeparator, columnSeparator } = settings.RowlandTextEditor
+        setOutput(output, error, formatRows(input.value, pattern.value, rowSeparator, columnSeparator), outputStatus, options.locale)
+      } catch (caught) {
+        const detail = caught instanceof Error && options.locale !== 'zh-CN' && caught.message.length <= 144
+          ? caught.message : text('rowlandError', 'Rowland output could not be generated.')
+        setError(output, error, detail, outputStatus)
+      }
+    }
     input.addEventListener('input', update); pattern.addEventListener('input', update); content.append(labeled(document, text('rowlandInput', 'Input'), input), labeled(document, text('rowlandPattern', 'Pattern'), pattern), labeled(document, text('rowlandOutput', 'Output'), output)); queueMicrotask(() => input.focus()); return tool
   }
   const version = element(document, 'select'); version.setAttribute('aria-label', text('uuidVersion', 'UUID Version')); for (const value of ['v4', 'v6', 'v7'] as const) { const option = element(document, 'option'); option.value = value; option.textContent = value; version.append(option) }; version.value = settings.UuidGenerator.uuidVersion
@@ -199,7 +213,10 @@ export function createLauncherLocalTool(options: Readonly<{
   const output = element(document, 'textarea'); output.readOnly = true; output.rows = 10; output.setAttribute('aria-label', text('generatedUuids', 'Generated UUIDs'))
   const generate = element(document, 'button', 'launcher-primary-button'); generate.type = 'button'; generate.textContent = text('generateUuids', 'Generate UUIDs')
   const update = () => { const normalized = normalizeUuidToolOptions(version.value, quantity.value, settings.UuidGenerator.numberOfUuids); quantity.value = String(normalized.count); version.value = normalized.version; const nested = settings.UuidGenerator.generatorFormat; const format = { ...nested, braces: settings.UuidGenerator.braces, hyphens: settings.UuidGenerator.hyphens, quotes: settings.UuidGenerator.quotes, uppercase: settings.UuidGenerator.uppercase }; setOutput(output, error, Array.from({ length: normalized.count }, () => uuidFormat(normalized.version, format)).join('\n'), outputStatus, options.locale) }
-  generate.addEventListener('click', update); version.addEventListener('change', update); quantity.addEventListener('change', update); update(); content.append(labeled(document, text('uuidVersion', 'UUID version'), version), labeled(document, text('uuids', 'Number of UUIDs'), quantity), generate, labeled(document, text('generatedUuids', 'Generated UUIDs'), output)); queueMicrotask(() => generate.focus()); return tool
+  const actions = element(document, 'div', 'launcher-command-field')
+  generate.classList.add('col-start-2', 'justify-self-start')
+  actions.append(generate)
+  generate.addEventListener('click', update); version.addEventListener('change', update); quantity.addEventListener('change', update); update(); content.append(labeled(document, text('uuidVersion', 'UUID version'), version), labeled(document, text('uuids', 'Number of UUIDs'), quantity), actions, labeled(document, text('generatedUuids', 'Generated UUIDs'), output)); queueMicrotask(() => generate.focus()); return tool
 }
 
 export { base64Decode, base64Encode, rowland }

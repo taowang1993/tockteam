@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { LAUNCHER_LOCAL_EXTENSION_DEFAULTS } from '../src/launcher-local-extension-config.ts'
+import { parseLauncherLocalExtensionSettings } from '../src/launcher-local-extension-contract.ts'
 import {
   MAX_LOCAL_TOOL_INPUT_LENGTH,
   MAX_ROWLAND_PATTERN_LENGTH,
   base64Decode,
   base64Encode,
+  createLauncherLocalTool,
   normalizeUuidToolOptions,
   rowland,
 } from '../src/launcher-local-tools.ts'
@@ -15,6 +19,46 @@ const fileSearchSource = readFileSync(new URL('../src/launcher-file-search-tool.
 const networkSource = readFileSync(new URL('../src/launcher-network-extension-tool.ts', import.meta.url), 'utf8')
 const trustSource = readFileSync(new URL('../src/trusted-raycast-trust-view.ts', import.meta.url), 'utf8')
 const styles = readFileSync(new URL('../plugins/skins/src/client/tailwind.css', import.meta.url), 'utf8')
+
+for (const extensionId of ['Base64Conversion', 'RowlandTextEditor'] as const) {
+  test(`${extensionId} announces one error, clears stale output and recovers on the next edit`, t => {
+    const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
+    const dom = new JSDOM()
+    t.after(() => dom.window.close())
+    const document: Document = dom.window.document
+    const { UuidGenerator, ...tools } = LAUNCHER_LOCAL_EXTENSION_DEFAULTS
+    const settings = parseLauncherLocalExtensionSettings({
+      ...tools, UuidGenerator: { ...UuidGenerator, ...UuidGenerator.generatorFormat },
+    })
+    const tool = createLauncherLocalTool({ document, extensionId, settings, onClose() {} })
+    document.body.append(tool)
+    const input = tool.querySelector<HTMLTextAreaElement>('textarea:not([readonly])')!
+    const output = tool.querySelector<HTMLTextAreaElement>('textarea[readonly]')!
+    const status = tool.querySelector<HTMLElement>('[role=status]')!
+    const alert = tool.querySelector<HTMLElement>('[role=alert]')!
+    const decode = extensionId === 'Base64Conversion'
+    if (decode) tool.querySelector('select')!.value = 'decode'
+    else input.value = 'Hello'
+    const control = decode ? input : tool.querySelector('input')!
+    const update = (value: string) => {
+      control.value = value
+      control.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
+    }
+    const valid = decode ? 'SGVsbG8=' : '$0'
+    update(valid)
+    assert.equal(output.value, 'Hello')
+    update(decode ? '!' : '$NOPE()')
+    assert.equal(alert.hidden, false)
+    assert.match(alert.textContent!, decode ? /could not be decoded/ : /Unknown function/)
+    assert.equal(output.value, '')
+    assert.equal(status.textContent, '')
+    update(valid)
+    assert.equal(output.value, 'Hello')
+    assert.equal(alert.hidden, true)
+    assert.equal(status.hidden, false)
+    assert.equal(status.textContent, 'Output is ready.')
+  })
+}
 
 test('local tool output is announced and tools reflow inside the fixed command window', () => {
   assert.match(source, /aria-live/u)
