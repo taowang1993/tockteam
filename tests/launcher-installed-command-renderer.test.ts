@@ -97,6 +97,34 @@ function openLocalExtensions(f: Awaited<ReturnType<typeof launcher>>): HTMLButto
   return button
 }
 
+test('the launcher capture boundary preserves IME defaults before root and nested tool handlers', async () => {
+  const f = await launcher()
+  try {
+    const root = f.document.getElementById('launcher-root')!
+    const field = f.document.createElement('input')
+    root.append(field)
+    const seen: string[] = []
+    root.addEventListener('keydown', () => seen.push('capture'), { capture: true })
+    field.addEventListener('keydown', () => seen.push('field'))
+    f.search.addEventListener('keydown', () => seen.push('search'))
+    const press = (target: HTMLElement, flags: KeyboardEventInit = {}) => {
+      const key = new f.dom.window.KeyboardEvent('keydown', { key: 'a', bubbles: true, cancelable: true, ...flags })
+      target.dispatchEvent(key)
+      assert.equal(key.defaultPrevented, false)
+      return seen.splice(0)
+    }
+    for (const target of [f.search, field]) {
+      assert.deepEqual(press(target, { isComposing: true }), [])
+      assert.deepEqual(press(target, { keyCode: 229 }), [])
+    }
+    f.compose('compositionstart')
+    assert.deepEqual(press(f.search), [], 'some input methods omit both keyboard flags')
+    assert.deepEqual(press(field), ['capture', 'field'], 'search composition stays local to search')
+    f.compose('compositionend')
+    assert.deepEqual(press(f.search), ['capture', 'search'])
+  } finally { f.dom.window.close() }
+})
+
 test('installed fallbacks search once after the input method commits the query', async t => {
   for (const order of ['final input before compositionend', 'final input after compositionend']) {
     await t.test(order, async () => {
