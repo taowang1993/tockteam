@@ -14,6 +14,7 @@ import {
   History as HistoryIcon,
   Notebook,
   Search,
+  Settings,
   Star,
   StarOff,
   Trash2,
@@ -84,6 +85,10 @@ type LauncherMessages = Readonly<{
   history: string
   noHistory: string
   noResults: string
+  searchHint: string
+  startSearch: string
+  tryAnother: string
+  searchUnavailable: string
   openCommand: string
   pinned: string
   providerState: (state: string) => string
@@ -117,7 +122,11 @@ const LAUNCHER_MESSAGES: Readonly<Record<'en' | 'zh', LauncherMessages>> = Objec
     invokeFailed: (action: string) => `${action} could not be completed.`,
     invoking: (action: string) => `${action}…`,
     noHistory: 'No Recent Searches',
-    noResults: 'No TockTeam destinations found.',
+    noResults: 'No Results',
+    searchHint: 'Search for an app, file, or command.',
+    startSearch: 'Start Typing',
+    tryAnother: 'Try a different name or a shorter search.',
+    searchUnavailable: 'Search Unavailable',
     openCommand: 'Open Command',
     refreshed: 'Results Refreshed. Try Again.',
     pinned: 'Pinned',
@@ -149,7 +158,11 @@ const LAUNCHER_MESSAGES: Readonly<Record<'en' | 'zh', LauncherMessages>> = Objec
     invokeFailed: (action: string) => `${action} 无法完成。`,
     invoking: (action: string) => `${action}…`,
     noHistory: '没有最近搜索',
-    noResults: '未找到 TockTeam 目标。',
+    noResults: '没有匹配结果',
+    searchHint: '搜索应用、文件或命令。',
+    startSearch: '开始搜索',
+    tryAnother: '请尝试其他名称或更短的关键词。',
+    searchUnavailable: '搜索不可用',
     openCommand: '打开命令',
     refreshed: '结果已刷新，请重试。',
     pinned: '置顶',
@@ -421,13 +434,26 @@ async function bootstrap(): Promise<void> {
       else button.append(document.createTextNode(label))
     }
     setButtonLabel(historyToggle, copy.history)
+    setButtonLabel(localExtensions, surfaceSettings.locale === 'zh-CN' ? '本地扩展' : 'Local Extensions')
+    localExtensions.setAttribute('aria-label', surfaceSettings.locale === 'zh-CN' ? '管理本地 Raycast 扩展' : 'Manage Local Raycast Extensions')
     syncProviderStatuses()
   }
   applySurfaceSettings()
 
-  const setStatus = (message: string, tone: 'error' | 'muted' | 'ready' = 'muted'): void => {
-    status.textContent = message
+  const setStatus = (message: string, tone: 'error' | 'muted' | 'ready' = 'muted', heading?: string): void => {
     status.dataset.tone = tone
+    if (heading) {
+      const title = document.createElement('strong')
+      title.textContent = heading
+      const hint = document.createElement('span')
+      hint.textContent = message
+      status.className = 'launcher-search-feedback'
+      status.replaceChildren(icon(tone === 'error' ? CircleAlert : Search), title, ' ', hint)
+    } else {
+      status.className = tone === 'ready' ? 'sr-only' : 'launcher-search-notice'
+      status.textContent = message
+    }
+    if (status.hidden) status.classList.add('hidden')
   }
 
   const selectedItem = (): LauncherPublicResultItem | undefined => (
@@ -518,6 +544,7 @@ async function bootstrap(): Promise<void> {
     currentSections = [{ id: 'commands', items: [{ ...frame.item }] }]; currentItems = currentSections.flatMap(section => section.items)
     currentResultSetId = frame.resultSetId; selectedItemId = frame.item.id
     actionMenuOpen = false; historyOpen = false; historyPanel.hidden = true; historyToggle.setAttribute('aria-expanded', 'false')
+    setStatus('', 'ready')
     shortcutHeading.textContent = frame.item.name; shortcutRun.textContent = frame.item.defaultAction.description; shortcutRun.disabled = false
     shortcutMessage.textContent = frame.activation === 'review' && !frame.info.launch.arguments.length ? 'Review this command before running it.' : 'Enter the command inputs, then run it.'
     renderResults()
@@ -565,7 +592,7 @@ async function bootstrap(): Promise<void> {
     activeLocalTool = undefined
     activeLocalToolId = undefined
     tool?.remove()
-    for (const element of [searchForm, commandPanel, providerStatuses, results, footer]) { element.hidden = false; element.classList.remove('hidden') }
+    for (const element of [searchForm, commandPanel, providerStatuses, results, status, footer]) { element.hidden = false; element.classList.remove('hidden') }
     syncProviderStatuses()
     historyOpen = false
     historyPanel.hidden = true
@@ -591,7 +618,7 @@ async function bootstrap(): Promise<void> {
     historyOpen = false
     historyPanel.hidden = true
     historyToggle.setAttribute('aria-expanded', 'false')
-    for (const element of [searchForm, commandPanel, providerStatuses, results, footer]) { element.hidden = true; element.classList.add('hidden') }
+    for (const element of [searchForm, commandPanel, providerStatuses, results, status, footer]) { element.hidden = true; element.classList.add('hidden') }
   }
   bridge.onTrustedRaycastView(message => {
     if (message.type === 'ready') {
@@ -642,7 +669,7 @@ async function bootstrap(): Promise<void> {
           userView.dispose(); userView = undefined
           activeLocalTool?.remove(); activeLocalTool = undefined; activeLocalToolId = undefined
           owner.popped = true
-          for (const element of [searchForm, commandPanel, providerStatuses, results, footer]) { element.hidden = false; element.classList.remove('hidden') }
+          for (const element of [searchForm, commandPanel, providerStatuses, results, status, footer]) { element.hidden = false; element.classList.remove('hidden') }
           syncProviderStatuses()
           historyOpen = false; historyPanel.hidden = true; historyToggle.setAttribute('aria-expanded', 'false'); historyToggle.hidden = !surfaceSettings.historyEnabled
         }
@@ -783,7 +810,7 @@ async function bootstrap(): Promise<void> {
     historyPanel.replaceChildren()
     if (history.length === 0) {
       const empty = document.createElement('div')
-      empty.className = 'flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-[var(--dsw-alias-label-secondary,CanvasText)]'
+      empty.className = 'launcher-command-menu-item grid-cols-[18px_minmax(0,1fr)] text-[var(--dsw-alias-label-secondary,CanvasText)]'
       empty.tabIndex = 0
       empty.setAttribute('role', 'menuitem')
       empty.setAttribute('aria-disabled', 'true')
@@ -793,10 +820,13 @@ async function bootstrap(): Promise<void> {
     }
     for (const query of history) {
       const button = document.createElement('button')
-      button.className = 'block w-full truncate px-3 py-2 text-left text-sm hover:bg-[var(--dsw-alias-interactive-bg-hover,rgb(0_0_0_/_6%))]'
+      button.className = 'launcher-command-menu-item grid-cols-[18px_minmax(0,1fr)]'
       button.type = 'button'
       button.setAttribute('role', 'menuitem')
-      button.append(icon(HistoryIcon), document.createTextNode(query))
+      const label = document.createElement('span')
+      label.className = 'truncate'
+      label.textContent = query
+      button.append(icon(HistoryIcon), label)
       button.title = query
       button.addEventListener('click', () => {
         if (invokingWorkflow) return
@@ -1023,7 +1053,7 @@ async function bootstrap(): Promise<void> {
         if (failedView && (!userHudOwner || userHudOwner.sessionId === installedInvocationSession)) {
           failedView.dispose(); userView = undefined; userHudOwner = undefined
           activeLocalTool?.remove(); activeLocalTool = undefined; activeLocalToolId = undefined
-          for (const element of [searchForm, commandPanel, providerStatuses, results, footer]) { element.hidden = false; element.classList.remove('hidden') }
+          for (const element of [searchForm, commandPanel, providerStatuses, results, status, footer]) { element.hidden = false; element.classList.remove('hidden') }
         }
         commandInputs.failed()
       } else setSearchValue(invocationSearchTerm(action))
@@ -1269,7 +1299,7 @@ async function bootstrap(): Promise<void> {
         ? description.includes('remove') ? StarOff : Star
         : description.includes('exclude') ? Trash2 : ArrowRight
       const actionText = document.createElement('span')
-      actionText.className = 'min-w-0 truncate text-xs font-medium'
+      actionText.className = 'min-w-0 truncate font-medium'
       actionText.textContent = action.description
       actionButton.append(icon(actionIcon), actionText, createLauncherShortcut(action.keyboardShortcut ?? 'Enter'))
       actionButton.addEventListener('click', () => {
@@ -1302,9 +1332,10 @@ async function bootstrap(): Promise<void> {
     if (extensionId) {
       const settingsAction = document.createElement('button')
       settingsAction.type = 'button'
-      settingsAction.className = 'launcher-command-menu-item'
+      settingsAction.className = 'launcher-command-menu-item grid-cols-[18px_minmax(0,1fr)]'
       settingsAction.setAttribute('role', 'menuitem')
       settingsAction.textContent = surfaceSettings.locale === 'zh-CN' ? '扩展设置' : 'Extension Settings'
+      settingsAction.prepend(icon(Settings))
       settingsAction.disabled = workflowInteractionBlocked()
       settingsAction.addEventListener('click', () => { if (!workflowInteractionBlocked()) void bridge.openSettings(extensionId).catch(() => undefined) })
       menu.append(settingsAction)
@@ -1380,7 +1411,7 @@ async function bootstrap(): Promise<void> {
         const nameLine = document.createElement('span')
         nameLine.className = compact ? 'contents' : 'flex min-w-0 items-center gap-1'
         const nameElement = document.createElement('strong')
-        nameElement.className = compact ? 'min-w-0 max-w-[42%] shrink-0 truncate text-[13px] font-medium tracking-[0.004em]' : 'block truncate text-sm font-medium'
+        nameElement.className = compact ? 'min-w-0 max-w-[70%] shrink-0 truncate text-[13px] font-medium tracking-[0.004em]' : 'block truncate text-sm font-medium'
         nameElement.textContent = displayName
         const description = document.createElement('span')
         description.className = compact ? 'min-w-0 flex-1 truncate text-xs font-medium text-[var(--dsw-alias-label-secondary,CanvasText)]' : 'block truncate text-xs text-[var(--dsw-alias-label-secondary,CanvasText)]'
@@ -1491,9 +1522,10 @@ async function bootstrap(): Promise<void> {
       search.setAttribute('aria-expanded', String(currentItems.length > 0))
       renderResults()
       const error = calculatorActive() ? undefined : response.status.lastError
-      setStatus(error ?? (currentItems.length === 0
-        ? messages().noResults
-        : messages().indexed(response.status.indexedItemCount)), error ? 'error' : 'ready')
+      const copy = messages()
+      if (error) setStatus(error, 'error', currentItems.length ? undefined : copy.searchUnavailable)
+      else if (!currentItems.length) setStatus(term.trim() ? copy.tryAnother : copy.searchHint, 'ready', term.trim() ? copy.noResults : copy.startSearch)
+      else setStatus(copy.indexed(response.status.indexedItemCount), 'ready')
       document.documentElement.dataset.launcherResultRevision = String(currentRevision)
       return error === undefined
     } catch {
@@ -1509,7 +1541,7 @@ async function bootstrap(): Promise<void> {
       selectedItemId = ''
       search.setAttribute('aria-expanded', 'false')
       renderResults()
-      setStatus(messages().unavailable, 'error')
+      setStatus(messages().unavailable, 'error', messages().searchUnavailable)
       return false
     }
   }

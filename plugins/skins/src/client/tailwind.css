@@ -271,6 +271,12 @@
     color-mix(in srgb, var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-1, Canvas)) 96%, var(--dsw-alias-bg-base, Canvas));
   color: var(--dsw-alias-label-primary, CanvasText);
   box-shadow: 0 24px 64px rgb(0 0 0 / 28%), inset 0 1px rgb(255 255 255 / 3%);
+
+  /* The skin's state color is meant for icons. Give small error text enough
+     contrast on the window, its tinted notices and preference dialogs. */
+  & :is(.text-destructive, .launcher-command-error, .launcher-search-notice[data-tone='error'], .launcher-command-status[data-tone='error']) {
+    color: color-mix(in srgb, var(--dsw-alias-state-error-primary, CanvasText) 72%, var(--dsw-alias-label-primary, CanvasText));
+  }
 }
 
 @utility launcher-command-header {
@@ -325,6 +331,50 @@
   margin: 0;
   padding: 0.375rem;
   list-style: none;
+}
+
+/* Keep actionable feedback out of the narrow footer and announce it once. */
+#launcher-results:empty {
+  flex: none;
+  padding: 0;
+}
+
+@utility launcher-search-feedback {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 0;
+  margin: 0;
+  padding: 1rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  text-align: center;
+  color: var(--dsw-alias-label-secondary, CanvasText);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+
+  & > svg { width: 1.625rem; height: 1.625rem; margin-bottom: 0.375rem; }
+  & > strong { color: var(--dsw-alias-label-primary, CanvasText); font-size: 1rem; font-weight: 600; }
+  &[data-tone='error'] > svg { color: var(--dsw-alias-state-error-primary, CanvasText); }
+}
+
+@utility launcher-search-notice {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  max-height: 5rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--dsw-alias-label-secondary, CanvasText);
+
+  &[data-tone='error'] {
+    color: var(--dsw-alias-state-error-primary, CanvasText);
+    background: color-mix(in srgb, currentColor 5%, transparent);
+  }
 }
 
 @utility launcher-command-field {
@@ -453,10 +503,13 @@
   text-align: left;
   transition: background-color 100ms ease;
 
-  &:hover,
+  &:hover {
+    background: var(--dsw-alias-interactive-bg-hover, color-mix(in srgb, CanvasText 6%, transparent));
+  }
+
   &[aria-selected='true'],
   &[data-selected='true'] {
-    background: var(--dsw-alias-interactive-bg-active, color-mix(in srgb, CanvasText 10%, transparent));
+    background: color-mix(in srgb, var(--dsw-alias-brand-primary, CanvasText) 7%, var(--dsw-alias-interactive-bg-active, transparent));
   }
 
   &:focus-visible {
@@ -494,6 +547,48 @@
   padding-inline: 0.75rem;
   color: var(--dsw-alias-label-secondary, CanvasText);
   font-size: 0.75rem;
+}
+
+#launcher-footer-selection {
+  padding-inline: 0.25rem;
+  border: 0;
+  background: transparent;
+}
+
+#launcher-footer-selection .launcher-command-row-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+#launcher-footer-selection:not(:empty) + #launcher-local-extensions {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -0.375rem;
+    top: 25%;
+    height: 50%;
+    border-left: 1px solid var(--dsw-alias-border-l2, CanvasText);
+  }
+}
+
+#launcher-details .launcher-command-footer-actions {
+  border: none;
+  background: transparent;
+  gap: 0.25rem;
+}
+
+#launcher-details .launcher-command-footer-action {
+  border-radius: 0.5rem;
+  font-family: inherit;
+  &:disabled { opacity: 0.55; }
+}
+
+#launcher-footer kbd, .launcher-result-shortcut kbd {
+  font-size: 0.6875rem;
+  min-width: 1.125rem;
+  height: 1.125rem;
 }
 
 @utility launcher-command-footer-identity {
@@ -573,6 +668,7 @@
 
 @utility launcher-command-menu-item {
   box-sizing: border-box;
+  font-family: inherit;
   display: grid;
   width: 100%;
   min-width: 0;
@@ -584,7 +680,7 @@
   background: transparent;
   padding: 0.375rem 0.625rem;
   color: var(--dsw-alias-label-primary, CanvasText);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   line-height: 1.25rem;
   text-align: left;
 
