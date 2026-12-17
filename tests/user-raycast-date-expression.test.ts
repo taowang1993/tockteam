@@ -153,3 +153,20 @@ test('unrecognized, partial, impossible and oversized phrases never become guess
   for (const now of [NaN, Infinity, -Infinity, 8640000000000001]) assert.equal(parseUserRaycastDateExpression('tomorrow', context({ now })), undefined)
   assert.deepEqual(userRaycastDateSuggestions(context({ now: NaN })), [])
 })
+
+for (const type of ['date', 'date_time'] as const) {
+  test('competing clocks cannot turn a time-only phrase into a day for ' + type, () => {
+    for (const phrase of ['8am at 9am', '19:30 at10', 'noon at midnight', 'midnight at11pm', '8:30:15.123 pm at 7']) {
+      assert.equal(parseUserRaycastDateExpression(phrase, context({ type })), undefined, phrase)
+    }
+  })
+
+  test('competing clocks cannot overwrite a local timestamp for ' + type, () => {
+    for (const phrase of ['2026-10-20T08:30 at 9am', '2026-10-20 08:30:15.123 at noon', '2026-10-20 8pm at 9']) {
+      assert.equal(parseUserRaycastDateExpression(phrase, context({ type })), undefined, phrase)
+    }
+    for (const phrase of ['2026-10-20 at 9am', '2026-10-20 09:00', 'tomorrow 9am', 'tomorrow at9']) {
+      assert.equal(parseUserRaycastDateExpression(phrase, context({ type })), type === 'date' ? '2026-10-20' : '2026-10-20T09:00:00.000Z', phrase)
+    }
+  })
+}

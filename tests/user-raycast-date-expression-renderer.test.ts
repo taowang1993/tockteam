@@ -105,3 +105,27 @@ test('a chosen repeated-hour time keeps its second-fold instant when the native 
   assert.equal(f.events.filter(event => event.kind === 'fieldChanged').at(-1)?.value, '2026-11-01T06:30:00.000Z')
   assert.equal(f.document.querySelector<HTMLInputElement>('[aria-label="When"]')!.value, '2026-11-01T01:30')
 })
+
+for (const surface of ['Form', 'PickDate']) test('competing clocks stay editable without choosing a date in ' + surface, async t => {
+  const previous = process.env.TZ; process.env.TZ = 'UTC'
+  t.after(() => { if (previous === undefined) delete process.env.TZ; else process.env.TZ = previous })
+  const inline = surface === 'PickDate'
+  const f = await actionPanelFixture(t, inline ? detail(action('pick', 'Choose a Date', { pickDateType: 'date_time' })) : form(null),
+    undefined, { dateNow: () => Date.parse('2026-10-19T10:35:15.123Z') })
+  if (inline) { f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="pick"]')!.click(); await flush() }
+  const query = f.document.querySelector<HTMLInputElement>(inline ? '[aria-label="Date and Time Date Expression"]' : '[aria-label="When Date Expression"]')!
+  const changes = () => f.events.filter(event => ['fieldChanged', 'datePicked', 'action'].includes(String(event.kind)))
+  query.focus()
+  for (const phrase of ['8am at 9am', '2026-10-20T08:30 at 9am']) {
+    query.value = phrase; query.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+    const offered = f.document.querySelector('[data-date-suggestion="expression"]') !== null
+    f.key('Enter', {}, query); await flush()
+    assert.deepEqual(changes(), [])
+    assert.equal(offered, false)
+    assert.equal(query.value, phrase)
+    assert.equal(f.document.activeElement, query)
+  }
+  query.value = '2026-10-20 at 9am'; query.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+  f.key('Enter', {}, query); await flush()
+  assert.deepEqual(changes().map(event => [event.kind, event.value]), [[inline ? 'datePicked' : 'fieldChanged', '2026-10-20T09:00:00.000Z']])
+})
