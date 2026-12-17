@@ -34,6 +34,8 @@ export default React;
 export default function createReconciler(host) {
   return {
     createContainer(root) { return root; },
+    // This test renderer commits synchronously in updateContainer.
+    flushSyncWork() { return false; },
     updateContainer(tree, root, _parent, complete) {
       host.clearContainer(root);
       const append = (parent, child) => parent === root ? host.appendChildToContainer(parent, child) : host.appendInitialChild(parent, child);

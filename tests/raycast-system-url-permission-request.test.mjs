@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
+import { resolve } from 'node:path'
 import test from 'node:test'
 import { encodeSystemUrlPermissionRequest, invokeSystemUrlPermissionHelper, runSystemUrlPermissionFlow } from '../scripts/raycast-system-url-delivery-host.mjs'
 
-const path = '/Users/taowang/projects/tockteam/.cache/raycast-installed-proof.noindex-A1b2C3/transition.noindex/Applications/TockTeam Desktop.app'
+const path = resolve(import.meta.dirname, '../.cache/raycast-installed-proof.noindex-A1b2C3/transition.noindex/Applications/TockTeam Desktop.app')
 const receiver = {
   pid: 123, path, uid: process.getuid(), parentPid: process.pid,
   group: 123, executablePath: path + '/Contents/MacOS/TockTeam Desktop',
