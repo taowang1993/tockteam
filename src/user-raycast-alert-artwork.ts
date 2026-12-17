@@ -15,16 +15,19 @@ export async function resolveUserRaycastAlertArtwork(icon: UserRaycastAlertIcon,
   const normalized = snapshotUserRaycastAlertOptions({ title: '', icon }).request.icon
   if (normalized === undefined) return invalid()
   type Source = Extract<UserRaycastAlertIcon, { source: unknown }>['source']
-  const select = (source: Source) => typeof source === 'string' || 'fileIcon' in source ? source : source[mode]
+  const select = (input: Source) => ({
+    source: typeof input === 'string' || 'fileIcon' in input ? input : input[mode],
+    preferDarkAsset: mode === 'dark' && typeof input === 'string',
+  })
   const style = typeof normalized === 'string' ? undefined : normalized
   const primaryInput = typeof normalized === 'string' ? normalized : 'fileIcon' in normalized ? { fileIcon: normalized.fileIcon } : normalized.source
   const inputs = [select(primaryInput), style?.fallback == null ? undefined : select(style.fallback)]
   let rejectedSource = false
   let images: Array<UserRaycastResolvedImage | undefined>
   if (resources) {
-    const slots = inputs.map(source => {
-      if (source === undefined) return undefined
-      try { return userRaycastImageResourceTarget(source, assets) } catch { rejectedSource = true; return undefined }
+    const slots = inputs.map(input => {
+      if (input?.source === undefined) return undefined
+      try { return userRaycastImageResourceTarget(input.source, assets, input.preferDarkAsset) } catch { rejectedSource = true; return undefined }
     })
     if (slots.every(slot => slot === undefined)) return invalid()
     const values = await resources.resolve(slots.flatMap(slot => slot ? [slot.target] : []), signal)
@@ -35,10 +38,10 @@ export async function resolveUserRaycastAlertArtwork(icon: UserRaycastAlertIcon,
       return value?.status === 'ready' ? { source: value.source, ...(slot.rendering ? { rendering: slot.rendering } : {}) } : undefined
     })
   } else {
-    images = inputs.map(source => {
-      if (typeof source !== 'string') return undefined
+    images = inputs.map(input => {
+      if (typeof input?.source !== 'string') return undefined
       signal.throwIfAborted()
-      try { return resolveUserRaycastImageSource(source, assets) } catch { return undefined }
+      try { return resolveUserRaycastImageSource(input.source, assets, input.preferDarkAsset) } catch { return undefined }
     })
   }
   signal.throwIfAborted()

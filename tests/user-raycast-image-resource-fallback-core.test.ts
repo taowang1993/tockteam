@@ -5,6 +5,8 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { UserRaycastIcon } from '../src/user-raycast-image-constants.ts'
 import { resolveUserRaycastImageAsset, resolveUserRaycastImagePair } from '../src/user-raycast-image-assets.ts'
+import { userRaycastImageResourceTarget } from '../src/user-raycast-image-resource-target.ts'
+import { createUserRaycastMarkdownImageResources } from '../src/user-raycast-markdown-image-resources.ts'
 
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64')
 
@@ -98,4 +100,17 @@ test('forbidden paths and unsafe sources never reach a promoted fallback result'
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
+})
+
+test('assets without a dark sibling share bounded image work across appearances', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-shared-asset-budget-'))
+  const resources = createUserRaycastMarkdownImageResources(root, () => {})
+  t.after(() => { resources.close(); rmSync(root, { recursive: true }) })
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><!--' + 'x'.repeat(42 * 1024) + '--><rect width="16" height="16"/></svg>'
+  const targets = ['first.svg', 'second.svg', 'third.svg', 'fourth.svg'].flatMap(name => {
+    writeFileSync(join(root, name), svg)
+    return [false, true].map(preferDark => userRaycastImageResourceTarget(name, root, preferDark).target)
+  })
+  const images = await resources.resolve(targets, new AbortController().signal)
+  assert.deepEqual(images.map(image => image.status), Array.from({ length: 8 }, () => 'ready'))
 })

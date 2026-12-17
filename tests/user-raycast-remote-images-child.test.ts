@@ -11,6 +11,7 @@ import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
 import { menuGIF, menuJPEG, menuWebP } from './fixtures/user-raycast-menu-rasters.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { canonicalUserRaycastSVG } from '../src/user-raycast-svg.ts'
 import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string> }
@@ -111,6 +112,8 @@ async function fixture(t: TestContext, makeSource: (base: string, otherBase: str
   await buildUserRaycast(runtime)
   mkdirSync(join(folder, 'assets'), { recursive: true })
   writeFileSync(join(folder, 'assets', 'pixel.png'), png)
+  writeFileSync(join(folder, 'assets', 'vector.svg'), svg)
+  writeFileSync(join(folder, 'assets', 'vector@dark.svg'), svg.replace('#3078b0', '#d95238'))
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'remote-image-child', title: 'Remote Image Child', commands: [{ name: 'show', title: 'Show', mode: 'view' }] }))
   const source = makeSource(base, otherBase)
   writeFileSync(join(folder, 'show.js'), source)
@@ -258,6 +261,25 @@ test('a normal Grid ImageLike URL resolves through the selected first-party chil
   assert.equal(item.props.contentLight, item.props.contentDark)
   assert.deepEqual(f.requests, ['/pixel.png'], 'Identical light/dark URLs share one bounded fetch')
   assert.ok(!JSON.stringify(f.latest().root).includes(url('/pixel.png')), 'Raw remote URLs never cross into the general projection')
+})
+
+test('a shared icon fallback resolves the dark asset without changing explicit choices or the network request', { timeout: 20000 }, async t => {
+  const f = await fixture(t, base => [
+    "const React=require('react');const{List}=require('@raycast/api');",
+    "exports.default=()=>React.createElement(List,null,",
+    "React.createElement(List.Item,{id:'implicit',title:'Automatic',icon:{source:"+JSON.stringify(base+'/missing.png')+",fallback:'vector.svg'}}),",
+    "React.createElement(List.Item,{id:'explicit',title:'Explicit',icon:{source:"+JSON.stringify(base+'/missing.png')+",fallback:{light:'vector.svg',dark:'vector.svg'}}}))",
+  ].join(''))
+  assert.ifError(f.startError)
+  const artwork = (value: string) => canonicalUserRaycastSVG('data:image/svg+xml;base64,' + Buffer.from(value).toString('base64'))
+  const light = artwork(svg), dark = artwork(svg.replace('#3078b0', '#d95238'))
+  const row = (id: string) => nodes(f.latest().root as Node).find(node => node.props.id === id)?.props
+  // Check the declared fallback bytes after the primary request learned it was unavailable.
+  await waitFor(() => row('implicit')?.iconStateDark === 'unavailable' && row('explicit')?.iconStateDark === 'unavailable', 'The request did not reach its bounded fallback')
+  assert.deepEqual([row('implicit')?.iconFallbackLight, row('implicit')?.iconFallbackDark], [light, dark])
+  assert.deepEqual([row('explicit')?.iconFallbackLight, row('explicit')?.iconFallbackDark], [light, light])
+  assert.deepEqual(f.requests, ['/missing.png'])
+  assert.doesNotMatch(JSON.stringify(f.latest().root), /vector(?:@dark)?\.svg|DarkExplicit/u)
 })
 
 test('a loopback Grid SVG resolves as passive data without publishing its URL', { timeout: 20000 }, async t => {

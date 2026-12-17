@@ -68,6 +68,10 @@ export const USER_RAYCAST_GRID_FILE_ICON_FIELDS = Object.freeze({
   contentLight: 'contentFileIconLight', contentDark: 'contentFileIconDark',
   contentFallbackLight: 'contentFallbackFileIconLight', contentFallbackDark: 'contentFallbackFileIconDark',
 } as const)
+// Preserve the author's explicit appearance choice until the private child resolves its assets.
+export const USER_RAYCAST_GRID_EXPLICIT_DARK_FIELDS = Object.freeze({
+  contentDark: 'contentDarkExplicit', contentFallbackDark: 'contentFallbackDarkExplicit',
+} as const)
 export const USER_RAYCAST_GRID_IMAGE_SOURCE_PAIRS = Object.freeze([
   Object.freeze(['contentLight', 'contentFallbackLight'] as const), Object.freeze(['contentDark', 'contentFallbackDark'] as const),
 ])
@@ -170,12 +174,19 @@ const imageSource = (value: unknown): ImageSource => {
   if (value.startsWith('data:') ? !imageData(value) : textBytes(value) > 4096) return imageError()
   return value
 }
-const imageVariants = (value: unknown): { light: ImageSource; dark: ImageSource } => {
-  if (!record(value) || Object.hasOwn(value, 'fileIcon')) { const source = imageSource(value); return { light: source, dark: source } }
+const imageVariants = (value: unknown): { light: ImageSource; dark: ImageSource; explicitDark: boolean } => {
+  if (!record(value) || Object.hasOwn(value, 'fileIcon')) {
+    const source = imageSource(value)
+    return { light: source, dark: source, explicitDark: false }
+  }
   const variants = imageRecord(value)
   if (Object.keys(variants).some(key => key !== 'light' && key !== 'dark')) return imageError()
   const light = imageSource(variants.light ?? variants.dark), dark = imageSource(variants.dark ?? variants.light)
-  return { light, dark }
+  // An identical local source needs a hint to preserve an explicit choice.
+  // Distinct and already resolved sources carry their appearance in the value.
+  const explicitDark = typeof dark === 'string' && dark === light
+    && (/^file:/iu.test(dark) || !/^[a-z][a-z\d+.-]*:/iu.test(dark))
+  return { light, dark, explicitDark }
 }
 /** Public ImageLike normalization; only child-resolved raster data is admitted by the Host. */
 export function projectUserRaycastGridImage(content: unknown): Record<string, string | boolean> {
@@ -192,7 +203,9 @@ export function projectUserRaycastGridImage(content: unknown): Record<string, st
   const source = imageVariants(fileIcon ? { fileIcon: image.fileIcon } : image.source), fallback = image.fallback == null ? undefined : imageVariants(image.fallback)
   const field = (key: keyof typeof USER_RAYCAST_GRID_FILE_ICON_FIELDS, source: ImageSource): Record<string, string> => typeof source === 'string' ? { [key]: source } : { [USER_RAYCAST_GRID_FILE_ICON_FIELDS[key]]: source.fileIcon }
   return { ...field('contentLight', source.light), ...field('contentDark', source.dark), ...(image.mask == null ? {} : { contentMask: String(image.mask) }),
-    ...(fallback ? { ...field('contentFallbackLight', fallback.light), ...field('contentFallbackDark', fallback.dark) } : {}), ...projectUserRaycastImageTint(image.tintColor), ...(wrapped ? { contentTooltip: input.tooltip as string } : {}) }
+    ...(source.explicitDark ? { contentDarkExplicit: true } : {}),
+    ...(fallback ? { ...field('contentFallbackLight', fallback.light), ...field('contentFallbackDark', fallback.dark) } : {}),
+    ...(fallback?.explicitDark ? { contentFallbackDarkExplicit: true } : {}), ...projectUserRaycastImageTint(image.tintColor), ...(wrapped ? { contentTooltip: input.tooltip as string } : {}) }
 }
 export function isUserRaycastGridImageProjection(props: Record<string, unknown>): boolean {
   const resource = (source: keyof typeof USER_RAYCAST_GRID_IMAGE_STATE_FIELDS, required: boolean): boolean => {
@@ -201,6 +214,7 @@ export function isUserRaycastGridImageProjection(props: Record<string, unknown>)
   }
   return resource('contentLight', true) && resource('contentDark', true)
     && !Object.values(USER_RAYCAST_GRID_FILE_ICON_FIELDS).some(key => Object.hasOwn(props, key))
+    && !Object.values(USER_RAYCAST_GRID_EXPLICIT_DARK_FIELDS).some(key => Object.hasOwn(props, key))
     && !USER_RAYCAST_GRID_COLOR_FIELDS.some(key => Object.hasOwn(props, key))
     && (!Object.hasOwn(props, 'contentMask') || props.contentMask === 'circle' || props.contentMask === 'roundedRectangle')
     && resource('contentFallbackLight', false) && resource('contentFallbackDark', false)

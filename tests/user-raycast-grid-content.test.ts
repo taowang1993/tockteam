@@ -454,6 +454,7 @@ test('forged image packets cannot grant the browser file, remote, mixed color or
     { contentColorLight: 'red', contentColorDark: 'blue' }, { contentMask: 'url(https://example.invalid/)' },
     { contentFallbackDark: 'file:///private/secret.png' }, { contentTooltip: '界'.repeat(171) },
     { contentRenderingLight: 'original' }, { contentRenderingDark: true }, { contentFallbackRenderingDark: 'template' },
+    { contentDarkExplicit: true }, { contentFallbackDarkExplicit: true },
   ]) {
     const props = { ...valid, ...extra }
     assert.equal(isUserRaycastGridImageProjection(props), false)

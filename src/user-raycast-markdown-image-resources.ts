@@ -96,7 +96,7 @@ export function createUserRaycastMarkdownImageResources(assets: string, changed:
       }
       const source = target.kind === 'data' || /^file:/i.test(target.source) ? target.source
         : pathToFileURL(resolve(assets, decodeURIComponent(target.source.replace(/^assets\//, '')))).href
-      store(resource, resolveUserRaycastImageAsset(source, assets, workBudget))
+      store(resource, resolveUserRaycastImageAsset(source, assets, workBudget, target.kind === 'dark-asset'))
     } catch (error) { resource.value = unavailable; if (error instanceof Error && error.message === 'Markdown image read budget exceeded') resource.blocked = 'work' }
     finally { resource.workBytes += before - workBudget.remaining }
   }
