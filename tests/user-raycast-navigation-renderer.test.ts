@@ -7,13 +7,16 @@ import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const flush = () => new Promise(resolve => setImmediate(resolve))
 const root = (navigationKey: number, searchText = '', extra = {}) => ({ type: 'root', props: { searchable: true, searchText, navigationKey, navigationDepth: navigationKey ? 1 : 0, ...(navigationKey ? { navigationEventId: `navigation-${navigationKey}` } : {}), ...extra }, children: [{ type: 'raycast-list', props: {}, children: [{ type: 'raycast-list-item', props: { title: navigationKey ? 'Child' : 'Root' }, children: [] }] }] })
-async function setup() {
+async function setup(onSearch?: () => Promise<void>) {
   const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document
   let listener: ((message: UserRaycastMessage) => void) | undefined, closed = 0, revision = -1
   const events: Array<{ kind: string; value?: string; eventId: string; revision: number; sessionId: string }> = []
   const emit = (tree: unknown) => listener?.({ type: ++revision ? 'patch' : 'ready', extensionId: 'navigation', sessionId: 'session', revision, root: tree })
   const bridge = { userRaycastState: async () => ({ installed: true, enabled: true, digest: 'a'.repeat(64), hasPrevious: false }),
-    userRaycastOpen: async () => emit(root(0)), userRaycastEvent: async (event: typeof events[number]) => { events.push(event) },
+    userRaycastOpen: async () => emit(root(0)), userRaycastEvent: async (event: typeof events[number]) => {
+      events.push(event)
+      if (event.kind === 'searchChanged') await onSearch?.()
+    },
     userRaycastClose: async () => { closed++ }, onUserRaycastView: (callback: typeof listener) => { listener = callback; return () => { listener = undefined } },
   } as unknown as LauncherPreloadBridge
   const view = createUserRaycastView(document, bridge, () => {})
@@ -89,3 +92,42 @@ test('a Back control projected during an action becomes usable when its owned ou
     f.outcome(event); assert.equal(back.disabled, false, 'Navigation must not stay disabled after the action succeeds')
   } finally { f.close() }
 })
+
+for (const scenario of [
+  { name: 'Escape returns from the original screen', nextKey: 1, control: 'escape', navigates: true },
+  { name: 'Back returns from the original screen', nextKey: 1, control: 'button', navigates: true },
+  { name: 'Escape leaves a replacement screen alone', nextKey: 2, control: 'escape', navigates: false },
+  { name: 'Back leaves the restored root open', nextKey: 0, control: 'button', navigates: false },
+  { name: 'Escape leaves a new command at the same screen key open', nextKey: 1, control: 'escape', navigates: false, newSession: true },
+]) {
+  test(`when clearing a search is pending, ${scenario.name}`, async () => {
+    const searchReply = Promise.withResolvers<void>()
+    const f = await setup(() => searchReply.promise)
+    try {
+      f.emit(root(1, 'App', { collectionItemLimit: 256, navigationEventId: 'navigation-1' }))
+      f.key('Escape', f.input())
+      await flush()
+      assert.equal(f.input().value, '')
+      assert.deepEqual(f.events.map(event => [event.kind, event.value]), [['searchChanged', '']])
+
+      if (scenario.control === 'button') f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="back"]')!.click()
+      else f.key('Escape', f.input())
+      await flush()
+      assert.equal(f.events.length, 1, 'Back waits for the search response')
+
+      const nextControl = scenario.nextKey ? { navigationEventId: 'navigation-2' } : {}
+      const nextTree = root(scenario.nextKey, '', { collectionItemLimit: 256, ...nextControl })
+      if (scenario.newSession) f.view.update({ type: 'ready', extensionId: 'navigation', sessionId: 'new-session', revision: 0, root: nextTree })
+      else f.emit(nextTree)
+      searchReply.resolve()
+      await flush()
+
+      const actions = f.events.filter(event => event.kind === 'action').map(event => [event.revision, event.eventId])
+      assert.deepEqual(actions, scenario.navigates ? [[2, 'navigation-2']] : [])
+      assert.equal(f.closed(), 0)
+    } finally {
+      searchReply.resolve()
+      f.close()
+    }
+  })
+}

@@ -1004,7 +1004,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
   }
   let closeDatePicker: (() => void) | undefined
-  const runAction = async (id: string, sessionId: string, submitForm?: string, isCurrent?: () => boolean, date?: { revision: number; value: string | null }): Promise<void> => {
+  const runAction = async (actionId: string | (() => string | undefined), sessionId: string, submitForm?: string, isCurrent?: () => boolean, date?: { revision: number; value: string | null }): Promise<void> => {
     if (recordingBusy || storageBusy) return
     if (submitForm !== undefined) for (const field of fields.values()) if (field.formId === submitForm && field.dateControl && !field.dateControl.commit()) {
       field.dateError = dateError(field); paintFieldError(field); field.dateControl.control.focus(); throw new Error(field.dateError ?? 'Choose a date suggestion.')
@@ -1029,6 +1029,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (fieldFailures.size) throw fieldFailures.values().next().value!.error
     if (recordingBusy || storageBusy) return
     if (actionPending) return
+    const id = typeof actionId === 'string' ? actionId : actionId()
+    if (id === undefined) return
     setActionPending(true)
     if (date && active.revision !== date.revision) { setActionPending(false); throw new Error('Date action changed. Open the picker again.') }
     try { await bridge.userRaycastEvent(date ? { sessionId, revision: date.revision, eventId: id, kind: 'datePicked', value: date.value } : { sessionId, revision: active.revision, eventId: id, kind: 'action' }) }
@@ -1938,8 +1940,14 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (disposed) return
     commandShortcuts.cancelRecording()
     if (preferences.opened) { if (!preferencesBusy && !busy) preferences.close(); return }
-    if (navigationEventId && active) { if (!busy && !actionPending) void runAction(navigationEventId, active.sessionId) }
-    else void bridge.userRaycastClose().then(onClose).catch(error => { setFeedback(String(error).slice(0, 512), 'alert') })
+    if (navigationEventId && active) {
+      if (busy || actionPending) return
+      const sessionId = active.sessionId, screen = navigationKey
+      // A search response can replace the Back handle while this screen stays mounted.
+      void runAction(() => navigationKey === screen ? navigationEventId : undefined, sessionId).catch(error => {
+        if (!disposed && active?.sessionId === sessionId && navigationKey === screen) setFeedback(String(error).slice(0, 512), 'alert')
+      })
+    } else void bridge.userRaycastClose().then(onClose).catch(error => { setFeedback(String(error).slice(0, 512), 'alert') })
   }
   const invokePrimaryAction = (event: KeyboardEvent): void => {
     const primary = rendered.querySelector<HTMLButtonElement>(`
