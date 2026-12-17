@@ -1,0 +1,190 @@
+{
+  "product": "666657eb81c387c78dd83363224f2e0513333841",
+  "revision": "72ab26a2d73b543c3685ede998fde15eac4c2350",
+  "start": "8270e79991a9cfebbcbf86cd3dd66faa5fb7cc19",
+  "branch": "main",
+  "reviewDate": "2026-12-18",
+  "zone": "Asia/Shanghai",
+  "findings": 21,
+  "subjects": [
+    {
+      "id": "tockteam-qwzg.10.4.5",
+      "title": "Mac Command Shortcuts",
+      "status": "The fallback warning, menu item and silent command have records. The signed menu timing check and the formal extended-display check are still open."
+    },
+    {
+      "id": "tockteam-qwzg.8.33",
+      "title": "Selected Text",
+      "status": "The helper worked under Codex. An ordinary Finder launch still needs to confirm which app macOS grants access to."
+    },
+    {
+      "id": "tockteam-qwzg.8.35",
+      "title": "Paste",
+      "status": "The controlled target received the text. Permission under a Finder launch needs a separate check."
+    },
+    {
+      "id": "tockteam-qwzg.8.34",
+      "title": "Finder Selection",
+      "status": "Keep all three reveal results and the combined selection. An in-flight Finder cancellation still needs native timing evidence."
+    },
+    {
+      "id": "tockteam-qwzg.8.13.9",
+      "title": "Installed Command Search",
+      "status": "The spoken fallback label and Down Arrow selection were verified in two sessions. Keep those results. The broader installed search checks still need current release evidence."
+    },
+    {
+      "id": "tockteam-qwzg.8.14.2",
+      "title": "Mac Menus",
+      "status": "The menu ownership check passed. The earlier slowdown still needs a timing measurement in the signed app with actual Mac menus."
+    },
+    {
+      "id": "tockteam-qwzg.8.2",
+      "title": "Preferences and Feedback",
+      "status": "The five previously named subchecks are closed, including the spoken field labels. Keep the wider feedback and accessibility checks separate until they have matching evidence."
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6",
+      "title": "Date Fields",
+      "status": "The layout and simulated keyboard checks pass. Clicking the small native calendar icon previously opened nothing. The second popup and its Escape behavior remain unverified."
+    },
+    {
+      "id": "tockteam-qwzg.8.9",
+      "title": "Actions and Callbacks",
+      "status": "Local tests cover failures, cleanup and ownership. The matching signed run must also cover native file and app actions."
+    },
+    {
+      "id": "tockteam-qwzg.6.6",
+      "title": "Linear Cleanup",
+      "status": "Simulated replies distinguish redirects, refusal and success. The original provider response is unavailable, so the original warning remains unexplained."
+    },
+    {
+      "id": "tockteam-qwzg.8.4",
+      "title": "Coverage Review",
+      "status": "All cited tests and historical record hashes match. The review still needs to reconcile the remaining native evidence with the frozen requirements."
+    },
+    {
+      "id": "tockteam-qwzg.7",
+      "title": "Installed Release",
+      "status": "The 27 historical records describe an earlier build. Current signed packages and platform checks are still needed."
+    },
+    {
+      "id": "tockteam-qwzg.8.5",
+      "title": "Overall Compatibility",
+      "status": "The final decision depends on the remaining native checks, source review and installed release evidence."
+    }
+  ],
+  "verified": {
+    "gallery": 153,
+    "captures": 306,
+    "comparisons": 151,
+    "changed": 146,
+    "contrastSamples": 20,
+    "broadCases": 7220,
+    "separate": 19,
+    "requirementCases": 250,
+    "groups": 37,
+    "clauses": 131,
+    "excluded": 3,
+    "archivedRecordsMatched": 104,
+    "priorSceneCount": 124,
+    "additional": 91,
+    "allCurrent": 7330,
+    "archivedHelperOnly": 26,
+    "historyCrosschecks": 11
+  },
+  "gates": {
+    "catalog": {
+      "failures": [],
+      "summary": {
+        "rows": 27,
+        "platforms": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "verified": 27
+      }
+    },
+    "docs": {
+      "failures": []
+    },
+    "workflow": {
+      "failures": []
+    },
+    "freshness": {
+      "failures": [
+        "installed evidence commit has later runtime changes"
+      ],
+      "logSha256": "a76270d11314e586210e793f26215539bbdff82ad9be3d9e55152cf54905ac0e"
+    },
+    "head": "72ab26a2d73b543c3685ede998fde15eac4c2350",
+    "refs": [
+      "a6326d274358413e613c62854c424cabd37b1063"
+    ],
+    "publication": {
+      "installedArtifact": false,
+      "signed": false,
+      "notarized": false,
+      "publicDistribution": false
+    },
+    "laterPaths": 1315,
+    "tests": {
+      "tests": 48,
+      "pass": 48,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "runs": [
+      {
+        "step": "catalog",
+        "command": [
+          "node",
+          "scripts/ueli/installed-evidence.mjs"
+        ],
+        "exitCode": 1,
+        "started": "2026-12-18T02:35:45+08:00",
+        "finished": "2026-12-18T02:35:45+08:00",
+        "logSha256": "a76270d11314e586210e793f26215539bbdff82ad9be3d9e55152cf54905ac0e"
+      },
+      {
+        "step": "release",
+        "command": [
+          "node",
+          "scripts/ueli/installed-evidence.mjs",
+          "--release"
+        ],
+        "exitCode": 1,
+        "started": "2026-12-18T02:35:45+08:00",
+        "finished": "2026-12-18T02:35:46+08:00",
+        "logSha256": "a76270d11314e586210e793f26215539bbdff82ad9be3d9e55152cf54905ac0e"
+      },
+      {
+        "step": "tests",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=2",
+          "--test-reporter=tap",
+          "tests/launcher-installed.test.ts",
+          "tests/installed-baseline-run.test.mjs",
+          "tests/release-workflow.test.ts"
+        ],
+        "exitCode": 0,
+        "started": "2026-12-18T02:35:46+08:00",
+        "finished": "2026-12-18T02:35:49+08:00",
+        "logSha256": "db22eb1de02b69d07c1abc45d0f462ffe98700c3bb898f4c09093f89330f2ad6"
+      }
+    ],
+    "cleanup": {
+      "at": "2026-12-18T02:35:49+08:00",
+      "idle": true,
+      "removed": true
+    }
+  },
+  "publicationReady": false,
+  "firstPartyAppLaunched": false,
+  "changedSettings": false,
+  "attendedObservationsRepeated": false
+}

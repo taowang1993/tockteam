@@ -1,0 +1,602 @@
+{
+  "source": "72ab26a2d73b543c3685ede998fde15eac4c2350",
+  "currentAdditionalFiles": {
+    "source": "72ab26a2d73b543c3685ede998fde15eac4c2350",
+    "groups": {
+      "contracts": [
+        "tests/desktop-caller-bridge.test.ts",
+        "tests/cli.test.ts",
+        "tests/permissions.test.ts",
+        "tests/data-root.test.ts"
+      ],
+      "settings": [
+        "tests/settings-title-case.test.ts",
+        "tests/shadcn-migration.test.ts",
+        "tests/right-panel-layout.test.ts",
+        "tests/tailwind-observer.test.ts"
+      ],
+      "policy": [
+        "tests/pi-verification-extension.test.ts",
+        "tests/pi-web-rules.test.ts"
+      ],
+      "keyboard": [
+        "tests/keyboard-session-launch-contract.test.ts",
+        "tests/keyboard-session-stage-wait.test.ts"
+      ],
+      "package": [
+        "tests/ueli-package-feasibility.test.ts",
+        "tests/desktop-package-notices.test.ts"
+      ],
+      "guarded": [
+        "tests/guarded-system.test.ts"
+      ]
+    },
+    "testFiles": {
+      "tests/desktop-caller-bridge.test.ts": "4e3b59fdb923a2d050b28c9d7a7f9258fe20f55884ecc7736cbe9ccbb4204108",
+      "tests/cli.test.ts": "036eb8e708028790bdff10aea7b3160edf8b90e82813738889be38f74204a77a",
+      "tests/permissions.test.ts": "f2657162bb4163a320f9cf54fdad880914220c837de5db27d498bf970a44b7b9",
+      "tests/data-root.test.ts": "d98e36156f0fefd2cb1f90f6e6890a1f0afb0f48d88bcbc7e43c33f37684dbdf",
+      "tests/settings-title-case.test.ts": "52e222a92679a8f53e9a33736a503fd6046f3f027d9b12926a4bad49b042b56c",
+      "tests/shadcn-migration.test.ts": "c9d26a666e9b907844dc63b7a6bad02a00a4322408af641bd2792adf8b9ceb20",
+      "tests/right-panel-layout.test.ts": "fa0a421d04a8f850ef3aa3aa66702e29a3386727ae62ab5188d339b9610111f7",
+      "tests/tailwind-observer.test.ts": "0c30f969b36ca529ed4bd089b09804c0492c0a2458a844a57919dadce31972f7",
+      "tests/pi-verification-extension.test.ts": "3563c828b4778465e5537092d1285e1cee275305991e58e15b75624bd177b19f",
+      "tests/pi-web-rules.test.ts": "001c7a346683a71923d3fd439c73e1fbe52856140574fa52af084ebd7b543c29",
+      "tests/keyboard-session-launch-contract.test.ts": "5b0b13f7f3a202bf48cd6cd2d4b012ac1e74df86f91e13fbf52b1ea84b1f0e6a",
+      "tests/keyboard-session-stage-wait.test.ts": "ca2fb49c9af098f974a3e7b4e7f44ddb32223b29bac40506d2a065d72c4236ca",
+      "tests/ueli-package-feasibility.test.ts": "6d12ccf4d82e7325d1d621f062ad4a615e4dd9f542d691a6737f9b549039dbae",
+      "tests/desktop-package-notices.test.ts": "5b4957d14f26e9c7cb44b7ff284dd7a437b14f0a841b5f6fdf59a0635541d010",
+      "tests/guarded-system.test.ts": "b37c1dfc441d3a5441b956c67e9ad0bc9220482118240356fcd0ffc12a1a2620"
+    },
+    "directoryObserverSha256": "203dfd636fe7b049ca4d203f3e8515f0064166f36b50fc3be15d62d2ce1e994c",
+    "results": {
+      "contracts": {
+        "command": [
+          "node",
+          "--experimental-strip-types",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "tests/desktop-caller-bridge.test.ts",
+          "tests/cli.test.ts",
+          "tests/permissions.test.ts",
+          "tests/data-root.test.ts"
+        ],
+        "begin": "2026-12-18T02:47:29+08:00",
+        "end": "2026-12-18T02:47:30+08:00",
+        "exit": 0,
+        "counts": {
+          "tests": 26,
+          "pass": 26,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "titles": [
+          "tockteam dispatches desktop, web, and TUI through one surface command",
+          "layered distributions list and reject unavailable surfaces",
+          "desktop launch keeps source and installed macOS paths distinct",
+          "macOS forwards arguments through a new process to the single-instance owner",
+          "desktop launch resolves paths with target platform semantics",
+          "Windows fallback launches the executable without command-shell parsing",
+          "packaged Windows launcher resolves the adjacent desktop executable",
+          "desktop migration keeps packaged and development legacy roots separate",
+          "legacy desktop state copies missing entries, keeps destination authority, and is retry-safe",
+          "explicit user data roots skip default legacy import",
+          "broken links fail closed without writing a completion marker",
+          "valid directory links remain usable after migration",
+          "overlapping source and destination roots fail closed",
+          "destination aliases into the source fail closed before creating a recursive copy",
+          "a rebased link with a destination conflict cannot mark migration complete",
+          "Desktop bootstrap migrates before picker, runtime, or persistence writes",
+          "isolated preload exposes only bounded TockTutor caller and dispatch methods",
+          "main issues caller authorization only after the trusted-main IPC guard",
+          "runtime and window teardown revoke caller leases on every owned lifecycle",
+          "every info and privileged IPC handler invokes the trusted-main guard",
+          "privileged IPC accepts only the live runtime main frame",
+          "allows only audio-only microphone requests from the live DSH main frame",
+          "allows clipboard writes from the live DSH main frame",
+          "normalizes valid origins and fails closed for invalid URLs",
+          "rejects clipboard reads and every non-DSH permission",
+          "rejects clipboard writes from untrusted frames and windows"
+        ],
+        "logSha256": "56ca2df8ce1490d105824cd6b84cbeec7b004ae232fcd69d7bda06f93b13370c"
+      },
+      "settings": {
+        "command": [
+          "node",
+          "--experimental-strip-types",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "tests/settings-title-case.test.ts",
+          "tests/shadcn-migration.test.ts",
+          "tests/right-panel-layout.test.ts",
+          "tests/tailwind-observer.test.ts"
+        ],
+        "begin": "2026-12-18T02:47:30+08:00",
+        "end": "2026-12-18T02:47:31+08:00",
+        "exit": 0,
+        "counts": {
+          "tests": 17,
+          "pass": 17,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "titles": [
+          "desktop shell rail switches between TockCoder and TockTutor",
+          "desktop titlebar matches Tockbot chrome and stays draggable",
+          "accent divider feedback belongs to note splits and the TockCoder right pane only",
+          "review, pinned summary, and embedded side tools keep distinct layouts",
+          "pinned settings copy changes only requested labels and is idempotent",
+          "unexpected or ambiguous upstream copy aborts before any files change",
+          "first-party settings use the requested title case",
+          "audited first-party labels use title case without changing sentence copy",
+          "full, quick, and Nix staging apply the settings copy patch",
+          "browser React controls use the shared shadcn source components",
+          "shared controls retain native semantics for parity migrations",
+          "settings, filters, and command search use shared interaction primitives",
+          "remaining browser placeholders and counters use shared presentation components",
+          "rich floating controls use shared popovers and tooltips",
+          "icon-only actions use shared tooltips instead of native titles",
+          "style observations are detached from the scanner and cannot change the stylesheet",
+          "a refused style observation stops the build instead of returning unrecorded CSS"
+        ],
+        "logSha256": "bfc75a64cef3a4421ec2742747bcddef8ed0b40ad843407a1287cc7f0d9510f0"
+      },
+      "policy": {
+        "command": [
+          "node",
+          "--experimental-strip-types",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "tests/pi-verification-extension.test.ts",
+          "tests/pi-web-rules.test.ts"
+        ],
+        "begin": "2026-12-18T02:47:31+08:00",
+        "end": "2026-12-18T02:47:31+08:00",
+        "exit": 0,
+        "counts": {
+          "tests": 4,
+          "pass": 4,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "titles": [
+          "blocks long-lived verification launches but permits bounded checks",
+          "blocks unsafe bash tool calls with a bounded alternative",
+          "Web rules cover current and future launcher UI files without matching unrelated paths",
+          "launcher prompts receive Web rules and discovered edits wait for rule delivery"
+        ],
+        "logSha256": "4b82efc6314044cd0c84e9df08a3300577df367dba2f5bf410c065dfa562647d"
+      },
+      "keyboard": {
+        "command": [
+          "node",
+          "--import",
+          "<directory observer>",
+          "--experimental-strip-types",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "tests/keyboard-session-launch-contract.test.ts",
+          "tests/keyboard-session-stage-wait.test.ts"
+        ],
+        "begin": "2026-12-18T02:47:31+08:00",
+        "end": "2026-12-18T02:47:32+08:00",
+        "exit": 0,
+        "counts": {
+          "tests": 20,
+          "pass": 20,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "titles": [
+          "keyboard session gets a dedicated foreground, preserved-HOME launch contract",
+          "the keyboard check opens only on the requested extended display",
+          "keyboard session refuses mode mixing, global inspection, and widened launch inputs",
+          "keyboard scene approval is exclusive and requires the disposable single-install host",
+          "the keyboard session opens the actual search result from the disposable profile",
+          "the saved picker choices cannot qualify missing search, Toast, confirmation, or date callbacks",
+          "the admitted Electron argv keeps mock keychain first and the new proof flag exact",
+          "keyboard session launch reaches only the owned spawn boundary with its dedicated marker",
+          "keyboard session reports each selection only after its visible result arrives",
+          "a changed staged keyboard command is refused when the operator returns",
+          "the actual gate waits through the existing deadline and passes the same prepared fixture to the one start call",
+          "denial never invokes the same start operation",
+          "closed at entry",
+          "interrupt",
+          "closed stdin at entry and an in-flight interrupt refuse before launch",
+          "wrong",
+          "deadline",
+          "deadline expiry and wrong challenge do not start the app",
+          "the old upfront-approved path uses the same start callback without waiting or revalidating",
+          "closing the live input stream or returning a negative answer leaves the app closed"
+        ],
+        "logSha256": "114c57ff894162c67710564e5b7ed5bb8e176bcb689576d20fa52ba7558be7f5"
+      },
+      "package": {
+        "command": [
+          "node",
+          "--experimental-strip-types",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "tests/ueli-package-feasibility.test.ts",
+          "tests/desktop-package-notices.test.ts"
+        ],
+        "begin": "2026-12-18T02:47:32+08:00",
+        "end": "2026-12-18T02:47:33+08:00",
+        "exit": 0,
+        "counts": {
+          "tests": 17,
+          "pass": 17,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "titles": [
+          "Desktop package retains root and user Raycast third-party notices",
+          "the foundation contract describes packaged TockLauncher assets without claiming public release",
+          "the contract preserves the current TockTeam identity and configured package formats",
+          "the Mac URL scheme contract preserves TockTutor and declares TockTeam command links",
+          "the feasibility audit accepts Builder protocol objects and arrays across global and Mac declarations",
+          "the feasibility audit keeps the TockTeam command scheme out of global platform declarations",
+          "the feasibility audit rejects Mac protocol omissions, duplicates, malformed declarations, and contract drift",
+          "the feasibility audit requires Mac-only protocol registration in Electron main",
+          "the feasibility audit rejects identity and resource drift",
+          "the feasibility audit rejects admitted Ueli-derived dependencies and launcher claims",
+          "the existing Markdown parser dependency is admitted at its exact version and remains part of the whole-package contract",
+          "the notice ledger keeps exact attribution for shipped launcher assets",
+          "the feasibility audit rejects mutated notice attribution",
+          "the feasibility audit rejects application identity leakage but permits provenance text",
+          "the feasibility audit rejects vendor references",
+          "the feasibility audit rejects launcher lockfile specifier, resolution, and snapshot drift",
+          "the release evidence distinguishes configured host targets from launcher publication"
+        ],
+        "logSha256": "352f4181b5433da837cd5387beb1f68f9211a1f6ec5593ccfd231252e53624d5"
+      },
+      "guarded": {
+        "command": [
+          "node",
+          "--experimental-strip-types",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "tests/guarded-system.test.ts"
+        ],
+        "begin": "2026-12-18T02:47:33+08:00",
+        "end": "2026-12-18T02:47:34+08:00",
+        "exit": 0,
+        "counts": {
+          "tests": 2,
+          "pass": 2,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "titles": [
+          "guarded system client is opt-in and fails closed on rejected, missing or malformed capability responses",
+          "real consumers use the capability and refuse cleanup or preview when it fails"
+        ],
+        "logSha256": "3190cc5190c551b1058ad88f290a1af8f265b57e3a9dd0103646a95ce128cacf"
+      }
+    },
+    "cleanup": {
+      "at": "2026-12-18T02:47:34+08:00",
+      "idle": true,
+      "removed": true
+    },
+    "keyboardCleanup": {
+      "tracked": 4,
+      "allAbsent": true,
+      "extraPaths": 0
+    },
+    "method": "Mock launch and keyboard fixtures, local package and notice checks, desktop settings and boundary tests. The directory observer in the keyboard command logged the four disposable roots and made no changes to launch arguments. Its target log was private. No installed application or physical keyboard was exercised."
+  },
+  "archivedTests": {
+    "source": "72ab26a2d73b543c3685ede998fde15eac4c2350",
+    "additionalFrom": "0b4f6a02409312b19ce2cda33fe1087aace079c9",
+    "files": {
+      "tests/launcher-command-shortcut-multiple.test.ts": "7b1aecbfd6a8b64f7ae29ee7b7bd263704920219b14651c768fe6b5f326d485f",
+      "tests/launcher-deb-recovery.test.ts": "31fab3e5d11a079c33cf807de9d3128930495da0d9d088f0f4225ca57a7a2aa0",
+      "tests/raycast-preference-interactions.test.ts": "0d5a76ec2507ae8c6ac110ee2382e3e14708d1be55d7386f6687cdfff8ee3696",
+      "scripts/raycast-preference-interactions.mjs": "91767a15edcb5555b775c76fbac50a7dc4359a5ed957354266c244a4f0001402"
+    },
+    "currentImports": {
+      "src/launcher-actions.ts": "f6eb80a45f97e4263a7af2934fe8cceb1de0b5e991838b4089eda9d30bf1d833",
+      "src/launcher-command-shortcut-intents.ts": "c792c5f6c1b2c969072c408fe367ae2c1134f4387ea86ba8b7f62b3c276ab381",
+      "src/launcher-command-shortcut-registrations.ts": "d9cc68c9c0c0e50471d72af51317472327e6844ea30876318dba08e3629e24b6",
+      "src/launcher-command-shortcut-contract.ts": "3d897fb67b84d672507bc33fb2f24516e9d07696d77010c1317d139c7260912f",
+      "src/launcher-command-shortcuts.ts": "74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c",
+      "src/user-raycast-launcher-search.ts": "4afa402847be70eef6f4261457c36754f1b11c79ef1533cfa5acb9ff83607234",
+      "scripts/launcher-installed-smoke.mjs": "aac71a45dc89628eb5fb0a367d3dfdb037f5577db5dbf6390882a1af16617dcb"
+    },
+    "counts": {
+      "currentCode": 5,
+      "historicalHarness": 26
+    },
+    "runs": [
+      {
+        "kind": "shortcuts",
+        "command": [
+          "node",
+          "--experimental-strip-types",
+          "--test",
+          "--test-reporter=tap",
+          "tests/launcher-command-shortcut-multiple.test.ts"
+        ],
+        "start": "2026-12-18T02:45:21+08:00",
+        "finish": "2026-12-18T02:45:22+08:00",
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "titles": [
+          "distinct saved shortcuts route to their own targets in one session"
+        ],
+        "logSha256": "5917e50f12bdc2a6b6c90dab71389da242c5e093ea0737f34b3ccad0fd94108c"
+      },
+      {
+        "kind": "recovery",
+        "command": [
+          "node",
+          "--experimental-strip-types",
+          "--test",
+          "--test-reporter=tap",
+          "tests/launcher-deb-recovery.test.ts"
+        ],
+        "start": "2026-12-18T02:45:22+08:00",
+        "finish": "2026-12-18T02:45:23+08:00",
+        "counts": {
+          "tests": 4,
+          "pass": 4,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "titles": [
+          "a failed prior install stops before attempting the candidate",
+          "candidate installation failure still restores the prior artifact without validating the candidate",
+          "preserves both failures when prior recovery install fails",
+          "preserves both failures when prior recovery validation fails"
+        ],
+        "logSha256": "dae7eb448ffe69268d7d31b15f64d60ca1cf3fad98c30724b2e927b5e4251faa"
+      },
+      {
+        "kind": "historical",
+        "command": [
+          "node",
+          "--experimental-strip-types",
+          "--test",
+          "--test-reporter=tap",
+          "tests/raycast-preference-interactions.test.ts"
+        ],
+        "start": "2026-12-18T02:45:23+08:00",
+        "finish": "2026-12-18T02:45:23+08:00",
+        "counts": {
+          "tests": 26,
+          "pass": 26,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "titles": [
+          "cancel is available only for one attached file sheet in the verified test app",
+          "the browser connection belongs to one local listener on the exact app process",
+          "direct focus is recorded separately when traversal misses a preference control",
+          "each preference command visits its field before activating Close Preferences",
+          "a cancelled fallback cannot consume an action or enter text",
+          "the argument stays separate from the search and only the target is activated",
+          "the selected window must be unique and have the exact installation route and port",
+          "the picker and the disabled installation remain distinct across an asynchronous read",
+          "a short caller is observed before the review finishes and a missing one fails",
+          "an untitled sheet still requires a verified file request and a unique Open and Cancel pair",
+          "the real Sidecar window replaces capture dimensions before waiting for input",
+          "a clipped page or inaccessible Close Preferences button cannot start the timer",
+          "timing out restores the evidence viewport and preserves the original failure",
+          "a ready document can still be moving onto Sidecar",
+          "a stationary primary window or a clipped launcher cannot authorize a check",
+          "loss of placement resets stability and cancellation stops polling",
+          "a complete pair carries forward only the observed closes for this package",
+          "one dialog, duplicate dialogs or different signed builds cannot skip the dialog step",
+          "missing focus, lost edits or incomplete callbacks prevent resumption",
+          "a disconnected iPad and an unfocused launcher do not consume the active input budget",
+          "lost focus, hidden windows and clipped windows have a bounded recovery wait",
+          "active input timeout and cancellation still stop a pending check",
+          "a cancelled draft may differ only in capitalization and keeps its exact spelling for save and readback",
+          "an unedited draft, a different selection or missing focus cannot pass Cancel",
+          "a verified Cancel and separate automated save allow search without granting a keyboard or speech pass",
+          "search resumption rejects unrelated builds, missing observations, changed settings and incomplete cleanup"
+        ],
+        "logSha256": "ad85b27583f13df2eae6087c20f19e36d6998861fc51f913e9ad61d3a8e880fd"
+      }
+    ],
+    "cleanup": {
+      "at": "2026-12-18T02:45:24+08:00",
+      "idle": true,
+      "removed": true
+    },
+    "method": "Each missing test was taken from the archived revision, byte for byte, and run in a disposable copy. The shortcut and Debian recovery tests import the current implementation. The other checks exercise only the archived preferences test helper with synthetic inputs. No registrations, installation or device interaction took place.",
+    "setup": "The reduced copy lacked the shared module for recovery. The first full copy stopped during setup because its tests directory already existed. The final run used the complete isolated source and unchanged archived tests."
+  },
+  "priorRecords": {
+    "records": {
+      "selected": {
+        "checkedAtCommit": "12511ede1efe4429481c11760c8f1c38b9e81670",
+        "report": ".beads/reports/2026-12-17-raycast-mac-selected-text-and-paste/report.md",
+        "reportSha256": "a80b77c90257c7620354ed684d3979e2f9b200e48e3235ce7ec1387a8f12158a",
+        "proof": ".beads/reports/2026-12-17-raycast-mac-selected-text-and-paste/proof.json",
+        "proofSha256": "2051da83b46a4175e9b731c723581835f35fd62d1e2b064e4a6c47fb72e4b877"
+      },
+      "finder": {
+        "checkedAtCommit": "73d8ec963b4efa5119469c2dec840d315165dad5",
+        "report": ".beads/reports/2026-12-16-raycast-finder-access/selection-complete.md",
+        "reportSha256": "c7bd941af0a0e65af04c234f3daf874a8cc3e37040d6b786b15dbc4f088e4ecf",
+        "proof": ".beads/reports/2026-12-16-raycast-finder-access/selection-complete.json",
+        "proofSha256": "47f3b1790fda10ceab3ad342f76938bf4caa764e199b2d12bfb2cf9c232986b3"
+      },
+      "down": {
+        "checkedAtCommit": "c0046e1ec8f58818b627904f9b11ddafe5a64828",
+        "report": ".beads/reports/2026-12-14-raycast-opendisplay-down-result/report.md",
+        "reportSha256": "934dc72d63fdb7683f879c51c7b360fb992aa1c2a54b6ba61bff41cba3528e97",
+        "proof": ".beads/reports/2026-12-14-raycast-opendisplay-down-result/proof.json",
+        "proofSha256": "ca8efb43a96dfeeec72a85e9e9e13667162ac00fd7ea2019b04171d3bbcf6b05"
+      },
+      "spoken": {
+        "checkedAtCommit": "c0046e1ec8f58818b627904f9b11ddafe5a64828",
+        "report": ".beads/reports/2026-12-14-raycast-opendisplay-search/report.md",
+        "reportSha256": "5bc6926a30a9f03a3d81a00e25ebe0715159b934acf1cf9ada708cd498cd4f57",
+        "proof": ".beads/reports/2026-12-14-raycast-opendisplay-search/proof.json",
+        "proofSha256": "5e8ddecd46a535b997384ab1b48e594cecdacfcb2bd550dfe6173d3d25f43bd0"
+      },
+      "calendar": {
+        "checkedAtCommit": "c0046e1ec8f58818b627904f9b11ddafe5a64828",
+        "report": ".beads/reports/2026-12-15-raycast-native-calendar-popover/report.md",
+        "reportSha256": "b6f9818a0a2166e51664823c0d0463eb618596485b311d0e3765d72b9dba9ee4",
+        "proof": ".beads/reports/2026-12-15-raycast-native-calendar-popover/proof.json",
+        "proofSha256": "e5cf0b0b240ac4d28334db0e148bcc56326511b0dc440ac409723133bd58e540"
+      },
+      "preferences": {
+        "checkedAtCommit": "c0046e1ec8f58818b627904f9b11ddafe5a64828",
+        "report": ".beads/reports/2026-12-15-raycast-preferences-complete/report.md",
+        "reportSha256": "904bfa0c4b11f4477178c69eac75c34815e32c69c75d4159829894b8263f466b",
+        "proof": ".beads/reports/2026-12-15-raycast-preferences-complete/proof.json",
+        "proofSha256": "df18771e663d41ecaa6eee135fdb3d39ab61ee86b168baa30d8ae646bf35ba6d"
+      },
+      "actions": {
+        "checkedAtCommit": "c0046e1ec8f58818b627904f9b11ddafe5a64828",
+        "report": ".beads/reports/2026-12-15-raycast-actions-keyboard-complete/report.md",
+        "reportSha256": "c94171acc5bbc58690628f0edb7fb2cb5b99a1ba2e60c0884dd2e1bcb4329b39",
+        "proof": ".beads/reports/2026-12-15-raycast-actions-keyboard-complete/proof.json",
+        "proofSha256": "7d6a67101a5d3292be476e7d2c019b868cfbd426916cfe3ba47cdf3cd3a72d3a"
+      },
+      "provider": {
+        "checkedAtCommit": "c0046e1ec8f58818b627904f9b11ddafe5a64828",
+        "report": ".beads/reports/2026-12-14-raycast-linear-cleanup/report.md",
+        "reportSha256": "cd039dfc66fd6067efd5ee3172a301f54e6755c7d3b35a8f8ba026fa967769f7",
+        "proof": ".beads/reports/2026-12-14-raycast-linear-cleanup/proof.json",
+        "proofSha256": "318d1f8d6accf812c36d1af298fe3689849478593ce3ee0570839b37f07d1a0c"
+      },
+      "recording": {
+        "checkedAtCommit": "8270e79991a9cfebbcbf86cd3dd66faa5fb7cc19",
+        "report": ".beads/reports/2026-12-17-raycast-mac-shortcut-conflict/report.md",
+        "reportSha256": "f50cc489d367bc6f936283c230f41c09a07f847c9611c131210a894f47cf1bdf",
+        "proof": ".beads/reports/2026-12-17-raycast-mac-shortcut-conflict/physical.json",
+        "proofSha256": "e5967d09d70b3f80a412470451944a406f74aac0ba225ab71266754026f1e2c5"
+      },
+      "warning": {
+        "checkedAtCommit": "8270e79991a9cfebbcbf86cd3dd66faa5fb7cc19",
+        "report": ".beads/reports/2026-12-17-raycast-mac-shortcut-fallback/report.md",
+        "reportSha256": "2ea32bd3bdc4939b40311661ba7d883cf9d02b7444acbd45e55700d351160efc",
+        "proof": ".beads/reports/2026-12-17-raycast-mac-shortcut-fallback/result.json",
+        "proofSha256": "ff88918b452715b0776e87f75b830c3e948cadc030f89330a3693fdbaac2ced0"
+      },
+      "ownership": {
+        "checkedAtCommit": "8270e79991a9cfebbcbf86cd3dd66faa5fb7cc19",
+        "report": ".beads/reports/2026-12-17-raycast-mac-shortcut-menu/report.md",
+        "reportSha256": "80da7a947575d81fae3102cd30905e59e45dd06977c95784cbae9003481a8d60",
+        "proof": ".beads/reports/2026-12-17-raycast-mac-shortcut-menu/result.json",
+        "proofSha256": "6f964c4a8e126fdfda81a27f5c267796e5fc0b37453abdccbf704c0aa8512fe8"
+      }
+    },
+    "scope": "These eleven historical report and proof pairs are cross-checks only. They are separate from the 104 catalog entries. Counts may overlap. None establishes current signed acceptance.",
+    "results": [
+      "The second Selected Text and Paste attempt completed one read and one paste. The first stopped before either operation. Launch from Finder was outside the test.",
+      "The Finder check reported Selection Matched for Chosen File.txt and Chosen Folder.",
+      "The same package has two search records. The click or tap supplied the spoken label. The later Down Arrow selection preserved the query without executing a command. Both had supervisor cleanup after the inner check failed.",
+      "The calendar check recorded the icon click without a second popover. There is no result for dismissing a second popup.",
+      "Preferences passed the functional checks. The supervisor verified cleanup after an inner check failed.",
+      "The final Actions Search run recorded the physical keyboard result and normal quit.",
+      "The original Linear warning has no confirmed cause. The offline analysis made no provider request.",
+      "Shortcut conflict recovery passed on the earlier build. The formal extended-display run remains open.",
+      "One failing shortcut showed one Command Could Not Run sheet with native notifications made unavailable. This covers that fallback only.",
+      "The menu handled one selection after the silent command. The operator reported the item label. The final title was not independently confirmed by the operator."
+    ]
+  },
+  "partialArtwork": {
+    "110": [
+      {
+        "passed": "List row recovers shared icons when the dark file lookup fails",
+        "batch": "ts06",
+        "logSha256": "b436019bf402538d55fae4c70789a60e22deebfcc6e151a9b0a39e4899b6ea48"
+      },
+      {
+        "passed": "Grid row recovers shared icons when the light file lookup fails",
+        "batch": "ts06",
+        "logSha256": "b436019bf402538d55fae4c70789a60e22deebfcc6e151a9b0a39e4899b6ea48"
+      },
+      {
+        "passed": "confirmation artwork follows a bundled dark variant and keeps an explicit fallback source",
+        "batch": "ts05",
+        "logSha256": "3006300f9e1ba0e41a4beabc9255371dcdb8341c69e13b80099d91727716451b"
+      },
+      {
+        "passed": "theme selection ignores the unused asset variant and keeps a valid primary when fallback is missing",
+        "batch": "ts05",
+        "logSha256": "3006300f9e1ba0e41a4beabc9255371dcdb8341c69e13b80099d91727716451b"
+      },
+      {
+        "passed": "selected primary and selected fallback both failing rejects the artwork",
+        "batch": "ts05",
+        "logSha256": "3006300f9e1ba0e41a4beabc9255371dcdb8341c69e13b80099d91727716451b"
+      }
+    ],
+    "111": [
+      {
+        "passed": "panel results keep action artwork, destructive styling and shortcut hints through appearance and filtering",
+        "batch": "ts05",
+        "logSha256": "3006300f9e1ba0e41a4beabc9255371dcdb8341c69e13b80099d91727716451b"
+      },
+      {
+        "passed": "Detail metadata icons repaint through all eight palettes while preserving focused controls and icon containers",
+        "batch": "ts07",
+        "logSha256": "3f90c11e85143e4e38a60c5e87f1549c63bd2b4599684385e7fccfcc11460aa9"
+      },
+      {
+        "passed": "form icons follow every palette and stale fallback decodes cannot repaint queries, pages, patches, reopen, or disposal",
+        "batch": "ts08",
+        "logSha256": "b2f43ca5badc8666532ede52e4df0dd0d3831090cb5d1962ebc5b3be0b499371"
+      },
+      {
+        "passed": "Grid accessory template and tint follow all eight palettes without replacing the focused tile or accessory",
+        "batch": "ts08",
+        "logSha256": "b2f43ca5badc8666532ede52e4df0dd0d3831090cb5d1962ebc5b3be0b499371"
+      }
+    ]
+  },
+  "withoutHistoricalScenes": [
+    80,
+    84,
+    105,
+    106,
+    108,
+    128,
+    130
+  ],
+  "counts": {
+    "broad": 7220,
+    "separate": 19,
+    "additionalCurrent": 86,
+    "additionalArchivedAgainstCurrent": 5,
+    "currentTotal": 7330,
+    "archivedHarnessOnly": 26
+  },
+  "scope": "Totals count passing test cases by test file and run. Excludes the 26 historical harness cases, repeated runs and repeated subsets. Artwork cases are examples from the broad suite. The catalog is unchanged."
+}

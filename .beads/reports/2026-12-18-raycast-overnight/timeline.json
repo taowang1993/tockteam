@@ -1,0 +1,3300 @@
+{
+  "start": "8270e79991a9cfebbcbf86cd3dd66faa5fb7cc19",
+  "finalSource": "666657eb81c387c78dd83363224f2e0513333841",
+  "fixtureSource": "0b4f6a02409312b19ce2cda33fe1087aace079c9",
+  "note": "Commands are relative to the isolated source tree. Some runs use subsets of the final changes or the original test shape. Earlier failures include build prerequisites and stale tests. Repeated tests are separate from the broad totals.",
+  "runs": [
+    {
+      "label": "shortcut-replay",
+      "started": "2026-12-18T00:05:50+08:00",
+      "finished": "2026-12-18T00:05:50+08:00",
+      "parentRevision": "8270e79991a9cfebbcbf86cd3dd66faa5fb7cc19",
+      "changedInputs": {
+        "tests/launcher-command-shortcut-multiple.test.ts": "7b1aecbfd6a8b64f7ae29ee7b7bd263704920219b14651c768fe6b5f326d485f",
+        "tests/launcher-command-shortcut-dialog.test.ts": "52b3abebcc246e4b505af96a95cab9331bfbdfc8f0cecc7f73237a3e2e71fa54"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/launcher-command-shortcut-dialog.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 5,
+        "pass": 2,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "a queued shortcut close leaves the replacement review open and runnable",
+        "a queued review close leaves an automatic shortcut in progress",
+        "a failed shortcut review moves focus from the disabled action to Cancel"
+      ],
+      "sha256": "5f1934754a28b0e21080e252d374fb0d390a977ebe114908a78d9d31d03ca144",
+      "stopped": true
+    },
+    {
+      "label": "shortcut-focus",
+      "started": "2026-12-18T00:09:10+08:00",
+      "finished": "2026-12-18T00:09:11+08:00",
+      "parentRevision": "8270e79991a9cfebbcbf86cd3dd66faa5fb7cc19",
+      "changedInputs": {
+        "launcher": "45f1ba5fd229bccbc63853d9b6b0e673899ef3c89aad9a235ae0aeb1f8467b17",
+        "test": "52b3abebcc246e4b505af96a95cab9331bfbdfc8f0cecc7f73237a3e2e71fa54"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/launcher-command-shortcut-dialog.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 5,
+        "pass": 4,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "a failed shortcut review moves focus from the disabled action to Cancel"
+      ],
+      "sha256": "e78bd3027ffff19d6da662b0ea88c74b941ce5b28a53e0e5e917fb1d322fa6f3",
+      "stopped": true
+    },
+    {
+      "label": "shortcut-green",
+      "started": "2026-12-18T00:09:20+08:00",
+      "finished": "2026-12-18T00:09:21+08:00",
+      "parentRevision": "8270e79991a9cfebbcbf86cd3dd66faa5fb7cc19",
+      "changedInputs": {
+        "launcher": "7e12754783feddadbcb8546f39b24423de20fcf25dd385270d0b8cdfcc062b8f",
+        "test": "52b3abebcc246e4b505af96a95cab9331bfbdfc8f0cecc7f73237a3e2e71fa54"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/launcher-command-shortcut-dialog.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "d8f437487d112aca7ac21ff83e646b29f7b5a74477bd8ed8fe999a1ffdbaf770",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "shortcut-integration",
+      "started": "2026-12-18T00:09:21+08:00",
+      "finished": "2026-12-18T00:09:31+08:00",
+      "parentRevision": "8270e79991a9cfebbcbf86cd3dd66faa5fb7cc19",
+      "changedInputs": {
+        "launcher": "7e12754783feddadbcb8546f39b24423de20fcf25dd385270d0b8cdfcc062b8f",
+        "test": "52b3abebcc246e4b505af96a95cab9331bfbdfc8f0cecc7f73237a3e2e71fa54"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-command-shortcut-contract.test.ts",
+        "tests/launcher-command-shortcut-dialog.test.ts",
+        "tests/launcher-command-shortcut-intent-lifecycle.test.ts",
+        "tests/launcher-command-shortcut-intents.test.ts",
+        "tests/launcher-command-shortcut-ipc.test.ts",
+        "tests/launcher-command-shortcut-main.test.ts",
+        "tests/launcher-command-shortcut-persistence.test.ts",
+        "tests/launcher-command-shortcut-preload.test.ts",
+        "tests/launcher-command-shortcut-recording-main.test.ts",
+        "tests/launcher-command-shortcut-recording-roundtrip.test.ts",
+        "tests/launcher-command-shortcut-recording.test.ts",
+        "tests/launcher-command-shortcut-registration-failures.test.ts",
+        "tests/launcher-command-shortcut-registrations.test.ts",
+        "tests/launcher-command-shortcut-roundtrip.test.ts",
+        "tests/launcher-command-shortcut-settings-lifecycle.test.ts",
+        "tests/launcher-command-shortcut-store.test.ts",
+        "tests/launcher-command-shortcuts.test.ts",
+        "tests/launcher-user-raycast-command-alias-renderer.test.ts",
+        "tests/launcher-user-raycast-command-shortcuts.test.ts",
+        "tests/launcher-user-raycast-command-visibility-renderer.test.ts",
+        "tests/launcher-user-raycast-extension-appearance.test.ts",
+        "tests/launcher-user-raycast-extension-visibility-renderer.test.ts",
+        "tests/launcher-user-raycast-launcher-visibility-renderer.test.ts",
+        "tests/launcher-user-raycast-saved-text-actions-renderer.test.ts",
+        "tests/launcher-user-raycast-shortcut-recording-lifecycle.test.ts",
+        "tests/launcher-user-raycast-shortcut-recording.test.ts",
+        "tests/user-raycast-command-shortcut-contract.test.ts",
+        "tests/user-raycast-command-shortcut-edit-roundtrip.test.ts",
+        "tests/user-raycast-command-shortcut-inputs.test.ts",
+        "tests/user-raycast-command-shortcut-ipc.test.ts",
+        "tests/user-raycast-command-shortcut-key.test.ts",
+        "tests/user-raycast-command-shortcut-main.test.ts",
+        "tests/user-raycast-command-shortcut-preload.test.ts",
+        "tests/user-raycast-command-shortcut-recording-contract.test.ts",
+        "tests/user-raycast-command-shortcut-recording-ipc.test.ts",
+        "tests/user-raycast-command-shortcut-recording-preload.test.ts",
+        "tests/user-raycast-command-shortcut-recording-selection.test.ts",
+        "tests/user-raycast-command-shortcut-recording-transport.test.ts",
+        "tests/user-raycast-command-shortcut-recording-wiring.test.ts",
+        "tests/user-raycast-command-shortcut-renderer.test.ts",
+        "tests/user-raycast-command-shortcut-selection.test.ts",
+        "tests/user-raycast-command-shortcut-state.test.ts",
+        "tests/user-raycast-command-shortcut-targets.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 277,
+        "pass": 277,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "a3a3ea309e9f7502d5eb6ba4c479330aa0153521def4ca87a1588c647c671b11",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "root-ime-red",
+      "started": "2026-12-18T00:22:12+08:00",
+      "finished": "2026-12-18T00:22:13+08:00",
+      "parentRevision": "03714e8cf2d7d119cdc8dad576461fa14c3103f0",
+      "changedInputs": {
+        "tests/launcher-installed-command-renderer.test.ts": "14732a3a56513986469e7ba401ee3c96fce72a5b632fb94f297dca416aaba255"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-installed-command-renderer.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 24,
+        "pass": 13,
+        "fail": 11,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "installed fallbacks search once after the input method commits the query",
+        "root search coalesces a pending refresh with the end of composition",
+        "a visible fallback receives only the committed query when clicked during composition",
+        "the primary pointer keeps a composing search from replacing its visible action"
+      ],
+      "sha256": "c43cf5550090d7dafadff8b2d6f66567328eac9735da30624825de971584161a",
+      "stopped": true
+    },
+    {
+      "label": "root-ime-green",
+      "started": "2026-12-18T00:22:27+08:00",
+      "finished": "2026-12-18T00:22:29+08:00",
+      "parentRevision": "03714e8cf2d7d119cdc8dad576461fa14c3103f0",
+      "changedInputs": {
+        "src/launcher.ts": "ccfdf7663ca3869340a0b156cc3aba6f0b8777979322b378e7c3f3b4d237fd28",
+        "tests/launcher-installed-command-renderer.test.ts": "14732a3a56513986469e7ba401ee3c96fce72a5b632fb94f297dca416aaba255"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-installed-command-renderer.test.ts",
+        "tests/launcher-command-inputs.test.ts",
+        "tests/launcher-command-fallback-store.test.ts",
+        "tests/launcher-command-fallbacks.test.ts",
+        "tests/launcher-fallback-persistence.test.ts",
+        "tests/launcher-fallback-results.test.ts",
+        "tests/launcher-refresh-now-renderer.test.ts",
+        "tests/launcher-root-refresh-renderer.test.ts",
+        "tests/launcher-renderer-invocation.test.ts",
+        "tests/launcher-command-shortcut-dialog.test.ts",
+        "tests/launcher-favorite-order-renderer.test.ts",
+        "tests/launcher-result-images-renderer.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 76,
+        "pass": 76,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "97751621f9c914d6855dc302c23fb9268d645fac379d1b584fd4a743cae297b6",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "c0999ec51cc0064eecd332f6c444a962efced778"
+    },
+    {
+      "label": "inputs-red",
+      "started": "2026-12-18T00:22:52+08:00",
+      "finished": "2026-12-18T00:22:54+08:00",
+      "parentRevision": "c0999ec51cc0064eecd332f6c444a962efced778",
+      "changedInputs": {
+        "tests/launcher-installed-command-renderer.test.ts": "49483dd0cecf9502c7b77d40d59b026a0c53c42e56299e6bb2b7355de28afc11"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-installed-command-renderer.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 32,
+        "pass": 26,
+        "fail": 6,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "an expired installed command reloads its inputs without running the selected action",
+        "an expired fallback reloads its form once and waits for a separate user submission",
+        "persistent command errors stop after one refresh and keep the command inactive",
+        "persistent fallback errors stop after one refresh and keep the command inactive",
+        "one command result offers a focusable retry that only reloads inputs",
+        "one fallback result offers a focusable retry that only reloads inputs"
+      ],
+      "sha256": "a86d18cf5164af5eb186d9832e036a44fc31a9f86b47080ff9571623455f407b",
+      "stopped": true
+    },
+    {
+      "label": "inputs-first",
+      "started": "2026-12-18T00:23:26+08:00",
+      "finished": "2026-12-18T00:23:27+08:00",
+      "parentRevision": "c0999ec51cc0064eecd332f6c444a962efced778",
+      "changedInputs": {
+        "src/launcher-command-inputs.ts": "79b595a40cb459d7959105f659440a55b5de16984c8e8f240755aadf037a9dd1",
+        "src/launcher.ts": "e0bec9cf76d1dc85dea6fcc865ac91cfd7f07bd7df163e70e50e9fe40b809db6",
+        "tests/launcher-installed-command-renderer.test.ts": "49483dd0cecf9502c7b77d40d59b026a0c53c42e56299e6bb2b7355de28afc11"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-installed-command-renderer.test.ts",
+        "tests/launcher-command-inputs.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 47,
+        "pass": 47,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "ad6d6841a8adb1ba6ffd7e006a2f83d639b7023194cdb26162c05aefd24d543e",
+      "stopped": true
+    },
+    {
+      "label": "inputs-bound-red",
+      "started": "2026-12-18T00:24:27+08:00",
+      "finished": "2026-12-18T00:24:29+08:00",
+      "parentRevision": "c0999ec51cc0064eecd332f6c444a962efced778",
+      "changedInputs": {
+        "src/launcher-command-inputs.ts": "79b595a40cb459d7959105f659440a55b5de16984c8e8f240755aadf037a9dd1",
+        "src/launcher.ts": "e0bec9cf76d1dc85dea6fcc865ac91cfd7f07bd7df163e70e50e9fe40b809db6",
+        "tests/launcher-installed-command-renderer.test.ts": "b49001242699010dc745c0c95efffeb7b1300fe6d37e763e91b00fe07077c474"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-installed-command-renderer.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 34,
+        "pass": 32,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "a retry cannot keep searching when the top result changes on every refresh",
+        "a new query gets its own retry even when the same result is still selected"
+      ],
+      "sha256": "fcf0f74b62c5067a505ca354d7de088396c710348c6b8ad446388c0315070876",
+      "stopped": true
+    },
+    {
+      "label": "inputs-bound-green",
+      "started": "2026-12-18T00:24:48+08:00",
+      "finished": "2026-12-18T00:24:51+08:00",
+      "parentRevision": "c0999ec51cc0064eecd332f6c444a962efced778",
+      "changedInputs": {
+        "src/launcher-command-inputs.ts": "c5432e184c7575c0d847a78ec76bf496a8cc22d90c3a29ccab459a82446c861e",
+        "src/launcher.ts": "43c4295516bef147fe49032ec5c13071dabbb450107b8a88e14bed08d7c03909",
+        "tests/launcher-installed-command-renderer.test.ts": "b49001242699010dc745c0c95efffeb7b1300fe6d37e763e91b00fe07077c474"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-installed-command-renderer.test.ts",
+        "tests/launcher-command-inputs.test.ts",
+        "tests/launcher-command-fallback-store.test.ts",
+        "tests/launcher-command-fallbacks.test.ts",
+        "tests/launcher-fallback-persistence.test.ts",
+        "tests/launcher-fallback-results.test.ts",
+        "tests/launcher-refresh-now-renderer.test.ts",
+        "tests/launcher-root-refresh-renderer.test.ts",
+        "tests/launcher-renderer-invocation.test.ts",
+        "tests/launcher-command-shortcut-dialog.test.ts",
+        "tests/launcher-favorite-order-renderer.test.ts",
+        "tests/launcher-result-images-renderer.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 86,
+        "pass": 86,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "801d6799f4171417b6da6f6fa00e894e7c4b66726a966bad00f876f12ee1ca4b",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 2,
+        "logSha256": "3de14c00a5e6ffab747911f6d907170482578ef79d4a6c8b7bfae836b491b061"
+      }
+    },
+    {
+      "label": "inputs-green",
+      "started": "2026-12-18T00:25:14+08:00",
+      "finished": "2026-12-18T00:25:16+08:00",
+      "parentRevision": "c0999ec51cc0064eecd332f6c444a962efced778",
+      "changedInputs": {
+        "src/launcher-command-inputs.ts": "c5432e184c7575c0d847a78ec76bf496a8cc22d90c3a29ccab459a82446c861e",
+        "src/launcher.ts": "43c4295516bef147fe49032ec5c13071dabbb450107b8a88e14bed08d7c03909",
+        "tests/launcher-installed-command-renderer.test.ts": "c3db8fc608587c875d9b08cbec4dbe9b2eec3041adbbaa62ec5eb0dcf6fe68ca"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-installed-command-renderer.test.ts",
+        "tests/launcher-command-inputs.test.ts",
+        "tests/launcher-command-fallback-store.test.ts",
+        "tests/launcher-command-fallbacks.test.ts",
+        "tests/launcher-fallback-persistence.test.ts",
+        "tests/launcher-fallback-results.test.ts",
+        "tests/launcher-refresh-now-renderer.test.ts",
+        "tests/launcher-root-refresh-renderer.test.ts",
+        "tests/launcher-renderer-invocation.test.ts",
+        "tests/launcher-command-shortcut-dialog.test.ts",
+        "tests/launcher-favorite-order-renderer.test.ts",
+        "tests/launcher-result-images-renderer.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 86,
+        "pass": 86,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "be3ee59ef93c693267ac2c490d1fbbaa4059c4fa5306fe5907817f4b87d26673",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "d948cb2c33e9436a02335b41e775b059171d0968"
+    },
+    {
+      "label": "search-controls",
+      "started": "2026-12-18T00:29:19+08:00",
+      "finished": "2026-12-18T00:29:23+08:00",
+      "parentRevision": "d948cb2c33e9436a02335b41e775b059171d0968",
+      "changedInputs": {
+        "plugins/skins/src/client/tailwind.css": "280edc9d4b88ea71e11a866a5adbe37cbaf37071c4b9519ecee837e1388705eb",
+        "src/launcher.html": "f45b1ff78be17a39362c3f69dc923851572e947ab015dab0964cf9baa64a8b92",
+        "src/launcher.ts": "9d5480a93710f10865b0dd2e3bc4ae725bf51b11efb4b4807c6ebd04d7e18497"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-installed-command-renderer.test.ts",
+        "tests/launcher-command-inputs.test.ts",
+        "tests/launcher-command-fallback-store.test.ts",
+        "tests/launcher-command-fallbacks.test.ts",
+        "tests/launcher-fallback-persistence.test.ts",
+        "tests/launcher-fallback-results.test.ts",
+        "tests/launcher-refresh-now-renderer.test.ts",
+        "tests/launcher-root-refresh-renderer.test.ts",
+        "tests/launcher-renderer-invocation.test.ts",
+        "tests/launcher-command-shortcut-dialog.test.ts",
+        "tests/launcher-favorite-order-renderer.test.ts",
+        "tests/launcher-result-images-renderer.test.ts",
+        "tests/launcher-control-styles.test.ts",
+        "tests/launcher-renderer-contract.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 109,
+        "pass": 109,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "9f3b19723ca87323c39d1248c73f53deb11e1e36b4e09d96247521633b365436",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "search-green",
+      "started": "2026-12-18T00:30:05+08:00",
+      "finished": "2026-12-18T00:30:08+08:00",
+      "parentRevision": "d948cb2c33e9436a02335b41e775b059171d0968",
+      "changedInputs": {
+        "plugins/skins/src/client/tailwind.css": "7457feedb0c3a5be2068862c5211e000882035b9c7430d0efc0891d4f0d5b83b",
+        "src/launcher.html": "f45b1ff78be17a39362c3f69dc923851572e947ab015dab0964cf9baa64a8b92",
+        "src/launcher.ts": "8edb01f8ccd2a2c7a96c4deebeaae69144bf577d5d98e087c1564efeb0670b72"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-installed-command-renderer.test.ts",
+        "tests/launcher-command-inputs.test.ts",
+        "tests/launcher-command-fallback-store.test.ts",
+        "tests/launcher-command-fallbacks.test.ts",
+        "tests/launcher-fallback-persistence.test.ts",
+        "tests/launcher-fallback-results.test.ts",
+        "tests/launcher-refresh-now-renderer.test.ts",
+        "tests/launcher-root-refresh-renderer.test.ts",
+        "tests/launcher-renderer-invocation.test.ts",
+        "tests/launcher-command-shortcut-dialog.test.ts",
+        "tests/launcher-favorite-order-renderer.test.ts",
+        "tests/launcher-result-images-renderer.test.ts",
+        "tests/launcher-control-styles.test.ts",
+        "tests/launcher-renderer-contract.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 109,
+        "pass": 109,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "679e156c97848f06434fa91a89e493bafa414a49dc55c5f963e945b5e70a6289",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "711dfc83e95adb51706efe4f3b5ad539fff0ec70"
+    },
+    {
+      "label": "date-parse-red",
+      "started": "2026-12-18T00:31:50+08:00",
+      "finished": "2026-12-18T00:31:51+08:00",
+      "parentRevision": "711dfc83e95adb51706efe4f3b5ad539fff0ec70",
+      "changedInputs": {
+        "tests/user-raycast-date-expression-renderer.test.ts": "775f02a856d8f4d777d5aa470c93d5ad9c19d787f521b8f14f710bd2fca55c88",
+        "tests/user-raycast-date-expression.test.ts": "8a762cfcb8fc3ab62b164ff605d0d31dbe87884e76732ad6354131293714b1c7"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-date-expression-renderer.test.ts",
+        "tests/user-raycast-date-expression.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 22,
+        "pass": 16,
+        "fail": 6,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "competing clocks stay editable without choosing a date in Form",
+        "competing clocks stay editable without choosing a date in PickDate",
+        "competing clocks cannot turn a time-only phrase into a day for date",
+        "competing clocks cannot overwrite a local timestamp for date",
+        "competing clocks cannot turn a time-only phrase into a day for date_time",
+        "competing clocks cannot overwrite a local timestamp for date_time"
+      ],
+      "sha256": "949e5a7d1070be06329c2de7245e19f1843ff46837ecf6deb19a7599ff2b57c5",
+      "stopped": true
+    },
+    {
+      "label": "date-parse-green",
+      "started": "2026-12-18T00:31:59+08:00",
+      "finished": "2026-12-18T00:32:02+08:00",
+      "parentRevision": "711dfc83e95adb51706efe4f3b5ad539fff0ec70",
+      "changedInputs": {
+        "src/user-raycast-date-expression.ts": "f5660de7779ff541dcb4cb2c3659e3eac67028710ac913913e04d8d17b43de7c",
+        "tests/user-raycast-date-expression-renderer.test.ts": "775f02a856d8f4d777d5aa470c93d5ad9c19d787f521b8f14f710bd2fca55c88",
+        "tests/user-raycast-date-expression.test.ts": "8a762cfcb8fc3ab62b164ff605d0d31dbe87884e76732ad6354131293714b1c7"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-date-controls-renderer.test.ts",
+        "tests/user-raycast-date-controls-runtime.test.ts",
+        "tests/user-raycast-date-expression-calendar.test.ts",
+        "tests/user-raycast-date-expression-renderer.test.ts",
+        "tests/user-raycast-date-expression-runtime.test.ts",
+        "tests/user-raycast-date-expression.test.ts",
+        "tests/user-raycast-date-suggestions.test.ts",
+        "tests/user-raycast-date.test.ts",
+        "tests/user-raycast-calendar-renderer.test.ts",
+        "tests/user-raycast-calendar.test.ts",
+        "tests/user-raycast-date-expression-calendar.test.ts",
+        "tests/user-raycast-pick-date-renderer.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 77,
+        "pass": 77,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "97c10e22dc2734789ab171b033603fbd81921a260fff80bf2ceb8606d282bfda",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "a0ed75e5f14d22a10c73bcb2adff9877e65a9e47"
+    },
+    {
+      "label": "calendar-red",
+      "started": "2026-12-18T00:32:57+08:00",
+      "finished": "2026-12-18T00:33:03+08:00",
+      "parentRevision": "a0ed75e5f14d22a10c73bcb2adff9877e65a9e47",
+      "changedInputs": {
+        "tests/launcher-installed-command-renderer.test.ts": "c899f7e4e54e5bb6c01f8cba425ec89035ba27713cd31a91fbdf7431d152f242",
+        "tests/user-raycast-calendar-renderer.test.ts": "6af3412b51536187d565df0dfe159a2d1b2ffd36500a45bbbebc2cdf0066d4d4",
+        "tests/user-raycast-date-controls-renderer.test.ts": "873ca696024292d0f38cca4d91469c7c846093499bfaec1887c68cc615cddd20",
+        "tests/user-raycast-date-expression-renderer.test.ts": "179a0b1a44129d3777874f12308d3cbd52ebe11511f4731ba081cc3825872307",
+        "tests/user-raycast-date-suggestions.test.ts": "69c46247d14cf4db16cc3ab80eba08145b81e865d01e3263e46bd48b246bd9bd",
+        "tests/user-raycast-pick-date-renderer.test.ts": "2142b1e569b2d0e954806400d00957f62bcae39e3afb129addcc4df0e597aafe"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-date-controls-renderer.test.ts",
+        "tests/user-raycast-date-controls-runtime.test.ts",
+        "tests/user-raycast-date-expression-calendar.test.ts",
+        "tests/user-raycast-date-expression-renderer.test.ts",
+        "tests/user-raycast-date-expression-runtime.test.ts",
+        "tests/user-raycast-date-expression.test.ts",
+        "tests/user-raycast-date-suggestions.test.ts",
+        "tests/user-raycast-date.test.ts",
+        "tests/user-raycast-calendar-renderer.test.ts",
+        "tests/user-raycast-calendar.test.ts",
+        "tests/user-raycast-date-expression-calendar.test.ts",
+        "tests/user-raycast-pick-date-renderer.test.ts",
+        "tests/launcher-installed-command-renderer.test.ts",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 166,
+        "pass": 140,
+        "fail": 26,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "holding Escape after closing the date calendar leaves the installed Form open",
+        "a Form keeps keyboard focus on the current PickDate action after its callback",
+        "settling a Form date action respects a changed action or newer focus",
+        "empty Calendar separates today and keyboard focus from selection in Form date",
+        "empty Calendar separates today and keyboard focus from selection in PickDate date",
+        "empty Calendar separates today and keyboard focus from selection in Form date_time",
+        "empty Calendar separates today and keyboard focus from selection in PickDate date_time",
+        "empty Calendar after clearing the current day removes only the selection",
+        "empty Calendar never selects an unavailable today while All Day is checked",
+        "Escape from the numeric date input closes only the Form calendar and restores the date field",
+        "Escape from the numeric date input closes the calendar before it cancels Pick Date",
+        "an empty All Day preference is local until a date is chosen and reset or date-only mode controls its availability",
+        "a Form can choose Tomorrow or No Date from an incomplete matching word",
+        "Form hides suggestions when composing Tab transfers focus to Calendar",
+        "PickDate hides suggestions when composing Tab transfers focus to Calendar",
+        "Form keeps date suggestions through a delayed focus scroll but closes them if the field moves",
+        "PickDate keeps date suggestions through a delayed focus scroll but closes them if the field moves",
+        "the closed date expression exposes its selected value without treating it as a draft",
+        "closing empty date suggestions restores the existing selection",
+        "the full date suggestions leave the field visible when the larger space is below",
+        "an open date suggestion list returns below the field after its allowed dates narrow",
+        "the calendar uses the larger space above the field in a short launcher",
+        "range feedback repositions the keyboard calendar as it grows and shrinks",
+        "Cancel discards a typed date draft when focus or pointer moves to the button",
+        "date action day mode has inclusive day bounds and Enter applies only a valid local draft"
+      ],
+      "sha256": "2c606a03313351ab18645af6f7f77806c03a61ddba5657cfc6f0751a98837a5d",
+      "stopped": true
+    },
+    {
+      "label": "choice-tab-red",
+      "started": "2026-12-18T00:33:40+08:00",
+      "finished": "2026-12-18T00:33:42+08:00",
+      "parentRevision": "a0ed75e5f14d22a10c73bcb2adff9877e65a9e47",
+      "changedInputs": {
+        "tests/launcher-installed-command-renderer.test.ts": "c899f7e4e54e5bb6c01f8cba425ec89035ba27713cd31a91fbdf7431d152f242",
+        "tests/user-raycast-calendar-renderer.test.ts": "6af3412b51536187d565df0dfe159a2d1b2ffd36500a45bbbebc2cdf0066d4d4",
+        "tests/user-raycast-date-controls-renderer.test.ts": "873ca696024292d0f38cca4d91469c7c846093499bfaec1887c68cc615cddd20",
+        "tests/user-raycast-date-expression-renderer.test.ts": "179a0b1a44129d3777874f12308d3cbd52ebe11511f4731ba081cc3825872307",
+        "tests/user-raycast-date-suggestions.test.ts": "69c46247d14cf4db16cc3ab80eba08145b81e865d01e3263e46bd48b246bd9bd",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts": "9e885c1a123f9f47821175887e9440c7f39368cf7ac20c5a519f92233a274270",
+        "tests/user-raycast-pick-date-renderer.test.ts": "2142b1e569b2d0e954806400d00957f62bcae39e3afb129addcc4df0e597aafe"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 42,
+        "pass": 33,
+        "fail": 9,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "closed tag search distinguishes insertText after dismissal before compositionend",
+        "closed tag search distinguishes insertFromPaste after dismissal before compositionend",
+        "closed tag search distinguishes insertCompositionText after dismissal before compositionend",
+        "closed tag search distinguishes insertText after dismissal after compositionend",
+        "closed tag search distinguishes insertFromPaste after dismissal after compositionend",
+        "closed tag search distinguishes insertCompositionText after dismissal after compositionend",
+        "composing Tab dismisses Colors when Chromium moves focus to its trigger",
+        "composing Tab dismisses Colors when Chromium moves focus to its chip",
+        "composing Tab dismisses Language when Chromium moves focus to its trigger"
+      ],
+      "sha256": "f912252289cb402cd356f58473a2ab5d813dfef8ee792fdba26efaa5befae175",
+      "stopped": true
+    },
+    {
+      "label": "calendar-green",
+      "started": "2026-12-18T00:33:58+08:00",
+      "finished": "2026-12-18T00:34:04+08:00",
+      "parentRevision": "a0ed75e5f14d22a10c73bcb2adff9877e65a9e47",
+      "changedInputs": {
+        "src/launcher-user-raycast-fields.ts": "66ce96695f53a7b75a453ed0743a1cc27a41af90d299a38dc66dadd9fecb5939",
+        "src/launcher.ts": "ea759f0648ca158bec210db7b1dd37d30cdd42e1c0931035fcb25975ca81ae13",
+        "src/user-raycast-calendar-renderer.ts": "129d748c7a692e3d139f0f1a819fb37b653d8dacbd268ea207e99f81023cf266",
+        "src/user-raycast-date-renderer.ts": "6c3f02cb746e19ba6716a2c88ec0faccff497319158ae3c0e1f4bc5fb7d36e45",
+        "src/user-raycast-field-popup.ts": "6d84c832aafd197edd0d08a9b2ac8e756bf1a32cb5e111a7b548baeaf71844b4",
+        "src/user-raycast-renderer.ts": "a559a01970186f4790047d69ddce56ea80755756d0b6fd4ab29606a899d4dc32",
+        "tests/launcher-installed-command-renderer.test.ts": "c899f7e4e54e5bb6c01f8cba425ec89035ba27713cd31a91fbdf7431d152f242",
+        "tests/user-raycast-calendar-renderer.test.ts": "6af3412b51536187d565df0dfe159a2d1b2ffd36500a45bbbebc2cdf0066d4d4",
+        "tests/user-raycast-date-controls-renderer.test.ts": "873ca696024292d0f38cca4d91469c7c846093499bfaec1887c68cc615cddd20",
+        "tests/user-raycast-date-expression-renderer.test.ts": "179a0b1a44129d3777874f12308d3cbd52ebe11511f4731ba081cc3825872307",
+        "tests/user-raycast-date-suggestions.test.ts": "69c46247d14cf4db16cc3ab80eba08145b81e865d01e3263e46bd48b246bd9bd",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts": "9e885c1a123f9f47821175887e9440c7f39368cf7ac20c5a519f92233a274270",
+        "tests/user-raycast-pick-date-renderer.test.ts": "2142b1e569b2d0e954806400d00957f62bcae39e3afb129addcc4df0e597aafe"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-date-controls-renderer.test.ts",
+        "tests/user-raycast-date-controls-runtime.test.ts",
+        "tests/user-raycast-date-expression-calendar.test.ts",
+        "tests/user-raycast-date-expression-renderer.test.ts",
+        "tests/user-raycast-date-expression-runtime.test.ts",
+        "tests/user-raycast-date-expression.test.ts",
+        "tests/user-raycast-date-suggestions.test.ts",
+        "tests/user-raycast-date.test.ts",
+        "tests/user-raycast-calendar-renderer.test.ts",
+        "tests/user-raycast-calendar.test.ts",
+        "tests/user-raycast-date-expression-calendar.test.ts",
+        "tests/user-raycast-pick-date-renderer.test.ts",
+        "tests/launcher-installed-command-renderer.test.ts",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "tests/user-raycast-form-date-reset.test.ts",
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 208,
+        "pass": 208,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "f1b635a3d280334da897e315e2eaad0dbfe7fc59c0a7dfca2687085da97dbd03",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "field-layout",
+      "started": "2026-12-18T00:35:32+08:00",
+      "finished": "2026-12-18T00:35:41+08:00",
+      "parentRevision": "a0ed75e5f14d22a10c73bcb2adff9877e65a9e47",
+      "changedInputs": {
+        "plugins/skins/src/client/tailwind.css": "571af84ea11156b4750c0fb97da59bcc2da5f956e6760d9efb9e43dee9d50a18",
+        "src/launcher-user-raycast-fields.ts": "66ce96695f53a7b75a453ed0743a1cc27a41af90d299a38dc66dadd9fecb5939",
+        "src/launcher.ts": "ea759f0648ca158bec210db7b1dd37d30cdd42e1c0931035fcb25975ca81ae13",
+        "src/user-raycast-calendar-renderer.ts": "129d748c7a692e3d139f0f1a819fb37b653d8dacbd268ea207e99f81023cf266",
+        "src/user-raycast-date-renderer.ts": "6c3f02cb746e19ba6716a2c88ec0faccff497319158ae3c0e1f4bc5fb7d36e45",
+        "src/user-raycast-field-popup.ts": "6d84c832aafd197edd0d08a9b2ac8e756bf1a32cb5e111a7b548baeaf71844b4",
+        "src/user-raycast-renderer.ts": "427336a1a751036278908c6e6680b38fce0053f7fadcab3e22c732c924bee522",
+        "tests/launcher-installed-command-renderer.test.ts": "c899f7e4e54e5bb6c01f8cba425ec89035ba27713cd31a91fbdf7431d152f242",
+        "tests/user-raycast-calendar-renderer.test.ts": "6af3412b51536187d565df0dfe159a2d1b2ffd36500a45bbbebc2cdf0066d4d4",
+        "tests/user-raycast-date-controls-renderer.test.ts": "873ca696024292d0f38cca4d91469c7c846093499bfaec1887c68cc615cddd20",
+        "tests/user-raycast-date-expression-renderer.test.ts": "179a0b1a44129d3777874f12308d3cbd52ebe11511f4731ba081cc3825872307",
+        "tests/user-raycast-date-suggestions.test.ts": "69c46247d14cf4db16cc3ab80eba08145b81e865d01e3263e46bd48b246bd9bd",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts": "9e885c1a123f9f47821175887e9440c7f39368cf7ac20c5a519f92233a274270",
+        "tests/user-raycast-pick-date-renderer.test.ts": "2142b1e569b2d0e954806400d00957f62bcae39e3afb129addcc4df0e597aafe"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-date-controls-renderer.test.ts",
+        "tests/user-raycast-date-controls-runtime.test.ts",
+        "tests/user-raycast-date-expression-calendar.test.ts",
+        "tests/user-raycast-date-expression-renderer.test.ts",
+        "tests/user-raycast-date-expression-runtime.test.ts",
+        "tests/user-raycast-date-expression.test.ts",
+        "tests/user-raycast-date-suggestions.test.ts",
+        "tests/user-raycast-date.test.ts",
+        "tests/user-raycast-calendar-renderer.test.ts",
+        "tests/user-raycast-calendar.test.ts",
+        "tests/user-raycast-date-expression-calendar.test.ts",
+        "tests/user-raycast-pick-date-renderer.test.ts",
+        "tests/launcher-installed-command-renderer.test.ts",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts",
+        "tests/user-raycast-form-date-reset.test.ts",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-detail-renderer.test.ts",
+        "tests/user-raycast-detail-images-renderer.test.ts",
+        "tests/user-raycast-detail-link-renderer.test.ts",
+        "tests/user-raycast-form-renderer.test.ts",
+        "tests/user-raycast-form-files-renderer.test.ts",
+        "tests/user-raycast-form-date-renderer.test.ts",
+        "tests/user-raycast-grid-accessory-renderer.test.ts",
+        "tests/user-raycast-list-accessory-renderer.test.ts",
+        "tests/launcher-control-styles.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 311,
+        "pass": 311,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "14fd2573fb13d732f56884ed97db434aea8b0af4b87daa70e63897aebab3f9a1",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "47bf9b1cc13e9c07651262b7f1c0ee654217c732"
+    },
+    {
+      "label": "preference-red",
+      "started": "2026-12-18T00:36:22+08:00",
+      "finished": "2026-12-18T00:36:23+08:00",
+      "parentRevision": "47bf9b1cc13e9c07651262b7f1c0ee654217c732",
+      "changedInputs": {
+        "tests/user-raycast-preferences-dialog.test.ts": "05f219d17c00a1e08bd7d8a5299dfe4ab121f807524d746da20064d0bde7f723",
+        "tests/user-raycast-preferences-renderer.test.ts": "62410cac1ac5a2f67c41f5b7d1b48b294c88748b7c66afe9218d5f9aa8655339"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-preferences-dialog.test.ts",
+        "tests/user-raycast-preferences-renderer.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 53,
+        "pass": 32,
+        "fail": 21,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "a queued native close event cannot dismiss the replacement editor",
+        "caller focus falls back when the opener is body",
+        "caller focus falls back when the opener is disabled",
+        "caller focus falls back when the opener is fieldset",
+        "caller focus falls back when the opener is hidden",
+        "caller focus falls back when the opener is inert",
+        "caller focus falls back when the opener is aria-hidden",
+        "caller focus falls back when the opener is unfocusable",
+        "caller focus falls back when native close restores an aria-hidden opener",
+        "caller focus falls back when native close restores an aria-hidden ancestor",
+        "caller focus stays on a new control that received focus during native close",
+        "caller focus belongs to a replacement opened during the previous close event",
+        "preference submission preserves the draft for shortcut state cancelled",
+        "preference submission preserves the draft for shortcut state repeat",
+        "preference submission preserves the draft for shortcut state keyCode 229",
+        "preference submission preserves the draft for shortcut state AltGraph",
+        "preference submission preserves the draft for shortcut state marked text",
+        "preference submission leaves edits untouched on submit when cancelled",
+        "preference submission leaves edits untouched on submit when composing",
+        "preference submission ignores the old submit handler after a successful save",
+        "preference submission ignores the old shortcut handler after a successful save"
+      ],
+      "sha256": "2c9f05ad77921713557d8001760c866906f950856ea0631912543299ac371d28",
+      "stopped": true
+    },
+    {
+      "label": "preference-green",
+      "started": "2026-12-18T00:36:32+08:00",
+      "finished": "2026-12-18T00:36:35+08:00",
+      "parentRevision": "47bf9b1cc13e9c07651262b7f1c0ee654217c732",
+      "changedInputs": {
+        "src/launcher-user-raycast-preferences.ts": "707ca0a585e50fc5ec0d84b12d2b236e54fbb0f7e14627391dd3179fd2adec19",
+        "tests/user-raycast-preferences-dialog.test.ts": "05f219d17c00a1e08bd7d8a5299dfe4ab121f807524d746da20064d0bde7f723",
+        "tests/user-raycast-preferences-renderer.test.ts": "62410cac1ac5a2f67c41f5b7d1b48b294c88748b7c66afe9218d5f9aa8655339"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-preferences-dialog.test.ts",
+        "tests/user-raycast-preferences-renderer.test.ts",
+        "tests/launcher-installed-command-renderer.test.ts",
+        "tests/launcher-command-shortcut-dialog.test.ts",
+        "tests/launcher-control-styles.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 97,
+        "pass": 97,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "b4b7c0491a407025832a138b8fe0acd1b502a6adfa5bf3a2ac4b3095102521cb",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "51f8a9aa2f8a942314ff00da5f2ed1594032b1d2"
+    },
+    {
+      "label": "notices-red",
+      "started": "2026-12-18T00:38:27+08:00",
+      "finished": "2026-12-18T00:38:28+08:00",
+      "parentRevision": "51f8a9aa2f8a942314ff00da5f2ed1594032b1d2",
+      "changedInputs": {
+        "tests/launcher-control-styles.test.ts": "8cb8351dc5a68c81d65d95203d492ea7e06314a8a63417d7155644554a390ded",
+        "tests/user-raycast-form-navigation.test.ts": "dec31d4214485d82dd9787cf6367e1d9d4c6ac561b892945fbd5233c17012662"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-control-styles.test.ts",
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 15,
+        "pass": 13,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "the packaged stylesheet includes the preferences dialog and its overlay color",
+        "Tab from a Form reaches the current notification actions and wraps again after dismissal"
+      ],
+      "sha256": "3f6031d95f1c6b8dd50f4fa83d75cbd8c7dcd44e66e989e115d2369aba7a27fb",
+      "stopped": true
+    },
+    {
+      "label": "notices-green",
+      "started": "2026-12-18T00:38:38+08:00",
+      "finished": "2026-12-18T00:38:40+08:00",
+      "parentRevision": "51f8a9aa2f8a942314ff00da5f2ed1594032b1d2",
+      "changedInputs": {
+        "scripts/build.mjs": "abc6214a932e897082c90b67483fe9e71e5dc5404aa2a716b2936044b14cb229",
+        "src/launcher.ts": "cf4f977c98973b1c87cd2dc0a446986975874129aadf032492abb8271f30168b",
+        "src/user-raycast-renderer.ts": "0bde5a97a66c46e965cb29388f880b238a8c17b18e55d09feaa17dafc8bbc6a1",
+        "src/user-raycast-toast-renderer.ts": "ce35324d4a5ef4eae237abf676bbc79cc2ceae619f96a22912230dc8c81513bc",
+        "tests/launcher-control-styles.test.ts": "8cb8351dc5a68c81d65d95203d492ea7e06314a8a63417d7155644554a390ded",
+        "tests/user-raycast-form-navigation.test.ts": "dec31d4214485d82dd9787cf6367e1d9d4c6ac561b892945fbd5233c17012662"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-control-styles.test.ts",
+        "tests/user-raycast-form-navigation.test.ts",
+        "tests/user-raycast-toast-expiry-renderer.test.ts",
+        "tests/user-raycast-toast-expiry-styles.test.ts",
+        "tests/user-raycast-toast-retirement-renderer.test.ts",
+        "tests/user-raycast-toast-renderer.test.ts",
+        "tests/launcher-installed-command-renderer.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 87,
+        "pass": 87,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "36b004814a7e5edebef073098099c614dec33b721ce062c9066879bb4a2be9d9",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "0e73620add283e7c15adee1e7a3add1a697f59d8"
+    },
+    {
+      "label": "alert-red",
+      "started": "2026-12-18T00:39:15+08:00",
+      "finished": "2026-12-18T00:39:15+08:00",
+      "parentRevision": "0e73620add283e7c15adee1e7a3add1a697f59d8",
+      "changedInputs": {
+        "tests/user-raycast-alert-document.test.ts": "f61d4ad4e8240ae88515c7cc7982bd38bfce9fa01ccc4791db0333cbad8bed1b"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-alert-document.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 10,
+        "pass": 9,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "only an overflowing message joins the alert tab order and can be read before choosing"
+      ],
+      "sha256": "ca621120b98b5beb27fc5ec3ebc454378bba01af07cfd6adc66164806029c8c5",
+      "stopped": true
+    },
+    {
+      "label": "alert-green",
+      "started": "2026-12-18T00:39:24+08:00",
+      "finished": "2026-12-18T00:39:24+08:00",
+      "parentRevision": "0e73620add283e7c15adee1e7a3add1a697f59d8",
+      "changedInputs": {
+        "src/user-raycast-alert-document.ts": "cf41cbe8d9c9df40c43b9f534287fcd6eb6cc42f37ee47c2a04dccd86e264af2",
+        "src/user-raycast-alert-renderer.ts": "dd810b0ebb56ca67f9c67119be657d5f0a03990da42330318fddd86d2a438fc3",
+        "tests/user-raycast-alert-document.test.ts": "f61d4ad4e8240ae88515c7cc7982bd38bfce9fa01ccc4791db0333cbad8bed1b"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-alert-document.test.ts",
+        "tests/user-raycast-alert-session.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 31,
+        "pass": 31,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "a2d6c286495a8f8eeeb6fdb79bcc3dd8f24826531a008230a29019d65ae15435",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "9ef0b0e74884ca0e2acc36ee80d22990f3024342"
+    },
+    {
+      "label": "local-tool-red",
+      "started": "2026-12-18T00:40:28+08:00",
+      "finished": "2026-12-18T00:40:28+08:00",
+      "parentRevision": "9ef0b0e74884ca0e2acc36ee80d22990f3024342",
+      "changedInputs": {
+        "tests/launcher-local-tools.test.ts": "a85174bd115650aaa20201018393e5ee5392e1e8d391ca9b2a41282ad148b6d8"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-local-tools.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 7,
+        "pass": 5,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "Base64Conversion announces one error, clears stale output and recovers on the next edit",
+        "RowlandTextEditor announces one error, clears stale output and recovers on the next edit"
+      ],
+      "sha256": "6b3ca467e07fbf055d8d970d680a8771f98a08185698ff58d02d61bc54fc68b9",
+      "stopped": true
+    },
+    {
+      "label": "local-tool-green",
+      "started": "2026-12-18T00:40:45+08:00",
+      "finished": "2026-12-18T00:40:46+08:00",
+      "parentRevision": "9ef0b0e74884ca0e2acc36ee80d22990f3024342",
+      "changedInputs": {
+        "src/launcher-local-tools.ts": "5e08a10c659fc5043f90226fe3ac9dec1e91608bf3fd4da8bd2481ea0180b947",
+        "src/launcher-theme.ts": "3ad4c0e3d8b1f56ffb72cfcd3c6d115eb0230ca321878874cb5c6c2d1bbb482e",
+        "tests/launcher-local-tools.test.ts": "8cb8f2a68b65e5d6b8ede3bcc47d119df9165f8e9d24909be0297bf548b565c9"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-local-tools.test.ts",
+        "tests/launcher-renderer-contract.test.ts",
+        "tests/launcher-control-styles.test.ts",
+        "tests/user-raycast-alert-document.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 40,
+        "pass": 40,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "bbd6fddb5fd3a6706a6a52818858b99be89247897dceca1145926722456a0a33",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 2,
+        "logSha256": "df49d23e6313d1ba758904edf321b3e9270e433d3c11cda545a2f00f6cea4f48"
+      }
+    },
+    {
+      "label": "tools-ok",
+      "started": "2026-12-18T00:41:32+08:00",
+      "finished": "2026-12-18T00:41:34+08:00",
+      "parentRevision": "9ef0b0e74884ca0e2acc36ee80d22990f3024342",
+      "changedInputs": {
+        "src/launcher-local-tools.ts": "5e08a10c659fc5043f90226fe3ac9dec1e91608bf3fd4da8bd2481ea0180b947",
+        "src/launcher-theme.ts": "3ad4c0e3d8b1f56ffb72cfcd3c6d115eb0230ca321878874cb5c6c2d1bbb482e",
+        "tests/launcher-local-tools.test.ts": "bca27ac4925d656f51919212ee8a1e52ed2cfad9cbd4584843356d9d508326c2"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-local-tools.test.ts",
+        "tests/launcher-renderer-contract.test.ts",
+        "tests/launcher-control-styles.test.ts",
+        "tests/user-raycast-alert-document.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 40,
+        "pass": 38,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "Base64Conversion announces one error, clears stale output and recovers on the next edit",
+        "RowlandTextEditor announces one error, clears stale output and recovers on the next edit"
+      ],
+      "sha256": "6c9dcdd9570f0261ea8c2f43fd586ab7af3b2f58c2ac36f1658b2417098d321e",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "tools-final",
+      "started": "2026-12-18T00:41:52+08:00",
+      "finished": "2026-12-18T00:41:53+08:00",
+      "parentRevision": "9ef0b0e74884ca0e2acc36ee80d22990f3024342",
+      "changedInputs": {
+        "src/launcher-local-tools.ts": "5e08a10c659fc5043f90226fe3ac9dec1e91608bf3fd4da8bd2481ea0180b947",
+        "src/launcher-theme.ts": "3ad4c0e3d8b1f56ffb72cfcd3c6d115eb0230ca321878874cb5c6c2d1bbb482e",
+        "tests/launcher-local-tools.test.ts": "8489158f2c20d4d2c722a196a35358248783ed4b5bff80b49ed09abd7a06ed64"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-local-tools.test.ts",
+        "tests/launcher-renderer-contract.test.ts",
+        "tests/launcher-control-styles.test.ts",
+        "tests/user-raycast-alert-document.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 40,
+        "pass": 40,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "633b343932a50f58806c5c48d19d84ffb2f7265a41e6bdd820e04369bd65fc25",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "6c84a7d6baa950b72258d1f15343d530673f21d7"
+    },
+    {
+      "label": "actions-red",
+      "started": "2026-12-18T00:42:15+08:00",
+      "finished": "2026-12-18T00:42:18+08:00",
+      "parentRevision": "6c84a7d6baa950b72258d1f15343d530673f21d7",
+      "changedInputs": {
+        "tests/user-raycast-action-panel-boundaries.test.ts": "3ecba1e4bb816f10edb437acaa1a23cc1768e8008363d3f69b3a53fbc40b6c77",
+        "tests/user-raycast-action-panel-submenus.test.ts": "9f465607a90dd6c7515dba61216d620b2a9ead4004fa2254034704e964008b94"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-submenus.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 31,
+        "pass": 20,
+        "fail": 11,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "an action update preserves marked search text and uses the current action when composition commits",
+        "removing the focused action from a submenu without search returns focus to Back",
+        "dynamic submenu lets ArrowDown enter newly loaded choices from Back",
+        "dynamic submenu lets ArrowUp enter newly loaded choices from Back",
+        "dynamic submenu returns focus to Back when an update hides its active search",
+        "dynamic submenu discards a hidden query so one Escape returns to the parent",
+        "dynamic submenu cancels a queued query when search disappears and returns",
+        "dynamic submenu ignores pointer movement from a retired result",
+        "dynamic submenu keeps a visible local filter but retires a removed search callback",
+        "clearing a parent filter keeps the selected action on the restored submenu button",
+        "moving the pointer past a keyboard focused option leaves the Return target selected"
+      ],
+      "sha256": "ae750ba996273e32efa56ca8d35aa2a9ca050d99d84af2a74445a6b945a4373d",
+      "stopped": true
+    },
+    {
+      "label": "actions-green",
+      "started": "2026-12-18T00:42:32+08:00",
+      "finished": "2026-12-18T00:42:35+08:00",
+      "parentRevision": "6c84a7d6baa950b72258d1f15343d530673f21d7",
+      "changedInputs": {
+        "src/user-raycast-action-panel.ts": "f34887d7bbe411ab5c5ff03f0a5012a0cf82c9eee394f4bb3ed683786be8ad22",
+        "tests/user-raycast-action-panel-boundaries.test.ts": "3ecba1e4bb816f10edb437acaa1a23cc1768e8008363d3f69b3a53fbc40b6c77",
+        "tests/user-raycast-action-panel-submenus.test.ts": "9f465607a90dd6c7515dba61216d620b2a9ead4004fa2254034704e964008b94"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-submenus.test.ts",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-calendar-renderer.test.ts",
+        "tests/user-raycast-form-navigation.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 92,
+        "pass": 92,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "a84dbf1cd1a7b225030624b07de51c84cebe7e8afdea3f941f3e7395d9762690",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "b5c1b9d5055c060606f028f5d881527865cca21d"
+    },
+    {
+      "label": "action-ownership-red",
+      "started": "2026-12-18T00:43:17+08:00",
+      "finished": "2026-12-18T00:43:18+08:00",
+      "parentRevision": "b5c1b9d5055c060606f028f5d881527865cca21d",
+      "changedInputs": {
+        "tests/user-raycast-action-panel-renderer.test.ts": "9778b3601106a34a962eb31aec44b89e6223250d59a277c01e8b714177ff6e7d",
+        "tests/user-raycast-collection-renderer.test.ts": "3a69683f72a3071fa07d901e0aad2e369d7ee9ce17cd6660139573ac0cc6a884"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-collection-renderer.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 102,
+        "pass": 61,
+        "fail": 41,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "untinted destructive action symbols use the themed warning color",
+        "List leaves IME candidate Enter in Search Extension",
+        "List leaves IME candidate ArrowDown in Search Extension",
+        "Grid leaves IME candidate Enter in Search Extension",
+        "Grid leaves IME candidate ArrowDown in Search Extension",
+        "Detail leaves IME candidate Enter with its input method",
+        "Detail leaves IME candidate Backspace with its input method",
+        "Search Actions leaves IME candidate Escape in place for 229",
+        "Search Actions leaves IME candidate Escape in place for AltGraph",
+        "Search Actions leaves IME candidate Escape in place for composition",
+        "Search Actions leaves IME candidate shortcuts alone during composition (Cmd+K)",
+        "Search Actions leaves IME candidate shortcuts alone during composition (Cmd+O)",
+        "Search Extension leaves IME candidate navigation alone until compositionend",
+        "Search Extension leaves IME candidate navigation alone until blur",
+        "Form leaves IME candidate Enter in the focused field until the composition ends",
+        "Form leaves IME candidate Tab in the focused field until the composition ends",
+        "Form leaves IME candidate ArrowDown in the focused field until the composition ends",
+        "Pick Action Date keeps IME keys in the inline expression after a composition start",
+        "Pick Action Date keeps IME keys in the inline expression after a composition input",
+        "Pick Action Date keeps IME keys in the shortcut expression after a composition start",
+        "Pick Action Date keeps IME keys in the shortcut expression after a composition input",
+        "Pick Action Date keeps IME keys in the menu expression after a composition start",
+        "Pick Action Date keeps IME keys in the menu expression after a composition input",
+        "List keeps the focused secondary action when its image finishes loading",
+        "Grid keeps the focused secondary action when its image finishes loading",
+        "collection updates cannot transfer keyboard focus to a different row action or command session",
+        "List row recovers shared icons when the dark file lookup fails",
+        "List row recovers shared icons when the light file lookup fails",
+        "List empty view recovers shared icons when the dark file lookup fails",
+        "List empty view recovers shared icons when the light file lookup fails",
+        "Grid row recovers shared icons when the dark file lookup fails",
+        "Grid row recovers shared icons when the light file lookup fails",
+        "Grid empty view recovers shared icons when the dark file lookup fails",
+        "Grid empty view recovers shared icons when the light file lookup fails",
+        "List keeps collection action focus scoped to its toolbar on an image patch",
+        "Grid keeps collection action focus scoped to its toolbar on an image patch",
+        "List keeps the unfinished search composition on a same-screen results patch",
+        "Grid keeps the unfinished search composition on a same-screen results patch",
+        "Search Extension keeps unmarked input private until composition ends",
+        "Search Extension commits a composition once when a final input event follows",
+        "Search Extension keeps a composing input event across a patch and clears the committed query once"
+      ],
+      "sha256": "6ced87a8805d97b0424d753fc6eb918f6359b84ea0431aa76080e2c8204bc463",
+      "stopped": true
+    },
+    {
+      "label": "action-ownership-green",
+      "started": "2026-12-18T00:44:15+08:00",
+      "finished": "2026-12-18T00:44:19+08:00",
+      "parentRevision": "b5c1b9d5055c060606f028f5d881527865cca21d",
+      "changedInputs": {
+        "src/user-raycast-grid-image-renderer.ts": "8a00995c2724f1f7b0dcd567e8afb1993b64693d5473fe112a81fc146979e8b1",
+        "src/user-raycast-renderer.ts": "2ce976445d385d8c9b35cc2367ad41ac1d91fea7858801fe39401946aa6aad95",
+        "tests/user-raycast-action-panel-renderer.test.ts": "9778b3601106a34a962eb31aec44b89e6223250d59a277c01e8b714177ff6e7d",
+        "tests/user-raycast-collection-renderer.test.ts": "af55fe466bd0dc83e47e1898b5c159e775fa6f91a5211dd5f31c8cf5555baa91"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-submenus.test.ts",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-calendar-renderer.test.ts",
+        "tests/user-raycast-form-navigation.test.ts",
+        "tests/user-raycast-collection-renderer.test.ts",
+        "tests/user-raycast-detail-images-renderer.test.ts",
+        "tests/user-raycast-grid-accessory-renderer.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 168,
+        "pass": 168,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "3334778fd306d7192cb6f948fe21bc4a5f829ecd5f503496664864921dd99db7",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "ime-shell-red",
+      "started": "2026-12-18T00:47:03+08:00",
+      "finished": "2026-12-18T00:47:04+08:00",
+      "parentRevision": "b5c1b9d5055c060606f028f5d881527865cca21d",
+      "changedInputs": {
+        "src/user-raycast-grid-image-renderer.ts": "8a00995c2724f1f7b0dcd567e8afb1993b64693d5473fe112a81fc146979e8b1",
+        "src/user-raycast-renderer.ts": "2ce976445d385d8c9b35cc2367ad41ac1d91fea7858801fe39401946aa6aad95",
+        "tests/launcher-installed-command-renderer.test.ts": "56aea4660696d49247e6f73e8dcdf38ee2f926357fde17461d96c515ec73c927",
+        "tests/user-raycast-action-panel-renderer.test.ts": "9778b3601106a34a962eb31aec44b89e6223250d59a277c01e8b714177ff6e7d",
+        "tests/user-raycast-collection-renderer.test.ts": "af55fe466bd0dc83e47e1898b5c159e775fa6f91a5211dd5f31c8cf5555baa91"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-installed-command-renderer.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 37,
+        "pass": 35,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "the launcher waits for compositionend before accepting Enter on a visible command",
+        "Escape from a composing extension field cannot close the containing launcher view"
+      ],
+      "sha256": "71e6f47855cd40c26fc9b0f432227db1f0e80b3a17eaa83134b1d0f6f85999db",
+      "stopped": true
+    },
+    {
+      "label": "ime-shell-green",
+      "started": "2026-12-18T00:47:23+08:00",
+      "finished": "2026-12-18T00:47:28+08:00",
+      "parentRevision": "b5c1b9d5055c060606f028f5d881527865cca21d",
+      "changedInputs": {
+        "src/launcher.ts": "13881ae2c410fc6fced5d888082451fd9e3fd30d254a4e5da4a2a43ed5624d7f",
+        "src/user-raycast-grid-image-renderer.ts": "8a00995c2724f1f7b0dcd567e8afb1993b64693d5473fe112a81fc146979e8b1",
+        "src/user-raycast-renderer.ts": "be389966003bf1bbed6498b99f3fe5d8edff78d5288961373dc27ee73e7e64d7",
+        "tests/launcher-installed-command-renderer.test.ts": "56aea4660696d49247e6f73e8dcdf38ee2f926357fde17461d96c515ec73c927",
+        "tests/user-raycast-action-panel-renderer.test.ts": "9778b3601106a34a962eb31aec44b89e6223250d59a277c01e8b714177ff6e7d",
+        "tests/user-raycast-collection-renderer.test.ts": "af55fe466bd0dc83e47e1898b5c159e775fa6f91a5211dd5f31c8cf5555baa91"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-installed-command-renderer.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-submenus.test.ts",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-calendar-renderer.test.ts",
+        "tests/user-raycast-form-navigation.test.ts",
+        "tests/user-raycast-collection-renderer.test.ts",
+        "tests/user-raycast-detail-images-renderer.test.ts",
+        "tests/user-raycast-grid-accessory-renderer.test.ts",
+        "tests/launcher-command-shortcut-dialog.test.ts",
+        "tests/launcher-user-raycast-shortcut-recording.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 211,
+        "pass": 211,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "39cf7c8e9a6cd60e7aa0340efd44864b4ce92ff549b3b3a741637a16316f1964",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "3bddf2103972e7d6b8f691318a186a0faa41da85"
+    },
+    {
+      "label": "artwork-ui-red",
+      "started": "2026-12-18T00:48:42+08:00",
+      "finished": "2026-12-18T00:48:45+08:00",
+      "parentRevision": "3bddf2103972e7d6b8f691318a186a0faa41da85",
+      "changedInputs": {
+        "tests/user-raycast-collection-renderer.test.ts": "3a69683f72a3071fa07d901e0aad2e369d7ee9ce17cd6660139573ac0cc6a884",
+        "tests/user-raycast-detail-images-renderer.test.ts": "fc01652892ff68b10bb723e98eb86dac9a535b8991c48bac8c62dcdcf1fb8ffe",
+        "tests/user-raycast-dropdown-images-renderer.test.ts": "e3157b19093fc35eb38ca1d5064db7dc294b8b8fa6f344c97a6b72c32c71fbbd",
+        "tests/user-raycast-empty-images-renderer.test.ts": "92b9996300b6d6d8ef9d49afd1a81650ec31c14e258ec676a92da3ac007c7df4",
+        "tests/user-raycast-grid-accessory-renderer.test.ts": "21ccc5863e03949541dd20ee545c13ccb6a69bb04316423f510b2f6d29c07fa6",
+        "tests/user-raycast-grid-content.test.ts": "b93da7e5caa78a6a28ad6b5f7bbf9ecef9d2485bdf100509da4eb71d93bfee86",
+        "tests/user-raycast-list-accessory-renderer.test.ts": "89bf3f64078dfa07d7079389bd688a4e3e945fb0478d47800bf6db1a96763b59",
+        "tests/user-raycast-list-images.test.ts": "ac5671b754ef7cb0dd11a3b9a70b2b5d58cd6afe7321a9f6beeb5eb95cb73653"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-collection-renderer.test.ts",
+        "tests/user-raycast-dropdown-images-renderer.test.ts",
+        "tests/user-raycast-empty-images-renderer.test.ts",
+        "tests/user-raycast-grid-accessory-renderer.test.ts",
+        "tests/user-raycast-grid-content.test.ts",
+        "tests/user-raycast-list-accessory-renderer.test.ts",
+        "tests/user-raycast-list-images.test.ts",
+        "tests/user-raycast-detail-images-renderer.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 130,
+        "pass": 113,
+        "fail": 17,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "List row recovers shared icons when the dark file lookup fails",
+        "List row recovers shared icons when the light file lookup fails",
+        "List empty view recovers shared icons when the dark file lookup fails",
+        "List empty view recovers shared icons when the light file lookup fails",
+        "Grid row recovers shared icons when the dark file lookup fails",
+        "Grid row recovers shared icons when the light file lookup fails",
+        "Grid empty view recovers shared icons when the dark file lookup fails",
+        "Grid empty view recovers shared icons when the light file lookup fails",
+        "recovering Detail artwork leaves the other image alert visible until that image recovers",
+        "filter dropdown artwork recovers when its other appearance decodes",
+        "a filter redraw retires the previous choice artwork error",
+        "EmptyView artwork recovers when its other appearance decodes",
+        "a Grid accessory icon recovers when its other appearance decodes",
+        "a Grid image recovers when its other appearance decodes",
+        "a List accessory icon recovers when its other appearance decodes",
+        "a List icon recovers when its other appearance decodes",
+        "recovering a List accessory keeps the remaining item icon error"
+      ],
+      "sha256": "7482aedf3d4bb53a583495992fc5b5d52d3f790ee0168b370e71894151b790c9",
+      "stopped": true
+    },
+    {
+      "label": "artwork-ui-green",
+      "started": "2026-12-18T00:52:49+08:00",
+      "finished": "2026-12-18T00:52:54+08:00",
+      "parentRevision": "3bddf2103972e7d6b8f691318a186a0faa41da85",
+      "changedInputs": {
+        "src/launcher-user-raycast-fields.ts": "cb0dece334c17e3be3ed0bfdded72bb781beda192bf5994607cc08d4978cf09b",
+        "src/user-raycast-dropdown-icon-renderer.ts": "33c2c9fcfe73bdbfbf9027248c3beb7645c9b2d5ad34cf0b195b6599059bdef4",
+        "src/user-raycast-empty-view-renderer.ts": "b8e082400521d1738f2b836db27ee2db693c2133720d632bea83cb028ce6ab97",
+        "src/user-raycast-grid-image-renderer.ts": "7887e1e49858dbabda15d5ff5639c46720349c0d7f436c5c4a1eabc29838a49f",
+        "src/user-raycast-list-accessory-renderer.ts": "6ffb93b0e5e889475173ab7f19448096af49c7d673ddb2fe7ff86ec86186e499",
+        "src/user-raycast-renderer.ts": "dc639786eb4bc53804e42c273b0f19c52a5be205065701cf0431a1087d9d9822",
+        "tests/user-raycast-collection-renderer.test.ts": "3a69683f72a3071fa07d901e0aad2e369d7ee9ce17cd6660139573ac0cc6a884",
+        "tests/user-raycast-detail-images-renderer.test.ts": "fc01652892ff68b10bb723e98eb86dac9a535b8991c48bac8c62dcdcf1fb8ffe",
+        "tests/user-raycast-dropdown-images-renderer.test.ts": "e3157b19093fc35eb38ca1d5064db7dc294b8b8fa6f344c97a6b72c32c71fbbd",
+        "tests/user-raycast-empty-images-renderer.test.ts": "92b9996300b6d6d8ef9d49afd1a81650ec31c14e258ec676a92da3ac007c7df4",
+        "tests/user-raycast-grid-accessory-renderer.test.ts": "21ccc5863e03949541dd20ee545c13ccb6a69bb04316423f510b2f6d29c07fa6",
+        "tests/user-raycast-grid-content.test.ts": "b93da7e5caa78a6a28ad6b5f7bbf9ecef9d2485bdf100509da4eb71d93bfee86",
+        "tests/user-raycast-list-accessory-renderer.test.ts": "89bf3f64078dfa07d7079389bd688a4e3e945fb0478d47800bf6db1a96763b59",
+        "tests/user-raycast-list-images.test.ts": "ac5671b754ef7cb0dd11a3b9a70b2b5d58cd6afe7321a9f6beeb5eb95cb73653"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-collection-renderer.test.ts",
+        "tests/user-raycast-dropdown-images-renderer.test.ts",
+        "tests/user-raycast-empty-images-renderer.test.ts",
+        "tests/user-raycast-grid-accessory-renderer.test.ts",
+        "tests/user-raycast-grid-content.test.ts",
+        "tests/user-raycast-list-accessory-renderer.test.ts",
+        "tests/user-raycast-list-images.test.ts",
+        "tests/user-raycast-detail-images-renderer.test.ts",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-form-choice-picker-renderer.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 225,
+        "pass": 225,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "7fc6a2015fc5f7962b36aa4efe956307117755e465ab479a0430a01fbd331669",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "0ef21ea226995774ff4e6e62fffe40c3dfd39afb"
+    },
+    {
+      "label": "artwork-data-red",
+      "started": "2026-12-18T00:53:54+08:00",
+      "finished": "2026-12-18T00:53:55+08:00",
+      "parentRevision": "0ef21ea226995774ff4e6e62fffe40c3dfd39afb",
+      "changedInputs": {
+        "tests/user-raycast-alert-image-sources.test.ts": "cd7a91742120d79fa278b10b1bf7f64ac8fae63f10e747c673c494020ffb712c",
+        "tests/user-raycast-grid-content.test.ts": "b5f008426eb4e311e02bef95a94d9334a73ce12c55b0897f43ca369aa3a48e3c",
+        "tests/user-raycast-grid-images.test.ts": "84b00d375facf2e6c05cd2af70731e699342e98fe3e0e451816073e725c21565",
+        "tests/user-raycast-image-resource-fallback-core.test.ts": "d4583069e73160bfa9b10b73cbd32300abbc9bd0bec245e99da221da6e38647e",
+        "tests/user-raycast-remote-images-child.test.ts": "6af209b3fd708d70aac78a97386da6491de64f157ae25237dffde9d98f5164b9"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-alert-image-sources.test.ts",
+        "tests/user-raycast-detail-images.test.ts",
+        "tests/user-raycast-file-icon-images.test.ts",
+        "tests/user-raycast-grid-content.test.ts",
+        "tests/user-raycast-grid-images.test.ts",
+        "tests/user-raycast-image-resource-fallback-core.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 58,
+        "pass": 54,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "confirmation artwork follows a bundled dark variant and keeps an explicit fallback source",
+        "forged image packets cannot grant the browser file, remote, mixed color or markup authority",
+        "approved raster assets resolve without browser paths and reject traversal, links, oversized files and wrong formats",
+        "a selected approved command sends inert artwork from snapshot assets through the real child and Host admission"
+      ],
+      "sha256": "3692f441d050d2a66b7c0ba1bfd768dde8d3c063eaae3737ed3e9df917c31929",
+      "stopped": true
+    },
+    {
+      "label": "artwork-data-green",
+      "started": "2026-12-18T00:54:18+08:00",
+      "finished": "2026-12-18T00:54:28+08:00",
+      "parentRevision": "0ef21ea226995774ff4e6e62fffe40c3dfd39afb",
+      "changedInputs": {
+        "src/user-raycast-alert-artwork.ts": "d68ef8092e606062fd6379779489c64caa7392ca8acbad9e8ea537fe1a6b5fc4",
+        "src/user-raycast-child.ts": "9243c2fb4552060f13c2b4d3249522a0fc7d2ab39f4d58ad7d8a172d4abc5918",
+        "src/user-raycast-grid-content.ts": "13c94bf977a348ef36200b2b0a1c5ee923c489ccff1674026a0b8458735ef283",
+        "src/user-raycast-image-assets.ts": "c161cdfff846e1f0d9152b567cf1d8db4ebad9ef39ba476b936359d1c23d9294",
+        "src/user-raycast-image-resource-target.ts": "8596021cc89515e92332d92eeabb87198a1e92d6969b05cc0c1e31a2aa4dbc51",
+        "src/user-raycast-item-icon.ts": "2722e68c8f9e7091cc5a9e372c0166cda4d98e1ea19659b419f06315aae6a379",
+        "src/user-raycast-markdown-image-resources.ts": "c3df3203de4cacf6024385a730343fa113914462dee08ed8926dbeceb5cf522e",
+        "tests/user-raycast-alert-image-sources.test.ts": "cd7a91742120d79fa278b10b1bf7f64ac8fae63f10e747c673c494020ffb712c",
+        "tests/user-raycast-grid-content.test.ts": "b5f008426eb4e311e02bef95a94d9334a73ce12c55b0897f43ca369aa3a48e3c",
+        "tests/user-raycast-grid-images.test.ts": "84b00d375facf2e6c05cd2af70731e699342e98fe3e0e451816073e725c21565",
+        "tests/user-raycast-image-resource-fallback-core.test.ts": "d4583069e73160bfa9b10b73cbd32300abbc9bd0bec245e99da221da6e38647e",
+        "tests/user-raycast-remote-images-child.test.ts": "6af209b3fd708d70aac78a97386da6491de64f157ae25237dffde9d98f5164b9"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-alert-image-sources.test.ts",
+        "tests/user-raycast-detail-images.test.ts",
+        "tests/user-raycast-file-icon-images.test.ts",
+        "tests/user-raycast-grid-content.test.ts",
+        "tests/user-raycast-grid-images.test.ts",
+        "tests/user-raycast-image-resource-fallback-core.test.ts",
+        "tests/user-raycast-remote-images-child.test.ts",
+        "tests/user-raycast-alert-artwork.test.ts",
+        "tests/user-raycast-builtin-images.test.ts",
+        "tests/user-raycast-emoji-images.test.ts",
+        "tests/user-raycast-collection-renderer.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 136,
+        "pass": 136,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "4d0e7463af3af80c7f133c20a9349952e92b6b57954eaf3a6d36266388186641",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "b4ce7e2f3b953a0283266595094c67fabe729dd3"
+    },
+    {
+      "label": "pending-back-red",
+      "started": "2026-12-18T00:54:53+08:00",
+      "finished": "2026-12-18T00:54:54+08:00",
+      "parentRevision": "b4ce7e2f3b953a0283266595094c67fabe729dd3",
+      "changedInputs": {
+        "tests/user-raycast-navigation-renderer.test.ts": "865903cf8433e8fa55c586930be8f43f691e559b1581ec130fe4cc3f042f338a"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-navigation-renderer.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 10,
+        "pass": 5,
+        "fail": 5,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "when clearing a search is pending, Escape returns from the original screen",
+        "when clearing a search is pending, Back returns from the original screen",
+        "when clearing a search is pending, Escape leaves a replacement screen alone",
+        "when clearing a search is pending, Back leaves the restored root open",
+        "when clearing a search is pending, Escape leaves a new command at the same screen key open"
+      ],
+      "sha256": "287c85e40bbd0d19d0036e8be95fee9fb72b258df4f6de8ca27b25febdc89b2e",
+      "stopped": true
+    },
+    {
+      "label": "pending-back-green",
+      "started": "2026-12-18T00:55:08+08:00",
+      "finished": "2026-12-18T00:55:24+08:00",
+      "parentRevision": "b4ce7e2f3b953a0283266595094c67fabe729dd3",
+      "changedInputs": {
+        "src/user-raycast-renderer.ts": "22abaeb03eed72ff1b32885cac43e60eebd08be375be0a44846df247831e9a75",
+        "tests/user-raycast-navigation-renderer.test.ts": "865903cf8433e8fa55c586930be8f43f691e559b1581ec130fe4cc3f042f338a"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-form-navigation.test.ts",
+        "tests/user-raycast-navigation-callbacks.test.ts",
+        "tests/user-raycast-navigation-renderer.test.ts",
+        "tests/user-raycast-navigation.test.ts",
+        "tests/user-raycast-collection-renderer.test.ts",
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 154,
+        "pass": 154,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "0d400e64245ec862460b44d04a229cc3d744803c11d28bf79b98e18c99a6ad0a",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "63de4622b0299951f140d106ca44abbfd86308a5"
+    },
+    {
+      "label": "settings-copy-red",
+      "started": "2026-12-18T00:55:53+08:00",
+      "finished": "2026-12-18T00:55:54+08:00",
+      "parentRevision": "63de4622b0299951f140d106ca44abbfd86308a5",
+      "changedInputs": {
+        "tests/launcher-settings-i18n.test.ts": "273a70941fbfdad138ed46daff682c41061b2efe57cfbce0250b76f35f615090"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-settings-i18n.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "settings strings have Chinese translations instead of English fallback text"
+      ],
+      "sha256": "ca5977fb37f282ba45445bb269b51a353d34c7ec44f9981d91bc61a30858a47f",
+      "stopped": true
+    },
+    {
+      "label": "settings-green",
+      "started": "2026-12-18T00:56:10+08:00",
+      "finished": "2026-12-18T00:56:13+08:00",
+      "parentRevision": "63de4622b0299951f140d106ca44abbfd86308a5",
+      "changedInputs": {
+        "src/launcher-i18n.ts": "3be05e36afb6a8520d6722837457fa073a29120f186cc02b140e52f225090f42",
+        "src/launcher-network-settings.tsx": "5892fb6d54ffb624fcd2d52a9ef27485832da75f603e525dea31c262c9b994c3",
+        "src/launcher-settings-confirmation.tsx": "17aafc2084beaaf3988d6c470c200f4011ebc538d6c25f066ba6e1eb56c66ca0",
+        "src/launcher-settings-draft-boundary.tsx": "4bed3b431bb0a8a0efc97cae7c1e68c1ca37b2fd61bc7be319735ec44e35a406",
+        "src/launcher-settings.tsx": "5ca2066830d084ee0f8d1e9ed0b7c442350047606e8ef28af99e700eeeaaa940",
+        "src/launcher-surface-settings.tsx": "e562ee3366f90619bf966c80e1ec17c039ef1d25aba5bfd8907a92fd06ec1676",
+        "src/launcher-terminal-settings.tsx": "c189b90b717dd581e0419d2c7794cdbc88c6cd5798ff509f273bb3663e7ddd2c",
+        "src/launcher-trusted-extension-settings.tsx": "145c29fa9589e91064da591b6d9e227a218827acdc73208b950b3d5903697a61",
+        "src/launcher-workflow-settings.tsx": "0fca0841ffe6c6fcce1b9ead4caaa0f534553e1519474533e5db18b6cdf93ca1",
+        "tests/launcher-settings-i18n.test.ts": "273a70941fbfdad138ed46daff682c41061b2efe57cfbce0250b76f35f615090"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-command-settings-retirement.test.ts",
+        "tests/launcher-command-shortcut-settings-lifecycle.test.ts",
+        "tests/launcher-extension-appearance-settings.test.ts",
+        "tests/launcher-extension-settings.test.ts",
+        "tests/launcher-installed-command-visibility-settings.test.ts",
+        "tests/launcher-provider-settings-selection.test.ts",
+        "tests/launcher-settings-contract.test.ts",
+        "tests/launcher-settings-drafts.test.ts",
+        "tests/launcher-settings-i18n.test.ts",
+        "tests/launcher-settings-interactions.test.ts",
+        "tests/launcher-settings-key-bundle.test.ts",
+        "tests/launcher-settings-model.test.ts",
+        "tests/launcher-settings-operations.test.ts",
+        "tests/launcher-settings-write-queue.test.ts",
+        "tests/launcher-workflow-settings.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 60,
+        "pass": 60,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "24da4b3e0581517d94d45e76f9e74ca8727d6e979009438a0dd934b20bc5d352",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "32d88a8da13db7631dc924dedc1d12e5000c838b"
+    },
+    {
+      "label": "bundled-copy-red",
+      "started": "2026-12-18T00:59:13+08:00",
+      "finished": "2026-12-18T00:59:13+08:00",
+      "parentRevision": "32d88a8da13db7631dc924dedc1d12e5000c838b",
+      "changedInputs": {
+        "tests/trusted-raycast-renderer.test.ts": "f2c4cd902de749fc8eb3359913cac4ccc32faa5d7403737d7638de5e05e1008d"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/trusted-raycast-renderer.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 34,
+        "pass": 32,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "Can I Use discloses visible, matching and total feature counts with its own identity",
+        "Can I Use details show support, preserve counts, and go back with Backspace"
+      ],
+      "sha256": "4ab938553845d2e7372a7debaca7bff9353b1799486282e972edd671ad4b1d1a",
+      "stopped": true
+    },
+    {
+      "label": "bundled-green",
+      "started": "2026-12-18T00:59:44+08:00",
+      "finished": "2026-12-18T00:59:45+08:00",
+      "parentRevision": "32d88a8da13db7631dc924dedc1d12e5000c838b",
+      "changedInputs": {
+        "src/trusted-raycast-renderer.ts": "2115d2a9f70f0b672959adf686ca357595fc222f6518ca3cc0b5537657d25cbc",
+        "tests/trusted-raycast-renderer.test.ts": "f2c4cd902de749fc8eb3359913cac4ccc32faa5d7403737d7638de5e05e1008d"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/trusted-raycast-renderer.test.ts",
+        "tests/trusted-raycast-can-i-use-source-detail.test.ts",
+        "tests/trusted-raycast-can-i-use-query.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 44,
+        "pass": 44,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "8f4b195725eb5b7738650141200e236fa22db61ccbf949c5c5329aa639eddcae",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "ec2f44d40938103af610b87e92f729d82ca2d03c"
+    },
+    {
+      "label": "queued-red",
+      "started": "2026-12-18T01:00:39+08:00",
+      "finished": "2026-12-18T01:00:39+08:00",
+      "parentRevision": "ec2f44d40938103af610b87e92f729d82ca2d03c",
+      "changedInputs": {
+        "tests/launcher-fallback-results.test.ts": "53ef148c0333dc9121a41cd51be3dccf59efddec08f8a5267d334461e23b922e",
+        "tests/user-raycast-alert-session.test.ts": "d65c69d51bfba921d9098c51fa36624971872e4b203cc500f3b5c125e59f4128",
+        "tests/user-raycast-deep-link-queue.test.ts": "7bb17e8005599490d2b940960e61766a1eb837b3bc520f7b41c4c39d0b1ee3e4"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-fallback-results.test.ts",
+        "tests/user-raycast-alert-session.test.ts",
+        "tests/user-raycast-deep-link-queue.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 49,
+        "pass": 37,
+        "fail": 12,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "a superseded instant search that resolves cannot cancel the newer installed fallback scan",
+        "a superseded instant search that rejects cannot cancel the newer installed fallback scan",
+        "a superseded instant search does not start fallback discovery after the search field is cleared",
+        "a queued duplicate observes the remembered false only after close, without presenting twice",
+        "a queued duplicate observes the remembered true only after close, without presenting twice",
+        "a reset while queued rejects the old choice binding before another dialog opens",
+        "command link handoff processes a foreground offer after the last open",
+        "command link handoff processes a background offer after the last open",
+        "command link handoff processes a malformed offer after the last open",
+        "command link handoff accepts a valid request when a failure notice finishes",
+        "command link handoff resumes pending links when readiness returns at completion",
+        "command link handoff discards cancelled work without losing a later offer"
+      ],
+      "sha256": "87d2e19dab3a66502e6227e21bf3906d7234a784f2367e281960e8e80602229d",
+      "stopped": true
+    },
+    {
+      "label": "queued-green",
+      "started": "2026-12-18T01:00:55+08:00",
+      "finished": "2026-12-18T01:01:02+08:00",
+      "parentRevision": "ec2f44d40938103af610b87e92f729d82ca2d03c",
+      "changedInputs": {
+        "src/launcher-core-search.ts": "18e4003563d1e8deb4ecfd477acddb850c340c297cf641ab926324aff56b2e8d",
+        "src/user-raycast-alert-session.ts": "ff9470e963826e566b18b43e46661200aa665a77724685c0ce7f59424c82081f",
+        "src/user-raycast-deep-link-queue.ts": "4296c83b48e21c49b219293dc6662cb2c2052d84b45d69d88755c62b0b8f33f2",
+        "tests/launcher-fallback-results.test.ts": "53ef148c0333dc9121a41cd51be3dccf59efddec08f8a5267d334461e23b922e",
+        "tests/user-raycast-alert-session.test.ts": "d65c69d51bfba921d9098c51fa36624971872e4b203cc500f3b5c125e59f4128",
+        "tests/user-raycast-deep-link-queue.test.ts": "7bb17e8005599490d2b940960e61766a1eb837b3bc520f7b41c4c39d0b1ee3e4"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-command-fallback-store.test.ts",
+        "tests/launcher-command-fallbacks.test.ts",
+        "tests/launcher-fallback-persistence.test.ts",
+        "tests/launcher-fallback-results.test.ts",
+        "tests/user-raycast-fallback-main.test.ts",
+        "tests/user-raycast-fallback-prefill.test.ts",
+        "tests/user-raycast-fallback-search.test.ts",
+        "tests/user-raycast-alert-session.test.ts",
+        "tests/user-raycast-alert-reset.test.ts",
+        "tests/user-raycast-alert-choice.test.ts",
+        "tests/user-raycast-alert-owner.test.ts",
+        "tests/user-raycast-deep-link-child.test.ts",
+        "tests/user-raycast-deep-link-ingress.test.ts",
+        "tests/user-raycast-deep-link-main.test.ts",
+        "tests/user-raycast-deep-link-queue.test.ts",
+        "tests/user-raycast-deep-link-target.test.ts",
+        "tests/user-raycast-deep-link.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 148,
+        "pass": 148,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "95b37ca59cbc72a2f3c2f671d7357dae8e279f321dbdfae62ca0c4bbeb44f0d0",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "9b6872276db1f6200ab767cc660475dce979da1e"
+    },
+    {
+      "label": "details-red",
+      "started": "2026-12-18T01:01:26+08:00",
+      "finished": "2026-12-18T01:01:35+08:00",
+      "parentRevision": "9b6872276db1f6200ab767cc660475dce979da1e",
+      "changedInputs": {
+        "tests/user-raycast-detail-images-renderer.test.ts": "9554531071685613208db6321785f996ecff8be2a90b354ae7ce8ee8d99fd4ec",
+        "tests/user-raycast-detail-markdown.test.ts": "43178eca29ed8f9d220bf569b314d3edaf5626703808c276997538c84a6fdb34",
+        "tests/user-raycast-detail-renderer.test.ts": "12eee65fa71c0a8150f682f71db8d250637b342c9e8d29bbd6858827d4bb8e52",
+        "tests/user-raycast-remote-images-child.test.ts": "8e46d4f66ee41e12e9d5890df439f87e831dbee413f9779c32579ab8e5ceee25",
+        "tests/user-raycast-renderer.test.ts": "045db7dc084a198780392b4892f08bf22171c44fc3e02afde27c1c3091bf1c0d"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-detail-images-renderer.test.ts",
+        "tests/user-raycast-detail-markdown.test.ts",
+        "tests/user-raycast-detail-renderer.test.ts",
+        "tests/user-raycast-remote-images-child.test.ts",
+        "tests/user-raycast-renderer.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 82,
+        "pass": 71,
+        "fail": 11,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "Detail tags keep a visible fallback and a working action when only the empty text field fits",
+        "Detail converts LF to a single space inside inline code",
+        "Detail converts CRLF to a single space inside inline code",
+        "Detail converts CR to a single space inside inline code",
+        "Detail keeps separate paragraphs in every item of a loose list",
+        "Detail keeps the outer list tight when only a nested list has separate paragraphs",
+        "standalone Detail displays labeled CommonMark text, loading and session-owned actions without active HTML",
+        "standalone Detail keeps the empty loading fallback and removes progress when loading ends",
+        "selected List.Item.Detail progress belongs to the selected pane and retires on selection change",
+        "an omitted FileIcon cannot invalidate an icon-only accessory or discard a Detail tag action",
+        "Local Extensions makes room for a command and reveals it once when ready"
+      ],
+      "sha256": "2cb3107d4d7cda199d5008f45563837542d278759bbef7ed5bcb6fbb38c8067b",
+      "stopped": true
+    },
+    {
+      "label": "details-green",
+      "started": "2026-12-18T01:01:59+08:00",
+      "finished": "2026-12-18T01:02:35+08:00",
+      "parentRevision": "9b6872276db1f6200ab767cc660475dce979da1e",
+      "changedInputs": {
+        "src/user-raycast-child.ts": "6ba128d2c6d68a84c28777a476b0bea0504bbc93e1971d68d02d5709c325b1aa",
+        "src/user-raycast-detail-markdown.ts": "001405738afcac4ddf0fa97852271a42e81f148a8c3e8df150960c785ad5050e",
+        "src/user-raycast-detail-metadata-renderer.ts": "6d7fb70f8ab857cc3bf70deffb1933da4425a35d57cad86adbdf913bdeb10fa7",
+        "src/user-raycast-renderer.ts": "9a781434e32b110f2a542149a6df46abfcfdbae6f06a91d07ee7ef4946b65dc1",
+        "tests/user-raycast-detail-images-renderer.test.ts": "9554531071685613208db6321785f996ecff8be2a90b354ae7ce8ee8d99fd4ec",
+        "tests/user-raycast-detail-markdown.test.ts": "43178eca29ed8f9d220bf569b314d3edaf5626703808c276997538c84a6fdb34",
+        "tests/user-raycast-detail-renderer.test.ts": "12eee65fa71c0a8150f682f71db8d250637b342c9e8d29bbd6858827d4bb8e52",
+        "tests/user-raycast-remote-images-child.test.ts": "8e46d4f66ee41e12e9d5890df439f87e831dbee413f9779c32579ab8e5ceee25",
+        "tests/user-raycast-renderer.test.ts": "045db7dc084a198780392b4892f08bf22171c44fc3e02afde27c1c3091bf1c0d"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-detail-api.test.ts",
+        "tests/user-raycast-detail-image-boundaries.test.ts",
+        "tests/user-raycast-detail-images-child.test.ts",
+        "tests/user-raycast-detail-images-renderer.test.ts",
+        "tests/user-raycast-detail-images.test.ts",
+        "tests/user-raycast-detail-limits.test.ts",
+        "tests/user-raycast-detail-link-proof.test.ts",
+        "tests/user-raycast-detail-link-renderer.test.ts",
+        "tests/user-raycast-detail-link.test.ts",
+        "tests/user-raycast-detail-markdown-proof.test.ts",
+        "tests/user-raycast-detail-markdown.test.ts",
+        "tests/user-raycast-detail-proof.test.ts",
+        "tests/user-raycast-detail-renderer.test.ts",
+        "tests/user-raycast-remote-images-child.test.ts",
+        "tests/user-raycast-collection-renderer.test.ts",
+        "tests/user-raycast-renderer.test.ts",
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 265,
+        "pass": 259,
+        "fail": 6,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "Detail image boundary accepts public data and legal template packets, and rejects malformed projections",
+        "Detail images share the resolved byte budget and reset it on tag refresh",
+        "public Detail.Metadata.Label projects text colors and real image icons",
+        "public Detail.Metadata.TagList.Item projects icon/color and preserves actionable refresh",
+        "Markdown preview prepares the actual bounded text renderer and its CSS without launching",
+        "Detail preview prepares literal metadata, owned buttons and a connect-only private fixture without launching"
+      ],
+      "sha256": "f3ee7292fb42f1c5b50f8324659c9a1a3f3b62e8c7ee8378c28704855ea8c492",
+      "stopped": true,
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "details-staged",
+      "started": "2026-12-18T01:03:11+08:00",
+      "finished": "2026-12-18T01:03:52+08:00",
+      "parentRevision": "9b6872276db1f6200ab767cc660475dce979da1e",
+      "changedInputs": {
+        "src/user-raycast-child.ts": "6ba128d2c6d68a84c28777a476b0bea0504bbc93e1971d68d02d5709c325b1aa",
+        "src/user-raycast-detail-markdown.ts": "001405738afcac4ddf0fa97852271a42e81f148a8c3e8df150960c785ad5050e",
+        "src/user-raycast-detail-metadata-renderer.ts": "6d7fb70f8ab857cc3bf70deffb1933da4425a35d57cad86adbdf913bdeb10fa7",
+        "src/user-raycast-renderer.ts": "9a781434e32b110f2a542149a6df46abfcfdbae6f06a91d07ee7ef4946b65dc1",
+        "tests/user-raycast-detail-images-renderer.test.ts": "9554531071685613208db6321785f996ecff8be2a90b354ae7ce8ee8d99fd4ec",
+        "tests/user-raycast-detail-markdown.test.ts": "43178eca29ed8f9d220bf569b314d3edaf5626703808c276997538c84a6fdb34",
+        "tests/user-raycast-detail-renderer.test.ts": "12eee65fa71c0a8150f682f71db8d250637b342c9e8d29bbd6858827d4bb8e52",
+        "tests/user-raycast-remote-images-child.test.ts": "8e46d4f66ee41e12e9d5890df439f87e831dbee413f9779c32579ab8e5ceee25",
+        "tests/user-raycast-renderer.test.ts": "045db7dc084a198780392b4892f08bf22171c44fc3e02afde27c1c3091bf1c0d"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-detail-api.test.ts",
+        "tests/user-raycast-detail-image-boundaries.test.ts",
+        "tests/user-raycast-detail-images-child.test.ts",
+        "tests/user-raycast-detail-images-renderer.test.ts",
+        "tests/user-raycast-detail-images.test.ts",
+        "tests/user-raycast-detail-limits.test.ts",
+        "tests/user-raycast-detail-link-proof.test.ts",
+        "tests/user-raycast-detail-link-renderer.test.ts",
+        "tests/user-raycast-detail-link.test.ts",
+        "tests/user-raycast-detail-markdown-proof.test.ts",
+        "tests/user-raycast-detail-markdown.test.ts",
+        "tests/user-raycast-detail-proof.test.ts",
+        "tests/user-raycast-detail-renderer.test.ts",
+        "tests/user-raycast-remote-images-child.test.ts",
+        "tests/user-raycast-collection-renderer.test.ts",
+        "tests/user-raycast-renderer.test.ts",
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 265,
+        "pass": 265,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "d5b9111f2b1867275ac98224f3abdf58f2649575881da730b8032c4093c07aeb",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "1ee9391d2ba062d42c12fd8d5eab0c18af97c568"
+    },
+    {
+      "label": "kaomoji-red",
+      "started": "2026-12-18T01:05:51+08:00",
+      "finished": "2026-12-18T01:05:52+08:00",
+      "parentRevision": "eceb06b207e8982357d08cc7712d0a7b34416e4c",
+      "changedInputs": {
+        "tests/trusted-raycast-kaomoji-runtime.test.ts": "7efff2fd61e0f47f2e53fcc7c2903c568fb9de00448b6bce13e0d05be5983faf"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "reviewed Kaomoji default and search projections stay finite in disposable trust"
+      ],
+      "sha256": "ed266f709d94fa7c8f2a0e35c7929cb4c0ab83955f2602608518a709ddf606da",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      }
+    },
+    {
+      "label": "kaomoji-green",
+      "started": "2026-12-18T01:06:09+08:00",
+      "finished": "2026-12-18T01:06:36+08:00",
+      "parentRevision": "eceb06b207e8982357d08cc7712d0a7b34416e4c",
+      "changedInputs": {
+        "src/trusted-raycast-child.ts": "97b207419d10cd4e2a85e2118e42c69c9a6d673661d9014b44dd2d268b4db303",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts": "7efff2fd61e0f47f2e53fcc7c2903c568fb9de00448b6bce13e0d05be5983faf"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "reviewed Kaomoji default and search projections stay finite in disposable trust"
+      ],
+      "sha256": "8af6b9537944e1cdeaa4d2111b943350efc70a0794be29e50a095d4263d22225",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "kaomoji-final",
+      "started": "2026-12-18T01:07:09+08:00",
+      "finished": "2026-12-18T01:07:21+08:00",
+      "parentRevision": "eceb06b207e8982357d08cc7712d0a7b34416e4c",
+      "changedInputs": {
+        "src/trusted-raycast-child.ts": "97b207419d10cd4e2a85e2118e42c69c9a6d673661d9014b44dd2d268b4db303",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts": "f4307d6d2e7d82af1b9e8634fd5e7c0861a95b57d738cd80c266c5612e129d3a"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "115976eadbdadc6b11e7627bef7e15f8b166a6c933feeaebb9e9b88fc42ff60a",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "8267f4efdb0f171cfca2b745c28fb8fc6df34927"
+    },
+    {
+      "label": "kaomoji-proof",
+      "started": "2026-12-18T01:07:41+08:00",
+      "finished": "2026-12-18T01:07:53+08:00",
+      "parentRevision": "eceb06b207e8982357d08cc7712d0a7b34416e4c",
+      "changedInputs": {
+        "src/trusted-raycast-child.ts": "97b207419d10cd4e2a85e2118e42c69c9a6d673661d9014b44dd2d268b4db303",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts": "f4307d6d2e7d82af1b9e8634fd5e7c0861a95b57d738cd80c266c5612e129d3a"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "2ffe766ec6b986e6637c2bf5535122bcae063a6e9314ea91c5701cca0f653fd0",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "committedAt": "8267f4efdb0f171cfca2b745c28fb8fc6df34927"
+    },
+    {
+      "label": "dispatch-red",
+      "started": "2026-12-18T01:08:04+08:00",
+      "finished": "2026-12-18T01:08:04+08:00",
+      "parentRevision": "8267f4efdb0f171cfca2b745c28fb8fc6df34927",
+      "changedInputs": {
+        "tests/user-raycast-finder-selection-channel.test.ts": "57b09e159b315d5c01fb63a89c0580c2fb7f6ff20eb96790f8a5698b2e8097fb",
+        "tests/user-raycast-paste-policy.test.ts": "5e685644c36e8f88d681a88a6f12f13b2e1462a555d614b41dc1f38562aa5021",
+        "tests/user-raycast-workbench-selection-read.test.ts": "83a27af106e406639bf63aa6eb7525c77ded45ebb898eb004d43dfa021648d02"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-finder-selection-channel.test.ts",
+        "tests/user-raycast-paste-policy.test.ts",
+        "tests/user-raycast-workbench-selection-read.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 60,
+        "pass": 38,
+        "fail": 22,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "Finder retirement during revision capture prevents dispatch after abort",
+        "Finder retirement during revision capture prevents dispatch after close",
+        "Finder retirement during revision capture prevents dispatch after fill capacity",
+        "Finder retirement respects the first event inside send with abort first",
+        "prepared Paste expires external callbacks before discarding",
+        "prepared Paste revokes an unused external callback after a throwing dispatch",
+        "prepared Paste rejects external dispatch that skips publication",
+        "prepared Paste limits external publication to a single attempt even on reentry",
+        "prepared Paste refuses external success after a rejected write",
+        "prepared Paste expires workbench callbacks before discarding",
+        "prepared Paste revokes an unused workbench callback after a throwing dispatch",
+        "prepared Paste rejects workbench dispatch that skips publication",
+        "prepared Paste limits workbench publication to a single attempt even on reentry",
+        "prepared Paste refuses workbench success after a rejected write",
+        "prepared Paste rechecks the original workbench document immediately before writing",
+        "workbench read rejects a range ending past the current INPUT value",
+        "workbench read rejects a range ending past the current TEXTAREA value",
+        "workbench read refuses a non-string control value without invoking its slice",
+        "workbench read reports a retired selection on late rejection after replacement",
+        "workbench read reports a retired selection on late rejection after abort",
+        "workbench read normalizes an isolated execution throw for a current selection",
+        "workbench read normalizes an isolated execution rejection for a current selection"
+      ],
+      "sha256": "0ca8110213a75b1d36cb48e01a31a7c326b535850e80b53d09ec37a3de06fb7c",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      }
+    },
+    {
+      "label": "dispatch-green",
+      "started": "2026-12-18T01:08:38+08:00",
+      "finished": "2026-12-18T01:08:55+08:00",
+      "parentRevision": "8267f4efdb0f171cfca2b745c28fb8fc6df34927",
+      "changedInputs": {
+        "src/user-raycast-paste.ts": "f2ff8b42aa8df2c7be70db32f2132bfcf55a2c26dc0d1d2c6946b0287b6ab7b7",
+        "src/user-raycast-read.ts": "3ca1433c49608bb509968cfe5632aade6bc323c8a00031827eab7875d3f0a904",
+        "src/user-raycast-workbench-selection.ts": "f35c91f61fc7473ac16ead886aa0c0d415afbb9a35b460db4f44dc594902a669",
+        "tests/user-raycast-finder-selection-channel.test.ts": "57b09e159b315d5c01fb63a89c0580c2fb7f6ff20eb96790f8a5698b2e8097fb",
+        "tests/user-raycast-paste-policy.test.ts": "5e685644c36e8f88d681a88a6f12f13b2e1462a555d614b41dc1f38562aa5021",
+        "tests/user-raycast-workbench-selection-read.test.ts": "83a27af106e406639bf63aa6eb7525c77ded45ebb898eb004d43dfa021648d02"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-finder-selection-api.test.ts",
+        "tests/user-raycast-finder-selection-channel.test.ts",
+        "tests/user-raycast-finder-selection-native.test.ts",
+        "tests/user-raycast-finder-selection-reader.test.ts",
+        "tests/user-raycast-finder-selection-runtime.test.ts",
+        "tests/user-raycast-paste-api.test.ts",
+        "tests/user-raycast-paste-main.test.ts",
+        "tests/user-raycast-paste-native.test.ts",
+        "tests/user-raycast-paste-policy.test.ts",
+        "tests/user-raycast-paste-runtime.test.ts",
+        "tests/user-raycast-workbench-effects-bindings.test.ts",
+        "tests/user-raycast-workbench-paste-main.test.ts",
+        "tests/user-raycast-workbench-paste-policy.test.ts",
+        "tests/user-raycast-workbench-paste-target.test.ts",
+        "tests/user-raycast-workbench-selection-main.test.ts",
+        "tests/user-raycast-workbench-selection-read.test.ts",
+        "tests/user-raycast-workbench-selection-target.test.ts",
+        "tests/user-raycast-selected-text-cleanup.test.ts",
+        "tests/user-raycast-selected-text-lease.test.ts",
+        "tests/user-raycast-selected-text-main.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 203,
+        "pass": 203,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "3c8367fcb9a654c23aa0e3eb7978549be4c170e1422b707b0b21cb82366ef392",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "34b4e38e54b006e6c9c393c3f5cefd8f426e52aa"
+    },
+    {
+      "label": "oversized-red",
+      "started": "2026-12-18T01:09:30+08:00",
+      "finished": "2026-12-18T01:09:34+08:00",
+      "parentRevision": "34b4e38e54b006e6c9c393c3f5cefd8f426e52aa",
+      "changedInputs": {
+        "tests/user-raycast-applications-build.test.ts": "ff484205a72342411bf08fa9c2579eaa8ffbadf8d76f693159f873a08a904ae4"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-applications-build.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "oversized native selected text leaves the same helper ready for a smaller read"
+      ],
+      "sha256": "30888fe3ec3e0fcb8fccdb94e91d0ad31f9aad7b7a07e3d1cf467de9a2876de6",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      }
+    },
+    {
+      "label": "oversized-green",
+      "started": "2026-12-18T01:09:48+08:00",
+      "finished": "2026-12-18T01:09:58+08:00",
+      "parentRevision": "34b4e38e54b006e6c9c393c3f5cefd8f426e52aa",
+      "changedInputs": {
+        "src/user-raycast-applications.m": "24889dafc75b3781bb46b3efe61fed8e1e7abed14814f1eca9eaa506e182ee55",
+        "tests/user-raycast-applications-build.test.ts": "ff484205a72342411bf08fa9c2579eaa8ffbadf8d76f693159f873a08a904ae4"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-applications-build.test.ts",
+        "tests/user-raycast-selection-api.test.ts",
+        "tests/user-raycast-selection-child.test.ts",
+        "tests/user-raycast-selection-helper.test.ts",
+        "tests/user-raycast-selection-runtime.test.ts",
+        "tests/user-raycast-selected-text-cleanup.test.ts",
+        "tests/user-raycast-selected-text-lease.test.ts",
+        "tests/user-raycast-selected-text-main.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 37,
+        "pass": 37,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "c9c28dd6bd313cb17ed103c60ffba4a91c4b9c9e418a7bdb48d66150efffb138",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "af6b95e9069ac01157f23aa088f94b6a93dca245"
+    },
+    {
+      "label": "redirect-red",
+      "started": "2026-12-18T01:10:22+08:00",
+      "finished": "2026-12-18T01:10:24+08:00",
+      "parentRevision": "af6b95e9069ac01157f23aa088f94b6a93dca245",
+      "changedInputs": {
+        "tests/user-raycast-oauth-cleanup.test.ts": "f47de1b7d56bb248c6b536f7c42df109f3fd79284935e39fefaecbb6ef0207f7"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-oauth-cleanup.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 20,
+        "pass": 18,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "first-party OAuth cleanup stays honest under mocked provider failures"
+      ],
+      "sha256": "ed839dabca16915591fc81a52008c6181137a225f6cf9c03359978a7565600aa",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      }
+    },
+    {
+      "label": "redirect-green",
+      "started": "2026-12-18T01:10:35+08:00",
+      "finished": "2026-12-18T01:10:44+08:00",
+      "parentRevision": "af6b95e9069ac01157f23aa088f94b6a93dca245",
+      "changedInputs": {
+        "src/user-raycast-oauth-client.ts": "8ccb18d92cbf2f2941c4463eb422bbeb6c09be21b0e32711ef2ba94870248468",
+        "tests/user-raycast-oauth-cleanup.test.ts": "f47de1b7d56bb248c6b536f7c42df109f3fd79284935e39fefaecbb6ef0207f7"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-oauth-cleanup.test.ts",
+        "tests/user-raycast-oauth-runtime.test.ts",
+        "tests/user-raycast-oauth-token-runtime.test.ts",
+        "tests/user-raycast-oauth-tokens.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 33,
+        "pass": 33,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "4f634f56bf30985169e1df03d14644716b830971a1933d3aab9c28fee6c82427",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "5265a82e04446922beeefcc266c06ce908215d95"
+    },
+    {
+      "label": "open-red",
+      "started": "2026-12-18T01:11:13+08:00",
+      "finished": "2026-12-18T01:11:20+08:00",
+      "parentRevision": "5265a82e04446922beeefcc266c06ce908215d95",
+      "changedInputs": {
+        "tests/user-raycast-runtime.test.ts": "d81fb165f4a5e215b56dccf85c88bec15e51a081e0d1dd14fbf85d587365a290"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-runtime.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 11,
+        "pass": 7,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "a refused unawaited Open reports failure and keeps the extension usable",
+        "a refused unawaited Open fails a no-view run without ending the worker unexpectedly"
+      ],
+      "sha256": "bab044ebe7a96bbac00c8c50ddae25a9e5e87594330923ca0e0bffaa4caa09b5",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      }
+    },
+    {
+      "label": "open-green",
+      "started": "2026-12-18T01:11:31+08:00",
+      "finished": "2026-12-18T01:11:39+08:00",
+      "parentRevision": "5265a82e04446922beeefcc266c06ce908215d95",
+      "changedInputs": {
+        "src/user-raycast-child.ts": "3381e15234a0a7e9f644b9b11748ca7336126288139616a93066b33bc3a6107b",
+        "tests/user-raycast-runtime.test.ts": "d81fb165f4a5e215b56dccf85c88bec15e51a081e0d1dd14fbf85d587365a290"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-runtime.test.ts",
+        "tests/user-raycast-open-with-runtime.test.ts",
+        "tests/user-raycast-open-with-api.test.ts",
+        "tests/user-raycast-command-launch-runtime.test.ts",
+        "tests/user-raycast-deep-link-queue.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 61,
+        "pass": 54,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 7,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "66c57087297ce16c656c07929040556c2262474c576c220e231dce9cc8873e43",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "d23c502d93a2db166cd1b0d65ba7b91013b8bbd1"
+    },
+    {
+      "label": "open-controlled",
+      "started": "2026-12-18T01:12:05+08:00",
+      "finished": "2026-12-18T01:12:19+08:00",
+      "parentRevision": "5265a82e04446922beeefcc266c06ce908215d95",
+      "changedInputs": {
+        "src/user-raycast-child.ts": "3381e15234a0a7e9f644b9b11748ca7336126288139616a93066b33bc3a6107b",
+        "tests/user-raycast-runtime.test.ts": "d81fb165f4a5e215b56dccf85c88bec15e51a081e0d1dd14fbf85d587365a290"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-runtime.test.ts",
+        "tests/user-raycast-open-with-runtime.test.ts",
+        "tests/user-raycast-open-with-api.test.ts",
+        "tests/user-raycast-command-launch-runtime.test.ts",
+        "tests/user-raycast-deep-link-queue.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 61,
+        "pass": 61,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "a6b1afe4a677478b80a3eb55788d12bee00d8808824a6cef729181a0861dc8d0",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "committedAt": "d23c502d93a2db166cd1b0d65ba7b91013b8bbd1"
+    },
+    {
+      "label": "finder-entry-red",
+      "started": "2026-12-18T01:13:04+08:00",
+      "finished": "2026-12-18T01:13:11+08:00",
+      "parentRevision": "d23c502d93a2db166cd1b0d65ba7b91013b8bbd1",
+      "changedInputs": {
+        "tests/fixtures/user-raycast-finder-selection.m": "796707b760e12709f8352d4a374fea0c68673d07f9ee4a15377077b1fb5818a8",
+        "tests/launcher-hidden-main-effects.test.ts": "63f4af47080dcbeef0a4c3088d2959b0e7530c8b9a6f27a5a9c0c137d6de777a",
+        "tests/user-raycast-applications-build.test.ts": "6f9b3529efdda4b410e0f9910e3b76ba990d1fd01e037931e93f714ce7a6a7d9",
+        "tests/user-raycast-deep-link-ingress.test.ts": "bea7edf0d31e9935ef91254d21e5b397a4cee2524375495787f50ea458ed882d",
+        "tests/user-raycast-finder-access.test.ts": "24119dce963915d0298f540ecca74b69e763387ad3723385f2fa4f3956a4c26e"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-finder-access.test.ts",
+        "tests/launcher-hidden-main-effects.test.ts",
+        "tests/user-raycast-deep-link-ingress.test.ts",
+        "tests/user-raycast-applications-build.test.ts",
+        "tests/user-raycast-finder-selection-native.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 73,
+        "pass": 65,
+        "fail": 8,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "only Mac application menus offer the injected Finder access item",
+        "the Mac menu bar icon shares the explicit Finder request when the Dock icon is hidden",
+        "startup captures command URLs with exact argv offsets and installs secure quit before admitting them",
+        "the private command-link proof admits the fixture only from the initial argv",
+        "the private warm proof admits only its offline fixture from a second instance",
+        "the private open-url proof admits only the exact fixture through its own app listener",
+        "tests/user-raycast-finder-access.test.ts",
+        "the public Finder-selection fixture exercises only injected callbacks in a private universal build"
+      ],
+      "sha256": "3fe4a618ea1977101668fb16998d928a92d55abec9b404196de635a2824ef2af",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      }
+    },
+    {
+      "label": "finder-entry-green",
+      "started": "2026-12-18T01:13:25+08:00",
+      "finished": "2026-12-18T01:13:32+08:00",
+      "parentRevision": "d23c502d93a2db166cd1b0d65ba7b91013b8bbd1",
+      "changedInputs": {
+        "src/main.ts": "5c16bc51af4ebb3c8f1ec99f4ab82e74e9eac91364178a08a5ec41eaa6b28c1c",
+        "src/user-raycast-application-helper.ts": "4c92a98e8f71bf4be750a68666b52cd606944049ee7f7d16416a698aed5393f7",
+        "src/user-raycast-applications.m": "bba79d54a01243c40442917e47f4a79843ddca4640f64139a09707ea863af497",
+        "src/user-raycast-finder-access.h": "137f5bea040c2b83141b2f11fbb2b3459570f12d88c533c1f15bb913efa0c846",
+        "src/user-raycast-finder-access.ts": "e68aa952c9911b0adec731e5e26449f78405de8f45c91af5748b7f0336c904f1",
+        "tests/fixtures/user-raycast-finder-selection.m": "796707b760e12709f8352d4a374fea0c68673d07f9ee4a15377077b1fb5818a8",
+        "tests/launcher-hidden-main-effects.test.ts": "63f4af47080dcbeef0a4c3088d2959b0e7530c8b9a6f27a5a9c0c137d6de777a",
+        "tests/user-raycast-applications-build.test.ts": "6f9b3529efdda4b410e0f9910e3b76ba990d1fd01e037931e93f714ce7a6a7d9",
+        "tests/user-raycast-deep-link-ingress.test.ts": "bea7edf0d31e9935ef91254d21e5b397a4cee2524375495787f50ea458ed882d",
+        "tests/user-raycast-finder-access.test.ts": "24119dce963915d0298f540ecca74b69e763387ad3723385f2fa4f3956a4c26e"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-finder-access.test.ts",
+        "tests/launcher-hidden-main-effects.test.ts",
+        "tests/user-raycast-deep-link-ingress.test.ts",
+        "tests/user-raycast-applications-build.test.ts",
+        "tests/user-raycast-finder-selection-native.test.ts",
+        "tests/user-raycast-finder-selection-channel.test.ts",
+        "tests/user-raycast-finder-selection-reader.test.ts",
+        "tests/user-raycast-finder-selection-runtime.test.ts",
+        "tests/launcher-command-shortcut-main.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 107,
+        "pass": 107,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "2c3663b965a5e739b38425d78a656f49ffd3fbbeb7fc9c42ec2fdbf0b0810125",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "8a9ee0dc202bf0a24ac6fb46afd0816c9c81b92c"
+    },
+    {
+      "label": "portable-fixtures",
+      "started": "2026-12-18T01:28:32+08:00",
+      "finished": "2026-12-18T01:28:32+08:00",
+      "parentRevision": "8a9ee0dc202bf0a24ac6fb46afd0816c9c81b92c",
+      "changedInputs": {
+        "tests/raycast-system-url-permission-request.test.mjs": "fe79a5c94bb72f387528d73455c101db22ade125c78a41bfa31ad8fc3e00b1d4",
+        "tests/trusted-raycast-paste-compat.test.ts": "3aec53954e193f042062ff73aacf53f76a739739f0ba8897e75a312bb2674a56"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/raycast-system-url-permission-request.test.mjs",
+        "tests/trusted-raycast-paste-compat.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "669468f173526e8270b8bf8149fb9cd27110703e979b6a8b61cd0cf23ba1c17b",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "committedAt": "cbde596348aafad5e89c52898f918612bc465a11"
+    },
+    {
+      "label": "ime-capture",
+      "started": "2026-12-18T01:29:01+08:00",
+      "finished": "2026-12-18T01:29:03+08:00",
+      "parentRevision": "cbde596348aafad5e89c52898f918612bc465a11",
+      "changedInputs": {
+        "tests/launcher-installed-command-renderer.test.ts": "42fad597f1682ece4dfef65ef915ee8e8d91702fc33accd5a12ce53c7b5c69de",
+        "tests/launcher-renderer-contract.test.ts": "1cf050eb33c7cf011778d3571a69d70d514026b7865ddf4dad387569fa5f5c97"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-renderer-contract.test.ts",
+        "tests/launcher-installed-command-renderer.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 56,
+        "pass": 56,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "71935d7810532f4554dec4a76a79a808c020eadf6ae76719970d90151fc11d6c",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "78bd978fe871af01151a0df1ec98a724b7a7d367"
+    },
+    {
+      "label": "appinfo-test",
+      "started": "2026-12-18T01:29:32+08:00",
+      "finished": "2026-12-18T01:29:56+08:00",
+      "parentRevision": "78bd978fe871af01151a0df1ec98a724b7a7d367",
+      "changedInputs": {
+        "tests/user-raycast-native-applications-runtime.test.ts": "da553d9538616be3b2f3e97942be4d6967357c6cc223a71b487e5599bb369a4d"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-native-applications-runtime.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "ae4acc252035347d55adb9509c5341c47e1686bb29d5c5be57390881e157d052",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "committedAt": "988306c1aee0d24c74380b2890c34e2797f4eebd"
+    },
+    {
+      "label": "contrast-red",
+      "started": "2026-12-18T01:43:44+08:00",
+      "finished": "2026-12-18T01:43:45+08:00",
+      "parentRevision": "988306c1aee0d24c74380b2890c34e2797f4eebd",
+      "changedInputs": {
+        "tests/launcher-control-styles.test.ts": "fedca8cec5e7d200b77bd3c0218bc38781203b46819aba9523bb33cb92ff1f9f"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-control-styles.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 5,
+        "pass": 4,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "compiled launcher review text and keyboard focus use the readable foreground in both modes"
+      ],
+      "sha256": "d64d4a12264924b1b7fe2b5f3b2382c101b075d2bf278a4d6b91ad32e22d9e6c",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      }
+    },
+    {
+      "label": "contrast-green",
+      "started": "2026-12-18T01:43:56+08:00",
+      "finished": "2026-12-18T01:44:03+08:00",
+      "parentRevision": "988306c1aee0d24c74380b2890c34e2797f4eebd",
+      "changedInputs": {
+        "plugins/skins/src/client/tailwind.css": "79c82247bf2fc15e85881ca8ce6b526588058d4f7f754c402d199b6737131ed6",
+        "src/launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+        "src/trusted-raycast-renderer.ts": "58ff772f05d069de0e48540dfd90c92ccd3b3a73afdea3664ea13358b30fb956",
+        "src/user-raycast-action-panel.ts": "984f997e038a909ffdac07e1b96b02eb04d4383ce6960f011ee1fb4be22c6d37",
+        "tests/launcher-control-styles.test.ts": "fedca8cec5e7d200b77bd3c0218bc38781203b46819aba9523bb33cb92ff1f9f"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-control-styles.test.ts",
+        "tests/launcher-theme.test.ts",
+        "tests/launcher-renderer-build.test.ts",
+        "tests/skins.test.ts",
+        "tests/tailwind.test.ts",
+        "tests/launcher-installed-command-renderer.test.ts",
+        "tests/trusted-raycast-renderer.test.ts",
+        "tests/trusted-raycast-first-use.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-build.test.ts",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-runtime.test.ts",
+        "tests/user-raycast-action-panel-submenus.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 228,
+        "pass": 226,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "compiled launcher review text and keyboard focus use the readable foreground in both modes",
+        "owned browser components use Tailwind utilities in markup"
+      ],
+      "sha256": "e9b988a557d24ccf7585982ddc1e0441fee4c8535fe64ae51641e19d64e8e51c",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "contrast-green2",
+      "started": "2026-12-18T01:44:52+08:00",
+      "finished": "2026-12-18T01:44:59+08:00",
+      "parentRevision": "988306c1aee0d24c74380b2890c34e2797f4eebd",
+      "changedInputs": {
+        "plugins/skins/src/client/tailwind.css": "dfa1fc8ef236c619299ea5c15962ee370eaa4416c283a647d277a2f18773e451",
+        "src/launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+        "src/trusted-raycast-renderer.ts": "58ff772f05d069de0e48540dfd90c92ccd3b3a73afdea3664ea13358b30fb956",
+        "src/user-raycast-action-panel.ts": "984f997e038a909ffdac07e1b96b02eb04d4383ce6960f011ee1fb4be22c6d37",
+        "tests/launcher-control-styles.test.ts": "d893c621c6e2fcc2028de10d7022a8d2dc433d05c8513e9f225f30299f00c01d"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-control-styles.test.ts",
+        "tests/launcher-theme.test.ts",
+        "tests/launcher-renderer-build.test.ts",
+        "tests/skins.test.ts",
+        "tests/tailwind.test.ts",
+        "tests/launcher-installed-command-renderer.test.ts",
+        "tests/trusted-raycast-renderer.test.ts",
+        "tests/trusted-raycast-first-use.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-build.test.ts",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-runtime.test.ts",
+        "tests/user-raycast-action-panel-submenus.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 228,
+        "pass": 227,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "owned browser components use Tailwind utilities in markup"
+      ],
+      "sha256": "c3686cb2d8f68076239d73060c93cc13058b7eee6400414c6db400303711872f",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "contrast-original",
+      "started": "2026-12-18T01:45:00+08:00",
+      "finished": "2026-12-18T01:45:01+08:00",
+      "parentRevision": "988306c1aee0d24c74380b2890c34e2797f4eebd",
+      "changedInputs": {
+        "tests/launcher-control-styles.test.ts": "d893c621c6e2fcc2028de10d7022a8d2dc433d05c8513e9f225f30299f00c01d"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-control-styles.test.ts",
+        "tests/tailwind.test.ts"
+      ],
+      "exitCode": 1,
+      "results": {
+        "tests": 12,
+        "pass": 10,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "compiled launcher review text and keyboard focus use the readable foreground in both modes",
+        "owned browser components use Tailwind utilities in markup"
+      ],
+      "sha256": "db69f0911a00739718afca3e6d035d4f26c1f2b6ece18bc1cb23a05565b15d1b",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      }
+    },
+    {
+      "label": "contrast-final",
+      "started": "2026-12-18T01:45:35+08:00",
+      "finished": "2026-12-18T01:45:42+08:00",
+      "parentRevision": "988306c1aee0d24c74380b2890c34e2797f4eebd",
+      "changedInputs": {
+        "plugins/skins/src/client/tailwind.css": "dfa1fc8ef236c619299ea5c15962ee370eaa4416c283a647d277a2f18773e451",
+        "src/launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+        "src/trusted-raycast-renderer.ts": "58ff772f05d069de0e48540dfd90c92ccd3b3a73afdea3664ea13358b30fb956",
+        "src/user-raycast-action-panel.ts": "984f997e038a909ffdac07e1b96b02eb04d4383ce6960f011ee1fb4be22c6d37",
+        "tests/launcher-control-styles.test.ts": "d893c621c6e2fcc2028de10d7022a8d2dc433d05c8513e9f225f30299f00c01d",
+        "tests/tailwind.test.ts": "9079561a08e3e23619491bfde3ddb3910f1e0adad5bc8eef232da770836a51de"
+      },
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-control-styles.test.ts",
+        "tests/launcher-theme.test.ts",
+        "tests/launcher-renderer-build.test.ts",
+        "tests/skins.test.ts",
+        "tests/tailwind.test.ts",
+        "tests/launcher-installed-command-renderer.test.ts",
+        "tests/trusted-raycast-renderer.test.ts",
+        "tests/trusted-raycast-first-use.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-build.test.ts",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-runtime.test.ts",
+        "tests/user-raycast-action-panel-submenus.test.ts"
+      ],
+      "exitCode": 0,
+      "results": {
+        "tests": 228,
+        "pass": 228,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "sha256": "fbe8be15fe1e55cdc8afcb8a125d438c62a6849156ff6e12db1948e2588ed2bd",
+      "stopped": true,
+      "staged": {
+        "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+        "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+        "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+      },
+      "typeCheck": {
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "committedAt": "666657eb81c387c78dd83363224f2e0513333841"
+    },
+    {
+      "label": "translation-before",
+      "compiledSource": "666657eb81c387c78dd83363224f2e0513333841",
+      "started": "2026-12-18T02:15:08+08:00",
+      "finished": "2026-12-18T02:15:24+08:00",
+      "exitCode": 1,
+      "stopped": true,
+      "sha256": "2972993d783783e7ebceb2d2ddc6d7c0082661af32a7d258d1d51a55a05591f5",
+      "results": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-timeout=140000",
+        "--test-name-pattern=^configured unchanged component translates interactive input and revokes owner$",
+        "tests/trusted-raycast-manager.test.ts"
+      ],
+      "environment": {
+        "TRUSTED_RAYCAST_ARTIFACT_TAR": "$SOURCE/plugins/trusted-raycast/vendor/google-translate.tar"
+      },
+      "files": {
+        "tests/trusted-raycast-manager.test.ts": "277254eae612704b7a642be7f1bef5e0966a244e7131ca9ecd63cbd9fd0b8b6a"
+      }
+    },
+    {
+      "label": "translation-after",
+      "compiledSource": "72ab26a2d73b543c3685ede998fde15eac4c2350",
+      "started": "2026-12-18T02:16:20+08:00",
+      "finished": "2026-12-18T02:16:28+08:00",
+      "exitCode": 0,
+      "stopped": true,
+      "sha256": "0870382eb909fa1cd3c04405d759035b32c568ea857108843a96f907f57cbd21",
+      "results": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-timeout=140000",
+        "--test-name-pattern=^configured unchanged component translates interactive input and revokes owner$",
+        "tests/trusted-raycast-manager.test.ts"
+      ],
+      "environment": {
+        "TRUSTED_RAYCAST_ARTIFACT_TAR": "$SOURCE/plugins/trusted-raycast/vendor/google-translate.tar"
+      },
+      "files": {
+        "tests/trusted-raycast-manager.test.ts": "79e243d2534c30cdc3f307a6bf975c77781bd29f46de54d25b93676b07c07942"
+      }
+    }
+  ],
+  "lastTestRevision": "72ab26a2d73b543c3685ede998fde15eac4c2350"
+}
