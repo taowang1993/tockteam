@@ -1,0 +1,76 @@
+{
+  "revision": "8270e79991a9cfebbcbf86cd3dd66faa5fb7cc19",
+  "tests": {
+    "tests/launcher-os-trash.test.ts": "5aed146fd62c971a2fb626b85e1a9b4b227369106dac5979793e95b76b79b540",
+    "tests/launcher-custom-browser.test.ts": "5d536cc6e8a3187ca02239f9a77aea0b151fdef18d349a6ed7c3ba695ae3825d",
+    "tests/launcher-packaged.test.ts": "19d830fc7133a488172184ea715b682c1db030172e490d5e5c6c2fc924fec3c4"
+  },
+  "projectFiles": 664,
+  "manifestSha256": "967eff009648c587b9ae9e1e3a796ec28930a625056675235069538e23f0abd3",
+  "nodeVersion": "v24.20.0",
+  "at": "2026-12-17T23:56:03+08:00",
+  "platform": "linux",
+  "kernel": "6.1.0-50-cloud-arm64",
+  "arch": "arm64",
+  "uid": 1000,
+  "guest": {
+    "archive": "55ef621eb0ff0cfcc2611442c7cd5aad3131816676d2e3219e9a3d9c0de4edc3",
+    "kernel": "0c108326902b8cb9161796c4759fcfe6f182fa50d5cb569a70267979da7fef2c",
+    "entries": 3655,
+    "tester": "80a8c828be8ae228a083e29bd7a50d30bb4934a8a129760d83af97cf9dadba26",
+    "vmHelper": "39316f6b310070d0cefad865ac0f0e1e28442d5d9e1208b066de63da74e78080",
+    "storage": 0,
+    "network": 0,
+    "sharedFolders": 0
+  },
+  "packages": {
+    "busybox-static": {
+      "version": "1:1.35.0-4+deb12u1+b1",
+      "sha256": "732c9135564fc71337e0e05fb4da4d11e6c28c1834bce3e405e575afef2a52f5"
+    },
+    "libc6": {
+      "version": "2.36-9+deb12u14",
+      "sha256": "01f4330719fd4f65580e16ea5a0527f372fca750e8f588d26deaf09f2d3b1cf4"
+    },
+    "libgcc-s1": {
+      "version": "12.2.0-14+deb12u1",
+      "sha256": "576926b283613db80168ddf76380a3bd877602778cf0d226caa7bfbfa71eacf3"
+    },
+    "libstdc++6": {
+      "version": "12.2.0-14+deb12u1",
+      "sha256": "26e138c677a985775331373828a6c286c551ff397cb735d00e2383cb273d1cb2"
+    },
+    "linux-image-6.1.0-50-cloud-arm64": {
+      "version": "6.1.176-1",
+      "sha256": "9d41a53f5d687ae1a33cf546d0ed8be955f72e5f9e97b2b4e45e41dff3353b97"
+    },
+    "node": {
+      "version": "24.20.0",
+      "sha256": "5f4ddab610c1ab2016b3c227cebdbf6d9495161487e4739c7b90090595f465f7"
+    }
+  },
+  "selection": [
+    "Linux Trash capability stays fail-closed when an open root is moved outside",
+    "Linux trash deletion is bounded, home-derived, and no-follow",
+    "Linux trash deletion observes cancellation and does not leak descriptors",
+    "Linux trash deletion rejects a symlinked fixed directory",
+    "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+    "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+    "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+    "foreground FilePicker mode rejects unsupported hosts before child spawn"
+  ],
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "todo": 0,
+  "serialSha256": "49840b2be33fc1366ab609d57ef3a4412c6c1b85fc23cbb32b37239e1ea82bce",
+  "tapSha256": "8b076eb074f3f8b57219330acc1df8f91ad412291fc67fbfe2e666303dffbacc",
+  "poweroff": true,
+  "groupsStopped": true,
+  "cleanup": {
+    "at": "2026-12-17T23:56:03+08:00",
+    "idle": true,
+    "removed": true
+  }
+}
