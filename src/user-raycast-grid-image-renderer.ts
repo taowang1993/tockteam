@@ -8,8 +8,12 @@ export const paintUserRaycastGridImage = (frame: HTMLElement): void => painters.
 type ImageFailureFeedback = (() => void) | { failed(): void; recovered(): void }
 
 /** Independently validate all resources before any load or CSS assignment. */
-export function createUserRaycastGridImage(document: Document, props: Record<string, unknown>, fit: string, current: () => boolean, feedback: ImageFailureFeedback, tagName: 'div' | 'span' = 'div', natural?: UserRaycastMarkdownImageSize & { alt: string; title?: string }): HTMLElement {
+export function createUserRaycastGridImage(document: Document, props: Record<string, unknown>, fit: string, current: () => boolean, feedback: ImageFailureFeedback, tagName: 'div' | 'span' = 'div', options: {
+    natural?: UserRaycastMarkdownImageSize & { alt: string; title?: string }
+    templateColor?: string
+  } = {}): HTMLElement {
   if (!isUserRaycastGridImageProjection(props)) throw Error('Invalid Grid image projection')
+  const { natural, templateColor = 'var(--dsw-alias-label-primary)' } = options
   const sources: Record<string, ReturnType<typeof prepareUserRaycastBrowserImage>> = {}, templates = new Set<string>()
   for (const [key, rendering] of Object.entries(USER_RAYCAST_GRID_IMAGE_RENDERING_FIELDS)) {
     if (!Object.hasOwn(props, key)) continue
@@ -26,7 +30,7 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
   const alt = natural?.alt ?? String(props.contentTooltip ?? props.title ?? 'Image Content'), title = natural?.title ?? String(props.contentTooltip ?? '')
   let mode: 'light' | 'dark' | undefined, generation = 0, shownKey: string | undefined, shownFallback = false, shownSource: string | undefined
   let shownPaint: HTMLElement | undefined
-  const tintColor = (): string => tint ? userRaycastBrowserImageTint(document, tint) : 'var(--dsw-alias-label-primary)'
+  const tintColor = (): string => tint ? userRaycastBrowserImageTint(document, tint) : templateColor
   const resolve = (key: string): string => {
     const image = sources[key]!
     return image.resolve(image.usesPalette ? userRaycastBrowserImagePalette(document) : undefined)

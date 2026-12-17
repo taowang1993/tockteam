@@ -395,9 +395,15 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   const button = (text: string, action: string, run: () => Promise<unknown> | void, disabled = false): HTMLButtonElement =>
     createButton(text, action, () => { void execute(run) }, disabled)
+  // Some composition keys arrive without isComposing. Only the control editing the draft owns them.
+  const composing = new WeakSet<EventTarget>()
+  const searchHandlers = new WeakMap<HTMLInputElement, AbortController>()
+  const inputMethodOwnsKey = (event: KeyboardEvent): boolean =>
+    event.isComposing || event.keyCode === 229 || event.getModifierState('AltGraph') || (event.target !== null && composing.has(event.target))
   const actionShortcuts = new WeakMap<HTMLButtonElement, ActionShortcut>()
   const setActionPresentation = (control: HTMLButtonElement, props: Node['props'], formPrimary = false): void => {
     const label = control.textContent ?? ''
+    const warningColor = props.style === 'destructive' ? 'var(--dsw-alias-state-error-primary)' : undefined
     if (hasUserRaycastItemIcon(props)) {
       const icon = document.createElement('span'), sessionId = active?.sessionId
       icon.dataset.slot = 'action-icon'; icon.setAttribute('aria-hidden', 'true')
@@ -410,12 +416,12 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         icon.append(createUserRaycastGridImage(document, { ...userRaycastItemIconContent(props), title: '' }, 'contain', () => !disposed && active?.sessionId === sessionId, {
           failed: fail,
           recovered: () => { delete icon.dataset.actionIconError; clearActionIconFeedback() },
-        }, 'span'))
+        }, 'span', warningColor ? { templateColor: warningColor } : undefined))
       } catch { icon.textContent = '?'; fail() }
       control.classList.add('inline-flex', 'items-center', 'gap-2'); control.prepend(icon); control.setAttribute('aria-label', label)
     }
-    if (props.style === 'destructive') {
-      control.style.color = 'var(--dsw-alias-state-error-primary)'
+    if (warningColor) {
+      control.style.color = warningColor
       control.setAttribute('aria-description', 'Destructive Action')
     }
     const windows = /^win/i.test(document.defaultView!.navigator.platform)
@@ -1077,7 +1083,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     })
     label.htmlFor = dateControl.control.id
     group.addEventListener('keydown', event => {
-      if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.getModifierState('AltGraph') || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+      // The editor and its enclosing Actions panel have separate Escape handlers.
+      if (inputMethodOwnsKey(event)) { event.stopPropagation(); return }
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
       if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); if (!event.repeat) dismiss() }
       else if (event.key === 'Enter' && event.target === input) { event.preventDefault(); event.stopPropagation(); if (!event.repeat) apply.click() }
     })
@@ -1144,7 +1152,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         shell.addEventListener('submit', event => { event.preventDefault(); current!.actions.querySelector<HTMLButtonElement>('button')?.click() })
         shell.addEventListener('keydown', event => {
           if (disposed || preferences.opened || active?.sessionId !== sessionId || forms.get(formId) !== current || shell.parentElement !== rendered) return
-          if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.getModifierState('AltGraph')) return
+          if (event.defaultPrevented || inputMethodOwnsKey(event)) return
           const target = event.target as HTMLElement | null
           const platform = document.defaultView!.navigator.platform
           const submitChord = !event.altKey && !event.shiftKey && event.metaKey !== event.ctrlKey
@@ -1274,19 +1282,26 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     applyFocusRequests()
     syncActions()
   }
+  const collectionToolbar = '[role="group"][aria-label="Extension Actions"]'
+  const contentActionRegions = [collectionToolbar, '[data-slot="empty-view"]', '[aria-label="Extension Detail"]']
   const captureContentActionFocus = () => {
     const control = document.activeElement as HTMLButtonElement | null
     if (!active || !control?.matches('button[data-user-raycast-action]') || control.disabled || !rendered.contains(control)) return
-    const empty = Boolean(control.closest('[data-slot="empty-view"]'))
-    if (!empty && !control.closest('[aria-label="Extension Detail"]')) return
+    const rowId = control.closest<HTMLElement>('[data-item-id]')?.dataset.itemId
+    const selector = rowId === undefined ? contentActionRegions.find(region => control.closest(region)) : undefined
+    if (rowId === undefined && !selector) return
     const selected = Boolean(control.closest('[aria-label="Selected Item Detail"]'))
     const item = selected ? rendered.querySelector<HTMLElement>('[data-item-id][aria-selected="true"]')?.dataset.itemId : undefined
     if (selected && item === undefined) return
-    return { control, sessionId: active.sessionId, extensionId: active.extensionId, screen: navigationKey, selected, item, empty, action: control.dataset.userRaycastAction }
+    return { control, sessionId: active.sessionId, extensionId: active.extensionId, screen: navigationKey,
+      selected, item, selector, rowId, selection: selectedItem, action: control.dataset.userRaycastAction }
   }
   const restoreContentActionFocus = (focus: ReturnType<typeof captureContentActionFocus>): void => {
     if (!focus || disposed || focus.control.isConnected || document.activeElement !== document.body || active?.sessionId !== focus.sessionId || active.extensionId !== focus.extensionId || navigationKey !== focus.screen) return
-    const region = rendered.querySelector<HTMLElement>(focus.empty ? '[data-slot="empty-view"]' : '[aria-label="Extension Detail"]')
+    if (focus.rowId !== undefined && focus.selection !== selectedItem) return
+    const region = focus.selector
+      ? rendered.querySelector<HTMLElement>(focus.selector)
+      : [...rendered.querySelectorAll<HTMLElement>('[data-item-id]')].find(row => row.dataset.itemId === focus.rowId)
     if (!region || Boolean(region.closest('[aria-label="Selected Item Detail"]')) !== focus.selected || region.closest('[hidden]')) return
     if (focus.selected && rendered.querySelector<HTMLElement>('[data-item-id][aria-selected="true"]')?.dataset.itemId !== focus.item) return
     const control = [...region.querySelectorAll<HTMLButtonElement>('button[data-user-raycast-action]')].find(button => button.dataset.userRaycastAction === focus.action)
@@ -1304,7 +1319,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         frame = createUserRaycastGridImage(document, { contentLight: source, contentDark: source }, 'contain',
           () => !disposed && active?.sessionId === sessionId && active.revision === revision && navigationKey === screen,
           () => { if (frame?.isConnected) { const notice = document.createElement('span'); notice.dataset.slot = 'detail-image-unavailable'; notice.textContent = `${alt}${alt ? ' ' : ''}Image Unavailable`; frame.replaceWith(notice) } },
-          'span', { ...size, alt, ...(typeof title === 'string' ? { title } : {}) })
+          'span', { natural: { ...size, alt, ...(typeof title === 'string' ? { title } : {}) } })
         frame.dataset.slot = 'detail-markdown-image'
         return frame
       },
@@ -1589,10 +1604,14 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (clearedSearch) collectionPage = 0
     const oldSearch = rendered.querySelector<HTMLInputElement>('input[aria-label="Search Extension"]')
     const searchFocused = document.activeElement === oldSearch
+    // Keep the native editing session attached, but hand the next input to the new results.
+    const draft = oldSearch && searchFocused && composing.has(oldSearch) && message.type === 'patch'
+      && !changedScreen && !clearedSearch && !actionPending && root.props.searchable === true ? oldSearch : undefined
+    if (oldSearch) searchHandlers.get(oldSearch)?.abort()
     const rowFocused = !changedScreen && Boolean(document.activeElement?.closest('[data-item-id]'))
     const selection = !changedScreen && !clearedSearch && oldSearch ? [oldSearch.selectionStart, oldSearch.selectionEnd] : undefined
     // Detaching an active filter cancels composition and can re-enter painting through blur.
-    for (const child of Array.from(rendered.children)) if (child !== searchAccessory?.row) child.remove()
+    for (const child of Array.from(rendered.children)) if (child !== searchAccessory?.row && child !== draft) child.remove()
     const results = document.createElement('div'), loading = document.createElement('p')
     results.setAttribute('aria-label', 'Extension Results')
     results.className = 'min-w-0 flex-1'
@@ -1612,7 +1631,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       paintResults(previous)
     }
     const collectionKeys = (event: KeyboardEvent): void => {
-      if (event.defaultPrevented || event.isComposing || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || actionPending || queuedFields >= maxQueuedFields) return
+      if (event.defaultPrevented || inputMethodOwnsKey(event) || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || actionPending || queuedFields >= maxQueuedFields) return
       const index = matchedItems.findIndex(item => itemIds.get(item) === selectedItem)
       let next: number
       if (isGrid && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
@@ -1839,7 +1858,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         detailPane.replaceChildren(...(detail ? [renderDetail(detail, active!.sessionId, true)] : [])); detailPane.hidden = !detail
       }
       if (focused) focusSelection()
-      restoreContentActionFocus(actionFocus)
+      if (actionFocus?.selector !== collectionToolbar) restoreContentActionFocus(actionFocus)
       syncActions()
       syncAccessoryClock()
       clearActionIconFeedback()
@@ -1851,31 +1870,42 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (selectionEventId && selectedItem !== reportedSelection && queuedFields < maxQueuedFields) { reportedSelection = selectedItem; queueCollectionEvent({ kind: 'selectionChanged', value: selectedItem }) }
     }
     if (searchAccessory) {
-      if (searchAccessory.row.parentNode !== rendered) rendered.append(searchAccessory.row)
+      if (searchAccessory.row.parentNode !== rendered) rendered.insertBefore(searchAccessory.row, draft ?? null)
       if (accessoryFocus && document.activeElement === document.body && searchAccessory.row.contains(accessoryFocus)) accessoryFocus.focus()
       seedSearchAccessory()
     }
     if (root.props.searchable === true) {
-      const search = document.createElement('input')
-      search.type = 'search'; search.maxLength = 16384; search.setAttribute('aria-label', 'Search Extension'); search.className = 'mb-2 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
+      const search = draft ?? document.createElement('input')
+      if (!draft) {
+        search.type = 'search'; search.maxLength = 16384; search.setAttribute('aria-label', 'Search Extension'); search.className = 'mb-2 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-ring'
+        search.value = searchText
+      }
       search.placeholder = typeof collection?.props.searchBarPlaceholder === 'string' ? collection.props.searchBarPlaceholder : ''
-      search.value = searchText; search.disabled = actionPending
+      search.disabled = actionPending
       const sessionId = active!.sessionId
       const changed = (): void => {
-        if (disposed || search.disabled || !search.isConnected || active?.sessionId !== sessionId) return
+        if (disposed || search.disabled || !search.isConnected || active?.sessionId !== sessionId || search.value === searchText) return
         searchText = search.value; collectionPage = 0
         if (acknowledgedSearch) queueCollectionEvent({ kind: 'searchChanged', value: searchText })
         else void bridge.userRaycastEvent({ sessionId, revision: active.revision, eventId: 'search', kind: 'searchChanged', value: searchText }).catch(error => { setFeedback(String(error).slice(0, 512)) })
         paintResults()
       }
-      search.addEventListener('input', event => { if (!event.isComposing) changed() }); search.addEventListener('compositionend', changed); search.addEventListener('keydown', collectionKeys)
-      rendered.append(search)
-      if (searchFocused) { search.focus(); if (selection?.[0] != null && selection[1] != null) search.setSelectionRange(selection[0], selection[1]) }
+      const handlers = new document.defaultView!.AbortController()
+      searchHandlers.set(search, handlers)
+      search.addEventListener('input', () => { if (!composing.has(search)) changed() }, { signal: handlers.signal })
+      search.addEventListener('compositionend', changed, { signal: handlers.signal })
+      search.addEventListener('keydown', collectionKeys, { signal: handlers.signal })
+      if (!draft) {
+        rendered.append(search)
+        if (searchFocused) { search.focus(); if (selection?.[0] != null && selection[1] != null) search.setSelectionRange(selection[0], selection[1]) }
+      }
     }
     if (detailPane) {
       const layout = document.createElement('div'); layout.className = 'flex min-w-0 flex-col gap-4 sm:flex-row'; layout.append(results, detailPane); rendered.append(loading, layout)
     } else rendered.append(loading, results)
-    paintResults(selectedItem, actionFocus); if (rowFocused) focusSelection()
+    paintResults(selectedItem, actionFocus)
+    // A late image may have repainted the row and restored its exact action.
+    if (rowFocused && document.activeElement === document.body) focusSelection()
     const collectionActions: Node[] = []
     for (const child of collection?.children ?? []) if (typeof child !== 'string' && child.type === 'raycast-action-panel') collect(child, 'raycast-action', collectionActions)
     if (collectionActions.length) {
@@ -1888,6 +1918,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         setActionPresentation(control, action.props); control.disabled = actionPending; toolbar.append(control)
       }
       rendered.append(toolbar)
+      if (actionFocus?.selector === collectionToolbar) restoreContentActionFocus(actionFocus)
     }
     if (root.props.collectionLimited === true) {
       const limit = root.props.collectionItemLimit, hint = document.createElement('p'); hint.className = 'mt-2 text-sm text-muted-foreground'; hint.setAttribute('role', 'status')
@@ -1921,11 +1952,14 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     primary.click()
   }
   const keydown = (event: KeyboardEvent): void => {
+    // A candidate key can lack isComposing. Leave the native edit alone and
+    // keep Escape from reaching the launcher's outer close handler.
+    if (inputMethodOwnsKey(event)) { event.stopPropagation(); return }
     if (recordingBusy) {
       if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); commandShortcuts.cancelRecording() }
       return
     }
-    if (event.defaultPrevented || event.isComposing || event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || disposed) return
+    if (event.defaultPrevented || event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || disposed) return
     const target = event.target as HTMLElement | null
     if (event.key === 'Enter' && !busy && !actionPending && active && !formMode && !preferences.opened && !actionsMenu?.opened && !target?.closest('input, textarea, select, button, [contenteditable]:not([contenteditable="false"])')) {
       invokePrimaryAction(event)
@@ -1938,12 +1972,12 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (preferences.opened) goBack()
     else if (event.key === 'Escape' && searchText && rendered.querySelector('input[aria-label="Search Extension"]') && active && !actionPending) {
       const search = rendered.querySelector<HTMLInputElement>('input[aria-label="Search Extension"]')!
-      searchText = search.value = ''; rendered.scrollTop = 0
+      search.value = ''; rendered.scrollTop = 0
       search.dispatchEvent(new document.defaultView!.Event('input', { bubbles: true }))
     } else goBack()
   }
   const shortcutKeydown = (event: KeyboardEvent): void => {
-    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.repeat || event.getModifierState('AltGraph') || disposed || !element.isConnected || busy || recordingBusy || storageBusy || !active) return
+    if (event.defaultPrevented || inputMethodOwnsKey(event) || event.repeat || disposed || !element.isConnected || busy || recordingBusy || storageBusy || !active) return
     const target = event.target as HTMLElement | null
     if (preferences.opened || target?.closest('[data-user-raycast-arguments]')) return
     const windows = /^win/i.test(document.defaultView?.navigator.platform ?? ''), primary = windows ? event.ctrlKey && !event.metaKey : event.metaKey && !event.ctrlKey
@@ -2031,9 +2065,17 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   element.addEventListener('focusin', rememberFormFocus)
   const unsubscribe = bridge.onUserRaycastView(update)
-  element.addEventListener('keydown', shortcutKeydown, true)
-  element.addEventListener('keydown', keydown)
+  const keyboard = new document.defaultView!.AbortController()
+  const capture = { capture: true, signal: keyboard.signal }
+  const beginComposition = (event: Event): void => { if (event.target) composing.add(event.target) }
+  element.addEventListener('compositionstart', beginComposition, capture)
+  element.addEventListener('input', event => { if ((event as InputEvent).isComposing) beginComposition(event) }, capture)
+  const endComposition = (event: Event): void => { if (event.target) composing.delete(event.target) }
+  element.addEventListener('compositionend', endComposition, capture)
+  element.addEventListener('focusout', endComposition, capture)
+  element.addEventListener('keydown', shortcutKeydown, capture)
+  element.addEventListener('keydown', keydown, { signal: keyboard.signal })
   paint()
   if (!options.presentation) void bridge.userRaycastState().then(result => { if (!disposed) { state = result; paint() } }).catch(error => { if (!disposed) setFeedback(String(error).slice(0, 512), 'alert') })
-  return { element, update, dismissWhenSettled, focus, dispose: () => { disposed = true; lastFormFocus = undefined; element.removeEventListener('focusin', rememberFormFocus); buildStorage.dispose(); savedTextActions.dispose(); launcherVisibility.dispose(); extensionVisibility.dispose(); commandVisibility.dispose(); commandAliases.dispose(); commandShortcuts.dispose(); extensionAppearance.dispose(); refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; element.removeEventListener('keydown', keydown); element.removeEventListener('keydown', shortcutKeydown, true); for (const field of fields.values()) retireField(field); unsubscribe() } }
+  return { element, update, dismissWhenSettled, focus, dispose: () => { disposed = true; lastFormFocus = undefined; element.removeEventListener('focusin', rememberFormFocus); buildStorage.dispose(); savedTextActions.dispose(); launcherVisibility.dispose(); extensionVisibility.dispose(); commandVisibility.dispose(); commandAliases.dispose(); commandShortcuts.dispose(); extensionAppearance.dispose(); refreshSettings.dispose(); preferences.dispose(); stopAccessoryClock(); toasts.dispose(); argumentInputs.dispose(); closeDatePicker?.(); actionsMenu?.dispose(); themeObserver.disconnect(); screenPositions.length = 0; keyboard.abort(); for (const field of fields.values()) retireField(field); unsubscribe() } }
 }

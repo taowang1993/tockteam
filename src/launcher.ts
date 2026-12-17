@@ -1620,7 +1620,7 @@ async function bootstrap(): Promise<void> {
   })
   // Preserve native composition before any root, menu, or nested tool shortcut.
   root.addEventListener('keydown', event => {
-    if (event.isComposing || event.keyCode === 229) event.stopImmediatePropagation()
+    if (event.isComposing || event.keyCode === 229 || (event.target === search && composingSearch)) event.stopImmediatePropagation()
   }, { capture: true })
   search.addEventListener('keydown', event => {
     if (event.key === 'Escape') {

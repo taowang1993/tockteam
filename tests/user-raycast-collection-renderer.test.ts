@@ -501,3 +501,246 @@ test('composition owns its draft until completion and malformed inert keyword st
     assert.deepEqual(f.names(), ['Linux']); assert.equal(f.events.at(-1)?.value, 'Unix'); assert.equal(f.document.activeElement, search)
   } finally { f.close() }
 })
+
+for (const grid of [false, true]) test(`${grid ? 'Grid' : 'List'} keeps the focused secondary action when its image finishes loading`, async () => {
+  const { fileIconPNG } = await import('./fixtures/user-raycast-file-icon.ts')
+  const tree = (state: 'loading' | 'unavailable') => frame([{
+    ...item('Example', { id: 'sample' }, grid),
+    children: [
+      { type: 'raycast-action', props: { title: 'Preview', actionEventId: 'preview' }, children: [] },
+      { type: 'raycast-action', props: { title: 'Inspect', actionEventId: 'inspect', iconStateLight: state,
+        iconStateDark: state, iconFallbackLight: fileIconPNG, iconFallbackDark: fileIconPNG }, children: [] },
+    ],
+  }], {}, grid)
+  const f = await setup(tree('loading'))
+  try {
+    const control = () => f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="inspect"]')!
+    control().focus()
+    assert.equal(f.document.activeElement, control())
+    f.emit(tree('unavailable')); await flush()
+    assert.equal(control().querySelector('img')?.getAttribute('src'), fileIconPNG)
+    assert.equal(f.document.activeElement, control(), 'the second action must keep focus when its fallback appears')
+    control().click(); await flush()
+    assert.deepEqual(f.events.filter(event => event.kind === 'action').map(event => [event.eventId, event.revision]), [['inspect', 1]])
+  } finally { f.close() }
+})
+
+test('collection updates cannot transfer keyboard focus to a different row action or command session', async () => {
+  const row = (id: string, action: string): Node => ({
+    ...item(id, { id }),
+    children: [{ type: 'raycast-action', props: { title: 'Inspect', actionEventId: action }, children: [] }],
+  })
+  const first = row('A', 'one'), second = row('B', 'two')
+  const tree = frame([first, second], { selectedItemId: 'A' })
+  const f = await setup(tree)
+  try {
+    const action = (id: string) => f.document.querySelector<HTMLButtonElement>(`[data-user-raycast-action="${id}"]`)!
+    const selected = () => f.document.querySelector('[data-item-id][aria-selected="true"]')
+    action('two').focus()
+    f.emit(frame([second, first], { selectedItemId: 'A' })); await flush()
+    assert.equal(f.document.activeElement, action('two'), 'focus follows the original button when rows move')
+    f.emit(frame([first, second], { selectedItemId: 'B' })); await flush()
+    assert.equal(f.document.activeElement, selected(), 'a new selection takes precedence over the old action')
+    action('two').focus()
+    f.emit(frame([row('A', 'two'), row('B', 'new')], { selectedItemId: 'B' })); await flush()
+    assert.equal(f.document.activeElement, selected(), 'neither a reused handle nor a matching label owns the old focus')
+    action('new').focus()
+    f.receive({ type: 'ready', extensionId: 'collections', sessionId: 'reopened', revision: 0,
+      root: frame([row('B', 'new')], { selectedItemId: 'B' }) })
+    await flush()
+    assert.notEqual(f.document.activeElement, action('new'), 'reopening a command retires the old focus owner')
+    assert.equal(f.events.filter(event => event.kind === 'action').length, 0)
+  } finally { f.close() }
+})
+
+type Appearance = 'light' | 'dark'
+
+async function appearanceIcon(missing: Appearance) {
+  const { fileIconPNG } = await import('./fixtures/user-raycast-file-icon.ts')
+  const { UserRaycastIcon } = await import('../src/user-raycast-image-constants.ts')
+  const { userRaycastImageResourceTarget } = await import('../src/user-raycast-image-resource-target.ts')
+  const { createUserRaycastMarkdownImageResources } = await import('../src/user-raycast-markdown-image-resources.ts')
+  const { projectUserRaycastGridImage } = await import('../src/user-raycast-grid-content.ts')
+  const { projectUserRaycastItemIcon, userRaycastItemIconContent } = await import('../src/user-raycast-item-icon.ts')
+  const source = { light: { fileIcon: '/fixture/Amber.app' }, dark: { fileIcon: '/fixture/Slate.app' } }
+  const fallback = { light: UserRaycastIcon.Checkmark, dark: UserRaycastIcon.Star }
+  const mask = missing === 'dark' ? 'circle' : 'roundedRectangle'
+  const spec = { source, fallback, mask, tintColor: { light: '#1a5889', dark: '#d38a52', adjustContrast: false } }
+  const fields = projectUserRaycastItemIcon(spec)
+  assert.deepEqual(userRaycastItemIconContent(fields), projectUserRaycastGridImage(spec))
+  const calls: string[] = []
+  const resources = createUserRaycastMarkdownImageResources('/fixture', () => {}, {
+    fetch: async () => { throw Error('Unexpected network request') },
+    fileIcon: async path => { calls.push(path); return path === source[missing].fileIcon ? undefined : fileIconPNG },
+  })
+  try {
+    const plans = [source.light, source.dark, fallback.light, fallback.dark].map(value => userRaycastImageResourceTarget(value, '/fixture'))
+    const results = await resources.resolve(plans.map(p => p.target), new AbortController().signal)
+    assert.deepEqual(calls.sort(), [source.light.fileIcon, source.dark.fileIcon])
+    // Supply the resolved packet at the renderer boundary without running a child or a native reader.
+    const icon: Record<string, unknown> = { iconMask: fields.iconMask, iconTintLight: fields.iconTintLight,
+      iconTintDark: fields.iconTintDark, iconTintAdjustContrast: fields.iconTintAdjustContrast }
+    for (const [i, suffix] of ['Light', 'Dark', 'FallbackLight', 'FallbackDark'].entries()) {
+      const result = results[i]!
+      if (result.status === 'ready') icon['icon' + suffix] = result.source
+      else icon['iconState' + suffix] = result.status
+    }
+    icon.iconFallbackRenderingLight = plans[2]!.rendering
+    icon.iconFallbackRenderingDark = plans[3]!.rendering
+    assert.equal(icon.iconFallbackRenderingLight, 'template')
+    assert.equal(icon.iconFallbackRenderingDark, 'template')
+    assert.notEqual(icon.iconFallbackLight, icon.iconFallbackDark)
+    assert.ok(!JSON.stringify(icon).includes('/fixture/'))
+    return { icon, fileIconPNG, mask }
+  } finally { resources.close() }
+}
+
+for (const grid of [false, true]) test(`${grid ? 'Grid' : 'List'} keeps collection action focus scoped to its toolbar on an image patch`, async () => {
+  const { fileIconPNG } = await import('./fixtures/user-raycast-file-icon.ts')
+  const tree = (id: string, ready: boolean, moved = false) => {
+    const inspect: Node = { type: 'raycast-action', props: { title: 'Inspect', actionEventId: id,
+      ...(ready ? { iconLight: fileIconPNG, iconDark: fileIconPNG } : { iconStateLight: 'loading', iconStateDark: 'loading' }) }, children: [] }
+    const first: Node = { type: 'raycast-action', props: { title: 'Reload', actionEventId: 'reload' }, children: [] }
+    const menu: Node = { type: 'raycast-action-panel', props: {}, children: moved ? [first] : [first, inspect] }
+    const row = { ...item('Example', { id: 'sample' }, grid), children: moved ? [inspect] : [] }
+    return frame(grid || moved ? [row, menu] : [menu], {}, grid)
+  }
+  const f = await setup(tree('inspect', false))
+  try {
+    const control = () => f.document.querySelector<HTMLButtonElement>('[aria-label="Extension Actions"] [data-user-raycast-action="inspect"]')!
+    const old = control()
+    old.focus()
+    f.emit(tree('inspect', true)); await flush()
+    assert.equal(control().querySelector('img')?.getAttribute('src'), fileIconPNG)
+    assert.equal(f.document.activeElement, control(), 'a late image must preserve the focused collection action')
+    old.click(); await flush()
+    assert.equal(f.events.length, 0)
+    f.emit(tree('inspect', true, true)); await flush()
+    const rowAction = f.document.querySelector('[data-item-id] [data-user-raycast-action="inspect"]')
+    assert.ok(rowAction)
+    assert.notEqual(f.document.activeElement, rowAction, 'the same handle in a row is a different focus owner')
+    f.emit(tree('inspect', true)); await flush()
+    control().focus()
+    f.emit(tree('replace', true)); await flush()
+    assert.notEqual(f.document.activeElement, f.button('Inspect'), 'a matching label cannot claim focus')
+    f.emit(tree('inspect', false)); await flush()
+    control().focus()
+    f.emit(tree('inspect', true)); await flush()
+    assert.equal(f.document.activeElement, control())
+    control().click(); await flush()
+    assert.deepEqual(f.events.filter(event => event.kind === 'action').map(event => [event.eventId, event.revision]), [['inspect', 6]])
+  } finally { f.close() }
+})
+
+for (const grid of [false, true]) {
+  test(`${grid ? 'Grid' : 'List'} keeps the unfinished search composition on a same-screen results patch`, async () => {
+    const tree = (label: string) => frame([
+      item('日本 ' + label, { id: 'jp' }, grid), item('Other ' + label, { id: 'other' }, grid),
+    ], { searchBarPlaceholder: label }, grid)
+    const f = await setup(tree('First'))
+    try {
+      const input = f.input()
+      input.focus()
+      input.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+      input.value = 'にほ'
+      input.dispatchEvent(new f.dom.window.InputEvent('input', { bubbles: true, isComposing: true }))
+      input.setSelectionRange(1, 2)
+      f.emit(tree('Second')); f.emit(tree('Third'))
+      assert.equal(f.input(), input, 'replacing the focused input cancels the active composition')
+      assert.equal(f.document.activeElement, input)
+      assert.equal(input.placeholder, 'Third')
+      assert.equal(input.value, 'にほ')
+      assert.deepEqual([input.selectionStart, input.selectionEnd], [1, 2])
+      assert.deepEqual(f.names(), ['日本 Third', 'Other Third'])
+      assert.equal(f.events.length, 0)
+      input.value = '日本'
+      input.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true, data: '日本' }))
+      await flush()
+      assert.deepEqual(f.names(), ['日本 Third'], 'the active query must filter the latest results')
+      assert.deepEqual(f.events.map(e => [e.kind, e.value, e.revision]), [['searchChanged', '日本', 2]])
+      f.search('Other'); await flush()
+      assert.deepEqual(f.names(), ['Other Third'])
+      assert.equal(f.events.length, 2, 'old input listeners must be retired')
+    } finally { f.close() }
+  })
+}
+
+test('Search Extension keeps unmarked input private until composition ends', async () => {
+  const f = await setup(frame([item('日本'), item('Another')]))
+  try {
+    const input = f.input()
+    input.focus()
+    input.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    f.search('にほ')
+    assert.equal(f.events.length, 0, 'the extension cannot observe a partial draft')
+    assert.deepEqual(f.names(), ['日本', 'Another'])
+    input.value = '日本'
+    input.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true, data: '日本' }))
+    await flush()
+    assert.deepEqual(f.events.map(e => e.value), ['日本'])
+  } finally { f.close() }
+})
+
+test('Search Extension commits a composition once when a final input event follows', async () => {
+  const f = await setup(frame([item('日本'), item('Other')]))
+  try {
+    const input = f.input()
+    input.focus()
+    input.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    input.value = '日本'
+    input.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true, data: '日本' }))
+    f.search('日本')
+    await flush()
+    assert.deepEqual(f.events.map(e => e.value), ['日本'])
+    f.search('Other')
+    await flush()
+    assert.deepEqual(f.events.map(e => e.value), ['日本', 'Other'])
+  } finally { f.close() }
+})
+
+test('an explicit search reset, new screen or new session retires an unfinished composition', async () => {
+  for (const transition of ['clear', 'push', 'reopen']) {
+    const tree = frame([item('First')])
+    const f = await setup(tree)
+    try {
+      const stale = f.input()
+      stale.focus()
+      stale.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+      stale.value = '旧'
+      if (transition === 'reopen') f.receive({ type: 'ready', extensionId: 'collections', sessionId: 'other', revision: 0, root: tree })
+      else f.emit({ ...tree, props: { ...tree.props, searchText: '', ...(transition === 'clear' ? { searchRequest: 1 } : { navigationKey: 1, navigationDepth: 1 }) } })
+      assert.equal(stale.isConnected, false)
+      stale.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true, data: '旧' }))
+      assert.equal(f.input().value, '')
+      f.search('First')
+      await flush()
+      assert.deepEqual(f.events.map(e => e.value), ['First'])
+    } finally { f.close() }
+  }
+})
+
+test('Search Extension keeps a composing input event across a patch and clears the committed query once', async () => {
+  const root = frame([item('日本'), item('Other')])
+  const f = await setup(root)
+  try {
+    const input = f.input()
+    input.focus()
+    input.value = 'に'
+    input.dispatchEvent(new f.dom.window.InputEvent('input', { bubbles: true, isComposing: true }))
+    f.emit(root)
+    assert.equal(f.input(), input)
+    const escape = () => {
+      const event = new f.dom.window.KeyboardEvent('keydown', { key: 'Escape', cancelable: true, bubbles: true })
+      input.dispatchEvent(event)
+      return event.defaultPrevented
+    }
+    assert.equal(escape(), false)
+    input.value = '日本'
+    input.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true }))
+    await flush()
+    assert.equal(escape(), true)
+    await flush()
+    assert.equal(input.value, '')
+    assert.deepEqual(f.events.map(e => e.value), ['日本', ''])
+  } finally { f.close() }
+})

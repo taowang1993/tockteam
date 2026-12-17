@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { userRaycastUnhiddenAlert } from './fixtures/user-raycast-unhidden-alert.ts'
 import { test } from 'node:test'
+import { launcherOriginalThemeTokens } from '../src/launcher-theme.ts'
 import { action, actionPanelFixture, detail, flush, panel, section } from './fixtures/user-raycast-action-panel.ts'
 
 test('Cmd+K opens current actions with fuzzy title search, sections and all actions beyond the old footer limit', async t => {
@@ -357,6 +358,46 @@ test('panel results keep action artwork, destructive styling and shortcut hints 
   assert.equal(userRaycastUnhiddenAlert(f.document), null, 'a retired result image cannot publish late failure feedback')
 })
 
+
+test('untinted destructive action symbols use the themed warning color', async t => {
+  const source = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect x="2" y="2" width="12" height="12" fill="#18a8c8"/></svg>').toString('base64')
+  const image = { iconLight: source, iconDark: source }
+  const symbol = { ...image, iconRenderingLight: 'template', iconRenderingDark: 'template' }
+  const destructive = { style: 'destructive' }
+  const f = await actionPanelFixture(t, detail(
+    action('default-warning', 'Remove Draft', { ...symbol, ...destructive }),
+    action('explicit-tint', 'Remove Template', {
+      ...symbol, ...destructive, iconTintLight: '#28a0d0', iconTintDark: '#78d0ff', iconTintAdjustContrast: false,
+    }),
+    action('regular', 'Open Draft', symbol),
+    action('original', 'Remove Thumbnail', { ...image, ...destructive }),
+  ))
+  const root = f.document.documentElement
+  const applyTheme = (mode: 'dark' | 'light') => {
+    root.style.colorScheme = mode
+    for (const [key, value] of Object.entries(launcherOriginalThemeTokens(mode))) root.style.setProperty(key, value)
+  }
+  applyTheme('dark')
+  f.open()
+  const focused = f.query()
+  const paint = (row: HTMLElement) => row.querySelector<HTMLElement>('[data-grid-image-tint]')?.style.backgroundColor
+  for (const mode of ['dark', 'light'] as const) {
+    applyTheme(mode)
+    await flush()
+    const [warning, tinted, regular, original] = f.rows()
+    assert.ok(warning && tinted && regular && original)
+    assert.equal(warning.getAttribute('aria-description'), 'Destructive Action')
+    assert.equal(paint(warning), warning.style.color, mode + ': default warning icon matches the action label')
+    const expectedTint = f.document.createElement('span')
+    expectedTint.style.backgroundColor = mode === 'light' ? '#28a0d0' : '#78d0ff'
+    assert.equal(paint(tinted), expectedTint.style.backgroundColor, mode + ': explicit tint takes precedence')
+    assert.equal(paint(regular), 'var(--dsw-alias-label-primary)', mode + ': regular symbol uses the normal label color')
+    assert.equal(paint(original), undefined, mode + ': original artwork keeps its own color')
+    assert.equal(original.querySelector('img')?.src, source)
+    assert.equal(f.document.activeElement, focused)
+  }
+})
+
 test('changing action search retires its open date picker and its old Apply control', async t => {
   const f = await actionPanelFixture(t, detail(action('date', 'Choose Date', { pickDateType: 'date' })))
   f.open(); f.rows()[0]!.click(); await flush()
@@ -397,3 +438,193 @@ test('filtering or dismissing a failed panel icon clears only feedback still own
   f.search('not-matching')
   assert.equal(userRaycastUnhiddenAlert(f.document)?.textContent, 'Fixture refusal')
 })
+
+for (const grid of [false, true]) for (const key of ['Enter', 'ArrowDown']) {
+  test(`${grid ? 'Grid' : 'List'} leaves IME candidate ${key} in Search Extension`, async t => {
+    const content = {
+      type: grid ? 'raycast-grid' : 'raycast-list', props: { columns: 1, selectedItemId: 'first' },
+      children: ['first', 'second'].map(id => ({
+        type: grid ? 'raycast-grid-item' : 'raycast-list-item', props: { id, title: id },
+        children: [panel(action(id, 'Open ' + id))],
+      })),
+    }
+    const f = await actionPanelFixture(t, content)
+    f.emit(content, { searchable: true })
+    const input = f.document.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')!
+    const selection = () => f.document.querySelector<HTMLElement>('[data-item-id][aria-selected="true"]')?.dataset.itemId
+    input.focus()
+    assert.equal(selection(), 'first')
+    for (const flags of [{ isComposing: true }, { keyCode: 229 }]) {
+      const event = f.key(key, flags, input)
+      await flush()
+      assert.equal(f.events.length, 0, 'choosing an IME candidate must not invoke an extension action')
+      assert.equal(selection(), 'first', 'choosing an IME candidate must not move selection')
+      assert.equal(event.defaultPrevented, false)
+      assert.equal(f.document.activeElement, input)
+    }
+    assert.equal(f.key(key, {}, input).defaultPrevented, true)
+    await flush()
+    if (key === 'Enter') assert.deepEqual(f.events.map(e => [e.eventId, e.revision]), [['first', 2]])
+    else assert.equal(selection(), 'second')
+  })
+}
+
+for (const key of ['Enter', 'Backspace']) {
+  test(`Detail leaves IME candidate ${key} with its input method`, async t => {
+    const f = await actionPanelFixture(t, detail(action('primary', 'Preview')))
+    const blocked = f.key(key, { keyCode: 229 }, f.view.element)
+    await flush()
+    assert.equal(f.events.length, 0)
+    assert.equal(f.closed(), 0)
+    assert.equal(blocked.defaultPrevented, false)
+    assert.equal(f.key(key, {}, f.view.element).defaultPrevented, true)
+    await flush()
+    if (key === 'Enter') assert.deepEqual(f.events.map(e => e.eventId), ['primary'])
+    else assert.equal(f.closed(), 1)
+  })
+}
+
+for (const marker of ['229', 'AltGraph', 'composition'] as const) {
+  test(`Search Actions leaves IME candidate Escape in place for ${marker}`, async t => {
+    const f = await actionPanelFixture(t, detail(action('one', 'Preview'), action('two', 'Inspect')))
+    f.open()
+    const input = f.query()
+    f.search('Ins')
+    if (marker === 'composition') input.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    const event = new f.dom.window.KeyboardEvent('keydown', { key: 'Escape', keyCode: marker === '229' ? 229 : 0, bubbles: true, cancelable: true })
+    if (marker === 'AltGraph') Object.defineProperty(event, 'getModifierState', { value: (name: string) => name === 'AltGraph' })
+    input.dispatchEvent(event)
+    await flush()
+    assert.equal(f.closed(), 0, 'the outer view must not treat IME Escape as an instruction to leave the command')
+    assert.equal(event.defaultPrevented, false)
+    assert.equal(f.document.activeElement, input)
+    assert.equal(input.value, 'Ins')
+    assert.equal(f.rows().length, 1)
+    if (marker === 'composition') input.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true }))
+    assert.equal(f.key('Escape').defaultPrevented, true)
+    assert.equal(input.value, '')
+    assert.equal(f.rows().length, 2)
+    assert.equal(f.closed(), 0)
+  })
+}
+
+for (const key of ['k', 'o']) {
+  test(`Search Actions leaves IME candidate shortcuts alone during composition (Cmd+${key.toUpperCase()})`, async t => {
+    const f = await actionPanelFixture(t, detail(action('open', 'Open Item', { shortcut: JSON.stringify({ key: 'o', modifiers: ['cmd'] }) })))
+    f.open()
+    const input = f.query()
+    input.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    const event = f.key(key, { metaKey: true }, input)
+    await flush()
+    assert.equal(event.defaultPrevented, false)
+    assert.equal(f.events.length, 0)
+    assert.equal(f.document.activeElement, input)
+    assert.equal(f.rows().length, 1)
+    input.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true }))
+    assert.equal(f.key(key, { metaKey: true }, input).defaultPrevented, true)
+    await flush()
+    if (key === 'k') assert.equal(f.rows().length, 0)
+    else assert.deepEqual(f.events.map(e => e.eventId), ['open'])
+  })
+}
+
+for (const end of ['compositionend', 'blur']) {
+  test(`Search Extension leaves IME candidate navigation alone until ${end}`, async t => {
+    const list = { type: 'raycast-list', props: {}, children: [
+      { type: 'raycast-list-item', props: { id: 'first', title: 'First' }, children: [panel(action('one', 'Preview'))] },
+    ] }
+    const f = await actionPanelFixture(t, list)
+    f.emit(list, { searchable: true })
+    const input = f.document.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')!
+    input.focus()
+    input.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    const event = f.key('Enter', {}, input)
+    await flush()
+    assert.equal(f.events.length, 0)
+    assert.equal(event.defaultPrevented, false)
+    if (end === 'blur') { input.blur(); input.focus() }
+    else input.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true }))
+    assert.equal(f.key('Enter', {}, input).defaultPrevented, true)
+    await flush()
+    assert.deepEqual(f.events.filter(e => e.kind === 'action').map(e => e.eventId), ['one'])
+  })
+}
+
+for (const key of ['Enter', 'Tab', 'ArrowDown']) {
+  test(`Form leaves IME candidate ${key} in the focused field until the composition ends`, async t => {
+    const field = (id: string) => ({ type: 'raycast-text-field', props: {
+      id, title: id, fieldKind: 'text', value: '', fieldEventId: id,
+    }, children: [] })
+    const f = await actionPanelFixture(t, {
+      type: 'raycast-form', props: { formId: 'editor' },
+      children: [field('Name'), field('Notes'), panel(action('save', 'Save Entry', { submitForm: true }))],
+    })
+    const input = f.document.querySelector<HTMLInputElement>('input[aria-label="Name"]')!
+    const flags = { metaKey: key === 'Enter' }
+    input.focus()
+    await flush()
+    input.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    const event = f.key(key, flags, input)
+    await flush()
+    assert.equal(f.events.some(e => e.kind === 'action'), false, 'do not submit an unfinished composition')
+    assert.equal(event.defaultPrevented, false)
+    assert.equal(f.document.activeElement, input)
+    input.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true }))
+    assert.equal(f.key(key, flags, input).defaultPrevented, true)
+    await flush()
+    if (key === 'Enter') assert.deepEqual(f.events.filter(e => e.kind === 'action').map(e => e.eventId), ['save'])
+    else assert.equal(f.document.activeElement?.getAttribute('aria-label'), 'Notes')
+  })
+}
+
+for (const route of ['inline', 'shortcut', 'menu'] as const) for (const marker of ['start', 'input'] as const) {
+  test(`Pick Action Date keeps IME keys in the ${route} expression after a composition ${marker}`, async t => {
+    const date = action('date', 'Pick Action Date', { pickDateType: 'date_time', shortcut: JSON.stringify({ key: 'd', modifiers: ['cmd'] }) })
+    const f = await actionPanelFixture(t, detail(date, action('other', 'Other Action')))
+    const inline = f.document.querySelector<HTMLButtonElement>('[data-slot="detail-actions"] [data-user-raycast-action="date"]')!
+    assert.ok(inline)
+    const target = () => f.document.querySelector<HTMLInputElement>('[aria-label="Date and Time Date Expression"]')
+    if (route === 'inline') inline.click()
+    else if (route === 'shortcut') assert.equal(f.key('d', { metaKey: true }, f.view.element).defaultPrevented, true)
+    else { f.open(); f.rows().find(b => b.dataset.userRaycastAction === 'date')!.click() }
+    await flush()
+    const input = target()
+    assert.ok(input)
+    assert.equal(f.document.activeElement, input)
+    for (const flags of [{ keyCode: 229 }, { isComposing: true }]) {
+      assert.equal(f.key('Escape', flags, input).defaultPrevented, false)
+      assert.equal(target(), input)
+    }
+    if (marker === 'start') input.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    input.value = '明'
+    input.dispatchEvent(new f.dom.window.InputEvent('input', { bubbles: true, isComposing: marker === 'input' }))
+    for (const key of ['ArrowDown', 'ArrowUp', 'Enter', 'Escape']) {
+      const event = f.key(key, {}, input)
+      await flush()
+      assert.equal(target(), input, key + ' must not dismiss a date while composing')
+      assert.equal(event.defaultPrevented, false)
+      assert.equal(f.document.activeElement, input)
+      assert.equal(input.value, '明')
+    }
+    for (const key of ['k', 'd']) {
+      assert.equal(f.key(key, { metaKey: true }, input).defaultPrevented, false)
+      assert.equal(target(), input)
+    }
+    assert.equal(f.closed(), 0)
+    assert.equal(f.events.length, 0)
+    input.value = 'tomorrow'
+    input.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true, data: 'tomorrow' }))
+    await flush()
+    assert.equal(f.key('Escape', {}, input).defaultPrevented, true)
+    assert.equal(target(), input, 'the first ordinary Escape discards the date draft')
+    assert.equal(f.key('Escape', {}, input).defaultPrevented, true)
+    await flush()
+    assert.equal(target(), null)
+    assert.equal(f.events.length, 0)
+    assert.equal(f.closed(), 0)
+    if (route === 'menu') {
+      assert.equal(f.rows().length, 2)
+      assert.equal(f.document.activeElement, f.rows().find(b => b.dataset.userRaycastAction === 'date'))
+    } else assert.equal(f.document.activeElement, inline)
+  })
+}

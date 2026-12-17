@@ -621,6 +621,56 @@ test('an installed Form keeps its entry focus when the launch reply arrives', as
   } finally { launchReply.resolve(); await drain(); f.dom.window.close() }
 })
 
+test('the launcher waits for compositionend before accepting Enter on a visible command', async () => {
+  const f = await launcher()
+  try {
+    f.document.querySelector<HTMLInputElement>('[name="query"]')!.value = 'Draft'
+    const enter = () => f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', {
+      key: 'Enter', bubbles: true, cancelable: true,
+    }))
+    f.search.focus()
+    f.compose('compositionstart')
+    assert.equal(enter(), true)
+    assert.equal(f.actions.length, 0)
+    f.compose('compositionend')
+    enter()
+    assert.equal(f.actions.length, 1)
+  } finally { await drain(); f.dom.window.close() }
+})
+
+test('Escape from a composing extension field cannot close the containing launcher view', async () => {
+  const identity = { extensionId: 'fixture', sessionId: 'session-compose', revision: 0 }
+  const f = await launcher(async () => {
+    f.emit({ type: 'launching', ...identity, mode: 'view', launch: info.launch })
+    return { ok: true }
+  })
+  try {
+    f.document.querySelector<HTMLInputElement>('[name="query"]')!.value = 'Form'
+    f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+    await drain()
+    f.emit({ type: 'ready', ...identity, root: {
+      type: 'root', props: {}, children: [{ type: 'raycast-form', props: { formId: 'form' }, children: [
+        { type: 'raycast-text-field', props: { id: 'draft', title: 'Draft', fieldKind: 'text', fieldEventId: 'field-draft', value: '' }, children: [] },
+      ] }],
+    } })
+    await drain()
+    const field = f.document.querySelector<HTMLInputElement>('input[aria-label="Draft"]')!
+    const escape = () => field.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', {
+      key: 'Escape', bubbles: true, cancelable: true,
+    }))
+    field.focus()
+    field.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    assert.equal(escape(), true, 'the native input method owns Escape')
+    await drain()
+    assert.equal(f.document.activeElement, field)
+    field.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true }))
+    escape()
+    await drain()
+    assert.equal(field.isConnected, false)
+    assert.equal(f.document.activeElement, f.search)
+  } finally { f.dom.window.close() }
+})
+
 test('holding Escape after closing the date calendar leaves the installed Form open', async () => {
   const identity = { extensionId: 'fixture', sessionId: 'session-numeric-date', revision: 0 }
   const f = await launcher(async () => {
