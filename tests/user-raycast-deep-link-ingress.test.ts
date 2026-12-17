@@ -11,13 +11,15 @@ import { LAUNCHER_COLD_COMMAND_LINK_FIXTURE } from '../src/launcher-proof-mode.t
 
 function ingress(coldCommandLink?: { url: string }, warmCommandLink?: { url: string; role: 'receiver' | 'sender' }, openUrlCommandLink?: { url: string }) {
   const offered: unknown[] = [], paths: string[] = [], protocols: string[] = [], calls: string[] = []
-  const context = { isTockTutorProtocol, parseSingleInstanceProtocolUrls, isUserRaycastDeepLinkProtocol, userRaycastDeepLinkArguments,
+  const launcherFinderAccess = { label: 'Request Finder Access…' }
+  const context = { launcherFinderAccess, isTockTutorProtocol, parseSingleInstanceProtocolUrls, isUserRaycastDeepLinkProtocol, userRaycastDeepLinkArguments,
     userRaycastLinks: { offer: (value: unknown) => { offered.push(value); return true }, flush: async () => { calls.push('links-flush') } },
     queuedPaths: paths, queuedProtocolUrls: protocols, launcherLifecycle: undefined, quitting: false,
     launcherProofMode: { coldCommandLink, warmCommandLink, openUrlCommandLink },
     launcherToggleQueue: { capture: () => { calls.push('toggle') } },
     app: { isPackaged: true, isReady: () => false, on: (name: string, _listener: unknown) => { calls.push('on:' + name) } }, runtimeUrl: undefined,
-    buildMenu() {}, createWindow: () => ({}), assignMainWindow() {}, showSplash: async () => {},
+    buildMenu(item: unknown) { assert.equal(item, launcherFinderAccess); calls.push('menu') },
+    createWindow: () => ({}), assignMainWindow() {}, showSplash: async () => {},
     activateWorkbench: () => { calls.push('activate') }, flushQueuedOpenRequests: () => { calls.push('flush') },
     flushQueuedProtocols: () => { calls.push('protocol-flush') }, appendLog: () => assert.fail('No private event log'),
   }
@@ -65,6 +67,7 @@ test('startup captures command URLs with exact argv offsets and installs secure 
     Object.assign(f.context, { process: { argv: ['Electron', ...(packaged ? [] : ['/app']), url, tutor, '/vault', '--toggle'] }, userRaycastLinksReady: false })
     const code = ts.transpileModule('(async () => {\n' + commandLinkMainBinding('captureUserRaycastDeepLinks') + '\n' + commandLinkBootstrapSection('startup') + '\n})()', { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
     await runInNewContext(code, f.context)
+    assert.equal(f.calls.filter(value => value === 'menu').length, 1)
     assert.deepEqual(f.offered, [url]); assert.deepEqual(f.protocols, [tutor]); assert.deepEqual(f.paths, ['/vault'])
     assert.equal((f.context as typeof f.context & { userRaycastLinksReady: boolean }).userRaycastLinksReady, true)
     assert.equal(f.calls.includes('links-flush'), true)

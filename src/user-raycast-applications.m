@@ -2,6 +2,7 @@
 #import <Foundation/Foundation.h>
 #import <ApplicationServices/ApplicationServices.h>
 #import "user-raycast-finder-selection.h"
+#import "user-raycast-finder-access.h"
 #import "user-raycast-process-target.h"
 #include <fcntl.h>
 #include <sys/stat.h>
@@ -196,6 +197,22 @@ static NSArray *allApplications(NSArray *roots) {
 }
 // Capture only the field reference while its application is still focused.
 // Text is requested later, through the same owned process and original AX object.
+static BOOL systemFinder(NSDictionary *target) {
+  return [target[@"bundleId"] isEqualToString:@"com.apple.finder"]
+    && [target[@"path"] isEqualToString:@"/System/Library/CoreServices/Finder.app"];
+}
+
+static NSAppleEventDescriptor *finderAddress(pid_t pid) {
+  ProcessSerialNumber serial = {};
+  // A process-serial address remains tied to this launch even if its numeric PID is later reused.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+  OSStatus status = GetProcessForPID(pid, &serial);
+#pragma clang diagnostic pop
+  if (status != noErr || (!serial.highLongOfPSN && !serial.lowLongOfPSN)) return nil;
+  return [NSAppleEventDescriptor descriptorWithDescriptorType:typeProcessSerialNumber bytes:&serial length:sizeof serial];
+}
+
 static AXUIElementRef selectedField(NSDictionary *target, NSString **unavailable) {
   *unavailable = @"unavailable";
   if (!AXIsProcessTrusted()) { *unavailable = @"permission"; return NULL; }
@@ -243,16 +260,9 @@ static id selectedText(NSDictionary *target) {
   @finally { if (focused) CFRelease(focused); }
 }
 static id selectedFinderItems(NSDictionary *target) {
-  if (![target[@"bundleId"] isEqualToString:@"com.apple.finder"] || ![target[@"path"] isEqualToString:@"/System/Library/CoreServices/Finder.app"]) return @{@"unavailable": @"target"};
+  if (!systemFinder(target)) return @{@"unavailable": @"target"};
   return TockTeamReadFinderSelection([target[@"pid"] intValue], ^BOOL { return TockTeamCurrentSelectionTarget(target); }, ^NSAppleEventDescriptor *(pid_t pid) {
-    ProcessSerialNumber serial = {};
-    // A process-serial address remains tied to this launch even if its numeric PID is later reused.
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-    OSStatus status = GetProcessForPID(pid, &serial);
-#pragma clang diagnostic pop
-    if (status != noErr || (!serial.highLongOfPSN && !serial.lowLongOfPSN)) return nil;
-    return [NSAppleEventDescriptor descriptorWithDescriptorType:typeProcessSerialNumber bytes:&serial length:sizeof serial];
+    return finderAddress(pid);
   }, ^OSStatus(const AEAddressDesc *address) {
     return AEDeterminePermissionToAutomateTarget(address, kAECoreSuite, kAEGetData, false);
   }, ^OSStatus(NSAppleEventDescriptor *event, AESendMode mode, SInt32 ticks, NSAppleEventDescriptor **output) {
@@ -263,6 +273,33 @@ static id selectedFinderItems(NSDictionary *target) {
     return status;
   }, ^NSTimeInterval { return NSProcessInfo.processInfo.systemUptime; });
 }
+// The prompt is available only to the enclosing Desktop app, never through a lookup or SDK frame.
+static BOOL finderAccessOwner(pid_t parent) {
+  if (parent <= 1 || getppid() != parent) return NO;
+  NSRunningApplication *app = [NSRunningApplication runningApplicationWithProcessIdentifier:parent];
+  if (![app.bundleIdentifier isEqualToString:@"ai.deepseek.tockteam-desktop"] || app.isTerminated || !app.bundleURL.isFileURL) return NO;
+  if (![app.executableURL.path isEqualToString:[app.bundleURL.path stringByAppendingPathComponent:
+    @"Contents/MacOS/TockTeam Desktop"]]) return NO;
+  NSString *expected = [app.bundleURL.path stringByAppendingPathComponent:
+    @"Contents/Resources/app.asar.unpacked/dist/user-raycast/applications-helper"];
+  char executable[PROC_PIDPATHINFO_MAXSIZE] = {};
+  return proc_pidpath(getpid(), executable, sizeof executable) > 0
+    && [expected isEqualToString:[NSString stringWithUTF8String:executable]];
+}
+
+static NSString *requestFinderAccess(pid_t parent) {
+  NSArray<NSRunningApplication *> *running = [NSRunningApplication runningApplicationsWithBundleIdentifier:@"com.apple.finder"];
+  if (running.count != 1) return @"unavailable";
+  NSDictionary *target = TockTeamSelectionTarget(running.firstObject);
+  if (!systemFinder(target) || !TockTeamCurrentSelectionTarget(target)) return @"unavailable";
+  NSAppleEventDescriptor *address = finderAddress([target[@"pid"] intValue]);
+  return TockTeamRequestFinderAccess(address, ^BOOL {
+    return finderAccessOwner(parent) && TockTeamCurrentSelectionTarget(target);
+  }, ^OSStatus(const AEAddressDesc *recipient, AEEventClass suite, AEEventID event, Boolean ask) {
+    return AEDeterminePermissionToAutomateTarget(recipient, suite, event, ask);
+  });
+}
+
 static id lookup(NSDictionary *request) {
   NSString *kind = request[@"kind"];
   if ([kind isEqualToString:@"system-icon"]) {
@@ -390,6 +427,13 @@ int main(int argc, const char *argv[]) {
   @autoreleasepool {
     @try {
       if (argc == 2 && strcmp(argv[1], "--selection-session") == 0) return selectionSession();
+      if (argc == 2 && strcmp(argv[1], "--request-finder-access") == 0) {
+        pid_t parent = getppid();
+        char extra;
+        if (!finderAccessOwner(parent) || read(STDIN_FILENO, &extra, 1) != 0) fail(2);
+        writeResult(requestFinderAccess(parent));
+        return 0;
+      }
       if (argc != 1) fail(2);
       NSMutableData *input = [NSMutableData data];
       char buffer[4096];

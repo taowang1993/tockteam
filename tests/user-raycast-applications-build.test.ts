@@ -82,7 +82,13 @@ test('the universal applications helper build owns compiler cleanup and rejects 
       assert.match(result.stderr, /Application lookup failed/)
       assert.match(result.stdout, /^$/)
     }
-    assert.equal(helperChildren.length, 6)
+    // A standalone helper has no Desktop owner. It must exit before consulting macOS.
+    const standalone = await runHelper(join(root, 'applications-helper'), '', (_pid, child) => helperChildren.push(child), {
+      args: ['--request-finder-access'],
+    })
+    assert.equal(standalone.code, 2)
+    assert.equal(standalone.stdout, '')
+    assert.equal(helperChildren.length, 7)
     for (const child of helperChildren) {
       assert.ok(child.pid)
       assert.equal(hasOwnedChildRetired(child, { group: true }), true)
@@ -91,7 +97,7 @@ test('the universal applications helper build owns compiler cleanup and rejects 
     assert.equal(allProcessesRetired, true)
   } finally {
     const knownChildren = [...compilerChildren, ...helperChildren]
-    const safeToRemove = allProcessesRetired && compilerChildren.length === 2 && helperChildren.length === 6 && knownChildren.every(child => Boolean(child?.pid) && hasOwnedChildRetired(child, { group: true }))
+    const safeToRemove = allProcessesRetired && compilerChildren.length === 2 && helperChildren.length === 7 && knownChildren.every(child => Boolean(child?.pid) && hasOwnedChildRetired(child, { group: true }))
     if (safeToRemove) {
       rmSync(root, { recursive: true, force: true })
       const compilerPids = compilerChildren.map(child => child.pid).join(',')

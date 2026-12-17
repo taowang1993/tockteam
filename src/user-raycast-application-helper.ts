@@ -8,8 +8,10 @@ import { createUserRaycastSelectionHelper, type UserRaycastSelectionCapture } fr
 type Request = NativeApplicationRequest | UserRaycastNativeSelectionRequest
 type Owned = { child: ChildProcess; stopping?: Promise<void> }
 
-/** One Desktop owner for the fixed read-only helper; failed retirement never loses its process handle. */
-export function createUserRaycastApplicationHelper(helperPath: string): Readonly<{ query: (request: Request, signal: AbortSignal) => Promise<unknown>; captureSelection: UserRaycastSelectionCapture; close: () => Promise<void> }> {
+const finderAccess = Symbol('Desktop Finder access request')
+
+/** One Desktop owner for the fixed Mac helper; failed retirement never loses its process handle. */
+export function createUserRaycastApplicationHelper(helperPath: string): Readonly<{ query: (request: Request, signal: AbortSignal) => Promise<unknown>; requestFinderAccess: () => Promise<unknown>; captureSelection: UserRaycastSelectionCapture; close: () => Promise<void> }> {
   if (!isAbsolute(helperPath) || helperPath.includes('\0')) throw Error('Invalid application helper path')
   const children = new Set<Owned>(), active = new Set<Promise<unknown>>(), lifetime = new AbortController()
   const selections = createUserRaycastSelectionHelper(helperPath)
@@ -22,15 +24,16 @@ export function createUserRaycastApplicationHelper(helperPath: string): Readonly
     }).finally(() => { delete entry.stopping })
     entry.stopping = stopping; return stopping
   }
-  const query = (request: Request, ownerSignal: AbortSignal): Promise<unknown> => {
+  const run = (request: Request | typeof finderAccess, ownerSignal: AbortSignal): Promise<unknown> => {
     if (closed) return Promise.reject(Error('Mac read helper is closed'))
     if (cleanupPending) return Promise.reject(Error('Mac read helper cleanup is still pending'))
     if (children.size >= 8) return Promise.reject(Error('Mac read helper is busy'))
-    const signal = AbortSignal.any([ownerSignal, lifetime.signal]), input = JSON.stringify(request)
+    const asking = request === finderAccess
+    const signal = AbortSignal.any([ownerSignal, lifetime.signal]), input = asking ? '' : JSON.stringify(request)
     if (signal.aborted) return Promise.reject(Error('Mac read is no longer current'))
     if (Buffer.byteLength(input) > 65536) return Promise.reject(Error('Mac read request exceeded its bound'))
     const work = (async (): Promise<unknown> => {
-      const child = spawn(helperPath, [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
+      const child = spawn(helperPath, asking ? ['--request-finder-access'] : [], { shell: false, detached: true, stdio: ['pipe', 'pipe', 'pipe'] })
       const entry: Owned = { child }; children.add(entry)
       let timer: ReturnType<typeof setTimeout> | undefined
       let detachAbort = () => {}
@@ -57,7 +60,7 @@ export function createUserRaycastApplicationHelper(helperPath: string): Readonly
       try {
         child.stdin!.on('error', () => {})
         child.stdin!.end(input)
-        const value = await Promise.race([completed, cancelled, new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error('Mac read timed out')), 5000) })])
+        const value = await Promise.race([completed, cancelled, new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error('Mac read timed out')), asking ? 90_000 : 5000) })])
         if (signal.aborted) throw Error('Mac read is no longer current')
         return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(value)) as unknown
       } finally { clearTimeout(timer); detachAbort(); await retire(entry) }
@@ -66,7 +69,9 @@ export function createUserRaycastApplicationHelper(helperPath: string): Readonly
     return work
   }
   return {
-    query, captureSelection: selections.captureSelection,
+    query: run,
+    requestFinderAccess: () => run(finderAccess, lifetime.signal),
+    captureSelection: selections.captureSelection,
     close: () => {
       if (closing) return closing
       closed = true; lifetime.abort()

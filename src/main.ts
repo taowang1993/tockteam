@@ -50,6 +50,7 @@ import { requestUserRaycastTrash } from './user-raycast-trash.ts'
 import { requestUserRaycastApplicationOpen } from './user-raycast-application-open.ts'
 import { createUserRaycastApplicationReader } from './user-raycast-applications.ts'
 import { createUserRaycastApplicationHelper } from './user-raycast-application-helper.ts'
+import { createFinderAccessMenuItem } from './user-raycast-finder-access.ts'
 import { createUserRaycastSelectedTextReader } from './user-raycast-selected-text.ts'
 import { readUserRaycastClipboard } from './user-raycast-clipboard.ts'
 import { requestUserRaycastFileSelection, requestUserRaycastPreferenceSelection, type FileDialogOptions } from './user-raycast-file-picker.ts'
@@ -724,6 +725,7 @@ let launcherUpdaterRuntimeWasActive = false
 let launcherRescan: ((owner?: LauncherActionOwner, preserveSignal?: AbortSignal, reason?: string) => Promise<unknown>) | undefined
 let launcherCoreFlush: (() => Promise<void>) | undefined
 let launcherClipboardCleanup: (() => Promise<void>) | undefined
+let launcherFinderAccess: MenuItemConstructorOptions | undefined
 let launcherPersistence: LauncherPersistenceRepository | undefined
 let launcherCustomBrowser: LauncherCustomBrowserController | undefined
 let launcherLocal: ReturnType<typeof createLauncherLocalExtensions> | undefined
@@ -2691,6 +2693,15 @@ function initializeLauncher(): void {
     },
   })
   const userRaycastApplicationHelper = createUserRaycastApplicationHelper(join(trustedCandidateRoot, 'user-raycast', 'applications-helper'))
+  if (process.platform === 'darwin' && app.isPackaged && !launcherInactiveVisualProofEnabled
+    && !launcherHiddenVisualProofEnabled && !trustedRaycastDenyEffectsProofEnabled) {
+    launcherFinderAccess = createFinderAccessMenuItem({
+      locale: app.getLocale(),
+      isCurrent: () => !quitting && app.isReady(),
+      request: userRaycastApplicationHelper.requestFinderAccess,
+      show: options => showDesktopMessageBox(options),
+    })
+  }
   const userRaycastClipboardPreparer = createUserRaycastClipboardPreparer({ nodePath: runtimePaths().nodeBinary, workerPath: join(trustedCandidateRoot, 'user-raycast', 'clipboard-preparer.mjs') })
   launcherClipboardCleanup = userRaycastClipboardPreparer.closeBeforeQuit
   const userRaycastApplications = createUserRaycastApplicationReader({
@@ -5381,6 +5392,7 @@ function initializeLauncherTray(): void {
       tray.setContextMenu(Menu.buildFromTemplate([
         { label: 'Show Workbench', click: () => { activateWorkbench() } },
         { label: 'Show TockLauncher', click: () => { void launcherController?.show().catch(() => {}) } },
+        ...(process.platform === 'darwin' && launcherFinderAccess ? [launcherFinderAccess] : []),
         { label: 'Settings', click: () => { void openWorkbenchSettings().catch(() => {}) } },
         { type: 'separator' },
         { label: 'Quit TockTeam', click: () => { requestSecureQuit('tray') } },
@@ -5523,7 +5535,7 @@ async function bypassUpdaterProxy(): Promise<void> {
   appendLog('desktop', 'configured proxy unreachable; retrying the update directly')
 }
 
-function buildMenu(): void {
+function buildMenu(finderAccess?: MenuItemConstructorOptions): void {
   if (launcherHiddenVisualProofEnabled) return
   const text = labels()
   const info = desktopInfo()
@@ -5538,6 +5550,7 @@ function buildMenu(): void {
         { label: text.showLauncher, click: () => { void launcherLifecycle?.invokeCommand('show').catch(() => {}) } },
         ...(process.platform === 'darwin'
           ? [
+            ...(finderAccess ? [finderAccess] : []),
             { type: 'separator' as const },
             { role: 'services' as const },
             { type: 'separator' as const },
@@ -6026,7 +6039,7 @@ async function bootstrap(): Promise<void> {
   const browserSession = session.fromPartition('persist:tockteam-browser')
   browserSession.setPermissionRequestHandler((_webContents, _permission, callback) => { callback(false) })
   browserSession.setPermissionCheckHandler(() => false)
-  buildMenu()
+  buildMenu(launcherFinderAccess)
   assignMainWindow(createWindow())
   await showSplash()
   app.on('before-quit', event => {

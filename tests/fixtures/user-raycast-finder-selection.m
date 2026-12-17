@@ -1,5 +1,6 @@
 #import <Foundation/Foundation.h>
 #import "../../src/user-raycast-finder-selection.h"
+#import "../../src/user-raycast-finder-access.h"
 
 #define CHECK(...) do { if (!(__VA_ARGS__)) { fprintf(stderr, "Finder fixture check failed at line %d\n", __LINE__); exit(1); } } while (0)
 
@@ -100,8 +101,49 @@ static void Failure(NSDictionary *run, NSString *reason) {
   CHECK([run[@"result"] isEqual:@{@"unavailable": reason}]);
 }
 
+// The access command only consults permission state. It has no event sender or selection input.
+static void AccessCases(void) {
+  ProcessSerialNumber serial = { 123, 456 };
+  NSAppleEventDescriptor *address = [NSAppleEventDescriptor descriptorWithDescriptorType:typeProcessSerialNumber
+    bytes:&serial length:sizeof serial];
+  __block BOOL live = YES;
+  __block NSInteger checks = 0, prompts = 0;
+  __block OSStatus status = noErr, decision = noErr;
+  __block NSInteger replaceOn = 0;
+  TockTeamFinderAuthorize authorize = ^OSStatus(const AEAddressDesc *target, AEEventClass suite, AEEventID event, Boolean ask) {
+    CHECK(target == address.aeDesc && suite == kAECoreSuite && event == kAEGetData);
+    if (ask) { prompts++; CHECK(checks == 1); }
+    else checks++;
+    if (replaceOn == checks + prompts) live = NO;
+    return ask ? decision : status;
+  };
+  NSString *(^run)(NSAppleEventDescriptor *) = ^NSString *(NSAppleEventDescriptor *target) {
+    checks = 0; prompts = 0;
+    return TockTeamRequestFinderAccess(target, ^BOOL { return live; }, authorize);
+  };
+  CHECK([run(nil) isEqual:@"unavailable"] && checks == 0 && prompts == 0);
+  CHECK([run([NSAppleEventDescriptor descriptorWithString:@"wrong"]) isEqual:@"unavailable"] && checks == 0);
+  CHECK([run(address) isEqual:@"granted"] && checks == 1 && prompts == 0);
+  status = errAEEventNotPermitted;
+  CHECK([run(address) isEqual:@"denied"] && checks == 1 && prompts == 0);
+  status = procNotFound;
+  CHECK([run(address) isEqual:@"unavailable"] && checks == 1 && prompts == 0);
+  status = errAEEventWouldRequireUserConsent;
+  CHECK([run(address) isEqual:@"granted"] && checks == 1 && prompts == 1);
+  decision = errAEEventNotPermitted;
+  CHECK([run(address) isEqual:@"denied"] && checks == 1 && prompts == 1);
+  decision = errAEEventWouldRequireUserConsent;
+  CHECK([run(address) isEqual:@"unavailable"] && checks == 1 && prompts == 1);
+  decision = noErr; replaceOn = 2;
+  CHECK([run(address) isEqual:@"unavailable"] && checks == 1 && prompts == 1);
+  live = YES; replaceOn = 1;
+  CHECK([run(address) isEqual:@"unavailable"] && checks == 1 && prompts == 0);
+  CHECK([run(address) isEqual:@"unavailable"] && checks == 0 && prompts == 0);
+}
+
 int main(void) {
   @autoreleasepool {
+    AccessCases();
     NSUInteger cases = 0;
     NSArray *valid = @[[NSURL fileURLWithPath:@"/fixture/Selected 李 #%.txt"].absoluteString, @"file:///fixture/Folder/"];
     NSDictionary *normal = Read(valid, @{});

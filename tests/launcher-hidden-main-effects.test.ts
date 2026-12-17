@@ -303,22 +303,32 @@ for (const name of ['openDesktopExternal', 'openDesktopPath', 'revealDesktopPath
   })
 }
 
-async function applicationMenu(hidden: boolean) {
+async function applicationMenu(hidden: boolean, platform = 'darwin') {
   const source = await sourcePromise, calls: unknown[][] = [], templateMarker = { menu: 'fixture' }
   const context = {
     launcherHiddenVisualProofEnabled: hidden,
     labels: () => { calls.push(['labels']); return {} },
     desktopInfo: () => { calls.push(['info']); return { dshHome: '/fixture/home' } },
     ensureDesktopProfile: (_home: string) => { calls.push(['profile']); return { profileDir: '/fixture/profile' } },
-    PRODUCT_NAME: 'Fixture', process: { platform: 'darwin' },
+    PRODUCT_NAME: 'Fixture', process: { platform },
+    finderAccess: { label: 'Request Finder Access…' },
     Menu: {
       buildFromTemplate: (template: unknown[]) => { calls.push(['build', template]); return templateMarker },
       setApplicationMenu: (menu: unknown) => { calls.push(['set', menu]) },
     },
   }
-  vm.runInNewContext(compile(functionNode(source, 'buildMenu').getText(parsed(source)) + '\nbuildMenu();'), context, { timeout: 1000 })
+  vm.runInNewContext(compile(functionNode(source, 'buildMenu').getText(parsed(source)) + '\nbuildMenu(finderAccess);'), context, { timeout: 1000 })
   return { calls, templateMarker }
 }
+
+test('only Mac application menus offer the injected Finder access item', async () => {
+  for (const platform of ['darwin', 'win32', 'linux']) {
+    const { calls } = await applicationMenu(false, platform)
+    const template = calls[3]![1] as { submenu?: { label?: string }[] }[]
+    const matches = template[0]!.submenu!.filter(item => item.label === 'Request Finder Access…')
+    assert.equal(matches.length, platform === 'darwin' ? 1 : 0)
+  }
+})
 
 test('hidden mode cannot construct or reinstall the native application menu', async () => {
   assert.deepEqual((await applicationMenu(true)).calls, [])
@@ -399,3 +409,36 @@ for (const hidden of [true, false]) for (const ready of [true, false]) {
     assert.equal(splashOptions[0]!.detail, 'fixture startup failure')
   })
 }
+
+test('the Mac menu bar icon shares the explicit Finder request when the Dock icon is hidden', async () => {
+  const source = await sourcePromise
+  const script = compile(functionNode(source, 'initializeLauncherTray').getText(parsed(source)) + '\ninitializeLauncherTray();')
+  let requests = 0
+  const request = { label: 'Request Finder Access…', click: () => { requests++ } }
+  for (const [platform, access, expected] of [
+    ['darwin', request, true],
+    ['darwin', undefined, false],
+    ['win32', request, false],
+    ['linux', request, false],
+  ] as const) {
+    let rows: { label?: string; click?: () => void }[] = []
+    vm.runInNewContext(script, {
+      process: { platform }, launcherTrayOwner: undefined, launcherFinderAccess: access,
+      PRODUCT_NAME: 'TockTeam', windowIconPath: () => '/fixture/icon',
+      nativeImage: { createFromPath: () => ({ resize: () => ({}) }) },
+      SingleOwnedTray: class { constructor(create: () => unknown) { create() } },
+      Tray: class {
+        setToolTip() {}
+        setContextMenu(menu: typeof rows) { rows = menu }
+        on() {}
+      },
+      Menu: { buildFromTemplate: (menu: typeof rows) => menu },
+    }, { timeout: 1000 })
+    const index = rows.findIndex(row => row.label === 'Show TockLauncher')
+    assert.ok(index >= 0)
+    assert.equal(rows.filter(row => row.label === request.label).length, expected ? 1 : 0)
+    if (expected) assert.equal(rows[index + 1], request)
+    assert.equal(rows[index + (expected ? 2 : 1)]?.label, 'Settings')
+  }
+  assert.equal(requests, 0)
+})
