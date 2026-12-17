@@ -64,7 +64,7 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   trigger.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
   const hint = document.createElement('kbd'); hint.textContent = /^win/i.test(document.defaultView?.navigator.platform ?? '') ? 'Ctrl K' : '⌘ K'; hint.setAttribute('aria-hidden', 'true'); hint.className = 'ml-2 text-xs text-muted-foreground'; trigger.append(hint)
   panel.id = id; setHidden(panel, true); panel.dataset.slot = 'action-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Extension Actions')
-  panel.className = 'absolute bottom-full right-0 z-20 mb-2 flex max-h-[min(32rem,70vh)] w-80 max-w-[calc(100vw-2rem)] min-w-0 flex-col overflow-auto rounded-lg border border-border bg-surface text-foreground shadow-lg'
+  panel.className = 'absolute bottom-full right-0 z-20 mb-2 flex max-h-[min(32rem,70vh)] w-80 max-w-[calc(100vw-2rem)] min-w-0 flex-col overflow-auto rounded-lg border border-border bg-overlay text-foreground shadow-lg'
   header.className = 'flex min-w-0 items-center gap-2 px-3 pb-1 pt-3'
   back.type = 'button'; back.textContent = 'Back'; back.setAttribute('aria-label', 'Back'); back.className = 'shrink-0 rounded border border-border px-2 py-1 text-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground'; setHidden(back, true)
   title.textContent = 'Actions'; title.className = 'm-0 min-w-0 flex-1 text-xs font-medium text-muted-foreground'
@@ -72,7 +72,7 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   results.id = id+'-results'; results.setAttribute('role', 'listbox'); results.setAttribute('aria-label', 'Available Actions'); results.className = 'min-h-0 overflow-y-auto p-2'
   empty.textContent = 'No Results'; empty.hidden = true; empty.setAttribute('role', 'status'); empty.className = 'm-0 px-3 py-2 text-center text-sm text-muted-foreground'
   search.type = 'text'; search.maxLength = 16384; search.placeholder = 'Search Actions…'; search.setAttribute('aria-label', 'Search Actions'); search.setAttribute('role', 'combobox'); search.setAttribute('aria-autocomplete', 'list'); search.setAttribute('aria-controls', results.id); search.setAttribute('aria-expanded', 'true')
-  search.className = 'min-w-0 shrink-0 border-0 border-t border-border bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-foreground'
+  search.className = 'mx-2 mb-2 min-w-0 shrink-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--dsw-alias-brand-primary,CanvasText)]'
   panel.append(header, results, empty, search); element.append(trigger, panel); setHidden(element, true)
 
   let source: Entry[] = [], scopes: readonly Scope[] = [], context = '', generation = 0, routeGeneration = 0
@@ -101,7 +101,7 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
     for (const control of controls) {
       const selected = control.dataset.userRaycastEntry === key
       control.setAttribute('aria-selected', String(selected))
-      control.style.backgroundColor = selected ? 'var(--dsw-alias-bg-layer-3, color-mix(in srgb, CanvasText 16%, Canvas))' : ''
+      control.style.backgroundColor = selected ? 'color-mix(in srgb, var(--dsw-alias-brand-primary, CanvasText) 7%, var(--dsw-alias-interactive-bg-active, transparent))' : ''
       if (selected) {
         search.setAttribute('aria-activedescendant', control.id)
         if (document.activeElement === search) control.scrollIntoView?.({ block: 'nearest' })
@@ -192,7 +192,13 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
         control.setAttribute('role', 'option'); control.setAttribute('aria-label', label); control.tabIndex = -1
         control.classList.add('w-full', 'justify-start', 'border-0', 'text-left', 'break-words')
         control.disabled ||= blocked
-        control.addEventListener('pointermove', () => { if (!blocked) select(entry.key) })
+        // Return activates a focused button directly. Keep its highlight and accessible selection in sync.
+        control.addEventListener('focus', () => {
+          if (!blocked && current() && currentFrame().selected !== entry.key) select(entry.key)
+        })
+        control.addEventListener('pointermove', () => {
+          if (!blocked && current() && !controls.includes(document.activeElement as HTMLButtonElement)) select(entry.key)
+        })
         controls.push(control); groupElement.append(control)
       }
       results.append(groupElement)
@@ -203,7 +209,15 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
     setHidden(back, frames.length <= 1)
     search.maxLength = isRoot ? 256 : 16384; search.placeholder = isRoot ? 'Search Actions…' : 'Search…'
     search.setAttribute('aria-label', isRoot ? 'Search Actions' : `Search ${String(frame.node?.props.title ?? 'Submenu')}`)
-    search.value = frame.query; search.readOnly = blocked; setHidden(search, !hasSearch)
+    if (!frame.node?.props.searchable) clearSearchTimer()
+    if (!hasSearch) {
+      composing = false
+      // A hidden filter must not consume Escape or reappear on a later patch.
+      if (frame.query) { frame.query = ''; frame.queryGeneration++ }
+    }
+    // Keep the input method's marked text and caret when the action list is repainted.
+    if (!composing && search.value !== frame.query) search.value = frame.query
+    search.readOnly = blocked; setHidden(search, !hasSearch)
     results.setAttribute('aria-busy', String(frame.node?.props.isLoading === true))
     empty.textContent = frame.node?.props.isLoading === true ? 'Loading…' : 'No Results'
     empty.hidden = visible.length > 0 && frame.node?.props.isLoading !== true
@@ -222,9 +236,12 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
       else if (hasSearch) search.focus()
       else (controls[0] ?? back).focus()
       frame.focusOnOpen = false
+    } else if (opened && !hasSearch && document.activeElement === search) {
+      back.focus()
     } else if (opened && hadFocus && document.activeElement === document.body) {
       const restore = focusedKey && controls.find(candidate => candidate.dataset.userRaycastEntry === focusedKey)
-      if (restore) restore.focus(); else if (hasSearch) search.focus()
+      const target = restore || (hasSearch ? search : back)
+      target.focus()
     }
   }
   const changed = (input: string, allowBlocked = false, sendCallback = true): void => {
@@ -299,9 +316,13 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   }
   trigger.addEventListener('click', toggle)
   back.addEventListener('click', pop)
-  search.addEventListener('compositionstart', () => { composing = true })
-  search.addEventListener('input', event => { if (!(event as InputEvent).isComposing && !composing) changed(search.value) })
-  search.addEventListener('compositionend', () => { composing = false; changed(search.value) })
+  search.addEventListener('compositionstart', () => { if (opened && !search.hidden) composing = true })
+  search.addEventListener('input', event => { if (!search.hidden && !(event as InputEvent).isComposing && !composing) changed(search.value) })
+  search.addEventListener('compositionend', () => {
+    if (!composing) return
+    composing = false
+    changed(search.value)
+  })
   element.addEventListener('keydown', event => {
     if (!opened || event.defaultPrevented || event.isComposing || composing || event.keyCode === 229 || event.getModifierState('AltGraph') || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
     if (event.key === 'Escape') {
@@ -312,9 +333,12 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
     if (blocked) return
     const index = controls.findIndex(control => control.dataset.userRaycastEntry === currentFrame().selected)
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      if (event.target !== search && !controls.includes(event.target as HTMLButtonElement)) return
+      const fromBack = event.target === back && search.hidden
+      if (!fromBack && event.target !== search && !controls.includes(event.target as HTMLButtonElement)) return
       event.preventDefault(); event.stopPropagation()
-      const next = controls[Math.max(0, Math.min(controls.length - 1, index + (event.key === 'ArrowDown' ? 1 : -1)))]
+      const down = event.key === 'ArrowDown'
+      const next = fromBack ? controls.at(down ? 0 : -1)
+        : controls[Math.max(0, Math.min(controls.length - 1, index + (down ? 1 : -1)))]
       select(next?.dataset.userRaycastEntry ?? '')
       if (event.target !== search && next) next.focus()
     } else if (event.key === 'Enter' && event.target === search) { event.preventDefault(); event.stopPropagation(); if (!event.repeat) controls[index]?.click() }
@@ -341,7 +365,7 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
           if (!match) { truncated = true; break }
           next.push({ ...old, node: match.node, ...(match.formId === undefined ? {} : { formId: match.formId }) })
         }
-        if (truncated) { clearSearchTimer(); routeGeneration++ }
+        if (truncated) { clearSearchTimer(); composing = false; routeGeneration++ }
         frames = next
         paint()
       }

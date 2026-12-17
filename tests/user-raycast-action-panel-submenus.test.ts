@@ -325,6 +325,29 @@ test('a pending nested shortcut stops when its current route is closed', { timeo
   assert.equal(f.panel.opened, false)
 })
 
+test('removing the searched submenu discards its composition and restores the parent query', t => {
+  const root = (...children: FieldNode[]): FieldNode => ({ type: 'raycast-action-panel', props: {}, children })
+  const more = submenu('more', 'Continue Later', action('child', 'Child Action'))
+  more.props.searchable = true
+  const f = fixture(root(more))
+  t.after(() => { f.panel.dispose(); f.dom.window.close() })
+  f.panel.toggle()
+  const panel = panelElement(f.document), search = input(panel, 'input[role="combobox"]')
+  setSearch(f.document, search, 'Continue')
+  button(panel, 'button[aria-label="Continue Later"]').click()
+  search.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+  setSearch(f.document, search, 'にほん', { isComposing: true })
+
+  f.panel.update([{ node: root(action('continue', 'Continue Task'), action('stop', 'Stop')) }], 'owner-1')
+  assert.equal(search.getAttribute('aria-label'), 'Search Actions')
+  assert.equal(search.value, 'Continue')
+  assert.equal(f.document.activeElement, search)
+  assert.deepEqual(visibleLabels(panel), ['Continue Task'])
+  search.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true, data: 'にほん' }))
+  key(f.document, search, 'Enter')
+  assert.deepEqual(f.invoked, ['continue'])
+})
+
 test('closing during composition lets a reopened submenu accept ordinary search input', async (t: TestContext) => {
   const node = submenu('submenu-0', 'More', action('child', 'Child'))
   node.props.searchable = true
@@ -337,6 +360,32 @@ test('closing during composition lets a reopened submenu accept ordinary search 
   setSearch(f.document, input(panelElement(f.document), 'input[role="combobox"]'), 'Ordinary Search')
   assert.equal(f.events.at(-1)?.kind, 'search')
   assert.equal(f.events.at(-1)?.query, 'Ordinary Search')
+})
+
+test('removing the focused action from a submenu without search returns focus to Back', async (t: TestContext) => {
+  const node = submenu('live-tools', 'Live Tools', action('original', 'Original Action'))
+  Object.assign(node.props, { filtering: false, searchable: false })
+  const root: FieldNode = { type: 'raycast-action-panel', props: {}, children: [node] }
+  const f = fixture(root)
+  t.after(() => { f.panel.dispose(); f.dom.window.close() })
+
+  f.panel.toggle()
+  const dialog = panelElement(f.document)
+  button(dialog, 'button[aria-label="Live Tools"]').click()
+  await pause()
+  const original = button(dialog, 'button[data-user-raycast-action="original"]')
+  assert.equal(f.document.activeElement, original)
+
+  const updated = { ...root, children: [{ ...node, children: [action('replacement', 'Replacement Action')] }] }
+  f.panel.update([{ node: updated }], 'owner-1')
+  const back = button(dialog, 'button[aria-label="Back"]')
+  assert.equal(f.document.activeElement, back)
+  assert.deepEqual(visibleLabels(dialog), ['Back', 'Replacement Action'])
+  original.click()
+  assert.deepEqual(f.invoked, [])
+  assert.equal(key(f.document, back, 'Escape'), false)
+  assert.equal(f.panel.opened, true)
+  assert.equal(f.document.activeElement, button(dialog, 'button[aria-label="Live Tools"]'))
 })
 
 test('an empty submenu without search focuses Back so Escape can return to its parent', async (t: TestContext) => {
@@ -370,4 +419,167 @@ test('closing skips a previously focused control that became disabled', (t: Test
     f.panel.close()
     assert.equal(f.document.activeElement, f.panel.element.querySelector('button[aria-label="Actions"]'), `A disabled ${tag} cannot retain return-focus ownership`)
   }
+})
+
+function dynamicTools(t: TestContext, initial: FieldNode) {
+  const root = (child: FieldNode): FieldNode => ({ type: 'raycast-action-panel', props: {}, children: [child] })
+  const f = fixture(root(initial))
+  t.after(() => { f.panel.dispose(); f.dom.window.close() })
+  f.panel.toggle()
+  const panel = panelElement(f.document)
+  button(panel, 'button[aria-label="Tools"]').click()
+  const back = button(panel, 'button[aria-label="Back"]'), search = input(panel, 'input[role="combobox"]')
+  return { ...f, back, search, dialog: panel, replace: (next: FieldNode) => f.panel.update([{ node: root(next) }], 'owner-1') }
+}
+
+function toolsWithoutSearch(...children: FieldNode[]): FieldNode {
+  const tools = submenu('tools', 'Tools', ...children)
+  tools.props.filtering = false
+  return tools
+}
+
+for (const arrow of ['ArrowDown', 'ArrowUp']) test('dynamic submenu lets ' + arrow + ' enter newly loaded choices from Back', t => {
+  const loading = toolsWithoutSearch()
+  loading.props.isLoading = true
+  const f = dynamicTools(t, loading)
+  assert.equal(f.document.activeElement, f.back)
+  key(f.document, f.back, arrow)
+  assert.equal(f.document.activeElement, f.back)
+  f.replace(toolsWithoutSearch(action('first', 'First'), action('last', 'Last')))
+  assert.equal(f.document.activeElement, f.back)
+  f.panel.setBlocked(true)
+  key(f.document, f.back, arrow)
+  f.panel.setBlocked(false)
+  key(f.document, f.back, arrow, { isComposing: true })
+  key(f.document, f.back, arrow, { metaKey: true })
+  assert.equal(f.document.activeElement, f.back)
+  const target = arrow === 'ArrowDown' ? 'first' : 'last'
+  assert.equal(key(f.document, f.back, arrow), false)
+  const entry = button(f.dialog, '[data-user-raycast-action="' + target + '"]')
+  assert.equal(f.document.activeElement, entry)
+  assert.equal(entry.getAttribute('aria-selected'), 'true')
+  assert.deepEqual(f.invoked, [])
+  entry.click()
+  assert.deepEqual(f.invoked, [target])
+})
+
+test('dynamic submenu returns focus to Back when an update hides its active search', t => {
+  const f = dynamicTools(t, submenu('tools', 'Tools', action('one', 'One')))
+  assert.equal(f.document.activeElement, f.search)
+  f.search.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+  setSearch(f.document, f.search, '継続', { isComposing: true })
+  f.replace(toolsWithoutSearch(action('two', 'Two')))
+  assert.equal(f.search.hidden, true)
+  assert.equal(f.document.activeElement, f.back)
+  f.search.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true }))
+  assert.deepEqual(f.events.map(event => event.kind), ['open'])
+  key(f.document, f.back, 'Escape')
+  assert.deepEqual(visibleLabels(f.dialog), ['Tools'])
+})
+
+test('dynamic submenu discards a hidden query so one Escape returns to the parent', t => {
+  const f = dynamicTools(t, submenu('tools', 'Tools', action('one', 'One')))
+  setSearch(f.document, f.search, 'One')
+  f.back.focus()
+  f.replace(toolsWithoutSearch(action('two', 'Two')))
+  assert.deepEqual(visibleLabels(f.dialog), ['Back', 'Two'])
+  key(f.document, f.back, 'Escape')
+  assert.deepEqual(visibleLabels(f.dialog), ['Tools'])
+  assert.equal(f.document.activeElement, button(f.dialog, '[aria-label="Tools"]'))
+})
+
+test('dynamic submenu cancels a queued query when search disappears and returns', async t => {
+  const tools = submenu('tools', 'Tools', action('one', 'One'))
+  Object.assign(tools.props, { searchable: true, throttle: true })
+  const f = dynamicTools(t, tools)
+  setSearch(f.document, f.search, 'Old')
+  f.replace(toolsWithoutSearch())
+  f.replace(tools)
+  await delay(320)
+  assert.deepEqual(f.events.map(event => event.kind), ['open'])
+  assert.equal(f.search.value, '')
+  assert.deepEqual(visibleLabels(f.dialog), ['Back', 'One'])
+  f.search.focus()
+  setSearch(f.document, f.search, 'One')
+  await delay(320)
+  assert.deepEqual(f.events.map(event => event.query), [undefined, 'One'])
+})
+
+test('dynamic submenu ignores pointer movement from a retired result', t => {
+  const f = dynamicTools(t, submenu('tools', 'Tools', action('one', 'One')))
+  const old = button(f.dialog, '[data-user-raycast-action="one"]')
+  f.replace(submenu('tools', 'Tools', action('two', 'Two')))
+  assert.equal(old.isConnected, false)
+  old.dispatchEvent(new f.dom.window.Event('pointermove', { bubbles: true }))
+  key(f.document, f.search, 'Enter')
+  assert.deepEqual(f.invoked, ['two'])
+})
+
+test('dynamic submenu keeps a visible local filter but retires a removed search callback', async t => {
+  const local = submenu('tools', 'Tools', action('one', 'One'), action('two', 'Two'))
+  const remote = { ...local, props: { ...local.props, searchable: true, throttle: true } }
+  const f = dynamicTools(t, remote)
+  setSearch(f.document, f.search, 'Two')
+  f.replace(local)
+  f.replace(remote)
+  await delay(320)
+  assert.deepEqual(f.events.map(event => event.kind), ['open'])
+  assert.equal(f.document.activeElement, f.search)
+  assert.equal(f.search.value, 'Two')
+  assert.deepEqual(visibleLabels(f.dialog), ['Back', 'Two'])
+})
+
+test('clearing a parent filter keeps the selected action on the restored submenu button', async t => {
+  const f = fixture({ type: 'raycast-action-panel', props: {}, children: [
+    action('first', 'Overview'), submenu('more', 'More Tools', action('child', 'Nested Tool')), action('last', 'Last'),
+  ] })
+  t.after(() => { f.panel.dispose(); f.dom.window.close() })
+  f.panel.toggle()
+  const panel = panelElement(f.document), search = input(panel, '[aria-label="Search Actions"]')
+  setSearch(f.document, search, 'more')
+  key(f.document, search, 'Enter')
+  await pause()
+  key(f.document, search, 'Escape')
+  const old = button(panel, '[aria-label="More Tools"]')
+  assert.equal(f.document.activeElement, old)
+  key(f.document, old, 'Escape')
+  const restored = button(panel, '[aria-label="More Tools"]')
+  assert.equal(search.value, '')
+  assert.equal(f.document.activeElement, restored)
+  assert.equal(restored.getAttribute('aria-selected'), 'true')
+  assert.equal(search.getAttribute('aria-activedescendant'), restored.id)
+  key(f.document, restored, 'ArrowDown')
+  assert.equal(f.document.activeElement, button(panel, '[aria-label="Last"]'))
+  assert.deepEqual(f.invoked, [])
+})
+
+test('moving the pointer past a keyboard focused option leaves the Return target selected', t => {
+  const f = fixture({ type: 'raycast-action-panel', props: {}, children: [action('one', 'One'), action('two', 'Two')] })
+  t.after(() => { f.panel.dispose(); f.dom.window.close() })
+  f.panel.toggle()
+  const panel = panelElement(f.document), search = input(panel, '[aria-label="Search Actions"]')
+  const first = button(panel, '[aria-label="One"]'), second = button(panel, '[aria-label="Two"]')
+  key(f.document, search, 'ArrowDown')
+  second.focus()
+  first.dispatchEvent(new f.dom.window.Event('pointermove', { bubbles: true }))
+  assert.equal(f.document.activeElement, second)
+  assert.equal(search.getAttribute('aria-activedescendant'), second.id)
+  assert.equal(second.getAttribute('aria-selected'), 'true')
+  assert.equal(first.getAttribute('aria-selected'), 'false')
+  first.focus()
+  assert.equal(search.getAttribute('aria-activedescendant'), first.id)
+  assert.deepEqual(f.invoked, [])
+})
+
+test('hovering while search has focus still chooses the pointed action for Return', t => {
+  const f = fixture({ type: 'raycast-action-panel', props: {}, children: [action('one', 'One'), action('two', 'Two')] })
+  t.after(() => { f.panel.dispose(); f.dom.window.close() })
+  f.panel.toggle()
+  const panel = panelElement(f.document), search = input(panel, '[aria-label="Search Actions"]')
+  const second = button(panel, '[aria-label="Two"]')
+  second.dispatchEvent(new f.dom.window.Event('pointermove', { bubbles: true }))
+  assert.equal(f.document.activeElement, search)
+  assert.equal(search.getAttribute('aria-activedescendant'), second.id)
+  key(f.document, search, 'Enter')
+  assert.deepEqual(f.invoked, ['two'])
 })
