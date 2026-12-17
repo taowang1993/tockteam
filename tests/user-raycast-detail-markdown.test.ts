@@ -39,6 +39,14 @@ test('Detail readers receive nested emphasis, literal inline code and a real har
   assert.ok(region.querySelector('[data-slot="detail-text"]')?.textContent?.includes('& escaped *star*.'))
   assert.equal(region.querySelectorAll('script, img, a, iframe, svg').length, 0)
 })
+for (const [name, ending] of [['LF', '\n'], ['CRLF', '\r\n'], ['CR', '\r']] as const) {
+  test(`Detail converts ${name} to a single space inside inline code`, async t => {
+    const markdown = '`left  ' + ending + 'right`\n\n```\nleft  \nright\n```'
+    const detail = await show(t, markdown)
+    assert.equal(detail.querySelector('p > code')?.textContent, 'left   right')
+    assert.equal(detail.querySelector('pre > code')?.textContent, 'left  \nright\n')
+  })
+}
 test('Detail readers can follow quoted ordered lists with nested bullet items and the original start', async t => {
   const region = await show(t, '> 3. First\n>    - Nested\n> 4. Second')
   assert.ok(region)
@@ -95,6 +103,20 @@ test('Detail keeps tight and loose list paragraphs distinct and preserves a zero
   const loose = renderUserRaycastDetailMarkdown(document, '- First\n\n- Second')
   assert.equal(loose.querySelectorAll('li > p').length, 2)
   assert.equal(renderUserRaycastDetailMarkdown(document, '0. Start').querySelector('ol')?.getAttribute('start'), '0')
+})
+test('Detail keeps separate paragraphs in every item of a loose list', async t => {
+  const detail = await show(t, '- First item\n- First paragraph\n\n  Second paragraph\n- Last item')
+  const items = detail.querySelectorAll('ul > li')
+  assert.deepEqual(Array.from(items, item => Array.from(item.querySelectorAll(':scope > p'), p => p.textContent)), [
+    ['First item'], ['First paragraph', 'Second paragraph'], ['Last item'],
+  ])
+})
+test('Detail keeps the outer list tight when only a nested list has separate paragraphs', async t => {
+  const detail = await show(t, '- Outer item\n  1. First paragraph\n\n     Second paragraph\n- Last item')
+  assert.equal(detail.querySelectorAll('ul > li > p').length, 0)
+  assert.deepEqual(Array.from(detail.querySelectorAll('ul > li > ol > li > p'), p => p.textContent), [
+    'First paragraph', 'Second paragraph',
+  ])
 })
 test('Detail preserves all six heading levels, setext headings and an empty Markdown body', t => {
   const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document

@@ -491,3 +491,32 @@ test('caller-forged private remote-image status fields are rejected by the selec
   assert.ok(f.startError || error || f.errors.length, 'A caller cannot supply Host-owned remote-image state or ready data fields')
   assert.match(`${error?.message ?? ''} ${f.errors.join(' ')} ${String(f.startError ?? '')}`, /image resource state|caller-supplied/i)
 })
+
+test('an omitted FileIcon cannot invalidate an icon-only accessory or discard a Detail tag action', { timeout: 20000 }, async t => {
+  let calls = 0
+  const f = await fixture(t, () => `
+    const React = require('react'), { Grid, List, Detail } = require('@raycast/api')
+    const el = React.createElement, icon = { value: { fileIcon: '/fixture/Omitted.app' }, tooltip: 't'.repeat(512) }
+    const rows = Array.from({ length: 16 }, (_, i) => el(Grid.Item, {
+      key: i, id: 'r' + i, title: 'T'.repeat(16350), accessory: i === 0 ? { icon } : undefined,
+    }))
+    const tags = el(Detail.Metadata.TagList, { title: 'Notes' },
+      el(Detail.Metadata.TagList.Item, { icon, onAction: () => {} }))
+    exports.default = () => el(React.Fragment, null, el(Grid, null, ...rows),
+      el(List, null, el(List.Item, { id: 'list', title: 'List', accessories: [{ text: 'East' }, { icon }, { text: 'West' }] })),
+      el(Detail, { metadata: el(Detail.Metadata, null, tags) }))
+  `, { applicationLookup: async () => { calls++; return fileIconPNG } })
+  assert.equal(f.startError, undefined)
+  const frame = f.latest(), all = nodes(frame.root as Node)
+  assert.equal(all.filter(item => item.type === 'raycast-grid-item').length, 16)
+  assert.equal(all.find(item => item.type === 'raycast-grid-accessory'), undefined)
+  assert.deepEqual(all.filter(item => item.type === 'raycast-list-accessory').map(item => item.props.value), ['East', 'West'])
+  const tag = all.find(item => item.type === 'raycast-detail-tag')!
+  assert.equal(tag.props.text, '')
+  assert.equal(typeof tag.props.actionEventId, 'string')
+  await f.manager.send({ webContentsId: 83 }, { kind: 'action', revision: frame.revision, eventId: String(tag.props.actionEventId), sessionId: frame.sessionId })
+  await waitFor(() => f.messages.some(message => message.type === 'outcome' && message.eventId === tag.props.actionEventId), 'The tag action did not finish')
+  assert.equal(calls, 0)
+  assert.deepEqual(f.errors, [])
+  assert.ok(!JSON.stringify(frame.root).includes('/fixture/Omitted.app'))
+})

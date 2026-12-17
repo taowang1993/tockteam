@@ -300,3 +300,20 @@ test('recovering Detail artwork leaves the other image alert visible until that 
   await run('metadata')
   await run('action')
 })
+
+test('Detail tags keep a visible fallback and a working action when only the empty text field fits', async () => {
+  const action = tag({ text: '', actionEventId: 'action-1' })
+  const tinted = tag({ text: '', colorLight: '#345678', colorDark: '#abcdef', colorAdjustContrast: false })
+  const f = await setup(detailTree(tagList(action, tinted, tag({ text: 'Lake' }))))
+  try {
+    const button = f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="action-1"]')!
+    assert.equal(button.textContent, 'Tag')
+    assert.equal(button.getAttribute('aria-label'), 'Tag')
+    const entries = [...f.document.querySelectorAll<HTMLElement>('[role="listitem"]')]
+    assert.deepEqual(entries.map(entry => entry.textContent), ['Tag', 'Tag', 'Lake'])
+    assert.equal(entries[1]?.getAttribute('aria-label'), 'Tag')
+    assert.equal(f.document.querySelector('[data-detail-metadata-error], [data-slot="detail-metadata-icon"]'), null)
+    button.click(); await flush()
+    assert.equal((f.events[0] as { eventId?: string }).eventId, 'action-1')
+  } finally { f.close() }
+})

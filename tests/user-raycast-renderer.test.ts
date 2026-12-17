@@ -209,3 +209,53 @@ test('public source needs a separate build review, built review, and enablement 
   assert.equal(approvals, 1); assert.equal(state.enabled, false); assert.equal(runs, 0)
   view.dispose(); dom.window.close()
 })
+
+test('Local Extensions makes room for a command and reveals it once when ready', async t => {
+  const dom = new JSDOM('<!doctype html><body><input id="outside"></body>')
+  const document = dom.window.document as Document
+  const scrolled: Element[] = []
+  dom.window.HTMLElement.prototype.scrollIntoView = function (this: HTMLElement) { scrolled.push(this) }
+  const identity = { extensionId: candidate.extensionId, sessionId: 'detail' }
+  const root = { type: 'root', props: {}, children: [{ type: 'raycast-detail', props: { markdown: 'Ready Preview' }, children: [] }] }
+  const bridge = {
+    userRaycastState: async () => ({ ...empty, installed: true, enabled: true, digest: candidate.digest, mode: 'view' }),
+    onUserRaycastView: () => () => {},
+  } as unknown as LauncherPreloadBridge
+  const view = createUserRaycastView(document, bridge, () => {})
+  document.body.append(view.element)
+  t.after(() => { view.dispose(); dom.window.close() })
+  await flush()
+
+  view.update({ ...identity, type: 'ready', revision: 0, root })
+  const content = [...view.element.children].find(child => child.textContent?.includes('Ready Preview'))!
+  assert.ok(content.classList.contains('shrink-0'), 'Management controls must not collapse the command to zero height')
+  assert.ok(content.classList.contains('max-h-full') && content.classList.contains('overflow-auto'))
+  assert.deepEqual(scrolled, [content])
+  content.scrollTop = 72
+  view.update({ ...identity, type: 'patch', revision: 1, root })
+  assert.equal(content.scrollTop, 72)
+  assert.equal(scrolled.length, 1, 'A patch should preserve the reader’s position')
+
+  const input = document.querySelector<HTMLInputElement>('#outside')!
+  input.focus()
+  view.update({ ...identity, sessionId: 'later', type: 'ready', revision: 0, root })
+  assert.equal(document.activeElement, input)
+  assert.equal(scrolled.length, 1, 'Do not move the page after focus has left the command')
+})
+
+test('the dedicated command keeps its own scroll area below Back to Search', t => {
+  const dom = new JSDOM('<!doctype html><body></body>')
+  const document = dom.window.document as Document
+  const scrolled: Element[] = []
+  dom.window.HTMLElement.prototype.scrollIntoView = function (this: HTMLElement) { scrolled.push(this) }
+  const bridge = { onUserRaycastView: () => () => {} } as unknown as LauncherPreloadBridge
+  const view = createUserRaycastView(document, bridge, () => {}, { presentation: 'command' })
+  document.body.append(view.element)
+  t.after(() => { view.dispose(); dom.window.close() })
+  view.update({ type: 'ready', extensionId: candidate.extensionId, sessionId: 'direct', revision: 0,
+    root: { type: 'root', props: {}, children: [{ type: 'raycast-detail', props: { markdown: 'Direct Preview' }, children: [] }] } })
+  const content = [...view.element.children].find(child => child.textContent?.includes('Direct Preview'))!
+  assert.ok(content.classList.contains('min-h-0') && content.classList.contains('overflow-auto'))
+  assert.equal(content.classList.contains('shrink-0'), false)
+  assert.equal(scrolled.length, 0)
+})

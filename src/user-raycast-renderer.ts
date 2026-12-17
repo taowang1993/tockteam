@@ -102,7 +102,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const controls = document.createElement('div')
   controls.className = 'flex flex-wrap gap-2'
   const rendered = document.createElement('div')
-  rendered.className = options.presentation ? '-mx-1 min-h-0 overflow-auto px-1 py-1' : 'min-h-0 overflow-auto'
+  // Keep the command scrollable even when the Local Extensions controls fill the window.
+  rendered.className = options.presentation ? '-mx-1 min-h-0 overflow-auto px-1 py-1' : 'max-h-full shrink-0 overflow-auto'
   const gridColorError = { selector: '[data-grid-color-error]', message: 'This Grid color cannot be displayed.' }
   const gridImageError = { selector: '[data-grid-image-error]', message: 'This Grid image cannot be displayed.' }
   const gridAccessoryError = { selector: '[data-grid-accessory-error]', message: 'An extension Grid accessory could not be displayed.' }
@@ -1308,9 +1309,11 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (control?.isConnected && !control.disabled && !control.closest('[hidden]')) control.focus()
   }
   const renderDetail = (node: Node, sessionId: string, selected = false): HTMLElement => {
-    const region = document.createElement('section'), format = document.createElement('span'), loading = document.createElement('p')
+    const region = document.createElement('section'), format = document.createElement('span')
+    const markdown = String(node.props.markdown ?? '')
+    const isLoading = node.props.isLoading === true
     let text: HTMLElement
-    try { text = renderUserRaycastDetailMarkdown(document, String(node.props.markdown ?? ''), {
+    try { text = renderUserRaycastDetailMarkdown(document, markdown, {
       links: node.children.filter(child => typeof child !== 'string' && child?.type === 'raycast-detail-markdown-link'),
       images: node.children.filter(child => typeof child !== 'string' && child?.type === 'raycast-detail-markdown-image'),
       createImage: (source, size, alt, title) => {
@@ -1334,14 +1337,25 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       text = document.createElement('p'); text.className = 'm-0 min-w-0 break-words text-sm'; text.setAttribute('role', 'alert')
       text.textContent = 'This Markdown could not be displayed.'
     }
-    region.setAttribute('aria-label', 'Extension Detail'); region.setAttribute('aria-busy', String(node.props.isLoading === true))
-    region.className = 'flex min-w-0 flex-col gap-3 rounded-md border border-border p-3'
+    region.setAttribute('aria-label', 'Extension Detail'); region.setAttribute('aria-busy', String(isLoading))
+    region.className = 'relative flex min-w-0 flex-col gap-3 rounded-md border border-border p-3'
     format.dataset.slot = 'detail-format'; format.className = 'sr-only'; format.textContent = 'Markdown'
     text.dataset.slot = 'detail-text'
-    loading.className = 'm-0 text-sm text-muted-foreground'; loading.setAttribute('role', 'status'); loading.textContent = 'Loading…'; loading.hidden = node.props.isLoading !== true
     const content = document.createElement('div'), body = document.createElement('div')
     content.className = selected ? 'flex min-w-0 flex-col gap-4' : 'flex min-w-0 flex-col gap-4 sm:flex-row'; body.className = 'flex min-w-0 flex-1 flex-col gap-2'
-    body.append(format, text, loading); content.append(body); region.append(content)
+    body.append(format, text)
+    if (isLoading) {
+      const progress = document.createElement('progress')
+      progress.setAttribute('aria-label', 'Loading Detail')
+      progress.className = 'pointer-events-none absolute inset-x-0 top-0 h-1 w-full accent-primary'
+      region.append(progress)
+      if (markdown.length === 0) {
+        const status = document.createElement('p')
+        status.className = 'm-0 text-sm text-muted-foreground'; status.setAttribute('role', 'status'); status.textContent = 'Loading…'
+        body.append(status)
+      }
+    }
+    content.append(body); region.append(content)
     const metadata = node.children.find((child): child is Node => typeof child !== 'string' && child.type === 'raycast-detail-metadata')
     if (metadata) {
       const panel = document.createElement('section'); panel.setAttribute('aria-label', 'Detail Metadata'); panel.dataset.slot = 'detail-metadata'
@@ -1540,6 +1554,15 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if ((message.type === 'ready' || changedScreen || clearedSearch) && typeof root.props.searchText === 'string') searchText = root.props.searchText
     if (clearedSearch && root.props.searchScrollToTop !== false) scroll = 0
+    const restoreCommandScroll = (): void => {
+      rendered.scrollTop = scroll
+      if (options.presentation || message.type !== 'ready' || rendered.hidden || rendered.inert) return
+      // Open Command is replaced while starting. Reveal its result unless focus moved elsewhere.
+      const focused = document.activeElement
+      if (focused === document.body || focused === element || rendered.contains(focused)) {
+        rendered.scrollIntoView?.({ block: 'center', inline: 'nearest' })
+      }
+    }
     navigationKey = nextKey; navigationDepth = nextDepth; searchRequest = nextRequest
     navigationEventId = typeof root.props.navigationEventId === 'string' ? root.props.navigationEventId : undefined
     selectionEventId = typeof root.props.selectionEventId === 'string' ? root.props.selectionEventId : undefined
@@ -1547,7 +1570,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     close.textContent = navigationEventId ? 'Back' : 'Back to Search'; close.disabled = navigationEventId ? actionPending : false
     if (navigationEventId) close.dataset.userRaycastAction = 'back'; else delete close.dataset.userRaycastAction
     const projectedForms: Node[] = []; collect(root, 'raycast-form', projectedForms)
-    if (projectedForms.length) { if (searchAccessory) { retireField(searchAccessory); searchAccessory = undefined }; renderForms(projectedForms); rendered.scrollTop = scroll; return }
+    if (projectedForms.length) { if (searchAccessory) { retireField(searchAccessory); searchAccessory = undefined }; renderForms(projectedForms); restoreCommandScroll(); return }
     if (formMode) { for (const field of fields.values()) retireField(field); forms.clear(); formMode = false; lastFormFocus = undefined }
     const collections: Node[] = []; collect(root, 'raycast-list', collections); collect(root, 'raycast-grid', collections)
     const collection = collections[0], groups: Array<{ section?: Node; items: Node[] }> = []
@@ -1570,7 +1593,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     if (!collection) {
       const details: Node[] = []; collect(root, 'raycast-detail', details)
-      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); reconcileArtworkFeedback(); restoreContentActionFocus(actionFocus); rendered.scrollTop = scroll; syncActions(); return }
+      if (details[0]) { rendered.replaceChildren(renderDetail(details[0], active!.sessionId)); reconcileArtworkFeedback(); restoreContentActionFocus(actionFocus); restoreCommandScroll(); syncActions(); return }
     }
     const isGrid = collection?.type === 'raycast-grid'
     const gridLayout = (section?: Node) => {
@@ -1932,7 +1955,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       hint.textContent = typeof limit === 'number' && Number.isSafeInteger(limit) && limit > 0 && limit <= 256 ? `This command exceeds the ${limit}-item compatibility limit.` : 'This command exceeds its collection compatibility limit.'
       rendered.append(hint)
     }
-    rendered.scrollTop = scroll
+    restoreCommandScroll()
     reconcileArtworkFeedback()
     if (!restoringScreen && selectedItem !== previousSelection) scrollSelection()
   }

@@ -80,15 +80,19 @@ export function renderUserRaycastDetailMarkdown(document: Document, markdown: st
     const element = document.createElement(tag)
     element.className = classes[node.type] ?? ''
     if (node.type === 'heading') element.className += ' ' + (headingSizes[node.depth!] ?? 'text-sm')
+    const children = node.children ?? []
+    let tightChildren = node.type === 'listItem' && tightItem
     if (node.type === 'list') {
+      // Blank lines between items or between blocks in a direct item make the entire list loose.
+      tightChildren = !node.spread && !children.some(item => item.spread)
       element.className = node.ordered ? 'my-2 list-decimal pl-5' : 'my-2 list-disc pl-5'
       if (node.ordered) {
         if (!Number.isInteger(node.start) || node.start! < 0 || node.start! > 999999999) throw new Error('Invalid Markdown list start')
         element.setAttribute('start', String(node.start))
       }
     }
-    if (node.type === 'inlineCode') element.textContent = node.value ?? ''
-    for (const child of node.children ?? []) append(element, child, node.type === 'list' ? node.spread !== true : node.type === 'listItem' && tightItem)
+    if (node.type === 'inlineCode') element.textContent = (node.value ?? '').replace(/\r\n|[\r\n]/g, ' ')
+    for (const child of children) append(element, child, tightChildren)
     parent.appendChild(element)
   }
   append(content, tree)

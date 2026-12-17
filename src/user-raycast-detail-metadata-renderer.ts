@@ -9,14 +9,15 @@ export const paintUserRaycastDetailMetadataValue = (element: HTMLElement): void 
 /** Decorate the existing value or button without changing its callback/focus owner. */
 export function decorateUserRaycastDetailMetadataValue(document: Document, element: HTMLElement, kind: 'label' | 'tag', props: Record<string, unknown>, current: () => boolean, fail: () => void, recovered: () => void): void {
   const icon = hasUserRaycastItemIcon(props), colored = USER_RAYCAST_DETAIL_METADATA_COLOR_FIELDS.some(key => Object.hasOwn(props, key))
-  if (!icon && !colored) return
+  const emptyTag = kind === 'tag' && !icon && !props.text
+  if (!icon && !colored && !emptyTag) return
   element.dataset.slot = 'detail-metadata-value'
   if (kind === 'tag' && !props.text) element.setAttribute('aria-label', 'Tag')
   const report = (target = element): void => { target.dataset.detailMetadataError = 'true'; fail() }
   try {
     if (!isUserRaycastDetailMetadataProjection(kind, props)) throw Error('Invalid Detail metadata')
     element.classList.add('inline-flex', 'items-center', 'gap-1')
-    const label = document.createElement('span'); label.className = 'min-w-0 break-words'; label.textContent = String(props.text ?? '')
+    const label = document.createElement('span'); label.className = 'min-w-0 break-words'; label.textContent = emptyTag ? 'Tag' : String(props.text ?? '')
     element.replaceChildren()
     if (icon) {
       const frame = document.createElement('span'), tooltip = String(props.iconTooltip ?? '')

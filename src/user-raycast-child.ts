@@ -48,8 +48,15 @@ let imageTargets: UserRaycastImageTarget[] = []
 let imageTargetKeys = new Set<string>(), imageTargetBytes = 0
 let markdownImageSlots: Array<{ props: Record<string, unknown>; target: UserRaycastMarkdownImageTarget }> = []
 type ImageResource = ReturnType<typeof userRaycastImageResourceTarget>
-type ImageSlot = { props: Record<string, unknown>; presentation: Record<string, unknown>; states: Readonly<Record<string, string>>; rendering: Readonly<Record<string, string>>;
-  resources: Array<{ key: string; resource: ImageResource | undefined }> }
+type ImageSlot = {
+  props: Record<string, unknown>
+  presentation: Record<string, unknown>
+  states: Readonly<Record<string, string>>
+  rendering: Readonly<Record<string, string>>
+  resources: Array<{ key: string; resource: ImageResource | undefined }>
+  omitAccessory?: () => void
+  tagPlaceholder?: boolean
+}
 let imageSlots: ImageSlot[] = []
 const admitImageTarget = (target: UserRaycastImageTarget): boolean => {
   const key = `${target.kind}:${target.source}`
@@ -228,7 +235,7 @@ const countProjectionText = (value: string): void => {
 const countProjectionFrame = (bytes: number): void => {
   if ((projectionBudget.frame += bytes) > USER_RAYCAST_FRAME_BYTES) throw Error('Extension projection frame limit exceeded')
 }
-const serialize = (value: Node | string, depth = 0): unknown => {
+const serialize = (value: Node | string, depth = 0, siblings?: unknown[]): unknown => {
   if (typeof value === 'string') {
     if (value.length > 16384 || Buffer.byteLength(value) > 16384) throw Error('Extension projection text exceeds limit')
     countProjectionText(value); countProjectionFrame(Buffer.byteLength(JSON.stringify(value))); return value
@@ -379,6 +386,11 @@ const serialize = (value: Node | string, depth = 0): unknown => {
     children.push(...owner.links.map(link => link.node))
     children.push(...owner.images)
   }
+  // A tag must still have a value if the optional artwork packet cannot fit.
+  // Reserve the empty text field in the frame without spending any text bytes.
+  if (slot && value.type === 'raycast-detail-tag' && !Object.hasOwn(props, 'text')) {
+    props.text = ''; slot.tagPlaceholder = true
+  }
   if (Object.keys(props).length > 64 || Object.keys(props).some(key => key.length > 128)) throw Error('Invalid extension projection')
   for (const entry of Object.values(props)) {
     if (typeof entry === 'string') countProjectionText(entry)
@@ -387,13 +399,21 @@ const serialize = (value: Node | string, depth = 0): unknown => {
   countProjectionFrame(Buffer.byteLength(JSON.stringify({ type: value.type, props, children: [] })))
   const projectedChildren: unknown[] = []
   for (const child of children) {
-    const projected = serialize(child, depth + 1)
+    const projected = serialize(child, depth + 1, projectedChildren)
     if (projected === undefined) continue
     if (projectedChildren.length >= 1024) throw Error('Invalid extension projection')
     if (projectedChildren.length) countProjectionFrame(1)
     projectedChildren.push(projected)
   }
-  return { type: value.type, props, children: projectedChildren }
+  const projected = { type: value.type, props, children: projectedChildren }
+  if (slot && siblings && props.kind === 'icon' && (value.type === 'raycast-list-accessory' || value.type === 'raycast-grid-accessory')) {
+    // Icon-only accessories are optional leaves. Never send an empty icon shell.
+    slot.omitAccessory = () => {
+      const index = siblings.indexOf(projected)
+      if (index >= 0) siblings.splice(index, 1)
+    }
+  }
+  return projected
 }
 const visibleCollection = (node: Node): Node | undefined => {
   if (node.type === 'raycast-navigation-screen' && node.props.active !== true) return undefined
@@ -484,7 +504,8 @@ const emit = (): void => {
     const textBytes = (props: Record<string, unknown>): number => Object.values(props).reduce<number>((sum, value) => sum + (typeof value === 'string' ? Buffer.byteLength(value) : 0), 0)
     const fits = (value: Record<string, unknown>): boolean => projectionBudget.text + textBytes(value) - textBytes(before) <= USER_RAYCAST_PROJECTION_TEXT_BYTES
       && projectionBudget.frame + Buffer.byteLength(JSON.stringify(value)) - Buffer.byteLength(JSON.stringify(before)) <= USER_RAYCAST_FRAME_BYTES
-    if (!fits(candidate)) continue
+    if (slot.tagPlaceholder) delete candidate.text
+    if (!fits(candidate)) { slot.omitAccessory?.(); continue }
     for (const { resource } of slot.resources) if (resource) retainedImageTargets.set(`${resource.target.kind}:${resource.target.source}`, resource.target)
     for (const { key, resource } of slot.resources) {
       const value = resource ? imageResources.read(resource.target) : undefined
@@ -495,6 +516,7 @@ const emit = (): void => {
     }
     projectionBudget.text += textBytes(candidate) - textBytes(before)
     projectionBudget.frame += Buffer.byteLength(JSON.stringify(candidate)) - Buffer.byteLength(JSON.stringify(before))
+    if (slot.tagPlaceholder) delete before.text
     Object.assign(slot.props, candidate)
   }
   revision = nextRevision
