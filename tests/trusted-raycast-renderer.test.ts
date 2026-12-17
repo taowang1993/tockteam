@@ -43,6 +43,7 @@ test('Can I Use discloses visible, matching and total feature counts with its ow
     assert.equal(status.hidden, false)
     assert.equal(status.textContent, `Showing ${visible} of ${matches} matches. Search covers all 581 features.`)
     assert.ok(nodes.some(node => node.textContent === 'Search Web Features'))
+    assert.equal(inputOf(nodes).placeholder, 'Search Web Features')
   }
   view.dispose()
 })
@@ -170,6 +171,9 @@ test('Can I Use details show support, preserve counts, and go back with Backspac
     ] } })
   assert.equal(view.element.getAttribute('aria-busy'), 'false')
   assert.ok(nodes.some(node => node.textContent === 'CSS Grid' && node.className.includes('font-semibold')))
+  assert.equal(inputOf(nodes).placeholder, 'Search Browsers')
+  assert.ok(nodes.some(node => node.textContent === 'Search Browsers' && node.className === 'sr-only'))
+  assert.ok(nodes.some(node => node.getAttribute('role') === 'list' && node.getAttribute('aria-label') === 'Browsers'))
   const support = nodes.find(node => node.getAttribute('role') === 'img' && node.getAttribute('aria-label') === 'Supported')!
   assert.ok(support)
   assert.equal(support.getAttribute('style'), null, 'CSP forbids inline style attributes')

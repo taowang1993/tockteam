@@ -129,12 +129,24 @@ export function createTrustedRaycastView(document: Document, bridge: LauncherPre
     : current?.extensionId === 'kaomoji-search'
     ? { image: './trusted-raycast-kaomoji/kaomoji-search.png', title: 'Kaomoji Search' }
     : { image: './trusted-raycast/google-translate.png', title: 'Google Translate' }
+  const searchCopy = () => {
+    if (current?.extensionId === 'can-i-use') {
+      const list = current.root?.props.navigationDepth === 1 ? 'Browsers' : 'Web Features'
+      return { label: 'Search ' + list, list }
+    }
+    if (current?.extensionId === 'kaomoji-search') return { label: 'Search Kaomoji', list: 'Kaomoji Results' }
+    if (current?.extensionId === 'google-translate' && current.root?.props.languageCollection === true) {
+      return { label: zh ? '搜索语言集' : 'Search Language Sets', list: zh ? '语言集' : 'Language Sets' }
+    }
+    return { label: zh ? '要翻译的文本' : 'Text to Translate', list: zh ? '翻译结果' : 'Translations' }
+  }
   const syncIdentity = (): void => {
     const value = identity()
     close.setAttribute('aria-label', current?.root?.props.languageCollection === true ? (zh ? '返回' : 'Back') : (zh ? '返回结果' : 'Back to Results'))
     element.setAttribute('aria-label', value.title); title.textContent = value.title; titleIcon.setAttribute('src', value.image)
-    searchLabel.textContent = current?.extensionId === 'google-translate' && current.root?.props.languageCollection === true ? (zh ? '搜索语言集' : 'Search Language Sets') : current?.extensionId === 'can-i-use' ? 'Search Web Features' : current?.extensionId === 'kaomoji-search' ? 'Search Kaomoji' : (zh ? '要翻译的文本' : 'Text to Translate')
-    results.setAttribute('aria-label', current?.extensionId === 'google-translate' && current.root?.props.languageCollection === true ? (zh ? '语言集' : 'Language Sets') : current?.extensionId === 'can-i-use' ? 'Web Features' : current?.extensionId === 'kaomoji-search' ? 'Kaomoji Results' : (zh ? '翻译结果' : 'Translations'))
+    const copy = searchCopy()
+    searchLabel.textContent = copy.label
+    results.setAttribute('aria-label', copy.list)
     heroTitle.textContent = value.title; logo.setAttribute('src', value.image); logo.setAttribute('alt', value.title)
     if (current?.extensionId === 'can-i-use') intro.textContent = 'Use exact browser versions from the reviewed snapshot. Project configuration and automatic browser queries are unavailable.'
     footerIcon.setAttribute('src', value.image); footerText.textContent = current?.extensionId === 'can-i-use' ? 'Can I Use' : current?.extensionId === 'kaomoji-search' ? 'Search Kaomoji' : (zh ? '翻译' : 'Translate')
@@ -285,7 +297,10 @@ export function createTrustedRaycastView(document: Document, bridge: LauncherPre
     setHidden(results, false)
     setHidden(panelActions, false)
     if (collection === undefined) { results.replaceChildren(); return }
-    input.placeholder = typeof collection.props.searchBarPlaceholder === 'string' ? collection.props.searchBarPlaceholder.slice(0, 256) : current?.extensionId === 'kaomoji-search' ? 'Search by name...' : (zh ? '输入要翻译的文本' : 'Enter text to translate')
+    input.placeholder = typeof collection.props.searchBarPlaceholder === 'string'
+      ? collection.props.searchBarPlaceholder.slice(0, 256)
+      : current?.extensionId === 'can-i-use' ? searchCopy().label
+      : current?.extensionId === 'kaomoji-search' ? 'Search by name...' : (zh ? '输入要翻译的文本' : 'Enter text to translate')
     if (!preferenceSetup && preferenceAction !== undefined) status.textContent = ''
     const waiting = root.props.queryCurrent === false
     queryPending = waiting; syncBusy()
@@ -329,14 +344,25 @@ export function createTrustedRaycastView(document: Document, bridge: LauncherPre
         if (sectionCount) { const count = document.createElement('span'); count.className = 'ml-2 font-normal opacity-70'; count.textContent = sectionCount; heading.append(count) }
         results.append(heading); lastSection = sectionTitle
       }
-      const item = document.createElement('li'); item.className = gridMode ? 'launcher-command-row flex aspect-square min-w-0 flex-col items-center justify-center gap-2 p-2 text-center [overflow-wrap:anywhere]' : 'launcher-command-row !block [overflow-wrap:anywhere]'
+      const item = document.createElement('li'); item.className = gridMode ? 'launcher-command-row relative flex h-[5.5rem] min-w-0 flex-col items-center justify-center gap-1 p-2 text-center [overflow-wrap:anywhere]' : 'launcher-command-row !block [overflow-wrap:anywhere]'
       item.tabIndex = 0; item.setAttribute('data-selected', String(index === selected)); if (gridMode) item.setAttribute('aria-label', String(node.props.title ?? 'Kaomoji'))
       if (gridMode) {
         const image = document.createElement('img'); const dark = node.props.contentDark; const light = node.props.contentLight
         const admitted = themeImages.length < 64 && typeof dark === 'string' && typeof light === 'string' && isTrustedRaycastKaomojiSvg(dark, '#fff') && isTrustedRaycastKaomojiSvg(light, '#000')
         if (admitted) themeImages.push({ dark, image, light })
         image.setAttribute('src', admitted ? document.documentElement?.style?.colorScheme === 'light' ? light : dark : '')
-        image.setAttribute('alt', ''); image.className = 'size-16 max-h-full max-w-full'; item.append(image)
+        // The approved 100 × 100 images place 8px lettering at (45,45). Crop the blank space
+        // around the face, keeping the exact admitted image and its live theme updates.
+        const preview = document.createElement('span')
+        preview.className = 'relative block h-10 w-full shrink-0 overflow-clip'
+        image.setAttribute('alt', '')
+        // Count only the numeric references in already validated images. Wider faces need the whole viewBox.
+        const length = (source: string) => atob(source.slice(source.indexOf(',') + 1)).split('&#').length - 1
+        const wide = admitted && Math.max(length(light), length(dark)) > 8
+        image.className = wide
+          ? 'absolute left-0 top-1/2 h-auto w-full -translate-y-[45%]'
+          : 'absolute left-1/2 top-1/2 size-48 max-w-none -translate-x-[45%] -translate-y-[45%]'
+        preview.append(image); item.append(preview)
       }
       const titleLine = document.createElement('div'); titleLine.className = gridMode ? 'flex min-w-0 max-w-full items-center justify-center' : 'flex min-w-0 items-center justify-between gap-3'
       const titleRow = document.createElement('p'); titleRow.className = 'm-0 min-w-0 flex-1 truncate'; titleRow.textContent = String(node.props.title ?? ''); titleLine.append(titleRow)
