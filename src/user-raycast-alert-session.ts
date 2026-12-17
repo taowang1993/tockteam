@@ -4,7 +4,7 @@ import { snapshotUserRaycastAlertChoice } from './user-raycast-alert-choice.ts'
 import { USER_RAYCAST_ALERT_ANSWER_MS, USER_RAYCAST_ALERT_LIMIT, type UserRaycastAlertChoices, type UserRaycastAlertPresentation, type UserRaycastAlertPresenter } from './user-raycast-alert-presentation.ts'
 import type { UserRaycastFeedbackClock } from './user-raycast-toast-contract.ts'
 
-type Entry = { request: UserRaycastAlertRequest; revision: number; requestId: string; controller: AbortController; replied: boolean; started?: true; providerDone?: true; timer?: ReturnType<typeof setTimeout>; work?: Promise<void>; presentation?: UserRaycastAlertPresentation; stopping?: Promise<void>; stopped?: true; cleanupFailed?: true; cleanupError?: unknown; artwork?: PromiseWithResolvers<UserRaycastAlertArtwork> & { mode: 'light' | 'dark'; settled?: true } }
+type Entry = { request: UserRaycastAlertRequest; revision: number; requestId: string; controller: AbortController; queued: boolean; replied: boolean; started?: true; providerDone?: true; timer?: ReturnType<typeof setTimeout>; work?: Promise<void>; presentation?: UserRaycastAlertPresentation; stopping?: Promise<void>; stopped?: true; cleanupFailed?: true; cleanupError?: unknown; artwork?: PromiseWithResolvers<UserRaycastAlertArtwork> & { mode: 'light' | 'dark'; settled?: true } }
 
 /** One finite question lane on the existing child pipe. It never acquires a native-effect actor. */
 export function createUserRaycastAlertSession(options: {
@@ -67,9 +67,27 @@ export function createUserRaycastAlertSession(options: {
     catch { waiting.reject(Error('Confirmation artwork is unavailable')) }
     return waiting.promise
   }
+  const remembered = (request: UserRaycastAlertRequest): boolean | undefined => {
+    if (!request.rememberUserChoice) return undefined
+    if (!options.choices) throw Error('Remembered confirmations are unavailable')
+    const choice = options.choices.get(request)
+    if (choice !== undefined && typeof choice !== 'boolean') throw Error('Invalid remembered confirmation')
+    return choice
+  }
   const run = async (entry: Entry): Promise<void> => {
     try {
       if (!current(entry) || !options.canPresent() || !options.present) throw Error('Confirmation is unavailable or no longer current')
+      // A preceding question may have stored an answer after this one joined the queue.
+      // Consult the same command binding again so a reset also invalidates the pending lookup.
+      if (entry.queued && entry.request.rememberUserChoice) {
+        const choice = remembered(entry.request)
+        if (!current(entry)) throw Error('Confirmation is no longer current')
+        if (choice !== undefined) {
+          entry.providerDone = true
+          reply(entry, true, choice)
+          return
+        }
+      }
       const presentation = await options.present(options.owner, Object.freeze({ ...entry.request, origin: Object.freeze({ extensionId: options.extensionId, command: options.command, digest: options.digest, sessionId: options.sessionId, revision: entry.revision, requestId: entry.requestId }),
         ...(entry.request.icon === undefined ? {} : { resolveArtwork: (mode: 'light' | 'dark') => resolveArtwork(entry, mode) }) }), () => current(entry), entry.controller.signal)
       entry.providerDone = true
@@ -149,17 +167,11 @@ export function createUserRaycastAlertSession(options: {
       const request = snapshotUserRaycastAlertRequest(frame.request)
       if (Object.keys(frame).sort().join(',') !== 'extensionId,request,requestId,revision,sessionId,type' || requestSequence !== sequence + 1 || frame.revision !== Math.max(0, options.revision())) throw Error('Unowned confirmation request')
       sequence = requestSequence
-      const entry: Entry = { request, revision: frame.revision as number, requestId: frame.requestId as string, controller: new AbortController(), replied: false }
+      const entry: Entry = { request, revision: frame.revision as number, requestId: frame.requestId as string, controller: new AbortController(), queued: entries.size > 0, replied: false }
       if (entries.size >= USER_RAYCAST_ALERT_LIMIT) { reply(entry, false, Error('Confirmation is busy')); return true }
       try {
-        if (request.rememberUserChoice) {
-          if (!options.choices) throw Error('Remembered confirmations are unavailable')
-          const choice = options.choices.get(request)
-          if (choice !== undefined) {
-            if (typeof choice !== 'boolean') throw Error('Invalid remembered confirmation')
-            reply(entry, true, choice); return true
-          }
-        }
+        const choice = remembered(request)
+        if (choice !== undefined) { reply(entry, true, choice); return true }
         if (!options.current() || !options.canPresent() || !options.present) throw Error('Confirmation is unavailable or no longer current')
       } catch (error) { reply(entry, false, error); return true }
       entries.set(entry.requestId, entry)

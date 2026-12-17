@@ -3,6 +3,8 @@ import { test } from 'node:test'
 import { parseLauncherSearchResponse } from '../src/launcher-contract.ts'
 import { createLauncherCoreSearch, LAUNCHER_CORE_ACTION_HANDLERS, type LauncherSearchOptions } from '../src/launcher-core-search.ts'
 import type { LauncherInternalResultItem } from '../src/launcher-actions.ts'
+import type { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
+import { createUserRaycastLauncherSearch, USER_RAYCAST_FALLBACK_HANDLER } from '../src/user-raycast-launcher-search.ts'
 
 function item(id: string, name: string, sourceExtension = 'TockTeam'): LauncherInternalResultItem {
   return {
@@ -147,4 +149,63 @@ test('the public search codec accepts fallback-only and result-plus-fallback lay
     after: [ordinary, fallback], before: [], resultSetId: 'launcher-results:9',
     sections: [{ id: 'commands', items: [ordinary] }, { id: 'fallbacks', items: [fallback] }], status,
   }), /mixed with opening sections/u)
+})
+
+for (const outcome of ['resolves', 'rejects']) test('a superseded instant search that ' + outcome + ' cannot cancel the newer installed fallback scan', async () => {
+  const slow = Promise.withResolvers<void>(), scanning = Promise.withResolvers<void>(), resume = Promise.withResolvers<void>()
+  const terms: string[] = [], digest = 'e'.repeat(64), choice = { installationId: 'legacy', command: 'lookup' }
+  const command = { command: choice.command, mode: 'view', launch: { title: 'Lookup', digest }, launcherArtwork: { png: Buffer.from([1]) } }
+  const catalog = { entry: () => ({ inventory: { enabled: true, candidate: { title: 'Fixture' }, commands: [command] } }) }
+  const installed = createUserRaycastLauncherSearch(() => catalog as unknown as UserRaycastInstallCatalog, {
+    readFallbacks: () => [choice], writeFallbacks: () => assert.fail('Search must not write settings'),
+    createIconScan: () => ({ image: async () => {
+      if (terms.length === 1) { scanning.resolve(); await resume.promise }
+      return undefined
+    } }),
+  })
+  const core = createLauncherCoreSearch({
+    loadIndexedItems: async () => [item('ordinary', 'Current')],
+    searchInstant: async term => {
+      if (term === 'older') {
+        await slow.promise
+        if (outcome === 'rejects') throw Error('Old instant result failed')
+      }
+      return { before: [], after: [] }
+    },
+    searchFallbacks: term => { terms.push(term); return installed.searchFallbacks(term) },
+  })
+  try {
+    await core.search('', searchOptions)
+    const stale = assert.rejects(core.search('older', searchOptions), /superseded/u)
+    const current = core.search('  current  ', searchOptions)
+    await scanning.promise
+    slow.resolve()
+    await stale
+    resume.resolve()
+    const result = await current
+    assert.deepEqual(result.after.map(row => row.id), ['ordinary', 'user-raycast-fallback:legacy:lookup'])
+    assert.equal(result.status.lastError, undefined)
+    assert.deepEqual(terms, ['  current  '])
+    const action = result.sections.at(-1)!.items[0]!.defaultAction
+    assert.equal(action.handlerKey, USER_RAYCAST_FALLBACK_HANDLER)
+    assert.deepEqual(JSON.parse(action.argument), { ...choice, digest })
+  } finally { slow.resolve(); resume.resolve(); await core.close() }
+})
+
+test('a superseded instant search does not start fallback discovery after the search field is cleared', async () => {
+  const slow = Promise.withResolvers<void>(), terms: string[] = []
+  const core = createLauncherCoreSearch({
+    loadIndexedItems: async () => [item('ordinary', 'Current')],
+    searchInstant: async () => { await slow.promise; return { before: [], after: [] } },
+    searchFallbacks: term => { terms.push(term); return [] },
+  })
+  try {
+    await core.search('', searchOptions)
+    const stale = assert.rejects(core.search('older', searchOptions), /superseded/u)
+    const opening = await core.search('   ', searchOptions)
+    slow.resolve()
+    await stale
+    assert.deepEqual(terms, [])
+    assert.deepEqual(opening.after.map(row => row.id), ['ordinary'])
+  } finally { slow.resolve(); await core.close() }
 })

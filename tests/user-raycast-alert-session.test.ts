@@ -443,3 +443,56 @@ test('synchronous expiry during begin cannot leave a new deadline behind after r
   assert.ok(f.clock.timers.every(timer => timer.cleared), 'all deadlines belong to a live entry or are cleared')
   assert.equal(f.calls.length, 0)
 })
+
+const rememberedQuestion = (id: number, message = 'Same question') => request(id, 4, {
+  request: { ...request(1).request, message, rememberUserChoice: true },
+})
+
+for (const confirmed of [false, true]) test('a queued duplicate observes the remembered ' + confirmed + ' only after close, without presenting twice', async () => {
+  const first = presentation({ autoClose: false }), other = presentation(), shown: string[] = []
+  const stored = new Map<string, boolean>(), writes: boolean[] = []
+  const f = harness({
+    choices: {
+      get: question => stored.get(JSON.stringify(question)),
+      set: (question, value) => { stored.set(JSON.stringify(question), value); writes.push(value) },
+    },
+    present: async (_owner, { origin }) => { shown.push(origin.requestId); return shown.length === 1 ? first.value : other.value },
+  })
+  try {
+    f.session.receive(rememberedQuestion(1))
+    f.session.receive(rememberedQuestion(2))
+    f.session.receive(rememberedQuestion(3, 'Different question'))
+    await flush()
+    first.result.resolve(answer(confirmed, true)); await flush()
+    assert.equal(first.closes(), 1); assert.deepEqual(shown, ['alert-1'])
+    assert.deepEqual(writes, []); assert.deepEqual(f.sent, [])
+    first.closed.resolve(); await flush()
+    assert.deepEqual(shown, ['alert-1', 'alert-3'])
+    assert.deepEqual(writes, [confirmed])
+    assert.deepEqual(f.sent.map(frame => (frame as { result: boolean }).result), [confirmed, confirmed])
+    assert.deepEqual(f.clock.timers.map(t => t.cleared), [true, true, false])
+    other.result.resolve(answer(!confirmed)); await flush()
+    assert.deepEqual(f.sent.map(frame => (frame as { requestId: string }).requestId), ['alert-1', 'alert-2', 'alert-3'])
+    assert.equal(f.session.busy, false); assert.equal(f.begins(), 3); assert.equal(f.ends(), 3)
+    assert.deepEqual(f.errors, [])
+  } finally { first.closed.resolve(); await f.session.close() }
+})
+
+test('a reset while queued rejects the old choice binding before another dialog opens', async () => {
+  const first = presentation(), next = presentation()
+  let reset = false, shown = 0
+  const f = harness({
+    choices: { get: () => { if (reset) throw Error('Confirmation choices were reset'); return undefined }, set: () => assert.fail('Nothing to remember') },
+    present: async () => ++shown === 1 ? first.value : next.value,
+  })
+  try {
+    f.session.receive(request(1)); f.session.receive(rememberedQuestion(2))
+    await flush()
+    reset = true; first.result.resolve(answer(false)); await flush()
+    assert.equal(shown, 1)
+    assert.deepEqual(f.sent[1], { type: 'alert-result', extensionId: 'fixture-extension', sessionId: 'session-a',
+      revision: 4, requestId: 'alert-2', succeeded: false, message: 'Confirmation choices were reset' })
+    assert.equal(f.session.busy, false); assert.equal(f.ends(), 2)
+    assert.ok(f.clock.timers.every(timer => timer.cleared))
+  } finally { await f.session.close() }
+})

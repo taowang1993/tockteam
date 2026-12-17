@@ -436,6 +436,9 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
         : Math.min(LAUNCHER_MAX_RESULT_ITEMS, searchOptions.maxSearchResultItems))
     let fallbackItems: readonly LauncherInternalResultItem[] = Object.freeze([])
     if (trimmedSearchTerm.length > 0 && options.searchFallbacks !== undefined) {
+      // Starting an installed fallback scan cancels its predecessor. A late instant
+      // provider must not start a scan after a newer query has taken ownership.
+      if (latestSearchToken !== searchToken) throw new Error('TockLauncher search was superseded')
       try {
         const requestedFallbacks = await options.searchFallbacks(searchTerm)
         if (indexGeneration !== searchGeneration || latestSearchToken !== searchToken) throw new Error('TockLauncher search was superseded')

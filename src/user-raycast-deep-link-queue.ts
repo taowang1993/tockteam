@@ -29,7 +29,11 @@ export class UserRaycastDeepLinkQueue {
   async flush(): Promise<void> {
     if (this.running) return this.running
     if (!this.options.ready()) return
-    this.running = Promise.resolve().then(async () => {
+    this.running = Promise.resolve().then(() => this.drain())
+    return this.running
+  }
+  private async drain(): Promise<void> {
+    try {
       while (this.options.ready() && (this.pending.length > 0 || this.failurePending)) {
         const intent = this.pending.shift(), controller = new AbortController()
         this.active = controller
@@ -42,8 +46,11 @@ export class UserRaycastDeepLinkQueue {
             ? this.options.fail(controller.signal, true) : this.options.fail(controller.signal)).catch(() => {})
         } finally { if (this.active === controller) this.active = undefined }
       }
-    }).finally(() => { this.running = undefined })
-    return this.running
+    } finally {
+      // Retire the drain in the same turn as its last check. A later promise
+      // callback could leave an arriving link waiting for a loop that already exited.
+      this.running = undefined
+    }
   }
   cancel(): void {
     this.pending.length = 0
