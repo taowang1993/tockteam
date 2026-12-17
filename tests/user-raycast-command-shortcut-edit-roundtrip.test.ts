@@ -75,7 +75,7 @@ async function fixture(t: TestContext, options: { initial?: readonly { installat
     createLauncherInstalledCommandVisibilityStore: () => undefined,
     createLauncherExtensionAppearanceStore: () => undefined,
     UserRaycastInstallSelection,
-    globalShortcut,
+    globalShortcut, join, trustedCandidateRoot: root, canRegisterMacCommandShortcut: () => true,
     appendLog: () => undefined, destroyUserRaycastMenu: () => undefined,
     userRaycastRefresh: undefined,
     commandShortcutsAvailable: undefined,
@@ -152,6 +152,19 @@ test('the real selected editor persists a shortcut, confirms registration, and c
   ])
   assert.equal(f.keys.has('Command+Alt+R'), false)
   assert.equal(f.selection.busy, false); assert.equal(f.catalog.selected().id, f.approved.id)
+  assert.equal(existsSync(f.marker), false)
+})
+
+test('a Mac exclusive claim blocks a shared shortcut even when Electron would accept it', async t => {
+  const f = await fixture(t)
+  const accelerator = 'Control+Shift+J'
+  f.context.canRegisterMacCommandShortcut = (_path: string, key: string) => key !== accelerator
+  const saved = await f.bridge.userRaycastCommandShortcutUpdate({
+    id: f.approved.id, digest: f.candidate.digest, command: 'run', accelerator, previousAccelerator: '',
+  })
+  assert.equal(saved.commandShortcuts?.find(row => row.command === 'run')?.status, 'unavailable')
+  assert.deepEqual(f.stored(), [{ installationId: f.approved.id, command: 'run', accelerator }])
+  assert.equal(f.keys.has(accelerator), false)
   assert.equal(existsSync(f.marker), false)
 })
 

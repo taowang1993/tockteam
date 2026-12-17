@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { join } from 'node:path'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
@@ -92,6 +93,7 @@ test('production shortcut registration follows complete cached command availabil
     userRaycast: {}, userRaycastSelection: { busy: false, preferencesOpen: false }, userRaycastSourceBusy: false,
     commandShortcutItemIds: new Set<string>(), commandShortcutInventoryRevision: {}, commandShortcutRecordingIndexRevision: {}, commandShortcutRecording: undefined,
     LAUNCHER_COMMAND_SHORTCUT_SETTING, createLauncherCommandShortcutRegistrations,
+    join, trustedCandidateRoot: '/fixture', canRegisterMacCommandShortcut: () => true,
     repository: { getSetting: (key: string) => { assert.equal(key, LAUNCHER_COMMAND_SHORTCUT_SETTING); return chosen } },
     commandShortcutIntents: { revalidate: () => { validations++ }, open: async (value: unknown, current: () => boolean) => { assert.equal(current(), true); openings.push(value) } },
     globalShortcut: { isRegistered: (key: string) => callbacks.has(key),

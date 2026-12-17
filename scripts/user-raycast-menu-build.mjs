@@ -23,7 +23,8 @@ export async function buildUserRaycastMacMenu(output) {
   try {
     await execFileAsync(compiler + '++', ['-arch', 'arm64', '-arch', 'x86_64', '-mmacosx-version-min=12.0', '-isysroot', sdk,
       '-std=c++17', '-O2', '-fobjc-arc', '-Wall', '-Wextra', '-Werror', '-bundle', '-undefined', 'dynamic_lookup', '-I', headers,
-      '-framework', 'Foundation', '-framework', 'AppKit', '-framework', 'CoreGraphics', '-framework', 'CoreText', fileURLToPath(new URL('../src/user-raycast-menu-native.mm', import.meta.url)), '-o', binary], {
+      '-framework', 'Foundation', '-framework', 'AppKit', '-framework', 'CoreGraphics', '-framework', 'CoreText', '-framework', 'Carbon',
+      fileURLToPath(new URL('../src/user-raycast-menu-native.mm', import.meta.url)), '-o', binary], {
       shell: false, timeout: MAC_MENU_COMPILE_TIMEOUT_MS, maxBuffer: 1024 * 1024,
       env: { ...process.env, TMPDIR: temporary, CLANG_MODULE_CACHE_PATH: join(temporary, 'modules') },
     })

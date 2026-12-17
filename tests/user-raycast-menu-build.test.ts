@@ -4,10 +4,11 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { createUserRaycastMacMenu } from '../src/user-raycast-mac-menu.ts'
+import { canRegisterMacCommandShortcut, createUserRaycastMacMenu } from '../src/user-raycast-mac-menu.ts'
 const { buildUserRaycastMacMenu, MAC_MENU_COMPILE_TIMEOUT_MS } = await import(new URL('../scripts/user-raycast-menu-build.mjs', import.meta.url).href)
 
 test('the native menu loader refuses a plain Node caller before reading any module or opening a menu', () => {
+  assert.throws(() => canRegisterMacCommandShortcut('/private/not-a-menu/menu-native.node', 'Control+Shift+J'), /Desktop Main/)
   assert.throws(() => createUserRaycastMacMenu('/private/not-a-menu/menu-native.node', () => { throw Error('Unexpected native callback') }, () => { throw Error('Unexpected tracking') }), /Desktop Main/)
 })
 
@@ -20,8 +21,14 @@ test('the first-party universal bridge compiles in isolation and refuses to crea
     const path = join(root, 'menu-native.node'), binary = readFileSync(path)
     assert.equal(binary.readUInt32BE(0), 0xcafebabe); assert.equal(binary.readUInt32BE(4), 2)
     assert.deepEqual([binary.readUInt32BE(8), binary.readUInt32BE(28)].sort(), [0x1000007, 0x100000c])
-    const bridge = createRequire(import.meta.url)(path) as { abiVersion: number; create: (callback: () => void) => unknown }
+    const bridge = createRequire(import.meta.url)(path) as {
+      abiVersion: number
+      create: (callback: () => void) => unknown
+      canRegisterCommandShortcut: (accelerator: string) => boolean
+    }
     assert.equal(bridge.abiVersion, 6)
+    assert.equal(typeof bridge.canRegisterCommandShortcut, 'function')
+    assert.throws(() => bridge.canRegisterCommandShortcut('Control+Shift+J'), /existing Desktop application/)
     assert.throws(() => bridge.create(() => { throw Error('No native interaction is permitted') }), /existing Desktop application/)
   } finally {
     rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false)

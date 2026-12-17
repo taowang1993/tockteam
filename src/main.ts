@@ -57,7 +57,7 @@ import { showUserRaycastMacFileDialog } from './user-raycast-file-picker-mac.ts'
 import { LAUNCHER_DISCOVERY_DEFAULTS } from './launcher-discovery-extensions.ts'
 import { colorPickerMenu } from './user-raycast-menu.ts'
 import { createUserRaycastDesktopMenus } from './user-raycast-desktop-menus.ts'
-import { createUserRaycastMacMenu, readUserRaycastMacMenuBatch } from './user-raycast-mac-menu.ts'
+import { canRegisterMacCommandShortcut, createUserRaycastMacMenu, readUserRaycastMacMenuBatch } from './user-raycast-mac-menu.ts'
 import { createUserRaycastDesktopHud, type UserRaycastHudWindow } from './user-raycast-desktop-hud.ts'
 import { createUserRaycastDesktopAlerts, type UserRaycastAlertWindow } from './user-raycast-desktop-alert.ts'
 import { createUserRaycastDesktopWindowCloser } from './user-raycast-desktop-window.ts'
@@ -4243,7 +4243,9 @@ function initializeLauncher(): void {
     commandShortcutRegistrations = createLauncherCommandShortcutRegistrations({
       globalShortcut: {
         isRegistered: accelerator => globalShortcut.isRegistered(accelerator),
-        register: (accelerator, callback) => commandShortcutsAvailable() && globalShortcut.register(accelerator, callback),
+        register: (accelerator, callback) => commandShortcutsAvailable()
+          && canRegisterMacCommandShortcut(join(trustedCandidateRoot, 'user-raycast', 'menu-native.node'), accelerator)
+          && globalShortcut.register(accelerator, callback),
         unregister: accelerator => globalShortcut.unregister(accelerator),
       },
       execute: async (binding, isCurrent, signal) => { await commandShortcutIntents!.open(binding, isCurrent, signal) },

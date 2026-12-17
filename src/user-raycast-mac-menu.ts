@@ -1,6 +1,7 @@
 import { lstatSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, isAbsolute } from 'node:path'
+import { normalizeLauncherCommandAccelerator } from './launcher-command-shortcuts.ts'
 import type { UserRaycastSavedMenuBatchReader } from './user-raycast-bundle-files.ts'
 import type { UserRaycastMacMenu, UserRaycastMacMenuClick, UserRaycastMacMenuTracking } from './user-raycast-desktop-menu.ts'
 
@@ -18,6 +19,15 @@ function loadMacMenu(path: string): MenuBridge {
   const module = createRequire(import.meta.url)(path) as MenuBridge & { abiVersion?: unknown }
   if (module.abiVersion !== 6 || typeof module.create !== 'function') throw new Error()
   return module
+}
+
+/** A shared Electron registration can succeed while an exclusive Mac hot key prevents delivery. */
+export function canRegisterMacCommandShortcut(path: string, accelerator: string): boolean {
+  assertMacMenuPath(path)
+  if (normalizeLauncherCommandAccelerator(accelerator) !== accelerator) return false
+  const probe = Object.getOwnPropertyDescriptor(loadMacMenu(path), 'canRegisterCommandShortcut')?.value
+  if (typeof probe !== 'function') throw Error('Mac shortcut availability is unknown')
+  return probe(accelerator) === true
 }
 
 /** Only Desktop Main may load this packaged first-party bridge; there is no standalone-app fallback. */
