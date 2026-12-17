@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
+import { once } from 'node:events'
 import { mkdtempSync, rmSync, symlinkSync } from 'node:fs'
+import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
@@ -55,7 +57,7 @@ test('first-party OAuth cleanup stays honest under mocked provider failures', as
   symlinkSync(join(root, descriptor.artifactRoot, 'runtime/node_modules'), join(root, 'node_modules'))
   await buildUserRaycast(root)
   process.env.TOCKTEAM_USER_RAYCAST_ID = 'linear'
-  for (const scenario of ['success', 'http', 'unauthorized', 'unconfirmed-success', 'unknown-status', 'transport', 'sync-transport', 'timeout', 'mixed-revocation', 'mixed-unauthorized', 'all-unauthorized', 'repeated-failure', 'concurrent-failure', 'all-clients', 'invalid-shared-cause', 'lifetime-counts', 'bounded-counts'] as const) {
+  for (const scenario of ['success', 'http', 'unauthorized', 'unconfirmed-success', 'redirect', 'unknown-status', 'transport', 'sync-transport', 'timeout', 'mixed-revocation', 'mixed-unauthorized', 'all-unauthorized', 'repeated-failure', 'concurrent-failure', 'all-clients', 'invalid-shared-cause', 'lifetime-counts', 'bounded-counts'] as const) {
     await t.test(scenario, async () => {
       globalThis.fetch = async () => { throw new Error('Network prohibited by test') }
       // Each module instance owns only this scenario's fake clients.
@@ -82,6 +84,31 @@ test('first-party OAuth cleanup stays honest under mocked provider failures', as
         await client.setTokens({ access_token: 'fake-new-token', refresh_token: 'fake-new-token' })
         await client.removeTokens()
         assert.equal(requests.length, 3, 'a new token set receives its own cleanup')
+      } else if (scenario === 'redirect') {
+        const requests: string[] = []
+        const server = createServer((request, response) => {
+          requests.push(`${request.method} ${request.url}`)
+          request.resume()
+          if (request.url === '/revoke') response.writeHead(307, { location: '/unexpected' }).end()
+          else response.writeHead(200).end()
+        })
+        await once(server.listen(0, '127.0.0.1'), 'listening')
+        try {
+          const address = server.address()
+          assert.ok(address && typeof address !== 'string')
+          globalThis.fetch = (input, init) => {
+            assert.equal(String(input), 'https://api.linear.app/oauth/revoke')
+            return oldFetch(`http://127.0.0.1:${address.port}/revoke`, init)
+          }
+          await client.setTokens({ access_token: 'fake-redirect-token' })
+          const check = { cause: ['http-307'], cleanupCounts: { attempted: 1, confirmed: 0, failed: 1 } }
+          await assert.rejects(client.removeTokens(), check)
+          await assert.rejects(revokeUserRaycastOAuthTokens(), check)
+          assert.deepEqual(requests, ['POST /revoke'])
+          assert.equal(await client.getTokens(), null)
+        } finally {
+          await server[Symbol.asyncDispose]()
+        }
       } else if (scenario === 'http' || scenario === 'unauthorized' || scenario === 'unconfirmed-success' || scenario === 'unknown-status' || scenario === 'transport' || scenario === 'sync-transport') {
         const secret = 'fake-sensitive-token'
         let bodyReads = 0

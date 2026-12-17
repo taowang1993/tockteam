@@ -195,9 +195,11 @@ export function createUserRaycastOAuthClients(host: Readonly<{
         const signal = AbortSignal.timeout(1500)
         try {
           const { status } = await fetch('https://api.linear.app/oauth/revoke', {
-            method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ token }), signal,
+            method: 'POST', redirect: 'manual',
+            headers: { 'content-type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ token }), signal,
           })
-          // Linear documents only HTTP 200 as confirmation; never read a failure body.
+          // Count only a direct HTTP 200 from the revocation endpoint. Leave failure bodies unread.
           if (status === 200) return
           return Number.isInteger(status) && status >= 100 && status <= 599 ? `http-${status}` : 'unknown'
         } catch { return signal.aborted ? 'timeout' : 'transport' }
