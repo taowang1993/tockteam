@@ -55,6 +55,10 @@ test('recording waits for Host confirmation and released keys, then offers an un
   assert.equal(saves.length, 0)
   assert.deepEqual(busy, [true, false])
   assert.ok(button('Record Shortcut'))
+  const hint = document.getElementById(button('Record Shortcut')!.getAttribute('aria-describedby')!)!
+  assert.match(hint.textContent ?? '', /Select Save Shortcut/)
   button('Save Shortcut')!.click(); await tick()
   assert.deepEqual(saves, [{ id, digest, command: 'open', accelerator: 'Command+Shift+K', previousAccelerator: 'Command+J' }])
+  assert.equal(hint.textContent, '', 'the recording prompt must not ask for a second save')
+  assert.equal(hint.hidden, true)
 })

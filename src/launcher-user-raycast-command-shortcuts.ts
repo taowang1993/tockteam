@@ -34,7 +34,7 @@ export function createUserRaycastCommandShortcuts(
   element.setAttribute('aria-label', 'Command Shortcuts')
   const heading = document.createElement('h3'); heading.className = 'm-0 text-sm font-semibold'; heading.textContent = 'Command Shortcuts'
   const help = document.createElement('p'); help.className = 'm-0 text-xs text-muted-foreground'
-  help.textContent = 'Assign a shortcut to open an installed command. A shortcut may be unavailable while its command is disabled or uninstalled.'
+  let instructions = 'Assign a shortcut to open an installed command.'
   const error = document.createElement('p'); error.className = 'm-0 break-words text-sm text-destructive'; error.setAttribute('role', 'alert'); error.hidden = true
   const reloadAll = document.createElement('button'); reloadAll.type = 'button'; reloadAll.textContent = 'Reload Shortcuts'
   reloadAll.className = 'self-start rounded-md border border-input bg-background px-3 py-2 text-xs text-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
@@ -46,6 +46,7 @@ export function createUserRaycastCommandShortcuts(
 
   const retained = (row: Row) => !disposed && rows.get(row.key) === row && current?.selectedId === row.id && current.digest === row.digest
   const visible = (row: Row) => retained(row) && element.isConnected && !element.hidden && !list.hidden && row.section.isConnected
+  const clearRecordHint = (row: Row) => { row.recordHint.textContent = ''; row.recordHint.hidden = true }
   const refresh = (row: Row) => {
     const connected = visible(row), pending = row.pending !== undefined, recording = recorder?.state(), own = recording?.key === row.key
     row.input.disabled = blocked || !!recording || !connected || !row.canAssign
@@ -92,6 +93,7 @@ export function createUserRaycastCommandShortcuts(
       const request = snapshotUserRaycastCommandShortcutUpdate({ id: row.id, digest: row.digest, command: row.command,
         accelerator, previousAccelerator: row.baseline })
       if (!request) return
+      clearRecordHint(row)
       row.error.textContent = ''; row.error.hidden = true
       const token = {}, version = row.version
       row.pending = { token, accelerator: request.accelerator, version }; refresh(row)
@@ -114,7 +116,7 @@ export function createUserRaycastCommandShortcuts(
     }
     input.addEventListener('input', () => {
       if (!visible(row) || blocked || input.disabled) return
-      row.version++; row.error.textContent = ''; row.error.hidden = true; row.recordHint.textContent = ''; row.recordHint.hidden = true; refresh(row)
+      row.version++; row.error.textContent = ''; row.error.hidden = true; clearRecordHint(row); refresh(row)
     })
     record.addEventListener('click', () => {
       if (!visible(row) || !recorder || record.disabled) return
@@ -129,7 +131,7 @@ export function createUserRaycastCommandShortcuts(
         draft: accelerator => { if (visible(row) && row.baseline === baseline) { row.input.value = accelerator; row.version++; refresh(row); row.input.focus() } },
         message: (message, failed) => {
           if (!retained(row)) return
-          if (failed) { row.error.textContent = message; row.error.hidden = false; row.recordHint.textContent = ''; row.recordHint.hidden = true }
+          if (failed) { row.error.textContent = message; row.error.hidden = false; clearRecordHint(row) }
           else { row.recordHint.textContent = message; row.recordHint.hidden = false }
         },
       })
@@ -138,6 +140,7 @@ export function createUserRaycastCommandShortcuts(
     clear.addEventListener('click', () => { if (clear.isConnected) submit('') })
     reload.addEventListener('click', () => {
       if (!visible(row) || blocked || recorder?.active || !row.conflict) return
+      clearRecordHint(row)
       row.baseline = row.saved; row.input.value = row.saved; row.conflict = false; row.version++
       row.error.textContent = ''; row.error.hidden = true; row.reload.hidden = true; refresh(row); row.input.focus()
     })
@@ -152,7 +155,7 @@ export function createUserRaycastCommandShortcuts(
   }
   if (options.recording) {
     try { recorder = createUserRaycastShortcutRecorder(document, options.recording, recordingChanged) }
-    catch { help.textContent = 'Recording is unavailable. You can still type and save a shortcut.' }
+    catch { instructions = 'Recording is unavailable. You can still type and save a shortcut.' }
   }
   reloadAll.addEventListener('click', () => { if (!disposed && !blocked && !recorder?.active && element.isConnected && !element.hidden) onReload() })
   return {
@@ -164,6 +167,9 @@ export function createUserRaycastCommandShortcuts(
       const hasData = next.commandShortcuts !== undefined || next.commandShortcutError !== undefined
       const available = next.installed && next.selectedId !== undefined && hasData
       element.hidden = !available; reloadAll.disabled = pending || !available || recorder?.active === true
+      help.textContent = next.commandShortcuts?.some(row => row.status === 'unavailable')
+        ? instructions + ' After you release a shortcut in another app, select Reload Shortcuts.'
+        : instructions
       list.hidden = next.commandShortcuts === undefined
       error.textContent = next.commandShortcutError ?? ''; error.hidden = !next.commandShortcutError
       if (!available) { recorder?.cancel(); for (const row of rows.values()) row.section.remove(); rows.clear(); return }
@@ -185,6 +191,7 @@ export function createUserRaycastCommandShortcuts(
             row.saved = setting.accelerator; row.baseline = setting.accelerator; row.conflict = false
             if (row.version === row.pending.version) row.input.value = setting.accelerator
           } else if (setting.accelerator !== row.saved) {
+            clearRecordHint(row)
             const dirty = row.input.value.trim() !== row.baseline
             row.saved = setting.accelerator
             if (dirty) { row.conflict = true; row.reload.hidden = false; row.error.textContent = CONFLICT; row.error.hidden = false }

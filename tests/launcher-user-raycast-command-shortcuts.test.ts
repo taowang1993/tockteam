@@ -18,6 +18,17 @@ function mount(onSave: (request: any) => Promise<void> = async () => {}, onReloa
     button: (text: string) => [...document.querySelectorAll('button')].find(button => button.textContent === text) as HTMLButtonElement }
 }
 
+test('an unavailable shortcut explains how to retry only while it is unavailable', t => {
+  const ui = mount()
+  t.after(() => { ui.editor.dispose(); ui.dom.window.close() })
+  const saved = { command: 'open', title: 'Open', accelerator: 'Control+Shift+J', canAssign: true }
+  ui.editor.update(state([{ ...saved, status: 'unavailable' }], { enabled: true }), false)
+  assert.match(ui.editor.element.textContent ?? '', /select Reload Shortcuts/)
+  ui.editor.update(state([{ ...saved, status: 'registered' }], { enabled: true }), false)
+  assert.doesNotMatch(ui.editor.element.textContent ?? '', /select Reload Shortcuts/)
+  assert.equal(ui.input().value, saved.accelerator)
+})
+
 test('normalizes assigned shortcuts and clears the exact saved binding', async () => {
   const requests: any[] = [], ui = mount(async request => { requests.push(request) })
   ui.input().value = 'shift+cmd+k'; ui.input().dispatchEvent(new ui.dom.window.Event('input', { bubbles: true }))
