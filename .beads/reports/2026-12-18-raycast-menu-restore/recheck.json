@@ -1,0 +1,740 @@
+{
+  "source": "0a47b8892b4c83a140ca10117f11665de3cb3b45",
+  "previous": "8270e79991a9cfebbcbf86cd3dd66faa5fb7cc19",
+  "previousFile": "result.json",
+  "previousSha256": "c4eb9a81bfdbd3735d52d9ea3d787dfbafb8b3aa6d6199ef1e7f929865caf0b7",
+  "hardwareTimingAccepted": false,
+  "buildCommand": [
+    ".stage/node-runtime/bin/node",
+    "--input-type=module",
+    "-e",
+    "import {buildUserRaycastMacMenu} from './scripts/user-raycast-menu-build.mjs'; await buildUserRaycastMacMenu(process.argv[1])",
+    "./native"
+  ],
+  "inputs": {
+    "files": {
+      "src/user-raycast-menu-native.mm": "6bdb42d753e8e60874d06ef10706ff5b54a9a7838b4d307199af0525f8a3cf1f",
+      "src/user-raycast-bundle-files.ts": "65e6bca852308529d1bf21cfd9f2662e6373a2311b864ac62e8c935310db2f56",
+      "src/user-raycast-mac-menu.ts": "cf144ac1ef05d08c5c0a8bda38704c7c64435be79d813e29a0122ca73306ecd1",
+      "scripts/user-raycast-menu-build.mjs": "2617eb7e861ec0fb8e9e46ac7ec104c2d8cf1cb009ad429c98db3c0035f42290",
+      "scripts/user-raycast-roster-benchmark.mjs": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9",
+      "scripts/user-raycast-roster-saved-state.mjs": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0"
+    },
+    "comparison": "2f84b4f57167f465a0689a71c04f9f5fc6893589aefe99643ace8525ac4e2d31",
+    "insert": "d25ba40488258ff4f280a02c4b7f308bf7669d9e761f0a2bcf8a487086885952",
+    "native": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c",
+    "previous": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c",
+    "build": "import {buildUserRaycastMacMenu} from './scripts/user-raycast-menu-build.mjs'; await buildUserRaycastMacMenu(process.argv[1])"
+  },
+  "node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+  "runs": {
+    "paired-max-capacity-saved-menus": {
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "scripts/user-raycast-roster-benchmark.mjs",
+        "--max-capacity-saved-menus"
+      ],
+      "start": "2026-12-18T07:47:11+08:00",
+      "end": "2026-12-18T07:51:53+08:00",
+      "logSha256": "b644fa0133eb795344d2e04d5558da6dd9536716bd8a33518687803f68c9fbd7",
+      "changedMeasuredSource": [
+        "src/main.ts"
+      ],
+      "buttons": 64,
+      "cleanup": {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "d21f4ca9a8c7ab26598b284fd545524a0de513260c635ab7a98cdc9d17b7f8a8",
+        "files": 25415,
+        "directories": 329,
+        "bytes": 3292041188,
+        "symlinks": 0
+      },
+      "measurements": {
+        "node": {
+          "wallMs": {
+            "min": 1206.4522909999941,
+            "max": 1240.3890830000164,
+            "median": 1210.6028540000261
+          },
+          "maxEventLoopGapMs": {
+            "min": 575.6471249999595,
+            "max": 592.4182080000173,
+            "median": 576.8062290000089
+          },
+          "finalVisitMs": {
+            "min": 572.995166000037,
+            "max": 587.003458000021,
+            "median": 573.9344585000072
+          },
+          "prepAndWaitMs": {
+            "min": 0,
+            "max": 0,
+            "median": 0.0
+          },
+          "discoveryMs": {
+            "min": 630.4491670000134,
+            "max": 648.0204580000136,
+            "median": 634.2329584999825
+          },
+          "publicationMs": {
+            "min": 2.5603750000009313,
+            "max": 5.316374999994878,
+            "median": 2.598146000003908
+          }
+        },
+        "mac": {
+          "wallMs": {
+            "min": 817.9639590000152,
+            "max": 821.9716249999474,
+            "median": 820.483917000005
+          },
+          "maxEventLoopGapMs": {
+            "min": 45.817832999979146,
+            "max": 48.42283300001873,
+            "median": 47.71745850000298
+          },
+          "finalVisitMs": {
+            "min": 42.4103340000147,
+            "max": 43.58079199999338,
+            "median": 42.74316650003311
+          },
+          "prepAndWaitMs": {
+            "min": 139.54637499997625,
+            "max": 144.7455000000191,
+            "median": 143.1970834999811
+          },
+          "discoveryMs": {
+            "min": 629.6982079999871,
+            "max": 631.8533330000355,
+            "median": 630.814062999998
+          },
+          "publicationMs": {
+            "min": 2.6144160000258125,
+            "max": 5.137291999999434,
+            "median": 3.765208500000881
+          }
+        }
+      },
+      "nodeVersion": "v24.20.0",
+      "abiVersion": 6,
+      "samples": [
+        {
+          "index": 0,
+          "arm": "node",
+          "warmup": true,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 1231.8484579999931,
+          "initialTimerLatenessMs": 0.31970799999544397,
+          "maxEventLoopGapMs": 582.1432909999858,
+          "discoveryMs": 651.9287079999922,
+          "prepAndWaitMs": 0,
+          "finalVisitMs": 576.1244999999763,
+          "publicationMs": 3.3565409999573603,
+          "endOfVisitToFirstMs": 0.4285840000375174,
+          "batchSizes": []
+        },
+        {
+          "index": 1,
+          "arm": "mac",
+          "warmup": true,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 821.0686250000144,
+          "initialTimerLatenessMs": 0.030291999981272966,
+          "maxEventLoopGapMs": 49.02429100003792,
+          "discoveryMs": 628.3412499999977,
+          "prepAndWaitMs": 146.7448330000043,
+          "finalVisitMs": 43.16662500001257,
+          "publicationMs": 2.7354579999810085,
+          "endOfVisitToFirstMs": 0.061458999989554286,
+          "batchSizes": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "index": 2,
+          "arm": "node",
+          "warmup": false,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 1240.3890830000164,
+          "initialTimerLatenessMs": 0.027209000021684915,
+          "maxEventLoopGapMs": 592.4182080000173,
+          "discoveryMs": 648.0204580000136,
+          "prepAndWaitMs": 0,
+          "finalVisitMs": 587.003458000021,
+          "publicationMs": 5.316374999994878,
+          "endOfVisitToFirstMs": 0.03983399999560788,
+          "batchSizes": []
+        },
+        {
+          "index": 3,
+          "arm": "mac",
+          "warmup": false,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 821.9716249999474,
+          "initialTimerLatenessMs": 0.02358400000957772,
+          "maxEventLoopGapMs": 48.42283300001873,
+          "discoveryMs": 630.942791999958,
+          "prepAndWaitMs": 144.7455000000191,
+          "finalVisitMs": 43.58079199999338,
+          "publicationMs": 2.6247919999877922,
+          "endOfVisitToFirstMs": 0.07120800000848249,
+          "batchSizes": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "index": 4,
+          "arm": "mac",
+          "warmup": false,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 821.1092920000083,
+          "initialTimerLatenessMs": 0.023999999975785613,
+          "maxEventLoopGapMs": 47.54950000002282,
+          "discoveryMs": 629.6982079999871,
+          "prepAndWaitMs": 144.03558299998986,
+          "finalVisitMs": 42.4103340000147,
+          "publicationMs": 4.90562500001397,
+          "endOfVisitToFirstMs": 0.0503749999916181,
+          "batchSizes": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "index": 5,
+          "arm": "node",
+          "warmup": false,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 1211.1417080000392,
+          "initialTimerLatenessMs": 0.02204199996776879,
+          "maxEventLoopGapMs": 575.6471249999595,
+          "discoveryMs": 635.5403749999823,
+          "prepAndWaitMs": 0,
+          "finalVisitMs": 572.995166000037,
+          "publicationMs": 2.5603750000009313,
+          "endOfVisitToFirstMs": 0.03995899995788932,
+          "batchSizes": []
+        },
+        {
+          "index": 6,
+          "arm": "node",
+          "warmup": false,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 1210.064000000013,
+          "initialTimerLatenessMs": 0.02412499999627471,
+          "maxEventLoopGapMs": 577.3508750000037,
+          "discoveryMs": 632.9255419999827,
+          "prepAndWaitMs": 0,
+          "finalVisitMs": 574.4822920000297,
+          "publicationMs": 2.6173750000307336,
+          "endOfVisitToFirstMs": 0.031124999979510903,
+          "batchSizes": []
+        },
+        {
+          "index": 7,
+          "arm": "mac",
+          "warmup": false,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 817.9639590000152,
+          "initialTimerLatenessMs": 0.026833000010810792,
+          "maxEventLoopGapMs": 47.885416999983136,
+          "discoveryMs": 630.685334000038,
+          "prepAndWaitMs": 139.54637499997625,
+          "finalVisitMs": 42.5257500000298,
+          "publicationMs": 5.137291999999434,
+          "endOfVisitToFirstMs": 0.06195800000568852,
+          "batchSizes": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "index": 8,
+          "arm": "mac",
+          "warmup": false,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 819.8585420000018,
+          "initialTimerLatenessMs": 0.022458999999798834,
+          "maxEventLoopGapMs": 45.817832999979146,
+          "discoveryMs": 631.8533330000355,
+          "prepAndWaitMs": 142.35858399997232,
+          "finalVisitMs": 42.96058300003642,
+          "publicationMs": 2.6144160000258125,
+          "endOfVisitToFirstMs": 0.06654199998592958,
+          "batchSizes": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "index": 9,
+          "arm": "node",
+          "warmup": false,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 1206.4522909999941,
+          "initialTimerLatenessMs": 0.022166999988257885,
+          "maxEventLoopGapMs": 576.2615830000141,
+          "discoveryMs": 630.4491670000134,
+          "prepAndWaitMs": 0,
+          "finalVisitMs": 573.3866249999846,
+          "publicationMs": 2.578916999977082,
+          "endOfVisitToFirstMs": 0.032833000004757196,
+          "batchSizes": []
+        }
+      ],
+      "sourceSha256": {
+        "src/user-raycast-catalog.ts": "a838b2f5d9e6a9dfe09bcb4204936cf0fe90f11b8a52e60d9db30a01091307cd",
+        "src/user-raycast-install.ts": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+        "src/user-raycast-install-selection.ts": "b94b3a5b27d3b4cacfcf14dd32e06188bdde155d5b6d40c7a0278c8382d7d20a",
+        "src/user-raycast-launcher-search.ts": "4afa402847be70eef6f4261457c36754f1b11c79ef1533cfa5acb9ff83607234",
+        "src/user-raycast-deep-link.ts": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275",
+        "src/user-raycast-deep-link-target.ts": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f",
+        "src/user-raycast-desktop-menus.ts": "9d3dc5b70f2c3dc5fdc7da5b70236742e527f97ecf7a49d2002d7e5bc65fb0ff",
+        "src/user-raycast-desktop-menu.ts": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+        "src/user-raycast-menu.ts": "71c09597b6036d0b6c01aadeacbf423025b01349489d6aead1890e2fad5fea5b",
+        "src/user-raycast-shortcut.ts": "6ba3772c0df49b720d0935f7ebfd7f52cdbe112f347e8d810feb455cf53c19b6",
+        "src/user-raycast-launch.ts": "9adbdb123ae262301eb024de765fd3d5a4eb550ee1daf46eaa11853b10895c8e",
+        "src/user-raycast-menu-action-keys.ts": "93aafc00a78da2044580d95975098dfa423b97c50da0d5f1c7d10ea7dcd935ff",
+        "src/user-raycast-image-constants.ts": "db5ede2f7991e8c34292fcc8f2f1ef150be3529f62da74db7ca7b4d0daded6a0",
+        "src/user-raycast-menu-state.ts": "7832bcb9e4512c8c93ace118b4eb335b4a4005e7ec15f1fa85614580552f5c5d",
+        "src/trusted-raycast-artifact-admission.ts": "e59b636693044bea1ad7c976a635a71ca95851585cec3cb39593fc43a0e33ad6",
+        "src/user-raycast-owned-directory.ts": "64576c31dc806bfebdda42c38cb7aad0b9ba34e25d8365d63a13c2f98d0b5028",
+        "src/user-raycast-menu-refresh-scheduler.ts": "9db1653059fd099b67d60bdfee269230ddcb57a8c4a585ec30ee8989f9549231",
+        "src/user-raycast-refresh-policy.ts": "f2e1f44e4b56e529a5d3269408c0947597e5f12b71501847d58bf99c73fd1966",
+        "src/main.ts": "5c16bc51af4ebb3c8f1ec99f4ab82e74e9eac91364178a08a5ec41eaa6b28c1c",
+        "scripts/user-raycast-argument-proof.mjs": "ff8c1012cc13542925aab0f400a94cb306e291774c8448e3ee33035add49dca1",
+        "scripts/user-raycast-roster-benchmark.mjs": "2f84b4f57167f465a0689a71c04f9f5fc6893589aefe99643ace8525ac4e2d31",
+        "scripts/user-raycast-roster-saved-state.mjs": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+        "assets/icon.png": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69"
+      },
+      "wireHash": "bbed8eb81999d737e123598a5c8dc6f887260d27d28b365c8a01d27e3a31adeb",
+      "uniqueGenerations": 640
+    },
+    "paired-smoke-near-capacity-saved-menus": {
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "scripts/user-raycast-roster-benchmark.mjs",
+        "--smoke-near-capacity-saved-menus"
+      ],
+      "start": "2026-12-18T07:46:49+08:00",
+      "end": "2026-12-18T07:47:05+08:00",
+      "logSha256": "199ed111261bf3435eabb3e266bf6a239ab1e0eb23fd0d5a543d61c5a77bde34",
+      "changedMeasuredSource": [
+        "src/main.ts"
+      ],
+      "buttons": 2,
+      "cleanup": {
+        "removed": true,
+        "verifiedIdentity": true,
+        "verifiedContents": true,
+        "inventorySha256": "2579bccb9a367d1455be71e8fee04a7068ddffa43a462fa075459a9c20a51cec",
+        "files": 1297,
+        "directories": 19,
+        "bytes": 167937944,
+        "symlinks": 0
+      },
+      "measurements": {
+        "node": {
+          "wallMs": {
+            "min": 46.35479200000009,
+            "max": 47.92020800000137,
+            "median": 46.823645999999826
+          },
+          "maxEventLoopGapMs": {
+            "min": 18.091749999999593,
+            "max": 18.32787499999904,
+            "median": 18.168729499998335
+          },
+          "finalVisitMs": {
+            "min": 17.90495800000099,
+            "max": 18.135833000000275,
+            "median": 18.010604499999317
+          },
+          "prepAndWaitMs": {
+            "min": 0,
+            "max": 0,
+            "median": 0.0
+          },
+          "discoveryMs": {
+            "min": 28.17804099999921,
+            "max": 29.632832999999664,
+            "median": 28.75202100000024
+          },
+          "publicationMs": {
+            "min": 0.08920899999975518,
+            "max": 0.10120800000004238,
+            "median": 0.0959789999997156
+          }
+        },
+        "mac": {
+          "wallMs": {
+            "min": 43.60008300000118,
+            "max": 44.26762500000041,
+            "median": 43.66387500000019
+          },
+          "maxEventLoopGapMs": {
+            "min": 9.929165999999896,
+            "max": 10.24841699999888,
+            "median": 10.124062500000036
+          },
+          "finalVisitMs": {
+            "min": 1.8823749999992287,
+            "max": 2.059499999999389,
+            "median": 1.9678545000006125
+          },
+          "prepAndWaitMs": {
+            "min": 12.846584000000803,
+            "max": 13.600459000001138,
+            "median": 13.112853499999801
+          },
+          "discoveryMs": {
+            "min": 28.322834000000512,
+            "max": 28.719332999999097,
+            "median": 28.494332999998733
+          },
+          "publicationMs": {
+            "min": 0.09345899999971152,
+            "max": 0.12258299999848532,
+            "median": 0.10031299999991461
+          }
+        }
+      },
+      "nodeVersion": "v24.20.0",
+      "abiVersion": 6,
+      "samples": [
+        {
+          "index": 0,
+          "arm": "node",
+          "warmup": true,
+          "restoredButtons": 2,
+          "simulatedNativeControllers": 2,
+          "simulatedNativeClosed": 2,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 54.0452920000007,
+          "initialTimerLatenessMs": 0.5096250000005966,
+          "maxEventLoopGapMs": 19.391708000001017,
+          "discoveryMs": 34.74154200000157,
+          "prepAndWaitMs": 0,
+          "finalVisitMs": 18.727874999998676,
+          "publicationMs": 0.14966699999968114,
+          "endOfVisitToFirstMs": 0.4124580000006972,
+          "batchSizes": []
+        },
+        {
+          "index": 1,
+          "arm": "mac",
+          "warmup": true,
+          "restoredButtons": 2,
+          "simulatedNativeControllers": 2,
+          "simulatedNativeClosed": 2,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 46.2116670000014,
+          "initialTimerLatenessMs": 0.029500000000552973,
+          "maxEventLoopGapMs": 11.345665999999255,
+          "discoveryMs": 30.796707999999853,
+          "prepAndWaitMs": 13.178542000001471,
+          "finalVisitMs": 2.080832999999984,
+          "publicationMs": 0.10362499999973807,
+          "endOfVisitToFirstMs": 0.04858299999978044,
+          "batchSizes": [
+            2
+          ]
+        },
+        {
+          "index": 2,
+          "arm": "node",
+          "warmup": false,
+          "restoredButtons": 2,
+          "simulatedNativeControllers": 2,
+          "simulatedNativeClosed": 2,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 46.67004199999974,
+          "initialTimerLatenessMs": 0.021957999999358435,
+          "maxEventLoopGapMs": 18.091749999999593,
+          "discoveryMs": 28.62054200000057,
+          "prepAndWaitMs": 0,
+          "finalVisitMs": 17.90495800000099,
+          "publicationMs": 0.09766599999966274,
+          "endOfVisitToFirstMs": 0.037166999998589745,
+          "batchSizes": []
+        },
+        {
+          "index": 3,
+          "arm": "mac",
+          "warmup": false,
+          "restoredButtons": 2,
+          "simulatedNativeControllers": 2,
+          "simulatedNativeClosed": 2,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 43.69920900000034,
+          "initialTimerLatenessMs": 0.02545800000007148,
+          "maxEventLoopGapMs": 10.24841699999888,
+          "discoveryMs": 28.521999999999025,
+          "prepAndWaitMs": 12.970666000001074,
+          "finalVisitMs": 2.043166999999812,
+          "publicationMs": 0.10529200000019046,
+          "endOfVisitToFirstMs": 0.05408299999908195,
+          "batchSizes": [
+            2
+          ]
+        },
+        {
+          "index": 4,
+          "arm": "mac",
+          "warmup": false,
+          "restoredButtons": 2,
+          "simulatedNativeControllers": 2,
+          "simulatedNativeClosed": 2,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 43.62854100000004,
+          "initialTimerLatenessMs": 0.02220800000031886,
+          "maxEventLoopGapMs": 10.23029200000019,
+          "discoveryMs": 28.719332999999097,
+          "prepAndWaitMs": 12.846584000000803,
+          "finalVisitMs": 1.8823749999992287,
+          "publicationMs": 0.12258299999848532,
+          "endOfVisitToFirstMs": 0.05050000000119326,
+          "batchSizes": [
+            2
+          ]
+        },
+        {
+          "index": 5,
+          "arm": "node",
+          "warmup": false,
+          "restoredButtons": 2,
+          "simulatedNativeControllers": 2,
+          "simulatedNativeClosed": 2,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 47.92020800000137,
+          "initialTimerLatenessMs": 0.02545800000007148,
+          "maxEventLoopGapMs": 18.32787499999904,
+          "discoveryMs": 29.632832999999664,
+          "prepAndWaitMs": 0,
+          "finalVisitMs": 18.135833000000275,
+          "publicationMs": 0.10120800000004238,
+          "endOfVisitToFirstMs": 0.04566700000032142,
+          "batchSizes": []
+        },
+        {
+          "index": 6,
+          "arm": "node",
+          "warmup": false,
+          "restoredButtons": 2,
+          "simulatedNativeControllers": 2,
+          "simulatedNativeClosed": 2,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 46.35479200000009,
+          "initialTimerLatenessMs": 0.0233749999988504,
+          "maxEventLoopGapMs": 18.208874999998443,
+          "discoveryMs": 28.17804099999921,
+          "prepAndWaitMs": 0,
+          "finalVisitMs": 18.04845899999964,
+          "publicationMs": 0.09429199999976845,
+          "endOfVisitToFirstMs": 0.029833000000508036,
+          "batchSizes": []
+        },
+        {
+          "index": 7,
+          "arm": "mac",
+          "warmup": false,
+          "restoredButtons": 2,
+          "simulatedNativeControllers": 2,
+          "simulatedNativeClosed": 2,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 44.26762500000041,
+          "initialTimerLatenessMs": 0.024041000000579515,
+          "maxEventLoopGapMs": 10.017832999999882,
+          "discoveryMs": 28.46666599999844,
+          "prepAndWaitMs": 13.600459000001138,
+          "finalVisitMs": 2.059499999999389,
+          "publicationMs": 0.09533399999963876,
+          "endOfVisitToFirstMs": 0.04066600000078324,
+          "batchSizes": [
+            2
+          ]
+        },
+        {
+          "index": 8,
+          "arm": "mac",
+          "warmup": false,
+          "restoredButtons": 2,
+          "simulatedNativeControllers": 2,
+          "simulatedNativeClosed": 2,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 43.60008300000118,
+          "initialTimerLatenessMs": 0.035667000000103144,
+          "maxEventLoopGapMs": 9.929165999999896,
+          "discoveryMs": 28.322834000000512,
+          "prepAndWaitMs": 13.255040999998528,
+          "finalVisitMs": 1.8925420000014128,
+          "publicationMs": 0.09345899999971152,
+          "endOfVisitToFirstMs": 0.03070800000023155,
+          "batchSizes": [
+            2
+          ]
+        },
+        {
+          "index": 9,
+          "arm": "node",
+          "warmup": false,
+          "restoredButtons": 2,
+          "simulatedNativeControllers": 2,
+          "simulatedNativeClosed": 2,
+          "runtimeCalls": 0,
+          "errors": 0,
+          "value": true,
+          "wallMs": 46.97724999999991,
+          "initialTimerLatenessMs": 0.02879199999915727,
+          "maxEventLoopGapMs": 18.128583999998227,
+          "discoveryMs": 28.883499999999913,
+          "prepAndWaitMs": 0,
+          "finalVisitMs": 17.972749999998996,
+          "publicationMs": 0.08920899999975518,
+          "endOfVisitToFirstMs": 0.02787499999976717,
+          "batchSizes": []
+        }
+      ],
+      "sourceSha256": {
+        "src/user-raycast-catalog.ts": "a838b2f5d9e6a9dfe09bcb4204936cf0fe90f11b8a52e60d9db30a01091307cd",
+        "src/user-raycast-install.ts": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+        "src/user-raycast-install-selection.ts": "b94b3a5b27d3b4cacfcf14dd32e06188bdde155d5b6d40c7a0278c8382d7d20a",
+        "src/user-raycast-launcher-search.ts": "4afa402847be70eef6f4261457c36754f1b11c79ef1533cfa5acb9ff83607234",
+        "src/user-raycast-deep-link.ts": "c69bd82c794a2134d79298da91d042ab2540d06f9201cd46d450e94b42d42275",
+        "src/user-raycast-deep-link-target.ts": "cda7978c0b6deab9f4f6c504eb41034e1bd61630d305cfa0c403ae64e778aa2f",
+        "src/user-raycast-desktop-menus.ts": "9d3dc5b70f2c3dc5fdc7da5b70236742e527f97ecf7a49d2002d7e5bc65fb0ff",
+        "src/user-raycast-desktop-menu.ts": "38f44c1da6e5c477958f50733b75e463ccf5d6f57a1cdd0749698474f5499164",
+        "src/user-raycast-menu.ts": "71c09597b6036d0b6c01aadeacbf423025b01349489d6aead1890e2fad5fea5b",
+        "src/user-raycast-shortcut.ts": "6ba3772c0df49b720d0935f7ebfd7f52cdbe112f347e8d810feb455cf53c19b6",
+        "src/user-raycast-launch.ts": "9adbdb123ae262301eb024de765fd3d5a4eb550ee1daf46eaa11853b10895c8e",
+        "src/user-raycast-menu-action-keys.ts": "93aafc00a78da2044580d95975098dfa423b97c50da0d5f1c7d10ea7dcd935ff",
+        "src/user-raycast-image-constants.ts": "db5ede2f7991e8c34292fcc8f2f1ef150be3529f62da74db7ca7b4d0daded6a0",
+        "src/user-raycast-menu-state.ts": "7832bcb9e4512c8c93ace118b4eb335b4a4005e7ec15f1fa85614580552f5c5d",
+        "src/trusted-raycast-artifact-admission.ts": "e59b636693044bea1ad7c976a635a71ca95851585cec3cb39593fc43a0e33ad6",
+        "src/user-raycast-owned-directory.ts": "64576c31dc806bfebdda42c38cb7aad0b9ba34e25d8365d63a13c2f98d0b5028",
+        "src/user-raycast-menu-refresh-scheduler.ts": "9db1653059fd099b67d60bdfee269230ddcb57a8c4a585ec30ee8989f9549231",
+        "src/user-raycast-refresh-policy.ts": "f2e1f44e4b56e529a5d3269408c0947597e5f12b71501847d58bf99c73fd1966",
+        "src/main.ts": "5c16bc51af4ebb3c8f1ec99f4ab82e74e9eac91364178a08a5ec41eaa6b28c1c",
+        "scripts/user-raycast-argument-proof.mjs": "ff8c1012cc13542925aab0f400a94cb306e291774c8448e3ee33035add49dca1",
+        "scripts/user-raycast-roster-benchmark.mjs": "2f84b4f57167f465a0689a71c04f9f5fc6893589aefe99643ace8525ac4e2d31",
+        "scripts/user-raycast-roster-saved-state.mjs": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+        "assets/icon.png": "6d71ab68d14fa45a73cf454bb23fc42dd7779101a56edf9ce7e18d7b44d0bd69"
+      },
+      "wireHash": "ccb6ae5fc766027be0f3e26c5be1a88084cfd42e97b0fe2cf8409bcb5c5ebdd9",
+      "uniqueGenerations": 20
+    }
+  },
+  "observations": [
+    "The comparison uses the same measured block, bridge binary, fixture size, ordered menu data and trial order as the original result. The only change among the 23 measured input files was src/main.ts. These hashes are scoped to the benchmark.",
+    "For 64 simulated menu buttons the longest pause per measured trial was 575.6–592.4 ms with synchronous reads and 45.8–48.4 ms with the existing Mac batch reader.",
+    "Total restoration took 1206.5–1240.4 ms with synchronous reads and 818.0–822.0 ms with the batch reader.",
+    "All ten trials at each size restored and closed the expected number of simulated controllers. Neither group invoked a command. The 735.324 ms native result still needs a signed run on the extended display."
+  ],
+  "cleanup": {
+    "at": "2026-12-18T07:51:53+08:00",
+    "idle": true,
+    "removed": true
+  }
+}
