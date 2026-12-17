@@ -1,0 +1,115 @@
+{
+  "revision": "f498a0e31133bcc176b0ce377186464bc8066ce5",
+  "completedAt": "2026-12-17T22:11:09+08:00",
+  "issue": "tockteam-qwzg.10.4.5",
+  "scope": "Isolated editor and macOS registration",
+  "macOS": "26.6.2",
+  "electron": "42.3.0",
+  "nativeModuleSHA256": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c",
+  "architectureBuilds": [
+    "arm64",
+    "x86_64"
+  ],
+  "accelerator": "Control+Shift+J",
+  "physicalKeys": false,
+  "guardedInstalledRun": false,
+  "selectionAndFocus": "fixture",
+  "exclusiveProbe": {
+    "before": "available",
+    "competing": "occupied",
+    "during": "occupied",
+    "blocked": "occupied",
+    "released": "available",
+    "after": "available"
+  },
+  "hostEvents": [
+    {
+      "step": "preflight"
+    },
+    {
+      "step": "reloaded",
+      "status": "unassigned",
+      "registered": false
+    },
+    {
+      "step": "loaded"
+    },
+    {
+      "step": "draft",
+      "completed": false
+    },
+    {
+      "step": "draft",
+      "completed": true
+    },
+    {
+      "step": "held",
+      "blocked": true,
+      "shared": true
+    },
+    {
+      "step": "saved",
+      "status": "unavailable",
+      "registered": false
+    },
+    {
+      "step": "reloaded",
+      "status": "registered",
+      "registered": true
+    },
+    {
+      "step": "reloaded",
+      "status": "registered",
+      "registered": true
+    },
+    {
+      "step": "passed",
+      "actions": 0,
+      "errors": 0,
+      "saves": 1,
+      "reopened": true,
+      "shared": true,
+      "blocked": true,
+      "released": true
+    }
+  ],
+  "renderer": {
+    "route": "index.html",
+    "editor": "Command Shortcuts",
+    "command": "Check Shortcut View",
+    "displayMode": "Offscreen",
+    "cssPixels": [
+      1512,
+      949
+    ],
+    "deviceScaleFactor": 2,
+    "pngPixels": [
+      3024,
+      1898
+    ],
+    "colorScheme": "dark",
+    "skinId": null,
+    "documentHidden": false,
+    "pageOrConsoleErrors": 0,
+    "screenshotSHA256": {
+      "recorded.png": "90daf8751385b41ee4be70af999dcd0ce147628032f1a5363ee32590f8f94421",
+      "unavailable.png": "654491d6f17b0f729a969d68dba5e895e8f6d4786974eb5b5d2bfee9fb9cdc48",
+      "active.png": "bab30244fa591aef0703ec7c0118388dc76ec62b35a8a09082602d57c47c6f7e"
+    }
+  },
+  "checks": {
+    "shortcutInstallationAndBridge": 277,
+    "desktopMenus": 130,
+    "totalPassed": 407,
+    "failed": 0,
+    "skipped": 0,
+    "typecheck": "passed"
+  },
+  "cleanup": {
+    "allActorExitsZero": true,
+    "groupsStopped": true,
+    "temporaryRootRemoved": true,
+    "globalShortcutReleased": true,
+    "installationCreated": false
+  }
+}
