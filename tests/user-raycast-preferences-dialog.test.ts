@@ -10,7 +10,7 @@ const request = { id: 'b'.repeat(64), digest: 'a'.repeat(64), command: 'caller' 
 const presentation = { type: 'open', ...request, title: '<Caller & Settings>', editorId: 'c'.repeat(32) }
 const passwordView = (overrides: Record<string, unknown> = {}) => ({ ...request, revision: null,
   definitions: [{ name: 'secret', kind: 'password', required: false, options: [], title: 'Secret' }], values: {}, passwords: [], missingRequired: [], invalidSaved: [], ...overrides })
-type DialogFixtureOptions = { get?: (request: unknown) => unknown; update?: (request: unknown) => unknown; presented?: (request: unknown) => unknown; dismiss?: (request: unknown) => unknown; saved?: () => void }
+type DialogFixtureOptions = { get?: (request: unknown) => unknown; update?: (request: unknown) => unknown; presented?: (request: unknown) => unknown; dismiss?: (request: unknown) => unknown; saved?: () => void; closed?: () => void }
 function dialogFixture(t: import('node:test').TestContext, options: DialogFixtureOptions = {}) {
   const dom = new JSDOM('<!doctype html><html><body><button id="launcher">Launcher</button></body></html>')
   const document = dom.window.document as Document, proto = dom.window.HTMLDialogElement.prototype
@@ -26,7 +26,7 @@ function dialogFixture(t: import('node:test').TestContext, options: DialogFixtur
     userRaycastPreferencesDismiss: async (value: unknown) => { dismissed.push(value); if (options.dismiss) await options.dismiss(value) },
     userRaycastClose: async () => { closeCalls++ },
   } as unknown as LauncherPreloadBridge
-  const dialog = preferences.createUserRaycastPreferencesDialog(document, bridge, options.saved ? { saved: options.saved } : {})
+  const dialog = preferences.createUserRaycastPreferencesDialog(document, bridge, options)
   document.body.append(dialog.element)
   t.after(() => { dialog.dispose(); dom.window.close() })
   const emit = async (value: unknown): Promise<void> => { for (const listener of [...listeners]) listener(value); await tick(); await tick() }
@@ -106,6 +106,39 @@ test('foreign and stale close tokens cannot close the active editor', async t =>
   await f.emit({ type: 'close', editorId: first.editorId })
   assert.equal(f.dialog.element.open, true)
   assert.deepEqual(f.receipts, [{ editorId: first.editorId, applied: true }, { editorId: second.editorId, applied: true }])
+})
+
+test('a queued native close event cannot dismiss the replacement editor', async t => {
+  const f = dialogFixture(t)
+  const dialog = f.dialog.element
+  const opener = f.document.querySelector<HTMLButtonElement>('#launcher')!
+  const closeEvents: Array<() => void> = []
+  f.dom.window.HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute('open')
+    closeEvents.push(() => this.dispatchEvent(new f.dom.window.Event('close')))
+  }
+  const first = presentation
+  const second = { ...presentation, editorId: 'd'.repeat(32), title: 'Replacement Command' }
+  opener.focus()
+  await f.emit(first)
+  await f.emit({ type: 'close', editorId: first.editorId })
+  await f.emit(second)
+  assert.equal(dialog.open, true)
+  assert.equal(closeEvents.length, 1)
+  const replacementFocus = f.document.activeElement
+  assert.ok(dialog.contains(replacementFocus))
+
+  closeEvents.shift()!()
+  assert.equal(dialog.open, true)
+  assert.equal(f.document.activeElement, replacementFocus)
+  assert.deepEqual(f.receipts, [{ editorId: first.editorId, applied: true }, { editorId: second.editorId, applied: true }])
+  assert.deepEqual(f.dismissed, [])
+
+  dialog.close()
+  closeEvents.shift()!()
+  assert.equal(dialog.open, false)
+  assert.equal(f.document.activeElement, opener)
+  assert.deepEqual(f.dismissed, [{ editorId: second.editorId }])
 })
 
 test('a competing editor gets a negative receipt without losing current drafts', async t => {
@@ -204,6 +237,95 @@ test('two dialogs in one document use distinct labelled heading identifiers', t 
   assert.ok(firstHeading); assert.ok(secondHeading); assert.notEqual(firstHeading, secondHeading)
   assert.equal(f.document.getElementById(firstHeading!)?.tagName, 'H2')
   assert.equal(f.document.getElementById(secondHeading!)?.tagName, 'H2')
+})
+
+for (const state of ['body', 'disabled', 'fieldset', 'hidden', 'inert', 'aria-hidden', 'unfocusable'] as const) {
+  test('caller focus falls back when the opener is ' + state, async t => {
+    const fallbackCalls: string[] = []
+    const f = dialogFixture(t, { closed: () => { fallbackCalls.push('closed'); fallback.focus() } })
+    const caller = f.document.querySelector<HTMLButtonElement>('#launcher')!
+    const container = f.document.createElement('fieldset'), fallback = f.document.createElement('button')
+    f.document.body.prepend(container, fallback)
+    container.append(caller)
+    if (state !== 'body') caller.focus()
+    await f.emit(presentation)
+    assert.ok(f.dialog.element.contains(f.document.activeElement))
+    if (state === 'disabled') caller.disabled = true
+    if (state === 'fieldset') container.disabled = true
+    if (state === 'hidden' || state === 'inert' || state === 'aria-hidden') container.setAttribute(state, 'true')
+    if (state === 'unfocusable') caller.focus = () => {}
+    let attempts = 0
+    caller.addEventListener('focus', () => { attempts++ })
+    f.dialog.element.dispatchEvent(new f.dom.window.Event('cancel', { cancelable: true }))
+    await tick()
+    assert.deepEqual(fallbackCalls, ['closed'])
+    assert.equal(f.document.activeElement, fallback)
+    assert.equal(attempts, 0)
+    assert.deepEqual(f.dismissed, [{ editorId: presentation.editorId }])
+    assert.equal(f.closeCalls, 0)
+    await f.emit({ type: 'close', editorId: presentation.editorId })
+    assert.deepEqual(fallbackCalls, ['closed'])
+  })
+}
+
+for (const hidden of ['opener', 'ancestor']) {
+  test(`caller focus falls back when native close restores an aria-hidden ${hidden}`, async t => {
+    let fallbackCalls = 0
+    const f = dialogFixture(t, { closed: () => { fallbackCalls++; fallback.focus() } })
+    const caller = f.document.querySelector<HTMLButtonElement>('#launcher')!
+    const group = f.document.createElement('div'), fallback = f.document.createElement('button')
+    group.append(caller)
+    f.document.body.prepend(group, fallback)
+    caller.focus()
+    await f.emit(presentation)
+    assert.ok(f.dialog.element.contains(f.document.activeElement))
+    const target = hidden === 'opener' ? caller : group
+    target.setAttribute('aria-hidden', 'true')
+    f.dialog.element.addEventListener('close', () => caller.focus(), { once: true })
+    f.dialog.element.dispatchEvent(new f.dom.window.Event('cancel', { cancelable: true }))
+    await tick()
+    assert.equal(fallbackCalls, 1)
+    assert.equal(f.document.activeElement, fallback)
+    assert.equal(f.dialog.element.open, false)
+    assert.deepEqual(f.dismissed, [{ editorId: presentation.editorId }])
+  })
+}
+
+test('caller focus stays on a new control that received focus during native close', async t => {
+  let fallbackCalls = 0
+  const f = dialogFixture(t, { closed: () => { fallbackCalls++ } })
+  const caller = f.document.querySelector<HTMLButtonElement>('#launcher')!, next = f.document.createElement('button')
+  f.document.body.append(next)
+  caller.focus()
+  await f.emit(presentation)
+  f.dialog.element.addEventListener('close', () => next.focus(), { once: true })
+  await f.emit({ type: 'close', editorId: presentation.editorId })
+  assert.equal(f.dialog.element.open, false)
+  assert.equal(f.document.activeElement, next)
+  assert.equal(fallbackCalls, 0)
+  assert.deepEqual(f.dismissed, [])
+})
+
+test('caller focus belongs to a replacement opened during the previous close event', async t => {
+  let fallbacks = 0
+  const f = dialogFixture(t, { closed: () => { fallbacks++ } })
+  const next = f.document.createElement('button')
+  f.document.body.append(next)
+  f.document.querySelector<HTMLButtonElement>('#launcher')!.focus()
+  await f.emit(presentation)
+  const replacement = { ...presentation, editorId: 'd'.repeat(32), title: 'Other Command' }
+  f.dialog.element.addEventListener('close', () => {
+    next.focus()
+    void f.emit(replacement)
+  }, { once: true })
+  await f.emit({ type: 'close', editorId: presentation.editorId })
+  assert.equal(f.dialog.element.open, true)
+  assert.ok(f.dialog.element.contains(f.document.activeElement), 'the replacement dialog keeps its own focus')
+  assert.deepEqual(f.receipts, [presentation, replacement].map(({ editorId }) => ({ editorId, applied: true })))
+  await f.emit({ type: 'close', editorId: replacement.editorId })
+  assert.equal(f.document.activeElement, next)
+  assert.equal(fallbacks, 0)
+  assert.deepEqual(f.dismissed, [])
 })
 
 test('the built-in launcher keeps command preferences opaque over search results', async t => {

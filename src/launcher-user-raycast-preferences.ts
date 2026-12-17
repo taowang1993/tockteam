@@ -24,7 +24,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
     element.append(heading)
   }
   const content = document.createElement('div'); content.className = 'flex min-w-0 flex-col gap-4'
-  const feedback = document.createElement('p'); feedback.className = 'm-0 text-sm text-muted-foreground'; feedback.setAttribute('role', 'status'); feedback.setAttribute('aria-live', 'polite')
+  const feedback = document.createElement('p'); feedback.setAttribute('role', 'status'); feedback.setAttribute('aria-live', 'polite')
   element.append(feedback, content)
   let generation = 0, disposed = false, pending = false, blocked = false
   let operation: 'load' | 'save' | 'pick' = 'load'
@@ -33,7 +33,19 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
   const edits = new Map<string, UserRaycastPreferenceValue | null>()
   const fields = new Map<string, HTMLInputElement | HTMLSelectElement>()
   let save: HTMLButtonElement | undefined
-  const status = (message: string, alert = false): void => { feedback.textContent = message; feedback.setAttribute('role', alert ? 'alert' : 'status') }
+  const status = (message: string, alert = false, control?: Element | null): void => {
+    // Put validation and picker failures beside the control that can retry them, without covering other fields.
+    const row = control?.closest<HTMLElement>('form > div')
+    if (row && content.contains(row)) row.prepend(feedback)
+    else if (feedback.parentElement !== element) element.insertBefore(feedback, content)
+    feedback.setAttribute('role', alert ? 'alert' : 'status')
+    feedback.setAttribute('aria-live', alert ? 'assertive' : 'polite')
+    feedback.className = alert
+      ? 'm-0 box-border w-full shrink-0 break-words rounded-md border border-border bg-overlay px-3 py-2 text-sm text-destructive'
+      : 'm-0 break-words text-sm text-muted-foreground empty:hidden'
+    feedback.textContent = message
+    if (row && content.contains(row)) row.scrollIntoView?.({ block: 'nearest' })
+  }
   const controls = (): void => {
     for (const control of content.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>('input,select,button')) control.disabled = pending || blocked
     if (save) save.disabled ||= edits.size === 0
@@ -57,9 +69,23 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
     for (const field of fields.values()) if (field instanceof document.defaultView!.HTMLInputElement && field.type === 'password') field.value = ''
     fields.clear(); content.replaceChildren(); edits.clear(); snapshot = view
     const form = document.createElement('form'); form.className = 'flex min-w-0 flex-col gap-4'; form.setAttribute('aria-label', 'Edit Extension Preferences')
-    form.addEventListener('submit', event => { event.preventDefault(); if (!pending && !blocked && edits.size) void submit() })
+    // A successful save replaces the form, but the next draft shares this editor.
+    const ownsDraft = () => form.isConnected && content.firstElementChild === form
+    let composing: EventTarget | null = null
+    form.addEventListener('compositionstart', event => { composing = event.target })
+    const endComposition = (event: Event) => { if (event.target === composing) composing = null }
+    form.addEventListener('compositionend', endComposition)
+    form.addEventListener('focusout', endComposition)
+    form.addEventListener('submit', event => {
+      if (event.defaultPrevented) return
+      event.preventDefault()
+      if (ownsDraft() && !composing) void submit()
+    })
     form.addEventListener('keydown', event => {
-      if (event.key === 'Enter' && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && !event.isComposing) { event.preventDefault(); event.stopPropagation(); void submit() }
+      if (!ownsDraft() || event.defaultPrevented || composing || event.isComposing || event.keyCode === 229 || event.getModifierState('AltGraph')) return
+      if (event.key !== 'Enter' || !(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) return
+      event.preventDefault(); event.stopPropagation()
+      if (!event.repeat) void submit()
     })
     const caption = document.createElement('p'); caption.textContent = `Command: ${view.command}`; caption.className = 'm-0 text-sm text-muted-foreground'; form.append(caption)
     if (!view.definitions.length) { const empty = document.createElement('p'); empty.textContent = 'This command has no declared preferences.'; empty.className = 'm-0 text-sm text-muted-foreground'; form.append(empty) }
@@ -128,7 +154,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
             if (result.path === null) { status(edits.size ? 'Selection cancelled. Your changes are still here.' : 'Selection cancelled.'); return }
             userRaycastPreferencePatch(view.definitions, { [definition.name]: result.path })
             field.value = result.path; edits.set(definition.name, result.path); field.removeAttribute('data-preference-reset'); status('Unsaved Changes')
-          } catch { if (current(request, token)) status('The file, folder or application could not be chosen. Your changes are still here.', true) }
+          } catch { if (current(request, token)) status('The file, folder or application could not be chosen. Your changes are still here.', true, choose) }
           finally { if (current(request, token)) { busy(false); choose.focus() } }
         }
         inputRow.append(choose)
@@ -144,7 +170,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
       if (descriptions.length) { const description = document.createElement('p'); description.id = `${field.id}-description`; description.textContent = descriptions.join(' '); description.className = 'm-0 whitespace-pre-wrap break-words text-sm text-muted-foreground'; field.setAttribute('aria-describedby', description.id); row.append(description) }
       form.append(row)
     }
-    const actions = document.createElement('div'); actions.className = 'flex flex-wrap gap-2'
+    const actions = document.createElement('div'); actions.className = 'flex scroll-m-4 flex-wrap gap-2'
     save = button('Save Preferences', () => {}); save.type = 'submit'; save.dataset.userRaycastPreferenceAction = 'save'
     actions.append(save, button('Close Preferences', close)); form.append(actions); content.append(form); controls()
   }
@@ -153,7 +179,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
     if (!request || !previous || !edits.size || pending || blocked) return
     let update
     try { update = snapshotUserRaycastPreferenceUpdate({ ...request, revision: previous.revision, patch: userRaycastPreferencePatch(previous.definitions, Object.fromEntries(edits)) }) }
-    catch { status('Check the edited values. File and application settings need a full path.', true); return }
+    catch { status('Check the edited values. File and application settings need a full path.', true, document.activeElement?.closest('form > div') ?? save); return }
     const focused = document.activeElement as HTMLElement | null
     busy(true, 'save'); status('Saving Preferences…')
     try {
@@ -162,7 +188,7 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
       if (result.id !== request.id || result.digest !== request.digest || result.command !== request.command) throw Error('Changed preference result')
       draw(result); options.saved(); heading.focus()
       status(result.missingRequired.length || result.invalidSaved.length ? 'Saved. Complete the required settings before opening this command.' : 'Saved. Open the command again to use these settings.')
-    } catch { if (current(request, token)) status('Preferences could not be saved. Your changes are still here. Close and reopen preferences to load the latest settings.', true) }
+    } catch { if (current(request, token)) status('Preferences could not be saved. Your changes are still here. Close and reopen preferences to load the latest settings.', true, focused?.closest('form > div') ?? save) }
     finally { if (current(request, token)) { busy(false); if (document.activeElement === document.body && focused?.isConnected) focused.focus() } }
   }
   return {
@@ -180,6 +206,8 @@ export function createUserRaycastPreferencesEditor(document: Document, bridge: L
           if (!current(request, token)) return false
           if (view.id !== request.id || view.digest !== request.digest || view.command !== request.command) throw Error('Changed preference result')
           draw(view); status(view.missingRequired.length || view.invalidSaved.length ? 'Review the marked settings before opening this command.' : '')
+          // The containing view can only scroll to the start of the editor after the fields mount.
+          if (!options.dialogHeading && document.activeElement === heading) element.scrollIntoView?.({ block: 'start' })
           return true
         } catch { if (current(request, token)) status('Preferences could not be loaded. Close and reopen them to try again.', true); return false }
         finally { if (current(request, token)) { loading = undefined; busy(false) } }
@@ -206,11 +234,21 @@ export function createUserRaycastPreferencesDialog(document: Document, bridge: L
   const close = (notify = true): void => {
     const view = active
     if (!view) return
+    // Native close handlers can transfer focus or open the next editor synchronously.
+    const focus = previousFocus; previousFocus = null
     active = undefined; closing = true
     try { editor.close(); if (element.open) element.close() } finally { closing = false }
     if (notify) void bridge.userRaycastPreferencesDismiss({ editorId: view.editorId }).catch(() => {})
-    const focus = previousFocus; previousFocus = null
-    if (focus?.isConnected) focus.focus(); else options.closed?.()
+    const unavailable = (control: Element) => control.matches(':disabled') || Boolean(control.closest('[hidden], [inert], [aria-hidden="true"]'))
+    const needsFocus = () => {
+      const current = document.activeElement
+      // Chromium can restore the opener even when it is now hidden from assistive technology.
+      return !active && !element.open && (!current || current === document.body || element.contains(current)
+        || (current === focus && unavailable(current)))
+    }
+    if (!needsFocus()) return
+    if (focus?.isConnected && focus !== document.body && !unavailable(focus)) focus.focus()
+    if (needsFocus()) options.closed?.()
   }
   const editor = createUserRaycastPreferencesEditor(document, bridge, {
     dialogHeading: heading,
@@ -219,7 +257,10 @@ export function createUserRaycastPreferencesDialog(document: Document, bridge: L
   editor.element.classList.remove('rounded-md', 'border', 'border-border', 'p-4'); editor.element.classList.add('mt-1')
   element.append(heading, editor.element)
   element.addEventListener('cancel', event => { event.preventDefault(); if (!saving) close() })
-  element.addEventListener('close', () => close())
+  element.addEventListener('close', () => {
+    // An earlier close event can arrive after the next editor opens.
+    if (!element.open) close()
+  })
   // Native dialog focus containment and Escape remain in charge; root shortcuts must not close the underlying command.
   element.addEventListener('keydown', event => event.stopPropagation())
   const receive = async (raw: unknown): Promise<void> => {

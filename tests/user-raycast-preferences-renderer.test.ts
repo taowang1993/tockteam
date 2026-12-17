@@ -310,3 +310,82 @@ test('Escape closes preferences before clearing the hidden command search', asyn
   assert.equal(f.preferences()!.hidden, true)
   assert.equal(search.value, 'Keep This Search')
 })
+
+async function draftSettings(t: TestContext) {
+  const f = await fixture(t)
+  await f.edit()
+  const write = (text: string) => {
+    const field = f.field('display-name')! as HTMLInputElement
+    field.focus()
+    field.value = text
+    field.dispatchEvent(new f.dom.window.Event('input', { bubbles: true }))
+    return field
+  }
+  const first = write('First Draft')
+  const shortcut = (target: HTMLElement, init: KeyboardEventInit = {}, cancel = false) => {
+    const event = new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, ...init })
+    if (cancel) event.preventDefault()
+    target.dispatchEvent(event)
+    return event
+  }
+  return { ...f, first, write, shortcut }
+}
+
+for (const mode of ['cancelled', 'repeat', 'keyCode 229', 'AltGraph', 'marked text'] as const) {
+  test('preference submission preserves the draft for shortcut state ' + mode, async t => {
+    const f = await draftSettings(t)
+    if (mode === 'marked text') f.first.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    f.shortcut(f.first, {
+      metaKey: true, repeat: mode === 'repeat', keyCode: mode === 'keyCode 229' ? 229 : 13,
+      modifierAltGraph: mode === 'AltGraph',
+    }, mode === 'cancelled')
+    await flush()
+    assert.equal(f.updates.length, 0)
+    assert.equal(f.field('display-name'), f.first)
+    assert.equal(f.first.value, 'First Draft')
+    if (mode === 'marked text') f.first.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true }))
+    const valid = f.shortcut(f.first, { ctrlKey: true })
+    assert.equal(valid.defaultPrevented, true)
+    await flush()
+    assert.deepEqual(f.updates, [{ ...selection, revision: digest, patch: { 'display-name': 'First Draft' } }])
+  })
+}
+
+for (const mode of ['cancelled', 'composing'] as const) {
+  test('preference submission leaves edits untouched on submit when ' + mode, async t => {
+    const f = await draftSettings(t)
+    if (mode === 'composing') f.first.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    const event = new f.dom.window.Event('submit', { bubbles: true, cancelable: true })
+    if (mode === 'cancelled') event.preventDefault()
+    f.first.form!.dispatchEvent(event)
+    assert.equal(event.defaultPrevented, true)
+    await flush()
+    assert.equal(f.updates.length, 0)
+    f.first.blur()
+    const next = f.write('Final Draft')
+    f.shortcut(next, { metaKey: true })
+    await flush()
+    assert.deepEqual(f.updates, [{ ...selection, revision: digest, patch: { 'display-name': 'Final Draft' } }])
+  })
+}
+
+for (const mode of ['submit', 'shortcut'] as const) {
+  test('preference submission ignores the old ' + mode + ' handler after a successful save', async t => {
+    const f = await draftSettings(t)
+    const old = f.first.form!
+    old.querySelector<HTMLButtonElement>('[data-user-raycast-preference-action="save"]')!.click()
+    await flush()
+    assert.equal(f.updates.length, 1)
+    assert.equal(old.isConnected, false)
+    const next = f.write('Replacement Draft')
+    if (mode === 'submit') old.dispatchEvent(new f.dom.window.Event('submit', { bubbles: true, cancelable: true }))
+    else f.shortcut(f.first, { metaKey: true })
+    await flush()
+    assert.equal(f.updates.length, 1)
+    assert.equal(f.field('display-name'), next)
+    next.form!.requestSubmit()
+    await flush()
+    assert.equal(f.updates.length, 2)
+    assert.deepEqual(f.updates[1], { ...selection, revision: 'b'.repeat(64), patch: { 'display-name': 'Replacement Draft' } })
+  })
+}
