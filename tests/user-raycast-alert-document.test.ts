@@ -191,6 +191,30 @@ test('alert binding applies initial focus, action keys, Escape, tab trapping, an
   tabs.window.close()
 })
 
+test('only an overflowing message joins the alert tab order and can be read before choosing', () => {
+  for (const height of [40, 320]) {
+    const dom = new JSDOM(userRaycastAlertDocument(request(), theme()), { pretendToBeVisual: true })
+    try {
+      const { document } = dom.window
+      const message = document.getElementById('alert-message')!
+      Object.defineProperties(message, { clientHeight: { value: 100 }, scrollHeight: { value: height } })
+      let submitted = false
+      const dispose = bindUserRaycastAlert(document, () => { submitted = true })
+      assert.equal(document.activeElement?.id, 'alert-dismiss')
+      assert.equal(message.tabIndex, height > 100 ? 0 : -1)
+      const tab = (shiftKey: boolean) => document.activeElement!.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true, shiftKey }))
+      document.getElementById('alert-remember')!.focus()
+      tab(false)
+      assert.equal(document.activeElement?.id, height > 100 ? 'alert-message' : 'alert-dismiss')
+      tab(true)
+      assert.equal(document.activeElement?.id, 'alert-remember')
+      assert.equal(submitted, false)
+      dispose()
+      assert.equal(message.tabIndex, -1)
+    } finally { dom.window.close() }
+  }
+})
+
 test('alert binding disables while submission is pending, reports failures, and disposal revokes callbacks', async () => {
   const dom = new JSDOM(userRaycastAlertDocument(request(), theme()), { pretendToBeVisual: true })
   let finish!: (value: void) => void

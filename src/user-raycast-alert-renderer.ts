@@ -18,7 +18,13 @@ export function bindUserRaycastAlert(document: Document, submit: (answer: UserRa
   let disposed = false, submitted = false
   const disposeArtwork = bindUserRaycastAlertArtwork(document, () => !disposed && !submitted)
   const checkbox = remember instanceof view.HTMLInputElement ? remember : undefined
-  const controls = (): HTMLElement[] => [dismiss, primary, ...(checkbox ? [checkbox] : [])].filter(control => !control.disabled)
+  // Let the keyboard reach the scroll area without changing the initial choice.
+  const scrollable = message.scrollHeight > message.clientHeight
+  if (scrollable) message.tabIndex = 0
+  const controls = (): HTMLElement[] => [
+    ...(scrollable ? [message] : []),
+    ...[dismiss, primary, ...(checkbox ? [checkbox] : [])].filter(control => !control.disabled),
+  ]
   const finish = (confirmed: boolean): void => {
     if (disposed || submitted) return
     submitted = true
@@ -47,6 +53,7 @@ export function bindUserRaycastAlert(document: Document, submit: (answer: UserRa
   return () => {
     if (disposed) return
     disposed = true
+    if (scrollable) message.removeAttribute('tabindex')
     disposeArtwork()
     primary.removeEventListener('click', onPrimary)
     dismiss.removeEventListener('click', onDismiss)
