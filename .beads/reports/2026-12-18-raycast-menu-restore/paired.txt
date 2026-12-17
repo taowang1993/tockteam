@@ -1,0 +1,70 @@
+    assert.equal(process.type,undefined)
+    assert.equal(process.platform,'darwin')
+    const {createRequire} = await import('node:module')
+    const bridge = createRequire(import.meta.url)(join(repoRoot,'native','menu-native.node'))
+    assert.equal(bridge.abiVersion,6)
+    const start = Object.getOwnPropertyDescriptor(bridge,'startSavedMenuBatch').value
+    assert.equal(typeof start,'function')
+    const samples = []
+    const generations=new Set()
+    let expectedWires
+    for (const [index,arm] of ['node','mac','node','mac','mac','node','node','mac','mac','node'].entries()) {
+      ensureCurrent()
+      const batches=[], updates=[]
+      let before, after, bound, onFirst, onLast, initial
+      const build = ports => {
+        const wrapped = {
+          iterateSavedMenuSnapshots: (...args) => catalog.iterateSavedMenuSnapshots(...args),
+          installation: (...args) => catalog.installation(...args),
+          visitFinalSavedMenuSnapshots(...args) {
+            before = bound = performance.now()
+            try { return catalog.visitFinalSavedMenuSnapshots(...args) }
+            finally { after = performance.now() }
+          },
+          prepareFinalSavedMenuSnapshots(...args) {
+            before = performance.now()
+            const value = catalog.prepareFinalSavedMenuSnapshots(...args)
+            const wrap = finish => visit => {
+              bound = performance.now()
+              try {return finish(visit)}
+              finally {after = performance.now()}
+            }
+            return typeof value==='function' ? wrap(value) : value.then(wrap)
+          }
+        }
+        return createUserRaycastDesktopMenus({...ports,catalog:wrapped,
+          ...(arm==='mac'?{readSavedMenuBatch(jobs) {
+            const token = start(jobs)
+            batches.push([jobs.length,typeof token,typeof token?.ready])
+            return token
+          }}:{}),
+          createNative(...args) {
+            onFirst ??= performance.now()
+            const port=ports.createNative(...args)
+            return {...port, update(...args){
+              updates.push(args[0])
+              const result=port.update(...args)
+              onLast = performance.now()
+              return result
+            }}
+          }
+        })
+      }
+      const {observation,...verified}=await measureSavedMenuRestore(build,catalog,keyedCount,call=>measure(()=>{ initial=performance.now(); return call() }))
+      assert.equal(updates.length,keyedCount)
+      const stable = updates.map(wire=>{
+        const {generation,...rest}=JSON.parse(wire)
+        assert.match(generation,/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
+        assert.ok(!generations.has(generation))
+        generations.add(generation)
+        return rest
+      })
+      expectedWires ??= stable
+      assert.deepEqual(stable,expectedWires)
+      assert.deepEqual(batches,arm==='node'?[]:Array.from({length:Math.ceil(keyedCount/8)},()=>[Math.min(keyedCount,8),'function','function']))
+      assert.ok([initial,before,bound,after,onFirst,onLast].every((v,i,a)=>Number.isFinite(v) && (i===0 || v>=a[i-1])))
+      const sample={index,arm,warmup:index<2,...verified,...observation, discoveryMs:before-initial, prepAndWaitMs:bound-before, finalVisitMs:after-bound, publicationMs:onLast-onFirst, endOfVisitToFirstMs:onFirst-after, batchSizes:batches.map(b=>b[0])}
+      samples.push(sample)
+      await new Promise(resolve=>setTimeout(resolve,50))
+    }
+    report={mode,uniqueGenerations:generations.size,sourceSha256,samples,keyedCount,wireHash:createHash('sha256').update(JSON.stringify(expectedWires)).digest('hex'),nodeVersion:process.version,abiVersion:bridge.abiVersion}
