@@ -85,3 +85,55 @@ test('Finder failures, timeout, capacity and close follow the shared bounded sel
   assert.match((await held).error!, /closed/i)
   assert.match((await settle(f.transport.lookup({ kind: 'finder' })).then(result => result.error ?? '')).toLowerCase(), /closed/)
 })
+
+for (const cause of ['abort', 'close', 'fill capacity']) {
+  test('Finder retirement during revision capture prevents dispatch after ' + cause, async t => {
+    const controller = new AbortController()
+    const frames: unknown[] = []
+    const nested: Promise<unknown>[] = []
+    let first = true
+    function revision(): number {
+      if (first) {
+        first = false
+        if (cause === 'abort') controller.abort()
+        else if (cause === 'close') channel.close()
+        else for (let i = 0; i < 8; i++) nested.push(settle(channel.lookup({ kind: 'finder' })))
+      }
+      return 9
+    }
+    const channel = createUserRaycastSelectionLookup({ ...owner, revision }, frame => frames.push(frame))
+    t.after(() => channel.close())
+    const pending = settle(channel.lookup({ kind: 'finder' }, controller.signal))
+    const sent = frames.length
+    channel.close()
+    await Promise.all(nested)
+    assert.equal(sent, cause === 'fill capacity' ? 8 : 0)
+    assert.match((await pending).error!, cause === 'abort' ? /no longer current/ : cause === 'close' ? /closed/ : /busy/)
+  })
+}
+
+for (const order of ['abort first', 'reply first']) {
+  test('Finder retirement respects the first event inside send with ' + order, async t => {
+    const controller = new AbortController()
+    const events: string[] = []
+    const items = [{ path: '/fixture/selected' }]
+    const channel = createUserRaycastSelectionLookup(owner, frame => {
+      const { type, requestId } = frame as { type: string; requestId: string }
+      events.push(type)
+      if (type !== 'selection-read') return
+      if (order === 'abort first') controller.abort()
+      channel.receive({ type: 'selection-result', extensionId: owner.extensionId, sessionId: owner.sessionId,
+        revision: 9, requestId, succeeded: true, result: items })
+      if (order === 'reply first') controller.abort()
+    })
+    t.after(() => channel.close())
+    const result = await settle(channel.lookup({ kind: 'finder' }, controller.signal))
+    if (order === 'abort first') {
+      assert.deepEqual(result, { error: 'Selection is no longer current' })
+      assert.deepEqual(events, ['selection-read', 'selection-cancel'])
+    } else {
+      assert.deepEqual(result, { value: items })
+      assert.deepEqual(events, ['selection-read'])
+    }
+  })
+}

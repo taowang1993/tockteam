@@ -14,7 +14,8 @@ const selectedText = `(() => {
     if (active.tagName === 'INPUT' && !['text', 'search', 'url', 'tel'].includes(active.type)) return null;
     const start = active.selectionStart, end = active.selectionEnd;
     if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || end <= start || end - start > limit) return null;
-    return active.value.slice(start, end);
+    const value = active.value;
+    return typeof value === 'string' && end <= value.length ? value.slice(start, end) : null;
   }
   const selection = window.getSelection();
   if (!selection || selection.isCollapsed || selection.rangeCount !== 1) return null;
@@ -45,7 +46,13 @@ export async function readUserRaycastWorkbenchSelectedText(contents: Partial<Pic
   const current = (): void => { if (signal.aborted || !isCurrent()) throw Error('The captured selection is no longer current') }
   current()
   if (typeof contents.executeJavaScriptInIsolatedWorld !== 'function') throw Error('Selected text is unavailable in the captured window')
-  const value: unknown = await contents.executeJavaScriptInIsolatedWorld(1004, [{ code: selectedText }], false)
+  let value: unknown
+  try {
+    value = await contents.executeJavaScriptInIsolatedWorld(1004, [{ code: selectedText }], false)
+  } catch {
+    current()
+    throw Error('Selected text is unavailable in the captured window')
+  }
   current()
   const text = snapshotUserRaycastSelectedText(value)
   if (text === undefined) throw Error('No valid selected text is available in the captured window')

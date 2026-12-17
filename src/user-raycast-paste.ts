@@ -20,6 +20,26 @@ export type UserRaycastPasteTarget = UserRaycastSelectionTargetReader | Readonly
   isCurrent?: () => boolean
 }>
 
+// The prepared receipt belongs to one synchronous dispatch. A target may check
+// its owner again after writing, but must never publish twice or after return.
+function dispatchPreparedPaste(check: () => void, publish: () => boolean, dispatch: (write: () => boolean, current: () => boolean) => boolean): void {
+  let active = true, attempted = false, written = false
+  const current = (): boolean => {
+    if (!active) return false
+    try { check(); return true } catch { return false }
+  }
+  const write = (): boolean => {
+    if (!active || attempted) return false
+    attempted = true
+    check()
+    written = publish() === true
+    return written
+  }
+  try {
+    if (dispatch(write, current) !== true || !written) throw Error('Paste was not accepted')
+  } finally { active = false }
+}
+
 /** Preparation is inert. Only the captured target and current action may publish and dispatch Paste. */
 export async function pastePreparedUserRaycastClipboard(value: unknown, readTarget: UserRaycastPasteTarget, deps: Dependencies): Promise<void> {
   const request = snapshotUserRaycastClipboardPaste(value)
@@ -35,7 +55,10 @@ export async function pastePreparedUserRaycastClipboard(value: unknown, readTarg
     const prepared = await prepare(JSON.stringify(request), check)
     try {
       check()
-      readTarget.pasteClipboard(() => { current(); return deps.bridge.write(prepared) }, () => !signal.aborted && deps.isCurrent())
+      dispatchPreparedPaste(check, () => deps.bridge.write(prepared), (write, live) => {
+        readTarget.pasteClipboard(write, live)
+        return true
+      })
       current()
       deps.hide()
       current()
@@ -58,7 +81,7 @@ export async function pastePreparedUserRaycastClipboard(value: unknown, readTarg
       await (deps.wait?.() ?? new Promise<void>(resolve => setTimeout(resolve, 16)))
     }
     check()
-    if (bridge.commitPaste(target, () => { check(); return true }, () => { check(); return bridge.write(prepared) }) !== true) throw Error('Paste was not accepted')
+    dispatchPreparedPaste(check, () => bridge.write(prepared), (write, live) => bridge.commitPaste(target, live, write))
     check()
     deps.hide()
     check()

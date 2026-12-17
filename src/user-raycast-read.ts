@@ -24,9 +24,15 @@ export function createUserRaycastReadChannel<Request extends object>(owner: Read
       if (signal?.aborted) throw new Error(`${label} is no longer current`)
       if (!isRequest(request)) throw new Error(`Invalid ${label.toLowerCase()} request`)
       const captured = Object.freeze({ ...request }) as Request
-      if (closed) throw new Error(`${label} is closed`)
-      if (pending.size >= 8) throw new Error(`${label} is busy`)
+      const checkAdmission = (): void => {
+        if (closed) throw new Error(`${label} is closed`)
+        if (signal?.aborted) throw new Error(`${label} is no longer current`)
+        if (pending.size >= 8) throw new Error(`${label} is busy`)
+      }
+      checkAdmission()
       const current = currentRevision()
+      // The owner can retire this read or start another during revision capture.
+      checkAdmission()
       if (!Number.isSafeInteger(current) || current < -1 || !Number.isSafeInteger(sequence + 1)) throw new Error(`Invalid ${label.toLowerCase()} revision or sequence`)
       const requestId = `${channel}-${++sequence}`, revision = Math.max(0, current)
       const timer = setTimeout(() => {
@@ -37,9 +43,8 @@ export function createUserRaycastReadChannel<Request extends object>(owner: Read
       }, timeoutMs)
       const waiting: PendingRead<Request> = { revision, request: captured, resolve, reject, timer }
       pending.set(requestId, waiting)
-      try { send({ type: requestType, extensionId, sessionId, revision, requestId, request: captured }) }
-      catch { close() }
-      if (signal && pending.get(requestId) === waiting) {
+      // Observe cancellation even when send delivers a result synchronously.
+      if (signal) {
         const abort = (): void => {
           if (pending.get(requestId) !== waiting) return
           clearTimeout(timer); waiting.removeAbort?.(); waiting.artwork?.controller.abort(); pending.delete(requestId)
@@ -49,8 +54,9 @@ export function createUserRaycastReadChannel<Request extends object>(owner: Read
         }
         waiting.removeAbort = () => signal.removeEventListener('abort', abort)
         signal.addEventListener('abort', abort, { once: true })
-        if (signal.aborted) abort()
       }
+      try { send({ type: requestType, extensionId, sessionId, revision, requestId, request: captured }) }
+      catch { close() }
     }),
     receive: (value: unknown): boolean => {
       if (!value || typeof value !== 'object') return false

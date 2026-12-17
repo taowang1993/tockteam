@@ -175,3 +175,56 @@ test('markup-only document selections obey the DOM-node budget before conversion
     assert.equal(copies, children === 4095 ? 1 : 0)
   }
 })
+
+for (const tagName of ['INPUT', 'TEXTAREA']) {
+  test('workbench read rejects a range ending past the current ' + tagName + ' value', async () => {
+    const activeElement = { tagName, type: 'search', value: 'prefix選', selectionStart: 6, selectionEnd: 8 }
+    const f = runner({ activeElement })
+    await assert.rejects(readUserRaycastWorkbenchSelectedText(f.contents, current, signal()), /No valid selected text/)
+  })
+}
+
+test('workbench read refuses a non-string control value without invoking its slice', async () => {
+  let slices = 0
+  const value = { length: 3, slice() { slices++; return 'abc' } }
+  const f = runner({ activeElement: { tagName: 'TEXTAREA', selectionStart: 0, selectionEnd: 3, value } })
+  await assert.rejects(readUserRaycastWorkbenchSelectedText(f.contents, current, signal()), /No valid selected text/)
+  assert.equal(slices, 0)
+})
+
+for (const reason of ['replacement', 'abort']) {
+  test('workbench read reports a retired selection on late rejection after ' + reason, async () => {
+    const deferred = Promise.withResolvers<unknown>()
+    const contents = { executeJavaScriptInIsolatedWorld: () => deferred.promise }
+    const controller = new AbortController()
+    let live = true
+    const result = readUserRaycastWorkbenchSelectedText(contents, () => live, controller.signal)
+    if (reason === 'abort') controller.abort()
+    else live = false
+    deferred.reject(Error('isolated failure'))
+    await assert.rejects(result, { message: 'The captured selection is no longer current' })
+  })
+}
+
+for (const how of ['throw', 'rejection']) {
+  test('workbench read normalizes an isolated execution ' + how + ' for a current selection', async () => {
+    const contents = { executeJavaScriptInIsolatedWorld() {
+      const failure = Error('isolated failure')
+      if (how === 'throw') throw failure
+      return Promise.reject(failure)
+    } }
+    await assert.rejects(readUserRaycastWorkbenchSelectedText(contents, current, signal()), {
+      message: 'Selected text is unavailable in the captured window',
+    })
+  })
+}
+
+test('workbench read preserves an exact UTF-16 suffix and reads the control value once', async () => {
+  let reads = 0
+  const suffix = ' 李🌱\n'
+  const activeElement = { tagName: 'TEXTAREA', selectionStart: 1, selectionEnd: 1 + suffix.length,
+    get value() { reads++; return 'a' + suffix } }
+  const f = runner({ activeElement })
+  assert.equal(await readUserRaycastWorkbenchSelectedText(f.contents, current, signal()), suffix)
+  assert.equal(reads, 1)
+})

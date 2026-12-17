@@ -157,3 +157,107 @@ test('the real selection reader captures one inert target and clear invalidates 
     assert.deepEqual(queries, [{ kind: 'selection-target', excludeProcessId: 99 }])
   } finally { await reader.close() }
 })
+
+function preparedDispatch(
+  kind: 'external' | 'workbench',
+  dispatch: (write: () => boolean, current: () => boolean) => boolean,
+  overrides: Partial<UserRaycastPasteBridge> = {},
+) {
+  const f = fixture({ commitPaste: (_receipt, current, write) => dispatch(write, current), ...overrides })
+  let ownsDocument = true
+  const own = {
+    isCurrent: () => ownsDocument,
+    pasteClipboard(write: () => boolean, current: () => boolean) { dispatch(write, current) },
+  }
+  const run = () => kind === 'external' ? f.run() : pastePreparedUserRaycastClipboard(request, own, {
+    bridge: f.bridge, isCurrent: () => true, hide: () => { f.log.push('hide') },
+  })
+  return { ...f, run, retireDocument: () => { ownsDocument = false } }
+}
+
+for (const kind of ['external', 'workbench'] as const) {
+  test('prepared Paste expires ' + kind + ' callbacks before discarding', async () => {
+    let publish!: () => boolean, current!: () => boolean
+    const f = preparedDispatch(kind, (write, live) => {
+      publish = write; current = live
+      assert.equal(live(), true)
+      return write()
+    }, { discard: () => { f.log.push('discard'); assert.equal(current(), false); assert.equal(publish(), false) } })
+    await f.run()
+    assert.equal(current(), false)
+    assert.equal(publish(), false)
+    assert.equal(f.log.filter(item => item === 'write').length, 1)
+    assert.deepEqual(f.log.filter(item => ['write', 'hide', 'discard'].includes(item)), ['write', 'hide', 'discard'])
+  })
+
+  test('prepared Paste revokes an unused ' + kind + ' callback after a throwing dispatch', async () => {
+    let publish!: () => boolean, current!: () => boolean
+    const f = preparedDispatch(kind, (write, live) => {
+      publish = write; current = live
+      throw Error('Fixture dispatch failed')
+    })
+    await assert.rejects(f.run(), /Fixture dispatch failed/)
+    assert.equal(publish(), false)
+    assert.equal(current(), false)
+    assert.equal(f.log.includes('write') || f.log.includes('hide'), false)
+    assert.equal(f.log.filter(item => item === 'discard').length, 1)
+    assert.equal(f.log.includes('discard-target'), kind === 'external')
+  })
+
+  test('prepared Paste rejects ' + kind + ' dispatch that skips publication', async () => {
+    const f = preparedDispatch(kind, () => true)
+    await assert.rejects(f.run(), /Paste was not accepted/)
+    assert.equal(f.log.includes('write') || f.log.includes('hide'), false)
+    assert.equal(f.log.filter(item => item === 'discard').length, 1)
+  })
+
+  test('prepared Paste limits ' + kind + ' publication to a single attempt even on reentry', async () => {
+    let publish!: () => boolean, attempts = 0
+    const f = preparedDispatch(kind, write => {
+      publish = write
+      assert.equal(write(), true)
+      assert.equal(write(), false)
+      return true
+    }, { write: () => {
+      if (++attempts === 1) assert.equal(publish(), false)
+      return true
+    } })
+    await f.run()
+    assert.equal(attempts, 1)
+    assert.equal(f.log.includes('hide'), true)
+  })
+
+  test('prepared Paste refuses ' + kind + ' success after a rejected write', async () => {
+    let attempts = 0
+    const f = preparedDispatch(kind, write => {
+      assert.equal(write(), false)
+      return true
+    }, { write: () => { attempts++; return false } })
+    await assert.rejects(f.run(), /Paste was not accepted/)
+    assert.equal(attempts, 1)
+    assert.equal(f.log.includes('hide'), false)
+    assert.equal(f.log.filter(item => item === 'discard').length, 1)
+  })
+}
+
+test('prepared Paste rechecks the original workbench document immediately before writing', async () => {
+  let reportedCurrent: boolean | undefined
+  const f = preparedDispatch('workbench', (write, current) => {
+    f.retireDocument()
+    reportedCurrent = current()
+    return write()
+  })
+  await assert.rejects(f.run(), /captured Paste target is no longer current/)
+  assert.equal(reportedCurrent, false)
+  assert.deepEqual(f.log.slice(1), ['discard'])
+})
+
+test('prepared Paste allows the workbench to release focus after publishing', async () => {
+  const f = preparedDispatch('workbench', write => {
+    const accepted = write()
+    f.retireDocument()
+    return accepted
+  })
+  await f.run()
+  assert.deepEqual(f.log.slice(1), ['write', 'hide', 'discard'])
+})
