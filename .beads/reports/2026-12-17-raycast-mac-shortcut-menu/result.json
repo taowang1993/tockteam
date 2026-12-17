@@ -1,0 +1,366 @@
+{
+  "source": "2083c25e58bf37caf0d03bcc423e64dae58eeeb0",
+  "appVersion": "0.1.14",
+  "electron": {
+    "architecture": "arm64",
+    "version": "42.3.0"
+  },
+  "localAdHocSigning": true,
+  "extendedTool": false,
+  "officialAcceptance": false,
+  "schemeHandlersDetached": true,
+  "compiledFilesMatchingPreviousBuild": 208,
+  "archiveSHA256": "f4bde098768902dd2564b689482258a351d49456f82be98bcd9368a71670f0cb",
+  "nativeModuleSHA256": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c",
+  "testBundleSHA256": "9d9bcbff99ead37b4cb5515e05c57e307c856689f1258b31c2150dbb602c9c1b",
+  "fixtureBasis": "12511ede1efe4429481c11760c8f1c38b9e81670",
+  "fixtureDigest": "1480646ca7273f987cd24c6268afefd4ab117d02613af0a2a4d56838cae84a9d",
+  "menuSourceSHA256": "69f7dca94557db182c10c3245ba02df25f247685040611bf5e6e81ef7c305f08",
+  "simulatedRehearsalSteps": 9,
+  "manualReport": "Shortcut Menu Item",
+  "userConfirmedFinalTitle": false,
+  "observations": {
+    "menuSession": 1,
+    "silentSession": 2,
+    "initialHandler": "action-0",
+    "menuLaunches": 1,
+    "silentLaunches": 1,
+    "acknowledgments": 1,
+    "menuReadyToSilentSuccessMs": 13122,
+    "silentSuccessToSelectionMs": 14734,
+    "popupSampled": true
+  },
+  "rawLogSHA256": "eda334ac5c4f7ad3dfa0433f970d2277fa2fc43190c6b6859acadb2e3d745767",
+  "negativeControlsRejected": 8,
+  "cleanup": {
+    "groupsRetired": 12,
+    "appExit": 0,
+    "launcherErrors": 0,
+    "linkHandlersUnchanged": true,
+    "shortcutsReleased": true,
+    "temporaryBuildRemoved": true,
+    "temporaryAppRemoved": true,
+    "temporaryProfileRemoved": true,
+    "idleChecked": true,
+    "completed": "2026-12-17T23:02:50+08:00"
+  },
+  "events": [
+    {
+      "at": "2026-12-17T15:00:15.437Z",
+      "step": "preflight",
+      "screen": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      },
+      "before": {
+        "M": "available",
+        "K": "available",
+        "R": "available"
+      },
+      "homePreserved": true,
+      "installedSmoke": false
+    },
+    {
+      "at": "2026-12-17T15:00:15.738Z",
+      "step": "started",
+      "profileIsolated": true
+    },
+    {
+      "at": "2026-12-17T15:00:37.509Z",
+      "step": "listener-owned",
+      "loopback": true
+    },
+    {
+      "at": "2026-12-17T15:00:42.861Z",
+      "step": "geometry",
+      "x": 1820,
+      "y": 149,
+      "screen": [
+        1512,
+        30,
+        1366,
+        1024
+      ],
+      "css": [
+        750,
+        475
+      ],
+      "pixels": [
+        1500,
+        950
+      ],
+      "scale": 2,
+      "focused": true,
+      "visible": true,
+      "ready": true
+    },
+    {
+      "at": "2026-12-17T15:00:43.129Z",
+      "step": "saved",
+      "command": "menu",
+      "setting": [
+        "Control+Shift+M",
+        "registered"
+      ]
+    },
+    {
+      "at": "2026-12-17T15:00:43.170Z",
+      "step": "saved",
+      "command": "no-view",
+      "setting": [
+        "Control+Shift+K",
+        "registered"
+      ]
+    },
+    {
+      "at": "2026-12-17T15:00:43.177Z",
+      "step": "geometry",
+      "x": 1820,
+      "y": 149,
+      "screen": [
+        1512,
+        30,
+        1366,
+        1024
+      ],
+      "css": [
+        750,
+        475
+      ],
+      "pixels": [
+        1500,
+        950
+      ],
+      "scale": 2,
+      "focused": true,
+      "visible": true,
+      "ready": true
+    },
+    {
+      "at": "2026-12-17T15:00:44.801Z",
+      "step": "ready-for-menu",
+      "rows": {
+        "view": [
+          "",
+          "unassigned"
+        ],
+        "no-view": [
+          "Control+Shift+K",
+          "registered"
+        ],
+        "menu": [
+          "Control+Shift+M",
+          "registered"
+        ],
+        "fail": [
+          "",
+          "unassigned"
+        ]
+      },
+      "base": {
+        "active": true,
+        "popup": [],
+        "launcher": false
+      },
+      "durationMinutes": 17,
+      "loadingLimitSeconds": 42
+    },
+    {
+      "at": "2026-12-17T15:00:45.012Z",
+      "step": "native",
+      "active": true,
+      "popup": [],
+      "launcher": false
+    },
+    {
+      "at": "2026-12-17T15:01:22.343Z",
+      "step": "frames",
+      "queue": [
+        {
+          "kind": "shortcut",
+          "type": "open",
+          "time": 41402,
+          "activation": "automatic",
+          "command": "menu"
+        },
+        {
+          "kind": "sdk",
+          "type": "ready",
+          "time": 41566,
+          "session": 1,
+          "fixture": true,
+          "revision": 0,
+          "menu": "ready",
+          "item": true,
+          "loading": true,
+          "handler": "action-0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T15:01:22.381Z",
+      "step": "menu-observed",
+      "session": 1,
+      "activeItem": true
+    },
+    {
+      "at": "2026-12-17T15:01:35.399Z",
+      "step": "frames",
+      "queue": [
+        {
+          "kind": "shortcut",
+          "type": "open",
+          "time": 54548,
+          "activation": "automatic",
+          "command": "no-view"
+        },
+        {
+          "kind": "sdk",
+          "type": "launching",
+          "time": 54627,
+          "session": 2,
+          "fixture": true,
+          "revision": 0,
+          "mode": "no-view"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T15:01:35.555Z",
+      "step": "frames",
+      "queue": [
+        {
+          "kind": "sdk",
+          "type": "ready",
+          "time": 54680,
+          "session": 2,
+          "fixture": true,
+          "revision": 0
+        },
+        {
+          "kind": "sdk",
+          "type": "outcome",
+          "time": 54688,
+          "session": 2,
+          "fixture": true,
+          "revision": 0,
+          "success": true,
+          "action": "run"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T15:01:35.582Z",
+      "step": "background-succeeded",
+      "session": 2,
+      "afterMenu": true
+    },
+    {
+      "at": "2026-12-17T15:01:44.923Z",
+      "step": "native",
+      "active": true,
+      "popup": [
+        [
+          101,
+          2173,
+          31,
+          193,
+          34
+        ]
+      ],
+      "launcher": false
+    },
+    {
+      "at": "2026-12-17T15:01:50.307Z",
+      "step": "frames",
+      "queue": [
+        {
+          "kind": "sdk",
+          "type": "metadata",
+          "time": 69422,
+          "session": 1,
+          "fixture": true,
+          "revision": 0,
+          "selected": true,
+          "commandMenu": true
+        },
+        {
+          "kind": "sdk",
+          "type": "patch",
+          "time": 69477,
+          "session": 1,
+          "fixture": true,
+          "revision": 1,
+          "menu": "chosen",
+          "item": true,
+          "loading": false,
+          "handler": "action-0"
+        },
+        {
+          "kind": "sdk",
+          "type": "outcome",
+          "time": 69485,
+          "session": 1,
+          "fixture": true,
+          "revision": 0,
+          "success": true,
+          "action": "action-0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T15:01:50.340Z",
+      "step": "native",
+      "active": true,
+      "popup": [],
+      "launcher": false
+    },
+    {
+      "at": "2026-12-17T15:01:50.340Z",
+      "step": "choice-observed",
+      "changedTitle": true,
+      "metadata": true,
+      "action": true
+    },
+    {
+      "at": "2026-12-17T15:01:50.340Z",
+      "step": "all-signals",
+      "session": 1,
+      "chosen": 1,
+      "receipt": 1,
+      "metadata": 1
+    },
+    {
+      "at": "2026-12-17T15:01:57.977Z",
+      "step": "observations-ended",
+      "elapsed": 73174,
+      "hiddenAll": true,
+      "shown": true,
+      "events": 9,
+      "errors": 0
+    },
+    {
+      "at": "2026-12-17T15:02:01.426Z",
+      "step": "app-closed",
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "at": "2026-12-17T15:02:01.830Z",
+      "step": "retired",
+      "retired": true,
+      "removed": true,
+      "errors": 0,
+      "after": {
+        "M": "available",
+        "K": "available",
+        "R": "available"
+      },
+      "exit": 0,
+      "signal": null,
+      "keysRestored": true
+    }
+  ]
+}
