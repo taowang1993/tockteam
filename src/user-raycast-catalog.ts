@@ -6,14 +6,14 @@ import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { USER_RAYCAST_SAVED_MENU_BATCH_LIMIT, USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT, type UserRaycastSavedMenuBatchReader } from './user-raycast-bundle-files.ts'
 import { isUserRaycastCreatorName } from './user-raycast-environment.ts'
 import { UserRaycastInstall, type UserRaycastCandidate, type UserRaycastInstalledInventory, type UserRaycastInstallIdentity, type UserRaycastInventoryOptions, type UserRaycastSavedMenuSnapshot } from './user-raycast-install.ts'
-import { canonicalSupportRoot, directoryIdentity, sameDirectory } from './user-raycast-owned-directory.ts'
+import { canonicalSupportRoot, directoryIdentity, sameDirectory, type SavedMenuDirectoryWalk } from './user-raycast-owned-directory.ts'
 
 type Identity = ReturnType<typeof directoryIdentity>
 type Base = Readonly<Identity & { version: 1; token: string }>
 type Namespace = Readonly<{ extensionId: string; ownerOrAuthorName?: string }>
 type Store = Readonly<{ id: string; install: UserRaycastInstall }>
 type Member = Readonly<Base & { kind: 'extension' | 'review'; namespace?: Namespace }>
-type CatalogAdmission = Readonly<{ base: Base; member: Identity }>
+type CatalogAdmission = Readonly<{ base: Base; member: Identity; walk: SavedMenuDirectoryWalk | undefined }>
 type Pending = Readonly<{ id: string; digest: string }>
 export type UserRaycastCatalogEntry = Readonly<{ id: string; inventory?: UserRaycastInstalledInventory; recoveryAvailable?: true }>
 export type UserRaycastCatalogIdentityEntry = Readonly<{ id: string; identity?: UserRaycastInstallIdentity }>
@@ -71,9 +71,9 @@ export class UserRaycastInstallCatalog {
     this.tail = result.catch(() => undefined)
     return result
   }
-  private base(): Base | undefined {
+  private base(walk?: SavedMenuDirectoryWalk): Base | undefined {
     if (!present(this.root)) return
-    canonicalSupportRoot(this.root)
+    canonicalSupportRoot(this.root, walk)
     const value = record(json(this.path('catalog.v1.json')))
     if (!exact(value, ['version', 'token', 'dev', 'ino']) || value.version !== 1 || typeof value.token !== 'string' || !UUID.test(value.token) || !validIdentity(value)) throw new Error('Installation catalog needs recovery')
     const base = value as Base; directoryIdentity(this.root, base)
@@ -88,21 +88,21 @@ export class UserRaycastInstallCatalog {
     const current = this.base(); if (!current || current.token !== base.token) throw new Error('Installation catalog changed')
     return current
   }
-  private assertBase(base: Base, current = this.base()): void {
+  private assertBase(base: Base, current: Base | undefined): void {
     if (!current || current.token !== base.token || !sameDirectory(current, base)) throw new Error('Installation catalog changed')
   }
-  private member(id: string, base: Base): Member {
-    const directory = this.path(id); canonicalSupportRoot(directory)
+  private member(id: string, base: Base, walk?: SavedMenuDirectoryWalk): Member {
+    const directory = this.path(id); canonicalSupportRoot(directory, walk)
     const value = record(json(join(directory, 'member.v1.json'))), review = id === 'review'
     if (!exact(value, ['version', 'token', 'dev', 'ino', 'kind', ...(!review ? ['namespace'] : [])]) || value.version !== 1 || value.token !== base.token
       || value.kind !== (review ? 'review' : 'extension') || !validIdentity(value)) throw new Error('Installation folder is not owned by this catalog')
     const member = value as Member; directoryIdentity(directory, member)
     if (!review && keyOf(parseNamespace(value.namespace)) !== id) throw new Error('Installation namespace changed')
-    this.assertBase(base)
+    this.assertBase(base, this.base(walk))
     return member
   }
   private keys(base: Base, reserved: readonly string[] = []): string[] {
-    this.assertBase(base)
+    this.assertBase(base, this.base())
     const directory = opendirSync(this.root), keys: string[] = []; let entries = 0
     try { for (let entry = directory.readSync(); entry !== null; entry = directory.readSync()) { if (++entries > MAX_INSTALLATIONS + 32) throw new Error('Installation catalog exceeds its entry bound'); if (SHA.test(entry.name)) keys.push(entry.name) } }
     finally { directory.closeSync() }
@@ -117,7 +117,7 @@ export class UserRaycastInstallCatalog {
       if (declared && !sameNamespace(parseNamespace(member.namespace), declared)) throw new Error('Installation namespace changed')
     } else {
       if (id !== 'review' && keys.length >= MAX_INSTALLATIONS) throw new Error('Installation catalog is full')
-      this.assertBase(base); mkdirSync(this.path(id), { mode: 0o700 })
+      this.assertBase(base, this.base()); mkdirSync(this.path(id), { mode: 0o700 })
       const member: Member = Object.freeze({ version: 1, token: base.token, ...directoryIdentity(this.path(id)), kind: id === 'review' ? 'review' : 'extension', ...(declared ? { namespace: declared } : {}) })
       await atomicWrite(join(this.path(id), 'member.v1.json'), JSON.stringify(member), { backup: false, preserveDirectoryMode: true })
       this.member(id, base)
@@ -127,12 +127,12 @@ export class UserRaycastInstallCatalog {
   installation(id: string): UserRaycastInstall {
     return this.readInstallation(id).install
   }
-  private readInstallation(id: string, readBase = () => this.base()): Readonly<{ install: UserRaycastInstall; admission?: CatalogAdmission }> {
+  private readInstallation(id: string, readBase = () => this.base(), walk?: SavedMenuDirectoryWalk): Readonly<{ install: UserRaycastInstall; admission?: CatalogAdmission }> {
     if (!validId(id)) throw new Error('Unknown installation')
     if (id === 'legacy') return { install: this.legacy }
     const base = readBase(); if (!base) throw new Error('Unknown installation')
-    const member = this.member(id, base)
-    return { install: new UserRaycastInstall(this.path(id)), admission: { base, member } }
+    const member = this.member(id, base, walk)
+    return { install: new UserRaycastInstall(this.path(id)), admission: { base, member, walk } }
   }
   /** Resolve an already owned Host installer without accepting a child or renderer path. */
   idOf(install: UserRaycastInstall): string {
@@ -149,7 +149,7 @@ export class UserRaycastInstallCatalog {
     if (id === 'legacy') return
     const base = readBase()
     if (!base) throw new Error('Installed namespace changed')
-    const member = this.member(id, base)
+    const member = this.member(id, base, admission?.walk)
     if (!sameNamespace(namespace(identity), parseNamespace(member.namespace))) throw new Error('Installed namespace changed')
     if (admission) {
       this.assertBase(admission.base, base)
@@ -194,7 +194,7 @@ export class UserRaycastInstallCatalog {
     // A replacement can have the same command and digest. Bind every deferred read to this member.
     return Object.freeze({ ...snapshot, readCurrentRecords: () => {
       const records = read()
-      this.assertNamespace(id, snapshot, undefined, admission)
+      this.assertNamespace(id, snapshot, () => this.base(admission?.walk), admission)
       return records
     } })
   }
@@ -214,24 +214,24 @@ export class UserRaycastInstallCatalog {
     return admission.visit(snapshots, visit)
   }
   /** Capture ownership before starting private byte reads; validate it again only after joining. */
-  prepareFinalSavedMenuSnapshots(ids: readonly string[], readBatch: UserRaycastSavedMenuBatchReader, isCurrent: () => boolean) {
-    return this.prepareMenuScan(ids, readBatch, isCurrent)
+  prepareFinalSavedMenuSnapshots(ids: readonly string[], readBatch: UserRaycastSavedMenuBatchReader, isCurrent: () => boolean, walk?: SavedMenuDirectoryWalk) {
+    return this.prepareMenuScan(ids, readBatch, isCurrent, walk)
   }
-  private prepareMenuScan(ids: readonly string[], readBatch: UserRaycastSavedMenuBatchReader, isCurrent: () => boolean) {
-    const admission = this.savedMenuReadAdmission(ids)
-    const prepared = UserRaycastInstall.prepareSavedMenuSnapshots(admission.installs, readBatch, isCurrent)
+  private prepareMenuScan(ids: readonly string[], readBatch: UserRaycastSavedMenuBatchReader, isCurrent: () => boolean, walk?: SavedMenuDirectoryWalk) {
+    const admission = this.savedMenuReadAdmission(ids, walk)
+    const prepared = UserRaycastInstall.prepareSavedMenuSnapshots(admission.installs, readBatch, isCurrent, walk)
     const bind = (finish: () => readonly (UserRaycastSavedMenuSnapshot | undefined)[]) =>
       (visit: SavedMenuVisitor) => admission.visit(finish(), visit)
     return typeof prepared === 'function' ? bind(prepared) : prepared.then(bind)
   }
-  private savedMenuReadAdmission(ids: readonly string[]) {
+  private savedMenuReadAdmission(ids: readonly string[], walk?: SavedMenuDirectoryWalk) {
     if (ids.length > USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT) throw new Error('Too many saved menu installations')
     // Share the opening receipt within each scan. Every member still rechecks it,
     // and the final scan must belong to the installation that supplied the snapshot.
     let base: Base | undefined
-    const readBase = () => base ??= this.base()
+    const readBase = () => base ??= this.base(walk)
     const members = ids.map(id => {
-      try { return { id, ...this.readInstallation(id, readBase) } }
+      try { return { id, ...this.readInstallation(id, readBase, walk) } }
       catch (error) { return { id, error } }
     })
     return {
@@ -339,11 +339,11 @@ export class UserRaycastInstallCatalog {
   }
   pending(): UserRaycastCandidate | undefined { return this.pendingTarget()?.review.candidate }
   private async publish(name: 'selected.v1.json' | 'pending.v1.json', value: unknown, base: Base): Promise<void> {
-    this.assertBase(base)
+    this.assertBase(base, this.base())
     if (name === 'selected.v1.json') this.selection(); else this.pendingRecord()
     this.keys(base, [name])
     await atomicWrite(this.path(name), JSON.stringify(value), { backup: false, preserveDirectoryMode: true })
-    this.assertBase(base)
+    this.assertBase(base, this.base())
   }
   private async target(review: UserRaycastInstallIdentity, base: Base): Promise<Store> {
     const declared = namespace(review), id = keyOf(declared), legacy = this.legacy.installedIdentity()
@@ -399,7 +399,7 @@ export class UserRaycastInstallCatalog {
       // Release the namespace before optional empty-folder cleanup; a crash leaves no unowned keyed slot.
       const retired = this.path('.removed-' + randomUUID())
       if (present(retired)) throw new Error('Retired installation folder exists')
-      this.assertBase(base); directoryIdentity(directory, member); renameSync(directory, retired)
+      this.assertBase(base, this.base()); directoryIdentity(directory, member); renameSync(directory, retired)
       try {
         directoryIdentity(retired, member)
         if (readdirSync(retired).sort().join(',') !== expected.join(',')) return

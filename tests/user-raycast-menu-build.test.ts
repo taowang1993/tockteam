@@ -5,10 +5,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { canonicalSupportRoot } from '../src/user-raycast-owned-directory.ts'
-import { canRegisterMacCommandShortcut, createUserRaycastMacMenu } from '../src/user-raycast-mac-menu.ts'
+import { canRegisterMacCommandShortcut, createUserRaycastMacMenu, getMacSavedMenuDirectoryWalk } from '../src/user-raycast-mac-menu.ts'
 const { buildUserRaycastMacMenu, MAC_MENU_COMPILE_TIMEOUT_MS } = await import(new URL('../scripts/user-raycast-menu-build.mjs', import.meta.url).href)
 
 test('the native menu loader refuses a plain Node caller before reading any module or opening a menu', () => {
+  assert.throws(() => getMacSavedMenuDirectoryWalk('/private/not-a-menu/menu-native.node'), /Desktop Main/)
   assert.throws(() => canRegisterMacCommandShortcut('/private/not-a-menu/menu-native.node', 'Control+Shift+J'), /Desktop Main/)
   assert.throws(() => createUserRaycastMacMenu('/private/not-a-menu/menu-native.node', () => { throw Error('Unexpected native callback') }, () => { throw Error('Unexpected tracking') }), /Desktop Main/)
 })

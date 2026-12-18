@@ -2,19 +2,19 @@ import { randomUUID } from 'node:crypto'
 import { closeSync, fsyncSync, lstatSync, openSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute } from 'node:path'
 import { readTrustedRaycastFileSnapshot } from './trusted-raycast-artifact-admission.ts'
-import { canonicalSupportRoot, sameDirectory } from './user-raycast-owned-directory.ts'
+import { canonicalSupportRoot, sameDirectory, type SavedMenuDirectoryWalk } from './user-raycast-owned-directory.ts'
 
 type CommandStateRecord = Readonly<{ command: string; digest: string }>
 type CommandStateLabel = 'menu' | 'refresh'
 
-function bindUserRaycastCommandState<T extends CommandStateRecord>(path: string, extensionId: string, snapshot: (value: unknown) => T, label: CommandStateLabel) {
+function bindUserRaycastCommandState<T extends CommandStateRecord>(path: string, extensionId: string, snapshot: (value: unknown) => T, label: CommandStateLabel, walk?: SavedMenuDirectoryWalk) {
   const byteLimit = 1024 * 1024, recordLimit = 256, prefix = 'Saved ' + label + ' state'
   const invalid = (): never => { throw new Error(prefix + ' is invalid or exceeds its bound') }
   if (!isAbsolute(path) || !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(extensionId)) return invalid()
   let root: ReturnType<typeof canonicalSupportRoot>
-  try { root = canonicalSupportRoot(dirname(path)) } catch { throw new Error(prefix + ' is unavailable') }
+  try { root = canonicalSupportRoot(dirname(path), walk) } catch { throw new Error(prefix + ' is unavailable') }
   const check = () => {
-    const current = canonicalSupportRoot(dirname(path))
+    const current = canonicalSupportRoot(dirname(path), walk)
     if (current.path !== root.path || !sameDirectory(current.identity, root.identity) || current.ancestors.length !== root.ancestors.length
       || root.ancestors.some((before, i) => before.path !== current.ancestors[i]!.path || !sameDirectory(before, current.ancestors[i]!))) throw new Error(prefix + ' ancestry changed')
   }
@@ -67,6 +67,6 @@ export function createUserRaycastCommandState<T extends CommandStateRecord>(path
 }
 
 /** A synchronous read uses its opening admission as the pre-read check. */
-export function readUserRaycastCommandState<T extends CommandStateRecord>(path: string, extensionId: string, snapshot: (value: unknown) => T, label: CommandStateLabel): readonly T[] {
-  return bindUserRaycastCommandState(path, extensionId, snapshot, label).read(false)
+export function readUserRaycastCommandState<T extends CommandStateRecord>(path: string, extensionId: string, snapshot: (value: unknown) => T, label: CommandStateLabel, walk?: SavedMenuDirectoryWalk): readonly T[] {
+  return bindUserRaycastCommandState(path, extensionId, snapshot, label, walk).read(false)
 }

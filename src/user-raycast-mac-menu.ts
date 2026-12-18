@@ -1,3 +1,4 @@
+import type { SavedMenuDirectoryWalk } from './user-raycast-owned-directory.ts'
 import { lstatSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, isAbsolute } from 'node:path'
@@ -35,6 +36,15 @@ export function createUserRaycastMacMenu(path: string, click: UserRaycastMacMenu
   assertMacMenuPath(path)
   try { return loadMacMenu(path).create(click, tracking) }
   catch { throw new Error('The packaged native menu could not be loaded.') }
+}
+
+/** Resolve the optional ABI 6 operation once per restore. Never retry a refused walk. */
+export function getMacSavedMenuDirectoryWalk(path: string): SavedMenuDirectoryWalk | undefined {
+  assertMacMenuPath(path)
+  const walk = Object.getOwnPropertyDescriptor(loadMacMenu(path), 'walkSavedMenuDirectory')
+  if (!walk) return
+  if (typeof walk.value !== 'function') throw new Error('The saved menu directory checker is unavailable')
+  return walk.value as SavedMenuDirectoryWalk
 }
 
 /** Older bridges can use the checked TypeScript reader. A failed native read must fail closed. */

@@ -1,3 +1,4 @@
+import type { SavedMenuDirectoryWalk } from './user-raycast-owned-directory.ts'
 import { createUserRaycastCommandState, readUserRaycastCommandState } from './user-raycast-command-state.ts'
 import { snapshotUserRaycastCommandLaunch, type UserRaycastLaunchProps } from './user-raycast-launch.ts'
 import { userRaycastMenuButton, type UserRaycastMenuButton } from './user-raycast-menu.ts'
@@ -48,6 +49,6 @@ export function createUserRaycastMenuState(path: string, extensionId: string) {
   return createUserRaycastCommandState(path, extensionId, snapshot, 'menu')
 }
 
-export function readUserRaycastMenuState(path: string, extensionId: string): readonly UserRaycastSavedMenu[] {
-  return readUserRaycastCommandState(path, extensionId, snapshot, 'menu')
+export function readUserRaycastMenuState(path: string, extensionId: string, walk?: SavedMenuDirectoryWalk): readonly UserRaycastSavedMenu[] {
+  return readUserRaycastCommandState(path, extensionId, snapshot, 'menu', walk)
 }

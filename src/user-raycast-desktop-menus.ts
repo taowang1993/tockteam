@@ -1,4 +1,5 @@
 import { createUserRaycastDesktopMenu, type UserRaycastMenuOpen } from './user-raycast-desktop-menu.ts'
+import type { SavedMenuDirectoryWalk } from './user-raycast-owned-directory.ts'
 import type { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
 import { USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT, type UserRaycastSavedMenuBatchReader } from './user-raycast-bundle-files.ts'
 import type { UserRaycastMenuCommand } from './user-raycast-command-owner.ts'
@@ -19,6 +20,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
   catalog: UserRaycastInstallCatalog
   readDiscoveryBatch?: UserRaycastSavedMenuBatchReader
   readSavedMenuBatch?: UserRaycastSavedMenuBatchReader
+  getSavedMenuDirectoryWalk?: () => SavedMenuDirectoryWalk | undefined
   createNative: MenuOptions['createNative']
   icon: (bytes: Buffer) => Buffer
   open: (target: UserRaycastMenuCommand, saved: UserRaycastSavedMenu, opening: UserRaycastMenuOpen) => Promise<void>
@@ -157,7 +159,8 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
       if (options.readSavedMenuBatch) {
         // A superseding restore drains the prior native group before acquiring its slot.
         if (pendingRead) { await pendingRead; if (!current()) return false }
-        const prepared = options.catalog.prepareFinalSavedMenuSnapshots([...byInstallation.keys()], options.readSavedMenuBatch, current)
+        const walk = byInstallation.size > 1 ? options.getSavedMenuDirectoryWalk?.() : undefined
+        const prepared = options.catalog.prepareFinalSavedMenuSnapshots([...byInstallation.keys()], options.readSavedMenuBatch, current, walk)
         const finish = typeof prepared === 'function' ? prepared : await trackRead(prepared)
         if (!current()) return false
         valid = finish(visit)

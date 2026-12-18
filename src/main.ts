@@ -58,7 +58,7 @@ import { showUserRaycastMacFileDialog } from './user-raycast-file-picker-mac.ts'
 import { LAUNCHER_DISCOVERY_DEFAULTS } from './launcher-discovery-extensions.ts'
 import { colorPickerMenu } from './user-raycast-menu.ts'
 import { createUserRaycastDesktopMenus } from './user-raycast-desktop-menus.ts'
-import { canRegisterMacCommandShortcut, createUserRaycastMacMenu, readUserRaycastMacMenuBatch } from './user-raycast-mac-menu.ts'
+import { canRegisterMacCommandShortcut, createUserRaycastMacMenu, getMacSavedMenuDirectoryWalk, readUserRaycastMacMenuBatch } from './user-raycast-mac-menu.ts'
 import { createUserRaycastDesktopHud, type UserRaycastHudWindow } from './user-raycast-desktop-hud.ts'
 import { createUserRaycastDesktopAlerts, type UserRaycastAlertWindow } from './user-raycast-desktop-alert.ts'
 import { createUserRaycastDesktopWindowCloser } from './user-raycast-desktop-window.ts'
@@ -2754,7 +2754,10 @@ function initializeLauncher(): void {
     const readMacMenus = readUserRaycastMacMenuBatch.bind(null, menuNativePath)
     userRaycastDesktopMenu = createUserRaycastDesktopMenus({
       catalog: userRaycastCatalog,
-      ...(process.platform === 'darwin' ? { readDiscoveryBatch: readMacMenus } : {}),
+      ...(process.platform === 'darwin' ? {
+        readDiscoveryBatch: readMacMenus,
+        getSavedMenuDirectoryWalk: () => getMacSavedMenuDirectoryWalk(menuNativePath),
+      } : {}),
       readSavedMenuBatch: jobs => process.platform === 'darwin' ? readMacMenus(jobs) : undefined,
       createNative: (click, tracking) => createUserRaycastMacMenu(menuNativePath, click, tracking),
       icon: bytes => {

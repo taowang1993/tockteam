@@ -10,7 +10,7 @@ import { createUserRaycastMenuState, readUserRaycastMenuState, type UserRaycastM
 import { userRaycastRefreshInterval } from './user-raycast-refresh-policy.ts'
 import { snapshotUserRaycastArgumentDefinitions, snapshotUserRaycastCommandMetadata, type UserRaycastLaunchInfo, type UserRaycastRefreshSetting, type UserRaycastRefreshStatus } from './user-raycast-contract.ts'
 import { createUserRaycastStorage } from './user-raycast-storage.ts'
-import { canonicalSupportRoot, directoryIdentity, sameDirectory } from './user-raycast-owned-directory.ts'
+import { canonicalSupportRoot, directoryIdentity, sameDirectory, type SavedMenuDirectoryWalk } from './user-raycast-owned-directory.ts'
 import { prepareUserRaycastLaunch, UserRaycastCommandLaunchError, type UserRaycastLaunchInput, type UserRaycastLaunchProps } from './user-raycast-launch.ts'
 import { userRaycastOwnerOrAuthorName } from './user-raycast-environment.ts'
 import { createUserRaycastAlertChoices } from './user-raycast-alert-choices.ts'
@@ -378,11 +378,11 @@ export class UserRaycastInstall {
     if (!snapshot || !decision.enabled || decision.digest !== snapshot.candidate.digest) return Object.freeze([])
     return this.snapshotMenuRecords(snapshot)
   }
-  private snapshotMenuRecords(snapshot: InstallSnapshot<UserRaycastCandidateFiles>): readonly UserRaycastSavedMenu[] {
+  private snapshotMenuRecords(snapshot: InstallSnapshot<UserRaycastCandidateFiles>, walk?: SavedMenuDirectoryWalk): readonly UserRaycastSavedMenu[] {
     const { manifest, candidate } = snapshot
     const readDigest = () => snapshot.candidate.digest
     const path = this.menuStatePath(candidate.extensionId)
-    const records = path === undefined ? [] : readUserRaycastMenuState(path, candidate.extensionId)
+    const records = path === undefined ? [] : readUserRaycastMenuState(path, candidate.extensionId, walk)
     return Object.freeze(records.filter(entry => entry.digest === candidate.digest).map(entry => {
       const command = manifest.commands.find(item => item.name === entry.command)
       if (!command || describeCandidate(snapshot.files, entry.command, readDigest, manifest).mode !== 'menu-bar' || JSON.stringify(prepareUserRaycastLaunch(command, entry.launch)) !== JSON.stringify(entry.launch)) throw new Error('Saved menu command changed')
@@ -399,26 +399,26 @@ export class UserRaycastInstall {
     return installs.map((install, index) => install?.snapshotSavedMenu(() => bundles[index]))
   }
   /** Read bytes cooperatively, but keep trust and saved-state admission in the final caller's turn. */
-  static prepareSavedMenuSnapshots(installs: readonly (UserRaycastInstall | undefined)[], readBatch: UserRaycastSavedMenuBatchReader, isCurrent: () => boolean) {
+  static prepareSavedMenuSnapshots(installs: readonly (UserRaycastInstall | undefined)[], readBatch: UserRaycastSavedMenuBatchReader, isCurrent: () => boolean, walk?: SavedMenuDirectoryWalk) {
     const reads = prepareSavedMenuBundles(installs.map(install => install?.path('current')), readBatch, isCurrent)
     const bind = (finish: () => readonly (UserRaycastSavedMenuBundle | undefined)[]) => () => {
       const bundles = finish()
-      return installs.map((install, index) => install?.snapshotSavedMenu(() => bundles[index]))
+      return installs.map((install, index) => install?.snapshotSavedMenu(() => bundles[index], walk))
     }
     return typeof reads === 'function' ? bind(reads) : reads.then(bind)
   }
-  private snapshotSavedMenu(readBundle: () => UserRaycastSavedMenuBundle | undefined): UserRaycastSavedMenuSnapshot | undefined {
+  private snapshotSavedMenu(readBundle: () => UserRaycastSavedMenuBundle | undefined, walk?: SavedMenuDirectoryWalk): UserRaycastSavedMenuSnapshot | undefined {
     const snapshot = this.inspectSavedMenuSnapshot(readBundle), decision = this.readDecision()
     if (!snapshot || decision.digest !== snapshot.candidate.digest) return
     const identity = installationIdentity(snapshot)
     if (!decision.enabled) return Object.freeze({ ...identity, enabled: false, records: Object.freeze([]) })
     try {
-      const records = this.snapshotMenuRecords(snapshot)
+      const records = this.snapshotMenuRecords(snapshot, walk)
       const icon = records.some(record => record.button) ? Buffer.from(snapshot.files.get('icon.png')!) : undefined
       const readCurrentRecords = () => {
         const current = this.readDecision()
         if (!current.enabled || current.digest !== snapshot.candidate.digest || !snapshot.revisionsCurrent()) return
-        return this.snapshotMenuRecords(snapshot)
+        return this.snapshotMenuRecords(snapshot, walk)
       }
       return Object.freeze({ ...identity, enabled: true, records, readCurrentRecords, ...(icon ? { icon } : {}) })
     } catch (error) {

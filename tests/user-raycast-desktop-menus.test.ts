@@ -9,6 +9,7 @@ import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import type { UserRaycastMacMenuClick, UserRaycastMacMenuSnapshot, UserRaycastMacMenuTracking } from '../src/user-raycast-desktop-menu.ts'
 import { createUserRaycastDesktopMenus } from '../src/user-raycast-desktop-menus.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+import { canonicalSupportRoot } from '../src/user-raycast-owned-directory.ts'
 import type { UserRaycastOwner, UserRaycastMessage } from '../src/user-raycast-manager.ts'
 
 const button = (title: string) => ({ type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: { title, tooltip: 'Saved Help', icon: 'Circle' }, children: [] }] })
@@ -17,7 +18,7 @@ const liveTree = (title: string, eventId: string) => ({ type: 'root', props: {},
 ] }] })
 
 function fixture(t: TestContext, script = "throw Error('Cold menu restoration must not import command code')") {
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-desktop-menus-'))
+  const root = mkdtempSync(join(fs.realpathSync(tmpdir()), 'tockteam-desktop-menus-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const source = join(root, 'source'); mkdirSync(source)
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'menu-fixture', author: 'Fixture Author', title: 'Menu Fixture', commands: [
@@ -71,6 +72,31 @@ function roster(catalog: UserRaycastInstallCatalog, extras: Partial<Parameters<t
   }, icon: bytes => bytes, open: async (target, saved) => { opens.push({ install: target.install, command: target.command, digest: target.digest, saved }) },
   send: (_owner, event) => { sends.push(event) }, onTracking: (_owner, sessionId, open) => tracks.push([sessionId, open]), onError: error => errors.push(error), ...extras })
   return { menus, natives, opens, sends, errors, tracks }
+}
+
+for (const folder of ['catalog', 'member', 'state']) {
+  test(`a failed ${folder} directory check after the saved menu batch prevents publication`, async t => {
+    const first = await installed(t, { buttonTitle: 'Saved Menu' })
+    const second = await addInstalled(first.catalog, first.root, 'second-menu', 'Second')
+    const catalog = join(first.root, 'catalog'), member = join(catalog, first.id)
+    const refused = folder === 'catalog' ? catalog : folder === 'member' ? member : join(member, 'state')
+    let completed = false
+    const view = roster(first.catalog, {
+      readSavedMenuBatch(jobs) {
+        const results = jobs.map(job => batchOutput(job, [first, second]))
+        completed = true
+        return results
+      },
+      getSavedMenuDirectoryWalk: () => path => {
+        if (completed && path === refused) throw Error('Refused directory')
+        return Float64Array.from(canonicalSupportRoot(path).ancestors.flatMap(({ dev, ino }) => [dev, ino]))
+      },
+    })
+    t.after(() => view.menus.close())
+    await assert.rejects(view.menus.restore(), /Refused directory|Saved menu state is unavailable/)
+    assert.equal(completed, true)
+    assert.deepEqual(view.natives, [])
+  })
 }
 
 test('readSavedMenuBatch joins two restore snapshots before same-turn publication', async t => {
