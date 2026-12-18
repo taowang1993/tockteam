@@ -1,0 +1,1564 @@
+{
+  "rows": [
+    {
+      "mode": 9,
+      "validationGap": 92.97699999999895,
+      "drawGap": 92.97699999999895,
+      "breaksBeforeFirst": 0,
+      "before": 4.936166999999841,
+      "finish": 60.230915999998615,
+      "preparation": 2.5329170000004524,
+      "draw": 15.119791999999507,
+      "remainder": 10.157208000000537,
+      "firstButtonMs": 848.3890840000004,
+      "firstEightMs": 859.793334,
+      "firstNativeMs": 14.948876000000382,
+      "toFinishStart": 781.9097090000014,
+      "toFirstAfterCheck": 6.248459000000366,
+      "toLastAfterCheck": 429.68395899999996,
+      "throughLast": 1271.824584,
+      "restore": 1272.1350840000014,
+      "validationCpu": 60.029,
+      "publicationCpu": 376.333,
+      "updateCpu": 13.345,
+      "publish": 429.22070899999926,
+      "cpu": 698.182,
+      "peak": 99.13545899999917,
+      "fixed": 99.13545899999917,
+      "halfSecond": 52.53320800000074,
+      "crossing": 35.96537499999977,
+      "later": 52.53320800000074,
+      "settling": 9.351957999999286,
+      "tail": 52.53320800000074,
+      "peakCoversValidation": false,
+      "peakCoversFirstEight": false,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 99.13545899999917,
+      "groupGaps": [
+        92.97699999999895,
+        40.77900000000045,
+        90.25625000000036,
+        45.03862499999923,
+        50.84520800000064,
+        48.962125000000015,
+        99.13545899999917,
+        36.06733300000087
+      ],
+      "peakGroups": [
+        7
+      ],
+      "peakRangeMs": [
+        -125.99283399999877,
+        -26.857374999999593
+      ]
+    },
+    {
+      "mode": 10,
+      "validationGap": 66.56287499999962,
+      "drawGap": 35.38008300000001,
+      "breaksBeforeFirst": 1,
+      "before": 1.4886249999999563,
+      "finish": 60.61266700000033,
+      "preparation": 21.752082999999402,
+      "draw": 15.437582999999904,
+      "remainder": 2.6520000000000437,
+      "firstButtonMs": 744.8114589999996,
+      "firstEightMs": 756.3469999999998,
+      "firstNativeMs": 15.25246099999913,
+      "toFinishStart": 658.5446670000001,
+      "toFirstAfterCheck": 25.654124999999112,
+      "toLastAfterCheck": 405.2103329999991,
+      "throughLast": 1124.3676669999995,
+      "restore": 1124.6897500000005,
+      "validationCpu": 60.528,
+      "publicationCpu": 351.462,
+      "updateCpu": 13.528,
+      "publish": 404.72908299999926,
+      "cpu": 694.937,
+      "peak": 73.92300000000068,
+      "fixed": 73.92300000000068,
+      "halfSecond": 48.519750000001295,
+      "crossing": 73.92300000000068,
+      "later": 48.1859170000007,
+      "settling": 21.749250000000757,
+      "tail": 73.92300000000068,
+      "peakCoversValidation": false,
+      "peakCoversFirstEight": false,
+      "peakCrossesLast": true,
+      "largestLaterGroup": 73.92300000000068,
+      "groupGaps": [
+        35.38008300000001,
+        63.755709000000024,
+        51.163416000000325,
+        50.94791699999951,
+        65.12879200000043,
+        30.2203329999993,
+        30.563333000000057,
+        73.92300000000068
+      ],
+      "peakGroups": [
+        8
+      ],
+      "peakRangeMs": [
+        -73.58916700000009,
+        0.33383300000059535
+      ]
+    },
+    {
+      "mode": 10,
+      "validationGap": 65.18887499999983,
+      "drawGap": 34.582540999999765,
+      "breaksBeforeFirst": 1,
+      "before": 1.5077909999999974,
+      "finish": 61.132541999999376,
+      "preparation": 21.94208299999991,
+      "draw": 15.126709000000119,
+      "remainder": 0.062291000000186614,
+      "firstButtonMs": 765.8646249999993,
+      "firstEightMs": 777.0398749999995,
+      "firstNativeMs": 14.956834000002345,
+      "toFinishStart": 678.8385410000001,
+      "toFirstAfterCheck": 25.893541999999798,
+      "toLastAfterCheck": 402.91341699999975,
+      "throughLast": 1142.8844999999992,
+      "restore": 1143.2147080000004,
+      "validationCpu": 60.81,
+      "publicationCpu": 349.062,
+      "updateCpu": 13.345,
+      "publish": 402.41891699999906,
+      "cpu": 680.6210000000001,
+      "peak": 68.33529199999975,
+      "fixed": 68.33529199999975,
+      "halfSecond": 42.312832999999955,
+      "crossing": 54.244957999999315,
+      "later": 41.97016699999949,
+      "settling": 9.298208000000159,
+      "tail": 54.244957999999315,
+      "peakCoversValidation": false,
+      "peakCoversFirstEight": false,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 68.33529199999975,
+      "groupGaps": [
+        34.582540999999765,
+        32.852084000000104,
+        56.251500000000306,
+        48.16062500000044,
+        59.487082999999984,
+        68.33529199999975,
+        46.7934580000001,
+        54.244957999999315
+      ],
+      "peakGroups": [
+        6
+      ],
+      "peakRangeMs": [
+        -169.0310419999987,
+        -100.69574999999895
+      ]
+    },
+    {
+      "mode": 9,
+      "validationGap": 85.77250000000004,
+      "drawGap": 85.77250000000004,
+      "breaksBeforeFirst": 0,
+      "before": 1.5027079999999842,
+      "finish": 60.65754199999992,
+      "preparation": 4.306292000000212,
+      "draw": 15.545207999999548,
+      "remainder": 3.760750000000371,
+      "firstButtonMs": 725.0472499999996,
+      "firstEightMs": 736.6843749999998,
+      "firstNativeMs": 15.404999000000316,
+      "toFinishStart": 656.1753330000001,
+      "toFirstAfterCheck": 8.214374999999563,
+      "toLastAfterCheck": 393.89279199999964,
+      "throughLast": 1110.7256669999997,
+      "restore": 1111.0546249999998,
+      "validationCpu": 60.628,
+      "publicationCpu": 349.579,
+      "updateCpu": 13.642,
+      "publish": 393.4393339999997,
+      "cpu": 676.802,
+      "peak": 85.77250000000004,
+      "fixed": 85.77250000000004,
+      "halfSecond": 37.62595800000054,
+      "crossing": 33.192417000000205,
+      "later": 37.285125000000335,
+      "settling": 9.333957999999257,
+      "tail": 37.285125000000335,
+      "peakCoversValidation": true,
+      "peakCoversFirstEight": true,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 70.99708400000054,
+      "groupGaps": [
+        85.77250000000004,
+        64.1309169999995,
+        53.014125000000604,
+        56.7295409999997,
+        70.99708400000054,
+        67.96358299999883,
+        24.593708000000333,
+        33.192417000000205
+      ],
+      "peakGroups": [
+        1
+      ],
+      "peakRangeMs": [
+        -456.05304199999955,
+        -370.2805419999995
+      ]
+    },
+    {
+      "mode": 9,
+      "validationGap": 89.83474999999999,
+      "drawGap": 89.83474999999999,
+      "breaksBeforeFirst": 0,
+      "before": 7.248625000000175,
+      "finish": 60.84370899999976,
+      "preparation": 2.4660830000002534,
+      "draw": 15.488792000000103,
+      "remainder": 3.787540999999692,
+      "firstButtonMs": 719.0113330000004,
+      "firstEightMs": 730.5391250000002,
+      "firstNativeMs": 15.33808400000089,
+      "toFinishStart": 651.7405410000001,
+      "toFirstAfterCheck": 6.4270830000004935,
+      "toLastAfterCheck": 384.65966600000047,
+      "throughLast": 1097.2439160000004,
+      "restore": 1097.5770000000002,
+      "validationCpu": 60.792,
+      "publicationCpu": 338.067,
+      "updateCpu": 13.579,
+      "publish": 384.18837500000063,
+      "cpu": 703.207,
+      "peak": 89.83474999999999,
+      "fixed": 89.83474999999999,
+      "halfSecond": 15.691875000000437,
+      "crossing": 24.972499999999854,
+      "later": 15.691875000000437,
+      "settling": 17.643959000000905,
+      "tail": 24.972499999999854,
+      "peakCoversValidation": true,
+      "peakCoversFirstEight": true,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 80.42033400000037,
+      "groupGaps": [
+        89.83474999999999,
+        70.50287500000013,
+        67.26545900000019,
+        46.28087499999947,
+        42.12779099999989,
+        80.42033400000037,
+        32.63783300000068,
+        25.026416999999128
+      ],
+      "peakGroups": [
+        1
+      ],
+      "peakRangeMs": [
+        -452.7520000000004,
+        -362.9172500000004
+      ]
+    },
+    {
+      "mode": 10,
+      "validationGap": 66.22583299999951,
+      "drawGap": 34.092625000000226,
+      "breaksBeforeFirst": 1,
+      "before": 1.5200829999994312,
+      "finish": 60.554667000000336,
+      "preparation": 22.803165999999692,
+      "draw": 15.388042000000496,
+      "remainder": 0.05249999999978172,
+      "firstButtonMs": 746.7621660000004,
+      "firstEightMs": 758.1874580000003,
+      "firstNativeMs": 15.243209000001116,
+      "toFinishStart": 659.4415829999998,
+      "toFirstAfterCheck": 26.76591600000029,
+      "toLastAfterCheck": 433.09349999999995,
+      "throughLast": 1153.08975,
+      "restore": 1153.4062079999994,
+      "validationCpu": 60.497,
+      "publicationCpu": 372.289,
+      "updateCpu": 13.354,
+      "publish": 432.6112089999997,
+      "cpu": 691.664,
+      "peak": 89.70979199999965,
+      "fixed": 89.70979199999965,
+      "halfSecond": 25.21320899999955,
+      "crossing": 37.921957999998995,
+      "later": 25.21320899999955,
+      "settling": 9.312749999999141,
+      "tail": 37.921957999998995,
+      "peakCoversValidation": false,
+      "peakCoversFirstEight": false,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 89.70979199999965,
+      "groupGaps": [
+        34.092625000000226,
+        32.32474999999977,
+        66.05204200000026,
+        76.35058299999946,
+        35.881375000000844,
+        56.939000000000306,
+        89.70979199999965,
+        37.921957999998995
+      ],
+      "peakGroups": [
+        7
+      ],
+      "peakRangeMs": [
+        -127.30204199999935,
+        -37.592249999999694
+      ]
+    },
+    {
+      "mode": 10,
+      "validationGap": 71.28691700000036,
+      "drawGap": 34.87120799999957,
+      "breaksBeforeFirst": 1,
+      "before": 6.152250000000095,
+      "finish": 60.92787500000031,
+      "preparation": 22.69145799999933,
+      "draw": 16.318874999999935,
+      "remainder": 0.06766700000025594,
+      "firstButtonMs": 742.6269169999996,
+      "firstEightMs": 754.9991249999994,
+      "firstNativeMs": 16.15354099999786,
+      "toFinishStart": 655.0609169999998,
+      "toFirstAfterCheck": 26.63812499999949,
+      "toLastAfterCheck": 325.5242079999998,
+      "throughLast": 1041.513,
+      "restore": 1041.850125,
+      "validationCpu": 60.868,
+      "publicationCpu": 272.609,
+      "updateCpu": 14.421,
+      "publish": 325.06654100000014,
+      "cpu": 699.092,
+      "peak": 72.63729100000091,
+      "fixed": 72.63729100000091,
+      "halfSecond": 24.169083000000683,
+      "crossing": 31.47479200000089,
+      "later": 24.169083000000683,
+      "settling": 18.359334000000672,
+      "tail": 31.47479200000089,
+      "peakCoversValidation": false,
+      "peakCoversFirstEight": false,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 72.63729100000091,
+      "groupGaps": [
+        34.87120799999957,
+        31.90679199999977,
+        36.251791000000594,
+        51.4004589999995,
+        72.63729100000091,
+        30.51641699999891,
+        32.607332999999926,
+        31.47479200000089
+      ],
+      "peakGroups": [
+        5
+      ],
+      "peakRangeMs": [
+        -166.88716600000043,
+        -94.24987499999952
+      ]
+    },
+    {
+      "mode": 9,
+      "validationGap": 106.09975000000031,
+      "drawGap": 106.09975000000031,
+      "breaksBeforeFirst": 0,
+      "before": 4.879791000000296,
+      "finish": 81.07208399999945,
+      "preparation": 2.511416000000281,
+      "draw": 14.953959000000395,
+      "remainder": 2.682499999999891,
+      "firstButtonMs": 823.2577080000001,
+      "firstEightMs": 834.4115000000002,
+      "firstNativeMs": 14.81408300000021,
+      "toFinishStart": 735.874041,
+      "toFirstAfterCheck": 6.31158300000061,
+      "toLastAfterCheck": 392.2990829999999,
+      "throughLast": 1209.2452079999994,
+      "restore": 1209.5483749999994,
+      "validationCpu": 80.214,
+      "publicationCpu": 347.809,
+      "updateCpu": 12.943,
+      "publish": 391.8552499999996,
+      "cpu": 711.541,
+      "peak": 106.09975000000031,
+      "fixed": 106.09975000000031,
+      "halfSecond": 50.49762499999997,
+      "crossing": 33.921875,
+      "later": 50.18212499999936,
+      "settling": 9.314416999999594,
+      "tail": 50.18212499999936,
+      "peakCoversValidation": true,
+      "peakCoversFirstEight": true,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 83.32587500000045,
+      "groupGaps": [
+        106.09975000000031,
+        65.34779100000014,
+        83.32587500000045,
+        50.91849999999977,
+        26.487499999999272,
+        46.74512499999946,
+        65.72004200000083,
+        33.921875
+      ],
+      "peakGroups": [
+        1
+      ],
+      "peakRangeMs": [
+        -478.2509579999996,
+        -372.1512079999993
+      ]
+    },
+    {
+      "mode": 9,
+      "validationGap": 85.85504199999923,
+      "drawGap": 85.85504199999923,
+      "breaksBeforeFirst": 0,
+      "before": 1.4954170000000886,
+      "finish": 62.136708,
+      "preparation": 2.458666999998968,
+      "draw": 15.84454100000039,
+      "remainder": 3.9197089999997843,
+      "firstButtonMs": 723.6111660000006,
+      "firstEightMs": 735.534791,
+      "firstNativeMs": 15.708332999998674,
+      "toFinishStart": 655.0948750000007,
+      "toFirstAfterCheck": 6.379582999999911,
+      "toLastAfterCheck": 352.6057499999988,
+      "throughLast": 1069.8373329999995,
+      "restore": 1070.1632499999996,
+      "validationCpu": 60.964,
+      "publicationCpu": 295.422,
+      "updateCpu": 13.858,
+      "publish": 352.1314169999987,
+      "cpu": 722.765,
+      "peak": 98.44733300000007,
+      "fixed": 98.44733300000007,
+      "halfSecond": 23.606791999998677,
+      "crossing": 32.348542000001544,
+      "later": 23.606791999998677,
+      "settling": 16.84741700000086,
+      "tail": 32.348542000001544,
+      "peakCoversValidation": false,
+      "peakCoversFirstEight": false,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 98.44733300000007,
+      "groupGaps": [
+        85.85504199999923,
+        44.886708,
+        98.44733300000007,
+        66.78962499999943,
+        26.961709000001065,
+        31.128833000000668,
+        32.23570799999834,
+        32.40687500000058
+      ],
+      "peakGroups": [
+        3
+      ],
+      "peakRangeMs": [
+        -285.49612499999967,
+        -187.0487919999996
+      ]
+    },
+    {
+      "mode": 10,
+      "validationGap": 66.41875000000073,
+      "drawGap": 35.86383299999943,
+      "breaksBeforeFirst": 1,
+      "before": 1.4831659999999829,
+      "finish": 60.44729200000074,
+      "preparation": 21.935083000000304,
+      "draw": 15.752791999999317,
+      "remainder": 2.664249999999811,
+      "firstButtonMs": 743.1373329999997,
+      "firstEightMs": 755.0090829999999,
+      "firstNativeMs": 15.57362600000306,
+      "toFinishStart": 656.8739159999996,
+      "toFirstAfterCheck": 25.816124999999374,
+      "toLastAfterCheck": 417.10962499999914,
+      "throughLast": 1134.4308329999994,
+      "restore": 1134.7652499999995,
+      "validationCpu": 60.365,
+      "publicationCpu": 360.385,
+      "updateCpu": 14.021,
+      "publish": 416.6342079999995,
+      "cpu": 698.3779999999999,
+      "peak": 82.97158299999865,
+      "fixed": 82.97158299999865,
+      "halfSecond": 46.609375,
+      "crossing": 36.080541999999696,
+      "later": 46.2627080000002,
+      "settling": 9.324624999999287,
+      "tail": 46.2627080000002,
+      "peakCoversValidation": false,
+      "peakCoversFirstEight": false,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 82.97158299999865,
+      "groupGaps": [
+        35.86383299999943,
+        39.978791999999885,
+        28.173291000000972,
+        48.26112499999908,
+        74.91754200000105,
+        82.97158299999865,
+        66.72129200000018,
+        36.080541999999696
+      ],
+      "peakGroups": [
+        6
+      ],
+      "peakRangeMs": [
+        -185.42674999999872,
+        -102.45516700000007
+      ]
+    },
+    {
+      "mode": 10,
+      "validationGap": 86.60354199999983,
+      "drawGap": 40.505458000000544,
+      "breaksBeforeFirst": 1,
+      "before": 1.477958999999828,
+      "finish": 80.91133300000001,
+      "preparation": 25.333999999999833,
+      "draw": 15.47137500000008,
+      "remainder": 3.9143330000006245,
+      "firstButtonMs": 844.8706250000005,
+      "firstEightMs": 856.6766250000001,
+      "firstNativeMs": 15.276622999997926,
+      "toFinishStart": 734.9599170000001,
+      "toFirstAfterCheck": 28.999375000000327,
+      "toLastAfterCheck": 363.9202920000007,
+      "throughLast": 1179.7915420000008,
+      "restore": 1180.1055420000012,
+      "validationCpu": 79.894,
+      "publicationCpu": 306.9,
+      "updateCpu": 13.667,
+      "publish": 363.470542,
+      "cpu": 756.9860000000001,
+      "peak": 86.60354199999983,
+      "fixed": 86.60354199999983,
+      "halfSecond": 17.23420900000019,
+      "crossing": 35.244667000000845,
+      "later": 17.23420900000019,
+      "settling": 31.507041999999274,
+      "tail": 35.244667000000845,
+      "peakCoversValidation": true,
+      "peakCoversFirstEight": false,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 72.62358400000085,
+      "groupGaps": [
+        40.505458000000544,
+        37.50699999999961,
+        72.62358400000085,
+        69.02637499999946,
+        35.94591600000058,
+        34.96891699999833,
+        34.21087500000067,
+        35.244667000000845
+      ],
+      "peakGroups": [],
+      "peakRangeMs": [
+        -446.30958400000054,
+        -359.7060420000007
+      ]
+    },
+    {
+      "mode": 9,
+      "validationGap": 87.65929200000028,
+      "drawGap": 87.65929200000028,
+      "breaksBeforeFirst": 0,
+      "before": 4.886749999999665,
+      "finish": 59.6263340000005,
+      "preparation": 2.5230830000000424,
+      "draw": 15.269916999999623,
+      "remainder": 5.35320800000045,
+      "firstButtonMs": 720.3029589999996,
+      "firstEightMs": 731.8195839999998,
+      "firstNativeMs": 15.131709999998748,
+      "toFinishStart": 654.4002499999997,
+      "toFirstAfterCheck": 6.276374999999462,
+      "toLastAfterCheck": 394.0067909999998,
+      "throughLast": 1108.033375,
+      "restore": 1108.3446250000006,
+      "validationCpu": 59.455,
+      "publicationCpu": 356.464,
+      "updateCpu": 13.335,
+      "publish": 393.53829099999984,
+      "cpu": 710.61,
+      "peak": 87.65929200000028,
+      "fixed": 87.65929200000028,
+      "halfSecond": 52.6153749999994,
+      "crossing": 26.902874999999767,
+      "later": 52.53637499999968,
+      "settling": 9.355208000000857,
+      "tail": 52.53637499999968,
+      "peakCoversValidation": true,
+      "peakCoversFirstEight": true,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 75.05249999999978,
+      "groupGaps": [
+        87.65929200000028,
+        38.68024999999943,
+        50.98120800000106,
+        75.05249999999978,
+        74.69595899999877,
+        34.65858300000036,
+        71.29033300000083,
+        26.98187499999949
+      ],
+      "peakGroups": [
+        1
+      ],
+      "peakRangeMs": [
+        -458.51987499999996,
+        -370.8605829999997
+      ]
+    },
+    {
+      "mode": 9,
+      "validationGap": 89.94204200000058,
+      "drawGap": 89.94204200000058,
+      "breaksBeforeFirst": 0,
+      "before": 6.145000000000437,
+      "finish": 60.227999999999156,
+      "preparation": 2.5655420000002778,
+      "draw": 15.864917000000787,
+      "remainder": 5.138582999999926,
+      "firstButtonMs": 722.5036660000005,
+      "firstEightMs": 734.6626250000008,
+      "firstNativeMs": 15.717708000001949,
+      "toFinishStart": 656.0041660000006,
+      "toFirstAfterCheck": 6.271500000000742,
+      "toLastAfterCheck": 405.3567089999997,
+      "throughLast": 1121.5888749999995,
+      "restore": 1121.9162080000006,
+      "validationCpu": 60.173,
+      "publicationCpu": 359.558,
+      "updateCpu": 13.808,
+      "publish": 404.89479199999914,
+      "cpu": 713.567,
+      "peak": 89.94204200000058,
+      "fixed": 89.94204200000058,
+      "halfSecond": 52.62070800000038,
+      "crossing": 80.31837499999892,
+      "later": 50.550209000000905,
+      "settling": 9.62383299999965,
+      "tail": 80.31837499999892,
+      "peakCoversValidation": true,
+      "peakCoversFirstEight": true,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 83.37395800000013,
+      "groupGaps": [
+        89.94204200000058,
+        37.745874999998705,
+        51.17491700000028,
+        83.37395800000013,
+        76.52520800000093,
+        73.13479199999892,
+        32.13525000000118,
+        80.41716699999961
+      ],
+      "peakGroups": [
+        1
+      ],
+      "peakRangeMs": [
+        -471.7297089999993,
+        -381.7876669999987
+      ]
+    },
+    {
+      "mode": 10,
+      "validationGap": 89.83079199999975,
+      "drawGap": 40.28058299999975,
+      "breaksBeforeFirst": 1,
+      "before": 4.885124999999789,
+      "finish": 80.58337500000016,
+      "preparation": 25.300624999999854,
+      "draw": 15.123082999999497,
+      "remainder": 4.219167000000198,
+      "firstButtonMs": 854.9210420000009,
+      "firstEightMs": 866.390375,
+      "firstNativeMs": 14.953832000000148,
+      "toFinishStart": 745.3832920000004,
+      "toFirstAfterCheck": 28.954375000000255,
+      "toLastAfterCheck": 402.87979200000063,
+      "throughLast": 1228.8464590000012,
+      "restore": 1229.2190419999997,
+      "validationCpu": 79.863,
+      "publicationCpu": 355.62,
+      "updateCpu": 13.296,
+      "publish": 402.41191700000127,
+      "cpu": 722.2819999999999,
+      "peak": 89.83079199999975,
+      "fixed": 89.83079199999975,
+      "halfSecond": 39.24758400000064,
+      "crossing": 34.00824999999895,
+      "later": 39.24758400000064,
+      "settling": 9.370332999998936,
+      "tail": 39.24758400000064,
+      "peakCoversValidation": true,
+      "peakCoversFirstEight": false,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 76.81025000000045,
+      "groupGaps": [
+        40.28058299999975,
+        34.83195800000067,
+        53.92216699999972,
+        76.81025000000045,
+        42.10229199999958,
+        56.730750000000626,
+        68.98845799999981,
+        34.11029199999939
+      ],
+      "peakGroups": [],
+      "peakRangeMs": [
+        -488.3482920000006,
+        -398.51750000000084
+      ]
+    },
+    {
+      "mode": 10,
+      "validationGap": 70.01791700000012,
+      "drawGap": 35.04291599999942,
+      "breaksBeforeFirst": 1,
+      "before": 4.8909169999997175,
+      "finish": 60.991165999999794,
+      "preparation": 23.780750000000808,
+      "draw": 15.35741699999926,
+      "remainder": 0.040582999999969616,
+      "firstButtonMs": 740.9342500000012,
+      "firstEightMs": 752.4343330000002,
+      "firstNativeMs": 15.218709000002491,
+      "toFinishStart": 652.3050000000003,
+      "toFirstAfterCheck": 27.638084000001072,
+      "toLastAfterCheck": 397.59612500000094,
+      "throughLast": 1110.892291000001,
+      "restore": 1111.2266250000002,
+      "validationCpu": 60.707,
+      "publicationCpu": 350.207,
+      "updateCpu": 13.582,
+      "publish": 397.13495800000055,
+      "cpu": 697.786,
+      "peak": 77.3427499999998,
+      "fixed": 77.3427499999998,
+      "halfSecond": 24.01366600000074,
+      "crossing": 42.57391599999937,
+      "later": 24.01366600000074,
+      "settling": 17.00133299999834,
+      "tail": 42.57391599999937,
+      "peakCoversValidation": false,
+      "peakCoversFirstEight": false,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 77.3427499999998,
+      "groupGaps": [
+        35.04291599999942,
+        39.51270900000054,
+        53.058624999999665,
+        77.3427499999998,
+        39.5418750000008,
+        61.233290999998644,
+        45.50020900000163,
+        42.57391599999937
+      ],
+      "peakGroups": [
+        4
+      ],
+      "peakRangeMs": [
+        -265.8460410000007,
+        -188.5032910000009
+      ]
+    },
+    {
+      "mode": 9,
+      "validationGap": 83.08250000000044,
+      "drawGap": 83.08250000000044,
+      "breaksBeforeFirst": 0,
+      "before": 0.3322920000000522,
+      "finish": 60.358250000000226,
+      "preparation": 2.4606250000006185,
+      "draw": 15.130541999999878,
+      "remainder": 4.800790999999663,
+      "firstButtonMs": 725.9615830000002,
+      "firstEightMs": 737.1855420000002,
+      "firstNativeMs": 14.999041999999463,
+      "toFinishStart": 659.2361249999994,
+      "toFirstAfterCheck": 6.3672080000005735,
+      "toLastAfterCheck": 351.15791700000045,
+      "throughLast": 1070.7522920000001,
+      "restore": 1071.076833,
+      "validationCpu": 60.298,
+      "publicationCpu": 312.294,
+      "updateCpu": 13.332,
+      "publish": 350.70129200000065,
+      "cpu": 683.2099999999999,
+      "peak": 108.64008399999875,
+      "fixed": 108.74433399999907,
+      "halfSecond": 83.92399999999907,
+      "crossing": 108.64008399999875,
+      "later": 23.491416999999274,
+      "settling": 9.34558300000026,
+      "tail": 108.64008399999875,
+      "peakCoversValidation": false,
+      "peakCoversFirstEight": false,
+      "peakCrossesLast": true,
+      "largestLaterGroup": 108.74433399999907,
+      "groupGaps": [
+        83.08250000000044,
+        59.2290839999996,
+        60.51287500000035,
+        49.066915999999765,
+        27.589042000000518,
+        72.72299999999996,
+        34.92895800000042,
+        108.74433399999907
+      ],
+      "peakGroups": [
+        8
+      ],
+      "peakRangeMs": [
+        -24.716083999999682,
+        83.92399999999907
+      ]
+    },
+    {
+      "mode": 11,
+      "validationGap": 117.53608399999939,
+      "drawGap": 117.53608399999939,
+      "breaksBeforeFirst": 0,
+      "before": 0.3294999999998254,
+      "finish": 92.29391700000087,
+      "preparation": 2.8680420000000595,
+      "draw": 17.255874999998923,
+      "remainder": 4.788749999999709,
+      "firstButtonMs": 840.8745410000001,
+      "firstEightMs": 854.2974999999997,
+      "firstNativeMs": 17.030751000000237,
+      "toFinishStart": 741.8796659999998,
+      "toFirstAfterCheck": 6.700957999999446,
+      "toLastAfterCheck": 469.934874999999,
+      "throughLast": 1304.1084579999997,
+      "restore": 1304.486833,
+      "validationCpu": 89.599,
+      "publicationCpu": 416.579,
+      "updateCpu": 15.508,
+      "publish": 469.44266699999935,
+      "cpu": 823.094,
+      "peak": 117.53608399999939,
+      "fixed": 117.53608399999939,
+      "halfSecond": 46.008042000001296,
+      "crossing": 42.10675000000083,
+      "later": 45.616250000000946,
+      "settling": 9.289459000001443,
+      "tail": 45.616250000000946,
+      "peakCoversValidation": true,
+      "peakCoversFirstEight": true,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 87.91995900000074,
+      "groupGaps": [
+        117.53608399999939,
+        45.25275000000147,
+        71.80033299999923,
+        71.75250000000051,
+        86.90908299999865,
+        87.91995900000074,
+        39.67262499999924,
+        42.10675000000083
+      ],
+      "peakGroups": [
+        1
+      ],
+      "peakRangeMs": [
+        -562.5582919999997,
+        -445.0222080000003
+      ],
+      "parts": {
+        "other": {
+          "ms": 0.1180079999849113,
+          "calls": 1,
+          "opens": 0
+        },
+        "bundles": {
+          "ms": 0.0966650000136724,
+          "calls": 1,
+          "opens": 0
+        },
+        "native": {
+          "ms": 11.746792000001733,
+          "calls": 8,
+          "opens": 0
+        },
+        "selection": {
+          "ms": 1.6149999999961437,
+          "calls": 64,
+          "opens": 0
+        },
+        "bundleDirectories": {
+          "ms": 0.21370999998907791,
+          "calls": 64,
+          "opens": 0
+        },
+        "install": {
+          "ms": 0.378363999989233,
+          "calls": 64,
+          "opens": 0
+        },
+        "candidate": {
+          "ms": 3.4161299999996118,
+          "calls": 64,
+          "opens": 0
+        },
+        "trust": {
+          "ms": 2.1926280000116094,
+          "calls": 64,
+          "opens": 0
+        },
+        "state": {
+          "ms": 3.491206000011516,
+          "calls": 64,
+          "opens": 0
+        },
+        "before": {
+          "ms": 0.41553799999201146,
+          "calls": 64,
+          "opens": 0
+        },
+        "nativeWalk": {
+          "ms": 46.661084999987,
+          "calls": 257,
+          "opens": 0
+        },
+        "realpath": {
+          "ms": 6.843030999998518,
+          "calls": 257,
+          "opens": 0
+        },
+        "leaf": {
+          "ms": 5.278204000000187,
+          "calls": 257,
+          "opens": 257
+        },
+        "stateFile": {
+          "ms": 1.592330999998012,
+          "calls": 64,
+          "opens": 0
+        },
+        "after": {
+          "ms": 0.38259099999231694,
+          "calls": 64,
+          "opens": 0
+        },
+        "catalog": {
+          "ms": 0.817248000015752,
+          "calls": 64,
+          "opens": 0
+        },
+        "basePath": {
+          "ms": 0.30775800002084,
+          "calls": 65,
+          "opens": 0
+        },
+        "baseFile": {
+          "ms": 1.5697499999896536,
+          "calls": 65,
+          "opens": 0
+        },
+        "baseIdentity": {
+          "ms": 1.2613320000054955,
+          "calls": 65,
+          "opens": 65
+        },
+        "memberPath": {
+          "ms": 0.3464220000059868,
+          "calls": 64,
+          "opens": 0
+        },
+        "memberFile": {
+          "ms": 1.8798709999955463,
+          "calls": 64,
+          "opens": 0
+        },
+        "memberIdentity": {
+          "ms": 1.314961999998559,
+          "calls": 64,
+          "opens": 64
+        },
+        "visit": {
+          "ms": 0.3552910000034899,
+          "calls": 64,
+          "opens": 0
+        }
+      },
+      "opens": 386,
+      "unique": 129
+    },
+    {
+      "mode": 11,
+      "validationGap": 89.62724999999955,
+      "drawGap": 89.62724999999955,
+      "breaksBeforeFirst": 0,
+      "before": 4.909541999999419,
+      "finish": 61.74591599999985,
+      "preparation": 2.551042000000052,
+      "draw": 15.680458000000726,
+      "remainder": 4.740291999999499,
+      "firstButtonMs": 721.6757079999998,
+      "firstEightMs": 733.527916,
+      "firstNativeMs": 15.516874999999345,
+      "toFinishStart": 653.5504999999994,
+      "toFirstAfterCheck": 6.379292000000532,
+      "toLastAfterCheck": 452.3533750000006,
+      "throughLast": 1167.6497909999998,
+      "restore": 1167.986832999999,
+      "validationCpu": 61.388,
+      "publicationCpu": 378.881,
+      "updateCpu": 13.675,
+      "publish": 451.89166600000044,
+      "cpu": 668.701,
+      "peak": 123.53104200000053,
+      "fixed": 123.53104200000053,
+      "halfSecond": 42.882292000000234,
+      "crossing": 70.39987500000097,
+      "later": 42.53362500000003,
+      "settling": 9.368291999999201,
+      "tail": 70.39987500000097,
+      "peakCoversValidation": false,
+      "peakCoversFirstEight": false,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 123.53104200000053,
+      "groupGaps": [
+        89.62724999999955,
+        123.53104200000053,
+        49.57787499999995,
+        64.53570800000034,
+        25.762541999998575,
+        59.62516600000163,
+        36.29804199999853,
+        70.39987500000097
+      ],
+      "peakGroups": [
+        2
+      ],
+      "peakRangeMs": [
+        -429.3815830000003,
+        -305.8505409999998
+      ],
+      "parts": {
+        "other": {
+          "ms": 0.0961589999978969,
+          "calls": 1,
+          "opens": 0
+        },
+        "bundles": {
+          "ms": 0.08992099999522907,
+          "calls": 1,
+          "opens": 0
+        },
+        "native": {
+          "ms": 5.681289999998626,
+          "calls": 8,
+          "opens": 0
+        },
+        "selection": {
+          "ms": 1.484205000005204,
+          "calls": 64,
+          "opens": 0
+        },
+        "bundleDirectories": {
+          "ms": 0.16391700000076526,
+          "calls": 64,
+          "opens": 0
+        },
+        "install": {
+          "ms": 0.34450699999888457,
+          "calls": 64,
+          "opens": 0
+        },
+        "candidate": {
+          "ms": 2.875918000000638,
+          "calls": 64,
+          "opens": 0
+        },
+        "trust": {
+          "ms": 1.6622880000031728,
+          "calls": 64,
+          "opens": 0
+        },
+        "state": {
+          "ms": 2.6703330000027563,
+          "calls": 64,
+          "opens": 0
+        },
+        "before": {
+          "ms": 0.3474169999917649,
+          "calls": 64,
+          "opens": 0
+        },
+        "nativeWalk": {
+          "ms": 31.48367299999518,
+          "calls": 257,
+          "opens": 0
+        },
+        "realpath": {
+          "ms": 4.095375000008971,
+          "calls": 257,
+          "opens": 0
+        },
+        "leaf": {
+          "ms": 3.7027939999979935,
+          "calls": 257,
+          "opens": 257
+        },
+        "stateFile": {
+          "ms": 1.2300349999995888,
+          "calls": 64,
+          "opens": 0
+        },
+        "after": {
+          "ms": 0.32804399999804446,
+          "calls": 64,
+          "opens": 0
+        },
+        "catalog": {
+          "ms": 0.5104180000098495,
+          "calls": 64,
+          "opens": 0
+        },
+        "basePath": {
+          "ms": 0.26841000000240456,
+          "calls": 65,
+          "opens": 0
+        },
+        "baseFile": {
+          "ms": 1.030044999997699,
+          "calls": 65,
+          "opens": 0
+        },
+        "baseIdentity": {
+          "ms": 0.8020809999952689,
+          "calls": 65,
+          "opens": 65
+        },
+        "memberPath": {
+          "ms": 0.32232999999996537,
+          "calls": 64,
+          "opens": 0
+        },
+        "memberFile": {
+          "ms": 1.3469220000015412,
+          "calls": 64,
+          "opens": 0
+        },
+        "memberIdentity": {
+          "ms": 0.9315000000024156,
+          "calls": 64,
+          "opens": 64
+        },
+        "visit": {
+          "ms": 0.2783339999959935,
+          "calls": 64,
+          "opens": 0
+        }
+      },
+      "opens": 386,
+      "unique": 129
+    },
+    {
+      "mode": 11,
+      "validationGap": 86.35699999999997,
+      "drawGap": 86.35699999999997,
+      "breaksBeforeFirst": 0,
+      "before": 1.4753330000003189,
+      "finish": 61.38420799999949,
+      "preparation": 2.525749999999789,
+      "draw": 15.554459000000861,
+      "remainder": 5.4172499999995125,
+      "firstButtonMs": 729.2539579999993,
+      "firstEightMs": 741.0055000000002,
+      "firstNativeMs": 15.41358400000172,
+      "toFinishStart": 661.5410830000001,
+      "toFirstAfterCheck": 6.3286669999997684,
+      "toLastAfterCheck": 335.89787499999966,
+      "throughLast": 1058.8231659999992,
+      "restore": 1059.1331249999994,
+      "validationCpu": 61.353,
+      "publicationCpu": 290.454,
+      "updateCpu": 13.491,
+      "publish": 335.4391659999992,
+      "cpu": 676.607,
+      "peak": 86.35699999999997,
+      "fixed": 86.35699999999997,
+      "halfSecond": 36.664583999998285,
+      "crossing": 31.78862499999923,
+      "later": 36.664583999998285,
+      "settling": 24.120582999999897,
+      "tail": 36.664583999998285,
+      "peakCoversValidation": true,
+      "peakCoversFirstEight": true,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 61.32304199999999,
+      "groupGaps": [
+        86.35699999999997,
+        54.35804100000041,
+        53.68424999999934,
+        61.32304199999999,
+        56.98229199999969,
+        26.784458000000086,
+        29.68158300000141,
+        31.841833999998926
+      ],
+      "peakGroups": [
+        1
+      ],
+      "peakRangeMs": [
+        -398.75741599999947,
+        -312.4004159999995
+      ],
+      "parts": {
+        "other": {
+          "ms": 0.09003999999549706,
+          "calls": 1,
+          "opens": 0
+        },
+        "bundles": {
+          "ms": 0.08724100000199542,
+          "calls": 1,
+          "opens": 0
+        },
+        "native": {
+          "ms": 5.281081999998605,
+          "calls": 8,
+          "opens": 0
+        },
+        "selection": {
+          "ms": 1.2536330000020826,
+          "calls": 64,
+          "opens": 0
+        },
+        "bundleDirectories": {
+          "ms": 0.15904399999726593,
+          "calls": 64,
+          "opens": 0
+        },
+        "install": {
+          "ms": 0.3204960000093706,
+          "calls": 64,
+          "opens": 0
+        },
+        "candidate": {
+          "ms": 2.91808900000251,
+          "calls": 64,
+          "opens": 0
+        },
+        "trust": {
+          "ms": 1.5864599999958955,
+          "calls": 64,
+          "opens": 0
+        },
+        "state": {
+          "ms": 2.6777160000046933,
+          "calls": 64,
+          "opens": 0
+        },
+        "before": {
+          "ms": 0.34707999999864114,
+          "calls": 64,
+          "opens": 0
+        },
+        "nativeWalk": {
+          "ms": 31.73262999999406,
+          "calls": 257,
+          "opens": 0
+        },
+        "realpath": {
+          "ms": 4.084579999991547,
+          "calls": 257,
+          "opens": 0
+        },
+        "leaf": {
+          "ms": 3.7021600000016406,
+          "calls": 257,
+          "opens": 257
+        },
+        "stateFile": {
+          "ms": 1.1852079999953276,
+          "calls": 64,
+          "opens": 0
+        },
+        "after": {
+          "ms": 0.3259570000018357,
+          "calls": 64,
+          "opens": 0
+        },
+        "catalog": {
+          "ms": 0.5334909999974116,
+          "calls": 64,
+          "opens": 0
+        },
+        "basePath": {
+          "ms": 0.27237000000241096,
+          "calls": 65,
+          "opens": 0
+        },
+        "baseFile": {
+          "ms": 1.0630389999996623,
+          "calls": 65,
+          "opens": 0
+        },
+        "baseIdentity": {
+          "ms": 0.8201680000011038,
+          "calls": 65,
+          "opens": 65
+        },
+        "memberPath": {
+          "ms": 0.3197220000092784,
+          "calls": 64,
+          "opens": 0
+        },
+        "memberFile": {
+          "ms": 1.4237929999999324,
+          "calls": 64,
+          "opens": 0
+        },
+        "memberIdentity": {
+          "ms": 0.9222909999971307,
+          "calls": 64,
+          "opens": 64
+        },
+        "visit": {
+          "ms": 0.2779180000015913,
+          "calls": 64,
+          "opens": 0
+        }
+      },
+      "opens": 386,
+      "unique": 129
+    },
+    {
+      "mode": 11,
+      "validationGap": 107.27070800000001,
+      "drawGap": 107.27070800000001,
+      "breaksBeforeFirst": 0,
+      "before": 8.344458000000486,
+      "finish": 81.41920899999968,
+      "preparation": 2.7205000000003565,
+      "draw": 14.698457999999846,
+      "remainder": 0.0880829999996422,
+      "firstButtonMs": 829.8313340000004,
+      "firstEightMs": 840.6124170000003,
+      "firstNativeMs": 14.53637400000116,
+      "toFinishStart": 741.7742500000004,
+      "toFirstAfterCheck": 6.637875000000349,
+      "toLastAfterCheck": 448.7697079999998,
+      "throughLast": 1271.9631669999999,
+      "restore": 1272.2829999999994,
+      "validationCpu": 80.684,
+      "publicationCpu": 397.846,
+      "updateCpu": 12.945,
+      "publish": 448.3009999999995,
+      "cpu": 738.5980000000001,
+      "peak": 107.27070800000001,
+      "fixed": 107.27070800000001,
+      "halfSecond": 44.23241699999926,
+      "crossing": 76.60733400000026,
+      "later": 43.90074999999888,
+      "settling": 9.309583000000202,
+      "tail": 76.60733400000026,
+      "peakCoversValidation": true,
+      "peakCoversFirstEight": true,
+      "peakCrossesLast": false,
+      "largestLaterGroup": 100.13445799999863,
+      "groupGaps": [
+        107.27070800000001,
+        35.00324999999975,
+        74.33741699999973,
+        47.92754200000127,
+        100.13445799999863,
+        63.44883300000038,
+        34.13550000000032,
+        76.60733400000026
+      ],
+      "peakGroups": [
+        1
+      ],
+      "peakRangeMs": [
+        -538.533375,
+        -431.26266699999996
+      ],
+      "parts": {
+        "other": {
+          "ms": 0.10749899999882473,
+          "calls": 1,
+          "opens": 0
+        },
+        "bundles": {
+          "ms": 0.09745899999688845,
+          "calls": 1,
+          "opens": 0
+        },
+        "native": {
+          "ms": 9.996626000000106,
+          "calls": 8,
+          "opens": 0
+        },
+        "selection": {
+          "ms": 1.6085810000013225,
+          "calls": 64,
+          "opens": 0
+        },
+        "bundleDirectories": {
+          "ms": 0.21104200000172568,
+          "calls": 64,
+          "opens": 0
+        },
+        "install": {
+          "ms": 0.3368749999999636,
+          "calls": 64,
+          "opens": 0
+        },
+        "candidate": {
+          "ms": 2.778086000002986,
+          "calls": 64,
+          "opens": 0
+        },
+        "trust": {
+          "ms": 1.8878780000022743,
+          "calls": 64,
+          "opens": 0
+        },
+        "state": {
+          "ms": 2.8934149999986403,
+          "calls": 64,
+          "opens": 0
+        },
+        "before": {
+          "ms": 0.3461689999967348,
+          "calls": 64,
+          "opens": 0
+        },
+        "nativeWalk": {
+          "ms": 41.914035000000695,
+          "calls": 257,
+          "opens": 0
+        },
+        "realpath": {
+          "ms": 6.232953999984602,
+          "calls": 257,
+          "opens": 0
+        },
+        "leaf": {
+          "ms": 4.699797000002945,
+          "calls": 257,
+          "opens": 257
+        },
+        "stateFile": {
+          "ms": 1.426833999997143,
+          "calls": 64,
+          "opens": 0
+        },
+        "after": {
+          "ms": 0.3216339999971751,
+          "calls": 64,
+          "opens": 0
+        },
+        "catalog": {
+          "ms": 0.6118830000059461,
+          "calls": 64,
+          "opens": 0
+        },
+        "basePath": {
+          "ms": 0.2523710000077699,
+          "calls": 65,
+          "opens": 0
+        },
+        "baseFile": {
+          "ms": 1.252953999996862,
+          "calls": 65,
+          "opens": 0
+        },
+        "baseIdentity": {
+          "ms": 1.0662879999972574,
+          "calls": 65,
+          "opens": 65
+        },
+        "memberPath": {
+          "ms": 0.2956700000095225,
+          "calls": 64,
+          "opens": 0
+        },
+        "memberFile": {
+          "ms": 1.6166630000016085,
+          "calls": 64,
+          "opens": 0
+        },
+        "memberIdentity": {
+          "ms": 1.1963309999946432,
+          "calls": 64,
+          "opens": 64
+        },
+        "visit": {
+          "ms": 0.2681650000040463,
+          "calls": 64,
+          "opens": 0
+        }
+      },
+      "opens": 386,
+      "unique": 129
+    }
+  ],
+  "earlierProfiles": [
+    {
+      "trial": 18,
+      "validation": {
+        "samples": 97,
+        "walk": 47,
+        "graphics": 0
+      },
+      "drawing": {
+        "samples": 13,
+        "walk": 0,
+        "graphics": 9
+      },
+      "interiorValidation": {
+        "samples": 95,
+        "walk": 47,
+        "graphics": 0
+      },
+      "interiorDrawing": {
+        "samples": 12,
+        "walk": 0,
+        "graphics": 9
+      }
+    },
+    {
+      "trial": 19,
+      "validation": {
+        "samples": 59,
+        "walk": 30,
+        "graphics": 0
+      },
+      "drawing": {
+        "samples": 17,
+        "walk": 0,
+        "graphics": 12
+      },
+      "interiorValidation": {
+        "samples": 58,
+        "walk": 30,
+        "graphics": 0
+      },
+      "interiorDrawing": {
+        "samples": 15,
+        "walk": 0,
+        "graphics": 12
+      }
+    }
+  ]
+}
