@@ -1,18 +1,23 @@
 """Recheck the December 18 launcher records with local Git and Python 3.10+.
 
 Run this file with python3 -I -B, optionally adding --gallery DIRECTORY for
-the offline export. This reads the recorded revision, even on a newer checkout.
+the offline export. Both the original and the relocated gallery are supported.
+This reads the recorded revision, even on a newer checkout.
 It does not launch the app, rerun any tests, fetch history or certify a release.
 """
 import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
+from urllib.parse import quote
 
 
 REPORT = "b93c30a1e2ad13848df942f5b9f1901d5a049f98"
+GALLERY_MOVE = "119f12c258201b73442a2604c351b2a924c288bf"
+GALLERY_PATH = ".agents/uiux/tocklauncher/tocklauncher.html"
 FOLDER = ".beads/reports/2026-12-18-raycast-overnight"
 FILES = ("report.md", "checks.json", "compatibility.json", "follow-up.json",
          "ledger.json", "linux.tap", "result.json", "screenshots.json",
@@ -131,6 +136,32 @@ def check_archive(folder, repo):
     return docs["result"]
 
 
+def gallery_images(folder, repo, visual):
+    page = folder / "tocklauncher.html"
+    if (folder / "preview.png").exists():
+        verified(page, visual["htmlSha256"])
+        verified(folder / "preview.png", visual["previewSha256"])
+        return folder / "screenshots"
+
+    # Authenticate the archived page independently of subsequent gallery UI changes.
+    (_, original), = git_files(repo, GALLERY_MOVE, [GALLERY_PATH])
+    require(digest(original) == visual["htmlSha256"], "Original gallery mismatch")
+    destination = repo / GALLERY_PATH
+    (_, current), = git_files(repo, "HEAD", [GALLERY_PATH])
+    verified(destination, digest(current))
+    link = quote(os.path.relpath(destination, folder.resolve()))
+    redirect = f"""<!doctype html>
+<meta charset="utf-8">
+<title>TockLauncher · Visual Review</title>
+<a href="{link}">Open the Gallery</a>
+<script>location.replace(document.links[0].href + location.search + location.hash)</script>
+"""
+    verified(page, digest(redirect.encode()))
+    images = destination.parent / "screenshots"
+    verified(images / "preview.png", visual["previewSha256"])
+    return images
+
+
 def check_gallery(folder, archive):
     for name in FILES:
         if name != "report.md":
@@ -147,8 +178,7 @@ def check_gallery(folder, archive):
     visual = json.loads((folder / "screenshots.json").read_bytes())
     receipt = json.loads((folder / "verification.json").read_bytes())
     verified(folder / "compatibility.html", receipt["compatibilityPage"]["sha256"])
-    verified(folder / "tocklauncher.html", visual["htmlSha256"])
-    verified(folder / "preview.png", visual["previewSha256"])
+    screenshot_dir = gallery_images(folder, archive.parents[2], visual)
     gallery = json.loads(verified(folder / "gallery.json", visual["galleryIndexSha256"]))
     images = {}
     for rows, hashes in [(gallery["rows"], visual["currentHashes"]),
@@ -160,7 +190,7 @@ def check_gallery(folder, archive):
                     f"Invalid or conflicting image {name}")
     require(len(images) == 594 and len(gallery["rows"]) == 306, "Wrong number of screenshots")
     for name, sha in images.items():
-        verified(folder / "screenshots" / name, sha)
+        verified(screenshot_dir / name, sha)
     return len(images)
 
 
