@@ -1,0 +1,493 @@
+{
+  "compact": [
+    {
+      "early": {
+        "commit": 16,
+        "drawing": 24,
+        "image": 14,
+        "newReplica": 7,
+        "other": 5,
+        "timer": 1,
+        "title": 5,
+        "total": 110
+      },
+      "firstCpuMs": 108.278,
+      "firstMs": 123.05012500000157,
+      "late": {
+        "commit": 13,
+        "drawing": 41,
+        "image": 16,
+        "newReplica": 15,
+        "other": 10,
+        "settings": 7,
+        "timer": 6,
+        "title": 15,
+        "total": 191
+      },
+      "laterCpuMs": 191.03999999999996,
+      "mode": "control"
+    },
+    {
+      "early": {
+        "commit": 3,
+        "drawing": 3,
+        "other": 3,
+        "total": 75
+      },
+      "firstCpuMs": 70.529,
+      "firstMs": 80.73870800000077,
+      "late": {
+        "commit": 3,
+        "drawing": 12,
+        "newReplica": 4,
+        "other": 12,
+        "settings": 5,
+        "total": 179
+      },
+      "laterCpuMs": 177.217,
+      "mode": "blank"
+    },
+    {
+      "early": {
+        "commit": 1,
+        "drawing": 2,
+        "other": 2,
+        "timer": 1,
+        "total": 54
+      },
+      "firstCpuMs": 53.305,
+      "firstMs": 59.861417000000074,
+      "late": {
+        "commit": 8,
+        "drawing": 21,
+        "newReplica": 8,
+        "other": 21,
+        "settings": 4,
+        "timer": 1,
+        "total": 215
+      },
+      "laterCpuMs": 208.49200000000002,
+      "mode": "blank"
+    },
+    {
+      "early": {
+        "commit": 20,
+        "drawing": 33,
+        "image": 12,
+        "newReplica": 7,
+        "other": 13,
+        "timer": 6,
+        "title": 8,
+        "total": 110
+      },
+      "firstCpuMs": 112.288,
+      "firstMs": 160.8851250000007,
+      "late": {
+        "commit": 6,
+        "drawing": 31,
+        "image": 16,
+        "newReplica": 15,
+        "other": 11,
+        "settings": 6,
+        "timer": 4,
+        "title": 4,
+        "total": 184
+      },
+      "laterCpuMs": 188.22199999999998,
+      "mode": "control"
+    }
+  ],
+  "pairs": {
+    "content-control": [
+      {
+        "cpuDeltaMs": 94.49200000000002,
+        "gapDeltaMs": 21.383459000000585,
+        "passes": {
+          "blank": {
+            "cpuMs": 186.954,
+            "gapMs": 89.39912499999991,
+            "number": 2
+          },
+          "control": {
+            "cpuMs": 281.446,
+            "gapMs": 110.7825840000005,
+            "number": 1
+          }
+        }
+      },
+      {
+        "cpuDeltaMs": 78.98299999999998,
+        "gapDeltaMs": 123.72858300000007,
+        "passes": {
+          "blank": {
+            "cpuMs": 221.547,
+            "gapMs": 45.27649999999994,
+            "number": 3
+          },
+          "control": {
+            "cpuMs": 300.53,
+            "gapMs": 169.005083,
+            "number": 4
+          }
+        }
+      },
+      {
+        "cpuDeltaMs": 63.98400000000004,
+        "gapDeltaMs": 89.01116600000023,
+        "passes": {
+          "blank": {
+            "cpuMs": 246.539,
+            "gapMs": 99.19804199999999,
+            "number": 5
+          },
+          "control": {
+            "cpuMs": 310.523,
+            "gapMs": 188.20920800000022,
+            "number": 6
+          }
+        }
+      },
+      {
+        "cpuDeltaMs": 43.58699999999999,
+        "gapDeltaMs": 90.01424900000166,
+        "passes": {
+          "blank": {
+            "cpuMs": 266.176,
+            "gapMs": 107.71558399999958,
+            "number": 8
+          },
+          "control": {
+            "cpuMs": 309.763,
+            "gapMs": 197.72983300000124,
+            "number": 7
+          }
+        }
+      }
+    ],
+    "four-arm": [
+      {
+        "cpuDeltaMs": 54.73000000000002,
+        "gapDeltaMs": 15.36212499999965,
+        "passes": {
+          "blank": {
+            "cpuMs": 236.207,
+            "gapMs": 87.52766700000029,
+            "number": 3
+          },
+          "control": {
+            "cpuMs": 290.937,
+            "gapMs": 102.88979199999994,
+            "number": 1
+          },
+          "image-only": {
+            "cpuMs": 270.425,
+            "gapMs": 112.48070899999948,
+            "number": 4
+          },
+          "title-only": {
+            "cpuMs": 255.508,
+            "gapMs": 132.45175000000017,
+            "number": 2
+          }
+        }
+      },
+      {
+        "cpuDeltaMs": -72.14699999999999,
+        "gapDeltaMs": 57.55525000000125,
+        "passes": {
+          "blank": {
+            "cpuMs": 245.882,
+            "gapMs": 37.6272089999984,
+            "number": 8
+          },
+          "control": {
+            "cpuMs": 173.735,
+            "gapMs": 95.18245899999965,
+            "number": 7
+          },
+          "image-only": {
+            "cpuMs": 276.881,
+            "gapMs": 110.05616699999882,
+            "number": 6
+          },
+          "title-only": {
+            "cpuMs": 263.36,
+            "gapMs": 92.95583299999998,
+            "number": 5
+          }
+        }
+      },
+      {
+        "cpuDeltaMs": 51.32499999999999,
+        "gapDeltaMs": 144.19029199999932,
+        "passes": {
+          "blank": {
+            "cpuMs": 285.559,
+            "gapMs": 86.25395800000115,
+            "number": 10
+          },
+          "control": {
+            "cpuMs": 336.884,
+            "gapMs": 230.44425000000047,
+            "number": 12
+          },
+          "image-only": {
+            "cpuMs": 270.939,
+            "gapMs": 83.61354200000278,
+            "number": 9
+          },
+          "title-only": {
+            "cpuMs": 306.154,
+            "gapMs": 173.44595800000025,
+            "number": 11
+          }
+        }
+      },
+      {
+        "cpuDeltaMs": 52.490999999999985,
+        "gapDeltaMs": 136.10433299999568,
+        "passes": {
+          "blank": {
+            "cpuMs": 267.701,
+            "gapMs": 156.93154200000208,
+            "number": 13
+          },
+          "control": {
+            "cpuMs": 320.192,
+            "gapMs": 293.03587499999776,
+            "number": 14
+          },
+          "image-only": {
+            "cpuMs": 66.584,
+            "gapMs": 52.86891699999978,
+            "number": 15
+          },
+          "title-only": {
+            "cpuMs": 296.38,
+            "gapMs": 156.1514160000006,
+            "number": 16
+          }
+        }
+      }
+    ],
+    "scene-attribution": [
+      {
+        "cpuDeltaMs": 51.571999999999974,
+        "gapDeltaMs": 42.3114170000008,
+        "passes": {
+          "blank": {
+            "cpuMs": 247.746,
+            "gapMs": 80.73870800000077,
+            "number": 2
+          },
+          "control": {
+            "cpuMs": 299.318,
+            "gapMs": 123.05012500000157,
+            "number": 1
+          }
+        }
+      },
+      {
+        "cpuDeltaMs": 38.712999999999965,
+        "gapDeltaMs": 101.02370800000062,
+        "passes": {
+          "blank": {
+            "cpuMs": 261.797,
+            "gapMs": 59.861417000000074,
+            "number": 3
+          },
+          "control": {
+            "cpuMs": 300.51,
+            "gapMs": 160.8851250000007,
+            "number": 4
+          }
+        }
+      }
+    ]
+  },
+  "signed": {
+    "gapSamples": {
+      "0": {
+        "appKitConstraintLayout": 0,
+        "appKitStatusItem": 20,
+        "connectStatusItemScene": 95,
+        "coreAnimationCommit": 146,
+        "drawStatusButton": 60,
+        "drawStatusItemReplica": 80,
+        "frontBoardSceneSettings": 13,
+        "other": 56,
+        "statusOrCommit": 401,
+        "total": 470
+      },
+      "10": {
+        "appKitConstraintLayout": 0,
+        "appKitStatusItem": 17,
+        "connectStatusItemScene": 88,
+        "coreAnimationCommit": 136,
+        "drawStatusButton": 53,
+        "drawStatusItemReplica": 75,
+        "frontBoardSceneSettings": 2,
+        "other": 49,
+        "statusOrCommit": 369,
+        "total": 420
+      },
+      "5": {
+        "appKitConstraintLayout": 0,
+        "appKitStatusItem": 19,
+        "connectStatusItemScene": 92,
+        "coreAnimationCommit": 143,
+        "drawStatusButton": 58,
+        "drawStatusItemReplica": 76,
+        "frontBoardSceneSettings": 7,
+        "other": 51,
+        "statusOrCommit": 388,
+        "total": 446
+      }
+    },
+    "menuDigest": "cc0a30398b29ba3f42ee6abc521f96f7e05396f8aea7b39aed3e7d89cbf6c4f8",
+    "nativeDigest": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c",
+    "observerDigest": "92a33fb4c2f91b5b9a49ec45eb0c69e44be6fc495a8b3d20b6cdc3607685f939",
+    "trials": {
+      "0ab11d0b": [
+        {
+          "callbacks": 17,
+          "firstCpuMs": 221.881,
+          "firstCpuPercent": 82.13383633504638,
+          "firstMs": 270.1456670000007,
+          "firstResidualMs": 48.264667000000685,
+          "laterCpuMs": 111.55300000000003,
+          "laterMaxMs": 50.43758399999933,
+          "postMaxIsLater": false,
+          "postMaxMs": 270.1456670000007
+        },
+        {
+          "callbacks": 22,
+          "firstCpuMs": 184.406,
+          "firstCpuPercent": 87.81245036603212,
+          "firstMs": 209.9998340000002,
+          "firstResidualMs": 25.593834000000186,
+          "laterCpuMs": 152.76999999999998,
+          "laterMaxMs": 66.77662499999951,
+          "postMaxIsLater": false,
+          "postMaxMs": 209.9998340000002
+        },
+        {
+          "callbacks": 23,
+          "firstCpuMs": 184.311,
+          "firstCpuPercent": 77.9331679543343,
+          "firstMs": 236.49879099999998,
+          "firstResidualMs": 52.187790999999976,
+          "laterCpuMs": 120.49499999999998,
+          "laterMaxMs": 30.213584000000083,
+          "postMaxIsLater": false,
+          "postMaxMs": 236.49879099999998
+        }
+      ],
+      "731dd719": [
+        {
+          "callbacks": 28,
+          "firstCpuMs": 164.518,
+          "firstCpuPercent": 81.33575459614896,
+          "firstMs": 202.2702079999999,
+          "firstResidualMs": 37.75220799999991,
+          "laterCpuMs": 155.806,
+          "laterMaxMs": 23.324249999999665,
+          "postMaxIsLater": false,
+          "postMaxMs": 202.2702079999999
+        },
+        {
+          "callbacks": 27,
+          "firstCpuMs": 12.415,
+          "firstCpuPercent": 91.55942328257355,
+          "firstMs": 13.559499999999389,
+          "firstResidualMs": 1.1444999999993897,
+          "laterCpuMs": 322.132,
+          "laterMaxMs": 163.78770799999984,
+          "postMaxIsLater": true,
+          "postMaxMs": 163.78770799999984
+        },
+        {
+          "callbacks": 26,
+          "firstCpuMs": 162.056,
+          "firstCpuPercent": 84.722814909983,
+          "firstMs": 191.2778750000016,
+          "firstResidualMs": 29.221875000001575,
+          "laterCpuMs": 177.557,
+          "laterMaxMs": 49.143707999999606,
+          "postMaxIsLater": false,
+          "postMaxMs": 191.2778750000016
+        }
+      ],
+      "a15494cb": [
+        {
+          "callbacks": 24,
+          "firstCpuMs": 147.144,
+          "firstCpuPercent": 83.75538080536745,
+          "firstMs": 175.68304100000023,
+          "firstResidualMs": 28.539041000000225,
+          "laterCpuMs": 166.113,
+          "laterMaxMs": 50.74345800000083,
+          "postMaxIsLater": false,
+          "postMaxMs": 175.68304100000023
+        },
+        {
+          "callbacks": 23,
+          "firstCpuMs": 154.245,
+          "firstCpuPercent": 82.57157007068815,
+          "firstMs": 186.8015830000004,
+          "firstResidualMs": 32.55658300000039,
+          "laterCpuMs": 165.69299999999998,
+          "laterMaxMs": 124.55349999999999,
+          "postMaxIsLater": false,
+          "postMaxMs": 186.8015830000004
+        },
+        {
+          "callbacks": 27,
+          "firstCpuMs": 174.992,
+          "firstCpuPercent": 85.35386716739059,
+          "firstMs": 205.0194160000001,
+          "firstResidualMs": 30.027416000000102,
+          "laterCpuMs": 144.258,
+          "laterMaxMs": 25.35533299999952,
+          "postMaxIsLater": false,
+          "postMaxMs": 205.0194160000001
+        }
+      ],
+      "e98d25b8": [
+        {
+          "callbacks": 22,
+          "firstCpuMs": 221.857,
+          "firstCpuPercent": 86.4581155914029,
+          "firstMs": 256.6063329999997,
+          "firstResidualMs": 34.74933299999972,
+          "laterCpuMs": 99.83700000000002,
+          "laterMaxMs": 23.063083000000915,
+          "postMaxIsLater": false,
+          "postMaxMs": 256.6063329999997
+        },
+        {
+          "callbacks": 26,
+          "firstCpuMs": 151.592,
+          "firstCpuPercent": 86.70606109353523,
+          "firstMs": 174.83437499999945,
+          "firstResidualMs": 23.24237499999944,
+          "laterCpuMs": 160.929,
+          "laterMaxMs": 65.75183300000026,
+          "postMaxIsLater": false,
+          "postMaxMs": 174.83437499999945
+        },
+        {
+          "callbacks": 28,
+          "firstCpuMs": 168.274,
+          "firstCpuPercent": 88.61789005793074,
+          "firstMs": 189.88716599999952,
+          "firstResidualMs": 21.613165999999524,
+          "laterCpuMs": 119.45499999999998,
+          "laterMaxMs": 47.3968330000007,
+          "postMaxIsLater": false,
+          "postMaxMs": 189.88716599999952
+        }
+      ]
+    }
+  }
+}
