@@ -59,11 +59,15 @@ async function addInstalled(catalog: UserRaycastInstallCatalog, root: string, na
 }
 
 type NativeRecord = { click: UserRaycastMacMenuClick; tracking: UserRaycastMacMenuTracking; snapshots: UserRaycastMacMenuSnapshot[]; closes: number; failClose: boolean }
-function roster(catalog: UserRaycastInstallCatalog, extras: Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]> = {}) {
+function roster(catalog: UserRaycastInstallCatalog, extras: Partial<Parameters<typeof createUserRaycastDesktopMenus>[0]> = {}, onUpdate?: (count: number) => void) {
   const natives: NativeRecord[] = [], opens: Array<{ install: UserRaycastInstall; command: string; digest: string; saved: unknown }> = [], sends: unknown[] = [], errors: Error[] = [], tracks: unknown[] = []
+  let updates = 0
   const menus = createUserRaycastDesktopMenus({ catalog, createNative: (click, tracking) => {
     const record: NativeRecord = { click, tracking, snapshots: [], closes: 0, failClose: false }; natives.push(record)
-    return { update: snapshot => record.snapshots.push(JSON.parse(snapshot) as UserRaycastMacMenuSnapshot), close: () => { record.closes++; if (record.failClose) { record.failClose = false; throw new Error('close failed') } } }
+    return { update: snapshot => {
+      record.snapshots.push(JSON.parse(snapshot) as UserRaycastMacMenuSnapshot)
+      onUpdate?.(++updates)
+    }, close: () => { record.closes++; if (record.failClose) { record.failClose = false; throw new Error('close failed') } } }
   }, icon: bytes => bytes, open: async (target, saved) => { opens.push({ install: target.install, command: target.command, digest: target.digest, saved }) },
   send: (_owner, event) => { sends.push(event) }, onTracking: (_owner, sessionId, open) => tracks.push([sessionId, open]), onError: error => errors.push(error), ...extras })
   return { menus, natives, opens, sends, errors, tracks }
@@ -842,6 +846,74 @@ async function tenInstalledMenus(t: TestContext) {
   }
   return { first, bundles }
 }
+
+async function pausedRestore(t: TestContext) {
+  const { first, bundles } = await tenInstalledMenus(t)
+  const firstGroup = Promise.withResolvers<void>()
+  const view = roster(first.catalog, {}, count => { if (count === 8) firstGroup.resolve() })
+  t.after(() => view.menus.close())
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  let current = true
+  const restoring = view.menus.restore(() => current)
+  await Promise.race([firstGroup.promise, restoring])
+  const updates = () => view.natives.map(record => record.snapshots.length)
+  assert.deepEqual(updates(), [...Array(8).fill(1), 0, 0], 'Only the first eight native buttons may be visible before the break')
+  const ordered = [...bundles].sort((a, b) => a.id.localeCompare(b.id))
+  return { ...view, ordered, updates, restoring, retire: () => { current = false } }
+}
+
+test('cold restore gives Desktop eight milliseconds between groups of eight native updates', async t => {
+  const view = await pausedRestore(t)
+  view.natives[8]!.tracking(true)
+  assert.deepEqual(view.opens, [], 'An unpublished button cannot start a command')
+  t.mock.timers.tick(7)
+  await new Promise<void>(resolve => setImmediate(resolve))
+  assert.deepEqual(view.updates(), [...Array(8).fill(1), 0, 0])
+  t.mock.timers.tick(1)
+  assert.equal(await view.restoring, true)
+  assert.deepEqual(view.updates(), Array(10).fill(1))
+  assert.deepEqual(view.natives.map(n => n.snapshots[0]!.title), view.ordered.map(b => b.install.menuRecords()[0]!.button!.title))
+  assert.deepEqual(view.errors, [])
+})
+
+for (const reason of ['close', 'session close', 'quit', 'supersede'] as const) test(`cold restore discards an unfinished group on ${reason}`, async t => {
+  const view = await pausedRestore(t)
+  let next: Promise<boolean> | undefined
+  if (reason === 'quit') view.retire()
+  else if (reason === 'supersede') next = view.menus.restore()
+  else view.menus.close(reason === 'session close' ? 'retired' : undefined)
+  if (reason === 'quit') t.mock.timers.tick(8)
+  // Explicit closure and replacement must wake a sleeping restore even if the timer never fires.
+  assert.equal(await view.restoring, false)
+  assert.deepEqual(view.updates(), [...Array(8).fill(1), 0, 0])
+  assert.deepEqual(view.natives.map(n => n.closes), Array(10).fill(1))
+  for (const native of view.natives) native.tracking(true)
+  assert.deepEqual(view.opens, [])
+  if (next) {
+    t.mock.timers.reset()
+    assert.equal(await next, true)
+    assert.deepEqual(view.updates().slice(10), Array(10).fill(1))
+  }
+  view.menus.close()
+  assert.ok(view.natives.every(n => n.closes === 1))
+  assert.deepEqual(view.errors, [])
+})
+
+test('cold restore preserves live menu changes when cancelled between updates', async t => {
+  const view = await pausedRestore(t)
+  for (const i of [0, 8]) {
+    const { install, candidate } = view.ordered[i]!, saved = install.menuRecords()[0]!
+    view.menus.accept({ webContentsId: 31 }, { type: 'ready', extensionId: candidate.extensionId,
+      sessionId: 'active-' + i, revision: 1, root: liveTree('Live ' + i, 'action-1') },
+    { install, command: saved.command, digest: saved.digest, launch: saved.launch })
+  }
+  view.retire()
+  t.mock.timers.tick(8)
+  assert.equal(await view.restoring, false)
+  assert.deepEqual(view.natives.filter(n => !n.closes).map(n => n.snapshots.at(-1)?.title), ['Live 0', 'Live 8'])
+  view.menus.close()
+  assert.ok(view.natives.every(n => n.closes === 1))
+})
 
 test('readSavedMenuBatch verifies every group after all reads and before restore publication', async t => {
   const { first, bundles } = await tenInstalledMenus(t)

@@ -6,9 +6,11 @@ import type { UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
 import type { UserRaycastOwner, UserRaycastMessage } from './user-raycast-manager.ts'
 
 type Controller = ReturnType<typeof createUserRaycastDesktopMenu>
-type Entry = { target: UserRaycastMenuCommand; menu: Controller; reopening?: object; retiringSession?: string }
+type Entry = { target: UserRaycastMenuCommand; menu: Controller; reopening?: object; retiringSession?: string; restoring?: number }
 type MenuOptions = Parameters<typeof createUserRaycastDesktopMenu>[0]
 const limit = USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT
+const buttonsPerTurn = 8
+const betweenGroupsMs = 8
 
 /** Desktop-only native custody. Cold buttons contain no session, revision or callback handles. */
 export function createUserRaycastDesktopMenus(options: Readonly<{
@@ -24,6 +26,17 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
 }>) {
   const entries = new Set<Entry>()
   let restoration = 0
+  let wake: (() => void) | undefined
+  const invalidate = () => {
+    restoration++
+    wake?.()
+    return restoration
+  }
+  const pause = () => new Promise<void>(resolve => {
+    const resume = () => { clearTimeout(timer); wake = undefined; resolve() }
+    const timer = setTimeout(resume, betweenGroupsMs)
+    wake = resume
+  })
   let pendingRead: Promise<void> | undefined
   // Discovery and final authentication share one worker slot, even across superseding restores.
   const trackRead = async <T>(read: Promise<T>): Promise<T> => {
@@ -53,13 +66,21 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
       ...(saved ? { open: (opening: UserRaycastMenuOpen) => options.open(target, saved, opening) } : {}),
     }) }
     entries.add(entry)
-    try { if (saved?.button) entry.menu.restore(saved.button) }
-    catch (error) { try { entry.menu.close(); entries.delete(entry) } catch { /* Failed native teardown retains custody. */ }; throw error }
     return entry
+  }
+  const dispose = (entry: Entry) => {
+    delete entry.restoring
+    delete entry.reopening
+    entry.menu.close()
+    entries.delete(entry)
+  }
+  const failedButton = (entry: Entry | undefined, error: unknown) => {
+    if (entry) try { dispose(entry) } catch { /* Failed native teardown retains custody. */ }
+    options.onError(error instanceof Error ? error : new Error('Saved extension menus are unavailable'))
   }
   return {
     restore: async (isCurrent: () => boolean = () => true): Promise<boolean> => {
-      const generation = ++restoration, current = () => generation === restoration && isCurrent()
+      const generation = invalidate(), current = () => generation === restoration && isCurrent()
       const prepared: Array<{ id: string; target: UserRaycastMenuCommand; saved: UserRaycastSavedMenu; icon: Buffer }> = []
       // Keep the entire authenticated batch private until discovery has finished.
       await new Promise<void>(resolve => setImmediate(resolve))
@@ -85,7 +106,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
       }
       if (!current()) return false
       // Only button-bearing targets need a second fresh byte read. Native workers
-      // may yield while those bytes stay private. Final admission and publication never yield.
+      // may yield while those bytes stay private. Final admission and controller creation never yield.
       const byInstallation = new Map<string, typeof prepared>()
       const verified: typeof prepared = []
       for (const item of prepared) {
@@ -115,20 +136,43 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
         valid = finish(visit)
       } else valid = options.catalog.visitFinalSavedMenuSnapshots([...byInstallation.keys()], visit)
       if (!valid || !current()) return false
-      for (const item of verified) {
-        if (!current()) return false
-        if ([...entries].some(entry => matches(entry, item.target))) continue
-        try { create(item.target, item.saved, item.icon) }
-        catch (error) { options.onError(error instanceof Error ? error : new Error('Saved extension menus are unavailable')) }
+      let completed = false
+      try {
+        const buttons: Array<{ entry: Entry; show: () => void }> = []
+        for (const item of verified) {
+          if (!current()) return false
+          if ([...entries].some(entry => matches(entry, item.target))) continue
+          let entry: Entry | undefined
+          try {
+            entry = create(item.target, item.saved, item.icon)
+            entry.restoring = generation
+            buttons.push({ entry, show: entry.menu.prepareRestore(item.saved.button!) })
+          } catch (error) { failedButton(entry, error) }
+        }
+        for (const [index, { entry, show }] of buttons.entries()) {
+          if (index && index % buttonsPerTurn === 0) await pause()
+          if (!current()) return false
+          if (entry.restoring !== generation) continue
+          try { show() } catch (error) { failedButton(entry, error) }
+        }
+        completed = current()
+        return completed
+      } finally {
+        // Undo only this unfinished restore. A live session may have adopted a handle during a break.
+        let failure: unknown
+        for (const entry of entries) if (entry.restoring === generation) {
+          if (completed) delete entry.restoring
+          else try { dispose(entry) } catch (error) { failure ??= error }
+        }
+        if (failure) throw failure
       }
-      return current()
     },
     accept: (owner: UserRaycastOwner, message: UserRaycastMessage, target: UserRaycastMenuCommand): void => {
       let entry = [...entries].find(entry => matches(entry, target))
       if (!entry && message.type !== 'ready' && message.type !== 'patch') return
       entry ??= create(target)
       entry.menu.accept(owner, message)
-      if (message.type === 'ready' || message.type === 'patch') { entry.target = target; delete entry.retiringSession }
+      if (message.type === 'ready' || message.type === 'patch') { entry.target = target; delete entry.retiringSession; delete entry.restoring }
     },
     suspend: (sessionId: string): void => {
       const entry = [...entries].find(entry => entry.menu.sessionId === sessionId)
@@ -144,12 +188,11 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
       })
     },
     close: (sessionId?: string): void => {
-      restoration++
+      invalidate()
       let failure: unknown
       for (const entry of entries) {
         if (sessionId !== undefined && entry.menu.sessionId !== sessionId && entry.retiringSession !== sessionId) continue
-        delete entry.reopening
-        try { entry.menu.close(); entries.delete(entry) } catch (error) { failure ??= error }
+        try { dispose(entry) } catch (error) { failure ??= error }
       }
       if (failure) throw failure
     },

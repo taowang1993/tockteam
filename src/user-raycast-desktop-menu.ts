@@ -173,6 +173,23 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
   }
   const ensureNative = () => { if (!native) { published = undefined; const identity = {}; nativeIdentity = identity; native = options.createNative(click, open => tracking(identity, open)) } }
   const placeholder = (): UserRaycastMacMenuRow[] => [{ kind: 'item', title: 'Loading…', subtitle: '', tooltip: '', symbol: '', artwork: null, alternate: false, key: '', modifiers: 0, eventId: '', children: [] }]
+  const prepareRestore = (button: UserRaycastMenuButton) => {
+    if (cleanupPending || native || current || cold) throw new Error('Native menu is already owned or awaiting cleanup')
+    const root = { type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: button, children: [] }] }
+    if (!isUserRaycastMenuTree(root)) throw new Error('Invalid saved menu projection')
+    const icon = options.icon(); if (!validMenuIcon(icon)) throw new Error('Approved menu icon is invalid')
+    const model = project(root, icon.toString('base64'))!
+    model.placeholder = true
+    model.rows = placeholder()
+    // Reserving a controller creates no status item. Tracking stays inert until its first update.
+    ensureNative()
+    const identity = nativeIdentity
+    return () => {
+      if (identity !== nativeIdentity || current || cold || cleanupPending) return
+      cold = { model, starting: false, ...(options.open ? { open: options.open } : {}) }
+      publish()
+    }
+  }
   return { close, get sessionId() { return current?.sessionId }, suspend: (sessionId: string, open: (opening: UserRaycastMenuOpen) => Promise<void>): void => {
     if (current?.sessionId !== sessionId) return
     if (cleanupPending || trackingOpen || pending.length) throw new Error('Native menu is not idle')
@@ -183,17 +200,8 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
       cold = { model: prepared.model, starting: false, open }
       publish()
     }
-  }, restore: (button: UserRaycastMenuButton): void => {
-    if (cleanupPending || native || current || cold) throw new Error('Native menu is already owned or awaiting cleanup')
-    const root = { type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: button, children: [] }] }
-    if (!isUserRaycastMenuTree(root)) throw new Error('Invalid saved menu projection')
-    const icon = options.icon(); if (!validMenuIcon(icon)) throw new Error('Approved menu icon is invalid')
-    const model = project(root, icon.toString('base64'))!
-    model.placeholder = true
-    // Prepared before AppKit sizes the first menu; no saved handler ever crosses a restart.
-    model.rows = placeholder()
-    cold = { model, starting: false, ...(options.open ? { open: options.open } : {}) }; ensureNative(); publish()
-  }, accept: (owner: UserRaycastOwner, message: UserRaycastMessage): void => {
+  }, prepareRestore, restore: (button: UserRaycastMenuButton): void => prepareRestore(button)(),
+  accept: (owner: UserRaycastOwner, message: UserRaycastMessage): void => {
     if (message.type !== 'ready' && message.type !== 'patch') {
       if (!current || current.sessionId !== message.sessionId || current.extensionId !== message.extensionId || current.owner.webContentsId !== owner.webContentsId) return
       if (message.type === 'error') { close(message.sessionId); return }
