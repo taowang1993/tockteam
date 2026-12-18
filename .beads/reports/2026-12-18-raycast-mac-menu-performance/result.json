@@ -1,0 +1,514 @@
+{
+  "check": "Mac Menu Performance",
+  "revision": "a15494cba44ea6c75e9ac97666acae2df5b7fe5a",
+  "method": {
+    "command": "node --experimental-strip-types scripts/measure-menu.mjs --max-capacity-saved-menus",
+    "fixture": "Single sealed synthetic roster with 64 saved menus and one extra legacy installation",
+    "trials": 3,
+    "freshProfileEachLaunch": true,
+    "mainSamplingIntervalMs": 8,
+    "liveWindowMs": 500,
+    "observerSource": "Matching source revision instrumented in the signed Electron Main process",
+    "bridgeAbi": 6,
+    "normalStartupMeasured": false,
+    "comparisonPaired": false,
+    "macOS": "26.6.2",
+    "arch": "arm64",
+    "electron": "42.3.0",
+    "display": {
+      "name": "Sidecar Display",
+      "displayCount": 2,
+      "mirrored": false,
+      "primary": false,
+      "width": 1366,
+      "height": 1024,
+      "scale": 2
+    },
+    "signing": "local ad hoc",
+    "notarized": false,
+    "published": false
+  },
+  "build": {
+    "sourceFiles": 83,
+    "compiledFiles": 208,
+    "compiledOutputManifestSha256": "958229936e3cfc1895fc32404e6c64b718a10c5d7effd3d5dd1a89ef1ce9a464",
+    "package": {
+      "schemaVersion": 1,
+      "sha256": "2beee08ca82480a87096d964e19700f5c298664b59d0a30a15824449ae48e928",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102676840
+    },
+    "testCopy": {
+      "schemaVersion": 1,
+      "sha256": "5f9d24b5070aadba582a41b1b6068a287bc4f0bf33eaf6a5297039175e66b6ea",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102675840
+    },
+    "isolationChanges": [
+      "Contents/Info.plist",
+      "Contents/MacOS/TockTeam Desktop"
+    ],
+    "signatureChecks": [
+      "app.asar",
+      "applications-helper",
+      "menu-native.node",
+      "codesign --verify --all-architectures --deep --strict"
+    ],
+    "archiveSha256": "c0c92d5716ce4f81831678d1be13216f64dfb885aa7c3f89d8f49b8efbac82a5",
+    "nativeBridgeSha256": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c",
+    "memoryModuleSha256": "96d98c088095c07cd1dddeeeb2ca8244f87a06c5c84cd491b28974a73f6788b5",
+    "compiledObserverSha256": "734f1cd165181f117006ba4a501129a438882ff5b5d2ffc0a938cc6bb3540c3c",
+    "trackedInputDigestsSha256": "3c57cba5cf313693157aa64a45e29192432ae117dfe3c1b2f0c68801fff1fb3d",
+    "repoPins": {
+      "scripts/user-raycast-roster-benchmark.mjs": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9",
+      "scripts/user-raycast-roster-saved-state.mjs": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "scripts/user-raycast-menu-comparison-observer.mjs": "1a8511a626b7c1c92777a20e14330429b95560336840a3d3be54b1274350983d",
+      "scripts/launcher-packaged-smoke.mjs": "9345f6a5d1c054d75273331ee7fbd105d3f48635fae412cf1405acfcc258d006",
+      "scripts/raycast-saved-menu-restore-proof-scene.mjs": "c503648e75434057b0360e3d78d97a8ed9fb7b74b35a9f4e9706e31f88b4fcea",
+      "scripts/tocktutor-installed-proof.mjs": "9ad973ad223fa6adac767f98539e96acd8fe4d794ee8d21a96bab933228df2ff",
+      "scripts/user-raycast-proof-mac-memory.cc": "16ec78307b429758b37bcb48828c3a6f61557256acebc069c7981e29acfddb58",
+      "src/user-raycast-menu-native.mm": "6bdb42d753e8e60874d06ef10706ff5b54a9a7838b4d307199af0525f8a3cf1f",
+      "src/user-raycast-desktop-menus.ts": "9d3dc5b70f2c3dc5fdc7da5b70236742e527f97ecf7a49d2002d7e5bc65fb0ff",
+      "src/user-raycast-mac-menu.ts": "cf144ac1ef05d08c5c0a8bda38704c7c64435be79d813e29a0122ca73306ecd1",
+      "src/user-raycast-catalog.ts": "a838b2f5d9e6a9dfe09bcb4204936cf0fe90f11b8a52e60d9db30a01091307cd"
+    },
+    "runnerPins": {
+      "start.py": "d88c70936dc0bbecbe374dc75940f7d9d2d7917ce8a3a866958f0aa95ba10e58",
+      "support.py": "f8de8d611360813dfe0e7fbcd0bf398f2ccb41e464de3b66b2c8455a79c52a15",
+      "attend.py": "4007f558d509d489e13c3317090458dda499689f4910df3eeb19a287f3e111d9",
+      "prepare.mjs": "0e6a6404a78e017d25d6a2ea09dadcfcb72aed1ba68a0584a438de905d53819c",
+      "isolate.mjs": "2cff04b772f11c1b9a1da008f9b0458050569b78124b2744bf4bc3e752880175",
+      "observe.mjs": "25783887d73c15517908ea0952f3fa60383cbc6ed882ff2485586d347f52e2e0",
+      "target.json": "c26c61c5d6b76a5d0992d7ec97732c2b4d3c4cf76555784c644ce0ef57311e8f",
+      "prepare-run.py": "cc38ccd9e41c30c7562bcf11c3b2c8a1126b5458efff18f12a6a3f7939dcf99a",
+      "seed.mjs": "87ab1e0362bbbe30466741fc2054f044ade51472fa03b451d94dd6d0b43ec2a8"
+    },
+    "helperPins": {
+      "restore-entry.mjs": "7ea670a36346837be6275c5b74ed31fdb6c851df9e35ae7d9ef67e9ce6843cc7",
+      "proof-observation.mjs": "e3d2d23c9935dae206f31924771cdee5532e23a9165c51417c550acba06d54e1",
+      "saved-menu-fixed-live-window-01.mjs": "92a33fb4c2f91b5b9a49ec45eb0c69e44be6fc495a8b3d20b6cdc3607685f939",
+      "saved-menu-snapshot-resources.mjs": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "saved-menu-snapshot-system-sampler.mjs": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "saved-menu-snapshot-port-promises.mjs": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    "referenceReceiptSha256": "444b0f03ce86b45085866bb2ef3b7ff7322d82e4dae7863763be04466bd0645d",
+    "sortedMenuDigestsSha256": "cc0a30398b29ba3f42ee6abc521f96f7e05396f8aea7b39aed3e7d89cbf6c4f8",
+    "normalizedMenusMatchingPerTrial": 64
+  },
+  "tests": {
+    "passed": 112,
+    "failed": 0,
+    "skipped": 0,
+    "suites": [
+      "tests/user-raycast-menu-comparison-observer.test.ts",
+      "tests/user-raycast-desktop-menus.test.ts",
+      "tests/user-raycast-menu-prepared-controller.test.ts",
+      "tests/user-raycast-roster-saved-state.test.ts",
+      "tests/user-raycast-menu-state.test.ts",
+      "tests/user-raycast-menu-discovery.test.ts",
+      "tests/user-raycast-menu-lifetime.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "preparation": {
+    "earlierBuild": {
+      "outcome": "Preflight stopped on two generated compiler inputs before launching. The rerun validated both generated values separately from disk files.",
+      "appLaunched": false,
+      "timingCount": 0,
+      "preflight": {
+        "start": "2026-12-18T08:37:10+08:00",
+        "end": "2026-12-18T08:37:13+08:00",
+        "status": 1,
+        "logSha256": "7bc462538f89f16249435ebadea7a1ef16825e54317478bacf03b03613be457b"
+      },
+      "cleanup": {
+        "at": "2026-12-18T08:38:02+08:00",
+        "rootRemoved": true,
+        "appRemoved": true,
+        "profileAbsent": true,
+        "verifiedIdle": true
+      }
+    },
+    "compilerRehearsal": "Passed. The optional duplicate roster preparation was stopped after signed preflight and its private files were removed.",
+    "rehearsalAppLaunches": 0
+  },
+  "summary": {
+    "wallMs": {
+      "min": 1153.7406659999997,
+      "median": 1159.8526249999995,
+      "max": 1750.632207999999
+    },
+    "longestPauseMs": {
+      "min": 346.48883399999977,
+      "median": 353.6929579999987,
+      "max": 370.76320899999973
+    },
+    "validationMs": {
+      "min": 238.9547910000001,
+      "median": 239.97891600000003,
+      "max": 240.23566699999992
+    },
+    "publicationMs": {
+      "min": 103.43795899999986,
+      "median": 103.88108399999965,
+      "max": 106.33150000000023
+    },
+    "firstTickMs": {
+      "min": 175.68304100000023,
+      "median": 186.8015830000004,
+      "max": 205.0194160000001
+    },
+    "closeMs": {
+      "min": 22.17395800000122,
+      "median": 23.96650000000045,
+      "max": 26.72858399999859
+    },
+    "constructorSumMs": {
+      "min": 3.8043300000017553,
+      "median": 3.9484659999970972,
+      "max": 4.0605000000032305
+    },
+    "updateSumMs": {
+      "min": 94.83207800000491,
+      "median": 96.30525900000248,
+      "max": 98.48666699999558
+    }
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "wallMs": 1750.632207999999,
+      "longestPauseMs": 346.48883399999977,
+      "validationMs": 239.97891600000003,
+      "publicationMs": 106.33150000000023,
+      "firstTickMs": 175.68304100000023,
+      "closeMs": 22.17395800000122,
+      "closed": 64,
+      "started": "2026-12-18T00:51:44.739Z",
+      "ended": "2026-12-18T00:52:17.653Z",
+      "restored": 64,
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "readiness": {
+        "readyCalls": 33,
+        "missingReady": 0
+      },
+      "resourcesPassed": [
+        "before-restore",
+        "before-native-create",
+        "after-teardown"
+      ],
+      "readBatches": 8,
+      "joinedBatches": 8,
+      "revisionBatches": 8,
+      "validationCpuMs": 129.657,
+      "publicationCpuMs": 96.754,
+      "validationStartMs": 9966.933667,
+      "validationEndMs": 10206.912583,
+      "publicationStartMs": 10207.315292,
+      "publicationEndMs": 10313.646792,
+      "maxThroughFirstTickMs": 346.48883399999977,
+      "longestThroughFirstTick": {
+        "startMs": 10142.939583,
+        "endMs": 10489.428417
+      },
+      "gapDuringValidationMs": 63.972999999999956,
+      "gapDuringPublicationMs": 106.33150000000023,
+      "gapAfterPublicationMs": 175.78162499999962,
+      "window": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 175.68304100000023,
+        "firstTickCpuMs": 147.144,
+        "windowElapsedMs": 500.83608300000014,
+        "windowCpuMs": 313.257,
+        "callbackCount": 24,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 175.68304100000023,
+          "durationMs": 175.68304100000023
+        },
+        "maxLaterGap": {
+          "startMs": 437.68120799999997,
+          "endMs": 488.4246660000008,
+          "durationMs": 50.74345800000083
+        }
+      },
+      "constructorSumMs": 4.0605000000032305,
+      "updateSumMs": 98.48666699999558,
+      "focusedWindowCounts": [
+        0,
+        0
+      ],
+      "onExtendedDisplay": true,
+      "mainFault": false,
+      "extensionChildObserved": false,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "nativeReceiptSha256": "74df0ef5fa6f99f48becb5d4c46007c70cdc438137fdeac043b697ee0055f961",
+      "trialReceiptSha256": "ed73ac9bc795fe85ee2472bd104b1781926e28a2b758ac9330a8cabd36009e74"
+    },
+    {
+      "trial": 2,
+      "wallMs": 1159.8526249999995,
+      "longestPauseMs": 353.6929579999987,
+      "validationMs": 240.23566699999992,
+      "publicationMs": 103.88108399999965,
+      "firstTickMs": 186.8015830000004,
+      "closeMs": 26.72858399999859,
+      "closed": 64,
+      "started": "2026-12-18T00:52:25.271Z",
+      "ended": "2026-12-18T00:52:34.188Z",
+      "restored": 64,
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "readiness": {
+        "readyCalls": 33,
+        "missingReady": 0
+      },
+      "resourcesPassed": [
+        "before-restore",
+        "before-native-create",
+        "after-teardown"
+      ],
+      "readBatches": 8,
+      "joinedBatches": 8,
+      "revisionBatches": 8,
+      "validationCpuMs": 126.141,
+      "publicationCpuMs": 95.064,
+      "validationStartMs": 7699.695792,
+      "validationEndMs": 7939.931459,
+      "publicationStartMs": 7940.34125,
+      "publicationEndMs": 8044.222334,
+      "maxThroughFirstTickMs": 353.6929579999987,
+      "longestThroughFirstTick": {
+        "startMs": 7877.429917,
+        "endMs": 8231.122875
+      },
+      "gapDuringValidationMs": 62.50154199999997,
+      "gapDuringPublicationMs": 103.88108399999965,
+      "gapAfterPublicationMs": 186.90054099999907,
+      "window": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 186.8015830000004,
+        "firstTickCpuMs": 154.245,
+        "windowElapsedMs": 500.7474579999998,
+        "windowCpuMs": 319.938,
+        "callbackCount": 23,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 186.8015830000004,
+          "durationMs": 186.8015830000004
+        },
+        "maxLaterGap": {
+          "startMs": 196.4673330000005,
+          "endMs": 321.0208330000005,
+          "durationMs": 124.55349999999999
+        }
+      },
+      "constructorSumMs": 3.9484659999970972,
+      "updateSumMs": 96.30525900000248,
+      "focusedWindowCounts": [
+        0,
+        0
+      ],
+      "onExtendedDisplay": true,
+      "mainFault": false,
+      "extensionChildObserved": false,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "nativeReceiptSha256": "8698cd3b372530adbf72f5f5d7cf45ec250bb21dac10f03a1aada8b9a8842d70",
+      "trialReceiptSha256": "f777f218cc3b348a7a802568f59aa11b7d6ba0cb0e15aa191829d821b84a394a"
+    },
+    {
+      "trial": 3,
+      "wallMs": 1153.7406659999997,
+      "longestPauseMs": 370.76320899999973,
+      "validationMs": 238.9547910000001,
+      "publicationMs": 103.43795899999986,
+      "firstTickMs": 205.0194160000001,
+      "closeMs": 23.96650000000045,
+      "closed": 64,
+      "started": "2026-12-18T00:52:40.565Z",
+      "ended": "2026-12-18T00:52:49.365Z",
+      "restored": 64,
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "readiness": {
+        "readyCalls": 33,
+        "missingReady": 0
+      },
+      "resourcesPassed": [
+        "before-restore",
+        "before-native-create",
+        "after-teardown"
+      ],
+      "readBatches": 8,
+      "joinedBatches": 8,
+      "revisionBatches": 8,
+      "validationCpuMs": 128.118,
+      "publicationCpuMs": 94.609,
+      "validationStartMs": 7576.842125,
+      "validationEndMs": 7815.796916,
+      "publicationStartMs": 7816.214666,
+      "publicationEndMs": 7919.652625,
+      "maxThroughFirstTickMs": 370.76320899999973,
+      "longestThroughFirstTick": {
+        "startMs": 7754.001041,
+        "endMs": 8124.76425
+      },
+      "gapDuringValidationMs": 61.795874999999796,
+      "gapDuringPublicationMs": 103.43795899999986,
+      "gapAfterPublicationMs": 205.11162500000046,
+      "window": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 205.0194160000001,
+        "firstTickCpuMs": 174.992,
+        "windowElapsedMs": 500.2918749999999,
+        "windowCpuMs": 319.25,
+        "callbackCount": 27,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 205.0194160000001,
+          "durationMs": 205.0194160000001
+        },
+        "maxLaterGap": {
+          "startMs": 314.7214580000009,
+          "endMs": 340.0767910000004,
+          "durationMs": 25.35533299999952
+        }
+      },
+      "constructorSumMs": 3.8043300000017553,
+      "updateSumMs": 94.83207800000491,
+      "focusedWindowCounts": [
+        0,
+        0
+      ],
+      "onExtendedDisplay": true,
+      "mainFault": false,
+      "extensionChildObserved": false,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "nativeReceiptSha256": "f1d4fa214f9a6e765b28b1561e433e3307567accd0150d9944a548ddbed8e39f",
+      "trialReceiptSha256": "81dcdd227a4cda7aee73d0269ecbaa3e6ecb457c032dce7075fa095d64c4405e"
+    }
+  ],
+  "cleanup": {
+    "originalHandlersUnchanged": true,
+    "fixture": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "ac9cc4237b15dea858771fd121bd4fe86deef32cde09da878bcbb45b15c43a23",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    "appAndBuild": {
+      "at": "2026-12-18T08:53:59+08:00",
+      "rootRemoved": true,
+      "appRemoved": true,
+      "profileAbsent": true,
+      "verifiedIdle": true
+    },
+    "processGroupsRetired": 3,
+    "temporaryProfileRootRemoved": true,
+    "allThreeNormalExits": true
+  },
+  "stages": {
+    "compile": {
+      "start": "2026-12-18T08:38:04+08:00",
+      "end": "2026-12-18T08:38:16+08:00",
+      "status": 0,
+      "logSha256": "393d30ef62bcfad4dddce21d765306e498ecba3aaebe116c399b0a914c80b1ca"
+    },
+    "focused": {
+      "start": "2026-12-18T08:38:16+08:00",
+      "end": "2026-12-18T08:38:29+08:00",
+      "status": 0,
+      "logSha256": "35d5a290f3ffdaf984219087aa4dc94dfd2d147f52268f17dd42023283fa4582"
+    },
+    "package": {
+      "start": "2026-12-18T08:38:29+08:00",
+      "end": "2026-12-18T08:42:26+08:00",
+      "status": 0,
+      "logSha256": "3cbfd54d1a0cf1b8f0d06c725bc196a5c20e0de459f499597283a7c03f9b4372"
+    },
+    "copy": {
+      "start": "2026-12-18T08:42:26+08:00",
+      "end": "2026-12-18T08:43:52+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "isolate": {
+      "start": "2026-12-18T08:43:52+08:00",
+      "end": "2026-12-18T08:46:31+08:00",
+      "status": 0,
+      "logSha256": "06e2d5db3b4929197f7dea2c36b6eb2bca96cb79bb56a608715552a23a30e67f"
+    },
+    "memory": {
+      "start": "2026-12-18T08:46:31+08:00",
+      "end": "2026-12-18T08:46:32+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sign-memory": {
+      "start": "2026-12-18T08:46:32+08:00",
+      "end": "2026-12-18T08:46:32+08:00",
+      "status": 0,
+      "logSha256": "ff02f6a695d60d046cdca41bf00612b8be6cf82a2b07f6c423ad0fa4c0a54a10"
+    },
+    "verify-memory": {
+      "start": "2026-12-18T08:46:32+08:00",
+      "end": "2026-12-18T08:46:33+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight": {
+      "start": "2026-12-18T08:46:33+08:00",
+      "end": "2026-12-18T08:46:38+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "measurement": {
+      "start": "2026-12-18T08:46:38+08:00",
+      "end": "2026-12-18T08:52:57+08:00",
+      "status": 0,
+      "logSha256": "c0652bd8fc996355f1a077c36de089abe637c69bab3f9ba2da6e7b106db9cbc5"
+    },
+    "signature-after": {
+      "start": "2026-12-18T08:52:58+08:00",
+      "end": "2026-12-18T08:53:11+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
