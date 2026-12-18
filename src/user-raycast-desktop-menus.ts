@@ -7,6 +7,8 @@ import type { UserRaycastOwner, UserRaycastMessage } from './user-raycast-manage
 
 type Controller = ReturnType<typeof createUserRaycastDesktopMenu>
 type Entry = { target: UserRaycastMenuCommand; menu: Controller; reopening?: object; retiringSession?: string; restoring?: number }
+type StagedButton = { entry: Entry; id: string; saved: UserRaycastSavedMenu; show: ReturnType<Controller['prepareRestore']> }
+type ReadRecords = () => readonly UserRaycastSavedMenu[] | undefined
 type MenuOptions = Parameters<typeof createUserRaycastDesktopMenu>[0]
 const limit = USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT
 const buttonsPerTurn = 8
@@ -79,6 +81,28 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
     if (entry) try { dispose(entry) } catch { /* Failed native teardown retains custody. */ }
     options.onError(error instanceof Error ? error : new Error('Saved extension menus are unavailable'))
   }
+  // Check every delayed button before drawing any of its group. Never cache a read across turns.
+  const refreshGroup = (buttons: StagedButton[], recheck: Map<string, ReadRecords>) => {
+    const records = new Map<string, readonly UserRaycastSavedMenu[]>()
+    for (const item of buttons) {
+      const { id, saved } = item
+      const group = records.get(id) ?? recheck.get(id)?.()
+      if (!group) return false
+      records.set(id, group)
+      const latest = group.find(r => r.command === saved.command && r.digest === saved.digest)
+      if (!latest?.button) { dispose(item.entry); continue }
+      if (JSON.stringify(latest.launch) !== JSON.stringify(saved.launch)) return false
+      item.saved = latest
+    }
+    return true
+  }
+  const release = (owns: (entry: Entry) => boolean) => {
+    let failure: unknown
+    for (const entry of entries) if (owns(entry)) {
+      try { dispose(entry) } catch (error) { failure ??= error }
+    }
+    if (failure) throw failure
+  }
   return {
     restore: async (isCurrent: () => boolean = () => true): Promise<boolean> => {
       const generation = invalidate(), current = () => generation === restoration && isCurrent()
@@ -110,7 +134,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
       // may yield while those bytes stay private. Final admission and controller creation never yield.
       const byInstallation = new Map<string, typeof prepared>()
       const verified: typeof prepared = []
-      const recheck = new Map<string, () => readonly UserRaycastSavedMenu[] | undefined>()
+      const recheck = new Map<string, ReadRecords>()
       for (const item of prepared) {
         const existing = byInstallation.get(item.id)
         if (existing) existing.push(item)
@@ -141,7 +165,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
       if (!valid || !current()) return false
       let completed = false
       try {
-        const buttons: Array<{ entry: Entry; id: string; saved: UserRaycastSavedMenu; show: ReturnType<Controller['prepareRestore']> }> = []
+        const buttons: StagedButton[] = []
         for (const item of verified) {
           if (!current()) return false
           if ([...entries].some(entry => matches(entry, item.target))) continue
@@ -154,33 +178,22 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
         }
         for (let offset = 0; offset < buttons.length; offset += buttonsPerTurn) {
           if (offset) await pause()
-          // State may change while AppKit draws. Share a fresh read only within this turn.
-          const records = new Map<string, readonly UserRaycastSavedMenu[]>()
-          for (const { entry, id, saved, show } of buttons.slice(offset, offset + buttonsPerTurn)) {
+          if (!current()) return false
+          const group = buttons.slice(offset, offset + buttonsPerTurn).filter(b => b.entry.restoring === generation)
+          if (offset && !refreshGroup(group, recheck)) return false
+          for (const { entry, saved, show } of group) {
             if (!current()) return false
             if (entry.restoring !== generation) continue
-            let latest: UserRaycastSavedMenu | undefined = saved
-            if (offset) {
-              const group = records.get(id) ?? recheck.get(id)?.()
-              if (!group) return false
-              records.set(id, group)
-              latest = group.find(r => r.command === saved.command && r.digest === saved.digest)
-              if (!latest?.button) { dispose(entry); continue }
-              if (JSON.stringify(latest.launch) !== JSON.stringify(saved.launch)) return false
-            }
-            try { show(latest.button, openSaved(entry.target, latest)) } catch (error) { failedButton(entry, error) }
+            try { show(saved.button, openSaved(entry.target, saved)) } catch (error) { failedButton(entry, error) }
           }
         }
         completed = current()
         return completed
       } finally {
         // Undo only this unfinished restore. A live session may have adopted a handle during a break.
-        let failure: unknown
-        for (const entry of entries) if (entry.restoring === generation) {
-          if (completed) delete entry.restoring
-          else try { dispose(entry) } catch (error) { failure ??= error }
-        }
-        if (failure) throw failure
+        if (completed) {
+          for (const entry of entries) if (entry.restoring === generation) delete entry.restoring
+        } else release(entry => entry.restoring === generation)
       }
     },
     accept: (owner: UserRaycastOwner, message: UserRaycastMessage, target: UserRaycastMenuCommand): void => {
@@ -205,12 +218,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
     },
     close: (sessionId?: string): void => {
       invalidate()
-      let failure: unknown
-      for (const entry of entries) {
-        if (sessionId !== undefined && entry.menu.sessionId !== sessionId && entry.retiringSession !== sessionId) continue
-        try { dispose(entry) } catch (error) { failure ??= error }
-      }
-      if (failure) throw failure
+      release(entry => sessionId === undefined || entry.menu.sessionId === sessionId || entry.retiringSession === sessionId)
     },
   }
 }

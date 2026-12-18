@@ -907,7 +907,7 @@ test('cold restore preserves live menu changes when cancelled between updates', 
     const { install, candidate } = view.ordered[i]!, saved = install.menuRecords()[0]!
     view.menus.accept({ webContentsId: 31 }, { type: 'ready', extensionId: candidate.extensionId,
       sessionId: 'active-' + i, revision: 1, root: liveTree('Live ' + i, 'action-1') },
-    { install, command: saved.command, digest: saved.digest, launch: saved.launch })
+      { install, command: saved.command, digest: saved.digest, launch: saved.launch })
   }
   view.retire()
   t.mock.timers.tick(8)
@@ -961,6 +961,32 @@ for (const change of ['disabled installation', 'changed launch', 'edited script'
   else assert.equal(await view.restoring, false)
   assert.deepEqual(view.updates(), [...Array(8).fill(1), 0, 0])
   assert.ok(view.natives.every(n => n.closes === 1))
+})
+
+test('cold restore checks the whole next group before drawing any of its buttons', async t => {
+  const view = await pausedRestore(t)
+  view.ordered[9]!.install.disable()
+  t.mock.timers.tick(8)
+  assert.equal(await view.restoring, false)
+  assert.deepEqual(view.updates(), [...Array(8).fill(1), 0, 0])
+  assert.ok(view.natives.every(n => n.closes === 1))
+})
+
+test('cold restore keeps a live replacement and retries incomplete cleanup after a cancelled group', async t => {
+  const view = await pausedRestore(t)
+  const { install, candidate } = view.ordered[8]!, saved = install.menuRecords()[0]!
+  const target = { install, command: saved.command, digest: saved.digest, launch: saved.launch }
+  view.menus.accept({ webContentsId: 31 }, { type: 'ready', extensionId: candidate.extensionId,
+    sessionId: 'active', revision: 1, root: liveTree('Replaced', 'action-1') }, target)
+  view.natives[9]!.failClose = true
+  view.retire()
+  t.mock.timers.tick(8)
+  await assert.rejects(view.restoring, /close failed/)
+  assert.deepEqual(view.natives[8]!.snapshots.map(s => s.title), ['Replaced'])
+  assert.equal(view.natives[8]!.closes, 0)
+  assert.equal(view.natives[9]!.closes, 1)
+  view.menus.close()
+  assert.deepEqual(view.natives.map(n => n.closes), [...Array(9).fill(1), 2])
 })
 
 test('readSavedMenuBatch verifies every group after all reads and before restore publication', async t => {
