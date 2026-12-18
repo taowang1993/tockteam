@@ -1,0 +1,1328 @@
+{
+  "long1": {
+    "log": "2f0390f22a387ed10f1ab7189565b5297111df49bed6d538fbe258d887b45503",
+    "suite": "82684006f7c16c1c36301262f40096ce64d895ac521ca0e84c44e8b8bdedefec",
+    "bridge": "da3b470046466ee32757b807f238cb3028bd41bb0d845c6bb095d8d3f34ddc1e",
+    "paceMs": 34281.41084462982,
+    "started": "2026-12-18T14:34:34.127Z",
+    "ended": "2026-12-18T23:42:30.771Z",
+    "blocks": [
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3185,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39130,
+        "maxLagMs": 4
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3248,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39863,
+        "maxLagMs": 2.97705078125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3184,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39606,
+        "maxLagMs": 2.9384765625
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3119,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39396,
+        "maxLagMs": 2.9853515625
+      },
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3216,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39352,
+        "maxLagMs": 2.876953125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3216,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39796,
+        "maxLagMs": 105.140869140625
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3151,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39521,
+        "maxLagMs": 0.88525390625
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3153,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39316,
+        "maxLagMs": 0.451416015625
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3248,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39933,
+        "maxLagMs": 0.8779296875
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3184,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39676,
+        "maxLagMs": 0.6611328125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3119,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39156,
+        "maxLagMs": 2148.52978515625
+      },
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3185,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39210,
+        "maxLagMs": 0.902099609375
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3216,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39876,
+        "maxLagMs": 0.57666015625
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3151,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39311,
+        "maxLagMs": 0.840576171875
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3153,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39396,
+        "maxLagMs": 0.74755859375
+      },
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3216,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39422,
+        "maxLagMs": 0.957275390625
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3184,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39466,
+        "maxLagMs": 253.096923828125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3119,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39236,
+        "maxLagMs": 73.59326171875
+      },
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3185,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39290,
+        "maxLagMs": 155.089599609375
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3248,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 40003,
+        "maxLagMs": 3.996826171875
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3151,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39381,
+        "maxLagMs": 108.57861328125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3153,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39476,
+        "maxLagMs": 3.881103515625
+      },
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3216,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39492,
+        "maxLagMs": 3.982177734375
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3216,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39636,
+        "maxLagMs": 2.943603515625
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3119,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39316,
+        "maxLagMs": 23.564208984375
+      },
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3185,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39370,
+        "maxLagMs": 2.773681640625
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3248,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39793,
+        "maxLagMs": 29.556884765625
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3184,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39536,
+        "maxLagMs": 4.05322265625
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3153,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39556,
+        "maxLagMs": 3.97607421875
+      },
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3216,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39282,
+        "maxLagMs": 2.99169921875
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3216,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39716,
+        "maxLagMs": 2.79052734375
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3151,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39451,
+        "maxLagMs": 2.519287109375
+      }
+    ],
+    "samples": [
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T14:34:34.131Z",
+        "completed": 0,
+        "rss": 139493376,
+        "heapUsed": 13721688,
+        "external": 10274583,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T14:51:09.114Z",
+        "completed": 30,
+        "rss": 137674752,
+        "heapUsed": 9979248,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T15:08:17.444Z",
+        "completed": 60,
+        "rss": 139755520,
+        "heapUsed": 10099408,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T15:25:25.934Z",
+        "completed": 90,
+        "rss": 139902976,
+        "heapUsed": 10140752,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T15:42:34.593Z",
+        "completed": 120,
+        "rss": 139935744,
+        "heapUsed": 10153640,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T15:59:43.094Z",
+        "completed": 150,
+        "rss": 140001280,
+        "heapUsed": 10161240,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T16:16:51.232Z",
+        "completed": 180,
+        "rss": 140050432,
+        "heapUsed": 10162704,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T16:33:59.838Z",
+        "completed": 210,
+        "rss": 140722176,
+        "heapUsed": 10182952,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T16:51:08.193Z",
+        "completed": 240,
+        "rss": 140738560,
+        "heapUsed": 10154696,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T17:08:16.546Z",
+        "completed": 270,
+        "rss": 141049856,
+        "heapUsed": 10219272,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T17:25:25.026Z",
+        "completed": 300,
+        "rss": 141082624,
+        "heapUsed": 10211904,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T17:42:33.480Z",
+        "completed": 330,
+        "rss": 141115392,
+        "heapUsed": 10219272,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T17:59:41.976Z",
+        "completed": 360,
+        "rss": 141344768,
+        "heapUsed": 10241888,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T18:16:50.332Z",
+        "completed": 390,
+        "rss": 141639680,
+        "heapUsed": 10207912,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T18:33:58.808Z",
+        "completed": 420,
+        "rss": 141639680,
+        "heapUsed": 10236360,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T18:51:07.282Z",
+        "completed": 450,
+        "rss": 141639680,
+        "heapUsed": 10224152,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T19:08:15.766Z",
+        "completed": 480,
+        "rss": 141639680,
+        "heapUsed": 10446872,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T19:25:24.134Z",
+        "completed": 510,
+        "rss": 141639680,
+        "heapUsed": 10456824,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T19:42:32.599Z",
+        "completed": 540,
+        "rss": 141770752,
+        "heapUsed": 10511376,
+        "external": 10394728,
+        "arrayBuffers": 276835,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T19:59:41.081Z",
+        "completed": 570,
+        "rss": 141770752,
+        "heapUsed": 10498776,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T20:16:49.410Z",
+        "completed": 600,
+        "rss": 141770752,
+        "heapUsed": 10301520,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T20:33:58.113Z",
+        "completed": 630,
+        "rss": 141885440,
+        "heapUsed": 10259296,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T20:51:06.385Z",
+        "completed": 660,
+        "rss": 141967360,
+        "heapUsed": 10470984,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T21:08:14.866Z",
+        "completed": 690,
+        "rss": 141983744,
+        "heapUsed": 10522272,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T21:25:23.216Z",
+        "completed": 720,
+        "rss": 142557184,
+        "heapUsed": 10520184,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T21:42:31.700Z",
+        "completed": 750,
+        "rss": 142344192,
+        "heapUsed": 10548560,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T21:59:40.165Z",
+        "completed": 780,
+        "rss": 142458880,
+        "heapUsed": 10543904,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T22:16:48.684Z",
+        "completed": 810,
+        "rss": 142409728,
+        "heapUsed": 10309744,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T22:33:56.989Z",
+        "completed": 840,
+        "rss": 142426112,
+        "heapUsed": 10491672,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T22:51:05.484Z",
+        "completed": 870,
+        "rss": 142426112,
+        "heapUsed": 10488112,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:08:14.161Z",
+        "completed": 900,
+        "rss": 142426112,
+        "heapUsed": 10499720,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:25:22.295Z",
+        "completed": 930,
+        "rss": 142426112,
+        "heapUsed": 10502104,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:42:30.771Z",
+        "completed": 960,
+        "rss": 142426112,
+        "heapUsed": 10280960,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      }
+    ]
+  },
+  "rapid": {
+    "log": "8099538e9d2d5cb097f3b3b37b42582f49e443f13dbd2a77450c5bc8c1540e03",
+    "suite": "82684006f7c16c1c36301262f40096ce64d895ac521ca0e84c44e8b8bdedefec",
+    "bridge": "da3b470046466ee32757b807f238cb3028bd41bb0d845c6bb095d8d3f34ddc1e",
+    "paceMs": 1040.749739311783,
+    "started": "2026-12-18T23:42:46.921Z",
+    "ended": "2026-12-18T23:59:25.740Z",
+    "blocks": [
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3185,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39130,
+        "maxLagMs": 543.7529296875
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3248,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39863,
+        "maxLagMs": 162.264892578125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3184,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39606,
+        "maxLagMs": 229.5224609375
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3119,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39396,
+        "maxLagMs": 547.526611328125
+      },
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3216,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39352,
+        "maxLagMs": 299.7841796875
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3216,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39796,
+        "maxLagMs": 473.542236328125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3151,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39521,
+        "maxLagMs": 242.803955078125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3153,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39316,
+        "maxLagMs": 309.0615234375
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3248,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39933,
+        "maxLagMs": 139.819580078125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3184,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39676,
+        "maxLagMs": 205.0771484375
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3119,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39156,
+        "maxLagMs": 539.081298828125
+      },
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3185,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39210,
+        "maxLagMs": 386.3388671875
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3216,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39876,
+        "maxLagMs": 407.096923828125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3151,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39311,
+        "maxLagMs": 346.3544921875
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3153,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39396,
+        "maxLagMs": 385.8623046875
+      },
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3216,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39422,
+        "maxLagMs": 100.1240234375
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3184,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39466,
+        "maxLagMs": 219.6318359375
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3119,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39236,
+        "maxLagMs": 509.635986328125
+      },
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3185,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39290,
+        "maxLagMs": 529.8935546875
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3248,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 40003,
+        "maxLagMs": 234.4013671875
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3151,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39381,
+        "maxLagMs": 268.913330078125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3153,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39476,
+        "maxLagMs": 331.1708984375
+      },
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3216,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39492,
+        "maxLagMs": 125.6787109375
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3216,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39636,
+        "maxLagMs": 320.68310546875
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3119,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39316,
+        "maxLagMs": 402.19091796875
+      },
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3185,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39370,
+        "maxLagMs": 342.448486328125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3248,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39793,
+        "maxLagMs": 228.956298828125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3184,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39536,
+        "maxLagMs": 363.464111328125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3153,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39556,
+        "maxLagMs": 606.971923828125
+      },
+      {
+        "attempts": 63,
+        "reserved": 4032,
+        "updates": 3216,
+        "reads": 1008,
+        "joins": 1008,
+        "walks": 39282,
+        "maxLagMs": 338.479736328125
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3216,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39716,
+        "maxLagMs": 476.23779296875
+      },
+      {
+        "attempts": 64,
+        "reserved": 4096,
+        "updates": 3151,
+        "reads": 1024,
+        "joins": 1024,
+        "walks": 39451,
+        "maxLagMs": 341.495361328125
+      }
+    ],
+    "samples": [
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:42:46.925Z",
+        "completed": 0,
+        "rss": 141721600,
+        "heapUsed": 13721768,
+        "external": 10274583,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:43:17.917Z",
+        "completed": 30,
+        "rss": 257736704,
+        "heapUsed": 10061856,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:43:49.028Z",
+        "completed": 60,
+        "rss": 257900544,
+        "heapUsed": 10104000,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:44:20.285Z",
+        "completed": 90,
+        "rss": 258179072,
+        "heapUsed": 10164952,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:44:51.543Z",
+        "completed": 120,
+        "rss": 258244608,
+        "heapUsed": 10168672,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:45:22.813Z",
+        "completed": 150,
+        "rss": 258670592,
+        "heapUsed": 10183872,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:45:53.930Z",
+        "completed": 180,
+        "rss": 258834432,
+        "heapUsed": 10192072,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:46:25.183Z",
+        "completed": 210,
+        "rss": 260407296,
+        "heapUsed": 10183656,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:46:56.445Z",
+        "completed": 240,
+        "rss": 260620288,
+        "heapUsed": 10200424,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:47:27.584Z",
+        "completed": 270,
+        "rss": 260718592,
+        "heapUsed": 10229248,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:47:58.840Z",
+        "completed": 300,
+        "rss": 260800512,
+        "heapUsed": 10244880,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:48:30.092Z",
+        "completed": 330,
+        "rss": 261586944,
+        "heapUsed": 10278952,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:49:01.341Z",
+        "completed": 360,
+        "rss": 261406720,
+        "heapUsed": 10221088,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:49:32.494Z",
+        "completed": 390,
+        "rss": 263290880,
+        "heapUsed": 10278152,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:50:03.742Z",
+        "completed": 420,
+        "rss": 263782400,
+        "heapUsed": 10278024,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:50:35.003Z",
+        "completed": 450,
+        "rss": 263798784,
+        "heapUsed": 10248120,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:51:06.262Z",
+        "completed": 480,
+        "rss": 263831552,
+        "heapUsed": 10284016,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:51:37.400Z",
+        "completed": 510,
+        "rss": 265732096,
+        "heapUsed": 10199640,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:52:08.653Z",
+        "completed": 540,
+        "rss": 265699328,
+        "heapUsed": 10279528,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:52:39.913Z",
+        "completed": 570,
+        "rss": 265699328,
+        "heapUsed": 10232128,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:53:11.041Z",
+        "completed": 600,
+        "rss": 265732096,
+        "heapUsed": 10279792,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:53:42.309Z",
+        "completed": 630,
+        "rss": 265732096,
+        "heapUsed": 10318080,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:54:13.570Z",
+        "completed": 660,
+        "rss": 265961472,
+        "heapUsed": 10269384,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:54:44.823Z",
+        "completed": 690,
+        "rss": 266059776,
+        "heapUsed": 10298384,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:55:15.947Z",
+        "completed": 720,
+        "rss": 266059776,
+        "heapUsed": 10280552,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:55:47.218Z",
+        "completed": 750,
+        "rss": 266092544,
+        "heapUsed": 10299960,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:56:18.470Z",
+        "completed": 780,
+        "rss": 266141696,
+        "heapUsed": 10320808,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:56:49.585Z",
+        "completed": 810,
+        "rss": 266354688,
+        "heapUsed": 10287880,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:57:20.850Z",
+        "completed": 840,
+        "rss": 266502144,
+        "heapUsed": 10301840,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:57:52.126Z",
+        "completed": 870,
+        "rss": 266485760,
+        "heapUsed": 10296320,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:58:23.384Z",
+        "completed": 900,
+        "rss": 266485760,
+        "heapUsed": 10276952,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:58:54.505Z",
+        "completed": 930,
+        "rss": 266518528,
+        "heapUsed": 10293200,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      },
+      {
+        "event": "checkpoint",
+        "at": "2026-12-18T23:59:25.740Z",
+        "completed": 960,
+        "rss": 266534912,
+        "heapUsed": 10296616,
+        "external": 10329192,
+        "arrayBuffers": 211299,
+        "files": 12,
+        "resources": []
+      }
+    ]
+  }
+}
