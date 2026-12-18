@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" style="color-scheme: dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'unsafe-inline'">
+<link rel="icon" href="data:,">
+<title>64-Item Menu Restore · TockLauncher</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#16171c;color:#f4f4f7;font:17px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+main{max-width:1512px;margin:auto;padding:44px 4.5% 28px}
+header,footer,.line,li,.strip{display:flex;align-items:center}
+header,footer{justify-content:space-between;color:#b4b6c4;gap:16px}
+header{padding-bottom:20px;border-bottom:1px solid #414249;font-size:16px}
+header strong{color:#c4b7ff;letter-spacing:.15px;font-size:18px}
+.grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.14fr);gap:6%;margin:38px 0 32px}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(34px,3.1vw,46px);letter-spacing:-1.35px;line-height:1.12}
+h2{font-size:25px;line-height:1.24;letter-spacing:-.5px}
+h3{font-size:19px;letter-spacing:-.25px;margin-bottom:13px}
+p{color:#bfc0ce;margin-top:11px;max-width:59ch}
+.lead{font-size:21px;line-height:1.42;margin-top:17px;color:#e1e1eb;text-wrap:pretty}
+.times{padding:24px 0 26px;border-bottom:1px solid #383941}
+.line{gap:17px;font-size:16px;color:#bbbccb}
+.line+.line{margin-top:13px;color:#e0d9ff}
+.line span{width:125px;flex:none}
+.line b{width:103px;text-align:right;font-weight:570}
+.track{flex:1;height:10px;background:#2b2c35;border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:#838596;border-radius:3px}
+.line+.line i{background:#bca8ff}
+.note{font-size:16px;line-height:1.52;color:#aeafbc;margin-top:18px}
+.checks{margin-top:29px}
+.checks h3{margin:0}
+ul{list-style:none;padding:0;margin-top:19px}
+li{border-top:1px solid #35363e;min-height:58px;padding:7px 0;gap:14px}
+.labels{font-size:16px;color:#e9e9f1;font-weight:540;letter-spacing:.12px;white-space:nowrap}
+li span{flex:0 0 76px;font-weight:570;font-size:16px}
+li:first-child{color:#c7bbff;border-color:#6a618c;min-height:64px}
+.strip{min-width:0;justify-content:flex-start;flex:1}
+a{display:block;min-width:0;outline-offset:4px}
+a:hover,a:focus-visible{outline:2px solid #c7b7ff}
+img{display:block;width:100%;height:auto}
+footer{border-top:1px solid #414249;padding-top:18px;font-size:15px}
+@media(max-width:1040px){.grid{grid-template-columns:1fr;gap:40px}.grid section{max-width:760px}main{max-width:820px;padding:32px 30px}p{max-width:none}}
+@media(max-width:560px){main{padding:24px 18px}header,footer{align-items:flex-start;flex-direction:column;gap:5px}header{padding-bottom:14px}header,footer{font-size:14px}.grid{margin:27px 0}.line{gap:8px;font-size:14px}.line span{width:103px}.line b{width:84px}.lead{font-size:18px}li{display:grid;grid-template-columns:auto auto;gap:8px;padding:15px 0}.strip{grid-column:1/-1;grid-row:2}.labels{grid-column:2;grid-row:1;text-align:right}h1{font-size:33px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>TockLauncher</strong><span>Mac Menu Bar &nbsp;·&nbsp; December 18, 2026</span></header>
+<div class="grid">
+<section aria-labelledby="title">
+<h1 id="title">64-Item Menu Restore</h1>
+<p class="lead">The median peak pause was 61% shorter. The last update finished 390 ms later.</p>
+<section class="times"><h3>Longest Pause</h3><div class="line"><span>All at Once</span><div class="track"><i style="width:100.000%"></i></div><b>255.7 ms</b></div><div class="line"><span>Groups of Eight</span><div class="track"><i style="width:39.016%"></i></div><b>99.8 ms</b></div></section>
+<section class="times"><h3>Time to Restore All 64 Menus</h3><div class="line"><span>All at Once</span><div class="track"><i style="width:68.273%"></i></div><b>838.4 ms</b></div><div class="line"><span>Groups of Eight</span><div class="track"><i style="width:100.000%"></i></div><b>1,228.0 ms</b></div></section>
+<p class="note">Each value is the median of ten launches. The earlier test updated all menus at once. Pauses measure gaps between callbacks on the main thread. Its median CPU time rose from 490 to 620 ms.</p>
+<section class="checks">
+<h3>What the App Recorded</h3>
+<p>All 640 updates ran in order. Each button closed once. The app processed callbacks in 70 of 70 breaks. Menu changes, cancellation and shutdown passed separate checks.</p>
+</section>
+</section>
+<section aria-labelledby="photos">
+<h2 id="photos">What Fit in the Menu Bar</h2>
+<p>macOS showed 2 test items at a time. Each group was also replayed separately. The numbers give the visible titles from left to right. Select a strip for the original PNG.</p>
+<ul><li><span>All 64</span><div class="strip"><a href="menu-full-0.png" style="max-width:527px"><img src="menu-full-0.png" width="742" height="60" alt="Saved benchmark-027, Saved benchmark-005"></a></div><b class="labels" aria-hidden="true">027 · 005</b></li>
+<li><span>Group 1</span><div class="strip"><a href="menu-eight-0.png" style="max-width:527px"><img src="menu-eight-0.png" width="742" height="60" alt="Saved benchmark-027, Saved benchmark-005"></a></div><b class="labels" aria-hidden="true">027 · 005</b></li>
+<li><span>Group 2</span><div class="strip"><a href="menu-batch-2-0.png" style="max-width:528px"><img src="menu-batch-2-0.png" width="744" height="60" alt="Saved benchmark-003, Saved benchmark-047"></a></div><b class="labels" aria-hidden="true">003 · 047</b></li>
+<li><span>Group 3</span><div class="strip"><a href="menu-batch-3-0.png" style="max-width:527px"><img src="menu-batch-3-0.png" width="742" height="60" alt="Saved benchmark-018, Saved benchmark-046"></a></div><b class="labels" aria-hidden="true">018 · 046</b></li>
+<li><span>Group 4</span><div class="strip"><a href="menu-batch-4-0.png" style="max-width:525px"><img src="menu-batch-4-0.png" width="740" height="60" alt="Saved benchmark-058, Saved benchmark-012"></a></div><b class="labels" aria-hidden="true">058 · 012</b></li>
+<li><span>Group 5</span><div class="strip"><a href="menu-batch-5-0.png" style="max-width:528px"><img src="menu-batch-5-0.png" width="744" height="60" alt="Saved benchmark-038, Saved benchmark-045"></a></div><b class="labels" aria-hidden="true">038 · 045</b></li>
+<li><span>Group 6</span><div class="strip"><a href="menu-batch-6-0.png" style="max-width:528px"><img src="menu-batch-6-0.png" width="744" height="60" alt="Saved benchmark-050, Saved benchmark-029"></a></div><b class="labels" aria-hidden="true">050 · 029</b></li>
+<li><span>Group 7</span><div class="strip"><a href="menu-batch-7-0.png" style="max-width:525px"><img src="menu-batch-7-0.png" width="740" height="60" alt="Saved benchmark-042, Saved benchmark-061"></a></div><b class="labels" aria-hidden="true">042 · 061</b></li>
+<li><span>Group 8</span><div class="strip"><a href="menu-batch-8-0.png" style="max-width:525px"><img src="menu-batch-8-0.png" width="740" height="60" alt="Saved benchmark-013, Saved benchmark-053"></a></div><b class="labels" aria-hidden="true">013 · 053</b></li></ul>
+</section>
+</div>
+<footer><span>Signed Mac Test Build &nbsp;·&nbsp; fb0a50d5 &nbsp;·&nbsp; Synthetic Menus</span><span>OpenDisplay — iPad &nbsp;·&nbsp; Native Screenshots at 2×</span></footer>
+</main>
+</body>
+</html>

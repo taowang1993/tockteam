@@ -1,0 +1,78 @@
+{
+  "state": [
+    1512,
+    949,
+    2,
+    949,
+    "dark",
+    null,
+    "64-Item Menu Restore \u00b7 TockLauncher",
+    9,
+    true
+  ],
+  "layouts": [
+    {
+      "width": 1512,
+      "height": 949,
+      "count": 9,
+      "rows": 9,
+      "noOverflow": true,
+      "inBounds": true,
+      "nonOverlapping": true,
+      "source": [
+        "menu-full-0.png",
+        "menu-eight-0.png",
+        "menu-batch-2-0.png",
+        "menu-batch-3-0.png",
+        "menu-batch-4-0.png",
+        "menu-batch-5-0.png",
+        "menu-batch-6-0.png",
+        "menu-batch-7-0.png",
+        "menu-batch-8-0.png"
+      ],
+      "h1": "64-Item Menu Restore",
+      "phases": [
+        "All 64",
+        "Group 1",
+        "Group 2",
+        "Group 3",
+        "Group 4",
+        "Group 5",
+        "Group 6",
+        "Group 7",
+        "Group 8"
+      ],
+      "times": [
+        "255.7 ms",
+        "99.8 ms",
+        "838.4 ms",
+        "1,228.0 ms"
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "noOverflow": true,
+      "inBounds": true,
+      "nonOverlapping": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "noOverflow": true,
+      "inBounds": true,
+      "nonOverlapping": true
+    }
+  ],
+  "htmlSha256": "a5e9f024ff6f7b62da2429b4fd3d48f5ae8bdbe7f3fc73e389a14e69a18c40b8",
+  "pixels": [
+    3024,
+    1898
+  ],
+  "browser": "155.0.8059.12",
+  "events": [],
+  "route": "menu-restore.html",
+  "mode": "local dark comparison of native menu bar screenshots",
+  "sha256": "a0bb81a27f789dec81b8ff028ba3170d57cd0168c90460a9ab26ada8961bbbf9",
+  "retired": true
+}
