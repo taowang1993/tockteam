@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="536" viewBox="0 0 1050 536" role="img" aria-labelledby="title desc">
+<title id="title">Effect of a Break Before the First Eight Buttons</title>
+<desc id="desc">In eight pairs the break shortened the longest pause 8 times and delayed the first button after validation 8 times.</desc>
+<rect width="1050" height="536" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="44" font-size="26" font-weight="700" fill="#142f44" text-anchor="start">Effect of a Break Before the First Eight Buttons</text>
+<text x="28" y="75" font-size="16" font-weight="400" fill="#506477" text-anchor="start">Change in milliseconds for each pair of 64-menu launches. Negative values mean less time.</text>
+<circle cx="836" cy="34" r="5" fill="#087465"/>
+<text x="850" y="40" font-size="15" font-weight="600" fill="#087465" text-anchor="start">Shorter</text>
+<circle cx="940" cy="34" r="5" fill="#b25120"/>
+<text x="954" y="40" font-size="15" font-weight="600" fill="#b25120" text-anchor="start">Longer</text>
+<text x="29" y="122" font-size="16" font-weight="600" fill="#142f44" text-anchor="start">Pair</text>
+<text x="45" y="185" font-size="16" font-weight="500" fill="#506477" text-anchor="middle">1</text>
+<text x="45" y="223" font-size="16" font-weight="500" fill="#506477" text-anchor="middle">2</text>
+<text x="45" y="261" font-size="16" font-weight="500" fill="#506477" text-anchor="middle">3</text>
+<text x="45" y="299" font-size="16" font-weight="500" fill="#506477" text-anchor="middle">4</text>
+<text x="45" y="337" font-size="16" font-weight="500" fill="#506477" text-anchor="middle">5</text>
+<text x="45" y="375" font-size="16" font-weight="500" fill="#506477" text-anchor="middle">6</text>
+<text x="45" y="413" font-size="16" font-weight="500" fill="#506477" text-anchor="middle">7</text>
+<text x="45" y="451" font-size="16" font-weight="500" fill="#506477" text-anchor="middle">8</text>
+<text x="22" y="499" font-size="16" font-weight="700" fill="#142f44" text-anchor="start">Median</text>
+<path d="M20 465 L1030 465" stroke="#ced8e0" stroke-width="1" stroke-linecap="round"/>
+<text x="110" y="122" font-size="18" font-weight="700" fill="#142f44" text-anchor="start">Longest Pause Overall</text>
+<text x="110" y="150" font-size="14" font-weight="400" fill="#506477" text-anchor="middle">−45</text>
+<path d="M110 161 L110 456" stroke="#dfe7ed" stroke-width="1" stroke-linecap="round"/>
+<text x="181" y="150" font-size="14" font-weight="400" fill="#506477" text-anchor="middle">−30</text>
+<path d="M181 161 L181 456" stroke="#dfe7ed" stroke-width="1" stroke-linecap="round"/>
+<text x="252" y="150" font-size="14" font-weight="400" fill="#506477" text-anchor="middle">−15</text>
+<path d="M252 161 L252 456" stroke="#dfe7ed" stroke-width="1" stroke-linecap="round"/>
+<text x="323" y="150" font-size="14" font-weight="400" fill="#506477" text-anchor="middle">0</text>
+<path d="M323 161 L323 456" stroke="#7c909f" stroke-width="1.5" stroke-linecap="round"/>
+<text x="394" y="150" font-size="14" font-weight="400" fill="#506477" text-anchor="middle">+15</text>
+<path d="M394 161 L394 456" stroke="#dfe7ed" stroke-width="1" stroke-linecap="round"/>
+<text x="465" y="150" font-size="14" font-weight="400" fill="#506477" text-anchor="middle">+30</text>
+<path d="M465 161 L465 456" stroke="#dfe7ed" stroke-width="1" stroke-linecap="round"/>
+<path d="M323 179 L203.66 179" stroke="#087465" stroke-width="3" stroke-linecap="round"/>
+<circle cx="203.66" cy="179" r="5" fill="#087465"/>
+<text x="530" y="185" font-size="16" font-weight="500" fill="#087465" text-anchor="end">−25.2</text>
+<path d="M323 217 L240.46 217" stroke="#087465" stroke-width="3" stroke-linecap="round"/>
+<circle cx="240.46" cy="217" r="5" fill="#087465"/>
+<text x="530" y="223" font-size="16" font-weight="500" fill="#087465" text-anchor="end">−17.4</text>
+<path d="M323 255 L322.41 255" stroke="#087465" stroke-width="3" stroke-linecap="round"/>
+<circle cx="322.41" cy="255" r="5" fill="#087465"/>
+<text x="530" y="261" font-size="16" font-weight="500" fill="#087465" text-anchor="end">−0.1</text>
+<path d="M323 293 L164.61 293" stroke="#087465" stroke-width="3" stroke-linecap="round"/>
+<circle cx="164.61" cy="293" r="5" fill="#087465"/>
+<text x="530" y="299" font-size="16" font-weight="500" fill="#087465" text-anchor="end">−33.5</text>
+<path d="M323 331 L249.75 331" stroke="#087465" stroke-width="3" stroke-linecap="round"/>
+<circle cx="249.75" cy="331" r="5" fill="#087465"/>
+<text x="530" y="337" font-size="16" font-weight="500" fill="#087465" text-anchor="end">−15.5</text>
+<path d="M323 369 L318 369" stroke="#087465" stroke-width="3" stroke-linecap="round"/>
+<circle cx="318" cy="369" r="5" fill="#087465"/>
+<text x="530" y="375" font-size="16" font-weight="500" fill="#087465" text-anchor="end">−1.1</text>
+<path d="M323 407 L322.47 407" stroke="#087465" stroke-width="3" stroke-linecap="round"/>
+<circle cx="322.47" cy="407" r="5" fill="#087465"/>
+<text x="530" y="413" font-size="16" font-weight="500" fill="#087465" text-anchor="end">−0.1</text>
+<path d="M323 445 L174.86 445" stroke="#087465" stroke-width="3" stroke-linecap="round"/>
+<circle cx="174.86" cy="445" r="5" fill="#087465"/>
+<text x="530" y="451" font-size="16" font-weight="500" fill="#087465" text-anchor="end">−31.3</text>
+<path d="M323 493 L245.11 493" stroke="#087465" stroke-width="6" stroke-linecap="round"/>
+<circle cx="245.11" cy="493" r="5" fill="#087465"/>
+<text x="530" y="499" font-size="16" font-weight="700" fill="#087465" text-anchor="end">−16.5</text>
+<text x="584" y="122" font-size="18" font-weight="700" fill="#142f44" text-anchor="start">First Button After Validation</text>
+<text x="584" y="150" font-size="14" font-weight="400" fill="#506477" text-anchor="middle">−45</text>
+<path d="M584 161 L584 456" stroke="#dfe7ed" stroke-width="1" stroke-linecap="round"/>
+<text x="655" y="150" font-size="14" font-weight="400" fill="#506477" text-anchor="middle">−30</text>
+<path d="M655 161 L655 456" stroke="#dfe7ed" stroke-width="1" stroke-linecap="round"/>
+<text x="726" y="150" font-size="14" font-weight="400" fill="#506477" text-anchor="middle">−15</text>
+<path d="M726 161 L726 456" stroke="#dfe7ed" stroke-width="1" stroke-linecap="round"/>
+<text x="797" y="150" font-size="14" font-weight="400" fill="#506477" text-anchor="middle">0</text>
+<path d="M797 161 L797 456" stroke="#7c909f" stroke-width="1.5" stroke-linecap="round"/>
+<text x="868" y="150" font-size="14" font-weight="400" fill="#506477" text-anchor="middle">+15</text>
+<path d="M868 161 L868 456" stroke="#dfe7ed" stroke-width="1" stroke-linecap="round"/>
+<text x="939" y="150" font-size="14" font-weight="400" fill="#506477" text-anchor="middle">+30</text>
+<path d="M939 161 L939 456" stroke="#dfe7ed" stroke-width="1" stroke-linecap="round"/>
+<path d="M797 179 L888.85 179" stroke="#b25120" stroke-width="3" stroke-linecap="round"/>
+<circle cx="888.85" cy="179" r="5" fill="#b25120"/>
+<text x="1004" y="185" font-size="16" font-weight="500" fill="#b25120" text-anchor="end">+19.4</text>
+<path d="M797 217 L880.68 217" stroke="#b25120" stroke-width="3" stroke-linecap="round"/>
+<circle cx="880.68" cy="217" r="5" fill="#b25120"/>
+<text x="1004" y="223" font-size="16" font-weight="500" fill="#b25120" text-anchor="end">+17.7</text>
+<path d="M797 255 L893.27 255" stroke="#b25120" stroke-width="3" stroke-linecap="round"/>
+<circle cx="893.27" cy="255" r="5" fill="#b25120"/>
+<text x="1004" y="261" font-size="16" font-weight="500" fill="#b25120" text-anchor="end">+20.3</text>
+<path d="M797 293 L893.21 293" stroke="#b25120" stroke-width="3" stroke-linecap="round"/>
+<circle cx="893.21" cy="293" r="5" fill="#b25120"/>
+<text x="1004" y="299" font-size="16" font-weight="500" fill="#b25120" text-anchor="end">+20.3</text>
+<path d="M797 331 L889 331" stroke="#b25120" stroke-width="3" stroke-linecap="round"/>
+<circle cx="889" cy="331" r="5" fill="#b25120"/>
+<text x="1004" y="337" font-size="16" font-weight="500" fill="#b25120" text-anchor="end">+19.4</text>
+<path d="M797 369 L904.56 369" stroke="#b25120" stroke-width="3" stroke-linecap="round"/>
+<circle cx="904.56" cy="369" r="5" fill="#b25120"/>
+<text x="1004" y="375" font-size="16" font-weight="500" fill="#b25120" text-anchor="end">+22.7</text>
+<path d="M797 407 L904.37 407" stroke="#b25120" stroke-width="3" stroke-linecap="round"/>
+<circle cx="904.37" cy="407" r="5" fill="#b25120"/>
+<text x="1004" y="413" font-size="16" font-weight="500" fill="#b25120" text-anchor="end">+22.7</text>
+<path d="M797 445 L897.68 445" stroke="#b25120" stroke-width="3" stroke-linecap="round"/>
+<circle cx="897.68" cy="445" r="5" fill="#b25120"/>
+<text x="1004" y="451" font-size="16" font-weight="500" fill="#b25120" text-anchor="end">+21.3</text>
+<path d="M797 493 L893.24 493" stroke="#b25120" stroke-width="6" stroke-linecap="round"/>
+<circle cx="893.24" cy="493" r="5" fill="#b25120"/>
+<text x="1004" y="499" font-size="16" font-weight="700" fill="#b25120" text-anchor="end">+20.3</text>
+</g>
+</svg>
