@@ -39,6 +39,7 @@ export type UserRaycastInstalledInventory = Readonly<{ candidate: UserRaycastCan
 export type UserRaycastInstallIdentity = Readonly<{ candidate: UserRaycastCandidate; ownerOrAuthorName?: string }>
 export type UserRaycastSavedMenuSnapshot = UserRaycastInstallIdentity & Readonly<{
   enabled: boolean; records: readonly UserRaycastSavedMenu[]; icon?: Buffer; error?: Error
+  readCurrentRecords?: () => readonly UserRaycastSavedMenu[] | undefined
 }>
 type ManifestCommand = { name: string; mode?: unknown; title?: unknown; subtitle?: unknown; arguments?: unknown; interval?: unknown; icon?: unknown }
 type CandidateManifest = Record<string, unknown> & Readonly<{ name: string; title: string; commands: readonly ManifestCommand[] }>
@@ -149,12 +150,13 @@ export class UserRaycastInstall {
       return verifySelectedCandidate(files, selection, () => digestFiles(files))
     } catch { return undefined }
   }
-  private inspectSavedMenuSnapshot(readBundle: () => UserRaycastSavedMenuBundle | undefined): InstallSnapshot<UserRaycastCandidateFiles> | undefined {
+  private inspectSavedMenuSnapshot(readBundle: () => UserRaycastSavedMenuBundle | undefined) {
     try {
       const bundle = readBundle()
       if (!bundle) return
       const { files, selection, digest } = bundle
-      return verifySelectedCandidate(files, selection, () => digest)
+      const snapshot = verifySelectedCandidate(files, selection, () => digest)
+      return snapshot && { ...snapshot, revisionsCurrent: bundle.revisionsCurrent }
     } catch { return undefined }
   }
   private inspect(name: 'stage' | 'current' | 'previous'): UserRaycastCandidate | undefined { return this.inspectSnapshot(this.path(name))?.candidate }
@@ -413,7 +415,12 @@ export class UserRaycastInstall {
     try {
       const records = this.snapshotMenuRecords(snapshot)
       const icon = records.some(record => record.button) ? Buffer.from(snapshot.files.get('icon.png')!) : undefined
-      return Object.freeze({ ...identity, enabled: true, records, ...(icon ? { icon } : {}) })
+      const readCurrentRecords = () => {
+        const current = this.readDecision()
+        if (!current.enabled || current.digest !== snapshot.candidate.digest || !snapshot.revisionsCurrent()) return
+        return this.snapshotMenuRecords(snapshot)
+      }
+      return Object.freeze({ ...identity, enabled: true, records, readCurrentRecords, ...(icon ? { icon } : {}) })
     } catch (error) {
       // Catalog membership/namespace must still be checked before callers handle a state error.
       return Object.freeze({ ...identity, enabled: true, records: Object.freeze([]), error: error instanceof Error ? error : new Error('Saved extension menus are unavailable') })

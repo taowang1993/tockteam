@@ -173,20 +173,25 @@ export function createUserRaycastDesktopMenu(options: Readonly<{
   }
   const ensureNative = () => { if (!native) { published = undefined; const identity = {}; nativeIdentity = identity; native = options.createNative(click, open => tracking(identity, open)) } }
   const placeholder = (): UserRaycastMacMenuRow[] => [{ kind: 'item', title: 'Loading…', subtitle: '', tooltip: '', symbol: '', artwork: null, alternate: false, key: '', modifiers: 0, eventId: '', children: [] }]
-  const prepareRestore = (button: UserRaycastMenuButton) => {
-    if (cleanupPending || native || current || cold) throw new Error('Native menu is already owned or awaiting cleanup')
+  const savedModel = (button: UserRaycastMenuButton) => {
     const root = { type: 'root', props: {}, children: [{ type: 'raycast-menu-bar', props: button, children: [] }] }
     if (!isUserRaycastMenuTree(root)) throw new Error('Invalid saved menu projection')
     const icon = options.icon(); if (!validMenuIcon(icon)) throw new Error('Approved menu icon is invalid')
     const model = project(root, icon.toString('base64'))!
     model.placeholder = true
     model.rows = placeholder()
+    return model
+  }
+  const prepareRestore = (button: UserRaycastMenuButton) => {
+    if (cleanupPending || native || current || cold) throw new Error('Native menu is already owned or awaiting cleanup')
+    const initial = savedModel(button)
     // Reserving a controller creates no status item. Tracking stays inert until its first update.
     ensureNative()
     const identity = nativeIdentity
-    return () => {
+    return (latest = button, open = options.open) => {
       if (identity !== nativeIdentity || current || cold || cleanupPending) return
-      cold = { model, starting: false, ...(options.open ? { open: options.open } : {}) }
+      const model = latest === button || JSON.stringify(latest) === JSON.stringify(button) ? initial : savedModel(latest)
+      cold = { model, starting: false, ...(open ? { open } : {}) }
       publish()
     }
   }

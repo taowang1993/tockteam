@@ -88,7 +88,10 @@ export function digestFiles(files: Map<string, Buffer>): string {
 
 type CandidateMetadata = 'package.json' | 'icon.png'
 export type UserRaycastCandidateFiles = Readonly<{ has(path: string): boolean; get(path: CandidateMetadata): Buffer | undefined }>
-export type UserRaycastSavedMenuBundle = Readonly<{ files: UserRaycastCandidateFiles; selection?: Buffer; digest: string }>
+export type UserRaycastSavedMenuBundle = Readonly<{
+  files: UserRaycastCandidateFiles; selection?: Buffer; digest: string
+  revisionsCurrent: () => boolean
+}>
 type RetainedFile = 0 | 1 | 2
 type NativeFilePlan = readonly [path: string, frame: string, dev: bigint, ino: bigint, mode: bigint, size: bigint, mtimeNs: bigint, ctimeNs: bigint, retain: RetainedFile]
 type NativeJob = readonly [executable: boolean, files: readonly NativeFilePlan[]]
@@ -143,7 +146,15 @@ function completeBundle({ plan, directories, selectionFile }: BundlePlan, { get,
   // too, so a new leaf added after enumeration cannot be omitted from approval.
   if (!directories.every(currentEntry)) throw new Error('Extension directory changed while reading')
   const files = Object.freeze({ has: (path: string) => plan.has(path), get })
-  return { files, ...(selection ? { selection } : {}), digest }
+  // A later draw must check the original file identities again, including same-size edits.
+  // The native verifier is single-use. Reuse the bounded plan, never its cached verdict.
+  const revisionsCurrent = () => {
+    try {
+      for (const file of plan.values()) if (!currentEntry(file)) return false
+      return (!selectionFile || currentEntry(selectionFile)) && directories.every(currentEntry)
+    } catch { return false }
+  }
+  return { files, ...(selection ? { selection } : {}), digest, revisionsCurrent }
 }
 
 function readPlannedBytes(plan: BundlePlan): BundleBytes {

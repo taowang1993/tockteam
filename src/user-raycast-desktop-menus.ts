@@ -57,13 +57,14 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
   }
   const matches = (entry: Entry, target: UserRaycastMenuCommand) => entry.target.install.sameInstallation(target.install)
     && entry.target.command === target.command && entry.target.digest === target.digest
-  const create = (target: UserRaycastMenuCommand, saved?: UserRaycastSavedMenu, preparedIcon?: Buffer): Entry => {
+  const openSaved = (target: UserRaycastMenuCommand, saved: UserRaycastSavedMenu) =>
+    (opening: UserRaycastMenuOpen) => options.open(target, saved, opening)
+  const create = (target: UserRaycastMenuCommand, preparedIcon?: Buffer): Entry => {
     if (entries.size >= limit) throw new Error('Too many native extension menus')
     // This bounded authenticated read is only for a new button, never a row/loading patch.
     const icon = preparedIcon ?? options.icon(target.install.menuIcon(target.command, target.digest))
     const entry = { target, menu: createUserRaycastDesktopMenu({ createNative: options.createNative, icon: () => icon,
       send: options.send, onTracking: options.onTracking, onError: options.onError,
-      ...(saved ? { open: (opening: UserRaycastMenuOpen) => options.open(target, saved, opening) } : {}),
     }) }
     entries.add(entry)
     return entry
@@ -109,6 +110,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
       // may yield while those bytes stay private. Final admission and controller creation never yield.
       const byInstallation = new Map<string, typeof prepared>()
       const verified: typeof prepared = []
+      const recheck = new Map<string, () => readonly UserRaycastSavedMenu[] | undefined>()
       for (const item of prepared) {
         const existing = byInstallation.get(item.id)
         if (existing) existing.push(item)
@@ -117,6 +119,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
       const visit = (id: string, snapshot: ReturnType<UserRaycastInstallCatalog['savedMenuSnapshot']>): boolean => {
         if (!snapshot?.enabled) return false
         if (snapshot.error) throw snapshot.error
+        if (snapshot.readCurrentRecords) recheck.set(id, snapshot.readCurrentRecords)
         for (const item of byInstallation.get(id)!) {
           if (snapshot.candidate.digest !== item.target.digest) return false
           const saved = snapshot.records.find(saved => saved.command === item.target.command && saved.digest === item.target.digest)
@@ -138,22 +141,35 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
       if (!valid || !current()) return false
       let completed = false
       try {
-        const buttons: Array<{ entry: Entry; show: () => void }> = []
+        const buttons: Array<{ entry: Entry; id: string; saved: UserRaycastSavedMenu; show: ReturnType<Controller['prepareRestore']> }> = []
         for (const item of verified) {
           if (!current()) return false
           if ([...entries].some(entry => matches(entry, item.target))) continue
           let entry: Entry | undefined
           try {
-            entry = create(item.target, item.saved, item.icon)
+            entry = create(item.target, item.icon)
             entry.restoring = generation
-            buttons.push({ entry, show: entry.menu.prepareRestore(item.saved.button!) })
+            buttons.push({ entry, id: item.id, saved: item.saved, show: entry.menu.prepareRestore(item.saved.button!) })
           } catch (error) { failedButton(entry, error) }
         }
-        for (const [index, { entry, show }] of buttons.entries()) {
-          if (index && index % buttonsPerTurn === 0) await pause()
-          if (!current()) return false
-          if (entry.restoring !== generation) continue
-          try { show() } catch (error) { failedButton(entry, error) }
+        for (let offset = 0; offset < buttons.length; offset += buttonsPerTurn) {
+          if (offset) await pause()
+          // State may change while AppKit draws. Share a fresh read only within this turn.
+          const records = new Map<string, readonly UserRaycastSavedMenu[]>()
+          for (const { entry, id, saved, show } of buttons.slice(offset, offset + buttonsPerTurn)) {
+            if (!current()) return false
+            if (entry.restoring !== generation) continue
+            let latest: UserRaycastSavedMenu | undefined = saved
+            if (offset) {
+              const group = records.get(id) ?? recheck.get(id)?.()
+              if (!group) return false
+              records.set(id, group)
+              latest = group.find(r => r.command === saved.command && r.digest === saved.digest)
+              if (!latest?.button) { dispose(entry); continue }
+              if (JSON.stringify(latest.launch) !== JSON.stringify(saved.launch)) return false
+            }
+            try { show(latest.button, openSaved(entry.target, latest)) } catch (error) { failedButton(entry, error) }
+          }
         }
         completed = current()
         return completed

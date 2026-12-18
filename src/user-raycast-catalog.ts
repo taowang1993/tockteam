@@ -183,9 +183,20 @@ export class UserRaycastInstallCatalog {
   }
   /** Read current menu data once, with the same fresh owned-member and namespace checks. */
   savedMenuSnapshot(id: string): UserRaycastSavedMenuSnapshot | undefined {
-    const snapshot = this.installation(id).savedMenuSnapshot()
-    if (snapshot) this.assertNamespace(id, snapshot)
-    return snapshot
+    const { install, admission } = this.readInstallation(id)
+    return this.admitMenu(id, install.savedMenuSnapshot(), admission)
+  }
+  private admitMenu(id: string, snapshot: UserRaycastSavedMenuSnapshot | undefined, admission: CatalogAdmission | undefined, readBase?: () => Base | undefined) {
+    if (!snapshot) return
+    this.assertNamespace(id, snapshot, readBase, admission)
+    const read = snapshot.readCurrentRecords
+    if (!read) return snapshot
+    // A replacement can have the same command and digest. Bind every deferred read to this member.
+    return Object.freeze({ ...snapshot, readCurrentRecords: () => {
+      const records = read()
+      this.assertNamespace(id, snapshot, undefined, admission)
+      return records
+    } })
   }
   /** Keep final reads synchronous and stop at the first rejected snapshot. */
   visitFinalSavedMenuSnapshots(
@@ -229,8 +240,7 @@ export class UserRaycastInstallCatalog {
         base = undefined // Open a fresh namespace receipt after every native read has joined.
         for (const [index, member] of members.entries()) {
           if ('error' in member) throw member.error
-          const snapshot = snapshots[index]
-          if (snapshot) this.assertNamespace(member.id, snapshot, readBase, member.admission)
+          const snapshot = this.admitMenu(member.id, snapshots[index], member.admission, readBase)
           if (!visit(member.id, snapshot)) return false
         }
         return true

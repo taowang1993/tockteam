@@ -847,10 +847,12 @@ async function tenInstalledMenus(t: TestContext) {
   return { first, bundles }
 }
 
-async function pausedRestore(t: TestContext) {
+async function pausedRestore(t: TestContext, batch = false) {
   const { first, bundles } = await tenInstalledMenus(t)
   const firstGroup = Promise.withResolvers<void>()
-  const view = roster(first.catalog, {}, count => { if (count === 8) firstGroup.resolve() })
+  const view = roster(first.catalog, batch ? {
+    readSavedMenuBatch: jobs => jobs.map(job => batchOutput(job, bundles)),
+  } : {}, count => { if (count === 8) firstGroup.resolve() })
   t.after(() => view.menus.close())
   t.mock.timers.enable({ apis: ['setTimeout'] })
   let current = true
@@ -912,6 +914,52 @@ test('cold restore preserves live menu changes when cancelled between updates', 
   assert.equal(await view.restoring, false)
   assert.deepEqual(view.natives.filter(n => !n.closes).map(n => n.snapshots.at(-1)?.title), ['Live 0', 'Live 8'])
   view.menus.close()
+  assert.ok(view.natives.every(n => n.closes === 1))
+})
+
+for (const batch of [true, false]) test(`cold restore uses fresh buttons and omits removed activations after yielding (${batch ? 'batch' : 'single'})`, async t => {
+  const view = await pausedRestore(t, batch)
+  const edited = view.ordered[8]!, removed = view.ordered[9]!
+  const saved = edited.install.menuRecords()[0]!
+  edited.install.updateMenuButton(edited.candidate.extensionId, saved.command, saved.digest, saved.launch, button('Edited While Waiting'))
+  removed.install.deactivateMenu('run', removed.candidate.digest)
+  t.mock.timers.tick(8)
+  assert.equal(await view.restoring, true)
+  assert.deepEqual(view.natives[8]!.snapshots.map(s => s.title), ['Edited While Waiting'])
+  assert.deepEqual(view.natives[9]!.snapshots, [])
+  assert.equal(view.natives[9]!.closes, 1)
+  view.natives[9]!.tracking(true)
+  view.natives[8]!.tracking(true)
+  assert.deepEqual(view.opens.map(o => o.saved), edited.install.menuRecords())
+  assert.deepEqual(view.errors, [])
+})
+
+for (const change of ['disabled installation', 'changed launch', 'edited script', 'replaced catalog'] as const) test(`cold restore refuses the next group after detecting a change (${change})`, async t => {
+  const view = await pausedRestore(t, true)
+  const { root, install, candidate } = view.ordered[8]!
+  if (change === 'disabled installation') install.disable()
+  if (change === 'changed launch') {
+    const launch = { arguments: { query: 'Replacement' } }
+    install.activateMenu('run', launch, candidate.digest)
+    install.updateMenuButton(candidate.extensionId, 'run', candidate.digest, launch, button('Other Launch'))
+  }
+  if (change === 'edited script') {
+    const path = join(install.runtimeDir()!, 'run.js')
+    const body = readFileSync(path)
+    body[0] = body[0]! ^ 1
+    writeFileSync(path, body, { flag: 'r+' })
+  }
+  if (change === 'replaced catalog') {
+    const token = randomUUID()
+    for (const name of ['catalog.v1.json', ...view.ordered.map(b => join(b.id, 'member.v1.json'))]) {
+      const path = join(root, 'catalog', name)
+      writeFileSync(path, JSON.stringify({ ...JSON.parse(readFileSync(path, 'utf8')), token }))
+    }
+  }
+  t.mock.timers.tick(8)
+  if (change === 'replaced catalog') await assert.rejects(view.restoring, /catalog changed/)
+  else assert.equal(await view.restoring, false)
+  assert.deepEqual(view.updates(), [...Array(8).fill(1), 0, 0])
   assert.ok(view.natives.every(n => n.closes === 1))
 })
 
