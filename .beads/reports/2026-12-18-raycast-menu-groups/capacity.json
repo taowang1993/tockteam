@@ -1,0 +1,82 @@
+{
+  "revision": "fb0a50d52a1735b298b8db9943fcc28412c5d880",
+  "mode": "max-capacity-saved-menus",
+  "samples": 3,
+  "simulatedButtons": true,
+  "fixtureBytes": 3292041188,
+  "restores": [
+    {
+      "wallMs": 1638.5293330000131,
+      "initialTimerLatenessMs": 0.14745799999218434,
+      "maxEventLoopGapMs": 692.7663329999777,
+      "restoredButtons": 64,
+      "simulatedNativeControllers": 64,
+      "simulatedNativeClosed": 64,
+      "runtimeCalls": 0,
+      "errors": 0
+    },
+    {
+      "wallMs": 1604.8259170000092,
+      "initialTimerLatenessMs": 0.0259580000420101,
+      "maxEventLoopGapMs": 687.2888749999693,
+      "restoredButtons": 64,
+      "simulatedNativeControllers": 64,
+      "simulatedNativeClosed": 64,
+      "runtimeCalls": 0,
+      "errors": 0
+    },
+    {
+      "wallMs": 1692.7888329999987,
+      "initialTimerLatenessMs": 0.02495900000212714,
+      "maxEventLoopGapMs": 710.7931249999674,
+      "restoredButtons": 64,
+      "simulatedNativeControllers": 64,
+      "simulatedNativeClosed": 64,
+      "runtimeCalls": 0,
+      "errors": 0
+    }
+  ],
+  "refresh": [
+    {
+      "wallMs": 4430.404541000025,
+      "initialTimerLatenessMs": 1.161415999988094,
+      "maxEventLoopGapMs": 72.40341600001557,
+      "refreshCalls": 0,
+      "loggedErrors": 0,
+      "sourceMenuRecords": 64,
+      "timerArms": 1,
+      "timerCallbacks": 0
+    },
+    {
+      "wallMs": 4492.460332999995,
+      "initialTimerLatenessMs": 0.4960420000134036,
+      "maxEventLoopGapMs": 73.94854100001976,
+      "refreshCalls": 0,
+      "loggedErrors": 0,
+      "sourceMenuRecords": 64,
+      "timerArms": 1,
+      "timerCallbacks": 0
+    },
+    {
+      "wallMs": 4439.7738750000135,
+      "initialTimerLatenessMs": 0.4721669999998994,
+      "maxEventLoopGapMs": 74.01699999999255,
+      "refreshCalls": 0,
+      "loggedErrors": 0,
+      "sourceMenuRecords": 64,
+      "timerArms": 1,
+      "timerCallbacks": 0
+    }
+  ],
+  "cleanup": {
+    "removed": true,
+    "verifiedIdentity": true,
+    "verifiedContents": true,
+    "inventorySha256": "47877531a732ded64c036257226a88f560db20568f8c91fcfa8c770e7f780294",
+    "files": 25415,
+    "directories": 329,
+    "bytes": 3292041188,
+    "symlinks": 0
+  },
+  "resultSha256": "47a5c94cd8f9ed9668cf0b2e063f450e71eff92e1a8d607e2165d3c3a904cbc0"
+}
