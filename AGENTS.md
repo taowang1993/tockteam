@@ -65,22 +65,26 @@ tockteam/
 
 Folder: `.agents/references/`
 
-| Document           | Purpose                                       |
-| ------------------ | --------------------------------------------- |
-| `architecture.md`  | The Software Architecture of Tockteam         |
-| `self-evolving.md` | Reversible Cordis composition philosophy      |
-| `tocklauncher.md`  | TockLauncher product and security contracts   |
-| `tocktutor.md`     | TockTutor plugin and package contracts        |
+| Document           | Purpose                                        |
+| ------------------ | ---------------------------------------------- |
+| `architecture.md`  | The Software Architecture of Tockteam          |
+| `self-evolving.md` | Reversible Cordis composition philosophy       |
+| `tocklauncher.md`  | TockLauncher product and security contracts    |
+| `tocktutor.md`     | TockTutor plugin and package contracts         |
 | `tockcoder.md`     | TockCoder implementation and service contracts |
-| `usage.md`         | Installation, operations, and troubleshooting |
+| `usage.md`         | Installation, operations, and troubleshooting  |
 
 ## UIUX
 
 Folder: `.agents/uiux/`
 
-| Product   | Path                                    |
-| --------- | --------------------------------------- |
-| Tocktutor | `.agents/uiux/tocktutor/tocktutor.html` |
+| Product      | Path                                          |
+| ------------ | --------------------------------------------- |
+| Tocktutor    | `.agents/uiux/tocktutor/tocktutor.html`       |
+| Skins        | `.agents/uiux/skins/skins.html`               |
+| Onboarding   | `.agents/uiux/onboarding/onboarding.html`     |
+| Settings     | `.agents/uiux/settings/settings.html`         |
+| Tocklauncher | `.agents/uiux/tocklauncher/tocklauncher.html` |
 
 Use a bounded Playwright browser session (including Playwright’s Electron/CDP connection when Desktop is the target) for app-scoped navigation, interaction, and screenshot capture at a 1512 × 949 CSS-pixel viewport with a 2× device scale, producing 3024 × 1898-pixel screenshots; record and verify that exact CSS/device-pixel geometry, route/content/mode, visible state, and runtime-error evidence, publish only allowlisted screenshots transactionally, and stop the full browser/app/server process tree.
 
@@ -107,7 +111,7 @@ Use a bounded Playwright browser session (including Playwright’s Electron/CDP 
 - Never modify `AGENTS.md` or add Markdown files at the repository root without explicit user permission.
 - Never create scratch or context files in the repository root; use `/tmp` for disposable notes and `.beads/plans` or `.beads/reports` only for requested durable work.
 - Must show me the result after modifying code. Show me a screenshot if it is a UI change. Tell me to start or restart Electron if it is a UX change.
-- Must use normie language to explain your proposals. Treat users as non-technical. 
+- Must use normie language to explain your proposals. Treat users as non-technical.
 
 ## Security Boundaries
 
