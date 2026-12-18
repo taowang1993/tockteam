@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="950" viewBox="0 0 1100 950" role="img" aria-labelledby="title desc">
+<title id="title">Mac Menu Restore Timing</title>
+<desc id="desc">Each dot shows one launch. The longest median pause for 64 buttons fell from 255.7 to 94.6 milliseconds when updating eight at a time. Tables in the report give the values.</desc>
+<rect width="1100" height="950" fill="#f7f9fc"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<text x="36" y="43" fill="#16253d" font-size="28" font-weight="700" text-anchor="start">Mac Menu Restore Timing</text>
+<text x="36" y="74" fill="#50627a" font-size="15" font-weight="400" text-anchor="start">Each dot shows the longest pause in one launch. The vertical bar marks the median of ten launches. All times are in milliseconds.</text>
+<rect x="24" y="96" width="1052" height="262" rx="14" fill="white" stroke="#dce3ed"/>
+<text x="46" y="128" fill="#205fa9" font-size="19" font-weight="700" text-anchor="start">Varying Only the Number of Native Buttons</text>
+<text x="46" y="156" fill="#50627a" font-size="14" font-weight="600" text-anchor="start">Buttons</text>
+<text x="169" y="156" fill="#50627a" font-size="14" font-weight="600" text-anchor="start">Longest Pause</text>
+<text x="755" y="156" fill="#50627a" font-size="14" font-weight="600" text-anchor="end">Median</text>
+<text x="925" y="156" fill="#50627a" font-size="14" font-weight="600" text-anchor="end">Range</text>
+<text x="1048" y="156" fill="#50627a" font-size="14" font-weight="600" text-anchor="end">Full Restore</text>
+<path d="M169 166v155" stroke="#dce3ed"/>
+<text x="169" y="341" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">0</text>
+<path d="M269 166v155" stroke="#dce3ed"/>
+<text x="269" y="341" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">100</text>
+<path d="M369 166v155" stroke="#dce3ed"/>
+<text x="369" y="341" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">200</text>
+<path d="M469 166v155" stroke="#dce3ed"/>
+<text x="469" y="341" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">300</text>
+<path d="M569 166v155" stroke="#dce3ed"/>
+<text x="569" y="341" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">400</text>
+<path d="M669 166v155" stroke="#dce3ed"/>
+<text x="669" y="341" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">500</text>
+<text x="50" y="185" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">0</text>
+<circle cx="236.87" cy="168.53" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="237.27" cy="171.07" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="240.99" cy="173.62" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="241.02" cy="176.18" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="241.23" cy="178.72" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="242.05" cy="181.28" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="242.13" cy="183.82" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="242.46" cy="186.38" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="243.78" cy="188.93" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="265.48" cy="191.47" r="2.35" fill="#205fa9" opacity=".68"/>
+<path d="M241.64 167v26" stroke="#205fa9" stroke-width="2.6"/>
+<text x="755" y="185" fill="#205fa9" font-size="16" font-weight="700" text-anchor="end">72.6</text>
+<text x="925" y="185" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">67.9–96.5</text>
+<text x="1048" y="185" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">734.0</text>
+<text x="50" y="217" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">8</text>
+<circle cx="260.10" cy="200.53" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="260.20" cy="203.07" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="261.60" cy="205.62" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="262.00" cy="208.18" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="262.24" cy="210.72" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="262.53" cy="213.28" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="262.87" cy="215.82" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="263.06" cy="218.38" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="263.17" cy="220.93" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="267.51" cy="223.47" r="2.35" fill="#205fa9" opacity=".68"/>
+<path d="M262.38 199v26" stroke="#205fa9" stroke-width="2.6"/>
+<text x="755" y="217" fill="#205fa9" font-size="16" font-weight="700" text-anchor="end">93.4</text>
+<text x="925" y="217" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">91.1–98.5</text>
+<text x="1048" y="217" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">751.6</text>
+<text x="50" y="249" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">16</text>
+<circle cx="278.26" cy="232.53" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="280.69" cy="235.07" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="283.98" cy="237.62" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="284.21" cy="240.18" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="285.04" cy="242.72" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="285.93" cy="245.28" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="287.86" cy="247.82" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="290.46" cy="250.38" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="311.61" cy="252.93" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="312.95" cy="255.47" r="2.35" fill="#205fa9" opacity=".68"/>
+<path d="M285.49 231v26" stroke="#205fa9" stroke-width="2.6"/>
+<text x="755" y="249" fill="#205fa9" font-size="16" font-weight="700" text-anchor="end">116.5</text>
+<text x="925" y="249" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">109.3–144.0</text>
+<text x="1048" y="249" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">756.1</text>
+<text x="50" y="281" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">32</text>
+<circle cx="329.34" cy="264.52" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="339.08" cy="267.07" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="346.35" cy="269.62" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="377.83" cy="272.18" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="389.65" cy="274.73" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="391.33" cy="277.27" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="394.14" cy="279.82" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="408.08" cy="282.38" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="428.25" cy="284.93" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="443.70" cy="287.48" r="2.35" fill="#205fa9" opacity=".68"/>
+<path d="M390.50 263v26" stroke="#205fa9" stroke-width="2.6"/>
+<text x="755" y="281" fill="#205fa9" font-size="16" font-weight="700" text-anchor="end">221.5</text>
+<text x="925" y="281" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">160.3–274.7</text>
+<text x="1048" y="281" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">785.4</text>
+<text x="50" y="313" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">64</text>
+<circle cx="376.58" cy="296.52" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="387.62" cy="299.07" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="391.77" cy="301.62" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="400.88" cy="304.18" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="406.97" cy="306.73" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="413.98" cy="309.27" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="564.89" cy="311.82" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="568.15" cy="314.38" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="594.24" cy="316.93" r="2.35" fill="#205fa9" opacity=".68"/>
+<circle cx="598.82" cy="319.48" r="2.35" fill="#205fa9" opacity=".68"/>
+<path d="M410.48 295v26" stroke="#205fa9" stroke-width="2.6"/>
+<text x="755" y="313" fill="#205fa9" font-size="16" font-weight="700" text-anchor="end">241.5</text>
+<text x="925" y="313" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">207.6–429.8</text>
+<text x="1048" y="313" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">877.2</text>
+<rect x="24" y="372" width="1052" height="262" rx="14" fill="white" stroke="#dce3ed"/>
+<text x="46" y="404" fill="#04766d" font-size="19" font-weight="700" text-anchor="start">One Native Button per Active Menu</text>
+<text x="46" y="432" fill="#50627a" font-size="14" font-weight="600" text-anchor="start">Menus</text>
+<text x="169" y="432" fill="#50627a" font-size="14" font-weight="600" text-anchor="start">Longest Pause</text>
+<text x="755" y="432" fill="#50627a" font-size="14" font-weight="600" text-anchor="end">Median</text>
+<text x="925" y="432" fill="#50627a" font-size="14" font-weight="600" text-anchor="end">Range</text>
+<text x="1048" y="432" fill="#50627a" font-size="14" font-weight="600" text-anchor="end">Full Restore</text>
+<path d="M169 442v155" stroke="#dce3ed"/>
+<text x="169" y="617" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">0</text>
+<path d="M269 442v155" stroke="#dce3ed"/>
+<text x="269" y="617" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">100</text>
+<path d="M369 442v155" stroke="#dce3ed"/>
+<text x="369" y="617" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">200</text>
+<path d="M469 442v155" stroke="#dce3ed"/>
+<text x="469" y="617" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">300</text>
+<path d="M569 442v155" stroke="#dce3ed"/>
+<text x="569" y="617" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">400</text>
+<path d="M669 442v155" stroke="#dce3ed"/>
+<text x="669" y="617" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">500</text>
+<text x="50" y="461" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">1</text>
+<circle cx="188.54" cy="444.52" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="188.81" cy="447.07" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="188.90" cy="449.62" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="189.05" cy="452.18" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="189.30" cy="454.73" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="190.08" cy="457.27" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="190.30" cy="459.82" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="190.86" cy="462.38" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="190.99" cy="464.93" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="191.33" cy="467.48" r="2.35" fill="#04766d" opacity=".68"/>
+<path d="M189.69 443v26" stroke="#04766d" stroke-width="2.6"/>
+<text x="755" y="461" fill="#04766d" font-size="16" font-weight="700" text-anchor="end">20.7</text>
+<text x="925" y="461" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">19.5–22.3</text>
+<text x="1048" y="461" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">441.7</text>
+<text x="50" y="493" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">8</text>
+<circle cx="197.17" cy="476.52" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="198.15" cy="479.07" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="199.51" cy="481.62" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="199.63" cy="484.18" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="200.96" cy="486.73" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="201.01" cy="489.27" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="201.92" cy="491.82" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="202.44" cy="494.38" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="202.81" cy="496.93" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="204.43" cy="499.48" r="2.35" fill="#04766d" opacity=".68"/>
+<path d="M200.99 475v26" stroke="#04766d" stroke-width="2.6"/>
+<text x="755" y="493" fill="#04766d" font-size="16" font-weight="700" text-anchor="end">32.0</text>
+<text x="925" y="493" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">28.2–35.4</text>
+<text x="1048" y="493" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">486.6</text>
+<text x="50" y="525" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">16</text>
+<circle cx="227.04" cy="508.52" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="231.43" cy="511.07" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="231.70" cy="513.62" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="233.98" cy="516.17" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="234.53" cy="518.73" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="238.79" cy="521.27" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="249.24" cy="523.83" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="250.11" cy="526.38" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="250.22" cy="528.92" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="255.51" cy="531.48" r="2.35" fill="#04766d" opacity=".68"/>
+<path d="M236.66 507v26" stroke="#04766d" stroke-width="2.6"/>
+<text x="755" y="525" fill="#04766d" font-size="16" font-weight="700" text-anchor="end">67.7</text>
+<text x="925" y="525" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">58.0–86.5</text>
+<text x="1048" y="525" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">536.6</text>
+<text x="50" y="557" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">32</text>
+<circle cx="280.78" cy="540.52" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="311.29" cy="543.08" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="346.60" cy="545.62" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="347.67" cy="548.17" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="348.93" cy="550.73" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="350.13" cy="553.27" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="358.24" cy="555.83" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="361.70" cy="558.38" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="375.28" cy="560.92" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="376.81" cy="563.48" r="2.35" fill="#04766d" opacity=".68"/>
+<path d="M349.53 539v26" stroke="#04766d" stroke-width="2.6"/>
+<text x="755" y="557" fill="#04766d" font-size="16" font-weight="700" text-anchor="end">180.5</text>
+<text x="925" y="557" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">111.8–207.8</text>
+<text x="1048" y="557" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">636.3</text>
+<text x="50" y="589" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">64</text>
+<circle cx="389.59" cy="572.52" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="395.48" cy="575.08" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="409.51" cy="577.62" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="443.09" cy="580.17" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="457.76" cy="582.73" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="472.44" cy="585.27" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="481.50" cy="587.83" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="483.49" cy="590.38" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="524.94" cy="592.92" r="2.35" fill="#04766d" opacity=".68"/>
+<circle cx="568.71" cy="595.48" r="2.35" fill="#04766d" opacity=".68"/>
+<path d="M465.10 571v26" stroke="#04766d" stroke-width="2.6"/>
+<text x="755" y="589" fill="#04766d" font-size="16" font-weight="700" text-anchor="end">296.1</text>
+<text x="925" y="589" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">220.6–399.7</text>
+<text x="1048" y="589" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">837.0</text>
+<rect x="24" y="648" width="1052" height="262" rx="14" fill="white" stroke="#dce3ed"/>
+<text x="46" y="680" fill="#6b44af" font-size="19" font-weight="700" text-anchor="start">Updating All 64 Buttons in Groups</text>
+<text x="46" y="708" fill="#50627a" font-size="14" font-weight="600" text-anchor="start">Per Group</text>
+<text x="169" y="708" fill="#50627a" font-size="14" font-weight="600" text-anchor="start">Longest Pause</text>
+<text x="755" y="708" fill="#50627a" font-size="14" font-weight="600" text-anchor="end">Median</text>
+<text x="925" y="708" fill="#50627a" font-size="14" font-weight="600" text-anchor="end">Range</text>
+<text x="1048" y="708" fill="#50627a" font-size="14" font-weight="600" text-anchor="end">Full Restore</text>
+<path d="M169 718v155" stroke="#dce3ed"/>
+<text x="169" y="893" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">0</text>
+<path d="M269 718v155" stroke="#dce3ed"/>
+<text x="269" y="893" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">100</text>
+<path d="M369 718v155" stroke="#dce3ed"/>
+<text x="369" y="893" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">200</text>
+<path d="M469 718v155" stroke="#dce3ed"/>
+<text x="469" y="893" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">300</text>
+<path d="M569 718v155" stroke="#dce3ed"/>
+<text x="569" y="893" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">400</text>
+<path d="M669 718v155" stroke="#dce3ed"/>
+<text x="669" y="893" fill="#50627a" font-size="13" font-weight="400" text-anchor="middle">500</text>
+<text x="50" y="737" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">64</text>
+<circle cx="360.07" cy="720.52" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="373.38" cy="723.08" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="375.87" cy="725.62" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="418.53" cy="728.17" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="418.96" cy="730.73" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="430.49" cy="733.27" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="433.13" cy="735.83" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="488.69" cy="738.38" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="494.24" cy="740.92" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="548.09" cy="743.48" r="2.35" fill="#6b44af" opacity=".68"/>
+<path d="M424.73 719v26" stroke="#6b44af" stroke-width="2.6"/>
+<text x="755" y="737" fill="#6b44af" font-size="16" font-weight="700" text-anchor="end">255.7</text>
+<text x="925" y="737" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">191.1–379.1</text>
+<text x="1048" y="737" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">838.4</text>
+<text x="50" y="769" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">32</text>
+<circle cx="337.01" cy="752.52" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="338.24" cy="755.08" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="340.60" cy="757.62" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="340.82" cy="760.17" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="343.47" cy="762.73" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="351.82" cy="765.27" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="380.62" cy="767.83" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="392.60" cy="770.38" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="393.37" cy="772.92" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="394.51" cy="775.48" r="2.35" fill="#6b44af" opacity=".68"/>
+<path d="M347.64 751v26" stroke="#6b44af" stroke-width="2.6"/>
+<text x="755" y="769" fill="#6b44af" font-size="16" font-weight="700" text-anchor="end">178.6</text>
+<text x="925" y="769" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">168.0–225.5</text>
+<text x="1048" y="769" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">912.2</text>
+<text x="50" y="801" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">16</text>
+<circle cx="280.88" cy="784.52" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="283.58" cy="787.08" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="285.73" cy="789.62" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="285.85" cy="792.17" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="286.09" cy="794.73" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="287.43" cy="797.27" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="287.50" cy="799.83" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="297.97" cy="802.38" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="305.68" cy="804.92" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="308.19" cy="807.48" r="2.35" fill="#6b44af" opacity=".68"/>
+<path d="M286.76 783v26" stroke="#6b44af" stroke-width="2.6"/>
+<text x="755" y="801" fill="#6b44af" font-size="16" font-weight="700" text-anchor="end">117.8</text>
+<text x="925" y="801" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">111.9–139.2</text>
+<text x="1048" y="801" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">933.8</text>
+<rect x="38" y="813" width="1024" height="30" fill="#efe9ff" rx="7"/>
+<text x="50" y="833" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">8</text>
+<circle cx="261.39" cy="816.52" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="262.05" cy="819.08" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="262.57" cy="821.62" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="262.64" cy="824.17" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="263.15" cy="826.73" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="263.96" cy="829.27" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="264.42" cy="831.83" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="265.14" cy="834.38" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="268.56" cy="836.92" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="272.27" cy="839.48" r="2.35" fill="#6b44af" opacity=".68"/>
+<path d="M263.56 815v26" stroke="#6b44af" stroke-width="2.6"/>
+<text x="755" y="833" fill="#6b44af" font-size="16" font-weight="700" text-anchor="end">94.6</text>
+<text x="925" y="833" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">92.4–103.3</text>
+<text x="1048" y="833" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">1,011.6</text>
+<text x="50" y="865" fill="#16253d" font-size="16" font-weight="600" text-anchor="start">4</text>
+<circle cx="250.30" cy="848.52" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="253.30" cy="851.08" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="253.71" cy="853.62" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="254.14" cy="856.17" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="256.13" cy="858.73" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="256.56" cy="861.27" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="256.73" cy="863.83" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="257.09" cy="866.38" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="271.42" cy="868.92" r="2.35" fill="#6b44af" opacity=".68"/>
+<circle cx="272.36" cy="871.48" r="2.35" fill="#6b44af" opacity=".68"/>
+<path d="M256.35 847v26" stroke="#6b44af" stroke-width="2.6"/>
+<text x="755" y="865" fill="#6b44af" font-size="16" font-weight="700" text-anchor="end">87.3</text>
+<text x="925" y="865" fill="#50627a" font-size="15" font-weight="400" text-anchor="end">81.3–103.4</text>
+<text x="1048" y="865" fill="#16253d" font-size="15" font-weight="500" text-anchor="end">1,099.6</text>
+<text x="36" y="937" fill="#50627a" font-size="13" font-weight="400" text-anchor="start">150 fresh launches   •   Apple silicon   •   Electron 42.3.0   •   December 18, 2026</text>
+</g>
+</svg>
