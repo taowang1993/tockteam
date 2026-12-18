@@ -1,0 +1,552 @@
+{
+  "interactive": {
+    "started": "2026-12-18T03:39:45.698Z",
+    "ended": "2026-12-18T03:44:55.652Z",
+    "revision": "ffaf50dc996f7c91855d10081b468efb98aa984b",
+    "archiveSha256": "5b2b13375b2be7247834085238c18fcd4c0867e782f5cc6c798ba030a621fc85",
+    "bridgeSha256": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c",
+    "platform": "darwin",
+    "arch": "arm64",
+    "electron": "42.3.0",
+    "signing": "ad hoc",
+    "probe": {
+      "signed": true,
+      "sha256": "906a1463254ccab09e8e7afaea18c68625f17731e2251d285f71155befa93c40",
+      "source": "857144ac8a7bd978e3fc5090c0fd521a3bb25d80ac3364e21b6f247b5769e4ae",
+      "baseline": "6bdb42d753e8e60874d06ef10706ff5b54a9a7838b4d307199af0525f8a3cf1f",
+      "receipt": "5b7c610fec288a246f96662ad0f0326986b0738b501876056ed8777ba43db5a9"
+    },
+    "inputs": {
+      "fixture.mjs": "07e900ae57864adb867f3a24001036a83ecd303f2bf0023d3b781618dc97851a",
+      "proof-tests.mjs": "9632762524385640552146b252db6327057b6c013beef955fff983b181782c66",
+      "observe.mjs": "2d18eb9314b6218f9e010b68d3359638acf6b768aeaf1bbb7798df268fab784b",
+      "prepare-run.py": "ac4c46176d0cc73b415480a877d6abce1c7d41c420348fb7aafbd7c6f515905f",
+      "target.json": "c403594d64b83d5d15f123b751b84119b6476fb346a89f5acc13151cb15dc9b8",
+      "icon-proof.inc": "5b7c610fec288a246f96662ad0f0326986b0738b501876056ed8777ba43db5a9"
+    },
+    "menuSha256": {
+      "Saved benchmark-005": "5d1cc911241a897051c4c90b01786d2e663ab507e02141636925af17cfb196d3",
+      "Saved benchmark-062": "18c4072a93862bfe98fc88f09b19aa78c0b3f19c44d37e0d6951519bf98852db"
+    },
+    "tests": {
+      "menu": 116,
+      "controls": 5
+    },
+    "cleanup": {
+      "quit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "actorsObserved": 18,
+      "mainFault": false,
+      "extensionChildObserved": false,
+      "handlersUnchanged": true,
+      "at": "2026-12-18T11:45:58+08:00",
+      "rootRemoved": true,
+      "appRemoved": true,
+      "profileAbsent": true,
+      "verifiedIdle": true
+    },
+    "timing": false,
+    "acceptedSha256": "446eacd9c40944713a261b1b625b5698dea23ae52042235f6eb6edccb21f5acf",
+    "nativeSha256": "884be1012206e04637821ce4d252c389bc1cc7537d7a71d3847357e22af77db6",
+    "trialSha256": "d3f23c27bd834bb82e9e428e7beb30f1549a9fead75f757fe0c6a6039ccc3e3a",
+    "phases": [
+      {
+        "phase": "fresh",
+        "closed": 2,
+        "events": {
+          "actions": 0,
+          "errors": 0,
+          "opens": 2,
+          "tracking": [
+            [
+              1,
+              true
+            ],
+            [
+              1,
+              false
+            ],
+            [
+              1,
+              true
+            ],
+            [
+              1,
+              false
+            ]
+          ]
+        },
+        "updated": [
+          1,
+          1
+        ],
+        "items": [
+          {
+            "title": "Saved benchmark-005",
+            "width": 170.00439453125,
+            "valid": true,
+            "attached": true,
+            "expectedImage": true,
+            "shared": false,
+            "sameAsFirst": true,
+            "opened": 0,
+            "ended": 0,
+            "normal": true,
+            "atOpen": false,
+            "duringSamples": 0,
+            "highlightDuring": false,
+            "imageStableDuring": true
+          },
+          {
+            "title": "Saved benchmark-062",
+            "width": 169.90283203125,
+            "valid": true,
+            "attached": true,
+            "expectedImage": true,
+            "shared": false,
+            "sameAsFirst": false,
+            "opened": 2,
+            "ended": 2,
+            "normal": true,
+            "atOpen": true,
+            "duringSamples": 2,
+            "highlightDuring": true,
+            "imageStableDuring": true
+          }
+        ]
+      },
+      {
+        "phase": "shared",
+        "closed": 2,
+        "events": {
+          "actions": 0,
+          "errors": 0,
+          "opens": 1,
+          "tracking": [
+            [
+              1,
+              true
+            ],
+            [
+              1,
+              false
+            ]
+          ]
+        },
+        "updated": [
+          1,
+          1
+        ],
+        "items": [
+          {
+            "title": "Saved benchmark-005",
+            "width": 170.00439453125,
+            "valid": true,
+            "attached": true,
+            "expectedImage": true,
+            "shared": true,
+            "sameAsFirst": true,
+            "opened": 0,
+            "ended": 0,
+            "normal": true,
+            "atOpen": false,
+            "duringSamples": 0,
+            "highlightDuring": false,
+            "imageStableDuring": true
+          },
+          {
+            "title": "Saved benchmark-062",
+            "width": 169.90283203125,
+            "valid": true,
+            "attached": true,
+            "expectedImage": true,
+            "shared": true,
+            "sameAsFirst": true,
+            "opened": 1,
+            "ended": 1,
+            "normal": true,
+            "atOpen": true,
+            "duringSamples": 1,
+            "highlightDuring": true,
+            "imageStableDuring": true
+          }
+        ]
+      }
+    ]
+  },
+  "capture": {
+    "started": "2026-12-18T03:53:27.425Z",
+    "ended": "2026-12-18T03:56:31.239Z",
+    "revision": "ffaf50dc996f7c91855d10081b468efb98aa984b",
+    "archiveSha256": "5b2b13375b2be7247834085238c18fcd4c0867e782f5cc6c798ba030a621fc85",
+    "bridgeSha256": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c",
+    "platform": "darwin",
+    "arch": "arm64",
+    "electron": "42.3.0",
+    "signing": "ad hoc",
+    "probe": {
+      "signed": true,
+      "sha256": "55d2ffd31ddd108e4bbcfd4ccf8b2912d67003849275f1293d5597133ac33576",
+      "source": "eeb744e4036c929f9bebb1badc2bec895375d70b4010a0e9236c0ba0c8bfacd5",
+      "baseline": "6bdb42d753e8e60874d06ef10706ff5b54a9a7838b4d307199af0525f8a3cf1f",
+      "receipt": "fac48610c467cec22ddae3e971de1193062fc6b532f50a2fa4dec1895ad6bff1"
+    },
+    "inputs": {
+      "fixture.mjs": "3f7d5c4a617511c0c976993c013cb931d20bfcd861d70348c2d4fd756e00ea35",
+      "proof-tests.mjs": "9632762524385640552146b252db6327057b6c013beef955fff983b181782c66",
+      "observe.mjs": "2d18eb9314b6218f9e010b68d3359638acf6b768aeaf1bbb7798df268fab784b",
+      "prepare-run.py": "f5dbf4bbc9fbe77bd4df3e0542889eabbc267f734f73966e132ecd55c37a2b2a",
+      "target.json": "79b1a61b7706f2c6660f9f3f22c19d1e52e94526dc249a93ba1e619346077047",
+      "icon-proof.inc": "fac48610c467cec22ddae3e971de1193062fc6b532f50a2fa4dec1895ad6bff1",
+      "capture.py": "db2177d888262a4334e1f3a7e36ea1a9bd71518ef27f1901912af8293affb7c9",
+      "geometry.py": "1073ac38bf7beaa330def3dfbc773ddd8ad2d7a3ed9dc755781881eacf2c2553",
+      "capture-tests.py": "691382af13f33396afcbf96f2aaed1c0b7034e1728541f97a4cbfa36280561c2"
+    },
+    "menuSha256": {
+      "Saved benchmark-005": "5d1cc911241a897051c4c90b01786d2e663ab507e02141636925af17cfb196d3",
+      "Saved benchmark-062": "18c4072a93862bfe98fc88f09b19aa78c0b3f19c44d37e0d6951519bf98852db"
+    },
+    "tests": {
+      "menu": 116,
+      "controls": 5
+    },
+    "cleanup": {
+      "quit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "actorsObserved": 28,
+      "mainFault": false,
+      "extensionChildObserved": false,
+      "handlersUnchanged": true,
+      "at": "2026-12-18T11:57:32+08:00",
+      "rootRemoved": true,
+      "appRemoved": true,
+      "profileAbsent": true,
+      "verifiedIdle": true
+    },
+    "timing": false,
+    "acceptedSha256": "77c295d0fc70359a8ae516d51b6c4b66c95e597e609208518c476d2218c130da",
+    "nativeSha256": "27e32e481616db1b5c93ca2949c0e541c63bd20d1d1fff22b85f01d6891c3869",
+    "trialSha256": "4983e818a9944ccefc4d4b305bff055423683fb287d838fab9889bab398b0cbf",
+    "phases": [
+      {
+        "phase": "fresh",
+        "closed": 2,
+        "events": {
+          "actions": 0,
+          "errors": 0,
+          "opens": 0,
+          "tracking": [
+            [
+              1,
+              false
+            ],
+            [
+              1,
+              false
+            ],
+            [
+              0,
+              false
+            ]
+          ]
+        },
+        "updated": [
+          1,
+          1
+        ],
+        "items": [
+          {
+            "title": "Saved benchmark-005",
+            "width": 170.00439453125,
+            "valid": true,
+            "attached": true,
+            "expectedImage": true,
+            "shared": false,
+            "sameAsFirst": true,
+            "opened": 1,
+            "ended": 1,
+            "normal": true,
+            "atOpen": true,
+            "duringSamples": 1,
+            "highlightDuring": true,
+            "imageStableDuring": true
+          },
+          {
+            "title": "Saved benchmark-062",
+            "width": 169.90283203125,
+            "valid": true,
+            "attached": true,
+            "expectedImage": true,
+            "shared": false,
+            "sameAsFirst": false,
+            "opened": 2,
+            "ended": 2,
+            "normal": true,
+            "atOpen": true,
+            "duringSamples": 2,
+            "highlightDuring": true,
+            "imageStableDuring": true
+          }
+        ]
+      },
+      {
+        "phase": "shared",
+        "closed": 2,
+        "events": {
+          "actions": 0,
+          "errors": 0,
+          "opens": 0,
+          "tracking": [
+            [
+              1,
+              false
+            ],
+            [
+              0,
+              false
+            ],
+            [
+              0,
+              false
+            ],
+            [
+              0,
+              false
+            ],
+            [
+              0,
+              false
+            ]
+          ]
+        },
+        "updated": [
+          1,
+          1
+        ],
+        "items": [
+          {
+            "title": "Saved benchmark-005",
+            "width": 170.00439453125,
+            "valid": true,
+            "attached": true,
+            "expectedImage": true,
+            "shared": true,
+            "sameAsFirst": true,
+            "opened": 4,
+            "ended": 4,
+            "normal": true,
+            "atOpen": true,
+            "duringSamples": 4,
+            "highlightDuring": true,
+            "imageStableDuring": true
+          },
+          {
+            "title": "Saved benchmark-062",
+            "width": 169.90283203125,
+            "valid": true,
+            "attached": true,
+            "expectedImage": true,
+            "shared": true,
+            "sameAsFirst": true,
+            "opened": 1,
+            "ended": 1,
+            "normal": true,
+            "atOpen": true,
+            "duringSamples": 1,
+            "highlightDuring": true,
+            "imageStableDuring": true
+          }
+        ]
+      }
+    ]
+  },
+  "selectedSequences": {
+    "fresh-062": {
+      "sequence": 2,
+      "requestedIndex": 1,
+      "requestedTitle": "Saved benchmark-062",
+      "beforeAndAfterFrames": [
+        "{{2192, 952}, {186, 30}}",
+        "{{2006, 952}, {186, 30}}"
+      ],
+      "region": [
+        2006,
+        0,
+        372,
+        30
+      ],
+      "anchoredMenu": [
+        2002,
+        31,
+        186,
+        34
+      ],
+      "begin": "2026-12-18T03:54:54.665Z",
+      "captured": "2026-12-18T03:54:55.381+00:00",
+      "end": "2026-12-18T03:54:56.930Z",
+      "opens": [
+        0,
+        1
+      ],
+      "closes": [
+        0,
+        1
+      ],
+      "samples": [
+        0,
+        1
+      ]
+    },
+    "fresh-005": {
+      "sequence": 3,
+      "requestedIndex": 0,
+      "requestedTitle": "Saved benchmark-005",
+      "beforeAndAfterFrames": [
+        "{{2192, 952}, {186, 30}}",
+        "{{2006, 952}, {186, 30}}"
+      ],
+      "region": [
+        2006,
+        0,
+        372,
+        30
+      ],
+      "anchoredMenu": [
+        2188,
+        31,
+        186,
+        34
+      ],
+      "begin": "2026-12-18T03:55:02.778Z",
+      "captured": "2026-12-18T03:55:03.530+00:00",
+      "end": "2026-12-18T03:55:05.040Z",
+      "opens": [
+        1,
+        0
+      ],
+      "closes": [
+        1,
+        0
+      ],
+      "samples": [
+        1,
+        0
+      ]
+    },
+    "shared-062": {
+      "sequence": 1,
+      "requestedIndex": 1,
+      "requestedTitle": "Saved benchmark-062",
+      "beforeAndAfterFrames": [
+        "{{2176, 952}, {186, 30}}",
+        "{{1990, 952}, {186, 30}}"
+      ],
+      "region": [
+        1990,
+        0,
+        372,
+        30
+      ],
+      "anchoredMenu": [
+        1986,
+        31,
+        186,
+        34
+      ],
+      "begin": "2026-12-18T03:55:36.785Z",
+      "captured": "2026-12-18T03:55:37.505+00:00",
+      "end": "2026-12-18T03:55:39.045Z",
+      "opens": [
+        0,
+        1
+      ],
+      "closes": [
+        0,
+        1
+      ],
+      "samples": [
+        0,
+        1
+      ]
+    },
+    "shared-005": {
+      "sequence": 5,
+      "requestedIndex": 0,
+      "requestedTitle": "Saved benchmark-005",
+      "beforeAndAfterFrames": [
+        "{{2176, 952}, {186, 30}}",
+        "{{1990, 952}, {186, 30}}"
+      ],
+      "region": [
+        1990,
+        0,
+        372,
+        30
+      ],
+      "anchoredMenu": [
+        2172,
+        31,
+        186,
+        34
+      ],
+      "begin": "2026-12-18T03:56:20.323Z",
+      "captured": "2026-12-18T03:56:21.057+00:00",
+      "end": "2026-12-18T03:56:22.595Z",
+      "opens": [
+        1,
+        0
+      ],
+      "closes": [
+        1,
+        0
+      ],
+      "samples": [
+        1,
+        0
+      ]
+    }
+  },
+  "ignored": {
+    "fresh": [
+      1
+    ],
+    "shared": [
+      2,
+      3,
+      4
+    ]
+  },
+  "captureSafetyTests": 5,
+  "positionTests": 2,
+  "rawScreenshots": 16,
+  "overview": {
+    "state": [
+      1512,
+      949,
+      2,
+      949,
+      "dark",
+      null,
+      "Menu Bar Icon Reuse \u00b7 TockLauncher",
+      10,
+      true
+    ],
+    "pixels": [
+      3024,
+      1898
+    ],
+    "browser": "155.0.8059.12",
+    "events": [],
+    "route": "menu-icons.html",
+    "mode": "local dark comparison of native menu bar screenshots",
+    "sha256": "983298beeb84ea5506d5c6ff491342571bf5e06c7f541086befb6d1a41ee702e",
+    "retired": true
+  },
+  "htmlSha256": "4d02c90a718e715fd0affcf9faae63eb4cdae74738ae3fa6bfe97531df486e6e"
+}
