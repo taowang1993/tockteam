@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="600" viewBox="0 0 1050 600" role="img" aria-labelledby="title desc">
+<title id="title">Change in the Longest Callback Gap</title>
+<desc id="desc">Each row compares eight pairs of launches in the earlier run and eight new pairs. The change is native minus TypeScript in milliseconds. The diamonds are paired medians.</desc>
+<rect width="1050" height="600" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="29" y="43" font-size="26" font-weight="700" fill="#122d40" text-anchor="start">Change in the Longest Callback Gap</text>
+<text x="30" y="73" font-size="16" font-weight="400" fill="#4b6170" text-anchor="start">Each dot represents one pair of launches. Diamonds show the median change in milliseconds.</text>
+<circle cx="844" cy="38" r="6" fill="#63589a" opacity=".65"/>
+<text x="857" y="43" font-size="15" font-weight="700" fill="#63589a" text-anchor="start">Earlier</text>
+<circle cx="937" cy="38" r="6" fill="#04746c" opacity=".65"/>
+<text x="950" y="43" font-size="15" font-weight="700" fill="#04746c" text-anchor="start">Repeat</text>
+<text x="30" y="118" font-size="15" font-weight="700" fill="#4b6170" text-anchor="start">Observation Window</text>
+<text x="316" y="118" font-size="15" font-weight="700" fill="#4b6170" text-anchor="start">Shorter</text>
+<text x="584" y="118" font-size="15" font-weight="700" fill="#4b6170" text-anchor="middle">No Change</text>
+<text x="852" y="118" font-size="15" font-weight="700" fill="#4b6170" text-anchor="end">Longer</text>
+<text x="1016" y="118" font-size="15" font-weight="700" fill="#4b6170" text-anchor="end">Median (ms)</text>
+<path d="M316 135 L316 535" stroke="#e0e6eb" stroke-width="1"/>
+<text x="316" y="565" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">−60</text>
+<path d="M450 135 L450 535" stroke="#e0e6eb" stroke-width="1"/>
+<text x="450" y="565" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">−30</text>
+<path d="M584 135 L584 535" stroke="#92a5b6" stroke-width="1.8"/>
+<text x="584" y="565" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">0</text>
+<path d="M718 135 L718 535" stroke="#e0e6eb" stroke-width="1"/>
+<text x="718" y="565" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">+30</text>
+<path d="M852 135 L852 535" stroke="#e0e6eb" stroke-width="1"/>
+<text x="852" y="565" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">+60</text>
+<path d="M30 135 L1018 135" stroke="#dce4ea" stroke-width="1"/>
+<text x="30" y="191" font-size="17" font-weight="600" fill="#122d40" text-anchor="start">First 500 ms</text>
+<circle cx="542.7" cy="165" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="551.4" cy="165" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="587.9" cy="165" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="609.3" cy="165" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="703.5" cy="165" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="710" cy="157" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="716.6" cy="165" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="719.7" cy="157" r="3.8" fill="#63589a" opacity=".65"/>
+<path d="M656.4 157l8 8-8 8-8-8Z" fill="#63589a" stroke="#fbfcfd" stroke-width="1.6"/>
+<text x="1016" y="171" font-size="18" font-weight="700" fill="#63589a" text-anchor="end">+16.2</text>
+<circle cx="460.7" cy="205" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="470.3" cy="205" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="530.4" cy="205" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="546.3" cy="197" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="568" cy="197" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="634.7" cy="205" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="636.9" cy="197" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="711.3" cy="205" r="3.8" fill="#04746c" opacity=".65"/>
+<path d="M557.2 197l8 8-8 8-8-8Z" fill="#04746c" stroke="#fbfcfd" stroke-width="1.6"/>
+<text x="1016" y="211" font-size="18" font-weight="700" fill="#04746c" text-anchor="end">−6.0</text>
+<path d="M30 235 L1018 235" stroke="#dce4ea" stroke-width="1"/>
+<text x="30" y="291" font-size="17" font-weight="600" fill="#122d40" text-anchor="start">Including the Last Update</text>
+<circle cx="551.4" cy="265" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="552" cy="257" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="565.9" cy="265" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="577" cy="253" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="589.4" cy="253" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="628.3" cy="265" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="642.7" cy="265" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="655.3" cy="265" r="3.8" fill="#63589a" opacity=".65"/>
+<path d="M583.2 257l8 8-8 8-8-8Z" fill="#63589a" stroke="#fbfcfd" stroke-width="1.6"/>
+<text x="1016" y="271" font-size="18" font-weight="700" fill="#63589a" text-anchor="end">−0.2</text>
+<circle cx="332.2" cy="305" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="555.9" cy="305" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="561.4" cy="297" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="568" cy="293" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="574.2" cy="317" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="580.2" cy="297" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="612.6" cy="305" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="633.3" cy="305" r="3.8" fill="#04746c" opacity=".65"/>
+<path d="M571.1 297l8 8-8 8-8-8Z" fill="#04746c" stroke="#fbfcfd" stroke-width="1.6"/>
+<text x="1016" y="311" font-size="18" font-weight="700" fill="#04746c" text-anchor="end">−2.9</text>
+<path d="M30 335 L1018 335" stroke="#dce4ea" stroke-width="1"/>
+<text x="30" y="391" font-size="17" font-weight="600" fill="#122d40" text-anchor="start">Including the Next Second</text>
+<circle cx="522.2" cy="365" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="552" cy="365" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="554.2" cy="357" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="577" cy="353" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="587.5" cy="353" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="589.4" cy="377" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="642.7" cy="365" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="655.3" cy="365" r="3.8" fill="#63589a" opacity=".65"/>
+<path d="M582.2 357l8 8-8 8-8-8Z" fill="#63589a" stroke="#fbfcfd" stroke-width="1.6"/>
+<text x="1016" y="371" font-size="18" font-weight="700" fill="#63589a" text-anchor="end">−0.4</text>
+<circle cx="332.2" cy="405" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="555.9" cy="397" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="556.3" cy="417" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="561.4" cy="389" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="568" cy="393" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="574.2" cy="413" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="612.6" cy="405" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="633.3" cy="405" r="3.8" fill="#04746c" opacity=".65"/>
+<path d="M564.7 397l8 8-8 8-8-8Z" fill="#04746c" stroke="#fbfcfd" stroke-width="1.6"/>
+<text x="1016" y="411" font-size="18" font-weight="700" fill="#04746c" text-anchor="end">−4.3</text>
+<path d="M30 435 L1018 435" stroke="#dce4ea" stroke-width="1"/>
+<text x="30" y="491" font-size="17" font-weight="600" fill="#122d40" text-anchor="start">Entire Observation</text>
+<circle cx="449.1" cy="465" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="539.2" cy="465" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="539.2" cy="457" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="564.2" cy="453" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="569.5" cy="477" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="577" cy="457" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="577.3" cy="473" r="3.8" fill="#63589a" opacity=".65"/>
+<circle cx="654" cy="465" r="3.8" fill="#63589a" opacity=".65"/>
+<path d="M566.8 457l8 8-8 8-8-8Z" fill="#63589a" stroke="#fbfcfd" stroke-width="1.6"/>
+<text x="1016" y="471" font-size="18" font-weight="700" fill="#63589a" text-anchor="end">−3.8</text>
+<circle cx="542.8" cy="505" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="547.2" cy="497" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="551.4" cy="517" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="558" cy="493" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="560.1" cy="517" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="569.1" cy="497" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="572.4" cy="505" r="3.8" fill="#04746c" opacity=".65"/>
+<circle cx="597.4" cy="505" r="3.8" fill="#04746c" opacity=".65"/>
+<path d="M559 497l8 8-8 8-8-8Z" fill="#04746c" stroke="#fbfcfd" stroke-width="1.6"/>
+<text x="1016" y="511" font-size="18" font-weight="700" fill="#04746c" text-anchor="end">−5.6</text>
+<path d="M30 535 L1018 535" stroke="#dce4ea" stroke-width="1"/>
+</g>
+</svg>
