@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="598" viewBox="0 0 1120 598" role="img" aria-labelledby="title desc">
+<title id="title">Pauses During a 64-Menu Restore</title>
+<desc id="desc">Eight Mac menu restore launches, with their time to the first callback and the longest later pause shown separately. The report includes a table of the same times.</desc>
+<g font-family="Helvetica, Arial, sans-serif" style="font-variant-numeric: tabular-nums">
+<rect x="0" y="0" width="1120" height="598" rx="0" fill="#ffffff"/>
+<text x="31" y="44" font-size="28" fill="#152338" text-anchor="start" font-weight="700">Pauses During a 64-Menu Restore</text>
+<text x="31" y="74" font-size="17" fill="#526379" text-anchor="start" font-weight="400">Each row is a fresh launch. Time is in milliseconds relative to the last menu update at zero.</text>
+<rect x="32" y="103" width="16" height="16" rx="3" fill="#8193af"/>
+<text x="57" y="116" font-size="16" fill="#152338" text-anchor="start" font-weight="500">Final Checks</text>
+<rect x="202" y="103" width="16" height="16" rx="3" fill="#395cd0"/>
+<text x="227" y="116" font-size="16" fill="#152338" text-anchor="start" font-weight="500">Button Creation</text>
+<rect x="390" y="103" width="16" height="16" rx="3" fill="#098176"/>
+<text x="415" y="116" font-size="16" fill="#152338" text-anchor="start" font-weight="500">Wait for First Callback</text>
+<rect x="628" y="103" width="16" height="16" rx="3" fill="#c96a22"/>
+<text x="653" y="116" font-size="16" fill="#152338" text-anchor="start" font-weight="500">Longest Later Gap</text>
+<rect x="26" y="139" width="1066" height="1" rx="0" fill="#d4dce6"/>
+<rect x="23" y="270" width="1073" height="86" rx="5" fill="#f4f7fb"/>
+<rect x="27" y="269" width="1065" height="1" rx="0" fill="#e1e7f0"/>
+<rect x="27" y="355" width="1065" height="1" rx="0" fill="#e1e7f0"/>
+<rect x="23" y="442" width="1073" height="86" rx="5" fill="#f4f7fb"/>
+<rect x="27" y="441" width="1065" height="1" rx="0" fill="#e1e7f0"/>
+<text x="31" y="169" font-size="15" fill="#526379" text-anchor="start" font-weight="600">Launch</text>
+<text x="973" y="169" font-size="15" fill="#526379" text-anchor="end" font-weight="600">Full Pause</text>
+<text x="1084" y="169" font-size="15" fill="#526379" text-anchor="end" font-weight="600">Later Gap</text>
+<rect x="154.5" y="180" width="1" height="346" rx="0" fill="#dce3ed"/>
+<text x="155" y="169" font-size="14" fill="#526379" text-anchor="middle" font-weight="400">−300</text>
+<rect x="242.38" y="180" width="1" height="346" rx="0" fill="#dce3ed"/>
+<text x="242.88" y="169" font-size="14" fill="#526379" text-anchor="middle" font-weight="400">−200</text>
+<rect x="330.25" y="180" width="1" height="346" rx="0" fill="#dce3ed"/>
+<text x="330.75" y="169" font-size="14" fill="#526379" text-anchor="middle" font-weight="400">−100</text>
+<rect x="418.13" y="180" width="1.8" height="346" rx="0" fill="#4b5669"/>
+<text x="418.63" y="169" font-size="14" fill="#152338" text-anchor="middle" font-weight="700">0</text>
+<rect x="506" y="180" width="1" height="346" rx="0" fill="#dce3ed"/>
+<text x="506.5" y="169" font-size="14" fill="#526379" text-anchor="middle" font-weight="400">100</text>
+<rect x="593.88" y="180" width="1" height="346" rx="0" fill="#dce3ed"/>
+<text x="594.38" y="169" font-size="14" fill="#526379" text-anchor="middle" font-weight="400">200</text>
+<rect x="681.75" y="180" width="1" height="346" rx="0" fill="#dce3ed"/>
+<text x="682.25" y="169" font-size="14" fill="#526379" text-anchor="middle" font-weight="400">300</text>
+<rect x="769.63" y="180" width="1" height="346" rx="0" fill="#dce3ed"/>
+<text x="770.13" y="169" font-size="14" fill="#526379" text-anchor="middle" font-weight="400">400</text>
+<rect x="857.5" y="180" width="1" height="346" rx="0" fill="#dce3ed"/>
+<text x="858" y="169" font-size="14" fill="#526379" text-anchor="middle" font-weight="400">500</text>
+<text x="32" y="209" font-size="15" fill="#526379" text-anchor="start" font-weight="400">01</text>
+<text x="64" y="209" font-size="16" fill="#152338" text-anchor="start" font-weight="500">Plain</text>
+<rect x="261.47" y="194" width="62.57" height="20" rx="0" fill="#8193af"/>
+<rect x="324.04" y="194" width="94.59" height="20" rx="0" fill="#395cd0"/>
+<rect x="418.63" y="194" width="196.47" height="20" rx="0" fill="#098176"/>
+<rect x="730.83" y="194" width="60.02" height="20" rx="2" fill="#c96a22"/>
+<text x="973" y="210" font-size="17" fill="#152338" text-anchor="end" font-weight="700">402.5</text>
+<text x="1084" y="210" font-size="17" fill="#152338" text-anchor="end" font-weight="500">68.3</text>
+<text x="32" y="252" font-size="15" fill="#526379" text-anchor="start" font-weight="400">02</text>
+<text x="64" y="252" font-size="16" fill="#152338" text-anchor="start" font-weight="500">Profiled</text>
+<rect x="252.04" y="237" width="65.02" height="20" rx="0" fill="#8193af"/>
+<rect x="317.06" y="237" width="101.57" height="20" rx="0" fill="#395cd0"/>
+<rect x="418.63" y="237" width="14.18" height="20" rx="0" fill="#098176"/>
+<rect x="432.81" y="237" width="116.93" height="20" rx="2" fill="#c96a22"/>
+<text x="973" y="253" font-size="17" fill="#152338" text-anchor="end" font-weight="700">205.8</text>
+<text x="1084" y="253" font-size="17" fill="#152338" text-anchor="end" font-weight="500">133.1</text>
+<text x="32" y="295" font-size="15" fill="#526379" text-anchor="start" font-weight="400">03</text>
+<text x="64" y="295" font-size="16" fill="#152338" text-anchor="start" font-weight="500">Profiled</text>
+<rect x="224.93" y="280" width="96.65" height="20" rx="0" fill="#8193af"/>
+<rect x="321.58" y="280" width="97.05" height="20" rx="0" fill="#395cd0"/>
+<rect x="418.63" y="280" width="174.26" height="20" rx="0" fill="#098176"/>
+<rect x="666.03" y="280" width="50.06" height="20" rx="2" fill="#c96a22"/>
+<text x="973" y="296" font-size="17" fill="#152338" text-anchor="end" font-weight="700">418.8</text>
+<text x="1084" y="296" font-size="17" fill="#152338" text-anchor="end" font-weight="500">57.0</text>
+<text x="32" y="338" font-size="15" fill="#526379" text-anchor="start" font-weight="400">04</text>
+<text x="64" y="338" font-size="16" fill="#152338" text-anchor="start" font-weight="500">Plain</text>
+<rect x="260.18" y="323" width="63.66" height="20" rx="0" fill="#8193af"/>
+<rect x="323.84" y="323" width="94.79" height="20" rx="0" fill="#395cd0"/>
+<rect x="418.63" y="323" width="88.55" height="20" rx="0" fill="#098176"/>
+<rect x="507.18" y="323" width="99.41" height="20" rx="2" fill="#c96a22"/>
+<text x="973" y="339" font-size="17" fill="#152338" text-anchor="end" font-weight="700">281.2</text>
+<text x="1084" y="339" font-size="17" fill="#152338" text-anchor="end" font-weight="500">113.1</text>
+<text x="32" y="381" font-size="15" fill="#526379" text-anchor="start" font-weight="400">05</text>
+<text x="64" y="381" font-size="16" fill="#152338" text-anchor="start" font-weight="500">Plain</text>
+<rect x="245.65" y="366" width="76.09" height="20" rx="0" fill="#8193af"/>
+<rect x="321.74" y="366" width="96.89" height="20" rx="0" fill="#395cd0"/>
+<rect x="418.63" y="366" width="56.1" height="20" rx="0" fill="#098176"/>
+<rect x="474.73" y="366" width="128.79" height="20" rx="2" fill="#c96a22"/>
+<text x="973" y="382" font-size="17" fill="#152338" text-anchor="end" font-weight="700">260.8</text>
+<text x="1084" y="382" font-size="17" fill="#152338" text-anchor="end" font-weight="500">146.6</text>
+<text x="32" y="424" font-size="15" fill="#526379" text-anchor="start" font-weight="400">06</text>
+<text x="64" y="424" font-size="16" fill="#152338" text-anchor="start" font-weight="500">Profiled</text>
+<rect x="254.9" y="409" width="63.22" height="20" rx="0" fill="#8193af"/>
+<rect x="318.12" y="409" width="100.51" height="20" rx="0" fill="#395cd0"/>
+<rect x="418.63" y="409" width="124.64" height="20" rx="0" fill="#098176"/>
+<rect x="543.27" y="409" width="59.26" height="20" rx="2" fill="#c96a22"/>
+<text x="973" y="425" font-size="17" fill="#152338" text-anchor="end" font-weight="700">328.2</text>
+<text x="1084" y="425" font-size="17" fill="#152338" text-anchor="end" font-weight="500">67.4</text>
+<text x="32" y="467" font-size="15" fill="#526379" text-anchor="start" font-weight="400">07</text>
+<text x="64" y="467" font-size="16" fill="#152338" text-anchor="start" font-weight="500">Profiled</text>
+<rect x="255.3" y="452" width="64.15" height="20" rx="0" fill="#8193af"/>
+<rect x="319.45" y="452" width="99.18" height="20" rx="0" fill="#395cd0"/>
+<rect x="418.63" y="452" width="117.68" height="20" rx="0" fill="#098176"/>
+<rect x="557.3" y="452" width="51.79" height="20" rx="2" fill="#c96a22"/>
+<text x="973" y="468" font-size="17" fill="#152338" text-anchor="end" font-weight="700">319.9</text>
+<text x="1084" y="468" font-size="17" fill="#152338" text-anchor="end" font-weight="500">58.9</text>
+<text x="32" y="510" font-size="15" fill="#526379" text-anchor="start" font-weight="400">08</text>
+<text x="64" y="510" font-size="16" fill="#152338" text-anchor="start" font-weight="500">Plain</text>
+<rect x="263.14" y="495" width="58.03" height="20" rx="0" fill="#8193af"/>
+<rect x="321.17" y="495" width="97.46" height="20" rx="0" fill="#395cd0"/>
+<rect x="418.63" y="495" width="216.86" height="20" rx="0" fill="#098176"/>
+<rect x="731.51" y="495" width="29.3" height="20" rx="2" fill="#c96a22"/>
+<text x="973" y="511" font-size="17" fill="#152338" text-anchor="end" font-weight="700">423.8</text>
+<text x="1084" y="511" font-size="17" fill="#152338" text-anchor="end" font-weight="500">33.3</text>
+<rect x="26" y="531" width="1066" height="1" rx="0" fill="#d4dce6"/>
+<text x="31" y="559" font-size="15" fill="#526379" text-anchor="start" font-weight="400">The full pause includes the final checks, button creation and the wait for the first callback.</text>
+<text x="31" y="581" font-size="15" fill="#526379" text-anchor="start" font-weight="400">Orange marks the longest gap after that callback. Shorter gaps are omitted.</text>
+</g>
+</svg>

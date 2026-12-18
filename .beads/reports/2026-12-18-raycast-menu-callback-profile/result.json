@@ -1,0 +1,1418 @@
+{
+  "revision": "2a3effaed17c43585531ef0842fb876c0cc2d712",
+  "bridge": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c",
+  "archive": "5b2b13375b2be7247834085238c18fcd4c0867e782f5cc6c798ba030a621fc85",
+  "classifier": {
+    "groups.js": "d5bfbfefc5c8b2dccd1cbc2235bf826a040383dfcc834b728a77182762ce13a2",
+    "groups.test.mjs": "2e1b06e28cf7cfa4c9e8983912a9eebdaef74c4cf59f852682d529764cf47e3c"
+  },
+  "wireDigest": "cc0a30398b29ba3f42ee6abc521f96f7e05396f8aea7b39aed3e7d89cbf6c4f8",
+  "fixture": {
+    "files": 25415,
+    "directories": 329,
+    "bytes": 3292041188,
+    "symlinks": 0
+  },
+  "runs": [
+    {
+      "trial": 1,
+      "mode": "plain",
+      "closed": 64,
+      "wallMs": 970.3615840000002,
+      "longestPauseMs": 402.4920839999995,
+      "validationMs": 243.73745899999994,
+      "publicationMs": 107.6361250000009,
+      "firstTickMs": 223.58558300000004,
+      "windowCpuMs": 325.036,
+      "laterGapMs": 68.29925000000003,
+      "closeMs": 31.47833399999945,
+      "beforeMs": 71.19829199999913,
+      "validationInPauseMs": 70.74583399999938,
+      "observerOffsetMs": 0.07208399999944959,
+      "throughFirstMs": 402.4920839999995,
+      "publicationCpuMs": 94.568,
+      "constructorMs": 3.324916999989,
+      "updateMs": 101.29737499999283,
+      "firstTickCpuMs": 187.212,
+      "laterCpuMs": 137.824,
+      "windowElapsedMs": 500.7666250000002,
+      "laterStartMs": 355.2826249999998,
+      "callbacks": 18
+    },
+    {
+      "trial": 2,
+      "mode": "profile",
+      "closed": 64,
+      "wallMs": 911.3157499999998,
+      "longestPauseMs": 205.7871670000004,
+      "validationMs": 250.10170800000014,
+      "publicationMs": 115.57795799999985,
+      "firstTickMs": 16.146875000000364,
+      "windowCpuMs": 342.75,
+      "laterGapMs": 133.05733299999883,
+      "closeMs": 28.641125000000102,
+      "beforeMs": 73.98854200000096,
+      "validationInPauseMs": 73.52137500000026,
+      "observerOffsetMs": 0.07379199999923003,
+      "throughFirstMs": 205.7871670000004,
+      "publicationCpuMs": 101.237,
+      "constructorMs": 3.6867110000093817,
+      "updateMs": 108.55016600000272,
+      "firstTickCpuMs": 13.846,
+      "laterCpuMs": 328.904,
+      "windowElapsedMs": 504.1644579999993,
+      "laterStartMs": 16.146875000000364,
+      "callbacks": 26,
+      "samples": {
+        "Publish": {
+          "durationMs": 115.581208,
+          "errorMs": 0.00325,
+          "all": {
+            "total": 102,
+            "work": {
+              "other": 27,
+              "status": 59,
+              "scene": 16
+            },
+            "callers": {},
+            "content": {},
+            "statusOrCommit": 75,
+            "scene": 16,
+            "replica": 0,
+            "commit": 0
+          },
+          "interior": {
+            "total": 92,
+            "work": {
+              "status": 53,
+              "other": 24,
+              "scene": 15
+            },
+            "callers": {},
+            "content": {},
+            "statusOrCommit": 68,
+            "scene": 15,
+            "replica": 0,
+            "commit": 0
+          }
+        },
+        "Tail": {
+          "durationMs": 16.120209,
+          "errorMs": 0.026666,
+          "all": {
+            "total": 13,
+            "work": {
+              "other": 7,
+              "commit": 6
+            },
+            "callers": {},
+            "content": {},
+            "statusOrCommit": 6,
+            "scene": 0,
+            "replica": 0,
+            "commit": 6
+          },
+          "interior": {
+            "total": 5,
+            "work": {
+              "other": 2,
+              "commit": 3
+            },
+            "callers": {},
+            "content": {},
+            "statusOrCommit": 3,
+            "scene": 0,
+            "replica": 0,
+            "commit": 3
+          }
+        },
+        "Later": {
+          "durationMs": 488.084791,
+          "errorMs": 0.067208,
+          "all": {
+            "total": 329,
+            "work": {
+              "status": 17,
+              "button": 75,
+              "other": 74,
+              "replica": 29,
+              "scene": 61,
+              "commit": 73
+            },
+            "callers": {
+              "commit": 30,
+              "timer": 17,
+              "connect": 25,
+              "settings": 3
+            },
+            "content": {
+              "image": 39,
+              "other": 24,
+              "title": 12
+            },
+            "statusOrCommit": 255,
+            "scene": 100,
+            "replica": 74,
+            "commit": 103
+          },
+          "interior": {
+            "total": 323,
+            "work": {
+              "button": 74,
+              "other": 74,
+              "replica": 29,
+              "scene": 60,
+              "commit": 71,
+              "status": 15
+            },
+            "callers": {
+              "commit": 30,
+              "timer": 17,
+              "connect": 24,
+              "settings": 3
+            },
+            "content": {
+              "image": 39,
+              "other": 23,
+              "title": 12
+            },
+            "statusOrCommit": 249,
+            "scene": 98,
+            "replica": 73,
+            "commit": 101
+          }
+        },
+        "LongestLater": {
+          "all": {
+            "total": 116,
+            "work": {
+              "status": 6,
+              "button": 28,
+              "other": 19,
+              "replica": 11,
+              "scene": 17,
+              "commit": 35
+            },
+            "callers": {
+              "commit": 15,
+              "timer": 6,
+              "connect": 7
+            },
+            "content": {
+              "image": 14,
+              "other": 8,
+              "title": 6
+            },
+            "statusOrCommit": 97,
+            "scene": 32,
+            "replica": 24,
+            "commit": 50
+          },
+          "interior": {
+            "total": 110,
+            "work": {
+              "button": 28,
+              "other": 17,
+              "replica": 9,
+              "scene": 17,
+              "commit": 35,
+              "status": 4
+            },
+            "callers": {
+              "commit": 15,
+              "timer": 6,
+              "connect": 7
+            },
+            "content": {
+              "image": 14,
+              "other": 8,
+              "title": 6
+            },
+            "statusOrCommit": 93,
+            "scene": 31,
+            "replica": 22,
+            "commit": 50
+          }
+        }
+      },
+      "validationSamples": {
+        "all": {
+          "total": 66,
+          "open": 33,
+          "lstat": 18,
+          "either": 51
+        },
+        "interior": {
+          "total": 61,
+          "open": 31,
+          "lstat": 16,
+          "either": 47
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "mode": "profile",
+      "closed": 64,
+      "wallMs": 1067.3902499999986,
+      "longestPauseMs": 418.79420800000116,
+      "validationMs": 323.97137499999917,
+      "publicationMs": 110.4359999999997,
+      "firstTickMs": 198.30533400000058,
+      "windowCpuMs": 340.221,
+      "laterGapMs": 56.97229200000038,
+      "closeMs": 31.84624999999869,
+      "beforeMs": 109.98070800000096,
+      "validationInPauseMs": 109.55075000000033,
+      "observerOffsetMs": 0.07216599999992468,
+      "throughFirstMs": 418.79420800000116,
+      "publicationCpuMs": 98.075,
+      "constructorMs": 3.6995439999936934,
+      "updateMs": 103.4111589999975,
+      "firstTickCpuMs": 167.072,
+      "laterCpuMs": 173.149,
+      "windowElapsedMs": 500.4127090000002,
+      "laterStartMs": 281.53791699999965,
+      "callbacks": 21,
+      "samples": {
+        "Publish": {
+          "durationMs": 110.436583,
+          "errorMs": 0.000583,
+          "all": {
+            "total": 101,
+            "work": {
+              "other": 31,
+              "status": 48,
+              "scene": 22
+            },
+            "callers": {},
+            "content": {},
+            "statusOrCommit": 70,
+            "scene": 22,
+            "replica": 0,
+            "commit": 0
+          },
+          "interior": {
+            "total": 92,
+            "work": {
+              "scene": 22,
+              "other": 27,
+              "status": 43
+            },
+            "callers": {},
+            "content": {},
+            "statusOrCommit": 65,
+            "scene": 22,
+            "replica": 0,
+            "commit": 0
+          }
+        },
+        "Tail": {
+          "durationMs": 198.277708,
+          "errorMs": 0.027626,
+          "all": {
+            "total": 170,
+            "work": {
+              "other": 41,
+              "commit": 48,
+              "button": 55,
+              "scene": 19,
+              "status": 3,
+              "replica": 4
+            },
+            "callers": {
+              "commit": 26,
+              "connect": 23,
+              "timer": 6
+            },
+            "content": {
+              "image": 24,
+              "other": 20,
+              "title": 11
+            },
+            "statusOrCommit": 129,
+            "scene": 42,
+            "replica": 33,
+            "commit": 75
+          },
+          "interior": {
+            "total": 160,
+            "work": {
+              "other": 34,
+              "commit": 47,
+              "button": 54,
+              "scene": 18,
+              "status": 3,
+              "replica": 4
+            },
+            "callers": {
+              "commit": 25,
+              "connect": 23,
+              "timer": 6
+            },
+            "content": {
+              "image": 24,
+              "other": 20,
+              "title": 10
+            },
+            "statusOrCommit": 126,
+            "scene": 41,
+            "replica": 33,
+            "commit": 73
+          }
+        },
+        "Later": {
+          "durationMs": 302.162875,
+          "errorMs": 0.0555,
+          "all": {
+            "total": 171,
+            "work": {
+              "other": 43,
+              "button": 43,
+              "commit": 36,
+              "scene": 29,
+              "replica": 16,
+              "status": 4
+            },
+            "callers": {
+              "connect": 16,
+              "commit": 13,
+              "timer": 8,
+              "settings": 6
+            },
+            "content": {
+              "title": 18,
+              "image": 17,
+              "other": 8
+            },
+            "statusOrCommit": 128,
+            "scene": 52,
+            "replica": 46,
+            "commit": 49
+          },
+          "interior": {
+            "total": 165,
+            "work": {
+              "button": 41,
+              "scene": 29,
+              "commit": 34,
+              "replica": 16,
+              "other": 41,
+              "status": 4
+            },
+            "callers": {
+              "timer": 8,
+              "commit": 12,
+              "connect": 15,
+              "settings": 6
+            },
+            "content": {
+              "image": 16,
+              "title": 17,
+              "other": 8
+            },
+            "statusOrCommit": 124,
+            "scene": 51,
+            "replica": 45,
+            "commit": 46
+          }
+        },
+        "LongestLater": {
+          "all": {
+            "total": 49,
+            "work": {
+              "button": 16,
+              "scene": 7,
+              "replica": 6,
+              "commit": 8,
+              "other": 11,
+              "status": 1
+            },
+            "callers": {
+              "connect": 9,
+              "settings": 1,
+              "timer": 3,
+              "commit": 3
+            },
+            "content": {
+              "other": 4,
+              "title": 6,
+              "image": 6
+            },
+            "statusOrCommit": 38,
+            "scene": 19,
+            "replica": 19,
+            "commit": 11
+          },
+          "interior": {
+            "total": 42,
+            "work": {
+              "replica": 6,
+              "scene": 6,
+              "button": 12,
+              "commit": 8,
+              "other": 9,
+              "status": 1
+            },
+            "callers": {
+              "connect": 7,
+              "settings": 1,
+              "timer": 2,
+              "commit": 2
+            },
+            "content": {
+              "title": 5,
+              "image": 5,
+              "other": 2
+            },
+            "statusOrCommit": 33,
+            "scene": 16,
+            "replica": 16,
+            "commit": 10
+          }
+        }
+      },
+      "validationSamples": {
+        "all": {
+          "total": 106,
+          "open": 37,
+          "lstat": 44,
+          "either": 81
+        },
+        "interior": {
+          "total": 99,
+          "open": 34,
+          "lstat": 42,
+          "either": 76
+        }
+      }
+    },
+    {
+      "trial": 4,
+      "mode": "plain",
+      "closed": 64,
+      "wallMs": 830.7030830000003,
+      "longestPauseMs": 281.15200000000004,
+      "validationMs": 246.2832500000004,
+      "publicationMs": 107.86291700000038,
+      "firstTickMs": 100.76829099999941,
+      "windowCpuMs": 324.935,
+      "laterGapMs": 113.13066700000036,
+      "closeMs": 26.912125000000742,
+      "beforeMs": 72.44337499999983,
+      "validationInPauseMs": 72.00424999999996,
+      "observerOffsetMs": 0.07741700000042329,
+      "throughFirstMs": 281.15200000000004,
+      "publicationCpuMs": 94.445,
+      "constructorMs": 3.249918999995316,
+      "updateMs": 101.65616700000373,
+      "firstTickCpuMs": 84.419,
+      "laterCpuMs": 240.51600000000002,
+      "windowElapsedMs": 501.0159160000003,
+      "laterStartMs": 100.76829099999941,
+      "callbacks": 24
+    },
+    {
+      "trial": 5,
+      "mode": "plain",
+      "closed": 64,
+      "wallMs": 945.6787079999995,
+      "longestPauseMs": 260.7888750000002,
+      "validationMs": 279.20820900000035,
+      "publicationMs": 110.2501659999989,
+      "firstTickMs": 63.84675000000061,
+      "windowCpuMs": 333.365,
+      "laterGapMs": 146.55624999999964,
+      "closeMs": 30.85950000000048,
+      "beforeMs": 86.59570900000017,
+      "validationInPauseMs": 86.1722090000003,
+      "observerOffsetMs": 0.09625000000050932,
+      "throughFirstMs": 260.7888750000002,
+      "publicationCpuMs": 96.613,
+      "constructorMs": 3.677290000001449,
+      "updateMs": 103.17174899999554,
+      "firstTickCpuMs": 51.171,
+      "laterCpuMs": 282.194,
+      "windowElapsedMs": 500.3044170000012,
+      "laterStartMs": 63.84675000000061,
+      "callbacks": 22
+    },
+    {
+      "trial": 6,
+      "mode": "profile",
+      "closed": 64,
+      "wallMs": 849.2362910000011,
+      "longestPauseMs": 328.22150000000147,
+      "validationMs": 249.05283400000008,
+      "publicationMs": 114.37808399999994,
+      "firstTickMs": 141.84279099999912,
+      "windowCpuMs": 342.783,
+      "laterGapMs": 67.4426250000015,
+      "closeMs": 27.718249999999898,
+      "beforeMs": 71.93245800000113,
+      "validationInPauseMs": 71.47529200000099,
+      "observerOffsetMs": 0.0681670000012673,
+      "throughFirstMs": 328.22150000000147,
+      "publicationCpuMs": 99.776,
+      "constructorMs": 3.654250999989017,
+      "updateMs": 107.39741499999582,
+      "firstTickCpuMs": 117.715,
+      "laterCpuMs": 225.068,
+      "windowElapsedMs": 501.0190829999992,
+      "laterStartMs": 141.84279099999912,
+      "callbacks": 22,
+      "samples": {
+        "Publish": {
+          "durationMs": 114.378375,
+          "errorMs": 0.000291,
+          "all": {
+            "total": 99,
+            "work": {
+              "other": 24,
+              "status": 56,
+              "scene": 19
+            },
+            "callers": {},
+            "content": {},
+            "statusOrCommit": 75,
+            "scene": 19,
+            "replica": 0,
+            "commit": 0
+          },
+          "interior": {
+            "total": 90,
+            "work": {
+              "status": 53,
+              "scene": 17,
+              "other": 20
+            },
+            "callers": {},
+            "content": {},
+            "statusOrCommit": 70,
+            "scene": 17,
+            "replica": 0,
+            "commit": 0
+          }
+        },
+        "Tail": {
+          "durationMs": 141.815541,
+          "errorMs": 0.02725,
+          "all": {
+            "total": 117,
+            "work": {
+              "other": 25,
+              "commit": 34,
+              "button": 28,
+              "scene": 19,
+              "replica": 8,
+              "status": 3
+            },
+            "callers": {
+              "commit": 14,
+              "connect": 10,
+              "timer": 4
+            },
+            "content": {
+              "other": 10,
+              "title": 7,
+              "image": 11
+            },
+            "statusOrCommit": 92,
+            "scene": 32,
+            "replica": 22,
+            "commit": 48
+          },
+          "interior": {
+            "total": 108,
+            "work": {
+              "other": 19,
+              "commit": 33,
+              "button": 26,
+              "scene": 19,
+              "replica": 8,
+              "status": 3
+            },
+            "callers": {
+              "commit": 13,
+              "connect": 10,
+              "timer": 3
+            },
+            "content": {
+              "other": 10,
+              "title": 6,
+              "image": 10
+            },
+            "statusOrCommit": 89,
+            "scene": 32,
+            "replica": 21,
+            "commit": 46
+          }
+        },
+        "Later": {
+          "durationMs": 359.230042,
+          "errorMs": 0.05375,
+          "all": {
+            "total": 225,
+            "work": {
+              "other": 64,
+              "commit": 37,
+              "status": 13,
+              "button": 61,
+              "scene": 30,
+              "replica": 20
+            },
+            "callers": {
+              "commit": 24,
+              "settings": 6,
+              "timer": 6,
+              "connect": 25
+            },
+            "content": {
+              "title": 21,
+              "other": 20,
+              "image": 20
+            },
+            "statusOrCommit": 161,
+            "scene": 60,
+            "replica": 57,
+            "commit": 62
+          },
+          "interior": {
+            "total": 217,
+            "work": {
+              "status": 13,
+              "commit": 36,
+              "button": 61,
+              "other": 58,
+              "scene": 30,
+              "replica": 19
+            },
+            "callers": {
+              "commit": 24,
+              "settings": 6,
+              "timer": 6,
+              "connect": 25
+            },
+            "content": {
+              "title": 21,
+              "other": 20,
+              "image": 20
+            },
+            "statusOrCommit": 159,
+            "scene": 60,
+            "replica": 56,
+            "commit": 61
+          }
+        },
+        "LongestLater": {
+          "all": {
+            "total": 57,
+            "work": {
+              "other": 15,
+              "commit": 11,
+              "status": 2,
+              "button": 19,
+              "scene": 6,
+              "replica": 4
+            },
+            "callers": {
+              "commit": 8,
+              "settings": 2,
+              "timer": 2,
+              "connect": 7
+            },
+            "content": {
+              "title": 6,
+              "other": 7,
+              "image": 6
+            },
+            "statusOrCommit": 42,
+            "scene": 13,
+            "replica": 15,
+            "commit": 20
+          },
+          "interior": {
+            "total": 49,
+            "work": {
+              "status": 2,
+              "commit": 9,
+              "button": 19,
+              "other": 10,
+              "scene": 5,
+              "replica": 4
+            },
+            "callers": {
+              "commit": 8,
+              "settings": 2,
+              "timer": 2,
+              "connect": 7
+            },
+            "content": {
+              "title": 6,
+              "other": 7,
+              "image": 6
+            },
+            "statusOrCommit": 39,
+            "scene": 12,
+            "replica": 15,
+            "commit": 18
+          }
+        }
+      },
+      "validationSamples": {
+        "all": {
+          "total": 67,
+          "open": 31,
+          "lstat": 16,
+          "either": 47
+        },
+        "interior": {
+          "total": 62,
+          "open": 28,
+          "lstat": 15,
+          "either": 43
+        }
+      }
+    },
+    {
+      "trial": 7,
+      "mode": "profile",
+      "closed": 64,
+      "wallMs": 838.418040999999,
+      "longestPauseMs": 319.8585000000003,
+      "validationMs": 243.51549999999952,
+      "publicationMs": 112.85466699999961,
+      "firstTickMs": 133.91858300000058,
+      "windowCpuMs": 351.545,
+      "laterGapMs": 58.93054200000006,
+      "closeMs": 25.77520899999945,
+      "beforeMs": 73.00970799999959,
+      "validationInPauseMs": 72.54008299999987,
+      "observerOffsetMs": 0.07554200000049605,
+      "throughFirstMs": 319.8585000000003,
+      "publicationCpuMs": 99.696,
+      "constructorMs": 3.488374999995358,
+      "updateMs": 106.18054199999642,
+      "firstTickCpuMs": 118.854,
+      "laterCpuMs": 232.69100000000003,
+      "windowElapsedMs": 500.7793750000001,
+      "laterStartMs": 157.81495800000084,
+      "callbacks": 27,
+      "samples": {
+        "Publish": {
+          "durationMs": 112.855834,
+          "errorMs": 0.001167,
+          "all": {
+            "total": 104,
+            "work": {
+              "other": 19,
+              "status": 68,
+              "scene": 17
+            },
+            "callers": {},
+            "content": {},
+            "statusOrCommit": 85,
+            "scene": 17,
+            "replica": 0,
+            "commit": 0
+          },
+          "interior": {
+            "total": 94,
+            "work": {
+              "scene": 17,
+              "other": 17,
+              "status": 60
+            },
+            "callers": {},
+            "content": {},
+            "statusOrCommit": 77,
+            "scene": 17,
+            "replica": 0,
+            "commit": 0
+          }
+        },
+        "Tail": {
+          "durationMs": 133.89075,
+          "errorMs": 0.027833,
+          "all": {
+            "total": 115,
+            "work": {
+              "other": 24,
+              "commit": 38,
+              "button": 26,
+              "scene": 18,
+              "replica": 6,
+              "status": 3
+            },
+            "callers": {
+              "connect": 9,
+              "commit": 14,
+              "timer": 3
+            },
+            "content": {
+              "image": 15,
+              "title": 8,
+              "other": 3
+            },
+            "statusOrCommit": 91,
+            "scene": 29,
+            "replica": 18,
+            "commit": 52
+          },
+          "interior": {
+            "total": 107,
+            "work": {
+              "other": 18,
+              "commit": 37,
+              "button": 26,
+              "scene": 18,
+              "replica": 6,
+              "status": 2
+            },
+            "callers": {
+              "connect": 9,
+              "commit": 14,
+              "timer": 3
+            },
+            "content": {
+              "image": 15,
+              "title": 8,
+              "other": 3
+            },
+            "statusOrCommit": 89,
+            "scene": 29,
+            "replica": 18,
+            "commit": 51
+          }
+        },
+        "Later": {
+          "durationMs": 366.917625,
+          "errorMs": 0.056833,
+          "all": {
+            "total": 233,
+            "work": {
+              "commit": 44,
+              "button": 60,
+              "other": 53,
+              "scene": 40,
+              "status": 11,
+              "replica": 25
+            },
+            "callers": {
+              "commit": 19,
+              "connect": 22,
+              "settings": 9,
+              "timer": 10
+            },
+            "content": {
+              "image": 33,
+              "other": 16,
+              "title": 11
+            },
+            "statusOrCommit": 180,
+            "scene": 72,
+            "replica": 66,
+            "commit": 63
+          },
+          "interior": {
+            "total": 225,
+            "work": {
+              "commit": 40,
+              "button": 59,
+              "other": 50,
+              "scene": 40,
+              "status": 11,
+              "replica": 25
+            },
+            "callers": {
+              "commit": 18,
+              "connect": 22,
+              "settings": 9,
+              "timer": 10
+            },
+            "content": {
+              "image": 32,
+              "other": 16,
+              "title": 11
+            },
+            "statusOrCommit": 175,
+            "scene": 72,
+            "replica": 66,
+            "commit": 58
+          }
+        },
+        "LongestLater": {
+          "all": {
+            "total": 52,
+            "work": {
+              "other": 4,
+              "button": 11,
+              "status": 4,
+              "replica": 9,
+              "scene": 14,
+              "commit": 10
+            },
+            "callers": {
+              "commit": 1,
+              "settings": 3,
+              "connect": 4,
+              "timer": 3
+            },
+            "content": {
+              "title": 1,
+              "image": 9,
+              "other": 1
+            },
+            "statusOrCommit": 48,
+            "scene": 22,
+            "replica": 19,
+            "commit": 11
+          },
+          "interior": {
+            "total": 43,
+            "work": {
+              "button": 8,
+              "scene": 12,
+              "replica": 8,
+              "status": 3,
+              "commit": 10,
+              "other": 2
+            },
+            "callers": {
+              "settings": 3,
+              "connect": 3,
+              "timer": 2
+            },
+            "content": {
+              "image": 7,
+              "other": 1
+            },
+            "statusOrCommit": 41,
+            "scene": 18,
+            "replica": 16,
+            "commit": 10
+          }
+        }
+      },
+      "validationSamples": {
+        "all": {
+          "total": 67,
+          "open": 32,
+          "lstat": 22,
+          "either": 54
+        },
+        "interior": {
+          "total": 63,
+          "open": 29,
+          "lstat": 22,
+          "either": 51
+        }
+      }
+    },
+    {
+      "trial": 8,
+      "mode": "plain",
+      "closed": 64,
+      "wallMs": 841.7577080000001,
+      "longestPauseMs": 423.8110000000006,
+      "validationMs": 249.66320799999994,
+      "publicationMs": 110.90308400000049,
+      "firstTickMs": 246.78816599999936,
+      "windowCpuMs": 328.867,
+      "laterGapMs": 33.34437500000058,
+      "closeMs": 26.791583000000173,
+      "beforeMs": 66.04083300000002,
+      "validationInPauseMs": 65.5872500000005,
+      "observerOffsetMs": 0.07891700000072888,
+      "throughFirstMs": 423.8110000000006,
+      "publicationCpuMs": 97.516,
+      "constructorMs": 3.5489100000004328,
+      "updateMs": 104.120254999998,
+      "firstTickCpuMs": 188.151,
+      "laterCpuMs": 140.716,
+      "windowElapsedMs": 505.1312079999998,
+      "laterStartMs": 356.0563749999992,
+      "callbacks": 23
+    }
+  ],
+  "records": {
+    "../target": "dcd671253668fb782473472ad9e309c86d3c6519aae7703c8ea9d95bc03c647f",
+    "../arm": "bc7538098b073c3185f8a2a82fcda56a8f1d481ffb8a79ccc5caf70d6055401f",
+    "../measure": "5c83980eb4017c94fbc3fdcc3ecaffb4d47aecb7f854a1ad6c00de30be45886d",
+    "built": "601dfdf4d2fb34841f31a9c964a4d2dc67339a6bec6d542ffddc099c7fc76577",
+    "verified-package": "ce0208f94a9276fd8fd9b62b3440e34f6ebd6c1ffb2cd3d3047341b6c10042e0",
+    "verified": "f7073b5aa3eda9d1fb4c5b8bbfd8bb9f1cfc3f095c673a081873d15b7a5dac3e",
+    "marker-build": "2195329ae5be91026ee2b9d360e63fe5489d46e10861348ac85ec8e002f84c36",
+    "compiler": "401ce7ca4fcbef6bd8ebdf1226d4522d98e02d40f6054e87a36bbc0dab0d4a48",
+    "trace-inputs": "ef25d8db217fdf26c1b47627ddb0a319b5a5a75dbaddd120979f6b137b4d52ab",
+    "compile.end": "f1c371f88dbc515719a6009eeb035c5b80fe7df7beb73a9dbebc3af9846b3c29",
+    "focused.end": "8fdfc2f0a2bb340e783a98eebbba0b85ddee5d71cf12aa39f7a16c87bf411cb2",
+    "package.end": "a0c9a4ba2f1e8dc5e59b85e8edc6a67ce26a2cd890d4f3b934c57cbbea2db75a",
+    "copy.end": "7b280081c47696ff708a14ad3cc1b70fce485559b69c867be1789a584d3ed16c",
+    "isolate.end": "21ac5f2389156271d12e0672858498d0bdac9fc909b5e3bf859a85a1227b14b6",
+    "memory.end": "e2e7f02bbb4b99345e38668e2250c9c6695e4da6f4e945e1e9c1994364c3f772",
+    "sign-memory.end": "2b6a6a78a828c2593597305bcd16681f3466c1dcc7b176826587d00dcfede301",
+    "verify-memory.end": "fef5cac90de6594faa8c97a8421b343b3563ac19b4036f1abf245b23ee3d6a1a",
+    "classification.end": "c4dc3913d0c5f2e79c3dc231d4751d4c9e93e484b925196248d51ce32838fcf2",
+    "compile-marker.end": "c256b157fe2232a8b02c0f72546a53589ae83bad46a4407d39bec03c19bd3948",
+    "sign-marker.end": "7b6daaf832aa71c686fa418ab39716e82c52cdba77f218a57813668e20508886",
+    "check-marker.end": "59f771805a0cc0fbaab02203dec0880c1946905dfc9c3aa6f494886dd6e5536b",
+    "preflight.end": "11b79d6414aa6590ac2a7592c7663e51d4baa2c8a994e7be396465d47415df2f",
+    "measurement.end": "2a71f16c8a5af39bebd5aff7f26ededc0c5caf5da401c67fd1284ce19d8c21bf",
+    "signature-after.end": "7b7aece40a2710e4ef49148fcacfab507642d0c2136e71c9303d711a3b9bf147",
+    "../control-g1xz7fjk/verified": "3b942cc6c4061a752dc50216fbc08983132e676f0204199c8e38454fa5533f39",
+    "../control-g1xz7fjk/wrong-image.end": "bba7282a74f1ca9ec1afb8a446e63a0c43e1238d970521725885203761484ac3",
+    "../control-g1xz7fjk/wrong-offset.end": "7380a20b79ba0c47014d41182f409abe1ca77e2e43ecfb40c3b7a5fd3e6ff327",
+    "../control-g1xz7fjk/wrong-pid.end": "ff587300ec4df6825bf739224500065db3891ffa759d8a0c434449e7463b1400",
+    "../control-g1xz7fjk/wrong-length.end": "79077b619b59346faaa36539c16f180e9d1169f0c6bfb7eaec3433df4bd3bf3e",
+    "../control-g1xz7fjk/phases-1": "a8cda5e1930db0887e97421d1e44f744bbab401da9a4c66fea482bc58be38765",
+    "../control-g1xz7fjk/marker-build": "2195329ae5be91026ee2b9d360e63fe5489d46e10861348ac85ec8e002f84c36",
+    "../control-g1xz7fjk/removed": "22d9fa1cf28b8e46672132358b6063e5ade751b4d2a99e4bffcf0fff62b2a798",
+    "preflight": "538fd781c296365aefa6ded54a3717b0bd2431873e23b6c17e879417bb73198b",
+    "measurement": "f239e087247e6de08c6dc3b689986c975f7996e1c38047e096346f504545fd33",
+    "trial-1": "f9878ca932f038f56d48e18aaf90c7e002e5bff434128bc53ee39a75a76dbbdb",
+    "native-1": "6f765a3420e9440394e5a57811f7db8f14c1e3cf84110facdcdc57811a87cc11",
+    "spawn-1": "3865f4330e5f9b24883fe48a1c8a3bd14b7532fab93cb69a920e866bda0842b6",
+    "trial-2": "1b6d3df3d8b6f03e58907f0434f5cb2d68e92f97e4682aaea2103cc89337aa8b",
+    "native-2": "d87d8fa9212f9a906847e9c25bcb1d2026df6aec891cb381654fa33beb8bd802",
+    "spawn-2": "f3208388e1ddd4c51429462af20ae0a47bd27042534b162188a2f822e1dd6d2c",
+    "export-2-toc.end": "aeefc9d7d4c8f3b288faf989ddbed2bb4966784f3c035773bc67a169d3597300",
+    "export-2-os-signpost.end": "a3bd436883d89064abca2468005e6c10d86145bf7ad0031918428a0e0737eb93",
+    "export-2-time-profile.end": "8b03dc7fd5ac61ad42752e20f51c73b34ec405e6c9f0010f1aedc77ee039153a",
+    "decode-2-Publish.end": "10de617a2ab9c967484952c529aaf2bfa9cf230abe4fd2bda135db03961705a8",
+    "decode-2-Tail.end": "db8db0e88451b15080199ddf0914e476728464c6659183380f656f570858bd2b",
+    "decode-2-Later.end": "23d4b60364791578aa2a17d8bf4e1acb60e0103f723f09d2e01ca32ab2dae793",
+    "recorder-2": "498638cd566babfaac00e103d1fb02c1f3a0af2a17250222f931d0b526283080",
+    "exported-2": "887df529033a27c46a56d5675008c14140753e0aa99e7ba22cb99225652f526c",
+    "phases-2": "5ceff3b100b8bd9604212ecaad7e30e6d10c2cff5e5510e509355ff0ae5da3af",
+    "trial-3": "b771a3ca4302aaa4092303773651c8709c9bfa4752cdebdadfaa135adfa56117",
+    "native-3": "a77ac2a010d6eca05362c9fdc09cde650b701f9dfea5ac9c98be8514b00b59de",
+    "spawn-3": "9b6054d8364cdaad6957b958912f0ca650ec25ee4ad020c8d8194d5914f032de",
+    "export-3-toc.end": "830b48a0cab71b14389d4ffd0689206a7894cac43e4c36082cdfca5ca6fe7a8d",
+    "export-3-os-signpost.end": "80bf2524fe5f957c468b800a5d45cde3ddd5cb4fe76e176ec29351e2ed651598",
+    "export-3-time-profile.end": "08e6d9ae2f8a4099473715ed8ad8b20ded131d1190228c0785b5227fc9e1e8fd",
+    "decode-3-Publish.end": "f3630464fedcd33c1b27f9905769a4b73fb56dc200158401a8f8e57b86644f63",
+    "decode-3-Tail.end": "16c41a8697687bf33e77d233cc204e84ddab0245a6e32a4dd54279b44cdbd66e",
+    "decode-3-Later.end": "dc2de68017d47599657308d7766da60cdf235696a4e0ac66b31436e66bf38f9e",
+    "recorder-3": "6cdd8a56c6fba74e71788e294cac2d71014707b0a587c79a42cc606ed56661e3",
+    "exported-3": "c0ea843096d1d9c808a905323f6dc5bf158eeedebf7aa1f6a6348644973ccdb6",
+    "phases-3": "5a8b10094dfe84ee8e45d19f282eb75b1e41c7b24ca0de5af3a26a11ac013663",
+    "trial-4": "b3a53eca5232f4f1668703b365b2818f536acb88382f366adb31aa6477578761",
+    "native-4": "78363ee8867797940e10a9fb477fba3a86fc20053f5ca30af2ba3c84682803d5",
+    "spawn-4": "2f9e44d1be81f04627fc6e43ce38f0bb596f9d9f47440cb0317d818c9a8d08d5",
+    "trial-5": "6e6ca81a7c8423949aa674d3b695f2a371fa4d88f953d7559e682986d97a4748",
+    "native-5": "61f4e7293a96c33245fc523b37877e5d7df755f078d8bee64af5bb4c558f770a",
+    "spawn-5": "1916b33bc45ee2600b1dde5252944329bc12333ba8d2ac655d5e05a3da140d03",
+    "trial-6": "59c3e594e9208a69e47a91e7e4549d556d81ea1bdb7fd5c87692d3c6199df74a",
+    "native-6": "1033b2c50f42363650ebd68228e0519b384af1b5dcd5c0bed21b4f29ab526774",
+    "spawn-6": "9b623d084135acdae6d65abe9c451365f133ecdeb4d0affc461b046f9e6970c9",
+    "export-6-toc.end": "f7d0127567b356c8641318aceba2d370b519281a26b5faf61a044ade019506df",
+    "export-6-os-signpost.end": "ddb0886b081f55e2149ee15f691935bef91fd8bfdbb67cb450cf696b2710b85c",
+    "export-6-time-profile.end": "700e7b431bb7257de0f2b635fa213551d42adb68446a92cf78cc7ea9457174a0",
+    "decode-6-Publish.end": "6708d515d39e48b961998fe6ae98c89eb6b0f2d15677f6452729084ba98a465a",
+    "decode-6-Tail.end": "3e92033ed4256036b2d836b40efe037650a7ed71717b4376f97c6d1f571a7ac7",
+    "decode-6-Later.end": "afedb2b0dd6daaa398fffaab50e140e7d0de1884af78f2311f2afd3ac6ee6802",
+    "recorder-6": "331d8203d8cde9bd2e580d34eb494f8428360c0f3d30b7590789eb0593acf529",
+    "exported-6": "3eb7f77f2e9f2d5f82afb7cf3222e1a341e9d26f2f9e12fe20ebd66ede7b7bf1",
+    "phases-6": "c8422266847178c5c305d6e65283e812843a6c25cbbd08e5261a73f542f4374d",
+    "trial-7": "97b0cd2f4d095fcbde16e4d311ce37b633c5565a5a22433df75eb256031cd57b",
+    "native-7": "3e867f80dd8b82d675bfe6cc13871c9cb232906846b65cf76e0ef6b2825ed6db",
+    "spawn-7": "0a7a7b6ab2f10694be9a3c7c33c10bc4d9770bfc37ce0c22e692d7436baa09c2",
+    "export-7-toc.end": "cd8434cc9701e4a6c3080cab33a6bf42eeedb805cd5eb641b0bc327fb59d02c5",
+    "export-7-os-signpost.end": "f1ea5fbe4045f50aa9f1f4f126a02d7c11623300c66fa8545b9efec61cda33e8",
+    "export-7-time-profile.end": "d9f032ac6258dd0debabc4c7f383442da2e6f4beeac4ac474b77241b21734032",
+    "decode-7-Publish.end": "cff352a22b45a157bcc66b0669ac7f0ce90cc75ea504924651bdbcb516f00a87",
+    "decode-7-Tail.end": "97baa5b1daf1e5a5f3f8dd9fe052aa4b197acaba89d1524693f946ae18bd7329",
+    "decode-7-Later.end": "d4c84fae352d17f98cad27a238e4a7ca00d1dca54ea735bef2519718fabdf43f",
+    "recorder-7": "f0a0c7d79348abfa477ae30c960bbe96acffe78127475ee598b1758c269dd8e8",
+    "exported-7": "e944fc0979d4ee347b21f2c2b1996c51d721661cc0d1bcfe744fedbf978bb95f",
+    "phases-7": "06e818abf190eee5be14412471b41b7ffe7119f8ec65a7c6603965dcc67c23da",
+    "trial-8": "bc3be4ec34952922b2d62987afea532f101127538a926947330823f5edf7935e",
+    "native-8": "4db055312bdf5732389a2f0d9150ef0b31e3575d52a551faf3510df2d8c2a275",
+    "spawn-8": "45a746828df4687727345dc498ab4921ffab90ae8caa8fa6c08ea4993ce52249",
+    "retired": "b889d6844b718063fe17d0973de2676e7e0eb6933883723d8394a09e9ea812bd",
+    "cleanup": "c5b5ac85f6d80a47a8a1eddd2a4927a002871976cc07bc72d03a16344c1ae394",
+    "removed": "8b251d3404919cf96237fa22edf65ce4d53a1fd3ae5c6abcf673f0a2df7ddbd1",
+    "profile": "d35e42e4a1fbb9fe9b34407c0c4b6ea64f3a135a221589594008c86c71303e35"
+  },
+  "summary": {
+    "plain": {
+      "wallMs": 893.7,
+      "longestPauseMs": 341.8,
+      "validationMs": 248.0,
+      "publicationMs": 109.1,
+      "firstTickMs": 162.2,
+      "windowCpuMs": 327.0,
+      "laterGapMs": 90.7,
+      "closeMs": 28.9,
+      "beforeMs": 71.8,
+      "validationInPauseMs": 71.4,
+      "observerOffsetMs": 0.1,
+      "throughFirstMs": 341.8,
+      "publicationCpuMs": 95.6,
+      "constructorMs": 3.4,
+      "updateMs": 102.4,
+      "firstTickCpuMs": 135.8,
+      "laterCpuMs": 190.6,
+      "windowElapsedMs": 500.9,
+      "laterStartMs": 228.0
+    },
+    "profile": {
+      "wallMs": 880.3,
+      "longestPauseMs": 324.0,
+      "validationMs": 249.6,
+      "publicationMs": 113.6,
+      "firstTickMs": 137.9,
+      "windowCpuMs": 342.8,
+      "laterGapMs": 63.2,
+      "closeMs": 28.2,
+      "beforeMs": 73.5,
+      "validationInPauseMs": 73.0,
+      "observerOffsetMs": 0.1,
+      "throughFirstMs": 324.0,
+      "publicationCpuMs": 99.7,
+      "constructorMs": 3.7,
+      "updateMs": 106.8,
+      "firstTickCpuMs": 118.3,
+      "laterCpuMs": 228.9,
+      "windowElapsedMs": 500.9,
+      "laterStartMs": 149.8
+    },
+    "pairedDifferencesMs": [
+      {
+        "longestPauseMs": -196.7,
+        "publicationMs": 7.9,
+        "firstTickMs": -207.4,
+        "laterGapMs": 64.8,
+        "windowCpuMs": 17.7
+      },
+      {
+        "longestPauseMs": 137.6,
+        "publicationMs": 2.6,
+        "firstTickMs": 97.5,
+        "laterGapMs": -56.2,
+        "windowCpuMs": 15.3
+      },
+      {
+        "longestPauseMs": 67.4,
+        "publicationMs": 4.1,
+        "firstTickMs": 78.0,
+        "laterGapMs": -79.1,
+        "windowCpuMs": 9.4
+      },
+      {
+        "longestPauseMs": -104.0,
+        "publicationMs": 2.0,
+        "firstTickMs": -112.9,
+        "laterGapMs": 25.6,
+        "windowCpuMs": 22.7
+      }
+    ],
+    "totals": {
+      "Publish": {
+        "all": {
+          "total": 406,
+          "statusOrCommit": 305,
+          "scene": 74,
+          "replica": 0,
+          "commit": 0,
+          "work": {
+            "other": 101,
+            "status": 231,
+            "scene": 74
+          },
+          "content": {},
+          "callers": {}
+        },
+        "interior": {
+          "total": 368,
+          "statusOrCommit": 280,
+          "scene": 71,
+          "replica": 0,
+          "commit": 0,
+          "work": {
+            "status": 209,
+            "other": 88,
+            "scene": 71
+          },
+          "content": {},
+          "callers": {}
+        }
+      },
+      "Tail": {
+        "all": {
+          "total": 415,
+          "statusOrCommit": 318,
+          "scene": 103,
+          "replica": 73,
+          "commit": 181,
+          "work": {
+            "other": 97,
+            "commit": 126,
+            "button": 109,
+            "scene": 56,
+            "status": 9,
+            "replica": 18
+          },
+          "content": {
+            "image": 50,
+            "other": 33,
+            "title": 26
+          },
+          "callers": {
+            "commit": 54,
+            "connect": 42,
+            "timer": 13
+          }
+        },
+        "interior": {
+          "total": 380,
+          "statusOrCommit": 307,
+          "scene": 102,
+          "replica": 72,
+          "commit": 173,
+          "work": {
+            "other": 73,
+            "commit": 120,
+            "button": 106,
+            "scene": 55,
+            "status": 8,
+            "replica": 18
+          },
+          "content": {
+            "image": 49,
+            "other": 33,
+            "title": 24
+          },
+          "callers": {
+            "commit": 52,
+            "connect": 42,
+            "timer": 12
+          }
+        }
+      },
+      "Later": {
+        "all": {
+          "total": 958,
+          "statusOrCommit": 724,
+          "scene": 284,
+          "replica": 243,
+          "commit": 277,
+          "work": {
+            "status": 45,
+            "button": 239,
+            "other": 234,
+            "replica": 90,
+            "scene": 160,
+            "commit": 190
+          },
+          "content": {
+            "image": 109,
+            "other": 68,
+            "title": 62
+          },
+          "callers": {
+            "commit": 86,
+            "timer": 41,
+            "connect": 88,
+            "settings": 24
+          }
+        },
+        "interior": {
+          "total": 930,
+          "statusOrCommit": 707,
+          "scene": 281,
+          "replica": 240,
+          "commit": 266,
+          "work": {
+            "button": 235,
+            "other": 223,
+            "replica": 89,
+            "scene": 159,
+            "commit": 181,
+            "status": 43
+          },
+          "content": {
+            "image": 107,
+            "other": 67,
+            "title": 61
+          },
+          "callers": {
+            "commit": 84,
+            "timer": 41,
+            "connect": 86,
+            "settings": 24
+          }
+        }
+      },
+      "LongestLater": {
+        "all": {
+          "total": 274,
+          "statusOrCommit": 225,
+          "scene": 86,
+          "replica": 77,
+          "commit": 92,
+          "work": {
+            "status": 13,
+            "button": 74,
+            "other": 49,
+            "replica": 30,
+            "scene": 44,
+            "commit": 64
+          },
+          "content": {
+            "image": 35,
+            "other": 20,
+            "title": 19
+          },
+          "callers": {
+            "commit": 27,
+            "timer": 14,
+            "connect": 27,
+            "settings": 6
+          }
+        },
+        "interior": {
+          "total": 244,
+          "statusOrCommit": 206,
+          "scene": 77,
+          "replica": 69,
+          "commit": 88,
+          "work": {
+            "button": 67,
+            "other": 38,
+            "replica": 27,
+            "scene": 40,
+            "commit": 62,
+            "status": 10
+          },
+          "content": {
+            "image": 32,
+            "other": 18,
+            "title": 17
+          },
+          "callers": {
+            "commit": 25,
+            "timer": 12,
+            "connect": 24,
+            "settings": 6
+          }
+        }
+      }
+    },
+    "validationSamples": {
+      "all": {
+        "total": 306,
+        "open": 133,
+        "lstat": 100,
+        "either": 233
+      },
+      "interior": {
+        "total": 285,
+        "open": 122,
+        "lstat": 95,
+        "either": 217
+      }
+    }
+  }
+}
