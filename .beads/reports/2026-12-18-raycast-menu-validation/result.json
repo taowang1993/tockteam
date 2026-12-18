@@ -1,0 +1,1375 @@
+{
+  "live": {
+    "revision": "fb0a50d52a1735b298b8db9943fcc28412c5d880",
+    "electron": "42.3.0",
+    "displaySize": [
+      1366,
+      1024
+    ],
+    "bridge": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c",
+    "wireDigest": "cc0a30398b29ba3f42ee6abc521f96f7e05396f8aea7b39aed3e7d89cbf6c4f8",
+    "fixture": {
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    "runs": [
+      {
+        "mode": 8,
+        "restoreMs": 1321.7051250000004,
+        "peakMs": 91.53820900000028,
+        "postStartMs": 0,
+        "postPeakMs": 29.597749999998996,
+        "postCpuMs": 26.016,
+        "earlyPeakMs": 91.53820900000028,
+        "breaks": 7,
+        "validationMs": 243.93833300000006,
+        "validationCpuMs": 131.534,
+        "firstCallbackMs": 33.78083300000071,
+        "earlierCallbacks": 16,
+        "joinsMs": 1.175334000001385,
+        "lastJoinMs": 0.16495899999972607,
+        "afterJoinMs": 0.15416600000025937,
+        "revisionsMs": 5.344751000002361,
+        "gapMs": 91.53820900000028,
+        "leadMs": 4.8972499999999854,
+        "finishMs": 65.22749999999905,
+        "finishCpuMs": 65.109,
+        "setupMs": 2.4581250000010186,
+        "firstMs": 14.779042000000118,
+        "remainderMs": 4.176292000000103,
+        "opens": 0,
+        "uniqueDirectories": 0,
+        "parts": {
+          "other": {
+            "ms": 65.22749999999905,
+            "calls": 1,
+            "opens": 0
+          }
+        }
+      },
+      {
+        "mode": 9,
+        "restoreMs": 1137.8523749999995,
+        "peakMs": 97.26774999999998,
+        "postStartMs": 0,
+        "postPeakMs": 47.86137500000041,
+        "postCpuMs": 41.718,
+        "earlyPeakMs": 97.26774999999998,
+        "breaks": 7,
+        "validationMs": 240.35012499999993,
+        "validationCpuMs": 133.246,
+        "firstCallbackMs": 32.986291000000165,
+        "earlierCallbacks": 16,
+        "joinsMs": 1.1982920000000377,
+        "lastJoinMs": 0.15587500000037835,
+        "afterJoinMs": 0.15574999999989814,
+        "revisionsMs": 5.732999000000746,
+        "gapMs": 97.26774999999998,
+        "leadMs": 4.895249999999578,
+        "finishMs": 67.26058300000022,
+        "finishCpuMs": 66.955,
+        "setupMs": 2.7299169999996593,
+        "firstMs": 15.347625000000335,
+        "remainderMs": 7.034375000000182,
+        "opens": 4304,
+        "uniqueDirectories": 142,
+        "parts": {
+          "other": {
+            "ms": 0.09145200000602927,
+            "calls": 1,
+            "opens": 0
+          },
+          "bundles": {
+            "ms": 0.12145600000167178,
+            "calls": 1,
+            "opens": 0
+          },
+          "native": {
+            "ms": 5.78362499999821,
+            "calls": 8,
+            "opens": 0
+          },
+          "selection": {
+            "ms": 1.3413759999994,
+            "calls": 64,
+            "opens": 0
+          },
+          "bundleDirectories": {
+            "ms": 0.14496000000053755,
+            "calls": 64,
+            "opens": 0
+          },
+          "install": {
+            "ms": 0.34037899999384535,
+            "calls": 64,
+            "opens": 0
+          },
+          "candidate": {
+            "ms": 2.803834000002098,
+            "calls": 64,
+            "opens": 0
+          },
+          "trust": {
+            "ms": 1.564039000003504,
+            "calls": 64,
+            "opens": 0
+          },
+          "state": {
+            "ms": 4.149716999992961,
+            "calls": 64,
+            "opens": 0
+          },
+          "before": {
+            "ms": 11.244081999999253,
+            "calls": 64,
+            "opens": 1088
+          },
+          "realpath": {
+            "ms": 4.013587000005828,
+            "calls": 257,
+            "opens": 0
+          },
+          "stateFile": {
+            "ms": 1.209498999999596,
+            "calls": 64,
+            "opens": 0
+          },
+          "after": {
+            "ms": 10.929118999999446,
+            "calls": 64,
+            "opens": 1088
+          },
+          "catalog": {
+            "ms": 2.2489989999930913,
+            "calls": 64,
+            "opens": 129
+          },
+          "basePath": {
+            "ms": 8.795955000004142,
+            "calls": 65,
+            "opens": 975
+          },
+          "baseFile": {
+            "ms": 1.0041670000027807,
+            "calls": 65,
+            "opens": 0
+          },
+          "memberPath": {
+            "ms": 9.807167999994817,
+            "calls": 64,
+            "opens": 1024
+          },
+          "memberFile": {
+            "ms": 1.366836000002877,
+            "calls": 64,
+            "opens": 0
+          },
+          "visit": {
+            "ms": 0.30033300000013696,
+            "calls": 64,
+            "opens": 0
+          }
+        }
+      },
+      {
+        "mode": 9,
+        "restoreMs": 1212.0411660000009,
+        "peakMs": 526.1942089999993,
+        "postStartMs": 417.88187500000095,
+        "postPeakMs": 526.1942089999993,
+        "postCpuMs": 1.42,
+        "earlyPeakMs": 120.89491700000053,
+        "breaks": 7,
+        "validationMs": 286.3393750000005,
+        "validationCpuMs": 174.176,
+        "firstCallbackMs": 39.30091700000048,
+        "earlierCallbacks": 17,
+        "joinsMs": 1.1607900000017253,
+        "lastJoinMs": 0.17299999999977445,
+        "afterJoinMs": 0.15137499999946158,
+        "revisionsMs": 11.132458999999471,
+        "gapMs": 120.89491700000053,
+        "leadMs": 0.33733399999982794,
+        "finishMs": 95.40979100000004,
+        "finishCpuMs": 93.606,
+        "setupMs": 2.656542000000627,
+        "firstMs": 15.700541999999587,
+        "remainderMs": 6.79070800000045,
+        "opens": 4304,
+        "uniqueDirectories": 142,
+        "parts": {
+          "other": {
+            "ms": 0.09275100000377279,
+            "calls": 1,
+            "opens": 0
+          },
+          "bundles": {
+            "ms": 0.1394979999977295,
+            "calls": 1,
+            "opens": 0
+          },
+          "native": {
+            "ms": 11.193999000000076,
+            "calls": 8,
+            "opens": 0
+          },
+          "selection": {
+            "ms": 1.7289180000025226,
+            "calls": 64,
+            "opens": 0
+          },
+          "bundleDirectories": {
+            "ms": 0.20516799999950308,
+            "calls": 64,
+            "opens": 0
+          },
+          "install": {
+            "ms": 0.3466729999936433,
+            "calls": 64,
+            "opens": 0
+          },
+          "candidate": {
+            "ms": 2.8585790000042834,
+            "calls": 64,
+            "opens": 0
+          },
+          "trust": {
+            "ms": 1.9197490000015023,
+            "calls": 64,
+            "opens": 0
+          },
+          "state": {
+            "ms": 3.0747140000012223,
+            "calls": 64,
+            "opens": 0
+          },
+          "before": {
+            "ms": 15.13358000000244,
+            "calls": 64,
+            "opens": 1088
+          },
+          "realpath": {
+            "ms": 8.296664000004967,
+            "calls": 257,
+            "opens": 0
+          },
+          "stateFile": {
+            "ms": 1.4425359999941065,
+            "calls": 64,
+            "opens": 0
+          },
+          "after": {
+            "ms": 14.9548330000016,
+            "calls": 64,
+            "opens": 1088
+          },
+          "catalog": {
+            "ms": 3.1346669999957157,
+            "calls": 64,
+            "opens": 129
+          },
+          "basePath": {
+            "ms": 13.136669999998048,
+            "calls": 65,
+            "opens": 975
+          },
+          "baseFile": {
+            "ms": 1.4157089999971504,
+            "calls": 65,
+            "opens": 0
+          },
+          "memberPath": {
+            "ms": 14.259914000000208,
+            "calls": 64,
+            "opens": 1024
+          },
+          "memberFile": {
+            "ms": 1.764208999999937,
+            "calls": 64,
+            "opens": 0
+          },
+          "visit": {
+            "ms": 0.3109600000016144,
+            "calls": 64,
+            "opens": 0
+          }
+        }
+      },
+      {
+        "mode": 8,
+        "restoreMs": 1125.334667,
+        "peakMs": 95.42450000000008,
+        "postStartMs": 0,
+        "postPeakMs": 47.71062499999971,
+        "postCpuMs": 40.624,
+        "earlyPeakMs": 95.42450000000008,
+        "breaks": 7,
+        "validationMs": 243.32074999999986,
+        "validationCpuMs": 131.805,
+        "firstCallbackMs": 32.93037499999991,
+        "earlierCallbacks": 17,
+        "joinsMs": 1.2242079999987254,
+        "lastJoinMs": 0.16904199999953562,
+        "afterJoinMs": 0.1615830000000642,
+        "revisionsMs": 5.292916999999761,
+        "gapMs": 95.42450000000008,
+        "leadMs": 1.5225829999999405,
+        "finishMs": 65.75220900000022,
+        "finishCpuMs": 65.626,
+        "setupMs": 2.570832999999766,
+        "firstMs": 16.101542000000336,
+        "remainderMs": 9.477332999999817,
+        "opens": 0,
+        "uniqueDirectories": 0,
+        "parts": {
+          "other": {
+            "ms": 65.75220900000022,
+            "calls": 1,
+            "opens": 0
+          }
+        }
+      },
+      {
+        "mode": 8,
+        "restoreMs": 1131.1579999999994,
+        "peakMs": 87.73466699999972,
+        "postStartMs": 0,
+        "postPeakMs": 50.474874999999884,
+        "postCpuMs": 43.099,
+        "earlyPeakMs": 87.73466699999972,
+        "breaks": 7,
+        "validationMs": 241.97029199999997,
+        "validationCpuMs": 131.864,
+        "firstCallbackMs": 33.60741700000017,
+        "earlierCallbacks": 17,
+        "joinsMs": 1.1712500000003274,
+        "lastJoinMs": 0.1852920000001177,
+        "afterJoinMs": 0.14845800000057352,
+        "revisionsMs": 5.386960000001636,
+        "gapMs": 87.73466699999972,
+        "leadMs": 1.5148749999998472,
+        "finishMs": 65.60949999999957,
+        "finishCpuMs": 64.982,
+        "setupMs": 2.5166669999998703,
+        "firstMs": 14.483250000000226,
+        "remainderMs": 3.6103750000002037,
+        "opens": 0,
+        "uniqueDirectories": 0,
+        "parts": {
+          "other": {
+            "ms": 65.60949999999957,
+            "calls": 1,
+            "opens": 0
+          }
+        }
+      },
+      {
+        "mode": 9,
+        "restoreMs": 1161.1532910000005,
+        "peakMs": 100.76445899999908,
+        "postStartMs": 412.200499999999,
+        "postPeakMs": 14.579750000000786,
+        "postCpuMs": 11.985,
+        "earlyPeakMs": 100.76445899999908,
+        "breaks": 7,
+        "validationMs": 244.38087500000074,
+        "validationCpuMs": 133.481,
+        "firstCallbackMs": 32.972083000000566,
+        "earlierCallbacks": 17,
+        "joinsMs": 1.1752500000011423,
+        "lastJoinMs": 0.16316699999970297,
+        "afterJoinMs": 0.1505409999999756,
+        "revisionsMs": 5.383833999998387,
+        "gapMs": 100.76445899999908,
+        "leadMs": 1.5053749999997308,
+        "finishMs": 67.257834,
+        "finishCpuMs": 66.812,
+        "setupMs": 2.523250000000189,
+        "firstMs": 16.098500000000058,
+        "remainderMs": 13.379499999999098,
+        "opens": 4304,
+        "uniqueDirectories": 142,
+        "parts": {
+          "other": {
+            "ms": 0.08562800000527204,
+            "calls": 1,
+            "opens": 0
+          },
+          "bundles": {
+            "ms": 0.09774200000447308,
+            "calls": 1,
+            "opens": 0
+          },
+          "native": {
+            "ms": 5.423126000000593,
+            "calls": 8,
+            "opens": 0
+          },
+          "selection": {
+            "ms": 1.327674999998635,
+            "calls": 64,
+            "opens": 0
+          },
+          "bundleDirectories": {
+            "ms": 0.14095699999688804,
+            "calls": 64,
+            "opens": 0
+          },
+          "install": {
+            "ms": 0.3304060000227764,
+            "calls": 64,
+            "opens": 0
+          },
+          "candidate": {
+            "ms": 4.361540999999306,
+            "calls": 64,
+            "opens": 0
+          },
+          "trust": {
+            "ms": 1.593005999984598,
+            "calls": 64,
+            "opens": 0
+          },
+          "state": {
+            "ms": 2.851303999987067,
+            "calls": 64,
+            "opens": 0
+          },
+          "before": {
+            "ms": 11.451954999996815,
+            "calls": 64,
+            "opens": 1088
+          },
+          "realpath": {
+            "ms": 3.9966669999994338,
+            "calls": 257,
+            "opens": 0
+          },
+          "stateFile": {
+            "ms": 1.176328000007743,
+            "calls": 64,
+            "opens": 0
+          },
+          "after": {
+            "ms": 11.039372999999614,
+            "calls": 64,
+            "opens": 1088
+          },
+          "catalog": {
+            "ms": 2.2019539999946574,
+            "calls": 64,
+            "opens": 129
+          },
+          "basePath": {
+            "ms": 8.68332800000644,
+            "calls": 65,
+            "opens": 975
+          },
+          "baseFile": {
+            "ms": 1.039585000000443,
+            "calls": 65,
+            "opens": 0
+          },
+          "memberPath": {
+            "ms": 9.857836999990468,
+            "calls": 64,
+            "opens": 1024
+          },
+          "memberFile": {
+            "ms": 1.324629000006098,
+            "calls": 64,
+            "opens": 0
+          },
+          "visit": {
+            "ms": 0.2747929999986809,
+            "calls": 64,
+            "opens": 0
+          }
+        }
+      },
+      {
+        "mode": 9,
+        "restoreMs": 1030.776667,
+        "peakMs": 99.8729170000006,
+        "postStartMs": 341.70187499999884,
+        "postPeakMs": 24.116125000000466,
+        "postCpuMs": 16.624,
+        "earlyPeakMs": 99.8729170000006,
+        "breaks": 7,
+        "validationMs": 243.67408400000022,
+        "validationCpuMs": 133.524,
+        "firstCallbackMs": 33.412334000000556,
+        "earlierCallbacks": 16,
+        "joinsMs": 1.1894569999994928,
+        "lastJoinMs": 0.15049999999973807,
+        "afterJoinMs": 0.1517919999996593,
+        "revisionsMs": 5.398499000000811,
+        "gapMs": 99.8729170000006,
+        "leadMs": 4.895958999999493,
+        "finishMs": 66.93704100000014,
+        "finishCpuMs": 66.803,
+        "setupMs": 2.654750000000604,
+        "firstMs": 15.20679199999904,
+        "remainderMs": 10.178375000001324,
+        "opens": 4304,
+        "uniqueDirectories": 142,
+        "parts": {
+          "other": {
+            "ms": 0.08283100000335253,
+            "calls": 1,
+            "opens": 0
+          },
+          "bundles": {
+            "ms": 0.10775600000579288,
+            "calls": 1,
+            "opens": 0
+          },
+          "native": {
+            "ms": 5.439708999998402,
+            "calls": 8,
+            "opens": 0
+          },
+          "selection": {
+            "ms": 1.3425799999977244,
+            "calls": 64,
+            "opens": 0
+          },
+          "bundleDirectories": {
+            "ms": 0.16420499999821914,
+            "calls": 64,
+            "opens": 0
+          },
+          "install": {
+            "ms": 0.34228799999891635,
+            "calls": 64,
+            "opens": 0
+          },
+          "candidate": {
+            "ms": 4.112835999998424,
+            "calls": 64,
+            "opens": 0
+          },
+          "trust": {
+            "ms": 1.5821689999993396,
+            "calls": 64,
+            "opens": 0
+          },
+          "state": {
+            "ms": 2.816126999995504,
+            "calls": 64,
+            "opens": 0
+          },
+          "before": {
+            "ms": 11.444088999996893,
+            "calls": 64,
+            "opens": 1088
+          },
+          "realpath": {
+            "ms": 3.938951000003726,
+            "calls": 257,
+            "opens": 0
+          },
+          "stateFile": {
+            "ms": 1.1984540000021298,
+            "calls": 64,
+            "opens": 0
+          },
+          "after": {
+            "ms": 11.080416000001605,
+            "calls": 64,
+            "opens": 1088
+          },
+          "catalog": {
+            "ms": 2.170330999993894,
+            "calls": 64,
+            "opens": 129
+          },
+          "basePath": {
+            "ms": 8.671702999997251,
+            "calls": 65,
+            "opens": 975
+          },
+          "baseFile": {
+            "ms": 1.033584999998311,
+            "calls": 65,
+            "opens": 0
+          },
+          "memberPath": {
+            "ms": 9.810671000005641,
+            "calls": 64,
+            "opens": 1024
+          },
+          "memberFile": {
+            "ms": 1.3422080000045753,
+            "calls": 64,
+            "opens": 0
+          },
+          "visit": {
+            "ms": 0.25613200000043435,
+            "calls": 64,
+            "opens": 0
+          }
+        }
+      },
+      {
+        "mode": 8,
+        "restoreMs": 1232.523166,
+        "peakMs": 86.06633300000067,
+        "postStartMs": 0,
+        "postPeakMs": 41.418250000000626,
+        "postCpuMs": 37.59,
+        "earlyPeakMs": 86.06633300000067,
+        "breaks": 7,
+        "validationMs": 254.8269169999994,
+        "validationCpuMs": 144.107,
+        "firstCallbackMs": 45.16741699999966,
+        "earlierCallbacks": 17,
+        "joinsMs": 1.1480010000013863,
+        "lastJoinMs": 0.15987500000028376,
+        "afterJoinMs": 0.13166699999965203,
+        "revisionsMs": 5.305666000000201,
+        "gapMs": 86.06633300000067,
+        "leadMs": 0.2990829999998823,
+        "finishMs": 65.14287500000046,
+        "finishCpuMs": 65.006,
+        "setupMs": 2.5583749999996144,
+        "firstMs": 14.451458000000457,
+        "remainderMs": 3.614542000000256,
+        "opens": 0,
+        "uniqueDirectories": 0,
+        "parts": {
+          "other": {
+            "ms": 65.14287500000046,
+            "calls": 1,
+            "opens": 0
+          }
+        }
+      },
+      {
+        "mode": 8,
+        "restoreMs": 1144.0333329999994,
+        "peakMs": 91.08783299999959,
+        "postStartMs": 5.857541999999739,
+        "postPeakMs": 42.701624999999694,
+        "postCpuMs": 36.618,
+        "earlyPeakMs": 91.08783299999959,
+        "breaks": 7,
+        "validationMs": 242.13316600000053,
+        "validationCpuMs": 132.053,
+        "firstCallbackMs": 32.99262499999986,
+        "earlierCallbacks": 17,
+        "joinsMs": 1.2417919999988953,
+        "lastJoinMs": 0.15974999999980355,
+        "afterJoinMs": 0.1430419999996957,
+        "revisionsMs": 5.5202499999986685,
+        "gapMs": 91.08783299999959,
+        "leadMs": 1.4890829999994821,
+        "finishMs": 65.56500000000051,
+        "finishCpuMs": 64.968,
+        "setupMs": 2.5823749999999563,
+        "firstMs": 14.41741699999966,
+        "remainderMs": 7.033957999999984,
+        "opens": 0,
+        "uniqueDirectories": 0,
+        "parts": {
+          "other": {
+            "ms": 65.56500000000051,
+            "calls": 1,
+            "opens": 0
+          }
+        }
+      },
+      {
+        "mode": 9,
+        "restoreMs": 1121.7381249999999,
+        "peakMs": 93.38166600000022,
+        "postStartMs": 1.8613750000004075,
+        "postPeakMs": 38.46795800000109,
+        "postCpuMs": 31.827,
+        "earlyPeakMs": 93.38166600000022,
+        "breaks": 7,
+        "validationMs": 242.2247500000003,
+        "validationCpuMs": 132.592,
+        "firstCallbackMs": 32.95079199999964,
+        "earlierCallbacks": 16,
+        "joinsMs": 1.1433780000015759,
+        "lastJoinMs": 0.15383400000064285,
+        "afterJoinMs": 0.1597910000000411,
+        "revisionsMs": 5.455500999998549,
+        "gapMs": 93.38166600000022,
+        "leadMs": 6.148291000000427,
+        "finishMs": 66.83041700000012,
+        "finishCpuMs": 66.43,
+        "setupMs": 2.6161669999992228,
+        "firstMs": 14.2006250000004,
+        "remainderMs": 3.5861660000000484,
+        "opens": 4304,
+        "uniqueDirectories": 142,
+        "parts": {
+          "other": {
+            "ms": 0.09104699999807053,
+            "calls": 1,
+            "opens": 0
+          },
+          "bundles": {
+            "ms": 0.09754099999645405,
+            "calls": 1,
+            "opens": 0
+          },
+          "native": {
+            "ms": 5.507915999998659,
+            "calls": 8,
+            "opens": 0
+          },
+          "selection": {
+            "ms": 1.3780429999987973,
+            "calls": 64,
+            "opens": 0
+          },
+          "bundleDirectories": {
+            "ms": 0.14720900000611437,
+            "calls": 64,
+            "opens": 0
+          },
+          "install": {
+            "ms": 0.34523999999146326,
+            "calls": 64,
+            "opens": 0
+          },
+          "candidate": {
+            "ms": 4.083125000002838,
+            "calls": 64,
+            "opens": 0
+          },
+          "trust": {
+            "ms": 1.593589000004613,
+            "calls": 64,
+            "opens": 0
+          },
+          "state": {
+            "ms": 2.6324929999982487,
+            "calls": 64,
+            "opens": 0
+          },
+          "before": {
+            "ms": 11.376499000008153,
+            "calls": 64,
+            "opens": 1088
+          },
+          "realpath": {
+            "ms": 3.9990029999962644,
+            "calls": 257,
+            "opens": 0
+          },
+          "stateFile": {
+            "ms": 1.1656680000023698,
+            "calls": 64,
+            "opens": 0
+          },
+          "after": {
+            "ms": 11.01683999999841,
+            "calls": 64,
+            "opens": 1088
+          },
+          "catalog": {
+            "ms": 2.2048780000022816,
+            "calls": 64,
+            "opens": 129
+          },
+          "basePath": {
+            "ms": 8.724747999994179,
+            "calls": 65,
+            "opens": 975
+          },
+          "baseFile": {
+            "ms": 1.0503269999953773,
+            "calls": 65,
+            "opens": 0
+          },
+          "memberPath": {
+            "ms": 9.819788000005246,
+            "calls": 64,
+            "opens": 1024
+          },
+          "memberFile": {
+            "ms": 1.3308370000040668,
+            "calls": 64,
+            "opens": 0
+          },
+          "visit": {
+            "ms": 0.26562599999851955,
+            "calls": 64,
+            "opens": 0
+          }
+        }
+      },
+      {
+        "mode": 9,
+        "restoreMs": 1252.4588329999997,
+        "peakMs": 112.66766700000062,
+        "postStartMs": 24.281042000000525,
+        "postPeakMs": 40.521749999999884,
+        "postCpuMs": 34.252,
+        "earlyPeakMs": 112.66766700000062,
+        "breaks": 7,
+        "validationMs": 292.4726249999994,
+        "validationCpuMs": 174.749,
+        "firstCallbackMs": 44.257040999999845,
+        "earlierCallbacks": 17,
+        "joinsMs": 1.2551239999984318,
+        "lastJoinMs": 0.1684159999995245,
+        "afterJoinMs": 0.1425840000001699,
+        "revisionsMs": 9.970958000001701,
+        "gapMs": 112.66766700000062,
+        "leadMs": 0.32108400000015536,
+        "finishMs": 90.58233300000029,
+        "finishCpuMs": 89.406,
+        "setupMs": 2.630374999999731,
+        "firstMs": 15.153707999999824,
+        "remainderMs": 3.9801670000006197,
+        "opens": 4304,
+        "uniqueDirectories": 142,
+        "parts": {
+          "other": {
+            "ms": 0.0842540000048757,
+            "calls": 1,
+            "opens": 0
+          },
+          "bundles": {
+            "ms": 0.11820900000384427,
+            "calls": 1,
+            "opens": 0
+          },
+          "native": {
+            "ms": 10.022082999999839,
+            "calls": 8,
+            "opens": 0
+          },
+          "selection": {
+            "ms": 1.6334610000021712,
+            "calls": 64,
+            "opens": 0
+          },
+          "bundleDirectories": {
+            "ms": 0.21453899999414716,
+            "calls": 64,
+            "opens": 0
+          },
+          "install": {
+            "ms": 0.36738100000184204,
+            "calls": 64,
+            "opens": 0
+          },
+          "candidate": {
+            "ms": 4.833286999994016,
+            "calls": 64,
+            "opens": 0
+          },
+          "trust": {
+            "ms": 1.9269550000008167,
+            "calls": 64,
+            "opens": 0
+          },
+          "state": {
+            "ms": 3.013798000004499,
+            "calls": 64,
+            "opens": 0
+          },
+          "before": {
+            "ms": 14.950623999992786,
+            "calls": 64,
+            "opens": 1088
+          },
+          "realpath": {
+            "ms": 6.337877000002663,
+            "calls": 257,
+            "opens": 0
+          },
+          "stateFile": {
+            "ms": 1.449084000001676,
+            "calls": 64,
+            "opens": 0
+          },
+          "after": {
+            "ms": 14.625864999997248,
+            "calls": 64,
+            "opens": 1088
+          },
+          "catalog": {
+            "ms": 2.8830810000035854,
+            "calls": 64,
+            "opens": 129
+          },
+          "basePath": {
+            "ms": 11.779174000001149,
+            "calls": 65,
+            "opens": 975
+          },
+          "baseFile": {
+            "ms": 1.3052929999948901,
+            "calls": 65,
+            "opens": 0
+          },
+          "memberPath": {
+            "ms": 13.114249000002928,
+            "calls": 64,
+            "opens": 1024
+          },
+          "memberFile": {
+            "ms": 1.639035999999578,
+            "calls": 64,
+            "opens": 0
+          },
+          "visit": {
+            "ms": 0.2840829999977359,
+            "calls": 64,
+            "opens": 0
+          }
+        }
+      },
+      {
+        "mode": 8,
+        "restoreMs": 1110.5636670000004,
+        "peakMs": 90.43233400000008,
+        "postStartMs": 0,
+        "postPeakMs": 31.531166000000667,
+        "postCpuMs": 28.329,
+        "earlyPeakMs": 90.43233400000008,
+        "breaks": 7,
+        "validationMs": 243.78604200000063,
+        "validationCpuMs": 130.891,
+        "firstCallbackMs": 32.77262500000052,
+        "earlierCallbacks": 16,
+        "joinsMs": 1.1333330000006754,
+        "lastJoinMs": 0.17712500000016007,
+        "afterJoinMs": 0.15179099999932077,
+        "revisionsMs": 5.251039000001583,
+        "gapMs": 90.43233400000008,
+        "leadMs": 5.194749999999658,
+        "finishMs": 64.98574999999983,
+        "finishCpuMs": 64.913,
+        "setupMs": 2.5704590000004828,
+        "firstMs": 14.159040999999888,
+        "remainderMs": 3.522334000000228,
+        "opens": 0,
+        "uniqueDirectories": 0,
+        "parts": {
+          "other": {
+            "ms": 64.98574999999983,
+            "calls": 1,
+            "opens": 0
+          }
+        }
+      }
+    ],
+    "recordCount": 77,
+    "recordsSha256": "9850696ed866df95fc460693e72180455f004e656368400a7422e0ebd9ccebb5"
+  },
+  "depth": {
+    "bridge": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c",
+    "node": "v24.20.0",
+    "levels": [
+      7,
+      13
+    ],
+    "lengths": [
+      227,
+      227
+    ],
+    "inventory": "e4999857dafeef17423499b886abcb5411d4d6aac76cbaf2e65b0d4ab4db2e35",
+    "totals": {
+      "files": 8516,
+      "directories": 196,
+      "bytes": 894886,
+      "symlinks": 0
+    },
+    "records": [
+      {
+        "round": 0,
+        "count": 8,
+        "depth": 7,
+        "batches": 1,
+        "ms": 6.2902090000006865,
+        "cpuMs": 8.868
+      },
+      {
+        "round": 0,
+        "count": 8,
+        "depth": 13,
+        "batches": 1,
+        "ms": 8.32195800000045,
+        "cpuMs": 9.829
+      },
+      {
+        "round": 0,
+        "count": 16,
+        "depth": 7,
+        "batches": 2,
+        "ms": 11.770290999998906,
+        "cpuMs": 15.094
+      },
+      {
+        "round": 0,
+        "count": 16,
+        "depth": 13,
+        "batches": 2,
+        "ms": 16.837625000000116,
+        "cpuMs": 20.669
+      },
+      {
+        "round": 0,
+        "count": 32,
+        "depth": 7,
+        "batches": 4,
+        "ms": 23.278583999999682,
+        "cpuMs": 30.442
+      },
+      {
+        "round": 0,
+        "count": 32,
+        "depth": 13,
+        "batches": 4,
+        "ms": 32.480875000001106,
+        "cpuMs": 39.983
+      },
+      {
+        "round": 0,
+        "count": 64,
+        "depth": 7,
+        "batches": 8,
+        "ms": 46.54362500000025,
+        "cpuMs": 63.905
+      },
+      {
+        "round": 0,
+        "count": 64,
+        "depth": 13,
+        "batches": 8,
+        "ms": 63.759374999999636,
+        "cpuMs": 79.007
+      },
+      {
+        "round": 1,
+        "count": 64,
+        "depth": 13,
+        "batches": 8,
+        "ms": 64.22129099999984,
+        "cpuMs": 80.562
+      },
+      {
+        "round": 1,
+        "count": 64,
+        "depth": 7,
+        "batches": 8,
+        "ms": 47.360500000000684,
+        "cpuMs": 64.796
+      },
+      {
+        "round": 1,
+        "count": 32,
+        "depth": 13,
+        "batches": 4,
+        "ms": 32.484582999999475,
+        "cpuMs": 41.158
+      },
+      {
+        "round": 1,
+        "count": 32,
+        "depth": 7,
+        "batches": 4,
+        "ms": 23.115916999999172,
+        "cpuMs": 30.397
+      },
+      {
+        "round": 1,
+        "count": 16,
+        "depth": 13,
+        "batches": 2,
+        "ms": 15.953707999999097,
+        "cpuMs": 20.68
+      },
+      {
+        "round": 1,
+        "count": 16,
+        "depth": 7,
+        "batches": 2,
+        "ms": 12.01012499999888,
+        "cpuMs": 15.595
+      },
+      {
+        "round": 1,
+        "count": 8,
+        "depth": 13,
+        "batches": 1,
+        "ms": 7.913334000000759,
+        "cpuMs": 9.441
+      },
+      {
+        "round": 1,
+        "count": 8,
+        "depth": 7,
+        "batches": 1,
+        "ms": 5.8414580000007845,
+        "cpuMs": 7.391
+      },
+      {
+        "round": 2,
+        "count": 8,
+        "depth": 7,
+        "batches": 1,
+        "ms": 5.693083000000115,
+        "cpuMs": 7.282
+      },
+      {
+        "round": 2,
+        "count": 8,
+        "depth": 13,
+        "batches": 1,
+        "ms": 8.177499999999782,
+        "cpuMs": 9.846
+      },
+      {
+        "round": 2,
+        "count": 16,
+        "depth": 7,
+        "batches": 2,
+        "ms": 11.698833000000377,
+        "cpuMs": 15.307
+      },
+      {
+        "round": 2,
+        "count": 16,
+        "depth": 13,
+        "batches": 2,
+        "ms": 15.95824999999968,
+        "cpuMs": 19.763
+      },
+      {
+        "round": 2,
+        "count": 32,
+        "depth": 7,
+        "batches": 4,
+        "ms": 23.261459000001196,
+        "cpuMs": 30.37
+      },
+      {
+        "round": 2,
+        "count": 32,
+        "depth": 13,
+        "batches": 4,
+        "ms": 34.057332999998835,
+        "cpuMs": 41.929
+      },
+      {
+        "round": 2,
+        "count": 64,
+        "depth": 7,
+        "batches": 8,
+        "ms": 46.67420800000036,
+        "cpuMs": 61.578
+      },
+      {
+        "round": 2,
+        "count": 64,
+        "depth": 13,
+        "batches": 8,
+        "ms": 63.34062499999891,
+        "cpuMs": 78.705
+      },
+      {
+        "round": 3,
+        "count": 64,
+        "depth": 13,
+        "batches": 8,
+        "ms": 62.27295800000138,
+        "cpuMs": 77.031
+      },
+      {
+        "round": 3,
+        "count": 64,
+        "depth": 7,
+        "batches": 8,
+        "ms": 47.824249999999665,
+        "cpuMs": 67.49
+      },
+      {
+        "round": 3,
+        "count": 32,
+        "depth": 13,
+        "batches": 4,
+        "ms": 32.09691600000042,
+        "cpuMs": 40.436
+      },
+      {
+        "round": 3,
+        "count": 32,
+        "depth": 7,
+        "batches": 4,
+        "ms": 22.978375000000597,
+        "cpuMs": 30.363
+      },
+      {
+        "round": 3,
+        "count": 16,
+        "depth": 13,
+        "batches": 2,
+        "ms": 15.878334000000905,
+        "cpuMs": 19.919
+      },
+      {
+        "round": 3,
+        "count": 16,
+        "depth": 7,
+        "batches": 2,
+        "ms": 11.432749999999942,
+        "cpuMs": 14.56
+      },
+      {
+        "round": 3,
+        "count": 8,
+        "depth": 13,
+        "batches": 1,
+        "ms": 8.338458000000173,
+        "cpuMs": 10.06
+      },
+      {
+        "round": 3,
+        "count": 8,
+        "depth": 7,
+        "batches": 1,
+        "ms": 6.585250000000087,
+        "cpuMs": 8.266
+      },
+      {
+        "round": 4,
+        "count": 8,
+        "depth": 7,
+        "batches": 1,
+        "ms": 5.65599999999904,
+        "cpuMs": 7.189
+      },
+      {
+        "round": 4,
+        "count": 8,
+        "depth": 13,
+        "batches": 1,
+        "ms": 8.129915999999866,
+        "cpuMs": 9.881
+      },
+      {
+        "round": 4,
+        "count": 16,
+        "depth": 7,
+        "batches": 2,
+        "ms": 11.893459000000803,
+        "cpuMs": 15.228
+      },
+      {
+        "round": 4,
+        "count": 16,
+        "depth": 13,
+        "batches": 2,
+        "ms": 16.839665999999852,
+        "cpuMs": 20.367
+      },
+      {
+        "round": 4,
+        "count": 32,
+        "depth": 7,
+        "batches": 4,
+        "ms": 24.515166999999565,
+        "cpuMs": 31.36
+      },
+      {
+        "round": 4,
+        "count": 32,
+        "depth": 13,
+        "batches": 4,
+        "ms": 34.23649999999907,
+        "cpuMs": 41.732
+      },
+      {
+        "round": 4,
+        "count": 64,
+        "depth": 7,
+        "batches": 8,
+        "ms": 48.42774999999892,
+        "cpuMs": 62.968
+      },
+      {
+        "round": 4,
+        "count": 64,
+        "depth": 13,
+        "batches": 8,
+        "ms": 67.66320799999994,
+        "cpuMs": 84.25
+      },
+      {
+        "round": 5,
+        "count": 64,
+        "depth": 13,
+        "batches": 8,
+        "ms": 67.00200000000041,
+        "cpuMs": 84.626
+      },
+      {
+        "round": 5,
+        "count": 64,
+        "depth": 7,
+        "batches": 8,
+        "ms": 49.36425000000054,
+        "cpuMs": 67.752
+      },
+      {
+        "round": 5,
+        "count": 32,
+        "depth": 13,
+        "batches": 4,
+        "ms": 33.950291999999536,
+        "cpuMs": 41.341
+      },
+      {
+        "round": 5,
+        "count": 32,
+        "depth": 7,
+        "batches": 4,
+        "ms": 24.72437499999978,
+        "cpuMs": 31.783
+      },
+      {
+        "round": 5,
+        "count": 16,
+        "depth": 13,
+        "batches": 2,
+        "ms": 17.04487500000141,
+        "cpuMs": 20.754
+      },
+      {
+        "round": 5,
+        "count": 16,
+        "depth": 7,
+        "batches": 2,
+        "ms": 12.09179199999926,
+        "cpuMs": 18.373
+      },
+      {
+        "round": 5,
+        "count": 8,
+        "depth": 13,
+        "batches": 1,
+        "ms": 8.727541000000201,
+        "cpuMs": 10.379
+      },
+      {
+        "round": 5,
+        "count": 8,
+        "depth": 7,
+        "batches": 1,
+        "ms": 6.528709000000163,
+        "cpuMs": 8.685
+      }
+    ]
+  }
+}
