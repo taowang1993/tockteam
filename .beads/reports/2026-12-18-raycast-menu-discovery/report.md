@@ -1,14 +1,14 @@
 # Mac Menu Discovery and Compatibility
 
-December 18, 2026 · TockLauncher · `51aabf64`
+December 18, 2026 · TockLauncher · Code `51aabf64` · Signed Retest `0ab11d0b`
 
-The Mac now reads saved menus in groups of up to eight, with one group in flight at a time. **Median discovery time fell 58.4%, from 647.0 to 268.9 ms**, in a controlled comparison of 64 menus. The full restore with simulated buttons took 458.3 ms, down from 837.1 ms. Real menu drawing still needs a measurement on the updated build.
+**The signed Mac app restored 64 menus in a median of 921 ms, down 21.2% from 1,169 ms.** All three launches restored and closed every menu exactly once. The median of each launch’s longest pause rose from 358 to 405 ms. The longer pauses remain an open issue.
 
-[Timing Records](result.json) · [Test Results](checks.json) · [Comparison Code](paired.txt)
+[Signed Retest](signed.json) · [Baseline and Controlled Comparison](result.json) · [Test Results](checks.json) · [Comparison Code](paired.txt)
 
 ## Controlled Comparison
 
-Each column shows the median in milliseconds across four runs after one warmup per method. Each pair used the same synthetic data and alternated which method ran first. Both ran on the new revision with the same final checks. The sequential arm omitted the new reader during discovery.
+The Mac now reads saved menus in groups of up to eight, one group at a time. In the controlled comparison, median discovery time fell 58.4%. Each column shows the median in milliseconds across four runs after one warmup per method. Each pair used the same synthetic data and alternated which method ran first. Both ran on the new revision with the same final checks. The sequential arm omitted the new reader during discovery.
 
 | Measurement | Sequential | Grouped | Pairs Faster With Grouping |
 | --- | ---: | ---: | ---: |
@@ -24,23 +24,30 @@ Every run restored 64 buttons in the same order, delivered equivalent contents a
 
 ## Signed Mac App
 
-The baseline (`e98d25b8`) ran three times with real macOS menu bar items on an extended iPad display. Each launch used a fresh profile and a verified local signature. All 64 titles and normalized payloads matched. Every item closed exactly once. The app stayed unfocused and recorded no clicks, tracking events or extension calls.
+The baseline (`e98d25b8`) and updated build (`0ab11d0b`) each ran three times with real macOS menu bar items. The baseline ran first, followed by the updated build in a separate session. These small samples describe the observed runs. They cannot establish whether the code change caused the difference in pauses.
 
-| Launch | Restore (ms) | Longest Pause (ms) | Part of Pause After Publication (ms) | Main Thread CPU Time in 500 ms Window (ms) |
-| --- | ---: | ---: | ---: | ---: |
-| 1 | 1,912.3 | 452.8 | 256.7 | 321.7 |
-| 2 | 1,163.6 | 347.0 | 174.9 | 312.5 |
-| 3 | 1,168.6 | 358.1 | 190.0 | 287.7 |
+| Build | Launch | Restore (ms) | Longest Pause (ms) | Part of Pause After Publication (ms) | Main Thread CPU Time in 500 ms Window (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 1 | 1,912.3 | 452.8 | 256.7 | 321.7 |
+| Baseline | 2 | 1,163.6 | 347.0 | 174.9 | 312.5 |
+| Baseline | 3 | 1,168.6 | 358.1 | 190.0 | 287.7 |
+| Updated | 1 | 986.1 | 432.8 | 270.3 | 333.4 |
+| Updated | 2 | 920.7 | 389.7 | 210.1 | 337.2 |
+| Updated | 3 | 813.3 | 404.6 | 236.6 | 304.8 |
 
-The sampling interval was 8 ms. Measurements continued through the next callback and a 500 ms window after menu publication. These intervals overlap. The pauses measure gaps between callbacks. Actual keystroke latency and repaint time were outside the test.
+Restore time covers the work to publish all 64 menus and return from the controller. It excludes app startup and test data preparation. We sampled the main event loop every 8 ms and kept measuring through the next callback and a 500 ms window after publication. The intervals overlap. The pauses measure gaps between callbacks. Actual keystroke latency and repaint time were outside the test.
 
-The new package passed the signature check and 116 focused tests. The Mac locked before the app launched. The runner stopped, verified cleanup and left no installed test app or profile. **The updated signed app has zero timing samples.** An independent rebuild with the same folder layout matched all 208 compiled files byte for byte. In a different temporary layout, 187 files were identical. Relative dependency paths and the resulting shifts in 25 source map columns accounted for the other 21. All original source positions matched.
+Each launch used a fresh profile. The 1,280 × 840 window opened without taking focus on the extended iPad display at 1,366 × 1,024 points and 2× scale. All 64 titles and normalized payloads matched on every launch. The updated reader processed eight groups of eight and verified all 64 before publication. Every item closed exactly once. The app recorded no clicks, tracking events or extension calls.
+
+The first attempt on `51aabf64` stopped at a locked desktop before launch. The retest on `0ab11d0b` used a fresh build after a report-only commit. Its packaged app archive and all 208 compiled files matched the earlier candidate byte for byte. All 116 focused tests passed. The temporary app passed local signature checks before and after the trials. All three app processes exited normally. The runner removed the app, profiles, sample data and disposable build, and verified that URL handlers were unchanged.
+
+An independent rebuild with the same folder layout also matched all 208 compiled files. In a different temporary layout, 187 files were identical. Relative dependency paths and the resulting shifts in 25 source map columns accounted for the other 21. All original source positions matched.
 
 ## Finding
 
 One previously observed performance issue remains open. There were no new confirmed product findings.
 
-1. **P2 — Restoring 64 menus can delay input.** In `src/user-raycast-desktop-menus.ts` and `src/user-raycast-mac-menu.ts`, the baseline paused for 347.0–452.8 ms. The longest part of each pause followed the last menu update. The new discovery path reduces time spent reading saved menus. The simulated comparisons show no consistent change in the longest pause. Repeat the three signed launches on an unlocked Mac with the extended display to measure the change in the real app.
+1. **P2 — Restoring 64 menus can delay input.** In `src/user-raycast-desktop-menus.ts` and `src/user-raycast-mac-menu.ts`, the longest pause per updated launch ranged from 389.7 to 432.8 ms. Of that interval, 210.1–270.3 ms elapsed after the final menu update returned. The median time spent publishing the menus was nearly unchanged at 99.5 ms, compared with 102.1 ms in the baseline. Faster reading shortened restoration overall. The next investigation should focus on the work after publication, where the [earlier profile](../2026-12-18-raycast-mac-menu-trace/report.md) recorded AppKit and Core Animation activity.
 
 ## Automated Compatibility Checks
 

@@ -1,0 +1,881 @@
+{
+  "check": "Mac Menu Performance",
+  "revision": "0ab11d0b04c41aa2f30b2834bc6f0122ad42b391",
+  "method": {
+    "command": "node --experimental-strip-types scripts/measure-menu.mjs --max-capacity-saved-menus",
+    "fixture": "Single sealed synthetic roster with 64 saved menus and one extra legacy installation",
+    "trials": 3,
+    "freshProfileEachLaunch": true,
+    "mainSamplingIntervalMs": 8,
+    "liveWindowMs": 500,
+    "observerSource": "Matching source revision instrumented in the signed Electron Main process",
+    "bridgeAbi": 6,
+    "normalStartupMeasured": false,
+    "comparisonPaired": false,
+    "macOS": "26.6.2",
+    "arch": "arm64",
+    "electron": "42.3.0",
+    "display": {
+      "name": "Sidecar Display",
+      "displayCount": 2,
+      "mirrored": false,
+      "primary": false,
+      "width": 1366,
+      "height": 1024,
+      "scale": 2
+    },
+    "signing": "local ad hoc",
+    "notarized": false,
+    "published": false,
+    "commandScope": "This command ran inside a temporary, instrumented copy. Its entry point is generated from scripts/user-raycast-roster-benchmark.mjs.",
+    "backgroundDiscovery": true,
+    "idleSleepPrevention": "Temporary display and system idle sleep prevention during this run",
+    "comparisonOrder": "Three sequential baseline launches followed by three sequential launches on the updated app in a later session. No interleaving."
+  },
+  "build": {
+    "sourceFiles": 83,
+    "compiledFiles": 208,
+    "compiledOutputManifestSha256": "601dfdf4d2fb34841f31a9c964a4d2dc67339a6bec6d542ffddc099c7fc76577",
+    "package": {
+      "schemaVersion": 1,
+      "sha256": "c27570d15da63f34109af7c4de49d0fd7fd08f1a603b9489b4d529a82c22aa33",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102678599
+    },
+    "testCopy": {
+      "schemaVersion": 1,
+      "sha256": "8f43213d72869fdf16884bff262d88054bf20cd01dbb95d06071a2fa87feae5a",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102677599
+    },
+    "isolationChanges": [
+      "Contents/Info.plist",
+      "Contents/MacOS/TockTeam Desktop"
+    ],
+    "signatureChecks": [
+      "app.asar",
+      "applications-helper",
+      "menu-native.node",
+      "codesign --verify --all-architectures --deep --strict"
+    ],
+    "archiveSha256": "5b2b13375b2be7247834085238c18fcd4c0867e782f5cc6c798ba030a621fc85",
+    "nativeBridgeSha256": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c",
+    "memoryModuleSha256": "96d98c088095c07cd1dddeeeb2ca8244f87a06c5c84cd491b28974a73f6788b5",
+    "compiledObserverSha256": "7c80abba869cd7971f4c586f8cf0cfec8e69db4d4d22196a5326e146e295d1c1",
+    "trackedInputDigestsSha256": "b1bd745324324a92c212a0dd4da4936ba6b80db8b81cffbc4e508fdda2c18ba1",
+    "repoPins": {
+      "src/main.ts": "015917839ba5a3aa227e0411773026367aaee23f0d10dd1ac3e620d09b9d3a07",
+      "src/user-raycast-bundle-files.ts": "8c15f3be75c2370e647f3ba98cb568cac96650180e67ca5cdaa84061e6ead173",
+      "scripts/user-raycast-roster-benchmark.mjs": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9",
+      "scripts/user-raycast-roster-saved-state.mjs": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "scripts/user-raycast-menu-comparison-observer.mjs": "1a8511a626b7c1c92777a20e14330429b95560336840a3d3be54b1274350983d",
+      "scripts/launcher-packaged-smoke.mjs": "9345f6a5d1c054d75273331ee7fbd105d3f48635fae412cf1405acfcc258d006",
+      "scripts/raycast-saved-menu-restore-proof-scene.mjs": "c503648e75434057b0360e3d78d97a8ed9fb7b74b35a9f4e9706e31f88b4fcea",
+      "scripts/tocktutor-installed-proof.mjs": "9ad973ad223fa6adac767f98539e96acd8fe4d794ee8d21a96bab933228df2ff",
+      "scripts/user-raycast-proof-mac-memory.cc": "16ec78307b429758b37bcb48828c3a6f61557256acebc069c7981e29acfddb58",
+      "src/user-raycast-menu-native.mm": "6bdb42d753e8e60874d06ef10706ff5b54a9a7838b4d307199af0525f8a3cf1f",
+      "src/user-raycast-desktop-menus.ts": "0a29a7f9026630f055c50b1f88b75fa946264b21ab1f9a54b23edf3216143ca5",
+      "src/user-raycast-mac-menu.ts": "cf144ac1ef05d08c5c0a8bda38704c7c64435be79d813e29a0122ca73306ecd1",
+      "src/user-raycast-catalog.ts": "229d254482bd10b2a1157383f3c6d8677a0157e86e697c61c40de6486de3b634"
+    },
+    "runnerPins": {
+      "start.py": "d88c70936dc0bbecbe374dc75940f7d9d2d7917ce8a3a866958f0aa95ba10e58",
+      "support.py": "a815edf2b6a5d64d6a9049edbc1a7c29a8d3003630ad3264594bfff024abf951",
+      "attend.py": "3dbe72d2afe2ba2969bf132eb4395a0ef9486a73f2f9cb439e64c039006d38da",
+      "prepare.mjs": "0e6a6404a78e017d25d6a2ea09dadcfcb72aed1ba68a0584a438de905d53819c",
+      "isolate.mjs": "96cb06dc128886d6a223e57ecd048e9ebb14293c87fe83b8f17e627ccf8319ef",
+      "observe.mjs": "591e0bb56f71d8ded6f945b1302aee74d85ee0bc664c4c5734bd221f68f4f049",
+      "target.json": "d30b0c29919bf335a16170e80eb0761c910bba57f42f455163991bb7c59b541e",
+      "prepare-run.py": "a916f8ee027bef3f2d1ddee59b51ec27a377d6729af6ae02ab3aa4b67ff44e84",
+      "seed.mjs": "87ab1e0362bbbe30466741fc2054f044ade51472fa03b451d94dd6d0b43ec2a8"
+    },
+    "helperPins": {
+      "restore-entry.mjs": "7ea670a36346837be6275c5b74ed31fdb6c851df9e35ae7d9ef67e9ce6843cc7",
+      "proof-observation.mjs": "e3d2d23c9935dae206f31924771cdee5532e23a9165c51417c550acba06d54e1",
+      "saved-menu-fixed-live-window-01.mjs": "92a33fb4c2f91b5b9a49ec45eb0c69e44be6fc495a8b3d20b6cdc3607685f939",
+      "saved-menu-snapshot-resources.mjs": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "saved-menu-snapshot-system-sampler.mjs": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "saved-menu-snapshot-port-promises.mjs": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    "referenceReceiptSha256": "444b0f03ce86b45085866bb2ef3b7ff7322d82e4dae7863763be04466bd0645d",
+    "sortedMenuDigestsSha256": "cc0a30398b29ba3f42ee6abc521f96f7e05396f8aea7b39aed3e7d89cbf6c4f8",
+    "normalizedMenusMatchingPerTrial": 64,
+    "independentRebuild": {
+      "identicalFiles": 208,
+      "logSha256": "8c7b3d3f09f8dbd0b6f6f9d8e7f3a42ca5c6d8725682e3df025bfc95657b8b91",
+      "rawFileMatchesAtOtherPath": 187,
+      "sourceMap": {
+        "linesWithShiftedColumns": 25,
+        "generatedColumnDeltas": 25,
+        "sameOriginalPositions": true
+      },
+      "pathDependentOutputs": [
+        "client.js",
+        "client.js.map",
+        "launcher.js",
+        "launcher.js.map",
+        "main.js",
+        "main.js.map",
+        "plugins/panel-controls/client.js",
+        "plugins/panel-controls/client.js.map",
+        "plugins/pinned-summary/client.js",
+        "plugins/pinned-summary/client.js.map",
+        "plugins/plugin-marketplace/client.js",
+        "plugins/plugin-marketplace/client.js.map",
+        "plugins/save-as-image/client.js",
+        "plugins/save-as-image/client.js.map",
+        "plugins/sidebar/client.js",
+        "plugins/sidebar/client.js.map",
+        "plugins/skins/client.js",
+        "plugins/skins/client.js.map",
+        "plugins/trusted-raycast/renderer.js",
+        "plugins/trusted-raycast/renderer.js.map",
+        "user-raycast/child.mjs"
+      ],
+      "revision": "51aabf64a345a089492a7e46d2db64b15ae8a3fc"
+    },
+    "sameApplicationInputsAs": "51aabf64a345a089492a7e46d2db64b15ae8a3fc",
+    "matchesPreflightArchive": true
+  },
+  "tests": {
+    "passed": 116,
+    "failed": 0,
+    "skipped": 0,
+    "suites": [
+      "tests/user-raycast-menu-comparison-observer.test.ts",
+      "tests/user-raycast-desktop-menus.test.ts",
+      "tests/user-raycast-menu-prepared-controller.test.ts",
+      "tests/user-raycast-roster-saved-state.test.ts",
+      "tests/user-raycast-menu-state.test.ts",
+      "tests/user-raycast-menu-discovery.test.ts",
+      "tests/user-raycast-menu-lifetime.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "summary": {
+    "wallMs": {
+      "min": 813.2600839999996,
+      "median": 920.695084,
+      "max": 986.1454169999997
+    },
+    "longestPauseMs": {
+      "min": 389.70170899999994,
+      "median": 404.565791,
+      "max": 432.7675420000014
+    },
+    "validationMs": {
+      "min": 236.30420799999956,
+      "median": 238.5096250000006,
+      "max": 271.2090419999995
+    },
+    "publicationMs": {
+      "min": 99.31858300000022,
+      "median": 99.50666700000056,
+      "max": 102.14908299999934
+    },
+    "firstTickMs": {
+      "min": 209.9998340000002,
+      "median": 236.49879099999998,
+      "max": 270.1456670000007
+    },
+    "closeMs": {
+      "min": 24.410083000000668,
+      "median": 24.715500000000247,
+      "max": 24.86320799999885
+    },
+    "constructorSumMs": {
+      "min": 2.8798790000055305,
+      "median": 3.368957000008777,
+      "max": 3.634998000004998
+    },
+    "updateSumMs": {
+      "min": 93.07453700000133,
+      "median": 93.91737500000454,
+      "max": 95.23075200000312
+    },
+    "preValidationMs": {
+      "min": 477.0419589999992,
+      "median": 546.9112510000004,
+      "max": 647.9262500000004
+    },
+    "liveWindowCpuMs": {
+      "min": 304.806,
+      "median": 333.434,
+      "max": 337.176
+    },
+    "firstTickCpuMs": {
+      "min": 184.311,
+      "median": 184.406,
+      "max": 221.881
+    },
+    "largestLaterGapMs": {
+      "min": 30.213584000000083,
+      "median": 50.43758399999933,
+      "max": 66.77662499999951
+    }
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "wallMs": 986.1454169999997,
+      "longestPauseMs": 432.7675420000014,
+      "validationMs": 238.5096250000006,
+      "publicationMs": 99.31858300000022,
+      "firstTickMs": 270.1456670000007,
+      "closeMs": 24.86320799999885,
+      "closed": 64,
+      "started": "2026-12-18T03:11:35.246Z",
+      "ended": "2026-12-18T03:12:06.092Z",
+      "restored": 64,
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "readiness": {
+        "readyCalls": 33,
+        "missingReady": 0
+      },
+      "resourcesPassed": [
+        "before-restore",
+        "before-native-create",
+        "after-teardown"
+      ],
+      "readBatches": 8,
+      "joinedBatches": 8,
+      "revisionBatches": 8,
+      "validationCpuMs": 129.831,
+      "publicationCpuMs": 86.693,
+      "validationStartMs": 8887.947666,
+      "validationEndMs": 9126.457291,
+      "publicationStartMs": 9126.84825,
+      "publicationEndMs": 9226.166833,
+      "maxThroughFirstTickMs": 432.7675420000014,
+      "longestThroughFirstTick": {
+        "startMs": 9063.660208,
+        "endMs": 9496.42775
+      },
+      "gapDuringValidationMs": 62.797083000001294,
+      "gapDuringPublicationMs": 99.31858300000022,
+      "gapAfterPublicationMs": 270.2609170000014,
+      "window": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 270.1456670000007,
+        "firstTickCpuMs": 221.881,
+        "windowElapsedMs": 500.97154200000114,
+        "windowCpuMs": 333.434,
+        "callbackCount": 17,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 270.1456670000007,
+          "durationMs": 270.1456670000007
+        },
+        "maxLaterGap": {
+          "startMs": 374.2028330000012,
+          "endMs": 424.6404170000005,
+          "durationMs": 50.43758399999933
+        }
+      },
+      "constructorSumMs": 2.8798790000055305,
+      "updateSumMs": 93.91737500000454,
+      "focusedWindowCounts": [
+        0,
+        0
+      ],
+      "onExtendedDisplay": true,
+      "mainFault": false,
+      "extensionChildObserved": false,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "nativeReceiptSha256": "96c0639cb6be00cbca410a64877344d93843f0f7a38d7fd475943b5c59c93857",
+      "trialReceiptSha256": "b0926a66058f2b00d6a38059bc8db756bc755d8858c5d1e5d054e03fee1feefe",
+      "firstShowBounds": [
+        {
+          "x": 1512,
+          "y": 30,
+          "width": 1280,
+          "height": 840
+        }
+      ],
+      "preValidationMs": 647.9262500000004,
+      "firstTickCpuMs": 221.881,
+      "liveWindowCpuMs": 333.434,
+      "largestLaterGapMs": 50.43758399999933,
+      "discoveryBatches": [
+        {
+          "jobs": 8,
+          "readyCalls": 7,
+          "ms": 30.521457999999257,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 7,
+          "ms": 28.51037499999984,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 7,
+          "ms": 28.29137499999888,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 7,
+          "ms": 27.90270899999996,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 7,
+          "ms": 27.47412500000064,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 7,
+          "ms": 28.139374999998836,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 7,
+          "ms": 28.482332999999926,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 7,
+          "ms": 27.419917000001078,
+          "verified": 8
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "wallMs": 920.695084,
+      "longestPauseMs": 389.70170899999994,
+      "validationMs": 271.2090419999995,
+      "publicationMs": 102.14908299999934,
+      "firstTickMs": 209.9998340000002,
+      "closeMs": 24.410083000000668,
+      "closed": 64,
+      "started": "2026-12-18T03:12:13.743Z",
+      "ended": "2026-12-18T03:12:22.425Z",
+      "restored": 64,
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "readiness": {
+        "readyCalls": 33,
+        "missingReady": 0
+      },
+      "resourcesPassed": [
+        "before-restore",
+        "before-native-create",
+        "after-teardown"
+      ],
+      "readBatches": 8,
+      "joinedBatches": 8,
+      "revisionBatches": 8,
+      "validationCpuMs": 163.148,
+      "publicationCpuMs": 93.573,
+      "validationStartMs": 7409.979333,
+      "validationEndMs": 7681.188375,
+      "publicationStartMs": 7681.614083,
+      "publicationEndMs": 7783.763166,
+      "maxThroughFirstTickMs": 389.70170899999994,
+      "longestThroughFirstTick": {
+        "startMs": 7604.175416,
+        "endMs": 7993.877125
+      },
+      "gapDuringValidationMs": 77.01295899999968,
+      "gapDuringPublicationMs": 102.14908299999934,
+      "gapAfterPublicationMs": 210.11395900000025,
+      "window": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 209.9998340000002,
+        "firstTickCpuMs": 184.406,
+        "windowElapsedMs": 500.44770900000094,
+        "windowCpuMs": 337.176,
+        "callbackCount": 22,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 209.9998340000002,
+          "durationMs": 209.9998340000002
+        },
+        "maxLaterGap": {
+          "startMs": 244.95716700000048,
+          "endMs": 311.733792,
+          "durationMs": 66.77662499999951
+        }
+      },
+      "constructorSumMs": 3.634998000004998,
+      "updateSumMs": 95.23075200000312,
+      "focusedWindowCounts": [
+        0,
+        0
+      ],
+      "onExtendedDisplay": true,
+      "mainFault": false,
+      "extensionChildObserved": false,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "nativeReceiptSha256": "252f8d92aa9388ab19c360ef1c6dd7e60328b017f067980ac86f0ce561738d53",
+      "trialReceiptSha256": "bb8815fd1af0c0b90d0692c7eaf0f56b55607a649616b6f7a72d509875363df6",
+      "firstShowBounds": [
+        {
+          "x": 1512,
+          "y": 30,
+          "width": 1280,
+          "height": 840
+        }
+      ],
+      "preValidationMs": 546.9112510000004,
+      "firstTickCpuMs": 184.406,
+      "liveWindowCpuMs": 337.176,
+      "largestLaterGapMs": 66.77662499999951,
+      "discoveryBatches": [
+        {
+          "jobs": 8,
+          "readyCalls": 6,
+          "ms": 26.003042000000278,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 6,
+          "ms": 22.689167000000452,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 6,
+          "ms": 22.588333000000603,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 6,
+          "ms": 22.524916999999732,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 6,
+          "ms": 24.13237499999923,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 6,
+          "ms": 23.553290999999263,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 6,
+          "ms": 22.92749999999978,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 6,
+          "ms": 24.087125000000015,
+          "verified": 8
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "wallMs": 813.2600839999996,
+      "longestPauseMs": 404.565791,
+      "validationMs": 236.30420799999956,
+      "publicationMs": 99.50666700000056,
+      "firstTickMs": 236.49879099999998,
+      "closeMs": 24.715500000000247,
+      "closed": 64,
+      "started": "2026-12-18T03:12:28.825Z",
+      "ended": "2026-12-18T03:12:37.338Z",
+      "restored": 64,
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "readiness": {
+        "readyCalls": 33,
+        "missingReady": 0
+      },
+      "resourcesPassed": [
+        "before-restore",
+        "before-native-create",
+        "after-teardown"
+      ],
+      "readBatches": 8,
+      "joinedBatches": 8,
+      "revisionBatches": 8,
+      "validationCpuMs": 126.397,
+      "publicationCpuMs": 91.362,
+      "validationStartMs": 7297.421542,
+      "validationEndMs": 7533.72575,
+      "publicationStartMs": 7534.133,
+      "publicationEndMs": 7633.639667,
+      "maxThroughFirstTickMs": 404.565791,
+      "longestThroughFirstTick": {
+        "startMs": 7465.668917,
+        "endMs": 7870.234708
+      },
+      "gapDuringValidationMs": 68.05683299999964,
+      "gapDuringPublicationMs": 99.50666700000056,
+      "gapAfterPublicationMs": 236.59504099999958,
+      "window": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 236.49879099999998,
+        "firstTickCpuMs": 184.311,
+        "windowElapsedMs": 500.58004099999926,
+        "windowCpuMs": 304.806,
+        "callbackCount": 23,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 236.49879099999998,
+          "durationMs": 236.49879099999998
+        },
+        "maxLaterGap": {
+          "startMs": 290.48541599999953,
+          "endMs": 320.6989999999996,
+          "durationMs": 30.213584000000083
+        }
+      },
+      "constructorSumMs": 3.368957000008777,
+      "updateSumMs": 93.07453700000133,
+      "focusedWindowCounts": [
+        0,
+        0
+      ],
+      "onExtendedDisplay": true,
+      "mainFault": false,
+      "extensionChildObserved": false,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "nativeReceiptSha256": "5301937f743446fc8f44e775b586a46f56a28502d44d10e6023cf6898a0f2175",
+      "trialReceiptSha256": "2c2112d05ec6052f6c884956410d5d2b9d8167aa3c531bb0095a9db5e0ac8495",
+      "firstShowBounds": [
+        {
+          "x": 1512,
+          "y": 30,
+          "width": 1280,
+          "height": 840
+        }
+      ],
+      "preValidationMs": 477.0419589999992,
+      "firstTickCpuMs": 184.311,
+      "liveWindowCpuMs": 304.806,
+      "largestLaterGapMs": 30.213584000000083,
+      "discoveryBatches": [
+        {
+          "jobs": 8,
+          "readyCalls": 6,
+          "ms": 25.651042000000416,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 6,
+          "ms": 23.148959000000104,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 6,
+          "ms": 23.821541000000252,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 6,
+          "ms": 23.371750000000247,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 6,
+          "ms": 23.083416000000398,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 6,
+          "ms": 23.22362499999963,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 5,
+          "ms": 19.177040999999917,
+          "verified": 8
+        },
+        {
+          "jobs": 8,
+          "readyCalls": 5,
+          "ms": 19.239082999999482,
+          "verified": 8
+        }
+      ]
+    }
+  ],
+  "cleanup": {
+    "originalHandlersUnchanged": true,
+    "fixture": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "d6acf53ced8d28e9b140be600d7b7985cbadaede5152a7dfb1cf0a5ec31af561",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    "appAndBuild": {
+      "at": "2026-12-18T11:13:48+08:00",
+      "rootRemoved": true,
+      "appRemoved": true,
+      "profileAbsent": true,
+      "verifiedIdle": true
+    },
+    "processGroupsRetired": 3,
+    "temporaryProfileRootRemoved": true,
+    "allThreeNormalExits": true
+  },
+  "stages": {
+    "compile": {
+      "start": "2026-12-18T10:59:54+08:00",
+      "end": "2026-12-18T11:00:06+08:00",
+      "status": 0,
+      "logSha256": "b2d316818a4cb9bc4a3c55c3c151830a02efa734682d7e3402a71c412bb279e3"
+    },
+    "focused": {
+      "start": "2026-12-18T11:00:06+08:00",
+      "end": "2026-12-18T11:00:20+08:00",
+      "status": 0,
+      "logSha256": "25163d698df94974238a055d81dc49160535575a91ebd14ba4900b2505c4e336"
+    },
+    "package": {
+      "start": "2026-12-18T11:00:20+08:00",
+      "end": "2026-12-18T11:04:02+08:00",
+      "status": 0,
+      "logSha256": "234235d10b4b6489697daf97744b7dde457a30b05b966bc7fb827aabc86ba3a3"
+    },
+    "copy": {
+      "start": "2026-12-18T11:04:02+08:00",
+      "end": "2026-12-18T11:05:00+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "isolate": {
+      "start": "2026-12-18T11:05:00+08:00",
+      "end": "2026-12-18T11:06:43+08:00",
+      "status": 0,
+      "logSha256": "3743a9f46143bbaed277fd12a3b26eb516aeafbd5fcf36b56ed914f53ef41cfa"
+    },
+    "memory": {
+      "start": "2026-12-18T11:06:43+08:00",
+      "end": "2026-12-18T11:06:43+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sign-memory": {
+      "start": "2026-12-18T11:06:43+08:00",
+      "end": "2026-12-18T11:06:44+08:00",
+      "status": 0,
+      "logSha256": "8a390e317c8a38b1e71f9f1130f8b2c9c305ed1b309cc37500eaaec5b82f5223"
+    },
+    "verify-memory": {
+      "start": "2026-12-18T11:06:44+08:00",
+      "end": "2026-12-18T11:06:44+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight": {
+      "start": "2026-12-18T11:06:45+08:00",
+      "end": "2026-12-18T11:06:49+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "measurement": {
+      "start": "2026-12-18T11:06:49+08:00",
+      "end": "2026-12-18T11:12:46+08:00",
+      "status": 0,
+      "logSha256": "2d7a953810207347b3975a1db2c44fd608e8213ea920764ae702815efc45900a"
+    },
+    "signature-after": {
+      "start": "2026-12-18T11:12:46+08:00",
+      "end": "2026-12-18T11:13:00+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "comparisonInputs": {
+    "normalisedPayloadsPerLaunch": 64,
+    "sourceFilesChecked": 85,
+    "figureSource": "Unrounded timing values from each fresh launch",
+    "preValidationMs": "Restore time less the interval from validation start to the last publication. Includes controller return overhead."
+  },
+  "comparison": {
+    "baselineRevision": "e98d25b8928ab3f6a99755fcbb7cb73aefae9cd8",
+    "baselineRecordSha256": "1c5c94f9ab78ac2ea10061b62aae699db82e5d9323717487b8364cc5de6c8392",
+    "baselineFile": "result.json",
+    "baselineKey": "signedBaseline",
+    "sameMenuContents": true,
+    "metrics": {
+      "wallMs": {
+        "beforeMs": {
+          "min": 1163.6129579999997,
+          "median": 1168.645208,
+          "max": 1912.3309169999993
+        },
+        "afterMs": {
+          "min": 813.2600839999996,
+          "median": 920.695084,
+          "max": 986.1454169999997
+        },
+        "medianDifferenceMs": -247.95012399999996,
+        "medianChangePercent": -21.21688621171328
+      },
+      "longestPauseMs": {
+        "beforeMs": {
+          "min": 347.04762499999924,
+          "median": 358.0572919999995,
+          "max": 452.80962499999987
+        },
+        "afterMs": {
+          "min": 389.70170899999994,
+          "median": 404.565791,
+          "max": 432.7675420000014
+        },
+        "medianDifferenceMs": 46.508499000000484,
+        "medianChangePercent": 12.98912214305652
+      },
+      "preValidationMs": {
+        "beforeMs": {
+          "min": 819.0671659999998,
+          "median": 826.5411239999994,
+          "max": 1516.1802089999983
+        },
+        "afterMs": {
+          "min": 477.0419589999992,
+          "median": 546.9112510000004,
+          "max": 647.9262500000004
+        },
+        "medianDifferenceMs": -279.62987299999895,
+        "medianChangePercent": -33.83133214796934
+      },
+      "validationMs": {
+        "beforeMs": {
+          "min": 241.71770900000047,
+          "median": 242.03487500000028,
+          "max": 286.95908299999974
+        },
+        "afterMs": {
+          "min": 236.30420799999956,
+          "median": 238.5096250000006,
+          "max": 271.2090419999995
+        },
+        "medianDifferenceMs": -3.525249999999687,
+        "medianChangePercent": -1.456504976813644
+      },
+      "publicationMs": {
+        "beforeMs": {
+          "min": 99.97958400000061,
+          "median": 102.10754199999974,
+          "max": 108.7841669999998
+        },
+        "afterMs": {
+          "min": 99.31858300000022,
+          "median": 99.50666700000056,
+          "max": 102.14908299999934
+        },
+        "medianDifferenceMs": -2.600874999999178,
+        "medianChangePercent": -2.5471918616934097
+      },
+      "firstTickMs": {
+        "beforeMs": {
+          "min": 174.83437499999945,
+          "median": 189.88716599999952,
+          "max": 256.6063329999997
+        },
+        "afterMs": {
+          "min": 209.9998340000002,
+          "median": 236.49879099999998,
+          "max": 270.1456670000007
+        },
+        "medianDifferenceMs": 46.61162500000046,
+        "medianChangePercent": 24.54701177645706
+      },
+      "largestLaterGapMs": {
+        "beforeMs": {
+          "min": 23.063083000000915,
+          "median": 47.3968330000007,
+          "max": 65.75183300000026
+        },
+        "afterMs": {
+          "min": 30.213584000000083,
+          "median": 50.43758399999933,
+          "max": 66.77662499999951
+        },
+        "medianDifferenceMs": 3.040750999998636,
+        "medianChangePercent": 6.415515146336026
+      },
+      "liveWindowCpuMs": {
+        "beforeMs": {
+          "min": 287.729,
+          "median": 312.521,
+          "max": 321.694
+        },
+        "afterMs": {
+          "min": 304.806,
+          "median": 333.434,
+          "max": 337.176
+        },
+        "medianDifferenceMs": 20.91300000000001,
+        "medianChangePercent": 6.691710317066701
+      },
+      "closeMs": {
+        "beforeMs": {
+          "min": 23.886666000000332,
+          "median": 24.54399999999987,
+          "max": 27.212875000001077
+        },
+        "afterMs": {
+          "min": 24.410083000000668,
+          "median": 24.715500000000247,
+          "max": 24.86320799999885
+        },
+        "medianDifferenceMs": 0.17150000000037835,
+        "medianChangePercent": 0.6987451108229292
+      }
+    }
+  }
+}
