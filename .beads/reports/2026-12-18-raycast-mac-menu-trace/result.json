@@ -1,0 +1,1861 @@
+{
+  "check": "Mac Menu Performance Main Thread Trace",
+  "revision": "731dd71914b0f2e2fd13755791ba0b1ac07ab6b2",
+  "method": {
+    "command": "node --experimental-strip-types scripts/measure-menu.mjs --max-capacity-saved-menus",
+    "fixture": "Single sealed synthetic roster with 64 saved menus and one extra legacy installation",
+    "trials": 3,
+    "freshProfileEachLaunch": true,
+    "mainSamplingIntervalMs": 8,
+    "liveWindowMs": 500,
+    "observerSource": "Matching source revision instrumented in the signed Electron Main process",
+    "bridgeAbi": 6,
+    "normalStartupMeasured": false,
+    "comparisonPaired": false,
+    "macOS": "26.6.2",
+    "arch": "arm64",
+    "electron": "42.3.0",
+    "display": {
+      "name": "Sidecar Display",
+      "displayCount": 2,
+      "mirrored": false,
+      "primary": false,
+      "width": 1366,
+      "height": 1024,
+      "scale": 2
+    },
+    "signing": "local ad hoc",
+    "notarized": false,
+    "published": false,
+    "recording": {
+      "instrument": "Time Profiler with Points of Interest",
+      "timeLimitSeconds": 7,
+      "target": "Verified browser process PID and the main thread in each isolated app launch",
+      "intervals": {
+        "Publish": "First native publication through the return from update 64",
+        "Tail": "End of publication to first setImmediate callback",
+        "Later": "From that callback to the end of the fixed window"
+      },
+      "weight": "Running main thread samples only. A given sample counts once per matched group but can match multiple groups. Stack weights are not exclusive frame times or wall times.",
+      "frameFilter": "Twelve heaviest matching operating system frames per trial and interval",
+      "referenceCommit": "731dd71914b0f2e2fd13755791ba0b1ac07ab6b2",
+      "referenceFile": ".beads/reports/2026-12-18-raycast-mac-menu-performance/result.json",
+      "gapRule": "Exploratory alignment by elapsed time from the matching interval start. Include sample timestamp when inside both limits after trimming 0, 5 or 10 ms from each end. First matching category wins in the order shown. Sum of the first five categories counts each stack containing a status item or transaction commit exactly once."
+    }
+  },
+  "build": {
+    "sourceFiles": 83,
+    "compiledFiles": 208,
+    "compiledOutputManifestSha256": "958229936e3cfc1895fc32404e6c64b718a10c5d7effd3d5dd1a89ef1ce9a464",
+    "package": {
+      "schemaVersion": 1,
+      "sha256": "2beee08ca82480a87096d964e19700f5c298664b59d0a30a15824449ae48e928",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102676840
+    },
+    "testCopy": {
+      "schemaVersion": 1,
+      "sha256": "67dc5cf5853298ae3c24ad3cc86adae419ee3f2bf6c59d16e88dc1c792d982d2",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102675840
+    },
+    "isolationChanges": [
+      "Contents/Info.plist",
+      "Contents/MacOS/TockTeam Desktop"
+    ],
+    "signatureChecks": [
+      "app.asar",
+      "applications-helper",
+      "menu-native.node",
+      "codesign --verify --all-architectures --deep --strict"
+    ],
+    "archiveSha256": "c0c92d5716ce4f81831678d1be13216f64dfb885aa7c3f89d8f49b8efbac82a5",
+    "nativeBridgeSha256": "ae35325829822fcb0bbc341dabe99a795d15cc880c2df49c21985670b5e44f0c",
+    "memoryModuleSha256": "96d98c088095c07cd1dddeeeb2ca8244f87a06c5c84cd491b28974a73f6788b5",
+    "compiledObserverSha256": "9a3ed514c4067a959d66fc1d5290882ebc19424d69606271c297832a1fa85425",
+    "trackedInputDigestsSha256": "3c57cba5cf313693157aa64a45e29192432ae117dfe3c1b2f0c68801fff1fb3d",
+    "repoPins": {
+      "scripts/user-raycast-roster-benchmark.mjs": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9",
+      "scripts/user-raycast-roster-saved-state.mjs": "0a8a3c904d841ad5e42266d2984c520648fdf60ee4f1411bc8854ed32a702fa0",
+      "scripts/user-raycast-menu-comparison-observer.mjs": "1a8511a626b7c1c92777a20e14330429b95560336840a3d3be54b1274350983d",
+      "scripts/launcher-packaged-smoke.mjs": "9345f6a5d1c054d75273331ee7fbd105d3f48635fae412cf1405acfcc258d006",
+      "scripts/raycast-saved-menu-restore-proof-scene.mjs": "c503648e75434057b0360e3d78d97a8ed9fb7b74b35a9f4e9706e31f88b4fcea",
+      "scripts/tocktutor-installed-proof.mjs": "9ad973ad223fa6adac767f98539e96acd8fe4d794ee8d21a96bab933228df2ff",
+      "scripts/user-raycast-proof-mac-memory.cc": "16ec78307b429758b37bcb48828c3a6f61557256acebc069c7981e29acfddb58",
+      "src/user-raycast-menu-native.mm": "6bdb42d753e8e60874d06ef10706ff5b54a9a7838b4d307199af0525f8a3cf1f",
+      "src/user-raycast-desktop-menus.ts": "9d3dc5b70f2c3dc5fdc7da5b70236742e527f97ecf7a49d2002d7e5bc65fb0ff",
+      "src/user-raycast-mac-menu.ts": "cf144ac1ef05d08c5c0a8bda38704c7c64435be79d813e29a0122ca73306ecd1",
+      "src/user-raycast-catalog.ts": "a838b2f5d9e6a9dfe09bcb4204936cf0fe90f11b8a52e60d9db30a01091307cd"
+    },
+    "runnerPins": {
+      "start.py": "d85f1bfc79712e76bef70b5acb915fcf2208bce8694e0cfcf352827fb7b2804c",
+      "support.py": "d81f45c4f2469499c37f039736b68211586233faf06f9c93ce44c2052de6ef40",
+      "attend.py": "2a4d5bcade8fe12c3fb15caca447076099c714a7495f34357e78ceff293fbd15",
+      "prepare.mjs": "0e6a6404a78e017d25d6a2ea09dadcfcb72aed1ba68a0584a438de905d53819c",
+      "isolate.mjs": "a9079e7fa1a96046f8b03decee59e17bbb3e21a44ffb5a595eec45fc63595bce",
+      "observe.mjs": "6b72f8972e7574930da9f72f52f68b54019f6b53c6e03c8da5802cd6fcbefeba",
+      "seed.mjs": "87ab1e0362bbbe30466741fc2054f044ade51472fa03b451d94dd6d0b43ec2a8",
+      "prepare-run.py": "1f8e0f6dc5bdc73185e8091a238968ea11c5a17da153628be3b5f5f56fb1a73b",
+      "target.json": "48ddabb7896d35caa9245ee66df73b009a292d4a76243a8a7619cc52173d2c72",
+      "trace-capture.mjs": "cd9372ee0463e10f161c88a388c83ed4a2389564c7219e698a300c2db5aed60a",
+      "trace-marker.cc": "bccebe767badea5ff19c7b9dbe9a655fc98855f849f2f50ca2fedcd62c448b23",
+      "trace-support.py": "378ed9859e9cf37a856e4483ca8a15afb7e28faf8bf94b2aca6a7640e4ddae26",
+      "trace-aggregate.js": "2a1d5399abd0c6a24b9df554ed30b90fe7076e69ed377388c445f752429a4d6f",
+      "trace-map.js": "a17cbb65179c8a59ef7d01e5d910640ff999ed4f4e6ac391cdcf1d180057fefb",
+      "adapt-entry.py": "9b7ea2b20822be8f3535884808cc0544fef8c031d5728a93524d3c229a0ad2bc"
+    },
+    "helperPins": {
+      "restore-entry.mjs": "7ea670a36346837be6275c5b74ed31fdb6c851df9e35ae7d9ef67e9ce6843cc7",
+      "proof-observation.mjs": "e3d2d23c9935dae206f31924771cdee5532e23a9165c51417c550acba06d54e1",
+      "saved-menu-fixed-live-window-01.mjs": "92a33fb4c2f91b5b9a49ec45eb0c69e44be6fc495a8b3d20b6cdc3607685f939",
+      "saved-menu-snapshot-resources.mjs": "c759518647650f56ae9c4b13ce83b891f4b638848a6d9391e481eda0ed244f28",
+      "saved-menu-snapshot-system-sampler.mjs": "57bdccd26cb6b3ec37e1dbaaffd32b1b29c728f3d26686a3e21005587478e4ed",
+      "saved-menu-snapshot-port-promises.mjs": "c46de9f7f3c8c72fc5bf7999fa32d2b000ec97aa133ffaa37304a8903f8c255d"
+    },
+    "referenceReceiptSha256": "444b0f03ce86b45085866bb2ef3b7ff7322d82e4dae7863763be04466bd0645d",
+    "sortedMenuDigestsSha256": "cc0a30398b29ba3f42ee6abc521f96f7e05396f8aea7b39aed3e7d89cbf6c4f8",
+    "normalizedMenusMatchingPerTrial": 64,
+    "marker": {
+      "source": "bccebe767badea5ff19c7b9dbe9a655fc98855f849f2f50ca2fedcd62c448b23",
+      "sha256": "a8d3bdf954ff1c66750939d923ac0c036ed7f3f65e48b75d0121bc244b293877",
+      "signed": true,
+      "derivedFrom": "4a6a728ba13239475736b828ae194b2591112c56487a09a421008921e8b989d4",
+      "decoder": "5295280d1a368636f10b9b9e409c7f6edf5443c789fcc3bbe77def51c5162a3f",
+      "branchCount": "eafa9364a3d296b559dd3b6054bd96b9ff410bc396e737ec5b464a877c7bc18e",
+      "actualDecoders": {
+        "Tail": "a362efd1260258b06f6ffb6bedf0bbf9f8e81a0562beec81c45afa6572946c3c",
+        "Publish": "8f165ffbab68ab535ca7fc42b0a979dfeb63635621345a5f49bc4c11b8f5e1f4",
+        "Later": "870db9ca2c907993f86bcea538e469250da91c9917733a799a04a89109d2317d"
+      }
+    },
+    "matchesPriorAllCompiledOutputs": true,
+    "matchesPriorBridgeAndAllMenuDigests": true
+  },
+  "tests": {
+    "passed": 112,
+    "failed": 0,
+    "skipped": 0,
+    "suites": [
+      "tests/user-raycast-menu-comparison-observer.test.ts",
+      "tests/user-raycast-desktop-menus.test.ts",
+      "tests/user-raycast-menu-prepared-controller.test.ts",
+      "tests/user-raycast-roster-saved-state.test.ts",
+      "tests/user-raycast-menu-state.test.ts",
+      "tests/user-raycast-menu-discovery.test.ts",
+      "tests/user-raycast-menu-lifetime.test.ts",
+      "tests/user-raycast-menu-build.test.ts"
+    ]
+  },
+  "preparation": {
+    "earlierBuild": {
+      "outcome": "The isolation check still expected the previous report revision. It stopped before any app launch. The corrected copy pins the revision under test.",
+      "appLaunched": false,
+      "timingCount": 0,
+      "isolation": {
+        "start": "2026-12-18T09:11:43+08:00",
+        "end": "2026-12-18T09:11:44+08:00",
+        "status": 1,
+        "logSha256": "160c77b73f78030704253e9b061c04ed4a117071a4180ae11784eaceee70a7e7"
+      },
+      "cleanup": {
+        "at": "2026-12-18T09:12:38+08:00",
+        "rootRemoved": true,
+        "appRemoved": true,
+        "profileAbsent": true,
+        "verifiedIdle": true
+      }
+    },
+    "readerControls": {
+      "accepted": [
+        {
+          "control": 1,
+          "phase": "Publish",
+          "wallMs": 105.197541,
+          "measuredMs": 105.036542,
+          "deltaMs": 0.160999,
+          "samples": 104,
+          "statusItemSamples": 0
+        },
+        {
+          "control": 1,
+          "phase": "Tail",
+          "wallMs": 175.01825000000008,
+          "measuredMs": 175.017916,
+          "deltaMs": 0.000334,
+          "samples": 173,
+          "statusItemSamples": 0
+        },
+        {
+          "control": 1,
+          "phase": "Later",
+          "wallMs": 82.0182920000002,
+          "measuredMs": 82.019125,
+          "deltaMs": 0.000833,
+          "samples": 81,
+          "statusItemSamples": 0
+        },
+        {
+          "control": 2,
+          "phase": "Publish",
+          "wallMs": 105.18379200000027,
+          "measuredMs": 105.025583,
+          "deltaMs": 0.158209,
+          "samples": 105,
+          "statusItemSamples": 0
+        },
+        {
+          "control": 2,
+          "phase": "Tail",
+          "wallMs": 175.0162909999999,
+          "measuredMs": 175.016333,
+          "deltaMs": 4.2e-05,
+          "samples": 174,
+          "statusItemSamples": 0
+        },
+        {
+          "control": 2,
+          "phase": "Later",
+          "wallMs": 82.01625000000013,
+          "measuredMs": 82.01525,
+          "deltaMs": 0.001,
+          "samples": 81,
+          "statusItemSamples": 0
+        }
+      ],
+      "rejected": [
+        "wrong-image",
+        "wrong-offset",
+        "wrong-pid",
+        "wrong-length"
+      ]
+    }
+  },
+  "summary": {
+    "wallMs": {
+      "min": 1347.5581660000007,
+      "median": 1382.8969589999997,
+      "max": 1771.6961659999997
+    },
+    "longestPauseMs": {
+      "min": 219.01920900000005,
+      "median": 381.0117910000008,
+      "max": 393.6129579999997
+    },
+    "validationMs": {
+      "min": 241.4294579999987,
+      "median": 288.652333,
+      "max": 308.7091249999994
+    },
+    "publicationMs": {
+      "min": 104.41141700000117,
+      "median": 108.85558299999866,
+      "max": 109.23825000000033
+    },
+    "firstTickMs": {
+      "min": 13.559499999999389,
+      "median": 191.2778750000016,
+      "max": 202.2702079999999
+    },
+    "closeMs": {
+      "min": 22.09283399999913,
+      "median": 23.889000000001033,
+      "max": 26.269749999999476
+    },
+    "constructorSumMs": {
+      "min": 3.952373999993142,
+      "median": 4.051628000001074,
+      "max": 4.060547000008228
+    },
+    "updateSumMs": {
+      "min": 96.77054199999657,
+      "median": 101.0160849999993,
+      "max": 101.33671300000242
+    }
+  },
+  "traceTotals": {
+    "Publish": {
+      "runningWeightNs": 302000000,
+      "runningSamples": 302,
+      "appKitStatusItem": {
+        "samples": 226,
+        "weightNs": 226000000
+      },
+      "connectStatusItemScene": {
+        "samples": 58,
+        "weightNs": 58000000
+      },
+      "drawStatusItemReplica": {
+        "samples": 0,
+        "weightNs": 0
+      },
+      "drawStatusButton": {
+        "samples": 0,
+        "weightNs": 0
+      },
+      "coreAnimationCommit": {
+        "samples": 0,
+        "weightNs": 0
+      },
+      "appKitConstraintLayout": {
+        "samples": 62,
+        "weightNs": 62000000
+      },
+      "frontBoardSceneSettings": {
+        "samples": 19,
+        "weightNs": 19000000
+      },
+      "coreUIImageEffects": {
+        "samples": 0,
+        "weightNs": 0
+      },
+      "coreUITextAndSymbols": {
+        "samples": 18,
+        "weightNs": 18000000
+      },
+      "statusItemOrCommit": {
+        "samples": 226,
+        "weightNs": 226000000
+      },
+      "statusItemAndCommit": {
+        "samples": 0,
+        "weightNs": 0
+      },
+      "neitherStatusItemNorCommit": {
+        "samples": 76,
+        "weightNs": 76000000
+      }
+    },
+    "Tail": {
+      "runningWeightNs": 340000000,
+      "runningSamples": 340,
+      "appKitStatusItem": {
+        "samples": 175,
+        "weightNs": 175000000
+      },
+      "connectStatusItemScene": {
+        "samples": 105,
+        "weightNs": 105000000
+      },
+      "drawStatusItemReplica": {
+        "samples": 50,
+        "weightNs": 50000000
+      },
+      "drawStatusButton": {
+        "samples": 72,
+        "weightNs": 72000000
+      },
+      "coreAnimationCommit": {
+        "samples": 148,
+        "weightNs": 148000000
+      },
+      "appKitConstraintLayout": {
+        "samples": 38,
+        "weightNs": 38000000
+      },
+      "frontBoardSceneSettings": {
+        "samples": 52,
+        "weightNs": 52000000
+      },
+      "coreUIImageEffects": {
+        "samples": 5,
+        "weightNs": 5000000
+      },
+      "coreUITextAndSymbols": {
+        "samples": 18,
+        "weightNs": 18000000
+      },
+      "statusItemOrCommit": {
+        "samples": 282,
+        "weightNs": 282000000
+      },
+      "statusItemAndCommit": {
+        "samples": 41,
+        "weightNs": 41000000
+      },
+      "neitherStatusItemNorCommit": {
+        "samples": 58,
+        "weightNs": 58000000
+      }
+    },
+    "Later": {
+      "runningWeightNs": 650000000,
+      "runningSamples": 650,
+      "appKitStatusItem": {
+        "samples": 367,
+        "weightNs": 367000000
+      },
+      "connectStatusItemScene": {
+        "samples": 192,
+        "weightNs": 192000000
+      },
+      "drawStatusItemReplica": {
+        "samples": 164,
+        "weightNs": 164000000
+      },
+      "drawStatusButton": {
+        "samples": 156,
+        "weightNs": 156000000
+      },
+      "coreAnimationCommit": {
+        "samples": 180,
+        "weightNs": 180000000
+      },
+      "appKitConstraintLayout": {
+        "samples": 46,
+        "weightNs": 46000000
+      },
+      "frontBoardSceneSettings": {
+        "samples": 47,
+        "weightNs": 47000000
+      },
+      "coreUIImageEffects": {
+        "samples": 19,
+        "weightNs": 19000000
+      },
+      "coreUITextAndSymbols": {
+        "samples": 39,
+        "weightNs": 39000000
+      },
+      "statusItemOrCommit": {
+        "samples": 501,
+        "weightNs": 501000000
+      },
+      "statusItemAndCommit": {
+        "samples": 46,
+        "weightNs": 46000000
+      },
+      "neitherStatusItemNorCommit": {
+        "samples": 149,
+        "weightNs": 149000000
+      }
+    }
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "wallMs": 1771.6961659999997,
+      "longestPauseMs": 381.0117910000008,
+      "validationMs": 241.4294579999987,
+      "publicationMs": 109.23825000000033,
+      "firstTickMs": 202.2702079999999,
+      "closeMs": 22.09283399999913,
+      "closed": 64,
+      "started": "2026-12-18T01:24:55.549Z",
+      "ended": "2026-12-18T01:25:39.135Z",
+      "restored": 64,
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "readiness": {
+        "readyCalls": 33,
+        "missingReady": 0
+      },
+      "resourcesPassed": [
+        "before-restore",
+        "before-native-create",
+        "after-teardown"
+      ],
+      "readBatches": 8,
+      "joinedBatches": 8,
+      "revisionBatches": 8,
+      "validationCpuMs": 131.039,
+      "publicationCpuMs": 100.136,
+      "validationStartMs": 12504.357959,
+      "validationEndMs": 12745.787417,
+      "publicationStartMs": 12746.210292,
+      "publicationEndMs": 12855.448542,
+      "maxThroughFirstTickMs": 381.0117910000008,
+      "longestThroughFirstTick": {
+        "startMs": 12676.784209,
+        "endMs": 13057.796
+      },
+      "gapDuringValidationMs": 69.00320800000009,
+      "gapDuringPublicationMs": 109.23825000000033,
+      "gapAfterPublicationMs": 202.3474580000002,
+      "window": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 202.2702079999999,
+        "firstTickCpuMs": 164.518,
+        "windowElapsedMs": 500.17183300000033,
+        "windowCpuMs": 320.324,
+        "callbackCount": 28,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 202.2702079999999,
+          "durationMs": 202.2702079999999
+        },
+        "maxLaterGap": {
+          "startMs": 360.88345800000025,
+          "endMs": 384.2077079999999,
+          "durationMs": 23.324249999999665
+        }
+      },
+      "constructorSumMs": 4.060547000008228,
+      "updateSumMs": 101.33671300000242,
+      "focusedWindowCounts": [
+        0,
+        0
+      ],
+      "onExtendedDisplay": true,
+      "mainFault": false,
+      "extensionChildObserved": false,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "nativeReceiptSha256": "65d70a4f5624b422d268f23dda30ff6746417ce0fb8b9a7c4c14ea1239d7299e",
+      "trialReceiptSha256": "33dc1f579c0eb1343fc6373688fa79de98b8f8aa81ca69f50e12714fbd251d5b",
+      "trace": {
+        "recorderExited": true,
+        "matchedProcessAndMainThread": true,
+        "exported": {
+          "toc.xml": {
+            "bytes": 22173,
+            "sha256": "3b7bf6f1f80e86daf76f074c9841e5071f7c23ade9cff2506cc5ee78868889cf"
+          },
+          "os-signpost.xml": {
+            "bytes": 6871,
+            "sha256": "29e3461d4ae020d79e4b9f7051e3385d0d94a562e3f1b43b6067700a1244b2ec"
+          },
+          "time-profile.xml": {
+            "bytes": 2219490,
+            "sha256": "41c1cfc752cf85b607bad5ee413ac7f963d3ccfd48376067f8491d2ee5c11c54"
+          }
+        },
+        "phaseReceiptSha256": "299928387d1d5c905659ad30337d99f45513f2a01931835a101812a993b3e37d",
+        "intervals": {
+          "Publish": {
+            "wallMs": 109.23825000000033,
+            "markedWallMs": 109.235792,
+            "clockDifferenceMs": 0.002458,
+            "rawMarkers": 4,
+            "uniqueMarkers": 2,
+            "runningSamples": 99,
+            "runningWeightNs": 99000000,
+            "inclusiveGroups": {
+              "appKitStatusItem": {
+                "samples": 79,
+                "weightNs": 79000000
+              },
+              "connectStatusItemScene": {
+                "samples": 16,
+                "weightNs": 16000000
+              },
+              "drawStatusItemReplica": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "drawStatusButton": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "coreAnimationCommit": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "appKitConstraintLayout": {
+                "samples": 25,
+                "weightNs": 25000000
+              },
+              "frontBoardSceneSettings": {
+                "samples": 7,
+                "weightNs": 7000000
+              },
+              "coreUIImageEffects": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "coreUITextAndSymbols": {
+                "samples": 6,
+                "weightNs": 6000000
+              },
+              "statusItemOrCommit": {
+                "samples": 79,
+                "weightNs": 79000000
+              },
+              "statusItemAndCommit": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "neitherStatusItemNorCommit": {
+                "samples": 20,
+                "weightNs": 20000000
+              }
+            },
+            "topMatchingFramesNs": {
+              "AppKit -[NSStatusBar _statusItemWithLength:withPriority:]": 42000000,
+              "AppKit -[NSSceneStatusItem _requestScene]": 26000000,
+              "AppKit -[NSSceneStatusItem _wakeStatusItem]": 26000000,
+              "AppKit -[NSWindow(NSConstraintBasedLayoutInternal) layoutIfNeeded]": 25000000,
+              "FrontBoardServices -[FBSScene(FBSWorkspaceService) activateWithCompletion:]": 23000000,
+              "FrontBoardServices -[FBSWorkspaceScenesClient activateSceneFuture:completion:]": 23000000,
+              "AppKit -[NSStatusItem _adjustLength]": 22000000,
+              "AppKit -[NSStatusItem _button]": 21000000,
+              "AppKit -[NSSystemStatusBar _createStatusItemControlInWindow:]": 21000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke_2": 18000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.403": 18000000,
+              "FrontBoardServices __95-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]_block_invoke": 18000000
+            }
+          },
+          "Tail": {
+            "wallMs": 202.2702079999999,
+            "markedWallMs": 202.236708,
+            "clockDifferenceMs": 0.0335,
+            "rawMarkers": 4,
+            "uniqueMarkers": 2,
+            "runningSamples": 167,
+            "runningWeightNs": 167000000,
+            "inclusiveGroups": {
+              "appKitStatusItem": {
+                "samples": 88,
+                "weightNs": 88000000
+              },
+              "connectStatusItemScene": {
+                "samples": 54,
+                "weightNs": 54000000
+              },
+              "drawStatusItemReplica": {
+                "samples": 24,
+                "weightNs": 24000000
+              },
+              "drawStatusButton": {
+                "samples": 38,
+                "weightNs": 38000000
+              },
+              "coreAnimationCommit": {
+                "samples": 75,
+                "weightNs": 75000000
+              },
+              "appKitConstraintLayout": {
+                "samples": 21,
+                "weightNs": 21000000
+              },
+              "frontBoardSceneSettings": {
+                "samples": 20,
+                "weightNs": 20000000
+              },
+              "coreUIImageEffects": {
+                "samples": 2,
+                "weightNs": 2000000
+              },
+              "coreUITextAndSymbols": {
+                "samples": 9,
+                "weightNs": 9000000
+              },
+              "statusItemOrCommit": {
+                "samples": 141,
+                "weightNs": 141000000
+              },
+              "statusItemAndCommit": {
+                "samples": 22,
+                "weightNs": 22000000
+              },
+              "neitherStatusItemNorCommit": {
+                "samples": 26,
+                "weightNs": 26000000
+              }
+            },
+            "topMatchingFramesNs": {
+              "AppKit stepTransactionFlush": 75000000,
+              "QuartzCore CA::Transaction::commit()": 75000000,
+              "QuartzCore CA::Transaction::flush_as_runloop_observer(bool)": 75000000,
+              "FrontBoardServices -[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:]": 64000000,
+              "FrontBoardServices __92-[FBSWorkspaceScenesClient createSceneWithIdentity:parameters:transitionContext:completion:]_block_invoke.323": 57000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.403": 57000000,
+              "FrontBoardServices -[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]": 57000000,
+              "FrontBoardServices -[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]": 57000000,
+              "FrontBoardServices __95-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]_block_invoke": 56000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke_2": 55000000,
+              "AppKit -[NSSceneStatusItem _connectScene:]": 54000000,
+              "AppKit -[NSStatusBar(NSInternal) _connectScene:]": 54000000
+            }
+          },
+          "Later": {
+            "wallMs": 297.9016250000004,
+            "markedWallMs": 297.960791,
+            "clockDifferenceMs": 0.059166,
+            "rawMarkers": 4,
+            "uniqueMarkers": 2,
+            "runningSamples": 155,
+            "runningWeightNs": 155000000,
+            "inclusiveGroups": {
+              "appKitStatusItem": {
+                "samples": 96,
+                "weightNs": 96000000
+              },
+              "connectStatusItemScene": {
+                "samples": 51,
+                "weightNs": 51000000
+              },
+              "drawStatusItemReplica": {
+                "samples": 47,
+                "weightNs": 47000000
+              },
+              "drawStatusButton": {
+                "samples": 35,
+                "weightNs": 35000000
+              },
+              "coreAnimationCommit": {
+                "samples": 33,
+                "weightNs": 33000000
+              },
+              "appKitConstraintLayout": {
+                "samples": 11,
+                "weightNs": 11000000
+              },
+              "frontBoardSceneSettings": {
+                "samples": 15,
+                "weightNs": 15000000
+              },
+              "coreUIImageEffects": {
+                "samples": 4,
+                "weightNs": 4000000
+              },
+              "coreUITextAndSymbols": {
+                "samples": 6,
+                "weightNs": 6000000
+              },
+              "statusItemOrCommit": {
+                "samples": 121,
+                "weightNs": 121000000
+              },
+              "statusItemAndCommit": {
+                "samples": 8,
+                "weightNs": 8000000
+              },
+              "neitherStatusItemNorCommit": {
+                "samples": 34,
+                "weightNs": 34000000
+              }
+            },
+            "topMatchingFramesNs": {
+              "FrontBoardServices -[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:]": 88000000,
+              "FrontBoardServices __92-[FBSWorkspaceScenesClient createSceneWithIdentity:parameters:transitionContext:completion:]_block_invoke.323": 56000000,
+              "FrontBoardServices -[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]": 55000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.403": 53000000,
+              "FrontBoardServices -[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]": 53000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke_2": 52000000,
+              "FrontBoardServices __95-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]_block_invoke": 52000000,
+              "AppKit -[NSSceneStatusItem _connectScene:]": 51000000,
+              "AppKit -[NSStatusBar(NSInternal) _connectScene:]": 51000000,
+              "AppKit -[NSStatusItemScene initWithSession:connectionOptions:]": 51000000,
+              "AppKit -[NSSceneStatusItem _setupReplicantScene:]": 49000000,
+              "AppKit -[NSStatusItem _redrawReplicantSnapshot:sourceView:]": 47000000
+            }
+          }
+        },
+        "largestPostPublicationGap": {
+          "interval": "Tail",
+          "startAfterIntervalMs": 0,
+          "endAfterIntervalMs": 202.2702079999999,
+          "order": [
+            "drawStatusItemReplica",
+            "connectStatusItemScene",
+            "drawStatusButton",
+            "appKitStatusItem",
+            "coreAnimationCommit",
+            "appKitConstraintLayout",
+            "frontBoardSceneSettings",
+            "other"
+          ],
+          "byTrimMs": {
+            "0": {
+              "samples": 167,
+              "totalWeightNs": 167000000,
+              "firstMatchWeightNs": {
+                "drawStatusItemReplica": 24000000,
+                "connectStatusItemScene": 37000000,
+                "drawStatusButton": 21000000,
+                "appKitStatusItem": 6000000,
+                "coreAnimationCommit": 53000000,
+                "appKitConstraintLayout": 0,
+                "frontBoardSceneSettings": 5000000,
+                "other": 21000000
+              },
+              "statusItemOrCommitWeightNs": 141000000
+            },
+            "5": {
+              "samples": 162,
+              "totalWeightNs": 162000000,
+              "firstMatchWeightNs": {
+                "drawStatusItemReplica": 24000000,
+                "connectStatusItemScene": 36000000,
+                "drawStatusButton": 21000000,
+                "appKitStatusItem": 6000000,
+                "coreAnimationCommit": 53000000,
+                "appKitConstraintLayout": 0,
+                "frontBoardSceneSettings": 4000000,
+                "other": 18000000
+              },
+              "statusItemOrCommitWeightNs": 140000000
+            },
+            "10": {
+              "samples": 155,
+              "totalWeightNs": 155000000,
+              "firstMatchWeightNs": {
+                "drawStatusItemReplica": 24000000,
+                "connectStatusItemScene": 36000000,
+                "drawStatusButton": 20000000,
+                "appKitStatusItem": 5000000,
+                "coreAnimationCommit": 51000000,
+                "appKitConstraintLayout": 0,
+                "frontBoardSceneSettings": 2000000,
+                "other": 17000000
+              },
+              "statusItemOrCommitWeightNs": 136000000
+            }
+          }
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "wallMs": 1382.8969589999997,
+      "longestPauseMs": 219.01920900000005,
+      "validationMs": 308.7091249999994,
+      "publicationMs": 104.41141700000117,
+      "firstTickMs": 13.559499999999389,
+      "closeMs": 26.269749999999476,
+      "closed": 64,
+      "started": "2026-12-18T01:25:47.400Z",
+      "ended": "2026-12-18T01:26:05.165Z",
+      "restored": 64,
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "readiness": {
+        "readyCalls": 35,
+        "missingReady": 0
+      },
+      "resourcesPassed": [
+        "before-restore",
+        "before-native-create",
+        "after-teardown"
+      ],
+      "readBatches": 8,
+      "joinedBatches": 8,
+      "revisionBatches": 8,
+      "validationCpuMs": 186.584,
+      "publicationCpuMs": 96.416,
+      "validationStartMs": 10322.977583,
+      "validationEndMs": 10631.686708,
+      "publicationStartMs": 10632.112958,
+      "publicationEndMs": 10736.524375,
+      "maxThroughFirstTickMs": 219.01920900000005,
+      "longestThroughFirstTick": {
+        "startMs": 10531.125166,
+        "endMs": 10750.144375
+      },
+      "gapDuringValidationMs": 100.56154199999946,
+      "gapDuringPublicationMs": 104.41141700000117,
+      "gapAfterPublicationMs": 13.619999999998981,
+      "window": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 13.559499999999389,
+        "firstTickCpuMs": 12.415,
+        "windowElapsedMs": 500.190290999999,
+        "windowCpuMs": 334.547,
+        "callbackCount": 27,
+        "maxPostPublicationGap": {
+          "startMs": 13.559499999999389,
+          "endMs": 177.34720799999923,
+          "durationMs": 163.78770799999984
+        },
+        "maxLaterGap": {
+          "startMs": 13.559499999999389,
+          "endMs": 177.34720799999923,
+          "durationMs": 163.78770799999984
+        }
+      },
+      "constructorSumMs": 4.051628000001074,
+      "updateSumMs": 96.77054199999657,
+      "focusedWindowCounts": [
+        0,
+        0
+      ],
+      "onExtendedDisplay": true,
+      "mainFault": false,
+      "extensionChildObserved": false,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "nativeReceiptSha256": "63ccc4d8084fddf813bdc0054efdd01d1bd24df2e5c244b8e9ce577d65fc14a6",
+      "trialReceiptSha256": "03071f2d0fd7d88d81d6f74506a96654a8711413c08bec8e82220020184392d8",
+      "trace": {
+        "recorderExited": true,
+        "matchedProcessAndMainThread": true,
+        "exported": {
+          "toc.xml": {
+            "bytes": 22173,
+            "sha256": "ab41ca89dc92a2e3fa11b55310a368fd769ea900c5c755a003484e6955b6df56"
+          },
+          "os-signpost.xml": {
+            "bytes": 6871,
+            "sha256": "bada563fe7bff051da603e24caed8e361c368c6251cfed4e33fa678249b15300"
+          },
+          "time-profile.xml": {
+            "bytes": 2404583,
+            "sha256": "c018ddf284358791dc9adb3c86d18630e9d992611e7e79f04666c8bd8c0d6095"
+          }
+        },
+        "phaseReceiptSha256": "44c9f107eca0fa43d202c88b784b5932e4e09dcd4312f063ecc87c868fb4f07b",
+        "intervals": {
+          "Publish": {
+            "wallMs": 104.41141700000117,
+            "markedWallMs": 104.413083,
+            "clockDifferenceMs": 0.001666,
+            "rawMarkers": 4,
+            "uniqueMarkers": 2,
+            "runningSamples": 100,
+            "runningWeightNs": 100000000,
+            "inclusiveGroups": {
+              "appKitStatusItem": {
+                "samples": 73,
+                "weightNs": 73000000
+              },
+              "connectStatusItemScene": {
+                "samples": 21,
+                "weightNs": 21000000
+              },
+              "drawStatusItemReplica": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "drawStatusButton": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "coreAnimationCommit": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "appKitConstraintLayout": {
+                "samples": 15,
+                "weightNs": 15000000
+              },
+              "frontBoardSceneSettings": {
+                "samples": 7,
+                "weightNs": 7000000
+              },
+              "coreUIImageEffects": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "coreUITextAndSymbols": {
+                "samples": 3,
+                "weightNs": 3000000
+              },
+              "statusItemOrCommit": {
+                "samples": 73,
+                "weightNs": 73000000
+              },
+              "statusItemAndCommit": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "neitherStatusItemNorCommit": {
+                "samples": 27,
+                "weightNs": 27000000
+              }
+            },
+            "topMatchingFramesNs": {
+              "AppKit -[NSStatusBar _statusItemWithLength:withPriority:]": 48000000,
+              "AppKit -[NSSceneStatusItem _wakeStatusItem]": 32000000,
+              "AppKit -[NSSceneStatusItem _requestScene]": 29000000,
+              "FrontBoardServices -[FBSScene(FBSWorkspaceService) activateWithCompletion:]": 26000000,
+              "FrontBoardServices -[FBSWorkspaceScenesClient activateSceneFuture:completion:]": 26000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.403": 23000000,
+              "FrontBoardServices -[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]": 23000000,
+              "FrontBoardServices -[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]": 23000000,
+              "FrontBoardServices -[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:]": 22000000,
+              "AppKit -[NSSceneStatusItem _connectScene:]": 21000000,
+              "AppKit -[NSSceneStatusItem _setupScene:]": 21000000,
+              "AppKit -[NSStatusBar(NSInternal) _connectScene:]": 21000000
+            }
+          },
+          "Tail": {
+            "wallMs": 13.559499999999389,
+            "markedWallMs": 13.534625,
+            "clockDifferenceMs": 0.024875,
+            "rawMarkers": 4,
+            "uniqueMarkers": 2,
+            "runningSamples": 13,
+            "runningWeightNs": 13000000,
+            "inclusiveGroups": {
+              "appKitStatusItem": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "connectStatusItemScene": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "drawStatusItemReplica": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "drawStatusButton": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "coreAnimationCommit": {
+                "samples": 5,
+                "weightNs": 5000000
+              },
+              "appKitConstraintLayout": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "frontBoardSceneSettings": {
+                "samples": 5,
+                "weightNs": 5000000
+              },
+              "coreUIImageEffects": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "coreUITextAndSymbols": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "statusItemOrCommit": {
+                "samples": 5,
+                "weightNs": 5000000
+              },
+              "statusItemAndCommit": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "neitherStatusItemNorCommit": {
+                "samples": 8,
+                "weightNs": 8000000
+              }
+            },
+            "topMatchingFramesNs": {
+              "AppKit stepTransactionFlush": 5000000,
+              "FrontBoardServices -[FBSScene _updateClientSettings:]": 5000000,
+              "QuartzCore CA::Transaction::commit()": 5000000,
+              "QuartzCore CA::Transaction::flush_as_runloop_observer(bool)": 5000000,
+              "AppKit NSDisplayCycleFlush": 4000000,
+              "AppKit NSDisplayCycleObserverInvoke": 4000000,
+              "QuartzCore CA::Transaction::run_commit_handlers(CATransactionPhase)": 4000000,
+              "AppKit __NSWindowGetDisplayCycleObserverForDisplay_block_invoke": 2000000,
+              "AppKit -[NSImage _providedAccessibilityDescription]": 2000000,
+              "AppKit -[NSImage(NSSymbolImages) _symbolDescription]": 2000000,
+              "AppKit -[NSWindow displayIfNeeded]": 2000000,
+              "FrontBoardServices -[FBSScene _sendUpdate:]": 2000000
+            }
+          },
+          "Later": {
+            "wallMs": 486.6307909999996,
+            "markedWallMs": 486.683292,
+            "clockDifferenceMs": 0.052501,
+            "rawMarkers": 4,
+            "uniqueMarkers": 2,
+            "runningSamples": 316,
+            "runningWeightNs": 316000000,
+            "inclusiveGroups": {
+              "appKitStatusItem": {
+                "samples": 174,
+                "weightNs": 174000000
+              },
+              "connectStatusItemScene": {
+                "samples": 91,
+                "weightNs": 91000000
+              },
+              "drawStatusItemReplica": {
+                "samples": 71,
+                "weightNs": 71000000
+              },
+              "drawStatusButton": {
+                "samples": 82,
+                "weightNs": 82000000
+              },
+              "coreAnimationCommit": {
+                "samples": 106,
+                "weightNs": 106000000
+              },
+              "appKitConstraintLayout": {
+                "samples": 26,
+                "weightNs": 26000000
+              },
+              "frontBoardSceneSettings": {
+                "samples": 21,
+                "weightNs": 21000000
+              },
+              "coreUIImageEffects": {
+                "samples": 11,
+                "weightNs": 11000000
+              },
+              "coreUITextAndSymbols": {
+                "samples": 24,
+                "weightNs": 24000000
+              },
+              "statusItemOrCommit": {
+                "samples": 251,
+                "weightNs": 251000000
+              },
+              "statusItemAndCommit": {
+                "samples": 29,
+                "weightNs": 29000000
+              },
+              "neitherStatusItemNorCommit": {
+                "samples": 65,
+                "weightNs": 65000000
+              }
+            },
+            "topMatchingFramesNs": {
+              "FrontBoardServices -[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:]": 129000000,
+              "FrontBoardServices __92-[FBSWorkspaceScenesClient createSceneWithIdentity:parameters:transitionContext:completion:]_block_invoke.323": 107000000,
+              "FrontBoardServices -[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]": 107000000,
+              "AppKit stepTransactionFlush": 106000000,
+              "QuartzCore CA::Transaction::commit()": 106000000,
+              "QuartzCore CA::Transaction::flush_as_runloop_observer(bool)": 106000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.403": 104000000,
+              "FrontBoardServices -[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]": 104000000,
+              "FrontBoardServices __95-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]_block_invoke": 99000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke_2": 98000000,
+              "AppKit -[NSView _recursive:displayRectIgnoringOpacity:inContext:stopAtLayerBackedViews:]": 93000000,
+              "AppKit -[NSView(NSLayerKitGlue) _drawViewBackingLayer:inContext:drawingHandler:]": 93000000
+            }
+          }
+        },
+        "largestPostPublicationGap": {
+          "interval": "Later",
+          "startAfterIntervalMs": 0.0,
+          "endAfterIntervalMs": 163.78770799999984,
+          "order": [
+            "drawStatusItemReplica",
+            "connectStatusItemScene",
+            "drawStatusButton",
+            "appKitStatusItem",
+            "coreAnimationCommit",
+            "appKitConstraintLayout",
+            "frontBoardSceneSettings",
+            "other"
+          ],
+          "byTrimMs": {
+            "0": {
+              "samples": 143,
+              "totalWeightNs": 143000000,
+              "firstMatchWeightNs": {
+                "drawStatusItemReplica": 30000000,
+                "connectStatusItemScene": 22000000,
+                "drawStatusButton": 21000000,
+                "appKitStatusItem": 7000000,
+                "coreAnimationCommit": 44000000,
+                "appKitConstraintLayout": 0,
+                "frontBoardSceneSettings": 0,
+                "other": 19000000
+              },
+              "statusItemOrCommitWeightNs": 124000000
+            },
+            "5": {
+              "samples": 133,
+              "totalWeightNs": 133000000,
+              "firstMatchWeightNs": {
+                "drawStatusItemReplica": 27000000,
+                "connectStatusItemScene": 20000000,
+                "drawStatusButton": 20000000,
+                "appKitStatusItem": 6000000,
+                "coreAnimationCommit": 42000000,
+                "appKitConstraintLayout": 0,
+                "frontBoardSceneSettings": 0,
+                "other": 18000000
+              },
+              "statusItemOrCommitWeightNs": 115000000
+            },
+            "10": {
+              "samples": 123,
+              "totalWeightNs": 123000000,
+              "firstMatchWeightNs": {
+                "drawStatusItemReplica": 27000000,
+                "connectStatusItemScene": 17000000,
+                "drawStatusButton": 17000000,
+                "appKitStatusItem": 5000000,
+                "coreAnimationCommit": 40000000,
+                "appKitConstraintLayout": 0,
+                "frontBoardSceneSettings": 0,
+                "other": 17000000
+              },
+              "statusItemOrCommitWeightNs": 106000000
+            }
+          }
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "wallMs": 1347.5581660000007,
+      "longestPauseMs": 393.6129579999997,
+      "validationMs": 288.652333,
+      "publicationMs": 108.85558299999866,
+      "firstTickMs": 191.2778750000016,
+      "closeMs": 23.889000000001033,
+      "closed": 64,
+      "started": "2026-12-18T01:26:11.504Z",
+      "ended": "2026-12-18T01:26:28.619Z",
+      "restored": 64,
+      "callbacks": {
+        "clicks": 0,
+        "tracking": 0,
+        "open": 0,
+        "send": 0
+      },
+      "readiness": {
+        "readyCalls": 33,
+        "missingReady": 0
+      },
+      "resourcesPassed": [
+        "before-restore",
+        "before-native-create",
+        "after-teardown"
+      ],
+      "readBatches": 8,
+      "joinedBatches": 8,
+      "revisionBatches": 8,
+      "validationCpuMs": 175.116,
+      "publicationCpuMs": 99.896,
+      "validationStartMs": 9585.411708,
+      "validationEndMs": 9874.064041,
+      "publicationStartMs": 9874.500125,
+      "publicationEndMs": 9983.355708,
+      "maxThroughFirstTickMs": 393.6129579999997,
+      "longestThroughFirstTick": {
+        "startMs": 9781.088833,
+        "endMs": 10174.701791
+      },
+      "gapDuringValidationMs": 92.97520799999984,
+      "gapDuringPublicationMs": 108.85558299999866,
+      "gapAfterPublicationMs": 191.34608300000036,
+      "window": {
+        "durationMs": 500,
+        "stepMs": 8,
+        "firstTickMs": 191.2778750000016,
+        "firstTickCpuMs": 162.056,
+        "windowElapsedMs": 501.12837500000023,
+        "windowCpuMs": 339.613,
+        "callbackCount": 26,
+        "maxPostPublicationGap": {
+          "startMs": 0,
+          "endMs": 191.2778750000016,
+          "durationMs": 191.2778750000016
+        },
+        "maxLaterGap": {
+          "startMs": 244.0922500000015,
+          "endMs": 293.2359580000011,
+          "durationMs": 49.143707999999606
+        }
+      },
+      "constructorSumMs": 3.952373999993142,
+      "updateSumMs": 101.0160849999993,
+      "focusedWindowCounts": [
+        0,
+        0
+      ],
+      "onExtendedDisplay": true,
+      "mainFault": false,
+      "extensionChildObserved": false,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "retired": true,
+      "nativeReceiptSha256": "5a744e3f6fe684f5bf42624512c254dc5bd59542241814ddb09beeea01ec22f0",
+      "trialReceiptSha256": "ca3a1f11983cb0a8948fdaad6b15470bc1b33cb51816f7fb7121689a043baec7",
+      "trace": {
+        "recorderExited": true,
+        "matchedProcessAndMainThread": true,
+        "exported": {
+          "toc.xml": {
+            "bytes": 22173,
+            "sha256": "b1c444c7ae07ecec535706ee96290f50570810b60ab5517006378425e5b2ff67"
+          },
+          "os-signpost.xml": {
+            "bytes": 6830,
+            "sha256": "0de80e1fa9f85998eb1831310fbfe2215994213dd8c5e8711d1f93aebe81fc14"
+          },
+          "time-profile.xml": {
+            "bytes": 2388751,
+            "sha256": "d183f8f9f299ee2ca0dac820c8e15d600e812e6393135c14a19e6fe5a08fac3e"
+          }
+        },
+        "phaseReceiptSha256": "bb7f7f7a687d9a1db64948c1f33fdd6593543f0928e9d94c12bb9d60efb97c5f",
+        "intervals": {
+          "Publish": {
+            "wallMs": 108.85558299999866,
+            "markedWallMs": 108.857209,
+            "clockDifferenceMs": 0.001626,
+            "rawMarkers": 4,
+            "uniqueMarkers": 2,
+            "runningSamples": 103,
+            "runningWeightNs": 103000000,
+            "inclusiveGroups": {
+              "appKitStatusItem": {
+                "samples": 74,
+                "weightNs": 74000000
+              },
+              "connectStatusItemScene": {
+                "samples": 21,
+                "weightNs": 21000000
+              },
+              "drawStatusItemReplica": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "drawStatusButton": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "coreAnimationCommit": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "appKitConstraintLayout": {
+                "samples": 22,
+                "weightNs": 22000000
+              },
+              "frontBoardSceneSettings": {
+                "samples": 5,
+                "weightNs": 5000000
+              },
+              "coreUIImageEffects": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "coreUITextAndSymbols": {
+                "samples": 9,
+                "weightNs": 9000000
+              },
+              "statusItemOrCommit": {
+                "samples": 74,
+                "weightNs": 74000000
+              },
+              "statusItemAndCommit": {
+                "samples": 0,
+                "weightNs": 0
+              },
+              "neitherStatusItemNorCommit": {
+                "samples": 29,
+                "weightNs": 29000000
+              }
+            },
+            "topMatchingFramesNs": {
+              "AppKit -[NSStatusBar _statusItemWithLength:withPriority:]": 44000000,
+              "AppKit -[NSSceneStatusItem _requestScene]": 32000000,
+              "AppKit -[NSSceneStatusItem _wakeStatusItem]": 32000000,
+              "FrontBoardServices -[FBSScene(FBSWorkspaceService) activateWithCompletion:]": 28000000,
+              "FrontBoardServices -[FBSWorkspaceScenesClient activateSceneFuture:completion:]": 28000000,
+              "AppKit -[NSWindow(NSConstraintBasedLayoutInternal) layoutIfNeeded]": 22000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke_2": 22000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.403": 22000000,
+              "FrontBoardServices __95-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]_block_invoke": 22000000,
+              "FrontBoardServices -[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]": 22000000,
+              "FrontBoardServices -[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:]": 22000000,
+              "FrontBoardServices -[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]": 22000000
+            }
+          },
+          "Tail": {
+            "wallMs": 191.2778750000016,
+            "markedWallMs": 191.248083,
+            "clockDifferenceMs": 0.029792,
+            "rawMarkers": 4,
+            "uniqueMarkers": 2,
+            "runningSamples": 160,
+            "runningWeightNs": 160000000,
+            "inclusiveGroups": {
+              "appKitStatusItem": {
+                "samples": 87,
+                "weightNs": 87000000
+              },
+              "connectStatusItemScene": {
+                "samples": 51,
+                "weightNs": 51000000
+              },
+              "drawStatusItemReplica": {
+                "samples": 26,
+                "weightNs": 26000000
+              },
+              "drawStatusButton": {
+                "samples": 34,
+                "weightNs": 34000000
+              },
+              "coreAnimationCommit": {
+                "samples": 68,
+                "weightNs": 68000000
+              },
+              "appKitConstraintLayout": {
+                "samples": 17,
+                "weightNs": 17000000
+              },
+              "frontBoardSceneSettings": {
+                "samples": 27,
+                "weightNs": 27000000
+              },
+              "coreUIImageEffects": {
+                "samples": 3,
+                "weightNs": 3000000
+              },
+              "coreUITextAndSymbols": {
+                "samples": 9,
+                "weightNs": 9000000
+              },
+              "statusItemOrCommit": {
+                "samples": 136,
+                "weightNs": 136000000
+              },
+              "statusItemAndCommit": {
+                "samples": 19,
+                "weightNs": 19000000
+              },
+              "neitherStatusItemNorCommit": {
+                "samples": 24,
+                "weightNs": 24000000
+              }
+            },
+            "topMatchingFramesNs": {
+              "AppKit stepTransactionFlush": 68000000,
+              "QuartzCore CA::Transaction::commit()": 68000000,
+              "QuartzCore CA::Transaction::flush_as_runloop_observer(bool)": 68000000,
+              "FrontBoardServices -[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:]": 56000000,
+              "FrontBoardServices __92-[FBSWorkspaceScenesClient createSceneWithIdentity:parameters:transitionContext:completion:]_block_invoke.323": 54000000,
+              "FrontBoardServices -[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]": 54000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.403": 53000000,
+              "FrontBoardServices -[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]": 52000000,
+              "AppKit -[NSSceneStatusItem _connectScene:]": 51000000,
+              "AppKit -[NSStatusBar(NSInternal) _connectScene:]": 51000000,
+              "AppKit -[NSStatusItemScene initWithSession:connectionOptions:]": 51000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke_2": 51000000
+            }
+          },
+          "Later": {
+            "wallMs": 309.85049999999865,
+            "markedWallMs": 309.901375,
+            "clockDifferenceMs": 0.050875,
+            "rawMarkers": 4,
+            "uniqueMarkers": 2,
+            "runningSamples": 179,
+            "runningWeightNs": 179000000,
+            "inclusiveGroups": {
+              "appKitStatusItem": {
+                "samples": 97,
+                "weightNs": 97000000
+              },
+              "connectStatusItemScene": {
+                "samples": 50,
+                "weightNs": 50000000
+              },
+              "drawStatusItemReplica": {
+                "samples": 46,
+                "weightNs": 46000000
+              },
+              "drawStatusButton": {
+                "samples": 39,
+                "weightNs": 39000000
+              },
+              "coreAnimationCommit": {
+                "samples": 41,
+                "weightNs": 41000000
+              },
+              "appKitConstraintLayout": {
+                "samples": 9,
+                "weightNs": 9000000
+              },
+              "frontBoardSceneSettings": {
+                "samples": 11,
+                "weightNs": 11000000
+              },
+              "coreUIImageEffects": {
+                "samples": 4,
+                "weightNs": 4000000
+              },
+              "coreUITextAndSymbols": {
+                "samples": 9,
+                "weightNs": 9000000
+              },
+              "statusItemOrCommit": {
+                "samples": 129,
+                "weightNs": 129000000
+              },
+              "statusItemAndCommit": {
+                "samples": 9,
+                "weightNs": 9000000
+              },
+              "neitherStatusItemNorCommit": {
+                "samples": 50,
+                "weightNs": 50000000
+              }
+            },
+            "topMatchingFramesNs": {
+              "FrontBoardServices -[FBSScene _callOutQueue_maybeCoalesceClientSettingsUpdates:]": 80000000,
+              "FrontBoardServices __92-[FBSWorkspaceScenesClient createSceneWithIdentity:parameters:transitionContext:completion:]_block_invoke.323": 52000000,
+              "FrontBoardServices -[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]": 51000000,
+              "AppKit -[NSSceneStatusItem _connectScene:]": 50000000,
+              "AppKit -[NSSceneStatusItem _setupReplicantScene:]": 50000000,
+              "AppKit -[NSStatusBar(NSInternal) _connectScene:]": 50000000,
+              "AppKit -[NSStatusItemScene initWithSession:connectionOptions:]": 50000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke_2": 50000000,
+              "FrontBoardServices __93-[FBSWorkspaceScenesClient _callOutQueue_sendDidCreateForScene:transitionContext:completion:]_block_invoke.403": 50000000,
+              "FrontBoardServices __95-[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]_block_invoke": 50000000,
+              "FrontBoardServices -[FBSScene _callOutQueue_didCreateWithTransitionContext:alternativeCreationCallout:completion:]": 50000000,
+              "AppKit -[NSStatusItem _updateReplicant:]": 47000000
+            }
+          }
+        },
+        "largestPostPublicationGap": {
+          "interval": "Tail",
+          "startAfterIntervalMs": 0,
+          "endAfterIntervalMs": 191.2778750000016,
+          "order": [
+            "drawStatusItemReplica",
+            "connectStatusItemScene",
+            "drawStatusButton",
+            "appKitStatusItem",
+            "coreAnimationCommit",
+            "appKitConstraintLayout",
+            "frontBoardSceneSettings",
+            "other"
+          ],
+          "byTrimMs": {
+            "0": {
+              "samples": 160,
+              "totalWeightNs": 160000000,
+              "firstMatchWeightNs": {
+                "drawStatusItemReplica": 26000000,
+                "connectStatusItemScene": 36000000,
+                "drawStatusButton": 18000000,
+                "appKitStatusItem": 7000000,
+                "coreAnimationCommit": 49000000,
+                "appKitConstraintLayout": 0,
+                "frontBoardSceneSettings": 8000000,
+                "other": 16000000
+              },
+              "statusItemOrCommitWeightNs": 136000000
+            },
+            "5": {
+              "samples": 151,
+              "totalWeightNs": 151000000,
+              "firstMatchWeightNs": {
+                "drawStatusItemReplica": 25000000,
+                "connectStatusItemScene": 36000000,
+                "drawStatusButton": 17000000,
+                "appKitStatusItem": 7000000,
+                "coreAnimationCommit": 48000000,
+                "appKitConstraintLayout": 0,
+                "frontBoardSceneSettings": 3000000,
+                "other": 15000000
+              },
+              "statusItemOrCommitWeightNs": 133000000
+            },
+            "10": {
+              "samples": 142,
+              "totalWeightNs": 142000000,
+              "firstMatchWeightNs": {
+                "drawStatusItemReplica": 24000000,
+                "connectStatusItemScene": 35000000,
+                "drawStatusButton": 16000000,
+                "appKitStatusItem": 7000000,
+                "coreAnimationCommit": 45000000,
+                "appKitConstraintLayout": 0,
+                "frontBoardSceneSettings": 0,
+                "other": 15000000
+              },
+              "statusItemOrCommitWeightNs": 127000000
+            }
+          }
+        }
+      }
+    }
+  ],
+  "cleanup": {
+    "originalHandlersUnchanged": true,
+    "fixture": {
+      "removed": true,
+      "verifiedIdentity": true,
+      "verifiedContents": true,
+      "inventorySha256": "5d60d3b90d71824137b8dd3cc8db08449e514903dcd0fb6d9fa2efc4e342b324",
+      "files": 25415,
+      "directories": 329,
+      "bytes": 3292041188,
+      "symlinks": 0
+    },
+    "appAndBuild": {
+      "at": "2026-12-18T09:28:03+08:00",
+      "rootRemoved": true,
+      "appRemoved": true,
+      "profileAbsent": true,
+      "verifiedIdle": true
+    },
+    "processGroupsRetired": 3,
+    "temporaryProfileRootRemoved": true,
+    "allThreeNormalExits": true
+  },
+  "stages": {
+    "compile": {
+      "start": "2026-12-18T09:12:54+08:00",
+      "end": "2026-12-18T09:13:07+08:00",
+      "status": 0,
+      "logSha256": "bd24a47aac0a3627fa6551c3f4d0a96fb9961875c744981f663c2992be30fdea"
+    },
+    "focused": {
+      "start": "2026-12-18T09:13:07+08:00",
+      "end": "2026-12-18T09:13:19+08:00",
+      "status": 0,
+      "logSha256": "20cd6f8f3271f801457d167e81773474f659009cb1a1c2423f3874cc334f833d"
+    },
+    "package": {
+      "start": "2026-12-18T09:13:19+08:00",
+      "end": "2026-12-18T09:17:14+08:00",
+      "status": 0,
+      "logSha256": "fa1055a395624f391a99eae23e4425829a405f5aebc9f1e3557a039dc3d82b67"
+    },
+    "copy": {
+      "start": "2026-12-18T09:17:14+08:00",
+      "end": "2026-12-18T09:18:13+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "isolate": {
+      "start": "2026-12-18T09:18:13+08:00",
+      "end": "2026-12-18T09:20:00+08:00",
+      "status": 0,
+      "logSha256": "c106dc7806e0c1915d9b8f8768060b5cefa0d6025815ac7e730cae0963a9e93c"
+    },
+    "memory": {
+      "start": "2026-12-18T09:20:00+08:00",
+      "end": "2026-12-18T09:20:01+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sign-memory": {
+      "start": "2026-12-18T09:20:01+08:00",
+      "end": "2026-12-18T09:20:01+08:00",
+      "status": 0,
+      "logSha256": "cc6a35a3a1c0fedf1f008d8e127d391a0752e89628ef35e8575c9133c5a1bc55"
+    },
+    "verify-memory": {
+      "start": "2026-12-18T09:20:01+08:00",
+      "end": "2026-12-18T09:20:02+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight": {
+      "start": "2026-12-18T09:20:04+08:00",
+      "end": "2026-12-18T09:20:08+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "measurement": {
+      "start": "2026-12-18T09:20:08+08:00",
+      "end": "2026-12-18T09:26:37+08:00",
+      "status": 0,
+      "logSha256": "be657b8338acf7f36a7ac8f012f767b25a41507d65507b9046222d97df8af4af"
+    },
+    "signature-after": {
+      "start": "2026-12-18T09:26:37+08:00",
+      "end": "2026-12-18T09:26:51+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile-marker": {
+      "start": "2026-12-18T09:20:02+08:00",
+      "end": "2026-12-18T09:20:03+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sign-marker": {
+      "start": "2026-12-18T09:20:03+08:00",
+      "end": "2026-12-18T09:20:03+08:00",
+      "status": 0,
+      "logSha256": "d539e0c93622569d71bc2e68c7c03e9361125e0a79d7390e487e7d9470b9264d"
+    },
+    "check-marker": {
+      "start": "2026-12-18T09:20:03+08:00",
+      "end": "2026-12-18T09:20:04+08:00",
+      "status": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "export-1-toc": {
+      "start": "2026-12-18T09:26:51+08:00",
+      "end": "2026-12-18T09:26:53+08:00",
+      "status": 0,
+      "logSha256": "b0e295c2ffe43338d79202adbabadedf9d95eed3ebf197a2c49bc8882887d592"
+    },
+    "export-1-os-signpost": {
+      "start": "2026-12-18T09:26:53+08:00",
+      "end": "2026-12-18T09:26:55+08:00",
+      "status": 0,
+      "logSha256": "ffb93ed7133caab797eca9fbab5173a477d55a39bd1cf294c383da012af4619e"
+    },
+    "export-1-time-profile": {
+      "start": "2026-12-18T09:26:55+08:00",
+      "end": "2026-12-18T09:26:58+08:00",
+      "status": 0,
+      "logSha256": "d0b393de28dd11929f38f1c9718020fac0b6006b7903740e036715cb2a64d2e5"
+    },
+    "decode-1-Publish": {
+      "start": "2026-12-18T09:26:58+08:00",
+      "end": "2026-12-18T09:26:58+08:00",
+      "status": 0,
+      "logSha256": "6d80908e346475db543a236254f3d7bc1a8b43cc0abb3d00a41454cd93dee534"
+    },
+    "decode-1-Tail": {
+      "start": "2026-12-18T09:26:58+08:00",
+      "end": "2026-12-18T09:26:59+08:00",
+      "status": 0,
+      "logSha256": "5a833e376cbf9d531a7c83436fa916437242c8f137cef0c924be7affc13b6a1b"
+    },
+    "decode-1-Later": {
+      "start": "2026-12-18T09:26:59+08:00",
+      "end": "2026-12-18T09:26:59+08:00",
+      "status": 0,
+      "logSha256": "7bdca53332dfba09043f68dc1dcf6dbcb49ad38cba09c26573bd110f3bdc101e"
+    },
+    "export-2-toc": {
+      "start": "2026-12-18T09:26:59+08:00",
+      "end": "2026-12-18T09:27:01+08:00",
+      "status": 0,
+      "logSha256": "8b8baa67d5b2a0e9a12915d9653f324771e62e1140d9dbf8ac23fbcb2b3adf95"
+    },
+    "export-2-os-signpost": {
+      "start": "2026-12-18T09:27:01+08:00",
+      "end": "2026-12-18T09:27:03+08:00",
+      "status": 0,
+      "logSha256": "25180468e728db288f9743b64ddd38f6498e484c06e1d928b42efd1907a05fb4"
+    },
+    "export-2-time-profile": {
+      "start": "2026-12-18T09:27:03+08:00",
+      "end": "2026-12-18T09:27:05+08:00",
+      "status": 0,
+      "logSha256": "6b37f60d70197534f0294727ffad6857dca92e216ff6c58a4760f7b62e30ed74"
+    },
+    "decode-2-Publish": {
+      "start": "2026-12-18T09:27:05+08:00",
+      "end": "2026-12-18T09:27:06+08:00",
+      "status": 0,
+      "logSha256": "532693fed8ff3649b3337568bb57f189f078b9389cb471f19ac3103c351176a1"
+    },
+    "decode-2-Tail": {
+      "start": "2026-12-18T09:27:06+08:00",
+      "end": "2026-12-18T09:27:06+08:00",
+      "status": 0,
+      "logSha256": "724179b2126160715cf6a90541f74c08cf97382ecaa0568bb042bccdf4748944"
+    },
+    "decode-2-Later": {
+      "start": "2026-12-18T09:27:06+08:00",
+      "end": "2026-12-18T09:27:07+08:00",
+      "status": 0,
+      "logSha256": "f1a604394d092f663343f2f5cab304e07a18ea7373d5f446bcc51a9754568dba"
+    },
+    "export-3-toc": {
+      "start": "2026-12-18T09:27:07+08:00",
+      "end": "2026-12-18T09:27:09+08:00",
+      "status": 0,
+      "logSha256": "baf24523cb79f081c6944f02274d7a9c0dabf1ce1e8038f9598857fd3fe195b2"
+    },
+    "export-3-os-signpost": {
+      "start": "2026-12-18T09:27:09+08:00",
+      "end": "2026-12-18T09:27:11+08:00",
+      "status": 0,
+      "logSha256": "3381f290e745457c722715a07e8310b1890e99de038f5d933ed9743c49da53b0"
+    },
+    "export-3-time-profile": {
+      "start": "2026-12-18T09:27:11+08:00",
+      "end": "2026-12-18T09:27:13+08:00",
+      "status": 0,
+      "logSha256": "334922cbc3c9f5274a701a3e856dcd27d32265121c3418b494d09e114ecdc1e3"
+    },
+    "decode-3-Publish": {
+      "start": "2026-12-18T09:27:13+08:00",
+      "end": "2026-12-18T09:27:14+08:00",
+      "status": 0,
+      "logSha256": "1d6eaf63a767d3d1ef5b4b39e49f7251b2524447ac7f2b4a9257ce9ce78c98cb"
+    },
+    "decode-3-Tail": {
+      "start": "2026-12-18T09:27:14+08:00",
+      "end": "2026-12-18T09:27:14+08:00",
+      "status": 0,
+      "logSha256": "ee213fdece259ee4121e72ba41b454f6cf3b8dec519fa972368b9c0d21ce16ee"
+    },
+    "decode-3-Later": {
+      "start": "2026-12-18T09:27:14+08:00",
+      "end": "2026-12-18T09:27:15+08:00",
+      "status": 0,
+      "logSha256": "b9998a1c4bf5c51153370853954779fdc2c3a2fb09cdc969ed00d7ec09e0afa0"
+    }
+  },
+  "shortcutLogic": {
+    "scope": "CPU tests only, no physical keyboard or display observations",
+    "testsPassed": 255,
+    "testsFailed": 0,
+    "testsSkipped": 0,
+    "testFileSha256": {
+      "tests/launcher-command-shortcut-contract.test.ts": "21cbc0eaf2f5814803a96edafcc4fdfe7f0a68d9ea26c60a92656ac69c234b0c",
+      "tests/launcher-command-shortcut-dialog.test.ts": "52b3abebcc246e4b505af96a95cab9331bfbdfc8f0cecc7f73237a3e2e71fa54",
+      "tests/launcher-command-shortcut-intent-lifecycle.test.ts": "e3f28aa9d671381387eb450c5b64094f3f9bb6bf92767fb0a7c75856410fb141",
+      "tests/launcher-command-shortcut-intents.test.ts": "fec0d03d5b50a46160f398c4cf36d4d305e0e86862a9152dd4e0cba480341082",
+      "tests/launcher-command-shortcut-ipc.test.ts": "3a9e4a44339ce715da5d5e193920c113089a2ff70c54148aac59d3597f57be9f",
+      "tests/launcher-command-shortcut-main.test.ts": "d6dace63982d6cc8eccdc00a6bc894009b9b394dbebfc3fbd783510ad6bf8c38",
+      "tests/launcher-command-shortcut-persistence.test.ts": "da6374b3cb4bcbae54f6b63d911cef36c619123198948a32209d4d5cbb4d09df",
+      "tests/launcher-command-shortcut-preload.test.ts": "4f0e4761e5b4571a60b3353d1a3ef3f3b91749df92a63b65887a73268c16b258",
+      "tests/launcher-command-shortcut-recording-main.test.ts": "ddaced578e4b2618e824f54b45b71160a6c13bb2245fe490c0e2afcf151a3906",
+      "tests/launcher-command-shortcut-recording-roundtrip.test.ts": "1944e7290fa1ad2972ea3319df2868eb3f94e113ad52aae080e4db9bed06167d",
+      "tests/launcher-command-shortcut-recording.test.ts": "dfdd1a998b9ac24ea97108187aa524fa2148632e07574bbc04a6ec540f0dbfa4",
+      "tests/launcher-command-shortcut-registration-failures.test.ts": "dd694a1f3d8adebe8995b4ca6a701cc8285733b3470bacadc24a292d78e954a9",
+      "tests/launcher-command-shortcut-registrations.test.ts": "8c5f53e8eb3560001edeee86482c34ea0f509b9258c9392c679a28b4cf6eafd7",
+      "tests/launcher-command-shortcut-roundtrip.test.ts": "e3e490e0070eb5abd7159af1c8f74a1b6dac06cd22adf51912ba67d8cbdb6c23",
+      "tests/launcher-command-shortcut-settings-lifecycle.test.ts": "839ff899d7eb05e2a6fd5b7c6e669c3e9504afbf360f56fad0c417befcb85fb1",
+      "tests/launcher-command-shortcut-store.test.ts": "27aed7015b8c3bde6cdea132137d5a4d5ed532974d9c290ced0185ebe4b98943",
+      "tests/launcher-command-shortcuts.test.ts": "3b5fa7a4e44816bc7e2bbed2cdce18ce8e49155388d190cccf42e4190e33b0bc",
+      "tests/launcher-focus-proof.test.ts": "75d99ff6cef1c9a0928b4447fe10766f2e105264665a2421dd59140b931a9739",
+      "tests/launcher-owned-keyboard-session-proof-mode.test.ts": "3b341c448a0020e59ddfabb5bc2910abba41d9cdddeaaee604418c7f2622429c",
+      "tests/launcher-shortcut-pause.test.ts": "a4c05683a6441e09e5f6ca188dbe08437a3b26f667e00be818ce7a454c191b37",
+      "tests/launcher-user-raycast-command-shortcuts.test.ts": "0b74c3c0b4d5475a04a4960d20ce759a6cb3563c4ebde96ff2a9382aab7e8687",
+      "tests/launcher-user-raycast-shortcut-recording-lifecycle.test.ts": "7bba7fdbc82e4b01586e70de07205bc84d549fde656058f63f56a17c9f410be3",
+      "tests/launcher-user-raycast-shortcut-recording.test.ts": "db747af01fc2408390322960951ee276b7335d45dbc48bcb1a616c9ea68afc55",
+      "tests/trusted-raycast-focus-proof-client.test.ts": "14964d4b2ea29cdc6a50e63bb1525754c067336c986aac1748ec32ba6e2e36cf",
+      "tests/user-raycast-command-shortcut-contract.test.ts": "22350940bad9f3530d2fe242834019632cc8fdf16dff28872c1c61328c45a3c1",
+      "tests/user-raycast-command-shortcut-edit-roundtrip.test.ts": "f39d61c5b8b94bc93fb99ac250784082967d95066fbf8ecf37a4d7fda34bfe7a",
+      "tests/user-raycast-command-shortcut-inputs.test.ts": "93d58108f09d9e3b447e206f6e183a120cde8f8e718e8ef09c561b858ffbb56d",
+      "tests/user-raycast-command-shortcut-ipc.test.ts": "e2cac01dc3230acd7e390b17d5641b598ad351c1eac83132d2c6f2a4b353f86d",
+      "tests/user-raycast-command-shortcut-key.test.ts": "7a545a2d1bfdf1926b5da00caa901dad9006b8f4f0541262cd3867a0cea12b8a",
+      "tests/user-raycast-command-shortcut-main.test.ts": "6a194919952f40494292eb46fc520c809406caa7ea889150abc8fd961b8a40f1",
+      "tests/user-raycast-command-shortcut-preload.test.ts": "71b0d96fddd0711d491764016784d288626950ca356d00235cfd163b6417260f",
+      "tests/user-raycast-command-shortcut-recording-contract.test.ts": "0c8c29e2d3bd42830745bba120439b555f65bad6eed10a25d0e780a4e2932bc3",
+      "tests/user-raycast-command-shortcut-recording-ipc.test.ts": "b22457ceedd2471aa4376b4eff4a2afe1fb9d5f7d67515a23d14fb1f4b5c9ffd",
+      "tests/user-raycast-command-shortcut-recording-preload.test.ts": "811f317682770377e97d72e65882e17d225021a83844d3aa7ce7c73b83ea62f5",
+      "tests/user-raycast-command-shortcut-recording-selection.test.ts": "b270a69ddc7a263bbdb72e8646ac924210af03812aae74260de6be3b17c9d7d7",
+      "tests/user-raycast-command-shortcut-recording-transport.test.ts": "e32d2d709814cf0c3159c9c11a5551eb53710e5010f0227483f30e9efd1a7e0c",
+      "tests/user-raycast-command-shortcut-recording-wiring.test.ts": "2a5cf6f73a4eafcc8e26cf8f920439a612d535a0dc89a6f48034e403192436c6",
+      "tests/user-raycast-command-shortcut-renderer.test.ts": "eed4913228cfc64f0d869b307ae86bf23bff439a9daae0cea274a3d887cd16ab",
+      "tests/user-raycast-command-shortcut-selection.test.ts": "62a32019ae513ccce635c648219a1c0f2efd1f0e20d8657664cce920c8b8e045",
+      "tests/user-raycast-command-shortcut-state.test.ts": "c15b8553306c2472f0cc020cd958f2618a792cb0b084fdc0e0d208c9e55a947f",
+      "tests/user-raycast-command-shortcut-targets.test.ts": "e382d68408e069f65ffd4b70e6d65be599f93be92fa9b2e12d35e172c6a6c7ba",
+      "tests/user-raycast-shortcut-availability.test.ts": "e5cb550341d16e704ef77a50ebb579d3280fb7f4d82e6ad15cf8f56be5550951",
+      "tests/user-raycast-shortcut-proof.test.ts": "38603c343c70c66917a07a8777d99f39f519928fbdcaa0c35b25c5dba21c3f8f",
+      "tests/user-raycast-shortcut-recording-renderer.test.ts": "497683cbd874cfbd0429f9ddee8267a972ee0cfeb071957dddbee750f4d89468"
+    },
+    "verification": {
+      "start": "2026-12-18T09:13:38+08:00",
+      "end": "2026-12-18T09:13:49+08:00",
+      "status": 0,
+      "logSha256": "8b653142d042425e78fda6e9fdf2531b8a6ea57dbc767d76269fcde21dd5ba02"
+    },
+    "verifiedRemoval": true
+  }
+}
