@@ -177,7 +177,6 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
           } catch (error) { failedButton(entry, error) }
         }
         for (let offset = 0; offset < buttons.length; offset += buttonsPerTurn) {
-          if (offset) await pause()
           if (!current()) return false
           const group = buttons.slice(offset, offset + buttonsPerTurn).filter(b => b.entry.restoring === generation)
           if (offset && !refreshGroup(group, recheck)) return false
@@ -185,6 +184,11 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
             if (!current()) return false
             if (entry.restoring !== generation) continue
             try { show(saved.button, openSaved(entry.target, saved)) } catch (error) { failedButton(entry, error) }
+          }
+          if (offset + buttonsPerTurn < buttons.length) {
+            // A native update can start another restore before there is a timer to wake.
+            if (!current()) return false
+            await pause()
           }
         }
         completed = current()

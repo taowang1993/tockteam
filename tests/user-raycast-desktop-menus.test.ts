@@ -901,6 +901,29 @@ for (const reason of ['close', 'session close', 'quit', 'supersede'] as const) t
   assert.deepEqual(view.errors, [])
 })
 
+test('a replacement started by the last native update in a group can restore every button', async t => {
+  const { first } = await tenInstalledMenus(t)
+  const started = Promise.withResolvers<void>()
+  let replacement: Promise<boolean> | undefined
+  const view = roster(first.catalog, {}, count => {
+    if (count !== 8) return
+    replacement = view.menus.restore()
+    started.resolve()
+  })
+  t.after(() => view.menus.close())
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const original = view.menus.restore()
+  await Promise.race([started.promise, original])
+  assert.ok(replacement)
+  await new Promise<void>(resolve => setImmediate(resolve))
+  assert.ok(view.natives.slice(0, 10).every(n => n.closes === 1), 'Retire old handles before the replacement scans the roster')
+  assert.equal(await original, false)
+  t.mock.timers.reset()
+  assert.equal(await replacement, true)
+  assert.deepEqual(view.natives.slice(10).map(n => n.snapshots.length), Array(10).fill(1))
+  assert.deepEqual(view.errors, [])
+})
+
 test('cold restore preserves live menu changes when cancelled between updates', async t => {
   const view = await pausedRestore(t)
   for (const i of [0, 8]) {
