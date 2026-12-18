@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, symlinkSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { canonicalSupportRoot } from '../src/user-raycast-owned-directory.ts'
 import { canRegisterMacCommandShortcut, createUserRaycastMacMenu } from '../src/user-raycast-mac-menu.ts'
 const { buildUserRaycastMacMenu, MAC_MENU_COMPILE_TIMEOUT_MS } = await import(new URL('../scripts/user-raycast-menu-build.mjs', import.meta.url).href)
 
@@ -23,10 +24,24 @@ test('the first-party universal bridge compiles in isolation and refuses to crea
     assert.deepEqual([binary.readUInt32BE(8), binary.readUInt32BE(28)].sort(), [0x1000007, 0x100000c])
     const bridge = createRequire(import.meta.url)(path) as {
       abiVersion: number
+      walkSavedMenuDirectory: (path: string) => Float64Array
       create: (callback: () => void) => unknown
       canRegisterCommandShortcut: (accelerator: string) => boolean
     }
     assert.equal(bridge.abiVersion, 6)
+    const state = join(realpathSync(root), 'Café 資料', 'state')
+    mkdirSync(state, { recursive: true })
+    const expected = canonicalSupportRoot(state).ancestors.flatMap(({ dev, ino }) => [dev, ino])
+    assert.equal(typeof bridge.walkSavedMenuDirectory, 'function')
+    const walk = bridge.walkSavedMenuDirectory
+    assert.deepEqual(walk(state), Float64Array.from(expected))
+    assert.deepEqual(canonicalSupportRoot(state, walk), canonicalSupportRoot(state))
+    const link = join(realpathSync(root), 'alias')
+    symlinkSync(realpathSync(root), link, 'dir')
+    for (const invalid of [link, join(link, 'Café 資料', 'state'), path, 'relative', state + '/..', state + '/.',
+      state + '/', state + '//foo', state + '\0unexpected', '/' + 'x'.repeat(1023)]) {
+      assert.throws(() => walk(invalid), Error)
+    }
     assert.equal(typeof bridge.canRegisterCommandShortcut, 'function')
     assert.throws(() => bridge.canRegisterCommandShortcut('Control+Shift+J'), /existing Desktop application/)
     assert.throws(() => bridge.create(() => { throw Error('No native interaction is permitted') }), /existing Desktop application/)

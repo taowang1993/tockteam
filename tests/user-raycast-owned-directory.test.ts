@@ -14,6 +14,32 @@ function fixture(t: TestContext) {
   return { root, parent, child }
 }
 
+test('a saved menu walk binds the final open to the observed leaf, even after a replacement', t => {
+  const { parent, child } = fixture(t)
+  const walk = (path: string) => {
+    const pairs = canonicalSupportRoot(path).ancestors.flatMap(entry => [entry.dev, entry.ino])
+    renameSync(child, join(parent, 'retired'))
+    mkdirSync(child)
+    return Float64Array.from(pairs)
+  }
+  assert.throws(() => canonicalSupportRoot(child, walk), /unchanged real directory/u)
+})
+
+test('a refused or malformed saved menu walk never falls back to unchecked output', t => {
+  const { child } = fixture(t)
+  const valid = Float64Array.from(canonicalSupportRoot(child).ancestors.flatMap(entry => [entry.dev, entry.ino]))
+  assert.deepEqual(canonicalSupportRoot(child, () => valid), canonicalSupportRoot(child))
+  assert.throws(() => canonicalSupportRoot(child, () => { throw new Error('refused') }), /refused/u)
+  for (const bad of [valid.subarray(2), valid.with(0, NaN), valid.with(1, -1), undefined, [...valid]]) {
+    assert.throws(() => canonicalSupportRoot(child, () => bad as Float64Array), /Invalid saved menu/u)
+  }
+})
+
+test('Mac temporary aliases retain their full dual-path checks', {skip: process.platform !== 'darwin'}, () => {
+  const refuse = (): never => { throw new Error('Native walker received a system alias') }
+  for (const alias of ['/tmp', '/var/tmp']) assert.deepEqual(canonicalSupportRoot(alias, refuse), canonicalSupportRoot(alias))
+})
+
 test('a canonical support walk observes each ordinary ancestor before and after opening it', t => {
   const { parent, child } = fixture(t)
   const original = fs.lstatSync

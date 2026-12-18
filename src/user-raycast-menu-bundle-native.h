@@ -11,6 +11,7 @@
 #include <atomic>
 #include <cerrno>
 #include <cstdint>
+#include <cstring>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -121,6 +122,56 @@ struct Descriptor {
     require(result == 0, "Checked file close failed");
   }
 };
+
+// Check the same prefixes as canonicalSupportRoot, in one call. Never reuse observations
+// across paths or reads. TypeScript still resolves the path and reopens the recorded leaf.
+napi_value walkDirectory(napi_env env, napi_callback_info info) {
+  try {
+    size_t argc = 2;
+    napi_value args[2];
+    check(napi_get_cb_info(env, info, &argc, args, nullptr, nullptr));
+    require(argc == 1, "Expected one saved menu directory");
+    const auto path = stringValue(env, args[0], 1023);
+    require(path.front() == '/' && path.find('\0') == std::string::npos, "Expected an absolute directory");
+
+    std::array<double, 2 * (1 + 64)> identities;
+    size_t used = 0;
+    auto inspect = [&](const std::string& prefix) {
+      require(used < identities.size(), "Too many directory components");
+      struct stat before, opened, after;
+      require(lstat(prefix.c_str(), &before) == 0 && S_ISDIR(before.st_mode), "Expected a real directory");
+      Descriptor dir{open(prefix.c_str(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)};
+      require(dir.fd >= 0 && fstat(dir.fd, &opened) == 0 && S_ISDIR(opened.st_mode)
+              && lstat(prefix.c_str(), &after) == 0 && S_ISDIR(after.st_mode)
+              && before.st_dev == opened.st_dev && before.st_ino == opened.st_ino
+              && after.st_dev == opened.st_dev && after.st_ino == opened.st_ino,
+              "Support directory changed during admission");
+      dir.finish();
+      identities[used++] = opened.st_dev;
+      identities[used++] = opened.st_ino;
+    };
+    inspect("/");
+    for (size_t start = 1; start < path.size();) {
+      const size_t end = path.find('/', start);
+      const auto part = path.substr(start, end - start);
+      require(!part.empty() && part != "." && part != ".." && end != path.size() - 1, "Invalid directory component");
+      inspect(path.substr(0, end));
+      if (end == std::string::npos) break;
+      start = end + 1;
+    }
+    void* bytes;
+    napi_value buffer, result;
+    check(napi_create_arraybuffer(env, used * sizeof(double), &bytes, &buffer));
+    std::memcpy(bytes, identities.data(), used * sizeof(double));
+    check(napi_create_typedarray(env, napi_float64_array, used, buffer, 0, &result));
+    return result;
+  } catch (const std::exception& error) {
+    bool pending = false;
+    napi_is_exception_pending(env, &pending);
+    if (!pending) napi_throw_error(env, nullptr, error.what());
+    return nullptr;
+  }
+}
 
 void readJob(Job& job, std::vector<unsigned char>& scratch) {
   CC_SHA256_CTX sha;
@@ -410,12 +461,14 @@ napi_value run(napi_env env, napi_callback_info info) {
 }  // namespace
 
 inline bool install(napi_env env, napi_value exports) {
-  napi_value plain, withRevision, withStart;
+  napi_value plain, withRevision, withStart, walk;
   return napi_create_function(env, "readSavedMenuBatch", NAPI_AUTO_LENGTH, run, nullptr, &plain) == napi_ok
     && napi_set_named_property(env, exports, "readSavedMenuBatch", plain) == napi_ok
     && napi_create_function(env, "readSavedMenuBatchWithRevisionCheck", NAPI_AUTO_LENGTH, run, &keepRevisionPlans, &withRevision) == napi_ok
     && napi_set_named_property(env, exports, "readSavedMenuBatchWithRevisionCheck", withRevision) == napi_ok
     && napi_create_function(env, "startSavedMenuBatch", NAPI_AUTO_LENGTH, run, &startWork, &withStart) == napi_ok
-    && napi_set_named_property(env, exports, "startSavedMenuBatch", withStart) == napi_ok;
+    && napi_set_named_property(env, exports, "startSavedMenuBatch", withStart) == napi_ok
+    && napi_create_function(env, "walkSavedMenuDirectory", NAPI_AUTO_LENGTH, walkDirectory, nullptr, &walk) == napi_ok
+    && napi_set_named_property(env, exports, "walkSavedMenuDirectory", walk) == napi_ok;
 }
 }  // namespace TockTeamSavedMenuBundle
