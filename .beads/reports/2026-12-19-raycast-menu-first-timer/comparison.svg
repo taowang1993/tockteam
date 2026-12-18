@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1136" height="655" viewBox="0 0 1136 655" role="img" aria-labelledby="title desc">
+<title id="title">Menu Restore With 64 Buttons</title>
+<desc id="desc">Longest Pause Overall for the 1 and 8 ms breaks changed by −9.1 and −17.5 milliseconds. Time to First Button After Validation for the 1 and 8 ms breaks changed by +12.5 and +19.1 milliseconds.</desc>
+<rect width="100%" height="100%" fill="#fbfcfd"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="20" y="505" width="1096" height="33" fill="#f1f5f7"/>
+<rect x="20" y="437" width="1096" height="33" fill="#f1f5f7"/>
+<rect x="20" y="369" width="1096" height="33" fill="#f1f5f7"/>
+<rect x="20" y="301" width="1096" height="33" fill="#f1f5f7"/>
+<rect x="20" y="233" width="1096" height="33" fill="#f1f5f7"/>
+<rect x="20" y="165" width="1096" height="33" fill="#f1f5f7"/>
+<text x="28" y="44" font-size="26" font-weight="700" fill="#173044" text-anchor="start">A Short Break Before the First Eight Buttons</text>
+<text x="28" y="74" font-size="16" font-weight="400" fill="#4b6170" text-anchor="start">Change from the current schedule in milliseconds. Negative values mean less time.</text>
+<circle cx="873" cy="41" r="5" fill="#046d68"/>
+<text x="887" y="47" font-size="15" font-weight="700" fill="#046d68" text-anchor="start">1 ms Break</text>
+<path d="M997 36l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="1011" y="47" font-size="15" font-weight="700" fill="#7052af" text-anchor="start">8 ms Break</text>
+<text x="28" y="125" font-size="16" font-weight="700" fill="#173044" text-anchor="start">Set</text>
+<text x="42" y="187" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">1</text>
+<text x="42" y="221" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">2</text>
+<text x="42" y="255" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">3</text>
+<text x="42" y="289" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">4</text>
+<text x="42" y="323" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">5</text>
+<text x="42" y="357" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">6</text>
+<text x="42" y="391" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">7</text>
+<text x="42" y="425" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">8</text>
+<text x="42" y="459" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">9</text>
+<text x="42" y="493" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">10</text>
+<text x="42" y="527" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">11</text>
+<text x="42" y="561" font-size="15" font-weight="400" fill="#4b6170" text-anchor="middle">12</text>
+<path d="M20 579 L1116 579" stroke="#b4c3cf" stroke-width="1.5"/>
+<text x="28" y="611" font-size="16" font-weight="700" fill="#173044" text-anchor="start">Median</text>
+<text x="113" y="125" font-size="18" font-weight="700" fill="#173044" text-anchor="start">Longest Pause Overall</text>
+<text x="113" y="153" font-size="14" font-weight="400" fill="#4b6170" text-anchor="middle">−45</text>
+<path d="M113 165 L113 572" stroke="#dfe6eb" stroke-width="1"/>
+<text x="179" y="153" font-size="14" font-weight="400" fill="#4b6170" text-anchor="middle">−30</text>
+<path d="M179 165 L179 572" stroke="#dfe6eb" stroke-width="1"/>
+<text x="245" y="153" font-size="14" font-weight="400" fill="#4b6170" text-anchor="middle">−15</text>
+<path d="M245 165 L245 572" stroke="#dfe6eb" stroke-width="1"/>
+<text x="311" y="153" font-size="14" font-weight="400" fill="#4b6170" text-anchor="middle">0</text>
+<path d="M311 165 L311 572" stroke="#8299aa" stroke-width="1.5"/>
+<text x="377" y="153" font-size="14" font-weight="400" fill="#4b6170" text-anchor="middle">+15</text>
+<path d="M377 165 L377 572" stroke="#dfe6eb" stroke-width="1"/>
+<text x="443" y="153" font-size="14" font-weight="400" fill="#4b6170" text-anchor="middle">+30</text>
+<path d="M443 165 L443 572" stroke="#dfe6eb" stroke-width="1"/>
+<text x="516" y="153" font-size="14" font-weight="700" fill="#046d68" text-anchor="end">1 ms</text>
+<text x="576" y="153" font-size="14" font-weight="700" fill="#7052af" text-anchor="end">8 ms</text>
+<path d="M296.2 179 L218.7 185" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="296.2" cy="179" r="5" fill="#046d68"/>
+<path d="M218.7 180l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="516" y="187" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">−3.4</text>
+<text x="576" y="187" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">−21.0</text>
+<path d="M278.9 213 L183.3 219" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="278.9" cy="213" r="5" fill="#046d68"/>
+<path d="M183.3 214l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="516" y="221" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">−7.3</text>
+<text x="576" y="221" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">−29.0</text>
+<path d="M243.6 247 L288.3 253" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="243.6" cy="247" r="5" fill="#046d68"/>
+<path d="M288.3 248l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="516" y="255" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">−15.3</text>
+<text x="576" y="255" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">−5.1</text>
+<path d="M195.9 281 L193.2 287" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="195.9" cy="281" r="5" fill="#046d68"/>
+<path d="M193.2 282l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="516" y="289" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">−26.2</text>
+<text x="576" y="289" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">−26.8</text>
+<path d="M218.2 315 L282 321" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="218.2" cy="315" r="5" fill="#046d68"/>
+<path d="M282 316l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="516" y="323" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">−21.1</text>
+<text x="576" y="323" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">−6.6</text>
+<path d="M362.5 349 L292.4 355" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="362.5" cy="349" r="5" fill="#046d68"/>
+<path d="M292.4 350l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="516" y="357" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">+11.7</text>
+<text x="576" y="357" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">−4.2</text>
+<path d="M262.6 383 L265.4 389" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="262.6" cy="383" r="5" fill="#046d68"/>
+<path d="M265.4 384l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="516" y="391" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">−11.0</text>
+<text x="576" y="391" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">−10.4</text>
+<path d="M396.3 417 L416.1 423" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="396.3" cy="417" r="5" fill="#046d68"/>
+<path d="M416.1 418l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="516" y="425" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">+19.4</text>
+<text x="576" y="425" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">+23.9</text>
+<path d="M285.8 451 L225.8 457" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="285.8" cy="451" r="5" fill="#046d68"/>
+<path d="M225.8 452l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="516" y="459" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">−5.7</text>
+<text x="576" y="459" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">−19.4</text>
+<path d="M296.9 485 L241.9 491" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="296.9" cy="485" r="5" fill="#046d68"/>
+<path d="M241.9 486l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="516" y="493" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">−3.2</text>
+<text x="576" y="493" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">−15.7</text>
+<path d="M259.9 519 L188 525" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="259.9" cy="519" r="5" fill="#046d68"/>
+<path d="M188 520l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="516" y="527" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">−11.6</text>
+<text x="576" y="527" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">−28.0</text>
+<path d="M123.4 553 L156.5 559" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="123.4" cy="553" r="5" fill="#046d68"/>
+<path d="M156.5 554l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="516" y="561" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">−42.6</text>
+<text x="576" y="561" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">−35.1</text>
+<path d="M270.7 602 L233.9 608" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="270.7" cy="602" r="5" fill="#046d68"/>
+<path d="M233.9 603l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="516" y="610" font-size="15" font-weight="700" fill="#046d68" text-anchor="end">−9.1</text>
+<text x="576" y="610" font-size="15" font-weight="700" fill="#7052af" text-anchor="end">−17.5</text>
+<text x="623" y="125" font-size="18" font-weight="700" fill="#173044" text-anchor="start">Time to First Button After Validation</text>
+<text x="623" y="153" font-size="14" font-weight="400" fill="#4b6170" text-anchor="middle">0</text>
+<path d="M623 165 L623 572" stroke="#8299aa" stroke-width="1.5"/>
+<text x="689" y="153" font-size="14" font-weight="400" fill="#4b6170" text-anchor="middle">+5</text>
+<path d="M689 165 L689 572" stroke="#dfe6eb" stroke-width="1"/>
+<text x="755" y="153" font-size="14" font-weight="400" fill="#4b6170" text-anchor="middle">+10</text>
+<path d="M755 165 L755 572" stroke="#dfe6eb" stroke-width="1"/>
+<text x="821" y="153" font-size="14" font-weight="400" fill="#4b6170" text-anchor="middle">+15</text>
+<path d="M821 165 L821 572" stroke="#dfe6eb" stroke-width="1"/>
+<text x="887" y="153" font-size="14" font-weight="400" fill="#4b6170" text-anchor="middle">+20</text>
+<path d="M887 165 L887 572" stroke="#dfe6eb" stroke-width="1"/>
+<text x="953" y="153" font-size="14" font-weight="400" fill="#4b6170" text-anchor="middle">+25</text>
+<path d="M953 165 L953 572" stroke="#dfe6eb" stroke-width="1"/>
+<text x="1026" y="153" font-size="14" font-weight="700" fill="#046d68" text-anchor="end">1 ms</text>
+<text x="1086" y="153" font-size="14" font-weight="700" fill="#7052af" text-anchor="end">8 ms</text>
+<path d="M788.3 179 L871.8 185" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="788.3" cy="179" r="5" fill="#046d68"/>
+<path d="M871.8 180l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="1026" y="187" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">+12.5</text>
+<text x="1086" y="187" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">+18.8</text>
+<path d="M794.9 213 L875.3 219" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="794.9" cy="213" r="5" fill="#046d68"/>
+<path d="M875.3 214l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="1026" y="221" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">+13.0</text>
+<text x="1086" y="221" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">+19.1</text>
+<path d="M798.3 247 L864.8 253" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="798.3" cy="247" r="5" fill="#046d68"/>
+<path d="M864.8 248l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="1026" y="255" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">+13.3</text>
+<text x="1086" y="255" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">+18.3</text>
+<path d="M788.1 281 L879.4 287" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="788.1" cy="281" r="5" fill="#046d68"/>
+<path d="M879.4 282l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="1026" y="289" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">+12.5</text>
+<text x="1086" y="289" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">+19.4</text>
+<path d="M759.7 315 L915.2 321" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="759.7" cy="315" r="5" fill="#046d68"/>
+<path d="M915.2 316l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="1026" y="323" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">+10.4</text>
+<text x="1086" y="323" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">+22.1</text>
+<path d="M779.1 349 L874.2 355" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="779.1" cy="349" r="5" fill="#046d68"/>
+<path d="M874.2 350l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="1026" y="357" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">+11.8</text>
+<text x="1086" y="357" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">+19.0</text>
+<path d="M782.6 383 L867.4 389" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="782.6" cy="383" r="5" fill="#046d68"/>
+<path d="M867.4 384l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="1026" y="391" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">+12.1</text>
+<text x="1086" y="391" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">+18.5</text>
+<path d="M861.5 417 L887.8 423" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="861.5" cy="417" r="5" fill="#046d68"/>
+<path d="M887.8 418l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="1026" y="425" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">+18.1</text>
+<text x="1086" y="425" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">+20.1</text>
+<path d="M783.8 451 L865.1 457" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="783.8" cy="451" r="5" fill="#046d68"/>
+<path d="M865.1 452l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="1026" y="459" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">+12.2</text>
+<text x="1086" y="459" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">+18.3</text>
+<path d="M795.2 485 L881.7 491" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="795.2" cy="485" r="5" fill="#046d68"/>
+<path d="M881.7 486l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="1026" y="493" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">+13.0</text>
+<text x="1086" y="493" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">+19.6</text>
+<path d="M806 519 L858.2 525" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="806" cy="519" r="5" fill="#046d68"/>
+<path d="M858.2 520l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="1026" y="527" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">+13.9</text>
+<text x="1086" y="527" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">+17.8</text>
+<path d="M786.9 553 L881.5 559" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="786.9" cy="553" r="5" fill="#046d68"/>
+<path d="M881.5 554l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="1026" y="561" font-size="15" font-weight="400" fill="#046d68" text-anchor="end">+12.4</text>
+<text x="1086" y="561" font-size="15" font-weight="400" fill="#7052af" text-anchor="end">+19.6</text>
+<path d="M788.2 602 L874.8 608" stroke="#8498a4" stroke-width="1.5"/>
+<circle cx="788.2" cy="602" r="5" fill="#046d68"/>
+<path d="M874.8 603l5 5 -5 5 -5 -5z" fill="#7052af"/>
+<text x="1026" y="610" font-size="15" font-weight="700" fill="#046d68" text-anchor="end">+12.5</text>
+<text x="1086" y="610" font-size="15" font-weight="700" fill="#7052af" text-anchor="end">+19.1</text>
+<text x="28" y="639" font-size="14" font-weight="400" fill="#4b6170" text-anchor="start">Each set used all three schedules in a balanced order. Both charts show the same 12 sets. Horizontal scales differ.</text>
+</g>
+</svg>
