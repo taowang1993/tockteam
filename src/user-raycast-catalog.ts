@@ -3,7 +3,7 @@ import { lstatSync, mkdirSync, opendirSync, readdirSync, renameSync, rmdirSync, 
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { atomicWrite } from './launcher-persistence.ts'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
-import { USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT, type UserRaycastSavedMenuBatchReader } from './user-raycast-bundle-files.ts'
+import { USER_RAYCAST_SAVED_MENU_BATCH_LIMIT, USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT, type UserRaycastSavedMenuBatchReader } from './user-raycast-bundle-files.ts'
 import { isUserRaycastCreatorName } from './user-raycast-environment.ts'
 import { UserRaycastInstall, type UserRaycastCandidate, type UserRaycastInstalledInventory, type UserRaycastInstallIdentity, type UserRaycastInventoryOptions, type UserRaycastSavedMenuSnapshot } from './user-raycast-install.ts'
 import { canonicalSupportRoot, directoryIdentity, sameDirectory } from './user-raycast-owned-directory.ts'
@@ -204,6 +204,9 @@ export class UserRaycastInstallCatalog {
   }
   /** Capture ownership before starting private byte reads; validate it again only after joining. */
   prepareFinalSavedMenuSnapshots(ids: readonly string[], readBatch: UserRaycastSavedMenuBatchReader, isCurrent: () => boolean) {
+    return this.prepareMenuScan(ids, readBatch, isCurrent)
+  }
+  private prepareMenuScan(ids: readonly string[], readBatch: UserRaycastSavedMenuBatchReader, isCurrent: () => boolean) {
     const admission = this.savedMenuReadAdmission(ids)
     const prepared = UserRaycastInstall.prepareSavedMenuSnapshots(admission.installs, readBatch, isCurrent)
     const bind = (finish: () => readonly (UserRaycastSavedMenuSnapshot | undefined)[]) =>
@@ -257,10 +260,36 @@ export class UserRaycastInstallCatalog {
       if (entry.inventory || entry.recoveryAvailable) yield entry
     }
   }
+  private *savedMenuIds(): Generator<string> {
+    for (const id of this.entryIds()) {
+      if (this.installation(id).mayHaveSavedMenuState()) yield id
+    }
+  }
+  /** Bound retained icons and the synchronous checks between discovery yields to one native group. */
+  *savedMenuDiscoveryGroups(): Generator<readonly string[]> {
+    let ids: string[] = []
+    for (const id of this.savedMenuIds()) {
+      // The optional legacy root is outside the keyed catalog. An absent root
+      // must not take a worker slot and leave the last installation reading alone.
+      if (id === 'legacy') { yield [id]; continue }
+      ids.push(id)
+      if (ids.length === USER_RAYCAST_SAVED_MENU_BATCH_LIMIT) { yield ids; ids = [] }
+    }
+    if (ids.length) yield ids
+  }
+  async discoverSavedMenuGroup(ids: readonly string[], readBatch: UserRaycastSavedMenuBatchReader, isCurrent: () => boolean) {
+    if (ids.length > USER_RAYCAST_SAVED_MENU_BATCH_LIMIT) throw new Error('Too many saved menu discovery entries')
+    const finish = await this.prepareMenuScan(ids, readBatch, isCurrent)
+    const entries: SavedMenuEntry[] = []
+    if (isCurrent()) finish((id, snapshot) => {
+      if (snapshot) entries.push({ id, snapshot })
+      return true
+    })
+    return entries
+  }
   /** Preserve discovery boundaries for current snapshots and recoverable installations. */
   *iterateSavedMenuSnapshots(): Generator<SavedMenuEntry> {
-    for (const id of this.entryIds()) {
-      if (!this.installation(id).mayHaveSavedMenuState()) continue
+    for (const id of this.savedMenuIds()) {
       const snapshot = this.savedMenuSnapshot(id)
       if (snapshot || this.installation(id).status().hasPrevious) yield Object.freeze({ id, ...(snapshot ? { snapshot } : {}) })
     }

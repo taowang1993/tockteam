@@ -9,7 +9,7 @@ const MAX_FILES = 128
 // Every file can have a distinct path at the depth limit.
 export const USER_RAYCAST_BUNDLE_LIMITS = Object.freeze({ files: MAX_FILES, entries: MAX_FILES * 9, bytes: 16 * 1024 * 1024 })
 export const USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT = 64
-const nativeBatchLimit = 8
+export const USER_RAYCAST_SAVED_MENU_BATCH_LIMIT = 8
 const selectionLimit = 4096
 const chunkLimit = 256 * 1024
 const manifestLimit = 128n * 1024n
@@ -268,9 +268,9 @@ export function readSavedMenuBundles(directories: readonly (string | undefined)[
     if (ready) read.push(...finishBundleGroup(ready.group, ready.finish))
   }
   try {
-    for (let offset = 0; offset < directories.length; offset += nativeBatchLimit) {
+    for (let offset = 0; offset < directories.length; offset += USER_RAYCAST_SAVED_MENU_BATCH_LIMIT) {
       // Plan one batch while the prior group reads. Join it before starting another.
-      const group = planBundleGroup(directories.slice(offset, offset + nativeBatchLimit))
+      const group = planBundleGroup(directories.slice(offset, offset + USER_RAYCAST_SAVED_MENU_BATCH_LIMIT))
       joinPending()
       let batch: NativeBatch
       try { if (group.jobs.length > 1) batch = readBatch(group.jobs) }
@@ -346,8 +346,8 @@ export function prepareSavedMenuBundles(
     try {
       while (offset < directories.length && current()) {
         // Keep the existing one-group read/planning overlap and its eight-job bound.
-        const group = planBundleGroup(directories.slice(offset, offset + nativeBatchLimit))
-        offset += nativeBatchLimit
+        const group = planBundleGroup(directories.slice(offset, offset + USER_RAYCAST_SAVED_MENU_BATCH_LIMIT))
+        offset += USER_RAYCAST_SAVED_MENU_BATCH_LIMIT
         const joined = joinPending()
         if (joined) return joined.then(() => { start(group); return advance() })
         start(group)

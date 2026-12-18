@@ -13,6 +13,7 @@ const limit = USER_RAYCAST_SAVED_MENU_RESTORE_LIMIT
 /** Desktop-only native custody. Cold buttons contain no session, revision or callback handles. */
 export function createUserRaycastDesktopMenus(options: Readonly<{
   catalog: UserRaycastInstallCatalog
+  readDiscoveryBatch?: UserRaycastSavedMenuBatchReader
   readSavedMenuBatch?: UserRaycastSavedMenuBatchReader
   createNative: MenuOptions['createNative']
   icon: (bytes: Buffer) => Buffer
@@ -24,6 +25,23 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
   const entries = new Set<Entry>()
   let restoration = 0
   let pendingRead: Promise<void> | undefined
+  // Discovery and final authentication share one worker slot, even across superseding restores.
+  const trackRead = async <T>(read: Promise<T>): Promise<T> => {
+    const draining = read.then(() => {}, () => {})
+    pendingRead = draining
+    try { return await read }
+    finally { if (pendingRead === draining) pendingRead = undefined }
+  }
+  async function* discover(current: () => boolean) {
+    if (!options.readDiscoveryBatch) { yield* options.catalog.iterateSavedMenuSnapshots(); return }
+    for (const ids of options.catalog.savedMenuDiscoveryGroups()) {
+      if (pendingRead) await pendingRead
+      if (!current()) return
+      const group = await trackRead(options.catalog.discoverSavedMenuGroup(ids, options.readDiscoveryBatch, current))
+      if (!current()) return
+      yield* group
+    }
+  }
   const matches = (entry: Entry, target: UserRaycastMenuCommand) => entry.target.install.sameInstallation(target.install)
     && entry.target.command === target.command && entry.target.digest === target.digest
   const create = (target: UserRaycastMenuCommand, saved?: UserRaycastSavedMenu, preparedIcon?: Buffer): Entry => {
@@ -46,7 +64,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
       // Keep the entire authenticated batch private until discovery has finished.
       await new Promise<void>(resolve => setImmediate(resolve))
       if (!current()) return false
-      for (const item of options.catalog.iterateSavedMenuSnapshots()) {
+      for await (const item of discover(current)) {
         if (!current()) return false
         if (item.snapshot?.enabled && item.snapshot.candidate.extensionId !== 'color-picker') try {
           if (item.snapshot.error) throw item.snapshot.error
@@ -65,6 +83,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
         await new Promise<void>(resolve => setImmediate(resolve))
         if (!current()) return false
       }
+      if (!current()) return false
       // Only button-bearing targets need a second fresh byte read. Native workers
       // may yield while those bytes stay private. Final admission and publication never yield.
       const byInstallation = new Map<string, typeof prepared>()
@@ -91,14 +110,7 @@ export function createUserRaycastDesktopMenus(options: Readonly<{
         // A superseding restore drains the prior native group before acquiring its slot.
         if (pendingRead) { await pendingRead; if (!current()) return false }
         const prepared = options.catalog.prepareFinalSavedMenuSnapshots([...byInstallation.keys()], options.readSavedMenuBatch, current)
-        let finish: Awaited<typeof prepared>
-        if (typeof prepared === 'function') finish = prepared
-        else {
-          const draining = prepared.then(() => {}, () => {})
-          pendingRead = draining
-          try { finish = await prepared }
-          finally { if (pendingRead === draining) pendingRead = undefined }
-        }
+        const finish = typeof prepared === 'function' ? prepared : await trackRead(prepared)
         if (!current()) return false
         valid = finish(visit)
       } else valid = options.catalog.visitFinalSavedMenuSnapshots([...byInstallation.keys()], visit)

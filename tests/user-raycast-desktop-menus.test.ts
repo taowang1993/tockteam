@@ -502,6 +502,117 @@ function waitingBatch(outputs: SavedMenuBatchOutputs, onJoin: () => void = () =>
   return { finish, release: () => { ready = true } }
 }
 
+test('cooperative discovery lets Desktop work before a separate fresh, same-turn publication', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved First' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-discovery-second', 'Second')
+  const events: string[] = []
+  const bundles = [first, second]
+  let published: number | undefined
+  const view = roster(first.catalog, {
+    readDiscoveryBatch(jobs) {
+      const pending = waitingBatch(verifiedBatchOutputs(jobs, bundles, () => {
+        events.push('Discovery Rechecked')
+        return jobs.map(() => true)
+      }))
+      setImmediate(() => {
+        events.push('Desktop Heartbeat')
+        assert.equal(view.natives.length, 0)
+        pending.release()
+      })
+      return pending.finish
+    },
+    readSavedMenuBatch(jobs) {
+      events.push('Fresh Read')
+      first.install.updateMenuButton('menu-fixture', 'run', first.candidate.digest,
+        { arguments: { query: 'Saved query 李' } }, button('Latest Button'))
+      return verifiedBatchOutputs(jobs, bundles, () => {
+        events.push('Final Recheck')
+        queueMicrotask(() => { published = view.natives.length })
+        return jobs.map(() => true)
+      })
+    },
+  })
+  t.after(() => view.menus.close())
+  assert.equal(await view.menus.restore(), true)
+  assert.deepEqual(events, ['Desktop Heartbeat', 'Discovery Rechecked', 'Fresh Read', 'Final Recheck'])
+  assert.equal(published, 2)
+  assert.deepEqual(view.natives.map(item => item.snapshots.at(-1)?.title).sort(), ['Latest Button', 'Saved Second'])
+  assert.deepEqual([view.errors, view.opens, view.sends], [[], [], []])
+})
+
+test('cooperative discovery drains a cancelled group before a replacement can publish', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved First' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-discovery-drain', 'Second')
+  const events: string[] = []
+  const started = Promise.withResolvers<void>()
+  let release!: () => void
+  const view = roster(first.catalog, {
+    readDiscoveryBatch(jobs) {
+      const outputs = jobs.map(job => batchOutput(job, [first, second]))
+      if (events.length) { events.push('Replacement'); return outputs }
+      const pending = waitingBatch(outputs, () => events.push('Joined'))
+      release = pending.release
+      events.push('Started')
+      started.resolve()
+      return pending.finish
+    },
+    readSavedMenuBatch(jobs) {
+      events.push('Final Read')
+      return jobs.map(job => batchOutput(job, [first, second]))
+    },
+  })
+  t.after(() => { release?.(); view.menus.close() })
+  const retired = view.menus.restore()
+  await started.promise
+  view.menus.close()
+  const replacement = view.menus.restore()
+  await new Promise<void>(resolve => setImmediate(resolve))
+  assert.deepEqual(events, ['Started'])
+  assert.equal(view.natives.length, 0)
+  release()
+  assert.deepEqual(await Promise.all([retired, replacement]), [false, true])
+  assert.deepEqual(events, ['Started', 'Joined', 'Replacement', 'Final Read'])
+  assert.equal(view.natives.length, 2)
+  assert.deepEqual(view.errors, [])
+})
+
+test('cooperative discovery rechecks ownership and skips a disabled installation', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved First' })
+  const second = await addInstalled(first.catalog, first.root, 'menu-discovery-disable', 'Second')
+  const view = roster(first.catalog, { readDiscoveryBatch(jobs) {
+    const pending = waitingBatch(jobs.map(job => batchOutput(job, [first, second])))
+    setImmediate(() => { first.install.disable(); pending.release() })
+    return pending.finish
+  } })
+  t.after(() => view.menus.close())
+  assert.equal(await view.menus.restore(), true)
+  assert.deepEqual(view.natives.map(item => item.snapshots.at(-1)?.title), ['Saved Second'])
+  assert.deepEqual(view.errors, [])
+})
+
+test('cooperative discovery bounds each group and publishes nothing on a late refusal', async t => {
+  const first = await installed(t, { buttonTitle: 'Saved First' })
+  const bundles: Awaited<ReturnType<typeof addInstalled>>[] = [first]
+  for (let i = 1; i < 10; i++) bundles.push(await addInstalled(first.catalog, first.root, 'scan-' + i, 'Menu ' + i))
+  const groups: number[] = [], final: number[] = []
+  const view = roster(first.catalog, {
+    readDiscoveryBatch(jobs) {
+      groups.push(jobs.length)
+      return jobs.map(job => batchOutput(job, bundles))
+    },
+    readSavedMenuBatch(jobs) {
+      final.push(jobs.length)
+      const valid = final.length === 1
+      return verifiedBatchOutputs(jobs, bundles, () => jobs.map(() => valid))
+    },
+  })
+  t.after(() => view.menus.close())
+  assert.equal(await view.menus.restore(), false)
+  assert.deepEqual(groups, [8, 2])
+  assert.deepEqual(final, [8, 2])
+  assert.deepEqual([view.natives, view.errors, view.opens, view.sends], [[], [], [], []])
+})
+
 test('saved menu restoration keeps Desktop responsive while native file reads are pending', async t => {
   const first = await installed(t, { buttonTitle: 'Saved Pending One' })
   const second = await addInstalled(first.catalog, first.root, 'menu-pending-second', 'Pending Two')

@@ -2751,9 +2751,11 @@ function initializeLauncher(): void {
     })
     userRaycastRegistry = new UserRaycastRegistry(join(app.getPath('userData'), 'launcher', 'user-raycast-source'))
     const menuNativePath = join(trustedCandidateRoot, 'user-raycast', 'menu-native.node')
+    const readMacMenus = readUserRaycastMacMenuBatch.bind(null, menuNativePath)
     userRaycastDesktopMenu = createUserRaycastDesktopMenus({
       catalog: userRaycastCatalog,
-      readSavedMenuBatch: jobs => process.platform === 'darwin' ? readUserRaycastMacMenuBatch(menuNativePath, jobs) : undefined,
+      ...(process.platform === 'darwin' ? { readDiscoveryBatch: readMacMenus } : {}),
+      readSavedMenuBatch: jobs => process.platform === 'darwin' ? readMacMenus(jobs) : undefined,
       createNative: (click, tracking) => createUserRaycastMacMenu(menuNativePath, click, tracking),
       icon: bytes => {
         const image = nativeImage.createFromBuffer(bytes).resize({ width: 36, height: 36 })
