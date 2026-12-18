@@ -1,0 +1,1306 @@
+{
+  "source": "51aabf64a345a089492a7e46d2db64b15ae8a3fc",
+  "checkedAt": "2026-12-18T10:41:59+08:00",
+  "node": "v24.20.0",
+  "runtimes": {
+    "node-runtime/bin/node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "dsh-runtime/package.json": "4404688d5b8230457b18bf37f71f5915f6fe96ba9214215afae45e52a54abd0b",
+    "dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js": "376823a627cca98ac0db282db1167bb9624432ca1e32b59bddb12d92eb0e5761"
+  },
+  "build": [
+    {
+      "label": "types",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "started": "2026-12-18T10:27:35+08:00",
+      "finished": "2026-12-18T10:27:45+08:00",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    {
+      "label": "build-a",
+      "command": [
+        "node",
+        "scripts/build.mjs"
+      ],
+      "started": "2026-12-18T10:27:45+08:00",
+      "finished": "2026-12-18T10:27:58+08:00",
+      "logSha256": "a7a9b82318d3ef6c91e13123ffe431143eddcd034d23d271318ca0f72256793c",
+      "exitCode": 0
+    },
+    {
+      "label": "build-b",
+      "command": [
+        "node",
+        "scripts/build.mjs"
+      ],
+      "started": "2026-12-18T10:27:58+08:00",
+      "finished": "2026-12-18T10:28:10+08:00",
+      "logSha256": "d07ec5165bf6ad089582821627170c9ff953a79f66602be528df20c774a75bde",
+      "exitCode": 0
+    }
+  ],
+  "identicalBuilds": true,
+  "outputs": 208,
+  "buildListSha256": "74e7f01ccebe10b7f87dab1200abfece02e70781e034624a15a4cd71bba01d07",
+  "tests": 7334,
+  "broadCases": 7224,
+  "initial": {
+    "tests": 7224,
+    "pass": 7177,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 47,
+    "todo": 0
+  },
+  "extraMacPasses": 39,
+  "unresolvedBroadCases": 0,
+  "previous": {
+    "directory": "../2026-12-18-raycast-overnight",
+    "files": {
+      "compatibility.json": "2eff3faf9fe1314b684eb69f16c49e5df3c314569b6ac528252e8b02ce706bee",
+      "checks.json": "fe31dace52e9b465324716b550e7a7ab5f3064314887855f6cbb6eef9a9257f3",
+      "ledger.json": "686eee4c8216185beb82844557324cac197ad7edb2485597d8ab27c364364ffb",
+      "follow-up.json": "dd0df13acc32c3b974a12796ad8b4f571989938780e04e2a0563cdfa5a546f8f"
+    },
+    "usage": "Match each run name to the command and configuration in checks.json unless an override is included here. Apply changed test hashes to testFiles. Apply relocated line numbers and updated test positions to compatibility.json using reference IDs and test titles."
+  },
+  "changedTestHashes": {
+    "tests/user-raycast-desktop-menus.test.ts": "94aa586b96b56d5fa02e078b32c2e6ceeae81eb6143d341ba5eed7686c5dc0ca"
+  },
+  "testFiles": 949,
+  "separateFromBroad": [
+    "tests/tocktutor-graph-validation-contrast.test.ts",
+    "tests/trusted-raycast-native-effects.test.ts",
+    "tests/user-raycast-menu-build.test.ts"
+  ],
+  "runs": [
+    {
+      "name": "js",
+      "started": "2026-12-18T10:28:10+08:00",
+      "finished": "2026-12-18T10:28:17+08:00",
+      "exitCode": 0,
+      "tapSha256": "e83f5d57f316efc8faa8b8bb8696ae01ecd1f19dcb9b498a907ed39c1ac9246f",
+      "results": {
+        "tests": 179,
+        "pass": 179,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "ts01",
+      "started": "2026-12-18T10:28:17+08:00",
+      "finished": "2026-12-18T10:28:29+08:00",
+      "exitCode": 0,
+      "tapSha256": "a7f88b40dafbd1c03efae659511b79a8945de8336d17b6d7296fa929ba3851cf",
+      "results": {
+        "tests": 640,
+        "pass": 639,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "ts02",
+      "started": "2026-12-18T10:28:29+08:00",
+      "finished": "2026-12-18T10:28:47+08:00",
+      "exitCode": 0,
+      "tapSha256": "479f05cd8b563db500444cd1924112542e8cf7d2578f07c5af491fd24ad1f382",
+      "results": {
+        "tests": 510,
+        "pass": 503,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 7,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "ts03",
+      "started": "2026-12-18T10:28:47+08:00",
+      "finished": "2026-12-18T10:29:48+08:00",
+      "exitCode": 0,
+      "tapSha256": "1a14b9409550e03c817b40011a67dae42096d2d6a94354b55b4d7950cfae350a",
+      "results": {
+        "tests": 694,
+        "pass": 693,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "ts04",
+      "started": "2026-12-18T10:29:48+08:00",
+      "finished": "2026-12-18T10:30:06+08:00",
+      "exitCode": 0,
+      "tapSha256": "09efa3a318a35b0a85840128e269d86847fe298a15bb8f6aeefcfa05ac88f96a",
+      "results": {
+        "tests": 400,
+        "pass": 395,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 5,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "ts05",
+      "started": "2026-12-18T10:30:06+08:00",
+      "finished": "2026-12-18T10:31:06+08:00",
+      "exitCode": 0,
+      "tapSha256": "cfabe35c58fc621f2cb7cf3ac6c2a20cf2b67e52bb1cfcb23e8b43e24427de52",
+      "results": {
+        "tests": 727,
+        "pass": 723,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 4,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "ts06",
+      "started": "2026-12-18T10:31:06+08:00",
+      "finished": "2026-12-18T10:32:14+08:00",
+      "exitCode": 0,
+      "tapSha256": "acad20ff9d7241a4e8fc4fcf38fd29d520c173402bbf070520d688ae559e22a1",
+      "results": {
+        "tests": 571,
+        "pass": 571,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "ts07",
+      "started": "2026-12-18T10:32:14+08:00",
+      "finished": "2026-12-18T10:33:36+08:00",
+      "exitCode": 0,
+      "tapSha256": "fdb83debc0f6b223b6169eb18babd550c215aa16d388164b721f1a3827df840f",
+      "results": {
+        "tests": 561,
+        "pass": 561,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "ts08",
+      "started": "2026-12-18T10:33:36+08:00",
+      "finished": "2026-12-18T10:36:02+08:00",
+      "exitCode": 0,
+      "tapSha256": "32178215e5827b6c8b2c8fccbff3599964e34f9f026f9bdfb6bf398e14de47a4",
+      "results": {
+        "tests": 633,
+        "pass": 633,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "ts09",
+      "started": "2026-12-18T10:36:02+08:00",
+      "finished": "2026-12-18T10:36:55+08:00",
+      "exitCode": 0,
+      "tapSha256": "5a789fc6931e6b0fb6884af6bbc9f4ea82a62238e59214b513adc6338bdd62b5",
+      "results": {
+        "tests": 518,
+        "pass": 509,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 9,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "ts10",
+      "started": "2026-12-18T10:37:34+08:00",
+      "finished": "2026-12-18T10:38:34+08:00",
+      "exitCode": 0,
+      "tapSha256": "d26f690fca54739488e6672ffa0bc5bff25663afbbaa5fe0b239d23ec57e18b6",
+      "results": {
+        "tests": 469,
+        "pass": 468,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "ts11",
+      "started": "2026-12-18T10:38:34+08:00",
+      "finished": "2026-12-18T10:39:18+08:00",
+      "exitCode": 0,
+      "tapSha256": "b733f248c4e65f6201d84bc7ed1ff5d5971cb443fdd26e5843c17a79a5f4ebfe",
+      "results": {
+        "tests": 565,
+        "pass": 558,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 7,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "ts12",
+      "started": "2026-12-18T10:39:18+08:00",
+      "finished": "2026-12-18T10:40:48+08:00",
+      "exitCode": 0,
+      "tapSha256": "ff5d8034081327bfacfe221c98f5c9fc2a857310dbad0edcc277b70281feb302",
+      "results": {
+        "tests": 336,
+        "pass": 326,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 10,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "ts13",
+      "started": "2026-12-18T10:40:48+08:00",
+      "finished": "2026-12-18T10:41:52+08:00",
+      "exitCode": 0,
+      "tapSha256": "a26d8ec66c15c51764095e185bd46e18ad930890d3458667a207df61f32f2c94",
+      "results": {
+        "tests": 382,
+        "pass": 380,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "ts14",
+      "started": "2026-12-18T10:41:52+08:00",
+      "finished": "2026-12-18T10:41:52+08:00",
+      "exitCode": 0,
+      "tapSha256": "89840d65b87a95b2d315928061df11540780811ae7ec30197b09c6c28b9d1cfa",
+      "results": {
+        "tests": 26,
+        "pass": 26,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "modes",
+      "started": "2026-12-18T10:41:52+08:00",
+      "finished": "2026-12-18T10:41:53+08:00",
+      "exitCode": 0,
+      "tapSha256": "42beb0d7f0cb42f03553ffdc194f9a53ef92e627207f79e89dfb8b6dd09cd74a",
+      "results": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "inventory",
+      "started": "2026-12-18T10:23:14+08:00",
+      "finished": "2026-12-18T10:23:15+08:00",
+      "exitCode": 0,
+      "tapSha256": "936432d73b35db3751cae1239db686d71dbebd9df1c730ff5ef58f5670778cd4",
+      "results": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "artwork",
+      "started": "2026-12-18T10:23:15+08:00",
+      "finished": "2026-12-18T10:23:29+08:00",
+      "exitCode": 0,
+      "tapSha256": "f4b86ac8b98b19f7accf2d203f8ccf1aa5920fdd795c2ba099e568d7f7470c26",
+      "results": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "owned",
+      "started": "2026-12-18T10:32:28+08:00",
+      "finished": "2026-12-18T10:33:22+08:00",
+      "exitCode": 0,
+      "tapSha256": "6749113063b3acc711075328ad180315c186aae49ce64351aad07c5a9b022f66",
+      "results": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "bundled",
+      "started": "2026-12-18T10:33:22+08:00",
+      "finished": "2026-12-18T10:33:34+08:00",
+      "exitCode": 0,
+      "tapSha256": "d8bfb53c02228ceecf352a719e5ed58fd5c8b0196c0d9df8e56e2ceb3c3ae52f",
+      "results": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "appinfo",
+      "started": "2026-12-18T10:33:34+08:00",
+      "finished": "2026-12-18T10:33:59+08:00",
+      "exitCode": 0,
+      "tapSha256": "ff2100219c7b73cc08e038fbc197ffd8966b216df171f416071529ef5c77420d",
+      "results": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "idle",
+      "started": "2026-12-18T10:27:19+08:00",
+      "finished": "2026-12-18T10:32:25+08:00",
+      "exitCode": 0,
+      "tapSha256": "410ec4fae15a7c373e361c6e179a0ea9fbeecc56699942e56d6f4310237b8438",
+      "results": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processStopped": true
+    },
+    {
+      "name": "translation",
+      "started": "2026-12-18T10:34:03+08:00",
+      "finished": "2026-12-18T10:34:08+08:00",
+      "exitCode": 0,
+      "tapSha256": "165c9b437d359508947edd6765e3c8c366af57645ae6795f4797815e30c2b30a",
+      "results": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "processStopped": true
+    }
+  ],
+  "extraMatches": {
+    "optional local research samples match pinned source and command blobs without executing them": {
+      "run": "inventory",
+      "caseNumber": 1,
+      "name": "optional local research samples match pinned source and command blobs without executing them"
+    },
+    "configured archive preserves all 35 source files and notice/dependency inventory": {
+      "run": "inventory",
+      "caseNumber": 2,
+      "name": "configured archive preserves all 35 source files and notice/dependency inventory"
+    },
+    "native menu artwork decodes and paints bounded pixels by appearance": {
+      "run": "artwork",
+      "caseNumber": 1,
+      "name": "native menu artwork decodes and paints bounded pixels by appearance"
+    },
+    "fixed first-party SVG arcs Sink pixel coverage": {
+      "run": "artwork",
+      "caseNumber": 2,
+      "name": "fixed first-party SVG arcs Sink pixel coverage"
+    },
+    "opt-in fixed CoreGraphics path geometry is captured without rendering": {
+      "run": "artwork",
+      "caseNumber": 3,
+      "name": "opt-in fixed CoreGraphics path geometry is captured without rendering"
+    },
+    "opt-in fixed first-party CoreGraphics fill coverage characterization": {
+      "run": "artwork",
+      "caseNumber": 4,
+      "name": "opt-in fixed first-party CoreGraphics fill coverage characterization"
+    },
+    "first-party SVG text produces native pixels through the Host walker": {
+      "run": "artwork",
+      "caseNumber": 5,
+      "name": "first-party SVG text produces native pixels through the Host walker"
+    },
+    "view captures app appearance before import and a later launch gets the new snapshot": {
+      "run": "owned",
+      "caseNumber": 1,
+      "name": "view captures app appearance before import and a later launch gets the new snapshot"
+    },
+    "no-view captures app appearance before import and a later launch gets the new snapshot": {
+      "run": "owned",
+      "caseNumber": 2,
+      "name": "no-view captures app appearance before import and a later launch gets the new snapshot"
+    },
+    "menu-bar captures app appearance before import and a later launch gets the new snapshot": {
+      "run": "owned",
+      "caseNumber": 3,
+      "name": "menu-bar captures app appearance before import and a later launch gets the new snapshot"
+    },
+    "an unavailable appearance remains explicit and malformed provider data never spawns a command": {
+      "run": "owned",
+      "caseNumber": 4,
+      "name": "an unavailable appearance remains explicit and malformed provider data never spawns a command"
+    },
+    "selected view manual commands receive matching truthful SDK and top-level launch information": {
+      "run": "owned",
+      "caseNumber": 5,
+      "name": "selected view manual commands receive matching truthful SDK and top-level launch information"
+    },
+    "selected no-view manual commands receive matching truthful SDK and top-level launch information": {
+      "run": "owned",
+      "caseNumber": 6,
+      "name": "selected no-view manual commands receive matching truthful SDK and top-level launch information"
+    },
+    "selected menu-bar manual commands receive matching truthful SDK and top-level launch information": {
+      "run": "owned",
+      "caseNumber": 7,
+      "name": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information"
+    },
+    "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state": {
+      "run": "owned",
+      "caseNumber": 8,
+      "name": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state"
+    },
+    "view launch inputs survive the approved snapshot and reach import-time context and immutable command props": {
+      "run": "owned",
+      "caseNumber": 9,
+      "name": "view launch inputs survive the approved snapshot and reach import-time context and immutable command props"
+    },
+    "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props": {
+      "run": "owned",
+      "caseNumber": 10,
+      "name": "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props"
+    },
+    "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props": {
+      "run": "owned",
+      "caseNumber": 11,
+      "name": "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props"
+    },
+    "rejected launch inputs never import a command or create support data and do not prevent a valid next launch": {
+      "run": "owned",
+      "caseNumber": 12,
+      "name": "rejected launch inputs never import a command or create support data and do not prevent a valid next launch"
+    },
+    "modern and legacy choosers wait for selection and native acceptance before invoking onOpen": {
+      "run": "owned",
+      "caseNumber": 13,
+      "name": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen"
+    },
+    "Open With looks up web applications privately and opens only after an application is chosen": {
+      "run": "owned",
+      "caseNumber": 14,
+      "name": "Open With looks up web applications privately and opens only after an application is chosen"
+    },
+    "lookup refusal, opening refusal and callback errors stay retryable without effect replay": {
+      "run": "owned",
+      "caseNumber": 15,
+      "name": "lookup refusal, opening refusal and callback errors stay retryable without effect replay"
+    },
+    "empty and malformed app lists remain honest empty/error states without any native request": {
+      "run": "owned",
+      "caseNumber": 16,
+      "name": "empty and malformed app lists remain honest empty/error states without any native request"
+    },
+    "large app lists page within the action limit and search the entire admitted collection": {
+      "run": "owned",
+      "caseNumber": 17,
+      "name": "large app lists page within the action limit and search the entire admitted collection"
+    },
+    "Back discards a late lookup instead of reopening the chooser over the original screen": {
+      "run": "owned",
+      "caseNumber": 18,
+      "name": "Back discards a late lookup instead of reopening the chooser over the original screen"
+    },
+    "owner close aborts pending chooser reads and refuses late application data": {
+      "run": "owned",
+      "caseNumber": 19,
+      "name": "owner close aborts pending chooser reads and refuses late application data"
+    },
+    "List and Grid share a directly called, section-aware default and a single owned initialization callback": {
+      "run": "owned",
+      "caseNumber": 20,
+      "name": "List and Grid share a directly called, section-aware default and a single owned initialization callback"
+    },
+    "child-only delayed choices initialize once and explicit defaults are used only when present": {
+      "run": "owned",
+      "caseNumber": 21,
+      "name": "child-only delayed choices initialize once and explicit defaults are used only when present"
+    },
+    "controlled values override defaults and async edits/searches retain ownership without native authority": {
+      "run": "owned",
+      "caseNumber": 22,
+      "name": "controlled values override defaults and async edits/searches retain ownership without native authority"
+    },
+    "opt-in remembered values survive cold starts and remain isolated by extension and command": {
+      "run": "owned",
+      "caseNumber": 23,
+      "name": "opt-in remembered values survive cold starts and remain isolated by extension and command"
+    },
+    "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority": {
+      "run": "owned",
+      "caseNumber": 24,
+      "name": "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority"
+    },
+    "leaving the screen retires old dropdown handles and Back keeps the mounted selection": {
+      "run": "owned",
+      "caseNumber": 25,
+      "name": "leaving the screen retires old dropdown handles and Back keeps the mounted selection"
+    },
+    "owner close rejects a pending dropdown search and never transfers it to a replacement command": {
+      "run": "owned",
+      "caseNumber": 26,
+      "name": "owner close rejects a pending dropdown search and never transfers it to a replacement command"
+    },
+    "the approved collection choices scene flows through its child, Manager, and actual renderer": {
+      "run": "owned",
+      "caseNumber": 27,
+      "name": "the approved collection choices scene flows through its child, Manager, and actual renderer"
+    },
+    "reviewed Kaomoji default and search projections stay finite in disposable trust": {
+      "run": "bundled",
+      "caseNumber": 1,
+      "name": "reviewed Kaomoji default and search projections stay finite in disposable trust"
+    },
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly": {
+      "run": "bundled",
+      "caseNumber": 2,
+      "name": "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+    },
+    "the packaged macOS read helper and its bounded Host executor handle controlled data": {
+      "run": "appinfo",
+      "caseNumber": 1,
+      "name": "the packaged macOS read helper and its bounded Host executor handle controlled data"
+    },
+    "Host activation remains live beyond fetch body timeout and disposal revokes it": {
+      "run": "idle",
+      "caseNumber": 1,
+      "name": "Host activation remains live beyond fetch body timeout and disposal revokes it"
+    },
+    "configured unchanged component translates interactive input and revokes owner": {
+      "run": "translation",
+      "caseNumber": 1,
+      "name": "configured unchanged component translates interactive input and revokes owner"
+    }
+  },
+  "outside": [
+    "TockTutor Electron graph contrast fixture",
+    "Audible live speech playback"
+  ],
+  "cleanup": "Process groups stopped, isolated source and temporary roots verified absent.",
+  "supplemental": [
+    {
+      "name": "contracts",
+      "results": {
+        "tests": 26,
+        "pass": 26,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/desktop-caller-bridge.test.ts",
+        "tests/cli.test.ts",
+        "tests/permissions.test.ts",
+        "tests/data-root.test.ts"
+      ],
+      "started": "2026-12-18T10:29:22+08:00",
+      "finished": "2026-12-18T10:29:23+08:00",
+      "tapSha256": "e30a25d88c82c48375a65c3384ce1004873c1388dca5b10abd90b1fa946d5f61",
+      "processStopped": true,
+      "exitCode": 0
+    },
+    {
+      "name": "settings",
+      "results": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/settings-title-case.test.ts",
+        "tests/shadcn-migration.test.ts",
+        "tests/right-panel-layout.test.ts",
+        "tests/tailwind-observer.test.ts"
+      ],
+      "started": "2026-12-18T10:29:23+08:00",
+      "finished": "2026-12-18T10:29:24+08:00",
+      "tapSha256": "89c1526ab60ff92f8c7479ad5a871ad7ba640ba12fe0faac4e890db5105beb6e",
+      "processStopped": true,
+      "exitCode": 0
+    },
+    {
+      "name": "policy",
+      "results": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/pi-verification-extension.test.ts",
+        "tests/pi-web-rules.test.ts"
+      ],
+      "started": "2026-12-18T10:29:24+08:00",
+      "finished": "2026-12-18T10:29:24+08:00",
+      "tapSha256": "a5c0a8da4a38491ce396024feb6aa6bdebfd02e24dc4b765bcc192f189365669",
+      "processStopped": true,
+      "exitCode": 0
+    },
+    {
+      "name": "keyboard",
+      "results": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "command": [
+        "node",
+        "--import",
+        "<temporary directory observer>",
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/keyboard-session-launch-contract.test.ts",
+        "tests/keyboard-session-stage-wait.test.ts"
+      ],
+      "started": "2026-12-18T10:29:24+08:00",
+      "finished": "2026-12-18T10:29:25+08:00",
+      "tapSha256": "15669ceca40cf666a47b6c1694d7331743b88a040bd355fea43b159c4c927d4b",
+      "processStopped": true,
+      "exitCode": 0
+    },
+    {
+      "name": "package",
+      "results": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/ueli-package-feasibility.test.ts",
+        "tests/desktop-package-notices.test.ts"
+      ],
+      "started": "2026-12-18T10:29:25+08:00",
+      "finished": "2026-12-18T10:29:26+08:00",
+      "tapSha256": "2cd223005fc0466e70b1c7daca12a1c627b249913e9afdedeedb9e2f63478c4b",
+      "processStopped": true,
+      "exitCode": 0
+    },
+    {
+      "name": "guarded",
+      "results": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/guarded-system.test.ts"
+      ],
+      "started": "2026-12-18T10:29:26+08:00",
+      "finished": "2026-12-18T10:29:27+08:00",
+      "tapSha256": "87dad981ced71017d6a9efd9c77e6240900bec713ba26df88d3789abad340fa4",
+      "processStopped": true,
+      "exitCode": 0
+    },
+    {
+      "name": "menu",
+      "results": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/user-raycast-menu-build.test.ts"
+      ],
+      "started": "2026-12-18T10:29:08+08:00",
+      "finished": "2026-12-18T10:29:17+08:00",
+      "tapSha256": "2fbce29f6c4ad7116ea8f130f41005870a435b4c09ac841a07dc03fe7a2dbcae",
+      "processStopped": true,
+      "exitCode": 0
+    },
+    {
+      "name": "offline",
+      "results": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "--test-skip-pattern=^configured artifact: TTS",
+        "tests/trusted-raycast-native-effects.test.ts"
+      ],
+      "started": "2026-12-18T10:28:12+08:00",
+      "finished": "2026-12-18T10:28:21+08:00",
+      "tapSha256": "7022262f5071e56c42c14f6b778153a8a9677881a630d47d83b7b0776c32c858",
+      "processStopped": true,
+      "exitCode": 0
+    }
+  ],
+  "archived": {
+    "source": "51aabf64a345a089492a7e46d2db64b15ae8a3fc",
+    "additionalFrom": "0b4f6a02409312b19ce2cda33fe1087aace079c9",
+    "files": {
+      "tests/launcher-command-shortcut-multiple.test.ts": "7b1aecbfd6a8b64f7ae29ee7b7bd263704920219b14651c768fe6b5f326d485f",
+      "tests/launcher-deb-recovery.test.ts": "31fab3e5d11a079c33cf807de9d3128930495da0d9d088f0f4225ca57a7a2aa0",
+      "tests/raycast-preference-interactions.test.ts": "0d5a76ec2507ae8c6ac110ee2382e3e14708d1be55d7386f6687cdfff8ee3696",
+      "scripts/raycast-preference-interactions.mjs": "91767a15edcb5555b775c76fbac50a7dc4359a5ed957354266c244a4f0001402"
+    },
+    "currentImports": {
+      "src/launcher-actions.ts": "f6eb80a45f97e4263a7af2934fe8cceb1de0b5e991838b4089eda9d30bf1d833",
+      "src/launcher-command-shortcut-intents.ts": "c792c5f6c1b2c969072c408fe367ae2c1134f4387ea86ba8b7f62b3c276ab381",
+      "src/launcher-command-shortcut-registrations.ts": "d9cc68c9c0c0e50471d72af51317472327e6844ea30876318dba08e3629e24b6",
+      "src/launcher-command-shortcut-contract.ts": "3d897fb67b84d672507bc33fb2f24516e9d07696d77010c1317d139c7260912f",
+      "src/launcher-command-shortcuts.ts": "74ae5986fab81250076ac05dec34fdafcd1539d91bf3d018863ed3ae6d91273c",
+      "src/user-raycast-launcher-search.ts": "4afa402847be70eef6f4261457c36754f1b11c79ef1533cfa5acb9ff83607234",
+      "scripts/launcher-installed-smoke.mjs": "aac71a45dc89628eb5fb0a367d3dfdb037f5577db5dbf6390882a1af16617dcb"
+    },
+    "counts": {
+      "currentCode": 5,
+      "historicalHarness": 26
+    },
+    "runs": [
+      {
+        "kind": "shortcuts",
+        "command": [
+          "node",
+          "--experimental-strip-types",
+          "--test",
+          "--test-reporter=tap",
+          "tests/launcher-command-shortcut-multiple.test.ts"
+        ],
+        "start": "2026-12-18T10:29:19+08:00",
+        "finish": "2026-12-18T10:29:20+08:00",
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "titles": [
+          "distinct saved shortcuts route to their own targets in one session"
+        ],
+        "logSha256": "37e2cee66c3363e1afc92e42b71b5303bceafa2ac99086378a01cc2a285d46d0"
+      },
+      {
+        "kind": "recovery",
+        "command": [
+          "node",
+          "--experimental-strip-types",
+          "--test",
+          "--test-reporter=tap",
+          "tests/launcher-deb-recovery.test.ts"
+        ],
+        "start": "2026-12-18T10:29:20+08:00",
+        "finish": "2026-12-18T10:29:20+08:00",
+        "counts": {
+          "tests": 4,
+          "pass": 4,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "titles": [
+          "a failed prior install stops before attempting the candidate",
+          "candidate installation failure still restores the prior artifact without validating the candidate",
+          "preserves both failures when prior recovery install fails",
+          "preserves both failures when prior recovery validation fails"
+        ],
+        "logSha256": "cf87d4432e2986ee9f4ee49721be21e6ef45f046fbc4179bcc720308b2e0d37e"
+      },
+      {
+        "kind": "historical",
+        "command": [
+          "node",
+          "--experimental-strip-types",
+          "--test",
+          "--test-reporter=tap",
+          "tests/raycast-preference-interactions.test.ts"
+        ],
+        "start": "2026-12-18T10:29:20+08:00",
+        "finish": "2026-12-18T10:29:21+08:00",
+        "counts": {
+          "tests": 26,
+          "pass": 26,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "titles": [
+          "cancel is available only for one attached file sheet in the verified test app",
+          "the browser connection belongs to one local listener on the exact app process",
+          "direct focus is recorded separately when traversal misses a preference control",
+          "each preference command visits its field before activating Close Preferences",
+          "a cancelled fallback cannot consume an action or enter text",
+          "the argument stays separate from the search and only the target is activated",
+          "the selected window must be unique and have the exact installation route and port",
+          "the picker and the disabled installation remain distinct across an asynchronous read",
+          "a short caller is observed before the review finishes and a missing one fails",
+          "an untitled sheet still requires a verified file request and a unique Open and Cancel pair",
+          "the real Sidecar window replaces capture dimensions before waiting for input",
+          "a clipped page or inaccessible Close Preferences button cannot start the timer",
+          "timing out restores the evidence viewport and preserves the original failure",
+          "a ready document can still be moving onto Sidecar",
+          "a stationary primary window or a clipped launcher cannot authorize a check",
+          "loss of placement resets stability and cancellation stops polling",
+          "a complete pair carries forward only the observed closes for this package",
+          "one dialog, duplicate dialogs or different signed builds cannot skip the dialog step",
+          "missing focus, lost edits or incomplete callbacks prevent resumption",
+          "a disconnected iPad and an unfocused launcher do not consume the active input budget",
+          "lost focus, hidden windows and clipped windows have a bounded recovery wait",
+          "active input timeout and cancellation still stop a pending check",
+          "a cancelled draft may differ only in capitalization and keeps its exact spelling for save and readback",
+          "an unedited draft, a different selection or missing focus cannot pass Cancel",
+          "a verified Cancel and separate automated save allow search without granting a keyboard or speech pass",
+          "search resumption rejects unrelated builds, missing observations, changed settings and incomplete cleanup"
+        ],
+        "logSha256": "2409d8f6353a9ab0c8c69298f5367668ccf66ff443a08676c90b18763b6347fb"
+      }
+    ],
+    "cleanup": {
+      "at": "2026-12-18T10:29:21+08:00",
+      "idle": true,
+      "removed": true
+    },
+    "method": "Each missing test was taken from the archived revision, byte for byte, and run in a disposable copy. The shortcut and Debian recovery tests import the current implementation. The other checks exercise only the archived preferences test helper with synthetic inputs. No registrations, installation or device interaction took place."
+  },
+  "linux": {
+    "revision": "51aabf64a345a089492a7e46d2db64b15ae8a3fc",
+    "tests": {
+      "tests/launcher-os-trash.test.ts": "5aed146fd62c971a2fb626b85e1a9b4b227369106dac5979793e95b76b79b540",
+      "tests/launcher-custom-browser.test.ts": "5d536cc6e8a3187ca02239f9a77aea0b151fdef18d349a6ed7c3ba695ae3825d",
+      "tests/launcher-packaged.test.ts": "19d830fc7133a488172184ea715b682c1db030172e490d5e5c6c2fc924fec3c4"
+    },
+    "projectFiles": 666,
+    "manifestSha256": "97d84d8ce235f180c12a585e73042bddb2006b4c7938092186c5b30f62bcaac0",
+    "nodeVersion": "v24.20.0",
+    "at": "2026-12-18T10:28:54+08:00",
+    "platform": "linux",
+    "kernel": "6.1.0-50-cloud-arm64",
+    "arch": "arm64",
+    "uid": 1000,
+    "guest": {
+      "archive": "14d3c83e63833fa32e07f82f06e72222724a38ea7844d5b3ae8672872ff692b8",
+      "kernel": "0c108326902b8cb9161796c4759fcfe6f182fa50d5cb569a70267979da7fef2c",
+      "entries": 3657,
+      "tester": "80a8c828be8ae228a083e29bd7a50d30bb4934a8a129760d83af97cf9dadba26",
+      "vmHelper": "39316f6b310070d0cefad865ac0f0e1e28442d5d9e1208b066de63da74e78080",
+      "storage": 0,
+      "network": 0,
+      "sharedFolders": 0
+    },
+    "packages": {
+      "busybox-static": {
+        "version": "1:1.35.0-4+deb12u1+b1",
+        "sha256": "732c9135564fc71337e0e05fb4da4d11e6c28c1834bce3e405e575afef2a52f5"
+      },
+      "libc6": {
+        "version": "2.36-9+deb12u14",
+        "sha256": "01f4330719fd4f65580e16ea5a0527f372fca750e8f588d26deaf09f2d3b1cf4"
+      },
+      "libgcc-s1": {
+        "version": "12.2.0-14+deb12u1",
+        "sha256": "576926b283613db80168ddf76380a3bd877602778cf0d226caa7bfbfa71eacf3"
+      },
+      "libstdc++6": {
+        "version": "12.2.0-14+deb12u1",
+        "sha256": "26e138c677a985775331373828a6c286c551ff397cb735d00e2383cb273d1cb2"
+      },
+      "linux-image-6.1.0-50-cloud-arm64": {
+        "version": "6.1.176-1",
+        "sha256": "9d41a53f5d687ae1a33cf546d0ed8be955f72e5f9e97b2b4e45e41dff3353b97"
+      },
+      "node": {
+        "version": "24.20.0",
+        "sha256": "5f4ddab610c1ab2016b3c227cebdbf6d9495161487e4739c7b90090595f465f7"
+      }
+    },
+    "selection": [
+      "Linux Trash capability stays fail-closed when an open root is moved outside",
+      "Linux trash deletion is bounded, home-derived, and no-follow",
+      "Linux trash deletion observes cancellation and does not leak descriptors",
+      "Linux trash deletion rejects a symlinked fixed directory",
+      "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+      "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+      "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+      "foreground FilePicker mode rejects unsupported hosts before child spawn"
+    ],
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "serialSha256": "628f8119f578da73ea4fb89619ffd518719d2662477201a78d6315799442caed",
+    "tapSha256": "83c0e7825c2bc86be3b042268d9697f7bea6f534e9d201311948456fcbb3404b",
+    "poweroff": true,
+    "groupsStopped": true,
+    "cleanup": {
+      "at": "2026-12-18T10:28:54+08:00",
+      "idle": true,
+      "removed": true
+    },
+    "command": [
+      "node",
+      "--test",
+      "--test-concurrency=1",
+      "--test-reporter=tap",
+      "--test-name-pattern=^(?:Linux Trash capability stays fail-closed when an open root is moved outside|Linux trash deletion is bounded, home-derived, and no-follow|Linux trash deletion observes cancellation and does not leak descriptors|Linux trash deletion rejects a symlinked fixed directory|Linux trash deletion skips symlinked queued directories and preserves outside entries|Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links|custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent|foreground FilePicker mode rejects unsupported hosts before child spawn)$",
+      "tests/launcher-os-trash.test.ts",
+      "tests/launcher-custom-browser.test.ts",
+      "tests/launcher-packaged.test.ts"
+    ],
+    "environment": {
+      "JITI_FS_CACHE": "false"
+    }
+  },
+  "releaseCheck": {
+    "tests": {
+      "name": "tests",
+      "results": {
+        "tests": 48,
+        "pass": 48,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-installed.test.ts",
+        "tests/installed-baseline-run.test.mjs",
+        "tests/release-workflow.test.ts"
+      ],
+      "started": "2026-12-18T10:22:05+08:00",
+      "finished": "2026-12-18T10:22:07+08:00",
+      "tapSha256": "f82d7c98565fa8e1178339d07c36600a3dc49df7b1c69815fba5c6318280babd",
+      "processStopped": true,
+      "exitCode": 0
+    },
+    "catalog": {
+      "rows": 27,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "verified": 27
+    },
+    "reference": "a6326d274358413e613c62854c424cabd37b1063",
+    "exitCodes": {
+      "catalog": 1,
+      "release": 1
+    },
+    "reason": "Runtime changes after the recorded commit",
+    "published": false
+  },
+  "sourceReview": {
+    "referenceRevision": "72ab26a2d73b543c3685ede998fde15eac4c2350",
+    "counts": {
+      "clauses": 131,
+      "namedTests": 250,
+      "byGroup": 37,
+      "citedBy": {
+        "implemented-within-cited-source-scope": 121,
+        "partial": 2,
+        "explicit-exclusion": 3,
+        "acceptance-only": 5
+      },
+      "localDesktop": 90,
+      "localInstalled": 83
+    },
+    "ids": 510,
+    "files": 217,
+    "receiptHashesChecked": 104,
+    "referencesWithSameLine": 491,
+    "relocated": [
+      {
+        "id": "e258",
+        "fromLine": 3015,
+        "toLine": 3017
+      },
+      {
+        "id": "e267",
+        "fromLine": 2969,
+        "toLine": 2971
+      },
+      {
+        "id": "e282",
+        "fromLine": 2934,
+        "toLine": 2936
+      },
+      {
+        "id": "e284",
+        "fromLine": 3116,
+        "toLine": 3118
+      },
+      {
+        "id": "e346",
+        "fromLine": 43,
+        "toLine": 61
+      },
+      {
+        "id": "e612",
+        "fromLine": 3171,
+        "toLine": 3173
+      },
+      {
+        "id": "e619",
+        "fromLine": 1085,
+        "toLine": 1196
+      },
+      {
+        "id": "e620",
+        "fromLine": 1186,
+        "toLine": 1297
+      },
+      {
+        "id": "e621",
+        "fromLine": 1201,
+        "toLine": 1312
+      },
+      {
+        "id": "e352",
+        "fromLine": 124,
+        "toLine": 136
+      },
+      {
+        "id": "e356",
+        "fromLine": 1394,
+        "toLine": 1505
+      },
+      {
+        "id": "e623",
+        "fromLine": 1232,
+        "toLine": 1343
+      },
+      {
+        "id": "e357",
+        "fromLine": 134,
+        "toLine": 146
+      },
+      {
+        "id": "e362",
+        "fromLine": 1407,
+        "toLine": 1518
+      },
+      {
+        "id": "e622",
+        "fromLine": 1217,
+        "toLine": 1328
+      },
+      {
+        "id": "e390",
+        "fromLine": 2870,
+        "toLine": 2872
+      },
+      {
+        "id": "e406",
+        "fromLine": 2891,
+        "toLine": 2893
+      },
+      {
+        "id": "e447",
+        "fromLine": 4083,
+        "toLine": 4085
+      },
+      {
+        "id": "e448",
+        "fromLine": 4126,
+        "toLine": 4128
+      }
+    ],
+    "updatedTestPositions": [
+      {
+        "file": "tests/user-raycast-desktop-menus.test.ts",
+        "title": "saved menu restoration authenticates one bundle per discovery and reads no unrelated subtitles",
+        "run": "ts07",
+        "caseNumber": 427
+      },
+      {
+        "file": "tests/user-raycast-desktop-menus.test.ts",
+        "title": "malformed saved menu state is reported once and skips cold button restoration",
+        "run": "ts07",
+        "caseNumber": 430
+      },
+      {
+        "file": "tests/user-raycast-desktop-menus.test.ts",
+        "title": "malformed saved menu state at final authorization rejects before any button publication",
+        "run": "ts07",
+        "caseNumber": 431
+      },
+      {
+        "file": "tests/user-raycast-desktop-menus.test.ts",
+        "title": "disabled installs keep malformed saved menu state inert during restoration",
+        "run": "ts07",
+        "caseNumber": 432
+      },
+      {
+        "file": "tests/user-raycast-desktop-menus.test.ts",
+        "title": "a foreign approved namespace still rejects malformed saved state before button or error publication",
+        "run": "ts07",
+        "caseNumber": 433
+      },
+      {
+        "file": "tests/user-raycast-desktop-menus.test.ts",
+        "title": "a same-command and digest target from another install cannot borrow a restored menu",
+        "run": "ts07",
+        "caseNumber": 448
+      },
+      {
+        "file": "tests/user-raycast-desktop-menus.test.ts",
+        "title": "close revokes cold callbacks, closes every handle, and keeps failed cleanup retryable",
+        "run": "ts07",
+        "caseNumber": 449
+      },
+      {
+        "file": "tests/user-raycast-detail-api.test.ts",
+        "title": "shared Detail metadata projects ordered static labels, separators and text tags",
+        "run": "ts07",
+        "caseNumber": 454
+      },
+      {
+        "file": "tests/user-raycast-detail-api.test.ts",
+        "title": "public Detail tags register owned callbacks while static tags remain inert",
+        "run": "ts07",
+        "caseNumber": 455
+      },
+      {
+        "file": "tests/user-raycast-detail-images.test.ts",
+        "title": "Detail tags snapshot optional text, icon, ColorLike, and no callback data",
+        "run": "ts07",
+        "caseNumber": 478
+      },
+      {
+        "file": "tests/user-raycast-detail-limits.test.ts",
+        "title": "Detail admits its exact UTF-8 text, metadata-row and tag-count boundaries",
+        "run": "ts07",
+        "caseNumber": 481
+      }
+    ],
+    "namedCasesMatched": 250,
+    "testFilesWithNamedCases": 135
+  }
+}
