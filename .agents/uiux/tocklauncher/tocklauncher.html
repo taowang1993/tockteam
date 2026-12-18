@@ -41,6 +41,15 @@ main{margin-left:var(--rail);padding:0 var(--space) 80px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);padding:24px 0 20px}
 h1{font-size:25px;letter-spacing:-.84px;line-height:1.24}
 .lead{display:flex;align-items:baseline;gap:13px}
+#sidebar-toggle{align-self:center;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;color:var(--muted)}
+#sidebar-toggle:hover{color:var(--ink)}
+#sidebar-toggle svg{width:21px;height:21px}
+#sidebar-toggle[aria-expanded="false"] .chevron{transform-box:fill-box;transform-origin:center;transform:scaleX(-1)}
+@media(width>935px){
+  aside.collapsed{display:none}
+  aside.collapsed+main{margin-left:0}
+}
+@media(max-width:935px){#sidebar-toggle{display:none}}
 #count{font-size:13px}
 .tools,.segment,.tools button,.mode,dialog header>div,.caption{display:flex;align-items:center}
 .tools{gap:10px;flex-wrap:wrap}
@@ -106,7 +115,7 @@ dialog button,#full{width:34px;height:34px;display:grid;place-items:center;borde
 </style>
 </head>
 <body>
-<aside>
+<aside id="sidebar">
   <div class="brand"><img alt="" src="data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMTAyNCIKICBoZWlnaHQ9IjEwMjQiCiAgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIKPgogIDxzdHlsZT4KICAgIHBhdGhbZmlsbD0iIzBhMGEwYSJdIHsKICAgICAgZmlsbDogIzBhMGEwYTsKICAgIH0KCiAgICBwYXRoW3N0cm9rZT0iIzBhMGEwYSJdIHsKICAgICAgc3Ryb2tlOiAjMGEwYTBhOwogICAgfQoKICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgcGF0aFtmaWxsPSIjMGEwYTBhIl0gewogICAgICAgIGZpbGw6ICNmYWZhZmE7CiAgICAgIH0KCiAgICAgIHBhdGhbc3Ryb2tlPSIjMGEwYTBhIl0gewogICAgICAgIHN0cm9rZTogI2ZhZmFmYTsKICAgICAgfQogICAgfQogIDwvc3R5bGU+CiAgPHN2ZyB4PSIxMjgiIHk9IjEyOCIgd2lkdGg9Ijc2OCIgaGVpZ2h0PSI3NjgiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSI+CiAgICA8cGF0aAogICAgICBmaWxsLXJ1bGU9ImV2ZW5vZGQiCiAgICAgIGNsaXAtcnVsZT0iZXZlbm9kZCIKICAgICAgZD0iTTEwIDUuNUM2Ljk2MjQzIDUuNSA0LjUgNy45NjI0MyA0LjUgMTFDNC41IDE0LjAzNzYgNi45NjI0MyAxNi41IDEwIDE2LjVDMTMuMDM3NiAxNi41IDE1LjUgMTQuMDM3NiAxNS41IDExQzE1LjUgNy45NjI0MyAxMy4wMzc2IDUuNSAxMCA1LjVaTTIuNSAxMUMyLjUgNi44NTc4NiA1Ljg1Nzg2IDMuNSAxMCAzLjVDMTQuMTQyMSAzLjUgMTcuNSA2Ljg1Nzg2IDE3LjUgMTFDMTcuNSAxNS4xNDIxIDE0LjE0MjEgMTguNSAxMCAxOC41QzUuODU3ODYgMTguNSAyLjUgMTUuMTQyMSAyLjUgMTFaIgogICAgICBmaWxsPSIjMGEwYTBhIgogICAgLz4KICAgIDxwYXRoCiAgICAgIGZpbGwtcnVsZT0iZXZlbm9kZCIKICAgICAgY2xpcC1ydWxlPSJldmVub2RkIgogICAgICBkPSJNMi43OTI4OSAxOC4yMDcxQzMuMTgzNDIgMTguNTk3NiAzLjgxNjU4IDE4LjU5NzYgNC4yMDcxMSAxOC4yMDcxTDUuNzA3MTEgMTYuNzA3MUM2LjA5NzYzIDE2LjMxNjYgNi4wOTc2MyAxNS42ODM0IDUuNzA3MTEgMTUuMjkyOUM1LjMxNjU4IDE0LjkwMjMgNC42ODM0MiAxNC45MDIzIDQuMjkyODkgMTUuMjkyOUwyLjc5Mjg5IDE2Ljc5MjlDMi40MDIzNyAxNy4xODM0IDIuNDAyMzcgMTcuODE2NiAyLjc5Mjg5IDE4LjIwNzFaIgogICAgICBmaWxsPSIjMGEwYTBhIgogICAgLz4KICAgIDxwYXRoCiAgICAgIGZpbGwtcnVsZT0iZXZlbm9kZCIKICAgICAgY2xpcC1ydWxlPSJldmVub2RkIgogICAgICBkPSJNMTQuMjkyOSAxNS4yOTI5QzE0LjY4MzQgMTQuOTAyNCAxNS4zMTY2IDE0LjkwMjQgMTUuNzA3MSAxNS4yOTI5TDE3LjIwNzEgMTYuNzkyOUMxNy41OTc2IDE3LjE4MzQgMTcuNTk3NiAxNy44MTY2IDE3LjIwNzEgMTguMjA3MUMxNi44MTY2IDE4LjU5NzcgMTYuMTgzNCAxOC41OTc3IDE1Ljc5MjkgMTguMjA3MUwxNC4yOTI5IDE2LjcwNzFDMTMuOTAyNCAxNi4zMTY2IDEzLjkwMjQgMTUuNjgzNCAxNC4yOTI5IDE1LjI5MjlaIgogICAgICBmaWxsPSIjMGEwYTBhIgogICAgLz4KICAgIDxwYXRoCiAgICAgIGQ9Ik03LjUgMTAuNSBMOS41IDEzIEwxMyA4LjYiCiAgICAgIGZpbGw9Im5vbmUiCiAgICAgIHN0cm9rZT0iIzBhMGEwYSIKICAgICAgc3Ryb2tlLXdpZHRoPSIxLjUiCiAgICAgIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICAgICAgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKICAgIC8+CiAgICA8cGF0aAogICAgICBmaWxsLXJ1bGU9ImV2ZW5vZGQiCiAgICAgIGNsaXAtcnVsZT0iZXZlbm9kZCIKICAgICAgZD0iTTYuMzMxOTYgMy4xNzE2M0wyLjU3NDIyIDYuNzYwNDJDMi41NzQyMiA2Ljc2MDQyIDIuNDk2ODkgNi42ODk1IDIuMzg0MzEgNi41NjE1N0MyLjEyNzQ1IDYuMjY5NjggMS42ODcwOCA1LjY4MDk4IDEuNTYyOTkgNC45NjA2QzEuNDUwMzQgNC4zMDY1OSAxLjU5ODM3IDMuNTQ0MDMgMi4zODExIDIuNzk2NDlDMy4xNjM4MyAyLjA0ODk2IDMuOTMyMzkgMS45MzYxMyA0LjU4MDUzIDIuMDc4NzRDNS4yOTQ0NSAyLjIzNTgxIDUuODYyMjggMi43MDI3NyA2LjE0MjA1IDIuOTcyNzhDNi4yNjQ2NyAzLjA5MTEyIDYuMzMxOTYgMy4xNzE2MyA2LjMzMTk2IDMuMTcxNjNaIgogICAgICBmaWxsPSIjMGEwYTBhIgogICAgLz4KICAgIDxwYXRoCiAgICAgIGZpbGwtcnVsZT0iZXZlbm9kZCIKICAgICAgY2xpcC1ydWxlPSJldmVub2RkIgogICAgICBkPSJNMTMuNjY4IDMuMTcxNjNMMTcuNDI1OCA2Ljc2MDQyQzE3LjQyNTggNi43NjA0MiAxNy41MDMxIDYuNjg5NSAxNy42MTU3IDYuNTYxNTdDMTcuODcyNiA2LjI2OTY4IDE4LjMxMjkgNS42ODA5OCAxOC40MzcgNC45NjA2QzE4LjU0OTcgNC4zMDY1OSAxOC40MDE2IDMuNTQ0MDMgMTcuNjE4OSAyLjc5NjQ5QzE2LjgzNjIgMi4wNDg5NiAxNi4wNjc2IDEuOTM2MTMgMTUuNDE5NSAyLjA3ODc0QzE0LjcwNTUgMi4yMzU4MSAxNC4xMzc3IDIuNzAyNzcgMTMuODU3OSAyLjk3Mjc4QzEzLjczNTMgMy4wOTExMiAxMy42NjggMy4xNzE2MyAxMy42NjggMy4xNzE2M1oiCiAgICAgIGZpbGw9IiMwYTBhMGEiCiAgICAvPgogIDwvc3ZnPgo8L3N2Zz4K">TockLauncher</div>
   <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" id="search" placeholder="Search" title="Find a state by name or visible text." aria-label="Find a State or Label"><kbd>/</kbd></label>
   <select id="filter" aria-label="Filter by Section"></select>
@@ -115,7 +124,12 @@ dialog button,#full{width:34px;height:34px;display:grid;place-items:center;borde
 </aside>
 <main><div class="wrap">
   <header>
-    <div class="lead"><h1>Visual Review</h1><span id="count" aria-live="polite"></span></div>
+    <div class="lead">
+      <button id="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Hide Sidebar" title="Hide Sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      </button>
+      <h1>Visual Review</h1><span id="count" aria-live="polite"></span>
+    </div>
     <div class="tools">
       <div class="segment" role="group" aria-label="View">
         <button type="button" data-view="grid" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Gallery</button>
@@ -152,6 +166,7 @@ const node = (tag, className, text) => {
   return el
 }
 const search = $('#search'), theme = $('#theme'), filter = $('#filter'), viewer = $('dialog')
+const sidebar = $('#sidebar'), sidebarToggle = $('#sidebar-toggle')
 const stage = $('#stage'), large = $('#large')
 const groups = [...new Set(states.map(state => state.group))]
 const groupKey = group => group.toLowerCase().replace(/[^a-z0-9]+/g, '-')
@@ -230,8 +245,12 @@ function article(state) {
   el.append(title,photos)
   return el
 }
+function firstVisibleArticle() {
+  const headerBottom = $('main header').getBoundingClientRect().bottom
+  return [...document.querySelectorAll('article')].find(el => el.getBoundingClientRect().bottom > headerBottom)
+}
 function render(keepPosition = false) {
-  const anchor = keepPosition && [...document.querySelectorAll('article')].find(el => el.getBoundingClientRect().bottom > 130)
+  const anchor = keepPosition && firstVisibleArticle()
   const words = search.value.trim().toLowerCase().split(/\s+/)
   const phrase = words.join(' ')
   const found = states.filter(state => matchesGroup(state, key) && (layout !== 'diff' || state.before.light) &&
@@ -273,6 +292,22 @@ function zoom() {
   stage.setAttribute('aria-pressed', String(expanded))
   if (expanded) stage.scrollTo((stage.scrollWidth-stage.clientWidth)/2,0)
 }
+function setSidebar(expanded) {
+  if (sidebarToggle.getAttribute('aria-expanded') === String(expanded)) return
+  // Resizing every row above the viewport would otherwise move the current screenshot.
+  const anchor = scrollY ? firstVisibleArticle() : null
+  const top = anchor?.getBoundingClientRect().top
+  sidebar.classList.toggle('collapsed', !expanded)
+  sidebarToggle.setAttribute('aria-expanded', String(expanded))
+  sidebarToggle.title = expanded ? 'Hide Sidebar' : 'Show Sidebar'
+  sidebarToggle.setAttribute('aria-label', sidebarToggle.title)
+  if (anchor) scrollBy(0, anchor.getBoundingClientRect().top - top)
+}
+function focusSearch() {
+  setSidebar(true)
+  search.focus()
+}
+sidebarToggle.onclick = () => setSidebar(sidebar.classList.contains('collapsed'))
 $('#prev').onclick = () => show(index - 1)
 $('#next').onclick = () => show(index + 1)
 $('#close').onclick = () => viewer.close()
@@ -286,13 +321,13 @@ window.onkeydown = event => {
   if (viewer.open) {
     if (event.key === 'ArrowRight' && index < slides.length-1) show(index + 1)
     if (event.key === 'ArrowLeft' && index > 0) show(index - 1)
-  } else if (event.key === '/' && event.target !== search) { event.preventDefault(); search.focus() }
+  } else if (event.key === '/' && event.target !== search) { event.preventDefault(); focusSearch() }
 }
 for (const btn of document.querySelectorAll('[data-view]')) btn.onclick = () => { layout = btn.dataset.view; render(true) }
 search.oninput = () => render()
 theme.onchange = () => render(true)
 filter.onchange = () => { location.hash = filter.value }
-$('#reset').onclick = () => { location.hash = 'all'; navigate(); search.focus() }
+$('#reset').onclick = () => { location.hash = 'all'; navigate(); focusSearch() }
 window.onhashchange = navigate
 navigate()
 </script>
