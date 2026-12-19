@@ -1,0 +1,715 @@
+{
+  "original": {
+    "revision": "f84b497d96de316e080fbdf67955e7c8f055ee5f",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "cf14cd53c17a6922514f63f6c7000b292811145a38dd94065f26c6b11addb758",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102705133
+    },
+    "helper": "eaae1bebc97525ff6c98a443181e533881383a8a75d9a8def6bf133a79b95e7a",
+    "archive": "c1f379f523534425b33cfb36c72b552b599f4c41c3cb43889590248a1be89704",
+    "timingPatch": {
+      "original": "bba79d54a01243c40442917e47f4a79843ddca4640f64139a09707ea863af497",
+      "timed": "dac6792eb46ef061171c5011e1538f7fe4eb92b83a05bfc4c2cf9217e6c82079",
+      "diff": "29a4017a9b7a64b70496e6f4113be54470e11303cc6d8d2fb292b65876efc1bb"
+    },
+    "appPid": 55719,
+    "launch": "macOS open via Launch Services",
+    "menu": {
+      "at": "2026-12-19T02:50:21.157Z",
+      "verdict": "granted",
+      "viaSheet": true
+    },
+    "rounds": [
+      {
+        "id": 1,
+        "files": 24,
+        "tags": [
+          "target",
+          "control"
+        ],
+        "at": "2026-12-19T02:45:53.664Z",
+        "end": "2026-12-19T02:45:57.410Z",
+        "passed": false,
+        "phase": "control",
+        "failure": "permission",
+        "reads": [
+          {
+            "mode": "control",
+            "events": [],
+            "delivered": false,
+            "cancels": 0,
+            "replies": 0,
+            "late": false,
+            "started": 7711536959,
+            "pid": 56965,
+            "ended": 11103958042,
+            "retired": true,
+            "requestId": "selection-1"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "files": 24,
+        "tags": [
+          "target",
+          "control"
+        ],
+        "at": "2026-12-19T02:50:29.947Z",
+        "end": "2026-12-19T02:50:34.372Z",
+        "passed": false,
+        "phase": "control",
+        "failure": "Error",
+        "reads": [
+          {
+            "mode": "control",
+            "events": [
+              [
+                "send",
+                287527372875
+              ],
+              [
+                "return",
+                287609196250
+              ],
+              [
+                "send",
+                287618553625
+              ],
+              [
+                "return",
+                287631643959
+              ],
+              [
+                "send",
+                287640700750
+              ],
+              [
+                "return",
+                287656411750
+              ],
+              [
+                "send",
+                287665066375
+              ],
+              [
+                "return",
+                287676220000
+              ],
+              [
+                "send",
+                287685227375
+              ],
+              [
+                "return",
+                287695963875
+              ],
+              [
+                "send",
+                287704194084
+              ],
+              [
+                "return",
+                287714573125
+              ],
+              [
+                "send",
+                287722597625
+              ],
+              [
+                "return",
+                287732943625
+              ],
+              [
+                "send",
+                287741189750
+              ],
+              [
+                "return",
+                287756449959
+              ],
+              [
+                "send",
+                287764699292
+              ],
+              [
+                "return",
+                287781221334
+              ],
+              [
+                "send",
+                287789575459
+              ],
+              [
+                "return",
+                287806416500
+              ],
+              [
+                "send",
+                287814797084
+              ],
+              [
+                "return",
+                287831306334
+              ],
+              [
+                "send",
+                287839458375
+              ],
+              [
+                "return",
+                287856122167
+              ],
+              [
+                "send",
+                287863808709
+              ],
+              [
+                "return",
+                287881228834
+              ],
+              [
+                "send",
+                287889148667
+              ],
+              [
+                "return",
+                287906329959
+              ],
+              [
+                "send",
+                287914530209
+              ],
+              [
+                "return",
+                287931416584
+              ],
+              [
+                "send",
+                287939689292
+              ],
+              [
+                "return",
+                287956320000
+              ],
+              [
+                "send",
+                287964194834
+              ],
+              [
+                "return",
+                287974311500
+              ],
+              [
+                "send",
+                287982284625
+              ],
+              [
+                "return",
+                287992293417
+              ]
+            ],
+            "delivered": false,
+            "cancels": 0,
+            "replies": 0,
+            "late": false,
+            "started": 283987212875,
+            "pid": 60301,
+            "ended": 288060699792,
+            "retired": true,
+            "requestId": "selection-1"
+          }
+        ]
+      }
+    ],
+    "cleaned": {
+      "installationAndProfile": 2,
+      "verifiedIdle": true,
+      "buildRemoved": true
+    },
+    "receipts": {
+      "access-request.json": "7ddefa03b12bd265e97710046bc4fca17f5b5de46df56dc07296c31543b2aec0",
+      "access-sheet.json": "d701769209dbfbcfc454967e85e6134c549a442ae4e6d33dfb74189830fdec18",
+      "check.log": "ec878414bc0cb13e7d3f6444c2f3c3ae2008efc87aaf2165b88d8a5c41257c61",
+      "cleanup.json": "d604a8bdeef356bd8a6d1e916ef3f5c592bb6d68c2127bc8bdb0682dea4e1fc1",
+      "foreground-1.json": "3407b094975a6175f8eca16ec13df59f86a8e69f924b22c3a83ff03967b485b4",
+      "foreground-2.json": "b2065d11b843cbb3d5e9796d7037d5ced505049e06f387fa1901612ec17dbac7",
+      "helper-finder.jsonl": "c7b4d763acac57faabbde128a9fc7062ea304fe42752887fc03bd96e5d8b0a6a",
+      "launch-finder.json": "a863430d74d1ddb1eaf37a32ba8b082b63fa8fe245c457fb7f2f24887463efd5",
+      "menu-result.json": "5d8cf8cde925d80c2711a0201efcdc9a48b5c76fb73db30e07ade5e3c9e6d39a",
+      "observer.json": "b62026a2999dd3d1b9550456777e5bf065b4ac2bedaadb964b7b14fd22bdf938",
+      "observer.log": "c379d5de0888c9bbacd2216d9f6aa9a8e496887785e02cba81a6ab6bd71e8cea",
+      "proof-1.json": "c161be76d3e31246543568cfb9e1e292591a3d98693f50bf282d4be687dbfa37",
+      "proof-2.json": "091a2da057795de2d42c745bca45ba775ba3e0fdf4ec54e1f32073030c801803",
+      "samples-1.png": "23a20661a83aebb0324da28d07d60bd306b66b271034464bb1d333de97162e10",
+      "samples-2.png": "88dfe23e4b8d5dc7e84c3a8adb2edec29bc8eb762c3626caf31436985802d3a4",
+      "seal.log": "fb34598e7eb173ec1e93837774c0b186c11c2415859379c136d619ac0fbf4e37"
+    }
+  },
+  "repeat": {
+    "revision": "f84b497d96de316e080fbdf67955e7c8f055ee5f",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "cf14cd53c17a6922514f63f6c7000b292811145a38dd94065f26c6b11addb758",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102705133
+    },
+    "helper": "eaae1bebc97525ff6c98a443181e533881383a8a75d9a8def6bf133a79b95e7a",
+    "archive": "c1f379f523534425b33cfb36c72b552b599f4c41c3cb43889590248a1be89704",
+    "timingPatch": {
+      "original": "bba79d54a01243c40442917e47f4a79843ddca4640f64139a09707ea863af497",
+      "timed": "dac6792eb46ef061171c5011e1538f7fe4eb92b83a05bfc4c2cf9217e6c82079",
+      "diff": "29a4017a9b7a64b70496e6f4113be54470e11303cc6d8d2fb292b65876efc1bb"
+    },
+    "appPid": 62849,
+    "launch": "macOS open via Launch Services",
+    "menu": null,
+    "rounds": [
+      {
+        "id": 1,
+        "files": 4,
+        "tags": [
+          "target",
+          "control",
+          "cancel",
+          "crossed",
+          "fresh"
+        ],
+        "at": "2026-12-19T02:58:22.617Z",
+        "end": "2026-12-19T02:58:38.387Z",
+        "passed": true,
+        "phase": "fresh",
+        "failure": null,
+        "reads": [
+          {
+            "mode": "control",
+            "events": [
+              [
+                "send",
+                11176435458
+              ],
+              [
+                "return",
+                11201648833
+              ],
+              [
+                "send",
+                11210040875
+              ],
+              [
+                "return",
+                11220427708
+              ],
+              [
+                "send",
+                11228651666
+              ],
+              [
+                "return",
+                11239847125
+              ],
+              [
+                "send",
+                11247636458
+              ],
+              [
+                "return",
+                11257888958
+              ],
+              [
+                "send",
+                11265674041
+              ],
+              [
+                "return",
+                11276464083
+              ]
+            ],
+            "delivered": true,
+            "cancels": 0,
+            "replies": 1,
+            "late": false,
+            "started": 7582428000,
+            "pid": 64057,
+            "ended": 11340660041,
+            "temporaryAlias": false,
+            "items": 4,
+            "retired": true,
+            "settled": 11340928000,
+            "requestId": "selection-1"
+          },
+          {
+            "mode": "cancel",
+            "events": [
+              [
+                "send",
+                15105859250
+              ],
+              [
+                "return",
+                15125409833
+              ],
+              [
+                "send",
+                15134374875
+              ],
+              [
+                "return",
+                15144702208
+              ],
+              [
+                "send",
+                15152027125
+              ]
+            ],
+            "delivered": false,
+            "cancels": 1,
+            "replies": 0,
+            "late": false,
+            "started": 11527495041,
+            "pid": 64112,
+            "aborted": 15134500666,
+            "cancelSent": 15134830416,
+            "settled": 15135062375,
+            "cancelled": true,
+            "ended": 15198745666,
+            "ownerCancelled": true,
+            "retired": true,
+            "requestId": "selection-2",
+            "observation": {
+              "inRead": true,
+              "insideEvent": true,
+              "fullReply": false,
+              "completeEvents": 2
+            }
+          },
+          {
+            "mode": "crossed",
+            "events": [
+              [
+                "send",
+                18995274875
+              ],
+              [
+                "return",
+                19014845166
+              ],
+              [
+                "send",
+                19023514708
+              ],
+              [
+                "return",
+                19034620500
+              ],
+              [
+                "send",
+                19043019166
+              ],
+              [
+                "return",
+                19053464166
+              ],
+              [
+                "send",
+                19061538541
+              ],
+              [
+                "return",
+                19072805208
+              ],
+              [
+                "send",
+                19080700250
+              ],
+              [
+                "return",
+                19091000000
+              ]
+            ],
+            "delivered": false,
+            "cancels": 1,
+            "replies": 1,
+            "late": true,
+            "started": 15338461875,
+            "pid": 64163,
+            "aborted": 19023691875,
+            "cancelSent": 19023825083,
+            "settled": 19023851916,
+            "cancelled": true,
+            "ended": 19156260583,
+            "temporaryAlias": false,
+            "items": 4,
+            "retired": true,
+            "lateSent": 19156479416,
+            "unsettledAfterReply": true,
+            "requestId": "selection-3",
+            "observation": {
+              "inRead": true,
+              "insideEvent": true,
+              "fullReply": true,
+              "completeEvents": 5
+            }
+          },
+          {
+            "mode": "control",
+            "events": [
+              [
+                "send",
+                22839894958
+              ],
+              [
+                "return",
+                22859492208
+              ],
+              [
+                "send",
+                22868472500
+              ],
+              [
+                "return",
+                22878864916
+              ],
+              [
+                "send",
+                22887034083
+              ],
+              [
+                "return",
+                22897851208
+              ],
+              [
+                "send",
+                22906308375
+              ],
+              [
+                "return",
+                22916059958
+              ],
+              [
+                "send",
+                22923701333
+              ],
+              [
+                "return",
+                22933815583
+              ]
+            ],
+            "delivered": true,
+            "cancels": 0,
+            "replies": 1,
+            "late": false,
+            "started": 19322708958,
+            "pid": 64212,
+            "ended": 22997615791,
+            "temporaryAlias": false,
+            "items": 4,
+            "retired": true,
+            "settled": 22997722375,
+            "requestId": "selection-4"
+          }
+        ]
+      },
+      {
+        "id": 24,
+        "files": 24,
+        "tags": [
+          "target",
+          "control"
+        ],
+        "at": "2026-12-19T02:58:40.644Z",
+        "end": "2026-12-19T02:58:45.063Z",
+        "passed": false,
+        "phase": "control",
+        "failure": "Error",
+        "reads": [
+          {
+            "mode": "control",
+            "events": [
+              [
+                "send",
+                29209029291
+              ],
+              [
+                "return",
+                29283176916
+              ],
+              [
+                "send",
+                29292507250
+              ],
+              [
+                "return",
+                29302797875
+              ],
+              [
+                "send",
+                29310760166
+              ],
+              [
+                "return",
+                29322828000
+              ],
+              [
+                "send",
+                29331601083
+              ],
+              [
+                "return",
+                29341241416
+              ],
+              [
+                "send",
+                29349254458
+              ],
+              [
+                "return",
+                29359679958
+              ],
+              [
+                "send",
+                29367823583
+              ],
+              [
+                "return",
+                29377948208
+              ],
+              [
+                "send",
+                29385918541
+              ],
+              [
+                "return",
+                29397930500
+              ],
+              [
+                "send",
+                29406292750
+              ],
+              [
+                "return",
+                29416532625
+              ],
+              [
+                "send",
+                29424770958
+              ],
+              [
+                "return",
+                29435970291
+              ],
+              [
+                "send",
+                29444391583
+              ],
+              [
+                "return",
+                29456247958
+              ],
+              [
+                "send",
+                29464358541
+              ],
+              [
+                "return",
+                29474327625
+              ],
+              [
+                "send",
+                29482426666
+              ],
+              [
+                "return",
+                29492708291
+              ],
+              [
+                "send",
+                29500683833
+              ],
+              [
+                "return",
+                29510540625
+              ],
+              [
+                "send",
+                29517923083
+              ],
+              [
+                "return",
+                29528237833
+              ],
+              [
+                "send",
+                29535965375
+              ],
+              [
+                "return",
+                29547477416
+              ],
+              [
+                "send",
+                29555121500
+              ],
+              [
+                "return",
+                29565213875
+              ],
+              [
+                "send",
+                29572958250
+              ],
+              [
+                "return",
+                29582862375
+              ],
+              [
+                "send",
+                29590525666
+              ],
+              [
+                "return",
+                29600261500
+              ]
+            ],
+            "delivered": false,
+            "cancels": 0,
+            "replies": 0,
+            "late": false,
+            "started": 25602999958,
+            "pid": 64317,
+            "unavailable": "unavailable",
+            "ended": 29673215083,
+            "retired": true,
+            "requestId": "selection-1"
+          }
+        ]
+      }
+    ],
+    "cleaned": {
+      "installationAndProfile": 2,
+      "verifiedIdle": true,
+      "buildRemoved": true
+    },
+    "receipts": {
+      "check.log": "a3bfa7ffbf602f5b1d5496d480b544e3d389c809e852018fbef5fb10b58398fd",
+      "cleanup.json": "1eddf052d68b34be2e25d5764946fab5604ab408066aa289ec19369651bc4874",
+      "foreground-1.json": "07f960e8f324f8e571db9ea7438998b9f31486544229e471d3640b3cd07eb5ef",
+      "foreground-24.json": "d63d74cd5beada6bd5d2cb55365502eea4c7e8251e22473832408289b108021e",
+      "helper-finder.jsonl": "bc2f6d00339d710adcf84e9360fe25753be3bcfd9530e43fad0aed0008815668",
+      "launch-finder.json": "318cd2696ba3c90d26425109a47252b9de8ff3fcf4b0b81973ed7928a4d03b8d",
+      "observer.json": "49b5e02e1cc8b8079461573d3a47b387fd2fea1325c8a4c16022102fda0f408f",
+      "observer.log": "3328dc9197a6a302364bd535361baa562a60a939283ca827a2991aaa4a41d854",
+      "proof-1.json": "a5f92d076521d8a47413c2b35411b93dc9bafed47ebed15db4879dec040c88c5",
+      "proof-24.json": "ee63dbb5bc97b87fdc30abb5374d662325ba7342b5247459f279a83a207bc51d",
+      "samples-1.png": "db7ef440f76d86088d9a0a43a6f1f722196fb1a3459ae3b6f4b6cc95c1898fd0",
+      "samples-24.png": "04da15d50b573fde7507fb31cd0d791913da784da8e273b761f53b678860cce3",
+      "seal.log": "fb34598e7eb173ec1e93837774c0b186c11c2415859379c136d619ac0fbf4e37"
+    }
+  }
+}
