@@ -1,0 +1,34 @@
+{
+  "sources": {
+    "src/user-raycast-date.ts": "bf462edfca110ca58b1cafcd3dfa1eb272519445adffb57afecae2ae33565cae",
+    "src/user-raycast-date-expression.ts": "f5660de7779ff541dcb4cb2c3659e3eac67028710ac913913e04d8d17b43de7c"
+  },
+  "from": "2000-01-01",
+  "untilExclusive": "2036-01-01",
+  "node": "v24.20.0",
+  "icu": "78.3",
+  "tz": "2026c",
+  "zones": 419,
+  "zoneListHash": "d67ac7e49a847a0be3f28d06acbbe40c9ca6ba566ea08b85c2c4df5ff4b2abf1",
+  "count": {
+    "days": 5509431,
+    "skippedDates": 2,
+    "differentMidnights": 506,
+    "offsetChanges": 11065,
+    "gaps": 5538,
+    "folds": 5527,
+    "instants": 33195,
+    "mismatches": 0
+  },
+  "omitted": [
+    {
+      "zone": "Pacific/Apia",
+      "key": "2011-12-30"
+    },
+    {
+      "zone": "Pacific/Fakaofo",
+      "key": "2011-12-30"
+    }
+  ],
+  "errors": []
+}
