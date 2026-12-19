@@ -59,7 +59,8 @@ for (const collection of ['List', 'Grid'] as const) {
 
     assert.equal(rootItem.props.subtitle, fallbackText, 'The original launch string must remain intact for command props')
     assert.equal(root.props.searchText, fallbackText, 'The root collection must display the launch fallback as its initial query')
-    await waitFor(() => existsSync(marker), 'the mounted collection must deliver its initial fallback to onSearchTextChange')
+    // Opening the file for append can make it visible before the callback writes its first record.
+    await waitFor(() => existsSync(marker) && readFileSync(marker, 'utf8').endsWith('\n'), 'the mounted collection must deliver its initial fallback to onSearchTextChange')
     assert.deepEqual(readFileSync(marker, 'utf8').trimEnd().split('\n').map(line => JSON.parse(line)), [fallbackText])
 
     const current = f.messages.filter(message => message.type === 'ready' || message.type === 'patch').at(-1)!
