@@ -49,7 +49,7 @@ function FormScope() {
   return h(Form, { actions: h(ActionPanel, null, h(Action.SubmitForm, { title: 'Save Scope Form', onSubmit: values => {
     if (Object.keys(values).length !== 1 || typeof values.draft !== 'string') throw Error('Unexpected scope form values')
     setResult(previous => ({ count: previous.count + 1, draft: values.draft }))
-  } })) },
+  } }), result.count ? h(Action, { title: 'Reset Scope Form', onAction: () => setResult({ count: 0, draft: '' }) }) : null) },
     h(Form.TextField, { id: 'draft', title: 'Scope Draft', defaultValue: 'Initial Scope Draft' }),
     h(Form.Description, { text: result.count ? 'Scope Form Saved ' + result.count + ' ' + result.draft : 'Scope Form Idle' }))
 }
@@ -338,10 +338,17 @@ export async function runExtensionActionsProof(page, { fixtures, phase, shot, ac
   const draft = page.getByRole('textbox', { name: 'Scope Draft', exact: true })
   const form = page.getByRole('form', { name: 'Extension Form', exact: true })
   await draft.fill('Edited Scope Draft')
+  // A lone submit button has no secondary Actions menu until the first save adds Reset.
+  assert.equal(await trigger.isVisible(), false)
+  await draft.press('Meta+k')
+  assert.equal(await panel.isVisible(), false)
+  assert.equal(await focused(draft), true)
+  await marker(form, 'Scope Form Idle').waitFor()
   await draft.press('Meta+Enter')
   await marker(form, 'Scope Form Saved 1 Edited Scope Draft').waitFor()
   await readyForActions()
   await draft.press('Meta+k')
+  await panel.getByRole('option', { name: 'Reset Scope Form', exact: true }).waitFor()
   await invokeFromPanel('Save Scope Form')
   await marker(form, 'Scope Form Saved 2 Edited Scope Draft').waitFor()
   await back.click()
