@@ -1,0 +1,42 @@
+--- a/src/user-raycast-menu-bundle-native.h
++++ b/src/user-raycast-menu-bundle-native.h
+@@ -136,29 +136,33 @@
+
+     std::array<double, 2 * (1 + 64)> identities;
+     size_t used = 0;
+-    auto inspect = [&](const std::string& prefix) {
++    Descriptor parent{-1};
++    auto inspect = [&](const std::string& prefix, const std::string& name) {
++      const int base = parent.fd < 0 ? AT_FDCWD : parent.fd;
+       require(used < identities.size(), "Too many directory components");
+       struct stat before, opened, after;
+-      require(lstat(prefix.c_str(), &before) == 0 && S_ISDIR(before.st_mode), "Expected a real directory");
+-      Descriptor dir{open(prefix.c_str(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)};
++      require(fstatat(base, name.c_str(), &before, AT_SYMLINK_NOFOLLOW) == 0 && S_ISDIR(before.st_mode), "Expected a real directory");
++      Descriptor dir{openat(base, name.c_str(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)};
+       require(dir.fd >= 0 && fstat(dir.fd, &opened) == 0 && S_ISDIR(opened.st_mode)
+               && lstat(prefix.c_str(), &after) == 0 && S_ISDIR(after.st_mode)
+               && before.st_dev == opened.st_dev && before.st_ino == opened.st_ino
+               && after.st_dev == opened.st_dev && after.st_ino == opened.st_ino,
+               "Support directory changed during admission");
+-      dir.finish();
++      if (parent.fd >= 0) parent.finish();
++      parent.fd = std::exchange(dir.fd, -1);
+       identities[used++] = opened.st_dev;
+       identities[used++] = opened.st_ino;
+     };
+-    inspect("/");
++    inspect("/", "/");
+     for (size_t start = 1; start < path.size();) {
+       const size_t end = path.find('/', start);
+       const auto part = path.substr(start, end - start);
+       require(!part.empty() && part != "." && part != ".." && end != path.size() - 1, "Invalid directory component");
+-      inspect(path.substr(0, end));
++      inspect(path.substr(0, end), part);
+       if (end == std::string::npos) break;
+       start = end + 1;
+     }
++    parent.finish();
+     void* bytes;
+     napi_value buffer, result;
+     check(napi_create_arraybuffer(env, used * sizeof(double), &bytes, &buffer));
