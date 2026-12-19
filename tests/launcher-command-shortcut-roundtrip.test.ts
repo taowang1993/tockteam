@@ -319,3 +319,50 @@ test('a hidden no-view failure requests owned visible feedback and never retries
   assert.equal(dialog.querySelector<HTMLButtonElement>('[data-command-shortcut-run]')!.disabled, true)
   await tick(); assert.equal(f.starts.length, 1); assert.equal(f.historyWrites, 0)
 })
+
+test('a failed hidden shortcut returns focus to Cancel after its warning and a later launcher refocus', async t => {
+  const f = await fixture(t, { mode: 'no-view', failStart: true })
+  const warning = Promise.withResolvers<void>()
+  t.after(() => warning.resolve())
+  const headings: string[] = []
+  let retained = false
+  f.context.Notification = { isSupported: () => false }
+  f.context.nextController.retainForDialog = () => {
+    retained = true
+    return () => { retained = false }
+  }
+  f.context.showDesktopMessageBox = async (_window: unknown, options: { message: string }) => {
+    headings.push(options.message)
+    await warning.promise
+  }
+  f.context.notifyCommandShortcutFailure = evaluate('shortcut-failure', f.context)
+  const dialog = f.document.querySelector<HTMLDialogElement>('[data-launcher-command-shortcut]')!
+  const cancel = dialog.querySelector<HTMLButtonElement>('[data-command-shortcut-cancel]')!
+
+  assert.equal(f.visible, false)
+  await f.trigger()
+  assert.deepEqual(headings, ['Command Could Not Run'])
+  assert.equal(f.visible, true)
+  assert.equal(retained, true)
+  assert.equal(dialog.open, false, 'the retry panel waits for the warning to close')
+
+  warning.resolve()
+  await tick()
+  assert.equal(retained, false)
+  assert.equal(dialog.open, true)
+  assert.equal(dialog.querySelector<HTMLButtonElement>('[data-command-shortcut-run]')!.disabled, true)
+  assert.ok(f.document.activeElement === cancel)
+
+  // Model the focus request from Desktop after the launcher loses and regains focus.
+  cancel.blur()
+  assert.ok(f.document.activeElement !== cancel)
+  f.document.dispatchEvent(new f.dom.window.Event('tockteam-launcher-focus-search'))
+  await tick()
+  assert.ok(f.document.activeElement === cancel, 'the failed command must refocus Cancel')
+  cancel.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+  await tick()
+  assert.equal(dialog.open, false)
+  assert.equal(f.document.activeElement?.id, 'launcher-search')
+  assert.equal(f.starts.length, 1)
+  assert.equal(headings.length, 1)
+})
