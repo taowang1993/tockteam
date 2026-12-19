@@ -1,0 +1,603 @@
+{
+  "revision": "6cf24d1829e6656a9111f35741fdc9680350d584",
+  "runtime": "v24.20.0",
+  "initial": [
+    "batch-01",
+    "batch-02",
+    "batch-03",
+    "batch-04",
+    "batch-05",
+    "batch-06",
+    "batch-07",
+    "batch-08",
+    "batch-09",
+    "batch-10",
+    "batch-11",
+    "batch-12",
+    "batch-13",
+    "batch-14",
+    "batch-15",
+    "batch-16",
+    "batch-17",
+    "batch-18",
+    "batch-19",
+    "batch-20",
+    "batch-21",
+    "batch-22",
+    "batch-23",
+    "batch-24",
+    "compile-menu",
+    "js",
+    "modes",
+    "native-effects"
+  ],
+  "fileChanges": {
+    "tests/launcher-command-shortcut-roundtrip.test.ts": "8eb4708e9fe202c1056b1ae71b44b938151a70c326dd0dcf96a6e186822e5c9a",
+    "tests/user-raycast-desktop-menus.test.ts": "322d4e36ce1d6b9c7aa8d6422d1d50a674c00dfdc38d74118dfef2b56c2f846b",
+    "tests/user-raycast-fallback-prefill.test.ts": "cf15e51415c1dca47cc2b661bae1c9ccc2a5f0526151b58c3d5a594e6e8dd8ba",
+    "tests/user-raycast-owned-directory.test.ts": "e8f4805aa9930e8e2a2953424bb16e27dce0b1d5653eb04a68df5e611e0fa335",
+    "tests/user-raycast-paste-policy.test.ts": "1aefb70b61f4a7139a0147820f81e10b098f78fd7939a40d415d1d878c244c5a",
+    "tests/trusted-raycast-native-effects.test.ts": "9fd57ca0078f265a913e06f66bcf467f8826d827edd32a82a611b9f9834a732f",
+    "tests/user-raycast-menu-build.test.ts": "a9c87890a8596cdea3140ab2dfa2281aebee3a3a9f5ac5a1c1f11b65de5460f7"
+  },
+  "fileSet": "9a4a17ba1fc617b222212b35ef66e2335fd388c15b94d8bf3d9d5222642c811c",
+  "node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+  "start": "2026-12-19T23:35:00+08:00",
+  "finish": "2026-12-20T00:09:25+08:00",
+  "runs": {
+    "native-effects": {
+      "pass": 17,
+      "skip": 0,
+      "tap": "5d25926afda88a06ae9da3aaad85e69cc95d2f61d92d371b47d2df46cbbbe739"
+    },
+    "compile-menu": {
+      "pass": 2,
+      "skip": 0,
+      "tap": "157ac729030a4a2349263d773f1f7e0ec937e2b8a866ac8714c63e040c9bd2a6"
+    },
+    "modes": {
+      "pass": 13,
+      "skip": 0,
+      "tap": "6e231854fcd8f76e5f52f518ce6fa02405803e71e4cc053cb7c3e1210ac24117"
+    },
+    "js": {
+      "pass": 179,
+      "skip": 0,
+      "tap": "f501a3a1b4a9eaf5001ad9665f8ed1e44492c71d48bb04d87cb17090aa3b44e0"
+    },
+    "batch-01": {
+      "pass": 264,
+      "skip": 1,
+      "tap": "0264dae1fe801f094cf8c5527a998d806b4f7906421cfe6e375664259bb7b178"
+    },
+    "batch-02": {
+      "pass": 449,
+      "skip": 0,
+      "tap": "39bfb829d9c1d0d386997f57244159fadb3e1afc0a3884803c0ce0ef64229873"
+    },
+    "batch-03": {
+      "pass": 311,
+      "skip": 7,
+      "tap": "3177c5ac5d6df65d28bdedda3c8617af6a751d95bae080ba802850a93bc65f74"
+    },
+    "batch-04": {
+      "pass": 280,
+      "skip": 0,
+      "tap": "29af70d149fc2b8d5f0754b9529b25770410506557878613fe3da6d84147462c"
+    },
+    "batch-05": {
+      "pass": 237,
+      "skip": 1,
+      "tap": "b05985d9dd9442e497259bd90799918791f4fffafdc725077c60bfb108ccbb56"
+    },
+    "batch-06": {
+      "pass": 492,
+      "skip": 1,
+      "tap": "4c97a38d47ac39184fe50aea007e5a4c1c950a91dd4336e0fcd3a9718bb64af3"
+    },
+    "batch-07": {
+      "pass": 173,
+      "skip": 4,
+      "tap": "50652926b660582a00097cbabbf79f02b7b8e53b506cabeb13390e40bf02bad5"
+    },
+    "batch-08": {
+      "pass": 296,
+      "skip": 0,
+      "tap": "6268ee345ed8ed55516a1c002c492ff3ddc490ea818fe90b4a2e5de1fd4e907a"
+    },
+    "batch-09": {
+      "pass": 452,
+      "skip": 4,
+      "tap": "bef649e4739e3b287bd941afc7802c42c6805c073158ddfd506d138bc5500857"
+    },
+    "batch-10": {
+      "pass": 269,
+      "skip": 0,
+      "tap": "8359b1a15e3def5dd3888f20a33a08df1a06c3abd6b7a73998d9108a8f285949"
+    },
+    "batch-11": {
+      "pass": 331,
+      "skip": 0,
+      "tap": "5c79b4e47871cc02996c9e4222976ef5e5ad14b17ddaec4026c598e50570f886"
+    },
+    "batch-12": {
+      "pass": 232,
+      "skip": 0,
+      "tap": "b664450e71f7e52f8f6d43ab4002b5129053640370e3a873e4ab47ebd2cbf10e"
+    },
+    "batch-13": {
+      "pass": 491,
+      "skip": 0,
+      "tap": "a14ce89fa44be39fe3675e439619116cc2bd1e3c23d80336beae4c7b4aaf2b37"
+    },
+    "batch-14": {
+      "pass": 267,
+      "skip": 0,
+      "tap": "f0cdf6a1be4908e3bd36602e0f8541fb9a8aabc4836b951f61f03775a766b57e"
+    },
+    "batch-15": {
+      "pass": 369,
+      "skip": 0,
+      "tap": "695912b5f3c33a5bb08b6fac0c245682602a3cb5e92f426a453169f3e630db0d"
+    },
+    "batch-16": {
+      "pass": 289,
+      "skip": 8,
+      "tap": "89013939ad9ad64ba0a4de4a08548d9a34f5c44ae30f3dd91b8975fdb424f70c"
+    },
+    "batch-17": {
+      "pass": 235,
+      "skip": 2,
+      "tap": "c4c06c0df7d78448f7531061e831f708c648205310adc81e8d276e3a1c1daa4e"
+    },
+    "batch-18": {
+      "pass": 277,
+      "skip": 7,
+      "tap": "32727a85a86f22b53c1cbc6bd77b29b1c6e013cc9bc77f45ab3c645344552653"
+    },
+    "batch-19": {
+      "pass": 390,
+      "skip": 0,
+      "tap": "44499b0e12dc5d7bd102bfe6f5ed895ec9b3b5ec963dc699c794bbbbb7973899"
+    },
+    "batch-20": {
+      "pass": 230,
+      "skip": 0,
+      "tap": "62f2d8b6005f95e76f2c26bfabc4457423db738b421257e653841875dfbab223"
+    },
+    "batch-21": {
+      "pass": 217,
+      "skip": 10,
+      "tap": "5263e3b448231ba16c9d004981e4cc06c154aa00ad5a9249cdf2a3c20d51fc49"
+    },
+    "batch-22": {
+      "pass": 83,
+      "skip": 1,
+      "tap": "3f42c5b80a5ab8b4f4d441751318cec1cff0019eb46ad8e54312a8561315a372"
+    },
+    "batch-23": {
+      "pass": 216,
+      "skip": 1,
+      "tap": "823d8a7c143059694bdefad3d88643217a9523d6acfdb6aae167822051f6ab37"
+    },
+    "batch-24": {
+      "pass": 160,
+      "skip": 0,
+      "tap": "9e82d9618e3190d0e60e99b7101914780246bbd28cbe80f079ef637ea0e1f2a7"
+    },
+    "inventory": {
+      "pass": 2,
+      "skip": 0,
+      "tap": "88f2cd69d2e9ede25941dfda99bdb4244fe453f65018600c4d7d3bc9c19bcbb6",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-timeout=90000",
+        "--test-name-pattern=^(?:optional local research samples match pinned source and command blobs without executing them|configured archive preserves all 35 source files and notice/dependency inventory)$",
+        "tests/raycast-compatibility-matrix.test.ts",
+        "tests/trusted-raycast-package-contract.test.ts"
+      ],
+      "env": {
+        "RAYCAST_EXTENSION_SAMPLES": "$SAMPLES",
+        "TRUSTED_RAYCAST_ARTIFACT_TAR": "$SOURCE/plugins/trusted-raycast/vendor/google-translate.tar"
+      }
+    },
+    "artwork": {
+      "pass": 5,
+      "skip": 0,
+      "tap": "724bf94be322a5d3518028c84f870dc3ea9881c015f05dac4738e414cf60fcc0",
+      "args": [
+        "--test",
+        "--test-timeout=90000",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "--test-name-pattern=^(?:native menu artwork decodes and paints bounded pixels by appearance|fixed first-party SVG arcs Sink pixel coverage|opt-in fixed CoreGraphics path geometry is captured without rendering|opt-in fixed first-party CoreGraphics fill coverage characterization|first-party SVG text produces native pixels through the Host walker)$",
+        "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+        "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+        "tests/user-raycast-svg-curved-outline-native.test.ts",
+        "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+        "tests/user-raycast-svg-text-render-native.test.ts"
+      ],
+      "env": {
+        "TOCKTEAM_RAYCAST_ARTWORK_PIXELS_MODE": "run",
+        "TOCKTEAM_RAYCAST_ARCS_COVERAGE_MODE": "run",
+        "TOCKTEAM_RAYCAST_FIXED_NATIVE_GEOMETRY": "1",
+        "TOCKTEAM_RAYCAST_FIXED_NATIVE_COVERAGE_MODE": "run",
+        "TOCKTEAM_RAYCAST_TEXT_RENDER_MODE": "run"
+      }
+    },
+    "owned": {
+      "pass": 27,
+      "skip": 0,
+      "tap": "a614627ffc2804d24a547594de895cf006dee468f84b16ecb22a723a51344672",
+      "args": [
+        "--test",
+        "--test-timeout=90000",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-appearance-runtime.test.ts",
+        "tests/user-raycast-launch.test.ts",
+        "tests/user-raycast-open-with-runtime.test.ts",
+        "tests/user-raycast-search-dropdown-runtime.test.ts"
+      ],
+      "env": {
+        "TOCKTEAM_OWNED_CHECK_ROOT": "$SOURCE/private-owned.noindex-fixtures"
+      }
+    },
+    "appinfo": {
+      "pass": 9,
+      "skip": 0,
+      "tap": "daf314ea38044badf9a6f63576627a109d3acc653198171f2effacdad71277c1",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-timeout=140000",
+        "--test-name-pattern=^the packaged macOS read helper and its bounded Host executor handle controlled data$",
+        "tests/user-raycast-native-applications-runtime.test.ts"
+      ],
+      "env": {
+        "TOCKTEAM_OWNED_CHECK_ROOT": "$SOURCE/private-appinfo.noindex-fixtures"
+      }
+    },
+    "bundled": {
+      "pass": 2,
+      "skip": 0,
+      "tap": "e315b33978d1c8120e56d96c67d72f310edbadbecd71cd3b7cc031003cfcae4a",
+      "args": [
+        "--test",
+        "--test-timeout=145000",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "--test-name-pattern=^(?:configured isolated preview boots the staged runtime to first readiness and tears down cleanly|reviewed Kaomoji default and search projections stay finite in disposable trust)$",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts",
+        "tests/trusted-raycast-manager.test.ts"
+      ],
+      "env": {
+        "TRUSTED_RAYCAST_ARTIFACT_TAR": "$SOURCE/plugins/trusted-raycast/vendor/google-translate.tar",
+        "TOCKTEAM_KAOMOJI_RUNTIME_PROOF": "1"
+      }
+    },
+    "idle": {
+      "pass": 1,
+      "skip": 0,
+      "tap": "e6075e284f83b48679b34b1a245ad5abdd83c9da9efaed1e5fa050fff4c2ab28",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-timeout=340000",
+        "--test-name-pattern=^Host activation remains live beyond fetch body timeout and disposal revokes it$",
+        "tests/trusted-raycast-activation.test.ts"
+      ],
+      "env": {
+        "TRUSTED_RAYCAST_IDLE_TEST_MS": "305000"
+      }
+    },
+    "translation": {
+      "pass": 1,
+      "skip": 0,
+      "tap": "f3bc78f70b213c31de7d71928deafb22429a0da5fb83707a48c3726df1098710",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-timeout=140000",
+        "--test-name-pattern=^configured unchanged component translates interactive input and revokes owner$",
+        "tests/trusted-raycast-manager.test.ts"
+      ],
+      "env": {
+        "TRUSTED_RAYCAST_ARTIFACT_TAR": "$SOURCE/plugins/trusted-raycast/vendor/google-translate.tar"
+      }
+    },
+    "linux": {
+      "pass": 8,
+      "skip": 0,
+      "tap": "5c6eb8b0c022f1ea767c8759e4f53f489b796c35de189acb1b948d7325d9dcf0"
+    }
+  },
+  "replacements": {
+    "Back discards a late lookup instead of reopening the chooser over the original screen": [
+      "batch-18",
+      "owned"
+    ],
+    "Host activation remains live beyond fetch body timeout and disposal revokes it": [
+      "batch-06",
+      "idle"
+    ],
+    "Linux Trash capability stays fail-closed when an open root is moved outside": [
+      "batch-03",
+      "linux"
+    ],
+    "Linux trash deletion is bounded, home-derived, and no-follow": [
+      "batch-03",
+      "linux"
+    ],
+    "Linux trash deletion observes cancellation and does not leak descriptors": [
+      "batch-03",
+      "linux"
+    ],
+    "Linux trash deletion rejects a symlinked fixed directory": [
+      "batch-03",
+      "linux"
+    ],
+    "Linux trash deletion skips symlinked queued directories and preserves outside entries": [
+      "batch-03",
+      "linux"
+    ],
+    "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links": [
+      "batch-03",
+      "linux"
+    ],
+    "List and Grid share a directly called, section-aware default and a single owned initialization callback": [
+      "batch-21",
+      "owned"
+    ],
+    "Open With looks up web applications privately and opens only after an application is chosen": [
+      "batch-18",
+      "owned"
+    ],
+    "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state": [
+      "batch-16",
+      "owned"
+    ],
+    "an unavailable appearance remains explicit and malformed provider data never spawns a command": [
+      "batch-09",
+      "owned"
+    ],
+    "child-only delayed choices initialize once and explicit defaults are used only when present": [
+      "batch-21",
+      "owned"
+    ],
+    "configured archive preserves all 35 source files and notice/dependency inventory": [
+      "batch-07",
+      "inventory"
+    ],
+    "configured isolated preview boots the staged runtime to first readiness and tears down cleanly": [
+      "batch-07",
+      "bundled"
+    ],
+    "configured unchanged component translates interactive input and revokes owner": [
+      "batch-07",
+      "translation"
+    ],
+    "controlled values override defaults and async edits/searches retain ownership without native authority": [
+      "batch-21",
+      "owned"
+    ],
+    "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent": [
+      "batch-01",
+      "linux"
+    ],
+    "empty and malformed app lists remain honest empty/error states without any native request": [
+      "batch-18",
+      "owned"
+    ],
+    "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority": [
+      "batch-21",
+      "owned"
+    ],
+    "first-party SVG text produces native pixels through the Host walker": [
+      "batch-23",
+      "artwork"
+    ],
+    "fixed first-party SVG arcs Sink pixel coverage": [
+      "batch-21",
+      "artwork"
+    ],
+    "foreground FilePicker mode rejects unsupported hosts before child spawn": [
+      "batch-03",
+      "linux"
+    ],
+    "large app lists page within the action limit and search the entire admitted collection": [
+      "batch-18",
+      "owned"
+    ],
+    "leaving the screen retires old dropdown handles and Back keeps the mounted selection": [
+      "batch-21",
+      "owned"
+    ],
+    "lookup refusal, opening refusal and callback errors stay retryable without effect replay": [
+      "batch-18",
+      "owned"
+    ],
+    "menu-bar captures app appearance before import and a later launch gets the new snapshot": [
+      "batch-09",
+      "owned"
+    ],
+    "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props": [
+      "batch-16",
+      "owned"
+    ],
+    "modern and legacy choosers wait for selection and native acceptance before invoking onOpen": [
+      "batch-18",
+      "owned"
+    ],
+    "native menu artwork decodes and paints bounded pixels by appearance": [
+      "batch-17",
+      "artwork"
+    ],
+    "no-view captures app appearance before import and a later launch gets the new snapshot": [
+      "batch-09",
+      "owned"
+    ],
+    "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props": [
+      "batch-16",
+      "owned"
+    ],
+    "opt-in fixed CoreGraphics path geometry is captured without rendering": [
+      "batch-21",
+      "artwork"
+    ],
+    "opt-in fixed first-party CoreGraphics fill coverage characterization": [
+      "batch-22",
+      "artwork"
+    ],
+    "opt-in remembered values survive cold starts and remain isolated by extension and command": [
+      "batch-21",
+      "owned"
+    ],
+    "optional local research samples match pinned source and command blobs without executing them": [
+      "batch-05",
+      "inventory"
+    ],
+    "owner close aborts pending chooser reads and refuses late application data": [
+      "batch-18",
+      "owned"
+    ],
+    "owner close rejects a pending dropdown search and never transfers it to a replacement command": [
+      "batch-21",
+      "owned"
+    ],
+    "rejected launch inputs never import a command or create support data and do not prevent a valid next launch": [
+      "batch-16",
+      "owned"
+    ],
+    "reviewed Kaomoji default and search projections stay finite in disposable trust": [
+      "batch-07",
+      "bundled"
+    ],
+    "selected menu-bar manual commands receive matching truthful SDK and top-level launch information": [
+      "batch-16",
+      "owned"
+    ],
+    "selected no-view manual commands receive matching truthful SDK and top-level launch information": [
+      "batch-16",
+      "owned"
+    ],
+    "selected view manual commands receive matching truthful SDK and top-level launch information": [
+      "batch-16",
+      "owned"
+    ],
+    "the approved collection choices scene flows through its child, Manager, and actual renderer": [
+      "batch-21",
+      "owned"
+    ],
+    "the packaged macOS read helper and its bounded Host executor handle controlled data": [
+      "batch-17",
+      "appinfo"
+    ],
+    "view captures app appearance before import and a later launch gets the new snapshot": [
+      "batch-09",
+      "owned"
+    ],
+    "view launch inputs survive the approved snapshot and reach import-time context and immutable command props": [
+      "batch-16",
+      "owned"
+    ]
+  },
+  "linux": {
+    "archive": "467f02b5dbf7de969e5fbc6647fd0a02be7a884a0155ee2d42ef84c55f10bbd1",
+    "kernel": "0c108326902b8cb9161796c4759fcfe6f182fa50d5cb569a70267979da7fef2c",
+    "entries": 3657,
+    "tester": "80a8c828be8ae228a083e29bd7a50d30bb4934a8a129760d83af97cf9dadba26",
+    "vmHelper": "39316f6b310070d0cefad865ac0f0e1e28442d5d9e1208b066de63da74e78080",
+    "storage": 0,
+    "network": 0,
+    "sharedFolders": 0
+  },
+  "linuxFiles": {
+    "tests/launcher-os-trash.test.ts": "5aed146fd62c971a2fb626b85e1a9b4b227369106dac5979793e95b76b79b540",
+    "tests/launcher-custom-browser.test.ts": "5d536cc6e8a3187ca02239f9a77aea0b151fdef18d349a6ed7c3ba695ae3825d",
+    "tests/launcher-packaged.test.ts": "19d830fc7133a488172184ea715b682c1db030172e490d5e5c6c2fc924fec3c4"
+  },
+  "steps": {
+    "baseline": {
+      "log": "4b6e683f295424b085eedabc437b84bcd44399b431ead87f70bd7e6fb5f5a4a2",
+      "inputs": {
+        "tests/user-raycast-paste-policy.test.ts": "5e685644c36e8f88d681a88a6f12f13b2e1462a555d614b41dc1f38562aa5021",
+        "src/user-raycast-paste.ts": "f2ff8b42aa8df2c7be70db32f2132bfcf55a2c26dc0d1d2c6946b0287b6ab7b7"
+      },
+      "exit": 0
+    },
+    "red": {
+      "log": "4e1043705d9c7139b99e5e31bd190640b1b96b4a0c801495f4b6645ccaaa3585",
+      "inputs": {
+        "tests/user-raycast-paste-policy.test.ts": "c90c86f32bcdd386e2f926735ae0c0969ed7478b0c2edcbbbbd9c1d2aa7d9b71",
+        "src/user-raycast-paste.ts": "f2ff8b42aa8df2c7be70db32f2132bfcf55a2c26dc0d1d2c6946b0287b6ab7b7"
+      },
+      "exit": 1
+    },
+    "green": {
+      "log": "f1abf3a286ef95d2e4c97aafc6f73c8112eb9e344d24a83a3cea49ed4fa85264",
+      "inputs": {
+        "tests/user-raycast-paste-policy.test.ts": "c90c86f32bcdd386e2f926735ae0c0969ed7478b0c2edcbbbbd9c1d2aa7d9b71",
+        "src/user-raycast-paste.ts": "a808cad706a69b49d4ccb21f2e84d213dad4019cf241471c40160fb05903d87f"
+      },
+      "exit": 0
+    },
+    "boundary": {
+      "log": "958d042c2c601d42796dcd7c51780d9901f639481aa4b83ea4acde7fa86ac3f9",
+      "inputs": {
+        "tests/user-raycast-paste-policy.test.ts": "1aefb70b61f4a7139a0147820f81e10b098f78fd7939a40d415d1d878c244c5a",
+        "src/user-raycast-paste.ts": "a808cad706a69b49d4ccb21f2e84d213dad4019cf241471c40160fb05903d87f"
+      },
+      "exit": 0
+    }
+  },
+  "suite": {
+    "files": [
+      "tests/user-raycast-application-helper.test.ts",
+      "tests/user-raycast-applications-build.test.ts",
+      "tests/user-raycast-paste-api.test.ts",
+      "tests/user-raycast-paste-main.test.ts",
+      "tests/user-raycast-paste-native.test.ts",
+      "tests/user-raycast-paste-policy.test.ts",
+      "tests/user-raycast-paste-runtime.test.ts",
+      "tests/user-raycast-selected-text-cleanup.test.ts",
+      "tests/user-raycast-selected-text-lease.test.ts",
+      "tests/user-raycast-selected-text-main.test.ts",
+      "tests/user-raycast-selected-text.test.ts",
+      "tests/user-raycast-workbench-paste-main.test.ts",
+      "tests/user-raycast-workbench-paste-policy.test.ts",
+      "tests/user-raycast-workbench-paste-target.test.ts"
+    ],
+    "log": "0bc8619e6b862a59efb9347d1f9e3dd5f3e646417f3e171c662a7953978aaae5"
+  },
+  "build": {
+    "hashes": "dc836563f2cc412ec88ea5cd171510b135553f805311651eb2a3079d801999f6",
+    "original": "1fa8f46924c26016f73f598714c6f53089f2570543853b6f168376c6fb42cb24",
+    "fileCount": 208,
+    "changed": [
+      "main.js",
+      "main.js.map"
+    ]
+  },
+  "release": {
+    "records": {
+      "rows": 27,
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "verified": 27
+    },
+    "source": "a6326d274358413e613c62854c424cabd37b1063",
+    "changed": 1911,
+    "sourcePaths": 376,
+    "tests": "af5ac5f4cfd0f6edf33f5de7ee1af338b0f45b8e2111a0f6e5e0fb34c1d076e3",
+    "details": "78298d58f2c1a2ee8b3e9436e5aa291c8bb5ee090e0d057016f53a043c6a1918"
+  }
+}
