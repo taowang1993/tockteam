@@ -7,9 +7,10 @@ import { join } from 'node:path'
 const record = name => JSON.parse(readFileSync(new URL(name, import.meta.url)))
 const { revision, shared, bundle, preparation, reads } = record('record.json')
 const roots = process.argv.slice(2)
+const sessionRoot = roots.length === 1 ? roots.pop() : undefined
 const sha = data => hash('sha256', data)
 const digest = /^[0-9a-f]{64}$/
-assert.ok(roots.length === 0 || roots.length === 2, 'Provide both private run directories in order, or neither')
+assert.ok(roots.length === 0 || roots.length === 2, 'Provide the session directory, the two earlier directories, or no arguments')
 assert.equal(revision, '8f08822b0e39f788e4592f4941e964574a4e5c54')
 assert.equal(Object.keys(shared.inputs).length, 4)
 for (const [path, expected] of Object.entries(shared.inputs)) {
@@ -84,6 +85,56 @@ for (const [index, row] of reads.entries()) {
     assert.deepEqual(saved.events.map(e => ({ role: e.role, pid: e.pid, offsetMs: e.ms - saved.invokedAt })), events)
     for (const key of ['search', 'action', 'reading', 'result']) assert.equal(saved.shots[key], captures[key])
   }
-  console.log(files + ' files matched in ' + elapsedMs + ' ms. Second action skipped after capture size changed.')
+  console.log('Earlier launch matched ' + files + ' files in ' + elapsedMs + ' ms. Capture stopped before the second action.')
 }
-console.log(roots.length ? 'Verified saved records and private evidence.' : 'Verified saved records only.')
+
+const session = record('session.json')
+assert.equal(session.revision, '3572798320d4ef65f7c69dfbad222428199a4760')
+assert.equal(session.bundle, bundle)
+assert.equal(session.receipts['fixture.mjs'], shared.fixtureCode)
+assert.equal(session.receipts['driver.mjs'], shared.actionDriver)
+assert.equal(session.runnerExit, 0)
+assert.deepEqual(session.errors, [])
+assert.deepEqual(session.cleanup, { verifiedIdle: true, installationAndProfile: 2, buildRemoved: true })
+assert.deepEqual(session.checks.map(r => r.files), [24, 4])
+const [first, second] = session.checks
+assert.equal(first.host, second.host)
+assert.equal(first.finder, second.finder)
+assert.equal(new Set([first.host, first.finder, first.helper, second.helper]).size, 4)
+assert.ok(first.captured < second.selected && second.captured < Date.parse(session.completed))
+const evidence = { ...session.receipts }
+for (const row of session.checks) {
+  assert.equal(row.result, 'matched')
+  assert.equal(row.selectedRows, row.files)
+  assert.ok(row.readMs > 0 && row.readMs <= row.actionMs && row.actionMs <= row.captured - row.selected)
+  for (const stage of ['finder', 'search', 'action', 'reading', 'result']) {
+    const name = stage === 'finder' ? 'samples' : stage
+    evidence['live/' + name + '-' + row.files + '.png'] = row.captures[stage]
+  }
+  console.log('Same session matched ' + row.files + ' files in ' + row.readMs + ' ms.')
+}
+for (const [name, expected] of Object.entries(evidence)) {
+  assert.match(expected, digest)
+  if (sessionRoot) assert.equal(sha(readFileSync(join(sessionRoot, name))), expected, name)
+}
+if (sessionRoot) {
+  const live = name => JSON.parse(readFileSync(join(sessionRoot, 'live', name + '.json')))
+  assert.deepEqual(live('results'), {
+    completed: session.completed, errors: [], passed: true,
+    labels: ['24', '4'], times: session.checks.map(r => r.readMs),
+  })
+  for (const row of session.checks) {
+    const sdk = live('sdk-' + row.files)
+    const finder = live('foreground-' + row.files)
+    assert.equal(finder.selectedRows, row.files)
+    assert.equal(finder.pid, row.finder)
+    assert.equal(sdk.host, row.host)
+    assert.equal(sdk.pid, row.finder)
+    assert.equal(sdk.result, row.result)
+    assert.equal(sdk.sdkElapsedMs, row.readMs)
+    assert.equal(sdk.reportedAt - sdk.invokedAt, row.actionMs)
+    assert.deepEqual(sdk.helpers.map(event => event.pid), [row.helper])
+    for (const key of ['search', 'action', 'reading', 'result']) assert.equal(sdk.shots[key], row.captures[key])
+  }
+}
+console.log(sessionRoot || roots.length ? 'Verified saved records and supplied evidence.' : 'Verified saved records only.')

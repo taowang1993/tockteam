@@ -1,33 +1,38 @@
 # Live Finder Selection Through the Public SDK
 
-December 19, 2026 · `tockteam-qwzg.8.34` · `8f08822b`
+December 19, 2026 · `tockteam-qwzg.8.34` · `35727983`
 
-**Both selections matched in separate launches.** The extension received all four expected paths in 3.770 seconds and all 24 in 4.024 seconds. Neither result contained an extra or duplicate path. There were **zero new confirmed product findings**. The capture tool stopped before the second action in each launch, so two consecutive reads in one session remain unverified.
+**Both selections matched in one TockLauncher session.** The first read returned all 24 sample files. After the launcher reopened, the second read returned only files 01–04. Neither result contained extra, missing or duplicate paths. There were **zero new confirmed product findings**.
+
+| Finder Selection | SDK Response | Action to Visible Result |
+| --- | ---: | ---: |
+| 24 files | 4.224 s | 4.233 s |
+| 4 files after reopening | 3.671 s | 3.709 s |
 
 ## What Ran
 
-The temporary **Check Finder Selection** command called `getSelectedFinderItems()` from `@raycast/api` once when **Check Selection** ran. The extension compared every returned path with its expected sample set, regardless of order. A separate check verified the count displayed in **Selection Matched**. Each action started one native helper. The times above measure the SDK call. From invoking the action to observing the result took 3.849 and 4.135 seconds, respectively.
+The temporary **Check Finder Selection** command called `getSelectedFinderItems()` from `@raycast/api` once per **Check Selection** action. The extension compared the paths with the expected set, regardless of order. The test also checked the count shown in **Selection Matched**. TockTeam Desktop and Finder kept the same process IDs throughout. Each action started its own native helper.
 
-Both runs used the same ad hoc signed application bundle, [Finder timing fix](../2026-12-19-raycast-finder-budget/report.md) and extension template. Only the temporary sample directory differed in the generated command. The app ran on one Mac with existing Finder access. No release signature, notarization or new permission grant was tested.
+The fresh ad hoc signed build matched the earlier application bundle byte for byte, including the [Finder timing fix](../2026-12-19-raycast-finder-budget/report.md). This check covered one Mac with existing Finder access. Release signing, notarization and a new permission grant remain outside its scope.
 
 ## Visual Evidence
 
-I reviewed Finder, the selected command, the Actions menu, **Reading Selection** and **Selection Matched** for each completed read. Finder showed only rows 01–04 highlighted for the smaller selection. The larger selection was scrolled to the bottom, with 24 selected rows independently reported by Finder accessibility. The full path comparison covered the rows outside the image.
+I reviewed ten screenshots covering Finder, the selected command, the Actions menu, **Reading Selection** and **Selection Matched** for each read. Finder was scrolled to the bottom for the larger selection. Its accessibility data confirmed 24 selected rows. After reopening, the image showed only rows 01–04 highlighted and the reported count was four.
 
-The launcher captures used `dist/launcher.html` at 1512 × 949 CSS pixels and 2× scale. All eight images measured 3024 × 1898 pixels. The launcher was visible and focused, with the dark theme, no skin and no recorded renderer errors at those captures.
+All eight launcher captures used `dist/launcher.html` at 1512 × 949 CSS pixels and 2× scale, producing 3024 × 1898 pixels. The launcher was visible and focused, with the dark theme, no skin and no recorded renderer errors.
 
-## Test Limitations and Cleanup
+## Earlier Attempts and Cleanup
 
-On reopening, the capture tool measured the launcher's normal 750 × 475 size. Both runners exited with status 1 at the size check. The second selection was never submitted in either run. The results above come from the completed first action in each run. No launcher code changed.
+At `8f08822b`, the separate launches matched four files in 3.770 seconds and 24 files in 4.024 seconds. Both stopped before the second action because the capture tool immediately checked for the requested size while the window still measured 750 × 475. The revised test waits for two consecutive size readings to agree and allows one retry. The final run completed both actions and exited successfully. No launcher code changed.
 
-One earlier reservation expired. A second attempt stopped at a macOS Documents prompt while writing diagnostics. Subsequent runs kept those files in the temporary profile. All four runs verified that their processes were idle and removed their installations, sample data, profiles and disposable builds.
+An earlier reservation expired and another attempt stopped at a macOS Documents prompt while writing diagnostics. Later runs kept those files in the temporary profile. All five attempts verified that their processes were idle and removed the installations, profiles, sample data and disposable builds.
 
 ## Verification
 
-Each build used for a completed read passed 37 focused tests. Five offline SDK cases covered ordered, reversed, incorrect and duplicate selections and a permission error. The suite also passed with delayed responses. These are repeated checks of the same cases.
+The fresh build passed 37 focused tests. Five offline SDK cases covered ordered, reversed, incorrect and duplicate selections and a permission error. The same suite passed with delayed responses. Four screenshot tests covered delayed, dropped and permanently unsuccessful resize requests and an unexpected page.
 
 ```sh
 .stage/node-runtime/bin/node .beads/reports/2026-12-19-raycast-finder-sdk/replay.mjs
 ```
 
-The [replay](replay.mjs) checks the [saved records](record.json) against the tested source revision and the prior timing report without opening Finder. With the two private run directories supplied in order, four files then 24, it also verifies the original logs, SDK responses and screenshot hashes. Both modes passed. The screenshots and raw logs remain local.
+The [replay](replay.mjs) checks the [same-session result](session.json) and [earlier records](record.json) without opening Finder. Supply one private run directory to verify the latest evidence, or the two earlier directories in order, four files then 24, to verify the earlier evidence. The screenshots and raw logs remain local.

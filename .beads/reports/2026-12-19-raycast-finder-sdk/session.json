@@ -1,0 +1,74 @@
+{
+  "revision": "3572798320d4ef65f7c69dfbad222428199a4760",
+  "bundle": "31eef8a8f02b36a3a90aaf1c38d6aabcfddd46204014644013d6503c9dcc3a62",
+  "completed": "2026-12-19T08:23:37.173Z",
+  "runnerExit": 0,
+  "errors": [],
+  "checks": [
+    {
+      "files": 24,
+      "selectedRows": 24,
+      "result": "matched",
+      "host": 22708,
+      "finder": 712,
+      "helper": 24294,
+      "readMs": 4224,
+      "actionMs": 4233,
+      "selected": 1797668597065,
+      "captured": 1797668606594,
+      "captures": {
+        "finder": "558a0164822d091e57fba49ca6a8899129917fc9ab45344b05249c8161bb0586",
+        "search": "fa12fa56e7a06484d647eb8a365e0efdb25e2ae51353df912ce4624cd643bdca",
+        "action": "84af0e077be1936cc224b26bacbd321b44445cc999b89c5edcaf89cdbe3f8523",
+        "reading": "115ddcc4055f300cccf408d1776bea268d7585fb41fac7b64edd6e882c618a40",
+        "result": "f3c722a3d652ad00b7860842a50620326adfdfbfa04a7a8227e975e3c4d4aedb"
+      }
+    },
+    {
+      "files": 4,
+      "selectedRows": 4,
+      "result": "matched",
+      "host": 22708,
+      "finder": 712,
+      "helper": 24513,
+      "readMs": 3671,
+      "actionMs": 3709,
+      "selected": 1797668607761,
+      "captured": 1797668616383,
+      "captures": {
+        "finder": "1cdcd71661f9e5c834ceacd71f6556d01291cc18842a3cc84b9e2926f4f95eb8",
+        "search": "b4a7fd51911c2ae1a3a2adb9a42a58d92f684cd09a1601d2add517d7ab5e4731",
+        "action": "84af0e077be1936cc224b26bacbd321b44445cc999b89c5edcaf89cdbe3f8523",
+        "reading": "d2ef786b1fa2eba3734db97634c8b28c1ff8011ddd49ea97172305f003e29dc9",
+        "result": "44dd8d2019cb9a12668b1db7341139409a1b5a970d796be40f85dcce9740a74a"
+      }
+    }
+  ],
+  "cleanup": {
+    "verifiedIdle": true,
+    "installationAndProfile": 2,
+    "buildRemoved": true
+  },
+  "receipts": {
+    "fixture.mjs": "25443d87224539af279e1e69708174e66a272ff07bb57b2ac9af779d4b5cdceb",
+    "driver.mjs": "35c6277ddf782a857b3e9d320c19afe5e9214ff68f1761542220f1ce1779a955",
+    "arm.json": "0a90474a516f5e5ec111c8fdc431aee01b309ad70b960fb4ebb98bbee6938d62",
+    "finder-live.mjs": "38c093cedcd0df9d108da099d8855b8528fe805a5371156a8cf78b8bde1706f7",
+    "common.mjs": "6dffa91a56e615726f8fea8662aa47feb25e3830e4133e936004f7ef3fbebec6",
+    "preflight.log": "631eb541be8b9ae1094e376a7f7d85f8779f2b2eb1bb33e21c0114c52c2aa2e1",
+    "build/focused.log": "d0d3e5bbf3389400526941496d61f98e42e22706c02b4cbee8751faf22d4e3d7",
+    "offline2/sdk.log": "e254e35a5c302af737acb5fc30f30bdc945bc96177b1414460e024cf954d065e",
+    "delayed/slow.log": "df6979aff94f2fb8677daf9bf2f05904d6a58128672c2795026cb88d5601a37b",
+    "live/results.json": "4866dd4328a43c6771571cf2ae0e286be2e115aebb8aa43ffb1e89e7069e3709",
+    "live/check.end.json": "45beb596e738b1a8a7d8f9add7884a41eb46f453e5b5cfda0f5555a6219f4b19",
+    "live/check.log": "fe618dddbe7a9d74a728b53ec1522da1e19b765eaf3129a0db962f9efa8e6ee4",
+    "live/placement-finder.json": "c5fceaeeeea24aac00f9a8f4ceea7f31dcff7b504d7f71cf7f911a8e9a3f79f5",
+    "live/helper-finder.jsonl": "6142e2d95bcb718797f80d276dcad9e45706ff93d1475d5d8fc649fe9ecbb66c",
+    "live/cleanup.json": "4e2499fd7293f07e8c2722c201a98f35bdf293a4a81b845b37fac798218f0ea5",
+    "build/removed.json": "878f4016bbeeefa9506c264c035cbdc667304177bda6af4a08e01758f44398b6",
+    "live/sdk-24.json": "2524ebc2606e61c2008adfc30f08c49989aabd7f0e6201e4b69eb7b13cd1d7b1",
+    "live/foreground-24.json": "ece9ea17878b6b1f2b4bd63938cd0b057e2f6a113af2b3b2216e8484f6658ac4",
+    "live/sdk-4.json": "fd9942780d6660750ea9d77ba61438aa8f5abd0752a57bd3e0d9f39369c02832",
+    "live/foreground-4.json": "4793b163cdae070589464dd24d6181171857807cfb6ca9c126237e6fbfa39b0c"
+  }
+}
