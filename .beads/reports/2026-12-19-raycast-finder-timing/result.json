@@ -1,0 +1,90 @@
+{
+  "revision": "c0045ad8c22b2536f5fa0723ae8186706efad12f",
+  "bundle": {
+    "schemaVersion": 1,
+    "sha256": "cf14cd53c17a6922514f63f6c7000b292811145a38dd94065f26c6b11addb758",
+    "files": 233158,
+    "directories": 41012,
+    "symlinks": 18845,
+    "bytes": 3102705133
+  },
+  "archive": "c1f379f523534425b33cfb36c72b552b599f4c41c3cb43889590248a1be89704",
+  "helper": "eaae1bebc97525ff6c98a443181e533881383a8a75d9a8def6bf133a79b95e7a",
+  "timingPatch": {
+    "original": "bba79d54a01243c40442917e47f4a79843ddca4640f64139a09707ea863af497",
+    "timed": "dac6792eb46ef061171c5011e1538f7fe4eb92b83a05bfc4c2cf9217e6c82079",
+    "diff": "29a4017a9b7a64b70496e6f4113be54470e11303cc6d8d2fb292b65876efc1bb"
+  },
+  "adHoc": true,
+  "launch": "macOS open via Launch Services",
+  "evidence": {
+    "at": "2026-12-19T02:04:37.045Z",
+    "host": 45420,
+    "menu": true,
+    "phase": "control",
+    "reads": [
+      {
+        "mode": "control",
+        "events": [],
+        "delivered": false,
+        "cancels": 0,
+        "replies": 0,
+        "late": false,
+        "started": 7392767250,
+        "pid": 46585,
+        "ended": 10905550667,
+        "retired": true,
+        "requestId": "selection-1"
+      }
+    ],
+    "passed": false,
+    "systemFinder": true,
+    "closed": true,
+    "failure": "permission",
+    "errorType": "Error",
+    "line": [
+      "933:108",
+      "1062:21",
+      "1106:17",
+      "974:12"
+    ],
+    "end": "2026-12-19T02:04:40.961Z",
+    "accessMenuResult": "not observed",
+    "windowSeconds": 480,
+    "frontmostChecks": [
+      {
+        "tag": "target",
+        "at": "2026-12-19T02:04:37.159Z"
+      },
+      {
+        "tag": "control",
+        "at": "2026-12-19T02:04:37.399Z"
+      }
+    ],
+    "observerDigest": "f05f0e43f9142fae575bc972ca769bfebf816909c7fd54f75be24009bd0d6fe9"
+  },
+  "liveCancellation": "not reached",
+  "simulatedTests": 4,
+  "focusedTests": 37,
+  "cleanup": {
+    "appAndProfileRootsRemoved": 2,
+    "rootRemoval": {
+      "at": "2026-12-19T10:13:29+08:00",
+      "rootRemoved": true,
+      "verifiedIdle": true
+    }
+  },
+  "hashes": {
+    "proof-1.json": "496eddfda106aa3c1ff476cf7ebe80f6640033963cfeb0930dce2b536a509eeb",
+    "launch-finder.json": "9f20a256a32a24a8e11cc31055e0b2d996fa2d1489444de53a89c54fb10cd412",
+    "observer.json": "f713f3f9aaeefacd9ea5b0738a1258dea2da2af1eadc15f33f3b99624a92005f",
+    "helper-finder.jsonl": "b84aee74f0c36acff948a0a9aa046e606b792fd95be0548753c15438207656ee",
+    "seal.log": "fb34598e7eb173ec1e93837774c0b186c11c2415859379c136d619ac0fbf4e37",
+    "ack.json": "ff466ae0b49dc18382cced3d41e398a6bd25ac5d45dd366c3e2bd621b5d0e1dc",
+    "samples-1.png": "c87c32cc1f17a62da5d76235dcc1521dec932f99e9b9bc46c4476de6f3283c5c",
+    "cleanup.json": "5c2603dd273aa0a53a73d6b24b8e866b60b5bd8d95ac27c24eee51ddf110433e",
+    "foreground-1.json": "c07378cd9280a951f53997e7e6f16f220d21b66ef0d369ec36b5ae181763ff52",
+    "check.log": "bee2f2044255572a3c87e918752e6b162bdcb3f076bc89ab1bb1d9fa9b0b83d7",
+    "needs-user.json": "adf844345928c057a87e30f98b38f8c0bfb7acd11b7fc86c55ac647ac31543f5"
+  }
+}

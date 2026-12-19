@@ -1,0 +1,12 @@
+--- a/src/user-raycast-applications.m
++++ b/src/user-raycast-applications.m
+@@ -267,7 +267,9 @@
+     return AEDeterminePermissionToAutomateTarget(address, kAECoreSuite, kAEGetData, false);
+   }, ^OSStatus(NSAppleEventDescriptor *event, AESendMode mode, SInt32 ticks, NSAppleEventDescriptor **output) {
+     AppleEvent reply = { typeNull, NULL };
++    fprintf(stderr, "FinderTiming %s %llu\n", "send", (unsigned long long)clock_gettime_nsec_np(CLOCK_UPTIME_RAW)); fflush(stderr);
+     OSStatus status = AESendMessage(event.aeDesc, &reply, mode, ticks);
++    fprintf(stderr, "FinderTiming %s %llu\n", "return", (unsigned long long)clock_gettime_nsec_np(CLOCK_UPTIME_RAW)); fflush(stderr);
+     if (status == noErr) *output = [[NSAppleEventDescriptor alloc] initWithAEDescNoCopy:&reply];
+     else AEDisposeDesc(&reply);
+     return status;
