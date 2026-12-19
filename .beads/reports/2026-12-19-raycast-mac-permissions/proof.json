@@ -1,0 +1,213 @@
+{
+  "source": "831ed633fc29826690691db9f516069a2eb66c40",
+  "privateApp": {
+    "revision": "1bcea8cfc95fda1a9a30e3235ca193bd7e4b4a07",
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "8d2cf933ef3a01fdc9f3b91b183c35f4df9a004510987b0a2348b5a8807b2c98",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102564789
+    },
+    "archive": "4f3a63a57705e28fbd7e56ba682e17f22c9ed18cb6129c821be4f47d4e7a784f",
+    "adHoc": true,
+    "launch": "macOS open via Launch Services",
+    "parentPid": 1,
+    "fixture": "469c632b17a8fb117e42975e6e1344a7566a75528c0baa8a7aef9c6ec8afb4b5"
+  },
+  "permissions": {
+    "host": 31767,
+    "ppid": 1,
+    "bundleId": "ai.deepseek.tockteam-desktop",
+    "helpers": 4,
+    "records": [
+      {
+        "helper": 33186,
+        "at": "2026-12-19T01:32:08.542215+00:00",
+        "msg": "33186.1",
+        "service": "Accessibility",
+        "preflight": true,
+        "appResponsible": true,
+        "helperRequested": true,
+        "appSubject": true,
+        "authValue": 2
+      },
+      {
+        "helper": 33186,
+        "at": "2026-12-19T01:32:09.725725+00:00",
+        "msg": "33186.2",
+        "service": "Accessibility",
+        "preflight": true,
+        "appResponsible": true,
+        "helperRequested": true,
+        "appSubject": true,
+        "authValue": 2
+      },
+      {
+        "helper": 33753,
+        "at": "2026-12-19T01:32:14.432211+00:00",
+        "msg": "33753.1",
+        "service": "Accessibility",
+        "preflight": true,
+        "appResponsible": true,
+        "helperRequested": true,
+        "appSubject": true,
+        "authValue": 2
+      },
+      {
+        "helper": 33753,
+        "at": "2026-12-19T01:32:15.627023+00:00",
+        "msg": "33753.2",
+        "service": "Accessibility",
+        "preflight": true,
+        "appResponsible": true,
+        "helperRequested": true,
+        "appSubject": true,
+        "authValue": 2
+      }
+    ]
+  },
+  "pasteActionChecks": [
+    {
+      "msg": "31767.2",
+      "service": "Accessibility",
+      "preflight": true,
+      "appRole": "requesting",
+      "appSubject": true,
+      "authValue": 2,
+      "at": "2026-12-19T01:32:16.496824+00:00"
+    },
+    {
+      "msg": "31767.3",
+      "service": "PostEvent",
+      "preflight": true,
+      "appRole": "requesting",
+      "appSubject": true,
+      "authValue": 2,
+      "at": "2026-12-19T01:32:16.501321+00:00"
+    },
+    {
+      "msg": "400.7352",
+      "service": "PostEvent",
+      "preflight": true,
+      "appRole": "accessing",
+      "appSubject": true,
+      "authValue": 2,
+      "at": "2026-12-19T01:32:16.509604+00:00"
+    }
+  ],
+  "choice": "Run Check",
+  "actions": [
+    {
+      "kind": "selection",
+      "started": "2026-12-19T01:32:05.110Z",
+      "actionAttempted": true,
+      "receiverPid": 33126,
+      "beforeShow": {
+        "interruptions": 0,
+        "sameOwnerTwice": true
+      },
+      "receiverArmed": true,
+      "selectionStable": true,
+      "receiverFocusedBeforeShow": true,
+      "command": "show",
+      "foreground": {
+        "interruptions": 0,
+        "sameOwnerTwice": true
+      },
+      "invoked": "2026-12-19T01:32:10.593Z",
+      "status": "External Selected Text Matched",
+      "completed": "2026-12-19T01:32:10.717Z",
+      "received": {
+        "phase": "selection",
+        "fieldMatches": true,
+        "selectionMatches": true
+      },
+      "matched": true,
+      "retired": true
+    },
+    {
+      "kind": "paste",
+      "started": "2026-12-19T01:32:11.948Z",
+      "actionAttempted": true,
+      "receiverPid": 33683,
+      "beforeShow": {
+        "interruptions": 0,
+        "sameOwnerTwice": true
+      },
+      "receiverArmed": true,
+      "receiverFocusedBeforeShow": true,
+      "command": "show",
+      "foreground": {
+        "interruptions": 0,
+        "sameOwnerTwice": true
+      },
+      "invoked": "2026-12-19T01:32:16.431Z",
+      "status": "External Paste Succeeded",
+      "completed": "2026-12-19T01:32:16.670Z",
+      "received": {
+        "phase": "paste",
+        "fieldMatches": true,
+        "selectionMatches": false
+      },
+      "matched": true,
+      "retired": true
+    }
+  ],
+  "pasteAttempts": 1,
+  "frames": {
+    "selection-ready": "f5769446f487ab40950b20249516e97c800b92ab3eb3212f933783bb13cccb9a",
+    "selection-result": "2c534b184ec9c08fdb464e8650e2946fde614a79a878ebd50a9d8e98e9720a77",
+    "paste-ready": "f5769446f487ab40950b20249516e97c800b92ab3eb3212f933783bb13cccb9a"
+  },
+  "receipts": [
+    {
+      "outcome": "08fc6f021f7f588ea90f998365556f15acab262e8c76504ed08f20543e1983f1",
+      "cleanup": "2f46999c092cbad9de3ffd22f429a6c9698778f6c25a25b270451c1f801b348b",
+      "removed": 4,
+      "idle": true,
+      "retired": true,
+      "at": "2026-12-19T09:26:14.311+08:00"
+    },
+    {
+      "outcome": "43d5282b520983f8d8aefefcb9e33f37482b31d17f0f314a14f45bd024bd7d91",
+      "cleanup": "2e05b51a6a92a6d673526e8a984360a89dbe20937e18328795f5a754b9a05d8c",
+      "removed": 4,
+      "idle": true,
+      "retired": true,
+      "at": "2026-12-19T09:32:31.686+08:00"
+    }
+  ],
+  "tests": {
+    "files": [
+      "tests/user-raycast-application-helper.test.ts",
+      "tests/user-raycast-finder-access.test.ts",
+      "tests/user-raycast-finder-proof.test.ts",
+      "tests/user-raycast-finder-selection-api.test.ts",
+      "tests/user-raycast-finder-selection-channel.test.ts",
+      "tests/user-raycast-finder-selection-native.test.ts",
+      "tests/user-raycast-finder-selection-reader.test.ts",
+      "tests/user-raycast-finder-selection-runtime.test.ts",
+      "tests/user-raycast-finder.test.ts",
+      "tests/user-raycast-paste-api.test.ts",
+      "tests/user-raycast-paste-main.test.ts",
+      "tests/user-raycast-paste-native.test.ts",
+      "tests/user-raycast-paste-policy.test.ts",
+      "tests/user-raycast-paste-runtime.test.ts",
+      "tests/user-raycast-selected-text-cleanup.test.ts",
+      "tests/user-raycast-selected-text-lease.test.ts",
+      "tests/user-raycast-selected-text-main.test.ts",
+      "tests/user-raycast-selected-text.test.ts",
+      "tests/user-raycast-selection-api.test.ts",
+      "tests/user-raycast-selection-child.test.ts",
+      "tests/user-raycast-selection-helper.test.ts",
+      "tests/user-raycast-selection-runtime.test.ts"
+    ],
+    "passed": 167,
+    "failed": 0,
+    "skipped": 0,
+    "log": "20f38663115cb1c3b7f712623a917f10fdb11ef998c3490fff354d3ea2433f47",
+    "temporaryRootRemoved": true
+  }
+}
