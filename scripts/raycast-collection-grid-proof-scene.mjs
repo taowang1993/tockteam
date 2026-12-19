@@ -264,10 +264,13 @@ export async function runCollectionGridProof(page, { fixtures, phase, shot, acti
   const list = await read()
   assert.deepEqual([list.selected.length, list.rows, list.page, list.padding], [1, 1, null, ['8px', '8px', '8px', '8px']])
   assert.ok(withinViewport(list))
-  assert.equal(list.fill, initial.fill)
+  // Selected list rows use the launcher tint. Compare the grid to itself after Back.
+  assert.equal(await listRow.getAttribute('data-slot'), 'list-row')
+  assert.notEqual(list.fill, 'rgba(0, 0, 0, 0)', 'The selected list row must be highlighted')
   await shot('packaged-grid-collection-list-padding.png')
   await button('Back').click()
   const restored = await stateOnPage('tile-007', 0)
+  assert.equal(restored.fill, initial.fill, 'Back restores the selected grid tile highlight')
   assert.deepEqual([restored.rows, restored.paging, restored.actionState], [64, [true, false], 'Intended Action Complete'])
   assert.ok(Math.abs(restored.scrollTop - complete.scrollTop) <= 1, 'Back restores the mounted Grid scroll offset')
 
