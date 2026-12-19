@@ -1,0 +1,472 @@
+{
+  "source": "efba1585979fd834c2723f8ba5f85afac4cbb0fc",
+  "desktop": "0.1.14",
+  "electron": {
+    "architecture": "arm64",
+    "version": "42.3.0"
+  },
+  "archive": "1c929e1c904c583c6d839e4ef79dcfa7aef7a02bada416cceb91b388ea614d47",
+  "bridge": "da3b470046466ee32757b807f238cb3028bd41bb0d845c6bb095d8d3f34ddc1e",
+  "signedLocally": true,
+  "preparation": {
+    "compile": {
+      "start": "2026-12-19T17:52:16+08:00",
+      "end": "2026-12-19T17:52:30+08:00",
+      "sha256": "beb052dacef33fede4299d0ffeed3f669d29211302dbf4f5bd983026c2bbe504"
+    },
+    "dry-check-jus73hpm": {
+      "start": "2026-12-19T17:53:09+08:00",
+      "end": "2026-12-19T17:53:11+08:00",
+      "sha256": "52be9c6ff4f76ffe3d347e63530377c039fc437448def88f57874ce790c10243"
+    },
+    "package": {
+      "start": "2026-12-19T17:53:11+08:00",
+      "end": "2026-12-19T17:57:47+08:00",
+      "sha256": "4198dd3dd020f5d6fe19f9d750fe2893c7eeb843e7a1c6f0d4a807bb89f38689"
+    },
+    "compile-finish": {
+      "start": "2026-12-19T17:57:47+08:00",
+      "end": "2026-12-19T17:57:48+08:00",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "copy": {
+      "start": "2026-12-19T17:57:48+08:00",
+      "end": "2026-12-19T17:58:48+08:00",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "isolate": {
+      "start": "2026-12-19T17:58:48+08:00",
+      "end": "2026-12-19T18:00:37+08:00",
+      "sha256": "8803090bef2bbb46194559711b0617aedf65615baff6162ccdea0b6e30161939"
+    }
+  },
+  "tests": [
+    {
+      "start": "2026-12-19T17:52:30+08:00",
+      "end": "2026-12-19T17:53:02+08:00",
+      "sha256": "8983716a8c79e0d5c04f840b09feb6b8d71e469702a9fef9cf2298fb1e024b7f",
+      "checks": 214,
+      "args": [
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=3",
+        "--test-reporter=tap",
+        "tests/user-raycast-menu-comparison-observer.test.ts",
+        "tests/user-raycast-desktop-menus.test.ts",
+        "tests/user-raycast-menu-prepared-controller.test.ts",
+        "tests/user-raycast-roster-saved-state.test.ts",
+        "tests/user-raycast-menu-state.test.ts",
+        "tests/user-raycast-menu-discovery.test.ts",
+        "tests/user-raycast-menu-lifetime.test.ts",
+        "tests/user-raycast-menu-action-keys.test.ts",
+        "tests/user-raycast-desktop-menu.test.ts",
+        "tests/user-raycast-desktop-menu-main.test.ts",
+        "tests/user-raycast-menu-api.test.ts",
+        "tests/user-raycast-menu-event.test.ts",
+        "tests/user-raycast-menu-projection.test.ts",
+        "tests/user-raycast-menu-live-runtime.test.ts",
+        "tests/user-raycast-menu-open-queue-main.test.ts",
+        "tests/user-raycast-menu-idle-main.test.ts"
+      ]
+    },
+    {
+      "start": "2026-12-19T17:53:03+08:00",
+      "end": "2026-12-19T17:53:09+08:00",
+      "sha256": "eb888bb04d2c6e3c996d66578e7f012d60bd0c07914f52160b169fc7396393d7",
+      "checks": 8,
+      "args": [
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-menu-reconcile-native.test.ts",
+        "tests/user-raycast-menu-prepared-main.test.ts",
+        "tests/user-raycast-menu-refresh-main.test.ts"
+      ]
+    }
+  ],
+  "simulated": {
+    "extension": "18b2cd3fb5ccefd5314829a11a17a48f89ded94710bf112368bb0d2c3cb93480",
+    "events": [
+      [
+        "Standard",
+        "left-click"
+      ],
+      [
+        "Option",
+        "left-click"
+      ],
+      [
+        "Secondary",
+        "right-click"
+      ],
+      [
+        "Nested",
+        "left-click"
+      ]
+    ],
+    "retired": 4
+  },
+  "installation": {
+    "source": {
+      "schemaVersion": 1,
+      "sha256": "0dca20ce875f84e4aa6c105232809e8984c8b85eef8b9a6984190f84fab48b7e",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102701772
+    },
+    "staged": {
+      "schemaVersion": 1,
+      "sha256": "85d9301eda9955378c6ca394ed845b0fdfbaa2a9516a826618272c912ada3004",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102700772
+    },
+    "checked": [
+      "app.asar",
+      "applications-helper",
+      "menu-native.node",
+      "codesign --verify --all-architectures --deep --strict"
+    ],
+    "changed": [
+      "Contents/Info.plist",
+      "Contents/MacOS/TockTeam Desktop"
+    ],
+    "detached": true
+  },
+  "launched": true,
+  "actions": {
+    "observed": [
+      [
+        "Standard",
+        "left-click"
+      ],
+      [
+        "Option",
+        "left-click"
+      ],
+      [
+        "Secondary",
+        "right-click"
+      ],
+      [
+        "Nested",
+        "left-click"
+      ]
+    ],
+    "onceEach": true,
+    "groupsGoneAtIdle": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "changedWorkers": 4,
+    "errors": 0,
+    "stop": "four-choices"
+  },
+  "shutdown": {
+    "retired": true,
+    "removed": true,
+    "errors": 0,
+    "exit": 0,
+    "signal": null,
+    "imagesRetired": true
+  },
+  "disabledAndRemoved": true,
+  "cleanup": {
+    "at": "2026-12-19T18:06:04+08:00",
+    "rootRemoved": true,
+    "appRemoved": true,
+    "profileAbsent": true,
+    "verifiedIdle": true,
+    "handlersUnchanged": true,
+    "handlersCheckedAt": "2026-12-19T18:05:15+08:00"
+  },
+  "firstRun": {
+    "samples": [],
+    "afterIdle": [],
+    "savedMenu": 1,
+    "expired": true,
+    "stopKind": "deadline",
+    "errors": 0,
+    "shutdown": {
+      "retired": true,
+      "removed": true,
+      "errors": 0,
+      "exit": 0,
+      "signal": null
+    },
+    "cleanup": {
+      "at": "2026-12-19T17:35:58+08:00",
+      "rootRemoved": true,
+      "appRemoved": true,
+      "profileAbsent": true,
+      "verifiedIdle": true,
+      "handlersUnchanged": true,
+      "handlersCheckedAt": "2026-12-19T17:35:09+08:00"
+    }
+  },
+  "readyAt": "2026-12-19T10:01:08.928Z",
+  "launcher": {
+    "preflight": {
+      "at": "2026-12-19T10:00:39.095Z",
+      "step": "preflight",
+      "screen": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      },
+      "homePreserved": true,
+      "installedSmoke": false
+    },
+    "geometry": {
+      "at": "2026-12-19T10:01:07.537Z",
+      "step": "geometry",
+      "x": 1820,
+      "y": 149,
+      "screen": [
+        1512,
+        30,
+        1366,
+        1024
+      ],
+      "css": [
+        750,
+        475
+      ],
+      "pixels": [
+        1500,
+        950
+      ],
+      "scale": 2,
+      "focused": true,
+      "visible": true,
+      "ready": true
+    },
+    "installed-menu": {
+      "at": "2026-12-19T10:01:07.837Z",
+      "step": "installed-menu",
+      "verified": true,
+      "count": 1,
+      "enabled": true,
+      "installed": true
+    },
+    "launcher-scheme": {
+      "at": "2026-12-19T10:01:07.838Z",
+      "step": "launcher-scheme",
+      "dark": true,
+      "skin": null
+    },
+    "disabled": {
+      "at": "2026-12-19T10:05:09.449Z",
+      "step": "disabled",
+      "installed": true,
+      "disabled": true,
+      "selected": true,
+      "digest": true,
+      "menuGone": true
+    },
+    "app-closed": {
+      "at": "2026-12-19T10:05:12.840Z",
+      "step": "app-closed",
+      "exit": 0,
+      "signal": null
+    }
+  },
+  "fixture": {
+    "at": "2026-12-19T10:00:39.193Z",
+    "step": "fixture",
+    "digest": "94e5e95acec562200a7650b9b5596da3838337fa97d6c3653f00a43e8345c2ce",
+    "buttons": 1,
+    "enabled": true
+  },
+  "openings": [
+    {
+      "opened": "2026-12-19T10:02:51.092+00:00",
+      "closed": "2026-12-19T10:04:29.569+00:00",
+      "choice": "Standard",
+      "type": "left-click",
+      "observed": "2026-12-19T10:04:29.737Z",
+      "worker": 53062,
+      "idle": "2026-12-19T10:04:29.889Z",
+      "openedImage": "a1e5610ffb15078b697ad6b355e1a60c4369c2b917b21861c8226d6d845ae3f0",
+      "closedImage": "0a85fdaab9ffc920924e84baef557f99a3078b726b8b9caac8572e3f2ff26c81"
+    },
+    {
+      "opened": "2026-12-19T10:04:40.345+00:00",
+      "closed": "2026-12-19T10:04:46.499+00:00",
+      "choice": "Option",
+      "type": "left-click",
+      "observed": "2026-12-19T10:04:46.712Z",
+      "worker": 55151,
+      "idle": "2026-12-19T10:04:46.864Z",
+      "openedImage": "a1e5610ffb15078b697ad6b355e1a60c4369c2b917b21861c8226d6d845ae3f0",
+      "closedImage": "0a85fdaab9ffc920924e84baef557f99a3078b726b8b9caac8572e3f2ff26c81"
+    },
+    {
+      "opened": "2026-12-19T10:04:51.333+00:00",
+      "closed": "2026-12-19T10:04:57.542+00:00",
+      "choice": "Secondary",
+      "type": "right-click",
+      "observed": "2026-12-19T10:04:57.686Z",
+      "worker": 55674,
+      "idle": "2026-12-19T10:04:57.838Z",
+      "openedImage": "a1e5610ffb15078b697ad6b355e1a60c4369c2b917b21861c8226d6d845ae3f0",
+      "closedImage": "0a85fdaab9ffc920924e84baef557f99a3078b726b8b9caac8572e3f2ff26c81"
+    },
+    {
+      "opened": "2026-12-19T10:05:00.397+00:00",
+      "closed": "2026-12-19T10:05:04.206+00:00",
+      "choice": "Nested",
+      "type": "left-click",
+      "observed": "2026-12-19T10:05:04.436Z",
+      "worker": 56119,
+      "idle": "2026-12-19T10:05:04.588Z",
+      "openedImage": "a1e5610ffb15078b697ad6b355e1a60c4369c2b917b21861c8226d6d845ae3f0",
+      "closedImage": "0a85fdaab9ffc920924e84baef557f99a3078b726b8b9caac8572e3f2ff26c81"
+    }
+  ],
+  "submenu": {
+    "at": "2026-12-19T10:05:01.437+00:00",
+    "regions": [
+      [
+        2404,
+        90,
+        118,
+        34
+      ],
+      [
+        2219,
+        31,
+        190,
+        117
+      ]
+    ],
+    "combinedPixels": [
+      606,
+      234
+    ],
+    "skippedFrames": 18,
+    "saved": false
+  },
+  "screenshotsReviewed": 25,
+  "evidenceHashes": {
+    "events.jsonl": "dac4cb6aa566ddc398e3806c9e85c23b717369700ec4458f21867e477d1ad817",
+    "captures.jsonl": "2548d9546e11fa2bc0556357f5430f27668e981862c1f47394623a6d90b114db",
+    "observed.json": "09e4674c41f87b86726a984ef4b5907c6bc3b74b6ea81bbc2055d60052325ea4",
+    "attended.log": "dac4cb6aa566ddc398e3806c9e85c23b717369700ec4458f21867e477d1ad817",
+    "review.json": "ae8330e2d0c6e6f4d005c704e35263a33d34e2ee413dd6129d08efe68f5db107",
+    "removed.json": "a4c19db63563099eb51a3b0e1982d0d848ecc267123bd9da59dae2666dfbea41"
+  },
+  "images": {
+    "ready": {
+      "name": "001-00-button-ready.png",
+      "at": "2026-12-19T10:01:03.396+00:00",
+      "pixels": [
+        248,
+        60
+      ],
+      "region": [
+        2223,
+        0,
+        124,
+        30
+      ],
+      "sha256": "0a85fdaab9ffc920924e84baef557f99a3078b726b8b9caac8572e3f2ff26c81"
+    },
+    "open": {
+      "name": "002-01-button-open.png",
+      "at": "2026-12-19T10:02:51.186+00:00",
+      "pixels": [
+        248,
+        60
+      ],
+      "region": [
+        2223,
+        0,
+        124,
+        30
+      ],
+      "sha256": "a1e5610ffb15078b697ad6b355e1a60c4369c2b917b21861c8226d6d845ae3f0"
+    },
+    "menu": {
+      "name": "004-01-menu.png",
+      "at": "2026-12-19T10:02:52.177+00:00",
+      "pixels": [
+        324,
+        234
+      ],
+      "region": [
+        2219,
+        31,
+        162,
+        117
+      ],
+      "sha256": "c272e397689df04042b108d795d5fa5af6e6f69c2f04d20e121cea030c39320f"
+    },
+    "standard": {
+      "name": "008-01-menu.png",
+      "at": "2026-12-19T10:04:29.394+00:00",
+      "pixels": [
+        324,
+        234
+      ],
+      "region": [
+        2219,
+        31,
+        162,
+        117
+      ],
+      "sha256": "d8be9a06849c907aec6bc4e8af8c75dd951481bee8764957a0586323ba83d13d"
+    },
+    "option": {
+      "name": "013-02-menu.png",
+      "at": "2026-12-19T10:04:46.411+00:00",
+      "pixels": [
+        360,
+        234
+      ],
+      "region": [
+        2219,
+        31,
+        180,
+        117
+      ],
+      "sha256": "fb045696c431ca06a1e2978cb394753704a1c49c20d74e4f57d15027933d6632"
+    },
+    "secondary": {
+      "name": "018-03-menu.png",
+      "at": "2026-12-19T10:04:57.370+00:00",
+      "pixels": [
+        332,
+        234
+      ],
+      "region": [
+        2219,
+        31,
+        166,
+        117
+      ],
+      "sha256": "daac1af362a6b169a2311c539415f07b435bc2efe9897f6ca12d1ab58afd5c1c"
+    },
+    "more": {
+      "name": "024-04-menu.png",
+      "at": "2026-12-19T10:05:01.348+00:00",
+      "pixels": [
+        380,
+        234
+      ],
+      "region": [
+        2219,
+        31,
+        190,
+        117
+      ],
+      "sha256": "ec371c28578174f1ceecaa9b2704ecb6e7e2586c022e8eaf9be07e6a5f5874d2"
+    }
+  }
+}
