@@ -116,6 +116,16 @@ test('activation refusal, readiness deadline and false commit report failure and
     assert.equal(f.log.includes('write'), false); assert.equal(f.log.includes('hide'), false)
     assert.ok(f.log.includes('discard')); assert.ok(f.log.includes('discard-target'))
   })
+  for (const delay of [999, 1000, 1001]) await t.test(`first sees focus after ${delay} ms`, async () => {
+    let time = 0
+    const f = fixture({ now: () => time, wait: async () => { time = delay; f.setReady(true) } })
+    f.setReady(false)
+    if (delay < 1000) await f.run()
+    else await assert.rejects(f.run(), /did not become active/)
+    const effects = f.log.filter(item => ['commit', 'write', 'input', 'hide'].includes(item))
+    assert.deepEqual(effects, delay < 1000 ? ['commit', 'write', 'input', 'hide'] : [])
+    assert.deepEqual(f.log.slice(-2), ['discard', 'discard-target'])
+  })
   await t.test('commit refused', async () => {
     const f = fixture({ commitPaste: () => { f.log.push('commit'); return false } })
     await assert.rejects(f.run(), /Paste was not accepted/)

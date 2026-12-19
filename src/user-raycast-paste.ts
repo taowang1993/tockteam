@@ -75,12 +75,13 @@ export async function pastePreparedUserRaycastClipboard(value: unknown, readTarg
     check()
     if (bridge.activatePasteTarget(target) !== true) throw Error('The captured Paste target could not be activated')
     const now = deps.now ?? (() => performance.now()), deadline = now() + 1000
-    while (bridge.pasteTargetReady(target) !== true) {
+    while (true) {
+      const ready = bridge.pasteTargetReady(target)
       check()
       if (now() >= deadline) throw Error('The captured Paste target did not become active')
+      if (ready === true) break
       await (deps.wait?.() ?? new Promise<void>(resolve => setTimeout(resolve, 16)))
     }
-    check()
     dispatchPreparedPaste(check, () => bridge.write(prepared), (write, live) => bridge.commitPaste(target, live, write))
     check()
     deps.hide()
