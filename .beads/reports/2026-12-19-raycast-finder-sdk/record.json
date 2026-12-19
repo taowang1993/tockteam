@@ -1,0 +1,216 @@
+{
+  "revision": "8f08822b0e39f788e4592f4941e964574a4e5c54",
+  "preparation": [
+    {
+      "started": false,
+      "cleanup": {
+        "installationAndProfile": 2,
+        "buildRemoved": true,
+        "verifiedIdle": true,
+        "teardown": "9b27a06fd54053701481df5a601369efa9c195eb21a0e743dee46077fc2ab04d",
+        "removal": "8df6fc7052c2f8f36508a5267532348cfaf59d08139356f5e1e7df0d3a72cce0"
+      }
+    },
+    {
+      "started": true,
+      "cleanup": {
+        "installationAndProfile": 2,
+        "buildRemoved": true,
+        "verifiedIdle": true,
+        "teardown": "d0747728a0b10ec80d1e5c18abcad18f99d975f2bd6434bf689136f0fe8c284d",
+        "removal": "a8d49659bf57f790b205c0d219ae98681989b913514f489cc62532761e2c4228"
+      }
+    }
+  ],
+  "reads": [
+    {
+      "files": 4,
+      "finderRows": null,
+      "appPid": 6499,
+      "started": "2026-12-19T05:16:49.864Z",
+      "result": "matched",
+      "elapsedMs": 3770,
+      "actionMs": 3849,
+      "events": [
+        {
+          "role": "extension",
+          "pid": 8050,
+          "offsetMs": -852
+        },
+        {
+          "role": "helper",
+          "pid": 8079,
+          "offsetMs": 6
+        }
+      ],
+      "captures": {
+        "finder": "83774dabc72a8f2d5d963509f2d29b95d6c8ea90f60c4fe679a780b6302c58c5",
+        "search": "c69438031b81ad5ba0eb56caac317ab1bc026bc66684f2d205472afa86d25188",
+        "action": "5a688702691bde488877f8b7be3c2d5714a82209e2254c0dfd0770d49a657818",
+        "reading": "e19ef11645cd31093a7cbde8cbed4abc9e579135457f260995c9fdf6dd92f488",
+        "result": "f1eace1358a8d7270fe79313217068e6310f96ef8f50c8b9e0b067ec2940d4b6"
+      },
+      "launcher": {
+        "route": "dist/launcher.html",
+        "state": {
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "visible": true,
+          "focused": true,
+          "colorScheme": "dark",
+          "skin": null,
+          "bodySkin": null,
+          "node": "undefined",
+          "ready": true
+        },
+        "pixels": [
+          3024,
+          1898
+        ],
+        "errors": []
+      },
+      "fixture": "e1c36f4313f9fb42a2f7fac842138f765b4548e1ab13f34f2a98a5f344bb3613",
+      "command": "6c89e5bd77888b6913f3dcfb2e1b61a86823d5360325b55fce8a4c2642f3b413",
+      "driver": "d5a0a463f8d2694068f224aac4ec1890c311a3bfe4f2326f28d6aa767ea7179a",
+      "sdkRecord": "31d8b9c54522d94495c5a6dc7b11362207e10a8384e066d34362eaa0a72c2277",
+      "placement": "919894d4c1502074c686997180444e8895f781e34c3861b6af9f66bcdf224753",
+      "processLog": "64584a8592427445ec719cc78cba9c62b27d25c82768d3c56a85993298b7ae7a",
+      "secondOpening": {
+        "files": 24,
+        "finderRows": null,
+        "captureSize": [
+          750,
+          475
+        ],
+        "actionInvoked": false
+      },
+      "runnerExit": 1,
+      "log": "49fa57ca8bf2165cd144f69eed43ca2f75ef30f1bf9fccf42edb3eb8891c9f16",
+      "tests": {
+        "build/focused": {
+          "passed": 37,
+          "log": "80cf597d137b357e757f3af1bb30e06f37f01bc481344d6b68f59c777752571b"
+        },
+        "offline2/sdk": {
+          "passed": 5,
+          "log": "e7bb191081d11249386e79ed4db61e20bd60f0a73a06b0a2664ff2a3c90d4d2f"
+        },
+        "delayed/slow": {
+          "passed": 5,
+          "log": "97148772272750c7fb812dbc6781b1ba4dacc72e712f17f9c158c4b8edae2af2"
+        }
+      },
+      "cleanup": {
+        "installationAndProfile": 2,
+        "buildRemoved": true,
+        "verifiedIdle": true,
+        "teardown": "4c8afc3550e3405cc925dad41074e03bda7c638ed9e825d2c1b61931b0904d86",
+        "removal": "ecd14da31c362261600b244ab81270f9751d0242da08fde1bd37d59df047b941"
+      }
+    },
+    {
+      "files": 24,
+      "finderRows": 24,
+      "appPid": 11195,
+      "started": "2026-12-19T05:25:51.118Z",
+      "result": "matched",
+      "elapsedMs": 4024,
+      "actionMs": 4135,
+      "events": [
+        {
+          "role": "extension",
+          "pid": 12785,
+          "offsetMs": -842
+        },
+        {
+          "role": "helper",
+          "pid": 12801,
+          "offsetMs": 6
+        }
+      ],
+      "captures": {
+        "finder": "ac32b4057a4bb15da7eec5ef71fd24e63ab884d444f13285f9a65afca08d8c2e",
+        "search": "c69438031b81ad5ba0eb56caac317ab1bc026bc66684f2d205472afa86d25188",
+        "action": "5a688702691bde488877f8b7be3c2d5714a82209e2254c0dfd0770d49a657818",
+        "reading": "e19ef11645cd31093a7cbde8cbed4abc9e579135457f260995c9fdf6dd92f488",
+        "result": "c49fdcb4cdd4a57c5b45758abb8ef5b13038411ffbd538d4fab800bf7b43b619"
+      },
+      "launcher": {
+        "route": "dist/launcher.html",
+        "state": {
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "visible": true,
+          "focused": true,
+          "colorScheme": "dark",
+          "skin": null,
+          "bodySkin": null,
+          "node": "undefined",
+          "ready": true
+        },
+        "pixels": [
+          3024,
+          1898
+        ],
+        "errors": []
+      },
+      "fixture": "891d406eb95d27851e3628a92d50fc40253f2959ee83fb0a87e85b74460aaf7d",
+      "command": "f9d0329017542bcb582494e4c67796211cdc7334b0dc76cddfe04a4236d57060",
+      "driver": "5df960d40a94211f1226e4735c0f4fb868fc2db82432ea4b37419e320e445c10",
+      "sdkRecord": "2b57b6a2cd3f2ceb44abdffbb8cc094e9dbfc87e14c4995a862ebd2630d382d1",
+      "placement": "919894d4c1502074c686997180444e8895f781e34c3861b6af9f66bcdf224753",
+      "processLog": "0608dd96723edc5a7014b8646e87840ddcf39b5b2e0c4db76aeda1171862c3b8",
+      "secondOpening": {
+        "files": 4,
+        "finderRows": 4,
+        "captureSize": [
+          750,
+          475
+        ],
+        "actionInvoked": false
+      },
+      "runnerExit": 1,
+      "log": "3c06e9252fe018ca4cd50a07b0deef354d7cea96543330fc2911922d302a689a",
+      "tests": {
+        "build/focused": {
+          "passed": 37,
+          "log": "198575b49ba46a33763d776383c60765e80588ff9f169400dd726f5d71d517fc"
+        },
+        "offline2/sdk": {
+          "passed": 5,
+          "log": "20b7e387b285509b113be44236b6278c6a8a42435ab2cfdb465feb6390b0ed1e"
+        },
+        "delayed/slow": {
+          "passed": 5,
+          "log": "7139e3779fc9818179f0ac47e12343ffb32e1d35c093518891ed2493c16bd3d8"
+        }
+      },
+      "cleanup": {
+        "installationAndProfile": 2,
+        "buildRemoved": true,
+        "verifiedIdle": true,
+        "teardown": "f00d790d49d43edc07c4785e439e5bbe3fcc17f057ea6db07381855d5fdb9b08",
+        "removal": "10fa4c80b4c90026e1a5a4cd1a6b07e9e78b31b2f36486a6a080f66344f87acc"
+      }
+    }
+  ],
+  "bundle": "31eef8a8f02b36a3a90aaf1c38d6aabcfddd46204014644013d6503c9dcc3a62",
+  "shared": {
+    "inputs": {
+      "src/user-raycast-applications.m": "bba79d54a01243c40442917e47f4a79843ddca4640f64139a09707ea863af497",
+      "src/user-raycast-finder-selection.h": "b87f2c72b18c9d6d10590d57374f925432625f0d197b5d3c3de0ac007edc8597",
+      "src/user-raycast-selection-helper.ts": "1dbf2a6245e29df701e92cab519d0d29ce6071814379d95b225b3bc3a2fedfc5",
+      "src/user-raycast-read.ts": "3ca1433c49608bb509968cfe5632aade6bc323c8a00031827eab7875d3f0a904"
+    },
+    "archive": "9a5828b494dae26a5ddf570991f84e06084f2b5b9ee4c6b146aad9ec952b7ab8",
+    "helper": "7b9ba16194cfb0f06b19d6700d156fdaa1b75bd30476738584bb0cd086305f4a",
+    "fixtureCode": "25443d87224539af279e1e69708174e66a272ff07bb57b2ac9af779d4b5cdceb",
+    "actionDriver": "35c6277ddf782a857b3e9d320c19afe5e9214ff68f1761542220f1ce1779a955"
+  }
+}
