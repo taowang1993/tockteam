@@ -1,0 +1,2595 @@
+{
+  "source": "89b093c78106d87325c799c0568cb594688b0f22",
+  "previousSource": "6c366038afed5f392c73f7b273d6006b42659d9d",
+  "built": {
+    "baseline": "6c366038afed5f392c73f7b273d6006b42659d9d",
+    "tested": "89b093c78106d87325c799c0568cb594688b0f22",
+    "total": 208,
+    "differences": [],
+    "changedChecks": {
+      "command-preferences": "cd66b8a5ee4c0b744ac7db6a507f1786e1c74b1a0503976ada72ce930518b95f",
+      "collection-grid": "79a037080f70d706efe744222ec77ca31398561cba160960fb1ed7158a57c00e",
+      "extension-actions": "409efd55eab5af3681c377d7458c1f6e05361afc46a5f9fde665bd13a721d6dc"
+    }
+  },
+  "archive": {
+    "original": {
+      "schemaVersion": 1,
+      "sha256": "0dca20ce875f84e4aa6c105232809e8984c8b85eef8b9a6984190f84fab48b7e",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102701772
+    },
+    "installed": {
+      "schemaVersion": 1,
+      "sha256": "088d7b6361c3eace1dd3010f0e19ad272b103468458a3fe95d33e3fa8eb99d20",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102700772
+    },
+    "changed": [
+      "Contents/Info.plist",
+      "Contents/MacOS/TockTeam Desktop"
+    ],
+    "checked": [
+      "app.asar",
+      "applications-helper",
+      "menu-native.node",
+      "codesign --verify --all-architectures --deep --strict"
+    ],
+    "detached": true,
+    "adHoc": true,
+    "notarized": false,
+    "signatureVerified": true,
+    "homePreserved": true,
+    "contents": {
+      "archive": {
+        "bytes": 37464499,
+        "sha256": "1c929e1c904c583c6d839e4ef79dcfa7aef7a02bada416cceb91b388ea614d47"
+      },
+      "helper": {
+        "bytes": 232208,
+        "sha256": "7b9ba16194cfb0f06b19d6700d156fdaa1b75bd30476738584bb0cd086305f4a"
+      },
+      "bridge": {
+        "bytes": 1466320,
+        "sha256": "da3b470046466ee32757b807f238cb3028bd41bb0d845c6bb095d8d3f34ddc1e"
+      }
+    }
+  },
+  "setup": {
+    "compile": {
+      "start": "2026-12-19T22:13:22+08:00",
+      "end": "2026-12-19T22:13:36+08:00",
+      "exit": 0,
+      "retired": true,
+      "logSHA256": "bf4d804c0505b806345fad1427402b6e53de1d25ebbc5b03fe62e3f4a9230550"
+    },
+    "focused": {
+      "start": "2026-12-19T22:13:36+08:00",
+      "end": "2026-12-19T22:14:56+08:00",
+      "exit": 0,
+      "retired": true,
+      "logSHA256": "c4c26f3527014808ef1a2e8c5bf84cd33359d82017c5ac96b96b474b3113c62f"
+    },
+    "typecheck": {
+      "start": "2026-12-19T22:14:56+08:00",
+      "end": "2026-12-19T22:15:06+08:00",
+      "exit": 0,
+      "retired": true,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "package": {
+      "start": "2026-12-19T22:15:06+08:00",
+      "end": "2026-12-19T22:20:16+08:00",
+      "exit": 0,
+      "retired": true,
+      "logSHA256": "496dba8a60f6690323539993cb044117b8c1d97e63eeb90bde326636bf28848c"
+    },
+    "preflight-all": {
+      "start": "2026-12-19T22:20:16+08:00",
+      "end": "2026-12-19T22:20:18+08:00",
+      "exit": 0,
+      "retired": true,
+      "logSHA256": "9546b3375ad1c881310c74b17e6dd6c25b02d7b50955bedc59c05dbbd73f69bd"
+    },
+    "compile-finish": {
+      "start": "2026-12-19T22:20:18+08:00",
+      "end": "2026-12-19T22:20:19+08:00",
+      "exit": 0,
+      "retired": true,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "copy": {
+      "start": "2026-12-19T22:20:19+08:00",
+      "end": "2026-12-19T22:21:19+08:00",
+      "exit": 0,
+      "retired": true,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "isolate": {
+      "start": "2026-12-19T22:21:19+08:00",
+      "end": "2026-12-19T22:23:10+08:00",
+      "exit": 0,
+      "retired": true,
+      "logSHA256": "a91213ca9193ac89cf211b2b8c83e72db64206129025db9f5600f9fa1684d2a4"
+    }
+  },
+  "toolHashes": {
+    "shots.py": "3b6733fd1101760e1a3800c99cbed098e3410c5f23ae81597fbcea86385f9b25",
+    "geometry.py": "1073ac38bf7beaa330def3dfbc773ddd8ad2d7a3ed9dc755781881eacf2c2553",
+    "support.py": "9d874bd9a04766754ecd99e956c51c4fce89cf3ef9ea072e9f6003882b572a18",
+    "restart.py": "c720b71d97cb73d2108e45a82ba4be97a9444afba8733eb8e012853da504bc36",
+    "finish.m": "4cefce115ff7d135313d22ede53be58a25cb1317769250f6b0c15474cbcfdf9e",
+    "isolate.mjs": "761343b0f592a105d67ca00225dddf467522914e9272031ca37eef998e3d9894",
+    "attend.py": "4994367137820103de8b23b0fe40cce78fe8be43a1072083d4a63a70faaef3be",
+    "scenes.mjs": "fde06d5d549edd1846b2af7dfaab381340bc424a14cca3805699e8e13b9515f0",
+    "live.mjs": "d1a40cbd19f0eccfeffc18113dcfe955e3de80c08e00626964e8532d4bb73db5",
+    "prepare.mjs": "0e6a6404a78e017d25d6a2ea09dadcfcb72aed1ba68a0584a438de905d53819c",
+    "preflight.mjs": "731ed0bb0583b05058fc3931cfc7099f2f4ed93a87452f92481d27e51843cb7c"
+  },
+  "tests": {
+    "files": 106,
+    "passed": 857,
+    "skipped": 0,
+    "failed": 0
+  },
+  "summary": {
+    "at": "2026-12-19T22:26:11+08:00",
+    "passed": [
+      "keyboard-fallback",
+      "search-fallbacks",
+      "command-arguments",
+      "preferences-editor",
+      "command-preferences",
+      "extension-actions",
+      "command-nicknames",
+      "collection-choices",
+      "collection-viewport",
+      "collection-grid",
+      "detail"
+    ],
+    "incomplete": [],
+    "attempts": {
+      "keyboard-fallback": 1,
+      "search-fallbacks": 1,
+      "command-arguments": 1,
+      "preferences-editor": 1,
+      "command-preferences": 1,
+      "extension-actions": 1,
+      "command-nicknames": 1,
+      "collection-choices": 1,
+      "collection-viewport": 1,
+      "collection-grid": 1,
+      "detail": 1
+    }
+  },
+  "previousReportSHA256": "bb03773374bfaeb25c2f2be3669393c6c957e3cf84e30403ad14ab6e2079925c",
+  "suite": [
+    "keyboard-fallback",
+    "date-native",
+    "search-fallbacks",
+    "command-arguments",
+    "preferences-editor",
+    "command-preferences",
+    "date-controls",
+    "date-remaining",
+    "extension-actions",
+    "sdk-toast",
+    "sdk-toast-expiry",
+    "sdk-storage",
+    "sdk-environment",
+    "submenu-form",
+    "no-view-feedback",
+    "preference-preview",
+    "form-editing",
+    "form-presentation",
+    "command-visibility",
+    "command-nicknames",
+    "collection-choices",
+    "collection-viewport",
+    "collection-grid",
+    "detail"
+  ],
+  "previouslyPassed": [
+    "date-native",
+    "date-controls",
+    "date-remaining",
+    "sdk-toast",
+    "sdk-toast-expiry",
+    "sdk-storage",
+    "sdk-environment",
+    "submenu-form",
+    "no-view-feedback",
+    "preference-preview",
+    "form-editing",
+    "form-presentation",
+    "command-visibility"
+  ],
+  "checks": [
+    {
+      "scenario": "keyboard-fallback",
+      "attempt": 1,
+      "driverSHA256": "d1a40cbd19f0eccfeffc18113dcfe955e3de80c08e00626964e8532d4bb73db5",
+      "checkpoints": [
+        {
+          "checkpoint": "connected-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "ready-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "after-1",
+          "focusedWindowCount": 0
+        }
+      ],
+      "display": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      },
+      "witnessed": 1,
+      "launches": [
+        {
+          "resultSHA256": "32f5009ebf4f99998c8aff8bdc49b0764b5a8a7c21102cc46ace672a49ddd24f",
+          "facts": {
+            "queryPreserved": true,
+            "emptyBeforeTyping": true,
+            "focused": true,
+            "oneChild": true,
+            "seedReceivedOnce": true,
+            "retired": true,
+            "keys": [
+              "ArrowDown",
+              "Tab",
+              "Enter"
+            ],
+            "selectedName": "Packaged Fallback View",
+            "accessibilityTreeSelected": true
+          },
+          "closed": {
+            "id": "keyboard-fallback",
+            "index": 1,
+            "shutdown": true,
+            "retired": true,
+            "remaining": [],
+            "exit": 0,
+            "signal": null,
+            "observed": 25,
+            "witnessed": 1
+          },
+          "geometry": {
+            "x": 1820,
+            "y": 149,
+            "screen": [
+              1512,
+              30,
+              1366,
+              1024
+            ],
+            "css": [
+              750,
+              475
+            ],
+            "pixels": [
+              1500,
+              950
+            ],
+            "scale": 2,
+            "focused": true,
+            "visible": true,
+            "ready": true
+          }
+        }
+      ],
+      "diagnostics": [],
+      "process": {
+        "start": "2026-12-19T22:23:11+08:00",
+        "end": "2026-12-19T22:23:43+08:00",
+        "exit": 0,
+        "retired": true,
+        "logSHA256": "5d4d20842a06a8e202d252adf70ea19adef312464d928d98ba0011ddf141cfc0"
+      },
+      "profileAbsent": true,
+      "processGroupsGone": true
+    },
+    {
+      "scenario": "search-fallbacks",
+      "attempt": 1,
+      "driverSHA256": "d1a40cbd19f0eccfeffc18113dcfe955e3de80c08e00626964e8532d4bb73db5",
+      "checkpoints": [
+        {
+          "checkpoint": "connected-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "ready-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "after-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "connected-2",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "ready-2",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "after-2",
+          "focusedWindowCount": 0
+        }
+      ],
+      "display": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      },
+      "witnessed": 1,
+      "launches": [
+        {
+          "resultSHA256": "8dfe61b2d922b1f3d93e91d83042fac02bd2c685c153ba5bb28b74e0fe040046",
+          "facts": {
+            "ordinaryResultsFirst": true,
+            "queryAndSeparateArgumentVerified": true,
+            "seedCallbackVerified": true,
+            "historyEnabledAndInputsAbsent": true,
+            "peerSelectionPreserved": true,
+            "hiddenAvailableAndUnavailable": true,
+            "blankSearchHidden": true,
+            "requiredInputRefused": true
+          },
+          "closed": {
+            "id": "search-fallbacks",
+            "index": 1,
+            "shutdown": true,
+            "retired": true,
+            "remaining": [],
+            "exit": 0,
+            "signal": null,
+            "observed": 28,
+            "witnessed": 1
+          },
+          "geometry": {
+            "x": 1820,
+            "y": 149,
+            "screen": [
+              1512,
+              30,
+              1366,
+              1024
+            ],
+            "css": [
+              750,
+              475
+            ],
+            "pixels": [
+              1500,
+              950
+            ],
+            "scale": 2,
+            "focused": true,
+            "visible": true,
+            "ready": true
+          }
+        },
+        {
+          "resultSHA256": "b74a3bfa70639a3a92e868ab7447954d3c5dceb1b5c1c545704ecd962c737e4f",
+          "facts": {
+            "hiddenAndUnavailableSurvivedRestart": true,
+            "searchOrderRestored": true,
+            "removedFromSettingsAndLauncher": true,
+            "peerSelectionPreserved": true,
+            "historyEnabledAndInputsAbsent": true
+          },
+          "closed": {
+            "id": "search-fallbacks",
+            "index": 2,
+            "shutdown": true,
+            "retired": true,
+            "remaining": [],
+            "exit": 0,
+            "signal": null,
+            "observed": 46,
+            "witnessed": 1
+          },
+          "geometry": {
+            "x": 1820,
+            "y": 149,
+            "screen": [
+              1512,
+              30,
+              1366,
+              1024
+            ],
+            "css": [
+              750,
+              475
+            ],
+            "pixels": [
+              1500,
+              950
+            ],
+            "scale": 2,
+            "focused": true,
+            "visible": true,
+            "ready": true
+          }
+        }
+      ],
+      "diagnostics": [],
+      "process": {
+        "start": "2026-12-19T22:23:43+08:00",
+        "end": "2026-12-19T22:24:06+08:00",
+        "exit": 0,
+        "retired": true,
+        "logSHA256": "777428ac1b314d1408cd4ddbe41cb80f9f5a4fd027aae91d129bc66ecf443abd"
+      },
+      "profileAbsent": true,
+      "processGroupsGone": true
+    },
+    {
+      "scenario": "command-arguments",
+      "attempt": 1,
+      "driverSHA256": "d1a40cbd19f0eccfeffc18113dcfe955e3de80c08e00626964e8532d4bb73db5",
+      "checkpoints": [
+        {
+          "checkpoint": "connected-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "ready-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "after-1",
+          "focusedWindowCount": 0
+        }
+      ],
+      "display": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      },
+      "witnessed": 2,
+      "launches": [
+        {
+          "resultSHA256": "045cf393d6f33bfa94dce4982a83bdd01fbc98ae944b9ab1b2b6be4d4d9094ed",
+          "facts": {
+            "requiredInputBlocked": true,
+            "privateDraftRestored": true,
+            "exactSiblingContext": true,
+            "subtitleIsolation": true,
+            "selectionPreserved": true
+          },
+          "closed": {
+            "id": "command-arguments",
+            "index": 1,
+            "shutdown": true,
+            "retired": true,
+            "remaining": [],
+            "exit": 0,
+            "signal": null,
+            "observed": 36,
+            "witnessed": 2
+          },
+          "geometry": {
+            "x": 1820,
+            "y": 149,
+            "screen": [
+              1512,
+              30,
+              1366,
+              1024
+            ],
+            "css": [
+              750,
+              475
+            ],
+            "pixels": [
+              1500,
+              950
+            ],
+            "scale": 2,
+            "focused": true,
+            "visible": true,
+            "ready": true
+          }
+        }
+      ],
+      "diagnostics": [],
+      "process": {
+        "start": "2026-12-19T22:24:07+08:00",
+        "end": "2026-12-19T22:24:19+08:00",
+        "exit": 0,
+        "retired": true,
+        "logSHA256": "9bc7e955a57ae323ea8a4a2df08641aedee0d64fc9411aa26eecd2fd1d2e6a36"
+      },
+      "profileAbsent": true,
+      "processGroupsGone": true
+    },
+    {
+      "scenario": "preferences-editor",
+      "attempt": 1,
+      "driverSHA256": "d1a40cbd19f0eccfeffc18113dcfe955e3de80c08e00626964e8532d4bb73db5",
+      "checkpoints": [
+        {
+          "checkpoint": "connected-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "ready-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "after-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "connected-2",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "ready-2",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "after-2",
+          "focusedWindowCount": 0
+        }
+      ],
+      "display": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      },
+      "witnessed": 0,
+      "launches": [
+        {
+          "resultSHA256": "90c7080d8501d0e1a9efb605f8868bd0f70ea7670633e622368a34001ff0582b",
+          "facts": {
+            "disabledSave": true,
+            "invalidPathRetainedFocus": true,
+            "staleSaveRetainedDrafts": true,
+            "redacted": true,
+            "literalHelp": true,
+            "tabReachedReset": true,
+            "peerPreserved": true
+          },
+          "closed": {
+            "id": "preferences-editor",
+            "index": 1,
+            "shutdown": true,
+            "retired": true,
+            "remaining": [],
+            "exit": 0,
+            "signal": null,
+            "observed": 23,
+            "witnessed": 0
+          },
+          "geometry": {
+            "x": 1820,
+            "y": 149,
+            "screen": [
+              1512,
+              30,
+              1366,
+              1024
+            ],
+            "css": [
+              750,
+              475
+            ],
+            "pixels": [
+              1500,
+              950
+            ],
+            "scale": 2,
+            "focused": true,
+            "visible": true,
+            "ready": true
+          }
+        },
+        {
+          "resultSHA256": "a28c526977732b398a72f1f489f8f6a7878394ae285efffafb8e84d849b7b772",
+          "facts": {
+            "coldReopen": true,
+            "redacted": true,
+            "resetRestoredCommandDefault": true,
+            "peerPreserved": true
+          },
+          "closed": {
+            "id": "preferences-editor",
+            "index": 2,
+            "shutdown": true,
+            "retired": true,
+            "remaining": [],
+            "exit": 0,
+            "signal": null,
+            "observed": 42,
+            "witnessed": 0
+          },
+          "geometry": {
+            "x": 1820,
+            "y": 149,
+            "screen": [
+              1512,
+              30,
+              1366,
+              1024
+            ],
+            "css": [
+              750,
+              475
+            ],
+            "pixels": [
+              1500,
+              950
+            ],
+            "scale": 2,
+            "focused": true,
+            "visible": true,
+            "ready": true
+          }
+        }
+      ],
+      "diagnostics": [],
+      "process": {
+        "start": "2026-12-19T22:24:20+08:00",
+        "end": "2026-12-19T22:24:36+08:00",
+        "exit": 0,
+        "retired": true,
+        "logSHA256": "90df62c5d6e259763004a4e8212bfe5a41303c1d28300026f4dcad739f63a119"
+      },
+      "profileAbsent": true,
+      "processGroupsGone": true
+    },
+    {
+      "scenario": "command-preferences",
+      "attempt": 1,
+      "driverSHA256": "d1a40cbd19f0eccfeffc18113dcfe955e3de80c08e00626964e8532d4bb73db5",
+      "checkpoints": [
+        {
+          "checkpoint": "connected-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "ready-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "after-1",
+          "focusedWindowCount": 0
+        }
+      ],
+      "display": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      },
+      "witnessed": 3,
+      "launches": [
+        {
+          "resultSHA256": "bb4e38d8408b95ab5c15eaa2062c73ba6510251415f7738eda80c43f0fc77d1e",
+          "facts": {
+            "callbackAcknowledged": true,
+            "commandCallbackAcknowledged": true,
+            "refusalAcknowledged": true,
+            "naturalRetirement": true,
+            "savedPreference": true,
+            "commandPreferenceSaved": true,
+            "peerPreserved": true
+          },
+          "closed": {
+            "id": "command-preferences",
+            "index": 1,
+            "shutdown": true,
+            "retired": true,
+            "remaining": [],
+            "exit": 0,
+            "signal": null,
+            "observed": 58,
+            "witnessed": 3
+          },
+          "geometry": {
+            "x": 1820,
+            "y": 149,
+            "screen": [
+              1512,
+              30,
+              1366,
+              1024
+            ],
+            "css": [
+              750,
+              475
+            ],
+            "pixels": [
+              1500,
+              950
+            ],
+            "scale": 2,
+            "focused": true,
+            "visible": true,
+            "ready": true
+          }
+        }
+      ],
+      "diagnostics": [],
+      "process": {
+        "start": "2026-12-19T22:24:36+08:00",
+        "end": "2026-12-19T22:24:52+08:00",
+        "exit": 0,
+        "retired": true,
+        "logSHA256": "82d3ed4c1765b5a3de5d07602228fc8f9baca769bdebccf251ab2d43d670934d"
+      },
+      "profileAbsent": true,
+      "processGroupsGone": true
+    },
+    {
+      "scenario": "extension-actions",
+      "attempt": 1,
+      "driverSHA256": "d1a40cbd19f0eccfeffc18113dcfe955e3de80c08e00626964e8532d4bb73db5",
+      "checkpoints": [
+        {
+          "checkpoint": "connected-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "ready-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "after-1",
+          "focusedWindowCount": 0
+        }
+      ],
+      "display": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      },
+      "witnessed": 1,
+      "launches": [
+        {
+          "resultSHA256": "20060336b11aa13a5e72ff1b1063011200d32f0c8fc194e77d30621f61320840",
+          "facts": {
+            "arrowSelection": true,
+            "noResults": true,
+            "escapeRestoredFocus": true,
+            "fuzzyMatched": true,
+            "retiredOptionDetached": true,
+            "childRetired": true,
+            "formSubmissions": 2,
+            "primaryCalls": 3,
+            "peerCalls": 1
+          },
+          "closed": {
+            "id": "extension-actions",
+            "index": 1,
+            "shutdown": true,
+            "retired": true,
+            "remaining": [],
+            "exit": 0,
+            "signal": null,
+            "observed": 23,
+            "witnessed": 1
+          },
+          "geometry": {
+            "x": 1820,
+            "y": 149,
+            "screen": [
+              1512,
+              30,
+              1366,
+              1024
+            ],
+            "css": [
+              750,
+              475
+            ],
+            "pixels": [
+              1500,
+              950
+            ],
+            "scale": 2,
+            "focused": true,
+            "visible": true,
+            "ready": true
+          }
+        }
+      ],
+      "diagnostics": [],
+      "process": {
+        "start": "2026-12-19T22:24:52+08:00",
+        "end": "2026-12-19T22:25:03+08:00",
+        "exit": 0,
+        "retired": true,
+        "logSHA256": "35a16d888611f4a8d97f50e3f7cdcfaac3d8054da8d0041c5fd4e130d10ad3a3"
+      },
+      "profileAbsent": true,
+      "processGroupsGone": true
+    },
+    {
+      "scenario": "command-nicknames",
+      "attempt": 1,
+      "driverSHA256": "d1a40cbd19f0eccfeffc18113dcfe955e3de80c08e00626964e8532d4bb73db5",
+      "checkpoints": [
+        {
+          "checkpoint": "connected-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "ready-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "after-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "connected-2",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "ready-2",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "after-2",
+          "focusedWindowCount": 0
+        }
+      ],
+      "display": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      },
+      "witnessed": 1,
+      "launches": [
+        {
+          "resultSHA256": "616763da7d906e29a99166865fefdaf73b8ce1326a9609535c4c1f640592d746",
+          "facts": {
+            "aliasSaved": true,
+            "matchingCommandOpened": true
+          },
+          "closed": {
+            "id": "command-nicknames",
+            "index": 1,
+            "shutdown": true,
+            "retired": true,
+            "remaining": [],
+            "exit": 0,
+            "signal": null,
+            "observed": 20,
+            "witnessed": 1
+          },
+          "geometry": {
+            "x": 1820,
+            "y": 149,
+            "screen": [
+              1512,
+              30,
+              1366,
+              1024
+            ],
+            "css": [
+              750,
+              475
+            ],
+            "pixels": [
+              1500,
+              950
+            ],
+            "scale": 2,
+            "focused": true,
+            "visible": true,
+            "ready": true
+          }
+        },
+        {
+          "resultSHA256": "3e96a50e887302ec3570431e2c316ee24a4d836ff21da192921dc51a4c88d5ff",
+          "facts": {
+            "aliasRestored": true,
+            "aliasCleared": true,
+            "originalTitleFound": true
+          },
+          "closed": {
+            "id": "command-nicknames",
+            "index": 2,
+            "shutdown": true,
+            "retired": true,
+            "remaining": [],
+            "exit": 0,
+            "signal": null,
+            "observed": 33,
+            "witnessed": 1
+          },
+          "geometry": {
+            "x": 1820,
+            "y": 149,
+            "screen": [
+              1512,
+              30,
+              1366,
+              1024
+            ],
+            "css": [
+              750,
+              475
+            ],
+            "pixels": [
+              1500,
+              950
+            ],
+            "scale": 2,
+            "focused": true,
+            "visible": true,
+            "ready": true
+          }
+        }
+      ],
+      "diagnostics": [],
+      "process": {
+        "start": "2026-12-19T22:25:04+08:00",
+        "end": "2026-12-19T22:25:18+08:00",
+        "exit": 0,
+        "retired": true,
+        "logSHA256": "962a6955c13f3afa1e48871c74056c73d3da8034a1ae97407836a09dc77ea84e"
+      },
+      "profileAbsent": true,
+      "processGroupsGone": true
+    },
+    {
+      "scenario": "collection-choices",
+      "attempt": 1,
+      "driverSHA256": "d1a40cbd19f0eccfeffc18113dcfe955e3de80c08e00626964e8532d4bb73db5",
+      "checkpoints": [
+        {
+          "checkpoint": "connected-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "ready-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "after-1",
+          "focusedWindowCount": 0
+        }
+      ],
+      "display": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      },
+      "witnessed": 2,
+      "launches": [
+        {
+          "resultSHA256": "c43dff804be4557c7065d5454e88fda461723f9e693dd70562a3665373ebc82d",
+          "facts": {
+            "nonOverlappingChildren": true,
+            "separateWorkers": 2
+          },
+          "closed": {
+            "id": "collection-choices",
+            "index": 1,
+            "shutdown": true,
+            "retired": true,
+            "remaining": [],
+            "exit": 0,
+            "signal": null,
+            "observed": 27,
+            "witnessed": 2
+          },
+          "geometry": {
+            "x": 1820,
+            "y": 149,
+            "screen": [
+              1512,
+              30,
+              1366,
+              1024
+            ],
+            "css": [
+              750,
+              475
+            ],
+            "pixels": [
+              1500,
+              950
+            ],
+            "scale": 2,
+            "focused": true,
+            "visible": true,
+            "ready": true
+          }
+        }
+      ],
+      "diagnostics": [],
+      "process": {
+        "start": "2026-12-19T22:25:19+08:00",
+        "end": "2026-12-19T22:25:32+08:00",
+        "exit": 0,
+        "retired": true,
+        "logSHA256": "360f706b4f497a57f5e1aef2fec0a4591e111b741d7c01e6be851a15c79d44c8"
+      },
+      "profileAbsent": true,
+      "processGroupsGone": true
+    },
+    {
+      "scenario": "collection-viewport",
+      "attempt": 1,
+      "driverSHA256": "d1a40cbd19f0eccfeffc18113dcfe955e3de80c08e00626964e8532d4bb73db5",
+      "checkpoints": [
+        {
+          "checkpoint": "connected-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "ready-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "after-1",
+          "focusedWindowCount": 0
+        }
+      ],
+      "display": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      },
+      "witnessed": 1,
+      "launches": [
+        {
+          "resultSHA256": "1fb6e8dde6aa91b3605bd12d73846df4d44973e4d24d2fedab2b771541701150",
+          "facts": {
+            "rapidKeys": {
+              "elapsedMs": 11.577792000000045,
+              "maximumMs": 400
+            }
+          },
+          "closed": {
+            "id": "collection-viewport",
+            "index": 1,
+            "shutdown": true,
+            "retired": true,
+            "remaining": [],
+            "exit": 0,
+            "signal": null,
+            "observed": 28,
+            "witnessed": 1
+          },
+          "geometry": {
+            "x": 1820,
+            "y": 149,
+            "screen": [
+              1512,
+              30,
+              1366,
+              1024
+            ],
+            "css": [
+              750,
+              475
+            ],
+            "pixels": [
+              1500,
+              950
+            ],
+            "scale": 2,
+            "focused": true,
+            "visible": true,
+            "ready": true
+          }
+        }
+      ],
+      "diagnostics": [],
+      "process": {
+        "start": "2026-12-19T22:25:32+08:00",
+        "end": "2026-12-19T22:25:43+08:00",
+        "exit": 0,
+        "retired": true,
+        "logSHA256": "6b94cba1b428960d9d4badf85061a488a0b65cb224e730cb8b0e4a4214a95f98"
+      },
+      "profileAbsent": true,
+      "processGroupsGone": true
+    },
+    {
+      "scenario": "collection-grid",
+      "attempt": 1,
+      "driverSHA256": "d1a40cbd19f0eccfeffc18113dcfe955e3de80c08e00626964e8532d4bb73db5",
+      "checkpoints": [
+        {
+          "checkpoint": "connected-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "ready-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "after-1",
+          "focusedWindowCount": 0
+        }
+      ],
+      "display": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      },
+      "witnessed": 1,
+      "launches": [
+        {
+          "resultSHA256": "f42b523137fcca64aab910c4fd3d8c5104bbb71698ef5370ab6d880fa7cc1ab1",
+          "facts": {
+            "gridHighlightRestored": true,
+            "listHighlightVisible": true
+          },
+          "closed": {
+            "id": "collection-grid",
+            "index": 1,
+            "shutdown": true,
+            "retired": true,
+            "remaining": [],
+            "exit": 0,
+            "signal": null,
+            "observed": 13,
+            "witnessed": 1
+          },
+          "geometry": {
+            "x": 1820,
+            "y": 149,
+            "screen": [
+              1512,
+              30,
+              1366,
+              1024
+            ],
+            "css": [
+              750,
+              475
+            ],
+            "pixels": [
+              1500,
+              950
+            ],
+            "scale": 2,
+            "focused": true,
+            "visible": true,
+            "ready": true
+          }
+        }
+      ],
+      "diagnostics": [],
+      "process": {
+        "start": "2026-12-19T22:25:44+08:00",
+        "end": "2026-12-19T22:25:57+08:00",
+        "exit": 0,
+        "retired": true,
+        "logSHA256": "c593b20e099d87566fb24d05956ef901c64199fc7e9f80545d1fafeddfe2fda2"
+      },
+      "profileAbsent": true,
+      "processGroupsGone": true
+    },
+    {
+      "scenario": "detail",
+      "attempt": 1,
+      "driverSHA256": "d1a40cbd19f0eccfeffc18113dcfe955e3de80c08e00626964e8532d4bb73db5",
+      "checkpoints": [
+        {
+          "checkpoint": "connected-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "ready-1",
+          "focusedWindowCount": 0
+        },
+        {
+          "checkpoint": "after-1",
+          "focusedWindowCount": 0
+        }
+      ],
+      "display": {
+        "name": "Sidecar Display",
+        "displayCount": 2,
+        "mirrored": false,
+        "primary": false
+      },
+      "witnessed": 1,
+      "launches": [
+        {
+          "resultSHA256": "4966a7fb5874a2446e018818647615da93544170b7e21fa8f82d5e2dcf21d89c",
+          "facts": {
+            "rendererSHA256": "a837b8230ac93f9bbd0783d9758f8c14b86f61fe101435245631a629a08f176f",
+            "externalRequests": 0
+          },
+          "closed": {
+            "id": "detail",
+            "index": 1,
+            "shutdown": true,
+            "retired": true,
+            "remaining": [],
+            "exit": 0,
+            "signal": null,
+            "observed": 22,
+            "witnessed": 1
+          },
+          "geometry": {
+            "x": 1820,
+            "y": 149,
+            "screen": [
+              1512,
+              30,
+              1366,
+              1024
+            ],
+            "css": [
+              750,
+              475
+            ],
+            "pixels": [
+              1500,
+              950
+            ],
+            "scale": 2,
+            "focused": true,
+            "visible": true,
+            "ready": true
+          }
+        }
+      ],
+      "diagnostics": [],
+      "process": {
+        "start": "2026-12-19T22:25:57+08:00",
+        "end": "2026-12-19T22:26:10+08:00",
+        "exit": 0,
+        "retired": true,
+        "logSHA256": "65f3dd04e1c7cf5210491a41804542b61f744dd527aa642e7f338555dfad8331"
+      },
+      "profileAbsent": true,
+      "processGroupsGone": true
+    }
+  ],
+  "otherAttempts": [],
+  "cleanup": {
+    "at": "2026-12-19T22:27:01+08:00",
+    "rootRemoved": true,
+    "appRemoved": true,
+    "profileAbsent": true,
+    "verifiedIdle": true,
+    "handlersUnchanged": true
+  },
+  "screenshots": [
+    {
+      "file": "keyboard-peer.png",
+      "sha256": "a391fe39e7a961a32ae9d429a8dbbfc1191312447f1cad8aa1b5fa619f573a19",
+      "bytes": 482769,
+      "title": "Initial Selection",
+      "group": "Keyboard Search",
+      "scenario": "keyboard-fallback",
+      "at": "2026-12-19T14:23:39.914Z",
+      "phase": "fallback-typing",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "d02eb7fd6d9327cfdf43ac09073e63c907e70e6a118e07180e6c620f602d28c4"
+      }
+    },
+    {
+      "file": "keyboard-view.png",
+      "sha256": "0acaa62677510a65033fad92b5ea4811557cff1d718d3b2c4bbc348921b5f011",
+      "bytes": 504408,
+      "title": "After Down Arrow",
+      "group": "Keyboard Search",
+      "scenario": "keyboard-fallback",
+      "at": "2026-12-19T14:23:40.091Z",
+      "phase": "fallback-arrow",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "e2421ce9f03e9e982fb46f37c9282367e02f569133b672ce0c5891f6fadc3751"
+      }
+    },
+    {
+      "file": "keyboard-note.png",
+      "sha256": "bfcb957d908b8448e232cf28846d7a5f427ea086cb373e9d11a170088b504a03",
+      "bytes": 506340,
+      "title": "Separate Fixture Note",
+      "group": "Keyboard Search",
+      "scenario": "keyboard-fallback",
+      "at": "2026-12-19T14:23:41.033Z",
+      "phase": "fallback-tab",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "INPUT",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "e2421ce9f03e9e982fb46f37c9282367e02f569133b672ce0c5891f6fadc3751"
+      }
+    },
+    {
+      "file": "keyboard-once.png",
+      "sha256": "54062956ceb0d765fa7227958f302c8a854587244a8423d890490cd1daecd1d2",
+      "bytes": 451120,
+      "title": "Fallback Seed Received Once",
+      "group": "Keyboard Search",
+      "scenario": "keyboard-fallback",
+      "at": "2026-12-19T14:23:41.391Z",
+      "phase": "fallback-submit",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BUTTON",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "e96b5fdd613555f76e5ce0e91b6a7863631cf04cddd7041dd9afc2dee1186964"
+      }
+    },
+    {
+      "file": "packaged-search-fallback-order.png",
+      "sha256": "4ecfd45311dd656af7872b59beb70af489e2002ff564e10145a0528ca9bdac83",
+      "bytes": 523489,
+      "title": "Saved Search Order",
+      "group": "Saved Fallbacks",
+      "scenario": "search-fallbacks",
+      "at": "2026-12-19T14:23:52.900Z",
+      "phase": "search-fallbacks-add-and-order",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "f87daf3b77bac42b305971f6acb0b3790ebc940cbc62efcb7f6df0846c882e8a"
+      }
+    },
+    {
+      "file": "packaged-search-fallback-prefill.png",
+      "sha256": "f248a8a3db69805f14002ebdd47949ebb2a3685765785addde89b4e51b207c2d",
+      "bytes": 448061,
+      "title": "Query and Separate Note",
+      "group": "Saved Fallbacks",
+      "scenario": "search-fallbacks",
+      "at": "2026-12-19T14:23:54.557Z",
+      "phase": "search-fallbacks-transient-inputs",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BUTTON",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "e96b5fdd613555f76e5ce0e91b6a7863631cf04cddd7041dd9afc2dee1186964"
+      }
+    },
+    {
+      "file": "packaged-search-fallback-unavailable.png",
+      "sha256": "4373e2727ff9070a44623673102ccad4ee852a83da5d508aa3bc75da26e6fb14",
+      "bytes": 483329,
+      "title": "Unavailable Command",
+      "group": "Saved Fallbacks",
+      "scenario": "search-fallbacks",
+      "at": "2026-12-19T14:23:56.178Z",
+      "phase": "search-fallbacks-unavailable",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "55c57e5df59eaee5ec1d6b81a5db3afe14fc6e399b2951b7c14b1fd64d458995"
+      }
+    },
+    {
+      "file": "packaged-search-fallback-saved-actions.png",
+      "sha256": "9e07ec57c201c29ded50942654a829aa5db7254339ace99273036c32642a69bf",
+      "bytes": 728534,
+      "title": "Saved Choices",
+      "group": "Saved Fallbacks",
+      "scenario": "search-fallbacks",
+      "at": "2026-12-19T14:23:56.975Z",
+      "phase": "search-fallbacks-hidden-management",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BUTTON",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "f195ffb126de3c942749465b344867de3d07da07ba7d59bb5e117eba7788c2e6"
+      }
+    },
+    {
+      "file": "packaged-search-fallback-reopened.png",
+      "sha256": "833252b492be9b8e53d2a01143ba5a35770d144b57bfcc6c52c8b2b3f8b76554",
+      "bytes": 728539,
+      "title": "After Reopening",
+      "group": "Saved Fallbacks",
+      "scenario": "search-fallbacks",
+      "at": "2026-12-19T14:24:02.413Z",
+      "phase": "search-fallbacks-reopened-hidden",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BUTTON",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "f195ffb126de3c942749465b344867de3d07da07ba7d59bb5e117eba7788c2e6"
+      }
+    },
+    {
+      "file": "packaged-command-arguments-required.png",
+      "sha256": "cea6c36687a31b9475419f1a42f84c9610b81a408c605ea381e742dcc2a371c1",
+      "bytes": 507629,
+      "title": "Required Argument",
+      "group": "Command Arguments",
+      "scenario": "command-arguments",
+      "at": "2026-12-19T14:24:14.716Z",
+      "phase": "command-arguments-required-input",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "INPUT",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "132f783ccbb30bc401feda91091c6d63491832996e0d97fe15570a4b4989be42"
+      }
+    },
+    {
+      "file": "packaged-command-arguments-restored.png",
+      "sha256": "69dc6b5d3a7676ac1bbfe2f9ffdcbf72b7ef3c70e237473c56da108713151d11",
+      "bytes": 501770,
+      "title": "Restored Draft",
+      "group": "Command Arguments",
+      "scenario": "command-arguments",
+      "at": "2026-12-19T14:24:14.986Z",
+      "phase": "command-arguments-private-draft",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "a2a69fb742e185fe69a90fe33597ce1a68ddcdccabb988437ac633605125b7a5"
+      }
+    },
+    {
+      "file": "packaged-command-arguments-source.png",
+      "sha256": "5e1846301410e79876dc2f52b4249e91acb28c0e5bfb07eb972151388fa4518e",
+      "bytes": 467005,
+      "title": "Source Command",
+      "group": "Command Arguments",
+      "scenario": "command-arguments",
+      "at": "2026-12-19T14:24:15.525Z",
+      "phase": "command-arguments-launch-source",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BODY",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "6f5f56fcea0e04306395a743da400f02ec7f995690377bf2f85b4c92edeaac6f"
+      }
+    },
+    {
+      "file": "packaged-command-arguments-target.png",
+      "sha256": "dc2c3095787063708885de03a9afab9965139c74b10ba20dd9f8b53aff855aa1",
+      "bytes": 451967,
+      "title": "Target Command",
+      "group": "Command Arguments",
+      "scenario": "command-arguments",
+      "at": "2026-12-19T14:24:16.767Z",
+      "phase": "command-arguments-sibling-context",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BODY",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "a935130d216c9978f4702dd89e9026b800b3fe5079375548a0fc79ffe202cc5e"
+      }
+    },
+    {
+      "file": "packaged-command-arguments-subtitles.png",
+      "sha256": "321a8c56e3c9f43fb87d15ccdf4defa6e822387504249e61a86b674e75362877",
+      "bytes": 527315,
+      "title": "Updated Subtitle",
+      "group": "Command Arguments",
+      "scenario": "command-arguments",
+      "at": "2026-12-19T14:24:18.087Z",
+      "phase": "command-arguments-search-subtitles",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "4e603115c4691e62bb78b4fb36fd9190d87f5ca907b494fb29e796f7598e6574"
+      }
+    },
+    {
+      "file": "packaged-preferences-saved.png",
+      "sha256": "4d6392583ea0321cfe20bd7ad623b9ad0703beb3cb999595e299e7dabc7e3362",
+      "bytes": 688033,
+      "title": "Saved Preferences",
+      "group": "Preferences Editor",
+      "scenario": "preferences-editor",
+      "at": "2026-12-19T14:24:27.334Z",
+      "phase": "preferences-editor-validate-and-save",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "H3",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "1fa19be34f386fa9b3556df8eaf4368b4949bd8322bdf410139ce4eded20d295"
+      }
+    },
+    {
+      "file": "packaged-preferences-cold-reopen.png",
+      "sha256": "e1f6c5db17bf116c463f8b618683d7d51842e5df3feacfdb6addd0e1d857d93f",
+      "bytes": 688434,
+      "title": "After Reopening",
+      "group": "Preferences Editor",
+      "scenario": "preferences-editor",
+      "at": "2026-12-19T14:24:33.839Z",
+      "phase": "preferences-editor-cold-reopen",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "H3",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "be7fcba34e8f58d184e4bec2383b888f10418468a1376c638ee2430bcd709a32"
+      }
+    },
+    {
+      "file": "packaged-preferences-reset.png",
+      "sha256": "9247a78d8102916704a61b06558a1a5db62f7ff7139e5ecd2df1caa0d4f38882",
+      "bytes": 702369,
+      "title": "Reset to Default",
+      "group": "Preferences Editor",
+      "scenario": "preferences-editor",
+      "at": "2026-12-19T14:24:34.200Z",
+      "phase": "preferences-editor-reset-display",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "H3",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "1fa19be34f386fa9b3556df8eaf4368b4949bd8322bdf410139ce4eded20d295"
+      }
+    },
+    {
+      "file": "packaged-command-preferences-before-save.png",
+      "sha256": "d3c0e8e3b7dc0da598d3a9d0da0971d5101e7b88992f900520293db498babab2",
+      "bytes": 357974,
+      "title": "Extension Before Save",
+      "group": "Preference Dialogs",
+      "scenario": "command-preferences",
+      "at": "2026-12-19T14:24:47.572Z",
+      "phase": "command-preferences-open",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "H2",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "0ab7f3675869263a0a431abbdba7f5f56ade860a16ea93cc5473cefa68dff5c7"
+      }
+    },
+    {
+      "file": "packaged-command-preferences-saved.png",
+      "sha256": "d7cda4c960ceaacbf1413127042a607b1023f0945bef952c61ae379867a017b7",
+      "bytes": 359871,
+      "title": "Extension After Save",
+      "group": "Preference Dialogs",
+      "scenario": "command-preferences",
+      "at": "2026-12-19T14:24:47.849Z",
+      "phase": "command-preferences-save-after-retirement",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "H2",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "a5efa6cfe844c910b3dd2946e5d7545a4515ddd19d64ea5c6d8607abd27b63a7"
+      }
+    },
+    {
+      "file": "packaged-command-preferences-command-before-save.png",
+      "sha256": "a4a0ce5bff4757aedc0d2fa1770e1c3b3e4647aed2b7691f4206ee26f3f6be71",
+      "bytes": 352510,
+      "title": "Command Before Save",
+      "group": "Preference Dialogs",
+      "scenario": "command-preferences",
+      "at": "2026-12-19T14:24:50.112Z",
+      "phase": "command-preferences-command-api-open",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "H2",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "3ed5038f32d3bb07facbb4112c5c0c38f2cc1dbf24a2df84a7f3605e929c2533"
+      }
+    },
+    {
+      "file": "packaged-command-preferences-command-saved.png",
+      "sha256": "4d7e30843e1eecb76c8ff6f0a0b9475e5aaacf19c5822eeebc44752909d23c85",
+      "bytes": 356105,
+      "title": "Command After Save",
+      "group": "Preference Dialogs",
+      "scenario": "command-preferences",
+      "at": "2026-12-19T14:24:50.355Z",
+      "phase": "command-preferences-command-save-after-retirement",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "H2",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "878352a54b3a4f80d8e6d0c940a0fcc66ae89cd3752b48d9669ae5e564486ace"
+      }
+    },
+    {
+      "file": "packaged-extension-actions-groups.png",
+      "sha256": "3639dae69d715a733a70e09c014af3de6ad8e094ad54cfe43add2ba3bd5b86cb",
+      "bytes": 534446,
+      "title": "Action Groups",
+      "group": "Actions and Callbacks",
+      "scenario": "extension-actions",
+      "at": "2026-12-19T14:25:00.449Z",
+      "phase": "extension-actions-open",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "2fce43e58c60e774c76e25a42eff4f07aa35c4a563114047fd6b35b14891fb78"
+      }
+    },
+    {
+      "file": "packaged-extension-actions-empty.png",
+      "sha256": "0b322784ff4121f7d3c7845d937d9516b24358d3209d4e10dfb9a931bae8f23e",
+      "bytes": 483105,
+      "title": "No Matching Actions",
+      "group": "Actions and Callbacks",
+      "scenario": "extension-actions",
+      "at": "2026-12-19T14:25:00.624Z",
+      "phase": "extension-actions-no-results",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "3c3c6f81a74b64bae03218b7a091417dc2742107e607db827bf26bd520b25798"
+      }
+    },
+    {
+      "file": "packaged-extension-actions-filtered.png",
+      "sha256": "211a2672714685021937ea2af176a1f9a21392f843c84b9f14af061fb7ce143e",
+      "bytes": 493884,
+      "title": "Filtered Actions",
+      "group": "Actions and Callbacks",
+      "scenario": "extension-actions",
+      "at": "2026-12-19T14:25:00.856Z",
+      "phase": "extension-actions-fuzzy-invoke",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "c64d09981afeaec08e98ccb65d9b7d1c07fff39984b0724478279d9e9ec1bc34"
+      }
+    },
+    {
+      "file": "packaged-extension-actions-detail-scope.png",
+      "sha256": "f57d6c64256e59082b3f669c685e30d1c7a7c01dcaacc4924fd338d36964f641",
+      "bytes": 487263,
+      "title": "Detail Actions",
+      "group": "Actions and Callbacks",
+      "scenario": "extension-actions",
+      "at": "2026-12-19T14:25:01.426Z",
+      "phase": "extension-actions-detail-scope",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "5d0b9ab1e8f3dc6ee79a9cf9dcf5f27f359d0907ab203cd9456c329f046b4cbc"
+      }
+    },
+    {
+      "file": "packaged-nickname-editor.png",
+      "sha256": "273d50b88fb67f973275bea24a885623df8cc34b010f37aa2d76b91075a3ee50",
+      "bytes": 630388,
+      "title": "Nickname Editor",
+      "group": "Command Nicknames",
+      "scenario": "command-nicknames",
+      "at": "2026-12-19T14:25:10.838Z",
+      "phase": "nicknames-save-through-editor",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BODY",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "75e57cc1802686cc2ad254862077168d57ca840ce6e84722032d241b8ab1851e"
+      }
+    },
+    {
+      "file": "packaged-nickname-after-restart.png",
+      "sha256": "aa98b6cfdf500e84593c9600300e042cc98174ebd3ac5baf68a711c55727491c",
+      "bytes": 454305,
+      "title": "Nickname After Restart",
+      "group": "Command Nicknames",
+      "scenario": "command-nicknames",
+      "at": "2026-12-19T14:25:16.742Z",
+      "phase": "nicknames-check-after-restart",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "7cb95a2cac92153d766eabcc90d0395125bc4487c8f550cc3850c69056da77d9"
+      }
+    },
+    {
+      "file": "packaged-collection-choices-list.png",
+      "sha256": "6c3e25d9241d945debed238b09a84918bf1d9010ee3c93429554055207e3ad40",
+      "bytes": 500163,
+      "title": "List Selection",
+      "group": "List and Grid Filters",
+      "scenario": "collection-choices",
+      "at": "2026-12-19T14:25:26.172Z",
+      "phase": "collection-choices-list",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BUTTON",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "859fbbfbc6287d39c783cd0f6c0771b76002c6f4328b65d93c6362176ade9f80"
+      }
+    },
+    {
+      "file": "packaged-collection-choices-list-detail.png",
+      "sha256": "8b46b5439c329c04dc57a75930e439247aa91b3b042354e8e359709c014052f1",
+      "bytes": 517722,
+      "title": "Selected Item Detail",
+      "group": "List and Grid Filters",
+      "scenario": "collection-choices",
+      "at": "2026-12-19T14:25:26.567Z",
+      "phase": "collection-choices-list-detail",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BODY",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "d3c21a10b3496d56da68b53b67d47ac17abbd16d1ca4d80855bd71978033c336"
+      }
+    },
+    {
+      "file": "packaged-collection-choices-controlled.png",
+      "sha256": "51d17cf9b6957e64b2a2636af0b590c984b9681111e170d5441edb8bcc52685a",
+      "bytes": 497533,
+      "title": "Filtered Choices",
+      "group": "List and Grid Filters",
+      "scenario": "collection-choices",
+      "at": "2026-12-19T14:25:28.163Z",
+      "phase": "collection-choices-controlled-search",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "INPUT",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "2d26107292befdf44bff1232ac7e6370aadb8569546e7c0d4cd070d2d0019dbe"
+      }
+    },
+    {
+      "file": "packaged-collection-choices-grid.png",
+      "sha256": "22967301ca8d0fbf0db1acaa8f32513f9eae336827cffe31ca2961e3d9f6f150",
+      "bytes": 533175,
+      "title": "Grid Selection",
+      "group": "List and Grid Filters",
+      "scenario": "collection-choices",
+      "at": "2026-12-19T14:25:28.634Z",
+      "phase": "collection-choices-grid",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BUTTON",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "4b72da3afabc8af22908e2d5f7a58bf624b599bcbc008b5aa8956b6a3c45ad0b"
+      }
+    },
+    {
+      "file": "packaged-collection-viewport.png",
+      "sha256": "c3cb8f1305a0167e582521d5a516b134be87be413be5f82710f31aefe68b0cf8",
+      "bytes": 676441,
+      "title": "Scrolled List",
+      "group": "List Navigation",
+      "scenario": "collection-viewport",
+      "at": "2026-12-19T14:25:39.079Z",
+      "phase": "collection-viewport-open",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BUTTON",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "c9abfee14b8599c6dea6b6a5c10788b5a2055a7a0ee923966eb7eb5246ff43b5"
+      }
+    },
+    {
+      "file": "packaged-collection-mounted-back.png",
+      "sha256": "b9804b9fdcda192af0f35f0c06b095632eba58b4f335a9473420257733da6381",
+      "bytes": 675456,
+      "title": "After Back",
+      "group": "List Navigation",
+      "scenario": "collection-viewport",
+      "at": "2026-12-19T14:25:40.881Z",
+      "phase": "collection-viewport-mounted-back",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BODY",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "dedbb3f8e0517b2a3da0036091d6060932942010868624506909507d96f936eb"
+      }
+    },
+    {
+      "file": "packaged-collection-recovered.png",
+      "sha256": "0cedf685e5ac5688f87d11f9802f855a4a878a7dea1eefe0105b3ccaf59df346",
+      "bytes": 662595,
+      "title": "Recovered List",
+      "group": "List Navigation",
+      "scenario": "collection-viewport",
+      "at": "2026-12-19T14:25:41.901Z",
+      "phase": "collection-viewport-feedback-retry",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "row",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "fe582ba885baa60a1a5916ec49d404c0fde97168027f570554915f11eafb62df"
+      }
+    },
+    {
+      "file": "packaged-grid-collection.png",
+      "sha256": "f2042b036ec0ab0bc64a92d2110fab2f714668b895d4a79ddc9a95b390c0906e",
+      "bytes": 512796,
+      "title": "Selected Tile",
+      "group": "Grid Navigation",
+      "scenario": "collection-grid",
+      "at": "2026-12-19T14:25:52.184Z",
+      "phase": "collection-grid-geometry",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BUTTON",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "722779b83089415e1e45394df80f18b6b9d7d1bc7cff81a467f890884ed81e1f"
+      }
+    },
+    {
+      "file": "packaged-grid-collection-list-padding.png",
+      "sha256": "b7012343efc492dc713dbfba407d71673cf000c8c5094c15ef96d1a801b45ad5",
+      "bytes": 441672,
+      "title": "List Highlight",
+      "group": "Grid Navigation",
+      "scenario": "collection-grid",
+      "at": "2026-12-19T14:25:54.107Z",
+      "phase": "collection-grid-mounted-list",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BODY",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "8fd54f41321086c47705a4310a8986bdcb3597ef9844467795f87f9c655ef1dc"
+      }
+    },
+    {
+      "file": "packaged-grid-collection-page-two.png",
+      "sha256": "1c7a9ae16716a22cc8cc92d5517ef49e32c5d6fc500ce43982751f02e34f5ef4",
+      "bytes": 536979,
+      "title": "Second Grid Page",
+      "group": "Grid Navigation",
+      "scenario": "collection-grid",
+      "at": "2026-12-19T14:25:55.090Z",
+      "phase": "collection-grid-paging-and-filter",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "row",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "afcc7d5834dc8a8c506d3d87f4bc036163ce23f28eb7216cd040b2ea30e475a8"
+      }
+    },
+    {
+      "file": "packaged-detail-commonmark.png",
+      "sha256": "d1afb7df83a4a220637e941980ae51cc65f00fa9bc9381ebe4dc167416556135",
+      "bytes": 593411,
+      "title": "Formatted Markdown",
+      "group": "Detail View",
+      "scenario": "detail",
+      "at": "2026-12-19T14:26:03.907Z",
+      "phase": "detail-markdown",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BUTTON",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "ba452ab7a888bb4354b799858028bbcdca45fd07b0cc0b11722982453a3a0bb0"
+      }
+    },
+    {
+      "file": "packaged-detail-standalone-metadata-artwork-dark.png",
+      "sha256": "d1afb7df83a4a220637e941980ae51cc65f00fa9bc9381ebe4dc167416556135",
+      "bytes": 593411,
+      "title": "Standalone Artwork",
+      "group": "Detail View",
+      "scenario": "detail",
+      "at": "2026-12-19T14:26:04.969Z",
+      "phase": "detail-standalone-metadata-artwork",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BUTTON",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "ba452ab7a888bb4354b799858028bbcdca45fd07b0cc0b11722982453a3a0bb0"
+      }
+    },
+    {
+      "file": "packaged-detail-selected-metadata-artwork-dark.png",
+      "sha256": "413824e39bd05a9be18a60e850be4df644608c58dff5c816856ebb8e8ed09452",
+      "bytes": 532601,
+      "title": "Selected Item Artwork",
+      "group": "Detail View",
+      "scenario": "detail",
+      "at": "2026-12-19T14:26:08.846Z",
+      "phase": "detail-selected-metadata-artwork",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BODY",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "55d97d85e4697d45c617a37661fcb13c922d90a2acaf5c95a6c5df05e1abd9a4"
+      }
+    },
+    {
+      "file": "packaged-detail-selected-tag.png",
+      "sha256": "413824e39bd05a9be18a60e850be4df644608c58dff5c816856ebb8e8ed09452",
+      "bytes": 532601,
+      "title": "Selected Tag",
+      "group": "Detail View",
+      "scenario": "detail",
+      "at": "2026-12-19T14:26:09.011Z",
+      "phase": "detail-selected-metadata-artwork",
+      "state": {
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "BODY",
+        "scroll": [
+          1512,
+          949
+        ],
+        "textHash": "55d97d85e4697d45c617a37661fcb13c922d90a2acaf5c95a6c5df05e1abd9a4"
+      }
+    }
+  ]
+}

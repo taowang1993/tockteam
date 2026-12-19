@@ -1,0 +1,2158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>TockLauncher · Installed Checks</title>
+<style>
+:root{color-scheme:light;--bg:#fafafa;--nav:#f2f2f5;--panel:white;--ink:#202026;--muted:#666670;--line:#dedee6;--accent:#5443ba;--wash:#e6e3fa;--hover:#e9e9ed;--rail:246px;--space:clamp(20px,3vw,56px)}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,a,input,select{color:inherit;font:inherit;letter-spacing:inherit}
+button,select{cursor:pointer;border:none;background:none}
+button{padding:0}
+button:disabled{opacity:.4;cursor:default}
+button:not(:disabled):hover,nav a:hover{background:var(--hover)}
+a{text-decoration:none}
+:focus-visible{outline:3px solid #8471f8;outline-offset:3px}
+svg{width:18px;height:18px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p{margin:0}
+header,aside,main,article,dialog{min-width:0}
+aside{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--nav);border-right:1px solid var(--line);padding:26px 16px 18px;display:flex;flex-direction:column;gap:18px;overflow:auto;z-index:2}
+.brand{display:flex;gap:10px;align-items:center;padding-left:6px;font-size:18px;font-weight:660;letter-spacing:-.6px}
+.brand img{width:34px;height:34px}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px 11px;color:var(--muted)}
+.search:focus-within{outline:2px solid var(--accent)}
+.search:focus-within kbd,.search input:not(:placeholder-shown)+kbd{display:none}
+.search input{border:none;outline:none;background:none;min-width:0;width:100%;font-size:14px;color:var(--ink);padding:0}
+.search input::placeholder{color:var(--muted)}
+kbd{border:1px solid var(--line);border-radius:4px;padding:1px 5px;font:12px/1.4 ui-monospace,monospace}
+#filter{display:none}
+nav{display:grid;gap:2px}
+nav a{padding:8px 11px;border-radius:8px;display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:510}
+nav a[aria-current]{background:var(--wash);color:var(--accent);font-weight:640}
+.n,.meta,.sub,#count{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;font-weight:450}
+nav a[aria-current] .n{color:inherit}
+nav .rule{height:1px;background:var(--line);margin:9px 8px}
+aside footer{margin-top:auto;font-size:12px;color:var(--muted);padding:8px 8px 0;line-height:1.6}
+main{margin-left:var(--rail);padding:0 var(--space) 80px}
+.wrap{max-width:1640px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);padding:24px 0 20px}
+h1{font-size:25px;letter-spacing:-.84px;line-height:1.24}
+.lead{display:flex;align-items:baseline;gap:13px}
+#sidebar-toggle{align-self:center;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;color:var(--muted)}
+#sidebar-toggle:hover{color:var(--ink)}
+#sidebar-toggle svg{width:21px;height:21px}
+#sidebar-toggle[aria-expanded="false"] .chevron{transform-box:fill-box;transform-origin:center;transform:scaleX(-1)}
+@media(width>935px){
+  aside.collapsed{display:none}
+  aside.collapsed+main{margin-left:0}
+}
+@media(max-width:935px){#sidebar-toggle{display:none}}
+#count{font-size:13px}
+.tools,.segment,.tools button,.mode,dialog header>div,.caption{display:flex;align-items:center}
+.tools{gap:10px;flex-wrap:wrap}
+.segment{border:1px solid var(--line);background:var(--nav);padding:3px;gap:2px;border-radius:10px}
+.tools button,.mode{border-radius:7px;gap:6px;font-size:13px;font-weight:530;line-height:20px;padding:6px 11px}
+.tools svg{width:16px;height:16px}
+.tools button[aria-pressed="true"]{background:var(--panel);color:var(--accent);box-shadow:0 1px 4px #1514331a,0 0 0 1px #15143308}
+.mode{border:1px solid var(--line);padding:9px 11px;background:var(--panel)}
+label[hidden],.tools [hidden],[hidden]{display:none!important}
+select{padding:0;max-width:100%}
+section{padding-top:30px;scroll-margin-top:102px}
+section + section{border-top:1px solid var(--line);margin-top:46px}
+h2{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.5px;font-weight:630;margin-bottom:18px}
+h2 .n{background:var(--nav);padding:2px 8px;border-radius:6px;letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(16px,2vw,32px)}
+article{scroll-margin-top:130px}
+h3{font-weight:590;font-size:14px;letter-spacing:-.16px;display:flex;align-items:center;gap:10px;line-height:1.4}
+h3 .num{font:12px/1.2 ui-monospace,monospace;color:var(--muted);letter-spacing:0}
+.photos{display:grid;gap:18px;margin-top:11px}
+.frame{width:100%;display:block;overflow:hidden;position:relative;border:1px solid var(--line);background:var(--panel);border-radius:13px;box-shadow:0 2px 4px #13133005,0 5px 12px #13133004;transition:box-shadow .14s ease}
+.frame img,#large{position:absolute;display:block;width:var(--image-w);height:var(--image-h);left:var(--offset-x);top:var(--offset-y);max-width:none}
+.frame,#crop{aspect-ratio:var(--ratio)}
+.frame img{transition:filter .14s ease}
+.frame .zoom{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;background:#10101826;transition:opacity .14s ease}
+.zoom svg{width:48px;height:48px;padding:11px;border-radius:50%;color:white;background:#18181ce6;border:1px solid #ffffff47;box-shadow:0 2px 10px #0003}
+@media(hover:hover){
+  .frame:hover{box-shadow:0 2px 5px #1618340a,0 8px 20px #16183412}
+  .frame:hover img{filter:blur(3px)}
+  .frame:hover .zoom{opacity:1}
+}
+@media(prefers-reduced-transparency:reduce){
+  .frame:hover img{filter:none}
+  .frame .zoom{background:none}
+  .zoom svg{background:#18181c}
+}
+.caption{justify-content:space-between;margin-bottom:7px;font-size:12px;color:var(--muted);font-weight:540}
+.grid[data-layout="large"]{grid-template-columns:1fr;gap:34px}
+.grid[data-layout="large"] .photos{grid-template-columns:minmax(0,1fr)}
+.grid:not([data-layout="grid"]) h3{font-size:16px}
+.grid:not([data-layout="grid"]) article + article{padding-top:26px;border-top:1px solid var(--line)}
+#empty{text-align:center;padding:15vh 10px}
+#reset{margin-top:15px;color:var(--accent);font-weight:600;padding:8px 14px;border-radius:7px}
+dialog{border:0;background:var(--bg);color:var(--ink);border-radius:18px;padding:0;width:fit-content;max-width:96vw;max-height:96dvh;box-shadow:0 20px 80px #0005}
+dialog::backdrop{background:#101018bc}
+body:has(dialog[open]){overflow:hidden}
+dialog header{padding:13px 19px;gap:10px;flex-wrap:nowrap;justify-content:space-between}
+dialog header>div{gap:6px}
+#viewer-title{font-weight:620;font-size:15px;letter-spacing:-.25px}
+#counter{margin-right:8px;white-space:nowrap}
+dialog button,#full{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel);border-radius:9px}
+#stage{overflow:auto;max-height:calc(96dvh - 68px);display:block;cursor:zoom-in;background:var(--nav)}
+#crop{display:block;position:relative;overflow:hidden;width:min(94vw,calc((96dvh - 71px)*var(--ratio)),var(--original));margin:auto}
+#full:hover{background:var(--hover)}
+#stage.actual{cursor:zoom-out}
+#stage.actual #crop{width:var(--original)}
+@media(min-width:1860px){.grid[data-layout="grid"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1140px){:root{--rail:205px;--space:22px}aside{padding:20px 10px}.tools button,.mode{padding-inline:8px}h1{font-size:21px}.lead{gap:9px}.brand{font-size:16px}.tools{gap:6px}}
+@media(max-width:935px){aside{position:static;width:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:16px 20px;gap:12px;border:0;border-bottom:1px solid var(--line)}.brand{grid-column:1/-1;padding:0}#filter{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;height:40px;padding:0 10px}nav,aside footer{display:none}main{margin:0}header{padding:16px 0;gap:10px}.tools{gap:8px}}
+@media(max-width:700px){:root{--space:16px}.grid,.grid:not([data-layout="grid"]) .photos{grid-template-columns:1fr}h1{font-size:19px}.tools button{font-size:12px;padding:4px 6px}.tools svg,.search kbd,#counter{display:none}section{padding-top:20px}.photos{gap:12px}.mode{font-size:12px;padding:7px 4px}dialog header{padding:10px;flex-wrap:wrap}#viewer-title{font-size:14px}.tools{gap:5px}header{position:static}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#18181c;--nav:#202027;--panel:#28282e;--ink:#f1f1f6;--muted:#adadb9;--line:#383842;--hover:#313139;--accent:#c4baff;--wash:#383450}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:460px){aside{grid-template-columns:minmax(0,1fr);padding:14px 16px;gap:8px}.brand{margin-bottom:5px}}
+.capture-theme{font-size:12px;letter-spacing:0;color:var(--muted);font-weight:450;margin-left:auto}
+aside footer a{color:inherit;text-underline-offset:3px}
+.mode select{width:auto}
+nav a{gap:7px}
+@media(max-width:1180px){.lead{flex-wrap:wrap}.tools{flex-shrink:0}}
+@media(max-width:650px){main header{flex-wrap:wrap}.tools{max-width:100%}.lead{flex-wrap:wrap}.tools button{white-space:nowrap}}
+.origin{color:var(--muted);font-size:12px;letter-spacing:0;font-weight:450;margin-left:auto}
+</style>
+</head>
+<body>
+<aside id="sidebar">
+  <div class="brand"><img alt="" src="data:image/svg+xml;base64,PHN2ZwogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB3aWR0aD0iMTAyNCIKICBoZWlnaHQ9IjEwMjQiCiAgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIKPgogIDxzdHlsZT4KICAgIHBhdGhbZmlsbD0iIzBhMGEwYSJdIHsKICAgICAgZmlsbDogIzBhMGEwYTsKICAgIH0KCiAgICBwYXRoW3N0cm9rZT0iIzBhMGEwYSJdIHsKICAgICAgc3Ryb2tlOiAjMGEwYTBhOwogICAgfQoKICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgcGF0aFtmaWxsPSIjMGEwYTBhIl0gewogICAgICAgIGZpbGw6ICNmYWZhZmE7CiAgICAgIH0KCiAgICAgIHBhdGhbc3Ryb2tlPSIjMGEwYTBhIl0gewogICAgICAgIHN0cm9rZTogI2ZhZmFmYTsKICAgICAgfQogICAgfQogIDwvc3R5bGU+CiAgPHN2ZyB4PSIxMjgiIHk9IjEyOCIgd2lkdGg9Ijc2OCIgaGVpZ2h0PSI3NjgiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSI+CiAgICA8cGF0aAogICAgICBmaWxsLXJ1bGU9ImV2ZW5vZGQiCiAgICAgIGNsaXAtcnVsZT0iZXZlbm9kZCIKICAgICAgZD0iTTEwIDUuNUM2Ljk2MjQzIDUuNSA0LjUgNy45NjI0MyA0LjUgMTFDNC41IDE0LjAzNzYgNi45NjI0MyAxNi41IDEwIDE2LjVDMTMuMDM3NiAxNi41IDE1LjUgMTQuMDM3NiAxNS41IDExQzE1LjUgNy45NjI0MyAxMy4wMzc2IDUuNSAxMCA1LjVaTTIuNSAxMUMyLjUgNi44NTc4NiA1Ljg1Nzg2IDMuNSAxMCAzLjVDMTQuMTQyMSAzLjUgMTcuNSA2Ljg1Nzg2IDE3LjUgMTFDMTcuNSAxNS4xNDIxIDE0LjE0MjEgMTguNSAxMCAxOC41QzUuODU3ODYgMTguNSAyLjUgMTUuMTQyMSAyLjUgMTFaIgogICAgICBmaWxsPSIjMGEwYTBhIgogICAgLz4KICAgIDxwYXRoCiAgICAgIGZpbGwtcnVsZT0iZXZlbm9kZCIKICAgICAgY2xpcC1ydWxlPSJldmVub2RkIgogICAgICBkPSJNMi43OTI4OSAxOC4yMDcxQzMuMTgzNDIgMTguNTk3NiAzLjgxNjU4IDE4LjU5NzYgNC4yMDcxMSAxOC4yMDcxTDUuNzA3MTEgMTYuNzA3MUM2LjA5NzYzIDE2LjMxNjYgNi4wOTc2MyAxNS42ODM0IDUuNzA3MTEgMTUuMjkyOUM1LjMxNjU4IDE0LjkwMjMgNC42ODM0MiAxNC45MDIzIDQuMjkyODkgMTUuMjkyOUwyLjc5Mjg5IDE2Ljc5MjlDMi40MDIzNyAxNy4xODM0IDIuNDAyMzcgMTcuODE2NiAyLjc5Mjg5IDE4LjIwNzFaIgogICAgICBmaWxsPSIjMGEwYTBhIgogICAgLz4KICAgIDxwYXRoCiAgICAgIGZpbGwtcnVsZT0iZXZlbm9kZCIKICAgICAgY2xpcC1ydWxlPSJldmVub2RkIgogICAgICBkPSJNMTQuMjkyOSAxNS4yOTI5QzE0LjY4MzQgMTQuOTAyNCAxNS4zMTY2IDE0LjkwMjQgMTUuNzA3MSAxNS4yOTI5TDE3LjIwNzEgMTYuNzkyOUMxNy41OTc2IDE3LjE4MzQgMTcuNTk3NiAxNy44MTY2IDE3LjIwNzEgMTguMjA3MUMxNi44MTY2IDE4LjU5NzcgMTYuMTgzNCAxOC41OTc3IDE1Ljc5MjkgMTguMjA3MUwxNC4yOTI5IDE2LjcwNzFDMTMuOTAyNCAxNi4zMTY2IDEzLjkwMjQgMTUuNjgzNCAxNC4yOTI5IDE1LjI5MjlaIgogICAgICBmaWxsPSIjMGEwYTBhIgogICAgLz4KICAgIDxwYXRoCiAgICAgIGQ9Ik03LjUgMTAuNSBMOS41IDEzIEwxMyA4LjYiCiAgICAgIGZpbGw9Im5vbmUiCiAgICAgIHN0cm9rZT0iIzBhMGEwYSIKICAgICAgc3Ryb2tlLXdpZHRoPSIxLjUiCiAgICAgIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICAgICAgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKICAgIC8+CiAgICA8cGF0aAogICAgICBmaWxsLXJ1bGU9ImV2ZW5vZGQiCiAgICAgIGNsaXAtcnVsZT0iZXZlbm9kZCIKICAgICAgZD0iTTYuMzMxOTYgMy4xNzE2M0wyLjU3NDIyIDYuNzYwNDJDMi41NzQyMiA2Ljc2MDQyIDIuNDk2ODkgNi42ODk1IDIuMzg0MzEgNi41NjE1N0MyLjEyNzQ1IDYuMjY5NjggMS42ODcwOCA1LjY4MDk4IDEuNTYyOTkgNC45NjA2QzEuNDUwMzQgNC4zMDY1OSAxLjU5ODM3IDMuNTQ0MDMgMi4zODExIDIuNzk2NDlDMy4xNjM4MyAyLjA0ODk2IDMuOTMyMzkgMS45MzYxMyA0LjU4MDUzIDIuMDc4NzRDNS4yOTQ0NSAyLjIzNTgxIDUuODYyMjggMi43MDI3NyA2LjE0MjA1IDIuOTcyNzhDNi4yNjQ2NyAzLjA5MTEyIDYuMzMxOTYgMy4xNzE2MyA2LjMzMTk2IDMuMTcxNjNaIgogICAgICBmaWxsPSIjMGEwYTBhIgogICAgLz4KICAgIDxwYXRoCiAgICAgIGZpbGwtcnVsZT0iZXZlbm9kZCIKICAgICAgY2xpcC1ydWxlPSJldmVub2RkIgogICAgICBkPSJNMTMuNjY4IDMuMTcxNjNMMTcuNDI1OCA2Ljc2MDQyQzE3LjQyNTggNi43NjA0MiAxNy41MDMxIDYuNjg5NSAxNy42MTU3IDYuNTYxNTdDMTcuODcyNiA2LjI2OTY4IDE4LjMxMjkgNS42ODA5OCAxOC40MzcgNC45NjA2QzE4LjU0OTcgNC4zMDY1OSAxOC40MDE2IDMuNTQ0MDMgMTcuNjE4OSAyLjc5NjQ5QzE2LjgzNjIgMi4wNDg5NiAxNi4wNjc2IDEuOTM2MTMgMTUuNDE5NSAyLjA3ODc0QzE0LjcwNTUgMi4yMzU4MSAxNC4xMzc3IDIuNzAyNzcgMTMuODU3OSAyLjk3Mjc4QzEzLjczNTMgMy4wOTExMiAxMy42NjggMy4xNzE2MyAxMy42NjggMy4xNzE2M1oiCiAgICAgIGZpbGw9IiMwYTBhMGEiCiAgICAvPgogIDwvc3ZnPgo8L3N2Zz4K">TockLauncher</div>
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" id="search" placeholder="Search" title="Find a state by name or visible text." aria-label="Find a State or Label"><kbd>/</kbd></label>
+  <select id="filter" aria-label="Filter by Section"></select>
+  <nav aria-label="Sections"></nav>
+  <footer>Both runs used the signed Mac app with sample data. The latest screenshots appear first. <a href="report.md">Read the Report</a></footer>
+</aside>
+<main><div class="wrap">
+  <header>
+    <div class="lead">
+      <button id="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Hide Sidebar" title="Hide Sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      </button>
+      <h1>Installed Checks</h1><span id="count" aria-live="polite"></span>
+    </div>
+    <div class="tools">
+      <div class="segment" role="group" aria-label="View">
+        <button type="button" data-view="grid" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Gallery</button>
+        <button type="button" data-view="large" aria-pressed="false">Large</button>
+      </div>
+      <label class="mode"><select id="theme" aria-label="Appearance"><option value="all">All Themes</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
+    </div>
+  </header>
+  <div id="sections"></div>
+  <div id="empty" hidden>No states match your search.<br><button id="reset">Show All States</button></div>
+</div></main>
+<dialog aria-labelledby="viewer-title">
+  <header>
+    <div><div><div id="viewer-title"></div><div id="viewer-label" class="sub"></div></div></div>
+    <div>
+      <span id="counter" class="meta"></span>
+      <a id="full" target="_blank" rel="noopener" aria-label="Open Full Screenshot" title="Open Full Screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/></svg></a>
+      <button id="prev" aria-label="Previous Screenshot" title="Previous Screenshot (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button id="next" aria-label="Next Screenshot" title="Next Screenshot (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button id="close" aria-label="Close" title="Close (Esc)" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+  <div id="stage" tabindex="0" role="button" aria-label="Toggle Original Size" aria-pressed="false"><span id="crop"><img id="large" alt=""></span></div>
+</dialog>
+<script>
+'use strict'
+const states = [
+  {
+    "group": "Keyboard Search",
+    "title": "Initial Selection",
+    "id": "keyboard-peer",
+    "run": "current",
+    "labels": [
+      "keyboard-fallback",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/keyboard-peer.png"
+  },
+  {
+    "group": "Keyboard Search",
+    "title": "After Down Arrow",
+    "id": "keyboard-view",
+    "run": "current",
+    "labels": [
+      "keyboard-fallback",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/keyboard-view.png"
+  },
+  {
+    "group": "Keyboard Search",
+    "title": "Separate Fixture Note",
+    "id": "keyboard-note",
+    "run": "current",
+    "labels": [
+      "keyboard-fallback",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/keyboard-note.png"
+  },
+  {
+    "group": "Keyboard Search",
+    "title": "Fallback Seed Received Once",
+    "id": "keyboard-once",
+    "run": "current",
+    "labels": [
+      "keyboard-fallback",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/keyboard-once.png"
+  },
+  {
+    "group": "Saved Fallbacks",
+    "title": "Saved Search Order",
+    "id": "packaged-search-fallback-order",
+    "run": "current",
+    "labels": [
+      "search-fallbacks",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-search-fallback-order.png"
+  },
+  {
+    "group": "Saved Fallbacks",
+    "title": "Query and Separate Note",
+    "id": "packaged-search-fallback-prefill",
+    "run": "current",
+    "labels": [
+      "search-fallbacks",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-search-fallback-prefill.png"
+  },
+  {
+    "group": "Saved Fallbacks",
+    "title": "Unavailable Command",
+    "id": "packaged-search-fallback-unavailable",
+    "run": "current",
+    "labels": [
+      "search-fallbacks",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-search-fallback-unavailable.png"
+  },
+  {
+    "group": "Saved Fallbacks",
+    "title": "Saved Choices",
+    "id": "packaged-search-fallback-saved-actions",
+    "run": "current",
+    "labels": [
+      "search-fallbacks",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-search-fallback-saved-actions.png"
+  },
+  {
+    "group": "Saved Fallbacks",
+    "title": "After Reopening",
+    "id": "packaged-search-fallback-reopened",
+    "run": "current",
+    "labels": [
+      "search-fallbacks",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-search-fallback-reopened.png"
+  },
+  {
+    "group": "Command Arguments",
+    "title": "Required Argument",
+    "id": "packaged-command-arguments-required",
+    "run": "current",
+    "labels": [
+      "command-arguments",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-command-arguments-required.png"
+  },
+  {
+    "group": "Command Arguments",
+    "title": "Restored Draft",
+    "id": "packaged-command-arguments-restored",
+    "run": "current",
+    "labels": [
+      "command-arguments",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-command-arguments-restored.png"
+  },
+  {
+    "group": "Command Arguments",
+    "title": "Source Command",
+    "id": "packaged-command-arguments-source",
+    "run": "current",
+    "labels": [
+      "command-arguments",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-command-arguments-source.png"
+  },
+  {
+    "group": "Command Arguments",
+    "title": "Target Command",
+    "id": "packaged-command-arguments-target",
+    "run": "current",
+    "labels": [
+      "command-arguments",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-command-arguments-target.png"
+  },
+  {
+    "group": "Command Arguments",
+    "title": "Updated Subtitle",
+    "id": "packaged-command-arguments-subtitles",
+    "run": "current",
+    "labels": [
+      "command-arguments",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-command-arguments-subtitles.png"
+  },
+  {
+    "group": "Preferences Editor",
+    "title": "Saved Preferences",
+    "id": "packaged-preferences-saved",
+    "run": "current",
+    "labels": [
+      "preferences-editor",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-preferences-saved.png"
+  },
+  {
+    "group": "Preferences Editor",
+    "title": "After Reopening",
+    "id": "packaged-preferences-cold-reopen",
+    "run": "current",
+    "labels": [
+      "preferences-editor",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-preferences-cold-reopen.png"
+  },
+  {
+    "group": "Preferences Editor",
+    "title": "Reset to Default",
+    "id": "packaged-preferences-reset",
+    "run": "current",
+    "labels": [
+      "preferences-editor",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-preferences-reset.png"
+  },
+  {
+    "group": "Preference Dialogs",
+    "title": "Extension Before Save",
+    "id": "packaged-command-preferences-before-save",
+    "run": "current",
+    "labels": [
+      "command-preferences",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-command-preferences-before-save.png"
+  },
+  {
+    "group": "Preference Dialogs",
+    "title": "Extension After Save",
+    "id": "packaged-command-preferences-saved",
+    "run": "current",
+    "labels": [
+      "command-preferences",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-command-preferences-saved.png"
+  },
+  {
+    "group": "Preference Dialogs",
+    "title": "Command Before Save",
+    "id": "packaged-command-preferences-command-before-save",
+    "run": "current",
+    "labels": [
+      "command-preferences",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-command-preferences-command-before-save.png"
+  },
+  {
+    "group": "Preference Dialogs",
+    "title": "Command After Save",
+    "id": "packaged-command-preferences-command-saved",
+    "run": "current",
+    "labels": [
+      "command-preferences",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-command-preferences-command-saved.png"
+  },
+  {
+    "group": "Actions and Callbacks",
+    "title": "Action Groups",
+    "id": "packaged-extension-actions-groups",
+    "run": "current",
+    "labels": [
+      "extension-actions",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-extension-actions-groups.png"
+  },
+  {
+    "group": "Actions and Callbacks",
+    "title": "No Matching Actions",
+    "id": "packaged-extension-actions-empty",
+    "run": "current",
+    "labels": [
+      "extension-actions",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-extension-actions-empty.png"
+  },
+  {
+    "group": "Actions and Callbacks",
+    "title": "Filtered Actions",
+    "id": "packaged-extension-actions-filtered",
+    "run": "current",
+    "labels": [
+      "extension-actions",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-extension-actions-filtered.png"
+  },
+  {
+    "group": "Actions and Callbacks",
+    "title": "Detail Actions",
+    "id": "packaged-extension-actions-detail-scope",
+    "run": "current",
+    "labels": [
+      "extension-actions",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-extension-actions-detail-scope.png"
+  },
+  {
+    "group": "Command Nicknames",
+    "title": "Nickname Editor",
+    "id": "packaged-nickname-editor",
+    "run": "current",
+    "labels": [
+      "command-nicknames",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-nickname-editor.png"
+  },
+  {
+    "group": "Command Nicknames",
+    "title": "Nickname After Restart",
+    "id": "packaged-nickname-after-restart",
+    "run": "current",
+    "labels": [
+      "command-nicknames",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-nickname-after-restart.png"
+  },
+  {
+    "group": "List and Grid Filters",
+    "title": "List Selection",
+    "id": "packaged-collection-choices-list",
+    "run": "current",
+    "labels": [
+      "collection-choices",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-collection-choices-list.png"
+  },
+  {
+    "group": "List and Grid Filters",
+    "title": "Selected Item Detail",
+    "id": "packaged-collection-choices-list-detail",
+    "run": "current",
+    "labels": [
+      "collection-choices",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-collection-choices-list-detail.png"
+  },
+  {
+    "group": "List and Grid Filters",
+    "title": "Filtered Choices",
+    "id": "packaged-collection-choices-controlled",
+    "run": "current",
+    "labels": [
+      "collection-choices",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-collection-choices-controlled.png"
+  },
+  {
+    "group": "List and Grid Filters",
+    "title": "Grid Selection",
+    "id": "packaged-collection-choices-grid",
+    "run": "current",
+    "labels": [
+      "collection-choices",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-collection-choices-grid.png"
+  },
+  {
+    "group": "List Navigation",
+    "title": "Scrolled List",
+    "id": "packaged-collection-viewport",
+    "run": "current",
+    "labels": [
+      "collection-viewport",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-collection-viewport.png"
+  },
+  {
+    "group": "List Navigation",
+    "title": "After Back",
+    "id": "packaged-collection-mounted-back",
+    "run": "current",
+    "labels": [
+      "collection-viewport",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-collection-mounted-back.png"
+  },
+  {
+    "group": "List Navigation",
+    "title": "Recovered List",
+    "id": "packaged-collection-recovered",
+    "run": "current",
+    "labels": [
+      "collection-viewport",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-collection-recovered.png"
+  },
+  {
+    "group": "Grid Navigation",
+    "title": "Selected Tile",
+    "id": "packaged-grid-collection",
+    "run": "current",
+    "labels": [
+      "collection-grid",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-grid-collection.png"
+  },
+  {
+    "group": "Grid Navigation",
+    "title": "List Highlight",
+    "id": "packaged-grid-collection-list-padding",
+    "run": "current",
+    "labels": [
+      "collection-grid",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-grid-collection-list-padding.png"
+  },
+  {
+    "group": "Grid Navigation",
+    "title": "Second Grid Page",
+    "id": "packaged-grid-collection-page-two",
+    "run": "current",
+    "labels": [
+      "collection-grid",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-grid-collection-page-two.png"
+  },
+  {
+    "group": "Detail View",
+    "title": "Formatted Markdown",
+    "id": "packaged-detail-commonmark",
+    "run": "current",
+    "labels": [
+      "detail",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-detail-commonmark.png"
+  },
+  {
+    "group": "Detail View",
+    "title": "Standalone Artwork",
+    "id": "packaged-detail-standalone-metadata-artwork-dark",
+    "run": "current",
+    "labels": [
+      "detail",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-detail-standalone-metadata-artwork-dark.png"
+  },
+  {
+    "group": "Detail View",
+    "title": "Selected Item Artwork",
+    "id": "packaged-detail-selected-metadata-artwork-dark",
+    "run": "current",
+    "labels": [
+      "detail",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-detail-selected-metadata-artwork-dark.png"
+  },
+  {
+    "group": "Detail View",
+    "title": "Selected Tag",
+    "id": "packaged-detail-selected-tag",
+    "run": "current",
+    "labels": [
+      "detail",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "screenshots/packaged-detail-selected-tag.png"
+  },
+  {
+    "group": "Calendar",
+    "title": "Before Opening the Picker",
+    "id": "calendar-before",
+    "run": "previous",
+    "labels": [
+      "date-native",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/calendar-before.png"
+  },
+  {
+    "group": "Calendar",
+    "title": "Native Picker Open",
+    "id": "calendar-indicator",
+    "run": "previous",
+    "labels": [
+      "date-native",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/calendar-indicator.png"
+  },
+  {
+    "group": "Calendar",
+    "title": "After One Escape",
+    "id": "calendar-one-escape",
+    "run": "previous",
+    "labels": [
+      "date-native",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/calendar-one-escape.png"
+  },
+  {
+    "group": "Date Entry",
+    "title": "Date Expression",
+    "id": "packaged-date-expression",
+    "run": "previous",
+    "labels": [
+      "date-controls",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-date-expression.png"
+  },
+  {
+    "group": "Date Entry",
+    "title": "Date Selection",
+    "id": "packaged-date-calendar",
+    "run": "previous",
+    "labels": [
+      "date-controls",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-date-calendar.png"
+  },
+  {
+    "group": "Date Entry",
+    "title": "Pick Date Suggestions",
+    "id": "packaged-pick-date-suggestions",
+    "run": "previous",
+    "labels": [
+      "date-controls",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-pick-date-suggestions.png"
+  },
+  {
+    "group": "Date Entry",
+    "title": "Date Trailing Clock",
+    "id": "packaged-date-trailing-clock",
+    "run": "previous",
+    "labels": [
+      "date-controls",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-date-trailing-clock.png"
+  },
+  {
+    "group": "Date Presets",
+    "title": "Form Suggestions",
+    "id": "packaged-date-remaining-form-suggestions",
+    "run": "previous",
+    "labels": [
+      "date-remaining",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-date-remaining-form-suggestions.png"
+  },
+  {
+    "group": "Date Presets",
+    "title": "Pick Date Presets",
+    "id": "packaged-date-remaining-pick-date-presets",
+    "run": "previous",
+    "labels": [
+      "date-remaining",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-date-remaining-pick-date-presets.png"
+  },
+  {
+    "group": "Notifications",
+    "title": "SDK Toast Animated",
+    "id": "packaged-sdk-toast-animated",
+    "run": "previous",
+    "labels": [
+      "sdk-toast",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-toast-animated.png"
+  },
+  {
+    "group": "Notifications",
+    "title": "SDK Toast Updated",
+    "id": "packaged-sdk-toast-updated",
+    "run": "previous",
+    "labels": [
+      "sdk-toast",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-toast-updated.png"
+  },
+  {
+    "group": "Notifications",
+    "title": "Failure Notification",
+    "id": "packaged-sdk-toast-failure",
+    "run": "previous",
+    "labels": [
+      "sdk-toast",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-toast-failure.png"
+  },
+  {
+    "group": "Notifications",
+    "title": "SDK Toast Background",
+    "id": "packaged-sdk-toast-background",
+    "run": "previous",
+    "labels": [
+      "sdk-toast",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-toast-background.png"
+  },
+  {
+    "group": "Notifications",
+    "title": "SDK Toast Retained",
+    "id": "packaged-sdk-toast-retained",
+    "run": "previous",
+    "labels": [
+      "sdk-toast",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-toast-retained.png"
+  },
+  {
+    "group": "Notification Timing",
+    "title": "SDK Toast Expiry View Paused",
+    "id": "packaged-sdk-toast-expiry-view-paused",
+    "run": "previous",
+    "labels": [
+      "sdk-toast-expiry",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-toast-expiry-view-paused.png"
+  },
+  {
+    "group": "Notification Timing",
+    "title": "SDK Toast Expiry View Cleared",
+    "id": "packaged-sdk-toast-expiry-view-cleared",
+    "run": "previous",
+    "labels": [
+      "sdk-toast-expiry",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-toast-expiry-view-cleared.png"
+  },
+  {
+    "group": "Notification Timing",
+    "title": "SDK Toast Expiry Completed Pending",
+    "id": "packaged-sdk-toast-expiry-completed-pending",
+    "run": "previous",
+    "labels": [
+      "sdk-toast-expiry",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-toast-expiry-completed-pending.png"
+  },
+  {
+    "group": "Notification Timing",
+    "title": "SDK Toast Expiry Completed Retired",
+    "id": "packaged-sdk-toast-expiry-completed-retired",
+    "run": "previous",
+    "labels": [
+      "sdk-toast-expiry",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-toast-expiry-completed-retired.png"
+  },
+  {
+    "group": "Storage",
+    "title": "SDK Storage Saved",
+    "id": "packaged-sdk-storage-saved",
+    "run": "previous",
+    "labels": [
+      "sdk-storage",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-storage-saved.png"
+  },
+  {
+    "group": "Storage",
+    "title": "SDK Storage Read",
+    "id": "packaged-sdk-storage-read",
+    "run": "previous",
+    "labels": [
+      "sdk-storage",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-storage-read.png"
+  },
+  {
+    "group": "Storage",
+    "title": "SDK Storage Peer Initial",
+    "id": "packaged-sdk-storage-peer-initial",
+    "run": "previous",
+    "labels": [
+      "sdk-storage",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-storage-peer-initial.png"
+  },
+  {
+    "group": "Storage",
+    "title": "SDK Storage Reopened",
+    "id": "packaged-sdk-storage-reopened",
+    "run": "previous",
+    "labels": [
+      "sdk-storage",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-storage-reopened.png"
+  },
+  {
+    "group": "Storage",
+    "title": "SDK Storage Cleared",
+    "id": "packaged-sdk-storage-cleared",
+    "run": "previous",
+    "labels": [
+      "sdk-storage",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-storage-cleared.png"
+  },
+  {
+    "group": "Storage",
+    "title": "SDK Storage Peer Reopened",
+    "id": "packaged-sdk-storage-peer-reopened",
+    "run": "previous",
+    "labels": [
+      "sdk-storage",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-storage-peer-reopened.png"
+  },
+  {
+    "group": "Environment",
+    "title": "SDK Environment Dark",
+    "id": "packaged-sdk-environment-dark",
+    "run": "previous",
+    "labels": [
+      "sdk-environment",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-environment-dark.png"
+  },
+  {
+    "group": "Environment",
+    "title": "SDK Environment Retained",
+    "id": "packaged-sdk-environment-retained",
+    "run": "previous",
+    "labels": [
+      "sdk-environment",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "light",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-environment-retained.png"
+  },
+  {
+    "group": "Environment",
+    "title": "SDK Environment Light",
+    "id": "packaged-sdk-environment-light",
+    "run": "previous",
+    "labels": [
+      "sdk-environment",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "light",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-sdk-environment-light.png"
+  },
+  {
+    "group": "Form Menus",
+    "title": "Submenu Form Dropdown",
+    "id": "packaged-submenu-form-dropdown",
+    "run": "previous",
+    "labels": [
+      "submenu-form",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-submenu-form-dropdown.png"
+  },
+  {
+    "group": "Form Menus",
+    "title": "Submenu Form Tags",
+    "id": "packaged-submenu-form-tags",
+    "run": "previous",
+    "labels": [
+      "submenu-form",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-submenu-form-tags.png"
+  },
+  {
+    "group": "Form Menus",
+    "title": "Submenu Form Nested",
+    "id": "packaged-submenu-form-nested",
+    "run": "previous",
+    "labels": [
+      "submenu-form",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-submenu-form-nested.png"
+  },
+  {
+    "group": "Form Menus",
+    "title": "Submenu Form Submitted",
+    "id": "packaged-submenu-form-submitted",
+    "run": "previous",
+    "labels": [
+      "submenu-form",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-submenu-form-submitted.png"
+  },
+  {
+    "group": "Background Feedback",
+    "title": "No View Feedback Search",
+    "id": "packaged-no-view-feedback-search",
+    "run": "previous",
+    "labels": [
+      "no-view-feedback",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-no-view-feedback-search.png"
+  },
+  {
+    "group": "Background Feedback",
+    "title": "No View Feedback Settings",
+    "id": "packaged-no-view-feedback-settings",
+    "run": "previous",
+    "labels": [
+      "no-view-feedback",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-no-view-feedback-settings.png"
+  },
+  {
+    "group": "Background Feedback",
+    "title": "No View Feedback Late Settings",
+    "id": "packaged-no-view-feedback-late-settings",
+    "run": "previous",
+    "labels": [
+      "no-view-feedback",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-no-view-feedback-late-settings.png"
+  },
+  {
+    "group": "Preference Preview",
+    "title": "Ready for File Selection",
+    "id": "packaged-preference-picker-ready-before-native-choice",
+    "run": "previous",
+    "labels": [
+      "preference-preview",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-preference-picker-ready-before-native-choice.png"
+  },
+  {
+    "group": "Form Editing",
+    "title": "Form Editing Initial",
+    "id": "packaged-form-editing-initial",
+    "run": "previous",
+    "labels": [
+      "form-editing",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-form-editing-initial.png"
+  },
+  {
+    "group": "Form Editing",
+    "title": "Form Editing Pending",
+    "id": "packaged-form-editing-pending",
+    "run": "previous",
+    "labels": [
+      "form-editing",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-form-editing-pending.png"
+  },
+  {
+    "group": "Form Editing",
+    "title": "Form Editing Validation",
+    "id": "packaged-form-editing-validation",
+    "run": "previous",
+    "labels": [
+      "form-editing",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-form-editing-validation.png"
+  },
+  {
+    "group": "Form Editing",
+    "title": "Form Editing Accepted",
+    "id": "packaged-form-editing-accepted",
+    "run": "previous",
+    "labels": [
+      "form-editing",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-form-editing-accepted.png"
+  },
+  {
+    "group": "Form Editing",
+    "title": "Form Editing Reset",
+    "id": "packaged-form-editing-reset",
+    "run": "previous",
+    "labels": [
+      "form-editing",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-form-editing-reset.png"
+  },
+  {
+    "group": "Form Editing",
+    "title": "Form Editing Keypad",
+    "id": "packaged-form-editing-keypad",
+    "run": "previous",
+    "labels": [
+      "form-editing",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-form-editing-keypad.png"
+  },
+  {
+    "group": "Form Restoration",
+    "title": "Form Presentation Initial",
+    "id": "packaged-form-presentation-initial",
+    "run": "previous",
+    "labels": [
+      "form-presentation",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-form-presentation-initial.png"
+  },
+  {
+    "group": "Form Restoration",
+    "title": "Form Presentation Draft",
+    "id": "packaged-form-presentation-draft",
+    "run": "previous",
+    "labels": [
+      "form-presentation",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-form-presentation-draft.png"
+  },
+  {
+    "group": "Form Restoration",
+    "title": "Form Presentation Reopened",
+    "id": "packaged-form-presentation-reopened",
+    "run": "previous",
+    "labels": [
+      "form-presentation",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-form-presentation-reopened.png"
+  },
+  {
+    "group": "Command Visibility",
+    "title": "Command Visibility After Restart",
+    "id": "packaged-command-visibility-after-restart",
+    "run": "previous",
+    "labels": [
+      "command-visibility",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-command-visibility-after-restart.png"
+  },
+  {
+    "group": "Command Visibility",
+    "title": "Favorite Order After Restart",
+    "id": "packaged-favorite-order-after-restart",
+    "run": "previous",
+    "labels": [
+      "command-visibility",
+      "Signed Mac"
+    ],
+    "width": 1512,
+    "height": 949,
+    "scale": 2,
+    "surface": {
+      "left": 0,
+      "top": 0,
+      "width": 1512,
+      "height": 949
+    },
+    "theme": "dark",
+    "src": "../2026-12-19-raycast-automated-checks/screenshots/packaged-favorite-order-after-restart.png"
+  }
+]
+const $ = s => document.querySelector(s)
+const node = (tag, className, text) => {
+  const el = document.createElement(tag)
+  if (className) el.className = className
+  if (text) el.textContent = text
+  return el
+}
+const search = $('#search'), theme = $('#theme'), filter = $('#filter'), viewer = $('dialog')
+const sidebar = $('#sidebar'), sidebarToggle = $('#sidebar-toggle')
+const stage = $('#stage'), large = $('#large')
+const groups = [...new Set(states.map(state => state.group))]
+const groupKey = group => group.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+const sections = [['all','All Screenshots'], ['current','Latest Run'], ['previous','Earlier Run'], ...groups.map(group => [groupKey(group), group])]
+const matchesGroup = (state, key) => key === 'all' || groupKey(state.group) === key || state.run === key
+let key = 'all', layout = 'grid', slides = [], index = 0
+theme.value = 'all'
+for (const [name, title] of sections) {
+  const link = node('a', '', title)
+  link.href = '#' + name
+  link.dataset.key = name
+  link.append(node('span', 'n'))
+  if (name === groupKey(groups[0]) || name === groupKey(groups[11])) $('nav').append(node('div', 'rule'))
+  $('nav').append(link)
+  filter.add(new Option(title, name))
+}
+// Frame the original window without resampling or replacing the desktop PNG.
+function frame(el, { width, height, surface, scale }) {
+  const values = {
+    ratio: surface.width / surface.height, original: surface.width * scale + 'px',
+    'image-w': 100 * width / surface.width + '%', 'image-h': 100 * height / surface.height + '%',
+    'offset-x': -100 * surface.left / surface.width + '%', 'offset-y': -100 * surface.top / surface.height + '%',
+  }
+  for (const [key, value] of Object.entries(values)) el.style.setProperty('--' + key, value)
+}
+function show(n) {
+  index = n
+  const slide = slides[index]
+  stage.classList.remove('actual')
+  stage.setAttribute('aria-pressed', 'false')
+  frame($('#crop'), slide.state)
+  $('#full').href = slide.src
+  large.src = slide.src
+  large.alt = slide.alt
+  $('#viewer-title').textContent = slide.state.title
+  $('#viewer-label').textContent = (slide.state.run === 'current' ? 'Latest Run · ' : 'Earlier Run · ') + slide.state.group + ' · ' + slide.label
+  $('#counter').textContent = (index+1) + ' / ' + slides.length
+  $('#prev').disabled = index === 0
+  $('#next').disabled = index === slides.length - 1
+  if (!viewer.open) viewer.showModal()
+  stage.scrollTo(0,0)
+}
+function article(state) {
+  const el = node('article')
+  el.id = 'state-' + state.id
+  const title = node('h3')
+  title.append(node('span', 'num', String(states.indexOf(state)+1).padStart(2,'0')),state.title,node('span','capture-theme',state.theme === 'dark' ? 'Dark' : 'Light'))
+  const photos = node('div','photos')
+  const label = state.theme === 'light' ? 'Light' : 'Dark'
+  const col = node('div')
+  const img = new Image(state.width,state.height)
+  img.loading = 'lazy'
+  img.decoding = 'async'
+  img.alt = state.title + ' · ' + label
+  img.src = state.src
+  const zoom = node('span','zoom')
+  zoom.setAttribute('aria-hidden','true')
+  zoom.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M10.5 7.5v6M7.5 10.5h6"/></svg>'
+  const button = node('button','frame')
+  button.setAttribute('aria-label','Enlarge ' + img.alt)
+  frame(button,state)
+  button.append(img,zoom)
+  const n = slides.push({ src:state.src, alt:img.alt, state, label })-1
+  button.onclick = () => show(n)
+  col.append(button)
+  photos.append(col)
+  el.append(title,photos)
+  return el
+}
+function firstVisibleArticle() {
+  const headerBottom = $('main header').getBoundingClientRect().bottom
+  return [...document.querySelectorAll('article')].find(el => el.getBoundingClientRect().bottom > headerBottom)
+}
+function render(keepPosition = false) {
+  const anchor = keepPosition && firstVisibleArticle()
+  const words = search.value.trim().toLowerCase().split(/\s+/)
+  const phrase = words.join(' ')
+  const found = states.filter(state => matchesGroup(state, key) && (theme.value === 'all' || theme.value === state.theme) &&
+    (words.every(word => [state.group, state.title, state.id].join(' ').toLowerCase().includes(word)) ||
+      state.labels.some(text => text.toLowerCase().includes(phrase))))
+  for (const link of document.querySelectorAll('nav a')) {
+    link.querySelector('.n').textContent = states.filter(s => matchesGroup(s, link.dataset.key) && (theme.value === 'all' || theme.value === s.theme)).length
+    if (link.dataset.key === key) link.setAttribute('aria-current','page')
+    else link.removeAttribute('aria-current')
+  }
+  for (const btn of document.querySelectorAll('[data-view]')) btn.setAttribute('aria-pressed', String(btn.dataset.view === layout))
+  filter.value = key
+  $('#count').textContent = found.length + (found.length === 1 ? ' Image' : ' Images')
+  $('#empty').hidden = found.length > 0
+  $('#sections').replaceChildren()
+  slides = []
+  for (const group of groups) {
+    const members = found.filter(state => state.group === group)
+    if (!members.length) continue
+    const section = node('section'), title = node('h2', '', group), grid = node('div','grid')
+    title.append(node('span','n', String(members.length)),node('span','origin',members[0].run === 'current' ? 'Latest Run' : 'Earlier Run'))
+    grid.dataset.layout = layout
+    grid.append(...members.map(article))
+    section.append(title, grid)
+    $('#sections').append(section)
+  }
+  if (anchor && document.getElementById(anchor.id) && scrollY > 50) document.getElementById(anchor.id).scrollIntoView()
+  else scrollTo(0,0)
+}
+function navigate() {
+  key = sections.some(([name]) => location.hash === '#' + name) ? location.hash.slice(1) : 'all'
+  search.value = ''
+  render()
+}
+function zoom() {
+  const expanded = stage.classList.toggle('actual')
+  stage.setAttribute('aria-pressed', String(expanded))
+  if (expanded) stage.scrollTo((stage.scrollWidth-stage.clientWidth)/2,0)
+}
+function setSidebar(expanded) {
+  if (sidebarToggle.getAttribute('aria-expanded') === String(expanded)) return
+  // Resizing every row above the viewport would otherwise move the current screenshot.
+  const anchor = scrollY ? firstVisibleArticle() : null
+  const top = anchor?.getBoundingClientRect().top
+  sidebar.classList.toggle('collapsed', !expanded)
+  sidebarToggle.setAttribute('aria-expanded', String(expanded))
+  sidebarToggle.title = expanded ? 'Hide Sidebar' : 'Show Sidebar'
+  sidebarToggle.setAttribute('aria-label', sidebarToggle.title)
+  if (anchor) scrollBy(0, anchor.getBoundingClientRect().top - top)
+}
+function focusSearch() {
+  setSidebar(true)
+  search.focus()
+}
+sidebarToggle.onclick = () => setSidebar(sidebar.classList.contains('collapsed'))
+$('#prev').onclick = () => show(index - 1)
+$('#next').onclick = () => show(index + 1)
+$('#close').onclick = () => viewer.close()
+stage.onclick = zoom
+stage.onkeydown = event => {
+  if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); zoom() }
+}
+viewer.onclick = event => { if (event.target === viewer) viewer.close() }
+window.onkeydown = event => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return
+  if (viewer.open) {
+    if (event.key === 'ArrowRight' && index < slides.length-1) show(index + 1)
+    if (event.key === 'ArrowLeft' && index > 0) show(index - 1)
+  } else if (event.key === '/' && event.target !== search) { event.preventDefault(); focusSearch() }
+}
+for (const btn of document.querySelectorAll('[data-view]')) btn.onclick = () => { layout = btn.dataset.view; render(true) }
+search.oninput = () => render()
+theme.onchange = () => render(true)
+filter.onchange = () => { location.hash = filter.value }
+$('#reset').onclick = () => { theme.value = 'all'; location.hash = 'all'; navigate(); focusSearch() }
+window.onhashchange = navigate
+navigate()
+</script>
+</body>
+</html>
