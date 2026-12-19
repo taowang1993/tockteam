@@ -51,51 +51,86 @@ static id TockTeamReadFinderSelection(pid_t pid, BOOL (^current)(void), TockTeam
   const NSTimeInterval deadline = now() + 4;
   NSAppleEventDescriptor *target = address(pid);
   if (!target || target.descriptorType != typeProcessSerialNumber || target.data.length != sizeof(ProcessSerialNumber) || !current()) return @{@"unavailable": @"target"};
-  __block NSString *failure = @"unavailable";
-  NSAppleEventDescriptor * (^fetch)(NSAppleEventDescriptor *, DescType) = ^NSAppleEventDescriptor *(NSAppleEventDescriptor *object, DescType resultType) {
-    if (!object || !current()) { failure = @"target"; return nil; }
+  NSData *serial = target.data;
+  NSObject *lock = NSObject.new;
+  __block NSString *stopped = nil;
+  NSAppleEventDescriptor * (^fetch)(NSAppleEventDescriptor *, DescType, NSString **) =
+    ^NSAppleEventDescriptor *(NSAppleEventDescriptor *object, DescType resultType, NSString **failure) {
+    // Give each request its own descriptor for the same Finder launch.
+    NSAppleEventDescriptor *recipient = [NSAppleEventDescriptor descriptorWithDescriptorType:typeProcessSerialNumber data:serial];
+    if (!recipient.aeDesc) return nil;
+    if (!object || !current()) { *failure = @"target"; return nil; }
     if (now() >= deadline) return nil;
-    OSStatus allowed = permission(target.aeDesc);
-    if (!current()) { failure = @"target"; return nil; }
-    if (allowed != noErr) { if (allowed == errAEEventNotPermitted || allowed == errAEEventWouldRequireUserConsent) failure = @"permission"; return nil; }
+    OSStatus allowed = permission(recipient.aeDesc);
+    if (!current()) { *failure = @"target"; return nil; }
+    if (allowed != noErr) { if (allowed == errAEEventNotPermitted || allowed == errAEEventWouldRequireUserConsent) *failure = @"permission"; return nil; }
+    @synchronized (lock) { if (stopped) return nil; }
     NSTimeInterval remaining = deadline - now();
     if (remaining <= 0) return nil;
     NSAppleEventDescriptor *event = [NSAppleEventDescriptor appleEventWithEventClass:kAECoreSuite eventID:kAEGetData
-      targetDescriptor:target returnID:kAutoGenerateReturnID transactionID:kAnyTransactionID];
+      targetDescriptor:recipient returnID:kAutoGenerateReturnID transactionID:kAnyTransactionID];
     [event setParamDescriptor:object forKeyword:keyDirectObject];
     [event setParamDescriptor:[NSAppleEventDescriptor descriptorWithTypeCode:resultType] forKeyword:keyAERequestedType];
     NSAppleEventDescriptor *reply = nil;
     const AESendMode mode = kAEWaitReply | kAENeverInteract | kAEDontRecord | kAEDontReconnect | kAEDoNotPromptForUserConsent;
     OSStatus status = send(event, mode, (SInt32)MAX(1, ceil(MIN(2, remaining) * 60)), &reply);
-    if (!current()) { failure = @"target"; return nil; }
+    if (!current()) { *failure = @"target"; return nil; }
     if (now() >= deadline) return nil;
-    if (status != noErr) { if (status == errAEEventNotPermitted || status == errAEEventWouldRequireUserConsent) failure = @"permission"; return nil; }
+    if (status != noErr) { if (status == errAEEventNotPermitted || status == errAEEventWouldRequireUserConsent) *failure = @"permission"; return nil; }
     if (!reply || reply.descriptorType != typeAppleEvent || !reply.aeDesc || AEGetDescDataSize(reply.aeDesc) > 1048576) return nil;
     NSAppleEventDescriptor *error = [reply paramDescriptorForKeyword:keyErrorNumber];
     if (error && (error.descriptorType != typeSInt32 || error.int32Value != 0)) {
-      if (error.descriptorType == typeSInt32 && (error.int32Value == errAEEventNotPermitted || error.int32Value == errAEEventWouldRequireUserConsent)) failure = @"permission";
+      if (error.descriptorType == typeSInt32 && (error.int32Value == errAEEventNotPermitted || error.int32Value == errAEEventWouldRequireUserConsent)) *failure = @"permission";
       return nil;
     }
     return [reply paramDescriptorForKeyword:keyDirectObject];
   };
-  NSAppleEventDescriptor *selection = fetch(TockTeamFinderProperty('sele', NSAppleEventDescriptor.nullDescriptor), typeAEList);
+  NSString *failure = @"unavailable";
+  NSAppleEventDescriptor *selection = fetch(TockTeamFinderProperty('sele', NSAppleEventDescriptor.nullDescriptor), typeAEList, &failure);
   long count = 0;
   if (!selection || selection.descriptorType != typeAEList || !selection.aeDesc || AECountItems(selection.aeDesc, &count) != noErr || count < 0 || count > 256) return @{@"unavailable": failure};
-  NSMutableArray *result = NSMutableArray.array; NSMutableSet *seen = NSMutableSet.set;
-  NSUInteger wireBytes = 2;
-  for (NSInteger index = 1; index <= count; index++) {
-    @autoreleasepool {
-      NSAppleEventDescriptor *item = [selection descriptorAtIndex:index];
-      if (item.descriptorType != typeObjectSpecifier) return @{@"unavailable": @"unavailable"};
-      NSAppleEventDescriptor *value = fetch(TockTeamFinderProperty('pURL', item), typeUTF8Text);
-      NSString *path = value ? TockTeamFinderPath(value) : nil;
-      if (!path || [seen containsObject:path]) return @{@"unavailable": value ? @"unavailable" : failure};
-      NSDictionary *record = @{@"path": path};
-      NSData *encoded = [NSJSONSerialization dataWithJSONObject:record options:0 error:NULL];
-      if (!encoded || wireBytes + encoded.length + (result.count ? 1 : 0) > 65536) return @{@"unavailable": @"unavailable"};
-      wireBytes += encoded.length + (result.count ? 1 : 0); [seen addObject:path]; [result addObject:record];
+  // Only the URL requests overlap. Keep a single deadline and publish only a complete, ordered result.
+  NSMutableArray *result = [NSMutableArray arrayWithCapacity:count];
+  for (NSInteger i = 0; i < count; i++) [result addObject:NSNull.null];
+  NSMutableSet *seen = NSMutableSet.set;
+  __block NSInteger next = 0;
+  __block NSUInteger wireBytes = 2;
+  // Small selections stay serial. dispatch_apply joins all workers before returning to the helper.
+  const size_t width = 4;
+  dispatch_apply(count > (long)width ? width : 1, DISPATCH_APPLY_AUTO, ^(size_t __unused worker) {
+    @try {
+      for (;;) {
+        @autoreleasepool {
+          NSInteger index;
+          NSAppleEventDescriptor *item;
+          @synchronized (lock) {
+            if (stopped || next == count) return;
+            index = next++;
+            item = [selection descriptorAtIndex:index + 1];
+            if (item.descriptorType != typeObjectSpecifier) { stopped = @"unavailable"; return; }
+          }
+          NSString *reason = @"unavailable";
+          NSAppleEventDescriptor *value = fetch(TockTeamFinderProperty('pURL', item), typeUTF8Text, &reason);
+          NSString *path = value ? TockTeamFinderPath(value) : nil;
+          NSDictionary *record = path ? @{@"path": path} : nil;
+          NSData *encoded = record ? [NSJSONSerialization dataWithJSONObject:record options:0 error:NULL] : nil;
+          @synchronized (lock) {
+            if (stopped) return;
+            if (!encoded || [seen containsObject:path] || wireBytes + encoded.length + (index ? 1 : 0) > 65536) {
+              stopped = reason;
+              return;
+            }
+            wireBytes += encoded.length + (index ? 1 : 0);
+            [seen addObject:path];
+            result[index] = record;
+          }
+        }
+      }
+    } @catch (__unused NSException *error) {
+      @synchronized (lock) { if (!stopped) stopped = @"unavailable"; }
     }
-  }
+  });
+  if (stopped) return @{@"unavailable": stopped};
   if (!current()) return @{@"unavailable": @"target"};
   return now() < deadline ? result : @{@"unavailable": @"unavailable"};
 }

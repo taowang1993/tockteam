@@ -29,35 +29,48 @@ static NSDictionary *Read(NSArray<NSString *> *urls, NSDictionary *options) {
   __block NSInteger addresses = 0, permissions = 0, sends = 0, checks = 0;
   __block BOOL live = ![options[@"notCurrent"] boolValue];
   __block NSTimeInterval time = 0;
-  NSMutableArray<NSAppleEventDescriptor *> *items = NSMutableArray.array;
+  __block NSInteger active = 0, peak = 0;
+  dispatch_semaphore_t laterReply = dispatch_semaphore_create(0);
+  dispatch_semaphore_t firstRequest = dispatch_semaphore_create(0);
+  NSObject *lock = NSObject.new;
   ProcessSerialNumber serial = { 123, 456 };
   NSAppleEventDescriptor *fixedAddress = [NSAppleEventDescriptor descriptorWithDescriptorType:typeProcessSerialNumber bytes:&serial length:sizeof serial];
+  NSData *serialData = fixedAddress.data;
   id result = TockTeamReadFinderSelection(options[@"pid"] ? [options[@"pid"] intValue] : 101, ^BOOL {
-    checks++;
-    if (options[@"invalidOnCheck"] && checks >= [options[@"invalidOnCheck"] integerValue]) live = NO;
-    return live;
+    @synchronized (lock) {
+      checks++;
+      if (options[@"invalidOnCheck"] && checks >= [options[@"invalidOnCheck"] integerValue]) live = NO;
+      return live;
+    }
   }, ^NSAppleEventDescriptor *(pid_t pid) {
     addresses++; CHECK(pid == 101);
+    time += [options[@"addressDelay"] doubleValue];
     if ([options[@"noAddress"] boolValue]) return nil;
     if ([options[@"wrongAddress"] boolValue]) return [NSAppleEventDescriptor descriptorWithProcessIdentifier:101];
     if ([options[@"shortAddress"] boolValue]) return [NSAppleEventDescriptor descriptorWithDescriptorType:typeProcessSerialNumber bytes:&serial length:1];
     return fixedAddress;
   }, ^OSStatus(const AEAddressDesc *address) {
-    permissions++; CHECK(address && address->descriptorType == typeProcessSerialNumber);
-    if ([options[@"invalidatePermission"] boolValue]) live = NO;
-    if (options[@"permissionTime"]) time += [options[@"permissionTime"] doubleValue];
-    if ([options[@"secondPermissionRefusal"] boolValue] && permissions > 1) return errAEEventWouldRequireUserConsent;
-    return options[@"permission"] ? [options[@"permission"] intValue] : noErr;
+    @synchronized (lock) {
+      permissions++; CHECK(address && address->descriptorType == typeProcessSerialNumber);
+      if ([options[@"invalidatePermission"] boolValue]) live = NO;
+      if (permissions == 1) time += [options[@"firstPermissionDelay"] doubleValue];
+      if (options[@"permissionTime"]) time += [options[@"permissionTime"] doubleValue];
+      if ([options[@"secondPermissionRefusal"] boolValue] && permissions > 1) return errAEEventWouldRequireUserConsent;
+      return options[@"permission"] ? [options[@"permission"] intValue] : noErr;
+    }
   }, ^OSStatus(NSAppleEventDescriptor *event, AESendMode mode, SInt32 ticks, NSAppleEventDescriptor **output) {
-    NSInteger index = sends++;
+    NSInteger index;
+    @synchronized (lock) {
+      index = sends++;
+      if ([options[@"invalidateSend"] boolValue]) live = NO;
+      time += [options[@"sendTime"] doubleValue];
+    }
     CHECK(event.eventClass == kAECoreSuite && event.eventID == kAEGetData);
     NSAppleEventDescriptor *target = [event attributeDescriptorForKeyword:keyAddressAttr];
-    CHECK(target.descriptorType == typeProcessSerialNumber && [target.data isEqual:fixedAddress.data]);
+    CHECK(target.descriptorType == typeProcessSerialNumber && [target.data isEqual:serialData]);
     CHECK((mode & 3) == kAEWaitReply && (mode & (kAENeverInteract | kAECanInteract)) == kAENeverInteract);
     CHECK((mode & kAEDoNotPromptForUserConsent) && (mode & kAEDontRecord) && (mode & kAEDontReconnect));
     CHECK(!(mode & kAECanSwitchLayer) && ticks >= 1 && ticks <= 120);
-    if ([options[@"invalidateSend"] boolValue]) live = NO;
-    if (options[@"sendTime"]) time += [options[@"sendTime"] doubleValue];
     if (options[@"status"]) return [options[@"status"] intValue];
     if ([options[@"noReply"] boolValue]) return noErr;
     if ([options[@"wrongReply"] boolValue]) { *output = [NSAppleEventDescriptor descriptorWithString:@"Not an event"]; return noErr; }
@@ -71,7 +84,7 @@ static NSDictionary *Read(NSArray<NSString *> *urls, NSDictionary *options) {
       NSInteger count = options[@"count"] ? [options[@"count"] integerValue] : urls.count;
       for (NSInteger item = 0; item < count; item++) {
         NSAppleEventDescriptor *reference = [options[@"badItem"] boolValue] ? [NSAppleEventDescriptor descriptorWithString:@"Not an item reference"] : Item(item);
-        [items addObject:reference]; [value insertDescriptor:reference atIndex:0];
+        [value insertDescriptor:reference atIndex:0];
       }
       if ([options[@"notList"] boolValue]) value = [NSAppleEventDescriptor descriptorWithString:@"Not a list"];
       if ([options[@"malformedList"] boolValue]) {
@@ -81,9 +94,20 @@ static NSDictionary *Read(NSArray<NSString *> *urls, NSDictionary *options) {
     } else {
       Property(object, 'pURL'); CHECK(requested.typeCodeValue == typeUTF8Text);
       NSAppleEventDescriptor *container = [object descriptorForKeyword:keyAEContainer];
-      CHECK(container.descriptorType == typeObjectSpecifier && [container.data isEqual:items[index - 1].data]);
-      CHECK(index <= (NSInteger)urls.count);
-      value = [NSAppleEventDescriptor descriptorWithString:urls[index - 1]];
+      // Resolve the original item reference even when another URL finishes first.
+      NSString *key = [container descriptorForKeyword:keyAEKeyData].stringValue;
+      CHECK([key hasPrefix:@"Item "]);
+      NSInteger item = [key substringFromIndex:5].integerValue;
+      CHECK(item >= 0 && item < (NSInteger)urls.count && [container.data isEqual:Item(item).data]);
+      @synchronized (lock) { active++; peak = MAX(peak, active); }
+      // Make item 1 finish before item 0 regardless of which request started first.
+      BOOL pair = [options[@"holdFirstURL"] boolValue] && item < 2;
+      if (pair && item == 0) dispatch_semaphore_signal(firstRequest);
+      BOOL stalled = pair && dispatch_semaphore_wait(item == 0 ? laterReply : firstRequest, dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC));
+      value = [NSAppleEventDescriptor descriptorWithString:urls[item]];
+      @synchronized (lock) { active--; }
+      if (pair && item == 1) dispatch_semaphore_signal(laterReply);
+      if (stalled) return errAETimeout;
       if ([options[@"badUrlType"] boolValue]) value = [NSAppleEventDescriptor descriptorWithInt32:42];
       if ([options[@"secondUrlFailure"] boolValue] && index == 2) return errAEEventNotPermitted;
     }
@@ -93,8 +117,8 @@ static NSDictionary *Read(NSArray<NSString *> *urls, NSDictionary *options) {
     if ([options[@"hugeReply"] boolValue]) [reply setParamDescriptor:[NSAppleEventDescriptor descriptorWithDescriptorType:typeData data:[NSMutableData dataWithLength:1048577]] forKeyword:'huge'];
     *output = reply;
     return noErr;
-  }, ^NSTimeInterval { return time; });
-  return @{@"result": result, @"addresses": @(addresses), @"permissions": @(permissions), @"sends": @(sends)};
+  }, ^NSTimeInterval { @synchronized (lock) { return time; } });
+  return @{@"result": result, @"addresses": @(addresses), @"permissions": @(permissions), @"sends": @(sends), @"peak": @(peak), @"active": @(active)};
 }
 static void Failure(NSDictionary *run, NSString *reason) {
   CHECK([run[@"result"] isKindOfClass:NSDictionary.class]);
@@ -152,6 +176,19 @@ int main(void) {
     NSDictionary *empty = Read(@[], @{}); CHECK([empty[@"result"] isEqual:@[]] && [empty[@"sends"] integerValue] == 1); cases++;
     NSMutableArray *maximum = NSMutableArray.array;
     for (NSUInteger index = 0; index < 256; index++) [maximum addObject:[NSString stringWithFormat:@"file:///fixture/%lu", (unsigned long)index]];
+    // Keep the captured order when a cold address lookup and permission check leave little time.
+    NSArray *samples = [maximum subarrayWithRange:NSMakeRange(0, 24)];
+    NSDictionary *timed = Read(samples, @{@"addressDelay": @1.12, @"firstPermissionDelay": @2.46,
+      @"permissionTime": @0.007, @"holdFirstURL": @YES});
+    CHECK([timed[@"result"] isKindOfClass:NSArray.class] && [timed[@"result"] count] == samples.count);
+    for (NSUInteger i = 0; i < samples.count; i++) CHECK([timed[@"result"][i][@"path"] isEqual:[NSURL URLWithString:samples[i]].path]);
+    CHECK([timed[@"peak"] integerValue] > 1 && [timed[@"peak"] integerValue] <= 4 && [timed[@"active"] integerValue] == 0);
+    CHECK([timed[@"permissions"] integerValue] == 25 && [timed[@"sends"] integerValue] == 25); cases++;
+    NSDictionary *refused = Read(samples, @{@"secondUrlFailure": @YES});
+    Failure(refused, @"permission"); CHECK([refused[@"active"] integerValue] == 0); cases++;
+    Failure(Read(samples, @{@"invalidOnCheck": @12}), @"target"); cases++;
+    Failure(Read([samples arrayByAddingObject:samples.firstObject], @{}), @"unavailable"); cases++;
+    Failure(Read(samples, @{@"permissionTime": @0.5}), @"unavailable"); cases++;
     NSDictionary *maxResult = Read(maximum, @{}); CHECK([maxResult[@"result"] count] == 256 && [maxResult[@"sends"] integerValue] == 257); cases++;
     for (NSDictionary *option in @[@{@"pid": @0}, @{@"notCurrent": @YES}, @{@"noAddress": @YES}, @{@"wrongAddress": @YES}, @{@"shortAddress": @YES}, @{@"invalidOnCheck": @2}]) {
       NSDictionary *run = Read(valid, option); Failure(run, @"target"); CHECK([run[@"permissions"] integerValue] == 0 && [run[@"sends"] integerValue] == 0); cases++;
