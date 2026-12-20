@@ -27,6 +27,22 @@ test('keys are semantic, callback-independent, normalized, and exclude presentat
   assert.notEqual(keyFor(make('action-1', { shortcut: JSON.stringify({ modifiers: ['cmd', 'shift'], key: 'o' }) }), 'action-1'), original)
 })
 
+test('prepared matches respect the fallback name of an untitled action, parent or alternate primary', () => {
+  const unnamed = (tooltip: string, subtitle = '') => item(' ', 'action-0', { icon: 'Circle', tooltip, subtitle })
+  const original = keyFor(menu([unnamed('Open')]))
+  assert.equal(original, keyFor(menu([unnamed('  Open  ')])))
+  assert.notEqual(original, keyFor(menu([unnamed('Close')])))
+  assert.notEqual(original, keyFor(menu([unnamed('')])))
+  assert.notEqual(keyFor(menu([unnamed('', 'Open')])), keyFor(menu([unnamed('', 'Close')])))
+  assert.equal(keyFor(menu([unnamed('Help A', 'Open')])), keyFor(menu([unnamed('Help B', 'Open')])))
+
+  const nested = (tooltip: string) => menu([node('raycast-menu-submenu', { title: '', tooltip }, [item('Run', 'action-0')])])
+  assert.notEqual(keyFor(nested('Projects')), keyFor(nested('Tasks')))
+  const paired = (tooltip: string) => menu([unnamed(tooltip), item('Alternate', 'action-1', { isAlternate: true })])
+  assert.notEqual(keyFor(paired('Open'), 'action-1'), keyFor(paired('Close'), 'action-1'))
+  assert.equal(userRaycastMenuActionKeys(menu([unnamed('Open'), item(' ', undefined, { tooltip: 'Close' })])).size, 0)
+})
+
 test('complete section and submenu paths distinguish otherwise identical actions', () => {
   const nested = (section: string, submenu: string, container = 'raycast-menu-submenu') => menu([
     node('raycast-menu-section', { title: section }, [node(container, { title: submenu }, [item('Open', 'action-0')])]),

@@ -81,6 +81,22 @@ test('retained loading rows can invoke a matching callback already declared by t
   f.controller.close()
 })
 
+test('an icon-only selection waits for its own name to return while loading', () => {
+  const f = fixture()
+  const row = (tooltip: string, id: string) => item('', id, { icon: 'Circle', tooltip, shortcut: shortcut('o') })
+  f.accept(f.owner, 'session-live', 0, menu([row('Open Project', 'action-0')]))
+  const loading = menu([row('Close Project', 'action-1')])
+  ;(loading.children[0] as Snapshot).props.isLoading = true
+  f.accept(f.owner, 'session-live', 1, loading)
+  const native = f.natives[0]!, held = native.snapshots.at(-1)!
+  native.click(held.generation, held.rows[0].eventId, 'left-click')
+  assert.deepEqual(f.sends, [])
+  f.accept(f.owner, 'session-live', 2, menu([row('Open Project', 'action-2')]))
+  assert.deepEqual(f.sends.map(value => value.event), [{ sessionId: 'session-live', revision: 2, eventId: 'action-2', kind: 'menuAction', clickType: 'left-click' }])
+  assert.deepEqual(f.errors, [])
+  f.controller.close()
+})
+
 test('suspension preserves row appearance under a fresh generation and remaps a committed prepared click', async () => {
   const f = fixture(), gate = Promise.withResolvers<void>(), live = menu([section('Places', item('Open 李', 'action-0', { subtitle: 'Saved subtitle', tooltip: 'Saved tip', shortcut: shortcut('o') }))])
   f.accept(f.owner, 'session-old', 2, live)
@@ -116,6 +132,7 @@ test('suspension preserves row appearance under a fresh generation and remaps a 
 test('changed or ambiguous fresh semantics reject prepared actions and offer a disabled reopen row', () => {
   const cases: Array<{ name: string; cached: unknown; fresh: unknown; targetTitle?: string }> = [
     { name: 'label', cached: menu([section('Places', item('Open', 'action-0', { shortcut: shortcut('o') }))]), fresh: menu([section('Places', item('Launch', 'action-1', { shortcut: shortcut('o') }))]) },
+    { name: 'icon-only label', cached: menu([item('', 'action-0', { icon: 'Circle', tooltip: 'Open Project' })]), fresh: menu([item('', 'action-1', { icon: 'Circle', tooltip: 'Close Project' })]) },
     { name: 'path', cached: menu([section('Places', item('Open', 'action-0', { shortcut: shortcut('o') }))]), fresh: menu([section('Favorites', item('Open', 'action-1', { shortcut: shortcut('o') }))]) },
     { name: 'shortcut', cached: menu([section('Places', item('Open', 'action-0', { shortcut: shortcut('o') }))]), fresh: menu([section('Places', item('Open', 'action-1', { shortcut: shortcut('p') }))]) },
     { name: 'alternate primary', targetTitle: 'Alternate', cached: menu([section('Places', item('Run', 'action-0', { shortcut: shortcut('r') }), item('Alternate', 'action-1', { isAlternate: true }))]), fresh: menu([section('Places', item('Launch', 'action-2', { shortcut: shortcut('r') }), item('Alternate', 'action-3', { isAlternate: true }))]) },
