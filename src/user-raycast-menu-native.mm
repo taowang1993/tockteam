@@ -269,6 +269,15 @@ static NSString *menuLabel(NSString *title, NSString *tooltip, NSString *fallbac
   return hint.length ? hint : fallback;
 }
 
+static void labelMenuItem(NSMenuItem *item) {
+  if (item.separatorItem) return;
+  NSString *help = [item.toolTip stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+  NSString *label = menuLabel(item.title, help, item.submenu ? @"Submenu" : @"Menu Item");
+  item.accessibilityLabel = label;
+  item.accessibilityHelp = help.length && ![help isEqualToString:label] ? help : nil;
+  item.submenu.accessibilityLabel = label;
+}
+
 static CGFloat statusButtonLength(NSString *title) {
   CGFloat width = [title sizeWithAttributes:@{NSFontAttributeName: [NSFont menuBarFontOfSize:0]}].width + 32;
   return MIN(240, MAX(24, width));
@@ -317,14 +326,11 @@ struct NativeMenuReconciliation {
     NSMenuItem *desired = next[index], *item = match < previous.count ? previous[match] : desired;
     if (item != desired) {
       item.title = desired.title; item.attributedTitle = desired.attributedTitle; item.toolTip = desired.toolTip; item.image = desired.image;
-      if (!item.separatorItem) {
-        item.accessibilityLabel = desired.accessibilityLabel;
-        item.accessibilityHelp = desired.accessibilityHelp;
-      }
       item.keyEquivalent = desired.keyEquivalent; item.keyEquivalentModifierMask = desired.keyEquivalentModifierMask; item.alternate = desired.alternate;
       item.target = desired.target; item.action = desired.action; item.representedObject = desired.representedObject; item.enabled = desired.enabled;
       if (item.submenu && desired.submenu) reconcileMenu(item.submenu, desired.submenu);
       else { for (NSMenuItem *child in item.submenu.itemArray) revokeMenuItem(child); item.submenu = desired.submenu; }
+      labelMenuItem(item);
     }
     if (index < (size_t)menu.numberOfItems && [menu itemAtIndex:index] == item) return;
     if (item.menu) [item.menu removeItem:item];
@@ -374,8 +380,6 @@ static void reconcileMenu(NSMenu *menu, NSMenu *prepared) {
     item.representedObject = @{@"rowIdentity": rowIdentity};
     NSImage *fallback = symbol(row[@"symbol"]);
     item.toolTip = row[@"tooltip"]; item.image = artworkImage(row[@"artwork"], fallback) ?: fallback;
-    item.accessibilityLabel = menuLabel(combined, item.toolTip, [kind isEqualToString:@"submenu"] ? @"Submenu" : @"Menu Item");
-    if (item.toolTip.length && ![item.toolTip isEqualToString:item.accessibilityLabel]) item.accessibilityHelp = item.toolTip;
     // Keep the image column reserved while optional artwork loads or is unavailable.
     if (!item.image && row[@"artwork"] != NSNull.null) item.image = [[NSImage alloc] initWithSize:NSMakeSize(16, 16)];
     if (subtitle.length) {
@@ -389,6 +393,7 @@ static void reconcileMenu(NSMenu *menu, NSMenu *prepared) {
       item.enabled = [kind isEqualToString:@"item"] && [row[@"eventId"] length] > 0 && ![snapshot[@"busy"] boolValue];
       if ([kind isEqualToString:@"item"] && [row[@"eventId"] length]) { item.target = self; item.action = @selector(invoke:); item.representedObject = @{@"rowIdentity": rowIdentity, @"generation": snapshot[@"generation"], @"eventId": row[@"eventId"]}; }
     }
+    labelMenuItem(item);
     [menu addItem:item];
   }
   if (!rows.count) { NSMenuItem *empty = [[NSMenuItem alloc] initWithTitle:[snapshot[@"loading"] boolValue] ? @"Loading…" : @"No Actions" action:nil keyEquivalent:@""]; empty.enabled = NO; empty.representedObject = @{@"rowIdentity": @"empty"}; [menu addItem:empty]; }
@@ -398,6 +403,7 @@ static void reconcileMenu(NSMenu *menu, NSMenu *prepared) {
   NSString *title = statusButtonTitle(snapshot);
   self.status.button.title = title; self.status.button.toolTip = snapshot[@"tooltip"];
   self.status.button.accessibilityLabel = menuLabel(snapshot[@"title"], snapshot[@"tooltip"], @"Extension Menu");
+  self.status.menu.accessibilityLabel = self.status.button.accessibilityLabel;
   NSImage *fallback = [snapshot[@"symbol"] length] ? symbol(snapshot[@"symbol"]) : self.image;
   self.status.button.image = artworkImage(snapshot[@"artwork"], fallback) ?: fallback;
   self.status.button.imagePosition = NSImageLeft;

@@ -80,7 +80,12 @@ test('Mac menu labels and shortcuts follow the current action across refreshes',
       item('Another Action', 2, 'j', ['ctrl', 'shift']),
       { type: 'raycast-menu-submenu', props: { title: 'More Actions' }, children: [item('Nested Action', 3, 'm', ['cmd', 'ctrl'])] },
     ])
-    show(1, 'Projects', 'Show projects.', [item('Current Project', 1, 'k', ['cmd']), item('  ', 0, 'j', ['ctrl', 'shift'], { tooltip: 'New Project' })])
+    show(1, 'Projects', 'Show projects.', [
+      item('Current Project', 1, 'k', ['cmd']),
+      item('  ', 0, 'j', ['ctrl', 'shift'], { tooltip: 'New Project' }),
+      { type: 'raycast-menu-separator', props: {}, children: [] },
+      { type: 'raycast-menu-submenu', props: { title: 'Recent Projects' }, children: [] },
+    ])
     show(2, '', 'Saved Projects', [item('Open Project', 0, 'm', ['cmd', 'ctrl'])])
     show(3, '', '', [item('', 0, 'k', ['cmd'], { icon: 'Circle' })])
   } finally { menu.close() }
@@ -104,4 +109,11 @@ test('Mac menu labels and shortcuts follow the current action across refreshes',
   assert.equal(last.rows[0].help, '')
   assert.equal(unnamed.label, 'Extension Menu')
   assert.equal(unnamed.rows[0].label, 'Menu Item')
+  assert.equal(first.menu, 'Mac Menu Actions')
+  assert.equal(first.rows[3].submenu, 'More Actions')
+  assert.equal(next.menu, 'Projects')
+  assert.equal(next.rows[3].submenu, 'Recent Projects')
+  assert.equal(next.rows[3].enabled, false)
+  assert.equal(last.menu, 'Saved Projects')
+  assert.equal(unnamed.menu, 'Extension Menu')
 })

@@ -25,7 +25,8 @@ static NSArray *readRows(NSMenu *menu) {
   NSMutableArray *rows = [NSMutableArray array];
   for (NSMenuItem *item in menu.itemArray) {
     [rows addObject:@{@"title":item.title, @"label":item.accessibilityLabel ?: @"",
-      @"help":item.accessibilityHelp ?: @"", @"enabled":@(item.enabled), @"children":readRows(item.submenu)}];
+      @"help":item.accessibilityHelp ?: @"", @"enabled":@(item.enabled),
+      @"submenu":item.submenu.accessibilityLabel ?: @"", @"children":readRows(item.submenu)}];
   }
   return rows;
 }
@@ -57,7 +58,7 @@ int main() {
       [owner update:snapshot];
       if (NSApp.windows.count || !slot.menu || slot.menu.supermenu) return 4;
       NSDictionary *state = @{@"title":slot.button.title, @"label":slot.button.accessibilityLabel ?: @"",
-        @"rows":readRows(slot.menu),
+        @"menu":slot.menu.accessibilityLabel ?: @"", @"rows":readRows(slot.menu),
         @"presses":@[press(owner, @"k", 40, NSEventModifierFlagCommand),
           press(owner, @"k", 40, NSEventModifierFlagCommand | NSEventModifierFlagOption),
           press(owner, @"j", 38, NSEventModifierFlagControl | NSEventModifierFlagShift),
