@@ -273,8 +273,8 @@ static id selectedFinderItems(NSDictionary *target) {
     return status;
   }, ^NSTimeInterval { return NSProcessInfo.processInfo.systemUptime; });
 }
-// The prompt is available only to the enclosing Desktop app, never through a lookup or SDK frame.
-static BOOL finderAccessOwner(pid_t parent) {
+// Permission operations belong to the enclosing Desktop app, never a lookup or SDK frame.
+static BOOL desktopHelperOwner(pid_t parent) {
   if (parent <= 1 || getppid() != parent) return NO;
   NSRunningApplication *app = [NSRunningApplication runningApplicationWithProcessIdentifier:parent];
   if (![app.bundleIdentifier isEqualToString:@"ai.deepseek.tockteam-desktop"] || app.isTerminated || !app.bundleURL.isFileURL) return NO;
@@ -294,7 +294,7 @@ static NSString *requestFinderAccess(pid_t parent) {
   if (!systemFinder(target) || !TockTeamCurrentSelectionTarget(target)) return @"unavailable";
   NSAppleEventDescriptor *address = finderAddress([target[@"pid"] intValue]);
   return TockTeamRequestFinderAccess(address, ^BOOL {
-    return finderAccessOwner(parent) && TockTeamCurrentSelectionTarget(target);
+    return desktopHelperOwner(parent) && TockTeamCurrentSelectionTarget(target);
   }, ^OSStatus(const AEAddressDesc *recipient, AEEventClass suite, AEEventID event, Boolean ask) {
     return AEDeterminePermissionToAutomateTarget(recipient, suite, event, ask);
   });
@@ -427,11 +427,15 @@ int main(int argc, const char *argv[]) {
   @autoreleasepool {
     @try {
       if (argc == 2 && strcmp(argv[1], "--selection-session") == 0) return selectionSession();
-      if (argc == 2 && strcmp(argv[1], "--request-finder-access") == 0) {
+      if (argc == 2 && (strcmp(argv[1], "--check-selection-access") == 0 || strcmp(argv[1], "--request-finder-access") == 0)) {
         pid_t parent = getppid();
         char extra;
-        if (!finderAccessOwner(parent) || read(STDIN_FILENO, &extra, 1) != 0) fail(2);
-        writeResult(requestFinderAccess(parent));
+        if (!desktopHelperOwner(parent) || read(STDIN_FILENO, &extra, 1) != 0 || getppid() != parent) fail(2);
+        if (strcmp(argv[1], "--check-selection-access") == 0) {
+          writeResult(AXIsProcessTrusted() ? @YES : @NO);
+        } else {
+          writeResult(requestFinderAccess(parent));
+        }
         return 0;
       }
       if (argc != 1) fail(2);

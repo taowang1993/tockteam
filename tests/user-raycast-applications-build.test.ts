@@ -83,12 +83,12 @@ test('the universal applications helper build owns compiler cleanup and rejects 
       assert.match(result.stdout, /^$/)
     }
     // A standalone helper has no Desktop owner. It must exit before consulting macOS.
-    const standalone = await runHelper(join(root, 'applications-helper'), '', (_pid, child) => helperChildren.push(child), {
-      args: ['--request-finder-access'],
-    })
-    assert.equal(standalone.code, 2)
-    assert.equal(standalone.stdout, '')
-    assert.equal(helperChildren.length, 7)
+    for (const flag of ['--request-finder-access', '--check-selection-access']) {
+      const standalone = await runHelper(join(root, 'applications-helper'), '', (_pid, child) => helperChildren.push(child), { args: [flag] })
+      assert.equal(standalone.code, 2)
+      assert.equal(standalone.stdout, '')
+    }
+    assert.equal(helperChildren.length, 8)
     for (const child of helperChildren) {
       assert.ok(child.pid)
       assert.equal(hasOwnedChildRetired(child, { group: true }), true)
@@ -97,7 +97,7 @@ test('the universal applications helper build owns compiler cleanup and rejects 
     assert.equal(allProcessesRetired, true)
   } finally {
     const knownChildren = [...compilerChildren, ...helperChildren]
-    const safeToRemove = allProcessesRetired && compilerChildren.length === 2 && helperChildren.length === 7 && knownChildren.every(child => Boolean(child?.pid) && hasOwnedChildRetired(child, { group: true }))
+    const safeToRemove = allProcessesRetired && compilerChildren.length === 2 && helperChildren.length === 8 && knownChildren.every(child => Boolean(child?.pid) && hasOwnedChildRetired(child, { group: true }))
     if (safeToRemove) {
       rmSync(root, { recursive: true, force: true })
       const compilerPids = compilerChildren.map(child => child.pid).join(',')
@@ -105,6 +105,49 @@ test('the universal applications helper build owns compiler cleanup and rejects 
       t.diagnostic(`private output root=${root} removed; compiler PIDs=${compilerPids} and helper PIDs=${helperPids} are publicly retired`)
     }
     else t.diagnostic(`preserved private output root=${root}; process handles were incomplete or not publicly retired`)
+  }
+})
+
+test('only the owning desktop app can check selection access, with no target or selection input', { skip: process.platform !== 'darwin', timeout: 90_000 }, async () => {
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-selection-permission.noindex-'))
+  const children: ChildProcess[] = []
+  const observe = (_pid: number, child: ChildProcess) => { children.push(child) }
+  try {
+    // Run the real CLI parser and wire encoder. Stand in for the signed parent and the macOS trust decision.
+    const source = readFileSync(new URL('../src/user-raycast-applications.m', import.meta.url), 'utf8')
+    const entry = source.indexOf('int main(')
+    assert.ok(entry > 0)
+    const fixture = join(root, 'access.m'), binary = join(root, 'check-access')
+    writeFileSync(fixture, [
+      source.slice(0, entry),
+      '#define desktopHelperOwner(parent) ((parent) == getppid())',
+      '#define AXIsProcessTrusted() (getenv("FIXTURE_TRUSTED") != NULL)',
+      '#define requestFinderAccess(parent) (abort(), @"unexpected")',
+      '#define selectionSession() (abort(), 1)',
+      '#define lookup(request) (abort(), nil)',
+      source.slice(entry),
+    ].join('\n'))
+    const [clang, sdk] = userRaycastMacToolchain()
+    const compiled = await runHelper(clang, '', observe, {
+      args: ['-isysroot', sdk, '-I', join(process.cwd(), 'src'), '-fobjc-arc', '-O2', '-framework', 'Foundation',
+        '-framework', 'AppKit', '-framework', 'ApplicationServices', '-framework', 'CoreServices', fixture, '-o', binary],
+      env: { ...process.env, TMPDIR: root, CLANG_MODULE_CACHE_PATH: join(root, 'modules') },
+      timeoutMs: 60_000,
+    })
+    assert.equal(compiled.code, 0, compiled.stderr)
+    const args = ['--check-selection-access']
+    for (const trusted of [true, false]) {
+      const result = await runHelper(binary, '', observe, { args, env: trusted ? { FIXTURE_TRUSTED: '1' } : {} })
+      assert.deepEqual(result, { code: 0, stdout: String(trusted) + '\n', stderr: '' })
+    }
+    for (const [input, extra] of [['{}', []], ['', ['unexpected']]] as const) {
+      const result = await runHelper(binary, input, observe, { args: [...args, ...extra] })
+      assert.equal(result.code, 2)
+      assert.equal(result.stdout, '')
+    }
+  } finally {
+    for (const child of children) assert.equal(hasOwnedChildRetired(child, { group: true }), true)
+    rmSync(root, { recursive: true, force: true })
   }
 })
 
