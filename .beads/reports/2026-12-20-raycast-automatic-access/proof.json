@@ -1,0 +1,164 @@
+{
+  "source": "716b8a2a41a63e2df63facb3f0bd7040af0cfe6b",
+  "verification": {
+    "focusedTests": 204,
+    "focusedFiles": 28,
+    "focusedCommand": ".stage/node-runtime/bin/node --experimental-strip-types --test --test-concurrency=3 --test-reporter=tap tests/user-raycast-application-helper.test.ts tests/user-raycast-finder-access.test.ts tests/user-raycast-finder-proof.test.ts tests/user-raycast-finder-selection-api.test.ts tests/user-raycast-finder-selection-channel.test.ts tests/user-raycast-finder-selection-native.test.ts tests/user-raycast-finder-selection-reader.test.ts tests/user-raycast-finder-selection-runtime.test.ts tests/user-raycast-finder.test.ts tests/user-raycast-paste-api.test.ts tests/user-raycast-paste-main.test.ts tests/user-raycast-paste-native.test.ts tests/user-raycast-paste-policy.test.ts tests/user-raycast-paste-runtime.test.ts tests/user-raycast-selected-text-cleanup.test.ts tests/user-raycast-selected-text-lease.test.ts tests/user-raycast-selected-text-main.test.ts tests/user-raycast-selected-text.test.ts tests/user-raycast-selection-api.test.ts tests/user-raycast-selection-child.test.ts tests/user-raycast-selection-helper.test.ts tests/user-raycast-selection-runtime.test.ts tests/raycast-owned-external-access.test.ts tests/raycast-owned-external-effects-proof.test.ts tests/raycast-owned-external-effects-scene.test.ts tests/raycast-owned-external-effects-wait.test.ts tests/user-raycast-clipboard-write-native.test.ts tests/user-raycast-applications-build.test.ts",
+    "subsetTests": 34,
+    "subsetCommand": ".stage/node-runtime/bin/node --test tests/raycast-owned-external-access.test.ts tests/raycast-owned-external-effects-proof.test.ts tests/raycast-owned-external-effects-scene.test.ts tests/raycast-owned-external-effects-wait.test.ts tests/user-raycast-clipboard-write-native.test.ts tests/user-raycast-applications-build.test.ts",
+    "firstFailedThenPassed": {
+      "bridge": ".stage/node-runtime/bin/node --test '--test-name-pattern=universal clipboard bridge compiles' tests/user-raycast-clipboard-write-native.test.ts",
+      "helper": ".stage/node-runtime/bin/node --test tests/user-raycast-applications-build.test.ts tests/user-raycast-finder-access.test.ts",
+      "gate": ".stage/node-runtime/bin/node --test tests/raycast-owned-external-access.test.ts",
+      "approval": ".stage/node-runtime/bin/node --test tests/raycast-owned-external-access.test.ts",
+      "main": ".stage/node-runtime/bin/node --test tests/raycast-owned-external-access.test.ts tests/raycast-owned-external-effects-proof.test.ts"
+    },
+    "driverTests": 9,
+    "pauseTests": 7,
+    "permissionSimulations": 8,
+    "temporaryLogRegression": "failed then passed",
+    "typecheck": true
+  },
+  "localBuild": {
+    "id": "ai.deepseek.tockteam-desktop",
+    "bundle": "c6bdcaf343382364a65efab3655b02a674ff0582ec59e40abf27cd0677d47c55",
+    "bridge": "24d4af43b98cd2b0fa16e93e24c19f9357abd2b5f89706734ffc2c9cc70a2eb2",
+    "helper": "1da1f345f1d9ceef521e53ef66312384c73c6ba7e012cb32025e7d0be3b2c763",
+    "requirement": "cdhash H\"7d2fad0207dbb048eafe7b65c0c6ad0c337ce72b\"",
+    "adHoc": true,
+    "notarized": false,
+    "published": false,
+    "architecture": "arm64",
+    "verified": [
+      "Desktop application",
+      "selection helper (all slices)",
+      "Paste bridge (arm64)"
+    ],
+    "intelBridgeSignatureVerified": false,
+    "identicalBuildFiles": 208
+  },
+  "interruptedStartup": {
+    "reason": "macOS Documents request while recording window placement",
+    "screenshot": "c6f6ff1985dae678abfecb7a962984e4fd3f77a98453d680b6717ebc4b64227c",
+    "stoppedBeforeAccessCheck": true,
+    "offeredRunCheck": false,
+    "readAttempts": 0,
+    "pasteAttempts": 0,
+    "buildRemoved": true,
+    "processStopped": true
+  },
+  "installedCheck": {
+    "platform": "Sidecar Display (AirPlay)",
+    "sameApp": true,
+    "checks": [
+      {
+        "at": "2026-12-20T03:29:43.646Z",
+        "selection": false,
+        "paste": false,
+        "signatureMismatches": 4
+      },
+      {
+        "at": "2026-12-20T03:30:06.068Z",
+        "selection": false,
+        "paste": false,
+        "signatureMismatches": 2
+      },
+      {
+        "at": "2026-12-20T03:30:28.513Z",
+        "selection": false,
+        "paste": false,
+        "signatureMismatches": 2
+      },
+      {
+        "at": "2026-12-20T03:30:50.955Z",
+        "selection": false,
+        "paste": false,
+        "signatureMismatches": 2
+      },
+      {
+        "at": "2026-12-20T03:31:13.410Z",
+        "selection": false,
+        "paste": false,
+        "signatureMismatches": 2
+      },
+      {
+        "at": "2026-12-20T03:31:35.847Z",
+        "selection": false,
+        "paste": false,
+        "signatureMismatches": 2
+      },
+      {
+        "at": "2026-12-20T03:31:58.261Z",
+        "selection": false,
+        "paste": false,
+        "signatureMismatches": 2
+      },
+      {
+        "at": "2026-12-20T03:32:20.687Z",
+        "selection": false,
+        "paste": false,
+        "signatureMismatches": 2
+      },
+      {
+        "at": "2026-12-20T03:32:43.100Z",
+        "selection": false,
+        "paste": false,
+        "signatureMismatches": 2
+      },
+      {
+        "at": "2026-12-20T03:33:05.525Z",
+        "selection": false,
+        "paste": false,
+        "signatureMismatches": 2
+      },
+      {
+        "at": "2026-12-20T03:33:28.033Z",
+        "selection": false,
+        "paste": false,
+        "signatureMismatches": 2
+      },
+      {
+        "at": "2026-12-20T03:33:50.504Z",
+        "selection": false,
+        "paste": false,
+        "signatureMismatches": 2
+      },
+      {
+        "at": "2026-12-20T03:34:12.991Z",
+        "selection": false,
+        "paste": false,
+        "signatureMismatches": 2
+      },
+      {
+        "at": "2026-12-20T03:34:35.434Z",
+        "selection": false,
+        "paste": false,
+        "signatureMismatches": 2
+      }
+    ],
+    "accessibilityRequestsByHelper": 28,
+    "allHelperRequestsDenied": true,
+    "responsibleApp": "ai.deepseek.tockteam-desktop",
+    "savedRequirementHash": "8ad4301f5d3bdc3512157ae6f719b8169dda242b",
+    "installedHash": "7d2fad0207dbb048eafe7b65c0c6ad0c337ce72b",
+    "accessGate": "Blocked",
+    "offeredRunCheck": false,
+    "receiversLaunched": 0,
+    "readAttempts": 0,
+    "pasteAttempts": 0,
+    "selectionAndPasteVerified": false,
+    "approvalReused": false,
+    "clipboardReadByDriver": false,
+    "permissionsChangedByDriver": false,
+    "mockKeychain": true,
+    "homePreserved": true
+  },
+  "cleanup": {
+    "buildsRemoved": 2,
+    "privateRootsRemoved": 8,
+    "processesStopped": true,
+    "remainingTestInstallations": 0,
+    "documentsHoldReleased": true,
+    "finderMetadataRemoved": true
+  }
+}
