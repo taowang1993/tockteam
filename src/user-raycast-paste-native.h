@@ -44,6 +44,11 @@ static Target *handle(napi_env env, napi_value value) {
   return target;
 }
 static napi_value boolean(napi_env env, bool value) { napi_value result; return napi_get_boolean(env, value, &result) == napi_ok ? result : nullptr; }
+// Probe the same rights as prepare() without a target, clipboard item or keyboard event.
+static napi_value hasAccess(napi_env env, napi_callback_info) {
+  if (!main()) return failure(env, "Paste requires an existing Desktop application");
+  return boolean(env, permitted());
+}
 static napi_value prepare(napi_env env, napi_callback_info info) {
   @autoreleasepool { @try {
     // Requiring this module, workers and plain Node cannot inspect permission or activate any app.
@@ -126,7 +131,7 @@ static napi_value commit(napi_env env, napi_callback_info info) {
 }
 static bool install(napi_env env, napi_value exports) {
   struct Entry { const char *name; napi_callback callback; };
-  for (const Entry &entry : {Entry{"preparePasteTarget", prepare}, Entry{"activatePasteTarget", activate}, Entry{"pasteTargetReady", isReady}, Entry{"commitPaste", commit}, Entry{"discardPasteTarget", discard}}) {
+  for (const Entry &entry : {Entry{"hasPasteAccess", hasAccess}, Entry{"preparePasteTarget", prepare}, Entry{"activatePasteTarget", activate}, Entry{"pasteTargetReady", isReady}, Entry{"commitPaste", commit}, Entry{"discardPasteTarget", discard}}) {
     napi_value function; if (napi_create_function(env, entry.name, NAPI_AUTO_LENGTH, entry.callback, nullptr, &function) != napi_ok || napi_set_named_property(env, exports, entry.name, function) != napi_ok) return false;
   }
   napi_value version; return napi_create_int32(env, 1, &version) == napi_ok && napi_set_named_property(env, exports, "pasteAbiVersion", version) == napi_ok;
