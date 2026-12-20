@@ -221,11 +221,18 @@ static NSImage *artworkImage(id raw, NSImage *fallback) {
         NSRect bounds = NSMakeRect(0, 0, 32, 32);
         // Clear only this owned bitmap; compositing never touches the menu's background.
         [NSColor.clearColor setFill]; NSRectFillUsingOperation(bounds, NSCompositingOperationCopy);
-        if (custom && [value[@"mask"] isEqualToString:@"circle"]) [[NSBezierPath bezierPathWithOvalInRect:bounds] addClip];
-        else if (custom && [value[@"mask"] isEqualToString:@"roundedRectangle"]) [[NSBezierPath bezierPathWithRoundedRect:bounds xRadius:3.84 yRadius:3.84] addClip];
         CGFloat ratio = MIN(32 / source.size.width, 32 / source.size.height);
         NSSize size = NSMakeSize(source.size.width * ratio, source.size.height * ratio);
-        [source drawInRect:NSMakeRect((32 - size.width) / 2, (32 - size.height) / 2, size.width, size.height) fromRect:NSZeroRect operation:NSCompositingOperationSourceOver fraction:1 respectFlipped:NO hints:nil];
+        NSRect fitted = NSMakeRect((32 - size.width) / 2, (32 - size.height) / 2, size.width, size.height);
+        // Match the launcher's closest-side circle and 12% corners on the fitted picture.
+        if (custom && [value[@"mask"] isEqualToString:@"circle"]) {
+          CGFloat diameter = MIN(size.width, size.height);
+          NSRect circle = NSMakeRect((32 - diameter) / 2, (32 - diameter) / 2, diameter, diameter);
+          [[NSBezierPath bezierPathWithOvalInRect:circle] addClip];
+        } else if (custom && [value[@"mask"] isEqualToString:@"roundedRectangle"]) {
+          [[NSBezierPath bezierPathWithRoundedRect:fitted xRadius:size.width * 0.12 yRadius:size.height * 0.12] addClip];
+        }
+        [source drawInRect:fitted fromRect:NSZeroRect operation:NSCompositingOperationSourceOver fraction:1 respectFlipped:NO hints:nil];
         if (custom && (tint.length || [value[templateKey] boolValue])) { [color setFill]; NSRectFillUsingOperation(bounds, NSCompositingOperationSourceIn); }
       } @finally { [NSGraphicsContext restoreGraphicsState]; }
       NSImage *paint = [[NSImage alloc] initWithSize:NSMakeSize(16, 16)]; bitmap.size = paint.size; [paint addRepresentation:bitmap];

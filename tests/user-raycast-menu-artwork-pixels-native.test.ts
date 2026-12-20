@@ -13,10 +13,13 @@ import { createUserRaycastMenuArtwork, type UserRaycastMenuArtwork } from '../sr
 import { hasOwnedChildRetired, spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 import { menuGIF, menuJPEG } from './fixtures/user-raycast-menu-rasters.ts'
 
-const reviewedProgramSHA256 = '44129802421344dd4203bd881d1b2bc616e13a3a892752981447230f646856b7'
+const reviewedProgramSHA256 = '9ab2e172177bde70fa65cf74943d78f3e76da380177174ea4d12ceb55065272b'
 const mode = process.env.TOCKTEAM_RAYCAST_ARTWORK_PIXELS_MODE
 // AppKit draws the logical upper half into the lower-indexed backing rows; the independent control verifies this mapping.
-const samplePoints = Object.freeze({ center: [16, 16], corner: [3, 3], west: [8, 16], east: [23, 16], lower: [16, 24], upper: [16, 8], outerCorner: [0, 0] } as const)
+const samplePoints = Object.freeze({
+  center: [16, 16], corner: [3, 3], west: [8, 16], east: [23, 16], lower: [16, 24], upper: [16, 8],
+  outerCorner: [0, 0], wideCorner: [0, 8], tallCorner: [8, 0],
+} as const)
 type Pixel = readonly [number, number, number, number]
 type Bounds = readonly [number, number, number, number] | null
 type Frame = Readonly<{ appearance: string; sha256: string; bounds: Bounds; samples: Record<keyof typeof samplePoints, Pixel>; labelColor: Pixel }>
@@ -60,6 +63,9 @@ function hostArtwork(props: Record<string, unknown>): UserRaycastMenuArtwork {
 function vectors() {
   const orientationOne = hostArtwork({ iconLight: orientationPNG })
   const orientationSix = Object.freeze({ ...orientationOne, orientationLight: 6 })
+  const fitted = (iconMask: 'circle' | 'roundedRectangle') => Object.freeze({
+    ...hostArtwork({ iconLight: orientationPNG, iconFallbackDark: orientationPNG, iconMask }), fallbackOrientationDark: 6,
+  })
   const noSourceWithPolicy = hostArtwork({ iconMask: 'circle', iconTintLight: '#ff0000', iconTintDark: '#0000ff', iconTintAdjustContrast: false })
   const primary = hostArtwork({ iconLight: redPNG, iconDark: bluePNG })
   assert.equal(primary.light, redPNG, 'the Host retains the canonical generated red PNG bytes')
@@ -76,6 +82,8 @@ function vectors() {
     { name: 'rounded-rectangle-mask', artwork: hostArtwork({ iconLight: whitePNG, iconMask: 'roundedRectangle' }), fallback: privateFallbackPNG },
     { name: 'orientation-one', artwork: orientationOne, fallback: privateFallbackPNG },
     { name: 'orientation-six', artwork: orientationSix, fallback: privateFallbackPNG },
+    { name: 'fitted-circle', artwork: fitted('circle'), fallback: privateFallbackPNG },
+    { name: 'fitted-rounded', artwork: fitted('roundedRectangle'), fallback: privateFallbackPNG },
     { name: 'host-svg-rasterization', artwork: hostArtwork({ iconLight: svgPNG }), fallback: privateFallbackPNG },
     { name: 'existing-jpeg-decoder', artwork: hostArtwork({ iconLight: menuJPEG }), fallback: privateFallbackPNG },
     { name: 'existing-gif-decoder', artwork: hostArtwork({ iconLight: menuGIF }), fallback: privateFallbackPNG },
@@ -127,7 +135,7 @@ static NSDictionary *drawSummary(NSImage *image, NSAppearance *appearance, NSArr
     if (pixels[(y * 32 + x) * 4 + 3]) { any = YES; minX = MIN(minX, x); minY = MIN(minY, y); maxX = MAX(maxX, x); maxY = MAX(maxY, y); }
   }
   NSMutableDictionary *samples = [NSMutableDictionary dictionary];
-  NSArray *names = @[@"center", @"corner", @"west", @"east", @"lower", @"upper", @"outerCorner"];
+  NSArray *names = @[@"center", @"corner", @"west", @"east", @"lower", @"upper", @"outerCorner", @"wideCorner", @"tallCorner"];
   for (NSUInteger index = 0; index < names.count; index++) {
     NSArray *point = points[index]; NSUInteger x = [point[0] unsignedIntegerValue], y = [point[1] unsignedIntegerValue];
     const unsigned char *pixel = pixels + (y * 32 + x) * 4;
@@ -173,7 +181,7 @@ static NSDictionary *observe(NSDictionary *input, NSArray *points) {
 }
 int main() {
   std::string line; bool failed = false;
-  NSArray *points = @[@[@16, @16], @[@3, @3], @[@8, @16], @[@23, @16], @[@16, @24], @[@16, @8], @[@0, @0]];
+  NSArray *points = @[@[@16, @16], @[@3, @3], @[@8, @16], @[@23, @16], @[@16, @24], @[@16, @8], @[@0, @0], @[@0, @8], @[@8, @0]];
   while (std::getline(std::cin, line)) {
     @autoreleasepool {
       id result = nil;
@@ -333,6 +341,16 @@ test('native menu artwork decodes and paints bounded pixels by appearance', { sk
     assert.deepEqual(frame('orientation-six', 0).bounds, [8, 0, 23, 31], 'orientation 6 rotates to 2×4 bounds')
     assertColor(frame('orientation-six', 0).samples.upper, red, 'orientation 6 upper color')
     assertColor(frame('orientation-six', 0).samples.lower, blue, 'orientation 6 lower color')
+    for (const index of [0, 1] as const) {
+      const original = frame(index === 0 ? 'orientation-one' : 'orientation-six', 0)
+      const circle = frame('fitted-circle', index), rounded = frame('fitted-rounded', index)
+      assert.deepEqual(circle.bounds, [8, 8, 23, 23], 'a circle stays centered on the shorter side of the fitted artwork')
+      assert.deepEqual(rounded.bounds, original.bounds, 'rounded corners retain the fitted width and height')
+      const corner = index === 0 ? 'wideCorner' : 'tallCorner'
+      assert.equal(original.samples[corner][3], 255, 'the unmasked picture fills this corner')
+      assert.ok(rounded.samples[corner][3] < 128, 'the mask must reach the visible corners of the image')
+      assert.deepEqual(rounded.samples.center, original.samples.center)
+    }
     assert.equal(observed.get('host-svg-rasterization')!.usedArtwork, true)
     assertColor(frame('host-svg-rasterization', 0).samples.center, green, 'Host SVG center')
     for (const name of ['existing-jpeg-decoder', 'existing-gif-decoder']) {
