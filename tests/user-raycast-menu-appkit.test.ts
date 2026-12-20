@@ -88,8 +88,9 @@ test('Mac menu labels and shortcuts follow the current action across refreshes',
     ])
     show(2, '', 'Saved Projects', [item('Open Project', 0, 'm', ['cmd', 'ctrl'])])
     show(3, '', '', [item('', 0, 'k', ['cmd'], { icon: 'Circle' })])
+    show(4, 'Help', '', [{ type: 'raycast-menu-item', props: { title: 'Unavailable', shortcut: JSON.stringify({ key: 'k', modifiers: ['cmd'] }) }, children: [] }])
   } finally { menu.close() }
-  const [first, next, last, unnamed] = await readMenus(wires)
+  const [first, next, last, unnamed, disabled] = await readMenus(wires)
   assert.deepEqual(first.presses, [['action-0'], ['action-1'], ['action-2'], ['action-3']])
   assert.deepEqual(next.presses, [['action-1'], [], ['action-0'], []])
   assert.deepEqual(last.presses, [[], [], [], ['action-0']])
@@ -116,4 +117,6 @@ test('Mac menu labels and shortcuts follow the current action across refreshes',
   assert.equal(next.rows[3].enabled, false)
   assert.equal(last.menu, 'Saved Projects')
   assert.equal(unnamed.menu, 'Extension Menu')
+  assert.equal(disabled.rows[0].enabled, false)
+  assert.deepEqual(disabled.presses, [[], [], [], []])
 })

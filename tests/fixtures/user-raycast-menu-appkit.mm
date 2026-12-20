@@ -38,8 +38,8 @@ static NSArray *press(TestMenu *owner, NSString *characters, unsigned short code
   NSEvent *event = [NSEvent keyEventWithType:NSEventTypeKeyDown location:NSZeroPoint modifierFlags:flags
     timestamp:0 windowNumber:0 context:nil characters:characters charactersIgnoringModifiers:characters
     isARepeat:NO keyCode:code];
-  BOOL handled = [owner.status.menu performKeyEquivalent:event];
-  if (handled != (owner.calls.count > 0)) @throw [NSException exceptionWithName:@"Dispatch" reason:@"Inconsistent key result" userInfo:nil];
+  // AppKit may consume a shortcut for a disabled row. Only an actual invocation counts.
+  [owner.status.menu performKeyEquivalent:event];
   return owner.calls.copy;
 }
 
