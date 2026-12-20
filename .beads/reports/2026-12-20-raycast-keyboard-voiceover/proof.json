@@ -1,0 +1,298 @@
+{
+  "source": "ef4e118111aa71aa24fd4c4e729c3b9ad9ae67ea",
+  "architecture": "arm64",
+  "adHoc": true,
+  "notarized": false,
+  "published": false,
+  "signatureVerified": true,
+  "bundle": "c6bdcaf343382364a65efab3655b02a674ff0582ec59e40abf27cd0677d47c55",
+  "archive": "5cfc3bb15a60568ad134660f2460070b71503d747e7590b3dbded42c68813d12",
+  "isolatedBundle": "5bf0e1165fd3ffca8cf6e604f3af0fd3493a2ef3b3aa678c30d070a924cc5be0",
+  "checked": [
+    "app.asar",
+    "applications-helper",
+    "menu-native.node",
+    "codesign --verify --all-architectures --deep --strict"
+  ],
+  "tests": {
+    "tests": 317,
+    "pass": 317,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "typecheckExit": 0,
+  "outputs": 208,
+  "display": {
+    "name": "Sidecar Display",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  },
+  "mockKeychain": true,
+  "homePreserved": true,
+  "runnerSentGlobalInput": false,
+  "search": {
+    "at": "2026-12-20T05:47:01.469Z",
+    "keys": {
+      "down": 1,
+      "tab": 1,
+      "submit": 1
+    },
+    "view": true,
+    "tab": true,
+    "complete": true,
+    "receivedOnce": true,
+    "queryPreserved": true,
+    "children": 1,
+    "runnerSentNamedKeys": false,
+    "query": "  Fallback Café 資料  ",
+    "selected": "Packaged Fallback View",
+    "noteAutoFilled": true,
+    "operatorReported": "It read the text.",
+    "exactSpeechConfirmed": false
+  },
+  "notification": {
+    "appScoped": true,
+    "primary": "Primary 1 · Secondary 0 · Requests 1",
+    "secondary": "Primary 1 · Secondary 1 · Requests 2",
+    "returned": "Toast API Returned 2",
+    "dismissals": 2,
+    "countsPreserved": true,
+    "primaryAutoHideWait": "Timed out after the action succeeded. Dismiss removed the notification.",
+    "speechConfirmed": false
+  },
+  "calendar": {
+    "observedStates": [
+      {
+        "at": "2026-12-20T05:53:46.998Z",
+        "day": "Sunday, December 20, 2026",
+        "selected": "Sunday, December 20, 2026",
+        "dateActive": true,
+        "grid": true,
+        "front": true
+      },
+      {
+        "at": "2026-12-20T05:53:53.732Z",
+        "day": "Monday, December 21, 2026",
+        "selected": "Sunday, December 20, 2026",
+        "dateActive": true,
+        "grid": true,
+        "front": true
+      },
+      {
+        "at": "2026-12-20T05:54:00.073Z",
+        "day": null,
+        "selected": null,
+        "dateActive": true,
+        "grid": false,
+        "front": true
+      }
+    ],
+    "operatorReported": "Monday December 21",
+    "finalField": "Sun, Dec 20, 2026, 1:47 PM",
+    "dateCallbacks": 0,
+    "submitted": 0
+  },
+  "rendererErrors": [],
+  "route": "app.asar/dist/launcher.html",
+  "theme": "dark",
+  "skin": null,
+  "deviceScale": 2,
+  "pixelDimensions": [
+    [
+      1500,
+      950
+    ],
+    [
+      3024,
+      1898
+    ]
+  ],
+  "captureFields": [
+    "frame",
+    "utc",
+    "pixelWidth",
+    "sha256"
+  ],
+  "screenshots": [
+    [
+      "keyboard-fallback/peer.png",
+      "2026-12-20T05:40:41.942Z",
+      1500,
+      "ce1b4bf01bd7cb751333a49439643a4d4269086476da301e8e906e5a7ce93f90"
+    ],
+    [
+      "keyboard-fallback/peer-desktop.png",
+      "2026-12-20T05:40:42.104Z",
+      3024,
+      "b84f88bccf4981a931765831b2f3e1f08ccd1c12eb3e6e1eb16e93a11055690b"
+    ],
+    [
+      "keyboard-fallback/view.png",
+      "2026-12-20T05:46:45.957Z",
+      1500,
+      "1bdb74651bada726e4ea9de310d15b42e69570b45f47855545546ad935156e49"
+    ],
+    [
+      "keyboard-fallback/note.png",
+      "2026-12-20T05:46:56.268Z",
+      1500,
+      "66235f42e14a8702c9f5a173bb375032a0a7df1081da0ee53be3968d49227408"
+    ],
+    [
+      "keyboard-fallback/matched.png",
+      "2026-12-20T05:47:00.820Z",
+      1500,
+      "55de2b65a68335e59841dd290a12c54b5cf1fdfa4bf2628d54ee20e7d8014ff4"
+    ],
+    [
+      "keyboard-fallback/matched-desktop.png",
+      "2026-12-20T05:47:00.981Z",
+      3024,
+      "54062956ceb0d765fa7227958f302c8a854587244a8423d890490cd1daecd1d2"
+    ],
+    [
+      "form/form.png",
+      "2026-12-20T05:47:14.961Z",
+      1500,
+      "1415d387d482cd2b234aaa7ba507db5c82dd92770a3e73b2b6d6f25bf13e79f1"
+    ],
+    [
+      "form/form-desktop.png",
+      "2026-12-20T05:47:15.153Z",
+      3024,
+      "bcba744fc4fb87b1cd04d9178b48e0e037f595a14dade3fe32c9e5ac2e402495"
+    ],
+    [
+      "form/step-1.png",
+      "2026-12-20T05:48:13.174Z",
+      1500,
+      "9b9dd52472d006a21e3ce81da2b78f636324718ce8b6f7c058b7cc1d7ded331e"
+    ],
+    [
+      "form/notice-1.png",
+      "2026-12-20T05:48:13.508Z",
+      1500,
+      "9b9dd52472d006a21e3ce81da2b78f636324718ce8b6f7c058b7cc1d7ded331e"
+    ],
+    [
+      "form/step-3.png",
+      "2026-12-20T05:48:54.193Z",
+      1500,
+      "9b9dd52472d006a21e3ce81da2b78f636324718ce8b6f7c058b7cc1d7ded331e"
+    ],
+    [
+      "form/step-3-desktop.png",
+      "2026-12-20T05:48:54.389Z",
+      3024,
+      "3e9cb5efc19eb55038afba051de5dcef731dc13218eed3a1cfe7e6c443634c46"
+    ],
+    [
+      "form/step-4.png",
+      "2026-12-20T05:49:55.996Z",
+      1500,
+      "83617d066305a744d37a9ec3db3f4bf6a0a245a4d9646b4d29348c997fbbc0c0"
+    ],
+    [
+      "form/step-4-desktop.png",
+      "2026-12-20T05:49:56.176Z",
+      3024,
+      "b658f2c7ea016a37629138a8e4a93f4011c9e18b68c5e6481004690d7bfc80a0"
+    ],
+    [
+      "form/step-5.png",
+      "2026-12-20T05:49:56.823Z",
+      1500,
+      "601f1e5a9beacbe1f0c32a5f2ea908d266c41aa51b53884f166102dda85705fc"
+    ],
+    [
+      "form/notice-2.png",
+      "2026-12-20T05:49:57.142Z",
+      1500,
+      "601f1e5a9beacbe1f0c32a5f2ea908d266c41aa51b53884f166102dda85705fc"
+    ],
+    [
+      "form/step-6.png",
+      "2026-12-20T05:50:13.373Z",
+      1500,
+      "62362420179be5255ef354f636d73f51203c65cb1b79a0c756879819e3623e0c"
+    ],
+    [
+      "form/step-6-desktop.png",
+      "2026-12-20T05:50:13.565Z",
+      3024,
+      "5fc694324ca2aa2631d8dcb4fd3f17869baa950c776a23e859cfa54bb83ee5e2"
+    ],
+    [
+      "form/step-7.png",
+      "2026-12-20T05:50:21.008Z",
+      1500,
+      "dfb6e186437e24efc7d1b8b77f4954add0ec00fdf90a152642603cc4fd8c392f"
+    ],
+    [
+      "form/step-7-desktop.png",
+      "2026-12-20T05:50:21.186Z",
+      3024,
+      "80be42836542eba729a36524faf00973215c5dbd09470466eada21c60facae88"
+    ],
+    [
+      "form/step-8.png",
+      "2026-12-20T05:50:26.948Z",
+      1500,
+      "96e3852782e5c84cbdab66bdebdb5cb71b22ad0e3bb9dab2393ab5f772b0f516"
+    ],
+    [
+      "form/date-3.png",
+      "2026-12-20T05:50:27.267Z",
+      1500,
+      "96e3852782e5c84cbdab66bdebdb5cb71b22ad0e3bb9dab2393ab5f772b0f516"
+    ],
+    [
+      "form/date-closed-4.png",
+      "2026-12-20T05:52:28.764Z",
+      1500,
+      "e1fae0e7e56e93bf647810bea9fefa35a6d65267a6f73512d739144a4df2d966"
+    ],
+    [
+      "form/date-5.png",
+      "2026-12-20T05:53:53.818Z",
+      1500,
+      "4f7c4e0165a3777f0f932a4dd8d636699e701b0ced5456095263d0c3787a73ea"
+    ],
+    [
+      "form/step-9.png",
+      "2026-12-20T05:54:00.691Z",
+      1500,
+      "0c9c60f31ecacb38a7725b17fcb363495415101ba0e091f203d621b6d05c41ee"
+    ],
+    [
+      "form/step-9-desktop.png",
+      "2026-12-20T05:54:00.882Z",
+      3024,
+      "f8837cefcdf1172077029b9c64fc2a94551b4a3de1319b439bbec5fe1cb11576"
+    ]
+  ],
+  "processes": {
+    "keyboard-fallback": {
+      "pid": 80812,
+      "exit": 0,
+      "remaining": [],
+      "profileRemoved": true
+    },
+    "form": {
+      "pid": 84131,
+      "exit": 0,
+      "remaining": [],
+      "profileRemoved": true
+    }
+  },
+  "handlersUnchanged": true,
+  "cleanup": {
+    "at": "2026-12-20T13:55:15+08:00",
+    "rootRemoved": true,
+    "appRemoved": true,
+    "verifiedIdle": true
+  }
+}
