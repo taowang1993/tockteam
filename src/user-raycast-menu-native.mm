@@ -261,6 +261,14 @@ static NSString *statusButtonTitle(NSDictionary *snapshot) {
   return [snapshot[@"loading"] boolValue] ? [title stringByAppendingString:@" …"] : title;
 }
 
+// AppKit does not use a tooltip as the name of an icon-only control.
+static NSString *menuLabel(NSString *title, NSString *tooltip, NSString *fallback) {
+  NSCharacterSet *spaces = NSCharacterSet.whitespaceAndNewlineCharacterSet;
+  if ([title stringByTrimmingCharactersInSet:spaces].length) return title;
+  NSString *hint = [tooltip stringByTrimmingCharactersInSet:spaces];
+  return hint.length ? hint : fallback;
+}
+
 static CGFloat statusButtonLength(NSString *title) {
   CGFloat width = [title sizeWithAttributes:@{NSFontAttributeName: [NSFont menuBarFontOfSize:0]}].width + 32;
   return MIN(240, MAX(24, width));
@@ -309,6 +317,10 @@ struct NativeMenuReconciliation {
     NSMenuItem *desired = next[index], *item = match < previous.count ? previous[match] : desired;
     if (item != desired) {
       item.title = desired.title; item.attributedTitle = desired.attributedTitle; item.toolTip = desired.toolTip; item.image = desired.image;
+      if (!item.separatorItem) {
+        item.accessibilityLabel = desired.accessibilityLabel;
+        item.accessibilityHelp = desired.accessibilityHelp;
+      }
       item.keyEquivalent = desired.keyEquivalent; item.keyEquivalentModifierMask = desired.keyEquivalentModifierMask; item.alternate = desired.alternate;
       item.target = desired.target; item.action = desired.action; item.representedObject = desired.representedObject; item.enabled = desired.enabled;
       if (item.submenu && desired.submenu) reconcileMenu(item.submenu, desired.submenu);
@@ -362,6 +374,8 @@ static void reconcileMenu(NSMenu *menu, NSMenu *prepared) {
     item.representedObject = @{@"rowIdentity": rowIdentity};
     NSImage *fallback = symbol(row[@"symbol"]);
     item.toolTip = row[@"tooltip"]; item.image = artworkImage(row[@"artwork"], fallback) ?: fallback;
+    item.accessibilityLabel = menuLabel(combined, item.toolTip, [kind isEqualToString:@"submenu"] ? @"Submenu" : @"Menu Item");
+    if (item.toolTip.length && ![item.toolTip isEqualToString:item.accessibilityLabel]) item.accessibilityHelp = item.toolTip;
     // Keep the image column reserved while optional artwork loads or is unavailable.
     if (!item.image && row[@"artwork"] != NSNull.null) item.image = [[NSImage alloc] initWithSize:NSMakeSize(16, 16)];
     if (subtitle.length) {
@@ -383,6 +397,7 @@ static void reconcileMenu(NSMenu *menu, NSMenu *prepared) {
 - (void)button:(NSDictionary *)snapshot widthAlreadySet:(BOOL)widthAlreadySet {
   NSString *title = statusButtonTitle(snapshot);
   self.status.button.title = title; self.status.button.toolTip = snapshot[@"tooltip"];
+  self.status.button.accessibilityLabel = menuLabel(snapshot[@"title"], snapshot[@"tooltip"], @"Extension Menu");
   NSImage *fallback = [snapshot[@"symbol"] length] ? symbol(snapshot[@"symbol"]) : self.image;
   self.status.button.image = artworkImage(snapshot[@"artwork"], fallback) ?: fallback;
   self.status.button.imagePosition = NSImageLeft;
