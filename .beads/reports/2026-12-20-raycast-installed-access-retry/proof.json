@@ -1,0 +1,200 @@
+{
+  "source": "aa24c36b9cf5583a6597af138b6fd3cfb171b3d7",
+  "adHoc": true,
+  "bundle": "c6bdcaf343382364a65efab3655b02a674ff0582ec59e40abf27cd0677d47c55",
+  "archive": "5cfc3bb15a60568ad134660f2460070b71503d747e7590b3dbded42c68813d12",
+  "tests": 204,
+  "driverTests": 9,
+  "pauseTests": 7,
+  "access": [
+    {
+      "pid": 66559,
+      "selection": true,
+      "paste": true,
+      "at": "2026-12-20T03:55:09.030Z",
+      "stage": "before"
+    },
+    {
+      "pid": 66559,
+      "selection": true,
+      "paste": true,
+      "at": "2026-12-20T03:58:39.027Z",
+      "stage": "after"
+    }
+  ],
+  "prompted": true,
+  "homePreserved": true,
+  "mockKeychain": true,
+  "display": "Sidecar Display (AirPlay)",
+  "choice": "Run Check",
+  "steps": [
+    {
+      "kind": "selection",
+      "matched": true,
+      "actionAttempted": true,
+      "status": "External Selected Text Matched",
+      "received": {
+        "phase": "selection",
+        "fieldMatches": true,
+        "selectionMatches": true
+      },
+      "retired": true,
+      "invoked": "2026-12-20T03:58:48.085Z",
+      "completed": "2026-12-20T03:58:48.206Z"
+    },
+    {
+      "kind": "paste",
+      "matched": true,
+      "actionAttempted": true,
+      "status": "External Paste Succeeded",
+      "received": {
+        "phase": "paste",
+        "fieldMatches": true,
+        "selectionMatches": false
+      },
+      "retired": true,
+      "invoked": "2026-12-20T03:58:54.982Z",
+      "completed": "2026-12-20T03:58:55.299Z"
+    }
+  ],
+  "pasteAttempts": 1,
+  "passed": true,
+  "failedPhase": null,
+  "images": {
+    "selection-ready": {
+      "sha256": "2a70e8b774301c9a5be1415c6edbee6cb1af5a0586adf87619f948ba061b5da0",
+      "size": [
+        1500,
+        950
+      ],
+      "visible": "External Selection Ready",
+      "viewport": [
+        750,
+        475
+      ],
+      "scale": 2,
+      "colorScheme": "dark",
+      "skinId": null,
+      "route": "launcher.html",
+      "time": "2026-12-20T03:58:47.479Z"
+    },
+    "selection-ready-desktop": {
+      "sha256": "23dcae40be5c784657e84117cb5ad680ea9f0d7f04244bb0e6f3163f6731a3cd",
+      "size": [
+        3024,
+        1898
+      ],
+      "visible": "External Selection Ready",
+      "viewport": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "colorScheme": "dark",
+      "skinId": null,
+      "route": "launcher.html",
+      "time": "2026-12-20T03:58:47.654Z"
+    },
+    "selection-result": {
+      "sha256": "443a447811911cd6148baa3b1dd12506656eca951da553bd2dbd952f230dccf6",
+      "size": [
+        1500,
+        950
+      ],
+      "visible": "External Selected Text Matched",
+      "viewport": [
+        750,
+        475
+      ],
+      "scale": 2,
+      "colorScheme": "dark",
+      "skinId": null,
+      "route": "launcher.html",
+      "time": "2026-12-20T03:58:48.313Z"
+    },
+    "selection-result-desktop": {
+      "sha256": "9132182f03125fe05736664be7c5d48a543a5b472f5431a31f74e5ef3dbb09c5",
+      "size": [
+        3024,
+        1898
+      ],
+      "visible": "External Selected Text Matched",
+      "viewport": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "colorScheme": "dark",
+      "skinId": null,
+      "route": "launcher.html",
+      "time": "2026-12-20T03:58:48.487Z"
+    },
+    "paste-ready": {
+      "sha256": "2a70e8b774301c9a5be1415c6edbee6cb1af5a0586adf87619f948ba061b5da0",
+      "size": [
+        1500,
+        950
+      ],
+      "visible": "External Paste Ready",
+      "viewport": [
+        750,
+        475
+      ],
+      "scale": 2,
+      "colorScheme": "dark",
+      "skinId": null,
+      "route": "launcher.html",
+      "time": "2026-12-20T03:58:54.309Z"
+    },
+    "paste-ready-desktop": {
+      "sha256": "23dcae40be5c784657e84117cb5ad680ea9f0d7f04244bb0e6f3163f6731a3cd",
+      "size": [
+        3024,
+        1898
+      ],
+      "visible": "External Paste Ready",
+      "viewport": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "colorScheme": "dark",
+      "skinId": null,
+      "route": "launcher.html",
+      "time": "2026-12-20T03:58:54.564Z"
+    }
+  },
+  "privateRootsRemoved": 4,
+  "buildRemoved": true,
+  "processesStopped": true,
+  "ended": "2026-12-20T03:58:55.629Z",
+  "localSignature": "cdhash H\"7d2fad0207dbb048eafe7b65c0c6ad0c337ce72b\"",
+  "sameSignedBundleAsPrevious": true,
+  "identityMatchedFinderCopy": true,
+  "verifiedArchitecture": "arm64",
+  "published": false,
+  "notarized": false,
+  "automatedCommand": ".stage/node-runtime/bin/node --experimental-strip-types --test --test-concurrency=3 --test-reporter=tap tests/user-raycast-application-helper.test.ts tests/user-raycast-finder-access.test.ts tests/user-raycast-finder-proof.test.ts tests/user-raycast-finder-selection-api.test.ts tests/user-raycast-finder-selection-channel.test.ts tests/user-raycast-finder-selection-native.test.ts tests/user-raycast-finder-selection-reader.test.ts tests/user-raycast-finder-selection-runtime.test.ts tests/user-raycast-finder.test.ts tests/user-raycast-paste-api.test.ts tests/user-raycast-paste-main.test.ts tests/user-raycast-paste-native.test.ts tests/user-raycast-paste-policy.test.ts tests/user-raycast-paste-runtime.test.ts tests/user-raycast-selected-text-cleanup.test.ts tests/user-raycast-selected-text-lease.test.ts tests/user-raycast-selected-text-main.test.ts tests/user-raycast-selected-text.test.ts tests/user-raycast-selection-api.test.ts tests/user-raycast-selection-child.test.ts tests/user-raycast-selection-helper.test.ts tests/user-raycast-selection-runtime.test.ts tests/raycast-owned-external-access.test.ts tests/raycast-owned-external-effects-proof.test.ts tests/raycast-owned-external-effects-scene.test.ts tests/raycast-owned-external-effects-wait.test.ts tests/user-raycast-clipboard-write-native.test.ts tests/user-raycast-applications-build.test.ts",
+  "sameBuildOutputs": 208,
+  "driverPermissionChanges": false,
+  "clipboardReplacedWithSample": true,
+  "clipboardReadByDriver": false,
+  "permissionDialogAt": "2026-12-20T03:55:09.432Z",
+  "choiceAt": "2026-12-20T03:58:37.390Z",
+  "selectionFocusSamples": 4,
+  "distinctReceivers": true,
+  "selectionPreserved": true,
+  "receiverInitiallyEmpty": true,
+  "receiverExactMatch": true,
+  "closedBeforePasteResultCapture": true,
+  "cleanupAt": "2026-12-20T11:59:14.789+08:00",
+  "buildRemovedAt": "2026-12-20T11:59:55+08:00",
+  "remainingTestInstallations": 0,
+  "finderCleanupTests": 4,
+  "permissionSimulations": 8,
+  "driverErrors": {
+    "page": 0,
+    "console": 0,
+    "requests": 0
+  }
+}
