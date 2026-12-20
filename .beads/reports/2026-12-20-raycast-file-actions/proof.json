@@ -1,0 +1,464 @@
+{
+  "source": "6428c4e06732e3ccef0f8621a6bd9589216109e0",
+  "result": "passed",
+  "scope": "Signed Mac file opens with an explicit viewer or the application chooser",
+  "platform": "macOS arm64",
+  "build": {
+    "localAdHocSignature": true,
+    "notarized": false,
+    "published": false,
+    "packageBundleSha256": "c6bdcaf343382364a65efab3655b02a674ff0582ec59e40abf27cd0677d47c55",
+    "installedBundleSha256": "f68a3712ebdfe44640426e291c18f28a2206fd0ede97e4411739812216f08708",
+    "urlHandlersDetached": true,
+    "archiveSha256": "5cfc3bb15a60568ad134660f2460070b71503d747e7590b3dbded42c68813d12",
+    "applicationHelperSha256": "1da1f345f1d9ceef521e53ef66312384c73c6ba7e012cb32025e7d0be3b2c763",
+    "bridgeSha256": "da3b470046466ee32757b807f238cb3028bd41bb0d845c6bb095d8d3f34ddc1e",
+    "compiledOutputs": 208,
+    "typecheckPassed": true,
+    "tests": {
+      "tests": 309,
+      "pass": 309,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "testFiles": [
+      "tests/launcher-owned-application-open-proof-mode.test.ts",
+      "tests/launcher-owned-file-picker-proof-mode.test.ts",
+      "tests/raycast-owned-application-open-installation.test.ts",
+      "tests/raycast-owned-application-open-proof.test.ts",
+      "tests/raycast-owned-application-open-runner.test.ts",
+      "tests/raycast-owned-application-open-runtime.test.ts",
+      "tests/raycast-owned-application-viewer.test.ts",
+      "tests/raycast-owned-file-picker-interruption.test.ts",
+      "tests/raycast-owned-file-picker-lifecycle.test.ts",
+      "tests/raycast-owned-file-picker-preparation-mode.test.ts",
+      "tests/raycast-owned-file-picker-preparation.test.ts",
+      "tests/raycast-owned-file-picker-timeout.test.ts",
+      "tests/user-raycast-application-open-proof.test.ts",
+      "tests/user-raycast-application-open.test.ts",
+      "tests/user-raycast-file-picker-mac.test.ts",
+      "tests/user-raycast-file-picker-main.test.ts",
+      "tests/user-raycast-file-picker.test.ts",
+      "tests/user-raycast-files.test.ts",
+      "tests/user-raycast-local-open-proof.test.ts",
+      "tests/user-raycast-native-action-lifetime.test.ts",
+      "tests/user-raycast-native-applications-main.test.ts",
+      "tests/user-raycast-native-applications.test.ts",
+      "tests/user-raycast-open-action-proof.test.ts",
+      "tests/user-raycast-open-with-api.test.ts",
+      "tests/user-raycast-open-with-proof.test.ts",
+      "tests/user-raycast-open-with-runtime.test.ts",
+      "tests/user-raycast-open.test.ts",
+      "tests/user-raycast-owned-application-open-main.test.ts"
+    ]
+  },
+  "checks": [
+    {
+      "command": "owned-application-open-proof",
+      "fixtureSha256": "058b72c32de9af7dcfc2e205a9e694899da5f832c1a29612c107d09a392d0d92",
+      "viewerBundleId": "dev.tockteam.owned-application-viewer",
+      "viewerMainSha256": "42aa200f077334cce6ea8c2869e63ee23f8f8f06a9254a68975289f1e401a9c3",
+      "launcherAtOpen": {
+        "screen": [
+          1512,
+          30,
+          1366,
+          1024
+        ],
+        "css": [
+          750,
+          475
+        ],
+        "pixels": [
+          1500,
+          950
+        ],
+        "scale": 2,
+        "ready": true,
+        "visible": true
+      },
+      "launcherCaptures": 12,
+      "viewerCaptures": 3,
+      "viewerReadyHidden": true,
+      "originalSession": true,
+      "extensionProcesses": 1,
+      "rendererErrors": [],
+      "steps": [
+        {
+          "action": "Open With Viewer",
+          "status": "Current Action.Open Succeeded",
+          "revision": 0,
+          "sequence": 1,
+          "sessionAndRequestSha256": "8dbd3702ec6951726c83fdffa2bd153206f1103c9e43fbf77721d6bcb13d92a1",
+          "replyMatched": true,
+          "successfulOutcome": true,
+          "receivedAt": "2026-12-20T06:17:04.902Z",
+          "targetMatched": true,
+          "bytes": 73,
+          "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+          "visible": true,
+          "focused": true,
+          "viewerScreenshotSha256": "7cb9f1bc03fd661af8e8d3e78fbdcfbd24c1d8c9630c1710749f86bff000a2e2"
+        },
+        {
+          "action": "Legacy Open With Viewer",
+          "status": "Legacy OpenAction Succeeded",
+          "revision": 1,
+          "sequence": 2,
+          "sessionAndRequestSha256": "1a87e62d2ce7ca7d69de13e9c71aa548027f6dae3aa3418a4a3893244948fa72",
+          "replyMatched": true,
+          "successfulOutcome": true,
+          "receivedAt": "2026-12-20T06:17:05.616Z",
+          "targetMatched": true,
+          "bytes": 73,
+          "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+          "visible": true,
+          "focused": true,
+          "viewerScreenshotSha256": "7cb9f1bc03fd661af8e8d3e78fbdcfbd24c1d8c9630c1710749f86bff000a2e2"
+        },
+        {
+          "action": "Open With Viewer API",
+          "status": "Direct Open API Succeeded",
+          "revision": 2,
+          "sequence": 3,
+          "sessionAndRequestSha256": "993a25937f5176b3eeec6c53e40c94e42c32da3df3d7afad51618e03a6c431df",
+          "replyMatched": true,
+          "successfulOutcome": true,
+          "receivedAt": "2026-12-20T06:17:06.514Z",
+          "targetMatched": true,
+          "bytes": 73,
+          "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+          "visible": true,
+          "focused": true,
+          "viewerScreenshotSha256": "7cb9f1bc03fd661af8e8d3e78fbdcfbd24c1d8c9630c1710749f86bff000a2e2"
+        }
+      ],
+      "launcherQuitNormally": true,
+      "viewerQuitNormally": true,
+      "remainingProcesses": 0,
+      "cleanup": {
+        "at": "2026-12-20T14:17:14+08:00",
+        "processGroupsGone": true,
+        "profileAbsent": true,
+        "viewerRemoved": true,
+        "temporaryApplicationsEntryAbsent": true,
+        "handlersUnchanged": true
+      }
+    },
+    {
+      "command": "owned-open-with-proof",
+      "fixtureSha256": "aacd60cb93eb1784bbc79945645ac3294419a01bc6819933c77ac1a35dadd344",
+      "viewerBundleId": "dev.tockteam.owned-open-with-viewer",
+      "viewerMainSha256": "d5137a1201a337a63260141b7ad5d845994203102a317eb1542f668b701b51e0",
+      "launcherAtOpen": {
+        "screen": [
+          1512,
+          30,
+          1366,
+          1024
+        ],
+        "css": [
+          750,
+          475
+        ],
+        "pixels": [
+          1500,
+          950
+        ],
+        "scale": 2,
+        "ready": true,
+        "visible": true
+      },
+      "launcherCaptures": 14,
+      "viewerCaptures": 2,
+      "viewerReadyHidden": true,
+      "originalSession": true,
+      "extensionProcesses": 1,
+      "rendererErrors": [],
+      "steps": [
+        {
+          "action": "Choose an Application",
+          "status": "Current Action.OpenWith Succeeded",
+          "revision": 2,
+          "sequence": 1,
+          "sessionAndRequestSha256": "f832d1a4d7a2043d36f3d704c142bb3e356efcac6fc1d5d3e53dbdfd68005995",
+          "replyMatched": true,
+          "successfulOutcome": true,
+          "receivedAt": "2026-12-20T06:17:30.190Z",
+          "targetMatched": true,
+          "bytes": 73,
+          "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+          "visible": true,
+          "focused": true,
+          "viewerScreenshotSha256": "7cb9f1bc03fd661af8e8d3e78fbdcfbd24c1d8c9630c1710749f86bff000a2e2",
+          "lookupReplyMatched": true,
+          "matchingApplications": 1
+        },
+        {
+          "action": "Choose an Application (Legacy)",
+          "status": "Legacy OpenWithAction Succeeded",
+          "revision": 6,
+          "sequence": 2,
+          "sessionAndRequestSha256": "efb0fc212ae36aad8eed27def9b468dc42df7b5822b880913a645bb1367ae3b5",
+          "replyMatched": true,
+          "successfulOutcome": true,
+          "receivedAt": "2026-12-20T06:17:31.910Z",
+          "targetMatched": true,
+          "bytes": 73,
+          "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+          "visible": true,
+          "focused": true,
+          "viewerScreenshotSha256": "7cb9f1bc03fd661af8e8d3e78fbdcfbd24c1d8c9630c1710749f86bff000a2e2",
+          "lookupReplyMatched": true,
+          "matchingApplications": 1
+        }
+      ],
+      "nativeDiscovery": {
+        "returnedCount": 1,
+        "viewerBundleCount": 1,
+        "exactViewerPathCount": 1,
+        "tmpAliasViewerPathCount": 0,
+        "matchingViewerDisplayCount": 1,
+        "admittedViewerCount": 1
+      },
+      "temporaryViewerUnregistered": true,
+      "launcherQuitNormally": true,
+      "viewerQuitNormally": true,
+      "remainingProcesses": 0,
+      "cleanup": {
+        "at": "2026-12-20T14:17:41+08:00",
+        "processGroupsGone": true,
+        "profileAbsent": true,
+        "viewerRemoved": true,
+        "temporaryApplicationsEntryAbsent": true,
+        "handlersUnchanged": true
+      }
+    }
+  ],
+  "visualReview": {
+    "route": "app.asar/dist/launcher.html",
+    "theme": "dark",
+    "skin": null,
+    "viewport": [
+      1512,
+      949
+    ],
+    "deviceScaleFactor": 2,
+    "pixels": [
+      3024,
+      1898
+    ],
+    "captures": 26,
+    "viewerCaptures": 5,
+    "distinctFramesInspected": 23,
+    "gallerySha256": "adc0d72d800d86320449fcf3c280ed19ee9eadaa46b4734031e92fcf0fb312cc",
+    "galleryDesktopAndMobilePassed": true,
+    "galleryImages": [
+      {
+        "group": "Named Viewer",
+        "file": "direct-search-result.png",
+        "title": "Show Application Open Proof",
+        "at": "2026-12-20T06:17:03.804Z",
+        "bytes": 465289,
+        "sha256": "c69f353271219617bb6d3223772f996f4338f91029b2cf3155e4cb165ff53bef",
+        "textSha256": "e25ee42ae6c6a7c368cd38ffb52f8195fad588704265cd2c979739bf097513b3",
+        "active": "combobox"
+      },
+      {
+        "group": "Named Viewer",
+        "file": "direct-owned-application-open-ready-dark.png",
+        "title": "File Opening Ready",
+        "at": "2026-12-20T06:17:04.338Z",
+        "bytes": 459939,
+        "sha256": "c132e0a2a464b744c0eaae74cd04c854f02e5b6103cc58b325fbb96ec5df4a75",
+        "textSha256": "8425348ae2cd7a3e3af2fe763562df6a0719109a4f6f4cf27034d50541327eef",
+        "active": "BUTTON"
+      },
+      {
+        "group": "Named Viewer",
+        "file": "direct-menu-1.png",
+        "title": "Open With Viewer",
+        "at": "2026-12-20T06:17:04.672Z",
+        "bytes": 478859,
+        "sha256": "a09e81f72d8a9f1524a7abb9c78014cd3dea960e3784887a0991a18420f7aa9b",
+        "textSha256": "0ad9b0a62b78b012abd945f14b2ac6967737cfa253bbc890bdcd647bd93dc115",
+        "active": "combobox"
+      },
+      {
+        "group": "Named Viewer",
+        "file": "direct-success-1.png",
+        "title": "Current Action.Open Succeeded",
+        "at": "2026-12-20T06:17:05.072Z",
+        "bytes": 463500,
+        "sha256": "610c03ebc4b18e915b19c42bf0a3b64ed79d11004c631f67947d310a2bcb2376",
+        "textSha256": "b11772f1e9b4109a3561fd05aac26c593d67375d138d461280784145cb83389b",
+        "active": "SECTION"
+      },
+      {
+        "group": "Named Viewer",
+        "file": "direct-menu-2.png",
+        "title": "Legacy Open With Viewer",
+        "at": "2026-12-20T06:17:05.540Z",
+        "bytes": 485334,
+        "sha256": "075f46df926d1e66ecae61b0969f648a55d524ac97c7e81263fc3f43f41217d9",
+        "textSha256": "36156a3c8960452fff746d1a5d7a37c357822a2526d5bdb003a4f7f1da532a5d",
+        "active": "combobox"
+      },
+      {
+        "group": "Named Viewer",
+        "file": "direct-success-2.png",
+        "title": "Legacy OpenAction Succeeded",
+        "at": "2026-12-20T06:17:05.964Z",
+        "bytes": 463997,
+        "sha256": "031516dfe1d04b25fdfbaa6fcf62d66283dece72a8b2891e86db0c8be76a30ca",
+        "textSha256": "68883418e4c5c43a1d20161e60fffedd4fb4c8b08c6685035517cfd455808182",
+        "active": "SECTION"
+      },
+      {
+        "group": "Named Viewer",
+        "file": "direct-menu-3.png",
+        "title": "Open With Viewer API",
+        "at": "2026-12-20T06:17:06.439Z",
+        "bytes": 485863,
+        "sha256": "21b69e96b212f71b6f2d3d010fd842af36486b4f802b89865fc07405f7e12e25",
+        "textSha256": "d6d2b7a1f3229ab4877b677b6f882f2f300ee2b6429bd28687d72fdb7e2670c7",
+        "active": "combobox"
+      },
+      {
+        "group": "Named Viewer",
+        "file": "direct-success-3.png",
+        "title": "Direct Open API Succeeded",
+        "at": "2026-12-20T06:17:06.871Z",
+        "bytes": 463168,
+        "sha256": "b4f177d21426245574e484142c4d983027169f1148813ba2746e97c09e179a1e",
+        "textSha256": "49c0d09f6775b2ce835c552677f25b778d43291955ed7cc30c956b44360f2ffa",
+        "active": "SECTION"
+      },
+      {
+        "group": "Named Viewer",
+        "file": "direct-back-to-search.png",
+        "title": "Back to Search",
+        "at": "2026-12-20T06:17:07.838Z",
+        "bytes": 465911,
+        "sha256": "3b6f08c8f0cd4a5a31d546105e110e1b702c40cbc6d77be6d21e17634232b4d6",
+        "textSha256": "e25ee42ae6c6a7c368cd38ffb52f8195fad588704265cd2c979739bf097513b3",
+        "active": "combobox"
+      },
+      {
+        "group": "Open With",
+        "file": "open-with-search-result.png",
+        "title": "Show Open With Proof",
+        "at": "2026-12-20T06:17:28.402Z",
+        "bytes": 460587,
+        "sha256": "984dda490236155d8d3724b5db0f2d27c3eddf5b37ddc1f2a4bd3d8ad9c757e3",
+        "textSha256": "c231a6b39ad17fb2705cd6767946efd6c653e5551c15ebacb3319c5f70385668",
+        "active": "combobox"
+      },
+      {
+        "group": "Open With",
+        "file": "open-with-owned-open-with-ready-dark.png",
+        "title": "Application Chooser Ready",
+        "at": "2026-12-20T06:17:28.936Z",
+        "bytes": 465874,
+        "sha256": "fc73d6a44079f304f6d41896807128280bd87bf43f1b258a73667bb1bc546b7a",
+        "textSha256": "83feff4c5709505ca020f7d5e9f29a23987e1eff15db804f635e7afbdf54d214",
+        "active": "BUTTON"
+      },
+      {
+        "group": "Open With",
+        "file": "open-with-menu-1.png",
+        "title": "Choose an Application",
+        "at": "2026-12-20T06:17:29.270Z",
+        "bytes": 484783,
+        "sha256": "d1e536598a69a95a53791d4e177cf045a6e27e4ca2e231902cf75ae8e5c751a3",
+        "textSha256": "e15005ab74307ac726016742bd4f4ecc428c62c6cdf40887cddb195bb0dbc46b",
+        "active": "combobox"
+      },
+      {
+        "group": "Open With",
+        "file": "open-with-owned-open-with-chooser-dark.png",
+        "title": "TockLauncher File Check",
+        "at": "2026-12-20T06:17:29.584Z",
+        "bytes": 458595,
+        "sha256": "d6437869ae460b44d54892fa9144a72e147f99a8e004886478597c403fbdfbf3",
+        "textSha256": "c3e0d71f5bbe11843e247d609a900e194a5098246a12e2400925547b190a5496",
+        "active": "SECTION"
+      },
+      {
+        "group": "Open With",
+        "file": "open-with-menu-2.png",
+        "title": "Open With TockLauncher File Check",
+        "at": "2026-12-20T06:17:29.918Z",
+        "bytes": 472061,
+        "sha256": "465211218c785b4107f559215c92ccfbe2c32da721d62f340ac6fc2358f7d707",
+        "textSha256": "7a27a2815ce2672c034a38c470053aac1aed6f83c56a3b568d64cfd941c08d42",
+        "active": "combobox"
+      },
+      {
+        "group": "Open With",
+        "file": "open-with-success-1.png",
+        "title": "Current Action.OpenWith Succeeded",
+        "at": "2026-12-20T06:17:30.689Z",
+        "bytes": 469572,
+        "sha256": "57a1ec39cd0f05072570e2dfa76c9eb51eb6954d1e685c5bc1c1153705b0ef6c",
+        "textSha256": "245c1a1286b3ef6dd04d0c31a2b67cdf6940b27e8c05b9f5f4ec360ccf915ab4",
+        "active": "BODY"
+      },
+      {
+        "group": "Open With",
+        "file": "open-with-menu-3.png",
+        "title": "Choose an Application (Legacy)",
+        "at": "2026-12-20T06:17:31.039Z",
+        "bytes": 490093,
+        "sha256": "63402cf439c138bb9d29b2e7e4c53011e86b518be7d5aff7a631443c680e3b4a",
+        "textSha256": "132ef4c24b8eeb7252aabad7a8724873d95eee0ed53eeebb15ed828ce70fa755",
+        "active": "combobox"
+      },
+      {
+        "group": "Open With",
+        "file": "open-with-success-2.png",
+        "title": "Legacy OpenWithAction Succeeded",
+        "at": "2026-12-20T06:17:32.288Z",
+        "bytes": 469764,
+        "sha256": "3abedcb0a58b71ec0f7be2a2a6036246602ef1e82c60fcde868a7dc6e5b7ee36",
+        "textSha256": "877c2833667a62c5fbdeaf66302fc47b3515feda0489f2dfae1aa060bb5662b1",
+        "active": "BODY"
+      },
+      {
+        "group": "Open With",
+        "file": "open-with-back-to-search.png",
+        "title": "Back to Search",
+        "at": "2026-12-20T06:17:33.136Z",
+        "bytes": 461033,
+        "sha256": "08c71d7626b7534bbeddd457fce118c6e12e486cb27f6d8fd9b34bae4cb53cb2",
+        "textSha256": "c231a6b39ad17fb2705cd6767946efd6c653e5551c15ebacb3319c5f70385668",
+        "active": "combobox"
+      }
+    ]
+  },
+  "confirmedFindings": 0,
+  "scopeLimits": {
+    "defaultApplicationTested": false,
+    "unrelatedApplicationsTested": false,
+    "physicalInputUsed": false
+  },
+  "cleanup": {
+    "build": {
+      "at": "2026-12-20T14:18:43+08:00",
+      "rootRemoved": true,
+      "appRemoved": true,
+      "verifiedIdle": true
+    },
+    "installation": {
+      "at": "2026-12-20T14:17:58+08:00",
+      "installationRemoved": true
+    },
+    "handlers": {
+      "at": "2026-12-20T14:17:58+08:00",
+      "handlersUnchanged": true
+    },
+    "galleryTemporaryDirectoryRemoved": true
+  }
+}
