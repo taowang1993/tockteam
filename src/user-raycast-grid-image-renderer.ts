@@ -90,6 +90,23 @@ export function createUserRaycastGridImage(document: Document, props: Record<str
       shownPaint = paint
     }
     const alive = (): boolean => current() && frame.isConnected && version === generation && image.parentElement === frame
+    if (mask && fit === 'contain' && !natural) {
+      // object-fit leaves the gutters inside the element's clip. Size both layers
+      // to the decoded picture instead, so resizing the tile keeps the mask aligned.
+      frame.style.containerType = 'size'
+      frame.style.display = 'block'
+      image.addEventListener('load', () => {
+        if (!alive() || !image.naturalWidth || !image.naturalHeight) return
+        const box = {
+          position: 'absolute', inset: '0', margin: 'auto', maxWidth: '100%', maxHeight: '100%',
+          width: `${100 * image.naturalWidth / image.naturalHeight}cqh`,
+          height: `${100 * image.naturalHeight / image.naturalWidth}cqw`,
+          borderRadius: image.style.borderRadius, clipPath: image.style.clipPath,
+        }
+        Object.assign(image.style, box)
+        if (shownPaint) Object.assign(shownPaint.style, box)
+      }, { once: true })
+    }
     const failed = (): void => {
       if (!alive()) return
       if (!fallback) { try { showFallback() } catch { reportFailure() } }

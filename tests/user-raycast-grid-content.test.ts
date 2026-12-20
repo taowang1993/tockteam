@@ -397,6 +397,40 @@ test('Grid raster artwork fills its content region, respects fit, and keeps capt
 const rasterPNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
 const rasterGIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 
+test('contained masks fit the decoded artwork and its tint, including a replacement with a different shape', async () => {
+  const f = await setup(frame([
+    tile('Portrait', { source: rasterPNG, mask: api.Image.Mask.RoundedRectangle }),
+    tile('Landscape', { source: rasterPNG, fallback: rasterGIF, mask: api.Image.Mask.Circle, tintColor: '#2070cc' }),
+  ], { aspectRatio: '3/2', fit: 'contain' }))
+  try {
+    // JSDOM does not decode images. Supply the dimensions delivered by the browser's load event.
+    const decode = (image: HTMLImageElement, width: number, height: number) => {
+      Object.defineProperties(image, { naturalWidth: { value: width }, naturalHeight: { value: height } })
+      image.dispatchEvent(new f.dom.window.Event('load'))
+    }
+    const [portrait, primary] = f.media.querySelectorAll('img')
+    decode(portrait!, 32, 64)
+    assert.equal(portrait!.style.width, '50cqh', 'the rounded edge starts at the picture, inside the side gutters')
+    assert.equal(portrait!.style.height, '200cqw')
+    assert.equal(portrait!.style.maxHeight, '100%')
+    assert.equal(portrait!.style.borderRadius, '12%')
+    primary!.dispatchEvent(new f.dom.window.Event('error'))
+    const fallback = f.media.querySelectorAll('img')[1]!
+    assert.equal(fallback.src, rasterGIF)
+    decode(fallback, 64, 32)
+    decode(primary!, 32, 32)
+    const paint = f.media.querySelector<HTMLElement>('[data-grid-image-tint]')!
+    for (const layer of [fallback, paint]) {
+      assert.equal(layer.style.width, '200cqh')
+      assert.equal(layer.style.maxWidth, '100%')
+      assert.equal(layer.style.height, '50cqw')
+      assert.equal(layer.style.clipPath, 'circle(closest-side)')
+      assert.equal(layer.style.margin, 'auto')
+    }
+    assert.equal(userRaycastUnhiddenAlert(f.document), null)
+  } finally { f.close() }
+})
+
 test('image artwork follows live application appearance, section fit and disposal without replacing focus', async () => {
   const section = { type: 'raycast-section', props: { title: 'Images', fit: 'fill', inset: 'sm' }, children: [tile('Appearance', { source: { dark: rasterPNG, light: rasterGIF } })] }
   const f = await setup(frame([section], { fit: 'contain' }))
