@@ -17,6 +17,8 @@
 @implementation TestMenu
 // Stop at the boundary where the real target would enqueue a Node callback.
 - (void)invoke:(NSMenuItem *)item {
+  if (![item.representedObject[@"generation"] isEqual:self.snapshot[@"generation"]])
+    @throw [NSException exceptionWithName:@"Dispatch" reason:@"Stale menu action" userInfo:nil];
   [self.calls addObject:item.representedObject[@"eventId"]];
 }
 @end
