@@ -1,0 +1,3809 @@
+{
+  "source": "4f396b9962190783d8cb3321ada589f31d108f91",
+  "sources": {
+    "src/user-raycast-applications.m": "19360c482f438996b97d971c712a2ec3b5f7d02203a45e775611bde752b51bbf",
+    "src/user-raycast-applications.ts": "dd755a17ba68167c430355b692e029ad5023439fe446cd63c4b16f3924c917ed",
+    "tests/user-raycast-remote-images-child.test.ts": "8e46d4f66ee41e12e9d5890df439f87e831dbee413f9779c32579ab8e5ceee25",
+    "src/user-raycast-grid-image-renderer.ts": "61dbd71ddf07c95002915988ab272e5b0f6691e4ef1eed2e4289a202717fba3b",
+    "scripts/raycast-owned-finder-artwork-proof-scene.mjs": "2af7cdc6d49d358bc27183072c6b3626b0253c2a350a4607ebc597c03d405129",
+    "scripts/user-raycast-applications-build.mjs": "b8623acb27351003fc0bd134956e3c2ccddf9de385052ad8a49807c994667fe4"
+  },
+  "helper": "ea1af1c1afc57baa6377d6bb8c7b41addbac16deecf50a4f2808453a6eecdcfa",
+  "commands": 3,
+  "closed": 3,
+  "retired": 3,
+  "slots": 39,
+  "lookups": 6,
+  "http": 0,
+  "sourcesByTheme": {
+    "natural": [
+      "888b6ee1dcaa5d5a15604d99b9a1a8c839dbadba0aac9b0eb5b4ff0795a04a77",
+      "9edd957b42a4cdf2d63194e5a2a1a6b4f6c8aeaf8761bf6864e09a592f24bd76"
+    ],
+    "circle": [
+      "888b6ee1dcaa5d5a15604d99b9a1a8c839dbadba0aac9b0eb5b4ff0795a04a77",
+      "9edd957b42a4cdf2d63194e5a2a1a6b4f6c8aeaf8761bf6864e09a592f24bd76"
+    ],
+    "rounded": [
+      "9edd957b42a4cdf2d63194e5a2a1a6b4f6c8aeaf8761bf6864e09a592f24bd76",
+      "888b6ee1dcaa5d5a15604d99b9a1a8c839dbadba0aac9b0eb5b4ff0795a04a77"
+    ]
+  },
+  "profiles": [
+    "dark/null",
+    "dark/tockteam-skin-ember",
+    "dark/tockteam-skin-jade",
+    "dark/tockteam-skin-navy",
+    "light/null",
+    "light/tockteam-skin-ember",
+    "light/tockteam-skin-jade",
+    "light/tockteam-skin-navy"
+  ],
+  "skin": null,
+  "viewport": {
+    "width": 1512,
+    "height": 949
+  },
+  "scale": 2,
+  "surface": {
+    "height": 475,
+    "width": 750,
+    "left": 381,
+    "top": 237
+  },
+  "browser": "155.0.8059.12",
+  "screenshots": [
+    {
+      "file": "natural-grid-light.png",
+      "title": "Grid · Text File",
+      "route": "grid",
+      "variant": "natural",
+      "state": "sdk-grid-case-natural",
+      "mode": "light",
+      "sha256": "00102db3759187df87f892d18be5d7fde93cdd5db36010bb76fb11dde588d312",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "f21a5655434e8ad565d560c3ccf9acfab44798d655ff23d457f614b4968b9a83",
+      "last": "f21a5655434e8ad565d560c3ccf9acfab44798d655ff23d457f614b4968b9a83",
+      "visits": 18,
+      "controls": [
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ],
+        [
+          81,
+          93,
+          93,
+          30,
+          81,
+          30,
+          21,
+          60,
+          81
+        ],
+        [
+          81,
+          93,
+          93,
+          21,
+          18,
+          33,
+          18,
+          51,
+          81
+        ]
+      ],
+      "changed": [
+        9,
+        8,
+        6
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-grid-dark.png",
+      "title": "Grid · Folder",
+      "route": "grid",
+      "variant": "natural",
+      "state": "sdk-grid-case-natural",
+      "mode": "dark",
+      "sha256": "0fa499c0eef3790a45a94a1e0bc4362683fda1d4774e139f8c0c7a877f95ff73",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "3b7d8aba4371b5faf8a3a24af34582e3a9f9f4d7e307e6255ba8a1d8f82e3aed",
+      "last": "3b7d8aba4371b5faf8a3a24af34582e3a9f9f4d7e307e6255ba8a1d8f82e3aed",
+      "visits": 18,
+      "controls": [
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ],
+        [
+          282,
+          338,
+          307,
+          282,
+          338,
+          307,
+          282,
+          338,
+          307
+        ],
+        [
+          288,
+          339,
+          310,
+          293,
+          339,
+          310,
+          293,
+          339,
+          310
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-grid-filter-light.png",
+      "title": "Grid Filter · Text File",
+      "route": "grid-filter",
+      "variant": "natural",
+      "state": "sdk-grid-filter-case-natural",
+      "mode": "light",
+      "sha256": "e37354b963788e512da79b7095aaaca5a73f421140e1b09e692bd82b7be9702c",
+      "focus": "Search Project Filter",
+      "query": "Mile",
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "1ffcfd33ea6fae062a2e3f644feaa45e42fc63486c037106c3af115f97883160",
+      "last": "1ffcfd33ea6fae062a2e3f644feaa45e42fc63486c037106c3af115f97883160",
+      "visits": 18,
+      "controls": [
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ],
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ],
+        [
+          81,
+          93,
+          93,
+          30,
+          81,
+          30,
+          21,
+          60,
+          81
+        ],
+        [
+          81,
+          93,
+          93,
+          21,
+          18,
+          33,
+          18,
+          51,
+          81
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        8,
+        6
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-grid-filter-dark.png",
+      "title": "Grid Filter · Folder",
+      "route": "grid-filter",
+      "variant": "natural",
+      "state": "sdk-grid-filter-case-natural",
+      "mode": "dark",
+      "sha256": "13886252e3fb1945eb409e219dd9e3909d088a2b47700ab347c5c0c6e9771edd",
+      "focus": "Search Project Filter",
+      "query": "Mile",
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "96ae25a1143abfcfb2eb150911e64e21b0241c669b2a53faf7428800d023480e",
+      "last": "96ae25a1143abfcfb2eb150911e64e21b0241c669b2a53faf7428800d023480e",
+      "visits": 18,
+      "controls": [
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ],
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ],
+        [
+          282,
+          338,
+          307,
+          282,
+          338,
+          307,
+          282,
+          338,
+          307
+        ],
+        [
+          288,
+          339,
+          310,
+          293,
+          339,
+          310,
+          293,
+          339,
+          310
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-grid-empty-light.png",
+      "title": "Empty Grid · Text File",
+      "route": "grid-empty",
+      "variant": "natural",
+      "state": "sdk-grid-empty-case-natural",
+      "mode": "light",
+      "sha256": "1d367b1bfc8a63747c09873b8afde48343c6b50dbb468ca312352f412d01d59a",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "4b199b2c3beeebd45d81a6247e2658ab040da244477340d47e50cbf58f974333",
+      "last": "4b199b2c3beeebd45d81a6247e2658ab040da244477340d47e50cbf58f974333",
+      "visits": 18,
+      "controls": [
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ],
+        [
+          36,
+          22,
+          22,
+          139,
+          31,
+          147,
+          59,
+          51,
+          31
+        ]
+      ],
+      "changed": [
+        9,
+        7
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-grid-empty-dark.png",
+      "title": "Empty Grid · Folder",
+      "route": "grid-empty",
+      "variant": "natural",
+      "state": "sdk-grid-empty-case-natural",
+      "mode": "dark",
+      "sha256": "cb1dfb5657f440713d41f72c6ab20349e5041459179491c58f48fac87974b9dd",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "0614e6472e6ed18e5ef5a2037652103053da5944c0d8102b4d28a584da274dc4",
+      "last": "0614e6472e6ed18e5ef5a2037652103053da5944c0d8102b4d28a584da274dc4",
+      "visits": 18,
+      "controls": [
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ],
+        [
+          306,
+          363,
+          332,
+          306,
+          363,
+          332,
+          306,
+          363,
+          331
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-list-light.png",
+      "title": "List · Text File",
+      "route": "list",
+      "variant": "natural",
+      "state": "sdk-list-case-natural",
+      "mode": "light",
+      "sha256": "02c46594acec3e634f28e187e896e0e64c3840ce317e7ca9e46a577359ee76fe",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "01aaa59dcfc9f3c33528d7bfa43b7f595357515d72a0b428cf493f8507582c1a",
+      "last": "01aaa59dcfc9f3c33528d7bfa43b7f595357515d72a0b428cf493f8507582c1a",
+      "visits": 18,
+      "controls": [
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ],
+        [
+          20,
+          23,
+          21,
+          55,
+          38,
+          25,
+          11,
+          23,
+          38
+        ],
+        [
+          50,
+          60,
+          60,
+          70,
+          51,
+          93,
+          53,
+          33,
+          51
+        ],
+        [
+          39,
+          30,
+          30,
+          159,
+          39,
+          183,
+          36,
+          63,
+          39
+        ]
+      ],
+      "changed": [
+        9,
+        4,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-list-dark.png",
+      "title": "List · Folder",
+      "route": "list",
+      "variant": "natural",
+      "state": "sdk-list-case-natural",
+      "mode": "dark",
+      "sha256": "71a7f15746449d31f1ab3aeeba855a89cd2fd4fd6afa6a138f300e086226c8e1",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "16080551dcd767c48d99aa195749455473f5293b9791cfa185da84ff2043f70d",
+      "last": "16080551dcd767c48d99aa195749455473f5293b9791cfa185da84ff2043f70d",
+      "visits": 18,
+      "controls": [
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ],
+        [
+          275,
+          335,
+          305,
+          275,
+          335,
+          305,
+          275,
+          335,
+          305
+        ],
+        [
+          269,
+          330,
+          300,
+          269,
+          330,
+          300,
+          269,
+          330,
+          300
+        ],
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-list-filter-light.png",
+      "title": "List Filter · Text File",
+      "route": "list-filter",
+      "variant": "natural",
+      "state": "sdk-list-filter-case-natural",
+      "mode": "light",
+      "sha256": "260290c173c538753bfa156f9e8655eead2025fbf992da96c6a330eee105a56d",
+      "focus": "Search Project Filter",
+      "query": "Mile",
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "0af5a6ded6d45b61190907c707905fd5bf733bad592a30809eee63d471764faf",
+      "last": "0af5a6ded6d45b61190907c707905fd5bf733bad592a30809eee63d471764faf",
+      "visits": 18,
+      "controls": [
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ],
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ],
+        [
+          20,
+          23,
+          21,
+          55,
+          38,
+          25,
+          11,
+          23,
+          38
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        4
+      ],
+      "covered": 2
+    },
+    {
+      "file": "natural-list-filter-dark.png",
+      "title": "List Filter · Folder",
+      "route": "list-filter",
+      "variant": "natural",
+      "state": "sdk-list-filter-case-natural",
+      "mode": "dark",
+      "sha256": "2e5d062d0dede7a1cae4608727cbc4e89502eb2300c3351f671ae6780545a68f",
+      "focus": "Search Project Filter",
+      "query": "Mile",
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "f08a00dddf3b1561e0f3993f1007206d23524706c5c4d606af94dc9f28a7d44e",
+      "last": "f08a00dddf3b1561e0f3993f1007206d23524706c5c4d606af94dc9f28a7d44e",
+      "visits": 18,
+      "controls": [
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ],
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ],
+        [
+          275,
+          335,
+          305,
+          275,
+          335,
+          305,
+          275,
+          335,
+          305
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 2
+    },
+    {
+      "file": "natural-list-empty-light.png",
+      "title": "Empty List · Text File",
+      "route": "list-empty",
+      "variant": "natural",
+      "state": "sdk-list-empty-case-natural",
+      "mode": "light",
+      "sha256": "8c390cb4e9a23da62ff9821cde7ac35dafd1a812f8863935330840e28be8be79",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "4b199b2c3beeebd45d81a6247e2658ab040da244477340d47e50cbf58f974333",
+      "last": "4b199b2c3beeebd45d81a6247e2658ab040da244477340d47e50cbf58f974333",
+      "visits": 18,
+      "controls": [
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ],
+        [
+          36,
+          22,
+          22,
+          139,
+          31,
+          147,
+          59,
+          51,
+          31
+        ]
+      ],
+      "changed": [
+        9,
+        7
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-list-empty-dark.png",
+      "title": "Empty List · Folder",
+      "route": "list-empty",
+      "variant": "natural",
+      "state": "sdk-list-empty-case-natural",
+      "mode": "dark",
+      "sha256": "30354898e65cbfca4ef2ca9a3dd6241cf64b59f10fe3bfbc6d671984dbe159b8",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "0614e6472e6ed18e5ef5a2037652103053da5944c0d8102b4d28a584da274dc4",
+      "last": "0614e6472e6ed18e5ef5a2037652103053da5944c0d8102b4d28a584da274dc4",
+      "visits": 18,
+      "controls": [
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ],
+        [
+          306,
+          363,
+          332,
+          306,
+          363,
+          332,
+          306,
+          363,
+          331
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-actions-light.png",
+      "title": "Action Panel · Text File",
+      "route": "actions",
+      "variant": "natural",
+      "state": "sdk-actions-case-natural",
+      "mode": "light",
+      "sha256": "4f2370ad65f38e48e622dc9e55d4619886d7510e751dbb5d5d3f3135d4bcdeee",
+      "focus": "Search Actions",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "7ab17dac763d69c62d19e4581819580b43b35faf1a1762e597c7ad8883431eea",
+      "last": "7ab17dac763d69c62d19e4581819580b43b35faf1a1762e597c7ad8883431eea",
+      "visits": 18,
+      "controls": [
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ],
+        [
+          20,
+          23,
+          21,
+          55,
+          38,
+          25,
+          11,
+          23,
+          38
+        ],
+        [
+          50,
+          60,
+          60,
+          70,
+          51,
+          93,
+          53,
+          33,
+          51
+        ],
+        [
+          39,
+          30,
+          30,
+          159,
+          39,
+          183,
+          36,
+          63,
+          39
+        ],
+        [
+          17,
+          20,
+          25,
+          46,
+          38,
+          15,
+          11,
+          23,
+          38
+        ]
+      ],
+      "changed": [
+        9,
+        4,
+        9,
+        9,
+        4
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-actions-dark.png",
+      "title": "Action Panel · Folder",
+      "route": "actions",
+      "variant": "natural",
+      "state": "sdk-actions-case-natural",
+      "mode": "dark",
+      "sha256": "19b44a59888b1f55618bc1e9df14af8b44bf55229029bdd577488e9cf51c5c86",
+      "focus": "Search Actions",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "2f70cf152648b0220d32f1c7bac87357a32ef26a072e758dc5110963f6f92a5b",
+      "last": "2f70cf152648b0220d32f1c7bac87357a32ef26a072e758dc5110963f6f92a5b",
+      "visits": 18,
+      "controls": [
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ],
+        [
+          275,
+          335,
+          305,
+          275,
+          335,
+          305,
+          275,
+          335,
+          305
+        ],
+        [
+          269,
+          330,
+          300,
+          269,
+          330,
+          300,
+          269,
+          330,
+          300
+        ],
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ],
+        [
+          273,
+          335,
+          305,
+          273,
+          335,
+          305,
+          273,
+          335,
+          305
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-detail-light.png",
+      "title": "Detail Metadata · Text File",
+      "route": "detail",
+      "variant": "natural",
+      "state": "sdk-detail-case-natural",
+      "mode": "light",
+      "sha256": "50a21dcaa550da27073b835751825b787c3d825456ab9aae6efe171c896ef51b",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "611b9905227805fdcc39b73a14ec02686b4e622b8f802fe881973a5261942e54",
+      "last": "611b9905227805fdcc39b73a14ec02686b4e622b8f802fe881973a5261942e54",
+      "visits": 18,
+      "controls": [
+        [
+          39,
+          28,
+          28,
+          159,
+          37,
+          181,
+          36,
+          61,
+          37
+        ],
+        [
+          34,
+          24,
+          24,
+          153,
+          33,
+          177,
+          30,
+          57,
+          33
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-detail-dark.png",
+      "title": "Detail Metadata · Folder",
+      "route": "detail",
+      "variant": "natural",
+      "state": "sdk-detail-case-natural",
+      "mode": "dark",
+      "sha256": "e729b3a0087c477d324c41dd0e9a1f458a3b594979e71462cce99b5117f33026",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "5e8b8e7ab1d20f286646e247d8d7cf53d769f9ca5e08ce6c8e00f5c08781d306",
+      "last": "5e8b8e7ab1d20f286646e247d8d7cf53d769f9ca5e08ce6c8e00f5c08781d306",
+      "visits": 18,
+      "controls": [
+        [
+          302,
+          363,
+          333,
+          302,
+          363,
+          333,
+          302,
+          363,
+          333
+        ],
+        [
+          300,
+          361,
+          331,
+          299,
+          361,
+          331,
+          299,
+          361,
+          331
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-dropdown-light.png",
+      "title": "Dropdown · Text File",
+      "route": "dropdown",
+      "variant": "natural",
+      "state": "sdk-dropdown-case-natural",
+      "mode": "light",
+      "sha256": "1dc20a7f9944674021ed98f1b4f63f86ed5e26c0208188339072c107f460f993",
+      "focus": "Project",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "01fe3fa94df2bcb722fac51cd8c9824dcbda771ea0f56071bcc76411b8be70bb",
+      "last": "01fe3fa94df2bcb722fac51cd8c9824dcbda771ea0f56071bcc76411b8be70bb",
+      "visits": 18,
+      "controls": [
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ],
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ],
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-dropdown-dark.png",
+      "title": "Dropdown · Folder",
+      "route": "dropdown",
+      "variant": "natural",
+      "state": "sdk-dropdown-case-natural",
+      "mode": "dark",
+      "sha256": "0db3953a8aae82152e342e255fc322971dce9f1508ddc7cf467d15214420d22a",
+      "focus": "Project",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "cc95cba3fb1f4496904a8048fceced6171db0cd27cc695e276c461ca728d531b",
+      "last": "cc95cba3fb1f4496904a8048fceced6171db0cd27cc695e276c461ca728d531b",
+      "visits": 18,
+      "controls": [
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ],
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ],
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-labels-light.png",
+      "title": "Tag Picker · Text File",
+      "route": "labels",
+      "variant": "natural",
+      "state": "sdk-labels-case-natural",
+      "mode": "light",
+      "sha256": "e455021e5aa623c492f89b1158c46878087f0a11d881cf550fb5b8341ca6a793",
+      "focus": "Labels",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "01fe3fa94df2bcb722fac51cd8c9824dcbda771ea0f56071bcc76411b8be70bb",
+      "last": "01fe3fa94df2bcb722fac51cd8c9824dcbda771ea0f56071bcc76411b8be70bb",
+      "visits": 18,
+      "controls": [
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ],
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ],
+        [
+          81,
+          72,
+          105,
+          126,
+          42,
+          93,
+          66,
+          63,
+          42
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "natural-labels-dark.png",
+      "title": "Tag Picker · Folder",
+      "route": "labels",
+      "variant": "natural",
+      "state": "sdk-labels-case-natural",
+      "mode": "dark",
+      "sha256": "9fbb0e8afc9a41a0ccb9519caf0418b1011a74a0263182e54a47956ab09f1b7a",
+      "focus": "Labels",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "cc95cba3fb1f4496904a8048fceced6171db0cd27cc695e276c461ca728d531b",
+      "last": "cc95cba3fb1f4496904a8048fceced6171db0cd27cc695e276c461ca728d531b",
+      "visits": 18,
+      "controls": [
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ],
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ],
+        [
+          303,
+          365,
+          335,
+          303,
+          365,
+          335,
+          303,
+          365,
+          335
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-grid-light.png",
+      "title": "Grid · Text File",
+      "route": "grid",
+      "variant": "circle",
+      "state": "sdk-grid-case-circle",
+      "mode": "light",
+      "sha256": "110f10bfa62a7972c0248c32242e1e4878fc1123653fa44118364ebf34684f1f",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "7f5e2fbf8e691ab729dd334d77be9c7dc77ad6f66eb98472d75f4c8197e25ed3",
+      "last": "7f5e2fbf8e691ab729dd334d77be9c7dc77ad6f66eb98472d75f4c8197e25ed3",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ],
+        [
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          236,
+          330,
+          330
+        ],
+        [
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          227,
+          330,
+          330
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-grid-dark.png",
+      "title": "Grid · Folder",
+      "route": "grid",
+      "variant": "circle",
+      "state": "sdk-grid-case-circle",
+      "mode": "dark",
+      "sha256": "bec522c10111a0bc41df045c69ca2ff71aa219858129dfb2f997c3f6055d0621",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "3fa507e999d92bffad7043359b6bc06b6103a0c8ab6c0d595303b152f39fec6e",
+      "last": "3fa507e999d92bffad7043359b6bc06b6103a0c8ab6c0d595303b152f39fec6e",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          517
+        ],
+        [
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          517
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-grid-filter-light.png",
+      "title": "Grid Filter · Text File",
+      "route": "grid-filter",
+      "variant": "circle",
+      "state": "sdk-grid-filter-case-circle",
+      "mode": "light",
+      "sha256": "b09a102267967ddb08b95d6940a396e8162de001a8c3f38b80c364b42305de83",
+      "focus": "Search Project Filter",
+      "query": "Mile",
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "7c286d4ea6d97464a3788a2252d9492764fa4845304302b00a10e4fd2eddc2e5",
+      "last": "7c286d4ea6d97464a3788a2252d9492764fa4845304302b00a10e4fd2eddc2e5",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ],
+        [
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          236,
+          330,
+          330
+        ],
+        [
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          227,
+          330,
+          330
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-grid-filter-dark.png",
+      "title": "Grid Filter · Folder",
+      "route": "grid-filter",
+      "variant": "circle",
+      "state": "sdk-grid-filter-case-circle",
+      "mode": "dark",
+      "sha256": "629bdc3e510f307d567477fcbc8ace77ba91f236d953725b7471febd85eeff15",
+      "focus": "Search Project Filter",
+      "query": "Mile",
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "f47b6c3b7e0a7cd4f6fc8c7f4026c0ef244b57e62e37a0994ee29bc7b6312f9d",
+      "last": "f47b6c3b7e0a7cd4f6fc8c7f4026c0ef244b57e62e37a0994ee29bc7b6312f9d",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          517
+        ],
+        [
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          517
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-grid-empty-light.png",
+      "title": "Empty Grid · Text File",
+      "route": "grid-empty",
+      "variant": "circle",
+      "state": "sdk-grid-empty-case-circle",
+      "mode": "light",
+      "sha256": "1bdcf67fd7260a08b6d02877a79cdfd558b2b62991328a8cdcc6a3b8d6fda43d",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "6bbd8402a2f770752bb619cbcf489e76c0def638fe5a47900f6ab19f841c0c77",
+      "last": "6bbd8402a2f770752bb619cbcf489e76c0def638fe5a47900f6ab19f841c0c77",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ],
+        [
+          447,
+          445,
+          445,
+          445,
+          442,
+          444,
+          308,
+          441,
+          442
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-grid-empty-dark.png",
+      "title": "Empty Grid · Folder",
+      "route": "grid-empty",
+      "variant": "circle",
+      "state": "sdk-grid-empty-case-circle",
+      "mode": "dark",
+      "sha256": "08814386ec3cce55ba4148a0071b4f9894cc12a21a61e3f1279dfa30fe2502b1",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "11fddfd39e3426293a1542274f88cfde72016b2c046a3dd1cf9f9e48cc12a1b2",
+      "last": "11fddfd39e3426293a1542274f88cfde72016b2c046a3dd1cf9f9e48cc12a1b2",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          598,
+          600,
+          600,
+          600,
+          600,
+          598,
+          600,
+          598,
+          597
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-list-light.png",
+      "title": "List · Text File",
+      "route": "list",
+      "variant": "circle",
+      "state": "sdk-list-case-circle",
+      "mode": "light",
+      "sha256": "11d067f2098daba1eb854882d449aca92fe2c77cc79c8a10744006b58dd7c376",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "3cd724069fad8aaebd40ebd36b83d75e1baf9ff85c65a2a6a66849ba6f424b89",
+      "last": "3cd724069fad8aaebd40ebd36b83d75e1baf9ff85c65a2a6a66849ba6f424b89",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ],
+        [
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          269,
+          373,
+          373
+        ],
+        [
+          364,
+          363,
+          363,
+          364,
+          363,
+          363,
+          364,
+          363,
+          363
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-list-dark.png",
+      "title": "List · Folder",
+      "route": "list",
+      "variant": "circle",
+      "state": "sdk-list-case-circle",
+      "mode": "dark",
+      "sha256": "876e7fc7151f0bbd77e9ad5ef48e9aa7ed54f2efddd566a04bc5b905c976d991",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "2766f1b66c6a1b17964bf025ea773239ebcddb68b41e2ef3dd60ab65077fcb8e",
+      "last": "2766f1b66c6a1b17964bf025ea773239ebcddb68b41e2ef3dd60ab65077fcb8e",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          536
+        ],
+        [
+          528,
+          527,
+          527,
+          528,
+          527,
+          527,
+          528,
+          527,
+          527
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-list-filter-light.png",
+      "title": "List Filter · Text File",
+      "route": "list-filter",
+      "variant": "circle",
+      "state": "sdk-list-filter-case-circle",
+      "mode": "light",
+      "sha256": "58fdc1452a49a96e3b15022276edb94b489b90417b3ec03b22bb1782a11d68cc",
+      "focus": "Search Project Filter",
+      "query": "Mile",
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "87a31a5afdcfd7fe5917ac27804c4a37aa07c37d36eb8ed75957bde4c21f38be",
+      "last": "87a31a5afdcfd7fe5917ac27804c4a37aa07c37d36eb8ed75957bde4c21f38be",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ],
+        [
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          269,
+          373,
+          373
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 2
+    },
+    {
+      "file": "circle-list-filter-dark.png",
+      "title": "List Filter · Folder",
+      "route": "list-filter",
+      "variant": "circle",
+      "state": "sdk-list-filter-case-circle",
+      "mode": "dark",
+      "sha256": "2e28a12187b7a8ee195e8c323254b45436f1b50f540b4c9cdd1972a95aa2995c",
+      "focus": "Search Project Filter",
+      "query": "Mile",
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "80ead64a2dd4c6e2fed8de1dbe2f62ff403a58a5f87dde8efb2b3fd491efc735",
+      "last": "80ead64a2dd4c6e2fed8de1dbe2f62ff403a58a5f87dde8efb2b3fd491efc735",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          536
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 2
+    },
+    {
+      "file": "circle-list-empty-light.png",
+      "title": "Empty List · Text File",
+      "route": "list-empty",
+      "variant": "circle",
+      "state": "sdk-list-empty-case-circle",
+      "mode": "light",
+      "sha256": "6702fe9f7943588ee3641d0aa30bd2edec0923a51e178cf709914184fe3e7465",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "6bbd8402a2f770752bb619cbcf489e76c0def638fe5a47900f6ab19f841c0c77",
+      "last": "6bbd8402a2f770752bb619cbcf489e76c0def638fe5a47900f6ab19f841c0c77",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ],
+        [
+          447,
+          445,
+          445,
+          445,
+          442,
+          444,
+          308,
+          441,
+          442
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-list-empty-dark.png",
+      "title": "Empty List · Folder",
+      "route": "list-empty",
+      "variant": "circle",
+      "state": "sdk-list-empty-case-circle",
+      "mode": "dark",
+      "sha256": "67a2f824cd6bc28df4baa1c77542c9372ca62440ac668d5abb3d67b2c2cb9578",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "11fddfd39e3426293a1542274f88cfde72016b2c046a3dd1cf9f9e48cc12a1b2",
+      "last": "11fddfd39e3426293a1542274f88cfde72016b2c046a3dd1cf9f9e48cc12a1b2",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          598,
+          600,
+          600,
+          600,
+          600,
+          598,
+          600,
+          598,
+          597
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-actions-light.png",
+      "title": "Action Panel · Text File",
+      "route": "actions",
+      "variant": "circle",
+      "state": "sdk-actions-case-circle",
+      "mode": "light",
+      "sha256": "ca97550bfaa63467857a2b9199c1ddc34469c413624b8a9a2c9ee4c9193095ca",
+      "focus": "Search Actions",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "a808f17a949434c3d0af1de21a45f0e17242955648fa02c0f0f475f511f91b36",
+      "last": "a808f17a949434c3d0af1de21a45f0e17242955648fa02c0f0f475f511f91b36",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ],
+        [
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          269,
+          373,
+          373
+        ],
+        [
+          364,
+          363,
+          363,
+          364,
+          363,
+          363,
+          364,
+          363,
+          363
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          256,
+          373,
+          373
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-actions-dark.png",
+      "title": "Action Panel · Folder",
+      "route": "actions",
+      "variant": "circle",
+      "state": "sdk-actions-case-circle",
+      "mode": "dark",
+      "sha256": "69e72147bd8adfb6d8c93dd7e2b137d33fbd27b3e835d5bb7f49efff00c6c455",
+      "focus": "Search Actions",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "a88975aa4887decf369d2eda5995b8fc94714f053e4b3f8833e4f68a4fea68d7",
+      "last": "a88975aa4887decf369d2eda5995b8fc94714f053e4b3f8833e4f68a4fea68d7",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          536
+        ],
+        [
+          528,
+          527,
+          527,
+          528,
+          527,
+          527,
+          528,
+          527,
+          527
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          536
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-detail-light.png",
+      "title": "Detail Metadata · Text File",
+      "route": "detail",
+      "variant": "circle",
+      "state": "sdk-detail-case-circle",
+      "mode": "light",
+      "sha256": "6cea6fd3c3f6bdacd4d0907b207e2dcad373659f71fdecd7a13281790e236918",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "7488d792ae420ca9892077669b1b38f35a141a2d837c6df8740ba7f85f1250ba",
+      "last": "7488d792ae420ca9892077669b1b38f35a141a2d837c6df8740ba7f85f1250ba",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          451,
+          451,
+          453,
+          451,
+          451,
+          453,
+          451,
+          451
+        ],
+        [
+          448,
+          447,
+          447,
+          447,
+          447,
+          447,
+          447,
+          447,
+          447
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-detail-dark.png",
+      "title": "Detail Metadata · Folder",
+      "route": "detail",
+      "variant": "circle",
+      "state": "sdk-detail-case-circle",
+      "mode": "dark",
+      "sha256": "bade4fab60bb2f57775512c01332630f2ad59646700ea64b98eb6ebf44b88a63",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "53133888b5e517de29198549a5729f7801c48cc1bbb9beb63bb8d0d5160ea0d3",
+      "last": "53133888b5e517de29198549a5729f7801c48cc1bbb9beb63bb8d0d5160ea0d3",
+      "visits": 18,
+      "controls": [
+        [
+          601,
+          600,
+          600,
+          601,
+          600,
+          600,
+          601,
+          600,
+          600
+        ],
+        [
+          597,
+          598,
+          598,
+          598,
+          598,
+          598,
+          598,
+          598,
+          598
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-dropdown-light.png",
+      "title": "Dropdown · Text File",
+      "route": "dropdown",
+      "variant": "circle",
+      "state": "sdk-dropdown-case-circle",
+      "mode": "light",
+      "sha256": "3404b572356a9fad1638c9013cbeaaa63df0badf2fa7eef8784edb6d91bebaad",
+      "focus": "Project",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "94a82761fa2049ff9148436e79040e130f8348a3a12a329bcbd1bee2bdff567b",
+      "last": "94a82761fa2049ff9148436e79040e130f8348a3a12a329bcbd1bee2bdff567b",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-dropdown-dark.png",
+      "title": "Dropdown · Folder",
+      "route": "dropdown",
+      "variant": "circle",
+      "state": "sdk-dropdown-case-circle",
+      "mode": "dark",
+      "sha256": "f8b14b3278405e2b47b219412a0b3e7dfd18e365c30f8a218c81239bc56bb589",
+      "focus": "Project",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "af673ee9c7d90927991932f2a3d475e7da379935ebc7999a5948032d9826f4cd",
+      "last": "af673ee9c7d90927991932f2a3d475e7da379935ebc7999a5948032d9826f4cd",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-labels-light.png",
+      "title": "Tag Picker · Text File",
+      "route": "labels",
+      "variant": "circle",
+      "state": "sdk-labels-case-circle",
+      "mode": "light",
+      "sha256": "cfd954e8ae71b59d4b05c5b07d441765f0e229b75174605d5849d54f122b1cfc",
+      "focus": "Labels",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "94a82761fa2049ff9148436e79040e130f8348a3a12a329bcbd1bee2bdff567b",
+      "last": "94a82761fa2049ff9148436e79040e130f8348a3a12a329bcbd1bee2bdff567b",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          311,
+          453,
+          453
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "circle-labels-dark.png",
+      "title": "Tag Picker · Folder",
+      "route": "labels",
+      "variant": "circle",
+      "state": "sdk-labels-case-circle",
+      "mode": "dark",
+      "sha256": "5e06e7f038e028305e24716fd5ff11048179dba1dc74e463e59f295ab1b8f580",
+      "focus": "Labels",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "af673ee9c7d90927991932f2a3d475e7da379935ebc7999a5948032d9826f4cd",
+      "last": "af673ee9c7d90927991932f2a3d475e7da379935ebc7999a5948032d9826f4cd",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-grid-light.png",
+      "title": "Grid · Folder",
+      "route": "grid",
+      "variant": "rounded",
+      "state": "sdk-grid-case-rounded",
+      "mode": "light",
+      "sha256": "e5b22476f4f29e78a74d174c764bf1ead199e8b874be45bf0f9972caeea6e52a",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "f3025644861b4dcb1fce721d01d0aa5aad68a76bded9f233206ebdd80fa5e4c6",
+      "last": "f3025644861b4dcb1fce721d01d0aa5aad68a76bded9f233206ebdd80fa5e4c6",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          330
+        ],
+        [
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          330
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-grid-dark.png",
+      "title": "Grid · Text File",
+      "route": "grid",
+      "variant": "rounded",
+      "state": "sdk-grid-case-rounded",
+      "mode": "dark",
+      "sha256": "c83c8650858d4f289f33c3dc3c0ac23dcb06dd16db9cf3f74bbd7ee250b785c9",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "853267c02cc8668b5fb4ab95c9324d71215ca5a0ed4100a3eae3051f65cd159c",
+      "last": "853267c02cc8668b5fb4ab95c9324d71215ca5a0ed4100a3eae3051f65cd159c",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ],
+        [
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          369,
+          517,
+          517
+        ],
+        [
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          356,
+          517,
+          517
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-grid-filter-light.png",
+      "title": "Grid Filter · Folder",
+      "route": "grid-filter",
+      "variant": "rounded",
+      "state": "sdk-grid-filter-case-rounded",
+      "mode": "light",
+      "sha256": "91acc5d64a6e782f3af03bfb793810372ff71094d4a8d30fa57ee34cd2ed0f23",
+      "focus": "Search Project Filter",
+      "query": "Mile",
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "a101020cef95d9aad560057de43a28d6ff7a48ce0365390f413246c596859d8e",
+      "last": "a101020cef95d9aad560057de43a28d6ff7a48ce0365390f413246c596859d8e",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          330
+        ],
+        [
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          330,
+          330
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-grid-filter-dark.png",
+      "title": "Grid Filter · Text File",
+      "route": "grid-filter",
+      "variant": "rounded",
+      "state": "sdk-grid-filter-case-rounded",
+      "mode": "dark",
+      "sha256": "d1daf495096576fd2c920a5b7127dea6d22b611f95f73a069d24ef42eef20c55",
+      "focus": "Search Project Filter",
+      "query": "Mile",
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "0693f8693b484fa4a0dcb8fe61c9cd8df6a6daf8261db56dbf80cdcd288f5aba",
+      "last": "0693f8693b484fa4a0dcb8fe61c9cd8df6a6daf8261db56dbf80cdcd288f5aba",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ],
+        [
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          369,
+          517,
+          517
+        ],
+        [
+          517,
+          517,
+          517,
+          517,
+          517,
+          517,
+          356,
+          517,
+          517
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-grid-empty-light.png",
+      "title": "Empty Grid · Folder",
+      "route": "grid-empty",
+      "variant": "rounded",
+      "state": "sdk-grid-empty-case-rounded",
+      "mode": "light",
+      "sha256": "7b560f4bb5413870b7b0d53d7a9ca010b83c8026a3f7b5cad5f4cff2863fb9bc",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "596bc8b9f13f0d8fa343ec3900f37642fb1fae58345de326ff9323ec259f231b",
+      "last": "596bc8b9f13f0d8fa343ec3900f37642fb1fae58345de326ff9323ec259f231b",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          447,
+          445,
+          445,
+          445,
+          442,
+          444,
+          442,
+          441,
+          442
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-grid-empty-dark.png",
+      "title": "Empty Grid · Text File",
+      "route": "grid-empty",
+      "variant": "rounded",
+      "state": "sdk-grid-empty-case-rounded",
+      "mode": "dark",
+      "sha256": "f4f03f0d9e0ab3713ab56beca582d4292d912bceed744675cf14f7c9e7f9f16d",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "b7c30913d7a4f76829e9311e3476f7d59ccb532b056a025ef169de1bf39b90d5",
+      "last": "b7c30913d7a4f76829e9311e3476f7d59ccb532b056a025ef169de1bf39b90d5",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ],
+        [
+          598,
+          600,
+          600,
+          600,
+          600,
+          598,
+          415,
+          598,
+          597
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-list-light.png",
+      "title": "List · Folder",
+      "route": "list",
+      "variant": "rounded",
+      "state": "sdk-list-case-rounded",
+      "mode": "light",
+      "sha256": "d5eb0cdc9445039f8ce97036d81911c076bfcf8fc5f38bdef6a76e8b5e84beaf",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "e493b781a45f1ed38fc492ca61ae815c708dbb9767c9b1cb7fec12dd9ad38847",
+      "last": "e493b781a45f1ed38fc492ca61ae815c708dbb9767c9b1cb7fec12dd9ad38847",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          373
+        ],
+        [
+          364,
+          363,
+          363,
+          364,
+          363,
+          363,
+          364,
+          363,
+          363
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-list-dark.png",
+      "title": "List · Text File",
+      "route": "list",
+      "variant": "rounded",
+      "state": "sdk-list-case-rounded",
+      "mode": "dark",
+      "sha256": "a15f333953186783d16e9173609a3d04ffb668ddfb671967b3dea95bee1aa305",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "15900704e04a2562f61572ea8511fabd4aa210a56de750d633414375ebcbc3d2",
+      "last": "15900704e04a2562f61572ea8511fabd4aa210a56de750d633414375ebcbc3d2",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ],
+        [
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          388,
+          536,
+          536
+        ],
+        [
+          528,
+          527,
+          527,
+          528,
+          527,
+          527,
+          528,
+          527,
+          527
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-list-filter-light.png",
+      "title": "List Filter · Folder",
+      "route": "list-filter",
+      "variant": "rounded",
+      "state": "sdk-list-filter-case-rounded",
+      "mode": "light",
+      "sha256": "59162fd712e2f418bd54fdd2ba089a3b34ae8934fe609080ef23c911cb2e4b14",
+      "focus": "Search Project Filter",
+      "query": "Mile",
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "ff6d43cfa0e31244f927244d26b87b89d4ed85cbbfd580ec1fd95fa8d2990b15",
+      "last": "ff6d43cfa0e31244f927244d26b87b89d4ed85cbbfd580ec1fd95fa8d2990b15",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          373
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 2
+    },
+    {
+      "file": "rounded-list-filter-dark.png",
+      "title": "List Filter · Text File",
+      "route": "list-filter",
+      "variant": "rounded",
+      "state": "sdk-list-filter-case-rounded",
+      "mode": "dark",
+      "sha256": "d602081a3c3324819e40d3d0ac755614ca308af78defaca9e4f088af8e9b2d88",
+      "focus": "Search Project Filter",
+      "query": "Mile",
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "523937546a1828abef6c18120f1351ff27f1c5f4ee46d8564c5ce49e49438b1a",
+      "last": "523937546a1828abef6c18120f1351ff27f1c5f4ee46d8564c5ce49e49438b1a",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ],
+        [
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          388,
+          536,
+          536
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 2
+    },
+    {
+      "file": "rounded-list-empty-light.png",
+      "title": "Empty List · Folder",
+      "route": "list-empty",
+      "variant": "rounded",
+      "state": "sdk-list-empty-case-rounded",
+      "mode": "light",
+      "sha256": "c3a36a84e338352fd7197ba4d7b2ed037144655722ea965597f5b0ae5c3c96af",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "596bc8b9f13f0d8fa343ec3900f37642fb1fae58345de326ff9323ec259f231b",
+      "last": "596bc8b9f13f0d8fa343ec3900f37642fb1fae58345de326ff9323ec259f231b",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          447,
+          445,
+          445,
+          445,
+          442,
+          444,
+          442,
+          441,
+          442
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-list-empty-dark.png",
+      "title": "Empty List · Text File",
+      "route": "list-empty",
+      "variant": "rounded",
+      "state": "sdk-list-empty-case-rounded",
+      "mode": "dark",
+      "sha256": "129a897f8221ecb8209fd630f0ec887c7002b9516d4f1ffe76341229630690e5",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "b7c30913d7a4f76829e9311e3476f7d59ccb532b056a025ef169de1bf39b90d5",
+      "last": "b7c30913d7a4f76829e9311e3476f7d59ccb532b056a025ef169de1bf39b90d5",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ],
+        [
+          598,
+          600,
+          600,
+          600,
+          600,
+          598,
+          415,
+          598,
+          597
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-actions-light.png",
+      "title": "Action Panel · Folder",
+      "route": "actions",
+      "variant": "rounded",
+      "state": "sdk-actions-case-rounded",
+      "mode": "light",
+      "sha256": "bec701224be9cb3c2906a296f30ce99909bd4570ab54422475957dafd89f62ed",
+      "focus": "Search Actions",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "4dbc6f57795eae47d4c48c3d292bca2f3c2b8d108aaafd295907e1400e04bf8f",
+      "last": "4dbc6f57795eae47d4c48c3d292bca2f3c2b8d108aaafd295907e1400e04bf8f",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          373
+        ],
+        [
+          364,
+          363,
+          363,
+          364,
+          363,
+          363,
+          364,
+          363,
+          363
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          373,
+          373
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-actions-dark.png",
+      "title": "Action Panel · Text File",
+      "route": "actions",
+      "variant": "rounded",
+      "state": "sdk-actions-case-rounded",
+      "mode": "dark",
+      "sha256": "517eb77f46782d7c6dfc5a84728d38ec1836accb4b6b7ca67167fdee70078305",
+      "focus": "Search Actions",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "872f274310678fff1b74ab081b9232fa971fb82d750853d27d73b53ae12aa2cc",
+      "last": "872f274310678fff1b74ab081b9232fa971fb82d750853d27d73b53ae12aa2cc",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ],
+        [
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          388,
+          536,
+          536
+        ],
+        [
+          528,
+          527,
+          527,
+          528,
+          527,
+          527,
+          528,
+          527,
+          527
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          604
+        ],
+        [
+          536,
+          536,
+          536,
+          536,
+          536,
+          536,
+          367,
+          536,
+          536
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-detail-light.png",
+      "title": "Detail Metadata · Folder",
+      "route": "detail",
+      "variant": "rounded",
+      "state": "sdk-detail-case-rounded",
+      "mode": "light",
+      "sha256": "093c84763256a2ab5dd6241643036b120c878a98bf7a64155327f205b86f9cb0",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "7def70f897aa28982bd10ce8f1e7f63acbcda148613c95261da6820450dd0701",
+      "last": "7def70f897aa28982bd10ce8f1e7f63acbcda148613c95261da6820450dd0701",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          451,
+          451,
+          453,
+          451,
+          451,
+          453,
+          451,
+          451
+        ],
+        [
+          448,
+          447,
+          447,
+          447,
+          447,
+          447,
+          447,
+          447,
+          447
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-detail-dark.png",
+      "title": "Detail Metadata · Text File",
+      "route": "detail",
+      "variant": "rounded",
+      "state": "sdk-detail-case-rounded",
+      "mode": "dark",
+      "sha256": "8b2b2ae9bdf72fc3443fc3f16830acdf277cab1f060e63c6b06a6d1c866193d7",
+      "focus": "BUTTON",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "7cafb97942a4bc98bedf1fde2e626a039f84462e2bff6d64e779293f3969ee23",
+      "last": "7cafb97942a4bc98bedf1fde2e626a039f84462e2bff6d64e779293f3969ee23",
+      "visits": 18,
+      "controls": [
+        [
+          601,
+          600,
+          600,
+          601,
+          600,
+          600,
+          601,
+          600,
+          600
+        ],
+        [
+          597,
+          598,
+          598,
+          598,
+          598,
+          598,
+          598,
+          598,
+          598
+        ]
+      ],
+      "changed": [
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-dropdown-light.png",
+      "title": "Dropdown · Folder",
+      "route": "dropdown",
+      "variant": "rounded",
+      "state": "sdk-dropdown-case-rounded",
+      "mode": "light",
+      "sha256": "6566fbb022fdd17b12135fbf5767a35976ac3cfd668c81e93be9df468005aa89",
+      "focus": "Project",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "b874c1194b2004d8391a66968469d9c924d5a025026f2a356517ea93cc57a0c0",
+      "last": "b874c1194b2004d8391a66968469d9c924d5a025026f2a356517ea93cc57a0c0",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-dropdown-dark.png",
+      "title": "Dropdown · Text File",
+      "route": "dropdown",
+      "variant": "rounded",
+      "state": "sdk-dropdown-case-rounded",
+      "mode": "dark",
+      "sha256": "9e67b36c3ef9a5d437ef3b8777caa58ba760a9467be7601805a7567c55d04c4b",
+      "focus": "Project",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "c51769350730c37700b1b1aceb7b09e8330b311141ebfd87dd726413ec09840a",
+      "last": "c51769350730c37700b1b1aceb7b09e8330b311141ebfd87dd726413ec09840a",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-labels-light.png",
+      "title": "Tag Picker · Folder",
+      "route": "labels",
+      "variant": "rounded",
+      "state": "sdk-labels-case-rounded",
+      "mode": "light",
+      "sha256": "4623a859df9b40e9d97a93f85116bfbb2db0dac3e180a776b8ecfdc9232554c8",
+      "focus": "Labels",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "visible",
+        "visible"
+      ],
+      "first": "b874c1194b2004d8391a66968469d9c924d5a025026f2a356517ea93cc57a0c0",
+      "last": "b874c1194b2004d8391a66968469d9c924d5a025026f2a356517ea93cc57a0c0",
+      "visits": 18,
+      "controls": [
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ],
+        [
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453,
+          453
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    },
+    {
+      "file": "rounded-labels-dark.png",
+      "title": "Tag Picker · Text File",
+      "route": "labels",
+      "variant": "rounded",
+      "state": "sdk-labels-case-rounded",
+      "mode": "dark",
+      "sha256": "631a4b21c2bb2f54f7b6c5239bab6ba937ebaf21e2b2725e727ba4262da9ca83",
+      "focus": "Labels",
+      "query": null,
+      "frames": [
+        "loading",
+        "loading",
+        "loading",
+        "visible"
+      ],
+      "first": "c51769350730c37700b1b1aceb7b09e8330b311141ebfd87dd726413ec09840a",
+      "last": "c51769350730c37700b1b1aceb7b09e8330b311141ebfd87dd726413ec09840a",
+      "visits": 18,
+      "controls": [
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ],
+        [
+          604,
+          604,
+          604,
+          604,
+          604,
+          604,
+          413,
+          604,
+          604
+        ]
+      ],
+      "changed": [
+        9,
+        9,
+        9
+      ],
+      "covered": 0
+    }
+  ],
+  "archive": "52373a8d674e80ad650421f6d242f4d67d82e58b696a6916231d552a97f01fd7",
+  "results": "f01b31903055b06efbfd446c2d3303384674aa9a407a873dae6db1e87ba04cfc",
+  "errors": [],
+  "cleanup": [
+    {
+      "at": "2026-12-20T16:11:36+08:00",
+      "idle": true,
+      "removed": true
+    },
+    {
+      "at": "2026-12-20T16:11:00+08:00",
+      "idle": true,
+      "removed": true
+    },
+    {
+      "at": "2026-12-20T16:13:04+08:00",
+      "idle": true,
+      "removed": true
+    }
+  ]
+}
