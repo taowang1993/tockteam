@@ -1,0 +1,114 @@
+{
+  "source": "fcaad5b54f88206057def3ada9c6041eb47d3b42",
+  "privateApp": {
+    "id": "ai.deepseek.tockteam-desktop",
+    "bundleSha256": "96327120a3023020641a9bc21a1716ab2179619a356afd9a83255dee6dec4e75",
+    "archiveSha256": "11dd2c982bbecb5599d2a883650ac08c11424fc3882f7c5f4d943a350104bd57",
+    "adHoc": true,
+    "signatureVerified": true,
+    "notarized": false,
+    "fixture": "469c632b17a8fb117e42975e6e1344a7566a75528c0baa8a7aef9c6ec8afb4b5"
+  },
+  "preparation": {
+    "typecheck": true,
+    "matchingBuildFiles": 208,
+    "focusedTests": 170,
+    "focusedFiles": 22,
+    "driverTests": 9
+  },
+  "decision": "Run Check",
+  "launch": {
+    "via": "Launch Services",
+    "homePreserved": true,
+    "mockKeychain": true,
+    "display": "Sidecar Display (AirPlay)"
+  },
+  "permissions": {
+    "host": 28252,
+    "ppid": 1,
+    "bundleId": "ai.deepseek.tockteam-desktop",
+    "helpers": 2,
+    "records": [
+      {
+        "helper": 30362,
+        "at": "2026-12-20T01:07:46.787384+00:00",
+        "msg": "30362.1",
+        "service": "Accessibility",
+        "preflight": true,
+        "appResponsible": true,
+        "helperRequested": true,
+        "appSubject": true,
+        "authValue": 0
+      },
+      {
+        "helper": 30362,
+        "at": "2026-12-20T01:07:47.972425+00:00",
+        "msg": "30362.2",
+        "service": "Accessibility",
+        "preflight": true,
+        "appResponsible": true,
+        "helperRequested": true,
+        "appSubject": true,
+        "authValue": 0
+      }
+    ]
+  },
+  "selection": {
+    "stableSamples": 4,
+    "before": {
+      "visible": true,
+      "focused": true,
+      "phase": "selection",
+      "fieldMatches": true,
+      "selectionMatches": true
+    },
+    "after": {
+      "phase": "selection",
+      "fieldMatches": true,
+      "selectionMatches": true
+    },
+    "actionAttempted": true,
+    "invoked": "2026-12-20T01:07:49.018Z",
+    "outcome": "Error: macOS Accessibility permission is required for selected text"
+  },
+  "pasteAttempts": 0,
+  "clipboardReadByDriver": false,
+  "permissionsChangedByDriver": false,
+  "result": "blocked",
+  "runtime": {
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0
+  },
+  "captures": {
+    "selection-ready": {
+      "sha256": "2a70e8b774301c9a5be1415c6edbee6cb1af5a0586adf87619f948ba061b5da0",
+      "size": [
+        1500,
+        950
+      ],
+      "visible": "External Selection Ready"
+    },
+    "selection-ready-desktop": {
+      "sha256": "23dcae40be5c784657e84117cb5ad680ea9f0d7f04244bb0e6f3163f6731a3cd",
+      "size": [
+        3024,
+        1898
+      ],
+      "visible": "External Selection Ready"
+    },
+    "selection-denial": {
+      "sha256": "ce85c0d4b1cf5cf2b07b14cc40374e524cfa8626fdc34cc6f7d6f96f5eb73214",
+      "size": [
+        1500,
+        950
+      ],
+      "visible": "selection-denial"
+    }
+  },
+  "cleanup": {
+    "privateRootsRemoved": 4,
+    "buildRemoved": true,
+    "processesStopped": true
+  }
+}
