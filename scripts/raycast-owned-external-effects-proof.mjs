@@ -29,6 +29,50 @@ export function assertOwnedExternalEffectsApproval(value) {
     && typeof value.date === 'string' && /^\d{4}-\d{2}-\d{2}$/u.test(value.date) && !Number.isNaN(Date.parse(value.date)), 'Fresh external selection/Paste approval is required')
 }
 
+// Serialized into the supervised, signed app's Main process. No renderer or SDK channel.
+async function installedExternalAccess(pid, executable) {
+  if (process.pid !== pid || process.execPath !== executable || process.type !== 'browser' || process.platform !== 'darwin'
+    || process.env.TOCKTEAM_PACKAGED_SMOKE !== '1' || !process.argv.includes('--use-mock-keychain')
+    || !process.argv.includes('--tockteam-launcher-packaged-smoke')) throw Error('Expected the installed test app')
+  const { join } = process.getBuiltinModule('path')
+  const { execFile } = process.getBuiltinModule('child_process')
+  const require = process.getBuiltinModule('module').createRequire(executable)
+  const root = join(process.resourcesPath, 'app.asar.unpacked', 'dist', 'user-raycast')
+  const stdout = await new Promise((resolve, reject) => {
+    const child = execFile(join(root, 'applications-helper'), ['--check-selection-access'],
+      { shell: false, timeout: 8000, killSignal: 'SIGKILL', maxBuffer: 1024, encoding: 'utf8' },
+      (error, result) => error ? reject(error) : resolve(result))
+    child.stdin.end()
+  })
+  if (stdout !== 'true\n' && stdout !== 'false\n') throw Error('Invalid selection access result')
+  const bridge = require(join(root, 'clipboard-native.node'))
+  if (bridge.pasteAbiVersion !== 1) throw Error('Invalid Paste bridge')
+  return { pid, selection: stdout === 'true\n', paste: bridge.hasPasteAccess() }
+}
+
+export function installedExternalAccessExpression(pid, executable) {
+  assert.ok(Number.isSafeInteger(pid) && pid > 1 && isAbsolute(executable))
+  return `(${installedExternalAccess.toString()})(${pid},${JSON.stringify(executable)})`
+}
+
+/** Only offer the attended check after both processes have reported effective access. */
+export async function confirmInstalledExternalEffects({ pid, executable, evaluate, onCheck, confirm }) {
+  const expression = installedExternalAccessExpression(pid, executable)
+  const allowed = async () => {
+    const { pid: actual, selection, paste } = await evaluate(expression)
+    assert.equal(actual, pid)
+    assert.equal(typeof selection, 'boolean')
+    assert.equal(typeof paste, 'boolean')
+    await onCheck({ pid, selection, paste })
+    return selection && paste
+  }
+  if (!await allowed()) return 'Blocked'
+  const choice = await confirm()
+  assert.ok(['Run Check', 'Cancel', 'Expired'].includes(choice))
+  if (choice === 'Run Check' && !await allowed()) return 'Blocked'
+  return choice
+}
+
 export function ownedExternalEffectsScope(values) {
   const approval = { approved: values['external-effects-approved'], kind: 'external-selection-paste', text: values['native-authorization-text'], date: values['native-authorization-date'] }
   assertOwnedExternalEffectsApproval(approval)
