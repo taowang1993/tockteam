@@ -1,0 +1,219 @@
+{
+  "ci": {
+    "id": 50826136758,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "path": ".github/workflows/ci.yml",
+    "workflow_id": 360984575,
+    "head_branch": "codex/tocklauncher-installed-96b42ad5",
+    "head_sha": "647dd3af88a5b05fb228f92de2c290d888465e03",
+    "run_attempt": 1,
+    "created_at": "2026-12-21T14:47:50Z",
+    "updated_at": "2026-12-21T15:21:12Z",
+    "run_started_at": "2026-12-21T14:47:50Z",
+    "html_url": "https://github.com/taowang1993/tockteam/actions/runs/50826136758"
+  },
+  "installation": {
+    "id": 50833008344,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "path": ".github/workflows/tocklauncher-installed.yml",
+    "workflow_id": 360984583,
+    "head_branch": "codex/tocklauncher-installed-96b42ad5",
+    "head_sha": "647dd3af88a5b05fb228f92de2c290d888465e03",
+    "run_attempt": 1,
+    "created_at": "2026-12-21T15:22:14Z",
+    "updated_at": "2026-12-21T16:00:06Z",
+    "run_started_at": "2026-12-21T15:22:14Z",
+    "html_url": "https://github.com/taowang1993/tockteam/actions/runs/50833008344"
+  },
+  "linuxPrior": {
+    "id": 49123122216,
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "path": ".github/workflows/tocklauncher-installed.yml",
+    "workflow_id": 360984583,
+    "head_branch": "codex/raycast-prior-deb-verification",
+    "head_sha": "2608cff82ed6bd4fbb73db3b19d153717a9caf7b",
+    "run_attempt": 1,
+    "created_at": "2026-12-13T14:42:49Z",
+    "updated_at": "2026-12-13T15:17:42Z",
+    "run_started_at": "2026-12-13T14:42:49Z",
+    "html_url": "https://github.com/taowang1993/tockteam/actions/runs/49123122216"
+  },
+  "catalogCommit": "febcef1b6dfe5208d9dd9166cc503245a3f91def",
+  "publication": {
+    "installedArtifact": false,
+    "signed": false,
+    "notarized": false,
+    "publicDistribution": false
+  },
+  "platforms": [
+    {
+      "platform": "macOS",
+      "checks": 12,
+      "jobId": 156884886293,
+      "jobName": "macOS arm64 installed TockLauncher evidence",
+      "jobConclusion": "success",
+      "report": "scripts/ueli/evidence/installed-macos.json",
+      "archive": {
+        "name": "tocklauncher-installed-macos-arm64-50833008344",
+        "gitHubId": 17454711659,
+        "archiveDigest": "sha256:23ef3886e8548abbe4b009c0a0c3f3d4ca671627d71a96ce34782b7de1a8273a",
+        "entry": "tockteam-installed-launcher-smoke-50833008344.json",
+        "reportSha256": "eacd6c6be1e681472d2bddfb96bbc366fc27751cac920882fdbc77b0c46774ce",
+        "source": "647dd3af88a5b05fb228f92de2c290d888465e03",
+        "priorOnly": false
+      },
+      "cleanup": {
+        "processTreesGone": true,
+        "smokeRootRemoved": true,
+        "temporaryInstallRemoved": true
+      }
+    },
+    {
+      "platform": "Windows",
+      "checks": 7,
+      "jobId": 156884887171,
+      "jobName": "Windows x64 installed portable archive (tar.gz) TockLauncher evidence",
+      "jobConclusion": "success",
+      "report": "scripts/ueli/evidence/installed-windows.json",
+      "archive": {
+        "name": "tocklauncher-installed-windows-x64-report-50833008344",
+        "gitHubId": 17452837296,
+        "archiveDigest": "sha256:55f0a8a717bd53e7cfd0ce009f030577f76d8e03d9cc9e37a369e523e0f94649",
+        "entry": "tockteam-installed-launcher-smoke-50833008344.json",
+        "reportSha256": "05a157c8eaf6e26c6069b3db5671f50bb0234b2618aba3e28cf66ab3e8a75f9d",
+        "source": "647dd3af88a5b05fb228f92de2c290d888465e03",
+        "priorOnly": false
+      },
+      "cleanup": {
+        "processTreesGone": true,
+        "smokeRootRemoved": false,
+        "temporaryInstallRemoved": true
+      }
+    },
+    {
+      "platform": "Linux",
+      "checks": 8,
+      "jobId": 156884886867,
+      "jobName": "Linux x64 installed deb and AppImage TockLauncher evidence",
+      "jobConclusion": "success",
+      "report": "scripts/ueli/evidence/installed-linux.json",
+      "archive": {
+        "name": "tocklauncher-installed-linux-x64-report-50833008344",
+        "gitHubId": 17451789355,
+        "archiveDigest": "sha256:483bc0f47521fd70efe63e058d89b48e52107a87ce2e047d7a2fb346aa6e662d",
+        "entry": "tockteam-installed-launcher-smoke-50833008344.json",
+        "reportSha256": "ca084eb9f4cf5c5104e6090178cb3e385067d0ae89b6fdd19884d69c805f32b5",
+        "source": "647dd3af88a5b05fb228f92de2c290d888465e03",
+        "priorOnly": false
+      },
+      "cleanup": {
+        "processTreesGone": true,
+        "smokeRootRemoved": false,
+        "temporaryInstallRemoved": true
+      }
+    }
+  ],
+  "verification": {
+    "beforeCommit": {
+      "passed": 68,
+      "skipped": 1,
+      "failed": 0
+    },
+    "afterCommit": {
+      "passed": 265,
+      "skipped": 1,
+      "failed": 0,
+      "tests": [
+        "tests/launcher-installed.test.ts",
+        "tests/launcher-packaged.test.ts",
+        "tests/launcher-preload-bridge.test.ts",
+        "tests/release-workflow.test.ts",
+        "tests/installed-baseline-run.test.mjs",
+        "tests/ueli-package-feasibility.test.ts",
+        "tests/launcher-installed-first-use.test.ts",
+        "tests/install-mac.test.ts",
+        "tests/launcher-packaged-brand.test.ts",
+        "tests/launcher-package-dependencies.test.ts",
+        "tests/launcher-provider-lifecycle.test.ts",
+        "tests/launcher-provider-settings-selection.test.ts",
+        "tests/launcher-security.test.ts",
+        "tests/launcher-file-search-assets.test.ts",
+        "tests/launcher-file-search.test.ts",
+        "tests/launcher-terminal-process.test.ts",
+        "tests/launcher-terminal-assets.test.ts",
+        "tests/launcher-terminal.test.ts",
+        "tests/install-lock.test.ts",
+        "tests/release-version.test.ts",
+        "tests/desktop-package-notices.test.ts",
+        "tests/permissions.test.ts",
+        "tests/owned-process-windows-proof.test.ts",
+        "tests/launcher-settings-contract.test.ts",
+        "tests/launcher-settings-operations.test.ts",
+        "tests/launcher-settings-write-queue.test.ts",
+        "tests/launcher-file-search-deadline.test.ts",
+        "tests/raycast-reviewed-installed-guards.test.ts",
+        "tests/trusted-raycast-installed-readiness.test.ts",
+        "tests/user-raycast-installed-inventory.test.ts"
+      ]
+    },
+    "rejectedScenarios": [
+      [
+        "macOS",
+        "toggle",
+        "macOS shortcut row lacks"
+      ],
+      [
+        "macOS",
+        "native",
+        "macOS shortcut row lacks"
+      ],
+      [
+        "macOS",
+        "missing asset",
+        "launcher asset inventory is incomplete"
+      ],
+      [
+        "Windows",
+        "archive",
+        "portable archive hash is missing"
+      ],
+      [
+        "Windows",
+        "process",
+        "process-tree cleanup did not pass"
+      ],
+      [
+        "Windows",
+        "cleanup",
+        "temporary artifact cleanup did not pass"
+      ],
+      [
+        "Linux",
+        "prior missing",
+        "Linux rollback row lacks"
+      ],
+      [
+        "Linux",
+        "different payload",
+        "ASAR differs"
+      ],
+      [
+        "Linux",
+        "different setting",
+        "setting differs"
+      ],
+      [
+        "Linux",
+        "architecture",
+        "architecture differs"
+      ]
+    ],
+    "verified": 27
+  }
+}
