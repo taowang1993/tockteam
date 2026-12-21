@@ -1,0 +1,927 @@
+{
+  "issue": "tockteam-qwzg.8.14.2",
+  "source": "c4e40f583d7e3de7c5438c563a29f63cd86a7a73",
+  "tests": "bdbc36206ba05c4bf264f11a45533277ebec32e5",
+  "signed": {
+    "revision": "c4e40f583d7e3de7c5438c563a29f63cd86a7a73",
+    "adHoc": true,
+    "appLaunched": false,
+    "appId": "ai.deepseek.tockteam-desktop",
+    "node": "v24.20.0",
+    "signature": {
+      "logSHA256": "86dfebfb75ed06e205e4ad23c98c03ff6004c1f5ec74eafe5c5e3db02243070f",
+      "elapsedSeconds": 255.93
+    },
+    "secondVerification": {
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsedSeconds": 27.47
+    },
+    "removed": "2026-12-21T00:40:12+08:00",
+    "hashes": {
+      "bundle": "e700352a134f11167e1141cf45ec51ddfd4e4affad9602555c3a0c5e82e51620",
+      "archive": "118db87de9186acf545449ff671614fb7730c57e1c77f39f299414d4a1d5e31b",
+      "helper": "1da1f345f1d9ceef521e53ef66312384c73c6ba7e012cb32025e7d0be3b2c763",
+      "bridge": "1183c772a20597577e4300bf6a6c973643f176d961902dfa0a842a18aa514491"
+    },
+    "fixtures": {
+      "titles": {
+        "logSHA256": "6ee2348a150102917e53abc4fb60faf844fcbd68a423c0dc3f56d037c25f8100",
+        "elapsedSeconds": 7.62,
+        "inputs": {
+          "node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+          "api.mjs": "f208400f36a6757e90a963354e75f92b40d0ea275e301c5b35c7c2814eb37e05",
+          "child.mjs": "fca1d34e6dab9667433feb1aea65a65b65cc4e4ee20f364cee70779c49d63476",
+          "reader": "586889e2d7c584e06ac17417476311a08c79b2d58be33bddd6cde3fe20be6be1",
+          "sdk.mjs": "3b0cc755b82008680642d04ca579536b47c450ea95a9a5084410ab1da373955a",
+          "fixture.mjs": "0a39d7bbfa609c15a0cd4568c002712bdce5a49c23953169f132208e688e5ef2",
+          "menu.js": "f968b5fe81308f9a5428280febbd00e7f16a3ffa4fed090b7d196638b876eebb"
+        },
+        "checks": [
+          {
+            "key": "Command K",
+            "label": "Standard Action",
+            "button": "Menu Check",
+            "popup": "Menu Check",
+            "submenu": "More Actions",
+            "title": "Menu Check",
+            "optionTitle": "Option Action",
+            "after": "Standard Recorded",
+            "sends": 1,
+            "outcomes": 1,
+            "writes": 1,
+            "metadata": 1,
+            "staleSends": 0
+          },
+          {
+            "key": "Option Command K",
+            "label": "Option Action",
+            "button": "Menu Check",
+            "popup": "Menu Check",
+            "submenu": "More Actions",
+            "title": "Menu Check",
+            "optionTitle": "Option Action",
+            "after": "Option Recorded",
+            "sends": 1,
+            "outcomes": 1,
+            "writes": 1,
+            "metadata": 1,
+            "staleSends": 0
+          },
+          {
+            "key": "Control Shift J",
+            "label": "Another Action",
+            "button": "Menu Check",
+            "popup": "Menu Check",
+            "submenu": "More Actions",
+            "title": "Menu Check",
+            "optionTitle": "Option Action",
+            "after": "Another Recorded",
+            "sends": 1,
+            "outcomes": 1,
+            "writes": 1,
+            "metadata": 1,
+            "staleSends": 0
+          },
+          {
+            "key": "Control Command M",
+            "label": "Nested Action",
+            "button": "Menu Check",
+            "popup": "Menu Check",
+            "submenu": "More Actions",
+            "title": "Menu Check",
+            "optionTitle": "Option Action",
+            "after": "Nested Recorded",
+            "sends": 1,
+            "outcomes": 1,
+            "writes": 1,
+            "metadata": 1,
+            "staleSends": 0
+          }
+        ],
+        "workersRetired": 4,
+        "removed": true
+      },
+      "symbols": {
+        "logSHA256": "d59ca340a8389b7e7617037e08829e9ffbdde5556be8db412e3229dc0a59af41",
+        "elapsedSeconds": 4.58,
+        "inputs": {
+          "node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+          "api.mjs": "f208400f36a6757e90a963354e75f92b40d0ea275e301c5b35c7c2814eb37e05",
+          "child.mjs": "fca1d34e6dab9667433feb1aea65a65b65cc4e4ee20f364cee70779c49d63476",
+          "reader": "586889e2d7c584e06ac17417476311a08c79b2d58be33bddd6cde3fe20be6be1",
+          "sdk.mjs": "3b0cc755b82008680642d04ca579536b47c450ea95a9a5084410ab1da373955a",
+          "fixture.mjs": "0a39d7bbfa609c15a0cd4568c002712bdce5a49c23953169f132208e688e5ef2",
+          "menu.js": "0da63f0c16ab44a4f28d1de1c8b4e2b267ca991725487aa9dcf7a07d2aab191c"
+        },
+        "checks": [
+          {
+            "key": "Command K",
+            "label": "Standard Action",
+            "button": "Mac Menu Actions",
+            "popup": "Mac Menu Actions",
+            "submenu": "More Actions",
+            "title": "",
+            "optionTitle": "",
+            "after": "Standard Recorded",
+            "sends": 1,
+            "outcomes": 1,
+            "writes": 1,
+            "metadata": 1,
+            "staleSends": 0
+          },
+          {
+            "key": "Option Command K",
+            "label": "Option Action",
+            "button": "Mac Menu Actions",
+            "popup": "Mac Menu Actions",
+            "submenu": "More Actions",
+            "title": "",
+            "optionTitle": "",
+            "after": "Option Recorded",
+            "sends": 1,
+            "outcomes": 1,
+            "writes": 1,
+            "metadata": 1,
+            "staleSends": 0
+          },
+          {
+            "key": "Control Shift J",
+            "label": "Another Action",
+            "button": "Mac Menu Actions",
+            "popup": "Mac Menu Actions",
+            "submenu": "More Actions",
+            "title": "",
+            "optionTitle": "",
+            "after": "Another Recorded",
+            "sends": 1,
+            "outcomes": 1,
+            "writes": 1,
+            "metadata": 1,
+            "staleSends": 0
+          },
+          {
+            "key": "Control Command M",
+            "label": "Nested Action",
+            "button": "Mac Menu Actions",
+            "popup": "Mac Menu Actions",
+            "submenu": "More Actions",
+            "title": "",
+            "optionTitle": "",
+            "after": "Nested Recorded",
+            "sends": 1,
+            "outcomes": 1,
+            "writes": 1,
+            "metadata": 1,
+            "staleSends": 0
+          }
+        ],
+        "workersRetired": 4,
+        "removed": true
+      }
+    }
+  },
+  "focused": {
+    "revision": "bdbc36206ba05c4bf264f11a45533277ebec32e5",
+    "tests": 225,
+    "pass": 225,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "command": [
+      ".stage/node-runtime/bin/node",
+      "--test",
+      "--test-concurrency=2",
+      "--test-reporter=tap",
+      "tests/user-raycast-menu-comparison-observer.test.ts",
+      "tests/user-raycast-desktop-menus.test.ts",
+      "tests/user-raycast-menu-prepared-controller.test.ts",
+      "tests/user-raycast-roster-saved-state.test.ts",
+      "tests/user-raycast-menu-state.test.ts",
+      "tests/user-raycast-menu-discovery.test.ts",
+      "tests/user-raycast-menu-lifetime.test.ts",
+      "tests/user-raycast-menu-action-keys.test.ts",
+      "tests/user-raycast-desktop-menu.test.ts",
+      "tests/user-raycast-desktop-menu-main.test.ts",
+      "tests/user-raycast-menu-api.test.ts",
+      "tests/user-raycast-menu-event.test.ts",
+      "tests/user-raycast-menu-projection.test.ts",
+      "tests/user-raycast-menu-live-runtime.test.ts",
+      "tests/user-raycast-menu-open-queue-main.test.ts",
+      "tests/user-raycast-menu-idle-main.test.ts",
+      "tests/user-raycast-menu-reconcile-native.test.ts",
+      "tests/user-raycast-menu-prepared-main.test.ts",
+      "tests/user-raycast-menu-refresh-main.test.ts",
+      "tests/user-raycast-menu-appkit.test.ts"
+    ],
+    "before": {
+      "logSHA256": "61b191a9d1b94ab1852263637abe95fb4ad82e05b2af7ea37a6ab6498d633bef",
+      "elapsedSeconds": 47.21
+    },
+    "after": {
+      "logSHA256": "da300a5dcc25876be8a9b51f86143b4ddd5fc01dfcba22e66f618dd0607494e5",
+      "elapsedSeconds": 42.56
+    }
+  },
+  "fixes": [
+    {
+      "case": "button",
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/user-raycast-menu-appkit.test.ts"
+      ],
+      "red": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "green": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "redLogSHA256": "efb5008faea978badb52b2ab65e11448bd438ec9f651bfed10769153f872dfa3",
+      "greenLogSHA256": "a67d63db05b4c8aa5cd624fa2ddc69c7e1b2823f839200bd3348b82078ca68ea",
+      "before": {
+        "src/user-raycast-menu-native.mm": "9e3063e68bd4dc9f143806a35ff4ae873e0c9e4aba6dddb8d2541a5cd7b049d1",
+        "tests/fixtures/user-raycast-menu-appkit.mm": "81171cd5f957fc0fb597c33102bc3dbf4377142e4d086b8e84e701415a945fbb",
+        "tests/user-raycast-menu-appkit.test.ts": "297720a9f35bc31695ec687d1626c84a8c92a3fb539f4654c1ace1557a5f7e4c"
+      },
+      "after": {
+        "src/user-raycast-menu-native.mm": "e048be0f3725104986a5415309791c926b51b82fa962f9d1bd5954066e737d0d",
+        "tests/fixtures/user-raycast-menu-appkit.mm": "81171cd5f957fc0fb597c33102bc3dbf4377142e4d086b8e84e701415a945fbb",
+        "tests/user-raycast-menu-appkit.test.ts": "297720a9f35bc31695ec687d1626c84a8c92a3fb539f4654c1ace1557a5f7e4c"
+      }
+    },
+    {
+      "case": "popup",
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/user-raycast-menu-appkit.test.ts"
+      ],
+      "red": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "green": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "redLogSHA256": "b38f2b14a839348d5255ef3fc58769f1e5ad4b29646d75fd89897f59a8068685",
+      "greenLogSHA256": "58c6336fa1613ecee2644ccb8a0466ee9e42d439b452a6e8b6a32e29d41de5a8",
+      "before": {
+        "src/user-raycast-menu-native.mm": "e048be0f3725104986a5415309791c926b51b82fa962f9d1bd5954066e737d0d",
+        "tests/fixtures/user-raycast-menu-appkit.mm": "09d938eaf0aade968a993bb3cfcae95f66bf55e67868f42fe8408e373e4422e1",
+        "tests/user-raycast-menu-appkit.test.ts": "e3b42ce43589653449960bbdef76de500cd63dd9dd829627c2d26f7e4a977128"
+      },
+      "after": {
+        "src/user-raycast-menu-native.mm": "f23bd973a3bb54e0087d2dbf76086fdf80bf23d50492dd49654889b4af01f8f8",
+        "tests/fixtures/user-raycast-menu-appkit.mm": "09d938eaf0aade968a993bb3cfcae95f66bf55e67868f42fe8408e373e4422e1",
+        "tests/user-raycast-menu-appkit.test.ts": "e3b42ce43589653449960bbdef76de500cd63dd9dd829627c2d26f7e4a977128"
+      }
+    },
+    {
+      "case": "selection",
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/user-raycast-menu-action-keys.test.ts",
+        "tests/user-raycast-menu-prepared-controller.test.ts"
+      ],
+      "red": {
+        "tests": 14,
+        "pass": 12,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "green": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "redLogSHA256": "16e617564cff27587c5f256c669728a9be34c78fddb4643bfcecc612663f7816",
+      "greenLogSHA256": "b774adceb1a99f78a3ea37f1fd453ff73c89b3e2908efefd8c537e3b013352eb",
+      "before": {
+        "src/user-raycast-menu-action-keys.ts": "93aafc00a78da2044580d95975098dfa423b97c50da0d5f1c7d10ea7dcd935ff",
+        "tests/user-raycast-menu-action-keys.test.ts": "9106b9b5ffe2f77f4f4055a50c736638103d69f12c8e7c81687c2c7a565b41ae",
+        "tests/user-raycast-menu-prepared-controller.test.ts": "6f1da048a2e29872737d08513f8c49e91f8483547bed45c9540021d7c81e1165"
+      },
+      "after": {
+        "src/user-raycast-menu-action-keys.ts": "bd71a143fc146bb9dc039a5991076b68ba44cc6f7d82473ad5dca3746d696416",
+        "tests/user-raycast-menu-action-keys.test.ts": "9106b9b5ffe2f77f4f4055a50c736638103d69f12c8e7c81687c2c7a565b41ae",
+        "tests/user-raycast-menu-prepared-controller.test.ts": "6f1da048a2e29872737d08513f8c49e91f8483547bed45c9540021d7c81e1165"
+      }
+    }
+  ],
+  "typecheck": {
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsedSeconds": 10.64,
+    "command": [
+      ".stage/node-runtime/bin/node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--pretty",
+      "false"
+    ]
+  },
+  "build": {
+    "command": [
+      ".stage/node-runtime/bin/node",
+      "scripts/build.mjs"
+    ],
+    "matchingOutputs": 208,
+    "manifestSHA256": "6a389cf8e7487820e126983f9250689cfdbf22565b1a36fe25cee93553e87079",
+    "signed": {
+      "logSHA256": "cf006589b4cae6d3c4ac8d2029a2aaaa618547f887b509cc60b1d53f0c99cd61",
+      "elapsedSeconds": 13.74
+    },
+    "rebuilt": {
+      "logSHA256": "aed7fc86eab2b3e0421f461958fce801fbbc4191b0497879f789557b4b1bfa06",
+      "elapsedSeconds": 12.21
+    },
+    "repeated": {
+      "logSHA256": "a126ab73b4d66a5873c62cd519374f24edce488a640f5b4672d5a809c92dba65",
+      "elapsedSeconds": 12.17
+    }
+  },
+  "shortcuts": {
+    "revision": "c4e40f583d7e3de7c5438c563a29f63cd86a7a73",
+    "logSHA256": "ccb76b6e9fef4a1b1a86731b7142ae72a370bf652a11cb3d7238d9d145dc3a4e",
+    "elapsedSeconds": 4.57,
+    "inputs": {
+      "special.mjs": "9d248667113594fe9f1d3b7986c3cbe239a5ac1232d76515eedb35a874d287f9",
+      "reader": "8069da3d163d5046ae117660704846bf41d5250fc5ba73544d5d2f09b17d75d9",
+      "local.mm": "14b1603aaed4bf509ab54882e524a84b7f1a5a2e2ccd3d50e19c7470523085fa",
+      "src/user-raycast-menu-native.mm": "f23bd973a3bb54e0087d2dbf76086fdf80bf23d50492dd49654889b4af01f8f8",
+      "src/user-raycast-menu-action-keys.ts": "bd71a143fc146bb9dc039a5991076b68ba44cc6f7d82473ad5dca3746d696416",
+      "src/user-raycast-desktop-menu.ts": "a055b7c2485cb19999cc7a26c54a34f222ed9191f439f7b9d7156c697271fee2",
+      "tests/fixtures/user-raycast-menu-appkit.mm": "b0329b21a4653ea9f249270be163a30f65cc3daa421ec25b081ee6ae640f0090",
+      "scripts/raycast-native-menu-observer.mm": "57df1baa072d27a467ef93f486f1d19f8d4780163095843642dcf19199201e04",
+      "scripts/raycast-native-menu-proof.mjs": "7341cad1bc20f39b6925442c6375bdcebff52d24197b03d4a107ed391cbcdf6f"
+    },
+    "localOnly": true,
+    "keys": [
+      {
+        "name": "Base Command",
+        "key": "k",
+        "code": 40,
+        "flags": 1,
+        "eventId": "action-0"
+      },
+      {
+        "name": "Option Alternate",
+        "key": "k",
+        "code": 40,
+        "flags": 5,
+        "eventId": "action-1",
+        "alternate": true
+      },
+      {
+        "name": "Return",
+        "key": "enter",
+        "code": 36,
+        "flags": 1,
+        "eventId": "action-2"
+      },
+      {
+        "name": "Backspace",
+        "key": "delete",
+        "code": 51,
+        "flags": 1,
+        "eventId": "action-3"
+      },
+      {
+        "name": "Forward Delete",
+        "key": "deleteforward",
+        "code": 117,
+        "flags": 1,
+        "eventId": "action-4"
+      },
+      {
+        "name": "Tab",
+        "key": "tab",
+        "code": 48,
+        "flags": 1,
+        "eventId": "action-5"
+      },
+      {
+        "name": "Escape",
+        "key": "escape",
+        "code": 53,
+        "flags": 1,
+        "eventId": "action-6"
+      },
+      {
+        "name": "Home",
+        "key": "home",
+        "code": 115,
+        "flags": 1,
+        "eventId": "action-7"
+      },
+      {
+        "name": "End",
+        "key": "end",
+        "code": 119,
+        "flags": 1,
+        "eventId": "action-8"
+      },
+      {
+        "name": "Page Up",
+        "key": "pageup",
+        "code": 116,
+        "flags": 1,
+        "eventId": "action-9"
+      },
+      {
+        "name": "Page Down",
+        "key": "pagedown",
+        "code": 121,
+        "flags": 1,
+        "eventId": "action-10"
+      },
+      {
+        "name": "Left Arrow",
+        "key": "arrowleft",
+        "code": 123,
+        "flags": 1,
+        "eventId": "action-11"
+      },
+      {
+        "name": "Right Arrow",
+        "key": "arrowright",
+        "code": 124,
+        "flags": 1,
+        "eventId": "action-12"
+      },
+      {
+        "name": "Down Arrow",
+        "key": "arrowdown",
+        "code": 125,
+        "flags": 1,
+        "eventId": "action-13"
+      },
+      {
+        "name": "Up Arrow",
+        "key": "arrowup",
+        "code": 126,
+        "flags": 1,
+        "eventId": "action-14"
+      },
+      {
+        "name": "Another Action",
+        "key": "j",
+        "code": 38,
+        "flags": 10,
+        "eventId": "action-15"
+      },
+      {
+        "name": "Nested Action",
+        "key": "m",
+        "code": 46,
+        "flags": 3,
+        "eventId": "action-16"
+      }
+    ],
+    "frames": [
+      "title",
+      "icon",
+      "inactive",
+      "title"
+    ],
+    "callbacks": [
+      17,
+      17,
+      0,
+      17
+    ],
+    "forwards": 17
+  },
+  "longRun": {
+    "revision": "6b6eeaf6ea9ef1e2b9cc8002ba0e1c832455d209",
+    "started": "2026-12-20T16:23:04.880Z",
+    "modes": [
+      "open",
+      "loading",
+      "capacity",
+      "replace",
+      "resume",
+      "changed",
+      "clear",
+      "cancel"
+    ],
+    "intervalMs": 2500,
+    "logSHA256": "2bf076c55b2d4d5f761685863825320b532c214292b7ea5b8f00fcc03306c70e",
+    "elapsedSeconds": 26998.49,
+    "time": "2026-12-20T23:53:05.185Z",
+    "cycles": 10800,
+    "menus": 27000,
+    "detachedKeys": 108000,
+    "matches": 87750,
+    "dispatched": 58050,
+    "expectedHints": 1350,
+    "created": 10800,
+    "closed": 10800,
+    "cancelled": 1350,
+    "elapsedMs": 26998007,
+    "removed": "2026-12-21T07:53:05+08:00",
+    "samples": [
+      {
+        "time": "2026-12-20T17:13:03.054Z",
+        "cycles": 1200,
+        "menus": 3000,
+        "closed": 1200,
+        "matches": 9750,
+        "dispatched": 6450,
+        "cancelled": 150,
+        "expectedHints": 150
+      },
+      {
+        "time": "2026-12-20T18:03:03.029Z",
+        "cycles": 2400,
+        "menus": 6000,
+        "closed": 2400,
+        "matches": 19500,
+        "dispatched": 12900,
+        "cancelled": 300,
+        "expectedHints": 300
+      },
+      {
+        "time": "2026-12-20T18:53:05.181Z",
+        "cycles": 3600,
+        "menus": 9000,
+        "closed": 3600,
+        "matches": 29250,
+        "dispatched": 19350,
+        "cancelled": 450,
+        "expectedHints": 450
+      },
+      {
+        "time": "2026-12-20T19:43:05.136Z",
+        "cycles": 4800,
+        "menus": 12000,
+        "closed": 4800,
+        "matches": 39000,
+        "dispatched": 25800,
+        "cancelled": 600,
+        "expectedHints": 600
+      },
+      {
+        "time": "2026-12-20T20:33:05.142Z",
+        "cycles": 6000,
+        "menus": 15000,
+        "closed": 6000,
+        "matches": 48750,
+        "dispatched": 32250,
+        "cancelled": 750,
+        "expectedHints": 750
+      },
+      {
+        "time": "2026-12-20T21:23:05.184Z",
+        "cycles": 7200,
+        "menus": 18000,
+        "closed": 7200,
+        "matches": 58500,
+        "dispatched": 38700,
+        "cancelled": 900,
+        "expectedHints": 900
+      },
+      {
+        "time": "2026-12-20T22:13:05.248Z",
+        "cycles": 8400,
+        "menus": 21000,
+        "closed": 8400,
+        "matches": 68250,
+        "dispatched": 45150,
+        "cancelled": 1050,
+        "expectedHints": 1050
+      },
+      {
+        "time": "2026-12-20T23:03:05.160Z",
+        "cycles": 9600,
+        "menus": 24000,
+        "closed": 9600,
+        "matches": 78000,
+        "dispatched": 51600,
+        "cancelled": 1200,
+        "expectedHints": 1200
+      },
+      {
+        "time": "2026-12-20T23:53:05.181Z",
+        "cycles": 10800,
+        "menus": 27000,
+        "closed": 10800,
+        "matches": 87750,
+        "dispatched": 58050,
+        "cancelled": 1350,
+        "expectedHints": 1350
+      }
+    ],
+    "inputs": {
+      "exercise.mjs": "8526da9740f62cc9df4273ff68a36beda91fedfa2d41fbec469bd9a5ea6a3e23",
+      "reader": "586889e2d7c584e06ac17417476311a08c79b2d58be33bddd6cde3fe20be6be1",
+      "src/user-raycast-menu-native.mm": "f23bd973a3bb54e0087d2dbf76086fdf80bf23d50492dd49654889b4af01f8f8",
+      "src/user-raycast-desktop-menu.ts": "a055b7c2485cb19999cc7a26c54a34f222ed9191f439f7b9d7156c697271fee2",
+      "tests/fixtures/user-raycast-menu-appkit.mm": "b0329b21a4653ea9f249270be163a30f65cc3daa421ec25b081ee6ae640f0090"
+    }
+  },
+  "expandedRun": {
+    "revision": "c4e40f583d7e3de7c5438c563a29f63cd86a7a73",
+    "started": "2026-12-20T16:35:28.188Z",
+    "modes": [
+      "open",
+      "loading",
+      "capacity",
+      "replace",
+      "resume",
+      "changed",
+      "clear",
+      "cancel",
+      "rename",
+      "parent",
+      "primary",
+      "rebind"
+    ],
+    "intervalMs": 0,
+    "logSHA256": "09dedbdb060cacb3ec8895ff4dbf69db3fb4e86455701aad61be34cada2aef5e",
+    "elapsedSeconds": 22.85,
+    "time": "2026-12-20T16:35:50.412Z",
+    "cycles": 36,
+    "menus": 105,
+    "detachedKeys": 420,
+    "matches": 339,
+    "dispatched": 132,
+    "expectedHints": 12,
+    "created": 36,
+    "closed": 36,
+    "cancelled": 3,
+    "elapsedMs": 22225,
+    "removed": "2026-12-21T00:35:51+08:00",
+    "samples": [],
+    "inputs": {
+      "longmix.mjs": "c60c9a6da3cfc4760d3e05b170a208cd184245ad250bca8059f79012f28eb2aa",
+      "reader": "ad688fade3314391d008e7afd7964ecf75deedf0c86cc99f7d18b656569ebcf1",
+      "local.mm": "f775b14233c24a45f29980ad2c985860811231d7c8b558e2132eb4c2d1ebb55a",
+      "src/user-raycast-menu-native.mm": "f23bd973a3bb54e0087d2dbf76086fdf80bf23d50492dd49654889b4af01f8f8",
+      "src/user-raycast-menu-action-keys.ts": "bd71a143fc146bb9dc039a5991076b68ba44cc6f7d82473ad5dca3746d696416",
+      "src/user-raycast-desktop-menu.ts": "a055b7c2485cb19999cc7a26c54a34f222ed9191f439f7b9d7156c697271fee2",
+      "tests/fixtures/user-raycast-menu-appkit.mm": "b0329b21a4653ea9f249270be163a30f65cc3daa421ec25b081ee6ae640f0090",
+      "scripts/raycast-native-menu-observer.mm": "57df1baa072d27a467ef93f486f1d19f8d4780163095843642dcf19199201e04",
+      "scripts/raycast-native-menu-proof.mjs": "7341cad1bc20f39b6925442c6375bdcebff52d24197b03d4a107ed391cbcdf6f"
+    }
+  },
+  "regression": {
+    "firstRevision": "6b6eeaf6ea9ef1e2b9cc8002ba0e1c832455d209",
+    "files": 951,
+    "passes": 7209,
+    "conditional": 47,
+    "followupRevision": "bdbc36206ba05c4bf264f11a45533277ebec32e5",
+    "enabled": 38,
+    "nested": 8,
+    "unrun": [
+      "Linux Trash capability stays fail-closed when an open root is moved outside",
+      "Linux trash deletion is bounded, home-derived, and no-follow",
+      "Linux trash deletion observes cancellation and does not leak descriptors",
+      "Linux trash deletion rejects a symlinked fixed directory",
+      "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+      "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+      "configured unchanged component translates interactive input and revokes owner",
+      "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+      "foreground FilePicker mode rejects unsupported hosts before child spawn"
+    ],
+    "namedCases": {
+      "normal": 237,
+      "configured": 13
+    },
+    "batches": {
+      "modes": {
+        "passed": 13,
+        "skipped": 0,
+        "logSHA256": "a45a59ac195952a41ca9f737ca1b1dc37f75fa464a6c8948e8f1fdb17f043ebc",
+        "elapsedSeconds": 1.53
+      },
+      "js": {
+        "passed": 179,
+        "skipped": 0,
+        "logSHA256": "bdc7dfd66c2ffb26fdc578c1c0dd770577190d8528eefaf4cb04a7a6fd569f03",
+        "elapsedSeconds": 15.3
+      },
+      "batch-01": {
+        "passed": 264,
+        "skipped": 1,
+        "logSHA256": "1fe8da7b1f07a01f9613e3e80c3dea9f3339c7b0ff0cd1f1512d5cc1e61bffae",
+        "elapsedSeconds": 13.76
+      },
+      "batch-02": {
+        "passed": 449,
+        "skipped": 0,
+        "logSHA256": "1685496170acdab1c333cfc992337e5838a342351d5f74da5bd96846252b9f76",
+        "elapsedSeconds": 12.23
+      },
+      "batch-03": {
+        "passed": 311,
+        "skipped": 7,
+        "logSHA256": "dbdb7a093660f1506dd7f0cbb643887a8013a83a385d792db00a7264123310fc",
+        "elapsedSeconds": 22.95
+      },
+      "batch-04": {
+        "passed": 280,
+        "skipped": 0,
+        "logSHA256": "e50763ad004bc58204b70ed0c823f34a65fe70ec97492e3e060566599c7de866",
+        "elapsedSeconds": 9.19
+      },
+      "batch-05": {
+        "passed": 235,
+        "skipped": 1,
+        "logSHA256": "cda96ab86ca6ad65032567c1c6c4613c3ca16fbbbaf8886240c02396728d5c58",
+        "elapsedSeconds": 27.5
+      },
+      "batch-06": {
+        "passed": 489,
+        "skipped": 1,
+        "logSHA256": "3447d7f47c02f2a68d08c79dfd4a969da9c5098315ddf4f380ab7ca7779e0587",
+        "elapsedSeconds": 61.14
+      },
+      "batch-07": {
+        "passed": 181,
+        "skipped": 4,
+        "logSHA256": "83f4aec45cec8815fa969e48bdcd762a33e570f507511ddcfde55af21fb431b0",
+        "elapsedSeconds": 19.87
+      },
+      "batch-08": {
+        "passed": 295,
+        "skipped": 0,
+        "logSHA256": "903a2e6ec2a6e5eb433aa824d6ec1fca9e71a32e917d6f94c22f53a2af390d1c",
+        "elapsedSeconds": 41.29
+      },
+      "batch-09": {
+        "passed": 448,
+        "skipped": 4,
+        "logSHA256": "1533c8f7510217f4afb3cc2c1bb28989568a9f44561e50682def88fc917b39f6",
+        "elapsedSeconds": 44.31
+      },
+      "batch-10": {
+        "passed": 271,
+        "skipped": 0,
+        "logSHA256": "d91d1a1b3481660f64d07efabb36f8bba9feb79d77ac03fef59fccc788bb6150",
+        "elapsedSeconds": 41.26
+      },
+      "batch-11": {
+        "passed": 333,
+        "skipped": 0,
+        "logSHA256": "62a5c77e190795a07668f893a2b6e1153290011cbccf5bcc326493d234a5e4d7",
+        "elapsedSeconds": 53.55
+      },
+      "batch-12": {
+        "passed": 212,
+        "skipped": 0,
+        "logSHA256": "1d79f398a559d90dbe0719f6758eb15678c7b8696c0aec6089c34708fa4652cd",
+        "elapsedSeconds": 41.3
+      },
+      "batch-13": {
+        "passed": 511,
+        "skipped": 0,
+        "logSHA256": "0b6dac39fc10580d8e2f9bfc9af8f91c4a4d7def735ef914bafb446ea3915650",
+        "elapsedSeconds": 189.55
+      },
+      "batch-14": {
+        "passed": 269,
+        "skipped": 0,
+        "logSHA256": "7f78a5b068e0aa4ec2dafab9b9456b11ea61bb5e42a6d5624bdeb9d019f2fcdd",
+        "elapsedSeconds": 58.07
+      },
+      "batch-15": {
+        "passed": 356,
+        "skipped": 0,
+        "logSHA256": "e7ccfcf75bb51e2875a2b0cf2466e5e6c247362be0775b6c1136cde308371a0f",
+        "elapsedSeconds": 116.17
+      },
+      "batch-16": {
+        "passed": 295,
+        "skipped": 8,
+        "logSHA256": "2fec076ce6c4a7d0695af2d44b15294587bddc2acd9aec79d2b4f9d1fc8e1f58",
+        "elapsedSeconds": 47.39
+      },
+      "batch-17": {
+        "passed": 234,
+        "skipped": 2,
+        "logSHA256": "ab60a65bea76623a366650aaf3f9f32b434531234903a37695bb69f402657a16",
+        "elapsedSeconds": 62.74
+      },
+      "batch-18": {
+        "passed": 287,
+        "skipped": 0,
+        "logSHA256": "9a0ad810b198c7681c3060c99cd1749e9051d77fea891ab124f172669d8c765f",
+        "elapsedSeconds": 71.91
+      },
+      "batch-19": {
+        "passed": 380,
+        "skipped": 7,
+        "logSHA256": "64ed599f4b7973148c3d1fb9a0e4eb669112a224c231459f81461634cce4ddcb",
+        "elapsedSeconds": 41.28
+      },
+      "batch-20": {
+        "passed": 235,
+        "skipped": 0,
+        "logSHA256": "dda9b28cad1a4e5764569c84b2438854122d737278f4d8f84f379c5d174a97d0",
+        "elapsedSeconds": 55.05
+      },
+      "batch-21": {
+        "passed": 221,
+        "skipped": 10,
+        "logSHA256": "49bff8d0c844b3f800c1512a8935847d755352dfcbcb8e190bbfc793d4a556cf",
+        "elapsedSeconds": 105.57
+      },
+      "batch-22": {
+        "passed": 83,
+        "skipped": 1,
+        "logSHA256": "4850867a65e6da913a5b74ad51ca739fe3893414b6020405ac802c5689f0c221",
+        "elapsedSeconds": 65.8
+      },
+      "batch-23": {
+        "passed": 211,
+        "skipped": 1,
+        "logSHA256": "15852dfd64da8e6e509c91d4ffb974226558267a272ec7608bed0caa80530852",
+        "elapsedSeconds": 68.79
+      },
+      "batch-24": {
+        "passed": 166,
+        "skipped": 0,
+        "logSHA256": "cceadf67f8847110542492c37e666a182c697b655451397a30be0384bf6c961e",
+        "elapsedSeconds": 24.49
+      },
+      "appkit": {
+        "passed": 1,
+        "skipped": 0,
+        "logSHA256": "f852031acfbf71b1d000e4fe6a6d674504d1f99717752c7747d05b673168abec",
+        "elapsedSeconds": 3.05
+      },
+      "inventory": {
+        "passed": 2,
+        "skipped": 0,
+        "logSHA256": "9b11b6553648eac2469521fe6bc8a24f0f39664a70afb206e79231a09c7206a8",
+        "elapsedSeconds": 1.53
+      },
+      "artwork": {
+        "passed": 5,
+        "skipped": 0,
+        "logSHA256": "3f8d9b59e7aee69b7ffecff53f52412449ede18eef11793ff1789cc88762d87e",
+        "elapsedSeconds": 13.73
+      },
+      "owned": {
+        "passed": 27,
+        "skipped": 0,
+        "logSHA256": "5a3f3c610478dc72346414a89ee4e6b2ca88b0e74f7237a64e540b12781848c8",
+        "elapsedSeconds": 53.4
+      },
+      "appinfo": {
+        "passed": 9,
+        "skipped": 0,
+        "logSHA256": "2b1ea13799d2f51151a22643867ecbaa8738f42e0944476d38e1318000e01af5",
+        "elapsedSeconds": 27.51
+      },
+      "bundled": {
+        "passed": 2,
+        "skipped": 0,
+        "logSHA256": "d6777d7427f17d4da2f65e7fce3a9ec8f00c3a58acb6d9544d2907d108edd03b",
+        "elapsedSeconds": 12.24
+      },
+      "idle": {
+        "passed": 1,
+        "skipped": 0,
+        "logSHA256": "43aec6942eac9b3cc56c4f2db6de5296d561971bf07b80aae2fa51e51fd845f6",
+        "elapsedSeconds": 305.94
+      }
+    }
+  },
+  "cleanup": {
+    "verifiedRoots": 37,
+    "idle": true,
+    "removed": true
+  },
+  "physicalKeyboard": false,
+  "spokenVoiceOver": false
+}
