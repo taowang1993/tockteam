@@ -1,0 +1,649 @@
+{
+  "checks": {
+    "issue": "tockteam-qwzg.8.13.9",
+    "passed": [
+      "H01",
+      "H02"
+    ],
+    "remaining": [
+      "H03",
+      "H04",
+      "H05",
+      "H06",
+      "H07",
+      "H08",
+      "H09",
+      "H10",
+      "H11",
+      "H12",
+      "H13",
+      "H14",
+      "H15",
+      "H16",
+      "H17",
+      "X01",
+      "X02",
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "I01",
+      "I02",
+      "I03",
+      "I04",
+      "I05",
+      "I06",
+      "I07",
+      "I08",
+      "I09",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17",
+      "I18",
+      "I19",
+      "I20",
+      "I21",
+      "I22",
+      "I23",
+      "I24",
+      "I25",
+      "I26",
+      "I27"
+    ],
+    "operator": {
+      "Mac Menu Actions": 5,
+      "Session Toast": 4,
+      "Mac Command Shortcuts": 6
+    },
+    "release": 48,
+    "dependencies": [
+      "X01",
+      "X02"
+    ],
+    "remainingChecksAndReviews": 63,
+    "previousRecordSha256": "42aaeb7e6856f9f6debe79eed5cf29228340ef86ec49f5dd94bdfe361b27d05e"
+  },
+  "build": {
+    "revision": "d883826b38289427ae0846815bb729ce83b9a04b",
+    "adHoc": true,
+    "signatureVerified": true,
+    "notarized": false,
+    "published": false,
+    "homePreserved": true,
+    "tests": {
+      "tests": 87,
+      "pass": 87,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "commands": {
+      "focused": [
+        ".stage/node-runtime/bin/node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=3",
+        "--test-reporter=tap",
+        "tests/keyboard-session-launch-contract.test.ts",
+        "tests/keyboard-session-stage-wait.test.ts",
+        "tests/launcher-core-search.test.ts",
+        "tests/launcher-owned-keyboard-session-proof-mode.test.ts",
+        "tests/trusted-raycast-composition.test.ts",
+        "tests/trusted-raycast-keyboard.test.ts",
+        "tests/user-raycast-fallback-main.test.ts",
+        "tests/user-raycast-fallback-prefill.test.ts",
+        "tests/user-raycast-fallback-search.test.ts",
+        "tests/user-raycast-root-refresh-search.test.ts",
+        "tests/user-raycast-root-search-main.test.ts",
+        "tests/user-raycast-root-search.test.ts"
+      ],
+      "typecheck": [
+        ".stage/node-runtime/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "compile": [
+        ".stage/node-runtime/bin/node",
+        "scripts/build.mjs"
+      ]
+    },
+    "previousRevision": "9ea90fca3fb749b6a1536fa27c0c59d4df3d23d8",
+    "matchedOutputs": 208,
+    "outputManifestSha256": "8cbe77b0b35e3d4e2a2b0b737c12eb681edeb21ed4989641761d18d0260a310d",
+    "archiveSha256": "cb3cf6beb5c75e0aed33efd884a5e65189be87179e12a8fd39e1e9491f771173",
+    "packageSha256": "6d87843017b73987879a84fa79190c786cb2e370944a821843df6ce12aa62d2e",
+    "isolatedCopySha256": "8d86890d61860041dfdf4b29c7e3ffab92a1754aae841bbd57de8fd47f81366f",
+    "mockKeychainFirst": true,
+    "extendedDisplay": true
+  },
+  "launcher": "app.asar/dist/launcher.html",
+  "images": [
+    {
+      "at": "2026-12-21T03:07:11.394Z",
+      "name": "search.png",
+      "phase": "main-search",
+      "bytes": 157955,
+      "pixels": [
+        1500,
+        950
+      ],
+      "sha256": "9f5b9db55e66d4188ca6e9d811307112471d3348bdb4f88756eec0c54867f0cf",
+      "state": {
+        "geometry": [
+          750,
+          475,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          750,
+          475
+        ],
+        "textHash": "d02eb7fd6d9327cfdf43ac09073e63c907e70e6a118e07180e6c620f602d28c4"
+      },
+      "file": "images/search.png"
+    },
+    {
+      "at": "2026-12-21T03:08:46.336Z",
+      "name": "state-1.png",
+      "phase": "main-search",
+      "bytes": 157955,
+      "pixels": [
+        1500,
+        950
+      ],
+      "sha256": "9f5b9db55e66d4188ca6e9d811307112471d3348bdb4f88756eec0c54867f0cf",
+      "state": {
+        "geometry": [
+          750,
+          475,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          750,
+          475
+        ],
+        "textHash": "d02eb7fd6d9327cfdf43ac09073e63c907e70e6a118e07180e6c620f602d28c4"
+      },
+      "file": "images/search.png"
+    },
+    {
+      "at": "2026-12-21T03:09:33.025Z",
+      "name": "marked-kana.png",
+      "phase": "main-search",
+      "bytes": 159618,
+      "pixels": [
+        1500,
+        950
+      ],
+      "sha256": "e045615eda7d9661e02383735879ff7e58b202a82e089369f5c49be5627e8f24",
+      "state": {
+        "geometry": [
+          750,
+          475,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          750,
+          475
+        ],
+        "textHash": "d02eb7fd6d9327cfdf43ac09073e63c907e70e6a118e07180e6c620f602d28c4"
+      },
+      "file": "images/marked-kana.png"
+    },
+    {
+      "at": "2026-12-21T03:09:41.358Z",
+      "name": "marked-japan.png",
+      "phase": "main-search",
+      "bytes": 159264,
+      "pixels": [
+        1500,
+        950
+      ],
+      "sha256": "30d0fcaeadd420bcfffad8b517e44d4fca7913eb666f8f79eecbc73b650f6f9a",
+      "state": {
+        "geometry": [
+          750,
+          475,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          750,
+          475
+        ],
+        "textHash": "d02eb7fd6d9327cfdf43ac09073e63c907e70e6a118e07180e6c620f602d28c4"
+      },
+      "file": "images/marked-japan.png"
+    },
+    {
+      "at": "2026-12-21T03:11:14.387Z",
+      "name": "state-2.png",
+      "phase": "main-search",
+      "bytes": 158721,
+      "pixels": [
+        1500,
+        950
+      ],
+      "sha256": "a608c1673147a64576f74bd97c99638f8c745b4db7a7a0e3c09f2ca507542890",
+      "state": {
+        "geometry": [
+          750,
+          475,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          750,
+          475
+        ],
+        "textHash": "d02eb7fd6d9327cfdf43ac09073e63c907e70e6a118e07180e6c620f602d28c4"
+      },
+      "file": "images/state-2.png"
+    },
+    {
+      "at": "2026-12-21T03:13:45.191Z",
+      "name": "state-3.png",
+      "phase": "main-search",
+      "bytes": 157955,
+      "pixels": [
+        1500,
+        950
+      ],
+      "sha256": "9f5b9db55e66d4188ca6e9d811307112471d3348bdb4f88756eec0c54867f0cf",
+      "state": {
+        "geometry": [
+          750,
+          475,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          750,
+          475
+        ],
+        "textHash": "d02eb7fd6d9327cfdf43ac09073e63c907e70e6a118e07180e6c620f602d28c4"
+      },
+      "file": "images/search.png"
+    },
+    {
+      "at": "2026-12-21T03:15:42.902Z",
+      "name": "state-4.png",
+      "phase": "main-search",
+      "bytes": 185286,
+      "pixels": [
+        1500,
+        950
+      ],
+      "sha256": "46a17530057129ae9411028bf826d0c89bd621d2127a44435e2dc15af98f0ef5",
+      "state": {
+        "geometry": [
+          750,
+          475,
+          2
+        ],
+        "colorScheme": "dark",
+        "skin": null,
+        "bodySkin": null,
+        "node": [
+          "undefined",
+          "undefined"
+        ],
+        "focused": true,
+        "visible": "visible",
+        "active": "combobox",
+        "scroll": [
+          750,
+          475
+        ],
+        "textHash": "e2421ce9f03e9e982fb46f37c9282367e02f569133b672ce0c5891f6fadc3751"
+      },
+      "file": "images/state-4.png"
+    }
+  ],
+  "H01": {
+    "initial": "  Fallback Café 資料  ",
+    "converted": "  Fallback Café 資料  日本",
+    "firstReturn": {
+      "at": "2026-12-21T03:09:56.588Z",
+      "step": "observation",
+      "s": {
+        "starts": 1,
+        "updates": 11,
+        "ends": 0,
+        "marked": true,
+        "hiragana": true,
+        "converted": true,
+        "accepted": false,
+        "returnDown": 1,
+        "returnUp": 1,
+        "composingReturn": 1,
+        "plainReturn": 0,
+        "down": 0,
+        "up": 0,
+        "busy": 0,
+        "invoked": false,
+        "category": "japan",
+        "focus": true,
+        "front": true,
+        "visible": true,
+        "enabled": true,
+        "peer": true,
+        "view": false,
+        "selected": true
+      },
+      "voice": false
+    },
+    "afterReturn": {
+      "at": "2026-12-21T03:11:14.434Z",
+      "state": {
+        "starts": 1,
+        "updates": 11,
+        "ends": 0,
+        "marked": true,
+        "hiragana": true,
+        "converted": true,
+        "accepted": false,
+        "returnDown": 1,
+        "returnUp": 1,
+        "composingReturn": 1,
+        "plainReturn": 0,
+        "down": 0,
+        "up": 0,
+        "busy": 0,
+        "invoked": false,
+        "category": "japan",
+        "focus": true,
+        "front": true,
+        "visible": true,
+        "enabled": true,
+        "peer": true,
+        "view": false,
+        "selected": true
+      },
+      "voiceOverRunning": false,
+      "children": 0
+    },
+    "installedSearchState": {
+      "at": "2026-12-21T03:13:08.980Z",
+      "revision": "5",
+      "original": false,
+      "converted": true,
+      "atEnd": true,
+      "range": 0,
+      "focus": true,
+      "front": true,
+      "rows": 2,
+      "invoking": false,
+      "composingSearch": false,
+      "displayedTerm": "japan",
+      "committedSearchTerm": "japan",
+      "pendingImageSearchRevision": 0,
+      "probe": "Installed renderer read-only lookup of the search handler closure. Both term fields classified by exact match against the original spaced fixture followed by 日本."
+    }
+  },
+  "H02": {
+    "reset": {
+      "first": {
+        "at": "2026-12-21T03:13:44.961Z",
+        "revision": "6",
+        "original": true,
+        "converted": false,
+        "atEnd": true,
+        "range": 0,
+        "focus": true,
+        "front": true,
+        "rows": 2,
+        "invoking": false,
+        "composingSearch": false,
+        "displayedTerm": "initial",
+        "committedSearchTerm": "initial",
+        "pendingImageSearchRevision": 0
+      },
+      "peer": "- option \"Packaged Fallback Peer Packaged Fallback Peer Extension\" [selected]:\n  - strong: Packaged Fallback Peer\n  - text: Packaged Fallback Peer Extension",
+      "at": "2026-12-21T03:13:45.236Z"
+    },
+    "independentArrowObserver": {
+      "at": "2026-12-21T03:15:42.949Z",
+      "beforeVoice": true,
+      "voiceOverRunning": true,
+      "afterVoice": true,
+      "downCount": 1,
+      "keys": [
+        {
+          "type": "keydown",
+          "key": "ArrowDown",
+          "at": "2026-12-21T03:15:42.039Z",
+          "trusted": true,
+          "composing": false,
+          "peer": true,
+          "view": false
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowDown",
+          "at": "2026-12-21T03:15:42.136Z",
+          "trusted": true,
+          "composing": false,
+          "peer": false,
+          "view": true
+        }
+      ],
+      "snapshotAX": "- option \"Packaged Fallback View Packaged Fallback View Extension\" [selected]:\n  - strong: Packaged Fallback View\n  - text: Packaged Fallback View Extension",
+      "empty": true,
+      "shown": true,
+      "after": {
+        "at": "2026-12-21T03:15:42.781Z",
+        "revision": "7",
+        "original": true,
+        "converted": false,
+        "atEnd": true,
+        "range": 0,
+        "focus": true,
+        "front": true,
+        "rows": 2,
+        "invoking": false,
+        "composingSearch": false,
+        "displayedTerm": "initial",
+        "committedSearchTerm": "initial",
+        "pendingImageSearchRevision": 0
+      },
+      "image": "state-4.png"
+    },
+    "selected": {
+      "at": "2026-12-21T03:15:42.949Z",
+      "state": {
+        "starts": 1,
+        "updates": 11,
+        "ends": 0,
+        "marked": true,
+        "hiragana": true,
+        "converted": true,
+        "accepted": false,
+        "returnDown": 1,
+        "returnUp": 1,
+        "composingReturn": 1,
+        "plainReturn": 0,
+        "down": 0,
+        "up": 0,
+        "busy": 0,
+        "invoked": false,
+        "category": "initial",
+        "focus": true,
+        "front": true,
+        "visible": true,
+        "enabled": true,
+        "peer": false,
+        "view": true,
+        "selected": true
+      },
+      "voiceOverRunning": true,
+      "children": 0
+    },
+    "operator": {
+      "at": "2026-12-21T11:16:11+08:00",
+      "kind": "Operator report in chat, no audio recorded",
+      "spoken": "Packaged Fallback View",
+      "acceptedWithOneReturn": true
+    }
+  },
+  "firstRecorder": {
+    "limitation": "The recorder missed compositionend. Its marked flag stayed true and suppressed arrow counting. See H01 installedSearchState before the reset and H02 independentArrowObserver.",
+    "result": {
+      "result": {
+        "reason": "done",
+        "final": {
+          "starts": 1,
+          "updates": 11,
+          "ends": 0,
+          "marked": true,
+          "hiragana": true,
+          "converted": true,
+          "accepted": false,
+          "returnDown": 1,
+          "returnUp": 1,
+          "composingReturn": 1,
+          "plainReturn": 0,
+          "down": 0,
+          "up": 0,
+          "busy": 0,
+          "invoked": false,
+          "category": "initial",
+          "focus": true,
+          "front": false,
+          "visible": true,
+          "enabled": true,
+          "peer": false,
+          "view": true,
+          "selected": true
+        },
+        "children": 0,
+        "early": false,
+        "runnerSentNamedKeys": false,
+        "runnerChangedVoiceOver": false
+      },
+      "diagnostics": [],
+      "shots": 7,
+      "runnerSentGlobalInput": false
+    }
+  },
+  "cleanup": {
+    "quit": {
+      "id": "keyboard-fallback",
+      "index": 1,
+      "retired": true,
+      "remaining": [],
+      "exit": 0,
+      "signal": null,
+      "observed": 26,
+      "witnessed": 0
+    },
+    "retirement": {
+      "at": "2026-12-21T11:16:13+08:00",
+      "processGroupsGone": true,
+      "profileAbsent": true
+    },
+    "removal": {
+      "at": "2026-12-21T11:17:17+08:00",
+      "rootRemoved": true,
+      "appRemoved": true,
+      "verifiedIdle": true
+    },
+    "afterRunSignature": true,
+    "links": {
+      "at": "2026-12-21T11:16:27+08:00",
+      "handlersUnchanged": true
+    }
+  },
+  "receipts": {
+    "live.mjs": "c897b364809b26c5270a98d30b1751dca647f17067e18d1ebe6f82dd568dfc34",
+    "key-observation.sh": "53ff5080a2cb27b9fe1f8b0ebe9c450b0b6232a4727b3ebb92fd9dacca1c7bcf",
+    "events.jsonl": "ad53c971cf266ecb2f7c2246327ed16656a31ce48c3641b9b69b0a54fc446709",
+    "frames.jsonl": "602a517b9394c17b1e7ed3d63d9e526d0640fb2a26f357de59ebac9a0b3a1c32",
+    "operator-speech.json": "39ddd76f78709d9c050470cb81776e17459c07c6cb4eed2105446e0fccac333d",
+    "speech-1.json": "792d6400d45581b3e82a2c01b86c5819e6d78501de78fff6d4cdebedac302e0c",
+    "committed-query.json": "7b16950287e22ef1543c9242468aca4fb21362da2a68ac0aa73688ae607f5a06",
+    "focused.log": "c2f3f512dcc267ab63479e944f4cec501043ff060f987b05e8d7e665ac8cee99"
+  }
+}
