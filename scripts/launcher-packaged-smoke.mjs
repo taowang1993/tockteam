@@ -106,25 +106,7 @@ function resolveWindowsGitExecutable(environment = process.env) {
 }
 
 const trustedWindowsGitPath = process.platform === 'win32' ? resolveWindowsGitExecutable() : undefined
-const launcherApiKeys = Object.freeze([
-  'cancelAction',
-  'dismiss',
-  'getLocalExtensionSettings',
-  'getSurfaceSettings',
-  'getTheme',
-  'getTrustedRaycastTrust',
-  'invokeAction',
-  'onLocale',
-  'onTheme',
-  'onTrustedRaycastView',
-  'openSettings',
-  'recordSearch',
-  'search',
-  'trustedRaycastClose',
-  'trustedRaycastEvent',
-  'trustedRaycastFirstUse',
-  'trustedRaycastTrustAction',
-])
+const launcherApiKeys = Object.freeze(contract.launcherPreloadKeys)
 
 const smokeOverrideKeys = Object.freeze([
   'TOCKTEAM_RESOURCES_ROOT',
@@ -1590,6 +1572,7 @@ export async function preparePackagedArtifact({ target = currentTarget(), smokeR
   const appDir = join(rootPath, 'app-input')
   const outputDir = join(rootPath, 'package')
   try {
+    await prepareSmokeEnvironmentRoots(rootPath)
     for (const step of PACKAGED_PREPARATION_PLAN) {
       runPnpm(step.args, { disposableRoot: rootPath })
     }

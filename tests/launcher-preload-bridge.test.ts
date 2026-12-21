@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { LAUNCHER_IPC_CHANNELS, LAUNCHER_SURFACE_IPC_CHANNELS } from '../src/launcher-contract.ts'
 import { createLauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import { LAUNCHER_WINDOW_IPC_CHANNELS } from '../src/launcher-window-contract.ts'
+
+const { launcherPreloadKeys } = JSON.parse(readFileSync(new URL('../scripts/ueli/desktop-release-contract.json', import.meta.url), 'utf8')) as { launcherPreloadKeys: string[] }
 
 test('launcher preload forwards validated theme events and ignores stale revisions', () => {
   let receive: ((event: unknown, value: unknown) => void) | undefined
@@ -66,7 +69,7 @@ test('launcher preload exposes only the finite renderer operations still used by
       return { ok: true }
     },
   })
-  assert.deepEqual(Object.keys(bridge).sort(), ['cancelAction', 'commandInfo', 'commandShortcutDismiss', 'commandShortcutRefresh', 'dismiss', 'getLocalExtensionSettings', 'getSurfaceSettings', 'getTheme', 'getTrustedRaycastTrust', 'invokeAction', 'onCommandShortcutView', 'onLocale', 'onRefreshSearch', 'onResultImages', 'onTheme', 'onTrustedRaycastView', 'onUserRaycastCommandShortcutRecordingView', 'onUserRaycastPreferencesView', 'onUserRaycastView', 'openSettings', 'recordSearch', 'search', 'trustedRaycastClose', 'trustedRaycastEvent', 'trustedRaycastFirstUse', 'trustedRaycastTrustAction', 'userRaycastApprove', 'userRaycastBuildStorageList', 'userRaycastBuildStorageMeasure', 'userRaycastBuildStorageRemove', 'userRaycastChoose', 'userRaycastClose', 'userRaycastCommandAliasUpdate', 'userRaycastCommandShortcutRecordingAck', 'userRaycastCommandShortcutRecordingBegin', 'userRaycastCommandShortcutRecordingEnd', 'userRaycastCommandShortcutUpdate', 'userRaycastCommandVisibilityUpdate', 'userRaycastEvent', 'userRaycastExtensionAppearanceUpdate', 'userRaycastExtensionVisibilityUpdate', 'userRaycastLauncherVisibilityUpdate', 'userRaycastMutate', 'userRaycastOpen', 'userRaycastPreferencesDismiss', 'userRaycastPreferencesGet', 'userRaycastPreferencesPick', 'userRaycastPreferencesPresented', 'userRaycastPreferencesUpdate', 'userRaycastSavedTextActionRemove', 'userRaycastSelect', 'userRaycastSourceBuild', 'userRaycastSourcePrepare', 'userRaycastState', 'userRaycastSymbolCatalog', 'userRaycastSymbolPreview'])
+  assert.deepEqual(Object.keys(bridge).sort(), launcherPreloadKeys)
   assert.equal(bridge.getLocalExtensionSettings.length, 0)
   assert.equal(bridge.getSurfaceSettings.length, 0)
   assert.equal(bridge.getTheme.length, 0)

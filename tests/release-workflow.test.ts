@@ -183,8 +183,10 @@ function installEvidenceFixture(t: TestContext) {
     '.agents/references/architecture.md',
     '.agents/references/usage.md',
     '.github/workflows/tocklauncher-installed.yml',
+    'package.json',
     'scripts/check-installed-report.mjs',
     'scripts/path-identity.mjs',
+    'scripts/ueli/desktop-release-contract.json',
     'scripts/ueli/installed-evidence.mjs',
     'src/launcher-security.ts',
   ]) {
@@ -246,7 +248,11 @@ test('a baseline report cannot mark Linux rollback fully verified', async t => {
   for (const inventory of [deb.package, deb.reinstall.package, deb.rollback.recovered.package, appImage.package]) {
     inventory.assetCount = 66
   }
-  for (const renderer of [deb.renderer, appImage.renderer]) renderer.launcher.csp = LAUNCHER_CSP
+  const { launcherPreloadKeys } = JSON.parse(readFileSync(join(root, 'scripts/ueli/desktop-release-contract.json'), 'utf8')) as { launcherPreloadKeys: string[] }
+  for (const renderer of [deb.renderer, appImage.renderer]) {
+    renderer.launcher.csp = LAUNCHER_CSP
+    renderer.launcher.apiKeys = launcherPreloadKeys
+  }
   const recovery = deb.rollback
   const reference = 'scripts/ueli/evidence/fixture-linux.json'
   mkdirSync(dirname(join(directory, reference)), { recursive: true })
@@ -274,6 +280,17 @@ test('a baseline report cannot mark Linux rollback fully verified', async t => {
   deb.rollback = recovery
   record(linux)
   assert.deepEqual(inspectInstalledEvidenceCatalog(catalog).failures, [])
+})
+
+test('an installed report checker invoked through a linked directory still rejects invalid evidence', t => {
+  const { directory } = installEvidenceFixture(t)
+  const linkedScripts = join(directory, 'linked-scripts')
+  symlinkSync(join(directory, 'scripts'), linkedScripts, 'junction')
+  const report = join(directory, 'invalid-report.json')
+  writeFileSync(report, '{}')
+  const result = spawnSync(process.execPath, [join(linkedScripts, 'check-installed-report.mjs'), report], { cwd: directory, encoding: 'utf8' })
+  assert.equal(result.status, 1, result.stdout + result.stderr)
+  assert.match(result.stderr, /installed report did not pass/u)
 })
 
 test('tagged releases build and upload both TUI archive formats', () => {
