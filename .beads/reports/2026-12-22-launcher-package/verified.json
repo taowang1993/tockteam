@@ -1,0 +1,296 @@
+{
+  "revision": "647dd3af88a5b05fb228f92de2c290d888465e03",
+  "archives": {
+    "google-translate": {
+      "archive": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "files": 697,
+      "listedNotices": 35,
+      "sourceChecks": 35,
+      "inventoryRows": 33,
+      "listRows": 1770,
+      "matching": 316,
+      "absent": 1408,
+      "omitted": 334,
+      "changed": [
+        "runtime/node_modules/axios/CHANGELOG.md",
+        "runtime/node_modules/axios/README.md",
+        "runtime/node_modules/axios/SECURITY.md",
+        "runtime/node_modules/axios/UPGRADE_GUIDE.md",
+        "runtime/node_modules/axios/dist/axios.js",
+        "runtime/node_modules/axios/dist/axios.min.js",
+        "runtime/node_modules/axios/index.d.ts",
+        "runtime/node_modules/axios/lib/adapters/http.js",
+        "runtime/node_modules/axios/lib/adapters/xhr.js",
+        "runtime/node_modules/axios/lib/axios.js",
+        "runtime/node_modules/axios/lib/cancel/CancelToken.js",
+        "runtime/node_modules/axios/lib/core/Axios.js",
+        "runtime/node_modules/axios/lib/core/InterceptorManager.js",
+        "runtime/node_modules/axios/lib/core/buildFullPath.js",
+        "runtime/node_modules/axios/lib/core/dispatchRequest.js",
+        "runtime/node_modules/axios/lib/core/mergeConfig.js",
+        "runtime/node_modules/axios/lib/core/settle.js",
+        "runtime/node_modules/axios/lib/core/transformData.js",
+        "runtime/node_modules/axios/lib/helpers/bind.js",
+        "runtime/node_modules/axios/lib/helpers/buildURL.js",
+        "runtime/node_modules/axios/lib/helpers/combineURLs.js",
+        "runtime/node_modules/axios/lib/helpers/isAbsoluteURL.js",
+        "runtime/node_modules/axios/lib/helpers/isAxiosError.js",
+        "runtime/node_modules/axios/lib/helpers/isURLSameOrigin.js",
+        "runtime/node_modules/axios/lib/helpers/parseHeaders.js",
+        "runtime/node_modules/axios/lib/helpers/validator.js",
+        "runtime/node_modules/axios/lib/utils.js",
+        "runtime/node_modules/axios/package.json",
+        "runtime/node_modules/react-reconciler/LICENSE",
+        "runtime/node_modules/react-reconciler/README.md",
+        "runtime/node_modules/react-reconciler/cjs/react-reconciler-constants.development.js",
+        "runtime/node_modules/react-reconciler/cjs/react-reconciler-reflection.development.js",
+        "runtime/node_modules/react-reconciler/cjs/react-reconciler.development.js",
+        "runtime/node_modules/react-reconciler/constants.js",
+        "runtime/node_modules/react-reconciler/index.js",
+        "runtime/node_modules/react-reconciler/package.json",
+        "runtime/node_modules/react-reconciler/reflection.js",
+        "runtime/node_modules/scheduler/LICENSE",
+        "runtime/node_modules/scheduler/cjs/scheduler-unstable_mock.development.js",
+        "runtime/node_modules/scheduler/cjs/scheduler-unstable_post_task.development.js",
+        "runtime/node_modules/scheduler/cjs/scheduler.development.js",
+        "runtime/node_modules/scheduler/index.js",
+        "runtime/node_modules/scheduler/package.json",
+        "runtime/node_modules/scheduler/unstable_mock.js",
+        "runtime/node_modules/scheduler/unstable_post_task.js",
+        "runtime/package.json"
+      ]
+    },
+    "kaomoji-search": {
+      "archive": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "files": 97,
+      "listedNotices": 5,
+      "sourceChecks": 25,
+      "inventoryRows": 5,
+      "listRows": 96,
+      "matching": 96,
+      "absent": 0,
+      "omitted": 0,
+      "changed": [],
+      "runtimeChecks": 62
+    },
+    "can-i-use": {
+      "archive": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "files": 86,
+      "listedNotices": 12,
+      "sourceChecks": 14,
+      "inventoryRows": 12,
+      "listRows": 85,
+      "matching": 85,
+      "absent": 0,
+      "omitted": 0,
+      "changed": [],
+      "runtimeChecks": 56
+    }
+  },
+  "packages": {
+    "@fastify/busboy": {
+      "version": "2.1.1",
+      "files": 18,
+      "license": "MIT",
+      "inventory": "892735a233bdf18f97880e4867bd8abf50400dc833fb3820eac24056ed44e7e8"
+    },
+    "agent-base": {
+      "version": "7.1.4",
+      "files": 11,
+      "license": "MIT",
+      "inventory": "4320db75bba43a2a404c697350eca25e28435ab2d6d868b6d9b40e271cda7f9c"
+    },
+    "asynckit": {
+      "version": "0.4.0",
+      "files": 20,
+      "license": "MIT",
+      "inventory": "5a16b4cf485e042dddc4845844c8258115b5ca54ae80184df7d9cf5c9b0526ee"
+    },
+    "axios": {
+      "version": "0.31.1",
+      "files": 74,
+      "license": "MIT",
+      "inventory": "c898423d401b06cd56647007e8412f3bd18d8a5da95c6ed94fa2db9a1e408dbc"
+    },
+    "call-bind-apply-helpers": {
+      "version": "1.0.2",
+      "files": 21,
+      "license": "MIT",
+      "inventory": "3c06cca7a35ade0dae7b36a015a0c96b481b9c8116a842b79f8cf87c293ae98a"
+    },
+    "combined-stream": {
+      "version": "1.0.8",
+      "files": 5,
+      "license": "MIT",
+      "inventory": "dc62700e46e5a09d89ff19a9249d2d62a00574b3ff065e36c28f5f6c44571e90"
+    },
+    "debug": {
+      "version": "4.4.3",
+      "files": 7,
+      "license": "MIT",
+      "inventory": "343331d0438b788e0c39811e9ba6a35de764f65824c7b17237295691b1dd544a"
+    },
+    "delayed-stream": {
+      "version": "1.0.0",
+      "files": 6,
+      "license": "MIT",
+      "inventory": "5f06c2d2d2bc6ba73fb5f31aa4649780f3e04c2c0e49bf05a00c81c2724606e9"
+    },
+    "dunder-proto": {
+      "version": "1.0.1",
+      "files": 15,
+      "license": "MIT",
+      "inventory": "8f483a6fd18f2ce18532bee7b09c0dbd1edc32516f10e4b98e9070b56b2c271d"
+    },
+    "es-define-property": {
+      "version": "1.0.1",
+      "files": 11,
+      "license": "MIT",
+      "inventory": "a16e0c9932e8cce1fb6273bcd250d118c343a2fef2ee477337e9eaaf49436a01"
+    },
+    "es-errors": {
+      "version": "1.3.0",
+      "files": 22,
+      "license": "MIT",
+      "inventory": "cd36dabb944e05c0a28adfa84edb2a4ee4f6809e48573dd97737293e132f3e50"
+    },
+    "es-object-atoms": {
+      "version": "1.1.1",
+      "files": 16,
+      "license": "MIT",
+      "inventory": "f7c3dd1f092f76081cc6a044510c602cd5467dcc4a8e7a250c719998a4626462"
+    },
+    "es-set-tostringtag": {
+      "version": "2.1.0",
+      "files": 10,
+      "license": "MIT",
+      "inventory": "ae6b4a82a82dab2eea5c540a06716cc66762572a7bdcbeeba955730fe391a896"
+    },
+    "follow-redirects": {
+      "version": "1.16.0",
+      "files": 7,
+      "license": "MIT",
+      "inventory": "d6bc5f77e0fd76211f848c42157f98906ff06cdf66830648ca65139f736173fb"
+    },
+    "form-data": {
+      "version": "4.0.5",
+      "files": 8,
+      "license": "MIT",
+      "inventory": "50ae1367eede36e9a64baa083dcc6bf699e11c924f596864b40ada56a4e990b7"
+    },
+    "function-bind": {
+      "version": "1.1.2",
+      "files": 12,
+      "license": "MIT",
+      "inventory": "aefdf6f97ccb448e75873bc8d5ebe7008b9b4e0c5274385aab12b762924b09f8"
+    },
+    "get-intrinsic": {
+      "version": "1.3.0",
+      "files": 9,
+      "license": "MIT",
+      "inventory": "52fd90463046420835685f86f74cf84677caa8144d07aa6a4d491dcdd7cb045a"
+    },
+    "get-proto": {
+      "version": "1.0.1",
+      "files": 15,
+      "license": "MIT",
+      "inventory": "e00a8ee162f9c6f546ec899a0af99265b0a89018a9d52cbc1982cc8938d4c41a"
+    },
+    "google-tts-api": {
+      "version": "2.0.2",
+      "files": 29,
+      "license": "MIT",
+      "inventory": "a01fb3285ab5d353a22270142eb993f805268942bb6339fa22b31857eb37bf90"
+    },
+    "gopd": {
+      "version": "1.2.0",
+      "files": 12,
+      "license": "MIT",
+      "inventory": "96e6dc73e8255149fda76ef652b34e6272e0878e4e704d88c701c849caf03769"
+    },
+    "has-symbols": {
+      "version": "1.1.0",
+      "files": 16,
+      "license": "MIT",
+      "inventory": "47310f47966754a3ec58380ef501913d67b4f4ff01352fce80fa6bd41d342be1"
+    },
+    "has-tostringtag": {
+      "version": "1.0.2",
+      "files": 16,
+      "license": "MIT",
+      "inventory": "4fa5442ac6eddc2de52e28e9eaeabb1c7085f893506580c22079247514f1f7ff"
+    },
+    "hasown": {
+      "version": "2.0.3",
+      "files": 10,
+      "license": "MIT",
+      "inventory": "62a069c835121d0de54d7f70c840e00d4121299c5ce1bb1b3c2cd04fef07fed7"
+    },
+    "https-proxy-agent": {
+      "version": "7.0.6",
+      "files": 11,
+      "license": "MIT",
+      "inventory": "6f75894b9c75e37e47c06d448273d0863ef3ff64de8c68dccfb4c4f527f6a65f"
+    },
+    "math-intrinsics": {
+      "version": "1.1.0",
+      "files": 38,
+      "license": "MIT",
+      "inventory": "e1ee0ad7a2217206407e1ea2d1e8bcbc63167ab9692a36aad9538d4971fcf747"
+    },
+    "mime-db": {
+      "version": "1.52.0",
+      "files": 6,
+      "license": "MIT",
+      "inventory": "2387004b0d0425852b4a4cce6d4489c28583f4c0af08e98529d85f4ec425839f"
+    },
+    "mime-types": {
+      "version": "2.1.35",
+      "files": 5,
+      "license": "MIT",
+      "inventory": "7ba6e284ba242e30345d9ef2ad3dddadd3058a99fef1a5b7109bac06af7c6a4f"
+    },
+    "ms": {
+      "version": "2.1.3",
+      "files": 4,
+      "license": "MIT",
+      "inventory": "2d1c286067de398a7daf809c904b6fe182f267691eec79cde50a0a0ff180fc51"
+    },
+    "proxy-from-env": {
+      "version": "1.1.0",
+      "files": 7,
+      "license": "MIT",
+      "inventory": "c6cd2313c28a6cd23e5af524d0ab8f9a61ee370776ae7478bd7b298194012367"
+    },
+    "react": {
+      "version": "19.0.0",
+      "files": 27,
+      "license": "MIT",
+      "inventory": "accabd38bd6db048911457647ad24f91a4ec67e7667dda974833cba54a47f2d4"
+    },
+    "react-reconciler": {
+      "version": "0.31.0",
+      "files": 13,
+      "license": "MIT",
+      "inventory": "b6ab20634061275dc18f89261e2f18eb03d77351023e16ff0e66a28502e3349f"
+    },
+    "scheduler": {
+      "version": "0.25.0",
+      "files": 15,
+      "license": "MIT",
+      "inventory": "b02f4a06239e79a2edad28311457b72dcb9a0fd9eb1a609135257b53d2a55e8b"
+    },
+    "undici": {
+      "version": "5.29.0",
+      "files": 155,
+      "license": "MIT",
+      "inventory": "87acce36f712429bc91c843ffe83a3810d8e90de6705e19062d08965a28b7b23"
+    }
+  },
+  "supplementSHA256": "4e4b677473fde1091bb9750d7a1319109c12f68bddeff0d18580659a1a0ad4a8",
+  "registrationRequired": [
+    "notion/search-page",
+    "slack/search",
+    "spotify-player/nowPlayingMenuBar"
+  ]
+}
