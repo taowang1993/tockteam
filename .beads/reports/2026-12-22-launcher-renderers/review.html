@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Translate · TockLauncher Visual Review</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #17171c; color: #f6f6f8; font: 15px/1.52 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: dark; --hint: #b7b7c1; --line: #393940; --accent: #c7baff; --surface: #24242b }
+  body:has(#light:checked) { background: #f6f6f9; color: #202029; color-scheme: light; --hint: #585866; --line: #d8d8e0; --accent: #5942a1; --surface: #fff }
+  main { max-width: 1620px; margin: auto; padding: clamp(18px, 3vw, 52px) }
+  header, footer { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 18px; color: var(--hint) }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 22px }
+  header p, footer { font-size: 14px }
+  header p { margin: 0; font-weight: 550 }
+  h1, h2, p, figure, fieldset { margin: 0 }
+  h1, h2 { letter-spacing: -.025em; line-height: 1.24 }
+  h1 { color: var(--accent); font-size: clamp(24px, 2.3vw, 34px); margin-top: 4px }
+  h2 { font-size: clamp(20px, 1.7vw, 24px) }
+  fieldset { display: flex; border: 1px solid var(--line); padding: 4px; border-radius: 11px; gap: 4px }
+  fieldset label { padding: 6px 16px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 14px }
+  .sr, input { width: 1px; height: 1px; position: absolute; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+  input:checked + label { background: var(--surface); color: var(--accent); box-shadow: 0 1px 2px #0001 }
+  input:focus-visible + label, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+  section { margin: clamp(26px, 3vw, 48px) 0 }
+  section p { margin: 7px 0 18px; color: var(--hint); max-width: 78ch }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px,2.3vw,36px) }
+  figcaption { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 8px }
+  code { font-size: 12px; color: var(--hint); font-weight: 400 }
+  a { display: grid; place-items: center; position: relative; isolation: isolate; aspect-ratio: 750/475; border-radius: 2% / 3.158%; box-shadow: 0 0 0 1px var(--line); overflow: hidden; color: #22222b }
+  img { width: 201.6%; height: auto; position: absolute; left: -50.8%; top: -49.894737%; z-index: -1 }
+  a.light, body:has(#light:checked) a.dark { display: none }
+  body:has(#light:checked) a.light { display: grid }
+  svg { opacity: 0; width: 52px; height: 52px; padding: 13px; background: white; border-radius: 50%; box-shadow: 0 2px 12px #0003; pointer-events: none }
+  @media (hover: hover) { a:hover img { filter: blur(3px) } a:hover svg { opacity: 1 } }
+  @media (prefers-reduced-motion: no-preference) { svg, img { transition: opacity .12s, filter .12s } }
+  @media (max-width: 840px) { .pair { grid-template-columns: 1fr } }
+  footer { border-top: 1px solid var(--line); padding-top: 18px }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p>TockLauncher · Visual Review</p><h1>Translate</h1></div>
+    <fieldset>
+      <legend class="sr">Screenshot Theme</legend>
+      <input type="radio" id="dark" name="theme" checked><label for="dark">Dark</label>
+      <input type="radio" id="light" name="theme"><label for="light">Light</label>
+    </fieldset>
+  </header>
+  <section>
+    <h2>Language Selection</h2>
+    <p>When the selected language set is missing, the field now shows “Selection Unavailable”. It keeps the selection and restores its name when the option returns.</p>
+    <div class="pair">
+      <figure><figcaption>Before <code>647dd3af</code></figcaption><a class="dark" href="before-C05-dark.png"><img src="before-C05-dark.png" alt="Before · Dark · The field displays a raw language identifier." width="3024" height="1898"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a>
+        <a class="light" href="before-C05-light.png"><img src="before-C05-light.png" alt="Before · Light · The field displays a raw language identifier." width="3024" height="1898"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a></figure>
+      <figure><figcaption>After <code>cba61551</code></figcaption><a class="dark" href="after-C05-dark.png"><img src="after-C05-dark.png" alt="After · Dark · The field displays Selection Unavailable." width="3024" height="1898"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a>
+        <a class="light" href="after-C05-light.png"><img src="after-C05-light.png" alt="After · Light · The field displays Selection Unavailable." width="3024" height="1898"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a></figure>
+    </div>
+  </section>
+  <section>
+    <h2>Keyboard Recovery</h2>
+    <p>If a translation error leaves the keyboard without a target, Back to Results takes focus. Return goes back to search. The empty action bar is gone.</p>
+    <div class="pair">
+      <figure><figcaption>Before <code>647dd3af</code></figcaption><a class="dark" href="before-bundled-translate-failure-dark.png"><img src="before-bundled-translate-failure-dark.png" alt="Before · Dark · There is no focus ring and an empty control appears at the bottom right." width="3024" height="1898"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a>
+        <a class="light" href="before-bundled-translate-failure-light.png"><img src="before-bundled-translate-failure-light.png" alt="Before · Light · There is no focus ring and an empty control appears at the bottom right." width="3024" height="1898"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a></figure>
+      <figure><figcaption>After <code>cba61551</code></figcaption><a class="dark" href="after-bundled-translate-failure-dark.png"><img src="after-bundled-translate-failure-dark.png" alt="After · Dark · Back to Results has a focus ring and the empty control is gone." width="3024" height="1898"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a>
+        <a class="light" href="after-bundled-translate-failure-light.png"><img src="after-bundled-translate-failure-light.png" alt="After · Light · Back to Results has a focus ring and the empty control is gone." width="3024" height="1898"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a></figure>
+    </div>
+  </section>
+  <footer><span>Captured with test data in the launcher renderer.</span><span>Select an image to open the full capture.</span></footer>
+</main>
+</body>
+</html>
