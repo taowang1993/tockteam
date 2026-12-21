@@ -144,3 +144,102 @@ test('a late failed expiry confirmation cannot report an error into a replacemen
   assert.match(f.toasts.element.textContent!, /New Session/)
   assert.equal(f.time.pending().length, 1)
 })
+
+test('pending notification actions keep focus in the card and cannot run twice', async t => {
+  const f = fixture(t)
+  f.toasts.update({ ...shown, primaryAction: { title: 'Open', eventId: 'toast-action-1' },
+    secondaryAction: { title: 'Retry', eventId: 'toast-action-2' } })
+  const primary = f.document.querySelector<HTMLButtonElement>('[data-toast-action="primaryAction"]')!
+  const secondary = f.document.querySelector<HTMLButtonElement>('[data-toast-action="secondaryAction"]')!
+  for (const [button, peer, id] of [[primary, secondary, 'toast-action-1'], [secondary, primary, 'toast-action-2']] as const) {
+    button.focus()
+    button.click()
+    button.click()
+    await flush()
+    assert.equal(button.disabled, true)
+    assert.equal(peer.disabled, true)
+    assert.equal(f.document.activeElement, button.closest('[data-toast-id]'))
+    assert.equal(f.toasts.complete(id), true)
+    assert.equal(button.disabled, false)
+    assert.equal(f.document.activeElement, button)
+    assert.equal(peer.disabled, false)
+  }
+  assert.deepEqual(f.actions, ['toast-action-1', 'toast-action-2'])
+})
+
+test('dismissal keeps focus until confirmation and leaves a later focus choice alone', async t => {
+  const f = fixture(t)
+  for (const navigateAway of [false, true]) {
+    f.toasts.update(shown)
+    const dismiss = f.document.querySelector<HTMLButtonElement>('[data-toast-dismiss]')!
+    dismiss.focus()
+    dismiss.click()
+    dismiss.click()
+    await flush()
+    assert.equal(dismiss.disabled, true)
+    assert.equal(f.document.activeElement, dismiss.closest('[data-toast-id]'))
+    const other = f.document.body.appendChild(f.document.createElement('button'))
+    if (navigateAway) other.focus()
+    f.toasts.dismissed({ ...shown, type: 'toast-dismissed', disposition: 'dismissed' })
+    assert.equal(f.document.activeElement, navigateAway ? other : f.document.getElementById('outside'))
+    assert.equal(dismiss.isConnected, false)
+  }
+  assert.equal(f.requests.length, 2)
+})
+
+test('a rejected dismissal keeps the button ready for a keyboard retry', async t => {
+  const f = fixture(t)
+  f.toasts.update(shown)
+  const dismiss = f.document.querySelector<HTMLButtonElement>('[data-toast-dismiss]')!
+  f.rejectDismiss(true)
+  dismiss.focus()
+  dismiss.click()
+  await flush()
+  assert.equal(f.errors.length, 1)
+  assert.equal(f.document.activeElement, dismiss)
+  assert.equal(dismiss.disabled, false)
+  f.rejectDismiss(false)
+  dismiss.click()
+  await flush()
+  assert.equal(f.requests.length, 2)
+})
+
+test('removing a focused action moves focus to Dismiss without leaving the notification', t => {
+  const f = fixture(t)
+  f.toasts.update({ ...shown, primaryAction: { title: 'Open', eventId: 'toast-action-1' } })
+  f.document.querySelector<HTMLButtonElement>('[data-toast-action]')!.focus()
+  f.toasts.update({ ...shown, toastOperation: 'update', toastRevision: 2 })
+  assert.equal(f.document.activeElement, f.document.querySelector('[data-toast-dismiss]'))
+})
+
+test('a delayed notification action cannot take focus back from the command', async t => {
+  const f = fixture(t)
+  f.toasts.update({ ...shown, primaryAction: { title: 'Open', eventId: 'toast-action-1' } })
+  const button = f.document.querySelector<HTMLButtonElement>('[data-toast-action]')!
+  button.focus()
+  button.click()
+  await flush()
+  const outside = f.document.getElementById('outside')!
+  outside.focus()
+  assert.equal(f.toasts.complete('toast-action-1'), true)
+  assert.equal(f.document.activeElement, outside)
+  f.time.advance(5000)
+  await flush()
+  assert.equal(f.requests.length, 1)
+})
+
+test('replacing a pending action leaves Dismiss focused after the old reply', async t => {
+  const f = fixture(t)
+  f.toasts.update({ ...shown, primaryAction: { title: 'Open', eventId: 'toast-action-1' } })
+  const button = f.document.querySelector<HTMLButtonElement>('[data-toast-action]')!
+  button.focus()
+  button.click()
+  await flush()
+  f.toasts.update({ ...shown, toastOperation: 'update', toastRevision: 2 })
+  const dismiss = f.document.querySelector('[data-toast-dismiss]')
+  assert.ok(dismiss)
+  assert.equal(f.document.activeElement, dismiss)
+  assert.equal(f.toasts.complete('toast-action-1'), true)
+  assert.equal(f.document.activeElement, dismiss)
+  assert.equal(f.document.querySelector('[data-toast-id]')!.hasAttribute('tabindex'), false)
+})

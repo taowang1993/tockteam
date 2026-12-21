@@ -4,7 +4,7 @@ import { USER_RAYCAST_TOAST_LIMIT, USER_RAYCAST_TOAST_VISIBLE_MS } from './user-
 
 type Frame = UserRaycastMessage & { toastId: string; toastRevision: number }
 export type UserRaycastToastClock = Readonly<{ now: () => number; setTimer: (callback: () => void, delay: number) => number; clearTimer: (timer: number) => void }>
-type Row = { frame: Frame; card: HTMLElement; title: HTMLElement; message: HTMLElement; status: HTMLElement; actions: HTMLElement; dismiss: HTMLButtonElement; dismissing?: Frame; controls: Map<string, HTMLButtonElement>; hovered: boolean; remaining: number; startedAt?: number; timer?: number; expiryFailed: boolean }
+type Row = { frame: Frame; card: HTMLElement; title: HTMLElement; message: HTMLElement; status: HTMLElement; actions: HTMLElement; dismiss: HTMLButtonElement; dismissing?: Frame; resumeFocus?: HTMLButtonElement; controls: Map<string, HTMLButtonElement>; hovered: boolean; remaining: number; startedAt?: number; timer?: number; expiryFailed: boolean }
 /** Inert owned Toast rows; all callbacks return through the existing accepted-action channel. */
 export function createUserRaycastToasts(document: Document, options: {
   run: (frame: Frame, action: UserRaycastToastAction, current: () => boolean) => Promise<void>;
@@ -41,7 +41,34 @@ export function createUserRaycastToasts(document: Document, options: {
     }, row.remaining)
     row.timer = timer
   }
-  const available = () => { for (const row of rows.values()) { row.dismiss.disabled = blocked || row.dismissing !== undefined; for (const control of row.controls.values()) control.disabled = blocked || row.dismissing !== undefined || pending.has(row.frame.toastId) || pending.size >= USER_RAYCAST_TOAST_LIMIT; schedule(row) } }
+  // Chromium blurs a focused button as soon as it is disabled. Keep focus
+  // inside the notification while its action or dismissal is pending.
+  const setDisabled = (row: Row, button: HTMLButtonElement, busy: boolean): void => {
+    if (busy && !blocked && document.activeElement === button) {
+      row.resumeFocus = button
+      row.card.tabIndex = -1
+      row.card.focus({ preventScroll: true })
+    }
+    button.disabled = blocked || busy
+  }
+  const available = (): void => {
+    for (const row of rows.values()) {
+      const dismissing = row.dismissing !== undefined
+      setDisabled(row, row.dismiss, dismissing)
+      const busy = dismissing || pending.has(row.frame.toastId) || pending.size >= USER_RAYCAST_TOAST_LIMIT
+      for (const control of row.controls.values()) setDisabled(row, control, busy)
+      if (row.resumeFocus) {
+        const target = row.card.contains(row.resumeFocus) ? row.resumeFocus : row.dismiss
+        const retained = !blocked && document.activeElement === row.card
+        if (!retained || !target.disabled) {
+          delete row.resumeFocus
+          if (retained) target.focus({ preventScroll: true })
+          row.card.removeAttribute('tabindex')
+        }
+      }
+      schedule(row)
+    }
+  }
   const requestDismiss = (row: Row, automatic = false): void => {
     const accepted = row.frame
     if (disposed || blocked || rows.get(accepted.toastId) !== row || row.dismissing || !row.dismiss.isConnected || row.dismiss.closest('[hidden], [inert], [aria-hidden="true"]')) return
@@ -118,7 +145,11 @@ export function createUserRaycastToasts(document: Document, options: {
     }
     for (const role of ['primaryAction', 'secondaryAction'] as const) {
       const action = frame[role]; let control = row.controls.get(role)
-      if (!action) { control?.remove(); row.controls.delete(role); continue }
+      if (!action) {
+        if (control === document.activeElement) row.dismiss.focus()
+        control?.remove(); row.controls.delete(role)
+        continue
+      }
       if (!control) {
         control = document.createElement('button'); control.type = 'button'; control.dataset.toastAction = role; control.className = 'rounded-md border border-border px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
         control.addEventListener('click', () => {
