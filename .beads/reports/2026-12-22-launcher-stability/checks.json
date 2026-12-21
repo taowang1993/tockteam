@@ -1,0 +1,627 @@
+{
+  "revision": "647dd3af88a5b05fb228f92de2c290d888465e03",
+  "macLog": "07148cfa2e7542b5d84a05a2088c041abee84c2ccc06150d53e146ad055a34ef",
+  "supplemental": {
+    "appinfo": {
+      "log": "2c85b053132c6e940c1338ea11d4e2458e3a5f18bca520b100ecb740d0c7f70e",
+      "files": [
+        "tests/user-raycast-native-applications-runtime.test.ts"
+      ]
+    },
+    "artwork": {
+      "log": "5ba609bffc4fb1634b552f2644f53d96c0e7013cc1e5edc148d4c22ae2dba991",
+      "files": [
+        "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+        "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+        "tests/user-raycast-svg-curved-outline-native.test.ts",
+        "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+        "tests/user-raycast-svg-text-render-native.test.ts"
+      ]
+    },
+    "idle": {
+      "log": "f001198c0d8ababb5f29e47063cd6fc22681556d38582bc9b7dd8f7653b122cf",
+      "files": [
+        "tests/trusted-raycast-activation.test.ts"
+      ]
+    },
+    "owned": {
+      "log": "89881031e8c4f93124cf3967e6831be246f3d21d2ff7ba928658388bd67fe3fc",
+      "files": [
+        "tests/user-raycast-appearance-runtime.test.ts",
+        "tests/user-raycast-launch.test.ts",
+        "tests/user-raycast-open-with-runtime.test.ts",
+        "tests/user-raycast-search-dropdown-runtime.test.ts"
+      ]
+    },
+    "inventory": {
+      "log": "28cef89e24ee6892766766df941fa9009b13b1528ef1869bc589098c3b9fb510",
+      "files": [
+        "tests/raycast-compatibility-matrix.test.ts",
+        "tests/trusted-raycast-package-contract.test.ts"
+      ]
+    },
+    "bundled": {
+      "log": "b3bd1b752a207ca2784e0d10a8a6d5e602716669db9933a0c15927a43c5cdd28",
+      "files": [
+        "tests/trusted-raycast-can-i-use-manager.test.ts",
+        "tests/trusted-raycast-can-i-use-actions.test.ts",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts",
+        "tests/trusted-raycast-preferences.test.ts",
+        "tests/trusted-raycast-language-sets.test.ts"
+      ]
+    },
+    "translate": {
+      "log": "08e6547d7412b76e4e666abc17314df24fcbcfedac89eeee28f6d14421aa5278",
+      "files": [
+        "tests/trusted-raycast-manager.test.ts"
+      ]
+    },
+    "translator": {
+      "log": "d4f89f8961a31d2363ebb458619df6ab08065b1ccdf2b16a2cf6988652e2d58e",
+      "files": [
+        "tests/trusted-raycast-manager.test.ts"
+      ]
+    }
+  },
+  "linuxJob": "https://github.com/taowang1993/tockteam/actions/runs/50826136758/job/156861094475",
+  "totals": {
+    "Hosted Linux pass": 8,
+    "Supplemental Mac pass": 39,
+    "Unrun": 2
+  },
+  "skipped": [
+    {
+      "test": "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+      "macLine": 844,
+      "status": "Hosted Linux pass",
+      "line": 1406,
+      "result": "✔ custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent (16.708591ms)"
+    },
+    {
+      "test": "Linux trash deletion is bounded, home-derived, and no-follow",
+      "macLine": 1540,
+      "status": "Hosted Linux pass",
+      "line": 2092,
+      "result": "✔ Linux trash deletion is bounded, home-derived, and no-follow (14.422781ms)"
+    },
+    {
+      "test": "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+      "macLine": 1541,
+      "status": "Hosted Linux pass",
+      "line": 2093,
+      "result": "✔ Linux trash deletion skips symlinked queued directories and preserves outside entries (8.316272ms)"
+    },
+    {
+      "test": "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+      "macLine": 1542,
+      "status": "Hosted Linux pass",
+      "line": 2094,
+      "result": "✔ Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links (5.668335ms)"
+    },
+    {
+      "test": "Linux trash deletion observes cancellation and does not leak descriptors",
+      "macLine": 1543,
+      "status": "Hosted Linux pass",
+      "line": 2095,
+      "result": "✔ Linux trash deletion observes cancellation and does not leak descriptors (2.533503ms)"
+    },
+    {
+      "test": "Linux trash deletion rejects a symlinked fixed directory",
+      "macLine": 1544,
+      "status": "Hosted Linux pass",
+      "line": 2096,
+      "result": "✔ Linux trash deletion rejects a symlinked fixed directory (3.511623ms)"
+    },
+    {
+      "test": "Linux Trash capability stays fail-closed when an open root is moved outside",
+      "macLine": 1545,
+      "status": "Hosted Linux pass",
+      "line": 2097,
+      "result": "✔ Linux Trash capability stays fail-closed when an open root is moved outside (8.593441ms)"
+    },
+    {
+      "test": "foreground FilePicker mode rejects unsupported hosts before child spawn",
+      "macLine": 1585,
+      "status": "Hosted Linux pass",
+      "line": 2137,
+      "result": "✔ foreground FilePicker mode rejects unsupported hosts before child spawn (1.242239ms)"
+    },
+    {
+      "test": "optional local research samples match pinned source and command blobs without executing them",
+      "macLine": 3802,
+      "status": "Supplemental Mac pass",
+      "log": "inventory",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "a signal during successful consumer finalization cannot publish acceptance",
+      "macLine": 4477,
+      "status": "Unrun",
+      "requires": "Two real model tasks with configured credentials"
+    },
+    {
+      "test": "Host activation remains live beyond fetch body timeout and disposal revokes it",
+      "macLine": 4780,
+      "status": "Supplemental Mac pass",
+      "log": "idle",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "reviewed Kaomoji default and search projections stay finite in disposable trust",
+      "macLine": 4960,
+      "status": "Supplemental Mac pass",
+      "log": "bundled",
+      "line": 84,
+      "number": 13
+    },
+    {
+      "test": "configured unchanged component translates interactive input and revokes owner",
+      "macLine": 4996,
+      "status": "Supplemental Mac pass",
+      "log": "translator",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "configured isolated preview boots the staged runtime to first readiness and tears down cleanly",
+      "macLine": 4997,
+      "status": "Supplemental Mac pass",
+      "log": "translate",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "configured artifact: TTS runs the upstream https.get + afplay flow in private temp and cleans up",
+      "macLine": 5020,
+      "status": "Unrun",
+      "requires": "Live speech playback on the Mac"
+    },
+    {
+      "test": "configured archive preserves all 35 source files and notice/dependency inventory",
+      "macLine": 5025,
+      "status": "Supplemental Mac pass",
+      "log": "inventory",
+      "line": 9,
+      "number": 2
+    },
+    {
+      "test": "view captures app appearance before import and a later launch gets the new snapshot",
+      "macLine": 5602,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "no-view captures app appearance before import and a later launch gets the new snapshot",
+      "macLine": 5603,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 10,
+      "number": 2
+    },
+    {
+      "test": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+      "macLine": 5604,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 17,
+      "number": 3
+    },
+    {
+      "test": "an unavailable appearance remains explicit and malformed provider data never spawns a command",
+      "macLine": 5605,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 24,
+      "number": 4
+    },
+    {
+      "test": "selected view manual commands receive matching truthful SDK and top-level launch information",
+      "macLine": 9105,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 31,
+      "number": 5
+    },
+    {
+      "test": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+      "macLine": 9106,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 38,
+      "number": 6
+    },
+    {
+      "test": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+      "macLine": 9107,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 45,
+      "number": 7
+    },
+    {
+      "test": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+      "macLine": 9108,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 52,
+      "number": 8
+    },
+    {
+      "test": "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "macLine": 9109,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 59,
+      "number": 9
+    },
+    {
+      "test": "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "macLine": 9110,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 66,
+      "number": 10
+    },
+    {
+      "test": "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "macLine": 9111,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 73,
+      "number": 11
+    },
+    {
+      "test": "rejected launch inputs never import a command or create support data and do not prevent a valid next launch",
+      "macLine": 9112,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 80,
+      "number": 12
+    },
+    {
+      "test": "native menu artwork decodes and paints bounded pixels by appearance",
+      "macLine": 9489,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "the packaged macOS read helper and its bounded Host executor handle controlled data",
+      "macLine": 9777,
+      "status": "Supplemental Mac pass",
+      "log": "appinfo",
+      "line": 52,
+      "number": 1
+    },
+    {
+      "test": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+      "macLine": 10591,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 87,
+      "number": 13
+    },
+    {
+      "test": "Open With looks up web applications privately and opens only after an application is chosen",
+      "macLine": 10592,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 94,
+      "number": 14
+    },
+    {
+      "test": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+      "macLine": 10593,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 101,
+      "number": 15
+    },
+    {
+      "test": "empty and malformed app lists remain honest empty/error states without any native request",
+      "macLine": 10594,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 108,
+      "number": 16
+    },
+    {
+      "test": "large app lists page within the action limit and search the entire admitted collection",
+      "macLine": 10595,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 115,
+      "number": 17
+    },
+    {
+      "test": "Back discards a late lookup instead of reopening the chooser over the original screen",
+      "macLine": 10596,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 122,
+      "number": 18
+    },
+    {
+      "test": "owner close aborts pending chooser reads and refuses late application data",
+      "macLine": 10597,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 129,
+      "number": 19
+    },
+    {
+      "test": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+      "macLine": 11869,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 136,
+      "number": 20
+    },
+    {
+      "test": "child-only delayed choices initialize once and explicit defaults are used only when present",
+      "macLine": 11870,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 143,
+      "number": 21
+    },
+    {
+      "test": "controlled values override defaults and async edits/searches retain ownership without native authority",
+      "macLine": 11871,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 150,
+      "number": 22
+    },
+    {
+      "test": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+      "macLine": 11872,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 157,
+      "number": 23
+    },
+    {
+      "test": "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+      "macLine": 11873,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 164,
+      "number": 24
+    },
+    {
+      "test": "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+      "macLine": 11874,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 171,
+      "number": 25
+    },
+    {
+      "test": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+      "macLine": 11875,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 178,
+      "number": 26
+    },
+    {
+      "test": "the approved collection choices scene flows through its child, Manager, and actual renderer",
+      "macLine": 11876,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 185,
+      "number": 27
+    },
+    {
+      "test": "fixed first-party SVG arcs Sink pixel coverage",
+      "macLine": 12247,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 14,
+      "number": 2
+    },
+    {
+      "test": "opt-in fixed CoreGraphics path geometry is captured without rendering",
+      "macLine": 12262,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 23,
+      "number": 3
+    },
+    {
+      "test": "opt-in fixed first-party CoreGraphics fill coverage characterization",
+      "macLine": 12376,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 34,
+      "number": 4
+    },
+    {
+      "test": "first-party SVG text produces native pixels through the Host walker",
+      "macLine": 12418,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 44,
+      "number": 5
+    }
+  ],
+  "originalFiles": {
+    "tests/trusted-raycast-kaomoji-runtime.test.ts": "5a50da6eb19159aadb3514b8e65142938d2d622c03d8601f2d66e6d448f0c5db",
+    "tests/user-raycast-window-child.test.ts": "5452e4a1bbde29fc75c29ff55c94cf8786a9d90fef4a145f630ea6eb26fd2512",
+    "tests/user-raycast-selection-helper.test.ts": "ff8ba4a56acf4d6988d95ecaf7dbc2726c3e7df1142b9b14cee3fa21ceee92dd",
+    "src/trusted-raycast-child.ts": "97b207419d10cd4e2a85e2118e42c69c9a6d673661d9014b44dd2d268b4db303",
+    "src/user-raycast-child.ts": "3381e15234a0a7e9f644b9b11748ca7336126288139616a93066b33bc3a6107b"
+  },
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=3",
+    "--test-name-pattern=^(bundled Kaomoji preferences open and save through the reviewed child|a suspended caller resumes its view action after the close acknowledgement and provider finish|a cancelled selection capture retires the original child and cannot publish a late target)$",
+    "tests/trusted-raycast-kaomoji-runtime.test.ts",
+    "tests/user-raycast-window-child.test.ts",
+    "tests/user-raycast-selection-helper.test.ts"
+  ],
+  "windows": [
+    {
+      "round": 1,
+      "commandDelayMs": 120,
+      "helperStartupMs": 3200,
+      "normal": {
+        "start": "2026-12-22T01:20:17+08:00",
+        "end": "2026-12-22T01:20:20+08:00",
+        "log": "5de91631ff19a7f4107fba8d2f9866218581f75f14458e80e7462631b62ece43",
+        "count": 3
+      },
+      "delayed": {
+        "start": "2026-12-22T01:20:20+08:00",
+        "end": "2026-12-22T01:20:25+08:00",
+        "log": "7ab44b5f4a5b1aa176a974f69283db65bf915dc011871078285d1cdb85263105",
+        "count": 3
+      },
+      "adjustedFiles": {
+        "tests/user-raycast-selection-helper.test.ts": "412087be5a890bc8b6bb824c6e3b8eb3bdac69186258036e3c26d3247b9e3470",
+        "src/trusted-raycast-child.ts": "067ca5e1a9a49b6edb18cf83cd2e0a0a1d76d6c2f5ecfc78d11488451e2111a9",
+        "src/user-raycast-child.ts": "882e91d308bcf586b317a1a5140cb3d3c4c5f6770086c1ddf454a20eecf61fb9"
+      }
+    },
+    {
+      "round": 2,
+      "commandDelayMs": 240,
+      "helperStartupMs": 2700,
+      "normal": {
+        "start": "2026-12-22T02:27:11+08:00",
+        "end": "2026-12-22T02:27:14+08:00",
+        "log": "d61383108d3fdcd89618976c05f02dee5f61bfade0d7cec904bafa6b2a8da3f9",
+        "count": 3
+      },
+      "delayed": {
+        "start": "2026-12-22T02:27:14+08:00",
+        "end": "2026-12-22T02:27:19+08:00",
+        "log": "a968de60a8ed699b303157adf8300ee5c937849343f70bf0937b4a9333f816f7",
+        "count": 3
+      },
+      "adjustedFiles": {
+        "tests/user-raycast-selection-helper.test.ts": "809a45413c82529871d9d626e42bf5897249f83192c3b4661624e6b0182943ba",
+        "src/trusted-raycast-child.ts": "f571ec9d9d8fbdbe5f562162afafda8ade7db8235ffc9fc7d1e7ddb763c2734c",
+        "src/user-raycast-child.ts": "b732d4e63492cb8802871bf0a7b0985742921139cd225c758a63e67dfdfdc8e3"
+      }
+    },
+    {
+      "round": 3,
+      "commandDelayMs": 415,
+      "helperStartupMs": 3150,
+      "normal": {
+        "start": "2026-12-22T03:28:21+08:00",
+        "end": "2026-12-22T03:28:25+08:00",
+        "log": "262fb5e8e3247181d0ff4886317c8cf10a955df4035dda5f2065527ac66ede72",
+        "count": 3
+      },
+      "delayed": {
+        "start": "2026-12-22T03:28:25+08:00",
+        "end": "2026-12-22T03:28:30+08:00",
+        "log": "693069cbbd7fe1249a3ae1b2e6df27ca5e214cc86cc628a6978225fa28422274",
+        "count": 3
+      },
+      "adjustedFiles": {
+        "tests/user-raycast-selection-helper.test.ts": "132c4c029803d8faf5da565e13c3e0cd6f373d0d124a6eed98c20d41cdea9283",
+        "src/trusted-raycast-child.ts": "31a25cf380d9102688a76e24c18efec8332b8befc7ef01a5ddbd6a8fefb0fbf2",
+        "src/user-raycast-child.ts": "f78cf66482df99a87f3082aff345c3ddbd80525764d19395066b4680652e1dc4"
+      }
+    },
+    {
+      "round": 4,
+      "commandDelayMs": 225,
+      "helperStartupMs": 3050,
+      "normal": {
+        "start": "2026-12-22T04:33:59+08:00",
+        "end": "2026-12-22T04:34:04+08:00",
+        "log": "d7110509aff06a34b7753f72b817a7bd25bbb0f8c49699d632c00dec2000760a",
+        "count": 3
+      },
+      "delayed": {
+        "start": "2026-12-22T04:34:04+08:00",
+        "end": "2026-12-22T04:34:08+08:00",
+        "log": "1e3633d09c69da58f8fd7723c3c4774633b3482f1e4d85ef4f4deabb180915b3",
+        "count": 3
+      },
+      "adjustedFiles": {
+        "tests/user-raycast-selection-helper.test.ts": "6d09420915090ec4adeaa0c4ed13f67a4a99c50719cfbdd4d89a2ab41f832ffa",
+        "src/trusted-raycast-child.ts": "ba3034cbc65309dc77f55e4e7be0da1453360cb7ddf4ec69292b52ded80cfef7",
+        "src/user-raycast-child.ts": "2cc02133e5160de03d9df6997c804393b40be3ddc01ca5f2f3327585d004c3a0"
+      }
+    },
+    {
+      "round": 5,
+      "commandDelayMs": 320,
+      "helperStartupMs": 2600,
+      "normal": {
+        "start": "2026-12-22T05:39:31+08:00",
+        "end": "2026-12-22T05:39:34+08:00",
+        "log": "dcb42bea6ff379710f753ab0860dbe4abe26fbf9aec0c0c9f4cd1b4761bd110c",
+        "count": 3
+      },
+      "delayed": {
+        "start": "2026-12-22T05:39:34+08:00",
+        "end": "2026-12-22T05:39:38+08:00",
+        "log": "8755f3a6d87558caa9a008ac382b574517d01e62773fa0f5302835592612b3e4",
+        "count": 3
+      },
+      "adjustedFiles": {
+        "tests/user-raycast-selection-helper.test.ts": "e2cc7b875d32484a8e5fa4c567c2c06ada8f426114cb435293939672eeb6f23c",
+        "src/trusted-raycast-child.ts": "1661fba0efd52596b25ab7bfd423fdee87e14a9ca41cea0123fa0f4af5a8d949",
+        "src/user-raycast-child.ts": "95f0839b96cc32fdad4b8f805ef49a49ebac880fbc86327422142a5485d177b0"
+      }
+    },
+    {
+      "round": 6,
+      "commandDelayMs": 180,
+      "helperStartupMs": 3250,
+      "normal": {
+        "start": "2026-12-22T06:44:15+08:00",
+        "end": "2026-12-22T06:44:18+08:00",
+        "log": "1e4c4fc5456779a332d7ec80d0f1b581e2dadef99e1e28a9347eefe3f5ccf7c3",
+        "count": 3
+      },
+      "delayed": {
+        "start": "2026-12-22T06:44:18+08:00",
+        "end": "2026-12-22T06:44:23+08:00",
+        "log": "062010573b844b1f40032eb128091397c2d824125fa67e78deb4954efabdec16",
+        "count": 3
+      },
+      "adjustedFiles": {
+        "tests/user-raycast-selection-helper.test.ts": "46ec495006121d73d856a0992605f631011a7ca8261ea62a852a3eab4fd386ae",
+        "src/trusted-raycast-child.ts": "0dc8226ecd985307bdad746eeb513bc79516c4d2ad0db17c7cf3c830f63735e8",
+        "src/user-raycast-child.ts": "bd2f2110a187632add2e5a344b50d16574b2650fb4288776810d2f46cd1e9739"
+      }
+    },
+    {
+      "round": 7,
+      "commandDelayMs": 415,
+      "helperStartupMs": 3200,
+      "normal": {
+        "start": "2026-12-22T07:48:38+08:00",
+        "end": "2026-12-22T07:48:41+08:00",
+        "log": "4ac2dcc400fba261c1f202eb257d28e4105e68dabbd36fd9aaa3df9a710833a9",
+        "count": 3
+      },
+      "delayed": {
+        "start": "2026-12-22T07:48:41+08:00",
+        "end": "2026-12-22T07:48:45+08:00",
+        "log": "ece16125875505c0c7bfe067ff1b3c5d62305df4f7507204dee9538d744a2ed3",
+        "count": 3
+      },
+      "adjustedFiles": {
+        "tests/user-raycast-selection-helper.test.ts": "412087be5a890bc8b6bb824c6e3b8eb3bdac69186258036e3c26d3247b9e3470",
+        "src/trusted-raycast-child.ts": "31a25cf380d9102688a76e24c18efec8332b8befc7ef01a5ddbd6a8fefb0fbf2",
+        "src/user-raycast-child.ts": "f78cf66482df99a87f3082aff345c3ddbd80525764d19395066b4680652e1dc4"
+      }
+    }
+  ]
+}
