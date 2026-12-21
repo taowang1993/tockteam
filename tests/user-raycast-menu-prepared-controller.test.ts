@@ -85,12 +85,11 @@ test('an icon-only selection waits for its own name to return while loading', ()
   const f = fixture()
   const row = (tooltip: string, id: string) => item('', id, { icon: 'Circle', tooltip, shortcut: shortcut('o') })
   f.accept(f.owner, 'session-live', 0, menu([row('Open Project', 'action-0')]))
-  const loading = menu([row('Close Project', 'action-1')])
-  ;(loading.children[0] as Snapshot).props.isLoading = true
+  const loading = menu([row('Close Project', 'action-1')]); (loading.children[0] as Snapshot).props.isLoading = true
   f.accept(f.owner, 'session-live', 1, loading)
   const native = f.natives[0]!, held = native.snapshots.at(-1)!
   native.click(held.generation, held.rows[0].eventId, 'left-click')
-  assert.deepEqual(f.sends, [])
+  assert.equal(f.sends.length, 0)
   f.accept(f.owner, 'session-live', 2, menu([row('Open Project', 'action-2')]))
   assert.deepEqual(f.sends.map(value => value.event), [{ sessionId: 'session-live', revision: 2, eventId: 'action-2', kind: 'menuAction', clickType: 'left-click' }])
   assert.deepEqual(f.errors, [])
