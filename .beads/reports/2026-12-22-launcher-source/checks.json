@@ -1,0 +1,648 @@
+{
+  "source": "647dd3af88a5b05fb228f92de2c290d888465e03",
+  "review": "7ec0c0c25acf0b4e95931399225c34df91bda9cd",
+  "reviewed": {
+    "tockteam-qwzg.6.6": "blocked",
+    "tockteam-qwzg.7": "in_progress",
+    "tockteam-qwzg.8.2": "closed",
+    "tockteam-qwzg.8.3.6": "closed",
+    "tockteam-qwzg.8.4": "in_progress",
+    "tockteam-qwzg.8.5": "in_progress",
+    "tockteam-qwzg.8.9": "in_progress",
+    "tockteam-qwzg.8.13.9": "closed",
+    "tockteam-qwzg.8.14.2": "closed",
+    "tockteam-qwzg.8.33": "in_progress",
+    "tockteam-qwzg.8.34": "in_progress",
+    "tockteam-qwzg.8.35": "in_progress",
+    "tockteam-qwzg.10.4.5": "in_progress"
+  },
+  "ci": [
+    {
+      "source": "647dd3af88a5b05fb228f92de2c290d888465e03",
+      "passes": 7890,
+      "skips": 49,
+      "failed": 0,
+      "cancelled": 0,
+      "start": "2026-12-21T20:11:36+08:00",
+      "end": "2026-12-21T20:21:09+08:00",
+      "log": "07148cfa2e7542b5d84a05a2088c041abee84c2ccc06150d53e146ad055a34ef"
+    },
+    {
+      "source": "7ec0c0c25acf0b4e95931399225c34df91bda9cd",
+      "passes": 7891,
+      "skips": 49,
+      "failed": 0,
+      "cancelled": 0,
+      "start": "2026-12-22T00:06:18+08:00",
+      "end": "2026-12-22T00:15:39+08:00",
+      "log": "ebd9f094a9950a18deaca150d7b587e36cd769188f3e3f04000a1719a187f28f"
+    }
+  ],
+  "typecheck": {
+    "start": "2026-12-22T00:27:32+08:00",
+    "end": "2026-12-22T00:27:43+08:00",
+    "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "distribution": {
+    "count": 208,
+    "manifest": "e2b137c1d5363fdc01920e83b909a4da01b840cd52cebdfbc665fc87e534c6d4"
+  },
+  "checks": {
+    "inventory": {
+      "passed": 2,
+      "start": "2026-12-22T00:27:55+08:00",
+      "end": "2026-12-22T00:27:56+08:00",
+      "log": "28cef89e24ee6892766766df941fa9009b13b1528ef1869bc589098c3b9fb510",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-timeout=90000",
+        "--test-name-pattern=^(?:optional local research samples match pinned source and command blobs without executing them|configured archive preserves all 35 source files and notice/dependency inventory)$",
+        "tests/raycast-compatibility-matrix.test.ts",
+        "tests/trusted-raycast-package-contract.test.ts"
+      ],
+      "environment": {
+        "RAYCAST_EXTENSION_SAMPLES": "$SAMPLES",
+        "TRUSTED_RAYCAST_ARTIFACT_TAR": "$SOURCE/plugins/trusted-raycast/vendor/google-translate.tar"
+      }
+    },
+    "artwork": {
+      "passed": 5,
+      "start": "2026-12-22T00:27:56+08:00",
+      "end": "2026-12-22T00:28:12+08:00",
+      "log": "5ba609bffc4fb1634b552f2644f53d96c0e7013cc1e5edc148d4c22ae2dba991",
+      "command": [
+        "node",
+        "--test",
+        "--test-timeout=90000",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "--test-name-pattern=^(?:native menu artwork decodes and paints bounded pixels by appearance|fixed first-party SVG arcs Sink pixel coverage|opt-in fixed CoreGraphics path geometry is captured without rendering|opt-in fixed first-party CoreGraphics fill coverage characterization|first-party SVG text produces native pixels through the Host walker)$",
+        "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+        "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+        "tests/user-raycast-svg-curved-outline-native.test.ts",
+        "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+        "tests/user-raycast-svg-text-render-native.test.ts"
+      ],
+      "environment": {
+        "TOCKTEAM_RAYCAST_ARTWORK_PIXELS_MODE": "run",
+        "TOCKTEAM_RAYCAST_ARCS_COVERAGE_MODE": "run",
+        "TOCKTEAM_RAYCAST_FIXED_NATIVE_GEOMETRY": "1",
+        "TOCKTEAM_RAYCAST_FIXED_NATIVE_COVERAGE_MODE": "run",
+        "TOCKTEAM_RAYCAST_TEXT_RENDER_MODE": "run"
+      }
+    },
+    "owned": {
+      "passed": 27,
+      "start": "2026-12-22T00:28:12+08:00",
+      "end": "2026-12-22T00:28:58+08:00",
+      "log": "89881031e8c4f93124cf3967e6831be246f3d21d2ff7ba928658388bd67fe3fc",
+      "command": [
+        "node",
+        "--test",
+        "--test-timeout=90000",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-appearance-runtime.test.ts",
+        "tests/user-raycast-launch.test.ts",
+        "tests/user-raycast-open-with-runtime.test.ts",
+        "tests/user-raycast-search-dropdown-runtime.test.ts"
+      ],
+      "environment": {
+        "TOCKTEAM_OWNED_CHECK_ROOT": "$SOURCE/private-owned.noindex-fixtures"
+      }
+    },
+    "appinfo": {
+      "passed": 9,
+      "start": "2026-12-22T00:28:58+08:00",
+      "end": "2026-12-22T00:29:24+08:00",
+      "log": "2c85b053132c6e940c1338ea11d4e2458e3a5f18bca520b100ecb740d0c7f70e",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-timeout=140000",
+        "--test-name-pattern=^the packaged macOS read helper and its bounded Host executor handle controlled data$",
+        "tests/user-raycast-native-applications-runtime.test.ts"
+      ],
+      "environment": {
+        "TOCKTEAM_OWNED_CHECK_ROOT": "$SOURCE/private-appinfo.noindex-fixtures"
+      }
+    },
+    "idle": {
+      "passed": 1,
+      "start": "2026-12-22T00:29:24+08:00",
+      "end": "2026-12-22T00:34:29+08:00",
+      "log": "f001198c0d8ababb5f29e47063cd6fc22681556d38582bc9b7dd8f7653b122cf",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-timeout=340000",
+        "--test-name-pattern=^Host activation remains live beyond fetch body timeout and disposal revokes it$",
+        "tests/trusted-raycast-activation.test.ts"
+      ],
+      "environment": {
+        "TRUSTED_RAYCAST_IDLE_TEST_MS": "305000"
+      }
+    },
+    "packages": {
+      "passed": 21,
+      "start": "2026-12-22T00:17:31+08:00",
+      "end": "2026-12-22T00:17:39+08:00",
+      "log": "59c27cb73e285f041c670ae308cb9373302e03c7dc7947981f36a82a53f772da",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/trusted-raycast-build.test.ts",
+        "tests/trusted-raycast-package-contract.test.ts",
+        "tests/trusted-raycast-can-i-use-artifact.test.mjs",
+        "tests/trusted-raycast-can-i-use-assets.test.ts",
+        "tests/trusted-raycast-can-i-use-package.test.ts",
+        "tests/desktop-package-notices.test.ts",
+        "tests/user-raycast-build.test.ts"
+      ]
+    },
+    "bundled": {
+      "passed": 26,
+      "start": "2026-12-22T00:17:41+08:00",
+      "end": "2026-12-22T00:17:59+08:00",
+      "log": "b3bd1b752a207ca2784e0d10a8a6d5e602716669db9933a0c15927a43c5cdd28",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/trusted-raycast-can-i-use-manager.test.ts",
+        "tests/trusted-raycast-can-i-use-actions.test.ts",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts",
+        "tests/trusted-raycast-preferences.test.ts",
+        "tests/trusted-raycast-language-sets.test.ts"
+      ]
+    },
+    "translate": {
+      "passed": 1,
+      "start": "2026-12-22T00:17:59+08:00",
+      "end": "2026-12-22T00:18:01+08:00",
+      "log": "08e6547d7412b76e4e666abc17314df24fcbcfedac89eeee28f6d14421aa5278",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=^configured isolated preview boots",
+        "tests/trusted-raycast-manager.test.ts"
+      ]
+    }
+  },
+  "notices": {
+    "files": {
+      "LICENSE": "912b1f17bad78e9de8ff2e7811148646e1cd5f384e6d9006bb19b57ac7b3e14f",
+      "THIRD_PARTY_NOTICES.md": "ba5f94fc579db3b393a708a2a5319c28ce8af56708a853b1dbce87fa4c9e7b8a",
+      "dist/trusted-raycast/artifact.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "dist/trusted-raycast-kaomoji/artifact.tar": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "dist/trusted-raycast-can-i-use/artifact.tar": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "dist/user-raycast/third-party-notices/_nodable_entities.LICENSE": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+      "dist/user-raycast/third-party-notices/character-entities@2.0.2.LICENSE": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "dist/user-raycast/third-party-notices/color-convert@2.0.1.LICENSE": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+      "dist/user-raycast/third-party-notices/color-name@1.1.4.LICENSE": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+      "dist/user-raycast/third-party-notices/color-string@1.9.1.LICENSE": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10",
+      "dist/user-raycast/third-party-notices/color@4.2.3.LICENSE": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+      "dist/user-raycast/third-party-notices/decode-named-character-reference@1.3.0.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/devlop@1.1.0.LICENSE": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62",
+      "dist/user-raycast/third-party-notices/fast-xml-builder.LICENSE": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+      "dist/user-raycast/third-party-notices/fast-xml-parser.LICENSE": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745",
+      "dist/user-raycast/third-party-notices/inventory.json": "761efdd7c7cbb9688efd75c56940b7eaf54422fbd91ac425b3cd92ca391fb60a",
+      "dist/user-raycast/third-party-notices/is-arrayish@0.3.4.LICENSE": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1",
+      "dist/user-raycast/third-party-notices/longest-streak@3.1.0.LICENSE": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+      "dist/user-raycast/third-party-notices/lucide.LICENSE": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+      "dist/user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/mdast-util-from-markdown@2.0.3.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+      "dist/user-raycast/third-party-notices/mdast-util-phrasing@4.1.0.LICENSE": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7",
+      "dist/user-raycast/third-party-notices/mdast-util-to-markdown@2.1.2.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "dist/user-raycast/third-party-notices/micromark-core-commonmark@2.0.3.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-factory-destination@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-factory-label@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-factory-space@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-factory-title@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-util-character@2.1.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-util-chunked@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-util-combine-extensions@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-util-decode-numeric-character-reference@2.0.2.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-util-decode-string@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-util-encode@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-util-normalize-identifier@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-util-resolve-all@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark-util-subtokenize@2.1.0.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/micromark@4.0.2.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "dist/user-raycast/third-party-notices/path-expression-matcher.LICENSE": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+      "dist/user-raycast/third-party-notices/raycast-builtin-image-provenance.json": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+      "dist/user-raycast/third-party-notices/simple-swizzle@0.2.4.LICENSE": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973",
+      "dist/user-raycast/third-party-notices/strnum.LICENSE": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2",
+      "dist/user-raycast/third-party-notices/unist-util-is@6.0.1.LICENSE": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05",
+      "dist/user-raycast/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "dist/user-raycast/third-party-notices/unist-util-visit-parents@6.0.2.LICENSE": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "dist/user-raycast/third-party-notices/unist-util-visit@5.1.0.LICENSE": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "dist/user-raycast/third-party-notices/zwitch@2.0.4.LICENSE": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+    },
+    "archives": {
+      "google-translate": {
+        "archive": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "members": {
+          "LICENSE-INVENTORY.json": "5a63611e894a285fef2828a88855b10b886333b2b8b40aab08c6e95beaa2e95d",
+          "PROVENANCE.txt": "b9a74520bd34a916e60b15eeae602f959f9f9a6215024ed4b5b6916f05dc4348"
+        }
+      },
+      "kaomoji-search": {
+        "archive": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "members": {
+          "LICENSE-INVENTORY.json": "5b98e94cf50c63f27f63a66c541f83e9644581926da9cd77cc34ad162e74cafc",
+          "PROVENANCE.txt": "89bf2418407d9027eebdda2665840029036b452020895b63edb8d3a938a85507",
+          "licenses/asciilib-MIT.txt": "0e74653fa342d988cd7830085438809ba3ea8b6d2e202056a39e1b0d0d1c658a"
+        }
+      },
+      "can-i-use": {
+        "archive": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "members": {
+          "CAN_I_USE_ATTRIBUTION.md": "791f9758d274b29ee450352421702dd1b855790f2b2fe3416d7b90e6a9f95bc1",
+          "LICENSE-INVENTORY.json": "fb511abedfd1ce3d23df315bcbef78a9c608c05dba679e3fadcc96174d353647",
+          "PROVENANCE.txt": "d1d8ca085ddb1d3d7dcca875f049101f80b1d79158efcd603fada324307d9c7e",
+          "THIRD_PARTY_NOTICES.md": "34a64c8a2e2f82bff781800a546ec78502b4a2aed40aea56e239a42c48b7c068",
+          "licenses/caniuse-lite.txt": "fd3a263fe19ed8faa9068b43abaebafc02c77897b0c6fc09abc04bb592e5f16e",
+          "licenses/raycast-extensions.txt": "7f727f8b20cdd0e65f84e70b9cac2fce337dcecee4dc88955eb012ea27f02755"
+        }
+      }
+    },
+    "pack": {
+      "tar": "7ac3572ac34518019169a7ba89c81af69ddaebba3590f707c98fe288d49f56b7",
+      "matchedBytes": 20341236,
+      "verified": 54
+    }
+  },
+  "commands": {
+    "readiness-C04": {
+      "command": "google-chrome/search-tab",
+      "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "began": "2026-12-21T16:26:59.353Z",
+      "finished": "2026-12-21T16:27:04.397Z",
+      "result": "7cc1b43631bde00ea5455757fc5d79f9c54c765694ed56300120f9167bf5b459",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 0,
+      "choices": [],
+      "simulated": [],
+      "toasts": []
+    },
+    "readiness-C05": {
+      "command": "google-translate/translate",
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "began": "2026-12-21T16:27:05.988Z",
+      "finished": "2026-12-21T16:27:09.435Z",
+      "result": "49564e633eda0009cf0eca492a66a981d9e6e93a3c27324fc8b06a49dc8b9c80",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 0,
+      "choices": [],
+      "simulated": [],
+      "toasts": []
+    },
+    "readiness-C06": {
+      "command": "kill-process/index",
+      "digest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+      "began": "2026-12-21T16:27:11.064Z",
+      "finished": "2026-12-21T16:27:14.351Z",
+      "result": "bdc76448a2bba5f87bc719d64e704b625ccc443bc9b50b54d47140a4d56c6d92",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 0,
+      "choices": [],
+      "simulated": [
+        "application-read"
+      ],
+      "toasts": []
+    },
+    "readiness-C07": {
+      "command": "visual-studio-code-recent-projects/index",
+      "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+      "began": "2026-12-21T16:27:16.157Z",
+      "finished": "2026-12-21T16:27:19.505Z",
+      "result": "2ec0142227d76dd2ec5ea446f353051db7fb4e435f699628095779de8c2dfacb",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 0,
+      "choices": [],
+      "simulated": [],
+      "toasts": [
+        "Failed to load recent projects",
+        "Failed to load recent projects"
+      ]
+    },
+    "readiness-C08": {
+      "command": "brew/services-menu",
+      "digest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+      "began": "2026-12-21T16:27:21.263Z",
+      "finished": "2026-12-21T16:27:24.593Z",
+      "result": "324b3cd7ba1a9a128109cb188640d9106323f4217a7efdff1205dff2c8f7cb7d",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 0,
+      "choices": [],
+      "simulated": [],
+      "toasts": []
+    },
+    "readiness-C09": {
+      "command": "color-picker/pick-color",
+      "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "began": "2026-12-21T16:27:26.356Z",
+      "finished": "2026-12-21T16:27:27.153Z",
+      "result": "e3ec21be0126ca81b258d3f4aec6ffe4f0c77c5862244b41c897d0d69fbafba4",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 1,
+      "choices": [],
+      "simulated": [
+        "close-window"
+      ],
+      "toasts": []
+    },
+    "readiness-C10": {
+      "command": "google-chrome/new-window",
+      "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "began": "2026-12-21T16:27:28.380Z",
+      "finished": "2026-12-21T16:27:29.137Z",
+      "result": "a03a3cd1c86d0907872e72049ac1d824be313855690d54e01eec9219972ec234",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 1,
+      "choices": [],
+      "simulated": [
+        "close-window"
+      ],
+      "toasts": []
+    },
+    "readiness-C11": {
+      "command": "google-translate/instant-translate-copy",
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "began": "2026-12-21T16:27:30.414Z",
+      "finished": "2026-12-21T16:27:31.313Z",
+      "result": "c8e06f8b4043a65ddd76908eb173a05ef723f5bf7d2b682360142004f5dad322",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 1,
+      "choices": [],
+      "simulated": [
+        "selected-text-read",
+        "HUD"
+      ],
+      "toasts": [
+        "No text selected. Please select text to translate."
+      ]
+    },
+    "readiness-C12": {
+      "command": "notion/search-page",
+      "digest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+      "began": "2026-12-21T16:27:32.409Z",
+      "finished": "2026-12-21T16:27:33.413Z",
+      "result": "10cd3fc8a0cba3cb5de986b9a9938620adc98677158ce0d4ff4eb8b06a3c16e4",
+      "ready": false,
+      "registrationRequired": true,
+      "groupsStopped": 1,
+      "reportedSuccesses": 0,
+      "choices": [],
+      "simulated": [],
+      "toasts": []
+    },
+    "readiness-C13": {
+      "command": "slack/search",
+      "digest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+      "began": "2026-12-21T16:27:34.471Z",
+      "finished": "2026-12-21T16:27:35.592Z",
+      "result": "102658715832cb338d05c12b068f9baf220a92f6000c6111e3a0cd58ff5040f6",
+      "ready": false,
+      "registrationRequired": true,
+      "groupsStopped": 1,
+      "reportedSuccesses": 0,
+      "choices": [],
+      "simulated": [],
+      "toasts": []
+    },
+    "readiness-C14": {
+      "command": "spotify-player/nowPlayingMenuBar",
+      "digest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+      "began": "2026-12-21T16:27:36.485Z",
+      "finished": "2026-12-21T16:27:37.620Z",
+      "result": "2355c3bf784230be784d51098ad296ea4d0e31074b12351ad1f9ffee11e035ee",
+      "ready": false,
+      "registrationRequired": true,
+      "groupsStopped": 1,
+      "reportedSuccesses": 0,
+      "choices": [],
+      "simulated": [],
+      "toasts": []
+    },
+    "readiness-C15": {
+      "command": "color-picker/menu-bar",
+      "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "began": "2026-12-21T16:27:38.494Z",
+      "finished": "2026-12-21T16:27:41.823Z",
+      "result": "b5415d52287c0261320a1cf3377d4b990ab9394c1fc97606617de69db249f0b1",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 0,
+      "choices": [],
+      "simulated": [],
+      "toasts": []
+    },
+    "local-C04": {
+      "command": "google-chrome/search-tab",
+      "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "began": "2026-12-21T16:27:43.632Z",
+      "finished": "2026-12-21T16:27:45.173Z",
+      "result": "031f9b0825fcf2f15dac90c1564715137c6a599593f98d965530209e55834534",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 2,
+      "choices": [
+        "Copy URL",
+        "Open Tab"
+      ],
+      "simulated": [
+        "clipboard-copy",
+        "close-window"
+      ],
+      "toasts": []
+    },
+    "local-C08": {
+      "command": "brew/services-menu",
+      "digest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+      "began": "2026-12-21T16:27:47.210Z",
+      "finished": "2026-12-21T16:27:48.829Z",
+      "result": "f76751a8e07bb62e9b325b9f705a9188662685aca40f1671b9af5e6f0da36724",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 1,
+      "choices": [
+        "Start"
+      ],
+      "simulated": [
+        "HUD"
+      ],
+      "toasts": [
+        "Started fixture-service"
+      ]
+    },
+    "local-C06": {
+      "command": "kill-process/index",
+      "digest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+      "began": "2026-12-21T16:27:50.739Z",
+      "finished": "2026-12-21T16:27:52.206Z",
+      "result": "219d40b27c416100b2d60fc20e68045a40f300a9a51f4399b9fbdad1c103bbba",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 1,
+      "choices": [
+        "Kill"
+      ],
+      "simulated": [
+        "application-read",
+        "confirmation"
+      ],
+      "toasts": [
+        "Killed FixtureProcess"
+      ]
+    },
+    "local-C07": {
+      "command": "visual-studio-code-recent-projects/index",
+      "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+      "began": "2026-12-21T16:27:54.361Z",
+      "finished": "2026-12-21T16:27:56.139Z",
+      "result": "33ad8bd193568b8236c7acfe850e67d2ec851ff6c61c6f59d81b72a2198c8673",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 2,
+      "choices": [
+        "Copy Name",
+        "Open in Code"
+      ],
+      "simulated": [
+        "application-read",
+        "application-read",
+        "application-read",
+        "clipboard-copy",
+        "open-application"
+      ],
+      "toasts": []
+    },
+    "translate-C11": {
+      "command": "google-translate/instant-translate-copy",
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "began": "2026-12-21T16:27:57.851Z",
+      "finished": "2026-12-21T16:27:58.739Z",
+      "result": "7aa92ef4142dc4de3776fc5afc34a2cda926f9dbc369340b93fbd3689eb252dd",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 1,
+      "choices": [],
+      "simulated": [
+        "selected-text-read",
+        "HUD",
+        "clipboard-copy",
+        "HUD"
+      ],
+      "toasts": [
+        "Translating...",
+        "✓ Copied To Clipboard"
+      ]
+    },
+    "translate-C05": {
+      "command": "google-translate/translate",
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "began": "2026-12-21T16:27:59.873Z",
+      "finished": "2026-12-21T16:28:05.844Z",
+      "result": "2b0ca2a229b38e1c67f212b93c80f272583019af4b7cb1cff4a5e298d8307c11",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 1,
+      "reportedSuccesses": 1,
+      "choices": [],
+      "simulated": [
+        "clipboard-copy"
+      ],
+      "toasts": []
+    },
+    "menu-C09": {
+      "command": "color-picker/pick-color",
+      "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "began": "2026-12-21T16:28:08.005Z",
+      "finished": "2026-12-21T16:28:09.199Z",
+      "result": "298a9c163eab5545811cf43f0efa253b957311fe51ecbbffa3009bafa0e39d9b",
+      "ready": true,
+      "registrationRequired": false,
+      "groupsStopped": 2,
+      "reportedSuccesses": 1,
+      "choices": [],
+      "simulated": [
+        "close-window",
+        "clipboard-copy",
+        "HUD",
+        "SDK menu launch",
+        "target-clipboard-copy",
+        "target-HUD"
+      ],
+      "toasts": [
+        "Copied color #333 to clipboard"
+      ]
+    }
+  },
+  "builds": {
+    "kill-process": 5,
+    "color-picker": 14,
+    "google-chrome": 14,
+    "google-translate": 8,
+    "spotify-player": 42,
+    "visual-studio-code-recent-projects": 10,
+    "slack": 13,
+    "brew": 13,
+    "notion": 23
+  },
+  "kaomoji": {
+    "entries": 1822,
+    "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+    "mocked": true
+  },
+  "removed": {
+    "host": "2026-12-21T20:21:13+08:00",
+    "review": "2026-12-22T00:15:43+08:00",
+    "named": "2026-12-22T00:26:03+08:00",
+    "optional": "2026-12-22T00:34:30+08:00",
+    "notices": "2026-12-22T00:18:01+08:00",
+    "commands": "2026-12-22T00:28:10+08:00",
+    "render": "2026-12-22T00:34:37+08:00"
+  }
+}
