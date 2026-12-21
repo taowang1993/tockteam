@@ -288,52 +288,61 @@ The Custom Web Search icon is designed by OpenMoji (<https://openmoji.org/>) and
 is licensed under CC BY-SA 4.0
 (<https://creativecommons.org/licenses/by-sa/4.0/>).
 
-## Trusted Raycast Google Translate Desktop pilot
+## Bundled Raycast Commands
 
-Optional build payload: the unchanged `translate` command from Raycast extensions
+The Desktop build includes three reviewed archives. Each retains its upstream
+source, dependency notices, checksums and provenance. The adjacent `build.json`
+identifies the archive and the derived files, which include TockTeam compatibility
+code. Including an archive in the package does not grant permission to run it.
+These commands run locally with the user's account privileges when approved.
+
+## Google Translate
+
+The bundled `translate` command comes from Raycast extensions
 revision `1063bfaa34be81528c4e397c91b57c42ec370d79`, Google Translate extension
-(MIT). Reviewed source/runtime archive SHA-256:
+(MIT). The SHA-256 digest of `dist/trusted-raycast/artifact.tar` is
 `7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac`.
 
-`TRUSTED_RAYCAST_ARTIFACT_TAR` explicitly selects these approved bytes at build time.
-The build ships the original archive as `dist/trusted-raycast/artifact.tar`, including
-its `LICENSE-FILES`, `LICENSE-INVENTORY.json`, `PROVENANCE.txt`, source checksums,
-assets and dependency locks. The derived child bundle contains upstream extension
-source **and** TockTeam compatibility code. Its `build.json` records source archive
-identity; hashing the archive alone does not attest arbitrary derived application
-bundle bytes. No package installation or install scripts run in the application.
-
-The private child uses the archive's exact React 19.0.0 (MIT), react-reconciler
+The archive contains `LICENSE-FILES`, `LICENSE-INVENTORY.json`, `PROVENANCE.txt`,
+source checksums, assets and dependency locks. The private child uses the
+archive's exact React 19.0.0 (MIT), react-reconciler
 0.31.0 (MIT), scheduler 0.25.0 (MIT), and reviewed upstream dependency closure,
 including axios 0.31.1 (MIT). Full applicable MIT/ISC and dependency notices remain
-inside the original archive and are extracted before execution. The launcher
-loads no extension code and no extension assets into its sandboxed renderer.
-Missing approved payload means no Translate catalog command. This is trusted
-local execution, not filesystem/network/process confinement or a general Raycast
-extension installer. Web and TUI do not activate this capability.
+inside the original archive and are extracted before execution.
 
-## Trusted Raycast Kaomoji Search Candidate
+## Kaomoji Search
 
-Source-controlled candidate: the unchanged `index` command from Raycast extensions
+The bundled `index` command comes from Raycast extensions
 revision `b7845053e3f39dadcf984217be5249fb51ab2ce8`, Kaomoji Search extension
-(MIT). Exact reviewed archive SHA-256:
+(MIT). The SHA-256 digest of `dist/trusted-raycast-kaomoji/artifact.tar` is
 `9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f`.
-Raycast currently labels this extension Featured; TockTeam does not relabel it
-Recommended.
 
-The candidate contains the exact upstream source subtree, an explicitly
+The archive contains the exact upstream source subtree, an explicitly
 non-installable runtime subset, source/runtime checksums, provenance, official
 metadata assets, and license inventory. It includes exact runtime bytes for
 asciilib 1.0.1 (MIT), React 19.0.0 (MIT), react-reconciler 0.31.0 (MIT), and
 scheduler 0.25.0 (MIT). The asciilib registry package and matching source tag
-contain no standalone license text; the archive therefore labels its supplied
-MIT terms as a supplemental reconstructed notice based on package metadata.
+contain no standalone license text. The archive identifies
+`licenses/asciilib-MIT.txt` as a supplemental notice reconstructed from package
+metadata.
 
-Source-control approval does not authorize execution. Kaomoji remains disabled
-until finite per-extension identity, state, List/Grid/image, preference, and
-action controls pass fail-closed tests and independent review. It receives no
-network, browser, selected-text, arbitrary filesystem, shell/process, OAuth,
-elevation, updater, Web, TUI, generic RPC, or generic extension authority.
+## Can I Use
+
+The bundled `index` command comes from the [Raycast Can I Use extension](https://github.com/raycast/extensions/tree/186d955eda64f9e956b25a3fdf5566b1d38f57f2/extensions/can-i-use)
+(copyright © 2021 Raycast, MIT). The SHA-256 digest of
+`dist/trusted-raycast-can-i-use/artifact.tar` is
+`0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858`.
+The archive includes `licenses/raycast-extensions.txt` and the licenses for
+React 19.0.0, react-reconciler 0.31.0 and scheduler 0.25.0.
+
+Browser support data comes from [Can I Use](https://caniuse.com/) contributors
+via [caniuse-lite 1.0.30001761](https://github.com/browserslist/caniuse-lite/tree/59e2d41ee743d54efec1bb8ce067957b9766ca50)
+by Ben Briggs and contributors, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+TockTeam unpacked the data to JSON, fixed the default query date, sorted and
+deduplicated browser targets, retained the original order through indexes and
+derived support flags for display. No endorsement is implied.
+The archive retains `CAN_I_USE_ATTRIBUTION.md`, `THIRD_PARTY_NOTICES.md` and
+the full license and disclaimers in `licenses/caniuse-lite.txt`.
 
 ## Raycast SVG Image Palette Runtime
 
