@@ -1,0 +1,1482 @@
+{
+  "checks": {
+    "issue": "tockteam-qwzg.8.14.2",
+    "passed": [
+      "H03",
+      "H04",
+      "H05",
+      "H06",
+      "H07"
+    ],
+    "remaining": [
+      "H08",
+      "H09",
+      "H10",
+      "H11",
+      "H12",
+      "H13",
+      "H14",
+      "H15",
+      "H16",
+      "H17",
+      "X01",
+      "X02",
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "I01",
+      "I02",
+      "I03",
+      "I04",
+      "I05",
+      "I06",
+      "I07",
+      "I08",
+      "I09",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17",
+      "I18",
+      "I19",
+      "I20",
+      "I21",
+      "I22",
+      "I23",
+      "I24",
+      "I25",
+      "I26",
+      "I27"
+    ],
+    "operator": {
+      "Mac Menu Actions": 0,
+      "Session Toast": 4,
+      "Mac Command Shortcuts": 6
+    },
+    "release": 48,
+    "dependencies": [
+      "X01",
+      "X02"
+    ],
+    "remainingChecksAndReviews": 58,
+    "previousRecordSha256": "8c496f16ba336a86788d98171290c95e0c00ee06c3cbe600a5568412c022f6e5",
+    "skipped": [
+      "H08"
+    ],
+    "paused": [
+      "H09",
+      "H10",
+      "H11",
+      "H12",
+      "H13",
+      "H14",
+      "H15",
+      "H16",
+      "H17"
+    ],
+    "schedule": "No further VoiceOver checks requested. H08 is skipped by operator request. Paused live checks do not count as passes."
+  },
+  "build": {
+    "revision": "f550bd27b233cd2b37fd8adb1137ad52933d3009",
+    "adHoc": true,
+    "signatureVerified": true,
+    "notarized": false,
+    "published": false,
+    "homePreserved": true,
+    "version": "0.1.14",
+    "electron": {
+      "architecture": "arm64",
+      "version": "42.3.0"
+    },
+    "bundle": {
+      "schemaVersion": 1,
+      "sha256": "e2a60d723436dfd32286181da6bf1c44da8bbe3d33d492cd2388216329deeac7",
+      "files": 233158,
+      "directories": 41012,
+      "symlinks": 18845,
+      "bytes": 3102704337
+    },
+    "archiveSha256": "cb3cf6beb5c75e0aed33efd884a5e65189be87179e12a8fd39e1e9491f771173",
+    "menuBridgeSha256": "1183c772a20597577e4300bf6a6c973643f176d961902dfa0a842a18aa514491",
+    "modifiedInTestCopy": [
+      "Contents/Info.plist",
+      "Contents/MacOS/TockTeam Desktop"
+    ],
+    "isolatedProfile": true,
+    "firstArg": "--use-mock-keychain",
+    "passedTests": 225,
+    "testFiles": [
+      "tests/user-raycast-menu-comparison-observer.test.ts",
+      "tests/user-raycast-desktop-menus.test.ts",
+      "tests/user-raycast-menu-prepared-controller.test.ts",
+      "tests/user-raycast-roster-saved-state.test.ts",
+      "tests/user-raycast-menu-state.test.ts",
+      "tests/user-raycast-menu-discovery.test.ts",
+      "tests/user-raycast-menu-lifetime.test.ts",
+      "tests/user-raycast-menu-action-keys.test.ts",
+      "tests/user-raycast-desktop-menu.test.ts",
+      "tests/user-raycast-desktop-menu-main.test.ts",
+      "tests/user-raycast-menu-api.test.ts",
+      "tests/user-raycast-menu-event.test.ts",
+      "tests/user-raycast-menu-projection.test.ts",
+      "tests/user-raycast-menu-live-runtime.test.ts",
+      "tests/user-raycast-menu-open-queue-main.test.ts",
+      "tests/user-raycast-menu-idle-main.test.ts",
+      "tests/user-raycast-menu-reconcile-native.test.ts",
+      "tests/user-raycast-menu-prepared-main.test.ts",
+      "tests/user-raycast-menu-refresh-main.test.ts",
+      "tests/user-raycast-menu-appkit.test.ts"
+    ],
+    "typecheckPassed": true,
+    "matchedLauncherSearchOutputs": 208
+  },
+  "fixture": {
+    "at": "2026-12-21T03:38:50.499Z",
+    "step": "fixture",
+    "digest": "7070c60b27d8e04bc1acf01435c53a9ae41de16433290a9f24a2ebacec02355b",
+    "buttons": 1,
+    "enabled": true
+  },
+  "rehearsal": {
+    "pin": {
+      "id": "bb10d25764c634f5474a6443daeda95e41966c073b21e8e6ee85dd5285a91476",
+      "digest": "7070c60b27d8e04bc1acf01435c53a9ae41de16433290a9f24a2ebacec02355b",
+      "source": "40673b88f273a5221cb356f0ae3eba5d8d585b2bc0f682fe700875981ca6b926",
+      "installed": true,
+      "enabled": true,
+      "buttons": 1
+    },
+    "observed": [
+      [
+        "Standard",
+        "left-click",
+        94815
+      ],
+      [
+        "Option",
+        "left-click",
+        94825
+      ],
+      [
+        "Another",
+        "left-click",
+        94835
+      ],
+      [
+        "Nested",
+        "left-click",
+        94844
+      ]
+    ],
+    "retired": [
+      94815,
+      94825,
+      94835,
+      94844
+    ],
+    "refreshed": true,
+    "voiceWorkerRetired": 94853
+  },
+  "display": {
+    "at": "2026-12-21T03:38:49.341+00:00",
+    "displayId": 10,
+    "display": [
+      1512,
+      0,
+      1366,
+      1024
+    ],
+    "scale": 2,
+    "previousCount": 22,
+    "name": "OpenDisplay — iPad",
+    "displayCount": 2,
+    "mirrored": false,
+    "primary": false
+  },
+  "launcher": {
+    "layout": {
+      "at": "2026-12-21T03:39:16.501Z",
+      "step": "geometry",
+      "x": 1820,
+      "y": 149,
+      "screen": [
+        1512,
+        30,
+        1366,
+        1024
+      ],
+      "css": [
+        750,
+        475
+      ],
+      "pixels": [
+        1500,
+        950
+      ],
+      "scale": 2,
+      "focused": true,
+      "visible": true,
+      "ready": true
+    },
+    "appearance": {
+      "at": "2026-12-21T03:39:16.802Z",
+      "step": "launcher-scheme",
+      "dark": true,
+      "skin": null
+    },
+    "installation": {
+      "at": "2026-12-21T03:39:16.801Z",
+      "step": "installed-menu",
+      "verified": true,
+      "count": 1,
+      "enabled": true,
+      "installed": true
+    }
+  },
+  "openings": [
+    {
+      "opening": 1,
+      "opened": "2026-12-21T03:52:47.925+00:00",
+      "voiceOver": false,
+      "images": [
+        "002-01-button-open.png",
+        "003-01-menu.png",
+        "004-01-menu.png",
+        "005-01-menu.png",
+        "006-01-menu.png",
+        "007-01-button-closed.png"
+      ],
+      "actions": [
+        {
+          "name": "Standard",
+          "type": "left-click",
+          "pid": 5383,
+          "observed": "2026-12-21T03:52:56.050Z",
+          "msAfterClose": 271,
+          "idle": "2026-12-21T03:52:56.201Z"
+        }
+      ],
+      "closed": "2026-12-21T03:52:55.779+00:00"
+    },
+    {
+      "opening": 2,
+      "opened": "2026-12-21T03:53:01.470+00:00",
+      "voiceOver": false,
+      "images": [
+        "008-02-button-open.png",
+        "009-02-menu.png",
+        "010-02-menu.png",
+        "011-02-menu.png",
+        "012-02-menu.png",
+        "013-02-button-closed.png"
+      ],
+      "actions": [
+        {
+          "name": "Standard",
+          "type": "left-click",
+          "pid": 6043,
+          "observed": "2026-12-21T03:53:04.494Z",
+          "msAfterClose": 119,
+          "idle": "2026-12-21T03:53:04.797Z"
+        }
+      ],
+      "closed": "2026-12-21T03:53:04.375+00:00"
+    },
+    {
+      "opening": 3,
+      "opened": "2026-12-21T04:02:01.874+00:00",
+      "voiceOver": false,
+      "images": [
+        "014-03-button-open.png",
+        "015-03-menu.png",
+        "016-03-menu.png",
+        "017-03-menu.png",
+        "018-03-menu.png",
+        "019-03-button-closed.png"
+      ],
+      "actions": [
+        {
+          "name": "Option",
+          "type": "left-click",
+          "pid": 11404,
+          "observed": "2026-12-21T04:02:12.844Z",
+          "msAfterClose": null,
+          "idle": "2026-12-21T04:02:12.995Z"
+        }
+      ],
+      "closed": "2026-12-21T04:02:12.932+00:00"
+    },
+    {
+      "opening": 4,
+      "opened": "2026-12-21T04:02:14.279+00:00",
+      "voiceOver": false,
+      "images": [
+        "020-04-button-open.png",
+        "021-04-menu.png",
+        "022-04-menu.png",
+        "023-04-menu.png",
+        "024-04-button-closed.png"
+      ],
+      "actions": [
+        {
+          "name": "Another",
+          "type": "left-click",
+          "pid": 11968,
+          "observed": "2026-12-21T04:02:20.474Z",
+          "msAfterClose": 205,
+          "idle": "2026-12-21T04:02:20.626Z"
+        }
+      ],
+      "closed": "2026-12-21T04:02:20.269+00:00"
+    },
+    {
+      "opening": 5,
+      "opened": "2026-12-21T04:02:21.990+00:00",
+      "voiceOver": false,
+      "images": [
+        "025-05-button-open.png",
+        "026-05-menu.png",
+        "027-05-menu.png",
+        "028-05-button-closed.png",
+        "029-05-button-icon.png"
+      ],
+      "actions": [
+        {
+          "name": "Nested",
+          "type": "left-click",
+          "pid": 12410,
+          "observed": "2026-12-21T04:02:28.094Z",
+          "msAfterClose": null,
+          "idle": "2026-12-21T04:02:28.275Z"
+        }
+      ],
+      "closed": "2026-12-21T04:02:28.673+00:00"
+    },
+    {
+      "opening": 6,
+      "opened": "2026-12-21T04:03:58.679+00:00",
+      "voiceOver": true,
+      "images": [
+        "030-06-button-open.png",
+        "031-06-menu.png",
+        "032-06-menu.png",
+        "033-06-menu.png",
+        "034-06-menu.png",
+        "035-06-menu.png",
+        "036-06-parent-and-submenu.png",
+        "037-06-parent-and-submenu.png",
+        "038-06-menu.png"
+      ],
+      "actions": [],
+      "closed": "2026-12-21T04:04:21.193+00:00"
+    },
+    {
+      "opening": 7,
+      "opened": "2026-12-21T04:05:38.580+00:00",
+      "voiceOver": true,
+      "images": [
+        "039-07-button-open.png",
+        "040-07-menu.png",
+        "041-07-menu.png",
+        "042-07-menu.png",
+        "043-07-menu.png",
+        "044-07-button-closed.png"
+      ],
+      "actions": [],
+      "closed": "2026-12-21T04:05:43.537+00:00"
+    },
+    {
+      "opening": 8,
+      "opened": "2026-12-21T04:05:51.774+00:00",
+      "voiceOver": true,
+      "images": [
+        "045-08-button-open.png",
+        "046-08-menu.png",
+        "047-08-menu.png",
+        "048-08-button-closed.png"
+      ],
+      "actions": [],
+      "closed": "2026-12-21T04:05:58.338+00:00"
+    },
+    {
+      "opening": 9,
+      "opened": "2026-12-21T04:06:00.200+00:00",
+      "voiceOver": true,
+      "images": [
+        "049-09-button-open.png",
+        "050-09-menu.png",
+        "051-09-menu.png"
+      ],
+      "actions": [],
+      "closed": "2026-12-21T04:06:04.326+00:00"
+    }
+  ],
+  "observed": {
+    "samples": [
+      [
+        "Standard",
+        "left-click",
+        5383
+      ],
+      [
+        "Standard",
+        "left-click",
+        6043
+      ],
+      [
+        "Option",
+        "left-click",
+        11404
+      ],
+      [
+        "Another",
+        "left-click",
+        11968
+      ],
+      [
+        "Nested",
+        "left-click",
+        12410
+      ]
+    ],
+    "voiceAtEnd": false,
+    "afterIdle": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "savedMenu": 1,
+    "expired": false,
+    "stopKind": "four-choices",
+    "errors": 0
+  },
+  "voiceOver": [
+    {
+      "at": "2026-12-21T03:39:18.112Z",
+      "step": "voiceover",
+      "active": false
+    },
+    {
+      "at": "2026-12-21T04:03:51.743Z",
+      "step": "voiceover",
+      "active": true
+    },
+    {
+      "at": "2026-12-21T04:04:29.866Z",
+      "step": "voiceover",
+      "active": false
+    },
+    {
+      "at": "2026-12-21T04:05:30.762Z",
+      "step": "voiceover",
+      "active": true
+    },
+    {
+      "at": "2026-12-21T04:06:17.560Z",
+      "step": "voiceover",
+      "active": false
+    }
+  ],
+  "nativeAccessibility": [
+    {
+      "at": "2026-12-21T12:03:59+08:00",
+      "area": [
+        2236,
+        0,
+        48,
+        30
+      ],
+      "sha256": "e40e31b021caa0b89fc7c599579fd947338881d515deeb78cb472676f20ae982",
+      "items": [
+        {
+          "AXHelp": "Mac Menu Actions",
+          "depth": 0,
+          "AXEnabled": true,
+          "AXTitle": "",
+          "AXSelected": true,
+          "AXDescription": "Mac Menu Actions",
+          "role": "AXMenuBarItem"
+        },
+        {
+          "AXDescription": "Mac Menu Actions",
+          "AXSelected": false,
+          "depth": 1,
+          "role": "AXMenu",
+          "AXEnabled": true
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "Standard Action",
+          "AXSelected": false,
+          "AXDescription": "Standard Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 0,
+          "AXMenuItemCmdChar": "K"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXSelected": false,
+          "AXDescription": "Option Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 2,
+          "AXMenuItemCmdChar": "K"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "Another Action",
+          "AXSelected": false,
+          "AXDescription": "Another Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 13,
+          "AXMenuItemCmdChar": "J"
+        },
+        {
+          "AXEnabled": false,
+          "AXSelected": false,
+          "AXMenuItemCmdModifiers": 0,
+          "depth": 2,
+          "role": "AXMenuItem",
+          "AXTitle": ""
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "More Actions",
+          "AXSelected": false,
+          "AXDescription": "More Actions",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 8
+        },
+        {
+          "AXDescription": "More Actions",
+          "AXSelected": false,
+          "depth": 3,
+          "role": "AXMenu",
+          "AXEnabled": true
+        },
+        {
+          "depth": 4,
+          "AXEnabled": true,
+          "AXTitle": "Nested Action",
+          "AXSelected": false,
+          "AXDescription": "Nested Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 4,
+          "AXMenuItemCmdChar": "M"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": false,
+          "AXTitle": "VoiceOver Check",
+          "AXSelected": false,
+          "AXDescription": "VoiceOver Check",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 8
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T12:04:09+08:00",
+      "area": [
+        2236,
+        0,
+        48,
+        30
+      ],
+      "sha256": "7ebcb9d1401eae2801b04dd0bae33ca740484522b7f725a7b0d4f36097b2d455",
+      "items": [
+        {
+          "AXHelp": "Mac Menu Actions",
+          "depth": 0,
+          "AXEnabled": true,
+          "AXTitle": "",
+          "AXSelected": true,
+          "AXDescription": "Mac Menu Actions",
+          "role": "AXMenuBarItem"
+        },
+        {
+          "AXDescription": "Mac Menu Actions",
+          "AXSelected": false,
+          "depth": 1,
+          "role": "AXMenu",
+          "AXEnabled": true
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "Standard Action",
+          "AXSelected": false,
+          "AXDescription": "Standard Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 0,
+          "AXMenuItemCmdChar": "K"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXSelected": false,
+          "AXDescription": "Option Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 2,
+          "AXMenuItemCmdChar": "K"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "Another Action",
+          "AXSelected": false,
+          "AXDescription": "Another Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 13,
+          "AXMenuItemCmdChar": "J"
+        },
+        {
+          "AXEnabled": false,
+          "AXSelected": false,
+          "AXMenuItemCmdModifiers": 0,
+          "depth": 2,
+          "role": "AXMenuItem",
+          "AXTitle": ""
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "More Actions",
+          "AXSelected": true,
+          "AXDescription": "More Actions",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 8
+        },
+        {
+          "AXDescription": "More Actions",
+          "AXSelected": false,
+          "depth": 3,
+          "role": "AXMenu",
+          "AXEnabled": true
+        },
+        {
+          "depth": 4,
+          "AXEnabled": true,
+          "AXTitle": "Nested Action",
+          "AXSelected": true,
+          "AXDescription": "Nested Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 4,
+          "AXMenuItemCmdChar": "M"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": false,
+          "AXTitle": "VoiceOver Check",
+          "AXSelected": false,
+          "AXDescription": "VoiceOver Check",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 8
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T12:05:39+08:00",
+      "area": [
+        2220,
+        0,
+        48,
+        30
+      ],
+      "sha256": "a305b0a6fba275424b3b9c71bd169b366e34216a2fed9608ef15133a2379cf83",
+      "items": [
+        {
+          "AXHelp": "Mac Menu Actions",
+          "depth": 0,
+          "AXEnabled": true,
+          "AXTitle": "",
+          "AXSelected": true,
+          "AXDescription": "Mac Menu Actions",
+          "role": "AXMenuBarItem"
+        },
+        {
+          "AXDescription": "Mac Menu Actions",
+          "AXSelected": false,
+          "depth": 1,
+          "role": "AXMenu",
+          "AXEnabled": true
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "Standard Action",
+          "AXSelected": false,
+          "AXDescription": "Standard Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 0,
+          "AXMenuItemCmdChar": "K"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXSelected": false,
+          "AXDescription": "Option Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 2,
+          "AXMenuItemCmdChar": "K"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "Another Action",
+          "AXSelected": false,
+          "AXDescription": "Another Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 13,
+          "AXMenuItemCmdChar": "J"
+        },
+        {
+          "AXEnabled": false,
+          "AXSelected": false,
+          "AXMenuItemCmdModifiers": 0,
+          "depth": 2,
+          "role": "AXMenuItem",
+          "AXTitle": ""
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "More Actions",
+          "AXSelected": false,
+          "AXDescription": "More Actions",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 8
+        },
+        {
+          "AXDescription": "More Actions",
+          "AXSelected": false,
+          "depth": 3,
+          "role": "AXMenu",
+          "AXEnabled": true
+        },
+        {
+          "depth": 4,
+          "AXEnabled": true,
+          "AXTitle": "Nested Action",
+          "AXSelected": false,
+          "AXDescription": "Nested Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 4,
+          "AXMenuItemCmdChar": "M"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": false,
+          "AXTitle": "VoiceOver Check",
+          "AXSelected": false,
+          "AXDescription": "VoiceOver Check",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 8
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T12:05:52+08:00",
+      "area": [
+        2220,
+        0,
+        48,
+        30
+      ],
+      "sha256": "a305b0a6fba275424b3b9c71bd169b366e34216a2fed9608ef15133a2379cf83",
+      "items": [
+        {
+          "AXHelp": "Mac Menu Actions",
+          "depth": 0,
+          "AXEnabled": true,
+          "AXTitle": "",
+          "AXSelected": true,
+          "AXDescription": "Mac Menu Actions",
+          "role": "AXMenuBarItem"
+        },
+        {
+          "AXDescription": "Mac Menu Actions",
+          "AXSelected": false,
+          "depth": 1,
+          "role": "AXMenu",
+          "AXEnabled": true
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "Standard Action",
+          "AXSelected": false,
+          "AXDescription": "Standard Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 0,
+          "AXMenuItemCmdChar": "K"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXSelected": false,
+          "AXDescription": "Option Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 2,
+          "AXMenuItemCmdChar": "K"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "Another Action",
+          "AXSelected": false,
+          "AXDescription": "Another Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 13,
+          "AXMenuItemCmdChar": "J"
+        },
+        {
+          "AXEnabled": false,
+          "AXSelected": false,
+          "AXMenuItemCmdModifiers": 0,
+          "depth": 2,
+          "role": "AXMenuItem",
+          "AXTitle": ""
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "More Actions",
+          "AXSelected": false,
+          "AXDescription": "More Actions",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 8
+        },
+        {
+          "AXDescription": "More Actions",
+          "AXSelected": false,
+          "depth": 3,
+          "role": "AXMenu",
+          "AXEnabled": true
+        },
+        {
+          "depth": 4,
+          "AXEnabled": true,
+          "AXTitle": "Nested Action",
+          "AXSelected": false,
+          "AXDescription": "Nested Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 4,
+          "AXMenuItemCmdChar": "M"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": false,
+          "AXTitle": "VoiceOver Check",
+          "AXSelected": false,
+          "AXDescription": "VoiceOver Check",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 8
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T12:06:00+08:00",
+      "area": [
+        2218,
+        0,
+        48,
+        30
+      ],
+      "sha256": "45b005e844df02c99ff578ea7db6499a26a0837df0854dbacc1a9fa696e39f74",
+      "items": [
+        {
+          "AXHelp": "Mac Menu Actions",
+          "depth": 0,
+          "AXEnabled": true,
+          "AXTitle": "",
+          "AXSelected": true,
+          "AXDescription": "Mac Menu Actions",
+          "role": "AXMenuBarItem"
+        },
+        {
+          "AXDescription": "Mac Menu Actions",
+          "AXSelected": false,
+          "depth": 1,
+          "role": "AXMenu",
+          "AXEnabled": true
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "Standard Action",
+          "AXSelected": false,
+          "AXDescription": "Standard Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 0,
+          "AXMenuItemCmdChar": "K"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXSelected": false,
+          "AXDescription": "Option Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 2,
+          "AXMenuItemCmdChar": "K"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "Another Action",
+          "AXSelected": false,
+          "AXDescription": "Another Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 13,
+          "AXMenuItemCmdChar": "J"
+        },
+        {
+          "AXEnabled": false,
+          "AXSelected": false,
+          "AXMenuItemCmdModifiers": 0,
+          "depth": 2,
+          "role": "AXMenuItem",
+          "AXTitle": ""
+        },
+        {
+          "depth": 2,
+          "AXEnabled": true,
+          "AXTitle": "More Actions",
+          "AXSelected": false,
+          "AXDescription": "More Actions",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 8
+        },
+        {
+          "AXDescription": "More Actions",
+          "AXSelected": false,
+          "depth": 3,
+          "role": "AXMenu",
+          "AXEnabled": true
+        },
+        {
+          "depth": 4,
+          "AXEnabled": true,
+          "AXTitle": "Nested Action",
+          "AXSelected": false,
+          "AXDescription": "Nested Action",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 4,
+          "AXMenuItemCmdChar": "M"
+        },
+        {
+          "depth": 2,
+          "AXEnabled": false,
+          "AXTitle": "VoiceOver Check",
+          "AXSelected": false,
+          "AXDescription": "VoiceOver Check",
+          "role": "AXMenuItem",
+          "AXMenuItemCmdModifiers": 8
+        }
+      ]
+    }
+  ],
+  "operator": {
+    "keyboard": {
+      "H03": "Operator confirmed Command–K on at least one of the first two openings. No attribution to a particular opening.",
+      "H04-H06": "Operator reported completing Option–Command–K, Control–Shift–J and Control–Command–M in order.",
+      "source": "Operator responses and per-opening callback records. No global key events recorded."
+    },
+    "voiceOver": {
+      "hover": "Mac Menu",
+      "onOpening": "menu, 4 items",
+      "submenu": "More Actions",
+      "item": "Nested Action",
+      "source": "Reported by the operator. The hover was not independently timed. No audio was recorded.",
+      "spokenFullControlNameVerified": false,
+      "assessment": "Identifiable control on hover and both nested labels reported. The accessibility API supplied Mac Menu Actions for the circle and popup."
+    }
+  },
+  "images": [
+    {
+      "file": "images/ready.png",
+      "at": "2026-12-21T03:39:12.356+00:00",
+      "event": "shot",
+      "name": "001-00-button-ready.png",
+      "region": [
+        2142,
+        0,
+        124,
+        30
+      ],
+      "pixels": [
+        248,
+        60
+      ],
+      "sha256": "d7fbb1b92f2d77bd8212eaea80d6489a770a6ef75875f25e48c4987110ca5243",
+      "begin": "2026-12-21T03:39:12.242+00:00",
+      "display": 10,
+      "window": 70887,
+      "windows": [
+        70887
+      ]
+    },
+    {
+      "file": "images/open.png",
+      "at": "2026-12-21T03:52:48.025+00:00",
+      "event": "shot",
+      "name": "002-01-button-open.png",
+      "region": [
+        2144,
+        0,
+        124,
+        30
+      ],
+      "pixels": [
+        248,
+        60
+      ],
+      "sha256": "cce766e113a2e9106c8c715a1f242aa79c2b35702362c6a9129c5d47dcaa8507",
+      "begin": "2026-12-21T03:52:47.950+00:00",
+      "display": 10,
+      "window": 70887,
+      "windows": [
+        70887
+      ]
+    },
+    {
+      "file": "images/standard-menu.png",
+      "at": "2026-12-21T03:52:48.332+00:00",
+      "event": "shot",
+      "name": "003-01-menu.png",
+      "region": [
+        2140,
+        31,
+        186,
+        117
+      ],
+      "pixels": [
+        372,
+        234
+      ],
+      "sha256": "625bbddf0c7d77fc9819e9ac959f79100e69bd87bfe13a5efeb772da873b3443",
+      "begin": "2026-12-21T03:52:48.246+00:00",
+      "display": 10,
+      "window": 70905,
+      "windows": [
+        70905
+      ]
+    },
+    {
+      "file": "images/standard.png",
+      "at": "2026-12-21T03:52:55.124+00:00",
+      "event": "shot",
+      "name": "005-01-menu.png",
+      "region": [
+        2140,
+        31,
+        186,
+        117
+      ],
+      "pixels": [
+        372,
+        234
+      ],
+      "sha256": "53d7bed3e207d2467c9f1f3d01d1b5ce9125a3f24abb5ec2213044666eaa078d",
+      "begin": "2026-12-21T03:52:55.044+00:00",
+      "display": 10,
+      "window": 70905,
+      "windows": [
+        70905
+      ]
+    },
+    {
+      "file": "images/standard-again.png",
+      "at": "2026-12-21T03:53:02.487+00:00",
+      "event": "shot",
+      "name": "011-02-menu.png",
+      "region": [
+        2140,
+        31,
+        207,
+        117
+      ],
+      "pixels": [
+        414,
+        234
+      ],
+      "sha256": "1ceeae2fecf4a3bb39f4505b35d2013acb802d00ea8bdf9bf91334f82dda4d2e",
+      "begin": "2026-12-21T03:53:02.395+00:00",
+      "display": 10,
+      "window": 70906,
+      "windows": [
+        70906
+      ]
+    },
+    {
+      "file": "images/before-option.png",
+      "at": "2026-12-21T04:02:02.090+00:00",
+      "event": "shot",
+      "name": "015-03-menu.png",
+      "region": [
+        2156,
+        31,
+        207,
+        117
+      ],
+      "pixels": [
+        414,
+        234
+      ],
+      "sha256": "0afb37bb00a285b157bd0fcc41cb0065bd64e63ab8e8d26fc7dda2f63e239f0e",
+      "begin": "2026-12-21T04:02:02.005+00:00",
+      "display": 10,
+      "window": 70910,
+      "windows": [
+        70910
+      ]
+    },
+    {
+      "file": "images/option.png",
+      "at": "2026-12-21T04:02:11.886+00:00",
+      "event": "shot",
+      "name": "017-03-menu.png",
+      "region": [
+        2156,
+        31,
+        208,
+        117
+      ],
+      "pixels": [
+        416,
+        234
+      ],
+      "sha256": "ddbd0a83c4e7b8b4065f4228a0ffe46a90bd7b65bf3b7cd3e4f6a4605766d2b3",
+      "begin": "2026-12-21T04:02:11.807+00:00",
+      "display": 10,
+      "window": 70910,
+      "windows": [
+        70910
+      ]
+    },
+    {
+      "file": "images/another.png",
+      "at": "2026-12-21T04:02:20.095+00:00",
+      "event": "shot",
+      "name": "023-04-menu.png",
+      "region": [
+        2156,
+        31,
+        193,
+        117
+      ],
+      "pixels": [
+        386,
+        234
+      ],
+      "sha256": "f8a51b1b0e98e5d5e67adffcf565e8572cee363046844a0aba9d0160fe691f82",
+      "begin": "2026-12-21T04:02:19.998+00:00",
+      "display": 10,
+      "window": 70911,
+      "windows": [
+        70911
+      ]
+    },
+    {
+      "file": "images/before-nested.png",
+      "at": "2026-12-21T04:02:22.207+00:00",
+      "event": "shot",
+      "name": "026-05-menu.png",
+      "region": [
+        2156,
+        31,
+        201,
+        117
+      ],
+      "pixels": [
+        402,
+        234
+      ],
+      "sha256": "bb73d053253f5462881a903288737e97fd1c56be43738bc0a23fec25b418a129",
+      "begin": "2026-12-21T04:02:22.121+00:00",
+      "display": 10,
+      "window": 70912,
+      "windows": [
+        70912
+      ]
+    },
+    {
+      "file": "images/circle.png",
+      "at": "2026-12-21T04:02:29.252+00:00",
+      "event": "shot",
+      "name": "029-05-button-icon.png",
+      "region": [
+        2236,
+        0,
+        48,
+        30
+      ],
+      "pixels": [
+        96,
+        60
+      ],
+      "sha256": "4ec2a135bd588b87ac0af4a642c6bfeb66bb6628447b047281be97bc45c09aad",
+      "begin": "2026-12-21T04:02:29.168+00:00",
+      "display": 10,
+      "window": 70887,
+      "windows": [
+        70887
+      ]
+    },
+    {
+      "file": "images/circle-open.png",
+      "at": "2026-12-21T04:03:58.877+00:00",
+      "event": "shot",
+      "name": "030-06-button-open.png",
+      "region": [
+        2236,
+        0,
+        48,
+        30
+      ],
+      "pixels": [
+        96,
+        60
+      ],
+      "sha256": "093fd955b2609fb5c94904b6fb663b5e5de935da8bafefc05540a98a4853ba78",
+      "begin": "2026-12-21T04:03:58.704+00:00",
+      "display": 10,
+      "window": 70887,
+      "windows": [
+        70887
+      ]
+    },
+    {
+      "file": "images/refreshed.png",
+      "at": "2026-12-21T04:03:58.985+00:00",
+      "event": "shot",
+      "name": "031-06-menu.png",
+      "region": [
+        2232,
+        31,
+        195,
+        117
+      ],
+      "pixels": [
+        390,
+        234
+      ],
+      "sha256": "1bedc1aaf65322e34cb7713168386cf196ebb4e86b376a959488f5f3cdaa502f",
+      "begin": "2026-12-21T04:03:58.901+00:00",
+      "display": 10,
+      "window": 70918,
+      "windows": [
+        70918
+      ]
+    },
+    {
+      "file": "images/focus-standard.png",
+      "at": "2026-12-21T04:04:06.335+00:00",
+      "event": "shot",
+      "name": "033-06-menu.png",
+      "region": [
+        2232,
+        31,
+        195,
+        117
+      ],
+      "pixels": [
+        390,
+        234
+      ],
+      "sha256": "648e48d0960ca9a511b32badea75c82c00fc0855677bab0235b08404f23642a6",
+      "begin": "2026-12-21T04:04:06.235+00:00",
+      "display": 10,
+      "window": 70918,
+      "windows": [
+        70918
+      ]
+    },
+    {
+      "file": "images/focus-another.png",
+      "at": "2026-12-21T04:04:06.635+00:00",
+      "event": "shot",
+      "name": "034-06-menu.png",
+      "region": [
+        2232,
+        31,
+        195,
+        117
+      ],
+      "pixels": [
+        390,
+        234
+      ],
+      "sha256": "7a163ed95ec526c710e1d839cb717cfc90a17a9a1061590781486c15b534d4d7",
+      "begin": "2026-12-21T04:04:06.535+00:00",
+      "display": 10,
+      "window": 70918,
+      "windows": [
+        70918
+      ]
+    },
+    {
+      "file": "images/more.png",
+      "at": "2026-12-21T04:04:06.927+00:00",
+      "event": "shot",
+      "name": "035-06-menu.png",
+      "region": [
+        2232,
+        31,
+        195,
+        117
+      ],
+      "pixels": [
+        390,
+        234
+      ],
+      "sha256": "af1abe2fd6edbac7361d46a9fdac7a7c6bc68261cc931a014ae28b9f0674fd17",
+      "begin": "2026-12-21T04:04:06.837+00:00",
+      "display": 10,
+      "window": 70918,
+      "windows": [
+        70918
+      ]
+    },
+    {
+      "file": "images/nested.png",
+      "at": "2026-12-21T04:04:08.763+00:00",
+      "event": "shot",
+      "name": "037-06-parent-and-submenu.png",
+      "region": [
+        2232,
+        31,
+        369,
+        117
+      ],
+      "pixels": [
+        738,
+        234
+      ],
+      "sha256": "598b8fe105f4c6e517a5193fbf686a350ad94a06f7c79618b5a7ab31eea0cad3",
+      "begin": "2026-12-21T04:04:08.663+00:00",
+      "display": 10,
+      "window": 70918,
+      "windows": [
+        70918,
+        70919
+      ]
+    }
+  ],
+  "captured": 51,
+  "captureNotes": [
+    {
+      "at": "2026-12-21T04:06:04.239+00:00",
+      "event": "window-not-captured",
+      "reason": "CalledProcessError"
+    }
+  ],
+  "cleanup": {
+    "disabled": {
+      "installed": true,
+      "disabled": true,
+      "selected": true,
+      "digest": true
+    },
+    "buttonGone": {
+      "at": "2026-12-21T04:08:07.889+00:00",
+      "pid": 96481,
+      "display": [
+        1512,
+        0,
+        1366,
+        1024
+      ]
+    },
+    "retirement": {
+      "retired": true,
+      "removed": true,
+      "errors": 0,
+      "exit": 0,
+      "signal": null
+    },
+    "observer": {
+      "at": "2026-12-21T12:08:12+08:00",
+      "pid": 96459,
+      "retired": true,
+      "exit": 0
+    },
+    "processes": {
+      "at": "2026-12-21T12:08:28+08:00",
+      "processGroupGone": true,
+      "profileAbsent": true
+    },
+    "links": {
+      "at": "2026-12-21T12:08:28+08:00",
+      "handlersUnchanged": true
+    },
+    "afterRunSignature": true,
+    "removal": {
+      "at": "2026-12-21T12:09:18+08:00",
+      "rootRemoved": true,
+      "appRemoved": true,
+      "verifiedIdle": true
+    }
+  },
+  "receipts": {
+    "compile": "65df324679236985a55e517947a3178fc0f66fb438e321238a61866b2633c6f8",
+    "focused": "13c7e1acf4d78ba33812ebdc464ceb95377a5eb421c01964f4ac9a79e29ba8b4",
+    "typecheck": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dry-check-4e80sp4g": "f4e1f6dde11fc4589ff84802753999d0f9f1732bbe5129610e43adbe8ebf4c63",
+    "package": "b6007c10b4fb4f772ad00936ff6caf25fd43b9ac4dc49263bdf4f53d2bed9a01",
+    "copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "isolate": "9dbf0ef6cc8e66d75062495fbff3970c5c4f16ae7fbb798bd2a2e7b66eac66ea",
+    "attended": "2d436c48b8b21f20a55beb4971eac272ebcb72211abaf304afb179f4b6036b19",
+    "verify-after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "built.json": "8cbe77b0b35e3d4e2a2b0b737c12eb681edeb21ed4989641761d18d0260a310d",
+    "events.jsonl": "2d436c48b8b21f20a55beb4971eac272ebcb72211abaf304afb179f4b6036b19",
+    "captures.jsonl": "4d035b7a3589f609b3fc49aa8b12a2859cdfad6963c01c0f82b63d502c7e8b0c",
+    "verified-package.json": "7956abd078814bdb09044cace44f4446d24b42b7906097909f883b20831660d8",
+    "verified.json": "ba7682d903557e4d0fe15739fbfdfa29c697479e2f417fde07947c101ab71317",
+    "profile.json": "b87e31e3f3ca95afc9e2f8bb68cb68509a6aaa21df92865f4810950299738b1e",
+    "four.json": "b0fa4f9f1106badd83c64f8eaf33889df72ecb894c4e36d82721859ec75050b2",
+    "observed.json": "352bbe8def43d94c23b36d1e0c1f05e8e933859a09047e6cd2012d451b3c46ee",
+    "disabled.json": "7e369e17646ce34d7adbbeaf400e14b116805b2f274cdeb41404e51ed327a3f9",
+    "retired.json": "d8de760b68a317249785012a8a9a6b3ba9d9cd39dea912dd4db3273b7f35c70e",
+    "capture-end.json": "cf6b5f9094c98b07d334e40533ef4fa258e06af2255b60af0c42b281eb2fb7e9",
+    "termination.json": "15b5b6e83d380add4987c2d8252b15e55b1a839ee8de7822c5a43aeddca9effd",
+    "cleanup.json": "1989cc7d28ab0c053b7470b6fafc0eb3d1ecf41e23fbaced62f8d613fec7b6d9",
+    "removed.json": "c00ef02961d6c3500b3e478c0c1c323a8591e6e514d269f538fd5493bbd61ebf"
+  },
+  "closedIcon": {
+    "name": "044-07-button-closed.png",
+    "sha256": "4ec2a135bd588b87ac0af4a642c6bfeb66bb6628447b047281be97bc45c09aad",
+    "pixels": [
+      96,
+      60
+    ],
+    "at": "2026-12-21T04:05:44.016+00:00"
+  }
+}
