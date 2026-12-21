@@ -611,7 +611,12 @@ export function createTrustedRaycastView(document: Document, bridge: LauncherPre
     for (const owner of [...rows, ...(rootActionOwner ? [rootActionOwner] : [])]) if (!owner.menu.contains(event.target as globalThis.Node)) owner.menu.open = false
     for (const select of formSelects) if (!select.wrapper.contains(event.target as globalThis.Node)) select.close()
   })
-  const focus = (): void => { if (firstFormControl && !formArea.hidden) firstFormControl.focus({ focusVisible: false }); else if (!searchRow.hidden) input.focus(); else rows[selected]?.item.focus() }
+  const focus = (): void => {
+    if (current?.type === 'error') close.focus()
+    else if (firstFormControl && !formArea.hidden) firstFormControl.focus({ focusVisible: false })
+    else if (!searchRow.hidden) input.focus()
+    else rows[selected]?.item.focus()
+  }
   return {
     dispose() { document.defaultView?.removeEventListener('keydown', onPreferenceShortcut); current = undefined; navigationPending = undefined; themeImages = [] },
     element,
@@ -654,12 +659,17 @@ export function createTrustedRaycastView(document: Document, bridge: LauncherPre
       current = message
       syncIdentity()
       if (message.type === 'error') {
+        const active = document.activeElement
+        const losingFocus = active === input || active === languageSelect || results.contains?.(active)
+          || panelActions.contains?.(active) || footerActions.contains?.(active)
         themeImages = []
         pending = undefined; queryPending = false; setActionPending()
         input.disabled = true; languageSelect.disabled = true; status.textContent = ''; setHidden(status, true)
         results.replaceChildren(); setHidden(panelActions, true); footerActions.replaceChildren()
         error.className = 'launcher-command-error launcher-command-empty'
-        fail(message.message ?? 'Translate runtime failed'); return
+        fail(message.message ?? 'Translate runtime failed')
+        if (losingFocus && (document.activeElement === active || document.activeElement === document.body)) close.focus()
+        return
       }
       input.disabled = false; languageSelect.disabled = false
       status.textContent = toastText === '' ? actionFeedback : toastText
@@ -674,7 +684,10 @@ export function createTrustedRaycastView(document: Document, bridge: LauncherPre
       } else if (restoreRow || depthChanged) rows[selected]?.item.focus()
       sendLatest()
       const hasForm = Boolean(message.root && descendants(message.root, 'raycast-form').length > 0)
-      if (message.type === 'ready' || previousHadForm !== hasForm) { focus(); document.defaultView?.requestAnimationFrame(() => focus()) }
+      if (message.type === 'ready' || previousHadForm !== hasForm) {
+        focus()
+        document.defaultView?.requestAnimationFrame(() => { if (current && current.type !== 'error') focus() })
+      }
     },
   }
 }
