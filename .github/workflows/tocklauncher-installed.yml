@@ -133,6 +133,15 @@ jobs:
         run: |
           printf '{\n  "ueliGates": "%s",\n  "installedSmoke": "%s",\n  "reportCheck": "%s"\n}\n' "$UELI_OUTCOME" "$SMOKE_OUTCOME" "$REPORT_OUTCOME" > "$GATE_LOG"
 
+      - name: Upload Windows installed report
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: tocklauncher-installed-windows-x64-report-${{ github.run_id }}
+          compression-level: 0
+          path: ${{ runner.temp }}/tockteam-installed-launcher-smoke-${{ github.run_id }}.json
+          if-no-files-found: error
+
       - name: Upload Windows installed smoke diagnostics
         if: always() && steps.installed-smoke.outcome == 'failure'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -292,6 +301,15 @@ jobs:
             assert.equal(rollback.mechanism, 'reinstall-preserved-prior-deb');
           }
           JS
+
+      - name: Upload Linux installed report
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: tocklauncher-installed-linux-x64-report-${{ github.run_id }}
+          compression-level: 0
+          path: ${{ runner.temp }}/tockteam-installed-launcher-smoke-${{ github.run_id }}.json
+          if-no-files-found: error
 
       - name: Capture Linux kernel crash diagnostics
         if: always() && steps.installed-smoke.outcome == 'failure'
