@@ -239,19 +239,58 @@ test('tagged releases require verified evidence for all required rows', async t 
   ))
 })
 
+test('only the exact historical macOS report can use its older launcher contract', async t => {
+  const { catalog, directory, auditPath } = installEvidenceFixture(t)
+  const { inspectInstalledEvidenceCatalog } = await import(pathToFileURL(auditPath).href)
+  const contents = readFileSync(join(root, 'tests/fixtures/installed-evidence/macos-a6326d27.json'))
+  const report = JSON.parse(contents.toString())
+  const reference = 'scripts/ueli/evidence/historical-macos.json'
+  const path = join(directory, reference)
+  mkdirSync(dirname(path), { recursive: true })
+  writeFileSync(path, contents)
+  const row = catalog.rows.find(({ id }: { id: string }) => id === 'macOS:artifact-build')
+  row.state = 'hosted-verified'
+  row.evidence = {
+    kind: 'checked-in-report', platform: 'darwin', commit: report.sourceCommit,
+    version: report.version, identity: report.appId, result: report.result, reference,
+    reportSha256: createHash('sha256').update(contents).digest('hex'),
+  }
+  assert.deepEqual(inspectInstalledEvidenceCatalog(catalog).failures, [])
+  const assertCurrentContract = (failures: string[]) => {
+    assert.ok(failures.some(message => message.includes('launcher asset inventory is incomplete')))
+    assert.ok(failures.some(message => message.includes('renderer security boundary differs')))
+    assert.ok(failures.some(message => message.includes('renderer bridge differs')))
+  }
+  row.evidence.reportSha256 = 'b'.repeat(64)
+  const wrongPin: string[] = inspectInstalledEvidenceCatalog(catalog).failures
+  assertCurrentContract(wrongPin)
+  assert.ok(wrongPin.some(message => message.includes('report hash differs')))
+
+  // A matching digest for re-encoded bytes cannot grant the historical exception.
+  const modified = JSON.stringify(report)
+  writeFileSync(path, modified)
+  row.evidence.reportSha256 = createHash('sha256').update(modified).digest('hex')
+  const rehashed: string[] = inspectInstalledEvidenceCatalog(catalog).failures
+  assertCurrentContract(rehashed)
+  assert.ok(!rehashed.some(message => message.includes('report hash differs')))
+})
+
 test('a baseline report cannot mark Linux rollback fully verified', async t => {
   const { catalog, directory, auditPath } = installEvidenceFixture(t)
   const { inspectInstalledEvidenceCatalog } = await import(pathToFileURL(auditPath).href)
   const linux = JSON.parse(readFileSync(join(root, 'scripts/ueli/evidence/installed-linux.json'), 'utf8'))
   linux.sourceCommit = 'a'.repeat(40)
   const { deb, appImage } = linux.installed
-  for (const inventory of [deb.package, deb.reinstall.package, deb.rollback.recovered.package, appImage.package]) {
-    inventory.assetCount = 66
-  }
-  const { launcherPreloadKeys } = JSON.parse(readFileSync(join(root, 'scripts/ueli/desktop-release-contract.json'), 'utf8')) as { launcherPreloadKeys: string[] }
-  for (const renderer of [deb.renderer, appImage.renderer]) {
-    renderer.launcher.csp = LAUNCHER_CSP
-    renderer.launcher.apiKeys = launcherPreloadKeys
+  if (deb.rollback.recovered.package !== undefined) {
+    // Adapt the historical inventory fixture when testing a different source commit.
+    for (const inventory of [deb.package, deb.reinstall.package, deb.rollback.recovered.package, appImage.package]) {
+      inventory.assetCount = 66
+    }
+    const { launcherPreloadKeys } = JSON.parse(readFileSync(join(root, 'scripts/ueli/desktop-release-contract.json'), 'utf8')) as { launcherPreloadKeys: string[] }
+    for (const renderer of [deb.renderer, appImage.renderer]) {
+      renderer.launcher.csp = LAUNCHER_CSP
+      renderer.launcher.apiKeys = launcherPreloadKeys
+    }
   }
   const recovery = deb.rollback
   const reference = 'scripts/ueli/evidence/fixture-linux.json'

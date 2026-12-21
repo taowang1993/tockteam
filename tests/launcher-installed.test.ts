@@ -821,12 +821,16 @@ test('installed evidence catalog owns validated hosted proof on every platform',
     assert.equal(row.evidence?.kind, 'checked-in-report')
   }
   assert.deepEqual(inspectInstalledEvidenceCatalog(catalog).failures, [])
-  const unknownHistoricalPin = structuredClone(catalog)
-  unknownHistoricalPin.rows[0]!.evidence!.reportSha256 = 'b'.repeat(64)
-  const untrustedHistoricalFailures = inspectInstalledEvidenceCatalog(unknownHistoricalPin).failures
-  assert.ok(untrustedHistoricalFailures.some(failure => failure.includes('launcher asset inventory is incomplete')))
-  assert.ok(untrustedHistoricalFailures.some(failure => failure.includes('renderer security boundary differs')))
-  assert.ok(untrustedHistoricalFailures.some(failure => failure.includes('report hash differs')))
+  assert.equal(new Set(catalog.rows.map(row => row.evidence?.commit)).size, 1)
+  for (const index of catalog.rows.keys()) {
+    const wrongHash = structuredClone(catalog)
+    const row = wrongHash.rows[index]!
+    const evidence = row.evidence!
+    const digest = evidence.reportSha256
+    assert.ok(digest)
+    evidence.reportSha256 = (digest.startsWith('0') ? '1' : '0') + digest.slice(1)
+    assert.ok(inspectInstalledEvidenceCatalog(wrongHash).failures.includes(`verified row report hash differs: ${row.id}`))
+  }
   assert.deepEqual(new Set(catalog.rows.map(row => row.platform)), new Set(['macOS', 'Windows', 'Linux']))
   assert.deepEqual(inspectInstalledEvidenceCatalog({ ...catalog, rows: catalog.rows.slice(1) }).failures.filter(failure => failure.includes('required installed evidence row is missing')), ['required installed evidence row is missing: macOS:artifact-build'])
   const invalidPlatform = structuredClone(catalog)
