@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { after, test } from 'node:test'
 import { stop } from 'esbuild'
 const { buildUserRaycast } = await import(new URL('../scripts/user-raycast-build.mjs', import.meta.url).href)
@@ -10,7 +10,7 @@ after(() => stop())
 test('the private first-party runtime bundles XML, CommonMark and table dependencies and retains exact or labeled supplemental notices', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-user-raycast-notices.noindex-'))
   try {
-    await buildUserRaycast(root)
+    const noticeSources = await buildUserRaycast(root)
     const child = readFileSync(join(root, 'child.mjs'), 'utf8')
     assert.equal(/(?:from |import\(|require\()["']mdast-util-from-markdown["']/.test(child), false, 'The private child must carry its CommonMark parser without resolving extension packages')
     const folder = join(root, 'third-party-notices')
@@ -23,14 +23,24 @@ test('the private first-party runtime bundles XML, CommonMark and table dependen
       'devlop@1.1.0', 'longest-streak@3.1.0', 'markdown-table@3.0.4', 'mdast-util-gfm-table@2.0.0', 'mdast-util-phrasing@4.1.0', 'mdast-util-to-markdown@2.1.2', 'micromark-extension-gfm-table@2.1.1', 'unist-util-is@6.0.1', 'unist-util-visit-parents@6.0.2', 'unist-util-visit@5.1.0', 'zwitch@2.0.4',
     ].sort())
     for (const entry of inventory) {
-      const notice = readFileSync(join(folder, entry.file), 'utf8')
+      const bytes = readFileSync(join(folder, entry.file))
+      const notice = bytes.toString('utf8')
+      if (entry.supplemental) {
+        assert.equal(entry.name, '@nodable/entities')
+        assert.match(notice, /Supplemental.*Not an Upstream License File/)
+        assert.match(notice, /Amit Gupta/)
+        assert.equal(entry.source, undefined)
+        assert.equal(noticeSources.has(entry.file), false)
+      } else {
+        const source = noticeSources.get(entry.file)
+        assert.ok(source)
+        assert.equal(entry.source, basename(source), 'Packaged notices must omit local build paths')
+        assert.deepEqual(bytes, readFileSync(source))
+      }
       if (entry.name === 'lucide') {
         assert.match(notice, /^ISC License\n/)
         assert.match(notice, /Permission to use, copy, modify, and\/or distribute this software/)
-        assert.equal(notice, readFileSync(entry.source, 'utf8'))
       } else assert.match(notice, /Permission is hereby granted/)
-      if (entry.supplemental) { assert.equal(entry.name, '@nodable/entities'); assert.match(notice, /Supplemental.*Not an Upstream License File/); assert.match(notice, /Amit Gupta/) }
-      else if (entry.name !== 'lucide') assert.equal(notice, readFileSync(entry.source, 'utf8'))
     }
     assert.equal(readFileSync(join(folder, 'raycast-builtin-image-provenance.json'), 'utf8'), readFileSync(new URL('../assets/raycast/builtin-image-provenance.json', import.meta.url), 'utf8'))
     assert.equal(readdirSync(folder).length, 49)

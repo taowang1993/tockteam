@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { dirname, join, resolve, sep } from 'node:path'
+import { basename, dirname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
 
@@ -20,6 +20,7 @@ function retainNotices(output, entries, retainedOnly = []) {
   const terms = readFileSync(join(parser.folder, 'LICENSE'), 'utf8').split('Permission is hereby granted')[1]
   if (!terms) throw new Error('Missing MIT permission text')
   const inventory = []
+  const noticeSources = new Map()
   const retained = new Set()
   const allEntries = [...Object.entries(entries).map(([name, entry]) => ({ name, entry })), ...retainedOnly]
   for (const { name, entry, versioned = false } of allEntries) {
@@ -32,11 +33,16 @@ function retainNotices(output, entries, retainedOnly = []) {
     if (supplemental) {
       if (name !== '@nodable/entities' || metadata.license !== 'MIT') throw new Error(`Missing dependency notice: ${name}`)
       writeFileSync(join(directory, file), `Supplemental Notice — Not an Upstream License File\n\nPackage: ${name}@${metadata.version}\nDeclared License: MIT\nDeclared Author: ${typeof metadata.author === 'string' ? metadata.author : JSON.stringify(metadata.author)}\n\nThe published package has no standalone license text. The following MIT permission text is supplemental, based on its declared license; no copyright year or ownership is invented.\n\nMIT License\n\nPermission is hereby granted${terms}`)
-    } else copyFileSync(source, join(directory, file))
-    inventory.push({ name, version: metadata.version, file, supplemental, ...(supplemental ? {} : { source }) })
+    } else {
+      copyFileSync(source, join(directory, file))
+      // Keep local paths in memory for byte comparisons. Ship only the package-relative filename.
+      noticeSources.set(file, source)
+    }
+    inventory.push({ name, version: metadata.version, file, supplemental, ...(supplemental ? {} : { source: basename(source) }) })
   }
   copyFileSync(fileURLToPath(new URL('../assets/raycast/builtin-image-provenance.json', import.meta.url)), join(directory, 'raycast-builtin-image-provenance.json'))
   writeFileSync(join(directory, 'inventory.json'), JSON.stringify(inventory, null, 2) + '\n')
+  return noticeSources
 }
 function bundledRuntimePackages(root, metafile) {
   const packages = new Map()
@@ -83,7 +89,7 @@ export async function buildUserRaycast(output) {
     build({ entryPoints: [join(root, 'src/user-raycast-build-recovery-worker.ts')], outfile: join(output, 'build-recovery-worker.mjs'), bundle: true, packages: 'bundle', format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' }),
   ])
   // Retain the exact source license for generated Lucide vectors without adding Lucide to the runtime bundle.
-  retainNotices(output, aliases, [
+  return retainNotices(output, aliases, [
     { name: 'lucide', entry: fileURLToPath(import.meta.resolve('lucide')) },
     ...installedRuntimePackages(fileURLToPath(import.meta.resolve('color'))),
     ...bundledRuntimePackages(root, child.metafile),
