@@ -1,0 +1,5409 @@
+{
+  "build": {
+    "outputs": {
+      "client-api.js": "8feeaa0cad4ce4f8146d5c1b7f44f5b444026e5d00f8118a6668c7fb2808244e",
+      "client-api.js.map": "51f696ac23d7f8c43d557768d70e02aa67983300ee6b0a226dea752f40d76af6",
+      "client.js": "28c916b624bd6ea4351063ba5997161fa599c777d5050e5118a9024a6cae2c51",
+      "client.js.map": "359e2d42c73d9b87c7fc49c31c6951d45ea1ac6755495107d7ca6c8a4ed0e65b",
+      "cordis.patch.yml": "9a5f4723b282aea6f24dcd616b6af884d2216142bdd76ff1ded3ae1e979847a4",
+      "host.js": "7bef9be41a1194259cac38ff603b27129c7b6e2f6df7346c83e7e84d20f8aac9",
+      "host.js.map": "fd14cd6e6fbee4d70e1cf657deb32aa0fbbf53b9031c3b8c52dd1adef21a73d9",
+      "launcher-assets/appearance-switcher-dark.png": "0918bc78b8742066d8afbe522e3c47159aadcee50902ce8b39e6b76e94b9bb25",
+      "launcher-assets/appearance-switcher-light.png": "e7642a2d2364376291691734f3b12449c613134e43fbf2de50f525a015376ced",
+      "launcher-assets/application-linux-generic.png": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892",
+      "launcher-assets/application-linux.png": "9571f48a26daa759c4243e28d1a427cfd459564d2a26e576b551d987be50d37f",
+      "launcher-assets/application-macos-generic.png": "8eaae03ecc49a1aa393cd5b256bae52a86a0a63ba16c3fa5ac32063bfd320b2b",
+      "launcher-assets/application-macos.png": "da0027a559a037e662b38a8ede779b6a2e31bd4ac1bce7fceca0c8ea62a512cb",
+      "launcher-assets/application-windows-dark.png": "454a47d635d60ebbab44344ba66450cf52346e823ca76ca31bcbda0997eda5fa",
+      "launcher-assets/application-windows-generic.png": "000068955c67ab474df5b258a01a60f3bba2919d3c17326cade34a358a4912cc",
+      "launcher-assets/application-windows-light.png": "ac3070b1ded77ae1dadc4f5aed1714128fab73f9a380a92c41b40329d3b3d4d2",
+      "launcher-assets/base64-conversion.png": "4ec2ab60efec30d53dd04b48038dc5bfc97eee7c9e92c3c0fb6d1d8612a769a8",
+      "launcher-assets/browser-arc.png": "c8e0daa8bab62d9f71c00cf0637ec2ab557862bbab7c8d9859dce04bc095e755",
+      "launcher-assets/browser-bookmarks.png": "c2075df1fcf0e4e7e886e46ddd445e3c04b889dda20f5aca2566f7de0863a354",
+      "launcher-assets/browser-brave-browser.png": "ba9f99c1a35042f3b20e365e477d2cf5da72feed28ff3e735f54940ffd47643c",
+      "launcher-assets/browser-firefox.png": "28651899a25e6665e1bd65ccf7a5302417a2822dc658263c12d57c9a247d51aa",
+      "launcher-assets/browser-google-chrome.png": "68e998cddd32341a776e2fb5e0c2ad26748594cf44cd3635ccc2974f0d84ba27",
+      "launcher-assets/browser-microsoft-edge.png": "a94a9d74adf95e9bdab3b19c13de497d525aa5d85743f8a98e885d3934010e94",
+      "launcher-assets/browser-yandex.svg": "29afe7aba01ff139dde1c22db8dad0300a5a8b6fea1c26e90bc3b20a3ac888b4",
+      "launcher-assets/browser-zen.png": "e6893025a3f607b3d12b0c5abf8c36b643e453731886d97d0933358fc11fd2c9",
+      "launcher-assets/calculator.png": "e0a078797184e5ebc584d305cefd201f83e7c3ea41383fbe1cdf5de668cd9391",
+      "launcher-assets/color-converter.png": "ae6d518c491a2451ff714c3d7329725db258d2d8bec861a9c0adde669e81bfd0",
+      "launcher-assets/control-panel.png": "6581a2084b71e7b65efb9665cd70469fe1cc237dc3c41a9d1c960ee2ce14accb",
+      "launcher-assets/currency-conversion.png": "6a87b37bf251565739e90a82614cd01838a84038866834cfcc432e2d3c7a3316",
+      "launcher-assets/custom-web-search.svg": "b7ce4cc6685aaf4f0b8e6ec3420d2f9d36a48af0acc721181010cdb0c06518e3",
+      "launcher-assets/deepl-translator.svg": "b36e136107ca67812c0dc9265afd95951bde1ef9cc4736ff980a8ac0bccf496f",
+      "launcher-assets/file-search-folder.png": "61dbce43d87a5af31a9aba8e9f78079dd171103ac8e2c0110819445b0e090fe3",
+      "launcher-assets/jetbrains-toolbox.png": "4793800c7cd1b793aac93b33e6a38c1a18e0008ebeecaf04c9a8b838f632c1b5",
+      "launcher-assets/password-generator.png": "8d317883865b625a35b50d1e1150afec2a2cf8392584e482aa5d09117f7aa9ca",
+      "launcher-assets/quick-formatter.png": "5e1e438c834c0b37afc0106a47b7315d6090f089d5c10d271315c243c2d0c186",
+      "launcher-assets/rowland-texteditor.png": "cb6bdcd60962680bb35be8db49469162951e1e5091d013b6dc11b149bd10700f",
+      "launcher-assets/simple-file-search-linux.png": "ffd2b70c988295be38a2e507380c9c8328c9aad44870d2e12ff77b76e64200e7",
+      "launcher-assets/simple-file-search-macos.png": "59f8ff6242b8d79e6e8dba650ab1c7b0c55122472fb3e39ad4b56a21d4c0060a",
+      "launcher-assets/simple-file-search-windows.ico": "d9b23fb20914aa0eb49de9df379c1628934bf0d77d274f0ba5391cfd4e596f2b",
+      "launcher-assets/simple-file-search.png": "dc608686196c635d1fe0b55adb4e09f54fa5b1b238c839aa180dcb5d89c26f2f",
+      "launcher-assets/system-command-linux.png": "39242bd103fa6dc422affb7cb40a7f864a533f6b94ba2e8bb595f867141d2ac9",
+      "launcher-assets/system-command-macos-lock-dark.png": "efd9efa69b3b1f1e2ae4db45ae1586c983b4681b935b34c283fa5273a2ca4fab",
+      "launcher-assets/system-command-macos-lock-light.png": "863b8ecbf73cd9714760d5ad1dd4f66e9997adb329b2c3ce8a37ae583433ef2f",
+      "launcher-assets/system-command-macos-logout-dark.png": "aa9649088899592199b11ce7af7c6b6f8cbacf9e49bd0f9a05acc8e7f66cd1d0",
+      "launcher-assets/system-command-macos-logout-light.png": "7d0c0edbcfd0f0bb6c57b8975fafa9869b69a9e4e9cf049d70573729593c3413",
+      "launcher-assets/system-command-macos-restart-dark.png": "af66662b5c3c691770e78f348071d858f0cc760e1d594ff8851f2fe950d63506",
+      "launcher-assets/system-command-macos-restart-light.png": "e316a3aa47881d8efc51f13e9fb9a1143e86ac0d9edb2cd18ef6332cdd9cd488",
+      "launcher-assets/system-command-macos-shutdown-dark.png": "c035bcba9ac55fe61b7b6ec2a9f7a87b64461de596390279ad9e1180c7be07aa",
+      "launcher-assets/system-command-macos-shutdown-light.png": "0325906ab4d6019f5cb56c8fa08cbcdef514b06c040cbf2e1ae5a11eba32ebe9",
+      "launcher-assets/system-command-macos-sleep-dark.png": "1fd624e2ab370a896bd9bc21a777a219f1a4c92295157eee65ecf735dbf9c96b",
+      "launcher-assets/system-command-macos-sleep-light.png": "38914903ea6fd4419492c1e840b0eab4a0b4ed83be8e0d5cac2f50d034e6bac9",
+      "launcher-assets/system-command-macos.png": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9",
+      "launcher-assets/system-command-trash.png": "e9970c694b14eb163c975f430899500ce863cc4d617294baf7e05ff78447df20",
+      "launcher-assets/system-command-windows.png": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10",
+      "launcher-assets/system-settings-macos.png": "c37f0fc743564b621263fcaf937ed97f5fcc5e9329ad31c49c438e7c8c0219e9",
+      "launcher-assets/system-settings-windows.png": "41a80a39d7ea42f606b5cc1de9f133e03147a357360c8bcf8952a1d55d0dbd10",
+      "launcher-assets/terminal-command-prompt.png": "9daa6c7d9a1237dd77c267ef9cc54b1ac0513cf5f8b3b1fbd99da402eca7c1e4",
+      "launcher-assets/terminal-iterm.png": "c7358e53c5756539d9d35379d8733f44e08ebbb598cee730083d2fb0613b0b9a",
+      "launcher-assets/terminal-macos.png": "95ee8153a87c68f3a4a432b94c0a24a8a77961905bd049e0b7242f83be67385e",
+      "launcher-assets/terminal-powershell-core.svg": "5998c6d08f3076521328a39a856ca381cdc5b5935892dd62c0557fa230e28fa8",
+      "launcher-assets/terminal-powershell.png": "dac022e145d0c63c53908fd4cd07a6bb1ceba3149c0a9b6aa8761928e1297fe2",
+      "launcher-assets/terminal-windows.png": "d55cfcdce8e000ec4e4490ef487b147d63d2c1ed8d063f8d01e7ffecaaf450ac",
+      "launcher-assets/terminal-wsl.png": "8974f977ee2bb8b72917c0361a1eab77e20580e41d072efeff3f2d8a5757e0e0",
+      "launcher-assets/tockteam-logo.svg": "c593fe5f67b9dfa41bc95370f025e2a7947d19954f2686a2526092f8e6400dfb",
+      "launcher-assets/ueli-command-dark.png": "3c62491065bec9cee765ebc238b6ae1546ebfd6288e0cf3ba642a4964b82979b",
+      "launcher-assets/ueli-command-light.png": "35c0b53a23b9ae22aebbc011b3f1e939be37d2a02c1db404320c41d5ff320aa9",
+      "launcher-assets/uuid-generator.png": "2a4b0aef1d383d3927c431031290b7f6cc6c9993aa6ca600e6459b51f4e5de75",
+      "launcher-assets/vscode-file.png": "954a84019db2c87f0c3465aa564e4b6ed6167a7b1765ec866cbd4bacafb7e892",
+      "launcher-assets/vscode.png": "7ac29e00cd66e549acc2ea6a99a813f92cb23a6d165293be6959845670f0c5a4",
+      "launcher-assets/web-search-duckduckgo.svg": "a552810b288ab1511f5ad547957de90d44b4245c364b60a2a90a437532e16f21",
+      "launcher-assets/web-search-google.png": "e2087f585c3b213ba537a56c8bc8e6134c69d6fa1a5728d306df56d697b4e7ab",
+      "launcher-assets/web-search.png": "37667bef690d961232b7d290de1cdac56f8f33e23d4a7a732b95de2a7de3218a",
+      "launcher-assets/workflow.png": "baaf4c6eb4f9bdf3f921986eedd5f5186582f5788a2685e765a1321bfc6a5507",
+      "launcher-preload.cjs": "934c81c70d8fa6a5663bb28492403c3fc2164d416a24f2232a648751017f6170",
+      "launcher-preload.cjs.map": "df4cb28278807d014c281ed0563a70953e134b08b59e4a099ad7cf807f61ce7a",
+      "launcher.css": "27263bef4fec45837f50f4060847d5d0c55fa757f536f86d36def27e70663364",
+      "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+      "launcher.js": "6a276457f55cc66bde6f937789899d44a8f9bf52d733aa9b0dcd7887b5af10dd",
+      "launcher.js.map": "ab55d0cd628aa0a81e65fdec6fe894733b54fbde4c22f90b4c1cc0d27e451c1a",
+      "main.js": "2c834038fcd874e4a819295b6afcbfdd8f5853d5c7c5b93c50deb0502a0f1d85",
+      "main.js.map": "ed1f2b6d70f6b9140ae25cd21b65c4862a820c4f0de002ba8a3db9ab7b38d19f",
+      "plugin.js": "e5233e93035e0c9b24d05544d67bf0beb424a357e381ea3c9ef858c698d8ba7b",
+      "plugin.js.map": "6c45e93975eb715cb7c445bd1d8bb17d8fc09803f3642232c4e44f53494bc5bb",
+      "plugins/better-sidebar-runtime/index.js": "637073d460a47ac15e3c191365a15801e77698fcd2b8b825b21a62cfe48b6226",
+      "plugins/better-sidebar-runtime/index.js.map": "653bb6f5caec566819465e1ea01e8893ffa7d18eb3ac7f2f79f8fa95bbf3b73e",
+      "plugins/panel-controls/client.js": "3727252cf6ea5f8113156b5fde46e84fc3424fb7f4596b075661b2be618bbea3",
+      "plugins/panel-controls/client.js.map": "53ee392fff4c764804a8878ff5aec637aaf7fc950a933e538e8a6e217fb5022f",
+      "plugins/panel-controls/index.js": "f9ee2b779cbfda9c65c8aaf32b7f0c90e097f6b44cbe732d6045438e719d7b97",
+      "plugins/panel-controls/index.js.map": "4fe746df0dcfb9074dad74b401e3d454d5a1cf92da0987888fa7b9bb07adab83",
+      "plugins/pinned-summary/client.js": "a2b23fed68faf7685cc17806699d756ad464b20e8cf693e3ce85da17336372a4",
+      "plugins/pinned-summary/client.js.map": "80ee41b8b20223e13a951bc6beafbbfdff074626e129b544675b081de4ca62f4",
+      "plugins/pinned-summary/index.js": "ac830d6c1c69a3b60fd437f2badfc6d1e47e34e2c2b532909d971d55637e5c32",
+      "plugins/pinned-summary/index.js.map": "06aac02627fd141c1887972ff796c86e12c513fbfda039c2b5925d43d9030f42",
+      "plugins/plugin-marketplace/client.js": "76365ef4dc2ab31a9c946fda27d8d8e3a928bab2f2820a5724c53e28fbada6a3",
+      "plugins/plugin-marketplace/client.js.map": "a0bb99078867e44af4da31b9aa2f1a62d3bfbfa3d05e614758144ce8459aa6ee",
+      "plugins/plugin-marketplace/index.js": "ae7468c671bcf96c24af09f1100e5520da6846b7f079b7438473c775857c6ab7",
+      "plugins/plugin-marketplace/index.js.map": "8777c3ed34efd479d89c544bee30da899695354e427b345adc82a2e968ed17b2",
+      "plugins/save-as-image/client.js": "10d9459d626f43f4172cdce1a60b377dd77792a8afc33d9c759319ce67f9a2c5",
+      "plugins/save-as-image/client.js.map": "f8de00d479cd558258035ad4e003acd57fec1703ea658a3c46990aca09d02813",
+      "plugins/save-as-image/index.js": "9107cfa1bab3c7be49fcbcb57ba3481693eefcb170a2061ade7a7501840e9bb1",
+      "plugins/save-as-image/index.js.map": "c234166689224d2676c3c56273d1aa837ac107e2e6240b56741fe44dbe99059b",
+      "plugins/sidebar/client.js": "c0364a8cc9b2da785eda968bc48006be1b35bb97169e621b49753d85ac60fe09",
+      "plugins/sidebar/client.js.map": "7e0c5cdf4e7096256f14c703b568b6d59c6f54f954e520187a57164faab54166",
+      "plugins/sidebar/index.js": "5b48d4fd73c39200b4f83ef50040950b15e4692a82a25cfa62dac821596458d1",
+      "plugins/sidebar/index.js.map": "1a710b8b0211d96b5d87755ff44a22dd4e5cabcbc061aba05e5699cf31f8c969",
+      "plugins/skins/client.js": "e33c5518298029c7d416c627d499254e18746a2581317da99b2ba9ff188e1fd2",
+      "plugins/skins/client.js.map": "165aefcf6cf0109a757802ced6176b136ceab967bdb19b815bf8d6a0dea198b9",
+      "plugins/skins/index.js": "323b688e72fc173231888c91381b6a18533cbd96f73d71cb06e470ca9430ab8a",
+      "plugins/skins/index.js.map": "8080c3b115f004478daf5db49fb7f37f43d1a9e33458e45c8d4719dfcd49d30f",
+      "plugins/trusted-raycast/contract.js": "cd8ade20466d3208b98c208e418485ccc4df832711863bc7b6c3365a8a39cd42",
+      "plugins/trusted-raycast/contract.js.map": "759521dfa8cfb08f9211e48c9c922a122badc6ca7c0f46e89df4e8b5b9f86ac8",
+      "plugins/trusted-raycast/index.js": "695a6a04cf90b559c4926d36202794bfde469ecb542117a21717d806e9d78d7e",
+      "plugins/trusted-raycast/index.js.map": "244ac64bbbd90e4f15dc69aaa428106a536a517109333f43b0e481fbbf63e0d5",
+      "plugins/trusted-raycast/renderer.js": "228b3a96df6d68bf4465d0e5bb9730a218cf7c53feed1c67fef32f25b5a9744e",
+      "plugins/trusted-raycast/renderer.js.map": "5a29e1bb37963ee750569dcef8bfe4e728ee37c9b2145fc2e79b93c40d0e798b",
+      "plugins/trusted-raycast/runtime.js": "1bd97302c6a2c98c6593352ce307d5aa1c9b9d1589246d9247228cc7c3c16418",
+      "plugins/trusted-raycast/runtime.js.map": "defd0ef12f70913477a670cca8d28dc49266de5322580b36b0daa8e4118efd6f",
+      "plugins/tui/cordis.patch.yml": "a03b8b2eaa36b90991e73dcfb14eff1bf88e20e9cb81abfaf62d1a6223291faf",
+      "plugins/tui/index.js": "7ea9522dc8453d6f0a4ca640c63e67b0a03bbf93e34d19249b3f03b070b2f2df",
+      "plugins/tui/index.js.map": "922dffc76265f82bbb102336aba243c0702fe308c7843499d573507ce32281b7",
+      "preload.cjs": "2ebe2732cebc93735ad7815a3bdf8e884894faaf90a60d990415b80b26a3faff",
+      "preload.cjs.map": "259514b84606fde6edf8d69a5792bd557e5a54ee5e954f0b78af8e5f7a6062d5",
+      "release-package.json": "996456b54c72eafecf4f4fadb0bfe891fdeba9bc865774eed96237feb40d06ad",
+      "splash.html": "80542038cec56d05a15bc7d9b8d5442297acb90cbf06943dd7859e7ab9f5bc5b",
+      "tockteam.js": "ffb8165d819892896ed2ee5c7e2115538d577f671bccb4731578cb435338f4b7",
+      "tockteam.js.map": "4b9c0855b31e61e8f8bbe20406c518a743433379b815d9d01de65d9c5c18aa2d",
+      "trusted-raycast/artifact.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "trusted-raycast/build.json": "dbaa0d7154e8e17a69a810ad0b6cc8fec65774620921683507badb893c26f215",
+      "trusted-raycast/child.mjs": "5c562cdb0b882aa0825b365df828ec56ed5efcb87c81a8d443796117960924ec",
+      "trusted-raycast/google-translate.png": "47a1286dede63a0e1f5593982ce6f1916ee9f0a350adfbfb9cbc74d2bc41a346",
+      "trusted-raycast/resolution.mjs": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "trusted-raycast-can-i-use/artifact.tar": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "trusted-raycast-can-i-use/build.json": "d5f208e9e27c84a91af04c60a1274d2db601c016d4dc19df7d6ddab6815d57bd",
+      "trusted-raycast-can-i-use/can-i-use.png": "36b1fba0f3484e51162dcbbf633f74b3f1c4f9db8cae011a0f35611ce937a28d",
+      "trusted-raycast-can-i-use/child.mjs": "9a596901651ed70856c25a1fc5ec803efbaf2a42299fa99282ba85c18fd541f9",
+      "trusted-raycast-can-i-use/resolution.mjs": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "trusted-raycast-kaomoji/artifact.tar": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "trusted-raycast-kaomoji/build.json": "39f784159141f0a49e4add14e66df01ac0a3c1506b35ee3354aaa4ec091d14fd",
+      "trusted-raycast-kaomoji/child.mjs": "a8adfbf97fffbd5d6fc808cc49a38c50d53f86f311c969f7e5d64c38356667ee",
+      "trusted-raycast-kaomoji/kaomoji-search.png": "41f2f0414bcc83229765a249cee361391fb5f19c7ed2d941871a440b59694b88",
+      "trusted-raycast-kaomoji/resolution.mjs": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+      "user-raycast/api.mjs": "f208400f36a6757e90a963354e75f92b40d0ea275e301c5b35c7c2814eb37e05",
+      "user-raycast/applications-helper": "ea1af1c1afc57baa6377d6bb8c7b41addbac16deecf50a4f2808453a6eecdcfa",
+      "user-raycast/build-recovery-worker.mjs": "67dfc1b1986b5695ca4f924b9e6208146396d534801c2f6dd5fb3657d0d22f63",
+      "user-raycast/build-storage-worker.mjs": "550d77198615786332be677164125c28b5426e1cc3548192a6943a4753282683",
+      "user-raycast/child.mjs": "8a92cf9743d856f31a7894da55d47f730c4817be145dad2b947ef11c367fde16",
+      "user-raycast/clipboard-native.node": "24d4af43b98cd2b0fa16e93e24c19f9357abd2b5f89706734ffc2c9cc70a2eb2",
+      "user-raycast/clipboard-preparer.mjs": "98dc15e6dd4cbf58766a2d1920dca25fe700473e3512175ca14a1049773b3f74",
+      "user-raycast/file-dialog-native.node": "61a8aa5531017ae40398877ca601d8ea89f739808dfda8ccd2c76939acf3bff9",
+      "user-raycast/menu-native.node": "1183c772a20597577e4300bf6a6c973643f176d961902dfa0a842a18aa514491",
+      "user-raycast/third-party-notices/_nodable_entities.LICENSE": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+      "user-raycast/third-party-notices/character-entities@2.0.2.LICENSE": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "user-raycast/third-party-notices/color-convert@2.0.1.LICENSE": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+      "user-raycast/third-party-notices/color-name@1.1.4.LICENSE": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+      "user-raycast/third-party-notices/color-string@1.9.1.LICENSE": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10",
+      "user-raycast/third-party-notices/color@4.2.3.LICENSE": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+      "user-raycast/third-party-notices/decode-named-character-reference@1.3.0.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/devlop@1.1.0.LICENSE": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62",
+      "user-raycast/third-party-notices/fast-xml-builder.LICENSE": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+      "user-raycast/third-party-notices/fast-xml-parser.LICENSE": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745",
+      "user-raycast/third-party-notices/inventory.json": "3b9783d2c0101caa7817c7ef7fc7115e4b4ba686f8ef96936ac3e0e808b07c74",
+      "user-raycast/third-party-notices/is-arrayish@0.3.4.LICENSE": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1",
+      "user-raycast/third-party-notices/longest-streak@3.1.0.LICENSE": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+      "user-raycast/third-party-notices/lucide.LICENSE": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+      "user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/mdast-util-from-markdown@2.0.3.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+      "user-raycast/third-party-notices/mdast-util-phrasing@4.1.0.LICENSE": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7",
+      "user-raycast/third-party-notices/mdast-util-to-markdown@2.1.2.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "user-raycast/third-party-notices/micromark-core-commonmark@2.0.3.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-factory-destination@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-factory-label@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-factory-space@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-factory-title@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-util-character@2.1.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-util-chunked@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-util-combine-extensions@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-util-decode-numeric-character-reference@2.0.2.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-util-decode-string@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-util-encode@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-util-normalize-identifier@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-util-resolve-all@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark-util-subtokenize@2.1.0.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/micromark@4.0.2.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "user-raycast/third-party-notices/path-expression-matcher.LICENSE": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+      "user-raycast/third-party-notices/raycast-builtin-image-provenance.json": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+      "user-raycast/third-party-notices/simple-swizzle@0.2.4.LICENSE": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973",
+      "user-raycast/third-party-notices/strnum.LICENSE": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2",
+      "user-raycast/third-party-notices/unist-util-is@6.0.1.LICENSE": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05",
+      "user-raycast/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "user-raycast/third-party-notices/unist-util-visit-parents@6.0.2.LICENSE": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "user-raycast/third-party-notices/unist-util-visit@5.1.0.LICENSE": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "user-raycast/third-party-notices/zwitch@2.0.4.LICENSE": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "user-raycast-alert-preload.cjs": "e57b77e38b9afe0561c7c3f4b8fa936a1e906b14416e372c24a03c5dceb9cbd0",
+      "user-raycast-alert-preload.cjs.map": "4a2374791a5270b4b1ff7c9034f8fcd51eae999a34ca82a333beaed7a9f5db08",
+      "web/client.js": "3806a9e75c927b45fa84ce162de1b16247d03bbc91e0394095920fa8bdf95260",
+      "web/client.js.map": "568e609fbada54b0c3c1aeb1eb0f9b790650e2291217c473ac436714ea2c5d23",
+      "web/cordis.patch.yml": "5b1f88116255496703f84140350591528675cb313e4c94e9a0edd64ca07ef320",
+      "web/index.js": "2e4cfee32b30170a310336e67319bacb75b27978b37e199300c0c5a388291c9b",
+      "web/index.js.map": "9f9af82306c0339f48a0d3e6dbd51d2c30697d68e522fd2b6de92db67181f40e",
+      "web.js": "acd36bd05be57d429c99caa8373545dea2166903e4547ac8d33da63052432b93",
+      "web.js.map": "5b7c997308b9a91895ac61e4f38547e3b079c7fa370eaca65677a0c2c47c639e"
+    },
+    "manifestSha256": [
+      "8cbe77b0b35e3d4e2a2b0b737c12eb681edeb21ed4989641761d18d0260a310d",
+      "8cbe77b0b35e3d4e2a2b0b737c12eb681edeb21ed4989641761d18d0260a310d"
+    ],
+    "previousComparison": {
+      "repeatFiles": 208,
+      "previousAtMatchingDepth": "6428c4e0",
+      "changed": [
+        "launcher.js",
+        "launcher.js.map",
+        "main.js",
+        "main.js.map",
+        "user-raycast/menu-native.node"
+      ]
+    },
+    "revision": "9ea90fca3fb749b6a1536fa27c0c59d4df3d23d8",
+    "host": "macOS arm64",
+    "tests": {
+      "tests": 466,
+      "pass": 466,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "buildFileHashesMatched": 208,
+    "sha256": {
+      "archive": "cb3cf6beb5c75e0aed33efd884a5e65189be87179e12a8fd39e1e9491f771173",
+      "bundle": "6d87843017b73987879a84fa79190c786cb2e370944a821843df6ce12aa62d2e",
+      "helper": "1da1f345f1d9ceef521e53ef66312384c73c6ba7e012cb32025e7d0be3b2c763",
+      "bridge": "1183c772a20597577e4300bf6a6c973643f176d961902dfa0a842a18aa514491"
+    },
+    "checks": {
+      "focused": {
+        "log": "e2fb84a801c767be5646d10cd1be104ff6a82de0214a1e8c31c5d4324fc19b96",
+        "exit": 0,
+        "command": ".stage/node-runtime/bin/node --experimental-strip-types --test --test-concurrency=3 --test-reporter=tap tests/launcher-owned-application-open-proof-mode.test.ts tests/launcher-owned-file-picker-proof-mode.test.ts tests/raycast-image-proof-scene.test.ts tests/raycast-native-artwork-fixtures.test.ts tests/raycast-native-artwork-pixels.test.ts tests/raycast-native-artwork-proof.test.ts tests/raycast-native-svg-artwork-fixtures.test.ts tests/raycast-native-svg-artwork-pixels.test.ts tests/raycast-native-svg-artwork-proof.test.ts tests/raycast-native-svg-artwork-scene.test.ts tests/raycast-owned-application-open-installation.test.ts tests/raycast-owned-application-open-proof.test.ts tests/raycast-owned-application-open-runner.test.ts tests/raycast-owned-application-open-runtime.test.ts tests/raycast-owned-application-viewer.test.ts tests/raycast-owned-file-picker-interruption.test.ts tests/raycast-owned-file-picker-lifecycle.test.ts tests/raycast-owned-file-picker-preparation-mode.test.ts tests/raycast-owned-file-picker-preparation.test.ts tests/raycast-owned-file-picker-timeout.test.ts tests/user-raycast-action-images.test.ts tests/user-raycast-application-open-proof.test.ts tests/user-raycast-application-open.test.ts tests/user-raycast-applications.test.ts tests/user-raycast-detail-images.test.ts tests/user-raycast-dropdown-images.test.ts tests/user-raycast-file-picker-mac.test.ts tests/user-raycast-file-picker-main.test.ts tests/user-raycast-file-picker.test.ts tests/user-raycast-files.test.ts tests/user-raycast-launcher-artwork.test.ts tests/user-raycast-local-open-proof.test.ts tests/user-raycast-menu-discovery.test.ts tests/user-raycast-menu-prepared-controller.test.ts tests/user-raycast-menu-prepared-main.test.ts tests/user-raycast-menu-refresh-scheduler.test.ts tests/user-raycast-menu-state.test.ts tests/user-raycast-native-action-lifetime.test.ts tests/user-raycast-native-applications-main.test.ts tests/user-raycast-native-applications-runtime.test.ts tests/user-raycast-native-applications.test.ts tests/user-raycast-open-action-proof.test.ts tests/user-raycast-open-with-api.test.ts tests/user-raycast-open-with-proof.test.ts tests/user-raycast-open-with-runtime.test.ts tests/user-raycast-open.test.ts tests/user-raycast-owned-application-open-main.test.ts",
+        "files": 47,
+        "environment": {
+          "TOCKTEAM_OWNED_CHECK_ROOT": "<private temporary directory>"
+        }
+      },
+      "typecheck": {
+        "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "command": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false"
+      },
+      "compile": {
+        "log": "8a1f5d0f7d770811fac894ffef041b9955f779822ff8b25377b9b8a838514611",
+        "exit": 0,
+        "command": ".stage/node-runtime/bin/node scripts/build.mjs"
+      },
+      "package": {
+        "log": "3dfd8ebe451bef3bcbdd7a51aecdd4b00292c422a7db24e7e889988888a9adf0",
+        "exit": 0
+      }
+    },
+    "signature": "local ad hoc",
+    "homePreserved": true,
+    "notarized": false,
+    "published": false
+  },
+  "tracker": {
+    "baselineSha256": "5c7366ce4b118f83025502cc2f855b1a39a0612f645d8cfab9808e5b0cf90f74",
+    "passed": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05"
+    ],
+    "remaining": [
+      "H01",
+      "H02",
+      "H03",
+      "H04",
+      "H05",
+      "H06",
+      "H07",
+      "H08",
+      "H09",
+      "H10",
+      "H11",
+      "H12",
+      "H13",
+      "H14",
+      "H15",
+      "H16",
+      "H17",
+      "X01",
+      "X02",
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "I01",
+      "I02",
+      "I03",
+      "I04",
+      "I05",
+      "I06",
+      "I07",
+      "I08",
+      "I09",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17",
+      "I18",
+      "I19",
+      "I20",
+      "I21",
+      "I22",
+      "I23",
+      "I24",
+      "I25",
+      "I26",
+      "I27"
+    ],
+    "byParticipation": {
+      "physical keys or speech": 11,
+      "controlled physical run pending tool": 6,
+      "blocked on historical evidence": 1,
+      "conditional provider approval": 1,
+      "release verification": 6,
+      "controlled command matrix": 15,
+      "platform installation matrix": 27
+    },
+    "manualBySession": {
+      "Launcher Search": 2,
+      "Mac Menu Actions": 5,
+      "Session Toast": 4,
+      "Mac Command Shortcuts": 6
+    },
+    "targeted": 17,
+    "release": 48,
+    "dependencies": [
+      "X01",
+      "X02"
+    ],
+    "originalOpen": [
+      "tockteam-qwzg.6.6",
+      "tockteam-qwzg.7",
+      "tockteam-qwzg.8.4",
+      "tockteam-qwzg.8.5",
+      "tockteam-qwzg.8.9",
+      "tockteam-qwzg.8.13.9",
+      "tockteam-qwzg.8.14.2",
+      "tockteam-qwzg.8.33",
+      "tockteam-qwzg.8.34",
+      "tockteam-qwzg.8.35",
+      "tockteam-qwzg.10.4.5"
+    ],
+    "originalClosed": [
+      "tockteam-qwzg.8.2",
+      "tockteam-qwzg.8.3.6"
+    ]
+  },
+  "menu": {
+    "benchmark": {
+      "previous": [
+        {
+          "wallMs": 1529.6004170000087,
+          "initialTimerLatenessMs": 0.0936249999795109,
+          "maxEventLoopGapMs": 698.2161249999772,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0
+        },
+        {
+          "wallMs": 1554.9205829999992,
+          "initialTimerLatenessMs": 0.02166700002271682,
+          "maxEventLoopGapMs": 735.3236670000479,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0
+        },
+        {
+          "wallMs": 1539.7277499999618,
+          "initialTimerLatenessMs": 0.019167000020388514,
+          "maxEventLoopGapMs": 733.4994169999845,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0
+        }
+      ],
+      "current": [
+        {
+          "wallMs": 1565.2652080000262,
+          "initialTimerLatenessMs": 0.1950829999987036,
+          "maxEventLoopGapMs": 655.0225419999915,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0
+        },
+        {
+          "wallMs": 1479.7091669999645,
+          "initialTimerLatenessMs": 1.2848749999538995,
+          "maxEventLoopGapMs": 669.2862500000047,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0
+        },
+        {
+          "wallMs": 1605.1042080000043,
+          "initialTimerLatenessMs": 0.032833000004757196,
+          "maxEventLoopGapMs": 680.4824580000131,
+          "restoredButtons": 64,
+          "simulatedNativeControllers": 64,
+          "simulatedNativeClosed": 64,
+          "runtimeCalls": 0,
+          "errors": 0
+        }
+      ],
+      "previousReportSha256": "ac92112d94b42dd772db82ab9b75a9d75130259be54bc9b942d9422bbc8ccbd9",
+      "currentLog": "522bbe429a655c0602dc34398efd1a738bf9d3a0dc3c3ca3e25f2d9926296796",
+      "script": "0c7ebecc74938d83bd8f530bfb1b795fab3f11eed5b50439265272510a272bd9",
+      "ownTemporaryRootRemoved": true
+    },
+    "native": {
+      "samples": [
+        {
+          "trial": 1,
+          "value": true,
+          "wallMs": 1328.317708999999,
+          "initialTimerLatenessMs": 0.19954200000029232,
+          "maxEventLoopGapMs": 99.48995800000012,
+          "discovery": [
+            {
+              "jobs": 8,
+              "readyCalls": 9,
+              "ms": 34.32350000000042,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 9,
+              "ms": 32.25120900000002,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 9,
+              "ms": 32.591999999998734,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 9,
+              "ms": 32.32274999999936,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 9,
+              "ms": 31.979833000001236,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 9,
+              "ms": 31.82183299999997,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 9,
+              "ms": 32.57037499999933,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 9,
+              "ms": 32.27362499999981,
+              "verified": 8
+            }
+          ],
+          "validationMs": 243.75824999999895,
+          "publicationMs": 385.0826670000006,
+          "revisions": [
+            {
+              "jobs": 8,
+              "ms": 0.6881670000002487
+            },
+            {
+              "jobs": 8,
+              "ms": 0.7454170000000886
+            },
+            {
+              "jobs": 8,
+              "ms": 0.6494590000002063
+            },
+            {
+              "jobs": 8,
+              "ms": 0.6414580000000569
+            },
+            {
+              "jobs": 8,
+              "ms": 0.6517080000012356
+            },
+            {
+              "jobs": 8,
+              "ms": 0.7188330000008136
+            },
+            {
+              "jobs": 8,
+              "ms": 0.6812079999999696
+            },
+            {
+              "jobs": 8,
+              "ms": 0.8730419999992591
+            }
+          ],
+          "callbacks": {
+            "clicks": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          },
+          "wireMatches": 64,
+          "closedOnce": 64,
+          "buttonCloseMs": 27.236958999999842,
+          "normalExit": true,
+          "extensionChild": false,
+          "display": "OpenDisplay — iPad",
+          "log": "d5d73a04af5e03e2587689f75c760be22ce55a9d3013d480c6b0dbcdaa5bcc9a"
+        },
+        {
+          "trial": 2,
+          "value": true,
+          "wallMs": 1299.8360000000002,
+          "initialTimerLatenessMs": 0.25749999999970896,
+          "maxEventLoopGapMs": 93.60800000000108,
+          "discovery": [
+            {
+              "jobs": 8,
+              "readyCalls": 7,
+              "ms": 25.90074999999979,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 7,
+              "ms": 24.67591700000048,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 7,
+              "ms": 24.542042000000038,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 7,
+              "ms": 24.311624999999367,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 7,
+              "ms": 23.962625000000116,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 7,
+              "ms": 24.092666999999892,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 7,
+              "ms": 23.821500000000015,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 6,
+              "ms": 20.69774999999936,
+              "verified": 8
+            }
+          ],
+          "validationMs": 283.59866599999896,
+          "publicationMs": 395.748458,
+          "revisions": [
+            {
+              "jobs": 8,
+              "ms": 1.4608330000000933
+            },
+            {
+              "jobs": 8,
+              "ms": 1.3054579999998168
+            },
+            {
+              "jobs": 8,
+              "ms": 1.3360830000001442
+            },
+            {
+              "jobs": 8,
+              "ms": 1.2831249999999272
+            },
+            {
+              "jobs": 8,
+              "ms": 1.3439579999994749
+            },
+            {
+              "jobs": 8,
+              "ms": 1.3185000000003129
+            },
+            {
+              "jobs": 8,
+              "ms": 1.476875000000291
+            },
+            {
+              "jobs": 8,
+              "ms": 1.0797080000002097
+            }
+          ],
+          "callbacks": {
+            "clicks": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          },
+          "wireMatches": 64,
+          "closedOnce": 64,
+          "buttonCloseMs": 26.491500000000087,
+          "normalExit": true,
+          "extensionChild": false,
+          "display": "OpenDisplay — iPad",
+          "log": "f66d74190e6175d5a118ba816f7dbfdcbc6c571880df6d5a20097a2f2a95a190"
+        },
+        {
+          "trial": 3,
+          "value": true,
+          "wallMs": 1113.1816249999993,
+          "initialTimerLatenessMs": 0.4677499999997963,
+          "maxEventLoopGapMs": 93.49520800000028,
+          "discovery": [
+            {
+              "jobs": 8,
+              "readyCalls": 7,
+              "ms": 25.85279199999968,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 6,
+              "ms": 20.794083000000683,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 6,
+              "ms": 20.43445800000063,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 7,
+              "ms": 24.047750000000633,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 6,
+              "ms": 20.493000000000393,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 6,
+              "ms": 20.564541999999165,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 6,
+              "ms": 20.707166000000143,
+              "verified": 8
+            },
+            {
+              "jobs": 8,
+              "readyCalls": 6,
+              "ms": 20.69208400000025,
+              "verified": 8
+            }
+          ],
+          "validationMs": 250.35454200000004,
+          "publicationMs": 380.8024580000001,
+          "revisions": [
+            {
+              "jobs": 8,
+              "ms": 0.6578340000005483
+            },
+            {
+              "jobs": 8,
+              "ms": 0.7732500000001892
+            },
+            {
+              "jobs": 8,
+              "ms": 0.693000000000211
+            },
+            {
+              "jobs": 8,
+              "ms": 0.642666000000645
+            },
+            {
+              "jobs": 8,
+              "ms": 0.6234580000000278
+            },
+            {
+              "jobs": 8,
+              "ms": 0.6259579999996276
+            },
+            {
+              "jobs": 8,
+              "ms": 0.6283339999999953
+            },
+            {
+              "jobs": 8,
+              "ms": 0.7493329999997513
+            }
+          ],
+          "callbacks": {
+            "clicks": 0,
+            "tracking": 0,
+            "open": 0,
+            "send": 0
+          },
+          "wireMatches": 64,
+          "closedOnce": 64,
+          "buttonCloseMs": 26.05949999999939,
+          "normalExit": true,
+          "extensionChild": false,
+          "display": "OpenDisplay — iPad",
+          "log": "8b9db8ef592dbf2f2153aafa34360c2fc31f8a706983efb2b097e89af7f82efa"
+        }
+      ],
+      "fixture": {
+        "files": 25415,
+        "directories": 329,
+        "bytes": 3292041188,
+        "symlinks": 0
+      },
+      "wireHashes": {
+        "Saved benchmark-005": "5d1cc911241a897051c4c90b01786d2e663ab507e02141636925af17cfb196d3",
+        "Saved benchmark-062": "18c4072a93862bfe98fc88f09b19aa78c0b3f19c44d37e0d6951519bf98852db",
+        "Saved benchmark-027": "285ec3c0ff1e89be6ca3adb37268461f05efc6bda075dd7e5124293d946fba6b",
+        "Saved benchmark-006": "677cb01797c3468014c40a00526375a3eb8b0f9e82ba17d7721047248b2ab844",
+        "Saved benchmark-016": "cd73f2cc6254a46866d8339bc81c3d8bb6bbd037721c008c13a076189855804e",
+        "Saved benchmark-034": "0bf17546c293685f9978cf8d8b05e0307222cfea36f56525eebbed2ce8004f80",
+        "Saved benchmark-059": "631007a773faa33c6c3cc48f17400f1be9b8fb08587923efac533ee87ddf67bd",
+        "Saved benchmark-057": "552fc7bf458b71520828b94ac01e35357deb237d76718fc8e9db5ab5e2c856e5",
+        "Saved benchmark-047": "3e74bb31284b99c1eae457d3f7dfc12a98b2ebee96afb5c769b323f74e8312ad",
+        "Saved benchmark-051": "98e7c422265ba4e2331d8d1f1d738d7db54643476849fbea6856304c1cb4e20c",
+        "Saved benchmark-003": "9fb06a2abff3fa5f84772e479a6ee040bedee1cc320fa00ac6a8dafdbd1c58ac",
+        "Saved benchmark-040": "8f0381e11282738724594cfc69abfa7a7b4ef0ed8580e01e25b6cc464ae8e3d7",
+        "Saved benchmark-028": "79cb42ed0534eb2e6ec7b504e438ecd1ab3b1bd4de7d0e00bb8f8a178bef6941",
+        "Saved benchmark-036": "36096fcda4bf28d99d3566c095e13baeef172b1994ad4877c7e7a9cc2837996c",
+        "Saved benchmark-007": "47145b4b88c9bd8659a3c2f5957773142bb939e96bed734c50592469740f27b1",
+        "Saved benchmark-063": "984519847a58d2fa16a5db7b6e82d7c0eb7ed3d0166fe1525048173017ae0ac2",
+        "Saved benchmark-046": "55d54a81694a184c6bc10bba251469d7d929376b113938ba64505fe2bc93e818",
+        "Saved benchmark-043": "bfaffd123a4bcb490a25178ed6727e1ad1d0594e828b663309307d293a10e0f2",
+        "Saved benchmark-018": "73170c167b6a367402d47f903fde397c851632864851b35eb7e2f9517b1cee83",
+        "Saved benchmark-041": "6fc2f0909cdb3840445a8651c44cf379abcfd66543f637ee24180579da49d4b9",
+        "Saved benchmark-030": "a9e3402c56be5393b2721e3f13d300d0c2fce79dbf5f59e1e2cfe995fa9dee58",
+        "Saved benchmark-035": "281fb696b6e685ba95d4e41f2ed02912b0ad7628ed3268f1989a4bc00322d50d",
+        "Saved benchmark-009": "87050778a5768633f3214b6deee077174f41a713fe73282f2d8bc62b55483df4",
+        "Saved benchmark-021": "b6c4ce697856318f05c87e583280f12803cf629c8ea013131eb6416d1106e409",
+        "Saved benchmark-012": "31abea8c0e2fa5dea751fb874e701f6e1bf2bd3a338577656e1dd0942288b934",
+        "Saved benchmark-017": "d2e67afc2aeb80eee8047671063073130b269ad45f228199f61cb40686c21e7e",
+        "Saved benchmark-058": "6a5f8af98e927f372ed3e3ab6882f61d69a08e76c32429a900fbf43fce90033f",
+        "Saved benchmark-037": "b5ba3009ed7a19b2b9ef2d051125626eed1adde36332842d215f7b84fbe26d4b",
+        "Saved benchmark-026": "aa7cffefda31fd29423ee390b2efaa222cd181230f247c10968d750e2a0b78f8",
+        "Saved benchmark-008": "d368be80c2a2d3fe0fae8c818cc430af3f0dd75c801d09272d6143a7661e01c4",
+        "Saved benchmark-000": "84d745b13ccaa6672034821b607759217c8c5f3d48c318dac124eb27c9fae6a8",
+        "Saved benchmark-049": "ffa14e7f5196de1d4d6d704385fea0b751a7962a3fc872789f4eaa2082175b7f",
+        "Saved benchmark-045": "0a732be828122e6317bb84c5f2c976488a7efa587b7d7b18c823cf6e94ad8d74",
+        "Saved benchmark-056": "38c42b425b9cd6bf1135e91d8cfaf7e0fbdcdd156cece9817aba5bdc6d99550e",
+        "Saved benchmark-038": "32feb91f4e25acf2f240bd55f3f7498fc681689e83ee40f9dee17da024320f2e",
+        "Saved benchmark-004": "0b317610b79c420326f9dda95353f48bdfba98737d12a45036fc4b6f97122333",
+        "Saved benchmark-032": "a39c099df03ac658bef01db1367d48201a563bb912d9444fd9dcd2b320084fa5",
+        "Saved benchmark-033": "c35fd9a4aaff59c4f45f4b8846f8731774973443797cd2c268616d4129d2c52e",
+        "Saved benchmark-019": "90a517cae659518c7350bb565aeab33698b84d61a2cda355b3a9f6f5e5a7e8d7",
+        "Saved benchmark-023": "11cd6127a1f85234698ee1f0724dcf83ce839db1020b0040fc60a54091fbc549",
+        "Saved benchmark-029": "d6b0c2b0f846b7f0080a8a1f36cdd4343707ea5450de063069dc4966a0c6160c",
+        "Saved benchmark-048": "c91f19d3e84fc2212c8b037c6f478422fe619b2888e315f971147119155570e2",
+        "Saved benchmark-050": "443b3ea209656107699176dd72f5e1ced3c0e87a122104502d8db9303a366e88",
+        "Saved benchmark-001": "37383d504b80e0ed51258039f1a212d3ac4e7c10329e1152c92315eb20dd4fad",
+        "Saved benchmark-025": "701dcdd4f41fd6af9b9665bb7b12ba75d77cb124cd6b660d3d8af729fec39eaa",
+        "Saved benchmark-011": "2f68b989be501b7f8f41b1fb62486420f051fd345c0c68b50c1d69dc3b17c4b2",
+        "Saved benchmark-054": "8b3340fe0d60e5c5ea2dc88fd6da4c5e151f8e4c8fa064802b6238a377bd1666",
+        "Saved benchmark-060": "d8862dc758baa0c37e940e6c30f8c6d716c637bda52080fcd1a9875bb9592150",
+        "Saved benchmark-061": "b57ce424fe0c8954fb92a0ad193c7b2466e5b9d4b8be3f0da34475724bf174a0",
+        "Saved benchmark-022": "b78f8157d83892a1e0a9f68f3df1484f5420ac606e625acd5d33f8cdfdc95589",
+        "Saved benchmark-042": "31583d98f49b96a4d88d548d0014aa0309ee9568cce1e434ca1ae1a8bfff303f",
+        "Saved benchmark-055": "9e8d56572b245327843879fb797feb20eaacd64edabea0c256964db534e22107",
+        "Saved benchmark-010": "b513722049464bdc99c15afbed10c533196b0690b513a78bc2d3cc1e48af44e7",
+        "Saved benchmark-020": "91d4e96f66e253e842d4f90b5559734e45ce4f7e352834511fe0de8b2908dc81",
+        "Saved benchmark-015": "8b68d880afed81b56a51079a8ad8508c500f194d1c48ad624b7693ec78e2467d",
+        "Saved benchmark-044": "8fa6c9f597c026c17b89bc7dcfb75707b97f52346a54922176fe8e33db771397",
+        "Saved benchmark-053": "d4633114c02f10ae2f9fd0cbf6d860d17d532dc6fa648b166dae7813d1c15a9f",
+        "Saved benchmark-024": "768368eebe7a1f875043a01b06d279e86bbfa6f3942a6f30498084e4a2e1aaca",
+        "Saved benchmark-013": "c8b8971b0363afbc104934c78b19e74d3bf3403ca80029b00bdb931ecfd830a3",
+        "Saved benchmark-052": "a8ab85802604411dc7cb6e63bcd8182404db34a7d5b13c1ae1c07130400f9e62",
+        "Saved benchmark-039": "1a38250f907fbf9cf2304beb4299753fe1db597a2c9aab14318619195236dc71",
+        "Saved benchmark-014": "c4e7abed28f062cd04cafb1e18cad5a91cc4a896479ff4083aab9c031e85a6cf",
+        "Saved benchmark-002": "184641b1f7af961007f7ab02e0618c0ac06ec0dba63b579a9316d18b68f7e020",
+        "Saved benchmark-031": "b044ff424ed6b35751fec80d25e182ae26548a96b2c72fdb4045fb78b9580478"
+      },
+      "runner": "e802b7fc2d92715449b7609651b61c20d41e5033abaa6d331a879846d2edaf75",
+      "profileRemoved": true,
+      "log": "8aedf728f0511c0604afd75bb53b7591e28012dc298630db014c6d71af7d6725"
+    }
+  },
+  "applications": {
+    "default-file": {
+      "label": "default-file",
+      "observed": [
+        {
+          "mode": "view",
+          "lookup": "default",
+          "viewer": "A",
+          "matchedPathAndId": true
+        }
+      ],
+      "deliveries": [
+        {
+          "dispatchedOnce": true,
+          "defaultMatchedBeforeDispatch": true,
+          "shellResult": "",
+          "electron": "42.3.0"
+        }
+      ],
+      "version": "24.20.0",
+      "received": {
+        "count": 1,
+        "samePath": true,
+        "sameBytes": true,
+        "windowVisible": true
+      },
+      "childrenRetired": true,
+      "preflight": {
+        "command": "node --version",
+        "elapsedSeconds": 21.0,
+        "log": "b67d0ced059f9313d861ddbbe734d2d1f9219106a9e036ae6d88407afa0846e6"
+      },
+      "workerStartMs": [
+        214.6
+      ],
+      "documentSha256": "430c0a531f7fb8a5321fd2e85bb3df2131e57ebc017c5a6aa85ce2453f2bf690",
+      "verified": {
+        "scripts": {
+          "applications.py": "d149bccbf46d03285ab1527c081680ce3421dce52cc055f8cbacc59759b3609d",
+          "sdk.mjs": "bb44c7f949d299032b3382fbb55831b9098a406fc3fa9f6265c79eece98b3e90",
+          "Receiver.m": "9c777e84d22ca8beed9f2fc4a63e67c26f0ab2e9f3c7f2878b8c3b341319797e",
+          "open.cjs": "c69f4149ae092af6493517ce790349f05c55f9733ec31f23f0b32fc4fc940855"
+        },
+        "electron": "42.3.0",
+        "worker": {
+          "api.mjs": "f208400f36a6757e90a963354e75f92b40d0ea275e301c5b35c7c2814eb37e05",
+          "child.mjs": "8a92cf9743d856f31a7894da55d47f730c4817be145dad2b947ef11c367fde16",
+          "applications-helper": "1da1f345f1d9ceef521e53ef66312384c73c6ba7e012cb32025e7d0be3b2c763"
+        },
+        "node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      },
+      "log": "de53f445c348da72eddab2fb4fc34c401fbb3296bea970f7cf9d15354c128de9",
+      "profileRemoved": true,
+      "receiversRemoved": true,
+      "photos": {
+        "default-file-A-start.png": {
+          "sha256": "0fa59123f7cc9631c325034d6fe21f86bbb1a1e7827beec49ef94268eac823c2",
+          "appearance": "dark",
+          "capture": "owned AppKit content view"
+        },
+        "default-file-received.png": {
+          "sha256": "99009153ac4ce86759849ee55684029f6e46a87c2ed1c568a32fd38491788b34",
+          "appearance": "dark",
+          "capture": "owned AppKit content view"
+        }
+      }
+    },
+    "foreground-apps": {
+      "label": "foreground-apps",
+      "observed": [
+        {
+          "mode": "view",
+          "lookup": "frontmost",
+          "viewer": "A",
+          "matchedPathAndId": true
+        },
+        {
+          "mode": "menu-bar",
+          "lookup": "frontmost",
+          "viewer": "B",
+          "matchedPathAndId": true
+        }
+      ],
+      "deliveries": [],
+      "version": "24.20.0",
+      "inFlightHelpersRetired": 2,
+      "viewAfterRecapture": "A",
+      "newView": "B",
+      "abortedRejected": true,
+      "staleRejected": true,
+      "menuAfterCancellation": "B",
+      "menuOnReturn": "A",
+      "childrenRetired": true,
+      "preflight": {
+        "command": "node --version",
+        "elapsedSeconds": 20.0,
+        "log": "b67d0ced059f9313d861ddbbe734d2d1f9219106a9e036ae6d88407afa0846e6"
+      },
+      "workerStartMs": [
+        194.8,
+        163.0
+      ],
+      "verified": {
+        "scripts": {
+          "applications.py": "d149bccbf46d03285ab1527c081680ce3421dce52cc055f8cbacc59759b3609d",
+          "sdk.mjs": "bb44c7f949d299032b3382fbb55831b9098a406fc3fa9f6265c79eece98b3e90",
+          "Receiver.m": "9c777e84d22ca8beed9f2fc4a63e67c26f0ab2e9f3c7f2878b8c3b341319797e",
+          "open.cjs": "c69f4149ae092af6493517ce790349f05c55f9733ec31f23f0b32fc4fc940855"
+        },
+        "electron": "42.3.0",
+        "worker": {
+          "api.mjs": "f208400f36a6757e90a963354e75f92b40d0ea275e301c5b35c7c2814eb37e05",
+          "child.mjs": "8a92cf9743d856f31a7894da55d47f730c4817be145dad2b947ef11c367fde16",
+          "applications-helper": "1da1f345f1d9ceef521e53ef66312384c73c6ba7e012cb32025e7d0be3b2c763"
+        },
+        "node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      },
+      "log": "025009587708516b8b1f9399c52508468e272239a6f68da7ab9d9b54fd8a7922",
+      "profileRemoved": true,
+      "receiversRemoved": true,
+      "photos": {
+        "foreground-apps-A-start.png": {
+          "sha256": "0fa59123f7cc9631c325034d6fe21f86bbb1a1e7827beec49ef94268eac823c2",
+          "appearance": "dark",
+          "capture": "owned AppKit content view"
+        },
+        "foreground-apps-B-switch.png": {
+          "sha256": "5eebf6a8ecf6f90fc77ddbe346480e8bff8be8e4bb8b798fe933ab316c12ad0b",
+          "appearance": "dark",
+          "capture": "owned AppKit content view"
+        },
+        "foreground-apps-A-return.png": {
+          "sha256": "0fa59123f7cc9631c325034d6fe21f86bbb1a1e7827beec49ef94268eac823c2",
+          "appearance": "dark",
+          "capture": "owned AppKit content view"
+        }
+      }
+    }
+  },
+  "artwork": {
+    "source-images": {
+      "photos": {
+        "source-images-dark-grid.png": {
+          "sha256": "c5ad9bd47dfd7dd3eb8db64c9e3e2093a9b75f04437765d8c42c1b192f4d466d",
+          "at": "2026-12-21T02:15:10.971Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "source-images-dark-list-actions.png": {
+          "sha256": "0a0fefefed07a597e2a2cea0509330ef06f9ace754488e6bb1635a5f2b5ef599",
+          "at": "2026-12-21T02:15:12.183Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "source-images-dark-detail.png": {
+          "sha256": "17eefb925eb459c96680300ad86c192820efdeadd88459f6bd5c2f6e4b308077",
+          "at": "2026-12-21T02:15:12.599Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "source-images-dark-picker.png": {
+          "sha256": "3e692c0c5a1469d69df606749a86a5fd32fd21259dfea8937cbb009bc57a5e9f",
+          "at": "2026-12-21T02:15:13.000Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "source-images-light-grid.png": {
+          "sha256": "a3009272aae7bb69dbfd9e163f24d1bad9ff8647e09dfa93ee8d10b5c3ffd133",
+          "at": "2026-12-21T02:15:20.347Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "source-images-switched-dark-grid.png": {
+          "sha256": "c5ad9bd47dfd7dd3eb8db64c9e3e2093a9b75f04437765d8c42c1b192f4d466d",
+          "at": "2026-12-21T02:15:20.532Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "source-images-light-list-actions.png": {
+          "sha256": "520c4e9476bb0b44327c14c0d87ac0ca251e9d0fc04ea9b22ec77a6b3bf9ae23",
+          "at": "2026-12-21T02:15:21.907Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "source-images-switched-dark-list-actions.png": {
+          "sha256": "0a0fefefed07a597e2a2cea0509330ef06f9ace754488e6bb1635a5f2b5ef599",
+          "at": "2026-12-21T02:15:22.138Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "source-images-light-detail.png": {
+          "sha256": "cffaec00e21e3a636343b260061ee55e41821d0cdcf9547dafad2caa7fbab7ce",
+          "at": "2026-12-21T02:15:22.668Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "source-images-switched-dark-detail.png": {
+          "sha256": "17eefb925eb459c96680300ad86c192820efdeadd88459f6bd5c2f6e4b308077",
+          "at": "2026-12-21T02:15:22.877Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "source-images-light-picker.png": {
+          "sha256": "a2defa5aeeb8e42ff2752537ca9dfd2ead2583a6dcf75cd0d37f5b70ccc24640",
+          "at": "2026-12-21T02:15:23.370Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "source-images-switched-dark-picker.png": {
+          "sha256": "3e692c0c5a1469d69df606749a86a5fd32fd21259dfea8937cbb009bc57a5e9f",
+          "at": "2026-12-21T02:15:23.583Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        }
+      },
+      "results": [
+        {
+          "theme": "dark",
+          "scenes": [
+            {
+              "scene": "grid",
+              "elements": [
+                {
+                  "name": "pair",
+                  "bounds": {
+                    "x": 53.7734375,
+                    "y": 147.7734375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "a058775e6fa6c4f989868dd61744c4e957b01690fa34feddf7757de5b4399512"
+                },
+                {
+                  "name": "fallback",
+                  "bounds": {
+                    "x": 421.5234375,
+                    "y": 147.7734375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "a058775e6fa6c4f989868dd61744c4e957b01690fa34feddf7757de5b4399512"
+                },
+                {
+                  "name": "asset",
+                  "bounds": {
+                    "x": 789.2734375,
+                    "y": 147.7734375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "data",
+                  "bounds": {
+                    "x": 1157.0234375,
+                    "y": 147.7734375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "url",
+                  "bounds": {
+                    "x": 53.7734375,
+                    "y": 543.5234375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "bf467caff11d9a3d48c9718d66386e00574b15dbcd6a69b7910bc20366d5cee8"
+                },
+                {
+                  "name": "tint",
+                  "bounds": {
+                    "x": 421.5234375,
+                    "y": 543.5234375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "48942ee10761ed28ef6709745ba5095923aae4ebf37594847c6cf40a08901f4e"
+                },
+                {
+                  "name": "circle",
+                  "bounds": {
+                    "x": 789.2734375,
+                    "y": 543.5234375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "backdrop": {
+                    "x": 785.2734375,
+                    "y": 549.2475
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "rounded",
+                  "bounds": {
+                    "x": 1157.0234375,
+                    "y": 543.5234375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "backdrop": {
+                    "x": 1153.0234375,
+                    "y": 549.2475
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "pair",
+                  "x": 393,
+                  "y": 581,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                },
+                {
+                  "name": "fallback",
+                  "x": 1129,
+                  "y": 581,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                },
+                {
+                  "name": "asset",
+                  "x": 1864,
+                  "y": 581,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "data",
+                  "x": 2600,
+                  "y": 581,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "url",
+                  "x": 393,
+                  "y": 1373,
+                  "rgba": [
+                    232,
+                    145,
+                    24,
+                    255
+                  ]
+                },
+                {
+                  "name": "tint",
+                  "x": 1129,
+                  "y": 1373,
+                  "rgba": [
+                    0,
+                    0,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "circle",
+                  "x": 1864,
+                  "y": 1373,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "rounded",
+                  "x": 2600,
+                  "y": 1373,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "circle-clipped",
+                  "x": 1589,
+                  "y": 1098,
+                  "rgba": [
+                    29,
+                    28,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "circle-backdrop",
+                  "x": 1570,
+                  "y": 1098,
+                  "rgba": [
+                    29,
+                    28,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "rounded-clipped",
+                  "x": 2325,
+                  "y": 1098,
+                  "rgba": [
+                    29,
+                    28,
+                    36,
+                    255
+                  ]
+                },
+                {
+                  "name": "rounded-backdrop",
+                  "x": 2306,
+                  "y": 1098,
+                  "rgba": [
+                    29,
+                    28,
+                    36,
+                    255
+                  ]
+                },
+                {
+                  "name": "rounded-interior",
+                  "x": 2371,
+                  "y": 1144,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "c5ad9bd47dfd7dd3eb8db64c9e3e2093a9b75f04437765d8c42c1b192f4d466d"
+            },
+            {
+              "scene": "list-actions",
+              "elements": [
+                {
+                  "name": "list-icon",
+                  "bounds": {
+                    "x": 25,
+                    "y": 156,
+                    "width": 20,
+                    "height": 20
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "a058775e6fa6c4f989868dd61744c4e957b01690fa34feddf7757de5b4399512"
+                },
+                {
+                  "name": "list-accessory",
+                  "bounds": {
+                    "x": 849.84375,
+                    "y": 158,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "a058775e6fa6c4f989868dd61744c4e957b01690fa34feddf7757de5b4399512"
+                },
+                {
+                  "name": "action-icon",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 553,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "a058775e6fa6c4f989868dd61744c4e957b01690fa34feddf7757de5b4399512"
+                },
+                {
+                  "name": "action-fallback-light",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 589,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "a058775e6fa6c4f989868dd61744c4e957b01690fa34feddf7757de5b4399512"
+                },
+                {
+                  "name": "action-fallback-dark",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 625,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "b57aca500f78f3740db56875c6dde1043013a146f72ad8b46f646cd1adcc2304"
+                },
+                {
+                  "name": "action-url",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 661,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "bf467caff11d9a3d48c9718d66386e00574b15dbcd6a69b7910bc20366d5cee8"
+                },
+                {
+                  "name": "action-tint",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 697,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "48942ee10761ed28ef6709745ba5095923aae4ebf37594847c6cf40a08901f4e"
+                },
+                {
+                  "name": "action-circle",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 733,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "backdrop": {
+                    "x": 1190,
+                    "y": 733.32
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "action-rounded",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 769,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "backdrop": {
+                    "x": 1190,
+                    "y": 769.32
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "list-icon",
+                  "x": 70,
+                  "y": 332,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                },
+                {
+                  "name": "list-accessory",
+                  "x": 1715,
+                  "y": 332,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-icon",
+                  "x": 2404,
+                  "y": 1122,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-fallback-light",
+                  "x": 2404,
+                  "y": 1194,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-fallback-dark",
+                  "x": 2404,
+                  "y": 1266,
+                  "rgba": [
+                    8,
+                    112,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-url",
+                  "x": 2404,
+                  "y": 1338,
+                  "rgba": [
+                    232,
+                    145,
+                    24,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-tint",
+                  "x": 2404,
+                  "y": 1410,
+                  "rgba": [
+                    0,
+                    0,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-circle",
+                  "x": 2404,
+                  "y": 1482,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-rounded",
+                  "x": 2404,
+                  "y": 1554,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-circle-clipped",
+                  "x": 2388,
+                  "y": 1466,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-circle-backdrop",
+                  "x": 2380,
+                  "y": 1466,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-rounded-clipped",
+                  "x": 2388,
+                  "y": 1538,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-rounded-backdrop",
+                  "x": 2380,
+                  "y": 1538,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-rounded-interior",
+                  "x": 2391,
+                  "y": 1541,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "0a0fefefed07a597e2a2cea0509330ef06f9ace754488e6bb1635a5f2b5ef599"
+            },
+            {
+              "scene": "detail",
+              "elements": [
+                {
+                  "name": "markdown-image",
+                  "bounds": {
+                    "x": 30,
+                    "y": 118,
+                    "width": 32,
+                    "height": 32
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "metadata-icon",
+                  "bounds": {
+                    "x": 770.5,
+                    "y": 130,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "a058775e6fa6c4f989868dd61744c4e957b01690fa34feddf7757de5b4399512"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "markdown-image",
+                  "x": 92,
+                  "y": 268,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "metadata-icon",
+                  "x": 1557,
+                  "y": 276,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "17eefb925eb459c96680300ad86c192820efdeadd88459f6bd5c2f6e4b308077"
+            },
+            {
+              "scene": "picker",
+              "elements": [
+                {
+                  "name": "dropdown-icon",
+                  "bounds": {
+                    "x": 1152,
+                    "y": 178,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "a058775e6fa6c4f989868dd61744c4e957b01690fa34feddf7757de5b4399512"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "dropdown-icon",
+                  "x": 2320,
+                  "y": 372,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "3e692c0c5a1469d69df606749a86a5fd32fd21259dfea8937cbb009bc57a5e9f"
+            }
+          ],
+          "actualBrowserDecode": true,
+          "actualScreenshotPixels": true,
+          "childRetired": true,
+          "actionCalls": 1,
+          "switches": [],
+          "requests": 3,
+          "digest": "49441f893d3b79cdc82ff220e137d40e1e153832c7ee22d24d1a13dedbb5a085"
+        },
+        {
+          "theme": "light",
+          "scenes": [
+            {
+              "scene": "grid",
+              "elements": [
+                {
+                  "name": "pair",
+                  "bounds": {
+                    "x": 53.7734375,
+                    "y": 147.7734375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "fallback",
+                  "bounds": {
+                    "x": 421.5234375,
+                    "y": 147.7734375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "0ab4664d8511a6f6426a45f8b7907ecb28c177eb738b7a62b6d56942eefc6f80"
+                },
+                {
+                  "name": "asset",
+                  "bounds": {
+                    "x": 789.2734375,
+                    "y": 147.7734375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "data",
+                  "bounds": {
+                    "x": 1157.0234375,
+                    "y": 147.7734375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "url",
+                  "bounds": {
+                    "x": 53.7734375,
+                    "y": 543.5234375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "bf467caff11d9a3d48c9718d66386e00574b15dbcd6a69b7910bc20366d5cee8"
+                },
+                {
+                  "name": "tint",
+                  "bounds": {
+                    "x": 421.5234375,
+                    "y": 543.5234375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "48942ee10761ed28ef6709745ba5095923aae4ebf37594847c6cf40a08901f4e"
+                },
+                {
+                  "name": "circle",
+                  "bounds": {
+                    "x": 789.2734375,
+                    "y": 543.5234375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "backdrop": {
+                    "x": 785.2734375,
+                    "y": 549.2475
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "rounded",
+                  "bounds": {
+                    "x": 1157.0234375,
+                    "y": 543.5234375,
+                    "width": 286.203125,
+                    "height": 286.203125
+                  },
+                  "backdrop": {
+                    "x": 1153.0234375,
+                    "y": 549.2475
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "pair",
+                  "x": 393,
+                  "y": 581,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "fallback",
+                  "x": 1129,
+                  "y": 581,
+                  "rgba": [
+                    24,
+                    216,
+                    48,
+                    255
+                  ]
+                },
+                {
+                  "name": "asset",
+                  "x": 1864,
+                  "y": 581,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "data",
+                  "x": 2600,
+                  "y": 581,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "url",
+                  "x": 393,
+                  "y": 1373,
+                  "rgba": [
+                    232,
+                    145,
+                    24,
+                    255
+                  ]
+                },
+                {
+                  "name": "tint",
+                  "x": 1129,
+                  "y": 1373,
+                  "rgba": [
+                    255,
+                    0,
+                    0,
+                    255
+                  ]
+                },
+                {
+                  "name": "circle",
+                  "x": 1864,
+                  "y": 1373,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "rounded",
+                  "x": 2600,
+                  "y": 1373,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "circle-clipped",
+                  "x": 1589,
+                  "y": 1098,
+                  "rgba": [
+                    251,
+                    251,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "circle-backdrop",
+                  "x": 1570,
+                  "y": 1098,
+                  "rgba": [
+                    252,
+                    251,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "rounded-clipped",
+                  "x": 2325,
+                  "y": 1098,
+                  "rgba": [
+                    248,
+                    247,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "rounded-backdrop",
+                  "x": 2306,
+                  "y": 1098,
+                  "rgba": [
+                    248,
+                    247,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "rounded-interior",
+                  "x": 2371,
+                  "y": 1144,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "a3009272aae7bb69dbfd9e163f24d1bad9ff8647e09dfa93ee8d10b5c3ffd133"
+            },
+            {
+              "scene": "list-actions",
+              "elements": [
+                {
+                  "name": "list-icon",
+                  "bounds": {
+                    "x": 25,
+                    "y": 156,
+                    "width": 20,
+                    "height": 20
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "list-accessory",
+                  "bounds": {
+                    "x": 849.84375,
+                    "y": 158,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "action-icon",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 553,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "action-fallback-light",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 589,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "0ab4664d8511a6f6426a45f8b7907ecb28c177eb738b7a62b6d56942eefc6f80"
+                },
+                {
+                  "name": "action-fallback-dark",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 625,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "action-url",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 661,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "bf467caff11d9a3d48c9718d66386e00574b15dbcd6a69b7910bc20366d5cee8"
+                },
+                {
+                  "name": "action-tint",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 697,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "48942ee10761ed28ef6709745ba5095923aae4ebf37594847c6cf40a08901f4e"
+                },
+                {
+                  "name": "action-circle",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 733,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "backdrop": {
+                    "x": 1190,
+                    "y": 733.32
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "action-rounded",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 769,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "backdrop": {
+                    "x": 1190,
+                    "y": 769.32
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "list-icon",
+                  "x": 70,
+                  "y": 332,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "list-accessory",
+                  "x": 1715,
+                  "y": 332,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-icon",
+                  "x": 2404,
+                  "y": 1122,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-fallback-light",
+                  "x": 2404,
+                  "y": 1194,
+                  "rgba": [
+                    24,
+                    216,
+                    48,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-fallback-dark",
+                  "x": 2404,
+                  "y": 1266,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-url",
+                  "x": 2404,
+                  "y": 1338,
+                  "rgba": [
+                    232,
+                    145,
+                    24,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-tint",
+                  "x": 2404,
+                  "y": 1410,
+                  "rgba": [
+                    255,
+                    0,
+                    0,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-circle",
+                  "x": 2404,
+                  "y": 1482,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-rounded",
+                  "x": 2404,
+                  "y": 1554,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-circle-clipped",
+                  "x": 2388,
+                  "y": 1466,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-circle-backdrop",
+                  "x": 2380,
+                  "y": 1466,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-rounded-clipped",
+                  "x": 2388,
+                  "y": 1538,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-rounded-backdrop",
+                  "x": 2380,
+                  "y": 1538,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-rounded-interior",
+                  "x": 2391,
+                  "y": 1541,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "520c4e9476bb0b44327c14c0d87ac0ca251e9d0fc04ea9b22ec77a6b3bf9ae23"
+            },
+            {
+              "scene": "detail",
+              "elements": [
+                {
+                  "name": "markdown-image",
+                  "bounds": {
+                    "x": 30,
+                    "y": 118,
+                    "width": 32,
+                    "height": 32
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                },
+                {
+                  "name": "metadata-icon",
+                  "bounds": {
+                    "x": 770.5,
+                    "y": 130,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "markdown-image",
+                  "x": 92,
+                  "y": 268,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "metadata-icon",
+                  "x": 1557,
+                  "y": 276,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "cffaec00e21e3a636343b260061ee55e41821d0cdcf9547dafad2caa7fbab7ce"
+            },
+            {
+              "scene": "picker",
+              "elements": [
+                {
+                  "name": "dropdown-icon",
+                  "bounds": {
+                    "x": 1152,
+                    "y": 178,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/png",
+                  "currentSrcSha256": "25133749c992c51df344105aa203a0e15bf3546813d740ce7872baf73a70818b"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "dropdown-icon",
+                  "x": 2320,
+                  "y": 372,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "a2defa5aeeb8e42ff2752537ca9dfd2ead2583a6dcf75cd0d37f5b70ccc24640"
+            }
+          ],
+          "actualBrowserDecode": true,
+          "actualScreenshotPixels": true,
+          "childRetired": true,
+          "actionCalls": 1,
+          "switches": [
+            {
+              "name": "packaged-images-switched-dark-grid.png",
+              "samples": [
+                {
+                  "name": "pair",
+                  "x": 393,
+                  "y": 581,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                },
+                {
+                  "name": "fallback",
+                  "x": 1129,
+                  "y": 581,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                },
+                {
+                  "name": "asset",
+                  "x": 1864,
+                  "y": 581,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "data",
+                  "x": 2600,
+                  "y": 581,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "url",
+                  "x": 393,
+                  "y": 1373,
+                  "rgba": [
+                    232,
+                    145,
+                    24,
+                    255
+                  ]
+                },
+                {
+                  "name": "tint",
+                  "x": 1129,
+                  "y": 1373,
+                  "rgba": [
+                    0,
+                    0,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "circle",
+                  "x": 1864,
+                  "y": 1373,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "rounded",
+                  "x": 2600,
+                  "y": 1373,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "circle-clipped",
+                  "x": 1589,
+                  "y": 1098,
+                  "rgba": [
+                    29,
+                    28,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "circle-backdrop",
+                  "x": 1570,
+                  "y": 1098,
+                  "rgba": [
+                    29,
+                    28,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "rounded-clipped",
+                  "x": 2325,
+                  "y": 1098,
+                  "rgba": [
+                    29,
+                    28,
+                    36,
+                    255
+                  ]
+                },
+                {
+                  "name": "rounded-backdrop",
+                  "x": 2306,
+                  "y": 1098,
+                  "rgba": [
+                    29,
+                    28,
+                    36,
+                    255
+                  ]
+                },
+                {
+                  "name": "rounded-interior",
+                  "x": 2371,
+                  "y": 1144,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                }
+              ],
+              "delta": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sameChild": true
+            },
+            {
+              "name": "packaged-images-switched-dark-list-actions.png",
+              "samples": [
+                {
+                  "name": "list-icon",
+                  "x": 70,
+                  "y": 332,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                },
+                {
+                  "name": "list-accessory",
+                  "x": 1715,
+                  "y": 332,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-icon",
+                  "x": 2404,
+                  "y": 1122,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-fallback-light",
+                  "x": 2404,
+                  "y": 1194,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-fallback-dark",
+                  "x": 2404,
+                  "y": 1266,
+                  "rgba": [
+                    8,
+                    112,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-url",
+                  "x": 2404,
+                  "y": 1338,
+                  "rgba": [
+                    232,
+                    145,
+                    24,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-tint",
+                  "x": 2404,
+                  "y": 1410,
+                  "rgba": [
+                    0,
+                    0,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-circle",
+                  "x": 2404,
+                  "y": 1482,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-rounded",
+                  "x": 2404,
+                  "y": 1554,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-circle-clipped",
+                  "x": 2388,
+                  "y": 1466,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-circle-backdrop",
+                  "x": 2380,
+                  "y": 1466,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-rounded-clipped",
+                  "x": 2388,
+                  "y": 1538,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-rounded-backdrop",
+                  "x": 2380,
+                  "y": 1538,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "action-rounded-interior",
+                  "x": 2391,
+                  "y": 1541,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                }
+              ],
+              "delta": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sameChild": true
+            },
+            {
+              "name": "packaged-images-switched-dark-detail.png",
+              "samples": [
+                {
+                  "name": "markdown-image",
+                  "x": 92,
+                  "y": 268,
+                  "rgba": [
+                    240,
+                    16,
+                    32,
+                    255
+                  ]
+                },
+                {
+                  "name": "metadata-icon",
+                  "x": 1557,
+                  "y": 276,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                }
+              ],
+              "delta": [
+                0,
+                0
+              ],
+              "sameChild": true
+            },
+            {
+              "name": "packaged-images-switched-dark-picker.png",
+              "samples": [
+                {
+                  "name": "dropdown-icon",
+                  "x": 2320,
+                  "y": 372,
+                  "rgba": [
+                    24,
+                    48,
+                    232,
+                    255
+                  ]
+                }
+              ],
+              "delta": [
+                0
+              ],
+              "sameChild": true
+            }
+          ],
+          "requests": 3,
+          "digest": "49441f893d3b79cdc82ff220e137d40e1e153832c7ee22d24d1a13dedbb5a085"
+        }
+      ],
+      "log": "36a796a8277d426315504f9210d2a9922319dc035f4f4d7cb42c4d40fe3c6f8d",
+      "callbacks": {
+        "live.mjs": "ca54991256d7aa9b5e09d915055a581251f097fed00687f35c92c75c7ac20f4a",
+        "scenes.mjs": "797f54d18f829e7cc1846c111ca816e073a4da7b57e87da6e86e037da42f348c",
+        "isolate.mjs": "da0837fe9f7bfbbd852cd68c6c1259bbb4fb9046b2ffe646c70d9d492b934618"
+      },
+      "diagnostics": [],
+      "exits": 2,
+      "profileRemoved": true
+    },
+    "raster-images": {
+      "photos": {
+        "raster-images-dark-grid.png": {
+          "sha256": "3c1b29967ae723556b0b1c49b7ac5b87ece8b149ec706f23621a5099ed261c4b",
+          "at": "2026-12-21T02:10:38.921Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "raster-images-dark-list-actions.png": {
+          "sha256": "53538caf075f742c2bc20f5200cf92161cf20eed92aebc2021969cb3091b8976",
+          "at": "2026-12-21T02:10:40.217Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "raster-images-dark-detail.png": {
+          "sha256": "d23e4da4c7c4073bd6ae6aa264fd9a0e7157daf8e053e372bfbc0b62d9c9c822",
+          "at": "2026-12-21T02:10:40.689Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "raster-images-dark-picker.png": {
+          "sha256": "7e484441fdad1d5bfe39da04a4d0f7c6e5edaa8db4beca43e0f9a460276e66bf",
+          "at": "2026-12-21T02:10:41.071Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "raster-images-light-grid.png": {
+          "sha256": "48a10f30052f4274b4f2bf329ae2f608a2d605f35a6fa4d18adabd72c5992c2e",
+          "at": "2026-12-21T02:10:49.565Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "raster-images-switched-dark-grid.png": {
+          "sha256": "3c1b29967ae723556b0b1c49b7ac5b87ece8b149ec706f23621a5099ed261c4b",
+          "at": "2026-12-21T02:10:49.790Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "raster-images-light-list-actions.png": {
+          "sha256": "4210ef0954ec21da8fc37ca7c2b26ba0999fedbc46e4f2b1897d0287c6b9b527",
+          "at": "2026-12-21T02:10:51.238Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "raster-images-switched-dark-list-actions.png": {
+          "sha256": "ded3460c41147f39c3d40f7f98e3b87204e115d19025f6abd7e04a62b90a1d6b",
+          "at": "2026-12-21T02:10:51.462Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "raster-images-light-detail.png": {
+          "sha256": "7a9199759a08542bea8717891c078062ac7d7223bc0ad1404883f6da2f68c661",
+          "at": "2026-12-21T02:10:52.034Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "raster-images-switched-dark-detail.png": {
+          "sha256": "968fc9c55a8f0aea79ef9386ec09a59f3da1c1a5ca48aa243c184a4760dec75b",
+          "at": "2026-12-21T02:10:52.257Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "raster-images-light-picker.png": {
+          "sha256": "169bf7a8dd1a93b247f143be001af3c42401cac4b5efcc87b00d9a08d2ac7667",
+          "at": "2026-12-21T02:10:52.784Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "raster-images-switched-dark-picker.png": {
+          "sha256": "7e484441fdad1d5bfe39da04a4d0f7c6e5edaa8db4beca43e0f9a460276e66bf",
+          "at": "2026-12-21T02:10:53.038Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        }
+      },
+      "results": [
+        {
+          "theme": "dark",
+          "scenes": [
+            {
+              "scene": "grid",
+              "elements": [
+                {
+                  "name": "JPEG",
+                  "bounds": {
+                    "x": 54.1484375,
+                    "y": 148.1484375,
+                    "width": 289.203125,
+                    "height": 289.203125
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/jpeg",
+                  "currentSrcSha256": "e492cc76c0b1a4f69521658b8ccc211915b6689478201726f81baf08add82dbd"
+                },
+                {
+                  "name": "GIF",
+                  "bounds": {
+                    "x": 425.6484375,
+                    "y": 148.1484375,
+                    "width": 289.203125,
+                    "height": 289.203125
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/gif",
+                  "currentSrcSha256": "8320219e70623fde2b73893483b2696e74ca651e438128ef287bc6eb69865be2"
+                },
+                {
+                  "name": "WebP",
+                  "bounds": {
+                    "x": 797.1484375,
+                    "y": 148.1484375,
+                    "width": 289.203125,
+                    "height": 289.203125
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/webp",
+                  "currentSrcSha256": "a8fa3104089af72e0cd9b209cffb160119ea7d4210df9128f7074b7d8d8c6037"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "JPEG",
+                  "x": 397,
+                  "y": 585,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF",
+                  "x": 1140,
+                  "y": 585,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP",
+                  "x": 1883,
+                  "y": 585,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "JPEG-clipped",
+                  "x": 119,
+                  "y": 307,
+                  "rgba": [
+                    56,
+                    56,
+                    56,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF-clipped",
+                  "x": 862,
+                  "y": 307,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP-clipped",
+                  "x": 1605,
+                  "y": 307,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "3c1b29967ae723556b0b1c49b7ac5b87ece8b149ec706f23621a5099ed261c4b"
+            },
+            {
+              "scene": "list-actions",
+              "elements": [
+                {
+                  "name": "JPEG",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 589,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/jpeg",
+                  "currentSrcSha256": "e492cc76c0b1a4f69521658b8ccc211915b6689478201726f81baf08add82dbd"
+                },
+                {
+                  "name": "GIF",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 625,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/gif",
+                  "currentSrcSha256": "8320219e70623fde2b73893483b2696e74ca651e438128ef287bc6eb69865be2"
+                },
+                {
+                  "name": "WebP",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 661,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/webp",
+                  "currentSrcSha256": "a8fa3104089af72e0cd9b209cffb160119ea7d4210df9128f7074b7d8d8c6037"
+                },
+                {
+                  "name": "svg-action",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 697,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/svg+xml",
+                  "currentSrcSha256": "b411501ac13c68aca6aedac67fdc43bed4bf65f782bb7d1fe9b422b2fb3bb665"
+                },
+                {
+                  "name": "copy-image",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 733,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/jpeg",
+                  "currentSrcSha256": "e492cc76c0b1a4f69521658b8ccc211915b6689478201726f81baf08add82dbd"
+                },
+                {
+                  "name": "paste-image",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 769,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/gif",
+                  "currentSrcSha256": "8320219e70623fde2b73893483b2696e74ca651e438128ef287bc6eb69865be2"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "JPEG",
+                  "x": 2404,
+                  "y": 1194,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF",
+                  "x": 2404,
+                  "y": 1266,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP",
+                  "x": 2404,
+                  "y": 1338,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "svg-action",
+                  "x": 2404,
+                  "y": 1410,
+                  "rgba": [
+                    161,
+                    26,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "copy-image",
+                  "x": 2404,
+                  "y": 1482,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "paste-image",
+                  "x": 2404,
+                  "y": 1554,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "JPEG-clipped",
+                  "x": 2388,
+                  "y": 1178,
+                  "rgba": [
+                    47,
+                    46,
+                    59,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF-clipped",
+                  "x": 2388,
+                  "y": 1250,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP-clipped",
+                  "x": 2388,
+                  "y": 1322,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "copy-image-clipped",
+                  "x": 2388,
+                  "y": 1466,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "paste-image-clipped",
+                  "x": 2388,
+                  "y": 1538,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "53538caf075f742c2bc20f5200cf92161cf20eed92aebc2021969cb3091b8976"
+            },
+            {
+              "scene": "detail",
+              "elements": [
+                {
+                  "name": "JPEG",
+                  "bounds": {
+                    "x": 770.5,
+                    "y": 130,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/jpeg",
+                  "currentSrcSha256": "e492cc76c0b1a4f69521658b8ccc211915b6689478201726f81baf08add82dbd"
+                },
+                {
+                  "name": "GIF",
+                  "bounds": {
+                    "x": 770.5,
+                    "y": 178,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/gif",
+                  "currentSrcSha256": "8320219e70623fde2b73893483b2696e74ca651e438128ef287bc6eb69865be2"
+                },
+                {
+                  "name": "WebP",
+                  "bounds": {
+                    "x": 770.5,
+                    "y": 226,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/webp",
+                  "currentSrcSha256": "a8fa3104089af72e0cd9b209cffb160119ea7d4210df9128f7074b7d8d8c6037"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "JPEG",
+                  "x": 1557,
+                  "y": 276,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF",
+                  "x": 1557,
+                  "y": 372,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP",
+                  "x": 1557,
+                  "y": 468,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "JPEG-clipped",
+                  "x": 1541,
+                  "y": 260,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF-clipped",
+                  "x": 1541,
+                  "y": 356,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP-clipped",
+                  "x": 1541,
+                  "y": 452,
+                  "rgba": [
+                    28,
+                    27,
+                    29,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "d23e4da4c7c4073bd6ae6aa264fd9a0e7157daf8e053e372bfbc0b62d9c9c822"
+            },
+            {
+              "scene": "picker",
+              "elements": [
+                {
+                  "name": "JPEG",
+                  "bounds": {
+                    "x": 1152,
+                    "y": 178,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/jpeg",
+                  "currentSrcSha256": "e492cc76c0b1a4f69521658b8ccc211915b6689478201726f81baf08add82dbd"
+                },
+                {
+                  "name": "GIF",
+                  "bounds": {
+                    "x": 1152,
+                    "y": 206,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/gif",
+                  "currentSrcSha256": "8320219e70623fde2b73893483b2696e74ca651e438128ef287bc6eb69865be2"
+                },
+                {
+                  "name": "WebP",
+                  "bounds": {
+                    "x": 1152,
+                    "y": 234,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/webp",
+                  "currentSrcSha256": "a8fa3104089af72e0cd9b209cffb160119ea7d4210df9128f7074b7d8d8c6037"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "JPEG",
+                  "x": 2320,
+                  "y": 372,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF",
+                  "x": 2320,
+                  "y": 428,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP",
+                  "x": 2320,
+                  "y": 484,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "JPEG-clipped",
+                  "x": 2304,
+                  "y": 356,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF-clipped",
+                  "x": 2304,
+                  "y": 412,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP-clipped",
+                  "x": 2304,
+                  "y": 468,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "7e484441fdad1d5bfe39da04a4d0f7c6e5edaa8db4beca43e0f9a460276e66bf"
+            }
+          ],
+          "actualBrowserDecode": true,
+          "actualScreenshotPixels": true,
+          "widerRasters": true,
+          "childRetired": true,
+          "actionCalls": 1,
+          "switches": [],
+          "requests": 1,
+          "digest": "c161286ed6eea0242138d7bf100697434c0ab8a00944004f2eca1f45fb381c9e"
+        },
+        {
+          "theme": "light",
+          "scenes": [
+            {
+              "scene": "grid",
+              "elements": [
+                {
+                  "name": "JPEG",
+                  "bounds": {
+                    "x": 54.1484375,
+                    "y": 148.1484375,
+                    "width": 289.203125,
+                    "height": 289.203125
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/jpeg",
+                  "currentSrcSha256": "e492cc76c0b1a4f69521658b8ccc211915b6689478201726f81baf08add82dbd"
+                },
+                {
+                  "name": "GIF",
+                  "bounds": {
+                    "x": 425.6484375,
+                    "y": 148.1484375,
+                    "width": 289.203125,
+                    "height": 289.203125
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/gif",
+                  "currentSrcSha256": "8320219e70623fde2b73893483b2696e74ca651e438128ef287bc6eb69865be2"
+                },
+                {
+                  "name": "WebP",
+                  "bounds": {
+                    "x": 797.1484375,
+                    "y": 148.1484375,
+                    "width": 289.203125,
+                    "height": 289.203125
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/webp",
+                  "currentSrcSha256": "a8fa3104089af72e0cd9b209cffb160119ea7d4210df9128f7074b7d8d8c6037"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "JPEG",
+                  "x": 397,
+                  "y": 585,
+                  "rgba": [
+                    36,
+                    104,
+                    172,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF",
+                  "x": 1140,
+                  "y": 585,
+                  "rgba": [
+                    36,
+                    104,
+                    172,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP",
+                  "x": 1883,
+                  "y": 585,
+                  "rgba": [
+                    36,
+                    104,
+                    172,
+                    255
+                  ]
+                },
+                {
+                  "name": "JPEG-clipped",
+                  "x": 119,
+                  "y": 307,
+                  "rgba": [
+                    214,
+                    214,
+                    214,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF-clipped",
+                  "x": 862,
+                  "y": 307,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP-clipped",
+                  "x": 1605,
+                  "y": 307,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "48a10f30052f4274b4f2bf329ae2f608a2d605f35a6fa4d18adabd72c5992c2e"
+            },
+            {
+              "scene": "list-actions",
+              "elements": [
+                {
+                  "name": "JPEG",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 589,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/jpeg",
+                  "currentSrcSha256": "e492cc76c0b1a4f69521658b8ccc211915b6689478201726f81baf08add82dbd"
+                },
+                {
+                  "name": "GIF",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 625,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/gif",
+                  "currentSrcSha256": "8320219e70623fde2b73893483b2696e74ca651e438128ef287bc6eb69865be2"
+                },
+                {
+                  "name": "WebP",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 661,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/webp",
+                  "currentSrcSha256": "a8fa3104089af72e0cd9b209cffb160119ea7d4210df9128f7074b7d8d8c6037"
+                },
+                {
+                  "name": "svg-action",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 697,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    32,
+                    32
+                  ],
+                  "mime": "image/svg+xml",
+                  "currentSrcSha256": "b411501ac13c68aca6aedac67fdc43bed4bf65f782bb7d1fe9b422b2fb3bb665"
+                },
+                {
+                  "name": "copy-image",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 733,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/jpeg",
+                  "currentSrcSha256": "e492cc76c0b1a4f69521658b8ccc211915b6689478201726f81baf08add82dbd"
+                },
+                {
+                  "name": "paste-image",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 769,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/gif",
+                  "currentSrcSha256": "8320219e70623fde2b73893483b2696e74ca651e438128ef287bc6eb69865be2"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "JPEG",
+                  "x": 2404,
+                  "y": 1194,
+                  "rgba": [
+                    36,
+                    104,
+                    172,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF",
+                  "x": 2404,
+                  "y": 1266,
+                  "rgba": [
+                    36,
+                    104,
+                    172,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP",
+                  "x": 2404,
+                  "y": 1338,
+                  "rgba": [
+                    36,
+                    104,
+                    172,
+                    255
+                  ]
+                },
+                {
+                  "name": "svg-action",
+                  "x": 2404,
+                  "y": 1410,
+                  "rgba": [
+                    161,
+                    26,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "copy-image",
+                  "x": 2404,
+                  "y": 1482,
+                  "rgba": [
+                    36,
+                    104,
+                    172,
+                    255
+                  ]
+                },
+                {
+                  "name": "paste-image",
+                  "x": 2404,
+                  "y": 1554,
+                  "rgba": [
+                    36,
+                    104,
+                    172,
+                    255
+                  ]
+                },
+                {
+                  "name": "JPEG-clipped",
+                  "x": 2388,
+                  "y": 1178,
+                  "rgba": [
+                    225,
+                    223,
+                    237,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF-clipped",
+                  "x": 2388,
+                  "y": 1250,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP-clipped",
+                  "x": 2388,
+                  "y": 1322,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "copy-image-clipped",
+                  "x": 2388,
+                  "y": 1466,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "paste-image-clipped",
+                  "x": 2388,
+                  "y": 1538,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "4210ef0954ec21da8fc37ca7c2b26ba0999fedbc46e4f2b1897d0287c6b9b527"
+            },
+            {
+              "scene": "detail",
+              "elements": [
+                {
+                  "name": "JPEG",
+                  "bounds": {
+                    "x": 770.5,
+                    "y": 130,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/jpeg",
+                  "currentSrcSha256": "e492cc76c0b1a4f69521658b8ccc211915b6689478201726f81baf08add82dbd"
+                },
+                {
+                  "name": "GIF",
+                  "bounds": {
+                    "x": 770.5,
+                    "y": 178,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/gif",
+                  "currentSrcSha256": "8320219e70623fde2b73893483b2696e74ca651e438128ef287bc6eb69865be2"
+                },
+                {
+                  "name": "WebP",
+                  "bounds": {
+                    "x": 770.5,
+                    "y": 226,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/webp",
+                  "currentSrcSha256": "a8fa3104089af72e0cd9b209cffb160119ea7d4210df9128f7074b7d8d8c6037"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "JPEG",
+                  "x": 1557,
+                  "y": 276,
+                  "rgba": [
+                    36,
+                    104,
+                    172,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF",
+                  "x": 1557,
+                  "y": 372,
+                  "rgba": [
+                    36,
+                    104,
+                    172,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP",
+                  "x": 1557,
+                  "y": 468,
+                  "rgba": [
+                    36,
+                    104,
+                    172,
+                    255
+                  ]
+                },
+                {
+                  "name": "JPEG-clipped",
+                  "x": 1541,
+                  "y": 260,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF-clipped",
+                  "x": 1541,
+                  "y": 356,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP-clipped",
+                  "x": 1541,
+                  "y": 452,
+                  "rgba": [
+                    254,
+                    253,
+                    255,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "7a9199759a08542bea8717891c078062ac7d7223bc0ad1404883f6da2f68c661"
+            },
+            {
+              "scene": "picker",
+              "elements": [
+                {
+                  "name": "JPEG",
+                  "bounds": {
+                    "x": 1152,
+                    "y": 178,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/jpeg",
+                  "currentSrcSha256": "e492cc76c0b1a4f69521658b8ccc211915b6689478201726f81baf08add82dbd"
+                },
+                {
+                  "name": "GIF",
+                  "bounds": {
+                    "x": 1152,
+                    "y": 206,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/gif",
+                  "currentSrcSha256": "8320219e70623fde2b73893483b2696e74ca651e438128ef287bc6eb69865be2"
+                },
+                {
+                  "name": "WebP",
+                  "bounds": {
+                    "x": 1152,
+                    "y": 234,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "natural": [
+                    2,
+                    2
+                  ],
+                  "mime": "image/webp",
+                  "currentSrcSha256": "a8fa3104089af72e0cd9b209cffb160119ea7d4210df9128f7074b7d8d8c6037"
+                }
+              ],
+              "pixels": [
+                {
+                  "name": "JPEG",
+                  "x": 2320,
+                  "y": 372,
+                  "rgba": [
+                    36,
+                    104,
+                    172,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF",
+                  "x": 2320,
+                  "y": 428,
+                  "rgba": [
+                    36,
+                    104,
+                    172,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP",
+                  "x": 2320,
+                  "y": 484,
+                  "rgba": [
+                    36,
+                    104,
+                    172,
+                    255
+                  ]
+                },
+                {
+                  "name": "JPEG-clipped",
+                  "x": 2304,
+                  "y": 356,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF-clipped",
+                  "x": 2304,
+                  "y": 412,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP-clipped",
+                  "x": 2304,
+                  "y": 468,
+                  "rgba": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                }
+              ],
+              "screenshotSha256": "169bf7a8dd1a93b247f143be001af3c42401cac4b5efcc87b00d9a08d2ac7667"
+            }
+          ],
+          "actualBrowserDecode": true,
+          "actualScreenshotPixels": true,
+          "widerRasters": true,
+          "childRetired": true,
+          "actionCalls": 1,
+          "switches": [
+            {
+              "name": "packaged-images-switched-dark-grid.png",
+              "samples": [
+                {
+                  "name": "JPEG",
+                  "x": 397,
+                  "y": 585,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF",
+                  "x": 1140,
+                  "y": 585,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP",
+                  "x": 1883,
+                  "y": 585,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "JPEG-clipped",
+                  "x": 119,
+                  "y": 307,
+                  "rgba": [
+                    56,
+                    56,
+                    56,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF-clipped",
+                  "x": 862,
+                  "y": 307,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP-clipped",
+                  "x": 1605,
+                  "y": 307,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                }
+              ],
+              "delta": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sameChild": true
+            },
+            {
+              "name": "packaged-images-switched-dark-list-actions.png",
+              "samples": [
+                {
+                  "name": "JPEG",
+                  "x": 2404,
+                  "y": 1194,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF",
+                  "x": 2404,
+                  "y": 1266,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP",
+                  "x": 2404,
+                  "y": 1338,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "svg-action",
+                  "x": 2404,
+                  "y": 1410,
+                  "rgba": [
+                    161,
+                    26,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "name": "copy-image",
+                  "x": 2404,
+                  "y": 1482,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "paste-image",
+                  "x": 2404,
+                  "y": 1554,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "JPEG-clipped",
+                  "x": 2388,
+                  "y": 1178,
+                  "rgba": [
+                    47,
+                    46,
+                    59,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF-clipped",
+                  "x": 2388,
+                  "y": 1250,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP-clipped",
+                  "x": 2388,
+                  "y": 1322,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "copy-image-clipped",
+                  "x": 2388,
+                  "y": 1466,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "paste-image-clipped",
+                  "x": 2388,
+                  "y": 1538,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                }
+              ],
+              "delta": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sameChild": true
+            },
+            {
+              "name": "packaged-images-switched-dark-detail.png",
+              "samples": [
+                {
+                  "name": "JPEG",
+                  "x": 1557,
+                  "y": 276,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF",
+                  "x": 1557,
+                  "y": 372,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP",
+                  "x": 1557,
+                  "y": 468,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "JPEG-clipped",
+                  "x": 1541,
+                  "y": 260,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF-clipped",
+                  "x": 1541,
+                  "y": 356,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP-clipped",
+                  "x": 1541,
+                  "y": 452,
+                  "rgba": [
+                    28,
+                    27,
+                    29,
+                    255
+                  ]
+                }
+              ],
+              "delta": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sameChild": true
+            },
+            {
+              "name": "packaged-images-switched-dark-picker.png",
+              "samples": [
+                {
+                  "name": "JPEG",
+                  "x": 2320,
+                  "y": 372,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF",
+                  "x": 2320,
+                  "y": 428,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP",
+                  "x": 2320,
+                  "y": 484,
+                  "rgba": [
+                    192,
+                    255,
+                    238,
+                    255
+                  ]
+                },
+                {
+                  "name": "JPEG-clipped",
+                  "x": 2304,
+                  "y": 356,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "GIF-clipped",
+                  "x": 2304,
+                  "y": 412,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                },
+                {
+                  "name": "WebP-clipped",
+                  "x": 2304,
+                  "y": 468,
+                  "rgba": [
+                    27,
+                    27,
+                    27,
+                    255
+                  ]
+                }
+              ],
+              "delta": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "sameChild": true
+            }
+          ],
+          "requests": 1,
+          "digest": "c161286ed6eea0242138d7bf100697434c0ab8a00944004f2eca1f45fb381c9e"
+        }
+      ],
+      "log": "b29c3005fb6059650b3f697006652f4f53256d9fa55b13829f41d42ce5d319ac",
+      "callbacks": {
+        "live.mjs": "ca54991256d7aa9b5e09d915055a581251f097fed00687f35c92c75c7ac20f4a",
+        "scenes.mjs": "797f54d18f829e7cc1846c111ca816e073a4da7b57e87da6e86e037da42f348c",
+        "isolate.mjs": "da0837fe9f7bfbbd852cd68c6c1259bbb4fb9046b2ffe646c70d9d492b934618"
+      },
+      "diagnostics": [],
+      "exits": 2,
+      "profileRemoved": true
+    },
+    "file-icons": {
+      "photos": {
+        "file-icons-dark-grid.png": {
+          "sha256": "d9feca8c6e8235dfcbbef950b708c94fddc208ab5fdd74a31b65cebd75fb455f",
+          "at": "2026-12-21T02:06:10.923Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "file-icons-dark-list.png": {
+          "sha256": "8c3d009370b2c582249275f7de4a98f85f9a93cb71bbfdfe73bdf2a007e51f4f",
+          "at": "2026-12-21T02:06:12.416Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "file-icons-dark-list-filter.png": {
+          "sha256": "41c9c5883eb3e14bff74e428604b6b08da47135c84352522559e3b3da50acdc4",
+          "at": "2026-12-21T02:06:13.031Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "file-icons-dark-detail.png": {
+          "sha256": "de5617543786069b672cc594c8ca992b19d5ff18c2c32103449e1638624971a5",
+          "at": "2026-12-21T02:06:13.566Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "file-icons-dark-form.png": {
+          "sha256": "f7c80decfbd37720ad87ea91b8fababe4b48452017c64f54f4fb86df53edadeb",
+          "at": "2026-12-21T02:06:14.150Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "file-icons-dark-grid-empty.png": {
+          "sha256": "3dc451f42659a6df460138b5295de8b717f3348438a1d6e3e0d4c221ef9ebcd8",
+          "at": "2026-12-21T02:06:14.684Z",
+          "appearance": "dark",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "file-icons-light-grid.png": {
+          "sha256": "04cff68cec07f04475e61b67fb0450caebf1fcd877df09efe04ccebec5bc76f5",
+          "at": "2026-12-21T02:06:15.158Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "file-icons-light-list.png": {
+          "sha256": "32f0aeb90f77fed87bf48976ffff3e23d8bfd83874804e08c40a2d1bbd5c87b3",
+          "at": "2026-12-21T02:06:15.683Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "file-icons-light-list-filter.png": {
+          "sha256": "6a916c903e16f870b888fc82a204c2c84d0536c6c17e0be20b1ca45b079c2872",
+          "at": "2026-12-21T02:06:16.270Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "file-icons-light-detail.png": {
+          "sha256": "2984fd4d3e6efcf952ed40622572138ea7a572a68dd0a42926e4384e5d8d618d",
+          "at": "2026-12-21T02:06:16.757Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "file-icons-light-form.png": {
+          "sha256": "0958f3aef6a0c16d0b2187a68ce31c1feb34fb6ad1f310dc2fa8455f2cabfca0",
+          "at": "2026-12-21T02:06:17.270Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "file-icons-light-grid-empty.png": {
+          "sha256": "6177c45bd0fa2dd614441069380eac2c7da4c59c1b4e8d68baf47678e019d1b8",
+          "at": "2026-12-21T02:06:17.790Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        },
+        "file-icons-light-sibling.png": {
+          "sha256": "0b1ff9b8403670e1edd11935b0708a31f6cc97b3271a0bba9650dfbf4f66748e",
+          "at": "2026-12-21T02:06:18.636Z",
+          "appearance": "light",
+          "geometry": [
+            1512,
+            949,
+            2
+          ],
+          "skin": null,
+          "visible": true
+        }
+      },
+      "results": [
+        {
+          "captures": [
+            {
+              "placements": [
+                {
+                  "name": "Grid Item",
+                  "bounds": {
+                    "x": 90.546875,
+                    "y": 184.546875,
+                    "width": 580.40625,
+                    "height": 580.40625
+                  },
+                  "mask": "circle()"
+                },
+                {
+                  "name": "Grid Accessory",
+                  "bounds": {
+                    "x": 727.5,
+                    "y": 847.75,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "mask": "circle()"
+                }
+              ],
+              "rasterSha256": "9edd957b42a4cdf2d63194e5a2a1a6b4f6c8aeaf8761bf6864e09a592f24bd76",
+              "pixels": [
+                {
+                  "name": "Grid Item",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                },
+                {
+                  "name": "Grid Accessory",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                }
+              ],
+              "screenshotSha256": "d9feca8c6e8235dfcbbef950b708c94fddc208ab5fdd74a31b65cebd75fb455f"
+            },
+            {
+              "placements": [
+                {
+                  "name": "List Item",
+                  "bounds": {
+                    "x": 25,
+                    "y": 156,
+                    "width": 20,
+                    "height": 20
+                  },
+                  "mask": "circle()"
+                },
+                {
+                  "name": "List Accessory",
+                  "bounds": {
+                    "x": 1220.671875,
+                    "y": 158,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "mask": "circle()"
+                },
+                {
+                  "name": "Action",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 805,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "mask": "circle()"
+                }
+              ],
+              "rasterSha256": "9edd957b42a4cdf2d63194e5a2a1a6b4f6c8aeaf8761bf6864e09a592f24bd76",
+              "pixels": [
+                {
+                  "name": "List Item",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                },
+                {
+                  "name": "List Accessory",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                },
+                {
+                  "name": "Action",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                }
+              ],
+              "screenshotSha256": "8c3d009370b2c582249275f7de4a98f85f9a93cb71bbfdfe73bdf2a007e51f4f"
+            },
+            {
+              "placements": [
+                {
+                  "name": "List Filter Option",
+                  "bounds": {
+                    "x": 1152,
+                    "y": 200,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "mask": "circle()"
+                }
+              ],
+              "rasterSha256": "9edd957b42a4cdf2d63194e5a2a1a6b4f6c8aeaf8761bf6864e09a592f24bd76",
+              "pixels": [
+                {
+                  "name": "List Filter Option",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                }
+              ],
+              "screenshotSha256": "41c9c5883eb3e14bff74e428604b6b08da47135c84352522559e3b3da50acdc4"
+            },
+            {
+              "placements": [
+                {
+                  "name": "Detail Metadata 1",
+                  "bounds": {
+                    "x": 770.5,
+                    "y": 130,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "mask": "circle()"
+                },
+                {
+                  "name": "Detail Metadata 2",
+                  "bounds": {
+                    "x": 779.5,
+                    "y": 183,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "mask": "circle()"
+                }
+              ],
+              "rasterSha256": "9edd957b42a4cdf2d63194e5a2a1a6b4f6c8aeaf8761bf6864e09a592f24bd76",
+              "pixels": [
+                {
+                  "name": "Detail Metadata 1",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                },
+                {
+                  "name": "Detail Metadata 2",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                }
+              ],
+              "screenshotSha256": "de5617543786069b672cc594c8ca992b19d5ff18c2c32103449e1638624971a5"
+            },
+            {
+              "placements": [
+                {
+                  "name": "Form Dropdown Option",
+                  "bounds": {
+                    "x": 1152,
+                    "y": 178,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "mask": "circle()"
+                }
+              ],
+              "rasterSha256": "9edd957b42a4cdf2d63194e5a2a1a6b4f6c8aeaf8761bf6864e09a592f24bd76",
+              "pixels": [
+                {
+                  "name": "Form Dropdown Option",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                }
+              ],
+              "screenshotSha256": "f7c80decfbd37720ad87ea91b8fababe4b48452017c64f54f4fb86df53edadeb"
+            },
+            {
+              "placements": [
+                {
+                  "name": "Grid Empty View",
+                  "bounds": {
+                    "x": 692,
+                    "y": 143,
+                    "width": 128,
+                    "height": 128
+                  },
+                  "mask": "circle()"
+                }
+              ],
+              "rasterSha256": "9edd957b42a4cdf2d63194e5a2a1a6b4f6c8aeaf8761bf6864e09a592f24bd76",
+              "pixels": [
+                {
+                  "name": "Grid Empty View",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                }
+              ],
+              "screenshotSha256": "3dc451f42659a6df460138b5295de8b717f3348438a1d6e3e0d4c221ef9ebcd8"
+            },
+            {
+              "placements": [
+                {
+                  "name": "Grid Item",
+                  "bounds": {
+                    "x": 90.546875,
+                    "y": 202.546875,
+                    "width": 580.40625,
+                    "height": 580.40625
+                  },
+                  "mask": "circle()"
+                },
+                {
+                  "name": "Grid Accessory",
+                  "bounds": {
+                    "x": 727.5,
+                    "y": 865.75,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "mask": "circle()"
+                }
+              ],
+              "rasterSha256": "888b6ee1dcaa5d5a15604d99b9a1a8c839dbadba0aac9b0eb5b4ff0795a04a77",
+              "pixels": [
+                {
+                  "name": "Grid Item",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                },
+                {
+                  "name": "Grid Accessory",
+                  "changedSamples": 8,
+                  "sampledPoints": 9
+                }
+              ],
+              "screenshotSha256": "04cff68cec07f04475e61b67fb0450caebf1fcd877df09efe04ccebec5bc76f5"
+            },
+            {
+              "placements": [
+                {
+                  "name": "List Item",
+                  "bounds": {
+                    "x": 25,
+                    "y": 156,
+                    "width": 20,
+                    "height": 20
+                  },
+                  "mask": "circle()"
+                },
+                {
+                  "name": "List Accessory",
+                  "bounds": {
+                    "x": 1220.671875,
+                    "y": 158,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "mask": "circle()"
+                },
+                {
+                  "name": "Action",
+                  "bounds": {
+                    "x": 1194,
+                    "y": 805,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "mask": "circle()"
+                }
+              ],
+              "rasterSha256": "888b6ee1dcaa5d5a15604d99b9a1a8c839dbadba0aac9b0eb5b4ff0795a04a77",
+              "pixels": [
+                {
+                  "name": "List Item",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                },
+                {
+                  "name": "List Accessory",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                },
+                {
+                  "name": "Action",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                }
+              ],
+              "screenshotSha256": "32f0aeb90f77fed87bf48976ffff3e23d8bfd83874804e08c40a2d1bbd5c87b3"
+            },
+            {
+              "placements": [
+                {
+                  "name": "List Filter Option",
+                  "bounds": {
+                    "x": 1152,
+                    "y": 200,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "mask": "circle()"
+                }
+              ],
+              "rasterSha256": "888b6ee1dcaa5d5a15604d99b9a1a8c839dbadba0aac9b0eb5b4ff0795a04a77",
+              "pixels": [
+                {
+                  "name": "List Filter Option",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                }
+              ],
+              "screenshotSha256": "6a916c903e16f870b888fc82a204c2c84d0536c6c17e0be20b1ca45b079c2872"
+            },
+            {
+              "placements": [
+                {
+                  "name": "Detail Metadata 1",
+                  "bounds": {
+                    "x": 770.5,
+                    "y": 130,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "mask": "circle()"
+                },
+                {
+                  "name": "Detail Metadata 2",
+                  "bounds": {
+                    "x": 779.5,
+                    "y": 183,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "mask": "circle()"
+                }
+              ],
+              "rasterSha256": "888b6ee1dcaa5d5a15604d99b9a1a8c839dbadba0aac9b0eb5b4ff0795a04a77",
+              "pixels": [
+                {
+                  "name": "Detail Metadata 1",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                },
+                {
+                  "name": "Detail Metadata 2",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                }
+              ],
+              "screenshotSha256": "2984fd4d3e6efcf952ed40622572138ea7a572a68dd0a42926e4384e5d8d618d"
+            },
+            {
+              "placements": [
+                {
+                  "name": "Form Dropdown Option",
+                  "bounds": {
+                    "x": 1152,
+                    "y": 178,
+                    "width": 16,
+                    "height": 16
+                  },
+                  "mask": "circle()"
+                }
+              ],
+              "rasterSha256": "888b6ee1dcaa5d5a15604d99b9a1a8c839dbadba0aac9b0eb5b4ff0795a04a77",
+              "pixels": [
+                {
+                  "name": "Form Dropdown Option",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                }
+              ],
+              "screenshotSha256": "0958f3aef6a0c16d0b2187a68ce31c1feb34fb6ad1f310dc2fa8455f2cabfca0"
+            },
+            {
+              "placements": [
+                {
+                  "name": "Grid Empty View",
+                  "bounds": {
+                    "x": 692,
+                    "y": 143,
+                    "width": 128,
+                    "height": 128
+                  },
+                  "mask": "circle()"
+                }
+              ],
+              "rasterSha256": "888b6ee1dcaa5d5a15604d99b9a1a8c839dbadba0aac9b0eb5b4ff0795a04a77",
+              "pixels": [
+                {
+                  "name": "Grid Empty View",
+                  "changedSamples": 9,
+                  "sampledPoints": 9
+                }
+              ],
+              "screenshotSha256": "6177c45bd0fa2dd614441069380eac2c7da4c59c1b4e8d68baf47678e019d1b8"
+            }
+          ],
+          "siblingNoNativeArtwork": true,
+          "siblingFallbackSha256": "a23a15b025f4cd553616a11c809d5c1e9765e154d59d86eac2332a9e205a6f87",
+          "externalRequests": []
+        }
+      ],
+      "log": "350e2fe82693c09c65323a5b95d94e3f8cabc63a636c757c769584b615e1488e",
+      "callbacks": {
+        "live.mjs": "ca54991256d7aa9b5e09d915055a581251f097fed00687f35c92c75c7ac20f4a",
+        "scenes.mjs": "0c362e081a0fc462600c7481238bf8c03ebbe2dba803ccc3ca276784e8303f56",
+        "isolate.mjs": "da0837fe9f7bfbbd852cd68c6c1259bbb4fb9046b2ffe646c70d9d492b934618"
+      },
+      "diagnostics": [],
+      "exits": 1,
+      "profileRemoved": true
+    }
+  },
+  "cleanup": {
+    "installations": [
+      {
+        "label": "default-file",
+        "fullCheck": true,
+        "at": "2026-12-21T10:36:49+08:00",
+        "idle": true,
+        "removed": true,
+        "appAbsent": true,
+        "handlersUnchanged": true
+      },
+      {
+        "label": "default-file",
+        "fullCheck": false,
+        "at": "2026-12-21T10:19:22+08:00",
+        "idle": true,
+        "removed": true,
+        "appAbsent": true,
+        "handlersUnchanged": true
+      },
+      {
+        "label": "default-file",
+        "fullCheck": false,
+        "at": "2026-12-21T10:27:38+08:00",
+        "idle": true,
+        "removed": true,
+        "appAbsent": true,
+        "handlersUnchanged": true
+      },
+      {
+        "label": "file-icons",
+        "fullCheck": true,
+        "at": "2026-12-21T10:06:49+08:00",
+        "idle": true,
+        "removed": true,
+        "appAbsent": true,
+        "handlersUnchanged": true
+      },
+      {
+        "label": "foreground-apps",
+        "fullCheck": false,
+        "at": "2026-12-21T10:32:07+08:00",
+        "idle": true,
+        "removed": true,
+        "appAbsent": true,
+        "handlersUnchanged": true
+      },
+      {
+        "label": "foreground-apps",
+        "fullCheck": true,
+        "at": "2026-12-21T10:41:14+08:00",
+        "idle": true,
+        "removed": true,
+        "appAbsent": true,
+        "handlersUnchanged": true
+      },
+      {
+        "label": "native-menu",
+        "fullCheck": true,
+        "at": "2026-12-21T10:02:22+08:00",
+        "idle": true,
+        "removed": true,
+        "appAbsent": true,
+        "handlersUnchanged": true
+      },
+      {
+        "label": "raster-images",
+        "fullCheck": true,
+        "at": "2026-12-21T10:11:24+08:00",
+        "idle": true,
+        "removed": true,
+        "appAbsent": true,
+        "handlersUnchanged": true
+      },
+      {
+        "label": "source-images",
+        "fullCheck": true,
+        "at": "2026-12-21T10:15:52+08:00",
+        "idle": true,
+        "removed": true,
+        "appAbsent": true,
+        "handlersUnchanged": true
+      },
+      {
+        "label": "source-images",
+        "fullCheck": false,
+        "at": "2026-12-21T09:51:41+08:00",
+        "idle": true,
+        "removed": true,
+        "appAbsent": true,
+        "handlersUnchanged": true
+      }
+    ],
+    "viewerRuns": [
+      {
+        "preparation": true,
+        "bundles": 2,
+        "unregistered": 0,
+        "removed": true
+      },
+      {
+        "preparation": true,
+        "bundles": 0,
+        "unregistered": 1,
+        "removed": true
+      },
+      {
+        "preparation": true,
+        "bundles": 1,
+        "unregistered": 1,
+        "removed": true
+      },
+      {
+        "preparation": true,
+        "bundles": 0,
+        "unregistered": 1,
+        "removed": true
+      },
+      {
+        "preparation": true,
+        "bundles": 0,
+        "unregistered": 1,
+        "removed": true
+      },
+      {
+        "preparation": false,
+        "bundles": 1,
+        "unregistered": 1,
+        "removed": true
+      },
+      {
+        "preparation": false,
+        "bundles": 0,
+        "unregistered": 1,
+        "removed": true
+      },
+      {
+        "preparation": false,
+        "bundles": 1,
+        "unregistered": 1,
+        "removed": true
+      },
+      {
+        "preparation": false,
+        "bundles": 2,
+        "unregistered": 0,
+        "removed": true
+      },
+      {
+        "preparation": false,
+        "bundles": 2,
+        "unregistered": 0,
+        "removed": true
+      }
+    ],
+    "buildsRemoved": 2,
+    "temporaryProfilesRemoved": true,
+    "appCopiesAbsent": true,
+    "cleanupBy": "Verified process exit and idle paths, followed by removal and absence checks"
+  },
+  "startupAndFocusRetries": [
+    {
+      "case": "default-file",
+      "result": "Command startup timed out before dispatch on the fresh copy.",
+      "log": "9d1b2a874eb727b557430dffd8324b7edf9a07d499d4d36d8d23bc371fe7184c",
+      "exit": 1,
+      "retired": true,
+      "preflight": false
+    },
+    {
+      "case": "foreground-apps",
+      "result": "The two viewers opened but the final focus handoff timed out.",
+      "log": "99471ebed161ca8af4cdbd24b4d2536bd031bc4aab1f19e85d31ca399c685a3c",
+      "exit": 1,
+      "retired": true,
+      "preflight": true
+    }
+  ],
+  "gallery": {
+    "sha256": "807c7a7f448daae22f64d432ec010392d6580fe4811599ffe8087f2d2dd49fb0",
+    "launcher": 37,
+    "receivers": 5
+  }
+}
