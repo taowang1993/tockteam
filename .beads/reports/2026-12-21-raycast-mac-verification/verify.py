@@ -42,7 +42,7 @@ def cleanup(items):
 
 pinned(PREVIOUS / "verify.py", "88a20abadacbaf5e6e0eb411f99f41266cd3ba77b6e3eed37a51d3d56fe1a7c6")
 git_files = runpy.run_path(str(PREVIOUS / "verify.py"))["git_files"]
-data = json.loads(pinned(HERE / "results.json", "5eac6737cb7ba7fe43966fb50bf785707bd17a18409d1efcc6be8cb3ca8b8058"))
+data = json.loads(pinned(HERE / "results.json", "187598df1ce32d9391446fe3fcbb2e7c9e05a058e3718fdf94283f902f6f3d4b"))
 suite = data["source"]
 rev = suite["revision"]
 require(rev == "c94d30f927eaffe1bf1dd2737ada0bcc3d9ee7b0", "source")
@@ -156,31 +156,39 @@ for item in sessions:
     print(item["revision"][:8], count, "cycles with one worker and verified cleanup.")
 
 
-extended = measure["extended"]
-limit = 1040
-require(extended["theme"] == "dark" and extended["diagnostics"] == browser["diagnostics"], "browser setup")
-require(extended["errors"] == [] and extended["workers"] == 0, "browser shutdown")
-require(extended["events"] == {"toastApplied": limit, "toastAction": limit, "toastDismiss": limit}, "callback counts")
-final = extended["summary"]
-require(final["i"] == final["left"] == limit and final["attempts"] == limit * 4 and final["worker"] == 1,
-        "keyboard attempts")
-require(final["counts"] == {"toastPrimary": limit // 2, "toastSecondary": limit // 2, "toastRequests": limit},
-        "action balance")
-require(sorted((c["primary"], c["tabOnAction"], c["tabOnDismiss"], c["destination"], c["cycles"])
-               for c in extended["combinations"]) ==
-        sorted((p, a, not a, "Back to Search" if a else "Actions", limit // 4)
-               for p in (True, False) for a in (True, False)), "keyboard destinations")
-long_samples = extended["samples"]
-require([x["i"] for x in long_samples] == [0, 1, *range(8, limit + 1, 8), "disposed"], "sample coverage")
-require(all([x[k] for k in ("documents", "attached", "nodes", "jsEventListeners")] ==
-            [4, 165, 640, 195] for x in long_samples[2:-1]), "sample stability")
-require(long_samples[-1]["attached"] < long_samples[-2]["attached"], "renderer removal")
-paths = [k for k in extended["inputs"] if k not in ("scripts/session-toast-browser-probe.mjs", "dist/launcher.css")]
-for name, blob in git_files(ROOT, rev, paths):
-    require(sha(blob) == extended["inputs"][name], name)
-require(extended["inputs"]["scripts/fixtures/raycast-keyboard-session/session.js"] == extended["command"], "command")
-cleanup([extended["cleanup"]])
-print("Chromium verified", limit, "cycles and", final["attempts"], "activation attempts.")
+probe = "scripts/session-toast-browser-probe.mjs"
+dark = measure["extended"]
+light = measure["alternate"]
+require({k for k, v in dark["inputs"].items() if light["inputs"].get(k) != v} == {probe}, "paired inputs")
+require(light["inputs"][probe] == "98a811d9b0cd30feae848d0f6b32a487fdc651b008247cde93694e666ca4043c",
+        "alternate key driver")
+require(light["keyOrder"] == {"primary": ["Space", "Enter"], "secondary": ["Enter", "Space"],
+                              "dismiss": "reverse"}, "activation order")
+require(light["geometry"] == [1512, 949, 2, "light", None, None], "light theme geometry")
+for extended, theme, limit in [(dark, "dark", 1040), (light, "light", 352)]:
+    require(extended["theme"] == theme and extended["diagnostics"] == browser["diagnostics"], "browser setup")
+    require(extended["errors"] == [] and extended["workers"] == 0, "browser shutdown")
+    require(extended["events"] == {"toastApplied": limit, "toastAction": limit, "toastDismiss": limit}, "callback counts")
+    final = extended["summary"]
+    require(final["i"] == final["left"] == limit and final["attempts"] == limit * 4 and final["worker"] == 1,
+            "keyboard attempts")
+    require(final["counts"] == {"toastPrimary": limit // 2, "toastSecondary": limit // 2, "toastRequests": limit},
+            "action balance")
+    require(sorted((c["primary"], c["tabOnAction"], c["tabOnDismiss"], c["destination"], c["cycles"])
+                   for c in extended["combinations"]) ==
+            sorted((p, a, not a, "Back to Search" if a else "Actions", limit // 4)
+                   for p in (True, False) for a in (True, False)), "keyboard destinations")
+    long_samples = extended["samples"]
+    require([x["i"] for x in long_samples] == [0, 1, *range(8, limit + 1, 8), "disposed"], "sample coverage")
+    require(all([x[k] for k in ("documents", "attached", "nodes", "jsEventListeners")] ==
+                [4, 165, 640, 195] for x in long_samples[2:-1]), "sample stability")
+    require(long_samples[-1]["attached"] < long_samples[-2]["attached"], "renderer removal")
+    paths = [k for k in extended["inputs"] if k not in ("scripts/session-toast-browser-probe.mjs", "dist/launcher.css")]
+    for name, blob in git_files(ROOT, rev, paths):
+        require(sha(blob) == extended["inputs"][name], name)
+    require(extended["inputs"]["scripts/fixtures/raycast-keyboard-session/session.js"] == extended["command"], "command")
+    cleanup([extended["cleanup"]])
+    print("Chromium verified", limit, "cycles and", final["attempts"], "activation attempts in", theme, "mode.")
 
 
 # Check the original list and the subsequent receipts without counting simulated input as a human result.
@@ -268,7 +276,7 @@ def inspect_logs(folder, through):
 
 
 completion = data["cleanup"]
-require((completion["directories"], completion["commands"]) == (115, 865), "checked run count")
+require((completion["directories"], completion["commands"]) == (117, 886), "checked run count")
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--logs", type=Path, help="Original private verification directory on the test Mac")
 args = parser.parse_args()
@@ -276,6 +284,6 @@ if args.logs is not None:
     audit, seen = inspect_logs(args.logs.resolve(strict=True), data["checked"])
     require(audit == completion, "original evidence digest")
     require(all(r["log"] in seen for batch in groups.values() for r in batch.values()), "source logs")
-    require(all(r["log"] in seen for r in [browser, extended, *sessions]), "notification logs")
+    require(all(r["log"] in seen for r in [browser, dark, light, *sessions]), "notification logs")
     require(all(r[k] in seen for r in stage["builds"] for k in ("stage", "refresh", "selection")), "build logs")
     print("Verified", audit["commands"], "command logs and", audit["directories"], "retired directories.")

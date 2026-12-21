@@ -60,6 +60,8 @@ The test library retained parsed SVG documents after CSS selector queries. A sep
 
 In a separate extended Chromium run, the same worker handled 1,040 notifications, including 520 **Record Primary** and 520 **Record Secondary** actions. The driver pressed each action and dismissal key twice while the first reply was pending. All 4,160 activation attempts produced exactly 1,040 actions and 1,040 dismissals. The driver tabbed away during 520 actions and 520 dismissals. Every reply respected the current focus. All 130 samples taken every eight cycles had four documents, 165 attached elements, 640 nodes and 195 listeners. The browser reported no page errors, logged the existing warning about the `frame-ancestors` page metadata, and left no command worker running.
 
+A separate light theme check paired different keys. In each of 352 cycles the driver pressed Space followed by Return for **Record Primary**, or Return followed by Space for **Record Secondary**. It reversed the pair for **Dismiss**. It sent the second key while the first reply was still pending. The 1,408 attempts produced 176 primary actions, 176 secondary actions and 352 dismissals. Each completed once, including when the driver moved focus away. The 44 samples taken every eight cycles matched the document, element, node and listener counts in the dark theme.
+
 These runs check behavior over time. Their cycles are separate from the 8,143 source passes. The simulated document retained focus on disabled buttons even before the fix. Only the browser reproduced that aspect of the original defect.
 
 ## Release Status
@@ -113,4 +115,4 @@ python3 -IB .beads/reports/2026-12-21-raycast-reconciliation/verify.py
 python3 -IB .beads/reports/2026-12-21-raycast-mac-verification/verify.py
 ```
 
-The verifiers check saved results and Git inputs. They do not rerun the source suites or regenerate the stages. The Mac verifier also accepts `--logs` followed by the original private verification directory. It checks the digests of all 865 command logs through the report cutoff, matches each process start with its exit and checks that all 115 temporary directories were removed. These counts include setup, failed reproduction attempts, the tests that exposed each bug and the expected release refusals. They are separate from the count of passing tests. Raw logs remain outside Git.
+The verifiers check saved results and Git inputs. They do not rerun the source suites or regenerate the stages. The Mac verifier also accepts `--logs` followed by the original private verification directory. It checks the digests of all 886 command logs through the report cutoff, matches each process start with its exit and checks that all 117 temporary directories were removed. These counts include setup, failed reproduction attempts, the tests that exposed each bug and the expected release refusals. They are separate from the count of passing tests. Raw logs remain outside Git.

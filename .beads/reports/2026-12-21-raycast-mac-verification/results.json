@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-21T16:56:07+08:00",
+  "checked": "2026-12-21T17:04:55+08:00",
   "source": {
     "revision": "c94d30f927eaffe1bf1dd2737ada0bcc3d9ee7b0",
     "earlier": "629012b07c7f4d3593c8bcc32e55a9fde8f3c5b7",
@@ -3573,6 +3573,525 @@
         "idle": true,
         "removed": true
       }
+    },
+    "alternate": {
+      "inputs": {
+        "src/user-raycast-renderer.ts": "9a781434e32b110f2a542149a6df46abfcfdbae6f06a91d07ee7ef4946b65dc1",
+        "src/user-raycast-toast-renderer.ts": "039b5f519c8a886c61c38113632756aa3668224494f30ba271db57846558c2e8",
+        "scripts/fixtures/raycast-keyboard-session/session.js": "3a9280f0b99d23d3d96300d09ec72c498cc726bc2227d244264b25438c35183c",
+        "scripts/capture-tocktutor.mjs": "c5f3af0017c9c79449026175bd47d8874cceef0545eb35b8fbf0dabc74a437a0",
+        "scripts/user-raycast-search-dropdown-proof.mjs": "3183cfc534c41ab0851a0be430c36663c06087f0838b913bd9df2357f1b90d40",
+        "tests/fixtures/user-raycast-command-owner.ts": "4b8d2db52f1bc25d7c3b1c8bd2b320e36f38d5b96168ac197f1bcd97675d7056",
+        "dist/launcher.css": "27263bef4fec45837f50f4060847d5d0c55fa757f536f86d36def27e70663364",
+        "src/launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+        "scripts/session-toast-browser-probe.mjs": "98a811d9b0cd30feae848d0f6b32a487fdc651b008247cde93694e666ca4043c"
+      },
+      "command": "3a9280f0b99d23d3d96300d09ec72c498cc726bc2227d244264b25438c35183c",
+      "theme": "light",
+      "events": {
+        "toastApplied": 352,
+        "toastAction": 352,
+        "toastDismiss": 352
+      },
+      "workers": 0,
+      "errors": [],
+      "samples": [
+        {
+          "i": 0,
+          "attached": 165,
+          "nodes": 616,
+          "documents": 4,
+          "jsEventListeners": 182,
+          "usedSize": 2393228,
+          "embedderHeapUsedSize": 1387928
+        },
+        {
+          "i": 1,
+          "attached": 165,
+          "nodes": 633,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 3422044,
+          "embedderHeapUsedSize": 1651128
+        },
+        {
+          "i": 8,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 3844828,
+          "embedderHeapUsedSize": 1676344
+        },
+        {
+          "i": 16,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 3971380,
+          "embedderHeapUsedSize": 1687176
+        },
+        {
+          "i": 24,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4090904,
+          "embedderHeapUsedSize": 1695232
+        },
+        {
+          "i": 32,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4155280,
+          "embedderHeapUsedSize": 1702112
+        },
+        {
+          "i": 40,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4208560,
+          "embedderHeapUsedSize": 1709016
+        },
+        {
+          "i": 48,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4255424,
+          "embedderHeapUsedSize": 1717576
+        },
+        {
+          "i": 56,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4276916,
+          "embedderHeapUsedSize": 1723080
+        },
+        {
+          "i": 64,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4300016,
+          "embedderHeapUsedSize": 1729496
+        },
+        {
+          "i": 72,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4333968,
+          "embedderHeapUsedSize": 1737600
+        },
+        {
+          "i": 80,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4367376,
+          "embedderHeapUsedSize": 1739032
+        },
+        {
+          "i": 88,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4410960,
+          "embedderHeapUsedSize": 1743336
+        },
+        {
+          "i": 96,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4431684,
+          "embedderHeapUsedSize": 1737232
+        },
+        {
+          "i": 104,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4425552,
+          "embedderHeapUsedSize": 1744904
+        },
+        {
+          "i": 112,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4427088,
+          "embedderHeapUsedSize": 1724704
+        },
+        {
+          "i": 120,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4437724,
+          "embedderHeapUsedSize": 1748864
+        },
+        {
+          "i": 128,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4447564,
+          "embedderHeapUsedSize": 1753024
+        },
+        {
+          "i": 136,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4446912,
+          "embedderHeapUsedSize": 1754944
+        },
+        {
+          "i": 144,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4466380,
+          "embedderHeapUsedSize": 1761888
+        },
+        {
+          "i": 152,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4489352,
+          "embedderHeapUsedSize": 1758696
+        },
+        {
+          "i": 160,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4516516,
+          "embedderHeapUsedSize": 1758696
+        },
+        {
+          "i": 168,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4533224,
+          "embedderHeapUsedSize": 1759352
+        },
+        {
+          "i": 176,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4572452,
+          "embedderHeapUsedSize": 1758696
+        },
+        {
+          "i": 184,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4569188,
+          "embedderHeapUsedSize": 1758696
+        },
+        {
+          "i": 192,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4570804,
+          "embedderHeapUsedSize": 1762344
+        },
+        {
+          "i": 200,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4574612,
+          "embedderHeapUsedSize": 1756472
+        },
+        {
+          "i": 208,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4580296,
+          "embedderHeapUsedSize": 1734352
+        },
+        {
+          "i": 216,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4583784,
+          "embedderHeapUsedSize": 1756472
+        },
+        {
+          "i": 224,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4600776,
+          "embedderHeapUsedSize": 1762360
+        },
+        {
+          "i": 232,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4601884,
+          "embedderHeapUsedSize": 1756568
+        },
+        {
+          "i": 240,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4599800,
+          "embedderHeapUsedSize": 1738360
+        },
+        {
+          "i": 248,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4602988,
+          "embedderHeapUsedSize": 1757392
+        },
+        {
+          "i": 256,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4547756,
+          "embedderHeapUsedSize": 1740496
+        },
+        {
+          "i": 264,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4550688,
+          "embedderHeapUsedSize": 1757392
+        },
+        {
+          "i": 272,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4552068,
+          "embedderHeapUsedSize": 1757592
+        },
+        {
+          "i": 280,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4553756,
+          "embedderHeapUsedSize": 1758712
+        },
+        {
+          "i": 288,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4517716,
+          "embedderHeapUsedSize": 1758712
+        },
+        {
+          "i": 296,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4562732,
+          "embedderHeapUsedSize": 1757400
+        },
+        {
+          "i": 304,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4563308,
+          "embedderHeapUsedSize": 1762360
+        },
+        {
+          "i": 312,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4565360,
+          "embedderHeapUsedSize": 1734352
+        },
+        {
+          "i": 320,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4562040,
+          "embedderHeapUsedSize": 1758712
+        },
+        {
+          "i": 328,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4563832,
+          "embedderHeapUsedSize": 1734352
+        },
+        {
+          "i": 336,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4568736,
+          "embedderHeapUsedSize": 1757592
+        },
+        {
+          "i": 344,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4575584,
+          "embedderHeapUsedSize": 1756472
+        },
+        {
+          "i": 352,
+          "attached": 165,
+          "nodes": 640,
+          "documents": 4,
+          "jsEventListeners": 195,
+          "usedSize": 4575772,
+          "embedderHeapUsedSize": 1756568
+        },
+        {
+          "i": "disposed",
+          "attached": 12,
+          "nodes": 624,
+          "documents": 4,
+          "jsEventListeners": 174,
+          "usedSize": 4539900,
+          "embedderHeapUsedSize": 1512560
+        }
+      ],
+      "summary": {
+        "i": 352,
+        "counts": {
+          "toastPrimary": 176,
+          "toastSecondary": 176,
+          "toastRequests": 352
+        },
+        "left": 352,
+        "attempts": 1408,
+        "worker": 1,
+        "ms": 408076
+      },
+      "diagnostics": [
+        "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+      ],
+      "combinations": [
+        {
+          "primary": true,
+          "tabOnAction": true,
+          "tabOnDismiss": false,
+          "destination": "Back to Search",
+          "cycles": 88
+        },
+        {
+          "primary": false,
+          "tabOnAction": false,
+          "tabOnDismiss": true,
+          "destination": "Actions",
+          "cycles": 88
+        },
+        {
+          "primary": true,
+          "tabOnAction": false,
+          "tabOnDismiss": true,
+          "destination": "Actions",
+          "cycles": 88
+        },
+        {
+          "primary": false,
+          "tabOnAction": true,
+          "tabOnDismiss": false,
+          "destination": "Back to Search",
+          "cycles": 88
+        }
+      ],
+      "control": "e5be7832f17e5938d1cb897d89c888f5b4e05ba973f6ee73091d34e66a0c3439",
+      "log": "13a5d0d0227399f37b480765f2c47206598f44781623988f476b03f070fd7b73",
+      "status": "2db5eaaad68071e5cb5e70019f336d8775e98311a03c0d85eabdf0ea70fe962e",
+      "cleanup": {
+        "at": "2026-12-21T17:04:50+08:00",
+        "idle": true,
+        "removed": true
+      },
+      "geometry": [
+        1512,
+        949,
+        2,
+        "light",
+        null,
+        null
+      ],
+      "keyOrder": {
+        "primary": [
+          "Space",
+          "Enter"
+        ],
+        "secondary": [
+          "Enter",
+          "Space"
+        ],
+        "dismiss": "reverse"
+      }
     }
   },
   "sessions": [
@@ -3672,8 +4191,8 @@
     }
   },
   "cleanup": {
-    "directories": 115,
-    "commands": 865,
-    "sha256": "4fc5ee91647e0a80cba213cceb4279ebfe243cf06d816d441c622f6b24ff7d83"
+    "directories": 117,
+    "commands": 886,
+    "sha256": "4bc199e1842b0c734de2886f69394da2ec765e34326bbd1dba12a2ea7529b6ac"
   }
 }
