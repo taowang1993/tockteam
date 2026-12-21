@@ -1,0 +1,838 @@
+{
+  "reviewedCommit": "278900c3993d39806b74dfc3f7ddf33b698a0725",
+  "date": "2026-12-21",
+  "countingRule": "Planning inventory. Count each named outcome once, even when it serves several items. The tracker records items. It has no official total for individual tests.",
+  "originalItems": [
+    {
+      "id": "tockteam-qwzg.6.6",
+      "title": "Investigate the Linear Automatic Cleanup Warning Offline",
+      "before": "blocked",
+      "after": "blocked",
+      "checkIds": [
+        "X01"
+      ]
+    },
+    {
+      "id": "tockteam-qwzg.7",
+      "title": "Publish measured compatibility and installed-release evidence",
+      "before": "in_progress",
+      "after": "in_progress",
+      "checkIds": [
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "X02",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "I05",
+        "I06",
+        "I07",
+        "I08",
+        "I09",
+        "I10",
+        "I11",
+        "I12",
+        "I13",
+        "I14",
+        "I15",
+        "I16",
+        "I17",
+        "I18",
+        "I19",
+        "I20",
+        "I21",
+        "I22",
+        "I23",
+        "I24",
+        "I25",
+        "I26",
+        "I27"
+      ]
+    },
+    {
+      "id": "tockteam-qwzg.8.2",
+      "title": "Complete the Shared SDK Data, Feedback and Environment Contract",
+      "before": "in_progress",
+      "after": "closed",
+      "checkIds": [],
+      "closure": {
+        "closedAt": "2026-12-21T01:26:50Z",
+        "reason": "Verified all 27 direct subchecks. The 50 named cases for clauses 59–77 cover SDK data, preferences, feedback and environment. Signed runs covered restart and isolation, updates and expiry, both preference editors and both notification actions with clean shutdown. See 89b093c7, 3947369c and 6428c4e0. This closes the API behavior only. Physical notification keys, spoken feedback and focus after dismissal remain explicitly required by .7, per the .8.2.12 disposition.",
+        "closedChildren": [
+          "8.2.1",
+          "8.2.2",
+          "8.2.3",
+          "8.2.4",
+          "8.2.5",
+          "8.2.6",
+          "8.2.7",
+          "8.2.8",
+          "8.2.9",
+          "8.2.10",
+          "8.2.11",
+          "8.2.12",
+          "8.2.13",
+          "8.2.14",
+          "8.2.15",
+          "8.2.16",
+          "8.2.17",
+          "8.2.18",
+          "8.2.19",
+          "8.2.20",
+          "8.2.21",
+          "8.2.22",
+          "8.2.23",
+          "8.2.24",
+          "8.2.25",
+          "8.2.26",
+          "8.2.27"
+        ],
+        "ledgerIndices": [
+          59,
+          77
+        ],
+        "distinctTestTitles": 50,
+        "citedFilesUnchanged": 39,
+        "references": 85
+      }
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6",
+      "title": "Edit and Submit Typed Date Fields",
+      "before": "in_progress",
+      "after": "closed",
+      "checkIds": [],
+      "closure": {
+        "closedAt": "2026-12-21T01:26:51Z",
+        "reason": "All seven date subchecks closed. Signed Date and DateTime tests cover typed values, accepted saves, bounds, expressions and All Day. The native picker opened and one Escape preserved the value and numeric-field focus (89b093c7). Calendar navigation announced December 21 while keeping December 20 selected. Escape returned to Form Date without a change or submit (6428c4e0). 419 zones checked in e376941e. Coordinated release verification stays with .7.",
+        "closedChildren": [
+          "8.3.6.1",
+          "8.3.6.2",
+          "8.3.6.3",
+          "8.3.6.4",
+          "8.3.6.5",
+          "8.3.6.6",
+          "8.3.6.7"
+        ],
+        "ledgerIndices": [
+          28,
+          30
+        ],
+        "distinctTestTitles": 5,
+        "citedFilesUnchanged": 8,
+        "references": 11
+      }
+    },
+    {
+      "id": "tockteam-qwzg.8.4",
+      "title": "Reconcile Remaining Tinycast Coverage and Source Ownership",
+      "before": "in_progress",
+      "after": "in_progress",
+      "checkIds": [
+        "A04",
+        "A05",
+        "R05"
+      ]
+    },
+    {
+      "id": "tockteam-qwzg.8.5",
+      "title": "Conduct Raycast Compatibility to Verified Completion",
+      "before": "in_progress",
+      "after": "in_progress",
+      "checkIds": [
+        "R06"
+      ]
+    },
+    {
+      "id": "tockteam-qwzg.8.9",
+      "title": "Complete Action Convenience Behaviors and Acknowledged Native Effects",
+      "before": "in_progress",
+      "after": "in_progress",
+      "checkIds": [
+        "A02",
+        "A03"
+      ]
+    },
+    {
+      "id": "tockteam-qwzg.8.13.9",
+      "title": "Run Installed Commands From Main Launcher Search",
+      "before": "in_progress",
+      "after": "in_progress",
+      "checkIds": [
+        "H01",
+        "H02"
+      ]
+    },
+    {
+      "id": "tockteam-qwzg.8.14.2",
+      "title": "Own Mac Menu Alternates and Typed Actions in Desktop",
+      "before": "in_progress",
+      "after": "in_progress",
+      "checkIds": [
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "A01"
+      ]
+    },
+    {
+      "id": "tockteam-qwzg.8.33",
+      "title": "Complete Owned Selected-Text Reads",
+      "before": "in_progress",
+      "after": "in_progress",
+      "checkIds": [
+        "R06"
+      ]
+    },
+    {
+      "id": "tockteam-qwzg.8.34",
+      "title": "Complete Owned Finder Selection Reads",
+      "before": "in_progress",
+      "after": "in_progress",
+      "checkIds": [
+        "R06"
+      ]
+    },
+    {
+      "id": "tockteam-qwzg.8.35",
+      "title": "Complete Owned Clipboard Paste",
+      "before": "in_progress",
+      "after": "in_progress",
+      "checkIds": [
+        "R06"
+      ]
+    },
+    {
+      "id": "tockteam-qwzg.10.4.5",
+      "title": "Verify Command Shortcuts on the Guarded Desktop",
+      "before": "in_progress",
+      "after": "in_progress",
+      "checkIds": [
+        "H12",
+        "H13",
+        "H14",
+        "H15",
+        "H16",
+        "H17",
+        "A01"
+      ]
+    }
+  ],
+  "countByParticipation": {
+    "physical keys or speech": 11,
+    "controlled physical run pending tool": 6,
+    "agent with prepared test environment": 5,
+    "blocked on historical evidence": 1,
+    "conditional provider approval": 1,
+    "release verification": 6,
+    "controlled command matrix": 15,
+    "platform installation matrix": 27
+  },
+  "checks": [
+    {
+      "id": "H01",
+      "item": "tockteam-qwzg.8.13.9",
+      "participation": "physical keys or speech",
+      "outcome": "Compose and convert Japanese text in ordinary launcher search. Return accepts the conversion without running a command early.",
+      "flow": "Launcher Search"
+    },
+    {
+      "id": "H02",
+      "item": "tockteam-qwzg.8.13.9",
+      "participation": "physical keys or speech",
+      "outcome": "After a physical Down Arrow, hear VoiceOver name Packaged Fallback View.",
+      "flow": "Launcher Search"
+    },
+    {
+      "id": "H03",
+      "item": "tockteam-qwzg.8.14.2",
+      "participation": "physical keys or speech",
+      "outcome": "⌘K runs Standard Action once.",
+      "flow": "Mac Menu Actions"
+    },
+    {
+      "id": "H04",
+      "item": "tockteam-qwzg.8.14.2",
+      "participation": "physical keys or speech",
+      "outcome": "⌥⌘K runs Option Action once.",
+      "flow": "Mac Menu Actions"
+    },
+    {
+      "id": "H05",
+      "item": "tockteam-qwzg.8.14.2",
+      "participation": "physical keys or speech",
+      "outcome": "⌃⇧J runs Another Action once.",
+      "flow": "Mac Menu Actions"
+    },
+    {
+      "id": "H06",
+      "item": "tockteam-qwzg.8.14.2",
+      "participation": "physical keys or speech",
+      "outcome": "⌃⌘M runs More Actions → Nested Action once.",
+      "flow": "Mac Menu Actions"
+    },
+    {
+      "id": "H07",
+      "item": "tockteam-qwzg.8.14.2",
+      "participation": "physical keys or speech",
+      "outcome": "VoiceOver names the refreshed icon-only menu and its nested items as focus moves.",
+      "flow": "Mac Menu Actions"
+    },
+    {
+      "id": "H08",
+      "item": "tockteam-qwzg.7",
+      "participation": "physical keys or speech",
+      "outcome": "Hear VoiceOver announce Session Toast.",
+      "flow": "Session Toast"
+    },
+    {
+      "id": "H09",
+      "item": "tockteam-qwzg.7",
+      "participation": "physical keys or speech",
+      "outcome": "Use the keyboard to run Record Primary once.",
+      "flow": "Session Toast"
+    },
+    {
+      "id": "H10",
+      "item": "tockteam-qwzg.7",
+      "participation": "physical keys or speech",
+      "outcome": "Use the keyboard to run Record Secondary once.",
+      "flow": "Session Toast"
+    },
+    {
+      "id": "H11",
+      "item": "tockteam-qwzg.7",
+      "participation": "physical keys or speech",
+      "outcome": "Use Dismiss by keyboard and verify command focus returns.",
+      "flow": "Session Toast"
+    },
+    {
+      "id": "H12",
+      "item": "tockteam-qwzg.10.4.5",
+      "participation": "controlled physical run pending tool",
+      "outcome": "Reproduce a shortcut conflict and recover registration after the other app releases it.",
+      "flow": "Mac Command Shortcuts"
+    },
+    {
+      "id": "H13",
+      "item": "tockteam-qwzg.10.4.5",
+      "participation": "controlled physical run pending tool",
+      "outcome": "Check Shortcut View focuses an empty Test Passphrase. Esc and reload clear drafts before one successful submission.",
+      "flow": "Mac Command Shortcuts"
+    },
+    {
+      "id": "H14",
+      "item": "tockteam-qwzg.10.4.5",
+      "participation": "controlled physical run pending tool",
+      "outcome": "The silent shortcut produces one result per physical tap.",
+      "flow": "Mac Command Shortcuts"
+    },
+    {
+      "id": "H15",
+      "item": "tockteam-qwzg.10.4.5",
+      "participation": "controlled physical run pending tool",
+      "outcome": "The original menu still handles its item after an independent silent command.",
+      "flow": "Mac Command Shortcuts"
+    },
+    {
+      "id": "H16",
+      "item": "tockteam-qwzg.10.4.5",
+      "participation": "controlled physical run pending tool",
+      "outcome": "Capture the exact Command Could Not Run notification banner during the deliberate failure.",
+      "flow": "Mac Command Shortcuts"
+    },
+    {
+      "id": "H17",
+      "item": "tockteam-qwzg.10.4.5",
+      "participation": "controlled physical run pending tool",
+      "outcome": "After the fallback warning closes, check Cancel focus through reactivation and the previous four-second loss of focus. Esc returns to search without a second attempt.",
+      "flow": "Mac Command Shortcuts"
+    },
+    {
+      "id": "A01",
+      "item": "tockteam-qwzg.8.14.2",
+      "participation": "agent with prepared test environment",
+      "outcome": "Measure live 64-item restoration using the same start and end points as the 735.324 ms observation."
+    },
+    {
+      "id": "A02",
+      "item": "tockteam-qwzg.8.9",
+      "participation": "agent with prepared test environment",
+      "outcome": "Confirm the default application receives a disposable file when the command does not name a viewer."
+    },
+    {
+      "id": "A03",
+      "item": "tockteam-qwzg.8.9",
+      "participation": "agent with prepared test environment",
+      "outcome": "Switch between controlled apps and verify captured foreground identity for a view, current identity for a menu and cancellation of obsolete requests."
+    },
+    {
+      "id": "A04",
+      "item": "tockteam-qwzg.8.4",
+      "participation": "agent with prepared test environment",
+      "outcome": "Verify installed asset, URL, data and file icon sources, light and dark variants and fallback behavior."
+    },
+    {
+      "id": "A05",
+      "item": "tockteam-qwzg.8.4",
+      "participation": "agent with prepared test environment",
+      "outcome": "Verify installed tints, masks and theme changes across lists, actions, metadata and pickers."
+    },
+    {
+      "id": "X01",
+      "item": "tockteam-qwzg.6.6",
+      "participation": "blocked on historical evidence",
+      "outcome": "Establish the cause of the September 30 Linear cleanup warning from original diagnostic evidence. A later login cannot recover the missing result."
+    },
+    {
+      "id": "X02",
+      "item": "tockteam-qwzg.7",
+      "participation": "conditional provider approval",
+      "outcome": "Resolve the provider prerequisite through an approved independent sign-in and cleanup check or retain the documented restriction on the compatibility claim. A fresh sign-in requires separate consent."
+    },
+    {
+      "id": "R01",
+      "item": "tockteam-qwzg.7",
+      "participation": "release verification",
+      "outcome": "Pass the full source suite and type checks on the release revision."
+    },
+    {
+      "id": "R02",
+      "item": "tockteam-qwzg.7",
+      "participation": "release verification",
+      "outcome": "Build and stage reproducible artifacts for the same revision."
+    },
+    {
+      "id": "R03",
+      "item": "tockteam-qwzg.7",
+      "participation": "release verification",
+      "outcome": "Verify the owned Desktop app and its process cleanup. The installed smoke test is counted in the platform records."
+    },
+    {
+      "id": "R04",
+      "item": "tockteam-qwzg.7",
+      "participation": "release verification",
+      "outcome": "Match notices, licensing, reference documentation, limits and unsupported reasons to the measured build."
+    },
+    {
+      "id": "R05",
+      "item": "tockteam-qwzg.8.4",
+      "participation": "release verification",
+      "outcome": "Reconcile all 37 groups and 131 clauses with source ownership and current evidence, retaining the three exclusions."
+    },
+    {
+      "id": "R06",
+      "item": "tockteam-qwzg.8.5",
+      "participation": "release verification",
+      "outcome": "Check that final source, installed, human and cleanup evidence supports the stated compatibility scope and record the decision."
+    },
+    {
+      "id": "C01",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "bundled",
+      "command": "can-i-use/index",
+      "digest": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858"
+    },
+    {
+      "id": "C02",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "bundled",
+      "command": "google-translate/translate",
+      "digest": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac"
+    },
+    {
+      "id": "C03",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "bundled",
+      "command": "kaomoji-search/index",
+      "digest": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f"
+    },
+    {
+      "id": "C04",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "reviewed",
+      "command": "google-chrome/search-tab",
+      "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e"
+    },
+    {
+      "id": "C05",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "reviewed",
+      "command": "google-translate/translate",
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741"
+    },
+    {
+      "id": "C06",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "reviewed",
+      "command": "kill-process/index",
+      "digest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f"
+    },
+    {
+      "id": "C07",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "reviewed",
+      "command": "visual-studio-code-recent-projects/index",
+      "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2"
+    },
+    {
+      "id": "C08",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "reviewed",
+      "command": "brew/services-menu",
+      "digest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba"
+    },
+    {
+      "id": "C09",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "reviewed",
+      "command": "color-picker/pick-color",
+      "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b"
+    },
+    {
+      "id": "C10",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "reviewed",
+      "command": "google-chrome/new-window",
+      "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e"
+    },
+    {
+      "id": "C11",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "reviewed",
+      "command": "google-translate/instant-translate-copy",
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741"
+    },
+    {
+      "id": "C12",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "reviewed",
+      "command": "notion/search-page",
+      "digest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4"
+    },
+    {
+      "id": "C13",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "reviewed",
+      "command": "slack/search",
+      "digest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01"
+    },
+    {
+      "id": "C14",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "reviewed",
+      "command": "spotify-player/nowPlayingMenuBar",
+      "digest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b"
+    },
+    {
+      "id": "C15",
+      "item": "tockteam-qwzg.7",
+      "participation": "controlled command matrix",
+      "outcome": "Verify boot, render, action and effect or the documented refusal.",
+      "namespace": "reviewed",
+      "command": "color-picker/menu-bar",
+      "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b"
+    },
+    {
+      "id": "I01",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "macOS",
+      "catalogId": "macOS:artifact-build"
+    },
+    {
+      "id": "I02",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "macOS",
+      "catalogId": "macOS:identity-and-resources"
+    },
+    {
+      "id": "I03",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "macOS",
+      "catalogId": "macOS:notices-and-bounded-vendor-scan"
+    },
+    {
+      "id": "I04",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "macOS",
+      "catalogId": "macOS:ad-hoc-signature"
+    },
+    {
+      "id": "I05",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "macOS",
+      "catalogId": "macOS:security-and-workbench"
+    },
+    {
+      "id": "I06",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "macOS",
+      "catalogId": "macOS:launcher-action"
+    },
+    {
+      "id": "I07",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "macOS",
+      "catalogId": "macOS:settings-session-compatibility"
+    },
+    {
+      "id": "I08",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "macOS",
+      "catalogId": "macOS:reinstall-settings"
+    },
+    {
+      "id": "I09",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "macOS",
+      "catalogId": "macOS:rollback"
+    },
+    {
+      "id": "I10",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "macOS",
+      "catalogId": "macOS:provider-catalog"
+    },
+    {
+      "id": "I11",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "macOS",
+      "catalogId": "macOS:permissions-and-cleanup"
+    },
+    {
+      "id": "I12",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "macOS",
+      "catalogId": "macOS:shortcut-second-instance"
+    },
+    {
+      "id": "I13",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Windows",
+      "catalogId": "Windows:portable-archive-install"
+    },
+    {
+      "id": "I14",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Windows",
+      "catalogId": "Windows:identity-resources-notices"
+    },
+    {
+      "id": "I15",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Windows",
+      "catalogId": "Windows:security-action-settings"
+    },
+    {
+      "id": "I16",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Windows",
+      "catalogId": "Windows:notices-and-bounded-vendor-scan"
+    },
+    {
+      "id": "I17",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Windows",
+      "catalogId": "Windows:control-panel-terminal-elevation"
+    },
+    {
+      "id": "I18",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Windows",
+      "catalogId": "Windows:reinstall-rollback-cleanup"
+    },
+    {
+      "id": "I19",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Windows",
+      "catalogId": "Windows:shortcut-second-instance-permissions"
+    },
+    {
+      "id": "I20",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Linux",
+      "catalogId": "Linux:deb-install"
+    },
+    {
+      "id": "I21",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Linux",
+      "catalogId": "Linux:appimage-install"
+    },
+    {
+      "id": "I22",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Linux",
+      "catalogId": "Linux:identity-resources-notices"
+    },
+    {
+      "id": "I23",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Linux",
+      "catalogId": "Linux:notices-and-bounded-vendor-scan"
+    },
+    {
+      "id": "I24",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Linux",
+      "catalogId": "Linux:security-action-settings"
+    },
+    {
+      "id": "I25",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Linux",
+      "catalogId": "Linux:file-search-custom-browser"
+    },
+    {
+      "id": "I26",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Linux",
+      "catalogId": "Linux:reinstall-rollback-cleanup"
+    },
+    {
+      "id": "I27",
+      "item": "tockteam-qwzg.7",
+      "participation": "platform installation matrix",
+      "outcome": "Refresh the required installation record on the release revision.",
+      "platform": "Linux",
+      "catalogId": "Linux:shortcut-second-instance-permissions"
+    }
+  ],
+  "historicalInputs": {
+    "controlledCommands": {
+      "path": ".beads/reports/2026-12-14-raycast-measured-commands/commands.json",
+      "commit": "7c220d4c444c59e64ec70937b5d25a796a69d3c8",
+      "sha256": "496abc60ad0354cdffc61b336b60ba3ef527cfa8f9f67a9e898981c90d4eb762"
+    },
+    "installations": {
+      "path": "scripts/ueli/installed-evidence-catalog.json",
+      "commit": "278900c3993d39806b74dfc3f7ddf33b698a0725",
+      "sha256": "8ef310076c916b7f352c173b61e9e7b3ecddfcc9ef34a40653ef00a254060c9b",
+      "evidenceRevision": "a6326d274358413e613c62854c424cabd37b1063"
+    }
+  },
+  "closureEvidence": {
+    "installedMacScenarios": 24,
+    "buildsCompared": [
+      "6c366038afed5f392c73f7b273d6006b42659d9d",
+      "89b093c78106d87325c799c0568cb594688b0f22",
+      "ef4e118111aa71aa24fd4c4e729c3b9ad9ae67ea"
+    ],
+    "timeZones": 419,
+    "dateChecks": 5509431,
+    "mismatches": 0
+  },
+  "summary": {
+    "previouslyOpen": 13,
+    "closed": 2,
+    "stillOpen": 11,
+    "targetedChecks": 22,
+    "releaseChecksAndReviews": 48,
+    "operatorChecks": 17,
+    "dependencies": 2
+  }
+}
