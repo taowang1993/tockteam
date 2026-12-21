@@ -387,15 +387,20 @@ test('bundled Kaomoji preferences open and save through the reviewed child', { t
     assert.deepEqual(errors, [], 'Opening a supported preferences form must keep the command running')
     assert.ok(predicate(), 'Preferences must finish opening or saving')
   }
-  const invoke = (title: string): void => {
+  const invoke = async (title: string): Promise<void> => {
     const projection = latest()
     const action = visit(projection.root!).find(node => node.type === 'raycast-action' && node.props.title === title)
     assert.ok(action?.props.actionEventId, `Missing action ${title}`)
+    const eventId = String(action.props.actionEventId)
     manager.send(owner, { extensionId: input.extensionId, sessionId: input.sessionId, generation: input.generation,
-      revision: projection.revision, eventId: String(action.props.actionEventId), kind: 'action' })
+      revision: projection.revision, eventId, kind: 'action' })
+    // The child can publish the form before the host releases the current action.
+    const outcome = () => messages.find(message => message.type === 'outcome' && message.eventId === eventId)
+    await waitFor(() => outcome() !== undefined)
+    assert.equal(outcome()?.succeeded, true, `${title} must succeed`)
   }
   await waitFor(() => visit(latest().root!).some(node => node.type === 'raycast-action' && node.props.title === 'Open Extension Preferences'))
-  invoke('Open Extension Preferences')
+  await invoke('Open Extension Preferences')
   await waitFor(() => latest().root!.props.preferenceSetup === true)
   const fields = visit(latest().root!).filter(node => node.type === 'raycast-form-dropdown')
   assert.deepEqual(fields.map(field => field.props.title), ['Display Mode', 'Primary Action'])
@@ -403,7 +408,7 @@ test('bundled Kaomoji preferences open and save through the reviewed child', { t
     manager.send(owner, { extensionId: input.extensionId, sessionId: input.sessionId, generation: input.generation,
       revision: latest().revision, eventId: String(field.props.fieldEventId), kind: 'fieldChanged', value })
   }
-  invoke('Save Preferences')
+  await invoke('Save Preferences')
   await waitFor(() => existsSync(paths.preferencesFile) && latest().root!.props.preferenceSetup === false)
   assert.deepEqual(loadKaomojiPreferenceState(paths.preferencesFile).values, { displayMode: 'grid', primaryAction: 'copy-to-clipboard' })
 })

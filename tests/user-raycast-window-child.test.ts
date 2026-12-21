@@ -117,7 +117,9 @@ test('a suspended caller resumes its view action after the close acknowledgement
   gate.resolve()
   await until(f, () => f.messages.some(message => message.type === 'patch' && JSON.stringify(message.root).includes('Suspended Continued')), 'Suspended caller continues after close')
   assert.equal(await (await import('node:fs/promises')).readFile(join(f.root, marker), 'utf8'), 'continued')
-  assert.ok(f.messages.some(message => message.type === 'outcome' && message.eventId === action.eventId && message.succeeded))
+  const outcome = () => f.messages.find(message => message.type === 'outcome' && message.eventId === action.eventId)
+  await until(f, () => outcome() !== undefined, 'The suspended action finishes after updating the view')
+  assert.equal(outcome()?.succeeded, true, 'The suspended action succeeds')
   assert.equal(f.manager.childPid !== undefined, true, 'The suspended view actor remains alive')
 })
 
