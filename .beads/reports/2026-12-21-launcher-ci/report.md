@@ -1,5 +1,7 @@
 # TockLauncher CI Verification
 
+**[All six CI jobs passed on December 21](https://github.com/taowang1993/tockteam/actions/runs/50826136758)** at `647dd3af88a5b05fb228f92de2c290d888465e03` on `codex/tocklauncher-installed-96b42ad5`. This was the first attempt at this commit. GitHub ran both previously failing tests and the selection cancellation test successfully on Linux and both Mac architectures.
+
 The [December 20 run](https://github.com/taowang1993/tockteam/actions/runs/50643842308) tested `8b79b645`. Four of six jobs passed. The [Linux x64 job](https://github.com/taowang1993/tockteam/actions/runs/50643842308/job/156269875811) reported one failure. The [macOS arm64 job](https://github.com/taowang1993/tockteam/actions/runs/50643842308/job/156269875855) reported two. Windows x64, macOS x64, Nix and the runtime check passed.
 
 ## Findings
@@ -31,11 +33,37 @@ The grouped run also covered the staged runtime, native menus and graph contrast
 
 The initial parallel run also hit a local setup problem. macOS rejected a 105-byte socket path created under the additional test folder. A shorter private directory resolved it without changing the file-picker test. The final run passed that case. All disposable test folders, build outputs and supervised processes were checked after teardown.
 
+## Hosted Verification
+
+The numbers below come from the final test summary in each core job. The jobs use overlapping suites and different platform selections. Earlier setup and portability tests are separate.
+
+| Job | Passed | Skipped | Failed |
+| --- | ---: | ---: | ---: |
+| [Linux x64](https://github.com/taowang1993/tockteam/actions/runs/50826136758/job/156861094475) | 7,521 | 139 | 0 |
+| [macOS arm64](https://github.com/taowang1993/tockteam/actions/runs/50826136758/job/156861094577) | 7,758 | 50 | 0 |
+| [macOS x64](https://github.com/taowang1993/tockteam/actions/runs/50826136758/job/156861094260) | 7,741 | 50 | 0 |
+| [Windows x64](https://github.com/taowang1993/tockteam/actions/runs/50826136758/job/156861094504) | 3,424 | 104 | 0 |
+
+[Runtime smoke](https://github.com/taowang1993/tockteam/actions/runs/50826136758/job/156861093900) and [Nix package smoke](https://github.com/taowang1993/tockteam/actions/runs/50826136758/job/156861094787) also passed. The [tested workflow](https://github.com/taowang1993/tockteam/blob/647dd3af88a5b05fb228f92de2c290d888465e03/.github/workflows/ci.yml) specifies the commands for each job.
+
+## Mac Build Comparison
+
+Two clean Apple silicon builds at `647dd3af` and both quick refreshes matched across 260,296 entries. The comparison included each path, type, permission mode, link target and file digest in `dist`, `.stage/dsh-runtime` and `.stage/node-runtime`. All three inventories matched the [previous Mac comparison](../2026-12-21-raycast-mac-verification/report.md) with the same dependency layout.
+
+Each run used copied project dependencies, Node 24.20.0 and pnpm 11.20.0. Preparation fetched public registry metadata for locked dependencies. Staging blocked outbound connections. After moving each runtime to another folder, all 251 command wrappers and 1,506 relative references resolved within it. DSH reported 0.1.2-rc.1 and js-yaml reported 4.3.2. The two temporary builds and their temporary registry data were removed. The comparison excludes distribution signing, notarization and installer bytes.
+
+```sh
+node scripts/build.mjs
+node scripts/build-dsh.mjs
+node scripts/stage-dsh.mjs
+node scripts/stage-dsh.mjs --quick
+```
+
 ## Installation Status
 
 The [earlier local installation report](../2026-12-21-launcher-installation/report.md) still verifies 12 Mac checks for `96b42ad5`. The new revision differs from it in three test files. Both catalog checks rejected the same stale hosted source, `a6326d27`. No old results were relabeled.
 
-At the time of this local review, the branch had not been pushed. The hosted CI run and all 27 replacement records remained pending. After the six CI jobs pass, the installed workflow should use [run 49123122216](https://github.com/taowang1993/tockteam/actions/runs/49123122216) for Linux rollback with `bootstrap_linux_prior=false`. The catalog needs matching reports from macOS, Windows and Linux. No release is requested.
+After CI passed, [the installation workflow](https://github.com/taowang1993/tockteam/actions/runs/50833008344) started on the same commit with Linux baseline [49123122216](https://github.com/taowang1993/tockteam/actions/runs/49123122216) and `bootstrap_linux_prior=false`. The 27 installation records require the three platform reports from that workflow.
 
 ## Commands
 
