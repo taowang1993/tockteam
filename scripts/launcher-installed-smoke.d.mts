@@ -24,10 +24,20 @@ export function runProcess(
   options?: Readonly<{ disposableRoot?: string; timeoutMs?: number; [key: string]: unknown }>,
 ): Promise<{ stdout: string; stderr: string }>
 
+export function linuxDebInstallArgs(artifact: string, packageName: string): readonly string[]
+
+export function verifyWorkbenchSetting(
+  workbench: { evaluate(source: string): Promise<unknown> },
+  key: string,
+  expected: unknown,
+  write?: boolean,
+): Promise<unknown>
+
 export function recoverDebTransition(options: Readonly<{
   candidate: string
   prior: string
   install: (artifact: string) => void | Promise<void>
+  validatePrior?: () => void | Promise<void>
   validateCandidate: () => void | Promise<void>
   validateRecovery: () => void | Promise<void>
 }>): Promise<unknown>

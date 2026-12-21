@@ -40,10 +40,12 @@ import {
 import {
   assertPackageParity,
   installerBuildPlan,
+  linuxDebInstallArgs,
   macApplicationLaunchArgs,
   macMainProcessPids,
   recoverDebTransition,
   runProcess as runInstalledProcess,
+  verifyWorkbenchSetting,
   withInstalledSession,
   withMacApplicationRegistration,
   writeInstalledSmokeDiagnostics,
@@ -112,7 +114,8 @@ test('TockTeam exposes an executable installed-artifact smoke and audit', () => 
   assert.match(installedSmoke, /--enable-logging=stderr/u)
   assert.match(installedSmoke, /--disable-gpu/u, 'Linux installed smoke must avoid hosted-runner GPU initialization')
   assert.match(installedSmoke, /> echo tockteam-installed-smoke/u, 'Windows terminal policy evidence must use a valid inert command query')
-  assert.ok(installedSmoke.indexOf('const appImageEvidence = await runLinuxAppImageSmoke(appImage, artifact)') < installedSmoke.indexOf("await dpkg(['--install', deb])"))
+  const appImageSmoke = installedSmoke.indexOf('const appImageEvidence = await runLinuxAppImageSmoke(appImage, artifact)')
+  assert.ok(appImageSmoke >= 0 && appImageSmoke < installedSmoke.indexOf('await installDeb(deb)'))
   assert.match(installedSmoke, /sha256/u)
   assert.match(mainSource, /process\.stderr\.write/u)
   assert.match(mainSource, /resolveTrustedLauncherOsExecutable/u)
@@ -267,20 +270,67 @@ test('macOS installed smoke balances temporary Launch Services registration', as
   assert.deepEqual(calls.at(-1)?.[1], ['-u', app])
 })
 
+test('Linux deb install includes the generated changelog when Debian excludes documentation', () => {
+  assert.deepEqual(linuxDebInstallArgs('/tmp/older TockTeam.deb', 'tockteam-desktop'), [
+    '--path-include=/usr/share/doc/tockteam-desktop/changelog.gz',
+    '--install',
+    '/tmp/older TockTeam.deb',
+  ])
+})
+
+test('Linux deb rollback can save and recover a setting from an untouched profile', async () => {
+  let storedValue: number | null = null
+  const workbench = {
+    async evaluate(script: string) {
+      if (script.includes('updateSetting(')) {
+        assert.match(script, /updateSetting\("searchEngine\.fuzziness", 0\.6\)/u)
+        storedValue = 0.6
+        return
+      }
+      assert.match(script, /getSnapshot\(\)/u)
+      return storedValue
+    },
+  }
+  assert.equal(await verifyWorkbenchSetting(workbench, 'searchEngine.fuzziness', 0.6, true), 0.6)
+  assert.equal(await verifyWorkbenchSetting(workbench, 'searchEngine.fuzziness', 0.6), 0.6)
+  await assert.rejects(verifyWorkbenchSetting(workbench, 'searchEngine.fuzziness', 0.6, true), /must change/u)
+})
+
 test('Linux deb recovery reinstalls and validates the preserved prior artifact', async () => {
-  const installed: string[] = []
+  const steps: string[] = []
   const failure = await recoverDebTransition({
     candidate: '/tmp/candidate.deb',
     prior: '/tmp/prior.deb',
-    install: async artifact => { installed.push(artifact) },
-    validateCandidate: async () => { throw new Error('controlled candidate validation failure') },
-    validateRecovery: async () => { assert.equal(installed.at(-1), '/tmp/prior.deb') },
+    install: async artifact => { steps.push(artifact) },
+    validatePrior: async () => { steps.push('capture prior payload and setting') },
+    validateCandidate: async () => {
+      steps.push('validate candidate')
+      throw new Error('controlled candidate validation failure')
+    },
+    validateRecovery: async () => { steps.push('verify restored payload and setting') },
   })
   assert.match(String(failure), /controlled candidate validation failure/u)
-  assert.deepEqual(installed, ['/tmp/prior.deb', '/tmp/candidate.deb', '/tmp/prior.deb'])
+  assert.deepEqual(steps, [
+    '/tmp/prior.deb',
+    'capture prior payload and setting',
+    '/tmp/candidate.deb',
+    'validate candidate',
+    '/tmp/prior.deb',
+    'verify restored payload and setting',
+  ])
   await assert.rejects(recoverDebTransition({
     candidate: '/tmp/candidate.deb', prior: '/tmp/prior.deb', install: async () => {}, validateCandidate: async () => {}, validateRecovery: async () => {},
   }), /must fail validation/u)
+  const rejectedPrior: string[] = []
+  await assert.rejects(recoverDebTransition({
+    candidate: '/tmp/candidate.deb',
+    prior: '/tmp/prior.deb',
+    install: artifact => { rejectedPrior.push(artifact) },
+    validatePrior: () => { throw new Error('prior payload verification failed') },
+    validateCandidate: () => assert.fail('candidate validation ran after the prior check failed'),
+    validateRecovery: () => assert.fail('recovery ran before the candidate was installed'),
+  }), /prior payload verification failed/u)
+  assert.deepEqual(rejectedPrior, ['/tmp/prior.deb'])
 })
 
 test('installed session cleanup preserves primary and cleanup failures', async () => {
@@ -885,6 +935,43 @@ test('installed report validation requires complete platform lifecycle evidence'
     recovered: { package: linuxPackage, settings: { restored: 0.6, runtimeReady: 'ready' }, version: expected.version },
   }
   assert.equal(inspectInstalledReport(recoveredLinuxReport, { ...expected, platform: 'linux' }).failures.length, 0)
+  const crossVersion = structuredClone(recoveredLinuxReport)
+  const priorAsarSha256 = 'a'.repeat(64)
+  const olderVersion = '0.1.13'
+  const prior = {
+    ...crossVersion.installed.deb.rollback.prior,
+    architecture: 'amd64',
+    asarSha256: priorAsarSha256,
+    setting: 0.6,
+    version: olderVersion,
+  }
+  crossVersion.installed.deb.rollback = {
+    ...crossVersion.installed.deb.rollback,
+    prior,
+    recovered: {
+      architecture: 'amd64',
+      asarSha256: priorAsarSha256,
+      settings: { processTreesGone: true, restored: 0.6, runtimeReady: 'ready' },
+      version: olderVersion,
+    },
+  }
+  const linuxExpected = { ...expected, platform: 'linux' }
+  assert.deepEqual(inspectInstalledReport(crossVersion, linuxExpected).failures, [])
+  const alteredPrior = structuredClone(crossVersion)
+  alteredPrior.installed.deb.rollback.recovered.asarSha256 = 'b'.repeat(64)
+  assert.ok(inspectInstalledReport(alteredPrior, linuxExpected).failures.includes('Linux recovered deb ASAR differs from the preserved prior payload'))
+  const lostSetting = structuredClone(crossVersion)
+  lostSetting.installed.deb.rollback.recovered.settings.restored = 0.5
+  assert.ok(inspectInstalledReport(lostSetting, linuxExpected).failures.includes('Linux recovered deb setting differs from the saved value'))
+  const wrongArchitecture = structuredClone(crossVersion)
+  wrongArchitecture.installed.deb.rollback.recovered.architecture = 'arm64'
+  assert.ok(inspectInstalledReport(wrongArchitecture, linuxExpected).failures.includes('Linux recovered deb architecture differs from the preserved prior artifact'))
+  const processRemained = structuredClone(crossVersion)
+  processRemained.installed.deb.rollback.recovered.settings.processTreesGone = false
+  assert.ok(inspectInstalledReport(processRemained, linuxExpected).failures.includes('Linux recovered deb runtime or process cleanup was not verified'))
+  const incompleteCandidate = structuredClone(crossVersion)
+  incompleteCandidate.installed.deb.package = { ...incompleteCandidate.installed.deb.package, assetCount: 65 }
+  assert.ok(inspectInstalledReport(incompleteCandidate, linuxExpected).failures.includes('post-install launcher asset inventory is incomplete'))
   const falseAtomicRollback = structuredClone(recoveredLinuxReport)
   falseAtomicRollback.installed.deb.rollback.atomic = true
   assert.ok(inspectInstalledReport(falseAtomicRollback, { ...expected, platform: 'linux' }).failures.some(failure => failure.includes('non-atomic')))
