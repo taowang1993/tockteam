@@ -1,6 +1,42 @@
 import { createRequire } from 'node:module'
-import { chmodSync, cpSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync } from 'node:fs'
-import { dirname, join, relative, resolve, sep } from 'node:path'
+import { chmodSync, cpSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join, relative, resolve, sep } from 'node:path'
+
+// pnpm deploy writes the installer's absolute paths into POSIX .bin wrappers.
+// Keep its interpreter selection and inherited NODE_PATH, including in nested dependencies.
+function relocatePnpmCommand(path, runtime) {
+  const source = readFileSync(path, 'utf8')
+  const prefix = `${runtime}/`
+  const marker = '# cmd-shim-target='
+  if (!source.startsWith('#!/bin/sh\n') || !source.includes(`\n${marker}${prefix}`)) return
+
+  const base = relative(dirname(path), runtime)
+  const portable = source.split('\n').map(line => {
+    if (line.startsWith(marker)) return marker + relative(dirname(path), line.slice(marker.length))
+    if (line.trimStart().startsWith('export NODE_PATH="')) return line.replaceAll(prefix, `$basedir/${base}/`)
+    return line
+  }).join('\n')
+  // Replace the staged file without writing through a possible hard link to a store.
+  const mode = lstatSync(path).mode & 0o777
+  rmSync(path)
+  writeFileSync(path, portable, { flag: 'wx', mode })
+}
+
+export function preparePortableDeployment(runtime) {
+  const modules = join(runtime, 'node_modules')
+  if (!lstatSync(modules).isDirectory()) throw new Error('Expected a private deployment directory')
+  // The installer records the source assembly, store path and pruning time here.
+  for (const name of ['.modules.yaml', '.package-map.json']) rmSync(join(modules, name), { force: true })
+
+  function visit(directory) {
+    const bin = basename(directory) === '.bin' && basename(dirname(directory)) === 'node_modules'
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      if (entry.isDirectory()) visit(join(directory, entry.name))
+      else if (bin && entry.isFile()) relocatePnpmCommand(join(directory, entry.name), runtime)
+    }
+  }
+  visit(modules)
+}
 
 export function dependencyNames(manifest) {
   return new Map([

@@ -31,6 +31,7 @@ import { DSH_SOURCE_SPEC, resolveDshSource, resolvePinnedPnpm } from './dsh-sour
 import {
   dependencyNames,
   installCompiledPackageDependencies as installPackageDependencies,
+  preparePortableDeployment,
   restoreExecutableHelpers,
 } from './stage-package-dependencies.mjs'
 import { resolveNodeDistributionPlatform } from '../src/node-platform.ts'
@@ -1052,6 +1053,7 @@ run(process.execPath, [
   },
 })
 
+if (!isWindowsNode) preparePortableDeployment(runtime)
 replaceDeprecatedDomExceptionShim()
 assertDeprecatedLockBranchesAreNotShipped()
 if (npmRelease) {

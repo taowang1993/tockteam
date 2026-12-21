@@ -9,6 +9,7 @@ import {
   readdirSync,
   readFileSync,
   realpathSync,
+  renameSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -17,7 +18,7 @@ import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { test } from 'node:test'
-import { installCompiledPackageDependencies, restoreExecutableHelpers } from '../scripts/stage-package-dependencies.mjs'
+import { installCompiledPackageDependencies, preparePortableDeployment, restoreExecutableHelpers } from '../scripts/stage-package-dependencies.mjs'
 
 function writeManifest(directory: string, manifest: object): void {
   mkdirSync(directory, { recursive: true })
@@ -45,6 +46,51 @@ function copyMaterialized(source: string, destination: string): void {
   }
   copyFileSync(canonical, destination)
 }
+
+test('pnpm commands find their modules after the deployed runtime moves', { skip: process.platform === 'win32' }, () => {
+  const fixture = mkdtempSync(join(tmpdir(), 'tockteam-deploy-'))
+  try {
+    const runtime = join(fixture, 'build folder'), moved = join(fixture, 'installed app')
+    const modules = join(runtime, 'node_modules'), shared = join(modules, '.pnpm', 'node_modules')
+    const dependency = join(modules, '.pnpm', 'tool@1', 'node_modules', 'tool')
+    const bin = join(dependency, 'node_modules', '.bin')
+    mkdirSync(bin, { recursive: true })
+    mkdirSync(shared, { recursive: true })
+    writeFileSync(join(shared, 'sample.js'), 'module.exports = "found"')
+    writeFileSync(join(dependency, 'cli.js'), 'console.log(require("sample"), process.env.NODE_PATH.split(":").at(-1))')
+    for (const name of ['.modules.yaml', '.package-map.json']) writeFileSync(join(modules, name), 'local installer state')
+    const command = join(bin, 'example')
+    const shim = [
+      '#!/bin/sh',
+      'basedir=$(dirname "$0")',
+      `export NODE_PATH="${shared}:$NODE_PATH"`,
+      'exec node "$basedir/../../cli.js"',
+      `# cmd-shim-target=${join(dependency, 'cli.js')}`,
+      '',
+    ].join('\n')
+    writeFileSync(command, shim, { mode: 0o755 })
+    const outside = join(fixture, 'outside')
+    writeFileSync(outside, shim)
+    symlinkSync(outside, join(bin, 'external'))
+    writeFileSync(join(bin, 'custom'), 'not a pnpm shim')
+
+    preparePortableDeployment(runtime)
+    const script = readFileSync(command, 'utf8')
+    assert.ok(!script.includes(runtime))
+    const target = script.match(/^# cmd-shim-target=(.+)$/m)?.[1]
+    assert.ok(target)
+    assert.equal(resolve(bin, target), join(dependency, 'cli.js'))
+    assert.equal(readFileSync(outside, 'utf8'), shim)
+    assert.equal(readFileSync(join(bin, 'custom'), 'utf8'), 'not a pnpm shim')
+    for (const name of ['.modules.yaml', '.package-map.json']) assert.ok(!existsSync(join(modules, name)))
+    renameSync(runtime, moved)
+    const result = spawnSync(join(moved, relative(runtime, command)), [], {
+      cwd: fixture, encoding: 'utf8', env: { PATH: `${dirname(process.execPath)}:/usr/bin:/bin`, NODE_PATH: 'inherited' },
+    })
+    assert.equal(result.status, 0, result.stderr)
+    assert.equal(result.stdout.trim(), 'found inherited')
+  } finally { rmSync(fixture, { recursive: true, force: true }) }
+})
 
 test('a copied Windows-oriented package keeps its non-workspace dependency closure offline', () => {
   const fixture = mkdtempSync(join(tmpdir(), 'tockteam-stage-deps-'))
