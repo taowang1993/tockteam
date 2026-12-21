@@ -241,16 +241,20 @@ commit `ed39e301`; run `33301125258` refreshed those historical reports at commi
 `455db8ca`. Hosted run `33342761994` passed Linux lanes at commit `63a72645`,
 including recovery from a controlled validation failure using the preserved
 prior Debian package from run `33301125258`. Those reports were later removed
-and the runtime changed. The repository recreation retired those hosted runs.
-Fresh checked-in reports in `.beads/reports/release-verification-2026-09-18/`
-cover source commit `a6326d27`, version `0.1.14`, from hosted run
-[`35339263744`](https://github.com/taowang1993/tockteam/actions/runs/35339263744):
-macOS arm64 unsigned/internal ad-hoc evidence, Windows x64, and Linux x64.
-The current Linux report proves controlled validation failure and recovery
-through the preserved Debian package from baseline run `35337301769`; the historical
-Linux package rollback row was workflow-required. The current Windows report
-records Windows Control Panel unavailable and elevation
-confirmation-required but uninvoked. These reports do not prove signing,
+and the runtime changed. The repository recreation retired those
+hosted runs. Historical run [#35339263744](https://github.com/taowang1993/tockteam/actions/runs/35339263744)
+checked `a6326d27` using Linux baseline `35337301769`. The historical
+Linux package rollback row was workflow-required.
+
+[Run #50833008344](https://github.com/taowang1993/tockteam/actions/runs/50833008344) verified
+version `0.1.14` at commit `647dd3af`. The [three installed reports](../../scripts/ueli/evidence/)
+cover all 27 required checks on macOS arm64 (12), Windows x64 (7) and Linux
+x64 (8). The Mac used an ad-hoc signature for internal testing. On Linux,
+the test induced a validation failure, reinstalled the Debian package from
+[run #49123122216](https://github.com/taowang1993/tockteam/actions/runs/49123122216)
+and verified the restored application and settings. Windows Control Panel was unavailable
+on the runner. The test verified the confirmation requirement without
+requesting administrator privileges. These reports do not prove signing,
 notarization, publication, or public distribution. Vendor results are bounded
 no-follow scans, not global source-absence proof; upgrade claims require their
 own reports. Trusted Raycast compatibility invocation remains macOS-only;

@@ -1,28 +1,29 @@
 {
-  "installerDir": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-2Vd3fI\\installer",
+  "installerDir": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-vF6PlM\\installer",
   "formats": [
     "tar.gz"
   ],
   "installed": {
     "portableArchive": {
-      "path": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-2Vd3fI\\installer\\TockTeam-Desktop-0.1.14-x64.tar.gz",
+      "path": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-vF6PlM\\installer\\TockTeam-Desktop-0.1.14-x64.tar.gz",
       "format": "tar.gz",
       "version": "0.1.14",
-      "sha256": "ffb0dd87c1c4deb3d49359c32b9ac43b36933bd5a3a12bff71168db60aa538ca"
+      "sha256": "fa172b9ca01cdb5215f1c66497b951e057c3e7be7ba64b4f663a973c9de338f5"
     },
-    "installRoot": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-2Vd3fI\\portable-installed",
+    "installRoot": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-vF6PlM\\portable-installed",
     "package": {
       "appId": "ai.deepseek.tockteam-desktop",
-      "appPath": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-2Vd3fI\\portable-installed\\win-unpacked\\resources\\app.asar",
+      "appPath": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-vF6PlM\\portable-installed\\win-unpacked\\resources\\app.asar",
       "version": "0.1.14",
       "appPathUsesAsar": true,
-      "assetCount": 65,
-      "executable": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-2Vd3fI\\portable-installed\\win-unpacked\\TockTeam Desktop.exe",
+      "assetCount": 66,
+      "executable": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-vF6PlM\\portable-installed\\win-unpacked\\TockTeam Desktop.exe",
       "electron": {
         "architecture": "x64",
         "version": "42.3.0"
       },
       "node": {
+        "executed": true,
         "architecture": "x64",
         "version": "v24.20.0"
       },
@@ -33,12 +34,12 @@
         "scope": "bounded-no-follow",
         "maxDepth": 2,
         "maxEntries": 4096,
-        "checkedEntries": 256,
+        "checkedEntries": 257,
         "forbiddenSourceFound": false,
         "launcherSourceAbsent": true
       },
       "extraResources": {
-        "checkedEntries": 256,
+        "checkedEntries": 257,
         "roots": [
           "dsh-runtime",
           "node-runtime",
@@ -52,7 +53,7 @@
           "scope": "bounded-no-follow",
           "maxDepth": 2,
           "maxEntries": 4096,
-          "checkedEntries": 256,
+          "checkedEntries": 257,
           "forbiddenSourceFound": false
         }
       }
@@ -61,25 +62,64 @@
       "launcher": {
         "apiKeys": [
           "cancelAction",
+          "commandInfo",
+          "commandShortcutDismiss",
+          "commandShortcutRefresh",
           "dismiss",
           "getLocalExtensionSettings",
           "getSurfaceSettings",
           "getTheme",
           "getTrustedRaycastTrust",
           "invokeAction",
+          "onCommandShortcutView",
           "onLocale",
+          "onRefreshSearch",
+          "onResultImages",
           "onTheme",
           "onTrustedRaycastView",
+          "onUserRaycastCommandShortcutRecordingView",
+          "onUserRaycastPreferencesView",
+          "onUserRaycastView",
           "openSettings",
           "recordSearch",
           "search",
           "trustedRaycastClose",
           "trustedRaycastEvent",
           "trustedRaycastFirstUse",
-          "trustedRaycastTrustAction"
+          "trustedRaycastTrustAction",
+          "userRaycastApprove",
+          "userRaycastBuildStorageList",
+          "userRaycastBuildStorageMeasure",
+          "userRaycastBuildStorageRemove",
+          "userRaycastChoose",
+          "userRaycastClose",
+          "userRaycastCommandAliasUpdate",
+          "userRaycastCommandShortcutRecordingAck",
+          "userRaycastCommandShortcutRecordingBegin",
+          "userRaycastCommandShortcutRecordingEnd",
+          "userRaycastCommandShortcutUpdate",
+          "userRaycastCommandVisibilityUpdate",
+          "userRaycastEvent",
+          "userRaycastExtensionAppearanceUpdate",
+          "userRaycastExtensionVisibilityUpdate",
+          "userRaycastLauncherVisibilityUpdate",
+          "userRaycastMutate",
+          "userRaycastOpen",
+          "userRaycastPreferencesDismiss",
+          "userRaycastPreferencesGet",
+          "userRaycastPreferencesPick",
+          "userRaycastPreferencesPresented",
+          "userRaycastPreferencesUpdate",
+          "userRaycastSavedTextActionRemove",
+          "userRaycastSelect",
+          "userRaycastSourceBuild",
+          "userRaycastSourcePrepare",
+          "userRaycastState",
+          "userRaycastSymbolCatalog",
+          "userRaycastSymbolPreview"
         ],
-        "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'",
-        "href": "file:///D:/a/_temp/tockteam-installed-launcher-smoke-2Vd3fI/portable-installed/win-unpacked/resources/app.asar/dist/launcher.html",
+        "csp": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'",
+        "href": "file:///D:/a/_temp/tockteam-installed-launcher-smoke-vF6PlM/portable-installed/win-unpacked/resources/app.asar/dist/launcher.html",
         "hasNodeProcess": false,
         "hasRequire": false,
         "notificationPermission": "denied",
@@ -92,13 +132,13 @@
       },
       "runtimeArchitecture": "x64",
       "security": {
-        "appPath": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-2Vd3fI\\portable-installed\\win-unpacked\\resources\\app.asar",
+        "appPath": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-vF6PlM\\portable-installed\\win-unpacked\\resources\\app.asar",
         "appPathUsesAsar": true,
         "launcherSessionPartition": "persist:tockteam-launcher",
         "sessionMatches": true
       },
       "search": {
-        "actionId": "launcher-action:cc152b53-1688-4193-a142-f8488332dffe",
+        "actionId": "launcher-action:c1c16a64-e10a-498a-8d90-c4998675417d",
         "id": "ueli-local:Base64Conversion",
         "sourceExtension": "Base64Conversion"
       },
@@ -107,7 +147,7 @@
         "changed": 0.6
       },
       "workbench": {
-        "href": "http://127.0.0.1:50064/tockcoder",
+        "href": "http://127.0.0.1:64667/tockcoder",
         "marker": "workbench-before-dismiss",
         "title": "TockCoder"
       }
@@ -126,16 +166,17 @@
     "reinstall": {
       "package": {
         "appId": "ai.deepseek.tockteam-desktop",
-        "appPath": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-2Vd3fI\\portable-installed\\win-unpacked\\resources\\app.asar",
+        "appPath": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-vF6PlM\\portable-installed\\win-unpacked\\resources\\app.asar",
         "version": "0.1.14",
         "appPathUsesAsar": true,
-        "assetCount": 65,
-        "executable": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-2Vd3fI\\portable-installed\\win-unpacked\\TockTeam Desktop.exe",
+        "assetCount": 66,
+        "executable": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-vF6PlM\\portable-installed\\win-unpacked\\TockTeam Desktop.exe",
         "electron": {
           "architecture": "x64",
           "version": "42.3.0"
         },
         "node": {
+          "executed": true,
           "architecture": "x64",
           "version": "v24.20.0"
         },
@@ -146,12 +187,12 @@
           "scope": "bounded-no-follow",
           "maxDepth": 2,
           "maxEntries": 4096,
-          "checkedEntries": 256,
+          "checkedEntries": 257,
           "forbiddenSourceFound": false,
           "launcherSourceAbsent": true
         },
         "extraResources": {
-          "checkedEntries": 256,
+          "checkedEntries": 257,
           "roots": [
             "dsh-runtime",
             "node-runtime",
@@ -165,7 +206,7 @@
             "scope": "bounded-no-follow",
             "maxDepth": 2,
             "maxEntries": 4096,
-            "checkedEntries": 256,
+            "checkedEntries": 257,
             "forbiddenSourceFound": false
           }
         }
@@ -177,7 +218,7 @@
       }
     },
     "rollback": {
-      "preservedAsarSha256": "af8f2e4aa5976adc06c4afaf872a8f49fa1ff3fdcdfc2af059db97bd3f1f0fea",
+      "preservedAsarSha256": "4b90d706ebb9f11f60732f2ab582eba41746cdecde78a3f93fffded20725b40e",
       "validationFailureRecovered": true
     },
     "cleanup": {
@@ -192,7 +233,7 @@
   "platform": "win32",
   "productName": "TockTeam Desktop",
   "result": "passed",
-  "sourceCommit": "a6326d274358413e613c62854c424cabd37b1063",
+  "sourceCommit": "647dd3af88a5b05fb228f92de2c290d888465e03",
   "cleanup": {
     "processTreesGone": true,
     "smokeRootRemoved": false,

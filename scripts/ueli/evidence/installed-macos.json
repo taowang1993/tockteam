@@ -3,24 +3,25 @@
   "installed": {
     "identity": {
       "appId": "ai.deepseek.tockteam-desktop",
-      "asarPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-2sBpZP/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
-      "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-2sBpZP/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+      "asarPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-xDvaOF/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-xDvaOF/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
       "signature": "adhoc",
       "resources": true
     },
-    "installRoot": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-2sBpZP/Applications/TockTeam Desktop.app",
+    "installRoot": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-xDvaOF/Applications/TockTeam Desktop.app",
     "package": {
       "appId": "ai.deepseek.tockteam-desktop",
-      "appPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-2sBpZP/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "appPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-xDvaOF/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
       "version": "0.1.14",
       "appPathUsesAsar": true,
-      "assetCount": 65,
-      "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-2sBpZP/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+      "assetCount": 66,
+      "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-xDvaOF/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
       "electron": {
         "architecture": "arm64",
         "version": "42.3.0"
       },
       "node": {
+        "executed": true,
         "architecture": "arm64",
         "version": "v24.20.0"
       },
@@ -31,12 +32,12 @@
         "scope": "bounded-no-follow",
         "maxDepth": 2,
         "maxEntries": 4096,
-        "checkedEntries": 306,
+        "checkedEntries": 305,
         "forbiddenSourceFound": false,
         "launcherSourceAbsent": true
       },
       "extraResources": {
-        "checkedEntries": 306,
+        "checkedEntries": 305,
         "roots": [
           "dsh-runtime",
           "node-runtime",
@@ -50,7 +51,7 @@
           "scope": "bounded-no-follow",
           "maxDepth": 2,
           "maxEntries": 4096,
-          "checkedEntries": 306,
+          "checkedEntries": 305,
           "forbiddenSourceFound": false
         }
       }
@@ -59,25 +60,64 @@
       "launcher": {
         "apiKeys": [
           "cancelAction",
+          "commandInfo",
+          "commandShortcutDismiss",
+          "commandShortcutRefresh",
           "dismiss",
           "getLocalExtensionSettings",
           "getSurfaceSettings",
           "getTheme",
           "getTrustedRaycastTrust",
           "invokeAction",
+          "onCommandShortcutView",
           "onLocale",
+          "onRefreshSearch",
+          "onResultImages",
           "onTheme",
           "onTrustedRaycastView",
+          "onUserRaycastCommandShortcutRecordingView",
+          "onUserRaycastPreferencesView",
+          "onUserRaycastView",
           "openSettings",
           "recordSearch",
           "search",
           "trustedRaycastClose",
           "trustedRaycastEvent",
           "trustedRaycastFirstUse",
-          "trustedRaycastTrustAction"
+          "trustedRaycastTrustAction",
+          "userRaycastApprove",
+          "userRaycastBuildStorageList",
+          "userRaycastBuildStorageMeasure",
+          "userRaycastBuildStorageRemove",
+          "userRaycastChoose",
+          "userRaycastClose",
+          "userRaycastCommandAliasUpdate",
+          "userRaycastCommandShortcutRecordingAck",
+          "userRaycastCommandShortcutRecordingBegin",
+          "userRaycastCommandShortcutRecordingEnd",
+          "userRaycastCommandShortcutUpdate",
+          "userRaycastCommandVisibilityUpdate",
+          "userRaycastEvent",
+          "userRaycastExtensionAppearanceUpdate",
+          "userRaycastExtensionVisibilityUpdate",
+          "userRaycastLauncherVisibilityUpdate",
+          "userRaycastMutate",
+          "userRaycastOpen",
+          "userRaycastPreferencesDismiss",
+          "userRaycastPreferencesGet",
+          "userRaycastPreferencesPick",
+          "userRaycastPreferencesPresented",
+          "userRaycastPreferencesUpdate",
+          "userRaycastSavedTextActionRemove",
+          "userRaycastSelect",
+          "userRaycastSourceBuild",
+          "userRaycastSourcePrepare",
+          "userRaycastState",
+          "userRaycastSymbolCatalog",
+          "userRaycastSymbolPreview"
         ],
-        "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'",
-        "href": "file:///Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-2sBpZP/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "csp": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'",
+        "href": "file:///Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-xDvaOF/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
         "hasNodeProcess": false,
         "hasRequire": false,
         "notificationPermission": "denied",
@@ -86,12 +126,12 @@
       },
       "runtimeArchitecture": "arm64",
       "search": {
-        "actionId": "launcher-action:99596ff4-d37f-44df-a9ea-c36884cf19a2",
+        "actionId": "launcher-action:c565df52-2e07-46af-ba34-5537b0e226c1",
         "id": "ueli-local:Base64Conversion",
         "sourceExtension": "Base64Conversion"
       },
       "security": {
-        "appPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-2sBpZP/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+        "appPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-xDvaOF/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
         "appPathUsesAsar": true,
         "launcherSessionPartition": "persist:tockteam-launcher",
         "sessionMatches": true
@@ -101,7 +141,7 @@
         "changed": 0.6
       },
       "workbench": {
-        "href": "http://127.0.0.1:49579/tockcoder",
+        "href": "http://127.0.0.1:49583/tockcoder",
         "marker": "workbench-before-dismiss",
         "title": "TockCoder"
       }
@@ -110,23 +150,24 @@
       "backup": true,
       "identity": {
         "appId": "ai.deepseek.tockteam-desktop",
-        "asarPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-2sBpZP/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
-        "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-2sBpZP/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+        "asarPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-xDvaOF/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+        "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-xDvaOF/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
         "signature": "adhoc",
         "resources": true
       },
       "package": {
         "appId": "ai.deepseek.tockteam-desktop",
-        "appPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-2sBpZP/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+        "appPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-xDvaOF/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
         "version": "0.1.14",
         "appPathUsesAsar": true,
-        "assetCount": 65,
-        "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-2sBpZP/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+        "assetCount": 66,
+        "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-xDvaOF/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
         "electron": {
           "architecture": "arm64",
           "version": "42.3.0"
         },
         "node": {
+          "executed": true,
           "architecture": "arm64",
           "version": "v24.20.0"
         },
@@ -137,12 +178,12 @@
           "scope": "bounded-no-follow",
           "maxDepth": 2,
           "maxEntries": 4096,
-          "checkedEntries": 306,
+          "checkedEntries": 305,
           "forbiddenSourceFound": false,
           "launcherSourceAbsent": true
         },
         "extraResources": {
-          "checkedEntries": 306,
+          "checkedEntries": 305,
           "roots": [
             "dsh-runtime",
             "node-runtime",
@@ -156,7 +197,7 @@
             "scope": "bounded-no-follow",
             "maxDepth": 2,
             "maxEntries": 4096,
-            "checkedEntries": 306,
+            "checkedEntries": 305,
             "forbiddenSourceFound": false
           }
         }
@@ -169,7 +210,7 @@
       "version": "0.1.14"
     },
     "rollback": {
-      "preservedAsarSha256": "7ac2769828ac6da283f36f71286ffad821d306ed9ba2cf23f446e68e2d2fe864",
+      "preservedAsarSha256": "d19d39611b21ec12b2b9d386c914d748fa45768a6285e9717c27e708c21a9386",
       "validationFailureRecovered": true
     },
     "provider": {
@@ -194,7 +235,7 @@
   "platform": "darwin",
   "productName": "TockTeam Desktop",
   "result": "passed",
-  "sourceCommit": "a6326d274358413e613c62854c424cabd37b1063",
+  "sourceCommit": "647dd3af88a5b05fb228f92de2c290d888465e03",
   "cleanup": {
     "processTreesGone": true,
     "smokeRootRemoved": true,
