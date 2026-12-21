@@ -1,0 +1,206 @@
+{
+  "platform": "darwin-arm64",
+  "original": "0106dc11786b632e7e2b61e669aab21185e83879",
+  "source": "0499511a71f68a1083191cf1f3af009e92d17d7d",
+  "inputs": {
+    "scripts/stage-dsh.mjs": "d6fc34bef8d96fcbf23d081fc6ddbc03c68dc6019615d267ca65f185176b4448",
+    "scripts/stage-package-dependencies.d.mts": "8017cf5f2776d64e80c52a7a05a8e62de293f354d3ca30e4ba69f2557fedc4b2",
+    "scripts/stage-package-dependencies.mjs": "76799728df1ab0996524683e23c8b75237150761decb7c246b97521a105d2b3c",
+    "scripts/user-raycast-build.mjs": "8014140b9864fce4e088bd377df0d9dae0036dbd6751760da110124a47bd4053",
+    "tests/stage-dsh.test.ts": "a2ac4cb0f6b40344b2ee4ba0e9b5f022fe894160d871eac45480207529626e2c",
+    "tests/user-raycast-build.test.ts": "5c7ef2d5ada36b0eaab45a2cf8feff42183c99c3911ac5c0c8d4d2a7d8fe0cc4",
+    "pnpm-lock.yaml": "57884c0efc5dd6cd89cdc6a473ba27d82137f6c16ba7868f2bc614db863ae457",
+    "scripts/dsh-runtime-0.1.2-rc.1-lock.yaml": "e4907f7f1e49ed22a67e09ac12e1cc5e536e3de48baf31443a3ec52caa68ca66",
+    "dsh-source.json": "67bdce1144bf2085f4368f121cf7a4b6402a1d6a5dc0e30481f64f33a6e59b0b",
+    "package.json": "a5cc3a4e4c3d4d3e192cc557b3df9e1ee8763419bf5fa94b43531c886d945125",
+    "THIRD_PARTY_NOTICES.md": "571671d58aa082ec70b6fd09a06b103b43840c250cbab91af34341a5026bd297"
+  },
+  "cache": {
+    "pnpm-cli/pnpm-11.20.0.tgz": "34e198cb1e43237517ecedfd31f9ae26a6c0a3e5366ce58a2d05f4b21fb5f19a",
+    "dsh-source/npm-0.1.2-rc.1/0.1.2-rc.1.tgz": "ca370668053ad6d0ac325e919ef5f65de53de00b7bad78008e6fb422dfce3530",
+    "node-v24.20.0-darwin-arm64.tar.gz": "40e5607e5ecb3db9192723776da2d75d966260fc74a7a9e731c1bd67dda96bc8",
+    "SHASUMS256-v24.20.0.txt": "c614a913a302d35d1c3a1348d07d84c52e28dceb0b97fd91e4ade05906ca2bd7"
+  },
+  "packages": {
+    "lock": "e4907f7f1e49ed22a67e09ac12e1cc5e536e3de48baf31443a3ec52caa68ca66",
+    "required": 558,
+    "available": 501,
+    "verifiedObjects": 19952,
+    "bytes": 219451236,
+    "notCached": 57
+  },
+  "metadata": {
+    "entries": 647,
+    "manifest": "1db6e83ff51fa24ac1d4d19f0036a8a5311b4ae90d22811edad61e9afdd6e11f",
+    "mode": "full"
+  },
+  "submodules": {
+    "dsh-auth": "94fdf81e775e8d884af4dfb64a94b617c3751936",
+    "dsh-ecosystem-spec": "d28c267fe7fd775428ec2dccd65b0b7efd4dacee",
+    "vendor/dsh-std": "614dfa1ac168db79fcf4577cf0ebb34e2e3b944b"
+  },
+  "originalDifferences": {
+    "dist": {
+      "identical": true,
+      "entries": 225
+    },
+    ".stage/dsh-runtime": {
+      "identical": false,
+      "entries": 253626,
+      "second": 253626,
+      "diff": 253,
+      "reasons": {
+        "bytes": 253
+      },
+      "split": {
+        "command": 251,
+        "node_modules/.modules.yaml": 1,
+        "node_modules/.package-map.json": 1
+      },
+      "roots": false
+    },
+    ".stage/node-runtime": {
+      "identical": true,
+      "entries": 6447
+    }
+  },
+  "oldFilter": {
+    "shims": 251,
+    "scriptsWithStagePath": 251,
+    "pickedShims": 251,
+    "pickedStagePath": 251,
+    "dangling": 0,
+    "pickedMetadata": 1,
+    "binCount": 251
+  },
+  "afterFilter": {
+    "shims": 251,
+    "scriptsWithStagePath": 0,
+    "pickedShims": 251,
+    "pickedStagePath": 0,
+    "dangling": 0,
+    "pickedMetadata": 0,
+    "binCount": 251
+  },
+  "moved": {
+    "shims": 251,
+    "references": 1506,
+    "syntax": true,
+    "rootAbsent": true,
+    "yaml": "4.3.2",
+    "dsh": "0.1.2-rc.1",
+    "metadataAbsent": true
+  },
+  "manifest": {
+    "dist": {
+      "paths": 225,
+      "bytes": 67499317,
+      "sha256": "6b9234ac029095baaed2ae6ea73049769931a341b2d88199d21c14c18f979441",
+      "file": 208,
+      "dir": 17
+    },
+    ".stage/dsh-runtime": {
+      "paths": 253624,
+      "bytes": 2185987396,
+      "sha256": "c0c29e27500d0d0690c7ac75c016cb9900363c458933f1c3a5354bea9f60be63",
+      "file": 202840,
+      "dir": 35519,
+      "link": 15265
+    },
+    ".stage/node-runtime": {
+      "paths": 6447,
+      "bytes": 215623445,
+      "sha256": "c2e1533743ea576e612eaef872af882d50762d2bf257f8db6fbb98cbda1e4413",
+      "file": 5250,
+      "dir": 1193,
+      "link": 4
+    }
+  },
+  "stamps": [
+    {
+      "evidence": "stage-repeat-gksye7jy",
+      "source": "0106dc11786b632e7e2b61e669aab21185e83879",
+      "started": "2026-12-21T12:38:35+08:00",
+      "removed": "2026-12-21T12:42:28+08:00",
+      "commands": 11,
+      "logHashes": "6e9f48eb07dd4b9d32c598b9d3a50e832fecfe79c42a2ed968f086cd2738e7a7",
+      "full": {
+        "dist": "02a935b79e20683c2332796e5435d8101afa0bed720d2af5b9dbeb5666ac003f",
+        ".stage/dsh-runtime": "4a19d887f3a56a6fffce3b665c23debd04a820b7893779a672a6fa30d97bd6b1",
+        ".stage/node-runtime": "c2e1533743ea576e612eaef872af882d50762d2bf257f8db6fbb98cbda1e4413"
+      },
+      "refresh": "01bb0ab152309c127a2a514c4dc589bf658506a0ddef87786ad3772dd7680dec",
+      "original": "01bb0ab152309c127a2a514c4dc589bf658506a0ddef87786ad3772dd7680dec"
+    },
+    {
+      "evidence": "stage-repeat-1xr5cvv1",
+      "source": "0106dc11786b632e7e2b61e669aab21185e83879",
+      "started": "2026-12-21T12:42:28+08:00",
+      "removed": "2026-12-21T12:46:20+08:00",
+      "commands": 11,
+      "logHashes": "f38bb92433b8a0f995dfd4682dbfd54cbe8a299a7fd3cdccc74aa6eefc98c03f",
+      "full": {
+        "dist": "02a935b79e20683c2332796e5435d8101afa0bed720d2af5b9dbeb5666ac003f",
+        ".stage/dsh-runtime": "bd7ca077b5f2f802774a822d64d30d5a642419db0eddf8c9e4073a997396b384",
+        ".stage/node-runtime": "c2e1533743ea576e612eaef872af882d50762d2bf257f8db6fbb98cbda1e4413"
+      },
+      "refresh": "b981c26ec8c278bc009fd87cc196c41dbaf4d11b447fd55a29914012756cbba8",
+      "original": "b981c26ec8c278bc009fd87cc196c41dbaf4d11b447fd55a29914012756cbba8"
+    },
+    {
+      "evidence": "stage-fresh-2hkgu9qc",
+      "source": "0499511a71f68a1083191cf1f3af009e92d17d7d",
+      "started": "2026-12-21T12:52:02+08:00",
+      "removed": "2026-12-21T12:57:48+08:00",
+      "commands": 15,
+      "logHashes": "b293010cc706faa1ac71d57b6a41a66e525d334b1c6dd106b46f6119de7e6a82",
+      "full": {
+        "dist": "6b9234ac029095baaed2ae6ea73049769931a341b2d88199d21c14c18f979441",
+        ".stage/dsh-runtime": "c0c29e27500d0d0690c7ac75c016cb9900363c458933f1c3a5354bea9f60be63",
+        ".stage/node-runtime": "c2e1533743ea576e612eaef872af882d50762d2bf257f8db6fbb98cbda1e4413"
+      },
+      "refresh": "c67068fc10bf66d48a61e392847a7a343771ef2a2b69f95d6f3c2ce4190d8c02",
+      "original": "c67068fc10bf66d48a61e392847a7a343771ef2a2b69f95d6f3c2ce4190d8c02"
+    },
+    {
+      "evidence": "stage-fresh-msk_35xj",
+      "source": "0499511a71f68a1083191cf1f3af009e92d17d7d",
+      "started": "2026-12-21T12:57:48+08:00",
+      "removed": "2026-12-21T13:03:24+08:00",
+      "commands": 15,
+      "logHashes": "c02f2322967b0639f446b62d35e29d770a048a2b5514df46943c1892fe9232bc",
+      "full": {
+        "dist": "6b9234ac029095baaed2ae6ea73049769931a341b2d88199d21c14c18f979441",
+        ".stage/dsh-runtime": "c0c29e27500d0d0690c7ac75c016cb9900363c458933f1c3a5354bea9f60be63",
+        ".stage/node-runtime": "c2e1533743ea576e612eaef872af882d50762d2bf257f8db6fbb98cbda1e4413"
+      },
+      "refresh": "c67068fc10bf66d48a61e392847a7a343771ef2a2b69f95d6f3c2ce4190d8c02",
+      "original": "c67068fc10bf66d48a61e392847a7a343771ef2a2b69f95d6f3c2ce4190d8c02"
+    }
+  ],
+  "notices": {
+    "copied": 46,
+    "supplemental": 1,
+    "combined": "8a538262d7e87f7bfbec383542c1771b35ba26c0ce032611ec5740246a19d0cf",
+    "inventory": "761efdd7c7cbb9688efd75c56940b7eaf54422fbd91ac425b3cd92ca391fb60a"
+  },
+  "tests": {
+    "notice": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "packages": {
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "resolutionDelta": 21
+}
