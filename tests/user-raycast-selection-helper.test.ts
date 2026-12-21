@@ -33,12 +33,14 @@ for await(const line of createInterface({input:process.stdin})){
   await chmod(path, 0o700)
   const helper = createUserRaycastApplicationHelper(path)
   t.after(async () => { try { await helper.close() } finally { await rm(root, { recursive: true, force: true }) } })
-  const seen = async (kind: 'capture' | 'read'): Promise<void> => {
-    // Allow slow fixture startup while staying below the real five-second request deadline.
-    const until = performance.now() + 3000
-    while (performance.now() < until) {
+  const seen = async (kind: 'capture' | 'read', request: Promise<unknown>): Promise<void> => {
+    // The helper already bounds the request. A shorter timer can expire during child startup.
+    let settled = false
+    const finish = () => { settled = true }
+    void request.then(finish, finish)
+    while (!settled && !t.signal.aborted) {
       const received = (await readFile(receiptPath, 'utf8')).split('\n')
-      if (received.includes(kind)) return
+      if (!settled && received.includes(kind)) return
       await new Promise(resolve => setTimeout(resolve, 10))
     }
     throw Error('Selection stand-in did not receive the expected request kind')
@@ -60,9 +62,9 @@ test('an owned selection pipe retains its field and reads fresh text only on dem
 test('a cancelled selection capture retires the original child and cannot publish a late target', { timeout: 10000 }, async t => {
   const helper = await fixture(t, 'stall'), opening = new AbortController()
   const capture = helper.captureSelection(99, opening.signal)
-  const rejected = assert.rejects(capture, /current|closed/)
-  await helper.seen('capture')
-  opening.abort(); await rejected
+  await helper.seen('capture', capture)
+  opening.abort()
+  await assert.rejects(capture, /current|closed/)
   await helper.close()
   await assert.rejects(helper.captureSelection(99, new AbortController().signal), /closed/)
 })
@@ -73,7 +75,7 @@ test('cancelling an in-flight lease read retires its child and rejects later rea
   const reader = new AbortController()
   const pending = lease.read(reader.signal)
   try {
-    await helper.seen('read')
+    await helper.seen('read', pending)
     reader.abort()
     await assert.rejects(pending, /current|closed|failed/)
     await helper.close()
@@ -88,11 +90,10 @@ test('closing during a pending lease read rejects it and drains the child', { ti
   const helper = await fixture(t, 'stall-read')
   const lease = await helper.captureSelection(99, new AbortController().signal)
   const pending = lease.read(new AbortController().signal)
-  const rejected = assert.rejects(pending, /current|closed|failed/)
   try {
-    await helper.seen('read')
+    await helper.seen('read', pending)
     await helper.close()
-    await rejected
+    await assert.rejects(pending, /current|closed|failed/)
     await assert.rejects(lease.read(new AbortController().signal), /closed|current/)
   } finally {
     await helper.close()
@@ -105,7 +106,7 @@ test('the ninth queued lease read is refused while eight reads stall and cancell
   const reads = new AbortController()
   const pending = Array.from({ length: 8 }, () => lease.read(reads.signal))
   try {
-    await helper.seen('read')
+    await helper.seen('read', Promise.race(pending))
     await assert.rejects(lease.read(reads.signal), /busy/)
     reads.abort()
     const settledPromise = Promise.allSettled(pending)
