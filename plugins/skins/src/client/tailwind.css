@@ -624,6 +624,8 @@
   background: color-mix(in srgb, var(--dsw-alias-bg-layer-2, Canvas) 84%, transparent);
   padding: 1px;
 
+  &:empty { display: none; }
+
   & > .launcher-command-footer-action {
     min-height: 1.75rem;
   }
