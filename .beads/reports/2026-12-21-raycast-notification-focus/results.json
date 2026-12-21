@@ -1,0 +1,1465 @@
+{
+  "before": "629012b07c7f4d3593c8bcc32e55a9fde8f3c5b7",
+  "after": "c94d30f927eaffe1bf1dd2737ada0bcc3d9ee7b0",
+  "focused": {
+    "before": {
+      "inputs": {
+        "tests/user-raycast-toast-expiry-renderer.test.ts": "2b12f226069d668a16b8b2540a284748dea089ec4aa89af5918164f90c62f44d",
+        "src/user-raycast-toast-renderer.ts": "ce35324d4a5ef4eae237abf676bbc79cc2ceae619f96a22912230dc8c81513bc",
+        "src/user-raycast-renderer.ts": "9a781434e32b110f2a542149a6df46abfcfdbae6f06a91d07ee7ef4946b65dc1"
+      },
+      "cleanup": {
+        "at": "2026-12-21T13:33:11+08:00",
+        "idle": true,
+        "removed": true
+      },
+      "unit": {
+        "code": 1,
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "tests/user-raycast-toast-expiry-renderer.test.ts"
+        ],
+        "sha256": "1b6b1e5197d856bad90374ccec9cf41a067da4507909b39d3f151a2bbb461d48",
+        "tests": 16,
+        "pass": 12,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "failures": [
+          "pending notification actions keep focus in the card and cannot run twice",
+          "dismissal keeps focus until confirmation and leaves a later focus choice alone",
+          "removing a focused action moves focus to Dismiss without leaving the notification",
+          "replacing a pending action leaves Dismiss focused after the old reply"
+        ]
+      }
+    },
+    "after": {
+      "inputs": {
+        "tests/user-raycast-toast-expiry-renderer.test.ts": "2b12f226069d668a16b8b2540a284748dea089ec4aa89af5918164f90c62f44d",
+        "src/user-raycast-toast-renderer.ts": "039b5f519c8a886c61c38113632756aa3668224494f30ba271db57846558c2e8",
+        "src/user-raycast-renderer.ts": "9a781434e32b110f2a542149a6df46abfcfdbae6f06a91d07ee7ef4946b65dc1"
+      },
+      "cleanup": {
+        "at": "2026-12-21T13:33:31+08:00",
+        "idle": true,
+        "removed": true
+      },
+      "unit": {
+        "code": 0,
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "tests/user-raycast-toast-expiry-renderer.test.ts"
+        ],
+        "sha256": "436f9cd2fdb492919a326724932d3c014735e5b8b8ac36c86828202a1a517961",
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "failures": []
+      },
+      "controls": {
+        "code": 0,
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "--test-concurrency=1",
+          "tests/user-raycast-toast-renderer.test.ts",
+          "tests/user-raycast-form-navigation.test.ts",
+          "tests/user-raycast-toast-dismiss-runtime.test.ts"
+        ],
+        "sha256": "6178ada36009ace59309bc53767f7628e30ddc1c2c1da324aef0430ca0a23f87",
+        "tests": 32,
+        "pass": 32,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "failures": []
+      },
+      "types": {
+        "code": 0,
+        "command": [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--pretty",
+          "false"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "review": "9af0e3c1a100d80d4e75ced82451e38153c4c3c1bb49d38b3c0dfe8656adc157",
+  "runs": {
+    "before-dark": {
+      "control": {
+        "source": "629012b07c7f4d3593c8bcc32e55a9fde8f3c5b7",
+        "theme": "dark",
+        "keychain": "mock-first",
+        "shell": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36",
+        "pw": "272f205ee5faf11000ec91ec076d6ab677c376dcb75c2e97485abbf156754be6",
+        "inputs": {
+          "src/user-raycast-renderer.ts": "9a781434e32b110f2a542149a6df46abfcfdbae6f06a91d07ee7ef4946b65dc1",
+          "src/user-raycast-toast-renderer.ts": "ce35324d4a5ef4eae237abf676bbc79cc2ceae619f96a22912230dc8c81513bc",
+          "scripts/fixtures/raycast-keyboard-session/session.js": "3a9280f0b99d23d3d96300d09ec72c498cc726bc2227d244264b25438c35183c",
+          "scripts/capture-tocktutor.mjs": "c5f3af0017c9c79449026175bd47d8874cceef0545eb35b8fbf0dabc74a437a0",
+          "scripts/user-raycast-search-dropdown-proof.mjs": "3183cfc534c41ab0851a0be430c36663c06087f0838b913bd9df2357f1b90d40",
+          "tests/fixtures/user-raycast-command-owner.ts": "4b8d2db52f1bc25d7c3b1c8bd2b320e36f38d5b96168ac197f1bcd97675d7056",
+          "dist/launcher.css": "27263bef4fec45837f50f4060847d5d0c55fa757f536f86d36def27e70663364",
+          "src/launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+          "scripts/session-toast-browser-probe.mjs": "4af15d30e7226c522fc905e7eb4e64ecf9b1455747fd44c82280cb0fcdda5c29"
+        }
+      },
+      "bindings": [
+        [
+          "playwright",
+          "1.66.0-alpha-2026-12-10",
+          "272f205ee5faf11000ec91ec076d6ab677c376dcb75c2e97485abbf156754be6"
+        ],
+        [
+          "playwright-core",
+          "1.66.0-alpha-2026-12-10",
+          "a4b4152f569025018e253e118859d062774a528bc67da046c6f0eb11ed20c9f4"
+        ]
+      ],
+      "shots": [
+        {
+          "label": "dismiss-closed",
+          "sha256": "26535ccbe96d4c2461a2bb078d9973374b5f21647767c7c513c5912b5bb037da",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "dark",
+          "skin": null,
+          "scheme": "dark",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Dark",
+          "visible": true,
+          "focus": "BODY",
+          "focusVisible": false,
+          "tag": "BODY",
+          "scroll": 0,
+          "role": null,
+          "live": null,
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 0.104471 0.104471 0.104471)",
+          "file": "before-dark-dismiss-closed.png"
+        },
+        {
+          "label": "primary-done",
+          "sha256": "3cc0e66758ad178ad30ffcb4a8f968e90b9c519878cdde2cae195926d17261cd",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "dark",
+          "skin": null,
+          "scheme": "dark",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Dark",
+          "visible": true,
+          "focus": "BODY",
+          "focusVisible": false,
+          "tag": "BODY",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 0.104471 0.104471 0.104471)",
+          "file": "before-dark-primary-done.png"
+        },
+        {
+          "label": "secondary-done",
+          "sha256": "3cc0e66758ad178ad30ffcb4a8f968e90b9c519878cdde2cae195926d17261cd",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "dark",
+          "skin": null,
+          "scheme": "dark",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Dark",
+          "visible": true,
+          "focus": "BODY",
+          "focusVisible": false,
+          "tag": "BODY",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 0.104471 0.104471 0.104471)",
+          "file": "before-dark-secondary-done.png"
+        }
+      ],
+      "focus": [
+        {
+          "title": "dismiss-closed",
+          "focus": "BODY",
+          "card": false
+        },
+        {
+          "title": "primary-ready",
+          "focus": "Record Primary",
+          "card": true
+        },
+        {
+          "title": "primary-done",
+          "focus": "BODY",
+          "card": true
+        },
+        {
+          "title": "primary-closed",
+          "focus": "BODY",
+          "card": false
+        },
+        {
+          "title": "secondary-ready",
+          "focus": "Record Secondary",
+          "card": true
+        },
+        {
+          "title": "secondary-done",
+          "focus": "BODY",
+          "card": true
+        },
+        {
+          "title": "secondary-closed",
+          "focus": "BODY",
+          "card": false
+        }
+      ],
+      "dismissals": [
+        "BODY",
+        "BODY",
+        "BODY"
+      ],
+      "receipts": [
+        [
+          "dismiss",
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          "primary",
+          2,
+          1,
+          0,
+          2
+        ],
+        [
+          "secondary",
+          3,
+          1,
+          1,
+          3
+        ]
+      ],
+      "events": {
+        "toastApplied": 3,
+        "toastDismiss": 3,
+        "toastAction": 2
+      },
+      "errors": [],
+      "diagnostics": [
+        "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+      ],
+      "workers": 0,
+      "ended": "2026-12-21T13:58:00+08:00",
+      "cleanup": {
+        "at": "2026-12-21T13:58:00+08:00",
+        "idle": true,
+        "removed": true
+      },
+      "result": "5e69ccdd30b9e3359aa72a47fb524d734919c76f6f001dca9bb95f830a07a5f4",
+      "log": "cce222e443f5aa6a3daa685ae68bf5fd0251e551fd68c0799b63bac6167df782"
+    },
+    "before-light": {
+      "control": {
+        "source": "629012b07c7f4d3593c8bcc32e55a9fde8f3c5b7",
+        "theme": "light",
+        "keychain": "mock-first",
+        "shell": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36",
+        "pw": "272f205ee5faf11000ec91ec076d6ab677c376dcb75c2e97485abbf156754be6",
+        "inputs": {
+          "src/user-raycast-renderer.ts": "9a781434e32b110f2a542149a6df46abfcfdbae6f06a91d07ee7ef4946b65dc1",
+          "src/user-raycast-toast-renderer.ts": "ce35324d4a5ef4eae237abf676bbc79cc2ceae619f96a22912230dc8c81513bc",
+          "scripts/fixtures/raycast-keyboard-session/session.js": "3a9280f0b99d23d3d96300d09ec72c498cc726bc2227d244264b25438c35183c",
+          "scripts/capture-tocktutor.mjs": "c5f3af0017c9c79449026175bd47d8874cceef0545eb35b8fbf0dabc74a437a0",
+          "scripts/user-raycast-search-dropdown-proof.mjs": "3183cfc534c41ab0851a0be430c36663c06087f0838b913bd9df2357f1b90d40",
+          "tests/fixtures/user-raycast-command-owner.ts": "4b8d2db52f1bc25d7c3b1c8bd2b320e36f38d5b96168ac197f1bcd97675d7056",
+          "dist/launcher.css": "27263bef4fec45837f50f4060847d5d0c55fa757f536f86d36def27e70663364",
+          "src/launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+          "scripts/session-toast-browser-probe.mjs": "4af15d30e7226c522fc905e7eb4e64ecf9b1455747fd44c82280cb0fcdda5c29"
+        }
+      },
+      "bindings": [
+        [
+          "playwright",
+          "1.66.0-alpha-2026-12-10",
+          "272f205ee5faf11000ec91ec076d6ab677c376dcb75c2e97485abbf156754be6"
+        ],
+        [
+          "playwright-core",
+          "1.66.0-alpha-2026-12-10",
+          "a4b4152f569025018e253e118859d062774a528bc67da046c6f0eb11ed20c9f4"
+        ]
+      ],
+      "shots": [
+        {
+          "label": "dismiss-closed",
+          "sha256": "0a6cfdec73954e252c62ac31d67e4a148a1fafe67e891c2cb936cbadeaa5b3b0",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "light",
+          "skin": null,
+          "scheme": "light",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Light",
+          "visible": true,
+          "focus": "BODY",
+          "focusVisible": false,
+          "tag": "BODY",
+          "scroll": 0,
+          "role": null,
+          "live": null,
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 1 1 1)",
+          "file": "before-light-dismiss-closed.png"
+        },
+        {
+          "label": "primary-done",
+          "sha256": "1c77963cf5fab4202186d56e5c2c06b3fed4264d55c39ed00d4285b113e82ab1",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "light",
+          "skin": null,
+          "scheme": "light",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Light",
+          "visible": true,
+          "focus": "BODY",
+          "focusVisible": false,
+          "tag": "BODY",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 1 1 1)",
+          "file": "before-light-primary-done.png"
+        },
+        {
+          "label": "secondary-done",
+          "sha256": "1c77963cf5fab4202186d56e5c2c06b3fed4264d55c39ed00d4285b113e82ab1",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "light",
+          "skin": null,
+          "scheme": "light",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Light",
+          "visible": true,
+          "focus": "BODY",
+          "focusVisible": false,
+          "tag": "BODY",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 1 1 1)",
+          "file": "before-light-secondary-done.png"
+        }
+      ],
+      "focus": [
+        {
+          "title": "dismiss-closed",
+          "focus": "BODY",
+          "card": false
+        },
+        {
+          "title": "primary-ready",
+          "focus": "Record Primary",
+          "card": true
+        },
+        {
+          "title": "primary-done",
+          "focus": "BODY",
+          "card": true
+        },
+        {
+          "title": "primary-closed",
+          "focus": "BODY",
+          "card": false
+        },
+        {
+          "title": "secondary-ready",
+          "focus": "Record Secondary",
+          "card": true
+        },
+        {
+          "title": "secondary-done",
+          "focus": "BODY",
+          "card": true
+        },
+        {
+          "title": "secondary-closed",
+          "focus": "BODY",
+          "card": false
+        }
+      ],
+      "dismissals": [
+        "BODY",
+        "BODY",
+        "BODY"
+      ],
+      "receipts": [
+        [
+          "dismiss",
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          "primary",
+          2,
+          1,
+          0,
+          2
+        ],
+        [
+          "secondary",
+          3,
+          1,
+          1,
+          3
+        ]
+      ],
+      "events": {
+        "toastApplied": 3,
+        "toastDismiss": 3,
+        "toastAction": 2
+      },
+      "errors": [],
+      "diagnostics": [
+        "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+      ],
+      "workers": 0,
+      "ended": "2026-12-21T13:58:41+08:00",
+      "cleanup": {
+        "at": "2026-12-21T13:58:42+08:00",
+        "idle": true,
+        "removed": true
+      },
+      "result": "ed76b2f33e07a27781ef11b406fbdcc25ac163fc2c9b35e3dff6f17555cf2a6a",
+      "log": "ae5955ad7dd088a89171efc95afa605be43e7bb76710cb21bc7b19ed5d7465cb"
+    },
+    "after-dark": {
+      "control": {
+        "source": "c94d30f927eaffe1bf1dd2737ada0bcc3d9ee7b0",
+        "theme": "dark",
+        "keychain": "mock-first",
+        "shell": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36",
+        "pw": "272f205ee5faf11000ec91ec076d6ab677c376dcb75c2e97485abbf156754be6",
+        "inputs": {
+          "src/user-raycast-renderer.ts": "9a781434e32b110f2a542149a6df46abfcfdbae6f06a91d07ee7ef4946b65dc1",
+          "src/user-raycast-toast-renderer.ts": "039b5f519c8a886c61c38113632756aa3668224494f30ba271db57846558c2e8",
+          "scripts/fixtures/raycast-keyboard-session/session.js": "3a9280f0b99d23d3d96300d09ec72c498cc726bc2227d244264b25438c35183c",
+          "scripts/capture-tocktutor.mjs": "c5f3af0017c9c79449026175bd47d8874cceef0545eb35b8fbf0dabc74a437a0",
+          "scripts/user-raycast-search-dropdown-proof.mjs": "3183cfc534c41ab0851a0be430c36663c06087f0838b913bd9df2357f1b90d40",
+          "tests/fixtures/user-raycast-command-owner.ts": "4b8d2db52f1bc25d7c3b1c8bd2b320e36f38d5b96168ac197f1bcd97675d7056",
+          "dist/launcher.css": "27263bef4fec45837f50f4060847d5d0c55fa757f536f86d36def27e70663364",
+          "src/launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+          "scripts/session-toast-browser-probe.mjs": "5c8f59ddbed761179d2d95d174c1c2f2ca75fa342971d67e944fe83bb4bfce5c"
+        }
+      },
+      "bindings": [
+        [
+          "playwright",
+          "1.66.0-alpha-2026-12-10",
+          "272f205ee5faf11000ec91ec076d6ab677c376dcb75c2e97485abbf156754be6"
+        ],
+        [
+          "playwright-core",
+          "1.66.0-alpha-2026-12-10",
+          "a4b4152f569025018e253e118859d062774a528bc67da046c6f0eb11ed20c9f4"
+        ]
+      ],
+      "shots": [
+        {
+          "label": "dismiss-ready",
+          "sha256": "a87eddbd3b21fd8a7e3b774945c680a69044bca28a2af7d8e59116f0727b2fe5",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "dark",
+          "skin": null,
+          "scheme": "dark",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Dark",
+          "visible": true,
+          "focus": "Dismiss Notification",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 0.104471 0.104471 0.104471)",
+          "file": "after-dark-dismiss-ready.png"
+        },
+        {
+          "label": "dismiss-closed",
+          "sha256": "d43bad4031459cd94daae07ae1fff45ca598eb252e3a7874bf72c929fa4c2b7a",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "dark",
+          "skin": null,
+          "scheme": "dark",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Dark",
+          "visible": true,
+          "focus": "Back to Search",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": null,
+          "live": null,
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 0.104471 0.104471 0.104471)",
+          "file": "after-dark-dismiss-closed.png"
+        },
+        {
+          "label": "primary-ready",
+          "sha256": "17f195167fe615f02ca8087ecd0c36d6ff9eb330e3e476d986fb69b5c65fd636",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "dark",
+          "skin": null,
+          "scheme": "dark",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Dark",
+          "visible": true,
+          "focus": "Record Primary",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 0.104471 0.104471 0.104471)",
+          "file": "after-dark-primary-ready.png"
+        },
+        {
+          "label": "primary-done",
+          "sha256": "17f195167fe615f02ca8087ecd0c36d6ff9eb330e3e476d986fb69b5c65fd636",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "dark",
+          "skin": null,
+          "scheme": "dark",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Dark",
+          "visible": true,
+          "focus": "Record Primary",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 0.104471 0.104471 0.104471)",
+          "file": "after-dark-primary-done.png"
+        },
+        {
+          "label": "secondary-ready",
+          "sha256": "53ce9a987de48242946bd1f560b612b139938a364ce1f02e368f94df8ef76c1a",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "dark",
+          "skin": null,
+          "scheme": "dark",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Dark",
+          "visible": true,
+          "focus": "Record Secondary",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 0.104471 0.104471 0.104471)",
+          "file": "after-dark-secondary-ready.png"
+        },
+        {
+          "label": "secondary-done",
+          "sha256": "53ce9a987de48242946bd1f560b612b139938a364ce1f02e368f94df8ef76c1a",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "dark",
+          "skin": null,
+          "scheme": "dark",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Dark",
+          "visible": true,
+          "focus": "Record Secondary",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 0.104471 0.104471 0.104471)",
+          "file": "after-dark-secondary-done.png"
+        },
+        {
+          "label": "pending-focus",
+          "sha256": "fd7ffcdad018d4c6e3c5e589153054a9ff2b066b8f5110180113e86023d61a9c",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "dark",
+          "skin": null,
+          "scheme": "dark",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Dark",
+          "visible": true,
+          "focus": "ARTICLE",
+          "focusVisible": true,
+          "tag": "ARTICLE",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 0.104471 0.104471 0.104471)",
+          "file": "after-dark-pending-focus.png"
+        },
+        {
+          "label": "tab-away",
+          "sha256": "b055a3010cf8a10d4d394ee7a8f10b26dc87c5665c52371769a1fb4d75feccfa",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "dark",
+          "skin": null,
+          "scheme": "dark",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Dark",
+          "visible": true,
+          "focus": "Actions",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 0.104471 0.104471 0.104471)",
+          "file": "after-dark-tab-away.png"
+        },
+        {
+          "label": "awaited-reply",
+          "sha256": "d65b1d1df1dda0d6b0a15fd5fad173eaab5ce30c9f64015e1d108f9cbc6bdbf9",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "dark",
+          "skin": null,
+          "scheme": "dark",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Dark",
+          "visible": true,
+          "focus": "Actions",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": null,
+          "live": null,
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 0.104471 0.104471 0.104471)",
+          "file": "after-dark-awaited-reply.png"
+        }
+      ],
+      "focus": [
+        {
+          "title": "dismiss-closed",
+          "focus": "Back to Search",
+          "card": false
+        },
+        {
+          "title": "primary-ready",
+          "focus": "Record Primary",
+          "card": true
+        },
+        {
+          "title": "primary-done",
+          "focus": "Record Primary",
+          "card": true
+        },
+        {
+          "title": "primary-closed",
+          "focus": "Back to Search",
+          "card": false
+        },
+        {
+          "title": "secondary-ready",
+          "focus": "Record Secondary",
+          "card": true
+        },
+        {
+          "title": "secondary-done",
+          "focus": "Record Secondary",
+          "card": true
+        },
+        {
+          "title": "secondary-closed",
+          "focus": "Back to Search",
+          "card": false
+        },
+        {
+          "title": "pending-focus",
+          "focus": "ARTICLE",
+          "card": true
+        },
+        {
+          "title": "tab-away",
+          "focus": "Actions",
+          "card": true
+        },
+        {
+          "title": "awaited-reply",
+          "focus": "Actions",
+          "card": false
+        }
+      ],
+      "dismissals": [
+        "Back to Search",
+        "Back to Search",
+        "Back to Search"
+      ],
+      "receipts": [
+        [
+          "dismiss",
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          "primary",
+          2,
+          1,
+          0,
+          2
+        ],
+        [
+          "secondary",
+          3,
+          1,
+          1,
+          3
+        ]
+      ],
+      "events": {
+        "toastApplied": 4,
+        "toastDismiss": 4,
+        "toastAction": 2
+      },
+      "errors": [],
+      "diagnostics": [
+        "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+      ],
+      "workers": 0,
+      "ended": "2026-12-21T13:58:21+08:00",
+      "cleanup": {
+        "at": "2026-12-21T13:58:22+08:00",
+        "idle": true,
+        "removed": true
+      },
+      "result": "5516bdea49e3d164e673cf95905ede7b085f130a1f7a9444aa81e3342ddc1587",
+      "log": "5987faf809c0e2fb540dd69680a1d5a1edb25b7fd9195d30890147bc1c5c804b"
+    },
+    "after-light": {
+      "control": {
+        "source": "c94d30f927eaffe1bf1dd2737ada0bcc3d9ee7b0",
+        "theme": "light",
+        "keychain": "mock-first",
+        "shell": "b1d31c829102c02c86f7d2613e9a6e561aae24fb378589a8d34361100a624a36",
+        "pw": "272f205ee5faf11000ec91ec076d6ab677c376dcb75c2e97485abbf156754be6",
+        "inputs": {
+          "src/user-raycast-renderer.ts": "9a781434e32b110f2a542149a6df46abfcfdbae6f06a91d07ee7ef4946b65dc1",
+          "src/user-raycast-toast-renderer.ts": "039b5f519c8a886c61c38113632756aa3668224494f30ba271db57846558c2e8",
+          "scripts/fixtures/raycast-keyboard-session/session.js": "3a9280f0b99d23d3d96300d09ec72c498cc726bc2227d244264b25438c35183c",
+          "scripts/capture-tocktutor.mjs": "c5f3af0017c9c79449026175bd47d8874cceef0545eb35b8fbf0dabc74a437a0",
+          "scripts/user-raycast-search-dropdown-proof.mjs": "3183cfc534c41ab0851a0be430c36663c06087f0838b913bd9df2357f1b90d40",
+          "tests/fixtures/user-raycast-command-owner.ts": "4b8d2db52f1bc25d7c3b1c8bd2b320e36f38d5b96168ac197f1bcd97675d7056",
+          "dist/launcher.css": "27263bef4fec45837f50f4060847d5d0c55fa757f536f86d36def27e70663364",
+          "src/launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+          "scripts/session-toast-browser-probe.mjs": "5c8f59ddbed761179d2d95d174c1c2f2ca75fa342971d67e944fe83bb4bfce5c"
+        }
+      },
+      "bindings": [
+        [
+          "playwright",
+          "1.66.0-alpha-2026-12-10",
+          "272f205ee5faf11000ec91ec076d6ab677c376dcb75c2e97485abbf156754be6"
+        ],
+        [
+          "playwright-core",
+          "1.66.0-alpha-2026-12-10",
+          "a4b4152f569025018e253e118859d062774a528bc67da046c6f0eb11ed20c9f4"
+        ]
+      ],
+      "shots": [
+        {
+          "label": "dismiss-ready",
+          "sha256": "46c5129d4caaefbeccf325b8848c8dd748cc31d6f3273f8b388bebb6056e5ff9",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "light",
+          "skin": null,
+          "scheme": "light",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Light",
+          "visible": true,
+          "focus": "Dismiss Notification",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 1 1 1)",
+          "file": "after-light-dismiss-ready.png"
+        },
+        {
+          "label": "dismiss-closed",
+          "sha256": "407a7f5ea981cf536b0bbdd4a317633a1459c95c6512ba0f8dc790dc6899816e",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "light",
+          "skin": null,
+          "scheme": "light",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Light",
+          "visible": true,
+          "focus": "Back to Search",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": null,
+          "live": null,
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 1 1 1)",
+          "file": "after-light-dismiss-closed.png"
+        },
+        {
+          "label": "primary-ready",
+          "sha256": "b8bf5d52894f93996b835733775e580675c7d5258b97e02117de87ea0b627438",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "light",
+          "skin": null,
+          "scheme": "light",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Light",
+          "visible": true,
+          "focus": "Record Primary",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 1 1 1)",
+          "file": "after-light-primary-ready.png"
+        },
+        {
+          "label": "primary-done",
+          "sha256": "b8bf5d52894f93996b835733775e580675c7d5258b97e02117de87ea0b627438",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "light",
+          "skin": null,
+          "scheme": "light",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Light",
+          "visible": true,
+          "focus": "Record Primary",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 1 1 1)",
+          "file": "after-light-primary-done.png"
+        },
+        {
+          "label": "secondary-ready",
+          "sha256": "960f7a2e5e865b234d19dd0ade790dd0029b1852da34d94df40435dc40ff2730",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "light",
+          "skin": null,
+          "scheme": "light",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Light",
+          "visible": true,
+          "focus": "Record Secondary",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 1 1 1)",
+          "file": "after-light-secondary-ready.png"
+        },
+        {
+          "label": "secondary-done",
+          "sha256": "960f7a2e5e865b234d19dd0ade790dd0029b1852da34d94df40435dc40ff2730",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "light",
+          "skin": null,
+          "scheme": "light",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Light",
+          "visible": true,
+          "focus": "Record Secondary",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 1 1 1)",
+          "file": "after-light-secondary-done.png"
+        },
+        {
+          "label": "pending-focus",
+          "sha256": "0911086ef38ad58a113c4e0d47eb1a1db9131f73d3953cfe8331187ec5c720a3",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "light",
+          "skin": null,
+          "scheme": "light",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Light",
+          "visible": true,
+          "focus": "ARTICLE",
+          "focusVisible": true,
+          "tag": "ARTICLE",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 1 1 1)",
+          "file": "after-light-pending-focus.png"
+        },
+        {
+          "label": "tab-away",
+          "sha256": "ce83390f5f3592e90afb32bf03995defc6b2b7c7b0828bf654ebb0f5e0264c15",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "light",
+          "skin": null,
+          "scheme": "light",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Light",
+          "visible": true,
+          "focus": "Actions",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": "status",
+          "live": "polite",
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 1 1 1)",
+          "file": "after-light-tab-away.png"
+        },
+        {
+          "label": "awaited-reply",
+          "sha256": "daa3fbfdb772425e20fdfe1e557bcbbd8a473590862a4bad76dd8d0c0591ae1a",
+          "route": "index.html",
+          "mode": "session-toast",
+          "theme": "light",
+          "skin": null,
+          "scheme": "light",
+          "skinApplied": false,
+          "css": [
+            1512,
+            949
+          ],
+          "dpr": 2,
+          "panel": [
+            750,
+            475
+          ],
+          "fits": true,
+          "heading": "Session Toast — No Native Effects · Built-In Light",
+          "visible": true,
+          "focus": "Actions",
+          "focusVisible": true,
+          "tag": "BUTTON",
+          "scroll": 0,
+          "role": null,
+          "live": null,
+          "inside": [
+            381,
+            237,
+            1131,
+            712
+          ],
+          "background": "color(srgb 1 1 1)",
+          "file": "after-light-awaited-reply.png"
+        }
+      ],
+      "focus": [
+        {
+          "title": "dismiss-closed",
+          "focus": "Back to Search",
+          "card": false
+        },
+        {
+          "title": "primary-ready",
+          "focus": "Record Primary",
+          "card": true
+        },
+        {
+          "title": "primary-done",
+          "focus": "Record Primary",
+          "card": true
+        },
+        {
+          "title": "primary-closed",
+          "focus": "Back to Search",
+          "card": false
+        },
+        {
+          "title": "secondary-ready",
+          "focus": "Record Secondary",
+          "card": true
+        },
+        {
+          "title": "secondary-done",
+          "focus": "Record Secondary",
+          "card": true
+        },
+        {
+          "title": "secondary-closed",
+          "focus": "Back to Search",
+          "card": false
+        },
+        {
+          "title": "pending-focus",
+          "focus": "ARTICLE",
+          "card": true
+        },
+        {
+          "title": "tab-away",
+          "focus": "Actions",
+          "card": true
+        },
+        {
+          "title": "awaited-reply",
+          "focus": "Actions",
+          "card": false
+        }
+      ],
+      "dismissals": [
+        "Back to Search",
+        "Back to Search",
+        "Back to Search"
+      ],
+      "receipts": [
+        [
+          "dismiss",
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          "primary",
+          2,
+          1,
+          0,
+          2
+        ],
+        [
+          "secondary",
+          3,
+          1,
+          1,
+          3
+        ]
+      ],
+      "events": {
+        "toastApplied": 4,
+        "toastDismiss": 4,
+        "toastAction": 2
+      },
+      "errors": [],
+      "diagnostics": [
+        "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+      ],
+      "workers": 0,
+      "ended": "2026-12-21T13:59:03+08:00",
+      "cleanup": {
+        "at": "2026-12-21T13:59:04+08:00",
+        "idle": true,
+        "removed": true
+      },
+      "result": "19e8f07e61567b291011c96945e1f594d39e6fefc52a2d0fc998f437ac1a6d59",
+      "log": "96bb5d8f7e0943a22f065962347104354a090e01b30a9b5ef77282308b2e6a41"
+    }
+  }
+}

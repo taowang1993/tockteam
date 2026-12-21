@@ -1,0 +1,335 @@
+{
+  "revision": "c94d30f927eaffe1bf1dd2737ada0bcc3d9ee7b0",
+  "gallery": {
+    "states": [
+      {
+        "theme": "dark",
+        "shown": [
+          "after-dark-awaited-reply.png",
+          "after-dark-dismiss-closed.png",
+          "after-dark-dismiss-ready.png",
+          "after-dark-pending-focus.png",
+          "after-dark-primary-done.png",
+          "after-dark-primary-ready.png",
+          "after-dark-secondary-done.png",
+          "after-dark-secondary-ready.png",
+          "after-dark-tab-away.png",
+          "before-dark-dismiss-closed.png",
+          "before-dark-primary-done.png",
+          "before-dark-secondary-done.png"
+        ],
+        "clean": true,
+        "fits": true,
+        "aspect": true,
+        "heading": "Notification Focus",
+        "css": [
+          1512,
+          949
+        ],
+        "scale": 2
+      },
+      {
+        "theme": "light",
+        "shown": [
+          "after-light-awaited-reply.png",
+          "after-light-dismiss-closed.png",
+          "after-light-dismiss-ready.png",
+          "after-light-pending-focus.png",
+          "after-light-primary-done.png",
+          "after-light-primary-ready.png",
+          "after-light-secondary-done.png",
+          "after-light-secondary-ready.png",
+          "after-light-tab-away.png",
+          "before-light-dismiss-closed.png",
+          "before-light-primary-done.png",
+          "before-light-secondary-done.png"
+        ],
+        "clean": true,
+        "fits": true,
+        "aspect": true,
+        "heading": "Notification Focus",
+        "css": [
+          1512,
+          949
+        ],
+        "scale": 2
+      }
+    ],
+    "errors": []
+  },
+  "galleryCleanup": {
+    "at": "2026-12-21T13:59:51+08:00",
+    "idle": true,
+    "removed": true
+  },
+  "runs": {
+    "dark": {
+      "at": "2026-12-21T14:01:49+08:00",
+      "ms": 558260,
+      "progress": [
+        {
+          "i": 1,
+          "counts": {
+            "toastPrimary": 1,
+            "toastSecondary": 0,
+            "toastRequests": 1
+          },
+          "left": 1,
+          "attempts": 4,
+          "worker": 1,
+          "ms": 2297
+        },
+        {
+          "i": 8,
+          "counts": {
+            "toastPrimary": 4,
+            "toastSecondary": 4,
+            "toastRequests": 8
+          },
+          "left": 8,
+          "attempts": 32,
+          "worker": 1,
+          "ms": 69836
+        },
+        {
+          "i": 16,
+          "counts": {
+            "toastPrimary": 8,
+            "toastSecondary": 8,
+            "toastRequests": 16
+          },
+          "left": 16,
+          "attempts": 64,
+          "worker": 1,
+          "ms": 139558
+        },
+        {
+          "i": 24,
+          "counts": {
+            "toastPrimary": 12,
+            "toastSecondary": 12,
+            "toastRequests": 24
+          },
+          "left": 24,
+          "attempts": 96,
+          "worker": 1,
+          "ms": 209361
+        },
+        {
+          "i": 32,
+          "counts": {
+            "toastPrimary": 16,
+            "toastSecondary": 16,
+            "toastRequests": 32
+          },
+          "left": 32,
+          "attempts": 128,
+          "worker": 1,
+          "ms": 279184
+        },
+        {
+          "i": 40,
+          "counts": {
+            "toastPrimary": 20,
+            "toastSecondary": 20,
+            "toastRequests": 40
+          },
+          "left": 40,
+          "attempts": 160,
+          "worker": 1,
+          "ms": 348881
+        },
+        {
+          "i": 48,
+          "counts": {
+            "toastPrimary": 24,
+            "toastSecondary": 24,
+            "toastRequests": 48
+          },
+          "left": 48,
+          "attempts": 192,
+          "worker": 1,
+          "ms": 418690
+        },
+        {
+          "i": 56,
+          "counts": {
+            "toastPrimary": 28,
+            "toastSecondary": 28,
+            "toastRequests": 56
+          },
+          "left": 56,
+          "attempts": 224,
+          "worker": 1,
+          "ms": 488417
+        },
+        {
+          "i": 64,
+          "counts": {
+            "toastPrimary": 32,
+            "toastSecondary": 32,
+            "toastRequests": 64
+          },
+          "left": 64,
+          "attempts": 256,
+          "worker": 1,
+          "ms": 558260
+        }
+      ],
+      "status": "72077d54e700a52f29dfaf3f64961a80c9c552756cee731831dbdd874f06f668",
+      "driver": "7a92ef34101af5b1737916a8de821cbfb32373eb2d29cfc511e30d7c9e2bb737",
+      "log": "6cef39bc98fb92380beff94ddc0919951668b8d8a700b5713ab9154fe7c972b7",
+      "events": {
+        "toastApplied": 64,
+        "toastAction": 64,
+        "toastDismiss": 64
+      },
+      "workers": 0,
+      "errors": [],
+      "diagnostics": [
+        "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+      ],
+      "switchedAction": 32,
+      "switchedDismiss": 32,
+      "cleanup": {
+        "at": "2026-12-21T14:11:11+08:00",
+        "idle": true,
+        "removed": true
+      }
+    },
+    "light": {
+      "at": "2026-12-21T14:11:26+08:00",
+      "ms": 558844,
+      "progress": [
+        {
+          "i": 1,
+          "counts": {
+            "toastPrimary": 1,
+            "toastSecondary": 0,
+            "toastRequests": 1
+          },
+          "left": 1,
+          "attempts": 4,
+          "worker": 1,
+          "ms": 2308
+        },
+        {
+          "i": 8,
+          "counts": {
+            "toastPrimary": 4,
+            "toastSecondary": 4,
+            "toastRequests": 8
+          },
+          "left": 8,
+          "attempts": 32,
+          "worker": 1,
+          "ms": 69745
+        },
+        {
+          "i": 16,
+          "counts": {
+            "toastPrimary": 8,
+            "toastSecondary": 8,
+            "toastRequests": 16
+          },
+          "left": 16,
+          "attempts": 64,
+          "worker": 1,
+          "ms": 139569
+        },
+        {
+          "i": 24,
+          "counts": {
+            "toastPrimary": 12,
+            "toastSecondary": 12,
+            "toastRequests": 24
+          },
+          "left": 24,
+          "attempts": 96,
+          "worker": 1,
+          "ms": 209318
+        },
+        {
+          "i": 32,
+          "counts": {
+            "toastPrimary": 16,
+            "toastSecondary": 16,
+            "toastRequests": 32
+          },
+          "left": 32,
+          "attempts": 128,
+          "worker": 1,
+          "ms": 279264
+        },
+        {
+          "i": 40,
+          "counts": {
+            "toastPrimary": 20,
+            "toastSecondary": 20,
+            "toastRequests": 40
+          },
+          "left": 40,
+          "attempts": 160,
+          "worker": 1,
+          "ms": 349159
+        },
+        {
+          "i": 48,
+          "counts": {
+            "toastPrimary": 24,
+            "toastSecondary": 24,
+            "toastRequests": 48
+          },
+          "left": 48,
+          "attempts": 192,
+          "worker": 1,
+          "ms": 418999
+        },
+        {
+          "i": 56,
+          "counts": {
+            "toastPrimary": 28,
+            "toastSecondary": 28,
+            "toastRequests": 56
+          },
+          "left": 56,
+          "attempts": 224,
+          "worker": 1,
+          "ms": 488916
+        },
+        {
+          "i": 64,
+          "counts": {
+            "toastPrimary": 32,
+            "toastSecondary": 32,
+            "toastRequests": 64
+          },
+          "left": 64,
+          "attempts": 256,
+          "worker": 1,
+          "ms": 558844
+        }
+      ],
+      "status": "75ef6502e94c28cd72da80d033e6b39858c13f3fec73344a9551114eed86f0b2",
+      "driver": "7a92ef34101af5b1737916a8de821cbfb32373eb2d29cfc511e30d7c9e2bb737",
+      "log": "43bcdf3d6ec136cb9187d912c92e6240063d5522228d508a606e53b8367aae84",
+      "events": {
+        "toastApplied": 64,
+        "toastAction": 64,
+        "toastDismiss": 64
+      },
+      "workers": 0,
+      "errors": [],
+      "diagnostics": [
+        "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+      ],
+      "switchedAction": 32,
+      "switchedDismiss": 32,
+      "cleanup": {
+        "at": "2026-12-21T14:20:48+08:00",
+        "idle": true,
+        "removed": true
+      }
+    }
+  }
+}
