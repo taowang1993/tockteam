@@ -38,7 +38,13 @@ test('closing a selected view command retires its authenticated TLS and held HTT
       const [ready,setReady]=React.useState(false);
       React.useEffect(()=>{
         let tlsReady=false,httpsReady=false,reported=false;
-        const report=()=>{if(tlsReady&&httpsReady&&!reported){reported=true;fs.writeFileSync(marker,JSON.stringify({pid:process.pid}));setReady(true)}};
+        const report=()=>{
+          if(!tlsReady||!httpsReady||reported)return;
+          reported=true;
+          fs.writeFileSync(marker+'.pending',JSON.stringify({pid:process.pid}));
+          fs.renameSync(marker+'.pending',marker);
+          setReady(true);
+        };
         const socket=tls.connect({host:'127.0.0.1',port:${tlsPort},ca,servername:'localhost'});
         socket.on('error',()=>{});socket.once('secureConnect',()=>{if(socket.authorized){tlsReady=true;report()}});
         const request=https.get({host:'127.0.0.1',port:${httpsPort},path:'/held',ca,agent:false},response=>{

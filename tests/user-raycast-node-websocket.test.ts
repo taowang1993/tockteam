@@ -95,11 +95,29 @@ test('a selected command exchanges masked binary WebSocket frames, reassembles f
   await f.close();t.diagnostic(JSON.stringify(result))
 })
 
+function heldSocketView(url: string, marker: string, title: string): string {
+  return `
+    const receipt=${JSON.stringify(marker)};
+    exports.default=()=>{
+      React.useEffect(()=>{
+        const ws=new WebSocket(${JSON.stringify(url)}+'/hold');
+        ws.addEventListener('error',()=>{});
+        ws.addEventListener('open',()=>{
+          fs.writeFileSync(receipt+'.pending',JSON.stringify({pid:process.pid,state:ws.readyState}));
+          fs.renameSync(receipt+'.pending',receipt);
+        });
+        return()=>ws.close();
+      },[]);
+      return React.createElement(api.List,null,React.createElement(api.List.Item,{title:${JSON.stringify(title)}}));
+    };
+  `
+}
+
 test('retiring a selected view command closes its active WebSocket peer', {timeout:25_000}, async t=>{
   const f=nodeNetworkFixture(t,'websocket-retirement','view'),peer=await websocketPeer(f)
   await f.start(`
     const React=require('react'),api=require('@raycast/api'),fs=require('node:fs');
-    exports.default=()=>{React.useEffect(()=>{const ws=new WebSocket(${JSON.stringify(peer.url)}+'/hold');ws.addEventListener('error',()=>{});ws.addEventListener('open',()=>fs.writeFileSync(${JSON.stringify(f.marker)},JSON.stringify({pid:process.pid,state:ws.readyState})));return()=>ws.close()},[]);return React.createElement(api.List,null,React.createElement(api.List.Item,{title:'Owned WebSocket Fixture'}))};
+    ${heldSocketView(peer.url, f.marker, 'Owned WebSocket Fixture')}
   `)
   const result=await f.result<{pid:number;state:number}>();assert.equal(result.state,1);assert.equal(peer.stats.upgrades,1)
   assert.ok(f.messages.some(message=>message.type==='ready'));assert.equal(peer.stats.heldClosed,0)
@@ -151,7 +169,7 @@ test('retiring a selected view closes its active WSS peer without timeout assist
   await f.start(`
     const React=require('react'),api=require('@raycast/api'),fs=require('node:fs'),path=require('node:path'),tls=require('node:tls');
     tls.setDefaultCACertificates([...tls.getCACertificates('default'),fs.readFileSync(path.join(api.environment.assetsPath,'fixture-ca.pem'))]);
-    exports.default=()=>{React.useEffect(()=>{const ws=new WebSocket(${JSON.stringify(peer.url)}+'/hold');ws.addEventListener('error',()=>{});ws.addEventListener('open',()=>fs.writeFileSync(${JSON.stringify(f.marker)},JSON.stringify({pid:process.pid,state:ws.readyState})));return()=>ws.close()},[]);return React.createElement(api.List,null,React.createElement(api.List.Item,{title:'Owned WSS Fixture'}))};
+    ${heldSocketView(peer.url, f.marker, 'Owned WSS Fixture')}
   `,{'fixture-ca.pem':certificate.cert})
   const result=await f.result<{pid:number;state:number}>();assert.equal(result.state,1);assert.equal(peer.stats.upgrades,1)
   assert.ok(f.messages.some(message=>message.type==='ready'));assert.equal(peer.stats.heldClosed,0)
