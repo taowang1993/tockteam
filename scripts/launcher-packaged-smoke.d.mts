@@ -133,6 +133,11 @@ export function preparePackagedArtifact(options?: unknown): Promise<unknown>
 
 export function launchPackaged(executable: string, userData: string, port: number, extraArgs?: readonly string[], launchOptions?: PackagedLaunchOptions): Promise<any>
 
+export function searchPackagedBase64(
+  launcher: Pick<CdpPage, 'evaluate'>,
+  wait?: typeof waitFor,
+): Promise<{ actionId: string; id: string; sourceExtension: string }>
+
 export function runRendererSmoke(...args: readonly unknown[]): Promise<any>
 
 export function stopPackagedChild(child: any): Promise<void>

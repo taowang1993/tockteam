@@ -7,6 +7,7 @@ import { syncBuiltinESMExports } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
+import { runInNewContext } from 'node:vm'
 import { LAUNCHER_COMPOSITION } from '../src/launcher-contract.ts'
 import { LAUNCHER_LOCAL_EXTENSION_IMAGE_KEYS } from '../src/launcher-local-extension-assets.ts'
 import { LAUNCHER_DISCOVERY_ASSETS } from '../src/launcher-discovery-assets.ts'
@@ -19,7 +20,7 @@ import { LAUNCHER_CSP, LAUNCHER_SESSION_PARTITION } from '../src/launcher-securi
 import { createLauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
 import { LAUNCHER_INSTALLED_FIRST_USE_FLAG, LAUNCHER_OWNED_FILE_PICKER_FOREGROUND_APPROVED_ENV, LAUNCHER_OWNED_FILE_PICKER_PROOF_FLAG } from '../src/launcher-proof-mode.ts'
 import { hasOwnedChildRetired } from '../src/user-raycast-process.ts'
-import { currentTarget, launchPackaged, packagedBuilderConfig, preparePackagedArtifact, resolvePackagedLaunchEnvironment, runRendererSmoke, smokeEnvironment, stopPackagedChild } from '../scripts/launcher-packaged-smoke.mjs'
+import { currentTarget, launchPackaged, packagedBuilderConfig, preparePackagedArtifact, resolvePackagedLaunchEnvironment, runRendererSmoke, searchPackagedBase64, smokeEnvironment, stopPackagedChild } from '../scripts/launcher-packaged-smoke.mjs'
 
 const { CdpPage, assertForegroundManualFilePickerLaunch } = await import(new URL('../scripts/launcher-packaged-smoke.mjs', import.meta.url).href)
 
@@ -85,6 +86,64 @@ test('the packaged renderer accepts exactly the launcher preload bridge operatio
       { code: 'ERR_ASSERTION' })
   } finally {
     await rm(smokeRoot, { recursive: true, force: true })
+  }
+})
+
+function packagedSearchPage(options: { scanning?: boolean; stale?: boolean; edited?: boolean }) {
+  const events: string[] = []
+  const dataset = { launcherResultRevision: '3', launcherReady: 'true' }
+  const item = { id: 'ueli-local:Base64Conversion', sourceExtension: 'Base64Conversion', defaultAction: { actionId: 'launcher-action:1' } }
+  class SearchInput {
+    value = ''
+    dispatchEvent(event: Event) {
+      events.push(event.type)
+      assert.equal(this.value, 'Base64 Conversion')
+      if (options.edited) this.value = 'private text'
+      if (!options.stale) dataset.launcherResultRevision = '4'
+    }
+  }
+  const input = new SearchInput()
+  const document = {
+    documentElement: { dataset },
+    getElementById: (id: string) => id === 'launcher-search' ? input : { dataset: { tone: 'ready' } },
+    // A matching row from the prior search can still be on screen.
+    querySelector: (selector: string) => selector === '[data-result-id="ueli-local:Base64Conversion"]'
+      ? { getClientRects: () => [{}] } : null,
+  }
+  const search = async () => {
+    const rescanStatus = options.scanning && events.length === 0 ? 'scanning' : 'idle'
+    events.push(rescanStatus)
+    return { before: [], after: [item], status: { rescanStatus } }
+  }
+  const evaluate = async (script: string) => runInNewContext(script, { document, window: { tockteamLauncher: { search } }, Event, HTMLInputElement: SearchInput })
+  return { evaluate, events }
+}
+
+async function pollTwice<T>(read: () => T | Promise<T>, accepts: (value: T) => boolean): Promise<T> {
+  const first = await read()
+  if (accepts(first)) return first
+  const last = await read()
+  if (accepts(last)) return last
+  throw new Error(JSON.stringify(last))
+}
+
+test('packaged Base64 search waits for indexing and sends one input event', async () => {
+  const page = packagedSearchPage({ scanning: true })
+  const found = await searchPackagedBase64(page, pollTwice)
+  assert.equal(found.id, 'ueli-local:Base64Conversion')
+  assert.deepEqual(page.events, ['scanning', 'idle', 'input'])
+})
+
+test('packaged Base64 search rejects an old row or a changed query without logging text', async () => {
+  for (const scenario of [{ stale: true }, { edited: true }]) {
+    const page = packagedSearchPage(scenario)
+    await assert.rejects(searchPackagedBase64(page, pollTwice), (error: Error) => {
+      assert.match(error.message, /"rowVisible":true/u)
+      assert.match(error.message, scenario.stale ? /"refreshed":false/u : /"queryMatches":false/u)
+      assert.doesNotMatch(error.message, /private text|launcher-action:/u)
+      return true
+    })
+    assert.deepEqual(page.events, ['idle', 'input'])
   }
 })
 

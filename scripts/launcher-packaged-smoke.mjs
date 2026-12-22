@@ -1448,6 +1448,42 @@ export async function stopPackagedChild(child) {
   }
 }
 
+export async function searchPackagedBase64(launcher, wait = waitFor) {
+  // A rescan can invalidate a valid result before the renderer issues its own search.
+  // Poll the service only before typing. Further probes supersede the renderer's request.
+  const searchResult = await wait(() => launcher.evaluate(`(async () => {
+    const response = await window.tockteamLauncher?.search('Base64 Conversion', { fuzziness: 0.5, maxSearchResultItems: 50, searchEngineId: 'fuzzysort' })
+    if (response?.status?.rescanStatus === 'scanning') return { indexing: true }
+    const item = [...(response?.before ?? []), ...(response?.after ?? [])].find(candidate => candidate.sourceExtension === 'Base64Conversion')
+    return item === undefined ? null : { actionId: item.defaultAction.actionId, id: item.id, sourceExtension: item.sourceExtension }
+  })()`), result => result?.indexing !== true)
+  assert.ok(searchResult)
+  assert.equal(searchResult.id, 'ueli-local:Base64Conversion')
+  assert.equal(searchResult.sourceExtension, 'Base64Conversion')
+  assert.match(searchResult.actionId, /^launcher-action:/u)
+  const previousRevision = await launcher.evaluate(`(() => {
+    const input = document.getElementById('launcher-search')
+    if (!(input instanceof HTMLInputElement)) throw new Error('launcher search input is missing')
+    const revision = Number(document.documentElement.dataset.launcherResultRevision ?? 0)
+    input.value = 'Base64 Conversion'
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+    return revision
+  })()`)
+  assert.ok(Number.isSafeInteger(previousRevision))
+
+  // Keep timeout diagnostics useful without exposing the query or any result labels.
+  await wait(() => launcher.evaluate(`(() => {
+    const row = document.querySelector('[data-result-id="ueli-local:Base64Conversion"]')
+    return {
+      queryMatches: document.getElementById('launcher-search')?.value === 'Base64 Conversion',
+      refreshed: Number(document.documentElement.dataset.launcherResultRevision) > ${previousRevision},
+      rowVisible: (row?.getClientRects().length ?? 0) > 0,
+      searchError: document.getElementById('launcher-status')?.dataset.tone === 'error',
+    }
+  })()`), state => state.queryMatches && state.refreshed && state.rowVisible)
+  return searchResult
+}
+
 export async function runRendererSmoke(workbench, launcher, inventory, userData, expectedInstallRoot = undefined) {
   const securityEvidence = await waitFor(
     () => readFile(join(userData, 'launcher', 'packaged-smoke-security.json'), 'utf8').then(value => JSON.parse(value)).catch(() => null),
@@ -1512,16 +1548,7 @@ export async function runRendererSmoke(workbench, launcher, inventory, userData,
   )
   assert.ok(Array.isArray(enabledSnapshot) && enabledSnapshot.includes('Base64Conversion'))
 
-  const searchResult = await launcher.evaluate(`(async () => {
-    const response = await window.tockteamLauncher?.search('Base64 Conversion', { fuzziness: 0.5, maxSearchResultItems: 50, searchEngineId: 'fuzzysort' })
-    const item = [...(response?.before ?? []), ...(response?.after ?? [])].find(candidate => candidate.sourceExtension === 'Base64Conversion')
-    return item === undefined ? null : { actionId: item.defaultAction.actionId, id: item.id, sourceExtension: item.sourceExtension }
-  })()`)
-  assert.ok(searchResult)
-  assert.equal(searchResult.sourceExtension, 'Base64Conversion')
-  assert.match(searchResult.actionId, /^launcher-action:/u)
-  await launcher.evaluate(`(() => { const input = document.getElementById('launcher-search'); if (!(input instanceof HTMLInputElement)) throw new Error('launcher search input is missing'); input.value = 'Base64 Conversion'; input.dispatchEvent(new Event('input', { bubbles: true })); })()`)
-  await waitFor(() => launcher.evaluate('document.querySelector(\'[data-result-id="ueli-local:Base64Conversion"]\') !== null'), found => found === true)
+  const searchResult = await searchPackagedBase64(launcher)
   assert.equal(await launcher.clickSelector('[data-result-id="ueli-local:Base64Conversion"]'), true)
   await waitFor(() => launcher.evaluate('document.querySelector(\'#launcher-details button[aria-label^="Open "]\') !== null'), found => found === true)
   assert.equal(await launcher.clickSelector('#launcher-details button[aria-label^="Open "]'), true)
