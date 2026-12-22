@@ -121,7 +121,18 @@ test('an unawaited no-view request holds through renderer receipt and provider c
   const providerStarted = Promise.withResolvers<void>(), applied = Promise.withResolvers<void>(), providerDone = Promise.withResolvers<void>()
   let providerFinished = false
   const marker = 'unawaited-close-complete'
-  const f = await fixture(t, root => `const fs=require('node:fs'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};exports.default=()=>{void api.closeMainWindow(${JSON.stringify(options)}).then(()=>fs.writeFileSync(${JSON.stringify(join(root, marker))},'done'),()=>fs.writeFileSync(${JSON.stringify(join(root, marker))},'failed'))}`,
+  const f = await fixture(t, root => `
+    const fs = require('node:fs'), api = require('@raycast/api');
+    global.fetch=()=>{throw Error('Network prohibited')};
+    const result = ${JSON.stringify(join(root, marker))};
+    function publish(value) {
+      fs.writeFileSync(result + '.tmp', value);
+      fs.renameSync(result + '.tmp', result);
+    }
+    exports.default = () => {
+      void api.closeMainWindow(${JSON.stringify(options)}).then(() => publish('done'), () => publish('failed'));
+    };
+  `,
     async (_owner, _origin, _request, _current, _signal, apply) => { providerStarted.resolve(); await apply(); applied.resolve(); await providerDone.promise; providerFinished = true })
   await f.manager.start(owner)
   await until(f, () => f.messages.some(message => message.type === 'window-close' || message.type === 'outcome'), 'The unawaited request or terminal outcome arrives')

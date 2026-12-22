@@ -312,7 +312,14 @@ for (const command of [{ name: '../outside' }, { name: 'show' }, { name: 'missin
 })
 
 test('canceling a build waits for the SDK and its helper process group and publishes no candidate', async t => {
-  const worker = `const fs=require('node:fs');fs.writeFileSync(process.argv[1],JSON.stringify({pid:process.pid,ppid:process.ppid}));setInterval(()=>fs.appendFileSync(process.argv[2],'x'),10);`
+  const worker = `
+    const fs = require('node:fs');
+    const ready = process.argv[1];
+    // The parent parses the worker identity as soon as the file appears.
+    fs.writeFileSync(ready + '.tmp', JSON.stringify({ pid: process.pid, ppid: process.ppid }));
+    fs.renameSync(ready + '.tmp', ready);
+    setInterval(() => fs.appendFileSync(process.argv[2], 'x'), 10);
+  `
   const f = fixture(t, { sdkTail: `
 const child=require('node:child_process').spawn(process.execPath,['-e',${JSON.stringify(worker)},path.join(out,'worker.json'),path.join(out,'heartbeat')],{stdio:'ignore'});
 let closing = false, closed = false;
