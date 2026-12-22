@@ -22,7 +22,7 @@ async function waitFor(f: { messages: UserRaycastMessage[]; errors: Error[] }, p
   assert.ok(predicate(), `${message}; messages=${JSON.stringify(f.messages)} errors=${f.errors.map(error => error.message).join(', ')}`)
 }
 
-async function fixture(t: TestContext, code: (root: string) => string,
+async function fixture(t: TestContext, marker: string, code: string,
   preferenceApplication: (owner: UserRaycastOwner, path: string, current: () => boolean, signal: AbortSignal) => Promise<unknown> = async (_owner, path) => ({ path, name: 'Fake App', bundleId: 'com.fixture.fake' })) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-raycast-preferences-open-child-'))
   const runtime = join(root, 'runtime'), source = join(root, 'source'), installRoot = join(root, 'installed')
@@ -46,7 +46,16 @@ async function fixture(t: TestContext, code: (root: string) => string,
     preferences: [{ name: 'application', type: 'appPicker', required: true, default: '/Applications/Fake.app' }],
     commands: [{ name: 'run', mode: 'no-view' }],
   }))
-  writeFileSync(join(source, 'run.js'), code(root))
+  // The parent waits for the marker to exist, so publish it only after the entire result is written.
+  writeFileSync(join(source, 'run.js'), `
+    const fs = require('node:fs');
+    const resultFile = ${JSON.stringify(join(root, marker))};
+    function publish(value) {
+      fs.writeFileSync(resultFile + '.tmp', value);
+      fs.renameSync(resultFile + '.tmp', resultFile);
+    }
+    ${code}
+  `)
   const install = new UserRaycastInstall(installRoot), candidate = install.prepare(source, 'run')
   install.approve(candidate.digest); install.enable()
   const makeManagerWithSharedOptions = (options: Record<string, unknown> = {}) => {
@@ -70,12 +79,11 @@ async function fixture(t: TestContext, code: (root: string) => string,
 for (const method of ['openExtensionPreferences', 'openCommandPreferences'] as const) {
 test(`${method} waits for the Host-owned settings provider before continuing`, async t => {
   const gate = deferred<void>(), started = deferred<unknown>(), marker = 'after-preferences-open'
-  const f = await fixture(t, root => `
-    const fs = require('node:fs');
+  const f = await fixture(t, marker, `
     const { ${method}, showHUD } = require('@raycast/api');
     exports.default = async () => {
       await ${method}();
-      fs.writeFileSync(${JSON.stringify(join(root, marker))}, 'resolved');
+      publish('resolved');
       await showHUD('done');
     };
   `)
@@ -115,12 +123,12 @@ test('an unavailable or failed settings provider rejects inside the child API', 
     ['failed', async () => { throw new Error('fixture provider failure') }],
   ] as const) {
     const marker = `${name}-provider-result`
-    const f = await fixture(t, root => `
-      const fs = require('node:fs');
+    const f = await fixture(t, marker, `
       const { openExtensionPreferences, showHUD } = require('@raycast/api');
       exports.default = async () => {
-        try { await openExtensionPreferences(); fs.writeFileSync(${JSON.stringify(join(root, marker))}, 'resolved'); }
-        catch (error) { fs.writeFileSync(${JSON.stringify(join(root, marker))}, String(error)); }
+        let result = 'resolved';
+        try { await openExtensionPreferences(); } catch (error) { result = String(error); }
+        publish(result);
         await showHUD('done');
       };
     `)
@@ -140,11 +148,12 @@ test('an unavailable or failed settings provider rejects inside the child API', 
 
 test('disabling the caller while its preferences are pending rejects a late successful provider result', async t => {
   const gate = deferred<void>(), started = deferred<{ current: () => boolean; signal: AbortSignal }>(), marker = 'disabled-provider-result'
-  const f = await fixture(t, root => `
-    const fs = require('node:fs'), { openExtensionPreferences } = require('@raycast/api');
+  const f = await fixture(t, marker, `
+    const { openExtensionPreferences } = require('@raycast/api');
     exports.default = async () => {
-      try { await openExtensionPreferences(); fs.writeFileSync(${JSON.stringify(join(root, marker))}, 'resolved'); }
-      catch (error) { fs.writeFileSync(${JSON.stringify(join(root, marker))}, 'rejected'); }
+      let result = 'resolved';
+      try { await openExtensionPreferences(); } catch { result = 'rejected'; }
+      publish(result);
     };
   `)
   const manager = f.makeManager({ openPreferences: (_owner: unknown, _origin: unknown, current: () => boolean, signal: AbortSignal) => {
@@ -163,10 +172,9 @@ test('disabling the caller while its preferences are pending rejects a late succ
 
 test('closing the owning surface aborts a held settings request and suppresses late continuation', async t => {
   const gate = deferred<void>(), started = deferred<{ signal: AbortSignal; current: () => boolean }>(), marker = 'cancelled-open'
-  const f = await fixture(t, root => `
-    const fs = require('node:fs');
+  const f = await fixture(t, marker, `
     const { openExtensionPreferences, showHUD } = require('@raycast/api');
-    exports.default = async () => { await openExtensionPreferences(); fs.writeFileSync(${JSON.stringify(join(root, marker))}, 'late'); await showHUD('late'); };
+    exports.default = async () => { await openExtensionPreferences(); publish('late'); await showHUD('late'); };
   `)
   const manager = f.makeManager({ openPreferences: (_owner: unknown, _origin: unknown, current: () => boolean, signal: AbortSignal) => {
     started.resolve({ signal, current })
@@ -191,12 +199,12 @@ test('closing the owning surface aborts a held settings request and suppresses l
 
 test('background no-view work rejects preferences before reaching the provider or presenting UI', async t => {
   const marker = 'background-preferences-result'
-  const f = await fixture(t, root => `
-    const fs = require('node:fs');
+  const f = await fixture(t, marker, `
     const { openExtensionPreferences } = require('@raycast/api');
     exports.default = async () => {
-      try { await openExtensionPreferences(); fs.writeFileSync(${JSON.stringify(join(root, marker))}, 'resolved'); }
-      catch (error) { fs.writeFileSync(${JSON.stringify(join(root, marker))}, String(error)); }
+      let result = 'resolved';
+      try { await openExtensionPreferences(); } catch (error) { result = String(error); }
+      publish(result);
     };
   `)
   let providerCalls = 0, hudCalls = 0
@@ -216,10 +224,9 @@ test('background no-view work rejects preferences before reaching the provider o
 test('the approved settings provider is captured before app-picker metadata lookup awaits', async t => {
   const applicationGate = deferred<unknown>(), applicationStarted = deferred<{ current: () => boolean; signal: AbortSignal; path: string }>()
   const marker = 'captured-provider-result', originalCalls: unknown[] = [], replacementCalls: unknown[] = []
-  const f = await fixture(t, root => `
-    const fs = require('node:fs');
+  const f = await fixture(t, marker, `
     const { openExtensionPreferences } = require('@raycast/api');
-    exports.default = async () => { await openExtensionPreferences(); fs.writeFileSync(${JSON.stringify(join(root, marker))}, 'continued'); };
+    exports.default = async () => { await openExtensionPreferences(); publish('continued'); };
   `, (_owner, path, current, signal) => {
     applicationStarted.resolve({ path, current, signal })
     return applicationGate.promise
