@@ -1,0 +1,1065 @@
+{
+  "source": "6c4b3886c1561f30fccaf8710dec4402df609f20",
+  "ci": 51122234669,
+  "local": {
+    "tests": 7952,
+    "pass": 7903,
+    "skipped": 49,
+    "cancelled": 0,
+    "fail": 0,
+    "files": 1109,
+    "outputs": 208,
+    "builtListSha256": "7969e675609e3724b00a66a6bd8f737f5e5c67a73a6fa1f88915573688caa95c",
+    "testLogSha256": "13b0d3c5fcb8045c284852aca5ef86ecc9b312afc9ad80358221c37b223d06a7",
+    "preflight": {
+      "pass": 95,
+      "skipped": 1,
+      "cancelled": 0,
+      "fail": 0
+    },
+    "removed": true
+  },
+  "desktop": {
+    "attempts": 0,
+    "guards": 5,
+    "counts": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      3
+    ],
+    "forbidden": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "focus": 0,
+    "roots": 3,
+    "homeRetired": true,
+    "source": "9b1decc05c655eb0de9f8aaebc2e2f1b55ddd5fc",
+    "startupImageSha256": "ca2b8a0277eb5f2be9e8af9e0869f91972510d114ccaa5ceb8ddf5a19a09a991"
+  },
+  "regressions": [
+    {
+      "commit": "ef296695af08f496181cc5f000c204b7be1aefa5",
+      "files": {
+        "tests/launcher-integration.test.ts": "718e863c5491cc992b982832445b87dd4ce83547ec09f4af8ba8bf8643009524",
+        "src/main.ts": "1c14c5a83c4c3690483acc07bc0a6e36eb084827356815e0ac8402fe327ae1d6",
+        "scripts/launcher-electron-smoke.mjs": "aa5025444bf94f8286084f8357c3ebc1cd4c69906c3d67c0594af7d7e849ad73"
+      },
+      "checks": [
+        {
+          "command": "node --check scripts/launcher-electron-smoke.mjs"
+        },
+        {
+          "command": "node --test --test-reporter=tap --test-concurrency=1 tests/launcher-integration.test.ts tests/launcher-file-search.test.ts tests/launcher-file-search-assets.test.ts tests/launcher-file-search-deadline.test.ts tests/launcher-file-search-scanners.test.ts tests/launcher-file-search-tool.test.ts tests/launcher-hidden-main-effects.test.ts tests/launcher-guarded-smoke-entry.test.ts tests/launcher-guarded-process-cleanup.test.ts tests/user-raycast-finder.test.ts",
+          "pass": 163,
+          "skipped": 0,
+          "cancelled": 0,
+          "fail": 0
+        }
+      ]
+    },
+    {
+      "commit": "9b1decc05c655eb0de9f8aaebc2e2f1b55ddd5fc",
+      "files": {
+        "tests/release-workflow.test.ts": "ae3e74f99b108cdcec8973151574efd5d9bfd473f16f699efca76be535e97f10",
+        "scripts/ci-root-tests.mjs": "5e0a2e9e06a42bd4b8fe76899713d4ff42807c6ad84d0ea6855c8335c9c6e9e8",
+        "tests/user-raycast-menu-idle-main.test.ts": "003c774d6a44c75d0841c02ce71818ad79f317bd0c3ec01ed14f437ebad23aba"
+      },
+      "checks": [
+        {
+          "command": "node --test --test-reporter=tap tests/release-workflow.test.ts",
+          "pass": 15,
+          "skipped": 0,
+          "cancelled": 0,
+          "fail": 0
+        },
+        {
+          "command": "node --test --test-reporter=tap --test-concurrency=1 tests/user-raycast-menu-idle-main.test.ts tests/user-raycast-cross-command.test.ts",
+          "pass": 29,
+          "skipped": 0,
+          "cancelled": 0,
+          "fail": 0
+        }
+      ]
+    },
+    {
+      "commit": "431e3f95383c704032c87187e0dd623498d7f673",
+      "files": {
+        "tests/user-raycast-preferences-open-child.test.ts": "9b71c324090c46557ec8bb9bdb902a0684138699bebeab87a216539206a1fb97"
+      },
+      "checks": [
+        {
+          "command": "node --test --test-reporter=tap --test-concurrency=1 tests/user-raycast-preferences-open-child.test.ts tests/user-raycast-window-child.test.ts tests/user-raycast-menu-idle-main.test.ts tests/user-raycast-cross-command.test.ts",
+          "pass": 42,
+          "skipped": 0,
+          "cancelled": 0,
+          "fail": 0
+        }
+      ]
+    },
+    {
+      "commit": "a021fb4658efd9d4c0d5abe12d2f219d83f51f22",
+      "files": {
+        "tests/user-raycast-source-output.test.ts": "0f4bb29336245a6c81faf546e035aca1083995f85a3ef6eb7b918c507524f796",
+        "tests/user-raycast-window-custody.test.ts": "9ea5f73292cec2add13d93c4715e51a26ce49d0aea2df4eeb63c6c98bd463d68"
+      },
+      "checks": [
+        {
+          "command": "node --test --test-reporter=tap --test-concurrency=1 tests/user-raycast-source-output.test.ts",
+          "pass": 31,
+          "skipped": 0,
+          "cancelled": 0,
+          "fail": 0
+        },
+        {
+          "command": "node --test --test-reporter=tap --test-concurrency=1 tests/user-raycast-window-custody.test.ts",
+          "pass": 8,
+          "skipped": 0,
+          "cancelled": 0,
+          "fail": 0
+        }
+      ]
+    },
+    {
+      "commit": "77b3c05c973d3c9e8d58aa87a6ad5f79f089721a",
+      "files": {
+        "tests/user-raycast-node-network-retirement.test.ts": "fbed693310ad954dc158dee28cd8269b9091dc997436f1593abd64cae2784507",
+        "tests/user-raycast-node-websocket.test.ts": "cd54421a07f4304b66a594f2c3dfe7e3fc911c482d0a73aceb3d9ac058afc32d"
+      },
+      "checks": [
+        {
+          "command": "node --test --test-reporter=tap --test-concurrency=1 tests/user-raycast-node-network-retirement.test.ts tests/user-raycast-node-websocket.test.ts tests/user-raycast-node-tls.test.ts tests/user-raycast-node-dgram.test.ts",
+          "pass": 8,
+          "skipped": 0,
+          "cancelled": 0,
+          "fail": 0
+        }
+      ]
+    },
+    {
+      "commit": "6c4b3886c1561f30fccaf8710dec4402df609f20",
+      "files": {
+        "tests/user-raycast-node-network-retirement.test.ts": "9f6a14f38f4dc4607e91c46adab1e3274dcbe9dbf5867b131c284c8009d8e1ed",
+        "tests/user-raycast-node-websocket.test.ts": "cd54421a07f4304b66a594f2c3dfe7e3fc911c482d0a73aceb3d9ac058afc32d",
+        "tests/fixtures/user-raycast-node-network.ts": "201b9291cda7b6f951875b757187dc97e3cb0fb9d472c872b92a7085cbc6a145"
+      },
+      "checks": [
+        {
+          "command": "node --test --test-reporter=tap --test-concurrency=1 tests/user-raycast-node-network-retirement.test.ts tests/user-raycast-node-websocket.test.ts tests/user-raycast-node-tls.test.ts tests/user-raycast-node-dgram.test.ts",
+          "pass": 9,
+          "skipped": 0,
+          "cancelled": 0,
+          "fail": 0
+        },
+        {
+          "command": "node node_modules/typescript/bin/tsc --noEmit --pretty false"
+        }
+      ]
+    }
+  ],
+  "map": {
+    "changed": {
+      "src/user-raycast-renderer.ts": "2c38768bc1a2a01d9f1457f75047ca81c4448c8ec9ff960f6a77c244d30a1380",
+      "tests/user-raycast-search-dropdown-renderer.test.ts": "00d1dfa3ff4bd39561edaae11c8d41bd0ccdc25e2bbf98c9712cdf882b5e83c6",
+      "tests/user-raycast-grid-content.test.ts": "04981c5c1e022a2590b3618d723847f09cbb2ab5b62f702ecac65bf939f70cf0",
+      "src/user-raycast-grid-image-renderer.ts": "61dbd71ddf07c95002915988ab272e5b0f6691e4ef1eed2e4289a202717fba3b",
+      "src/user-raycast-install.ts": "c429de6a2bda17e397e29e35d24c4e8c6a23ccafffb135b478829a6d1f1d916f",
+      "src/main.ts": "1c14c5a83c4c3690483acc07bc0a6e36eb084827356815e0ac8402fe327ae1d6",
+      "src/launcher.ts": "993406336041007975020710fd5033a2dc57fd73bc62db9cb46a2249921471eb",
+      "src/user-raycast-menu-native.mm": "f23bd973a3bb54e0087d2dbf76086fdf80bf23d50492dd49654889b4af01f8f8",
+      "src/user-raycast-desktop-menus.ts": "2a65f3c74081cf06ce1fc757fe3828cd691e65d4ae7f92ffb86f2b7aa30d99d5",
+      "src/user-raycast-catalog.ts": "19600ae1dae7c6e4796d8d8e869c9f5633ed65f3372ba936b2c5d8a5c91f8a6d",
+      "tests/user-raycast-desktop-menus.test.ts": "322d4e36ce1d6b9c7aa8d6422d1d50a674c00dfdc38d74118dfef2b56c2f846b",
+      "tests/user-raycast-source-output.test.ts": "0f4bb29336245a6c81faf546e035aca1083995f85a3ef6eb7b918c507524f796",
+      "src/user-raycast-bundle-files.ts": "330b721d72f61fe02d1e9e77b9fb54d27bbf5864e4f29a0dd1803ff024263450",
+      "scripts/user-raycast-build.mjs": "8014140b9864fce4e088bd377df0d9dae0036dbd6751760da110124a47bd4053",
+      "tests/user-raycast-node-websocket.test.ts": "cd54421a07f4304b66a594f2c3dfe7e3fc911c482d0a73aceb3d9ac058afc32d",
+      "tests/user-raycast-node-network-retirement.test.ts": "9f6a14f38f4dc4607e91c46adab1e3274dcbe9dbf5867b131c284c8009d8e1ed"
+    },
+    "lines": {
+      "e5": 1685,
+      "e8": 1904,
+      "e11": 1651,
+      "e12": 1857,
+      "e15": 1603,
+      "e16": 1718,
+      "e37": 1554,
+      "e47": 1794,
+      "e75": 772,
+      "e82": 727,
+      "e118": 673,
+      "e121": 2015,
+      "e150": 1012,
+      "e168": 1556,
+      "e178": 724,
+      "e205": 563,
+      "e238": 734,
+      "e245": 986,
+      "e258": 3035,
+      "e267": 2989,
+      "e282": 2954,
+      "e284": 3136,
+      "e290": 1024,
+      "e306": 1651,
+      "e314": 569,
+      "e321": 591,
+      "e338": 361,
+      "e341": 436,
+      "e345": 376,
+      "e346": 109,
+      "e612": 3191,
+      "e617": 393,
+      "e619": 1391,
+      "e620": 1492,
+      "e621": 1507,
+      "e352": 216,
+      "e356": 1700,
+      "e623": 1538,
+      "e357": 226,
+      "e359": 2753,
+      "e362": 1713,
+      "e622": 1523,
+      "e364": 462,
+      "e390": 2890,
+      "e406": 2911,
+      "e444": 634,
+      "e447": 4103,
+      "e448": 4146,
+      "e450": 659,
+      "e453": 675,
+      "e462": 761,
+      "e474": 86,
+      "e482": 21
+    },
+    "cases": 250,
+    "caseFiles": 135,
+    "passed": 1929,
+    "skipped": 1,
+    "logsSha256": "3e4d4a7d1cae6f815887a3da3bbbb56cf5ea9e01c9fcb3e73cf1357b43f25ad4"
+  },
+  "sessions": [
+    {
+      "session": "readiness-C04",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "readiness-C05",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "readiness-C06",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "readiness-C07",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "readiness-C08",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "readiness-C09",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "readiness-C10",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "readiness-C11",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "readiness-C12",
+      "ready": false,
+      "registrationRequired": true
+    },
+    {
+      "session": "readiness-C13",
+      "ready": false,
+      "registrationRequired": true
+    },
+    {
+      "session": "readiness-C14",
+      "ready": false,
+      "registrationRequired": true
+    },
+    {
+      "session": "readiness-C15",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "local-C04",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "local-C08",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "local-C06",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "local-C07",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "translate-C11",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "translate-C05",
+      "ready": true,
+      "registrationRequired": false
+    },
+    {
+      "session": "menu-C09",
+      "ready": true,
+      "registrationRequired": false
+    }
+  ],
+  "supplemental": {
+    "inventory": 2,
+    "artwork": 5,
+    "owned": 27,
+    "appinfo": 9,
+    "idle": 1,
+    "packages": 21,
+    "bundled": 26,
+    "translate": 1,
+    "translator": 1
+  },
+  "package": {
+    "tar": "7ac3572ac34518019169a7ba89c81af69ddaebba3590f707c98fe288d49f56b7",
+    "matchedBytes": 20341236,
+    "verified": 54
+  },
+  "timing": {
+    "archiveObservations": 48,
+    "cacheObservations": 24,
+    "maxExtractMs": 66.9,
+    "maxResultMs": 462.3
+  },
+  "hostedMac": [
+    {
+      "id": 157870640170,
+      "name": "Core checks (macOS x64)",
+      "counts": [
+        "Root test files: 6 darwin x64 concurrency 1",
+        "ℹ pass 66",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "Root test files: 1079 darwin x64 concurrency 3",
+        "ℹ pass 7748",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 50"
+      ],
+      "focus": [
+        [
+          1048,
+          "✔ unresolved real ESM startup handoffs retain a finite pending-transaction bound (9257.349278ms)"
+        ],
+        [
+          1155,
+          "✔ a settled closed menu releases its whole child group and reopens a fresh session on its retained button (5176.544167ms)"
+        ],
+        [
+          7302,
+          "✔ offline view and no-view commands share persistent Cache only within their extension and namespace (32925.62286ms)"
+        ],
+        [
+          10993,
+          "✔ network fixture teardown waits for held sockets to close (64.562577ms)"
+        ],
+        [
+          11975,
+          "✔ disabling the caller while its preferences are pending rejects a late successful provider result (1271.917349ms)"
+        ]
+      ]
+    },
+    {
+      "id": 157870640294,
+      "name": "Core checks (macOS arm64)",
+      "counts": [
+        "Root test files: 7 darwin arm64 concurrency 1",
+        "ℹ pass 137",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "Root test files: 1081 darwin arm64 concurrency 3",
+        "ℹ pass 7765",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 50"
+      ],
+      "focus": [
+        [
+          968,
+          "✔ unresolved real ESM startup handoffs retain a finite pending-transaction bound (2876.359334ms)"
+        ],
+        [
+          1147,
+          "✔ a settled closed menu releases its whole child group and reopens a fresh session on its retained button (1583.954ms)"
+        ],
+        [
+          7324,
+          "✔ offline view and no-view commands share persistent Cache only within their extension and namespace (12407.58925ms)"
+        ],
+        [
+          11015,
+          "✔ network fixture teardown waits for held sockets to close (26.67775ms)"
+        ],
+        [
+          11997,
+          "✔ disabling the caller while its preferences are pending rejects a late successful provider result (828.007458ms)"
+        ]
+      ]
+    }
+  ],
+  "preview": {
+    "tests": 7952,
+    "pass": 7903,
+    "skipped": 49,
+    "cancelled": 0,
+    "fail": 0,
+    "files": 1109,
+    "outputs": 208,
+    "builtListSha256": "0b5deee335fb511859e0c8b379b4a60e32a95f187ebccba21741e362f9975ae5",
+    "testLogSha256": "3405370c88ace5fdb6601dc358e12fadb0f9079b8bd3646514cae857cf2df524",
+    "preflight": {
+      "pass": 95,
+      "skipped": 1,
+      "cancelled": 0,
+      "fail": 0
+    },
+    "removed": true,
+    "focused": {
+      "pass": 82,
+      "skipped": 0,
+      "cancelled": 0,
+      "fail": 0
+    },
+    "changedOutputs": [
+      "client.js",
+      "client.js.map",
+      "launcher-preload.cjs",
+      "launcher-preload.cjs.map",
+      "launcher.js",
+      "launcher.js.map",
+      "main.js",
+      "main.js.map",
+      "plugins/trusted-raycast/contract.js",
+      "plugins/trusted-raycast/contract.js.map",
+      "plugins/trusted-raycast/renderer.js",
+      "plugins/trusted-raycast/renderer.js.map",
+      "plugins/trusted-raycast/runtime.js",
+      "plugins/trusted-raycast/runtime.js.map",
+      "preload.cjs",
+      "preload.cjs.map",
+      "trusted-raycast-can-i-use/build.json",
+      "trusted-raycast-can-i-use/child.mjs",
+      "trusted-raycast-kaomoji/build.json",
+      "trusted-raycast-kaomoji/child.mjs",
+      "trusted-raycast/artifact.tar",
+      "trusted-raycast/build.json",
+      "trusted-raycast/child.mjs",
+      "user-raycast/child.mjs"
+    ],
+    "overlay": {
+      "plugins/trusted-raycast/vendor/google-translate-original.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "plugins/trusted-raycast/vendor/google-translate.tar": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+      "src/trusted-raycast-descriptors.ts": "590f15399badf7ba6e7b0fd476c21621c736e3243556ac61dca402d97aace854",
+      "THIRD_PARTY_NOTICES.md": "eee60d19de53f2cc37f0642ecfa14be0ac3b1eb0a953fbcf71bcdb405c2b9056",
+      ".agents/references/tocklauncher.md": "dfa9ae17c27a41acaaa137f7ea39c0c771619528819288fb442e1e39d8851e56",
+      "tests/trusted-raycast-descriptors.test.ts": "0acac415e3ae76e1e567be0dd77ea8e13cd4dfe5de0aa2b2d97f4ac07190b004",
+      "tests/trusted-raycast-build.test.ts": "5dae8b9325cff94084953aed8f387d9756bbd28d1efb071b98c242eee8b0fe87",
+      "tests/trusted-raycast-package-contract.test.ts": "d3ad65ee38bfa27ee242e7eb9d351c63b804cd50111f6e31db7c205a20ae1e99",
+      "tests/user-raycast-action-aliases.test.ts": "b1672307bd57c7221161a42917156100e65cd258e24b529d9b72f4b2091faec0",
+      "scripts/trusted-raycast-can-i-use-artifact.mjs": "e6b5b17eb90626d72975e42c60ef61f6a4a1acc6c609c0a863fb62ae85801445",
+      "tests/trusted-raycast-can-i-use-artifact.test.mjs": "aadc5d2975e8ad6f49a6ef36a93d0c756b0851c66d6d1e56c6ac2520b6cbc3a4"
+    },
+    "index": {
+      "original": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "preview": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+      "bytes": 8902656,
+      "indexBytes": 80157,
+      "matchingFiles": 696,
+      "unchangedInventory": "efa0026c21c94ddad8719028d976d637e51c312c18fdf1b2eb454f8bccf38848"
+    },
+    "recovery": [
+      {
+        "enabled": true,
+        "keptExisting": true,
+        "blockedAfterFailedPreview": true,
+        "blockedWithoutPreview": true,
+        "upgraded": true,
+        "recoveredExactPrior": true
+      },
+      {
+        "enabled": false,
+        "keptExisting": true,
+        "blockedAfterFailedPreview": true,
+        "blockedWithoutPreview": true,
+        "upgraded": true,
+        "recoveredExactPrior": true
+      }
+    ]
+  },
+  "installation": {
+    "ci": 51122234669,
+    "install": 51131918244,
+    "head": "6c4b3886c1561f30fccaf8710dec4402df609f20",
+    "source": "6c4b3886c1561f30fccaf8710dec4402df609f20",
+    "prior": 50957292958,
+    "checksums": {
+      "scripts/ueli/installed-evidence-catalog.json": "a154d425ffbd296af4a32eda377863f05eb9995e4520b107a57fc24c9e4b8c16",
+      "scripts/ueli/evidence/installed-macos.json": "b4f0d89b5f5c9af17f641fbfc303b7261206a32cabc207cc5dba2c06923980c4",
+      "scripts/ueli/evidence/installed-windows.json": "005694c879b20f11723aee7b4648162d4e4225c16dd124508c797f6df9ff1c5e",
+      "scripts/ueli/evidence/installed-linux.json": "9cfb5410a0ff4fc7b767d4d2feca643468b9b12920e36228f4cb0a9f0c5b2b28",
+      ".agents/references/usage.md": "f8eb5fe18a01c6079a494757d54950ad7037fbcdf629a96044bd1de0053157ab",
+      ".agents/references/architecture.md": "a9b6c6a9b96d93f94880a0b4c61454244c795d62d306ddee2a9754544ef69e6e"
+    },
+    "ciJobs": [
+      {
+        "id": 157870639553,
+        "name": "Nix package smoke",
+        "conclusion": "success"
+      },
+      {
+        "id": 157870640098,
+        "name": "Core checks (Linux x64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157870640170,
+        "name": "Core checks (macOS x64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157870640277,
+        "name": "Runtime smoke",
+        "conclusion": "success"
+      },
+      {
+        "id": 157870640284,
+        "name": "Core checks (Windows x64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 157870640294,
+        "name": "Core checks (macOS arm64)",
+        "conclusion": "success"
+      }
+    ],
+    "installJobs": [
+      {
+        "id": 157904615538,
+        "name": "Linux x64 installed deb and AppImage TockLauncher evidence",
+        "conclusion": "success"
+      },
+      {
+        "id": 157904615988,
+        "name": "Windows x64 installed portable archive (tar.gz) TockLauncher evidence",
+        "conclusion": "success"
+      },
+      {
+        "id": 157904616339,
+        "name": "macOS arm64 installed TockLauncher evidence",
+        "conclusion": "success"
+      }
+    ],
+    "refused": [
+      [
+        "macOS",
+        "toggle",
+        "macOS shortcut row lacks"
+      ],
+      [
+        "macOS",
+        "native",
+        "macOS shortcut row lacks"
+      ],
+      [
+        "macOS",
+        "missing asset",
+        "launcher asset inventory is incomplete"
+      ],
+      [
+        "Windows",
+        "archive",
+        "portable archive hash is missing"
+      ],
+      [
+        "Windows",
+        "process",
+        "process-tree cleanup did not pass"
+      ],
+      [
+        "Windows",
+        "cleanup",
+        "temporary artifact cleanup did not pass"
+      ],
+      [
+        "Linux",
+        "prior missing",
+        "Linux rollback row lacks"
+      ],
+      [
+        "Linux",
+        "different payload",
+        "ASAR differs"
+      ],
+      [
+        "Linux",
+        "different setting",
+        "setting differs"
+      ],
+      [
+        "Linux",
+        "architecture",
+        "architecture differs"
+      ]
+    ],
+    "commit": "ec479ca54c5bf991f7da8d855e84e88f2230b421",
+    "archives": {
+      "macOS": {
+        "gitHubId": 17581851999,
+        "archiveDigest": "sha256:8cd1acc0532cd38b72de86103a6635c110921944ac69fb322ad2806ea80e191d",
+        "reportSha256": "b4f0d89b5f5c9af17f641fbfc303b7261206a32cabc207cc5dba2c06923980c4"
+      },
+      "Windows": {
+        "gitHubId": 17580540921,
+        "archiveDigest": "sha256:272f63985b0dccc1177fe9ec6856878c16e89f6563bc0ca222dcfeed3c76a32d",
+        "reportSha256": "005694c879b20f11723aee7b4648162d4e4225c16dd124508c797f6df9ff1c5e"
+      },
+      "Linux": {
+        "gitHubId": 17579563732,
+        "archiveDigest": "sha256:904e41dc57f721ab99b5d668e24ad92cd639c166eb32a374c35ba60fc48b0a40",
+        "reportSha256": "9cfb5410a0ff4fc7b767d4d2feca643468b9b12920e36228f4cb0a9f0c5b2b28"
+      }
+    }
+  },
+  "skipped": [
+    {
+      "test": "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+      "macLine": 868,
+      "status": "Hosted Linux pass",
+      "line": 1421,
+      "result": "✔ custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent (16.225083ms)"
+    },
+    {
+      "test": "Linux trash deletion is bounded, home-derived, and no-follow",
+      "macLine": 1566,
+      "status": "Hosted Linux pass",
+      "line": 2109,
+      "result": "✔ Linux trash deletion is bounded, home-derived, and no-follow (58.185902ms)"
+    },
+    {
+      "test": "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+      "macLine": 1567,
+      "status": "Hosted Linux pass",
+      "line": 2110,
+      "result": "✔ Linux trash deletion skips symlinked queued directories and preserves outside entries (16.071219ms)"
+    },
+    {
+      "test": "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+      "macLine": 1568,
+      "status": "Hosted Linux pass",
+      "line": 2111,
+      "result": "✔ Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links (15.587293ms)"
+    },
+    {
+      "test": "Linux trash deletion observes cancellation and does not leak descriptors",
+      "macLine": 1569,
+      "status": "Hosted Linux pass",
+      "line": 2112,
+      "result": "✔ Linux trash deletion observes cancellation and does not leak descriptors (4.640279ms)"
+    },
+    {
+      "test": "Linux trash deletion rejects a symlinked fixed directory",
+      "macLine": 1570,
+      "status": "Hosted Linux pass",
+      "line": 2113,
+      "result": "✔ Linux trash deletion rejects a symlinked fixed directory (7.852657ms)"
+    },
+    {
+      "test": "Linux Trash capability stays fail-closed when an open root is moved outside",
+      "macLine": 1571,
+      "status": "Hosted Linux pass",
+      "line": 2114,
+      "result": "✔ Linux Trash capability stays fail-closed when an open root is moved outside (19.539265ms)"
+    },
+    {
+      "test": "foreground FilePicker mode rejects unsupported hosts before child spawn",
+      "macLine": 1613,
+      "status": "Hosted Linux pass",
+      "line": 2156,
+      "result": "✔ foreground FilePicker mode rejects unsupported hosts before child spawn (2.234931ms)"
+    },
+    {
+      "test": "optional local research samples match pinned source and command blobs without executing them",
+      "macLine": 3853,
+      "status": "Supplemental Mac pass",
+      "log": "inventory",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "a signal during successful consumer finalization cannot publish acceptance",
+      "macLine": 4529,
+      "status": "Unrun",
+      "requires": "Two real model tasks with configured credentials"
+    },
+    {
+      "test": "Host activation remains live beyond fetch body timeout and disposal revokes it",
+      "macLine": 4832,
+      "status": "Supplemental Mac pass",
+      "log": "idle",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "reviewed Kaomoji default and search projections stay finite in disposable trust",
+      "macLine": 5012,
+      "status": "Supplemental Mac pass",
+      "log": "bundled",
+      "line": 84,
+      "number": 13
+    },
+    {
+      "test": "configured unchanged component translates interactive input and revokes owner",
+      "macLine": 5049,
+      "status": "Supplemental Mac pass",
+      "log": "translator",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "configured isolated preview boots the staged runtime to first readiness and tears down cleanly",
+      "macLine": 5050,
+      "status": "Supplemental Mac pass",
+      "log": "translate",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "configured artifact: TTS runs the upstream https.get + afplay flow in private temp and cleans up",
+      "macLine": 5073,
+      "status": "Unrun",
+      "requires": "Live speech playback on the Mac"
+    },
+    {
+      "test": "configured archive preserves all 35 source files and notice/dependency inventory",
+      "macLine": 5078,
+      "status": "Supplemental Mac pass",
+      "log": "inventory",
+      "line": 9,
+      "number": 2
+    },
+    {
+      "test": "view captures app appearance before import and a later launch gets the new snapshot",
+      "macLine": 5655,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "no-view captures app appearance before import and a later launch gets the new snapshot",
+      "macLine": 5656,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 10,
+      "number": 2
+    },
+    {
+      "test": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+      "macLine": 5657,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 17,
+      "number": 3
+    },
+    {
+      "test": "an unavailable appearance remains explicit and malformed provider data never spawns a command",
+      "macLine": 5658,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 24,
+      "number": 4
+    },
+    {
+      "test": "selected view manual commands receive matching truthful SDK and top-level launch information",
+      "macLine": 9159,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 31,
+      "number": 5
+    },
+    {
+      "test": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+      "macLine": 9160,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 38,
+      "number": 6
+    },
+    {
+      "test": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+      "macLine": 9161,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 45,
+      "number": 7
+    },
+    {
+      "test": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+      "macLine": 9162,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 52,
+      "number": 8
+    },
+    {
+      "test": "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "macLine": 9163,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 59,
+      "number": 9
+    },
+    {
+      "test": "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "macLine": 9164,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 66,
+      "number": 10
+    },
+    {
+      "test": "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "macLine": 9165,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 73,
+      "number": 11
+    },
+    {
+      "test": "rejected launch inputs never import a command or create support data and do not prevent a valid next launch",
+      "macLine": 9166,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 80,
+      "number": 12
+    },
+    {
+      "test": "native menu artwork decodes and paints bounded pixels by appearance",
+      "macLine": 9543,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "the packaged macOS read helper and its bounded Host executor handle controlled data",
+      "macLine": 9807,
+      "status": "Supplemental Mac pass",
+      "log": "appinfo",
+      "line": 52,
+      "number": 1
+    },
+    {
+      "test": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+      "macLine": 10624,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 87,
+      "number": 13
+    },
+    {
+      "test": "Open With looks up web applications privately and opens only after an application is chosen",
+      "macLine": 10625,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 94,
+      "number": 14
+    },
+    {
+      "test": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+      "macLine": 10626,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 101,
+      "number": 15
+    },
+    {
+      "test": "empty and malformed app lists remain honest empty/error states without any native request",
+      "macLine": 10627,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 108,
+      "number": 16
+    },
+    {
+      "test": "large app lists page within the action limit and search the entire admitted collection",
+      "macLine": 10628,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 115,
+      "number": 17
+    },
+    {
+      "test": "Back discards a late lookup instead of reopening the chooser over the original screen",
+      "macLine": 10629,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 122,
+      "number": 18
+    },
+    {
+      "test": "owner close aborts pending chooser reads and refuses late application data",
+      "macLine": 10630,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 129,
+      "number": 19
+    },
+    {
+      "test": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+      "macLine": 11903,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 136,
+      "number": 20
+    },
+    {
+      "test": "child-only delayed choices initialize once and explicit defaults are used only when present",
+      "macLine": 11904,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 143,
+      "number": 21
+    },
+    {
+      "test": "controlled values override defaults and async edits/searches retain ownership without native authority",
+      "macLine": 11905,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 150,
+      "number": 22
+    },
+    {
+      "test": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+      "macLine": 11906,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 157,
+      "number": 23
+    },
+    {
+      "test": "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+      "macLine": 11907,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 164,
+      "number": 24
+    },
+    {
+      "test": "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+      "macLine": 11908,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 171,
+      "number": 25
+    },
+    {
+      "test": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+      "macLine": 11909,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 178,
+      "number": 26
+    },
+    {
+      "test": "the approved collection choices scene flows through its child, Manager, and actual renderer",
+      "macLine": 11910,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 185,
+      "number": 27
+    },
+    {
+      "test": "fixed first-party SVG arcs Sink pixel coverage",
+      "macLine": 12281,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 14,
+      "number": 2
+    },
+    {
+      "test": "opt-in fixed CoreGraphics path geometry is captured without rendering",
+      "macLine": 12296,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 23,
+      "number": 3
+    },
+    {
+      "test": "opt-in fixed first-party CoreGraphics fill coverage characterization",
+      "macLine": 12410,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 34,
+      "number": 4
+    },
+    {
+      "test": "first-party SVG text produces native pixels through the Host walker",
+      "macLine": 12452,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 44,
+      "number": 5
+    }
+  ],
+  "remaining": [
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H16",
+    "H17",
+    "X01",
+    "X02",
+    "R04",
+    "R06"
+  ]
+}

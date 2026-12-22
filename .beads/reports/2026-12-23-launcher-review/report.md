@@ -1,0 +1,59 @@
+# TockLauncher Overnight Review
+
+December 23, 2026 · [Tested Code](https://github.com/taowang1993/tockteam/commit/6c4b3886c1561f30fccaf8710dec4402df609f20) · [Recorded Results](https://github.com/taowang1993/tockteam/commit/ec479ca54c5bf991f7da8d855e84e88f2230b421) · [Check Data](review.json)
+
+**All six [CI jobs](https://github.com/taowang1993/tockteam/actions/runs/51122234669) and all 27 [installation checks](https://github.com/taowang1993/tockteam/actions/runs/51131918244) passed on the first attempt at `6c4b3886`.** The routine Desktop check recorded three requests to show its sample file and made zero calls to Finder. Publication remains off.
+
+## Confirmed Findings
+
+Four findings were confirmed. The tested revision contains three fixes.
+
+1. **Medium · Routine checks opened Finder windows.** File Search in [the Desktop check](../../../scripts/launcher-electron-smoke.mjs) reached the real file manager three times per run. [The fix](https://github.com/taowang1993/tockteam/commit/ef296695af08f496181cc5f000c204b7be1aefa5) records the exact sample in the unpackaged test and rejects unexpected requests in [the main process](../../../src/main.ts). Normal requests to show files still use Finder. Verified with 163 focused tests and an isolated Desktop run at `9b1decc0`. Its three app processes exited and the temporary home was removed.
+2. **Medium · The Google Translate archive lists the wrong files.** The internal `SHA256SUMS` in `plugins/trusted-raycast/vendor/google-translate.tar` gives misleading results to anyone verifying the package. Of 1,770 entries, 316 match, 1,408 files are absent and 46 differ. Another 334 files are missing from the list. **Open.** The [previous audit](../2026-12-22-launcher-package/report.md) and the independent [inventory check](inventory.py) agree. The approved archive remains unchanged.
+3. **Medium · Five test files could read unfinished results.** The [earlier CI run](https://github.com/taowang1993/tockteam/actions/runs/51110139133) read an empty result while a child was writing `rejected`. Pausing writes reproduced the race in `tests/user-raycast-{preferences-open-child,source-output,window-custody,node-network-retirement,node-websocket}.test.ts`. The writers now finish a temporary file before renaming it into place. Delayed writes, normal runs and both Mac CI jobs passed. Product timeouts are unchanged.
+4. **Low · Local test connections could outlive cleanup.** [The network fixture](../../../tests/fixtures/user-raycast-node-network.ts) could report completion while a connection was still closing. [The fix](https://github.com/taowang1993/tockteam/commit/6c4b3886c1561f30fccaf8710dec4402df609f20) waits for the tracked sockets to close. A held connection reproduced the failure. Nine network tests passed and three forced failures left no test processes or temporary roots.
+
+## Installation Results
+
+The [catalog](../../../scripts/ueli/installed-evidence-catalog.json) and all three reports agree on the source revision and results. Both catalog modes passed. Ten modified copies were rejected.
+
+| Platform | Passed | Evidence |
+| --- | ---: | --- |
+| [macOS arm64](https://github.com/taowang1993/tockteam/actions/runs/51131918244/job/157904616339) | 12 | [Ad hoc signed app](../../../scripts/ueli/evidence/installed-macos.json) |
+| [Windows x64](https://github.com/taowang1993/tockteam/actions/runs/51131918244/job/157904615988) | 7 | [Portable archive](../../../scripts/ueli/evidence/installed-windows.json) |
+| [Linux x64](https://github.com/taowang1993/tockteam/actions/runs/51131918244/job/157904615538) | 8 | [Debian package and AppImage](../../../scripts/ueli/evidence/installed-linux.json) |
+
+All three reports confirm that test processes exited and temporary installations were removed. Windows and Linux kept their report directories for upload. Later deletion of those directories is unverified. Mac testing used an ad hoc signature. Distribution signing and notarization are outside this check.
+
+## What the Tests Cover
+
+- The local suite passed 7,903 tests across 1,109 files with zero failures. Type checking passed. Of the 49 skipped tests, 39 passed in separate Mac runs and eight passed on hosted Linux. The two unrun tests require live audio playback or model credentials. Focused runs overlap with these totals.
+- The compatibility review traced 510 references across 217 files. It located 53 moved references and all 250 named cases in 135 test files. The 37 groups, 131 clauses and three exclusions are intact.
+- Of 19 controlled command sessions, 16 reached the ready state. C12–C14 stopped at the expected provider requirement. The [earlier Mac results](../2026-12-22-launcher-mac/report.md) cover their own build. No account was connected.
+- In a disposable copy, replacing only the Google Translate list and its archive bookkeeping preserved all 696 other regular files. Two builds of the preview matched across all 208 outputs. Updating the package references affected 24 outputs compared with the approved version. The preview passed 82 focused tests and the full suite, with the same 49 skips. Simulated recovery restored the old package with its enabled or disabled setting. This preview has no installation or distribution approval.
+
+## Open Checks and Limits
+
+**58 of the [72 tracked entries](../2026-12-21-raycast-acceptance-review/review.json) have evidence in their own scopes. Fourteen remain open or paused.** These entries include dependencies and earlier results from different revisions. The 27 installation records are included in the 58. The root suite’s skip count is separate.
+
+- **H08–H17** · One optional VoiceOver check was skipped. Three physical Session Toast keyboard checks and six physical shortcut checks remain paused. Simulated interactions do not establish these results.
+- **X01 and X02** · The original September 30 Linear cleanup diagnostic is missing. The provider restriction remains in place.
+- **R04 and R06** · The archive inventory remains unresolved. Final acceptance must account for the open items and the revisions used. No release was approved.
+
+**Unverified timing issue.** The earlier Intel Mac job exceeded the extraction and cache wait limits. Both Mac jobs passed on the updated code. On Apple silicon, 48 extractions took at most 66.9 ms each and 24 cache waits took at most 462.3 ms each. Those observations cannot identify what delayed the Intel runner. The idle menu test now runs separately and surfaces shutdown errors immediately.
+
+## Verification
+
+Run from the repository root with the referenced Git history available. The [offline verifier](verify.py) checks the recorded revisions, reproduces the inventory preview in memory and prints the ten exact regression commands with `--commands`. It does not start Desktop or contact a provider.
+
+```sh
+python3 -IB .beads/reports/2026-12-23-launcher-review/verify.py --commands
+node scripts/ueli/installed-evidence.mjs --release
+```
+
+The full source checks used the built repository and its dependencies.
+
+```sh
+node node_modules/typescript/bin/tsc --noEmit --pretty false
+node scripts/ci-root-tests.mjs
+```

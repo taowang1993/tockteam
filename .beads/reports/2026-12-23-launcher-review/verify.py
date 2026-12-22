@@ -1,0 +1,167 @@
+"""Recheck the review from the repository root without starting Desktop or using the network."""
+import io
+import json
+import subprocess
+import sys
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SOURCE = "6c4b3886c1561f30fccaf8710dec4402df609f20"
+RECORDS = "ec479ca54c5bf991f7da8d855e84e88f2230b421"
+CI_RUN = 51122234669
+INSTALL_RUN = 51131918244
+
+
+def check(value, label):
+    if not value:
+        raise ValueError(label)
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def git(*args, payload=None):
+    return subprocess.check_output(["git", "--no-replace-objects", "--no-lazy-fetch", *args],
+                                   input=payload, timeout=90)
+
+
+def blobs(revision, names):
+    request = "".join(f"{revision}:{name}\n" for name in names)
+    stream = io.BytesIO(git("cat-file", "--batch", payload=request.encode()))
+    for name in names:
+        fields = stream.readline().split()
+        check(len(fields) == 3 and fields[1] == b"blob", name)
+        content = stream.read(int(fields[2]))
+        check(len(content) == int(fields[2]) and stream.read(1) == b"\n", name)
+        yield name, content
+    check(not stream.read(), "Unexpected Git data")
+
+
+def anchors(summary):
+    root = ".beads/reports/2026-12-18-raycast-overnight/"
+    index = json.loads(git("show", f"{SOURCE}:{root}compatibility.json"))
+    ledger = json.loads(git("show", f"{SOURCE}:{root}ledger.json"))
+    check((index["groups"], index["clauses"], len(ledger["exclusions"])) == (37, 131, 3), "Scope")
+    paths = index["files"]
+    original = dict(blobs(index["source"], paths))
+    current = dict(blobs(SOURCE, paths))
+    check(len(paths) == 217 and all(digest(original[p]) == paths[p]["sha256"] for p in paths), "Index")
+    changed = {k: digest(v) for k, v in current.items() if v != original[k]}
+    check(changed == summary["changed"] and len(changed) == 16, "Source changes")
+    before = {k: v.splitlines() for k, v in original.items()}
+    after = {k: v.splitlines() for k, v in current.items()}
+    moves, positions = {}, {}
+    for row in index["references"]:
+        key, path, n = row["id"], row["path"], row["line"]
+        line = before[path][n - 1]
+        check(digest(line) == row["sha256"] and key not in positions, key)
+        if after[path][n - 1:n] != [line]:
+            check(after[path].count(line) == 1, f"Missing or ambiguous {key}")
+            moves[key] = after[path].index(line) + 1
+        positions[key] = (path, moves.get(key, n))
+    check(moves == summary["lines"] and len(moves) == 53, "Relocated references")
+    check(len(positions) == 510 and len(set(positions.values())) == 508, "Anchor count")
+    tests = index["tests"]
+    check(len(tests) == summary["cases"] == 250, "Named cases")
+    check(len({row["file"] for row in tests}) == summary["caseFiles"] == 135, "Named files")
+    check((summary["passed"], summary["skipped"]) == (1929, 1), "File totals")
+
+
+def installations(proof):
+    check(git("rev-parse", RECORDS + "^").decode().strip() == SOURCE, "Record parent")
+    delta = git("diff", "--name-only", SOURCE, RECORDS).decode().splitlines()
+    check(len(delta) == 6 and sorted(proof["checksums"]) == delta, "Record paths")
+    contents = dict(blobs(RECORDS, delta))
+    check({k: digest(v) for k, v in contents.items()} == proof["checksums"], "Record digests")
+    catalog = json.loads(contents["scripts/ueli/installed-evidence-catalog.json"])
+    rows = catalog["rows"]
+    check(len({r["id"] for r in rows}) == len(rows) == 27, "Installation count")
+    check(Counter(r["platform"] for r in rows) == {"macOS": 12, "Windows": 7, "Linux": 8}, "Platforms")
+    check(catalog["publication"] and all(v is False for v in catalog["publication"].values()), "Publication")
+    for row in rows:
+        ref = row["evidence"]
+        data = contents[ref["reference"]]
+        report = json.loads(data)
+        check(ref["reportSha256"] == digest(data), row["id"])
+        check(report["sourceCommit"] == ref["commit"] == SOURCE, "Report source")
+        check(report["result"] == ref["result"] == "passed", row["id"])
+        check(report["version"] == ref["version"] and report["platform"] == ref["platform"], row["id"])
+        check(report["cleanup"]["processTreesGone"] and report["cleanup"]["temporaryInstallRemoved"], "Cleanup")
+        check(report["cleanup"]["smokeRootRemoved"] is (row["platform"] == "macOS"), "Upload folders")
+        receipt = proof["archives"][row["platform"]]
+        check(receipt["reportSha256"] == ref["reportSha256"], "Downloaded report")
+    check(proof["commit"] == RECORDS and proof["source"] == SOURCE, "Tested and recorded revisions")
+    check(proof["install"] == INSTALL_RUN and proof["ci"] == CI_RUN, "GitHub run IDs")
+    check(proof["prior"] == 50957292958, "Linux recovery run")
+    check(len(proof["refused"]) == 10, "Negative checks")
+    for attribution, count in (("ciJobs", 6), ("installJobs", 3)):
+        jobs = proof[attribution]
+        check(len({j["id"] for j in jobs}) == len(jobs) == count, attribution)
+        check(all(j["conclusion"] == "success" for j in jobs), attribution)
+
+
+def source(data):
+    check(data["source"] == SOURCE and data["ci"] == CI_RUN, "Source revision")
+    for case in data["regressions"]:
+        check(git("merge-base", case["commit"], SOURCE).decode().strip() == case["commit"], "History")
+        actual = {k: digest(v) for k, v in blobs(case["commit"], case["files"])}
+        check(actual == case["files"], "Regression paths")
+        check(all(v.get("fail", 0) == v.get("cancelled", 0) == 0 for v in case["checks"]), "Regressions")
+    desktop = data["desktop"]
+    check(not git("diff", "--name-only", desktop["source"], SOURCE, "--", "src", "plugins", "scripts", "assets"),
+          "App and smoke sources")
+    check(desktop["attempts"] == desktop["focus"] == 0 and desktop["homeRetired"], "Desktop effects")
+    check(desktop["counts"] == [0, 1, 2, 2, 3, 3] and not any(desktop["forbidden"]), "Reveal checkpoints")
+    for key in ["local", "preview"]:
+        result = data[key]
+        check(result["outputs"] == 208 and result["files"] == 1109 and result["removed"], key)
+        check((result["pass"], result["skipped"], result["fail"], result["cancelled"]) == (7903, 49, 0, 0), key)
+    preview = data["preview"]
+    check(preview["focused"]["pass"] == 82 and len(preview["changedOutputs"]) == 24, "Preview coverage")
+    check([v["enabled"] for v in preview["recovery"]] == [True, False], "Settings cases")
+    for outcome in preview["recovery"]:
+        check(all(outcome[k] for k in ("keptExisting", "blockedWithoutPreview", "blockedAfterFailedPreview",
+                                       "upgraded", "recoveredExactPrior")), "Preview recovery")
+    active = data["sessions"]
+    check(len(active) == 19 and sum(row["ready"] for row in active) == 16, "Command sessions")
+    blocked = {row["session"] for row in active if row["registrationRequired"] and not row["ready"]}
+    check(blocked == {"readiness-C12", "readiness-C13", "readiness-C14"}, "Provider boundary")
+    anchors(data["map"])
+
+
+def main():
+    facts = (HERE / "review.json").read_bytes()
+    check(digest(facts) == "c594d80506cf2942ad097120e960c550924a1518314640234a1f5077e71571e6", "Review file")
+    data = json.loads(facts)
+    source(data)
+    installations(data["installation"])
+    skipped = data["skipped"]
+    check(len({r["test"] for r in skipped}) == len(skipped) == 49, "Skipped cases")
+    check(Counter(r["status"] for r in skipped) == {
+        "Supplemental Mac pass": 39, "Hosted Linux pass": 8, "Unrun": 2,
+    }, "Additional checks")
+    prior = ".beads/reports/2026-12-21-raycast-acceptance-review/review.json"
+    checks = json.loads(git("show", f"{SOURCE}:{prior}"))["checks"]
+    open_ids = set(data["remaining"])
+    ids = {r["id"] for r in checks}
+    check(open_ids == {*(f"H{i:02}" for i in range(8, 18)), "X01", "X02", "R04", "R06"}, "Open IDs")
+    check(len(ids) == len(checks) == 72 and len(open_ids) == 14 and len(ids - open_ids) == 58, "Review count")
+    verifier = HERE / "inventory.py"
+    check(digest(verifier.read_bytes()) == "b67debafebe622bfd2c717b6ba7a365ed7ada5038c930b36ad9000a03423c71e", "Inventory verifier")
+    inventory = json.loads(subprocess.check_output([sys.executable, "-IB", verifier], timeout=90))
+    check(inventory["previewOnly"] and inventory["negatives"] == 5, "Preview guard")
+    check(all(inventory[k] == v for k, v in data["preview"]["index"].items()), "Preview inventory")
+    print("Verified 510 references, 27 installation records and 49 skipped-test outcomes.")
+    print("The preview preserves 696 files. The approved archive still has the original inventory.")
+    if "--commands" in sys.argv:
+        for batch in data["regressions"]:
+            print(f"\n# {batch['commit'][:8]}")
+            for run in batch["checks"]:
+                print(run["command"])
+
+
+if __name__ == "__main__":
+    main()
