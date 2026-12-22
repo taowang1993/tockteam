@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
 
 const main = readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8')
@@ -183,6 +184,30 @@ test('fixture smoke reads host-owned effect counters instead of renderer authori
   assert.match(electronSmoke, /launcherVisible/u)
   assert.match(electronSmoke, /pressKey\('Escape'\)/u)
   assert.match(electronSmoke, /TOCKTEAM_WORKFLOW_SLOW_HISTORY/u)
+})
+
+test('the Electron smoke rejects pending and later requests when a page closes', async () => {
+  const source = ts.createSourceFile('smoke.mjs', electronSmoke, ts.ScriptTarget.ESNext, true)
+  const page = source.statements.find(node => ts.isClassDeclaration(node) && node.name?.text === 'CdpPage')
+  assert.ok(page)
+  class Socket extends EventTarget {
+    static OPEN = 1
+    readyState = Socket.OPEN
+    constructor() { super(); queueMicrotask(() => this.dispatchEvent(new Event('open'))) }
+    send() {}
+    close() { this.readyState = 3; this.dispatchEvent(new Event('close')) }
+  }
+  const client = runInNewContext(page.getText(source) + '\nCdpPage', { WebSocket: Socket }) as {
+    connect(url: string): Promise<{ close(): void; call(method: string): Promise<unknown> }>
+  }
+  const connection = await client.connect('fixture')
+  const pending = connection.call('Page.enable')
+  connection.close()
+  await assert.rejects(pending, /connection closed during Page.enable/u)
+  await assert.rejects(Promise.race([
+    connection.call('Runtime.evaluate'),
+    new Promise(resolve => setImmediate(resolve)),
+  ]), /connection closed during Runtime.evaluate/u)
 })
 
 test('temporary Electron smoke launches use Chromium mock keychain on macOS', () => {

@@ -10,6 +10,9 @@ import { ensureElectronInstalled } from './electron-runtime.mjs'
 import { stopChildProcess } from './process-cleanup.mjs'
 import { observeOwnedChild, spawnOwnedChild as spawn, watchTrackedChild } from './trusted-raycast-process.mjs'
 import { proveTrustedRaycast } from './trusted-raycast-electron-proof.mjs'
+import { launcherExtensionPages, launcherExtensionSupported } from '../src/launcher-extension-settings.ts'
+import { LAUNCHER_SETTING_CATALOG_COUNT } from '../src/launcher-setting-catalog.ts'
+import { LAUNCHER_RUNTIME_SETTING_KEY_COUNT } from '../src/launcher-setting-keys.ts'
 import { LAUNCHER_CSP } from '../src/launcher-security.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -90,6 +93,7 @@ class CdpPage {
     const id = this.#nextId++
     return new Promise((resolve, reject) => {
       const closedError = new Error(`CDP connection closed during ${method}`)
+      if (this.#socket.readyState !== WebSocket.OPEN) { reject(closedError); return }
       this.#pending.set(id, { closedError, resolve, reject })
       this.#socket.send(JSON.stringify({ id, method, params }))
     })
@@ -231,6 +235,7 @@ class CdpPage {
 }
 
 const CDP_MODIFIERS = Object.freeze({ alt: 1, ctrl: 2, meta: 4, shift: 8 })
+const SETTINGS_PLATFORM = process.platform === 'darwin' ? 'macOS' : process.platform === 'win32' ? 'Windows' : 'Linux'
 const PRIMARY_MODIFIER = process.platform === 'darwin' ? CDP_MODIFIERS.meta : CDP_MODIFIERS.ctrl
 
 async function electronPages(port) {
@@ -247,8 +252,92 @@ async function showLauncherFromWorkbench(page) {
   return await page.evaluate('window.dshDesktop?.launcher?.show()')
 }
 
+async function openLauncherSettingsPage(page, id) {
+  const nav = '[data-tocklauncher-navigation]'
+  const selector = id === 'general'
+    ? `${nav} [id$="-pages"] button:not([aria-controls]):not([data-extension-id])`
+    : `${nav} button[data-extension-id="${id}"]`
+  if (id !== 'general') {
+    const toggle = `${nav} button[aria-controls$="-builtins"]`
+    if (await page.evaluate(`document.querySelector(${JSON.stringify(toggle)})?.getAttribute('aria-expanded') === 'false'`)) {
+      assert.equal(await page.clickSelector(toggle), true)
+    }
+    await waitFor(() => page.evaluate(`(() => {
+      const button = document.querySelector(${JSON.stringify(selector)})
+      const group = button?.closest('[id$="-builtins"]')
+      return group && !group.inert && button.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
+        && !group.getAnimations().some(animation => animation.playState === 'running')
+    })()`), ready => ready === true)
+  }
+  assert.equal(await page.clickSelector(selector), true, `Open settings page ${id}`)
+  await waitFor(() => page.evaluate(`(() => {
+    const link = document.querySelector(${JSON.stringify(selector)})
+    const heading = document.querySelector(${JSON.stringify(id === 'general'
+      ? '[data-testid="tocklauncher-settings"] h2'
+      : `[data-testid="tocklauncher-extension-detail"][data-extension-id="${id}"] [data-extension-heading]`)})
+    return link?.getAttribute('aria-current') === 'page' && heading?.getClientRects().length > 0
+      && heading.textContent.trim() === link.textContent.trim()
+  })()`), ready => ready === true)
+}
+
+async function checkBuiltInSettings(page) {
+  const builtins = launcherExtensionPages.filter(tool => tool.editor !== 'compatibility' && launcherExtensionSupported(tool.id, SETTINGS_PLATFORM))
+  const navigation = await page.evaluate(`[...document.querySelectorAll('[data-tocklauncher-navigation] [id$="-builtins"] button[data-extension-id]')].map(button => button.dataset.extensionId)`)
+  assert.deepEqual(navigation, builtins.map(tool => tool.id))
+  for (const tool of builtins) {
+    await openLauncherSettingsPage(page, tool.id)
+    const toggles = await page.evaluate(`[...document.querySelectorAll('[data-testid="tocklauncher-extension-detail"] button[role="switch"]')]
+      .filter(button => button.getClientRects().length && ['true', 'false'].includes(button.getAttribute('aria-checked')))
+      .map(button => button.getAttribute('aria-label'))`)
+    assert.deepEqual(toggles, [`Enable ${tool.label}`])
+  }
+  await openLauncherSettingsPage(page, 'general')
+}
+
+const DISCARD_DIALOG = '[data-testid="tocklauncher-discard-dialog"]'
+
+async function waitForDraftDecision(page, action) {
+  // Radix can move focus before the portalled buttons receive pointer input.
+  await waitFor(() => page.evaluate(`(() => {
+    const dialog = document.querySelector('${DISCARD_DIALOG}[data-state="open"]')
+    if (dialog?.getAttribute('role') !== 'alertdialog') return false
+    const buttons = [...dialog.querySelectorAll('button')]
+    return dialog.contains(document.activeElement) && document.activeElement.textContent.trim() === 'Keep Editing'
+      && buttons.some(button => button.textContent.trim() === ${JSON.stringify(action)})
+      && buttons.every(button => {
+        const rect = button.getBoundingClientRect()
+        return !button.disabled && button.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))
+      })
+  })()`), ready => ready === true)
+}
+
+// The validation checks leave invalid edits mounted on other pages.
+async function closeSettingsWithDraft(page) {
+  // A native quit must let us keep editing before any launcher services stop.
+  void page.call('Browser.close').catch(() => {})
+  await waitForDraftDecision(page, 'Discard and Quit')
+  assert.equal(await page.clickText('Keep Editing'), true)
+  await waitFor(() => page.evaluate(`document.querySelector('${DISCARD_DIALOG}') === null`), dismissed => dismissed === true)
+  assert.equal(await page.evaluate(`document.querySelector('[aria-label="Custom Web Search Engines JSON"]')?.value`), '{not json')
+  assert.equal(await page.evaluate(`(async () => {
+    const launcher = window.dshDesktop?.launcher
+    return !!(await launcher?.getState()) && !!(await launcher?.settings?.getSnapshot())
+  })()`), true)
+  await page.pressKey('Escape')
+  await waitForDraftDecision(page, 'Discard and Leave')
+  assert.equal(await page.clickText('Discard and Leave'), true)
+  await waitFor(() => page.evaluate(`!document.querySelector('${DISCARD_DIALOG}, [data-testid="tocklauncher-settings"]')`), closed => closed === true)
+}
+
 async function clearStartupDialogs(page) {
+  const setup = 'dialog[data-tockteam-onboarding="true"][open]'
+  const onboardingOpen = () => page.evaluate(`document.querySelector(${JSON.stringify(setup)}) !== null`)
   for (let attempt = 0; attempt < 50; attempt += 1) {
+    if (await onboardingOpen()) {
+      assert.equal(await page.clickSelector(`${setup} #tockteam-onboarding-skip`), true, 'Skip Onboarding must be available')
+      await waitFor(onboardingOpen, open => open === false)
+      continue
+    }
     const clicked = await page.evaluate(`(() => {
       const labels = ['Configure later', 'Continue']
       const button = [...document.querySelectorAll('button')].find(candidate => labels.includes(candidate.textContent?.trim() ?? '') && !candidate.matches(':disabled'))
@@ -1054,14 +1143,13 @@ try {
     const snapshot = await window.dshDesktop?.launcher?.settings?.getSnapshot()
     return {
       bridgeFrozen: Object.isFrozen(window.dshDesktop?.launcher?.settings),
-      catalog: document.body.textContent?.includes('100 Rows · 102 Runtime Keys') ?? false,
+      catalog: document.body.textContent?.includes('${LAUNCHER_SETTING_CATALOG_COUNT} Rows · ${LAUNCHER_RUNTIME_SETTING_KEY_COUNT} Runtime Keys') ?? false,
       hasSecret: Object.hasOwn(snapshot?.values ?? {}, 'extension[DeeplTranslator].apiKey'),
       hasBrowserPath: Object.hasOwn(snapshot?.values ?? {}, 'general.browser.customWebBrowser.executableFilePath'),
       hasBrowserName: Object.hasOwn(snapshot?.values ?? {}, 'general.browser.customWebBrowserName'),
       hasHistorySwitch: document.querySelector('[aria-label="Enable Search History"]') !== null,
       hasReset: [...document.querySelectorAll('button')].some(button => button.textContent?.trim() === 'Reset'),
       liveStatus: document.querySelector('[aria-live="polite"]') !== null,
-      extensionSwitches: document.querySelectorAll('[data-testid="tocklauncher-extension-toggles"] button[role="switch"]').length,
       hasDiscoverySettings: document.querySelector('[data-testid="tocklauncher-discovery-settings"]') !== null,
       hasApplicationFolders: document.querySelector('[aria-label="macOS Application Folders"]') !== null,
       hasBrowserBookmarks: document.querySelector('[aria-label="Enable Google Chrome Bookmarks"]') !== null,
@@ -1078,7 +1166,8 @@ try {
       hasWorkflowName: document.querySelector('[aria-label="Workflow Name"]') !== null,
       hasWorkflowActions: document.querySelector('[data-testid="tocklauncher-workflow-add-action"]') !== null,
       sectionTitles: [...document.querySelectorAll('[data-testid="tocklauncher-settings"] [role="region"]')]
-        .map(region => region.querySelector('h2')?.textContent?.trim() ?? ''),
+        .filter(region => region.getClientRects().length > 0 && region.hasAttribute('aria-labelledby'))
+        .map(region => region.querySelector('h3')?.textContent?.trim() ?? ''),
     }
   })()`)
   assert.deepEqual(settingsFacts, {
@@ -1090,7 +1179,6 @@ try {
     hasHistorySwitch: true,
     hasReset: true,
     liveStatus: true,
-    extensionSwitches: 24,
     hasDiscoverySettings: true,
     hasApplicationFolders: true,
     hasBrowserBookmarks: true,
@@ -1106,8 +1194,9 @@ try {
     hasTerminalPrefix: true,
     hasWorkflowName: false,
     hasWorkflowActions: false,
-    sectionTitles: ['Search and History', 'Appearance and Input', 'Desktop Lifecycle', 'Keyboard and Mouse', 'Browser and Shortcuts', 'Extensions', 'Local Transformation Extensions', 'Discovery Providers', 'File Search', 'Terminal Launcher', 'Workflows', 'Network Extensions', 'Storage and Privacy', 'Security', 'Updates', 'About and Contract'],
+    sectionTitles: ['Search and History', 'Appearance and Input', 'Desktop Lifecycle', 'Keyboard and Mouse', 'Browser and Shortcuts', 'Storage and Privacy', 'Updates', 'About and Contract'],
   })
+  await checkBuiltInSettings(workbenchConnection)
   assert.equal(await workbenchConnection.selectSelector('[aria-label="Language"]', 'ArrowDown'), true)
   await waitFor(
     () => workbenchConnection.evaluate('document.documentElement.lang'),
@@ -1119,7 +1208,7 @@ try {
     localLabel: document.querySelector('[aria-label="Base64 编码前缀"]') !== null,
     terminalLabel: document.querySelector('[aria-label="终端启动器命令前缀"]') !== null,
   })`)
-  assert.deepEqual(chineseSettingsFacts, { lang: 'zh-CN', title: 'TockLauncher', localLabel: true, terminalLabel: true })
+  assert.deepEqual(chineseSettingsFacts, { lang: 'zh-CN', title: '通用', localLabel: true, terminalLabel: true })
   await workbenchConnection.evaluate(`(async () => {
     await window.dshDesktop?.launcher?.settings?.updateSetting('extensions.enabledExtensionIds', ['ApplicationSearch', 'Base64Conversion', 'UeliCommand'])
   })()`)
@@ -1150,25 +1239,26 @@ try {
     lang => lang === 'en-US',
   )
 
-  assert.equal(await workbenchConnection.clickSelector('[aria-label="Search Fuzziness"]'), true)
-  const settingsFocusFacts = await workbenchConnection.evaluate(`(() => {
-    const control = document.querySelector('[aria-label="Search Fuzziness"]')
-    if (!(control instanceof HTMLInputElement) || control.disabled) return { found: false }
-    control.focus()
-    const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(control), 'value')?.set
-    if (setter === undefined) return { found: false }
-    setter.call(control, '0.7')
-    control.dispatchEvent(new Event('input', { bubbles: true }))
-    control.focus()
-    setTimeout(() => control.blur(), 0)
-    return { active: document.activeElement === control, found: true }
-  })()`)
-  assert.deepEqual(settingsFocusFacts, { active: true, found: true })
-  await waitFor(
-    () => workbenchConnection.evaluate('(async () => (await window.dshDesktop?.launcher?.settings?.getSnapshot())?.values?.["searchEngine.fuzziness"] ?? null)()'),
-    value => value === 0.7,
-  )
+  const slider = '[role="slider"][aria-label="Search Fuzziness"]'
+  for (const expected of [0.6, 0.7]) {
+    await waitFor(() => workbenchConnection.evaluate(`(() => {
+      const control = document.querySelector('${slider}')
+      if (!(control instanceof HTMLElement) || !control.getClientRects().length || control.hasAttribute('data-disabled')) return false
+      control.scrollIntoView({ block: 'center' })
+      control.focus()
+      return document.activeElement === control
+    })()`), focused => focused === true)
+    await workbenchConnection.pressKey('ArrowRight')
+    await waitFor(
+      () => workbenchConnection.evaluate(`(async () => {
+        const snapshot = await window.dshDesktop?.launcher?.settings?.getSnapshot()
+        return [snapshot?.values?.['searchEngine.fuzziness'], document.querySelector('${slider}')?.getAttribute('aria-valuenow')]
+      })()`),
+      ([saved, displayed]) => saved === expected && displayed === String(expected),
+    )
+  }
 
+  await openLauncherSettingsPage(workbenchConnection, 'Workflow')
   const workflowEditor = await workbenchConnection.clickSelector('[data-testid="tocklauncher-workflow-add"]')
   assert.equal(workflowEditor, true)
   const setWorkflowInput = async (selector, value, eventName = 'input') => await workbenchConnection.evaluate(`(() => {
@@ -1269,6 +1359,7 @@ try {
     () => workbenchConnection.evaluate(`({ open: document.querySelector('[data-testid="tocklauncher-workflow-delete-dialog"][data-state="open"]') !== null, focused: document.activeElement?.getAttribute('data-testid') ?? null })`),
     state => state.open === false && state.focused === 'tocklauncher-workflow-delete',
   )
+  await openLauncherSettingsPage(workbenchConnection, 'general')
   const resetDialogClicked = await workbenchConnection.clickSelector('[data-testid="tocklauncher-reset-trigger"]')
   assert.equal(resetDialogClicked, true)
   await waitFor(
@@ -1309,7 +1400,7 @@ try {
   await workbenchConnection.evaluate(`(async () => {
     await window.dshDesktop?.launcher?.settings?.updateSetting('general.browser.useDefaultWebBrowser', false)
   })()`)
-  const networkValidationInputs = await workbenchConnection.evaluate(`(() => {
+  const editNetworkField = async (selector, value) => workbenchConnection.evaluate(`(() => {
     const setAndBlur = (selector, value) => {
       const control = document.querySelector(selector)
       if (!(control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement) || control.disabled) return false
@@ -1322,13 +1413,13 @@ try {
       control.blur()
       return true
     }
-    return [
-      setAndBlur('[aria-label="Currency codes"]', 'usd, !'),
-      setAndBlur('[aria-label="Default Target Currency"]', 'USD'),
-      setAndBlur('[aria-label="Custom web search engines JSON"]', '{not json'),
-    ].every(Boolean)
+    return setAndBlur(${JSON.stringify(selector)}, ${JSON.stringify(value)})
   })()`)
-  assert.equal(networkValidationInputs, true)
+  await openLauncherSettingsPage(workbenchConnection, 'CurrencyConversion')
+  assert.equal(await editNetworkField('[aria-label="Currency Codes"]', 'usd, !'), true)
+  assert.equal(await editNetworkField('[aria-label="Default Target Currency"]', 'USD'), true)
+  await openLauncherSettingsPage(workbenchConnection, 'CustomWebSearch')
+  assert.equal(await editNetworkField('[aria-label="Custom Web Search Engines JSON"]', '{not json'), true)
   await waitFor(
     () => workbenchConnection.evaluate(`(() => {
       const read = selector => {
@@ -1341,9 +1432,9 @@ try {
         }
       }
       return {
-        currencies: read('[aria-label="Currency codes"]'),
+        currencies: read('[aria-label="Currency Codes"]'),
         target: read('[aria-label="Default Target Currency"]'),
-        custom: read('[aria-label="Custom web search engines JSON"]'),
+        custom: read('[aria-label="Custom Web Search Engines JSON"]'),
         active: document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.tagName ?? null,
       }
     })()`),
@@ -1366,6 +1457,14 @@ try {
     }
   })()`)
   assert.deepEqual(networkValidationFacts, { errors: ['alert', 'alert', 'alert'], currencies: ['usd', 'eur'], target: 'eur', rejected: true })
+  await openLauncherSettingsPage(workbenchConnection, 'Base64Conversion')
+  await waitFor(
+    () => workbenchConnection.evaluate(`(() => {
+      const input = document.querySelector('[aria-label="Base64 Encode Prefix"]')
+      return input instanceof HTMLInputElement && input.getClientRects().length > 0 && !input.disabled
+    })()`),
+    ready => ready === true,
+  )
   const localDraftPrepared = await workbenchConnection.evaluate(`(() => {
     const control = document.querySelector('[aria-label="Base64 Encode Prefix"]')
     if (!(control instanceof HTMLInputElement) || control.disabled) return false
@@ -1374,7 +1473,7 @@ try {
     control.focus()
     setter.call(control, 'race-local-prefix')
     control.dispatchEvent(new Event('input', { bubbles: true, cancelable: true }))
-    return control.value === 'race-local-prefix'
+    return document.activeElement === control && control.value === 'race-local-prefix'
   })()`)
   assert.equal(localDraftPrepared, true)
   const presentationMutation = await workbenchConnection.evaluate(`(() => {
@@ -1383,12 +1482,20 @@ try {
     const next = select.value === 'large' ? 'medium' : 'large'
     select.value = next
     select.dispatchEvent(new Event('change', { bubbles: true, cancelable: true }))
-    return select.value === next
+    return next
   })()`)
-  assert.equal(presentationMutation, true)
+  assert.ok(presentationMutation === 'medium' || presentationMutation === 'large')
+  // The controlled select reverts until the asynchronous settings write completes.
   await waitFor(
-    () => workbenchConnection.evaluate('document.querySelector("[aria-label=\\"Base64 Encode Prefix\\"]")?.value ?? null'),
-    value => value === 'race-local-prefix',
+    () => workbenchConnection.evaluate(`(async () => {
+      const snapshot = await window.dshDesktop?.launcher?.settings?.getSnapshot()
+      return {
+        saved: snapshot?.values?.['appearance.searchBarSize'],
+        selected: document.querySelector('[aria-label="Search Bar Size"]')?.value,
+        draft: document.querySelector('[aria-label="Base64 Encode Prefix"]')?.value,
+      }
+    })()`),
+    state => state.saved === presentationMutation && state.selected === presentationMutation && state.draft === 'race-local-prefix',
   )
   await workbenchConnection.evaluate('(async () => { await window.dshDesktop?.launcher?.settings?.updateSetting("extension[Base64Conversion].encodePrefix", "b64e") })()')
   await waitFor(
@@ -1396,7 +1503,20 @@ try {
     value => value === 'b64e',
   )
 
-  assert.equal(await workbenchConnection.clickText('Browser Bookmarks'), true)
+  // Keep the unsaved edit through a snapshot change. Commit it before switching pages.
+  assert.equal(await workbenchConnection.evaluate(`(() => {
+    const input = document.querySelector('[aria-label="Base64 Encode Prefix"]')
+    if (!(input instanceof HTMLInputElement) || input.value !== 'race-local-prefix') return false
+    input.focus()
+    if (document.activeElement !== input) return false
+    input.blur()
+    return true
+  })()`), true)
+  await waitFor(
+    () => workbenchConnection.evaluate(`(async () => (await window.dshDesktop?.launcher?.settings?.getSnapshot())?.values?.['extension[Base64Conversion].encodePrefix'])()`),
+    value => value === 'race-local-prefix',
+  )
+  await openLauncherSettingsPage(workbenchConnection, 'BrowserBookmarks')
   const rapidBrowserToggle = await waitFor(
     () => workbenchConnection.clickSelector('[aria-label="Enable Google Chrome Bookmarks"]'),
     clicked => clicked === true,
@@ -1442,6 +1562,8 @@ try {
       statusIds: statuses.map(status => status.extensionId),
       stateValues: [...new Set(statuses.map(status => status.state))].sort(),
       statusVisible: document.getElementById('launcher-provider-statuses')?.hidden === false,
+      alerts: statuses.filter(provider => provider.state !== 'ready' && provider.state !== 'disabled').map(provider => provider.extensionId),
+      statusText: document.getElementById('launcher-provider-statuses')?.textContent,
       groups,
       selectedCount: selected.length,
       selectedHasActiveDescendant: selected.length === 1 && document.getElementById('launcher-search')?.getAttribute('aria-activedescendant') === selected[0]?.id,
@@ -1449,7 +1571,10 @@ try {
   })()`)
   assert.deepEqual(providerProjectionFacts.statusIds, ['AppearanceSwitcher', 'ApplicationSearch', 'Base64Conversion', 'BrowserBookmarks', 'Calculator', 'ColorConverter', 'CurrencyConversion', 'CustomWebSearch', 'DeeplTranslator', 'FileSearch', 'JetBrainsToolbox', 'PasswordGenerator', 'QuickFormatter', 'RowlandTextEditor', 'SimpleFileSearch', 'SystemCommands', 'SystemSettings', 'TerminalLauncher', 'UeliCommand', 'UuidGenerator', 'VSCode', 'WebSearch', 'WindowsControlPanel', 'Workflow'])
   assert.equal(providerProjectionFacts.statusCount, 24)
-  assert.equal(providerProjectionFacts.statusVisible, process.platform !== 'win32')
+  // Unsupported tools remain in the public status list, but only current-platform alerts are shown.
+  const visibleAlerts = providerProjectionFacts.alerts.filter(id => launcherExtensionSupported(id, SETTINGS_PLATFORM))
+  assert.equal(providerProjectionFacts.statusVisible, visibleAlerts.length > 0)
+  assert.deepEqual(providerProjectionFacts.statusText.split(' · ').filter(Boolean).map(alert => alert.split(':')[0]), visibleAlerts)
   assert.equal(providerProjectionFacts.selectedCount, 1)
   assert.equal(providerProjectionFacts.selectedHasActiveDescendant, true)
   assert.ok(providerProjectionFacts.stateValues.includes('ready'))
@@ -1749,7 +1874,7 @@ try {
   )
   const networkToolFacts = await launcherConnection.evaluate(`(() => ({
     disclosure: document.querySelector('[aria-label="Web Search tool"]')?.textContent?.includes('Google or DuckDuckGo') ?? false,
-    input: document.querySelector('[aria-label="Search term"]')?.getAttribute('maxlength'),
+    input: document.querySelector('[aria-label="Search Term"]')?.getAttribute('maxlength'),
     statusRole: document.querySelector('[aria-label="Web Search tool"] [role="status"]')?.getAttribute('aria-live'),
     resultsRole: document.querySelector('[aria-label="Web Search results"]')?.getAttribute('role'),
     closeLabel: document.querySelector('[aria-label="Close Web Search tool"]')?.getAttribute('aria-label'),
@@ -1758,7 +1883,7 @@ try {
   assert.deepEqual(networkToolFacts, { disclosure: true, input: '480', statusRole: 'polite', resultsRole: 'list', closeLabel: 'Close Web Search tool', asset: networkToolFacts.asset })
   assert.match(networkToolFacts.asset, /launcher-assets\/web-search\./u)
   await launcherConnection.evaluate(`(() => {
-    const input = document.querySelector('[aria-label="Search term"]')
+    const input = document.querySelector('[aria-label="Search Term"]')
     if (!(input instanceof HTMLInputElement)) return false
     input.value = 'fixture'
     input.dispatchEvent(new Event('input', { bubbles: true }))
@@ -1769,7 +1894,7 @@ try {
     found => found === true,
   )
   await launcherConnection.evaluate(`(() => {
-    const input = document.querySelector('[aria-label="Search term"]')
+    const input = document.querySelector('[aria-label="Search Term"]')
     if (!(input instanceof HTMLInputElement)) return false
     input.value = 'error'
     input.dispatchEvent(new Event('input', { bubbles: true }))
@@ -1783,7 +1908,7 @@ try {
     state => state.message === 'Network provider is unavailable.' && state.tone === 'error',
   )
   await launcherConnection.evaluate(`(() => {
-    const input = document.querySelector('[aria-label="Search term"]')
+    const input = document.querySelector('[aria-label="Search Term"]')
     if (!(input instanceof HTMLInputElement)) return false
     input.value = 'fixture'
     input.dispatchEvent(new Event('input', { bubbles: true }))
@@ -1793,7 +1918,7 @@ try {
     () => launcherConnection.evaluate('document.querySelector(\'[aria-label="Web Search results"]\')?.textContent?.includes("fixture latest") ?? false'),
     found => found === true,
   )
-  assert.equal(await launcherConnection.clickSelector('[aria-label="Search term"]'), true)
+  assert.equal(await launcherConnection.clickSelector('[aria-label="Search Term"]'), true)
   await launcherConnection.pressKey('Escape')
   await waitFor(() => launcherConnection.evaluate(`({
     closed: document.querySelector('[aria-label="Web Search tool"]') === null,
@@ -1816,13 +1941,13 @@ try {
   assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-label^="Open DeepL Translator"]'), true)
   await waitFor(() => launcherConnection.evaluate('document.querySelector(\'[aria-label="DeepL Translator tool"]\') !== null'), found => found === true)
   const deepLToolFacts = await launcherConnection.evaluate(`(() => ({
-    input: document.querySelector('[aria-label="DeepL Translator tool"] [aria-label="Text to translate"]')?.getAttribute('maxlength'),
+    input: document.querySelector('[aria-label="DeepL Translator tool"] [aria-label="Text to Translate"]')?.getAttribute('maxlength'),
     statusRole: document.querySelector('[aria-label="DeepL Translator tool"] [role="status"]')?.getAttribute('aria-live'),
     resultsRole: document.querySelector('[aria-label="DeepL Translator results"]')?.getAttribute('role'),
   }))()`)
   assert.deepEqual(deepLToolFacts, { input: '480', statusRole: 'polite', resultsRole: 'list' })
   await launcherConnection.evaluate(`(() => {
-    const input = document.querySelector('[aria-label="Text to translate"]')
+    const input = document.querySelector('[aria-label="Text to Translate"]')
     if (!(input instanceof HTMLTextAreaElement)) return false
     input.value = 'fixture multiline'
     input.dispatchEvent(new Event('input', { bubbles: true }))
@@ -1836,7 +1961,7 @@ try {
   assert.equal(deepLCopy, true)
   await waitFor(
     () => launcherConnection.evaluate('document.activeElement?.getAttribute("aria-label")'),
-    label => label === 'Text to translate' || label === 'Actions for Fixture translation' || label === 'Fixture translation — Copy translation',
+    label => label === 'Text to Translate' || label === 'Actions for Fixture translation' || label === 'Fixture translation — Copy translation',
   )
   assert.equal(await launcherConnection.clickSelector('[aria-label="Close DeepL Translator tool"]'), true)
   await waitFor(() => launcherConnection.evaluate('document.querySelector(\'[aria-label="DeepL Translator tool"]\') === null && document.activeElement?.id === "launcher-search"'), restored => restored === true)
@@ -1893,6 +2018,7 @@ try {
     return item?.defaultAction?.actionId === undefined ? false : (await window.tockteamLauncher?.invokeAction(item.defaultAction.actionId))?.ok === true
   })()`)
   assert.equal(defaultBrowserOpen, true)
+  await openLauncherSettingsPage(workbenchConnection, 'general')
   const browserRevokeClicked = await workbenchConnection.clickSelector('[data-testid="tockteam-custom-browser-revoke"]')
   assert.equal(browserRevokeClicked, true)
   const revokedBrowser = await waitFor(
@@ -1918,6 +2044,7 @@ try {
   assert.equal(revokedBrowser.privateSnapshot, true)
   assert.equal(revokedBrowser.focus, true)
   assert.equal(revokedBrowser.statusSemantics, true)
+  await closeSettingsWithDraft(workbenchConnection)
   await workbenchConnection.evaluate(`(async () => {
     await window.dshDesktop?.launcher?.settings?.updateSetting('general.browser.useDefaultWebBrowser', false)
   })()`)
@@ -2054,6 +2181,11 @@ try {
   })()`)
   assert.equal(freshSimpleReveal, true)
 
+  await showLauncherFromWorkbench(workbenchConnection)
+  await waitFor(
+    () => workbenchConnection.evaluate('(async () => (await window.dshDesktop?.launcher?.getState())?.visible)()'),
+    visible => visible === true,
+  )
   const localSearch = async (term, expected) => {
     await launcherConnection.evaluate(`(() => {
       const input = document.getElementById('launcher-search')
@@ -2076,8 +2208,8 @@ try {
   assert.equal(passwordLengths.length >= 5, true)
   assert.equal(passwordLengths.every(length => length === 24), true)
   await localSearch('qfj {"answer":42}', '"answer": 42')
-  await localSearch('Search files', 'Search files')
-  const fileSearchToolClicked = await launcherConnection.clickSelector('#launcher-details button[aria-label^="Search files"]')
+  await localSearch('Search files', 'Search Files')
+  const fileSearchToolClicked = await launcherConnection.clickSelector('#launcher-details button[aria-label^="Search Files"]')
   assert.equal(fileSearchToolClicked, true)
   await waitFor(() => launcherConnection.evaluate('document.querySelector("[aria-label=\\"File Search Tool\\"]") !== null'), found => found === true)
   assert.equal(await launcherConnection.evaluate('document.querySelector("[aria-label=\\"File Search Input\\"]") !== null'), true)
@@ -2398,15 +2530,25 @@ try {
     input.dispatchEvent(new Event('input', { bubbles: true }))
     return true
   })()`)
-  await waitFor(
+  const reopenedSearch = await waitFor(
     () => launcherConnection.evaluate(`(() => {
-      const input = document.getElementById('launcher-search')
-      const headings = [...document.querySelectorAll('#launcher-results [role="group"] h2')].map(node => node.textContent?.trim() ?? '')
-      const found = [...document.querySelectorAll('[data-result-id]')].some(node => node.textContent?.includes('TockCoder'))
-      return { value: input instanceof HTMLInputElement ? input.value : null, headings, found }
+      const groups = [...document.querySelectorAll('#launcher-results [role="group"]')]
+      return {
+        value: document.getElementById('launcher-search')?.value,
+        selected: document.querySelector('[data-result-id][aria-selected="true"]')?.dataset.resultId,
+        groups: groups.map(group => ({
+          title: group.querySelector('h2')?.textContent?.trim(),
+          ids: [...group.querySelectorAll('[data-result-id]')].map(row => row.dataset.resultId),
+        })),
+      }
     })()`),
-    state => state.value === 'coder' && state.headings.length === 1 && state.headings[0] === 'Pinned' && state.found,
+    state => state.value === 'coder' && state.groups.some(group => group.title === 'Pinned'),
   )
+  assert.equal(reopenedSearch.selected, 'tockteam-route:tockcoder')
+  assert.deepEqual(reopenedSearch.groups, [
+    { title: 'Pinned', ids: ['tockteam-route:tockcoder'] },
+    ...(launcherExtensionSupported('FileSearch', SETTINGS_PLATFORM) ? [{ title: 'Results', ids: ['file-search:invoke'] }] : []),
+  ])
   const invoked = await launcherConnection.clickSelector('#launcher-details button[aria-label^="Open TockCoder"]')
   assert.equal(invoked, true)
   await waitFor(
@@ -2499,9 +2641,24 @@ try {
     state => state.hidden === true && Array.isArray(state.history) && state.history.length === 0,
   )
   assert.equal(await workbenchConnection.evaluate('(async () => (await window.dshDesktop?.launcher?.settings?.getSnapshot())?.values?.["general.searchHistory.enabled"] ?? null)()'), false)
+  // Request an ordinary quit with a fresh invalid draft. Only explicit discard should exit.
+  await launcherConnection.pressKey(',', PRIMARY_MODIFIER)
+  await waitFor(
+    () => workbenchConnection.evaluate('document.querySelector(\'[data-testid="tocklauncher-settings"]\') !== null'),
+    present => present === true,
+  )
+  await openLauncherSettingsPage(workbenchConnection, 'CustomWebSearch')
+  const customField = '[aria-label="Custom Web Search Engines JSON"]'
+  assert.equal(await editNetworkField(customField, '{discard this draft'), true)
+  await waitFor(
+    () => workbenchConnection.evaluate(`document.querySelector('${customField}')?.getAttribute('aria-invalid')`),
+    invalid => invalid === 'true',
+  )
   await launcherConnection.evaluate('window.tockteamLauncher?.dismiss()')
   if (retireInitial) await observeOwnedChild(child)
-  await workbenchConnection.call('Browser.close').catch(() => {})
+  void workbenchConnection.call('Browser.close').catch(() => {})
+  await waitForDraftDecision(workbenchConnection, 'Discard and Quit')
+  assert.equal(await workbenchConnection.clickText('Discard and Quit'), true)
   await waitFor(
     () => Promise.resolve(child.exitCode),
     exitCode => exitCode !== null,
