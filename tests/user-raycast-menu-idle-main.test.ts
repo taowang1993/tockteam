@@ -13,7 +13,11 @@ test('a settled closed menu releases its whole child group and reopens a fresh s
   const f = await commandOwnerFixture(t, source, 'menu-bar')
   await f.open(); const first = await f.ready(), pid = f.managers[0]!.childPid!, child = f.captureChild(f.managers[0]!), original = f.menuSnapshots.at(-1)!
   f.menuTracking(true); await delay(180); assert.equal(f.owner.liveCommandCount, 1, 'An open settled menu stays alive')
-  f.menuTracking(false); await until(() => f.owner.liveCommandCount === 0, 'idle child cleanup')
+  f.menuTracking(false)
+  await until(() => {
+    assert.deepEqual(f.errors, [], 'Menu retirement reported an error before the child was released')
+    return f.owner.liveCommandCount === 0
+  }, 'idle child cleanup')
   assert.equal(f.managers[0]!.childPid, undefined); child.assertRetired()
   assert.equal(f.menusClosed(), 0); const idle = f.menuSnapshots.at(-1)!
   assert.notEqual(idle.generation, original.generation); assert.equal(idle.title, original.title); assert.equal(idle.tooltip, 'Owned Help')

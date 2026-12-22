@@ -92,6 +92,8 @@ export function rootTestBatches(platform, arch, { coverage = false } = {}) {
     'user-raycast-cross-command.test.ts',
     'user-raycast-durable-cache.test.ts',
     'user-raycast-menu-build.test.ts',
+    // Idle retirement checks a real process group before reopening the menu.
+    'user-raycast-menu-idle-main.test.ts',
     'user-raycast-roster-benchmark.test.ts',
   ])
   return [
