@@ -1,0 +1,535 @@
+{
+  "sourceCommit": "cba61551fc48dc91c138dbb01797bd2f8376169f",
+  "branch": "codex/tocklauncher-dropdown-footer",
+  "base": "647dd3af88a5b05fb228f92de2c290d888465e03",
+  "product": "TockTeam Desktop",
+  "version": "0.1.14",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "macOS": "26.6.2",
+  "verification": "Local ad hoc signature for macOS execution only",
+  "signature": {
+    "Identifier": "ai.deepseek.tockteam-desktop",
+    "Format": "app bundle with Mach-O thin (arm64)",
+    "CDHash": "6f40ebd342b8041bab2f6a82dee3e25783a4b679",
+    "Signature": "adhoc",
+    "TeamIdentifier": "not set"
+  },
+  "strictDeepValidation": true,
+  "asarSha256": "3a654f8876668fe6737acd52d172795b79a7af5affdb456e1f535e08f7090809",
+  "builtFiles": 208,
+  "differentBuildOutputs": [
+    "launcher.css",
+    "launcher.js",
+    "launcher.js.map",
+    "plugins/skins/client.js",
+    "plugins/trusted-raycast/renderer.js",
+    "plugins/trusted-raycast/renderer.js.map"
+  ],
+  "packaged": {
+    "launcher.js": "d41a7a1157e1c200653ff011e0be4924fea9b1b4abf68321dc881cc26765e44e",
+    "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+    "launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+    "main.js": "691374e0c1121801c5b90a3711d3aebd84bec85045e8523f331a0ef5d1238de6",
+    "launcher-preload.cjs": "934c81c70d8fa6a5663bb28492403c3fc2164d416a24f2232a648751017f6170",
+    "launcher.js.map": "782f9ad6b8e04bdfce6237cb6fe0c397fd301181473a356608be91dbb225535e"
+  },
+  "tests": {
+    "typecheck": true,
+    "passed": 33,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "command": [
+      "node",
+      "--test",
+      "--test-concurrency=2",
+      "--test-reporter=tap",
+      "tests/user-raycast-search-dropdown-renderer.test.ts",
+      "tests/tailwind.test.ts",
+      "tests/trusted-raycast-keyboard.test.ts"
+    ]
+  },
+  "installation": {
+    "result": "passed",
+    "reportSha256": "ae25166854793dbf8b0bfa5ef5a7e21d4edb129b46e91e25b210344f337f71bc",
+    "reportValidated": true,
+    "seconds": 683.45,
+    "resources": {
+      "version": "0.1.14",
+      "assetCount": 66,
+      "assetsVerified": true,
+      "noticesVerified": true,
+      "electron": {
+        "architecture": "arm64",
+        "version": "42.3.0"
+      },
+      "node": {
+        "executed": true,
+        "architecture": "arm64",
+        "version": "v24.20.0"
+      }
+    },
+    "lookup": "Base64Conversion",
+    "settingsRoundTrip": {
+      "restored": 0.5,
+      "changed": 0.6
+    },
+    "settingsAfterReinstall": {
+      "processTreesGone": true,
+      "restored": 0.6,
+      "runtimeReady": "ready"
+    },
+    "secondInstance": {
+      "singleInstance": true,
+      "permissions": "renderer-permission-denied",
+      "launchPath": "macOS Launch Services (/usr/bin/open)",
+      "persistentAppProcesses": 1,
+      "toggleDelivered": true
+    },
+    "rollback": {
+      "preservedAsarSha256": "3a654f8876668fe6737acd52d172795b79a7af5affdb456e1f535e08f7090809",
+      "validationFailureRecovered": true
+    },
+    "cleanup": {
+      "processTreesGone": true,
+      "smokeRootRemoved": true,
+      "temporaryInstallRemoved": true
+    }
+  },
+  "visual": {
+    "start": "2026-12-22T00:23:16.281Z",
+    "end": "2026-12-22T00:24:06.261Z",
+    "playwright": [
+      {
+        "name": "playwright",
+        "version": "1.67.0-alpha-2026-12-17",
+        "sha256": "79cbf6dc4bc827679a64a9c491dcd5b8237f7eca67c9e33221a26c1285ca79da"
+      },
+      {
+        "name": "playwright-core",
+        "version": "1.67.0-alpha-2026-12-17",
+        "sha256": "f982c45a54c8e75357082173a3249f4ec0ef1cdfcdb4d3cdfbc5928b38095717"
+      }
+    ],
+    "profile": "Isolated test data",
+    "focusEmulated": true,
+    "geometryEmulated": true,
+    "theme": "Built-in dark",
+    "fixture": {
+      "title": "Preview Language Choices",
+      "command": "show",
+      "id": "4442cf7c42ce6710fcef8876e0273973421ee2ce4fea06bc39f3a704c869a9f8",
+      "digest": "e2a42875c7bd26914750d563a8008d157ea9de96bdd8de9bcbb956cfcc881da2",
+      "hashes": {
+        "package.json": "e1b4916fc19a42dbe83037b9b6ecd4173ee0e325989672d6be7d3a83831d5e1e",
+        "show.js": "cac2427fcf97f5bdc49a999ebf385b937924cf47acb65e0ad176808f49c99a81"
+      }
+    },
+    "browser": {
+      "driver": "Playwright over Loopback CDP",
+      "initialGeometry": {
+        "width": 1512,
+        "height": 949,
+        "dpr": 2,
+        "colorScheme": "dark",
+        "skin": null
+      },
+      "finalGeometry": {
+        "width": 1512,
+        "height": 949,
+        "dpr": 2,
+        "colorScheme": "dark",
+        "skin": null
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "shutdownPageErrors": [],
+      "shutdownConsoleErrors": [
+        "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+      ]
+    },
+    "observed": {
+      "ready": {
+        "children": 2,
+        "display": "flex",
+        "width": 111.0078125,
+        "height": 32,
+        "focus": "trusted-raycast-search",
+        "inputDisabled": false,
+        "languageDisabled": false
+      },
+      "stop": {
+        "pid": 76377,
+        "childHash": "5c562cdb0b882aa0825b365df828ec56ed5efcb87c81a8d443796117960924ec",
+        "signal": "SIGTERM",
+        "directChild": true,
+        "matchingPrivateDirectory": true
+      },
+      "error": {
+        "children": 0,
+        "display": "none",
+        "width": 0,
+        "height": 0,
+        "focus": "Back to Results",
+        "inputDisabled": true,
+        "languageDisabled": true
+      },
+      "returned": {
+        "focus": "launcher-search",
+        "query": "Translate",
+        "commandGone": true
+      },
+      "missing": {
+        "label": "Selection Unavailable",
+        "value": "{\"from\":\"en\",\"to\":[\"fr\"]}",
+        "expanded": "false",
+        "row": "Language Preview\nOriginal Selection",
+        "rawVisible": false,
+        "available": [
+          "English",
+          "French"
+        ],
+        "selectionPreserved": true
+      },
+      "optionText": [
+        "English",
+        "French"
+      ],
+      "options": {
+        "label": "Selection Unavailable",
+        "value": "{\"from\":\"en\",\"to\":[\"fr\"]}",
+        "expanded": "true",
+        "row": "Language Preview\nOriginal Selection",
+        "rawVisible": false,
+        "available": [
+          "English",
+          "French"
+        ],
+        "selectionPreserved": true
+      },
+      "available": {
+        "label": "English to French",
+        "value": "{\"from\":\"en\",\"to\":[\"fr\"]}",
+        "expanded": "false",
+        "row": "English to French\nOriginal Selection",
+        "rawVisible": false,
+        "available": [
+          "English",
+          "French",
+          "English to French"
+        ],
+        "selectionPreserved": true
+      },
+      "refreshing": {
+        "label": "English to French",
+        "value": "{\"from\":\"en\",\"to\":[\"fr\"]}",
+        "expanded": "false",
+        "row": "Refreshing Languages\nOriginal Selection",
+        "rawVisible": false,
+        "available": [
+          "English",
+          "French"
+        ],
+        "selectionPreserved": true
+      }
+    },
+    "failedRequests": [],
+    "screenshots": [
+      {
+        "file": "ready-dark.png",
+        "sha256": "b33ee21c5392870bd2afe4decd63ce90a825f79ecd473d5e65e15d2cce949958",
+        "bytes": 443572,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "mode": "composed-packaged-launcher",
+        "colorScheme": "dark",
+        "skin": null,
+        "route": "app.asar/dist/launcher.html",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "textContent": [
+          "TockLauncher",
+          "Text to Translate",
+          "Manage language sets...",
+          "Auto-Detect -> English, English",
+          "Current Language Set",
+          "",
+          "No Results",
+          "",
+          "Actions",
+          "Translate",
+          "Actions",
+          "⌘",
+          "K"
+        ]
+      },
+      {
+        "file": "error-dark.png",
+        "sha256": "78e79ccf118b3b39931a5eee3ba171bad9f52c1aee4829c47f185dd789d571d4",
+        "bytes": 445262,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "mode": "composed-packaged-launcher",
+        "colorScheme": "dark",
+        "skin": null,
+        "route": "app.asar/dist/launcher.html",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "textContent": [
+          "TockLauncher",
+          "Text to Translate",
+          "Manage language sets...",
+          "Auto-Detect -> English, English",
+          "Current Language Set",
+          "",
+          "Trusted extension closed unexpectedly. Please reopen it.",
+          "",
+          "Translate"
+        ]
+      },
+      {
+        "file": "returned-dark.png",
+        "sha256": "078f0a38bafc7560f6d0388c30992edf41910b6d8e0d6a75f37d24e01640ec84",
+        "bytes": 448667,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "mode": "composed-packaged-launcher",
+        "colorScheme": "dark",
+        "skin": null,
+        "route": "app.asar/dist/launcher.html",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "searchText": "Translate",
+        "textContent": [
+          "TockLauncher",
+          "Search TockTeam",
+          "Results",
+          "Google Translate",
+          "Google Translate",
+          "⌘",
+          "1",
+          "",
+          "213 indexed destinations",
+          "",
+          "Google Translate",
+          "Local Extensions",
+          "Open Command",
+          "↵",
+          "Actions",
+          "⌘",
+          "K"
+        ]
+      },
+      {
+        "file": "missing-dark.png",
+        "sha256": "37f5081e90352d4c7a94c589b2943132e113fc4944c520682e76339fb3a58556",
+        "bytes": 450246,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "mode": "composed-packaged-launcher",
+        "colorScheme": "dark",
+        "skin": null,
+        "route": "app.asar/dist/launcher.html",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "textContent": [
+          "TockLauncher",
+          "Preview Language Choices",
+          "Back to Search",
+          "",
+          "Selection Unavailable",
+          "",
+          "Language Preview",
+          "Original Selection"
+        ]
+      },
+      {
+        "file": "options-dark.png",
+        "sha256": "89c308b8e9eaae42df9029dfc5dfc5f61ed22b9ea15e764b33b0571532de4052",
+        "bytes": 444335,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "mode": "composed-packaged-launcher",
+        "colorScheme": "dark",
+        "skin": null,
+        "route": "app.asar/dist/launcher.html",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "textContent": [
+          "TockLauncher",
+          "Preview Language Choices",
+          "Back to Search",
+          "",
+          "Selection Unavailable",
+          "",
+          "English",
+          "French",
+          "Language Preview",
+          "Original Selection"
+        ]
+      },
+      {
+        "file": "available-dark.png",
+        "sha256": "acd61450d3b30ae5c9855f24482865aefd56e84027aab1b44876055587d942bd",
+        "bytes": 445272,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "mode": "composed-packaged-launcher",
+        "colorScheme": "dark",
+        "skin": null,
+        "route": "app.asar/dist/launcher.html",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "searchText": "English",
+        "textContent": [
+          "TockLauncher",
+          "Preview Language Choices",
+          "Back to Search",
+          "",
+          "English to French",
+          "",
+          "English to French",
+          "Original Selection"
+        ]
+      },
+      {
+        "file": "refreshing-dark.png",
+        "sha256": "f6421d3d6919aeacbd531ad648943a736a783d7613fcdd8d7b176fc725b8df2e",
+        "bytes": 446821,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "mode": "composed-packaged-launcher",
+        "colorScheme": "dark",
+        "skin": null,
+        "route": "app.asar/dist/launcher.html",
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "searchText": "Refresh",
+        "textContent": [
+          "TockLauncher",
+          "Preview Language Choices",
+          "Back to Search",
+          "",
+          "English to French",
+          "",
+          "Refreshing Languages",
+          "Original Selection"
+        ]
+      }
+    ],
+    "startupTiming": {
+      "spawnedAt": "2026-12-22T00:23:55.561Z",
+      "focusReadyAfterMs": 405,
+      "requestedReadyTimeoutMs": 10000
+    },
+    "focus": {
+      "final": {
+        "checkpoint": "installed-first-use-complete",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      },
+      "startup": {
+        "checkpoint": "installed-first-use-ready",
+        "focusedWindowCount": 0,
+        "windows": [
+          {
+            "focused": false,
+            "id": 2
+          },
+          {
+            "focused": false,
+            "id": 1
+          }
+        ]
+      }
+    },
+    "processCleanup": {
+      "observedPids": [
+        75544,
+        75547,
+        75548,
+        75565,
+        75614,
+        75616,
+        75822,
+        76377,
+        76445,
+        76499
+      ],
+      "residuePids": [],
+      "rootPid": 75544
+    },
+    "display": "Extended",
+    "operatorReview": "Inspected all seven screen captures",
+    "firstAttempt": "Timed out waiting for READY before UI interaction, then removed the test copy. The second attempt included the installer package inspection and used the original 10-second limit.",
+    "startupError": "Focus proof READY timeout"
+  },
+  "cleanup": {
+    "installationProcessesRemaining": [],
+    "visualProcessesRemaining": [],
+    "verifiedRootRemoval": {
+      "at": "2026-12-22T08:24:53+08:00",
+      "idle": true,
+      "removed": true
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "rootRemoved": true,
+        "remaining": [],
+        "checksComplete": false
+      },
+      {
+        "number": 2,
+        "rootRemoved": true,
+        "remaining": [],
+        "checksComplete": true
+      }
+    ]
+  }
+}
