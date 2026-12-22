@@ -23,6 +23,7 @@ import {
 import type { IconNode } from 'lucide'
 import type { LauncherPublicAction, LauncherPublicResultItem } from './launcher-actions.ts'
 import {
+  LAUNCHER_FILE_SEARCH_ACTION_ID,
   LAUNCHER_HIDE_WINDOW_ON_DEFAULT,
   launcherEffectiveScrollBehavior,
   launcherSelectedResultId,
@@ -933,7 +934,7 @@ async function bootstrap(): Promise<void> {
       && (LAUNCHER_LOCAL_TOOL_IDS as readonly string[]).includes(candidateId)
       ? candidateId as LauncherLocalToolId
       : undefined
-    const fileSearchTool = candidate?.id === 'file-search:invoke'
+    const fileSearchTool = candidate?.id === LAUNCHER_FILE_SEARCH_ACTION_ID
       && candidate.sourceExtension === 'FileSearch'
       && action.actionId === candidate.defaultAction.actionId
     const fileSearchQuery = fileSearchTool ? committedSearchTerm.trim() : ''

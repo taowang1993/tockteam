@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import path from 'node:path'
 import type { LauncherActionRecord, LauncherInternalAction, LauncherInternalResultItem } from './launcher-actions.ts'
-import { LAUNCHER_FILE_SEARCH_QUERY_PREFIX, launcherFileSearchFilenameTerm, type LauncherLocale } from './launcher-contract.ts'
+import { LAUNCHER_FILE_SEARCH_ACTION_ID, LAUNCHER_FILE_SEARCH_QUERY_PREFIX, launcherFileSearchFilenameTerm, type LauncherLocale } from './launcher-contract.ts'
 import { isLauncherRendererSettingValue } from './launcher-settings-contract.ts'
 import type {
   LauncherFileSearchEntry,
@@ -61,7 +61,7 @@ export function launcherFileSearchQuery(searchTerm: string, calculation: boolean
 function fileSearchInvocation(name: string): LauncherInternalResultItem {
   return Object.freeze({
     defaultAction: Object.freeze({ argument: 'FileSearch', description: 'Search Files', handlerKey: HANDLERS.invoke, hideWindowAfterInvocation: false, requiresConfirmation: false }),
-    description: 'File Search', id: 'file-search:invoke', imageKey: 'file-search-folder', name, sourceExtension: 'FileSearch',
+    description: 'File Search', id: LAUNCHER_FILE_SEARCH_ACTION_ID, imageKey: 'file-search-folder', name, sourceExtension: 'FileSearch',
   })
 }
 

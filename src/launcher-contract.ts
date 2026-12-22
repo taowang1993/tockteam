@@ -11,6 +11,7 @@ import type {
   LauncherSearchSectionId,
 } from './launcher-core-search.ts'
 
+export const LAUNCHER_FILE_SEARCH_ACTION_ID = 'file-search:invoke'
 export const LAUNCHER_FILE_SEARCH_QUERY_PREFIX = 'tockteam:file-search:'
 
 export function launcherFileSearchFilenameTerm(searchTerm: string): string {
@@ -283,6 +284,8 @@ export function launcherSelectedResultId(
   if (queryChanged) {
     const calculation = items.find(item => item.sourceExtension === 'Calculator' && item.id === 'calculator:instantResult')
     if (calculation) return calculation.id
+    // Search Files reuses one ID for every query. A new term should follow the new ranking.
+    if (previousId === LAUNCHER_FILE_SEARCH_ACTION_ID) return items[0]?.id ?? ''
   }
   return items.find(item => item.id === previousId)?.id ?? items[0]?.id ?? ''
 }

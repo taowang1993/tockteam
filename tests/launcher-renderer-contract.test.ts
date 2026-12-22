@@ -109,6 +109,18 @@ test('programmatic launcher scrolling is instant when reduced motion is active',
   assert.equal(launcherEffectiveScrollBehavior('smooth', false), 'smooth')
 })
 
+test('a new query releases the generic file search action without resetting manual selection on refresh', () => {
+  const formatter = { id: 'quickFormatter:instantResult', sourceExtension: 'QuickFormatter' }
+  const searchFiles = { id: 'file-search:invoke', sourceExtension: 'FileSearch' }
+  const items = [formatter, searchFiles]
+  assert.equal(launcherSelectedResultId(items, searchFiles.id, true), formatter.id)
+  assert.equal(launcherSelectedResultId(items, searchFiles.id, false), searchFiles.id)
+  assert.equal(launcherSelectedResultId([searchFiles], searchFiles.id, true), searchFiles.id)
+  assert.equal(launcherSelectedResultId([], searchFiles.id, true), '')
+  const file = { id: 'file-search:result:1', sourceExtension: 'FileSearch' }
+  assert.equal(launcherSelectedResultId([formatter, file], file.id, true), file.id)
+})
+
 test('new calculations select their copy result without stealing later keyboard selection', () => {
   const items = [
     { id: 'calculator:instantResult', sourceExtension: 'Calculator' },
