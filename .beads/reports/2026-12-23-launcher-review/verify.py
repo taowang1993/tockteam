@@ -103,6 +103,36 @@ def installations(proof):
         check(all(j["conclusion"] == "success" for j in jobs), attribution)
 
 
+def selection(data):
+    extra = data["separate"]
+    revision = extra["source"]
+    check(not git("diff", "--name-only", SOURCE, revision, "--", "tests", "scripts/ci-root-tests.mjs",
+                  ".github/workflows/ci.yml"), "Same test inputs")
+    files = git("ls-tree", "--name-only", f"{SOURCE}:tests").decode().splitlines()
+    tests = {name for name in files if name.endswith((".test.ts", ".test.mjs"))}
+    modules = {name for name in tests if name.endswith(".test.mjs")}
+    staged = {"tocktutor-graph-validation-contrast.test.ts", "user-raycast-detail-proof.test.ts",
+              "user-raycast-detail-markdown-proof.test.ts"}
+    check(staged <= tests and len(modules) == 18 and len(tests) == 1109, "Test inventory")
+    check(extra["javascript"]["files"] == sorted(modules), "JavaScript inventory")
+    check(extra["javascript"]["skippedFiles"] == ["model-selection-menu.test.mjs", "tockcoder-panel.test.mjs"],
+          "Separate display tests")
+    check([extra["javascript"][k] for k in ("tests", "pass", "skipped", "fail", "cancelled")] ==
+          [225, 223, 2, 0, 0], "JavaScript results")
+    check(extra["staged"]["files"] == sorted(staged) and extra["staged"]["passed"] == len(staged),
+          "Staged runtime")
+    check((extra["staged"]["run"], extra["staged"]["job"]) == (51193546744, 158118467255), "Runtime job")
+    arm, = [job for job in data["hostedMac"] if job["name"] == "Core checks (macOS arm64)"]
+    batches = [int(line.split()[3]) for line in arm["counts"] if line.startswith("Root test files: ")]
+    for key in ("local", "preview"):
+        result = data[key]
+        check(result["inventoryFiles"] == len(tests), "File inventory")
+        check(result["batchSizes"] == batches == [7, 1081], "Mac batches")
+        check(result["selectedFiles"] == sum(batches) == len(tests - modules - staged), "Mac selection")
+        check(result["outputs"] == 208 and result["removed"], key)
+        check([result[k] for k in ("tests", "pass", "skipped", "fail", "cancelled")] == [7952, 7903, 49, 0, 0], key)
+
+
 def source(data):
     check(data["source"] == SOURCE and data["ci"] == CI_RUN, "Source revision")
     for case in data["regressions"]:
@@ -115,10 +145,7 @@ def source(data):
           "App and smoke sources")
     check(desktop["attempts"] == desktop["focus"] == 0 and desktop["homeRetired"], "Desktop effects")
     check(desktop["counts"] == [0, 1, 2, 2, 3, 3] and not any(desktop["forbidden"]), "Reveal checkpoints")
-    for key in ["local", "preview"]:
-        result = data[key]
-        check(result["outputs"] == 208 and result["files"] == 1109 and result["removed"], key)
-        check((result["pass"], result["skipped"], result["fail"], result["cancelled"]) == (7903, 49, 0, 0), key)
+    selection(data)
     preview = data["preview"]
     check(preview["focused"]["pass"] == 82 and len(preview["changedOutputs"]) == 24, "Preview coverage")
     check([v["enabled"] for v in preview["recovery"]] == [True, False], "Settings cases")
@@ -197,7 +224,7 @@ def endurance():
 
 def main():
     facts = (HERE / "review.json").read_bytes()
-    check(digest(facts) == "c594d80506cf2942ad097120e960c550924a1518314640234a1f5077e71571e6", "Review file")
+    check(digest(facts) == "ddd2964a4fbbc5f05b4830dc4bd636f34f0b52f9ec938cdcb93dbbb56ea20544", "Review file")
     data = json.loads(facts)
     source(data)
     installations(data["installation"])
@@ -219,6 +246,7 @@ def main():
     inventory = json.loads(subprocess.check_output([sys.executable, "-IB", verifier], timeout=90))
     check(inventory["previewOnly"] and inventory["negatives"] == 5, "Preview guard")
     check(all(inventory[k] == v for k, v in data["preview"]["index"].items()), "Preview inventory")
+    print("Verified 1,088 files in the Mac suite and 21 files checked separately.")
     print("Verified 510 references, 27 installation records and 49 skipped-test outcomes.")
     print("The preview preserves 696 files. The approved archive still has the original inventory.")
     print("Both build inventories agree with both refreshes. Verified 15 command identities.")

@@ -27,7 +27,8 @@ All three reports confirm that test processes exited and temporary installations
 
 ## What the Tests Cover
 
-- The local suite passed 7,903 tests across 1,109 files with zero failures. Type checking passed. Of the 49 skipped tests, 39 passed in separate Mac runs and eight passed on hosted Linux. The two unrun tests require live audio playback or model credentials. Focused runs overlap with these totals.
+- The Mac runner selected 1,088 of 1,109 test files in two batches of 7 and 1,081. It passed 7,903 tests with zero failures. Type checking passed. Of the 49 skipped tests, 39 passed in separate Mac runs and eight passed on hosted Linux. The two unrun tests require live audio playback or model credentials. Focused runs overlap with these totals.
+- The other 21 files ran separately at `f4b941b0`. The 18 JavaScript files produced 223 passes and two skips. The TockCoder model picker and panel tests require a dedicated display session. The [runtime job](https://github.com/taowang1993/tockteam/actions/runs/51193546744/job/158118467255) passed both Detail preview tests and the graph contrast test. Both Detail tests also passed locally. These results are separate from the 49 skips above.
 - The compatibility review traced 510 references across 217 files. It located 53 moved references and all 250 named cases in 135 test files. The 37 groups, 131 clauses and three exclusions are intact.
 - Of 19 controlled command sessions, 16 reached the ready state. C12–C14 stopped at the expected provider requirement. The [earlier Mac results](../2026-12-22-launcher-mac/report.md) cover their own build. No account was connected.
 - In a disposable copy, replacing only the Google Translate list and its archive bookkeeping preserved all 696 other regular files. Two builds of the preview matched across all 208 outputs. Updating the package references affected 24 outputs compared with the approved version. The preview passed 82 focused tests and the full suite, with the same 49 skips. Simulated recovery restored the old package with its enabled or disabled setting. This preview has no installation or distribution approval.
@@ -101,4 +102,11 @@ The full source checks used the built repository and its dependencies.
 ```sh
 node node_modules/typescript/bin/tsc --noEmit --pretty false
 node scripts/ci-root-tests.mjs
+```
+
+The separate Mac run used an isolated source copy with the runtime staged and no TockCoder display session.
+
+```sh
+node --test --test-reporter=tap --test-concurrency=1 tests/*.test.mjs
+node --test --test-reporter=tap --test-concurrency=1 tests/user-raycast-detail-markdown-proof.test.ts tests/user-raycast-detail-proof.test.ts
 ```

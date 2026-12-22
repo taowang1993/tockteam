@@ -7,7 +7,9 @@
     "skipped": 49,
     "cancelled": 0,
     "fail": 0,
-    "files": 1109,
+    "inventoryFiles": 1109,
+    "selectedFiles": 1088,
+    "batchSizes": [7, 1081],
     "outputs": 208,
     "builtListSha256": "7969e675609e3724b00a66a6bd8f737f5e5c67a73a6fa1f88915573688caa95c",
     "testLogSha256": "13b0d3c5fcb8045c284852aca5ef86ecc9b312afc9ad80358221c37b223d06a7",
@@ -18,6 +20,51 @@
       "fail": 0
     },
     "removed": true
+  },
+  "separate": {
+    "source": "f4b941b004f085f42766ba44c38e3e44c29b23c8",
+    "javascript": {
+      "files": [
+        "better-sidebar-git-actions.test.mjs",
+        "better-sidebar-git-paths.test.mjs",
+        "better-sidebar-session-scope.test.mjs",
+        "can-i-use-select-inert.test.mjs",
+        "installed-baseline-run.test.mjs",
+        "launcher-cdp-keyboard.test.mjs",
+        "model-selection-menu.test.mjs",
+        "raycast-owned-hud-observation.test.mjs",
+        "raycast-system-url-delivery-helper-pins.test.mjs",
+        "raycast-system-url-delivery-host.test.mjs",
+        "raycast-system-url-delivery-native.test.mjs",
+        "raycast-system-url-permission-mode.test.mjs",
+        "raycast-system-url-permission-request.test.mjs",
+        "terminal-input.test.mjs",
+        "tockcoder-panel.test.mjs",
+        "trusted-raycast-asar.test.mjs",
+        "trusted-raycast-can-i-use-artifact.test.mjs",
+        "trusted-raycast-can-i-use-data.test.mjs"
+      ],
+      "skippedFiles": [
+        "model-selection-menu.test.mjs",
+        "tockcoder-panel.test.mjs"
+      ],
+      "tests": 225,
+      "pass": 223,
+      "skipped": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "testLogSha256": "3658b75f752c25a62127fdde8b255f62c753d0d6f0ccb99831f69413af387496"
+    },
+    "staged": {
+      "files": [
+        "tocktutor-graph-validation-contrast.test.ts",
+        "user-raycast-detail-markdown-proof.test.ts",
+        "user-raycast-detail-proof.test.ts"
+      ],
+      "passed": 3,
+      "run": 51193546744,
+      "job": 158118467255
+    }
   },
   "desktop": {
     "attempts": 0,
@@ -447,7 +494,9 @@
     "skipped": 49,
     "cancelled": 0,
     "fail": 0,
-    "files": 1109,
+    "inventoryFiles": 1109,
+    "selectedFiles": 1088,
+    "batchSizes": [7, 1081],
     "outputs": 208,
     "builtListSha256": "0b5deee335fb511859e0c8b379b4a60e32a95f187ebccba21741e362f9975ae5",
     "testLogSha256": "3405370c88ace5fdb6601dc358e12fadb0f9079b8bd3646514cae857cf2df524",
