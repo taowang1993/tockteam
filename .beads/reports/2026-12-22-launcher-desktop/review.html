@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'">
+<title>TockLauncher · Desktop Review</title>
+<style>
+  * { box-sizing: border-box }
+  :root { color-scheme: dark; background: #17171c; color: #f6f6f8; --line: #37373f; --hint: #b9b9c5; --accent: #c4bafa }
+  body { margin: auto; padding: clamp(20px, 4vw, 60px); max-width: 1712px; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif }
+  header, nav, footer { display: flex; flex-wrap: wrap; gap: 12px 26px; justify-content: space-between; align-items: center }
+  header { padding-bottom: 28px }
+  h1, h2, h3, p, figure { margin: 0 }
+  h1 { font-size: clamp(24px, 3vw, 36px); letter-spacing: -.04em }
+  h2 { font-size: 21px; letter-spacing: -.025em }
+  h3 { font-size: 16px; font-weight: 600 }
+  a { color: var(--accent); text-decoration: none }
+  nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+  p, footer, figcaption { color: var(--hint) }
+  header p, footer { font-size: 14px }
+  section, footer { border-top: 1px solid var(--line); padding: 28px 0 32px }
+  section p { margin: 4px 0 20px }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 26px }
+  .shot { display: grid; place-items: center; position: relative; overflow: hidden; margin: 10px 0; border: 1px solid var(--line); border-radius: 13px }
+  .shot img { display: block; width: 100%; height: auto }
+  .shot span { display: grid; place-items: center; position: absolute; inset: 0; background: #10101a42; opacity: 0 }
+  .shot svg { background: #f8f8fb; color: #242432; padding: 12px; width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 2px 12px #0003 }
+  .shot:focus-visible span { opacity: 1 }
+  @media (hover: hover) {
+    .shot:hover img { filter: blur(3px) }
+    .shot:hover span { opacity: 1 }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .shot img { transition: filter .16s }
+    .shot span { transition: opacity .16s }
+  }
+  @media (max-width: 850px) {
+    .pair { grid-template-columns: 1fr }
+    nav { justify-content: flex-start; gap: 10px 16px }
+  }
+</style>
+</head>
+<body>
+<header id="top">
+  <div><p>TockLauncher · December 22, 2026 · 88786886</p><h1>Desktop Review</h1></div>
+  <nav aria-label="Review Sections"><a href="#search">Search Selection</a><a href="#settings">Quit and Startup</a><a href="#theme">Command Icons</a></nav>
+</header>
+<main>
+<section id="search">
+  <h2>Search Selection</h2>
+  <p>The same query appears in both screenshots. Compare the highlighted row and the icon at the bottom left.</p>
+  <div class="pair">
+    <figure>
+      <h3>Before</h3>
+      <a class="shot" href="search-before.png" aria-label="Open Before at Full Size">
+        <img width="3024" height="1898" src="search-before.png" alt="Search Files stays selected in the second row.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>Search Files stays selected in the second row.</figcaption>
+    </figure>
+    <figure>
+      <h3>After</h3>
+      <a class="shot" href="search-after.png" aria-label="Open After at Full Size">
+        <img width="3024" height="1898" src="search-after.png" alt="The formatted result is selected in the first row.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The formatted result is selected in the first row.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="settings">
+  <h2>Quit and Startup</h2>
+  <p>The settings dialog opens before the app stops its services. The startup view uses a clean test profile.</p>
+  <div class="pair">
+    <figure>
+      <h3>Unsaved Settings</h3>
+      <a class="shot" href="quit-settings.png" aria-label="Open Unsaved Settings at Full Size">
+        <img width="3024" height="1898" src="quit-settings.png" alt="Keep Editing preserves the draft. Discard and Quit closes the app.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>Keep Editing preserves the draft. Discard and Quit closes the app.</figcaption>
+    </figure>
+    <figure>
+      <h3>First Launch</h3>
+      <a class="shot" href="startup.png" aria-label="Open First Launch at Full Size">
+        <img width="3024" height="1898" src="startup.png" alt="The workspace prompt stays above the dimmed workbench.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The workspace prompt stays above the dimmed workbench.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="theme">
+  <h2>Command Icons</h2>
+  <p>The selected command and the footer use the same artwork in each appearance.</p>
+  <div class="pair">
+    <figure>
+      <h3>Navy Skin</h3>
+      <a class="shot" href="navy.png" aria-label="Open Navy Skin at Full Size">
+        <img width="3024" height="1898" src="navy.png" alt="Quit TockTeam on a dark background.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>Quit TockTeam on a dark background.</figcaption>
+    </figure>
+    <figure>
+      <h3>Light Theme</h3>
+      <a class="shot" href="light.png" aria-label="Open Light Theme at Full Size">
+        <img width="3024" height="1898" src="light.png" alt="Quit TockTeam with no active skin.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>Quit TockTeam with no active skin.</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+<footer><span>Open a screenshot for the 3024 × 1898 original. Use Back to return.</span><a href="#top">Back to Top</a></footer>
+</body>
+</html>

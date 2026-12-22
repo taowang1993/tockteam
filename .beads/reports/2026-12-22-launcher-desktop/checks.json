@@ -1,0 +1,645 @@
+{
+  "revision": "88786886de4775c2ed7380acf109f2aa9dd495a9",
+  "parent": "789ab974b151b1d43c31faff2e37b950be2ddec8",
+  "stagedFrom": "2b940000fbb506518c98934fecd8a3e1dceb3fe0",
+  "fixes": [
+    "34884efccbac8beef6ce4b8a682ca15e8b63b8b0",
+    "bb1572538d60bcc12f2c35d7272e220a7aec6a37",
+    "29012ceadd527cdf01278b901d1e0581e8681c70",
+    "88786886de4775c2ed7380acf109f2aa9dd495a9"
+  ],
+  "changes": {
+    "scripts/launcher-electron-smoke.mjs": "de5c27e8ddbfe635d62eb726f5a322c7d14fdff6642fc3e2b84425f7b7bc4a6d",
+    "tests/launcher-integration.test.ts": "3cb5fa7d477192156ce286ed8efbb9ebda9fd34d25c9a278ef732a57a8656543",
+    "tests/launcher-renderer-contract.test.ts": "0781bc6e9a03f6e5ee80cfba6f33a2f7a5427fcf26263c5aa471b2a9369ff736",
+    "src/launcher-file-search.ts": "fc040add65002f4c9088c4052e0c53bcb28b2ec97ca8050c2f199ff0011b53d7",
+    "src/launcher-contract.ts": "0b5ca28e7542f30858b3aea9d77907f6ba0f99e91b1605234bb5b2f3d561e8dc",
+    "src/launcher.ts": "993406336041007975020710fd5033a2dc57fd73bc62db9cb46a2249921471eb",
+    "tests/launcher-result-images-renderer.test.ts": "78fdba1b3f84e584ae2d584f0d624aa818beb50a737eb6dc72b73ba8851b73f7",
+    "src/launcher-window-contract.ts": "eb18057139762c2ddbc1e094019d6bdedc9ab64b9c4dd190da9be3355309ad2b",
+    "src/main.ts": "1c918e4a5cc8b40315247acf4be57e61394250cbf812ce19547e0fe7d68e5b63",
+    "src/launcher-settings-draft-boundary.tsx": "743d2ca9653e789659e226a714f6da597318cf714efb91a6fe2ea75d9582e351",
+    "src/launcher-i18n.ts": "3ed8e283067df660a79e7a27e901ba39cd44b41e2a63c2be6b993232fc514f2a",
+    "tests/launcher-settings-interactions.test.ts": "1767dff8a6663fc19f8d3ba0e24dcb4b86d5cdd52f4f0fd5e7615e445e3d2554",
+    "tests/user-raycast-clipboard-quit.test.ts": "8bcfb69708c6f5b4b861bc0bcd237979a34ac48af22c9cd3e5df820516c09259"
+  },
+  "browser": [
+    {
+      "name": "playwright",
+      "version": "1.67.0-alpha-2026-12-17",
+      "sha256": "79cbf6dc4bc827679a64a9c491dcd5b8237f7eca67c9e33221a26c1285ca79da"
+    },
+    {
+      "name": "playwright-core",
+      "version": "1.67.0-alpha-2026-12-17",
+      "sha256": "f982c45a54c8e75357082173a3249f4ec0ef1cdfcdb4d3cdfbc5928b38095717"
+    }
+  ],
+  "images": {
+    "search-before.png": {
+      "sha256": "d1524ff929f82928799c597f232164b6400b7b1e21b3c6738dab2d2e7d509ea3",
+      "errors": [],
+      "route": "dist/launcher.html",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "visible": true,
+        "title": "TockLauncher",
+        "bodySkin": null,
+        "hasRow": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": null,
+        "result": "./launcher-assets/quick-formatter.png",
+        "footer": "./launcher-assets/file-search-folder.png",
+        "loaded": true,
+        "term": false,
+        "active": "launcher-search",
+        "ready": "complete"
+      }
+    },
+    "search-after.png": {
+      "sha256": "3f5a52a395b96b87843456fb2ffaaa4f31cd290a3153d33b0ac2619bb9e4517a",
+      "errors": [],
+      "route": "dist/launcher.html",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "quit": false,
+        "lang": "en-US",
+        "discard": false,
+        "formatter": true,
+        "formatted": true,
+        "file": true,
+        "visible": true,
+        "title": "TockLauncher",
+        "bodySkin": null,
+        "hasRow": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": null,
+        "result": "./launcher-assets/quick-formatter.png",
+        "footer": "./launcher-assets/quick-formatter.png",
+        "loaded": true,
+        "term": false,
+        "active": "launcher-search",
+        "ready": "complete"
+      }
+    },
+    "quit-settings.png": {
+      "sha256": "43081575c3bd91d6abf97184f5a1aeadfd58ea6b05bba08f4fdcb1fb005f4256",
+      "errors": [],
+      "route": "workbench",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "quit": true,
+        "lang": "en-US",
+        "discard": true,
+        "formatter": false,
+        "formatted": false,
+        "file": false,
+        "visible": true,
+        "title": "TockCoder",
+        "bodySkin": null,
+        "hasRow": false,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": null,
+        "result": null,
+        "footer": null,
+        "loaded": false,
+        "term": false,
+        "active": "",
+        "ready": "complete"
+      }
+    },
+    "navy.png": {
+      "sha256": "a7e0d3dc58f86031c038b34e1f5fcc5690c01b1837fce530600fa829267d2ebf",
+      "errors": [],
+      "route": "dist/launcher.html",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "quit": false,
+        "lang": "en-US",
+        "discard": false,
+        "formatter": false,
+        "formatted": false,
+        "file": false,
+        "visible": true,
+        "title": "TockLauncher",
+        "bodySkin": null,
+        "hasRow": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": "tockteam-skin-navy",
+        "result": "./launcher-assets/ueli-command-dark.png",
+        "footer": "./launcher-assets/ueli-command-dark.png",
+        "loaded": true,
+        "term": true,
+        "active": "launcher-search",
+        "ready": "complete"
+      }
+    },
+    "light.png": {
+      "sha256": "1addb2c2a95fe290d6c9c9c69e33e118eb7649a496b8c676ac537f96b2a6e434",
+      "errors": [],
+      "route": "dist/launcher.html",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "quit": false,
+        "lang": "en-US",
+        "discard": false,
+        "formatter": false,
+        "formatted": false,
+        "file": false,
+        "visible": true,
+        "title": "TockLauncher",
+        "bodySkin": null,
+        "hasRow": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "light",
+        "skin": null,
+        "result": "./launcher-assets/ueli-command-light.png",
+        "footer": "./launcher-assets/ueli-command-light.png",
+        "loaded": true,
+        "term": true,
+        "active": "launcher-search",
+        "ready": "complete"
+      }
+    },
+    "startup.png": {
+      "sha256": "ca2b8a0277eb5f2be9e8af9e0869f91972510d114ccaa5ceb8ddf5a19a09a991",
+      "errors": [],
+      "route": "/tockcoder",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "state": {
+        "title": true,
+        "desktop": "true",
+        "color": "dark",
+        "skin": null,
+        "ready": "complete",
+        "visible": true,
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "rail": true,
+        "label": "Open TockLauncher (Option+Space) — Shortcut Unavailable · Option+Space",
+        "disabled": false,
+        "rects": 1,
+        "hasModal": true,
+        "inert": false,
+        "skip": true
+      }
+    }
+  },
+  "prototypeRetirement": [
+    {
+      "stop": "2026-12-22T10:56:05+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 11,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "ef0ac1274007f99a8fed7dec1c8560a4e68773889746ac7edb80a80254f88030"
+    },
+    {
+      "stop": "2026-12-22T10:59:17+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 11,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "fc057b4f99ad65ec36423f9617f3ad7af72490c3925e6cac6d4d9b486d356b63"
+    },
+    {
+      "stop": "2026-12-22T11:00:52+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 19,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "1d3e79b020d97ad3d1b411e74b971d37dad55922a381a888e3e44a6784562a22"
+    },
+    {
+      "stop": "2026-12-22T11:01:48+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 10,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "268d195aadc07df52df64217e3ca26f034eb6379c6ca71bc7f188d7cbf5b33dd"
+    },
+    {
+      "stop": "2026-12-22T11:34:48+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 16,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "c7ae0ebd27d3fb7721bfed30008ce24f142ea199fa4b92fe3c610614666fd5e0"
+    },
+    {
+      "stop": "2026-12-22T11:36:52+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 14,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "f26804c4285722f9d41d829dc2826dcdb1d860d7508edc21de83f9d8c2ed6006"
+    },
+    {
+      "stop": "2026-12-22T11:38:47+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 13,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "51a5af7f4d3d8b9c925182c8437fb5522fe9f821ee7dd2f07ba2ec2bb6426a82"
+    },
+    {
+      "stop": "2026-12-22T11:40:55+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 11,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "703aa9fc3ef6c1321b3bb84bbf7d9f6e7872eab5c387d2f2415167d5cbd00159"
+    },
+    {
+      "stop": "2026-12-22T11:41:47+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 16,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "854500e456b1b344e3ddb4b2108414c13d78fb87df30ab1358eec3ef71fcbc0b"
+    },
+    {
+      "stop": "2026-12-22T11:42:45+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 16,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "898708c83598550637dad5009b97faf19d4eb60ed9667d2356bb39d2a95f247c"
+    },
+    {
+      "stop": "2026-12-22T11:44:42+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 15,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "2307532129786d1c0fac00c4aca3490c149864af64d2eb1ae82868ecd873f550"
+    },
+    {
+      "stop": "2026-12-22T11:46:20+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 16,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "b38eff26598b5eabe1a2a971513b84054a11bab37cd20f239e3b0f41cc8ef502"
+    },
+    {
+      "stop": "2026-12-22T11:47:11+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 19,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "8465740b6426e9bf8bdc9e8bf9eb7b47e7c1a5ba1ca9c658f1b1209552bc6e5d"
+    },
+    {
+      "stop": "2026-12-22T11:54:38+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 17,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "cc46403ad393330121029866d5608ccefe749c5c25d2a00c10a3a99345744c57"
+    },
+    {
+      "stop": "2026-12-22T12:01:15+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 27,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "b26aae65d2fef86f3bb19258d1a52eb17f3c31a45180c385202d3144a1682aae"
+    },
+    {
+      "stop": "2026-12-22T12:02:45+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 12,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "49e7047d035e4529f460c91e81b78e73d78c7f6f7927d6c4dd58be4066908f0a"
+    },
+    {
+      "stop": "2026-12-22T12:03:59+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 27,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "19a7e79590853e78485b50d64294007fd06e23298f68d7612c61e9bc60990242"
+    },
+    {
+      "stop": "2026-12-22T12:05:12+08:00",
+      "code": 13,
+      "accepted": false,
+      "observed": 15,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "4c76e95857989ca621c575591d2bed0176dfb13520c2de42ba63f7335af2c886"
+    },
+    {
+      "stop": "2026-12-22T12:24:09+08:00",
+      "code": 1,
+      "accepted": false,
+      "observed": 20,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "e295fb37cd03d701d7682d0e04da5ff2629ed641fe5767b8d5da9f0ebfd992d7"
+    },
+    {
+      "stop": "2026-12-22T12:25:41+08:00",
+      "code": 0,
+      "accepted": false,
+      "observed": 32,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "30642d9285ecad9bd5d6960e5b01643d6a2eea29bb9a8fcaa3779348cbe125e2"
+    },
+    {
+      "stop": "2026-12-22T12:31:01+08:00",
+      "code": 0,
+      "accepted": true,
+      "observed": 35,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "50b87f2869a4567e7c27b02c306ab2b8bd7e239337f9c285c5aefb3f0f6bf499"
+    },
+    {
+      "stop": "2026-12-22T12:35:14+08:00",
+      "code": 0,
+      "accepted": true,
+      "observed": 30,
+      "removed": true,
+      "leftovers": 0,
+      "teardown": "09d53844459a969a7a4f4933f215754c39fb75bdabcd94159e36c002842d1d46"
+    }
+  ],
+  "regressions": [
+    {
+      "command": "node --test --test-reporter=tap '--test-name-pattern=theme switches refresh' tests/launcher-result-images-renderer.test.ts",
+      "results": [
+        "theme switches refresh visible compact result and footer icons in place",
+        "theme switches refresh visible detailed result and footer icons in place"
+      ],
+      "output": "f15dafbb0b1ad620925515b86f9fed02aa825ac19bf9113452a7beca4cfb611e"
+    },
+    {
+      "command": "node --test --test-reporter=tap '--test-name-pattern=a new query releases' tests/launcher-renderer-contract.test.ts",
+      "results": [
+        "a new query releases the generic file search action without resetting manual selection on refresh"
+      ],
+      "output": "a6859632758c89f09e22bd6bef29114c63c48b97e1e9eb983700d4e756e6d5b3"
+    },
+    {
+      "command": "node --test --test-reporter=tap '--test-name-pattern=quit with a settings draft' tests/launcher-settings-interactions.test.ts",
+      "results": [
+        "quit with a settings draft keeps edits until the user explicitly discards them"
+      ],
+      "output": "8fd6d926f0703c4ed18bad82d4dc388e0c22499c8fcc260ae0de05923805b809"
+    },
+    {
+      "command": "node --test --test-reporter=tap '--test-name-pattern=native before-quit|quit with a settings draft' tests/user-raycast-clipboard-quit.test.ts",
+      "results": [
+        "native before-quit keeps preventing exit until secure teardown is ready",
+        "quit with a settings draft defers teardown, rejects stale approval and keeps ordinary quit working"
+      ],
+      "output": "66805183b714ce277af0548bc9c2853301dda3a18dcc69fb0589b4b9527bbb52"
+    },
+    {
+      "command": "node --test --test-reporter=tap '--test-name-pattern=Electron smoke rejects pending' tests/launcher-integration.test.ts",
+      "results": [
+        "the Electron smoke rejects pending and later requests when a page closes"
+      ],
+      "output": "c586e6eb2b001707ee3e531fc88ca90ea61f2556f64344b2896eabbc11765ec1"
+    }
+  ],
+  "beforeQuit": {
+    "draft": true,
+    "settings": true,
+    "discard": false,
+    "launcherNoHandler": true,
+    "prefsNoHandler": true
+  },
+  "after": {
+    "captured": {
+      "at": "2026-12-22T12:31:01+08:00",
+      "seconds": 54.82,
+      "sourceFiles": {
+        "tests/launcher-integration.test.ts": "3cb5fa7d477192156ce286ed8efbb9ebda9fd34d25c9a278ef732a57a8656543",
+        "tests/launcher-renderer-contract.test.ts": "0781bc6e9a03f6e5ee80cfba6f33a2f7a5427fcf26263c5aa471b2a9369ff736",
+        "src/launcher-file-search.ts": "fc040add65002f4c9088c4052e0c53bcb28b2ec97ca8050c2f199ff0011b53d7",
+        "src/launcher-contract.ts": "0b5ca28e7542f30858b3aea9d77907f6ba0f99e91b1605234bb5b2f3d561e8dc",
+        "src/launcher.ts": "993406336041007975020710fd5033a2dc57fd73bc62db9cb46a2249921471eb",
+        "tests/launcher-result-images-renderer.test.ts": "78fdba1b3f84e584ae2d584f0d624aa818beb50a737eb6dc72b73ba8851b73f7",
+        "src/launcher-window-contract.ts": "eb18057139762c2ddbc1e094019d6bdedc9ab64b9c4dd190da9be3355309ad2b",
+        "src/main.ts": "1c918e4a5cc8b40315247acf4be57e61394250cbf812ce19547e0fe7d68e5b63",
+        "src/launcher-settings-draft-boundary.tsx": "743d2ca9653e789659e226a714f6da597318cf714efb91a6fe2ea75d9582e351",
+        "src/launcher-i18n.ts": "3ed8e283067df660a79e7a27e901ba39cd44b41e2a63c2be6b993232fc514f2a",
+        "tests/launcher-settings-interactions.test.ts": "1767dff8a6663fc19f8d3ba0e24dcb4b86d5cdd52f4f0fd5e7615e445e3d2554",
+        "tests/user-raycast-clipboard-quit.test.ts": "8bcfb69708c6f5b4b861bc0bcd237979a34ac48af22c9cd3e5df820516c09259"
+      },
+      "outputs": "7622b2fa87dac3ae7ad3be3acfb56406547383cd2606cfd00fc437537ab7624e",
+      "script": "a22665e59acf1764bfa5fa66eebf21e4d8f03bf95bc45e66d04157b6983081a5",
+      "hook": "6947989e20842f677883b6ada40d07c5c8abd2b252e2cb70e393730d0019d5c6",
+      "fixture": "d54fad1f92554e161086fc6836edfbfb19aae9e230a5ceb532bcc6a5a1c49ce9",
+      "portOwnerChecks": 8,
+      "focusChecks": 42,
+      "focusEvents": 0,
+      "realClipboard": false,
+      "unloadVetoes": 0,
+      "resetRequests": 1,
+      "replacements": 1,
+      "appExitCodes": [
+        0,
+        0,
+        0
+      ],
+      "toggleExits": 2,
+      "quitEvents": 5,
+      "extendedOnly": true,
+      "signature": "development",
+      "mockKeychain": true,
+      "ownedProfile": true,
+      "desktopLog": "3abfe97b36e4ab2dcf656e72c477954e353a959732cd84aef1cddb7429560833",
+      "events": "c7dc520418f587a1766fa76738ed68c47bd0c7b2fbe9dc5f667386b8f6901917",
+      "leftovers": [],
+      "retired": true
+    },
+    "repeat": {
+      "at": "2026-12-22T12:35:14+08:00",
+      "seconds": 53.25,
+      "sourceFiles": {
+        "tests/launcher-integration.test.ts": "3cb5fa7d477192156ce286ed8efbb9ebda9fd34d25c9a278ef732a57a8656543",
+        "tests/launcher-renderer-contract.test.ts": "0781bc6e9a03f6e5ee80cfba6f33a2f7a5427fcf26263c5aa471b2a9369ff736",
+        "src/launcher-file-search.ts": "fc040add65002f4c9088c4052e0c53bcb28b2ec97ca8050c2f199ff0011b53d7",
+        "src/launcher-contract.ts": "0b5ca28e7542f30858b3aea9d77907f6ba0f99e91b1605234bb5b2f3d561e8dc",
+        "src/launcher.ts": "993406336041007975020710fd5033a2dc57fd73bc62db9cb46a2249921471eb",
+        "tests/launcher-result-images-renderer.test.ts": "78fdba1b3f84e584ae2d584f0d624aa818beb50a737eb6dc72b73ba8851b73f7",
+        "src/launcher-window-contract.ts": "eb18057139762c2ddbc1e094019d6bdedc9ab64b9c4dd190da9be3355309ad2b",
+        "src/main.ts": "1c918e4a5cc8b40315247acf4be57e61394250cbf812ce19547e0fe7d68e5b63",
+        "src/launcher-settings-draft-boundary.tsx": "743d2ca9653e789659e226a714f6da597318cf714efb91a6fe2ea75d9582e351",
+        "src/launcher-i18n.ts": "3ed8e283067df660a79e7a27e901ba39cd44b41e2a63c2be6b993232fc514f2a",
+        "tests/launcher-settings-interactions.test.ts": "1767dff8a6663fc19f8d3ba0e24dcb4b86d5cdd52f4f0fd5e7615e445e3d2554",
+        "tests/user-raycast-clipboard-quit.test.ts": "8bcfb69708c6f5b4b861bc0bcd237979a34ac48af22c9cd3e5df820516c09259"
+      },
+      "outputs": "7622b2fa87dac3ae7ad3be3acfb56406547383cd2606cfd00fc437537ab7624e",
+      "script": "de5c27e8ddbfe635d62eb726f5a322c7d14fdff6642fc3e2b84425f7b7bc4a6d",
+      "hook": "6947989e20842f677883b6ada40d07c5c8abd2b252e2cb70e393730d0019d5c6",
+      "fixture": "d54fad1f92554e161086fc6836edfbfb19aae9e230a5ceb532bcc6a5a1c49ce9",
+      "portOwnerChecks": 8,
+      "focusChecks": 44,
+      "focusEvents": 0,
+      "realClipboard": false,
+      "unloadVetoes": 0,
+      "resetRequests": 1,
+      "replacements": 1,
+      "appExitCodes": [
+        0,
+        0,
+        0
+      ],
+      "toggleExits": 2,
+      "quitEvents": 5,
+      "extendedOnly": true,
+      "signature": "development",
+      "mockKeychain": true,
+      "ownedProfile": true,
+      "desktopLog": "3abfe97b36e4ab2dcf656e72c477954e353a959732cd84aef1cddb7429560833",
+      "events": "69815c37a924e3a4e17f184a5437c616938fe3cee63dd8160019bfbd08ae1540",
+      "leftovers": [],
+      "retired": true
+    }
+  },
+  "supervisedReplacement": true,
+  "tests": {
+    "build": {
+      "command": "node scripts/build.mjs",
+      "exit": 0,
+      "at": "2026-12-22T12:38:22+08:00",
+      "seconds": 13.73,
+      "log": "43886e59ac67ce80a9e1d4d8ddceee0c10a2a23c8c19df5a1c2308eea4f0f63f"
+    },
+    "types": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "exit": 0,
+      "at": "2026-12-22T12:38:48+08:00",
+      "seconds": 10.68,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight": {
+      "command": "node --test --test-reporter=tap --test-concurrency=3 tests/desktop-picker-lifecycle.test.ts tests/trusted-raycast-kaomoji-runtime.test.ts tests/user-raycast-window-child.test.ts tests/user-raycast-selection-helper.test.ts tests/user-raycast-helper-modes.test.ts tests/historical-runner.test.ts tests/tocktutor-main-display-proof.test.ts tests/tui.test.ts tests/tocktutor-graph-capture-handoff.test.ts",
+      "exit": 0,
+      "at": "2026-12-22T12:38:38+08:00",
+      "seconds": 15.23,
+      "log": "38e7ed9f9ec42a75e5887bf70437a0fad67a3788cc7c42972b82666a848c7d3f",
+      "tests": 96,
+      "pass": 95,
+      "skipped": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "focus": {
+      "command": "node --test --test-reporter=tap tests/launcher-settings-interactions.test.ts tests/user-raycast-clipboard-quit.test.ts tests/launcher-integration.test.ts tests/launcher-lifecycle.test.ts tests/launcher-renderer-build.test.ts tests/launcher-settings-drafts.test.ts tests/launcher-workflow-settings.test.ts tests/launcher-renderer-contract.test.ts tests/launcher-file-search.test.ts tests/launcher-file-search-tool.test.ts tests/launcher-core-search.test.ts tests/launcher-local-extensions.test.ts tests/launcher-calculator-caption.test.ts tests/launcher-favorite-order-renderer.test.ts tests/launcher-refresh-now-renderer.test.ts tests/launcher-result-images-renderer.test.ts tests/launcher-window-controller.test.ts tests/launcher-settings-contract.test.ts tests/launcher-window-ipc.test.ts",
+      "exit": 0,
+      "at": "2026-12-22T12:38:51+08:00",
+      "seconds": 3.05,
+      "log": "57c09cef9a375668907973b18b4ca9a11d1360354b9a8b1168bf3e9d9383d564",
+      "tests": 231,
+      "pass": 231,
+      "skipped": 0,
+      "fail": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "ci": {
+      "command": "node scripts/ci-root-tests.mjs",
+      "exit": 0,
+      "at": "2026-12-22T12:49:24+08:00",
+      "seconds": 587.07,
+      "log": "ccd2ac2573f4106d21392e77296375c540314b9b2c9a20ad2ffaebf13911fe59",
+      "tests": 7948,
+      "pass": 7899,
+      "skipped": 49,
+      "fail": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "stage": {
+      "command": "node scripts/stage-dsh.mjs --quick",
+      "exit": 0,
+      "at": "2026-12-22T12:30:05+08:00",
+      "seconds": 73.25,
+      "log": "f5a5293cc2d519703e9aa012bc9f8f50c8b61c0b57d8eb66c577a237f086babd"
+    },
+    "desktop": {
+      "command": "node --import ./note-owned-folder.mjs scripts/launcher-electron-smoke.mjs",
+      "exit": 0,
+      "at": "2026-12-22T12:31:01+08:00",
+      "seconds": 54.82,
+      "log": "3abfe97b36e4ab2dcf656e72c477954e353a959732cd84aef1cddb7429560833"
+    }
+  },
+  "compiledFiles": 208,
+  "sourceCI": {
+    "count": 1109,
+    "manifest": "fe1ceca561effffeeec2d86fb70bf8212ade1f25f5b248bbe44722ddf6f4499d",
+    "build": "d5db6db51240437c81c1b29b03b6362a2f2449f9de4ba059342b2ac74328553e"
+  }
+}
