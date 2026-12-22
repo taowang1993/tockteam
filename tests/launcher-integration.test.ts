@@ -186,6 +186,56 @@ test('fixture smoke reads host-owned effect counters instead of renderer authori
   assert.match(electronSmoke, /TOCKTEAM_WORKFLOW_SLOW_HISTORY/u)
 })
 
+test('Desktop smoke records file reveals without opening Finder, even when fixture setup is incomplete', async () => {
+  // Exercise the actual Main adapters with stand-ins for the OS. No Electron process or real files.
+  const setup = [
+    main.match(/^const launcherOsFixtureEnabled = .+$/mu)?.[0],
+    main.match(/^const launcherFileSearchFixturePath = .+$/mu)?.[0],
+    main.slice(main.indexOf('type LauncherOsFixtureMarker ='), main.indexOf('function launcherNetworkFixtureResponse(')),
+    main.slice(main.indexOf('const fileSearch = createLauncherFileSearchExtensions('), main.indexOf('launcherFileSearch = fileSearch')),
+    'resetLauncherOsFixtureMarker(); fileSearch.effects',
+  ].join('\n')
+  const script = ts.transpileModule(setup, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
+  const sample = '/fixture/sample.txt', signal = new AbortController().signal
+  const calls: string[] = [], records: string[] = []
+  const adapters = (env: Record<string, string>, isPackaged = false) => runInNewContext(script, {
+    app: { isPackaged, getPath: () => '/test' }, process: { env }, platform: 'macOS',
+    join: (...args: string[]) => args.join('/'), dirname: () => '/test', mkdirSync: () => {},
+    writeFileSync: (_file: string, data: string) => records.push(data),
+    createLauncherFileSearchExtensions: (options: unknown) => options,
+    launcherEnabledLocalExtensionIds: () => [], fileSearchScanners: {},
+    launcherAwaitAbortable: (value: unknown) => value, launcherAbortError: () => new Error('aborted'),
+    openDesktopPath: (file: string) => { calls.push('open ' + file); return Promise.resolve('') },
+    revealDesktopPath: (file: string) => { calls.push('reveal ' + file) },
+  }) as { openPath(file: string, signal: AbortSignal): Promise<void>; revealPath(file: string, signal: AbortSignal): void }
+
+  const env = { TOCKTEAM_OS_FIXTURE: '1', TOCKTEAM_FILE_SEARCH_FIXTURE_PATH: sample }
+  const smoke = adapters(env)
+  for (let i = 1; i <= 3; i++) {
+    smoke.revealPath(sample, signal)
+    assert.deepEqual(calls, [])
+    const marker = JSON.parse(records.at(-1)!)
+    assert.equal(marker.acceptedEffects.fileReveals, i)
+    assert.equal(marker.forbiddenEffects, 0)
+    assert.ok(!records.at(-1)!.includes(sample))
+  }
+  assert.throws(() => smoke.revealPath(sample, AbortSignal.abort()), /aborted/u)
+  assert.equal(JSON.parse(records.at(-1)!).acceptedEffects.fileReveals, 3)
+  assert.throws(() => smoke.revealPath(sample + '.other', signal), /Unexpected fixture effect/u)
+  await assert.rejects(smoke.openPath(sample, signal), /Unexpected fixture effect/u)
+  assert.equal(JSON.parse(records.at(-1)!).forbiddenEffects, 2)
+  assert.equal(JSON.parse(records.at(-1)!).acceptedEffects.fileReveals, 3)
+  for (const partial of [{ TOCKTEAM_OS_FIXTURE: '1' }, { TOCKTEAM_FILE_SEARCH_FIXTURE_PATH: sample }]) {
+    assert.throws(() => adapters(partial).revealPath(sample, signal), /Unexpected fixture effect/u)
+  }
+  assert.deepEqual(calls, [])
+  for (const live of [adapters({}), adapters(env, true)]) {
+    live.revealPath(sample, signal)
+    await live.openPath(sample, signal)
+    assert.deepEqual(calls.splice(0), ['reveal ' + sample, 'open ' + sample])
+  }
+})
+
 test('the Electron smoke rejects pending and later requests when a page closes', async () => {
   const source = ts.createSourceFile('smoke.mjs', electronSmoke, ts.ScriptTarget.ESNext, true)
   const page = source.statements.find(node => ts.isClassDeclaration(node) && node.name?.text === 'CdpPage')

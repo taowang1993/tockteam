@@ -721,7 +721,7 @@ try {
     marker: 'tockteam-terminal-fixture-v1',
   })
   assert.deepEqual(fixtureMarker, {
-    acceptedEffects: { lock: 1 },
+    acceptedEffects: { fileReveals: 0, lock: 1 },
     canceledConfirmations: { shutdown: 1 },
     declinedConfirmations: { controlPanel: 2, quit: 1, systemCommand: 0 },
     forbiddenEffects: 0,
@@ -2091,6 +2091,15 @@ try {
   assert.equal(discoveryFacts.imageKey, 'application-macos')
   assert.equal(discoveryFacts.hasDefaultAction, true)
   assert.equal(discoveryFacts.hasCopyAction, true)
+  // The OS adapter records successful reveals of this test file without opening Finder.
+  const checkFileReveals = async expected => {
+    const marker = await waitFor(
+      () => readFile(fixtureMarkerPath, 'utf8').then(value => JSON.parse(value)).catch(() => null),
+      value => value?.acceptedEffects?.fileReveals >= expected || value?.forbiddenEffects > 0,
+    )
+    assert.equal(marker.forbiddenEffects, 0)
+    assert.equal(marker.acceptedEffects.fileReveals, expected)
+  }
   const discoveryCoverageFacts = await launcherConnection.evaluate(`(async () => {
     const options = { fuzziness: 0, maxSearchResultItems: 200, searchEngineId: 'fuzzysort' }
     const all = async term => {
@@ -2133,6 +2142,7 @@ try {
     vscode: 'TockTeam Fixture VS Code',
     vscodeInvoked: true,
   })
+  await checkFileReveals(1)
   const copiedFixturePath = await launcherConnection.evaluate(`(async () => {
     const result = await window.tockteamLauncher?.search('fixture', { fuzziness: 0, maxSearchResultItems: 200, searchEngineId: 'fuzzysort' })
     const item = result?.after.find(candidate => candidate.sourceExtension === 'ApplicationSearch')
@@ -2180,6 +2190,7 @@ try {
     return outcome?.ok === true
   })()`)
   assert.equal(freshSimpleReveal, true)
+  await checkFileReveals(2)
 
   await showLauncherFromWorkbench(workbenchConnection)
   await waitFor(
@@ -2227,6 +2238,7 @@ try {
   await waitFor(() => launcherConnection.evaluate('document.querySelector("[data-file-search-result-id]")?.getAttribute("aria-expanded") === "true"'), open => open === true)
   const fileSearchMenuItemClicked = await launcherConnection.clickSelector('[aria-label^="Show in Finder"]')
   assert.equal(fileSearchMenuItemClicked, true)
+  await checkFileReveals(3)
   await waitFor(
     () => launcherConnection.evaluate(`({
       menuOpen: document.querySelector('[data-file-search-result-id]')?.getAttribute('aria-expanded') === 'true',
@@ -2250,6 +2262,7 @@ try {
   await waitFor(() => launcherConnection.evaluate('document.querySelector("[data-file-search-result-id]")?.getAttribute("aria-expanded") === "true"'), open => open === true)
   await launcherConnection.clickAt(2, 2)
   await waitFor(() => launcherConnection.evaluate('document.querySelector("[data-file-search-result-id]")?.getAttribute("aria-expanded") === "false" && document.activeElement?.getAttribute("data-file-search-result-id") !== null'), closed => closed === true)
+  await checkFileReveals(3)
   assert.equal(await launcherConnection.clickSelector('[aria-label="Close File Search Tool"]'), true)
   await waitFor(() => launcherConnection.evaluate(`({ closed: document.querySelector('[aria-label="File Search Tool"]') === null, focused: document.activeElement?.id === 'launcher-search', historyHidden: document.getElementById('launcher-history')?.hidden === true, historyExpanded: document.getElementById('launcher-history-toggle')?.getAttribute('aria-expanded') })`), state => state.closed && state.focused && state.historyHidden && state.historyExpanded === 'false')
   await localSearch('qfj {"answer":42}', '"answer": 42')

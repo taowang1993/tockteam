@@ -572,14 +572,14 @@ function rejectLauncherWorkflowFixtureEffect(kind: string): never {
 
 type LauncherOsFixtureMarker = {
   marker: 'tockteam-os-fixture-v1'
-  acceptedEffects: { lock: number }
+  acceptedEffects: { fileReveals: number; lock: number }
   canceledConfirmations: { shutdown: number }
   declinedConfirmations: { controlPanel: number; quit: number; systemCommand: number }
   forbiddenEffects: number
 }
 
 let launcherOsFixtureMarker: LauncherOsFixtureMarker = {
-  acceptedEffects: { lock: 0 },
+  acceptedEffects: { fileReveals: 0, lock: 0 },
   canceledConfirmations: { shutdown: 0 },
   declinedConfirmations: { controlPanel: 0, quit: 0, systemCommand: 0 },
   forbiddenEffects: 0,
@@ -600,7 +600,7 @@ function writeLauncherOsFixtureMarker(): void {
 function resetLauncherOsFixtureMarker(): void {
   if (!launcherOsFixtureEnabled) return
   launcherOsFixtureMarker = {
-    acceptedEffects: { lock: 0 },
+    acceptedEffects: { fileReveals: 0, lock: 0 },
     canceledConfirmations: { shutdown: 0 },
     declinedConfirmations: { controlPanel: 0, quit: 0, systemCommand: 0 },
     forbiddenEffects: 0,
@@ -616,6 +616,11 @@ function recordLauncherOsFixtureConfirmation(kind: 'controlPanel' | 'quit' | 'sh
   else if (outcome === 'declined' && kind === 'quit') launcherOsFixtureMarker.declinedConfirmations.quit += 1
   else if (outcome === 'declined' && kind === 'systemCommand') launcherOsFixtureMarker.declinedConfirmations.systemCommand += 1
   writeLauncherOsFixtureMarker()
+}
+
+// A partially configured smoke run must never fall through to a real desktop action.
+function isLauncherFileSearchFixture(): boolean {
+  return launcherOsFixtureEnabled || launcherFileSearchFixturePath !== undefined
 }
 
 function recordLauncherOsFixtureAcceptedLock(): void {
@@ -2192,12 +2197,21 @@ function initializeLauncher(): void {
     effects: {
       openPath: async (target, signal) => {
         if (signal.aborted) throw launcherAbortError(signal)
+        if (isLauncherFileSearchFixture()) return rejectLauncherOsFixtureEffect('file open')
         const error = await launcherAwaitAbortable(openDesktopPath(target), signal)
         if (error) throw new Error(error)
       },
       revealPath: (target, signal) => {
         if (signal.aborted) throw launcherAbortError(signal)
-        revealDesktopPath(target)
+        if (isLauncherFileSearchFixture()) {
+          if (!launcherOsFixtureEnabled || !launcherFileSearchFixturePath || target !== launcherFileSearchFixturePath) {
+            return rejectLauncherOsFixtureEffect('file reveal')
+          }
+          launcherOsFixtureMarker.acceptedEffects.fileReveals += 1
+          writeLauncherOsFixtureMarker()
+        } else {
+          revealDesktopPath(target)
+        }
         if (signal.aborted) throw launcherAbortError(signal)
       },
     },
