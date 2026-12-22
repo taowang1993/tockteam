@@ -165,6 +165,36 @@ def builds(acceptance, outstanding):
     check(changes and all(path.startswith("tests/") for path in changes), "Desktop comparison")
 
 
+def endurance():
+    data = (HERE / "menu.json").read_bytes()
+    check(digest(data) == "0868fd9b8afbe07116e64f725f3743042726bd5e6e404ba7b37841fb04b7cec0", "Menu record")
+    run = json.loads(data)
+    check(run["source"] == "a021fb4658efd9d4c0d5abe12d2f219d83f51f22", "Menu revision")
+    check(run["mode"] == "overnight", "Real intervals")
+    check(digest((HERE / "menu-probe.ts.txt").read_bytes()) == run["test"], "Menu probe")
+    check(len(run["inputs"]) == 8, "Source coverage")
+    for revision in (run["source"], SOURCE, run["shortRun"]["source"]):
+        files = blobs(revision, run["inputs"])
+        check({k: digest(v) for k, v in files} == run["inputs"], "Same menu code")
+    minutes = [1, 4, 10, 15, 30, 60, 120, 120]
+    check(len(run["cycles"]) == len(run["closed"]) == len(minutes), "All menu intervals")
+    elapsed = 0
+    for i, (gap, close, sample) in enumerate(zip(minutes, run["closed"], run["cycles"]), 1):
+        check(close["cycle"] == sample["cycle"] == i, "Menu interval order")
+        check(sample["observedMs"] >= close["idleMs"] == gap * 60000, "Time spent idle")
+        check(0 <= sample["retiredMs"] == close["retiredMs"] < 5000, "Worker retirement")
+        check(0 <= sample["reopenedMs"] < 5000, "Worker restart")
+        elapsed += close["retiredMs"] + sample["observedMs"] + sample["reopenedMs"]
+        check(sample["elapsedMs"] >= elapsed, "Monotonic sample")
+        elapsed = sample["elapsedMs"]
+    check(run["result"]["elapsedMs"] >= elapsed >= 21600000, "Six hours")
+    for item in (run, run["shortRun"]):
+        check(item["groups"] == item["result"]["sessions"] == 9, "Worker groups")
+        check(item["result"]["nativeCalls"] == 0, "Native effects")
+        check(item["result"]["events"] == [True, False, True, False], "Host reconnect")
+        check(item["test"] == run["test"] and item["removed"], "Same probe and cleanup")
+
+
 def main():
     facts = (HERE / "review.json").read_bytes()
     check(digest(facts) == "c594d80506cf2942ad097120e960c550924a1518314640234a1f5077e71571e6", "Review file")
@@ -183,6 +213,7 @@ def main():
     check(open_ids == {*(f"H{i:02}" for i in range(8, 18)), "X01", "X02", "R04", "R06"}, "Open IDs")
     check(len(ids) == len(checks) == 72 and len(open_ids) == 14 and len(ids - open_ids) == 58, "Review count")
     builds(checks, open_ids)
+    endurance()
     verifier = HERE / "inventory.py"
     check(digest(verifier.read_bytes()) == "b67debafebe622bfd2c717b6ba7a365ed7ada5038c930b36ad9000a03423c71e", "Inventory verifier")
     inventory = json.loads(subprocess.check_output([sys.executable, "-IB", verifier], timeout=90))
@@ -191,6 +222,7 @@ def main():
     print("Verified 510 references, 27 installation records and 49 skipped-test outcomes.")
     print("The preview preserves 696 files. The approved archive still has the original inventory.")
     print("Both build inventories agree with both refreshes. Verified 15 command identities.")
+    print("Verified eight menu restarts across six hours and retirement of all nine worker groups.")
     if "--commands" in sys.argv:
         for batch in data["regressions"]:
             print(f"\n# {batch['commit'][:8]}")

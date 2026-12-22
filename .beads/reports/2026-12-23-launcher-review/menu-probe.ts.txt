@@ -1,0 +1,128 @@
+import assert from 'node:assert/strict'
+import { setTimeout as delay } from 'node:timers/promises'
+import { test } from 'node:test'
+import { DesktopTrustedRaycastChannel } from '../src/trusted-raycast-channel.ts'
+import { activateTrustedRaycast } from '../src/trusted-raycast-provider.ts'
+import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
+
+const realTime = process.env.TOCKTEAM_REVIEW_DURATION === 'overnight'
+const minutes = [1, 4, 10, 15, 30, 60, 120, 120]
+const interval = realTime ? 60000 : 5
+const source = `exports.default = props => React.createElement(api.MenuBarExtra, {title: 'Process '+process.pid, tooltip: 'Owned Help'},
+  React.createElement(api.MenuBarExtra.Item, { title: 'Check', onAction: async event =>
+    api.updateCommandMetadata({subtitle: process.pid+':'+props.launchType+':'+event.type}) }))`
+
+const clockMs = () => Math.floor(performance.now())
+
+async function until(check: () => boolean, label: string) {
+  const deadline = clockMs() + 5000
+  while (!check()) {
+    if (clockMs() >= deadline) throw new Error('Timed out waiting for ' + label)
+    await delay(20)
+  }
+}
+
+test('a retained menu reopens after inactivity and the live Host connection can still be revoked', {
+  timeout: minutes.reduce((a, b) => a + b) * interval + 180000,
+}, async t => {
+  const events: boolean[] = []
+  const channel = new DesktopTrustedRaycastChannel(async flag => { events.push(flag) })
+  const env = await channel.start()
+  const host = activateTrustedRaycast(env)
+  t.after(async () => { await channel.stop(); await host.dispose() })
+  await host.ready
+  const started = clockMs()
+  const f = await commandOwnerFixture(t, source, 'menu-bar')
+  await f.open()
+  let current = await f.ready()
+  assert.equal(current.type, 'ready')
+  f.menuTracking(true)
+  const seen = new Set([current.sessionId])
+  for (const [i, gap] of minutes.entries()) {
+    await delay(180)
+    assert.equal(f.owner.liveCommandCount, 1)
+    assert.equal(f.managers.length, i + 1)
+    const manager = f.managers[i]!
+    const child = f.captureChild(manager)
+    const previous = f.menuSnapshots.at(-1)!
+    assert.equal(previous.title, 'Process ' + manager.childPid)
+    const closing = clockMs()
+    f.menuTracking(false)
+    await until(() => {
+      assert.deepEqual(f.errors, [])
+      return f.owner.liveCommandCount === 0
+    }, 'idle cleanup')
+    child.assertRetired()
+    assert.equal(manager.childPid, undefined)
+    const retiredMs = clockMs() - closing
+    const idle = f.menuSnapshots.at(-1)!
+    assert.notEqual(idle.generation, previous.generation)
+    assert.equal(idle.title, previous.title)
+    assert.equal(idle.tooltip, 'Owned Help')
+    assert.equal(idle.placeholder, false)
+    assert.deepEqual(idle.rows.map(row => row.title), ['Check'])
+    const since = clockMs()
+    console.log('retired', JSON.stringify({cycle: i + 1, retiredMs, idleMs: gap * interval}))
+    const deadline = since + gap * interval
+    while (clockMs() < deadline) await delay(Math.max(1, deadline - clockMs()))
+    const observedMs = clockMs() - since
+    assert.ok(observedMs >= gap * interval)
+    assert.equal(f.owner.liveCommandCount, 0)
+    assert.equal(f.menusClosed(), 0)
+    assert.equal(f.menuSnapshots.at(-1)!.generation, idle.generation)
+    assert.deepEqual(events, [true])
+    assert.equal(channel.active, true)
+    const priorRow = previous.rows[0]!
+    f.menuClick(previous.generation, priorRow.eventId, 'left-click')
+    assert.equal(f.managers.length, i + 1)
+    assert.throws(() => f.owner.send({ webContentsId: 61 }, {
+      sessionId: current.sessionId, revision: current.revision,
+      eventId: priorRow.eventId, kind: 'menuAction', clickType: 'left-click',
+    }), /stale/)
+    const opening = clockMs()
+    f.menuTracking(true)
+    const ready = await f.waitRuntime(m => m.type === 'ready' && !seen.has(m.sessionId))
+    assert.equal(ready.type, 'ready')
+    assert.ok(!seen.has(ready.sessionId))
+    current = ready
+    seen.add(ready.sessionId)
+    assert.equal(f.managers.length, i + 2)
+    assert.equal(f.owner.liveCommandCount, 1)
+    const pid = f.managers.at(-1)!.childPid!
+    const fresh = f.menuSnapshots.at(-1)!
+    assert.notEqual(fresh.generation, idle.generation)
+    assert.equal(fresh.title, 'Process ' + pid)
+    const reopenedMs = clockMs() - opening
+    const before = f.runtimeMessages.length
+    f.menuClick(fresh.generation, fresh.rows[0]!.eventId, 'right-click')
+    await f.waitRuntime(m => m.type === 'metadata' && m.subtitle === pid + ':userInitiated:right-click')
+    await f.waitRuntime(m => m.type === 'outcome' && m.sessionId === current.sessionId)
+    assert.equal(f.runtimeMessages.slice(before).filter(m => m.type === 'metadata').length, 1)
+    assert.equal(f.runtimeMessages.slice(before).filter(m => m.type === 'outcome').length, 1)
+    assert.deepEqual(f.errors, [])
+    assert.equal(f.nativeCalls(), 0)
+    console.log('sample', JSON.stringify({cycle: i + 1, observedMs, retiredMs, reopenedMs, elapsedMs: clockMs() - started}))
+  }
+  const last = f.captureChild(f.managers.at(-1)!)
+  await f.mutate('disable')
+  last.assertRetired()
+  assert.equal(f.menusClosed(), 1)
+  assert.equal(f.owner.liveCommandCount, 0)
+  assert.equal(seen.size, minutes.length + 1)
+  assert.deepEqual(f.errors, [])
+  assert.equal(f.nativeCalls(), 0)
+  assert.equal(channel.active, true)
+  await host.dispose()
+  await until(() => !channel.active && events.length === 2, 'Host disconnect')
+  assert.deepEqual(events, [true, false])
+  const second = activateTrustedRaycast(env)
+  try {
+    await second.ready
+    assert.equal(channel.active, true)
+    await channel.stop()
+    assert.equal(channel.active, false)
+    assert.equal(channel.environment, undefined)
+    assert.deepEqual(events, [true, false, true, false])
+  } finally { await second.dispose() }
+  console.log('complete', JSON.stringify({sessions: seen.size, events, nativeCalls: f.nativeCalls(), elapsedMs: clockMs() - started}))
+})

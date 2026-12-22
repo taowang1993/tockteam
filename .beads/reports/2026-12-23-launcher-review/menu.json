@@ -1,0 +1,152 @@
+{
+  "mode": "overnight",
+  "source": "a021fb4658efd9d4c0d5abe12d2f219d83f51f22",
+  "cycles": [
+    {
+      "cycle": 1,
+      "observedMs": 60000,
+      "retiredMs": 591,
+      "reopenedMs": 492,
+      "elapsedMs": 62345
+    },
+    {
+      "cycle": 2,
+      "observedMs": 240002,
+      "retiredMs": 386,
+      "reopenedMs": 163,
+      "elapsedMs": 303082
+    },
+    {
+      "cycle": 3,
+      "observedMs": 600003,
+      "retiredMs": 202,
+      "reopenedMs": 198,
+      "elapsedMs": 903674
+    },
+    {
+      "cycle": 4,
+      "observedMs": 900000,
+      "retiredMs": 228,
+      "reopenedMs": 162,
+      "elapsedMs": 1804252
+    },
+    {
+      "cycle": 5,
+      "observedMs": 1800000,
+      "retiredMs": 209,
+      "reopenedMs": 166,
+      "elapsedMs": 3604814
+    },
+    {
+      "cycle": 6,
+      "observedMs": 3600001,
+      "retiredMs": 210,
+      "reopenedMs": 170,
+      "elapsedMs": 7205383
+    },
+    {
+      "cycle": 7,
+      "observedMs": 7200001,
+      "retiredMs": 203,
+      "reopenedMs": 163,
+      "elapsedMs": 14405937
+    },
+    {
+      "cycle": 8,
+      "observedMs": 7200003,
+      "retiredMs": 207,
+      "reopenedMs": 161,
+      "elapsedMs": 21606495
+    }
+  ],
+  "closed": [
+    {
+      "cycle": 1,
+      "retiredMs": 591,
+      "idleMs": 60000
+    },
+    {
+      "cycle": 2,
+      "retiredMs": 386,
+      "idleMs": 240000
+    },
+    {
+      "cycle": 3,
+      "retiredMs": 202,
+      "idleMs": 600000
+    },
+    {
+      "cycle": 4,
+      "retiredMs": 228,
+      "idleMs": 900000
+    },
+    {
+      "cycle": 5,
+      "retiredMs": 209,
+      "idleMs": 1800000
+    },
+    {
+      "cycle": 6,
+      "retiredMs": 210,
+      "idleMs": 3600000
+    },
+    {
+      "cycle": 7,
+      "retiredMs": 203,
+      "idleMs": 7200000
+    },
+    {
+      "cycle": 8,
+      "retiredMs": 207,
+      "idleMs": 7200000
+    }
+  ],
+  "result": {
+    "sessions": 9,
+    "events": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "nativeCalls": 0,
+    "elapsedMs": 21606629
+  },
+  "test": "8208450c0c778cffab74ec7734c1db81c91b7b50a41419d9398747db71de00cd",
+  "groups": 9,
+  "log": "c0143bd3254a6eccf44954a2ff99b19d3078b7f3277e8da116e15b061a563cab",
+  "removed": true,
+  "startedAt": "2026-12-23T01:01:35+08:00",
+  "finishedAt": "2026-12-23T07:01:50+08:00",
+  "inputs": {
+    "src/trusted-raycast-channel.ts": "c85e7eb1a4653ef6875a0ef88a319cb1119937b3435a2ef2fff97d16e71cef88",
+    "src/trusted-raycast-provider.ts": "45c6aff46677440e9e2d3e76623efd62565c7515ea0fdcbfd044c97763109534",
+    "src/main.ts": "1c14c5a83c4c3690483acc07bc0a6e36eb084827356815e0ac8402fe327ae1d6",
+    "src/user-raycast-command-owner.ts": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb",
+    "src/user-raycast-menu-lifetime.ts": "6a8411938cc8a60d214eccde529623050b4ded3cbe3ae90f6953dc6ee09f720b",
+    "tests/fixtures/user-raycast-command-owner.ts": "4b8d2db52f1bc25d7c3b1c8bd2b320e36f38d5b96168ac197f1bcd97675d7056",
+    "tests/user-raycast-menu-idle-main.test.ts": "003c774d6a44c75d0841c02ce71818ad79f317bd0c3ec01ed14f437ebad23aba",
+    "tests/trusted-raycast-activation.test.ts": "4353628f74a304ce64be5bc0ef2631b74ebc826fb431d767f8820568f3c1b099"
+  },
+  "shortRun": {
+    "mode": "pilot",
+    "source": "80e13a54567534dad9ff43440e06cddc3926c63d",
+    "result": {
+      "sessions": 9,
+      "events": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "nativeCalls": 0,
+      "elapsedMs": 6702
+    },
+    "test": "8208450c0c778cffab74ec7734c1db81c91b7b50a41419d9398747db71de00cd",
+    "groups": 9,
+    "log": "5ecea67fe8ab00e50e3291268bb894b4b8b805f67ecbd66c015d95d2974ce3e0",
+    "removed": true,
+    "startedAt": "2026-12-23T03:13:21+08:00",
+    "finishedAt": "2026-12-23T03:13:29+08:00"
+  }
+}

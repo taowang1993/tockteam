@@ -50,6 +50,33 @@ Nine earlier verification scripts passed. The [gallery](../../../.agents/uiux/to
 | R01, R02, R05 | [Source and coverage](review.json) and [repeat builds](builds.json) | `6c4b3886` |
 | R03 | [Desktop file actions and cleanup](review.json) | `9b1decc0`, followed by test changes only |
 
+## Six Hours of Menu Recovery
+
+**All eight reopens succeeded.** The two longest idle intervals lasted two hours each. The next command was ready in 163 ms and 161 ms respectively. Across all eight cycles, the median was 164.5 ms. [Measurements](menu.json) · [Test Source](menu-probe.ts.txt)
+
+| Idle Minutes | Worker Exit (ms) | Reopen to Ready (ms) |
+| ---: | ---: | ---: |
+| 1 | 591 | 492 |
+| 4 | 386 | 163 |
+| 10 | 202 | 198 |
+| 15 | 228 | 162 |
+| 30 | 209 | 166 |
+| 60 | 210 | 170 |
+| 120 | 203 | 163 |
+| 120 | 207 | 161 |
+
+This test used one retained menu, real worker processes, a local Host connection and simulated menu controls. It measures the time from reopening to a new worker being ready. It excludes native painting, physical input, app startup and [64-item restoration](../2026-12-21-raycast-automatic-checks/report.md).
+
+The menu kept its title and row while the worker was gone. Each stale action was rejected or ignored. The new action completed once per cycle. Disabling the command removed the menu. Disconnecting, reconnecting and stopping the Host produced the expected four state changes. All nine worker groups stopped and the test folder was removed.
+
+The long run started at `a021fb46`. The eight recorded source files matched `6c4b3886` and `80e13a54`. A short run at `80e13a54` repeated the same steps with compressed intervals. The table uses only the real-time run.
+
+The runner placed the saved test source at `tests/launcher-continuity.test.ts` in an isolated copy of the source with prepared dependencies. It used Node 24.20.0 and an outer timeout of 21,870 seconds.
+
+```sh
+TOCKTEAM_REVIEW_DURATION=overnight node --test --test-reporter=tap --test-concurrency=1 tests/launcher-continuity.test.ts
+```
+
 ## Open Checks and Limits
 
 **58 of the [72 tracked entries](../2026-12-21-raycast-acceptance-review/review.json) have evidence in their own scopes. Fourteen remain open or paused.** These entries include dependencies and earlier results from different revisions. The 27 installation records are included in the 58. Of the [original 13 feature issues](../2026-12-21-raycast-acceptance-review/report.md), four are closed, eight are in progress and one is blocked.
