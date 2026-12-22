@@ -18,6 +18,9 @@ export const LAUNCHER_WINDOW_IPC_CHANNELS = Object.freeze({
   syncThemeSource: 'launcher:theme-sync',
 })
 
+// A local DOM event. The renderer can only answer an existing quit request.
+export const LAUNCHER_SETTINGS_QUIT_EVENT = 'tockteam-launcher-settings-quit'
+
 export const LAUNCHER_SETTINGS_IPC_CHANNELS = Object.freeze({
   exportSettings: 'launcher-window:settings:export',
   getSnapshot: 'launcher-window:settings:get',

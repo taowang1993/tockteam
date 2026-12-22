@@ -223,7 +223,7 @@ import { LauncherCustomBrowserController } from './launcher-custom-browser.ts'
 import { resolveLauncherSettingDefault } from './launcher-settings-defaults.ts'
 import { createLauncherSettingsOperations } from './launcher-settings-operations.ts'
 import { launcherSettingRequiresProviderRescan } from './launcher-setting-keys.ts'
-import { assertNoLauncherIpcArguments, LAUNCHER_WINDOW_IPC_CHANNELS } from './launcher-window-contract.ts'
+import { assertNoLauncherIpcArguments, LAUNCHER_SETTINGS_QUIT_EVENT, LAUNCHER_WINDOW_IPC_CHANNELS } from './launcher-window-contract.ts'
 import { createLauncherCoreSearch } from './launcher-core-search.ts'
 import { createLauncherCommandAliasStore } from './launcher-command-alias-store.ts'
 import { createLauncherCommandVisibilityStore } from './launcher-command-visibility-store.ts'
@@ -663,6 +663,7 @@ let marketplace: PluginMarketplaceManager | undefined
 let marketplaceAgentGateway: MarketplaceAgentGateway | undefined
 let logStream: WriteStream | undefined
 let quitting = false
+let reviewingLauncherQuit = false
 let closeToTrayNoticeShown = false
 let transitioning = false
 let queuedPaths: string[] = []
@@ -4422,7 +4423,7 @@ async function initializeLauncherLifecycle(): Promise<void> {
     overlay,
     queue: launcherToggleQueue,
     queueSecureRelaunch,
-    requestSecureQuit: reason => { requestSecureQuit(reason) },
+    requestSecureQuit: reason => { void requestInteractiveQuit(reason) },
     rescan: async signal => {
       assertLauncherSignal(signal)
       return await launcherRescan?.(undefined, signal, 'launcher-self-invalidation')
@@ -5400,7 +5401,7 @@ function initializeLauncherTray(): void {
         ...(process.platform === 'darwin' && launcherFinderAccess ? [launcherFinderAccess] : []),
         { label: 'Settings', click: () => { void openWorkbenchSettings().catch(() => {}) } },
         { type: 'separator' },
-        { label: 'Quit TockTeam', click: () => { requestSecureQuit('tray') } },
+        { label: 'Quit TockTeam', click: () => { void requestInteractiveQuit('tray') } },
       ]))
       tray.on('click', () => { activateWorkbench() })
       return tray
@@ -5415,6 +5416,40 @@ async function emergencyExitAfterClipboardCleanup(exitCode: 0 | 1): Promise<void
   await launcherClipboardCleanup?.()
   secureTeardownReady = true
   app.exit(exitCode)
+}
+
+// Electron can veto a quit in beforeunload. Resolve the settings draft first, while
+// the workbench still has its IPC handlers, providers and persistence repository.
+async function requestInteractiveQuit(reason: 'native-quit' | 'tray' | 'launcher-command-quit'): Promise<void> {
+  if (quitting || reviewingLauncherQuit) return
+  const owner = mainWindow
+  if (!owner || !isEligibleDesktopRevealWindow() || owner.webContents.isCrashed()) {
+    void requestSecureQuit(reason)
+    return
+  }
+  reviewingLauncherQuit = true
+  try {
+    const frame = owner.webContents.mainFrame
+    const generation = workbenchGeneration
+    const current = () => !quitting && owner === mainWindow && generation === workbenchGeneration
+      && isEligibleDesktopRevealWindow() && !frame.detached && owner.webContents.mainFrame === frame
+    const name = JSON.stringify(LAUNCHER_SETTINGS_QUIT_EVENT)
+    const ready = await frame.executeJavaScript(`window.dispatchEvent(new Event(${name}, { cancelable: true }))`)
+    if (!current()) return
+    if (ready === false) {
+      if (!launcherHiddenVisualProofEnabled && !launcherInactiveVisualProofEnabled) activateWorkbench()
+      const discard = await frame.executeJavaScript(`new Promise(resolve => {
+        const request = new CustomEvent(${name}, { cancelable: true, detail: resolve })
+        if (window.dispatchEvent(request)) resolve(true)
+      })`)
+      if (!current() || discard !== true) return
+    } else if (ready !== true) return
+    void requestSecureQuit(reason)
+  } catch {
+    appendLog('desktop', 'Could not confirm unsaved TockLauncher settings. Quit was canceled.')
+  } finally {
+    reviewingLauncherQuit = false
+  }
 }
 
 function requestSecureQuit(_reason: 'native-quit' | 'tray' | 'launcher-command-quit' | 'updater-install' | 'visual-proof', exitCode: 0 | 1 = 0): Promise<void> {
@@ -6050,7 +6085,7 @@ async function bootstrap(): Promise<void> {
   app.on('before-quit', event => {
     if (secureTeardownReady) return
     event.preventDefault()
-    requestSecureQuit('native-quit')
+    void requestInteractiveQuit('native-quit')
   })
   const initialArguments = process.argv.slice(app.isPackaged ? 1 : 2)
     .filter(argument => !argument.startsWith('-') && argument !== '--toggle')

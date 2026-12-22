@@ -10,6 +10,9 @@ const bundle = buildSync({ stdin: { contents: `
   export { createRoot } from 'react-dom/client'
   export { flushSync } from 'react-dom'
   export { LauncherDraftContext, createLauncherDraftTracker } from '../../src/launcher-settings-dirty.ts'
+  export { LauncherSettingsDraftBoundary } from '../../src/launcher-settings-draft-boundary.tsx'
+  import { useLauncherDirtyState } from '../../src/launcher-settings-dirty.ts'
+  export function Draft({ dirty }) { useLauncherDirtyState(dirty); return null }
   export { LauncherTerminalSettings } from '../../src/launcher-terminal-settings.tsx'
   export { LauncherLocalSettings } from '../../src/launcher-local-settings.tsx'
   export { LauncherNetworkSettings } from '../../src/launcher-network-settings.tsx'
@@ -124,5 +127,62 @@ test('terminal toggles preserve saved selections from other platforms', async ()
       await mounted.click(mounted.document.querySelector(`[aria-label="Enable Terminal Launcher ${name}"]`)!)
       assert.deepEqual(Array.from(mounted.writes.at(-1)!.value as string[]).sort(), ['Command Prompt', 'Terminal', name].sort())
     } finally { mounted.close() }
+  }
+})
+
+test('quit with a settings draft keeps edits until the user explicitly discards them', async () => {
+  const dom = new JSDOM('<!doctype html><body><main></main></body>', { pretendToBeVisual: true, runScripts: 'outside-only' })
+  const { window } = dom
+  window.eval(bundle)
+  const api = window.SettingsTest
+  const root = api.createRoot(window.document.querySelector('main'))
+  let closed = 0
+  const setDirty = (dirty: boolean) => api.flushSync(() => root.render(
+    api.createElement(api.LauncherSettingsDraftBoundary, { close: () => { closed++ } }, api.createElement(api.Draft, { dirty })),
+  ))
+  const event = 'tockteam-launcher-settings-quit'
+  const ready = () => window.dispatchEvent(new window.Event(event, { cancelable: true }))
+  const answers: boolean[] = []
+  const ask = () => api.flushSync(() => window.dispatchEvent(new window.CustomEvent(event, {
+    cancelable: true, detail: (answer: boolean) => answers.push(answer),
+  })))
+  const dialog = () => window.document.querySelector('[data-testid="tocklauncher-discard-dialog"][data-state="open"]')
+  const choose = async (title: string) => {
+    const button = [...dialog().querySelectorAll('button')].find(element => element.textContent === title)
+    assert.ok(button)
+    api.flushSync(() => button.click())
+    await Promise.resolve()
+  }
+  try {
+    setDirty(false)
+    assert.equal(ready(), true)
+    setDirty(true)
+    assert.equal(ready(), false)
+    assert.equal(dialog(), null)
+    ask()
+    assert.equal(dialog()?.getAttribute('role'), 'alertdialog')
+    assert.deepEqual(answers, [])
+    ask()
+    assert.deepEqual(answers, [false], 'another request cannot replace the first decision')
+    await choose('Keep Editing')
+    assert.deepEqual(answers, [false, false])
+    assert.equal(ready(), false)
+    assert.equal(closed, 0)
+    assert.equal(window.dispatchEvent(new window.Event('beforeunload', { cancelable: true })), false)
+    ask()
+    await choose('Discard and Quit')
+    assert.deepEqual(answers, [false, false, true])
+    assert.equal(closed, 1)
+    assert.equal(ready(), true)
+    assert.equal(window.dispatchEvent(new window.Event('beforeunload', { cancelable: true })), true)
+    setDirty(false)
+    setDirty(true)
+    ask()
+    api.flushSync(() => root.render(null))
+    assert.deepEqual(answers, [false, false, true, false], 'leaving the page cancels a pending quit')
+    assert.equal(ready(), true)
+  } finally {
+    api.flushSync(() => root.unmount())
+    window.close()
   }
 })

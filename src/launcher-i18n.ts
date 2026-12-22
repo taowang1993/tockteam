@@ -122,6 +122,8 @@ const MESSAGES: Readonly<Record<LauncherLocale, Readonly<Record<string, Launcher
 const FIXED_ZH: Readonly<Record<string, string>> = Object.freeze({
   'Discard Unsaved Changes?': '放弃未保存的更改？',
   'Some edits have not been saved. Stay to correct them, or discard them and leave settings.': '部分编辑尚未保存。您可以继续编辑，或放弃更改并退出设置。',
+  'Some edits have not been saved. Keep editing or discard them and quit TockTeam.': '部分编辑尚未保存。您可以继续编辑，或放弃更改并退出 TockTeam。',
+  'Discard and Quit': '放弃更改并退出',
   'Keep Editing': '继续编辑',
   'Discard Changes': '放弃更改',
   'Your unsaved changes will be lost.': '未保存的更改将丢失。',

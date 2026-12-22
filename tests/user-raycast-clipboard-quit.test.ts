@@ -122,7 +122,8 @@ test('secure quit catch path also waits for clipboard retirement before exiting'
 })
 
 test('native before-quit keeps preventing exit until secure teardown is ready', () => {
-  const calls: string[] = [], context: { quitting: boolean; secureTeardownReady: boolean; requestSecureQuit: () => number } = { quitting: false, secureTeardownReady: false, requestSecureQuit: () => calls.push('begin') }
+  const calls: string[] = []
+  const context = { quitting: false, secureTeardownReady: false, requestInteractiveQuit: () => calls.push('begin') }
   const code = ts.transpileModule('(' + commandLinkMainEvent('before-quit') + ')', { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
   const listener = runInNewContext(code, context) as (event: { preventDefault: () => void }) => void
   let prevented = 0
@@ -134,4 +135,55 @@ test('native before-quit keeps preventing exit until secure teardown is ready', 
   context.secureTeardownReady = true
   listener({ preventDefault: () => { prevented++ } })
   assert.equal(prevented, 2); assert.deepEqual(calls, ['begin', 'begin'])
+})
+
+test('quit with a settings draft defers teardown, rejects stale approval and keeps ordinary quit working', async () => {
+  const calls: string[] = []
+  let ready = false
+  let decision = Promise.withResolvers<boolean>()
+  const frame = {
+    detached: false,
+    executeJavaScript: async (source: string) => {
+      if (source.includes('CustomEvent')) { calls.push('confirm'); return await decision.promise }
+      calls.push('probe')
+      return ready
+    },
+  }
+  const context = {
+    quitting: false, reviewingLauncherQuit: false, workbenchGeneration: 1,
+    LAUNCHER_SETTINGS_QUIT_EVENT: 'tockteam-launcher-settings-quit',
+    launcherHiddenVisualProofEnabled: false, launcherInactiveVisualProofEnabled: false,
+    isEligibleDesktopRevealWindow: () => true,
+    mainWindow: { webContents: { mainFrame: frame, isCrashed: () => false } },
+    activateWorkbench: () => calls.push('reveal'),
+    requestSecureQuit: (reason: string) => calls.push(reason),
+    appendLog: () => calls.push('error'),
+  }
+  const code = ts.transpileModule(commandLinkMainBinding('requestInteractiveQuit') + '\nrequestInteractiveQuit', {
+    compilerOptions: { target: ts.ScriptTarget.ES2024 },
+  }).outputText
+  const request = runInNewContext(code, context) as (reason: string) => Promise<void>
+  const pending = request('native-quit')
+  await request('tray')
+  await pause(0)
+  assert.deepEqual(calls, ['probe', 'reveal', 'confirm'])
+  decision.resolve(false)
+  await pending
+  assert.deepEqual(calls.splice(0), ['probe', 'reveal', 'confirm'])
+  decision = Promise.withResolvers<boolean>()
+  const stale = request('tray')
+  await pause(0)
+  context.workbenchGeneration++
+  decision.resolve(true)
+  await stale
+  assert.deepEqual(calls.splice(0), ['probe', 'reveal', 'confirm'])
+  context.launcherInactiveVisualProofEnabled = true
+  await request('launcher-command-quit')
+  assert.deepEqual(calls.splice(0), ['probe', 'confirm', 'launcher-command-quit'])
+  ready = true
+  await request('tray')
+  assert.deepEqual(calls.splice(0), ['probe', 'tray'])
+  context.quitting = true
+  await request('native-quit')
+  assert.deepEqual(calls, [])
 })
