@@ -1,20 +1,20 @@
 {
-  "installerDir": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-CDJEum/installer",
+  "installerDir": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-09OfYv/installer",
   "formats": [
     "deb",
     "AppImage"
   ],
   "installed": {
     "appImage": {
-      "artifact": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-CDJEum/installer/TockTeam-Desktop-0.1.14-x86_64.AppImage",
-      "installRoot": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-CDJEum/appimage/squashfs-root",
+      "artifact": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-09OfYv/installer/TockTeam-Desktop-0.1.14-x86_64.AppImage",
+      "installRoot": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-09OfYv/appimage/squashfs-root",
       "package": {
         "appId": "ai.deepseek.tockteam-desktop",
-        "appPath": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-CDJEum/appimage/squashfs-root/resources/app.asar",
+        "appPath": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-09OfYv/appimage/squashfs-root/resources/app.asar",
         "version": "0.1.14",
         "appPathUsesAsar": true,
         "assetCount": 66,
-        "executable": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-CDJEum/appimage/squashfs-root/tockteam-desktop",
+        "executable": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-09OfYv/appimage/squashfs-root/tockteam-desktop",
         "electron": {
           "architecture": "x64",
           "version": "42.3.0"
@@ -116,7 +116,7 @@
             "userRaycastSymbolPreview"
           ],
           "csp": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'",
-          "href": "file:///home/runner/work/_temp/tockteam-installed-launcher-smoke-CDJEum/appimage/squashfs-root/resources/app.asar/dist/launcher.html",
+          "href": "file:///home/runner/work/_temp/tockteam-installed-launcher-smoke-09OfYv/appimage/squashfs-root/resources/app.asar/dist/launcher.html",
           "hasNodeProcess": false,
           "hasRequire": false,
           "notificationPermission": "denied",
@@ -129,13 +129,13 @@
         },
         "runtimeArchitecture": "x64",
         "security": {
-          "appPath": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-CDJEum/appimage/squashfs-root/resources/app.asar",
+          "appPath": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-09OfYv/appimage/squashfs-root/resources/app.asar",
           "appPathUsesAsar": true,
           "launcherSessionPartition": "persist:tockteam-launcher",
           "sessionMatches": true
         },
         "search": {
-          "actionId": "launcher-action:409480c0-9db0-4a33-99df-1228de57cf9e",
+          "actionId": "launcher-action:3bebfb7f-6344-4cb7-bc49-ca732cca40d6",
           "id": "ueli-local:Base64Conversion",
           "sourceExtension": "Base64Conversion"
         },
@@ -144,7 +144,7 @@
           "changed": 0.6
         },
         "workbench": {
-          "href": "http://127.0.0.1:36117/tockcoder",
+          "href": "http://127.0.0.1:42951/tockcoder",
           "marker": "workbench-before-dismiss",
           "title": "TockCoder"
         }
@@ -164,7 +164,7 @@
       }
     },
     "deb": {
-      "artifact": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-CDJEum/installer/TockTeam-Desktop-0.1.14-amd64.deb",
+      "artifact": "/home/runner/work/_temp/tockteam-installed-launcher-smoke-09OfYv/installer/TockTeam-Desktop-0.1.14-amd64.deb",
       "installRoot": "/opt/TockTeam Desktop",
       "package": {
         "appId": "ai.deepseek.tockteam-desktop",
@@ -293,7 +293,7 @@
           "sessionMatches": true
         },
         "search": {
-          "actionId": "launcher-action:fced7b4a-8388-4d19-91af-a42a073b1788",
+          "actionId": "launcher-action:6d6bc6c5-c68e-415e-82cc-05479304166f",
           "id": "ueli-local:Base64Conversion",
           "sourceExtension": "Base64Conversion"
         },
@@ -302,7 +302,7 @@
           "changed": 0.6
         },
         "workbench": {
-          "href": "http://127.0.0.1:37087/tockcoder",
+          "href": "http://127.0.0.1:33239/tockcoder",
           "marker": "workbench-before-dismiss",
           "title": "TockCoder"
         }
@@ -377,17 +377,17 @@
         "validationFailureRecovered": true,
         "prior": {
           "architecture": "amd64",
-          "asarSha256": "b89770d742b6c92a804dd465cee7511c436e3037d37135947c4fe8fd3d24a842",
+          "asarSha256": "77cc7f69500ae510f6d9dd6cb576a7457210817a1a4624183e3cf16a9496a604",
           "version": "0.1.14",
-          "artifact": "/home/runner/work/_temp/tockteam-linux-prior-50833008344/tockteam-installed-launcher-smoke-9Cb7Tc/installer/TockTeam-Desktop-0.1.14-amd64.deb",
+          "artifact": "/home/runner/work/_temp/tockteam-linux-prior-50957292958/tockteam-installed-launcher-smoke-CDJEum/installer/TockTeam-Desktop-0.1.14-amd64.deb",
           "packageName": "tockteam-desktop",
           "setting": 0.6,
-          "sha256": "56720a83efdbe8da887ef10a383ca4deb7da6d7b9e604fec3192c36990a3c802",
-          "sourceRun": "50833008344"
+          "sha256": "db4b447cec583ef016fe1f92fb9e3a499059979d659749760487e13d4b1e44fb",
+          "sourceRun": "50957292958"
         },
         "recovered": {
           "architecture": "amd64",
-          "asarSha256": "b89770d742b6c92a804dd465cee7511c436e3037d37135947c4fe8fd3d24a842",
+          "asarSha256": "77cc7f69500ae510f6d9dd6cb576a7457210817a1a4624183e3cf16a9496a604",
           "version": "0.1.14",
           "settings": {
             "processTreesGone": true,
@@ -407,7 +407,7 @@
   "platform": "linux",
   "productName": "TockTeam Desktop",
   "result": "passed",
-  "sourceCommit": "2b940000fbb506518c98934fecd8a3e1dceb3fe0",
+  "sourceCommit": "6c4b3886c1561f30fccaf8710dec4402df609f20",
   "cleanup": {
     "processTreesGone": true,
     "smokeRootRemoved": false,
