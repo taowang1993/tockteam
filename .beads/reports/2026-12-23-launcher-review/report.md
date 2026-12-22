@@ -32,9 +32,27 @@ All three reports confirm that test processes exited and temporary installations
 - Of 19 controlled command sessions, 16 reached the ready state. C12–C14 stopped at the expected provider requirement. The [earlier Mac results](../2026-12-22-launcher-mac/report.md) cover their own build. No account was connected.
 - In a disposable copy, replacing only the Google Translate list and its archive bookkeeping preserved all 696 other regular files. Two builds of the preview matched across all 208 outputs. Updating the package references affected 24 outputs compared with the approved version. The preview passed 82 focused tests and the full suite, with the same 49 skips. Simulated recovery restored the old package with its enabled or disabled setting. This preview has no installation or distribution approval.
 
+## Repeat Builds and Earlier Records
+
+**Two fresh Mac builds and their two quick refreshes matched across all 260,296 paths.** The [build records](builds.json) cover relative paths, entry types, file contents, permissions and link targets in `dist` and both staged runtimes. The comparison excludes dates, ownership and extended attributes. Each build used Node 24.20.0, pnpm 11.20.0 and DSH 0.1.2-rc.1. Preparation obtained missing public package metadata. Staging ran with outbound networking disabled.
+
+Compared with `647dd3af`, twelve app files and four runtime files changed. Each of the four runtime copies matched its corresponding app file. Both relocated runtimes passed the command checks in a folder with spaces. Each retained 251 command wrappers and 1,506 path references. Both temporary builds were removed.
+
+Nine earlier verification scripts passed. The [gallery](../../../.agents/uiux/tocklauncher/tocklauncher.html) retained all 594 distinct screenshots at 3024 × 1898 pixels. Each of the 15 commands matched its original name, origin and digest. All 27 installation IDs matched the original checklist.
+
+| Entries | Evidence | Revision |
+| --- | --- | --- |
+| H01–H02 | [Launcher Search](../2026-12-21-raycast-launcher-search/report.md) | `d883826b` |
+| H03–H07 | [Mac menu keys and speech](../2026-12-21-raycast-menu-keyboard/report.md) | `f550bd27` |
+| A01–A05 | [Menu timing, applications and artwork](../2026-12-21-raycast-automatic-checks/report.md) | `9ea90fca` |
+| C01–C15 | [Installed Mac commands](../2026-12-22-launcher-mac/report.md) | `14e3a27e` |
+| I01–I27 | [Three installation reports](../../../scripts/ueli/installed-evidence-catalog.json) | `6c4b3886` |
+| R01, R02, R05 | [Source and coverage](review.json) and [repeat builds](builds.json) | `6c4b3886` |
+| R03 | [Desktop file actions and cleanup](review.json) | `9b1decc0`, followed by test changes only |
+
 ## Open Checks and Limits
 
-**58 of the [72 tracked entries](../2026-12-21-raycast-acceptance-review/review.json) have evidence in their own scopes. Fourteen remain open or paused.** These entries include dependencies and earlier results from different revisions. The 27 installation records are included in the 58. The root suite’s skip count is separate.
+**58 of the [72 tracked entries](../2026-12-21-raycast-acceptance-review/review.json) have evidence in their own scopes. Fourteen remain open or paused.** These entries include dependencies and earlier results from different revisions. The 27 installation records are included in the 58. Of the [original 13 feature issues](../2026-12-21-raycast-acceptance-review/report.md), four are closed, eight are in progress and one is blocked.
 
 - **H08–H17** · One optional VoiceOver check was skipped. Three physical Session Toast keyboard checks and six physical shortcut checks remain paused. Simulated interactions do not establish these results.
 - **X01 and X02** · The original September 30 Linear cleanup diagnostic is missing. The provider restriction remains in place.

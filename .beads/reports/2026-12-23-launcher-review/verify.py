@@ -132,6 +132,39 @@ def source(data):
     anchors(data["map"])
 
 
+def builds(acceptance, outstanding):
+    raw = (HERE / "builds.json").read_bytes()
+    check(digest(raw) == "7863e917c0e966f495d3f05850bd5cc33bf6cf106d26f93a2e9164fb3661986f", "Build record")
+    facts = json.loads(raw)
+    runs = facts["builds"]
+    check(facts["source"] == SOURCE and len(runs) == 2, "Build revision")
+    check(len({r[k] for r in runs for k in ("inventory", "refresh")}) == 1, "Build agreement")
+    check(runs[0]["removed"] <= runs[1]["started"], "Separate builds")
+    for run in runs:
+        moved = run["relocation"]
+        check(run["started"] < run["removed"] and run["commands"] == 15, "Build cleanup")
+        check(moved["syntax"] and moved["rootAbsent"] and moved["metadataAbsent"], "Moved runtime")
+        check((moved["shims"], moved["references"]) == (251, 1506), "Command wrappers")
+    check(sum(r["paths"] for r in facts["artifacts"].values()) == 260296, "Staged paths")
+    scope = facts["scope"]
+    check(set(scope["openEntries"]) == outstanding, "Outstanding entries")
+    reports = ".beads/reports/2026-12-"
+    previous = json.loads(git("show", f"{SOURCE}:{reports}21-raycast-mac-verification/results.json"))
+    check(previous["acceptance"]["status"] == scope["originalItems"], "Original issues")
+    commands = json.loads(git("show", f"{SOURCE}:{reports}22-launcher-mac/checks.json"))["commands"]
+    check(scope["revisions"]["C01–C15"] == commands["source"], "Mac commands")
+    requested = {c["id"]: c for c in acceptance if c["id"].startswith("C")}
+    check(len(requested) == 15 and requested.keys() == commands["checks"].keys(), "Command IDs")
+    for key, row in requested.items():
+        check(all(commands["checks"][key][k] == row[k] for k in ("namespace", "command", "digest")), key)
+    catalog = json.loads(git("show", f"{RECORDS}:scripts/ueli/installed-evidence-catalog.json"))
+    platforms = {r["id"]: r["platform"] for r in catalog["rows"] if r["required"]}
+    check({r["catalogId"]: r["platform"] for r in acceptance if "catalogId" in r} == platforms,
+          "Required platforms")
+    changes = git("diff", "--name-only", scope["revisions"]["R03"], SOURCE).decode().splitlines()
+    check(changes and all(path.startswith("tests/") for path in changes), "Desktop comparison")
+
+
 def main():
     facts = (HERE / "review.json").read_bytes()
     check(digest(facts) == "c594d80506cf2942ad097120e960c550924a1518314640234a1f5077e71571e6", "Review file")
@@ -149,6 +182,7 @@ def main():
     ids = {r["id"] for r in checks}
     check(open_ids == {*(f"H{i:02}" for i in range(8, 18)), "X01", "X02", "R04", "R06"}, "Open IDs")
     check(len(ids) == len(checks) == 72 and len(open_ids) == 14 and len(ids - open_ids) == 58, "Review count")
+    builds(checks, open_ids)
     verifier = HERE / "inventory.py"
     check(digest(verifier.read_bytes()) == "b67debafebe622bfd2c717b6ba7a365ed7ada5038c930b36ad9000a03423c71e", "Inventory verifier")
     inventory = json.loads(subprocess.check_output([sys.executable, "-IB", verifier], timeout=90))
@@ -156,6 +190,7 @@ def main():
     check(all(inventory[k] == v for k, v in data["preview"]["index"].items()), "Preview inventory")
     print("Verified 510 references, 27 installation records and 49 skipped-test outcomes.")
     print("The preview preserves 696 files. The approved archive still has the original inventory.")
+    print("Both build inventories agree with both refreshes. Verified 15 command identities.")
     if "--commands" in sys.argv:
         for batch in data["regressions"]:
             print(f"\n# {batch['commit'][:8]}")

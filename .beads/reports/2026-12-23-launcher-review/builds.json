@@ -1,0 +1,149 @@
+{
+  "source": "6c4b3886c1561f30fccaf8710dec4402df609f20",
+  "inputs": {
+    "pnpm-cli/pnpm-11.20.0.tgz": "34e198cb1e43237517ecedfd31f9ae26a6c0a3e5366ce58a2d05f4b21fb5f19a",
+    "dsh-source/npm-0.1.2-rc.1/0.1.2-rc.1.tgz": "ca370668053ad6d0ac325e919ef5f65de53de00b7bad78008e6fb422dfce3530",
+    "node-v24.20.0-darwin-arm64.tar.gz": "40e5607e5ecb3db9192723776da2d75d966260fc74a7a9e731c1bd67dda96bc8",
+    "SHASUMS256-v24.20.0.txt": "c614a913a302d35d1c3a1348d07d84c52e28dceb0b97fd91e4ade05906ca2bd7"
+  },
+  "dependencies": {
+    "dsh-auth": "94fdf81e775e8d884af4dfb64a94b617c3751936",
+    "dsh-ecosystem-spec": "d28c267fe7fd775428ec2dccd65b0b7efd4dacee",
+    "vendor/dsh-std": "614dfa1ac168db79fcf4577cf0ebb34e2e3b944b"
+  },
+  "builds": [
+    {
+      "started": "2026-12-23T03:01:46+08:00",
+      "removed": "2026-12-23T03:05:32+08:00",
+      "commands": 15,
+      "inventory": "6788d3ad022ecf54cd580aa431f9a1852a7131353fa885a0e03e4edde4fb2c98",
+      "refresh": "6788d3ad022ecf54cd580aa431f9a1852a7131353fa885a0e03e4edde4fb2c98",
+      "relocation": {
+        "shims": 251,
+        "references": 1506,
+        "syntax": true,
+        "rootAbsent": true,
+        "yaml": "4.3.2",
+        "dsh": "0.1.2-rc.1",
+        "metadataAbsent": true
+      }
+    },
+    {
+      "started": "2026-12-23T03:05:32+08:00",
+      "removed": "2026-12-23T03:09:19+08:00",
+      "commands": 15,
+      "inventory": "6788d3ad022ecf54cd580aa431f9a1852a7131353fa885a0e03e4edde4fb2c98",
+      "refresh": "6788d3ad022ecf54cd580aa431f9a1852a7131353fa885a0e03e4edde4fb2c98",
+      "relocation": {
+        "shims": 251,
+        "references": 1506,
+        "syntax": true,
+        "rootAbsent": true,
+        "yaml": "4.3.2",
+        "dsh": "0.1.2-rc.1",
+        "metadataAbsent": true
+      }
+    }
+  ],
+  "artifacts": {
+    "dist": {
+      "paths": 225,
+      "bytes": 67525547,
+      "sha256": "6685cd45123b2bd31d0db702bda704592d02c39a8e0bb5deec4bc05ea89fdcf0",
+      "file": 208,
+      "dir": 17
+    },
+    ".stage/dsh-runtime": {
+      "paths": 253624,
+      "bytes": 2185998403,
+      "sha256": "283e40fe39f768deda28afb0e0f4125ea88f5b945743174a065e8076da021640",
+      "file": 202840,
+      "dir": 35519,
+      "link": 15265
+    },
+    ".stage/node-runtime": {
+      "paths": 6447,
+      "bytes": 215623445,
+      "sha256": "c2e1533743ea576e612eaef872af882d50762d2bf257f8db6fbb98cbda1e4413",
+      "file": 5250,
+      "dir": 1193,
+      "link": 4
+    }
+  },
+  "comparison": {
+    "previous": "647dd3af88a5b05fb228f92de2c290d888465e03",
+    "inventory": "99d50c690e7ab5d2ad97f6cb267356f35802c20bd2314bdb6444f4d7ca4b2720",
+    "changed": {
+      ".stage/dsh-runtime": [
+        "node_modules/@tockteam/desktop/dist/client.js",
+        "node_modules/@tockteam/desktop/dist/client.js.map",
+        "node_modules/@tockteam/skins/dist/client.js",
+        "node_modules/@tockteam/trusted-raycast/dist/renderer.js"
+      ],
+      ".stage/node-runtime": [],
+      "dist": [
+        "client.js",
+        "client.js.map",
+        "launcher-preload.cjs.map",
+        "launcher.css",
+        "launcher.js",
+        "launcher.js.map",
+        "main.js",
+        "main.js.map",
+        "plugins/skins/client.js",
+        "plugins/trusted-raycast/renderer.js",
+        "plugins/trusted-raycast/renderer.js.map",
+        "preload.cjs.map"
+      ]
+    }
+  },
+  "scope": {
+    "revisions": {
+      "H01–H02": "d883826b38289427ae0846815bb729ce83b9a04b",
+      "H03–H07": "f550bd27b233cd2b37fd8adb1137ad52933d3009",
+      "A01–A05": "9ea90fca3fb749b6a1536fa27c0c59d4df3d23d8",
+      "C01–C15": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "I01–I27": "6c4b3886c1561f30fccaf8710dec4402df609f20",
+      "R01, R02, R05": "6c4b3886c1561f30fccaf8710dec4402df609f20",
+      "R03": "9b1decc05c655eb0de9f8aaebc2e2f1b55ddd5fc"
+    },
+    "verified": 9,
+    "originalItems": {
+      "tockteam-qwzg.8.13.9": "closed",
+      "tockteam-qwzg.8.14.2": "closed",
+      "tockteam-qwzg.8.9": "in_progress",
+      "tockteam-qwzg.8.5": "in_progress",
+      "tockteam-qwzg.8.4": "in_progress",
+      "tockteam-qwzg.8.3.6": "closed",
+      "tockteam-qwzg.8.2": "closed",
+      "tockteam-qwzg.10.4.5": "in_progress",
+      "tockteam-qwzg.8.35": "in_progress",
+      "tockteam-qwzg.8.34": "in_progress",
+      "tockteam-qwzg.8.33": "in_progress",
+      "tockteam-qwzg.6.6": "blocked",
+      "tockteam-qwzg.7": "in_progress"
+    },
+    "openEntries": [
+      "H08",
+      "H09",
+      "H10",
+      "H11",
+      "H12",
+      "H13",
+      "H14",
+      "H15",
+      "H16",
+      "H17",
+      "X01",
+      "X02",
+      "R04",
+      "R06"
+    ],
+    "gallery": {
+      "source": "666657eb81c387c78dd83363224f2e0513333841",
+      "width": 3024,
+      "height": 1898,
+      "uniqueImages": 594
+    }
+  }
+}
