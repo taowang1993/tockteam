@@ -73,7 +73,9 @@ export async function listenNetworkServer(f:NodeNetworkFixture,server:Server):Pr
   f.own(async()=>{
     for(const socket of sockets)socket.destroy()
     if(server.listening)await new Promise<void>((resolve,reject)=>server.close(error=>error?reject(error):resolve()))
-    assert.equal(server.listening,false);assert.equal(sockets.size,0)
+    assert.equal(server.listening,false)
+    // The server can finish closing before the destroyed sockets emit their own close events.
+    await until(() => sockets.size === 0 ? true : undefined, 'network fixture socket closure')
   })
   await new Promise<void>((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',()=>{server.off('error',reject);resolve()})})
   const address=server.address();assert.ok(address&&typeof address!=='string');return address.port

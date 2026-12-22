@@ -1,8 +1,22 @@
 import assert from 'node:assert/strict'
+import { once } from 'node:events'
+import { createConnection, createServer } from 'node:net'
 import { createServer as createHttpsServer } from 'node:https'
 import { createServer as createTlsServer } from 'node:tls'
 import { test } from 'node:test'
 import { listenNetworkServer, networkCertificate, nodeNetworkFixture, until } from './fixtures/user-raycast-node-network.ts'
+
+test('network fixture teardown waits for held sockets to close', { timeout: 15_000 }, async t => {
+  const f = nodeNetworkFixture(t, 'held-socket')
+  const server = createServer()
+  const port = await listenNetworkServer(f, server)
+  const accepted = once(server, 'connection')
+  const client = createConnection({ host: '127.0.0.1', port })
+  t.after(() => { client.destroy() })
+  await Promise.all([once(client, 'connect'), accepted])
+  // Leave the peer open for the fixture's teardown, as it would be after an early assertion failure.
+  assert.equal(client.destroyed, false)
+})
 
 test('closing a selected view command retires its authenticated TLS and held HTTPS peers', { timeout: 30_000 }, async t => {
   const f = nodeNetworkFixture(t, 'retirement', 'view')
