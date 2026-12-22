@@ -38,12 +38,14 @@ async function fixture(layout: 'compact' | 'detailed', delayed = false) {
   const document = dom.window.document as Document
   const settings = parseLauncherSurfaceSettings({ fuzziness: 0.5, history: [], historyEnabled: false, historyLimit: 10, maxSearchResultItems: 50, searchEngineId: 'fuzzysort', searchResultLayout: layout })
   let listener: (patch: unknown) => void = () => undefined
+  let applyTheme: (theme: { mode: 'light' | 'dark'; revision: number; skinId: null }) => void = () => undefined
+  const theme = (mode: 'light' | 'dark', revision: number) => applyTheme({ mode, revision, skinId: null })
   let searches = 0
   let releaseSearch: ((response: unknown) => void) | undefined
   let rejectSearch: ((error: Error) => void) | undefined
   const searchGate = delayed ? new Promise<unknown>((resolve, reject) => { releaseSearch = resolve; rejectSearch = reject }) : undefined
   dom.window.tockteamLauncher = {
-    onTheme() {}, onLocale() {}, onTrustedRaycastView() {}, onUserRaycastView() { return () => {} }, onUserRaycastPreferencesView() { return () => {} },
+    onTheme(callback: typeof applyTheme) { applyTheme = callback; return () => undefined }, onLocale() {}, onTrustedRaycastView() {}, onUserRaycastView() { return () => {} }, onUserRaycastPreferencesView() { return () => {} },
     onResultImages(callback: (patch: unknown) => void) { listener = callback; return () => undefined },
     getTheme: async () => ({ mode: 'dark', skinId: null, revision: 0 }), getSurfaceSettings: async () => settings,
     recordSearch: async () => settings,
@@ -52,10 +54,52 @@ async function fixture(layout: 'compact' | 'detailed', delayed = false) {
   }
   const drain = async () => { for (let i = 0; i < 20; i++) await new Promise(resolve => setImmediate(resolve)) }
   dom.window.eval(renderer); await drain()
-  return { dom, document, drain, listener: (patch: unknown) => listener(patch), searches: () => searches, releaseSearch, rejectSearch }
+  return { dom, document, drain, theme, listener: (patch: unknown) => listener(patch), searches: () => searches, releaseSearch, rejectSearch }
 }
 
 for (const layout of ['compact', 'detailed'] as const) {
+  test(`theme switches refresh visible ${layout} result and footer icons in place`, async () => {
+    const view = await fixture(layout, true), { dom, document, drain } = view
+    try {
+      const items = [
+        { ...foreignRow, id: 'command:quit', name: 'Quit TockTeam', sourceExtension: 'UeliCommand', imageUrl: undefined, imageKey: 'ueli-command' },
+        { ...foreignRow, id: 'command:appearance', sourceExtension: 'Appearance', imageUrl: undefined, imageKey: 'appearance-switcher' },
+        row,
+      ]
+      view.releaseSearch!({ before: [], after: items, sections: [{ id: 'commands', items }], resultSetId: 'launcher-results:1', status: { indexedItemCount: items.length, rescanStatus: 'idle' } })
+      await drain()
+      document.querySelector<HTMLButtonElement>('[aria-controls="launcher-actions-menu"]')!.click()
+      await drain()
+      const action = document.querySelector<HTMLElement>('[role="menuitem"]')!
+      action.focus()
+      const result = document.querySelector<HTMLElement>('[data-result-id="command:quit"]')!
+      const icon = result.querySelector('img')!
+      const footer = document.querySelector<HTMLImageElement>('#launcher-footer-selection img')!
+      const appearance = document.querySelector<HTMLImageElement>('[data-result-id="command:appearance"] img')!
+      const extension = document.querySelector<HTMLImageElement>('[data-result-id="user-raycast:legacy:run"] img')!
+      const sources = () => [icon, footer, appearance].map(image => image.getAttribute('src')?.split('/').pop())
+      const dark = ['ueli-command-dark.png', 'ueli-command-dark.png', 'appearance-switcher-light.png']
+      const light = ['ueli-command-light.png', 'ueli-command-light.png', 'appearance-switcher-dark.png']
+      assert.deepEqual(sources(), dark)
+      const results = document.querySelector<HTMLElement>('#launcher-results')!
+      results.scrollTop = 40
+      const searches = view.searches()
+      view.listener({ resultSetId: 'launcher-results:1', assets: [chosen], items: [{ id: row.id, asset: 0 }] })
+      view.theme('light', 2)
+      assert.deepEqual(sources(), light)
+      view.theme('dark', 1)
+      assert.deepEqual(sources(), light, 'a stale theme cannot restore the previous icons')
+      view.theme('dark', 3)
+      assert.deepEqual(sources(), dark)
+      assert.equal(document.querySelector('[data-result-id="command:quit"] img'), icon)
+      assert.equal(document.querySelector('#launcher-footer-selection img'), footer)
+      assert.equal(extension.getAttribute('src'), chosen)
+      assert.equal(document.activeElement, action)
+      assert.equal(results.scrollTop, 40)
+      assert.equal(view.searches(), searches)
+    } finally { dom.window.close() }
+  })
+
   test(`late command image patches update existing ${layout} rows without rerendering`, async () => {
     const view = await fixture(layout), { dom, document, drain } = view
     try {

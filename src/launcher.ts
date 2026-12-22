@@ -182,11 +182,12 @@ document.addEventListener(FOCUS_SEARCH_EVENT, () => { focusSearchHandler() })
 let appliedThemeTokens = new Set<string>()
 let appliedThemeRevision = -1
 let appliedThemeMode: LauncherOsThemeMode = 'light'
-let launcherThemeRerender: (() => void) | undefined
+let launcherThemeRerender: ((previousMode: LauncherOsThemeMode) => void) | undefined
 
 function applyLauncherTheme(projection: LauncherThemeProjection): void {
   if (projection.revision < appliedThemeRevision) return
   appliedThemeRevision = projection.revision
+  const previousMode = appliedThemeMode
   appliedThemeMode = projection.mode
   const root = document.documentElement
   root.style.colorScheme = projection.mode
@@ -199,7 +200,7 @@ function applyLauncherTheme(projection: LauncherThemeProjection): void {
     root.style.setProperty(token, value)
     appliedThemeTokens.add(token)
   }
-  launcherThemeRerender?.()
+  launcherThemeRerender?.(previousMode)
 }
 
 function setReady(ready: boolean): void {
@@ -342,11 +343,16 @@ async function bootstrap(): Promise<void> {
   let activeLocalTool: HTMLElement | undefined
   let activeLocalToolId: LauncherLocalToolId | undefined
 
+  const resultMarkers = () => [
+    ...results.querySelectorAll<HTMLElement>('[data-launcher-result-marker]'),
+    ...footerSelection.querySelectorAll<HTMLElement>('[data-launcher-result-marker]'),
+  ]
+
   const applyResultImagePatch = (patch: LauncherResultImagePatch): void => {
     if (patch.resultSetId !== currentResultSetId || currentResultSetId === '') return
     const rows = new Map(currentItems.filter(item => item.sourceExtension === 'User Extensions').map(item => [item.id, item]))
     const markers = new Map<string, HTMLElement[]>()
-    for (const marker of [...results.querySelectorAll<HTMLElement>('[data-launcher-result-marker]'), ...footerSelection.querySelectorAll<HTMLElement>('[data-launcher-result-marker]')]) {
+    for (const marker of resultMarkers()) {
       const id = marker.dataset.launcherResultMarker
       if (id === undefined || marker.dataset.launcherResultSource !== 'User Extensions') continue
       const matches = markers.get(id) ?? []
@@ -1116,14 +1122,14 @@ async function bootstrap(): Promise<void> {
     return imageUrl === undefined ? createFallbackResultMarker(item) : createImageResultMarker(item, imageUrl)
   }
 
-  const resultMarkerImageUrl = (item: LauncherPublicResultItem): string | undefined => {
+  const resultMarkerImageUrl = (item: LauncherPublicResultItem, mode = appliedThemeMode): string | undefined => {
     const localAsset = Object.hasOwn(LAUNCHER_LOCAL_EXTENSION_ASSET_URLS, item.sourceExtension) && item.imageKey !== undefined
       ? LAUNCHER_LOCAL_EXTENSION_ASSET_URLS[item.sourceExtension as keyof typeof LAUNCHER_LOCAL_EXTENSION_ASSET_URLS]
       : undefined
     const packagedAsset = item.imageKey === undefined
       ? undefined
       : item.imageKey === 'tockcoder' ? './launcher-assets/tockteam-logo.svg'
-      : launcherDiscoveryAssetUrl(item.imageKey) ?? launcherFileSearchAssetUrl(item.imageKey) ?? launcherNetworkAssetUrl(item.imageKey) ?? launcherOsAssetUrl(item.imageKey, appliedThemeMode) ?? launcherTerminalAssetUrl(item.imageKey) ?? launcherWorkflowAssetUrl(item.imageKey) ?? trustedRaycastAssetUrl(item.imageKey)
+      : launcherDiscoveryAssetUrl(item.imageKey) ?? launcherFileSearchAssetUrl(item.imageKey) ?? launcherNetworkAssetUrl(item.imageKey) ?? launcherOsAssetUrl(item.imageKey, mode) ?? launcherTerminalAssetUrl(item.imageKey) ?? launcherWorkflowAssetUrl(item.imageKey) ?? trustedRaycastAssetUrl(item.imageKey)
     return isLauncherImageUrl(item.imageUrl) ? item.imageUrl : localAsset ?? packagedAsset
   }
 
@@ -1546,8 +1552,16 @@ async function bootstrap(): Promise<void> {
     }
   }
 
-  launcherThemeRerender = () => {
+  launcherThemeRerender = previousMode => {
     if (trustedView !== undefined) { trustedView.refreshTheme(); return }
+    if (previousMode === appliedThemeMode) return
+    // Keep the selected row, scroll position and open action menu intact.
+    const rows = new Map(currentItems.map(item => [item.id, item]))
+    for (const marker of resultMarkers()) {
+      const item = rows.get(marker.dataset.launcherResultMarker ?? '')
+      if (!item || item.sourceExtension !== marker.dataset.launcherResultSource || item.imageKey === undefined) continue
+      if (resultMarkerImageUrl(item, previousMode) !== resultMarkerImageUrl(item)) updateResultMarker(marker, item)
+    }
   }
   historyToggle.addEventListener('click', () => {
     if (invokingWorkflow || !surfaceSettings.historyEnabled) return

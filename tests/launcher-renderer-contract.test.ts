@@ -87,7 +87,10 @@ test('reopening clears a revoked trusted command instead of focusing its stale v
 
 test('startup theme and focus updates do not duplicate the first search', () => {
   assert.match(launcherSource, /if \(trustedView !== undefined\) \{ trustedView\.refreshTheme\(\); return \}/u)
-  const theme = launcherSource.slice(launcherSource.indexOf('launcherThemeRerender = () => {'), launcherSource.indexOf("historyToggle.addEventListener('click'"))
+  const themeStart = launcherSource.indexOf('launcherThemeRerender =')
+  const themeEnd = launcherSource.indexOf("historyToggle.addEventListener('click'", themeStart)
+  assert.ok(themeStart >= 0 && themeEnd > themeStart)
+  const theme = launcherSource.slice(themeStart, themeEnd)
   assert.doesNotMatch(theme, /renderSearch\(/u)
   const focus = launcherSource.slice(launcherSource.indexOf('focusSearchHandler = ():', launcherSource.indexOf('async function bootstrap')), launcherSource.indexOf('const rememberSearch ='))
   assert.match(focus, /currentItems\.length === 0 && document\.documentElement\.dataset\.launcherReady === 'true'/u)
