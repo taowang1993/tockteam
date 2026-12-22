@@ -1,0 +1,457 @@
+{
+  "revision": "2b940000fbb506518c98934fecd8a3e1dceb3fe0",
+  "macLog": "70592c36ecd100e67b6844b3b0290b10078b3029427b8f3d474c7bd6be155621",
+  "supplemental": {
+    "appinfo": {
+      "log": "49f6495296a6789399833999f7c840387870cf05242dec91cbfa96ea40ec3bf4",
+      "files": [
+        "tests/user-raycast-native-applications-runtime.test.ts"
+      ]
+    },
+    "artwork": {
+      "log": "918b7172d7525979618d3116e664bde0f31bf6306ce6688079a6ca56fc79a0b0",
+      "files": [
+        "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+        "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+        "tests/user-raycast-svg-curved-outline-native.test.ts",
+        "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+        "tests/user-raycast-svg-text-render-native.test.ts"
+      ]
+    },
+    "idle": {
+      "log": "398383af18a164d78fe4e5e5bab01a8c096f57ab730b0318222fc08851469c93",
+      "files": [
+        "tests/trusted-raycast-activation.test.ts"
+      ]
+    },
+    "owned": {
+      "log": "4b6976abaf67ea8eac73c1b82b0a5a4e5c198608bb27de609c251de3fc4d1d78",
+      "files": [
+        "tests/user-raycast-appearance-runtime.test.ts",
+        "tests/user-raycast-launch.test.ts",
+        "tests/user-raycast-open-with-runtime.test.ts",
+        "tests/user-raycast-search-dropdown-runtime.test.ts"
+      ]
+    },
+    "inventory": {
+      "log": "7a612c1906201710d31526896c32e0168b0b044176958550ece88c3537b25261",
+      "files": [
+        "tests/raycast-compatibility-matrix.test.ts",
+        "tests/trusted-raycast-package-contract.test.ts"
+      ]
+    },
+    "bundled": {
+      "log": "35bb81233e4445bb7273c92bc0d6672cd19bcc44702a82b9e168cdc1cb0f4a4f",
+      "files": [
+        "tests/trusted-raycast-can-i-use-manager.test.ts",
+        "tests/trusted-raycast-can-i-use-actions.test.ts",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts",
+        "tests/trusted-raycast-preferences.test.ts",
+        "tests/trusted-raycast-language-sets.test.ts"
+      ]
+    },
+    "translate": {
+      "log": "e7c01935a18f3daeb8cbf4e8f2ef1335f8a466342f6a331a13b246e943857185",
+      "files": [
+        "tests/trusted-raycast-manager.test.ts"
+      ]
+    }
+  },
+  "linuxReceipt": {
+    "completed_at": "2026-12-22T02:15:50Z",
+    "conclusion": "success",
+    "head_sha": "2b940000fbb506518c98934fecd8a3e1dceb3fe0",
+    "id": 157287065489,
+    "name": "Core checks (Linux x64)",
+    "run_attempt": 1,
+    "run_id": 50950095323,
+    "started_at": "2026-12-22T02:02:12Z",
+    "status": "completed"
+  },
+  "linuxJob": "https://github.com/taowang1993/tockteam/actions/runs/50950095323/job/157287065489",
+  "totals": {
+    "Hosted Linux pass": 8,
+    "Supplemental Mac pass": 38,
+    "Unrun": 3
+  },
+  "skipped": [
+    {
+      "test": "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+      "macLine": 844,
+      "status": "Hosted Linux pass",
+      "line": 1411,
+      "result": "✔ custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent (16.786088ms)"
+    },
+    {
+      "test": "Linux trash deletion is bounded, home-derived, and no-follow",
+      "macLine": 1540,
+      "status": "Hosted Linux pass",
+      "line": 2097,
+      "result": "✔ Linux trash deletion is bounded, home-derived, and no-follow (16.986006ms)"
+    },
+    {
+      "test": "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+      "macLine": 1541,
+      "status": "Hosted Linux pass",
+      "line": 2098,
+      "result": "✔ Linux trash deletion skips symlinked queued directories and preserves outside entries (10.157241ms)"
+    },
+    {
+      "test": "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+      "macLine": 1542,
+      "status": "Hosted Linux pass",
+      "line": 2099,
+      "result": "✔ Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links (6.659728ms)"
+    },
+    {
+      "test": "Linux trash deletion observes cancellation and does not leak descriptors",
+      "macLine": 1543,
+      "status": "Hosted Linux pass",
+      "line": 2100,
+      "result": "✔ Linux trash deletion observes cancellation and does not leak descriptors (2.904216ms)"
+    },
+    {
+      "test": "Linux trash deletion rejects a symlinked fixed directory",
+      "macLine": 1544,
+      "status": "Hosted Linux pass",
+      "line": 2101,
+      "result": "✔ Linux trash deletion rejects a symlinked fixed directory (5.865583ms)"
+    },
+    {
+      "test": "Linux Trash capability stays fail-closed when an open root is moved outside",
+      "macLine": 1545,
+      "status": "Hosted Linux pass",
+      "line": 2102,
+      "result": "✔ Linux Trash capability stays fail-closed when an open root is moved outside (11.86248ms)"
+    },
+    {
+      "test": "foreground FilePicker mode rejects unsupported hosts before child spawn",
+      "macLine": 1585,
+      "status": "Hosted Linux pass",
+      "line": 2142,
+      "result": "✔ foreground FilePicker mode rejects unsupported hosts before child spawn (2.483923ms)"
+    },
+    {
+      "test": "optional local research samples match pinned source and command blobs without executing them",
+      "macLine": 3802,
+      "status": "Supplemental Mac pass",
+      "log": "inventory",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "a signal during successful consumer finalization cannot publish acceptance",
+      "macLine": 4477,
+      "status": "Unrun",
+      "requires": "Two live model tasks with configured credentials"
+    },
+    {
+      "test": "Host activation remains live beyond fetch body timeout and disposal revokes it",
+      "macLine": 4780,
+      "status": "Supplemental Mac pass",
+      "log": "idle",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "reviewed Kaomoji default and search projections stay finite in disposable trust",
+      "macLine": 4960,
+      "status": "Supplemental Mac pass",
+      "log": "bundled",
+      "line": 84,
+      "number": 13
+    },
+    {
+      "test": "configured unchanged component translates interactive input and revokes owner",
+      "macLine": 4997,
+      "status": "Unrun",
+      "requires": "Live translation request"
+    },
+    {
+      "test": "configured isolated preview boots the staged runtime to first readiness and tears down cleanly",
+      "macLine": 4998,
+      "status": "Supplemental Mac pass",
+      "log": "translate",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "configured artifact: TTS runs the upstream https.get + afplay flow in private temp and cleans up",
+      "macLine": 5021,
+      "status": "Unrun",
+      "requires": "Live speech playback on the Mac"
+    },
+    {
+      "test": "configured archive preserves all 35 source files and notice/dependency inventory",
+      "macLine": 5026,
+      "status": "Supplemental Mac pass",
+      "log": "inventory",
+      "line": 9,
+      "number": 2
+    },
+    {
+      "test": "view captures app appearance before import and a later launch gets the new snapshot",
+      "macLine": 5603,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "no-view captures app appearance before import and a later launch gets the new snapshot",
+      "macLine": 5604,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 10,
+      "number": 2
+    },
+    {
+      "test": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+      "macLine": 5605,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 17,
+      "number": 3
+    },
+    {
+      "test": "an unavailable appearance remains explicit and malformed provider data never spawns a command",
+      "macLine": 5606,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 24,
+      "number": 4
+    },
+    {
+      "test": "selected view manual commands receive matching truthful SDK and top-level launch information",
+      "macLine": 9106,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 31,
+      "number": 5
+    },
+    {
+      "test": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+      "macLine": 9107,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 38,
+      "number": 6
+    },
+    {
+      "test": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+      "macLine": 9108,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 45,
+      "number": 7
+    },
+    {
+      "test": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+      "macLine": 9109,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 52,
+      "number": 8
+    },
+    {
+      "test": "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "macLine": 9110,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 59,
+      "number": 9
+    },
+    {
+      "test": "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "macLine": 9111,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 66,
+      "number": 10
+    },
+    {
+      "test": "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "macLine": 9112,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 73,
+      "number": 11
+    },
+    {
+      "test": "rejected launch inputs never import a command or create support data and do not prevent a valid next launch",
+      "macLine": 9113,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 80,
+      "number": 12
+    },
+    {
+      "test": "native menu artwork decodes and paints bounded pixels by appearance",
+      "macLine": 9490,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 3,
+      "number": 1
+    },
+    {
+      "test": "the packaged macOS read helper and its bounded Host executor handle controlled data",
+      "macLine": 9778,
+      "status": "Supplemental Mac pass",
+      "log": "appinfo",
+      "line": 52,
+      "number": 1
+    },
+    {
+      "test": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+      "macLine": 10592,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 87,
+      "number": 13
+    },
+    {
+      "test": "Open With looks up web applications privately and opens only after an application is chosen",
+      "macLine": 10593,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 94,
+      "number": 14
+    },
+    {
+      "test": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+      "macLine": 10594,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 101,
+      "number": 15
+    },
+    {
+      "test": "empty and malformed app lists remain honest empty/error states without any native request",
+      "macLine": 10595,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 108,
+      "number": 16
+    },
+    {
+      "test": "large app lists page within the action limit and search the entire admitted collection",
+      "macLine": 10596,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 115,
+      "number": 17
+    },
+    {
+      "test": "Back discards a late lookup instead of reopening the chooser over the original screen",
+      "macLine": 10597,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 122,
+      "number": 18
+    },
+    {
+      "test": "owner close aborts pending chooser reads and refuses late application data",
+      "macLine": 10598,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 129,
+      "number": 19
+    },
+    {
+      "test": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+      "macLine": 11871,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 136,
+      "number": 20
+    },
+    {
+      "test": "child-only delayed choices initialize once and explicit defaults are used only when present",
+      "macLine": 11872,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 143,
+      "number": 21
+    },
+    {
+      "test": "controlled values override defaults and async edits/searches retain ownership without native authority",
+      "macLine": 11873,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 150,
+      "number": 22
+    },
+    {
+      "test": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+      "macLine": 11874,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 157,
+      "number": 23
+    },
+    {
+      "test": "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+      "macLine": 11875,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 164,
+      "number": 24
+    },
+    {
+      "test": "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+      "macLine": 11876,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 171,
+      "number": 25
+    },
+    {
+      "test": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+      "macLine": 11877,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 178,
+      "number": 26
+    },
+    {
+      "test": "the approved collection choices scene flows through its child, Manager, and actual renderer",
+      "macLine": 11878,
+      "status": "Supplemental Mac pass",
+      "log": "owned",
+      "line": 185,
+      "number": 27
+    },
+    {
+      "test": "fixed first-party SVG arcs Sink pixel coverage",
+      "macLine": 12249,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 14,
+      "number": 2
+    },
+    {
+      "test": "opt-in fixed CoreGraphics path geometry is captured without rendering",
+      "macLine": 12264,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 23,
+      "number": 3
+    },
+    {
+      "test": "opt-in fixed first-party CoreGraphics fill coverage characterization",
+      "macLine": 12378,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 34,
+      "number": 4
+    },
+    {
+      "test": "first-party SVG text produces native pixels through the Host walker",
+      "macLine": 12420,
+      "status": "Supplemental Mac pass",
+      "log": "artwork",
+      "line": 44,
+      "number": 5
+    }
+  ]
+}

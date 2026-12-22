@@ -1,0 +1,426 @@
+{
+  "revision": "2b940000fbb506518c98934fecd8a3e1dceb3fe0",
+  "indexRevision": "72ab26a2d73b543c3685ede998fde15eac4c2350",
+  "changes": {
+    "src/user-raycast-renderer.ts": "2c38768bc1a2a01d9f1457f75047ca81c4448c8ec9ff960f6a77c244d30a1380",
+    "tests/user-raycast-search-dropdown-renderer.test.ts": "00d1dfa3ff4bd39561edaae11c8d41bd0ccdc25e2bbf98c9712cdf882b5e83c6",
+    "tests/user-raycast-grid-content.test.ts": "04981c5c1e022a2590b3618d723847f09cbb2ab5b62f702ecac65bf939f70cf0",
+    "src/user-raycast-grid-image-renderer.ts": "61dbd71ddf07c95002915988ab272e5b0f6691e4ef1eed2e4289a202717fba3b",
+    "src/user-raycast-install.ts": "c429de6a2bda17e397e29e35d24c4e8c6a23ccafffb135b478829a6d1f1d916f",
+    "src/main.ts": "2da91074b72e74a8ed883e2546397b352db51da03341367e54a8e487c2ebaec0",
+    "src/user-raycast-menu-native.mm": "f23bd973a3bb54e0087d2dbf76086fdf80bf23d50492dd49654889b4af01f8f8",
+    "src/user-raycast-desktop-menus.ts": "2a65f3c74081cf06ce1fc757fe3828cd691e65d4ae7f92ffb86f2b7aa30d99d5",
+    "src/user-raycast-catalog.ts": "19600ae1dae7c6e4796d8d8e869c9f5633ed65f3372ba936b2c5d8a5c91f8a6d",
+    "tests/user-raycast-desktop-menus.test.ts": "322d4e36ce1d6b9c7aa8d6422d1d50a674c00dfdc38d74118dfef2b56c2f846b",
+    "src/user-raycast-bundle-files.ts": "330b721d72f61fe02d1e9e77b9fb54d27bbf5864e4f29a0dd1803ff024263450",
+    "scripts/user-raycast-build.mjs": "8014140b9864fce4e088bd377df0d9dae0036dbd6751760da110124a47bd4053"
+  },
+  "lines": {
+    "e5": 1685,
+    "e8": 1904,
+    "e11": 1651,
+    "e12": 1857,
+    "e15": 1603,
+    "e16": 1718,
+    "e37": 1554,
+    "e47": 1794,
+    "e75": 772,
+    "e82": 727,
+    "e118": 673,
+    "e121": 2015,
+    "e150": 1012,
+    "e168": 1556,
+    "e178": 724,
+    "e205": 563,
+    "e238": 734,
+    "e258": 3020,
+    "e267": 2974,
+    "e282": 2939,
+    "e284": 3121,
+    "e314": 569,
+    "e321": 591,
+    "e338": 361,
+    "e341": 436,
+    "e345": 376,
+    "e346": 109,
+    "e612": 3176,
+    "e617": 393,
+    "e619": 1391,
+    "e620": 1492,
+    "e621": 1507,
+    "e352": 216,
+    "e356": 1700,
+    "e623": 1538,
+    "e357": 226,
+    "e362": 1713,
+    "e622": 1523,
+    "e364": 462,
+    "e390": 2875,
+    "e406": 2896,
+    "e444": 634,
+    "e447": 4088,
+    "e448": 4131,
+    "e450": 659,
+    "e453": 675,
+    "e462": 761,
+    "e474": 86
+  },
+  "trackerAt": "2026-12-22T08:40:32+08:00",
+  "tracker": {
+    "tockteam-qwzg.10.4.5": "in_progress",
+    "tockteam-qwzg.4": "closed",
+    "tockteam-qwzg.6.6": "blocked",
+    "tockteam-qwzg.7": "in_progress",
+    "tockteam-qwzg.8": "in_progress",
+    "tockteam-qwzg.8.10": "closed",
+    "tockteam-qwzg.8.13.10": "closed",
+    "tockteam-qwzg.8.13.9.1": "closed",
+    "tockteam-qwzg.8.14.2.1": "closed",
+    "tockteam-qwzg.8.2": "closed",
+    "tockteam-qwzg.8.2.15": "closed",
+    "tockteam-qwzg.8.2.18": "closed",
+    "tockteam-qwzg.8.2.20": "closed",
+    "tockteam-qwzg.8.2.8": "closed",
+    "tockteam-qwzg.8.3": "in_progress",
+    "tockteam-qwzg.8.3.10": "closed",
+    "tockteam-qwzg.8.3.5": "closed",
+    "tockteam-qwzg.8.3.6": "closed",
+    "tockteam-qwzg.8.3.6.5": "closed",
+    "tockteam-qwzg.8.3.6.6": "closed",
+    "tockteam-qwzg.8.3.7": "closed",
+    "tockteam-qwzg.8.33": "in_progress",
+    "tockteam-qwzg.8.34": "in_progress",
+    "tockteam-qwzg.8.35": "in_progress",
+    "tockteam-qwzg.8.4": "in_progress",
+    "tockteam-qwzg.8.4.3": "closed",
+    "tockteam-qwzg.8.5": "in_progress",
+    "tockteam-qwzg.8.7": "closed",
+    "tockteam-qwzg.8.7.11": "closed",
+    "tockteam-qwzg.8.9": "in_progress",
+    "tockteam-qwzg.8.9.27": "closed",
+    "tockteam-qwzg.8.9.28": "closed",
+    "tockteam-qwzg.8.9.29": "closed",
+    "tockteam-qwzg.8.9.31": "closed"
+  },
+  "boundedArtwork": [
+    110,
+    111
+  ],
+  "runList": "0b295a2283e6b752cd73c0889c5a0486eae639f88e680e930783caba9d419986",
+  "artworkReport": "42aaeb7e6856f9f6debe79eed5cf29228340ef86ec49f5dd94bdfe361b27d05e",
+  "ciFixes": [
+    {
+      "file": "tests/user-raycast-applications-build.test.ts",
+      "old": "cba61551fc48dc91c138dbb01797bd2f8376169f",
+      "new": "946ae78d5f1028b2ecd939da366b32f3f8f25cbe",
+      "red": [
+        {
+          "code": 1,
+          "log": "cd003172482a41027965e954fd3954a043a5c6ced01563d07d40857c11eb6817",
+          "retired": true
+        },
+        {
+          "code": 1,
+          "log": "51bfca3d20abf30c3b6cfe3f039352a61cafd1a6d27c9f8296c5cfa17af32b84",
+          "retired": true
+        }
+      ],
+      "green": [
+        {
+          "code": 0,
+          "log": "b0d82f6d92579ab6b60b02a96ea6f3697579820e62d67b85f1ebf61cbbcc8abb",
+          "retired": true
+        },
+        {
+          "code": 0,
+          "log": "57dc388954553fef60c09f95f68c737d9bb3967551569c2bb850ce3b0696d3f6",
+          "retired": true
+        },
+        {
+          "code": 0,
+          "log": "b6b16b4a9fe22b7f5da7efd885cf09cbf3c4a0e58b4c0039c4cb1b4c2a3a57f1",
+          "retired": true
+        }
+      ],
+      "controls": {},
+      "types": {
+        "start": "2026-12-22T09:06:09+08:00",
+        "end": "2026-12-22T09:06:19+08:00",
+        "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "file": "tests/user-raycast-window-child.test.ts",
+      "old": "946ae78d5f1028b2ecd939da366b32f3f8f25cbe",
+      "new": "2b940000fbb506518c98934fecd8a3e1dceb3fe0",
+      "red": [
+        {
+          "code": 1,
+          "log": "df6594f485e6338d1614c3208fb4c63cf215961a03658c2568ad23fc68feaab8",
+          "retired": true
+        },
+        {
+          "code": 1,
+          "log": "37445a402eba45d15e7f70f2c4baf31edc555efc56fc8358c808ffd9f8b794cf",
+          "retired": true
+        }
+      ],
+      "green": [
+        {
+          "code": 0,
+          "log": "d11072c666d1f45410c586c28c6b9ad027913065dc00aed3219ad12b818134ad",
+          "retired": true
+        },
+        {
+          "code": 0,
+          "log": "3628f2d100d89842e078ac29e5e42fe6675715dc6e8fa0c953bb616f5ff6228e",
+          "retired": true
+        },
+        {
+          "code": 0,
+          "log": "90cd5c4fbaeee1a6568f0070791ac9d568226930a414456ecccfa76d9a33f1a0",
+          "retired": true
+        }
+      ],
+      "controls": {
+        "success": {
+          "code": 1,
+          "log": "d0049879643bf6a0c629aeebd09f2435fbd42adfe8d30108fdf0b8df832bd60a",
+          "retired": true
+        },
+        "empty": {
+          "code": 1,
+          "log": "a54c6f08196e7f1999a1043a48631ca444d6fdacd5c0f965b269ec9bacd06f7e",
+          "retired": true
+        }
+      },
+      "types": {
+        "start": "2026-12-22T09:35:49+08:00",
+        "end": "2026-12-22T09:35:59+08:00",
+        "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "combined": {
+    "start": "2026-12-22T09:35:41+08:00",
+    "end": "2026-12-22T09:35:47+08:00",
+    "log": "0ff9defed3d82158a5d48c4619d9b4cf12804e7dd24e59eff06aa7f8c8be7dae"
+  },
+  "guardedStop": {
+    "source": "2b940000fbb506518c98934fecd8a3e1dceb3fe0",
+    "stopped": true,
+    "removed": true,
+    "groups": 7,
+    "cause": "SecurityAgent detected",
+    "log": "86662b7f03cde8405d82837450df80384dbb7159a7ea22584ec980f0df4185ab"
+  },
+  "localSuite": {
+    "passed": 7892,
+    "skipped": 49,
+    "failed": 0,
+    "cancelled": 0,
+    "observed": 1089,
+    "removed": true,
+    "start": "2026-12-22T09:41:11+08:00",
+    "end": "2026-12-22T09:50:30+08:00",
+    "log": "70592c36ecd100e67b6844b3b0290b10078b3029427b8f3d474c7bd6be155621"
+  },
+  "linkedOutputs": "8d730e05eb69b0552f91dddf0112c486f34327553cf3c381db73c1e1908d49e3",
+  "stagedOutputs": "dd743f3b402e0c74729cb8abfa750cc6d542e13ca7d639dd44c3f0fed4965c54",
+  "stagedCount": 208,
+  "types": {
+    "start": "2026-12-22T10:10:28+08:00",
+    "end": "2026-12-22T10:10:39+08:00",
+    "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "optional": {
+    "packages": {
+      "passed": 21,
+      "start": "2026-12-22T10:03:43+08:00",
+      "end": "2026-12-22T10:03:49+08:00",
+      "log": "3e97e5fbb8d949534e02bed5890b0c39414f65a5c805e68f089f686a9516290e"
+    },
+    "bundled": {
+      "passed": 26,
+      "start": "2026-12-22T10:03:50+08:00",
+      "end": "2026-12-22T10:04:09+08:00",
+      "log": "35bb81233e4445bb7273c92bc0d6672cd19bcc44702a82b9e168cdc1cb0f4a4f"
+    },
+    "translate": {
+      "passed": 1,
+      "start": "2026-12-22T10:04:09+08:00",
+      "end": "2026-12-22T10:04:10+08:00",
+      "log": "e7c01935a18f3daeb8cbf4e8f2ef1335f8a466342f6a331a13b246e943857185"
+    },
+    "inventory": {
+      "passed": 2,
+      "start": "2026-12-22T10:10:51+08:00",
+      "end": "2026-12-22T10:10:53+08:00",
+      "log": "7a612c1906201710d31526896c32e0168b0b044176958550ece88c3537b25261",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-timeout=90000",
+        "--test-name-pattern=^(?:optional local research samples match pinned source and command blobs without executing them|configured archive preserves all 35 source files and notice/dependency inventory)$",
+        "tests/raycast-compatibility-matrix.test.ts",
+        "tests/trusted-raycast-package-contract.test.ts"
+      ],
+      "environment": {
+        "RAYCAST_EXTENSION_SAMPLES": "$SAMPLES",
+        "TRUSTED_RAYCAST_ARTIFACT_TAR": "$SOURCE/plugins/trusted-raycast/vendor/google-translate.tar"
+      }
+    },
+    "artwork": {
+      "passed": 5,
+      "start": "2026-12-22T10:10:53+08:00",
+      "end": "2026-12-22T10:11:08+08:00",
+      "log": "918b7172d7525979618d3116e664bde0f31bf6306ce6688079a6ca56fc79a0b0",
+      "command": [
+        "node",
+        "--test",
+        "--test-timeout=90000",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "--test-name-pattern=^(?:native menu artwork decodes and paints bounded pixels by appearance|fixed first-party SVG arcs Sink pixel coverage|opt-in fixed CoreGraphics path geometry is captured without rendering|opt-in fixed first-party CoreGraphics fill coverage characterization|first-party SVG text produces native pixels through the Host walker)$",
+        "tests/user-raycast-menu-artwork-pixels-native.test.ts",
+        "tests/user-raycast-svg-arcs-coverage-native.test.ts",
+        "tests/user-raycast-svg-curved-outline-native.test.ts",
+        "tests/user-raycast-svg-stroke-coverage-native.test.ts",
+        "tests/user-raycast-svg-text-render-native.test.ts"
+      ],
+      "environment": {
+        "TOCKTEAM_RAYCAST_ARTWORK_PIXELS_MODE": "run",
+        "TOCKTEAM_RAYCAST_ARCS_COVERAGE_MODE": "run",
+        "TOCKTEAM_RAYCAST_FIXED_NATIVE_GEOMETRY": "1",
+        "TOCKTEAM_RAYCAST_FIXED_NATIVE_COVERAGE_MODE": "run",
+        "TOCKTEAM_RAYCAST_TEXT_RENDER_MODE": "run"
+      }
+    },
+    "owned": {
+      "passed": 27,
+      "start": "2026-12-22T10:11:08+08:00",
+      "end": "2026-12-22T10:11:54+08:00",
+      "log": "4b6976abaf67ea8eac73c1b82b0a5a4e5c198608bb27de609c251de3fc4d1d78",
+      "command": [
+        "node",
+        "--test",
+        "--test-timeout=90000",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/user-raycast-appearance-runtime.test.ts",
+        "tests/user-raycast-launch.test.ts",
+        "tests/user-raycast-open-with-runtime.test.ts",
+        "tests/user-raycast-search-dropdown-runtime.test.ts"
+      ],
+      "environment": {
+        "TOCKTEAM_OWNED_CHECK_ROOT": "$SOURCE/private-owned.noindex-fixtures"
+      }
+    },
+    "appinfo": {
+      "passed": 9,
+      "start": "2026-12-22T10:11:54+08:00",
+      "end": "2026-12-22T10:12:19+08:00",
+      "log": "49f6495296a6789399833999f7c840387870cf05242dec91cbfa96ea40ec3bf4",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-timeout=140000",
+        "--test-name-pattern=^the packaged macOS read helper and its bounded Host executor handle controlled data$",
+        "tests/user-raycast-native-applications-runtime.test.ts"
+      ],
+      "environment": {
+        "TOCKTEAM_OWNED_CHECK_ROOT": "$SOURCE/private-appinfo.noindex-fixtures"
+      }
+    },
+    "idle": {
+      "passed": 1,
+      "start": "2026-12-22T10:12:19+08:00",
+      "end": "2026-12-22T10:17:24+08:00",
+      "log": "398383af18a164d78fe4e5e5bab01a8c096f57ab730b0318222fc08851469c93",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-timeout=340000",
+        "--test-name-pattern=^Host activation remains live beyond fetch body timeout and disposal revokes it$",
+        "tests/trusted-raycast-activation.test.ts"
+      ],
+      "environment": {
+        "TRUSTED_RAYCAST_IDLE_TEST_MS": "305000"
+      }
+    }
+  },
+  "priorOptIn": {
+    "passed": 44,
+    "finalBranchReadRetried": true,
+    "start": "2026-12-22T10:05:08+08:00",
+    "end": "2026-12-22T10:10:13+08:00",
+    "log": "25fef3e2febf000c3996e9d4650b440e3c21ada36b7c2671bf3ce1b86ccf0a13"
+  },
+  "packageFiles": {
+    "LICENSE": "912b1f17bad78e9de8ff2e7811148646e1cd5f384e6d9006bb19b57ac7b3e14f",
+    "THIRD_PARTY_NOTICES.md": "ba5f94fc579db3b393a708a2a5319c28ce8af56708a853b1dbce87fa4c9e7b8a",
+    "dist/trusted-raycast/artifact.tar": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+    "dist/trusted-raycast-kaomoji/artifact.tar": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+    "dist/trusted-raycast-can-i-use/artifact.tar": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+    "dist/user-raycast/third-party-notices/_nodable_entities.LICENSE": "140c79c1a62bda134184cd34b39cf0eb2202b5ed666df76ffcc777a852c23911",
+    "dist/user-raycast/third-party-notices/character-entities@2.0.2.LICENSE": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+    "dist/user-raycast/third-party-notices/color-convert@2.0.1.LICENSE": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+    "dist/user-raycast/third-party-notices/color-name@1.1.4.LICENSE": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+    "dist/user-raycast/third-party-notices/color-string@1.9.1.LICENSE": "8984783ab2478bbee455f0eb6c375b5b62c57c86d4a55f6bf96dfd08e8d48a10",
+    "dist/user-raycast/third-party-notices/color@4.2.3.LICENSE": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848",
+    "dist/user-raycast/third-party-notices/decode-named-character-reference@1.3.0.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/devlop@1.1.0.LICENSE": "6f296a5eccc1dc96714bb94ebaa9cac25b0a1467d74cc5263ac4d0646ab01f62",
+    "dist/user-raycast/third-party-notices/fast-xml-builder.LICENSE": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07",
+    "dist/user-raycast/third-party-notices/fast-xml-parser.LICENSE": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745",
+    "dist/user-raycast/third-party-notices/inventory.json": "761efdd7c7cbb9688efd75c56940b7eaf54422fbd91ac425b3cd92ca391fb60a",
+    "dist/user-raycast/third-party-notices/is-arrayish@0.3.4.LICENSE": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1",
+    "dist/user-raycast/third-party-notices/longest-streak@3.1.0.LICENSE": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
+    "dist/user-raycast/third-party-notices/lucide.LICENSE": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+    "dist/user-raycast/third-party-notices/markdown-table@3.0.4.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/mdast-util-from-markdown@2.0.3.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/mdast-util-gfm-table@2.0.0.LICENSE": "536804b3adbff17dbbb9ed0d2bf9655b78f07640278581e37e3d7475282d5e61",
+    "dist/user-raycast/third-party-notices/mdast-util-phrasing@4.1.0.LICENSE": "b6d1a4e1831b177acc96f22a817d4f0f4c18419355badc3125754445fc69e3a7",
+    "dist/user-raycast/third-party-notices/mdast-util-to-markdown@2.1.2.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/mdast-util-to-string@4.0.0.LICENSE": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+    "dist/user-raycast/third-party-notices/micromark-core-commonmark@2.0.3.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-extension-gfm-table@2.1.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-factory-destination@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-factory-label@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-factory-space@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-factory-title@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-factory-whitespace@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-util-character@2.1.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-util-chunked@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-util-classify-character@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-util-combine-extensions@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-util-decode-numeric-character-reference@2.0.2.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-util-decode-string@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-util-encode@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-util-html-tag-name@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-util-normalize-identifier@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-util-resolve-all@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-util-sanitize-uri@2.0.1.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark-util-subtokenize@2.1.0.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/micromark@4.0.2.LICENSE": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+    "dist/user-raycast/third-party-notices/path-expression-matcher.LICENSE": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44",
+    "dist/user-raycast/third-party-notices/raycast-builtin-image-provenance.json": "e3aa368eab4f1bbcbd8cf9b3eb866a424afe4c7426afaa6f7eea6fcf6d113c1c",
+    "dist/user-raycast/third-party-notices/simple-swizzle@0.2.4.LICENSE": "8f67ef1afdbd7b8ddc3e2da9968bb97af30795ae9c90a2cc4d867e5608216973",
+    "dist/user-raycast/third-party-notices/strnum.LICENSE": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2",
+    "dist/user-raycast/third-party-notices/unist-util-is@6.0.1.LICENSE": "82974dbf2639d13edab95c32ed9cb6c0867ede272cd2e07ce47ce8548fe55c05",
+    "dist/user-raycast/third-party-notices/unist-util-stringify-position@4.0.0.LICENSE": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+    "dist/user-raycast/third-party-notices/unist-util-visit-parents@6.0.2.LICENSE": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+    "dist/user-raycast/third-party-notices/unist-util-visit@5.1.0.LICENSE": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+    "dist/user-raycast/third-party-notices/zwitch@2.0.4.LICENSE": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+  },
+  "packageNotices": {
+    "tar": "7ac3572ac34518019169a7ba89c81af69ddaebba3590f707c98fe288d49f56b7",
+    "matchedBytes": 20341236,
+    "verified": 54
+  }
+}
