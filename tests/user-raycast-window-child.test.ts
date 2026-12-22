@@ -151,8 +151,23 @@ test('background no-view commands cannot reach the close provider or publish a c
 
 test('menu-bar commands cannot close the main window through the native provider', { timeout: 30000 }, async t => {
   let providerCalls = 0
-  const marker = join('menu-bar-rejection')
-  const f = await fixture(t, 'menu-bar', root => `const React=require('react'),api=require('@raycast/api'),fs=require('node:fs');global.fetch=()=>{throw Error('Network prohibited')};exports.default=()=>{React.useEffect(()=>{api.closeMainWindow(${JSON.stringify(options)}).then(()=>fs.writeFileSync(${JSON.stringify(join(root, marker))},'success'),error=>fs.writeFileSync(${JSON.stringify(join(root, marker))},'error:'+error.message))},[]);return React.createElement(api.MenuBarExtra,{title:'Menu Fixture'})}`, async () => { providerCalls++ })
+  const marker = 'menu-bar-rejection'
+  const f = await fixture(t, 'menu-bar', root => `
+    const React = require('react'), api = require('@raycast/api'), fs = require('node:fs')
+    global.fetch = () => { throw Error('Network prohibited') }
+    const resultFile = ${JSON.stringify(join(root, marker))}
+    function publish(result) {
+      // The parent watches for this file, so publish it only after the write finishes.
+      fs.writeFileSync(resultFile + '.tmp', result)
+      fs.renameSync(resultFile + '.tmp', resultFile)
+    }
+    exports.default = () => {
+      React.useEffect(() => {
+        api.closeMainWindow(${JSON.stringify(options)}).then(() => publish('success'), error => publish('error:' + error.message))
+      }, [])
+      return React.createElement(api.MenuBarExtra, { title: 'Menu Fixture' })
+    }
+  `, async () => { providerCalls++ })
   await f.manager.start(owner)
   await until(f, () => existsSync(join(f.root, marker)), 'Menu-bar close request is refused')
   assert.match(await (await import('node:fs/promises')).readFile(join(f.root, marker), 'utf8'), /^error:/u)

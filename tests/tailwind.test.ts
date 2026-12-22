@@ -194,6 +194,8 @@ test('owned browser components use Tailwind utilities in markup', () => {
   assert.match(preferenceSurface, /--tockteam-preference-control-light:[\s\S]*?4%/u, 'light preference materials share the selector color')
   const preferenceHeader = tailwind.match(/#launcher-root \[data-view='preference-setup'\] > \.launcher-command-header \{(?<recipe>[\s\S]*?)\n\}/u)?.groups?.recipe ?? ''
   assert.match(preferenceHeader, /height: 4rem/u, 'preference setup keeps Raycast’s 64px top region')
+  const footerGroup = tailwind.match(/@utility launcher-command-footer-actions \{(?<recipe>[\s\S]*?)\n\}/u)?.groups?.recipe ?? ''
+  assert.match(footerGroup, /&:empty\s*\{\s*display:\s*none/u, 'empty command groups must not leave a visible border')
   const footerActions = tailwind.match(/@utility launcher-command-footer-action \{(?<recipe>[\s\S]*?)\n\}/u)?.groups?.recipe ?? ''
   assert.match(footerActions, /justify-content: center/u, 'fixed and content-sized footer actions center their contents')
   const preferenceFields = tailwind.match(/#launcher-root \[data-view='preference-setup'\] \.launcher-command-field \{(?<recipe>[\s\S]*?)\n\}/u)?.groups?.recipe ?? ''

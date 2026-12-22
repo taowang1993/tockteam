@@ -99,3 +99,23 @@ test('Detail Escape bubbles to owner unless an admitted toggle actually starts',
   assert.equal(result.event.defaultPrevented, true)
   assert.equal(executable.sent.length, 1)
 })
+
+test('a terminal command error restores lost keyboard focus without taking focus from another surface', () => {
+  for (const outside of [false, true]) {
+    const f = setup()
+    try {
+      f.update([row()], false)
+      const back = (f.view.element as unknown as Element).querySelector('header')!.querySelector('button')!
+      const other = f.document.createElement('button')
+      if (outside) other.focus()
+      else f.input.focus()
+      f.view.update({ type: 'error', extensionId: 'google-translate', sessionId: 's', generation: 'g', revision: 1, message: 'Unavailable' })
+      assert.equal(f.input.disabled, true)
+      assert.equal(f.document.activeElement, outside ? other : back, 'only replace focus lost inside the failed command')
+      f.view.focus()
+      assert.equal(f.document.activeElement, back, 'an explicit focus request must skip the disabled search field')
+      assert.equal(f.sent.length, 0)
+      assert.equal(f.closed, 0)
+    } finally { f.view.dispose() }
+  }
+})

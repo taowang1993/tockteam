@@ -661,7 +661,11 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     }
     const desired = children(field.node.children)
     for (const id of Array.isArray(value) ? value : typeof value === 'string' ? [value] : []) if (!declared.has(id)) {
-      const option = options.get(id) ?? document.createElement('option'); option.value = id; option.textContent ||= id || 'No Options'; option.dataset.missing = 'true'
+      const option = options.get(id) ?? document.createElement('option')
+      option.value = id
+      // Collection values can be opaque IDs. Keep a known label while choices reload.
+      option.textContent ||= !id ? 'No Options' : field.formId === undefined ? 'Selection Unavailable' : id
+      option.dataset.missing = 'true'
       option.hidden = Boolean(query) && filtering && !select.multiple; desired.push(option)
     }
     reorder(select, desired); selectValue(field, value)

@@ -165,6 +165,28 @@ test('keyboard opening, selection, Escape and composition stay owned by the filt
   } finally { f.close() }
 })
 
+test('an absent collection choice keeps its value private and recovers its title when available', async () => {
+  const value = JSON.stringify({ from: 'en', to: ['fr'] })
+  const current = { value, seedSelection: false }
+  const f = await setup(frame(accessory(current)))
+  try {
+    const select = f.trigger().closest('[data-slot="field"]')!.querySelector('select')!
+    assert.equal(select.value, value)
+    assert.equal(f.trigger().textContent, 'Selection Unavailable')
+    f.trigger().click()
+    assert.deepEqual(f.choices().map(choice => choice.textContent), ['English', 'French'])
+    await f.key('Escape')
+    f.emit(frame(accessory(current, [option(value, 'English to French')])))
+    await flush()
+    assert.equal(f.trigger().textContent, 'English to French')
+    f.emit(frame(accessory(current)))
+    await flush()
+    assert.equal(f.trigger().textContent, 'English to French', 'keep the last known label while choices reload')
+    assert.equal(select.value, value)
+    assert.deepEqual(f.events.filter(event => event.kind === 'fieldChanged'), [])
+  } finally { f.close() }
+})
+
 test('empty and literal option labels are honest, and detached filters cannot edit a replacement screen', async () => {
   const f = await setup(frame(accessory({ seedSelection: false, value: '' }, [])))
   try {

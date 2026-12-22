@@ -33,7 +33,9 @@ async function runHelper(binary: string, request: string, onProcess: (pid: numbe
   try {
     assert.ok(child.pid)
     onProcess(child.pid!, child)
-    child.stdin.end(request)
+    // The standalone permission probes can exit before reading. Send only EOF for an empty request.
+    if (request) child.stdin.end(request)
+    else child.stdin.end()
     timer = setTimeout(() => abort('probe timed out'), options.timeoutMs ?? 5_500)
     const result = await Promise.race([completed, abortPromise])
     return { code: result.code, stderr, stdout }
