@@ -1,0 +1,992 @@
+{
+  "revision": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+  "product": "88786886de4775c2ed7380acf109f2aa9dd495a9",
+  "tests": {
+    "red": {
+      "command": "node --test --test-reporter=tap '--test-name-pattern=packaged Base64 search' tests/launcher-packaged.test.ts",
+      "exit": 1,
+      "elapsed": 1.53,
+      "at": "2026-12-22T19:21:34+08:00",
+      "log": "ebf27990ff04afd9c010db30a5cf57aa90efbb8449a228daf143d9ee95fd37b4",
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "green": {
+      "command": "node --test --test-reporter=tap '--test-name-pattern=packaged Base64 search' tests/launcher-packaged.test.ts",
+      "exit": 0,
+      "elapsed": 1.52,
+      "at": "2026-12-22T19:21:53+08:00",
+      "log": "4b8278af4269344f87ae63be07bc5c1304d3e1c806bbaa5d8c3c3c2986da7ff2",
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "packaging": {
+      "command": "node --test --test-reporter=tap --test-concurrency=1 tests/launcher-packaged.test.ts tests/launcher-installed.test.ts",
+      "exit": 0,
+      "elapsed": 13.74,
+      "at": "2026-12-22T19:22:43+08:00",
+      "log": "da25cf0b31355738fb21110397e1fec3e7ea56a8207c5ab81f0e2f62a0c4320d",
+      "tests": 65,
+      "pass": 64,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0
+    },
+    "types": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "exit": 0,
+      "elapsed": 10.68,
+      "at": "2026-12-22T19:41:02+08:00",
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build": {
+      "command": "node scripts/build.mjs",
+      "exit": 0,
+      "elapsed": 12.21,
+      "at": "2026-12-22T19:40:38+08:00",
+      "log": "9c4c5f014081c1b7c2d8959d47d9621b6bdddcbd9c43c9d1291315e9bda89e7a"
+    },
+    "preflight": {
+      "command": "node --test --test-reporter=tap --test-concurrency=3 tests/desktop-picker-lifecycle.test.ts tests/trusted-raycast-kaomoji-runtime.test.ts tests/user-raycast-window-child.test.ts tests/user-raycast-selection-helper.test.ts tests/user-raycast-helper-modes.test.ts tests/historical-runner.test.ts tests/tocktutor-main-display-proof.test.ts tests/tui.test.ts tests/tocktutor-graph-capture-handoff.test.ts",
+      "exit": 0,
+      "elapsed": 13.73,
+      "at": "2026-12-22T19:40:51+08:00",
+      "log": "d841cc86fd17a57e9a607f31d36794bf0882ed8924c57180eea6e8489aebaac8",
+      "tests": 96,
+      "pass": 95,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0
+    },
+    "focus": {
+      "command": "node --test --test-reporter=tap tests/launcher-settings-interactions.test.ts tests/user-raycast-clipboard-quit.test.ts tests/launcher-integration.test.ts tests/launcher-lifecycle.test.ts tests/launcher-renderer-build.test.ts tests/launcher-settings-drafts.test.ts tests/launcher-workflow-settings.test.ts tests/launcher-renderer-contract.test.ts tests/launcher-file-search.test.ts tests/launcher-file-search-tool.test.ts tests/launcher-core-search.test.ts tests/launcher-local-extensions.test.ts tests/launcher-calculator-caption.test.ts tests/launcher-favorite-order-renderer.test.ts tests/launcher-refresh-now-renderer.test.ts tests/launcher-result-images-renderer.test.ts tests/launcher-window-controller.test.ts tests/launcher-settings-contract.test.ts tests/launcher-window-ipc.test.ts",
+      "exit": 0,
+      "elapsed": 3.05,
+      "at": "2026-12-22T19:41:05+08:00",
+      "log": "4e8d5aea968d0c5fdf59f42bdf9c6ad2b9df52b2bbdc59c2f6a3e74a4db1c76e",
+      "tests": 231,
+      "pass": 231,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "ci": {
+      "command": "node scripts/ci-root-tests.mjs",
+      "exit": 0,
+      "elapsed": 595.85,
+      "at": "2026-12-22T19:51:42+08:00",
+      "log": "27e1756e3d51625add545e31f614ad47f963a1132e80b007c1bca6c2f79fb2fc",
+      "tests": 7950,
+      "pass": 7901,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 49,
+      "todo": 0
+    }
+  },
+  "changes": {
+    "scripts/launcher-packaged-smoke.mjs": "ddc70d7e9c533a3fa164df119eadf3320d9f94c333c691aa54e1818e110391d0",
+    "tests/launcher-packaged.test.ts": "70f288bd4ef0e0fede2628fae8e4ad315fc2e586cc5433f3f5d92d3449810729",
+    "scripts/launcher-packaged-smoke.d.mts": "dd6f4968507cbad5e8ee74aa102e363e57c19e5f995047160cc8066a685ddd3b"
+  },
+  "comparison": {
+    "source": "88786886de4775c2ed7380acf109f2aa9dd495a9",
+    "initialTimeout": "7a356edd24d9391b8afe3bfc94b35d4324217f4adfa0bcaa963e264bf562c688",
+    "failedInstallationRemoved": true,
+    "controlObservedMs": 95,
+    "controlImage": "e1274daec222a76a45e2a04cef7a596d5d576b5f999d0d0fb3c46ca661485dcc",
+    "controlRemoved": true
+  },
+  "installed": {
+    "reportSha256": "2f76ea57dd4627cc1a5bbbb18fcd3c311f12b304387a9458ab3c326146492ca2",
+    "signature": "adhoc",
+    "source": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+    "architecture": "arm64",
+    "appVersion": "0.1.14",
+    "verificationAt": "2026-12-22T20:07:09+08:00",
+    "installationSeconds": 768.24,
+    "packageManifest": "7622b2fa87dac3ae7ad3be3acfb56406547383cd2606cfd00fc437537ab7624e",
+    "assetCount": 66,
+    "noticesVerified": true,
+    "searchId": "ueli-local:Base64Conversion",
+    "settings": {
+      "restored": 0.5,
+      "changed": 0.6
+    },
+    "reinstallReady": true,
+    "rollbackRecovered": true,
+    "shortcutDelivered": true,
+    "appCount": 1,
+    "archive": "cbd0016e334b0bb27cf552cd27ee1e692b1dba0c2c0c635aaf303e19f19c739f",
+    "cleanup": {
+      "processTreesGone": true,
+      "smokeRootRemoved": true,
+      "temporaryInstallRemoved": true
+    },
+    "matrix": {
+      "head": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "old": "2b940000fbb506518c98934fecd8a3e1dceb3fe0",
+      "changed": [
+        "scripts/launcher-electron-smoke.mjs",
+        "scripts/launcher-packaged-smoke.d.mts",
+        "scripts/launcher-packaged-smoke.mjs",
+        "src/launcher-contract.ts",
+        "src/launcher-file-search.ts",
+        "src/launcher-i18n.ts",
+        "src/launcher-settings-draft-boundary.tsx",
+        "src/launcher-window-contract.ts",
+        "src/launcher.ts",
+        "src/main.ts"
+      ],
+      "reportSha256": "2f76ea57dd4627cc1a5bbbb18fcd3c311f12b304387a9458ab3c326146492ca2",
+      "pass": [
+        "macOS:artifact-build",
+        "macOS:identity-and-resources",
+        "macOS:notices-and-bounded-vendor-scan",
+        "macOS:ad-hoc-signature",
+        "macOS:security-and-workbench",
+        "macOS:launcher-action",
+        "macOS:settings-session-compatibility",
+        "macOS:reinstall-settings",
+        "macOS:rollback",
+        "macOS:provider-catalog",
+        "macOS:permissions-and-cleanup",
+        "macOS:shortcut-second-instance"
+      ],
+      "required": [
+        "Windows:portable-archive-install",
+        "Windows:identity-resources-notices",
+        "Windows:security-action-settings",
+        "Windows:notices-and-bounded-vendor-scan",
+        "Windows:control-panel-terminal-elevation",
+        "Windows:reinstall-rollback-cleanup",
+        "Windows:shortcut-second-instance-permissions",
+        "Linux:deb-install",
+        "Linux:appimage-install",
+        "Linux:identity-resources-notices",
+        "Linux:notices-and-bounded-vendor-scan",
+        "Linux:security-action-settings",
+        "Linux:file-search-custom-browser",
+        "Linux:reinstall-rollback-cleanup",
+        "Linux:shortcut-second-instance-permissions"
+      ],
+      "negative": [
+        "second-instance",
+        "process-count",
+        "missing-asset",
+        "missing-cleanup",
+        "revision"
+      ]
+    }
+  },
+  "commands": {
+    "source": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+    "inventory": ".beads/reports/2026-12-21-raycast-acceptance-review/review.json",
+    "inventoryDigest": "5c7366ce4b118f83025502cc2f855b1a39a0612f645d8cfab9808e5b0cf90f74",
+    "archive": "cbd0016e334b0bb27cf552cd27ee1e692b1dba0c2c0c635aaf303e19f19c739f",
+    "buildFiles": 208,
+    "signature": "ad hoc",
+    "platform": "macOS arm64",
+    "checks": {
+      "C01": {
+        "namespace": "bundled",
+        "command": "can-i-use/index",
+        "digest": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "results": {
+          "observations": [
+            "details",
+            "warm",
+            "restart"
+          ],
+          "childDigest": "9a596901651ed70856c25a1fc5ec803efbaf2a42299fa99282ba85c18fd541f9",
+          "verified": "14 browser rows, browser launch refused, preferences persisted",
+          "image": "packaged-bundled-can-i-use.png"
+        }
+      },
+      "C02": {
+        "namespace": "bundled",
+        "command": "google-translate/translate",
+        "digest": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+        "results": {
+          "observations": [
+            "cold",
+            "warm",
+            "restart"
+          ],
+          "childDigest": "5c562cdb0b882aa0825b365df828ec56ed5efcb87c81a8d443796117960924ec",
+          "verified": "French language set persisted after restart",
+          "image": "packaged-bundled-google-translate.png"
+        }
+      },
+      "C03": {
+        "namespace": "bundled",
+        "command": "kaomoji-search/index",
+        "digest": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "results": {
+          "observations": [
+            "cold",
+            "warm"
+          ],
+          "childDigest": "a8adfbf97fffbd5d6fc808cc49a38c50d53f86f311c969f7e5d64c38356667ee",
+          "verified": "Clipboard copy refused, disabled command returned to setup on restart",
+          "image": "packaged-bundled-kaomoji.png"
+        }
+      },
+      "C04": {
+        "namespace": "reviewed",
+        "command": "google-chrome/search-tab",
+        "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+        "results": {
+          "projection": "Fixture Tab",
+          "action": {
+            "label": "Create Quicklink",
+            "response": "Error: Raycast Action.CreateQuicklink is unavailable in TockTeam; this Raycast-only service is not supported."
+          },
+          "images": [
+            "reviewed-google-chrome.png",
+            "action-google-chrome.png"
+          ],
+          "controls": [
+            {
+              "kind": "process",
+              "method": "execSync",
+              "fixture": true
+            },
+            {
+              "kind": "process",
+              "method": "execFile",
+              "fixture": true
+            },
+            {
+              "kind": "process",
+              "method": "execFile",
+              "fixture": true
+            },
+            {
+              "kind": "network",
+              "method": "fetch",
+              "fixture": false
+            }
+          ]
+        }
+      },
+      "C05": {
+        "namespace": "reviewed",
+        "command": "google-translate/translate",
+        "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+        "results": {
+          "projection": "你好",
+          "action": {
+            "label": "Copy Translation",
+            "response": "Error: Copy is unavailable for this owner"
+          },
+          "images": [
+            "reviewed-google-translate.png",
+            "action-google-translate.png"
+          ],
+          "controls": [
+            {
+              "kind": "network",
+              "method": "undici.dispatch",
+              "fixture": true
+            },
+            {
+              "kind": "network",
+              "method": "undici.dispatch",
+              "fixture": true
+            },
+            {
+              "kind": "network",
+              "method": "undici.dispatch",
+              "fixture": true
+            },
+            {
+              "kind": "network",
+              "method": "undici.dispatch",
+              "fixture": true
+            }
+          ]
+        }
+      },
+      "C06": {
+        "namespace": "reviewed",
+        "command": "kill-process/index",
+        "digest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+        "results": {
+          "projection": "FixtureProcess",
+          "action": {
+            "label": "Reload",
+            "original": 1,
+            "updated": 2,
+            "projection": "FixtureProcess"
+          },
+          "images": [
+            "reviewed-kill-process.png",
+            "action-kill-process.png"
+          ],
+          "controls": [
+            {
+              "kind": "process",
+              "method": "execFile",
+              "fixture": true
+            },
+            {
+              "kind": "process",
+              "method": "execFile",
+              "fixture": true
+            }
+          ]
+        }
+      },
+      "C07": {
+        "namespace": "reviewed",
+        "command": "visual-studio-code-recent-projects/index",
+        "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+        "results": {
+          "projection": "Fixture Project",
+          "action": {
+            "label": "Copy Name",
+            "response": "Error: Copy is unavailable for this owner"
+          },
+          "images": [
+            "reviewed-visual-studio-code-recent-projects.png",
+            "action-visual-studio-code-recent-projects.png"
+          ],
+          "controls": []
+        }
+      },
+      "C08": {
+        "namespace": "reviewed",
+        "command": "brew/services-menu",
+        "digest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+        "results": {
+          "kind": "brew-fixture-action",
+          "childFrames": [
+            "ready",
+            "patch",
+            "patch",
+            "patch",
+            "hud-presentation",
+            "patch",
+            "hud-presentation",
+            "outcome"
+          ],
+          "starts": 1,
+          "menuClosed": true,
+          "request": "hud-presentation",
+          "refusal": "HUD is unavailable for this owner"
+        }
+      },
+      "C09": {
+        "namespace": "reviewed",
+        "command": "color-picker/pick-color",
+        "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+        "results": {
+          "kind": "window-close-refused",
+          "childFrames": [
+            "ready",
+            "window-close",
+            "outcome",
+            "window-result-ack"
+          ],
+          "request": "window-close",
+          "refusal": "Window closing is unavailable or no longer current"
+        }
+      },
+      "C10": {
+        "namespace": "reviewed",
+        "command": "google-chrome/new-window",
+        "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+        "results": {
+          "kind": "window-close-refused",
+          "childFrames": [
+            "ready",
+            "window-close",
+            "hud-presentation",
+            "window-result-ack",
+            "outcome"
+          ],
+          "request": "window-close",
+          "refusal": "Window closing is unavailable or no longer current"
+        }
+      },
+      "C11": {
+        "namespace": "reviewed",
+        "command": "google-translate/instant-translate-copy",
+        "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+        "results": {
+          "kind": "selection-refused",
+          "childFrames": [
+            "ready",
+            "selection-read",
+            "hud-presentation",
+            "hud-presentation",
+            "outcome"
+          ],
+          "request": "selection-read",
+          "refusal": "Selection is unavailable for this owner"
+        }
+      },
+      "C12": {
+        "namespace": "reviewed",
+        "command": "notion/search-page",
+        "digest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+        "results": {
+          "kind": "oauth-credentials-refused",
+          "childFrames": [
+            "oauth-credentials",
+            "error"
+          ],
+          "request": "oauth-credentials",
+          "refusal": "OAuth credentials are unavailable"
+        }
+      },
+      "C13": {
+        "namespace": "reviewed",
+        "command": "slack/search",
+        "digest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+        "results": {
+          "kind": "oauth-credentials-refused",
+          "childFrames": [
+            "oauth-credentials",
+            "error"
+          ],
+          "request": "oauth-credentials",
+          "refusal": "OAuth credentials are unavailable"
+        }
+      },
+      "C14": {
+        "namespace": "reviewed",
+        "command": "spotify-player/nowPlayingMenuBar",
+        "digest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+        "results": {
+          "kind": "oauth-credentials-refused",
+          "childFrames": [
+            "oauth-credentials",
+            "error"
+          ],
+          "request": "oauth-credentials",
+          "refusal": "OAuth credentials are unavailable"
+        }
+      },
+      "C15": {
+        "namespace": "reviewed",
+        "command": "color-picker/menu-bar",
+        "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+        "results": {
+          "kind": "saved-color-copy-refused",
+          "childFrames": [
+            "ready",
+            "native",
+            "outcome"
+          ],
+          "savedColorMatch": true,
+          "menuClosed": true,
+          "request": "native",
+          "refusal": "Copy is unavailable for this owner"
+        }
+      }
+    },
+    "groups": {
+      "views": {
+        "installation": 2,
+        "started": "2026-12-22T12:17:50.966Z",
+        "finished": "2026-12-22T12:18:53.807Z",
+        "sessions": [
+          {
+            "launchFlagsAsserted": true,
+            "finalRootSampleHasArguments": true,
+            "processesObserved": 15,
+            "processesRemaining": 0,
+            "focusCounts": [
+              0,
+              0
+            ],
+            "pageErrors": [],
+            "consoleErrors": [],
+            "shutdownConsole": [
+              "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+            ]
+          }
+        ],
+        "reportDigest": "0a2d8a09ceb8a6d06e52c81177bde0ebab28e3238600b87a5d3d00165f525042",
+        "driverDigest": "27eb422c05096915022a923cc4d77650bd26299184cf2278f6725218d5f7a6a0",
+        "packaged": {
+          "launcher.js": "fbeef82ac6c659beb151bdff1c29674fce2c462e40afc908bb10d57353559341",
+          "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+          "launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+          "main.js": "2377911d1848a261f6fb9c2408ce4f8080bbdad9ba5595f3dcfb46d3cdb4c418",
+          "launcher-preload.cjs": "934c81c70d8fa6a5663bb28492403c3fc2164d416a24f2232a648751017f6170",
+          "launcher.js.map": "acc28d91ff6cddaffeac63cbf49d6106ae1fbe68586c209c730fc1964b964e6d"
+        },
+        "playwright": [
+          {
+            "name": "playwright",
+            "version": "1.67.0-alpha-2026-12-17",
+            "sha256": "79cbf6dc4bc827679a64a9c491dcd5b8237f7eca67c9e33221a26c1285ca79da"
+          },
+          {
+            "name": "playwright-core",
+            "version": "1.67.0-alpha-2026-12-17",
+            "sha256": "f982c45a54c8e75357082173a3249f4ec0ef1cdfcdb4d3cdfbc5928b38095717"
+          }
+        ],
+        "temporaryStorage": {
+          "workspace": true,
+          "sample": true,
+          "noFollowAncestors": true,
+          "siblingReadDenied": true,
+          "siblingWriteDenied": true
+        },
+        "visibleCommands": [
+          "brew/services-menu",
+          "color-picker/menu-bar",
+          "color-picker/pick-color",
+          "google-chrome/new-window",
+          "google-chrome/search-tab",
+          "google-translate/instant-translate-copy",
+          "google-translate/translate",
+          "kill-process/index",
+          "notion/search-page",
+          "slack/search",
+          "spotify-player/nowPlayingMenuBar",
+          "visual-studio-code-recent-projects/index"
+        ]
+      },
+      "guards": {
+        "installation": 3,
+        "started": "2026-12-22T12:20:07.065Z",
+        "finished": "2026-12-22T12:21:06.351Z",
+        "sessions": [
+          {
+            "launchFlagsAsserted": true,
+            "finalRootSampleHasArguments": false,
+            "processesObserved": 25,
+            "processesRemaining": 0,
+            "focusCounts": [
+              0,
+              0
+            ],
+            "pageErrors": [],
+            "consoleErrors": [],
+            "shutdownConsole": [
+              "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+            ]
+          }
+        ],
+        "reportDigest": "64c0457f2202a2c96d024875d6083a3b10eabfe35b3c98a735afeb6b3b79b07a",
+        "driverDigest": "27eb422c05096915022a923cc4d77650bd26299184cf2278f6725218d5f7a6a0",
+        "packaged": {
+          "launcher.js": "fbeef82ac6c659beb151bdff1c29674fce2c462e40afc908bb10d57353559341",
+          "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+          "launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+          "main.js": "2377911d1848a261f6fb9c2408ce4f8080bbdad9ba5595f3dcfb46d3cdb4c418",
+          "launcher-preload.cjs": "934c81c70d8fa6a5663bb28492403c3fc2164d416a24f2232a648751017f6170",
+          "launcher.js.map": "acc28d91ff6cddaffeac63cbf49d6106ae1fbe68586c209c730fc1964b964e6d"
+        },
+        "playwright": [
+          {
+            "name": "playwright",
+            "version": "1.67.0-alpha-2026-12-17",
+            "sha256": "79cbf6dc4bc827679a64a9c491dcd5b8237f7eca67c9e33221a26c1285ca79da"
+          },
+          {
+            "name": "playwright-core",
+            "version": "1.67.0-alpha-2026-12-17",
+            "sha256": "f982c45a54c8e75357082173a3249f4ec0ef1cdfcdb4d3cdfbc5928b38095717"
+          }
+        ],
+        "temporaryStorage": {
+          "workspace": true,
+          "sample": true,
+          "noFollowAncestors": true,
+          "siblingReadDenied": true,
+          "siblingWriteDenied": true
+        }
+      },
+      "color": {
+        "installation": 4,
+        "started": "2026-12-22T12:22:20.065Z",
+        "finished": "2026-12-22T12:23:14.576Z",
+        "sessions": [
+          {
+            "launchFlagsAsserted": true,
+            "finalRootSampleHasArguments": true,
+            "processesObserved": 9,
+            "processesRemaining": 0,
+            "focusCounts": [
+              0,
+              0
+            ],
+            "pageErrors": [],
+            "consoleErrors": [],
+            "shutdownConsole": [
+              "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+            ]
+          }
+        ],
+        "reportDigest": "e5b4b1efb497cf6a74283628570051a92ddf5403fba4fd14a2f318437d77ef78",
+        "driverDigest": "27eb422c05096915022a923cc4d77650bd26299184cf2278f6725218d5f7a6a0",
+        "packaged": {
+          "launcher.js": "fbeef82ac6c659beb151bdff1c29674fce2c462e40afc908bb10d57353559341",
+          "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+          "launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+          "main.js": "2377911d1848a261f6fb9c2408ce4f8080bbdad9ba5595f3dcfb46d3cdb4c418",
+          "launcher-preload.cjs": "934c81c70d8fa6a5663bb28492403c3fc2164d416a24f2232a648751017f6170",
+          "launcher.js.map": "acc28d91ff6cddaffeac63cbf49d6106ae1fbe68586c209c730fc1964b964e6d"
+        },
+        "playwright": [
+          {
+            "name": "playwright",
+            "version": "1.67.0-alpha-2026-12-17",
+            "sha256": "79cbf6dc4bc827679a64a9c491dcd5b8237f7eca67c9e33221a26c1285ca79da"
+          },
+          {
+            "name": "playwright-core",
+            "version": "1.67.0-alpha-2026-12-17",
+            "sha256": "f982c45a54c8e75357082173a3249f4ec0ef1cdfcdb4d3cdfbc5928b38095717"
+          }
+        ],
+        "temporaryStorage": {
+          "workspace": true,
+          "sample": true,
+          "noFollowAncestors": true,
+          "siblingReadDenied": true,
+          "siblingWriteDenied": true
+        }
+      },
+      "bundled": {
+        "installation": 5,
+        "started": "2026-12-22T12:24:44.387Z",
+        "finished": "2026-12-22T12:25:52.267Z",
+        "sessions": [
+          {
+            "launchFlagsAsserted": true,
+            "finalRootSampleHasArguments": false,
+            "processesObserved": 45,
+            "processesRemaining": 0,
+            "focusCounts": [
+              0,
+              0
+            ],
+            "pageErrors": [],
+            "consoleErrors": [],
+            "shutdownConsole": [
+              "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+            ]
+          },
+          {
+            "launchFlagsAsserted": true,
+            "finalRootSampleHasArguments": true,
+            "processesObserved": 9,
+            "processesRemaining": 0,
+            "focusCounts": [
+              0,
+              0
+            ],
+            "pageErrors": [],
+            "consoleErrors": [],
+            "shutdownConsole": [
+              "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+            ]
+          }
+        ],
+        "reportDigest": "01343a3b2bb6576b2d3dd88b5723e2e3e5ef7a0317a6a99871eb08fd414cc2af",
+        "driverDigest": "866de1b499a6d37405f679e4d7160ff932b856a4d21f330d2e0814e5d54b2767",
+        "packaged": {
+          "launcher.js": "fbeef82ac6c659beb151bdff1c29674fce2c462e40afc908bb10d57353559341",
+          "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+          "launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+          "main.js": "2377911d1848a261f6fb9c2408ce4f8080bbdad9ba5595f3dcfb46d3cdb4c418",
+          "launcher-preload.cjs": "934c81c70d8fa6a5663bb28492403c3fc2164d416a24f2232a648751017f6170",
+          "launcher.js.map": "acc28d91ff6cddaffeac63cbf49d6106ae1fbe68586c209c730fc1964b964e6d"
+        },
+        "playwright": [
+          {
+            "name": "playwright",
+            "version": "1.67.0-alpha-2026-12-17",
+            "sha256": "79cbf6dc4bc827679a64a9c491dcd5b8237f7eca67c9e33221a26c1285ca79da"
+          },
+          {
+            "name": "playwright-core",
+            "version": "1.67.0-alpha-2026-12-17",
+            "sha256": "f982c45a54c8e75357082173a3249f4ec0ef1cdfcdb4d3cdfbc5928b38095717"
+          }
+        ]
+      }
+    },
+    "installations": [
+      {
+        "installation": 1,
+        "group": "bundled",
+        "success": false,
+        "retired": "2026-12-22T20:16:48+08:00",
+        "remaining": 0,
+        "temporaryCopyRemoved": true,
+        "stage": "archive check before Desktop launch",
+        "launches": 0,
+        "reason": "Previous archive pin",
+        "driverDigest": "499e47b4edbd2a355b14efa91bd0446057c983abe499c46565b192fc756deef5"
+      },
+      {
+        "installation": 2,
+        "group": "views",
+        "success": true,
+        "retired": "2026-12-22T20:19:04+08:00",
+        "remaining": 0,
+        "temporaryCopyRemoved": true
+      },
+      {
+        "installation": 3,
+        "group": "guards",
+        "success": true,
+        "retired": "2026-12-22T20:21:17+08:00",
+        "remaining": 0,
+        "temporaryCopyRemoved": true
+      },
+      {
+        "installation": 4,
+        "group": "color",
+        "success": true,
+        "retired": "2026-12-22T20:23:26+08:00",
+        "remaining": 0,
+        "temporaryCopyRemoved": true
+      },
+      {
+        "installation": 5,
+        "group": "bundled",
+        "success": true,
+        "retired": "2026-12-22T20:26:02+08:00",
+        "remaining": 0,
+        "temporaryCopyRemoved": true
+      }
+    ],
+    "screens": [
+      {
+        "file": "reviewed-google-chrome.png",
+        "sha256": "2f6c959efa7d5c27453bfb83fa4a56a93c1754bacbceb66a363385b6a0fec344",
+        "bytes": 460005,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": null,
+        "route": "dist/launcher.html",
+        "text": "TockLauncher\nSearch Tabs\nBack to Search\n\nGoogle Chrome\n\nFixture Tab\nfixture.invalid/\nOpen Tab\nReload Tab\n⌘⇧R\nOpen in Guest Window\nCopy URL\nActions⌘ K",
+        "location": "2026-12-22-launcher-commands"
+      },
+      {
+        "file": "action-google-chrome.png",
+        "sha256": "4358549edd2cfa53c09e3fb748ac0629a9b5f5efb95329d4ce30f3920a4e6e08",
+        "bytes": 473146,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": null,
+        "route": "dist/launcher.html",
+        "text": "TockLauncher\nSearch Tabs\nBack to Search\n\nGoogle Chrome\n\nError: Raycast Action.CreateQuicklink is unavailable in TockTeam; this Raycast-only service is not supported.\n\nFixture Tab\nfixture.invalid/\nOpen Tab\nReload Tab\n⌘⇧R\nOpen in Guest Window\nCopy URL\nActions⌘ K",
+        "location": "2026-12-22-launcher-commands"
+      },
+      {
+        "file": "reviewed-google-translate.png",
+        "sha256": "27d97154c5e1132621b4144c6b7f4b1a92cb65ea33f0df08fa4b8aaf0125592c",
+        "bytes": 494473,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": null,
+        "route": "dist/launcher.html",
+        "text": "TockLauncher\nTranslate\nBack to Search\n\nGoogle Translate\n\nSelection Unavailable\n\n你好\nEnglish -> Chinese (Simplified)\nCopy Translation⌘⇧C\nPaste Translation\nToggle Full Text\n⌘F\nPlay Text-To-Speech\n⌘T\nhello\nChinese (Simplified) -> English\nCopy Translation⌘⇧C\nPaste Translation\nToggle Full Text\n⌘F\nPlay Text-To-Speech\n⌘T\nGo to Previous Language Set\n⌘⌥ArrowUp\nGo to Next Language Set\n⌘⌥ArrowDown\nActions⌘ K",
+        "location": "2026-12-22-launcher-commands"
+      },
+      {
+        "file": "action-google-translate.png",
+        "sha256": "94fc27582b8f4fe56922457915e4d6537dbc5db7d585f18355bfe938c9b45a83",
+        "bytes": 506993,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": null,
+        "route": "dist/launcher.html",
+        "text": "TockLauncher\nTranslate\nBack to Search\n\nGoogle Translate\n\nError: Copy is unavailable for this owner\n\nSelection Unavailable\n\n你好\nEnglish -> Chinese (Simplified)\nCopy Translation⌘⇧C\nPaste Translation\nToggle Full Text\n⌘F\nPlay Text-To-Speech\n⌘T\nhello\nChinese (Simplified) -> English\nCopy Translation⌘⇧C\nPaste Translation\nToggle Full Text\n⌘F\nPlay Text-To-Speech\n⌘T\nGo to Previous Language Set\n⌘⌥ArrowUp\nGo to Next Language Set\n⌘⌥ArrowDown\nActions⌘ K",
+        "location": "2026-12-22-launcher-commands"
+      },
+      {
+        "file": "reviewed-kill-process.png",
+        "sha256": "1487729df1aecc9fc6282517c7db0c42a75aec54d13cf029b4a455eaf989e611",
+        "bytes": 465111,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": null,
+        "route": "dist/launcher.html",
+        "text": "TockLauncher\nKill Process\nBack to Search\n\nCPU Usage\n\nProcesses\n?\nFixtureProcess\n0.00%\n65.5 kB\nKill\nForce Kill\nKill All\n⌥Enter\nForce Kill All\n⌥⇧Enter\nActions⌘ K",
+        "location": "2026-12-22-launcher-commands"
+      },
+      {
+        "file": "action-kill-process.png",
+        "sha256": "349269a3b1703be25e31961be4442a143d468a7c6bc7a2f4167eef4222e03d79",
+        "bytes": 470726,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": null,
+        "route": "dist/launcher.html",
+        "text": "TockLauncher\nKill Process\nBack to Search\n\nAction Complete\n\nCPU Usage\n\nProcesses\n?\nFixtureProcess\n0.00%\n65.5 kB\nKill\nForce Kill\nKill All\n⌥Enter\nForce Kill All\n⌥⇧Enter\nActions⌘ K",
+        "location": "2026-12-22-launcher-commands"
+      },
+      {
+        "file": "reviewed-visual-studio-code-recent-projects.png",
+        "sha256": "a2f5f1d0d4b2e1612eda94cbe20b18c4ee9052f1cca69a5d70b03c799ebb7b8b",
+        "bytes": 444412,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": null,
+        "route": "dist/launcher.html",
+        "text": "TockLauncher\nSearch Recent Projects\nBack to Search\n\nAll Types\n\nRecent Projects\n?\nFixture Project\n~\nOpen in Code\nShow in Finder\n⌘⇧F\nOpen in Code and Close Other\n⌘⇧Enter\nOpen With\n⌘⇧O\nError\n\nFailed to fetch latest data\n\nApplication lookup is no longer current\n\nRetry\nReport Error\nDismiss\nActions⌘ K",
+        "location": "2026-12-22-launcher-commands"
+      },
+      {
+        "file": "action-visual-studio-code-recent-projects.png",
+        "sha256": "31dea216db2fc5e03702e3e97e0c8339b33d53bea5b0952a32264fc9f65e59e5",
+        "bytes": 445637,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": null,
+        "route": "dist/launcher.html",
+        "text": "TockLauncher\nSearch Recent Projects\nBack to Search\n\nError: Copy is unavailable for this owner\n\nAll Types\n\nRecent Projects\n?\nFixture Project\n~\nOpen in Code\nShow in Finder\n⌘⇧F\nOpen in Code and Close Other\n⌘⇧Enter\nOpen With\n⌘⇧O\nError\n\nFailed to fetch latest data\n\nApplication lookup is no longer current\n\nRetry\nReport Error\nDismiss\nActions⌘ K",
+        "location": "2026-12-22-launcher-commands"
+      },
+      {
+        "file": "packaged-bundled-google-translate.png",
+        "sha256": "c69c5f89daf4e0b47cbaed95e09db2a821138eb14fdd3138183f6852f89d36c4",
+        "bytes": 458853,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": null,
+        "route": "dist/launcher.html",
+        "text": "TockLauncher\nText to Translate\nManage language sets...\nAuto-Detect -> English, English\nAuto-Detect -> French\nCurrent Language Set\n\nLanguage set was saved!: Auto-Detect -> French\n\nNo Results\n\nActions\nTranslate\nActions\n⌘\nK",
+        "location": "here"
+      },
+      {
+        "file": "packaged-bundled-kaomoji.png",
+        "sha256": "bfa2482dadc91e63bed09799444faed01ece4250166f1f2b49dbaba760cd6fb1",
+        "bytes": 461069,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": null,
+        "route": "dist/launcher.html",
+        "text": "TockLauncher\nSearch Kaomoji\n\nResults\n1\n\n( ͜。 ͡ʖ ͜。)\n\nUpside Down Lenny\nActions\n\nError: Clipboard Copy is disabled in the bounded visual proof\n\nSearch Kaomoji\nPaste in Active App\n↵\nActions\n⌘\nK",
+        "location": "here"
+      },
+      {
+        "file": "packaged-bundled-can-i-use.png",
+        "sha256": "c7e6421d18b82268f3facc2e2160a69c4e97afb14463f73453241286ff8ace3f",
+        "bytes": 707743,
+        "pixels": [
+          3024,
+          1898
+        ],
+        "geometry": [
+          1512,
+          949,
+          2
+        ],
+        "mode": "dark",
+        "skin": null,
+        "route": "dist/launcher.html",
+        "text": "TockLauncher\nNode.textContent\n‹ Back\n\nShowing 14 of 14 browsers.\n\nEdge\n\nSupported since version 12 (Released July 29, 2015)\nActions\n\nFirefox\n\nSupported since version 2 (Released October 24, 2006)\nActions\n\nChrome\n\nSupported since version 4 (Released January 25, 2010)\nActions\n\nSafari\n\nSupported since version 3.2 (Released November 13, 2008)\nActions\n\nOpera\n\nSupported since version 9.5\nActions\n\nSafari on iOS\n\nSupported since version 4\nActions\n\nAndroid Browser\n\nSupported since version 2.3 (Released December 6, 2010)\nActions\n\nOpera Mobile\n\nSupported since version 10 (Released October 15, 2010)\nActions\n\nChrome for Android\n\nSupported since version 143 (Released December 2, 2025)\nActions\n\nFirefox for Android\n\nSupported since version 146 (Released December 9, 2025)\nActions\n\nUC Browser for Android\n\nSupported since version 15.5 (Released March 11, 2024)\nActions\n\nSamsung Internet\n\nSupported since version 4 (Released April 19, 2016)\nActions\n\nQQ Browser\n\nSupported since version 14.9 (Released March 13, 2024)\nActions\n\nKaiOS Browser\n\nSupported since version 2.5 (Released June 1, 2018)\nActions\nCan I Use\nOpen in Browser\n↵\nActions\n⌘\nK\nPreferences",
+        "location": "2026-12-22-launcher-commands"
+      }
+    ]
+  },
+  "photosChanged": [
+    "packaged-bundled-google-translate.png",
+    "packaged-bundled-kaomoji.png"
+  ],
+  "outcomesChanged": []
+}
