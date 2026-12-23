@@ -30,6 +30,13 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
           submodules: recursive
+        # Resolve the two unavailable URLs only during checkout. Git still uses the pinned commits.
+        env: &submoduleMirrors
+          GIT_CONFIG_COUNT: '2'
+          GIT_CONFIG_KEY_0: url.https://github.com/Ebony-Vinyl/dsh-TUI.git.insteadOf
+          GIT_CONFIG_VALUE_0: https://github.com/ccch1mneyyy/dsh-TUI.git
+          GIT_CONFIG_KEY_1: url.https://github.com/Nagi-ovo/dsh-auth.git.insteadOf
+          GIT_CONFIG_VALUE_1: https://github.com/ccch1mneyyy/dsh-auth.git
 
       - name: Set up pnpm
         uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
@@ -81,6 +88,7 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
           submodules: recursive
+        env: *submoduleMirrors
 
       - name: Set up pnpm
         uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
@@ -187,6 +195,7 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
           submodules: recursive
+        env: *submoduleMirrors
 
       - name: Set up pnpm
         uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4

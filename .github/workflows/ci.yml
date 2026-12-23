@@ -45,6 +45,13 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
           submodules: recursive
+        # Resolve the two unavailable URLs only during checkout. Git still uses the pinned commits.
+        env: &submoduleMirrors
+          GIT_CONFIG_COUNT: '2'
+          GIT_CONFIG_KEY_0: url.https://github.com/Ebony-Vinyl/dsh-TUI.git.insteadOf
+          GIT_CONFIG_VALUE_0: https://github.com/ccch1mneyyy/dsh-TUI.git
+          GIT_CONFIG_KEY_1: url.https://github.com/Nagi-ovo/dsh-auth.git.insteadOf
+          GIT_CONFIG_VALUE_1: https://github.com/ccch1mneyyy/dsh-auth.git
 
       - name: Set up pnpm
         uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
@@ -127,6 +134,7 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
           submodules: recursive
+        env: *submoduleMirrors
 
       - name: Reclaim Disposable Runner Disk
         run: |
@@ -136,6 +144,19 @@ jobs:
 
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@b67ad2f0e8376a0bc947db191e4484285b6f5b56
+
+      - name: Seed the Fixed-Output Nix Sources From the Pinned Submodules
+        shell: bash
+        run: |
+          # Reuse the checked-out commits. The existing Nix hashes still determine which sources can be used.
+          staging=$(mktemp -d)
+          trap 'rm -rf "$staging"' EXIT
+          for module in upstream/dsh-TUI upstream/dsh-TUI/dsh-auth; do
+            source="$staging/$(basename "$module")/source"
+            mkdir -p "$source"
+            git -C "$module" archive --format=tar HEAD | tar -xf - -C "$source"
+            nix-store --add-fixed --recursive sha256 "$source"
+          done
 
       - name: Evaluate the flake
         run: nix flake check --no-build
@@ -173,6 +194,7 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
           submodules: recursive
+        env: *submoduleMirrors
 
       - name: Set up pnpm
         uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4

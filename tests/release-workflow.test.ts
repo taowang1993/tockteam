@@ -24,6 +24,44 @@ test('runtime CI verifies the nested TockTutor workspace before staging', () => 
   assert.ok(workflow.indexOf('pnpm run build:tocktutor') < workflow.indexOf('pnpm run stage:dsh'))
 })
 
+test('CI and installed checks redirect only the two unavailable submodules during recursive checkout', () => {
+  for (const name of ['ci.yml', 'tocklauncher-installed.yml']) {
+    const workflow = readFileSync(join(root, '.github', 'workflows', name), 'utf8').replace(/\r\n?/gu, '\n')
+    const steps = workflow.split(/^      - name: /mu).slice(1).filter(step => step.includes('uses: actions/checkout@'))
+    assert.equal(steps.length, 3, name)
+    for (const [index, step] of steps.entries()) {
+      assert.match(step, /submodules: recursive/u)
+      assert.ok(step.includes(index === 0 ? 'env: &submoduleMirrors' : 'env: *submoduleMirrors'), name)
+    }
+    const entries = [...workflow.matchAll(/^          (GIT_CONFIG_\w+): (.+)$/gmu)]
+    assert.equal(entries.length, 5)
+    const env = Object.fromEntries(entries.map(([, key, value]) => [key!, value!.replaceAll("'", '')]))
+    for (const [path, target] of [
+      ['ccch1mneyyy/dsh-TUI', 'Ebony-Vinyl/dsh-TUI'],
+      ['ccch1mneyyy/dsh-auth', 'Nagi-ovo/dsh-auth'],
+      ['ccch1mneyyy/other', 'ccch1mneyyy/other'],
+      ['T-Auto/dsh-ecosystem-spec', 'T-Auto/dsh-ecosystem-spec'],
+    ]) {
+      // --get-url resolves Git's URL rules without any network access.
+      const git = spawnSync('git', ['ls-remote', '--get-url', 'https://github.com/' + path + '.git'], {
+        env: { ...process.env, ...env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: process.platform === 'win32' ? 'NUL' : '/dev/null' },
+        encoding: 'utf8',
+      })
+      assert.equal(git.status, 0, git.stderr)
+      assert.equal(git.stdout.trim(), 'https://github.com/' + target + '.git')
+    }
+  }
+})
+
+test('Nix CI uses the checked-out source archives before building fixed-output packages', () => {
+  const workflow = readFileSync(join(root, '.github/workflows/ci.yml'), 'utf8')
+  const nix = workflow.slice(workflow.indexOf('  nix:'), workflow.indexOf('  runtime:'))
+  const prepare = nix.slice(nix.indexOf('      - name: Install Nix'), nix.indexOf('nix build '))
+  assert.match(prepare, /for module in upstream\/dsh-TUI upstream\/dsh-TUI\/dsh-auth; do/u)
+  assert.match(prepare, /git -C "\$module" archive --format=tar HEAD/u)
+  assert.match(prepare, /nix-store --add-fixed --recursive sha256 "\$source"/u)
+})
+
 test('Linux CI evaluates and builds every canonical and compatibility Nix output', () => {
   const workflow = readFileSync(join(root, '.github', 'workflows', 'ci.yml'), 'utf8')
   const nix = workflow.slice(workflow.indexOf('  nix:'), workflow.indexOf('  runtime:'))
