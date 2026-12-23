@@ -1,0 +1,1422 @@
+{
+  "source": "eb3ea16fc4a3649e12b2eb5e50dfb53d5ae8a1fc",
+  "previous": "0dc6195ff4402c2752e1ed831d82c0f021b15d7c",
+  "adapter": {
+    "tests/trusted-raycast-translate-network.test.ts": "1d1a2f3aadea44f5d8e9d8442396c5e233b72adc8b22c7eb577eb6a066c53abf",
+    "tests/trusted-raycast-translate-collections.test.ts": "0b296007050968b6fa94d68544dbe413758fdcd7e486553cc7ee173e972ec497",
+    "src/trusted-raycast-translate-network.ts": "7bc933a872ce4eb819c2a23988e6c3865663ec1f132a93d5e2c43f97169d8a55"
+  },
+  "workflow": {
+    "tests/release-workflow.test.ts": "1f412a07d66ad516490ea5ac52be0a70bdefe6db178f898fa5a7923fc698ae9d",
+    ".github/workflows/ci.yml": "374d65a7c6d97efd55c7cae47d7bded7ec369dfae3ea36c506d935cf7a0d07a9",
+    ".github/workflows/tocklauncher-installed.yml": "7b3c42eb342c8bfef30f6fbb4581b84913e1e7c32011d6a3620502e580bfd810"
+  },
+  "pins": [
+    {
+      "name": "dsh-TUI",
+      "owner": "Ebony-Vinyl",
+      "relative": "upstream/dsh-TUI",
+      "sha": "8f1444a2627fab01682e679a0e44de8989b66f77",
+      "tree": "189db21548112bbd99d22b79ea0d0496bdfc09a9",
+      "sri": "sha256-uGCwkBgZojLuLcDCuESiPpgIG9ZA0kbSUqJmALsnl7M=",
+      "files": 761,
+      "gitlinks": 3,
+      "fileBytes": 13699456,
+      "archiveSha256": "8be8da478732729bd4bc0fabd4493d7bfa41559b78b1ca5d11d27f70eaf3e70f",
+      "nixHashVerified": true
+    },
+    {
+      "name": "dsh-auth",
+      "owner": "Nagi-ovo",
+      "relative": "upstream/dsh-TUI/dsh-auth",
+      "sha": "94fdf81e775e8d884af4dfb64a94b617c3751936",
+      "tree": "93ad64f9c017aa3651e80afe3d5613c93fbb7a44",
+      "sri": "sha256-gSkDJnjm4N2qOqnEstDU12S4D9FvomrxB9UVwlFN2M4=",
+      "files": 18,
+      "gitlinks": 0,
+      "fileBytes": 139283,
+      "archiveSha256": "dc1beb3b0c50d1d7ae1b9bde3cbbd79fb6a7e3a4905f1b4810ddf4c589a1d735",
+      "nixHashVerified": true
+    }
+  ],
+  "tests": {
+    "workflows": {
+      "tests": 62,
+      "pass": 62,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "args": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/release-workflow.test.ts",
+        "tests/launcher-installed.test.ts",
+        "tests/installed-baseline-run.test.mjs",
+        "tests/nix-collect-deps.test.ts"
+      ],
+      "log": "260c162dcf4c2ce84ad68659094fff96e259ac18113b9f19c07a018620924e62"
+    },
+    "adapter": {
+      "tests": 74,
+      "pass": 71,
+      "fail": 0,
+      "skipped": 3,
+      "cancelled": 0,
+      "args": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/trusted-raycast-translate-network.test.ts",
+        "tests/trusted-raycast-translate-collections.test.ts",
+        "tests/trusted-raycast-tracer-failure.test.ts",
+        "tests/trusted-raycast-native-effects.test.ts",
+        "tests/trusted-raycast-manager.test.ts",
+        "tests/trusted-raycast-artifact-admission.test.ts",
+        "tests/trusted-raycast-renderer.test.ts"
+      ],
+      "log": "bc605ff38dd8f7caa678102a4f04b7ffa64697f0c7624948ff576ff664cfa02a"
+    },
+    "full": {
+      "tests": 7956,
+      "pass": 7908,
+      "fail": 0,
+      "skipped": 48,
+      "cancelled": 0,
+      "args": [
+        "node",
+        "scripts/ci-root-tests.mjs"
+      ],
+      "log": "0b0f146185d2fc78ea5a5a504456e91ed7c1424ec5b5eb0bdb728d8136ef2bc8",
+      "files": 1109
+    },
+    "updated": {
+      "tests": 7956,
+      "pass": 7908,
+      "fail": 0,
+      "skipped": 48,
+      "cancelled": 0,
+      "args": [
+        "node",
+        "scripts/ci-root-tests.mjs"
+      ],
+      "log": "44ac4a6e635186769525262d74192995861cc4d944d5b2c792e5feacaf642be4",
+      "scheduled": 1088
+    },
+    "relays": {
+      "tests": 40,
+      "pass": 40,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "args": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/user-raycast-window-custody.test.ts",
+        "tests/user-raycast-action-submenu.test.ts",
+        "tests/user-raycast-toast-dismiss-runtime.test.ts",
+        "tests/user-raycast-menu-api.test.ts"
+      ],
+      "log": "8fc3613084f69de00456bd76229b4561ab5b554a2006c6523dd2ac097f6eae29"
+    }
+  },
+  "offline": "64ff24a068d11ea7efc319e28031d3c6e4bd7b7f0905b13f0cdc49b860e4d5bc",
+  "timings": [
+    {
+      "ms": 5682.99,
+      "passed": true,
+      "log": "8a8d7aa58dca6f62fc93f7173f83c72f5037fd9e40afcd30bab39f28bbd8d7f7"
+    },
+    {
+      "ms": 9034.95,
+      "passed": true,
+      "log": "8ad55cd88d68f810275f715dc94ae5dddb7deb3204d4f1413d84be297cdfb46b"
+    }
+  ],
+  "location": {
+    "normal": {
+      "ms": {
+        "n": 56,
+        "median": 363.5,
+        "p95": 626.77,
+        "maximum": 630.52
+      },
+      "ps": {
+        "n": 174,
+        "median": 16.48,
+        "p95": 18.39,
+        "maximum": 36.62
+      },
+      "tar": {
+        "n": 48,
+        "median": 64.31,
+        "p95": 68.24,
+        "maximum": 74.75
+      }
+    },
+    "noindex": {
+      "ms": {
+        "n": 56,
+        "median": 364.36,
+        "p95": 619.98,
+        "maximum": 620.84
+      },
+      "ps": {
+        "n": 174,
+        "median": 16.59,
+        "p95": 18.07,
+        "maximum": 36.18
+      },
+      "tar": {
+        "n": 48,
+        "median": 64.17,
+        "p95": 68.05,
+        "maximum": 70.22
+      }
+    }
+  },
+  "transfer": [
+    [
+      "identity",
+      28,
+      "200 1131412 2.107333 25.007783 "
+    ],
+    [
+      "gzip",
+      0,
+      "200 292524 0.735700 3.147575 gzip"
+    ],
+    [
+      "br",
+      28,
+      "200 3058265 0.728322 25.005487 "
+    ]
+  ],
+  "staging": {
+    "root": {
+      "manifest": "8fc9619f8dcfabb5ebeae0ac1343efab79deb7e6327e288be8fa8b2415610f63",
+      "artifacts": {
+        "dist": {
+          "paths": 225,
+          "bytes": 67399150,
+          "sha256": "08bd0d5c398103dc6495a505bbdaaf48884bb322fb2698525a0f8ddf04127409",
+          "file": 208,
+          "dir": 17
+        },
+        ".stage/dsh-runtime": {
+          "paths": 253624,
+          "bytes": 2185998910,
+          "sha256": "0b342378dc4a2cbf3b8a29b525308ad602fa0d7ab7a2e422f9f93424dd77b119",
+          "file": 202840,
+          "dir": 35519,
+          "link": 15265
+        },
+        ".stage/node-runtime": {
+          "paths": 6447,
+          "bytes": 215623445,
+          "sha256": "c2e1533743ea576e612eaef872af882d50762d2bf257f8db6fbb98cbda1e4413",
+          "file": 5250,
+          "dir": 1193,
+          "link": 4
+        }
+      },
+      "paths": 260296,
+      "relocated": {
+        "shims": 251,
+        "references": 1506,
+        "syntax": true,
+        "rootAbsent": true,
+        "yaml": "4.3.2",
+        "dsh": "0.1.2-rc.1",
+        "metadataAbsent": true
+      },
+      "files": "14116a506c8021978bbd490cf4579aa19af7e4e1d933210ec57713b544b2c3fe",
+      "signed": "3046095c912bbf767a179cccedb37f2cfb904650b09352a9352da60437ef9012",
+      "old": {
+        "ms": 16457.57,
+        "passed": false,
+        "log": "49b268a049de093cb9755894f70d8785bebc147bf8b9bcb01363bc234b270d0e"
+      },
+      "fixed": {
+        "ms": 5691.23,
+        "passed": true,
+        "log": "fad88008a52f921ccd9a1a1e50273ba6e26836ecf3672a06b8a84ae1050c3914"
+      }
+    },
+    "tutor": {
+      "manifest": "b913375c986cace36adbb99faf1f2169623421a2fc2fe827ad6f18a49d070af5",
+      "artifacts": {
+        "dist": {
+          "paths": 225,
+          "bytes": 67463981,
+          "sha256": "fa3edfdfd9748ec464134e4b38cb4f4b5a351757ad993f7d637d37b1c5a0cca4",
+          "file": 208,
+          "dir": 17
+        },
+        ".stage/dsh-runtime": {
+          "paths": 249827,
+          "bytes": 2122039256,
+          "sha256": "ac279b8f7a540aa106a73b65880526e3a90e8165ed597889cb92982fbe9693f2",
+          "file": 199109,
+          "dir": 35472,
+          "link": 15246
+        },
+        ".stage/node-runtime": {
+          "paths": 6447,
+          "bytes": 215623445,
+          "sha256": "c2e1533743ea576e612eaef872af882d50762d2bf257f8db6fbb98cbda1e4413",
+          "file": 5250,
+          "dir": 1193,
+          "link": 4
+        }
+      },
+      "paths": 256499,
+      "relocated": {
+        "shims": 251,
+        "references": 1506,
+        "syntax": true,
+        "rootAbsent": true,
+        "yaml": "4.3.2",
+        "dsh": "0.1.2-rc.1",
+        "metadataAbsent": true
+      },
+      "files": "6d2d4b78ecde785bf648de672ca16737b07bd692bf5dd0bc7f78b6aed6bf5873",
+      "signed": "3046095c912bbf767a179cccedb37f2cfb904650b09352a9352da60437ef9012",
+      "old": {
+        "ms": 16457.98,
+        "passed": false,
+        "log": "0dca7c6f937169d02c61d22b037227eedc66c4254e971156cb8d3b1a97b4bdad"
+      },
+      "fixed": {
+        "ms": 6153.09,
+        "passed": true,
+        "log": "4979b15c26ee5a540741e54790e5ee461fa5848e8be362568cdbbf574ae3b35b"
+      }
+    }
+  },
+  "localAsar": "887612e52f9cb930b58bc6436599b3a7dc9d735d2a4fb8db642bd2735ac742f9",
+  "translate": {
+    "artifactSha256": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+    "childSha256": "fcdbf59f38e073ddadfbfb9e79bbe5f4361c14e47378dcefefb0ea24f45f8f4d",
+    "command": "translate",
+    "extensionId": "google-translate",
+    "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+    "react": "19.0.0",
+    "reconciler": "0.31.0",
+    "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+    "metadataSha256": "af1007a5a5c5482899278bdb16e644d2302b143cea5de34d5589216da41ea0d4"
+  },
+  "inventory": {
+    "entries": 696,
+    "files": 696,
+    "listSha256": "efa0026c21c94ddad8719028d976d637e51c312c18fdf1b2eb454f8bccf38848"
+  },
+  "commands": {
+    "readiness-C04": {
+      "ready": true,
+      "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "providerRequired": false,
+      "actionCount": 0,
+      "journalCount": 1
+    },
+    "readiness-C05": {
+      "ready": true,
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "providerRequired": false,
+      "actionCount": 0,
+      "journalCount": 1
+    },
+    "readiness-C06": {
+      "ready": true,
+      "digest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+      "providerRequired": false,
+      "actionCount": 0,
+      "journalCount": 1
+    },
+    "readiness-C07": {
+      "ready": true,
+      "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+      "providerRequired": false,
+      "actionCount": 0,
+      "journalCount": 1
+    },
+    "readiness-C08": {
+      "ready": true,
+      "digest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+      "providerRequired": false,
+      "actionCount": 0,
+      "journalCount": 1
+    },
+    "readiness-C09": {
+      "ready": true,
+      "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "providerRequired": false,
+      "actionCount": 0,
+      "journalCount": 1
+    },
+    "readiness-C10": {
+      "ready": true,
+      "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "providerRequired": false,
+      "actionCount": 0,
+      "journalCount": 1
+    },
+    "readiness-C11": {
+      "ready": true,
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "providerRequired": false,
+      "actionCount": 0,
+      "journalCount": 1
+    },
+    "readiness-C12": {
+      "ready": false,
+      "digest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+      "providerRequired": true,
+      "actionCount": 0,
+      "journalCount": 1
+    },
+    "readiness-C13": {
+      "ready": false,
+      "digest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+      "providerRequired": true,
+      "actionCount": 0,
+      "journalCount": 1
+    },
+    "readiness-C14": {
+      "ready": false,
+      "digest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+      "providerRequired": true,
+      "actionCount": 0,
+      "journalCount": 1
+    },
+    "readiness-C15": {
+      "ready": true,
+      "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "providerRequired": false,
+      "actionCount": 0,
+      "journalCount": 1
+    },
+    "local-C04": {
+      "ready": true,
+      "digest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+      "providerRequired": false,
+      "actionCount": 2,
+      "journalCount": 1
+    },
+    "local-C08": {
+      "ready": true,
+      "digest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+      "providerRequired": false,
+      "actionCount": 1,
+      "journalCount": 1
+    },
+    "local-C06": {
+      "ready": true,
+      "digest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+      "providerRequired": false,
+      "actionCount": 1,
+      "journalCount": 1
+    },
+    "local-C07": {
+      "ready": true,
+      "digest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+      "providerRequired": false,
+      "actionCount": 2,
+      "journalCount": 1
+    },
+    "translate-C11": {
+      "ready": true,
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "providerRequired": false,
+      "actionCount": 0,
+      "journalCount": 1
+    },
+    "translate-C05": {
+      "ready": true,
+      "digest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+      "providerRequired": false,
+      "actionCount": 0,
+      "journalCount": 1
+    },
+    "menu-C09": {
+      "ready": true,
+      "digest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+      "providerRequired": false,
+      "actionCount": 0,
+      "journalCount": 2
+    }
+  },
+  "desktopOnPrevious": {
+    "attempts": 0,
+    "guards": 5,
+    "counts": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      3
+    ],
+    "forbidden": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "focus": 0,
+    "roots": 3,
+    "homeRetired": true
+  },
+  "installedSource": "c4023db5039917174ed3da22e67e7ec4f1af5cb0",
+  "releaseApproved": false,
+  "publication": {
+    "installedArtifact": false,
+    "signed": false,
+    "notarized": false,
+    "publicDistribution": false
+  },
+  "testChanges": {
+    "tests/fixtures/user-raycast-command-relay.ts": "382bf5e325591ebde4373716f468ac6a0b25a57b5e0da02e7debfe8924fd5cce",
+    "tests/user-raycast-window-custody.test.ts": "43d60149d826a1000df27dccb43c957bc79fada67567b02768467524c0f4ffbe",
+    "tests/user-raycast-action-submenu.test.ts": "7c8a5517aeb48ca5e4c5791b67862b462641c0e1c0f9d2f0ed0418473229c8f7",
+    "tests/user-raycast-toast-dismiss-runtime.test.ts": "1858e37b79dc9fad8f53ded3740e6075c41b4bc48d484f17012711777ad22b23",
+    "tests/user-raycast-menu-api.test.ts": "47a2352faf31a443deac5f4a566994fb5be3f83a15cf321258c80b7dc4a25b12"
+  },
+  "index": {
+    "references": 510,
+    "links": 629,
+    "groups": 37,
+    "clauses": 131,
+    "changed": {
+      "scripts/user-raycast-build.mjs": "8014140b9864fce4e088bd377df0d9dae0036dbd6751760da110124a47bd4053",
+      "src/launcher.ts": "993406336041007975020710fd5033a2dc57fd73bc62db9cb46a2249921471eb",
+      "src/main.ts": "1c14c5a83c4c3690483acc07bc0a6e36eb084827356815e0ac8402fe327ae1d6",
+      "src/trusted-raycast-compat-api.ts": "3d691603b011c05055cdfb7d190ca70727429bed3f315282452ea525c163c5e1",
+      "src/user-raycast-bundle-files.ts": "330b721d72f61fe02d1e9e77b9fb54d27bbf5864e4f29a0dd1803ff024263450",
+      "src/user-raycast-catalog.ts": "19600ae1dae7c6e4796d8d8e869c9f5633ed65f3372ba936b2c5d8a5c91f8a6d",
+      "src/user-raycast-desktop-menus.ts": "2a65f3c74081cf06ce1fc757fe3828cd691e65d4ae7f92ffb86f2b7aa30d99d5",
+      "src/user-raycast-grid-image-renderer.ts": "61dbd71ddf07c95002915988ab272e5b0f6691e4ef1eed2e4289a202717fba3b",
+      "src/user-raycast-install.ts": "c429de6a2bda17e397e29e35d24c4e8c6a23ccafffb135b478829a6d1f1d916f",
+      "src/user-raycast-menu-native.mm": "f23bd973a3bb54e0087d2dbf76086fdf80bf23d50492dd49654889b4af01f8f8",
+      "src/user-raycast-renderer.ts": "2c38768bc1a2a01d9f1457f75047ca81c4448c8ec9ff960f6a77c244d30a1380",
+      "tests/user-raycast-action-submenu.test.ts": "7c8a5517aeb48ca5e4c5791b67862b462641c0e1c0f9d2f0ed0418473229c8f7",
+      "tests/user-raycast-desktop-menus.test.ts": "322d4e36ce1d6b9c7aa8d6422d1d50a674c00dfdc38d74118dfef2b56c2f846b",
+      "tests/user-raycast-grid-content.test.ts": "04981c5c1e022a2590b3618d723847f09cbb2ab5b62f702ecac65bf939f70cf0",
+      "tests/user-raycast-menu-api.test.ts": "47a2352faf31a443deac5f4a566994fb5be3f83a15cf321258c80b7dc4a25b12",
+      "tests/user-raycast-node-network-retirement.test.ts": "9f6a14f38f4dc4607e91c46adab1e3274dcbe9dbf5867b131c284c8009d8e1ed",
+      "tests/user-raycast-node-websocket.test.ts": "cd54421a07f4304b66a594f2c3dfe7e3fc911c482d0a73aceb3d9ac058afc32d",
+      "tests/user-raycast-search-dropdown-renderer.test.ts": "00d1dfa3ff4bd39561edaae11c8d41bd0ccdc25e2bbf98c9712cdf882b5e83c6",
+      "tests/user-raycast-source-output.test.ts": "0f4bb29336245a6c81faf546e035aca1083995f85a3ef6eb7b918c507524f796"
+    },
+    "moves": {
+      "e5": 1685,
+      "e8": 1904,
+      "e11": 1651,
+      "e12": 1857,
+      "e15": 1603,
+      "e16": 1718,
+      "e37": 1554,
+      "e47": 1794,
+      "e74": 633,
+      "e75": 772,
+      "e82": 727,
+      "e86": 593,
+      "e106": 623,
+      "e115": 628,
+      "e116": 632,
+      "e118": 673,
+      "e121": 2015,
+      "e128": 716,
+      "e136": 734,
+      "e141": 697,
+      "e149": 69,
+      "e150": 1012,
+      "e157": 674,
+      "e166": 954,
+      "e168": 1556,
+      "e169": 943,
+      "e171": 858,
+      "e178": 724,
+      "e181": 834,
+      "e205": 563,
+      "e206": 875,
+      "e218": 816,
+      "e223": 823,
+      "e231": 655,
+      "e238": 734,
+      "e245": 986,
+      "e258": 3035,
+      "e261": 904,
+      "e267": 2989,
+      "e272": 685,
+      "e282": 2954,
+      "e284": 3136,
+      "e290": 1024,
+      "e306": 1651,
+      "e314": 569,
+      "e318": 933,
+      "e321": 591,
+      "e333": 81,
+      "e334": 92,
+      "e338": 361,
+      "e339": 104,
+      "e340": 120,
+      "e341": 436,
+      "e345": 376,
+      "e346": 109,
+      "e612": 3191,
+      "e617": 393,
+      "e619": 1391,
+      "e620": 1492,
+      "e621": 1507,
+      "e352": 216,
+      "e356": 1700,
+      "e623": 1538,
+      "e357": 226,
+      "e359": 2753,
+      "e362": 1713,
+      "e622": 1523,
+      "e364": 462,
+      "e390": 2890,
+      "e406": 2911,
+      "e444": 634,
+      "e447": 4103,
+      "e448": 4146,
+      "e450": 659,
+      "e453": 675,
+      "e462": 761,
+      "e474": 86,
+      "e482": 21,
+      "e490": 652
+    },
+    "named": 250,
+    "main": 237,
+    "extra": {
+      "tests/user-raycast-appearance-runtime.test.ts": {
+        "titleMatches": [
+          "view captures app appearance before import and a later launch gets the new snapshot",
+          "no-view captures app appearance before import and a later launch gets the new snapshot",
+          "menu-bar captures app appearance before import and a later launch gets the new snapshot"
+        ],
+        "log": "2e29a38cefa31b863b01ef7cab72acc28c9d60ecca88a03fcaf44fd0d154db16",
+        "tag": "case0",
+        "passed": 4
+      },
+      "tests/user-raycast-launch.test.ts": {
+        "titleMatches": [
+          "selected view manual commands receive matching truthful SDK and top-level launch information",
+          "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+          "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+          "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state"
+        ],
+        "log": "b71c394ad14ca10010f7962e3e516c7939a89d04ba77e617f0533aaba75f9f2f",
+        "tag": "case1",
+        "passed": 8
+      },
+      "tests/user-raycast-open-with-runtime.test.ts": {
+        "titleMatches": [
+          "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+          "lookup refusal, opening refusal and callback errors stay retryable without effect replay"
+        ],
+        "log": "e38bddfb2e9aa7888d020a6b4dd40c5e454ee5164d5bdf86ab52191a9f0dbd16",
+        "tag": "case2",
+        "passed": 7
+      },
+      "tests/user-raycast-search-dropdown-runtime.test.ts": {
+        "titleMatches": [
+          "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+          "child-only delayed choices initialize once and explicit defaults are used only when present",
+          "opt-in remembered values survive cold starts and remain isolated by extension and command",
+          "owner close rejects a pending dropdown search and never transfers it to a replacement command"
+        ],
+        "log": "71654413ab9455a7deb8c55d46bc40c522825b948c9f5f937988c60061f6ebe1",
+        "tag": "case3",
+        "passed": 8
+      },
+      "tests/user-raycast-command-owner-main.test.ts": {
+        "titleMatches": [],
+        "log": "9bb7d3e7424476a8bb3978d9a452e4c5ec9e403f64ed4ed95ee0b46b5303093c",
+        "tag": "case4",
+        "passed": 4
+      },
+      "tests/user-raycast-command-owner-runtime.test.ts": {
+        "titleMatches": [],
+        "log": "d2d3fd11b7a0edfde7bd7e584de49a873abdda698cda075c6c7873d5672a3301",
+        "tag": "case5",
+        "passed": 21
+      },
+      "tests/user-raycast-command-owner-renderer.test.ts": {
+        "titleMatches": [],
+        "log": "6652a0c59c9c01e3a7aacee5b38ee95aaecfcd6b718f5d65cf1edee0a3950d88",
+        "tag": "case6",
+        "passed": 9
+      },
+      "tests/user-raycast-desktop-menu.test.ts": {
+        "titleMatches": [],
+        "log": "0b67a729cc7e6ea1858dc87cc3a04bfccbbb466efe841e0857790365a96090d0",
+        "tag": "case7",
+        "passed": 21
+      },
+      "tests/user-raycast-desktop-menus.test.ts": {
+        "titleMatches": [],
+        "log": "9eb9266080e8fe0ab205d358854e0ef6c6387e34781260b985fd16208b4e55ed",
+        "tag": "case8",
+        "passed": 76
+      }
+    }
+  },
+  "relays": {
+    "priorFailures": 8,
+    "priorLog": "2c321a5a60a03bdcfa6c60a2a82142ff19e7a2cf33e2b1398dccde2d3ae8349f",
+    "series": [
+      {
+        "files": [
+          "tests/user-raycast-window-custody.test.ts",
+          "tests/user-raycast-action-submenu.test.ts",
+          "tests/user-raycast-toast-dismiss-runtime.test.ts",
+          "tests/user-raycast-menu-api.test.ts"
+        ],
+        "passed": 40,
+        "verified": 10,
+        "concurrency": 4,
+        "profiles": 24,
+        "innerBytes": [
+          847386,
+          813347,
+          823342,
+          816381,
+          810801,
+          815213,
+          758577,
+          766285,
+          766285,
+          766285
+        ]
+      },
+      {
+        "files": [
+          "tests/user-raycast-window-custody.test.ts",
+          "tests/user-raycast-action-submenu.test.ts",
+          "tests/user-raycast-toast-dismiss-runtime.test.ts",
+          "tests/user-raycast-menu-api.test.ts"
+        ],
+        "passed": 40,
+        "verified": 10,
+        "concurrency": 4,
+        "records": 135,
+        "lcov": "ef38ba6f749294de27ef22cca9136a69add112760d5237099685ca517879acea"
+      },
+      {
+        "files": [
+          "tests/user-raycast-window-custody.test.ts",
+          "tests/user-raycast-action-submenu.test.ts",
+          "tests/user-raycast-toast-dismiss-runtime.test.ts",
+          "tests/user-raycast-menu-api.test.ts"
+        ],
+        "passed": 40,
+        "verified": 10,
+        "concurrency": 1,
+        "profiles": 24,
+        "innerBytes": [
+          847386,
+          813347,
+          823389,
+          816421,
+          810801,
+          815213,
+          758577,
+          766285,
+          766285,
+          766285
+        ]
+      },
+      {
+        "files": [
+          "tests/user-raycast-window-custody.test.ts",
+          "tests/user-raycast-action-submenu.test.ts",
+          "tests/user-raycast-toast-dismiss-runtime.test.ts",
+          "tests/user-raycast-menu-api.test.ts",
+          "tests/user-raycast-trash.test.ts",
+          "tests/user-raycast-window-child.test.ts"
+        ],
+        "passed": 82,
+        "verified": 10,
+        "concurrency": 4,
+        "records": 136,
+        "lcov": "8c54ba9bd5aa668e3998d85c26a9d0bae2292ef0204441250962fa8d5252637c"
+      },
+      {
+        "files": [
+          "tests/user-raycast-window-custody.test.ts",
+          "tests/user-raycast-action-submenu.test.ts",
+          "tests/user-raycast-toast-dismiss-runtime.test.ts",
+          "tests/user-raycast-menu-api.test.ts",
+          "tests/user-raycast-trash.test.ts",
+          "tests/user-raycast-window-child.test.ts"
+        ],
+        "passed": 82,
+        "verified": 10,
+        "concurrency": 4,
+        "profiles": 26,
+        "innerBytes": [
+          847386,
+          813347,
+          823342,
+          816381,
+          810801,
+          815213,
+          758577,
+          766285,
+          766285,
+          766286
+        ]
+      },
+      {
+        "files": [
+          "tests/user-raycast-window-custody.test.ts",
+          "tests/user-raycast-action-submenu.test.ts",
+          "tests/user-raycast-toast-dismiss-runtime.test.ts",
+          "tests/user-raycast-menu-api.test.ts",
+          "tests/user-raycast-trash.test.ts",
+          "tests/user-raycast-window-child.test.ts"
+        ],
+        "passed": 82,
+        "verified": 10,
+        "concurrency": 4,
+        "records": 136,
+        "lcov": "46b02ee0f8585bfbcd9d6bcb8e71905db2e3d38c53363ec89beb4b35f9da7136"
+      }
+    ]
+  },
+  "coverage": {
+    "tip": "c4023db5039917174ed3da22e67e7ec4f1af5cb0",
+    "run": 51394093193,
+    "id": 17690087553,
+    "zipDigest": "sha256:9f5ad9c03565a51a0ec2df81d778cde5202eccb2aebf6ba236bcadfdbe3677f8",
+    "lcov": "984abb0312d1971864953f90822effbd133eb1016f34fdd300cc1d8c0bf08856",
+    "bytes": 2339106,
+    "sources": 553,
+    "records": 565,
+    "covered": {
+      "src/user-raycast-manager.ts": 950,
+      "src/trusted-raycast-descriptors.ts": 61,
+      "src/trusted-raycast-artifact-admission.ts": 150
+    }
+  },
+  "hostedTests": [
+    {
+      "name": "Core checks (macOS x64)",
+      "id": 158796045255,
+      "relayExits": 10,
+      "coverageProblem": false,
+      "pins": true,
+      "counts": {
+        "tests": 7868,
+        "pass": 7819,
+        "fail": 0,
+        "skipped": 49,
+        "cancelled": 0
+      }
+    },
+    {
+      "name": "Core checks (macOS arm64)",
+      "id": 158796045547,
+      "relayExits": 10,
+      "coverageProblem": false,
+      "pins": true,
+      "counts": {
+        "tests": 7956,
+        "pass": 7907,
+        "fail": 0,
+        "skipped": 49,
+        "cancelled": 0
+      }
+    },
+    {
+      "name": "Core checks (Windows x64)",
+      "id": 158796045707,
+      "relayExits": 0,
+      "coverageProblem": false,
+      "pins": true,
+      "counts": {
+        "tests": 3543,
+        "pass": 3440,
+        "fail": 0,
+        "skipped": 103,
+        "cancelled": 0
+      }
+    },
+    {
+      "name": "Core checks (Linux x64)",
+      "id": 158796045754,
+      "relayExits": 10,
+      "coverageProblem": false,
+      "pins": true,
+      "counts": {
+        "tests": 7677,
+        "pass": 7539,
+        "fail": 0,
+        "skipped": 138,
+        "cancelled": 0
+      }
+    }
+  ],
+  "checksums": {
+    "scripts/ueli/installed-evidence-catalog.json": "ec573c0f8b642fb459297d7c152ddaf1fb3dc01ea748819b078e2e66f430abd5",
+    "scripts/ueli/evidence/installed-macos.json": "69be6142b810ad917554eec4c0a606b76a35a94a3d47ebbe12e4aa5609ecfc6b",
+    "scripts/ueli/evidence/installed-windows.json": "52b41ae96abfc048042d589e91951913eb09b7d07c27d6e5e60c7847fb447450",
+    "scripts/ueli/evidence/installed-linux.json": "5eb1071647dc676b935d3ea8bf2f32363bb3917633312385ce3d059f6538f53e",
+    ".agents/references/usage.md": "1671a8dfe92dcae5219ae779cb60efd05760874c0620b0c37371c6cd4f81593c",
+    ".agents/references/architecture.md": "79f2b9241ea76c3377f9429f5237560ea962c1296ab1f2b4b0b110f93bb97456"
+  },
+  "gates": {
+    "invalid": [
+      [
+        "macOS",
+        "toggle",
+        "macOS shortcut row lacks"
+      ],
+      [
+        "macOS",
+        "native",
+        "macOS shortcut row lacks"
+      ],
+      [
+        "macOS",
+        "missing asset",
+        "launcher asset inventory is incomplete"
+      ],
+      [
+        "Windows",
+        "archive",
+        "portable archive hash is missing"
+      ],
+      [
+        "Windows",
+        "process",
+        "process-tree cleanup did not pass"
+      ],
+      [
+        "Windows",
+        "cleanup",
+        "temporary artifact cleanup did not pass"
+      ],
+      [
+        "Linux",
+        "prior missing",
+        "Linux rollback row lacks"
+      ],
+      [
+        "Linux",
+        "different payload",
+        "ASAR differs"
+      ],
+      [
+        "Linux",
+        "different setting",
+        "setting differs"
+      ],
+      [
+        "Linux",
+        "architecture",
+        "architecture differs"
+      ]
+    ],
+    "tests": {
+      "tests": 434,
+      "pass": 432,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 2
+    },
+    "files": [
+      "tests/launcher-installed.test.ts",
+      "tests/launcher-packaged.test.ts",
+      "tests/launcher-preload-bridge.test.ts",
+      "tests/release-workflow.test.ts",
+      "tests/installed-baseline-run.test.mjs",
+      "tests/ueli-package-feasibility.test.ts",
+      "tests/launcher-installed-first-use.test.ts",
+      "tests/install-mac.test.ts",
+      "tests/launcher-packaged-brand.test.ts",
+      "tests/launcher-package-dependencies.test.ts",
+      "tests/launcher-provider-lifecycle.test.ts",
+      "tests/launcher-provider-settings-selection.test.ts",
+      "tests/launcher-security.test.ts",
+      "tests/launcher-file-search-assets.test.ts",
+      "tests/launcher-file-search.test.ts",
+      "tests/launcher-terminal-process.test.ts",
+      "tests/launcher-terminal-assets.test.ts",
+      "tests/launcher-terminal.test.ts",
+      "tests/install-lock.test.ts",
+      "tests/release-version.test.ts",
+      "tests/desktop-package-notices.test.ts",
+      "tests/permissions.test.ts",
+      "tests/owned-process-windows-proof.test.ts",
+      "tests/launcher-settings-contract.test.ts",
+      "tests/launcher-settings-operations.test.ts",
+      "tests/launcher-settings-write-queue.test.ts",
+      "tests/launcher-file-search-deadline.test.ts",
+      "tests/raycast-reviewed-installed-guards.test.ts",
+      "tests/trusted-raycast-installed-readiness.test.ts",
+      "tests/user-raycast-installed-inventory.test.ts",
+      "tests/user-raycast-applications-build.test.ts",
+      "tests/user-raycast-window-child.test.ts",
+      "tests/user-raycast-search-dropdown-renderer.test.ts",
+      "tests/trusted-raycast-keyboard.test.ts",
+      "tests/tailwind.test.ts",
+      "tests/trusted-raycast-package-contract.test.ts",
+      "tests/trusted-raycast-can-i-use-artifact.test.mjs",
+      "tests/trusted-raycast-build.test.ts",
+      "tests/trusted-raycast-descriptors.test.ts",
+      "tests/trusted-raycast-install-recovery.test.ts",
+      "tests/user-raycast-action-aliases.test.ts",
+      "tests/trusted-raycast-native-effects.test.ts",
+      "tests/trusted-raycast-renderer.test.ts",
+      "tests/trusted-raycast-can-i-use-preference-form.test.ts",
+      "tests/trusted-raycast-paste-compat.test.ts",
+      "tests/trusted-raycast-artifact-compatibility.test.ts",
+      "tests/nix-collect-deps.test.ts"
+    ],
+    "log": "c4b3b38ab8bd8856cd409cae16f6049c65763e6370d5ec7302e389c0a399fa65"
+  },
+  "runs": {
+    "source": {
+      "id": 51394093193,
+      "commit": "c4023db5039917174ed3da22e67e7ec4f1af5cb0",
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 158796044696,
+          "name": "Runtime smoke",
+          "result": "success",
+          "checkout": true
+        },
+        {
+          "id": 158796045255,
+          "name": "Core checks (macOS x64)",
+          "result": "success",
+          "checkout": true
+        },
+        {
+          "id": 158796045437,
+          "name": "Nix package smoke",
+          "result": "success",
+          "checkout": true
+        },
+        {
+          "id": 158796045547,
+          "name": "Core checks (macOS arm64)",
+          "result": "success",
+          "checkout": true
+        },
+        {
+          "id": 158796045707,
+          "name": "Core checks (Windows x64)",
+          "result": "success",
+          "checkout": true
+        },
+        {
+          "id": 158796045754,
+          "name": "Core checks (Linux x64)",
+          "result": "success",
+          "checkout": true
+        }
+      ]
+    },
+    "install": {
+      "id": 51403837824,
+      "commit": "c4023db5039917174ed3da22e67e7ec4f1af5cb0",
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 158829959593,
+          "name": "Linux x64 installed deb and AppImage TockLauncher evidence",
+          "result": "success",
+          "checkout": true
+        },
+        {
+          "id": 158829960055,
+          "name": "Windows x64 installed portable archive (tar.gz) TockLauncher evidence",
+          "result": "success",
+          "checkout": true
+        },
+        {
+          "id": 158829960282,
+          "name": "macOS arm64 installed TockLauncher evidence",
+          "result": "success",
+          "checkout": true
+        }
+      ]
+    },
+    "records": {
+      "id": 51412094159,
+      "commit": "c75b59c9841f56366f2a3b8e426539a7d9b7eca2",
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 158858630178,
+          "name": "Nix package smoke",
+          "result": "success",
+          "checkout": true
+        },
+        {
+          "id": 158858630646,
+          "name": "Runtime smoke",
+          "result": "success",
+          "checkout": true
+        },
+        {
+          "id": 158858630739,
+          "name": "Core checks (Linux x64)",
+          "result": "success",
+          "checkout": true
+        },
+        {
+          "id": 158858630877,
+          "name": "Core checks (macOS x64)",
+          "result": "success",
+          "checkout": true
+        },
+        {
+          "id": 158858630878,
+          "name": "Core checks (macOS arm64)",
+          "result": "success",
+          "checkout": true
+        },
+        {
+          "id": 158858630933,
+          "name": "Core checks (Windows x64)",
+          "result": "success",
+          "checkout": true
+        }
+      ]
+    }
+  },
+  "menu": [
+    {
+      "mode": "overnight",
+      "source": "0dc6195ff4402c2752e1ed831d82c0f021b15d7c",
+      "cycles": [
+        {
+          "cycle": 1,
+          "observedMs": 60001,
+          "retiredMs": 206,
+          "reopenedMs": 173,
+          "elapsedMs": 60902
+        },
+        {
+          "cycle": 2,
+          "observedMs": 240002,
+          "retiredMs": 209,
+          "reopenedMs": 170,
+          "elapsedMs": 301470
+        },
+        {
+          "cycle": 3,
+          "observedMs": 600002,
+          "retiredMs": 200,
+          "reopenedMs": 171,
+          "elapsedMs": 902031
+        },
+        {
+          "cycle": 4,
+          "observedMs": 900002,
+          "retiredMs": 208,
+          "reopenedMs": 151,
+          "elapsedMs": 1802581
+        },
+        {
+          "cycle": 5,
+          "observedMs": 1800002,
+          "retiredMs": 207,
+          "reopenedMs": 162,
+          "elapsedMs": 3603139
+        },
+        {
+          "cycle": 6,
+          "observedMs": 3600001,
+          "retiredMs": 204,
+          "reopenedMs": 585,
+          "elapsedMs": 7204118
+        },
+        {
+          "cycle": 7,
+          "observedMs": 7200002,
+          "retiredMs": 215,
+          "reopenedMs": 166,
+          "elapsedMs": 14404689
+        },
+        {
+          "cycle": 8,
+          "observedMs": 7200001,
+          "retiredMs": 205,
+          "reopenedMs": 161,
+          "elapsedMs": 21605243
+        },
+        {
+          "cycle": 9,
+          "observedMs": 10800002,
+          "retiredMs": 199,
+          "reopenedMs": 160,
+          "elapsedMs": 32405792
+        }
+      ],
+      "closed": [
+        {
+          "cycle": 1,
+          "retiredMs": 206,
+          "idleMs": 60000
+        },
+        {
+          "cycle": 2,
+          "retiredMs": 209,
+          "idleMs": 240000
+        },
+        {
+          "cycle": 3,
+          "retiredMs": 200,
+          "idleMs": 600000
+        },
+        {
+          "cycle": 4,
+          "retiredMs": 208,
+          "idleMs": 900000
+        },
+        {
+          "cycle": 5,
+          "retiredMs": 207,
+          "idleMs": 1800000
+        },
+        {
+          "cycle": 6,
+          "retiredMs": 204,
+          "idleMs": 3600000
+        },
+        {
+          "cycle": 7,
+          "retiredMs": 215,
+          "idleMs": 7200000
+        },
+        {
+          "cycle": 8,
+          "retiredMs": 205,
+          "idleMs": 7200000
+        },
+        {
+          "cycle": 9,
+          "retiredMs": 199,
+          "idleMs": 10800000
+        }
+      ],
+      "result": {
+        "sessions": 10,
+        "events": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "nativeCalls": 0,
+        "elapsedMs": 32405925
+      },
+      "test": "68b7b39942e6b8931dcfff6f92041f89e72d11a9bf57e6d77b25c1624b90146b",
+      "groups": 10,
+      "log": "5503fc3dbc16d0f6f99aed4a76809fbae0ab977665b8f40ab099a337da71fd45",
+      "inputs": {
+        "scripts/trusted-raycast-process.mjs": "2f4fa46a5a41c302d2cab2c82ed6f01880b70fa4982719968bb004924901d359",
+        "src/user-raycast-manager.ts": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c",
+        "src/trusted-raycast-channel.ts": "c85e7eb1a4653ef6875a0ef88a319cb1119937b3435a2ef2fff97d16e71cef88",
+        "src/trusted-raycast-provider.ts": "45c6aff46677440e9e2d3e76623efd62565c7515ea0fdcbfd044c97763109534",
+        "src/main.ts": "1c14c5a83c4c3690483acc07bc0a6e36eb084827356815e0ac8402fe327ae1d6",
+        "src/user-raycast-command-owner.ts": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb",
+        "src/user-raycast-menu-lifetime.ts": "6a8411938cc8a60d214eccde529623050b4ded3cbe3ae90f6953dc6ee09f720b",
+        "tests/fixtures/user-raycast-command-owner.ts": "4b8d2db52f1bc25d7c3b1c8bd2b320e36f38d5b96168ac197f1bcd97675d7056",
+        "tests/user-raycast-menu-idle-main.test.ts": "003c774d6a44c75d0841c02ce71818ad79f317bd0c3ec01ed14f437ebad23aba",
+        "tests/trusted-raycast-activation.test.ts": "4353628f74a304ce64be5bc0ef2631b74ebc826fb431d767f8820568f3c1b099"
+      },
+      "timings": {
+        "ps": {
+          "count": 40,
+          "max": 22.17,
+          "overlap": 0
+        },
+        "tar": {
+          "count": 10,
+          "max": 474.19,
+          "overlap": 0
+        }
+      },
+      "cleanup": {
+        "at": "2026-12-24T07:08:02+08:00",
+        "idle": true,
+        "removed": true
+      }
+    },
+    {
+      "mode": "overnight",
+      "source": "c4023db5039917174ed3da22e67e7ec4f1af5cb0",
+      "cycles": [
+        {
+          "cycle": 1,
+          "observedMs": 7200002,
+          "retiredMs": 210,
+          "reopenedMs": 164,
+          "elapsedMs": 7200879
+        },
+        {
+          "cycle": 2,
+          "observedMs": 3600002,
+          "retiredMs": 206,
+          "reopenedMs": 168,
+          "elapsedMs": 10801444
+        },
+        {
+          "cycle": 3,
+          "observedMs": 1800003,
+          "retiredMs": 207,
+          "reopenedMs": 160,
+          "elapsedMs": 12602002
+        },
+        {
+          "cycle": 4,
+          "observedMs": 1500002,
+          "retiredMs": 206,
+          "reopenedMs": 160,
+          "elapsedMs": 14102556
+        },
+        {
+          "cycle": 5,
+          "observedMs": 900002,
+          "retiredMs": 205,
+          "reopenedMs": 159,
+          "elapsedMs": 15003110
+        },
+        {
+          "cycle": 6,
+          "observedMs": 600001,
+          "retiredMs": 205,
+          "reopenedMs": 163,
+          "elapsedMs": 15603666
+        },
+        {
+          "cycle": 7,
+          "observedMs": 300001,
+          "retiredMs": 206,
+          "reopenedMs": 157,
+          "elapsedMs": 15904215
+        },
+        {
+          "cycle": 8,
+          "observedMs": 240002,
+          "retiredMs": 203,
+          "reopenedMs": 155,
+          "elapsedMs": 16144762
+        },
+        {
+          "cycle": 9,
+          "observedMs": 60002,
+          "retiredMs": 205,
+          "reopenedMs": 153,
+          "elapsedMs": 16205309
+        }
+      ],
+      "closed": [
+        {
+          "cycle": 1,
+          "retiredMs": 210,
+          "idleMs": 7200000
+        },
+        {
+          "cycle": 2,
+          "retiredMs": 206,
+          "idleMs": 3600000
+        },
+        {
+          "cycle": 3,
+          "retiredMs": 207,
+          "idleMs": 1800000
+        },
+        {
+          "cycle": 4,
+          "retiredMs": 206,
+          "idleMs": 1500000
+        },
+        {
+          "cycle": 5,
+          "retiredMs": 205,
+          "idleMs": 900000
+        },
+        {
+          "cycle": 6,
+          "retiredMs": 205,
+          "idleMs": 600000
+        },
+        {
+          "cycle": 7,
+          "retiredMs": 206,
+          "idleMs": 300000
+        },
+        {
+          "cycle": 8,
+          "retiredMs": 203,
+          "idleMs": 240000
+        },
+        {
+          "cycle": 9,
+          "retiredMs": 205,
+          "idleMs": 60000
+        }
+      ],
+      "result": {
+        "sessions": 10,
+        "events": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "nativeCalls": 0,
+        "elapsedMs": 16205447
+      },
+      "test": "09ffa4fffd10aade5c1ee89dbb8471dd12ebd32cf3932c56dc94e6e0ed006562",
+      "groups": 10,
+      "log": "9ee549a7bd764d6044a73579599f2f7d2bfc20d303e4e94a6dfe3388f0a07c76",
+      "inputs": {
+        "scripts/trusted-raycast-process.mjs": "2f4fa46a5a41c302d2cab2c82ed6f01880b70fa4982719968bb004924901d359",
+        "src/user-raycast-manager.ts": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c",
+        "src/trusted-raycast-channel.ts": "c85e7eb1a4653ef6875a0ef88a319cb1119937b3435a2ef2fff97d16e71cef88",
+        "src/trusted-raycast-provider.ts": "45c6aff46677440e9e2d3e76623efd62565c7515ea0fdcbfd044c97763109534",
+        "src/main.ts": "1c14c5a83c4c3690483acc07bc0a6e36eb084827356815e0ac8402fe327ae1d6",
+        "src/user-raycast-command-owner.ts": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb",
+        "src/user-raycast-menu-lifetime.ts": "6a8411938cc8a60d214eccde529623050b4ded3cbe3ae90f6953dc6ee09f720b",
+        "tests/fixtures/user-raycast-command-owner.ts": "4b8d2db52f1bc25d7c3b1c8bd2b320e36f38d5b96168ac197f1bcd97675d7056",
+        "tests/user-raycast-menu-idle-main.test.ts": "003c774d6a44c75d0841c02ce71818ad79f317bd0c3ec01ed14f437ebad23aba",
+        "tests/trusted-raycast-activation.test.ts": "4353628f74a304ce64be5bc0ef2631b74ebc826fb431d767f8820568f3c1b099"
+      },
+      "timings": {
+        "ps": {
+          "count": 40,
+          "max": 22.84,
+          "overlap": 0
+        },
+        "tar": {
+          "count": 10,
+          "max": 65.23,
+          "overlap": 0
+        }
+      },
+      "cleanup": {
+        "at": "2026-12-24T06:45:24+08:00",
+        "idle": true,
+        "removed": true
+      }
+    }
+  ]
+}
