@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { isBuiltin } from 'node:module'
 import { mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
@@ -10,8 +9,7 @@ import { test } from 'node:test'
 import { build, stop } from 'esbuild'
 // @ts-expect-error First-party JavaScript build plugin.
 import { trustedRaycastCanIUseAliases } from '../scripts/trusted-raycast-can-i-use-aliases.mjs'
-// @ts-expect-error First-party JavaScript build helper.
-import { trustedRaycastTarPath } from '../scripts/trusted-raycast-build.mjs'
+import { extractTestArchive } from './fixtures/trusted-raycast-archive.ts'
 import { spawnOwnedChild as spawn, stopOwnedChild } from '../src/user-raycast-process.ts'
 import { admitTrustedRaycastArtifact, readTrustedRaycastFile } from '../src/trusted-raycast-artifact-admission.ts'
 import { trustedRaycastDescriptors } from '../src/trusted-raycast-descriptors.ts'
@@ -25,24 +23,38 @@ import { TRUSTED_RAYCAST_CAN_I_USE_PREFERENCE_DEFAULTS } from '../src/trusted-ra
 const repository = fileURLToPath(new URL('../', import.meta.url))
 const sha = (value: Uint8Array) => createHash('sha256').update(value).digest('hex')
 const sourcePin = 'cd79b55c49f36836970b56d9f7ecef39f89a4855bb5d20aca5576299edb2837c'
+const sourcePath = join(repository, 'plugins/trusted-raycast/vendor/can-i-use-source.tar')
+
+function readSourceArchive(): Buffer {
+  const archive = readTrustedRaycastFile(sourcePath, 3246080)
+  assert.equal(archive.length, 3246080)
+  assert.equal(sha(archive), sourcePin)
+  return archive
+}
+
+test('source extraction tolerates trailing tar padding beyond the pipe buffer', () => {
+  const work = mkdtempSync(join(tmpdir(), 'can-i-use-padding-'))
+  try {
+    const padded = Buffer.concat([readSourceArchive(), Buffer.alloc(4 * 1024 * 1024)])
+    extractTestArchive(padded, work, { timeout: 5000 })
+    assert.deepEqual(readdirSync(work), ['can-i-use'])
+    assert.equal(JSON.parse(readFileSync(join(work, 'can-i-use', 'package.json'), 'utf8')).name, 'can-i-use')
+  } finally { rmSync(work, { recursive: true, force: true }) }
+})
 
 for (const rejection of ['component', 'environment', 'replay', 'context', 'oversized', 'action'] as const) test(`unchanged pinned source renders main-selected roots through ${rejection === 'component' ? 'a component probe' : `the production reconciler (${rejection} rejection)`}`, { timeout: 20000 }, async t => {
   const reconciled = rejection !== 'component'
-  const sourcePath = join(repository, 'plugins/trusted-raycast/vendor/can-i-use-source.tar')
-  const archive = readTrustedRaycastFile(sourcePath, 3246080)
-  const tar = trustedRaycastTarPath()
-  assert.equal(archive.length, 3246080)
-  assert.equal(sha(archive), sourcePin)
+  const archive = readSourceArchive()
   const reactArchive = admitTrustedRaycastArtifact(trustedRaycastDescriptors['google-translate'], join(repository, 'plugins/trusted-raycast/vendor/google-translate.tar'))
   const data = loadTrustedRaycastCanIUseData(join(repository, 'plugins/trusted-raycast/vendor'))
   const work = mkdtempSync(join(tmpdir(), 'tockteam-can-i-use-source-proof-'))
   let child: ReturnType<typeof spawn> | undefined
   try {
     const env = { PATH: '/usr/bin:/bin', HOME: work, TMPDIR: work, TMP: work, TEMP: work, TZ: 'UTC', LANG: 'C' }
-    execFileSync(tar, ['xf', '-', '-C', work], { input: archive, timeout: 5000, env })
+    extractTestArchive(archive, work, { timeout: 5000, env })
     // Avoid extracting hundreds of unrelated Translate files per case on Windows.
     const reactMembers = ['react', 'react-reconciler', 'scheduler'].map(name => `${trustedRaycastDescriptors['google-translate'].artifactRoot}/runtime/node_modules/${name}`)
-    execFileSync(tar, ['xf', '-', '-C', work, ...reactMembers], { input: reactArchive, timeout: 5000, env })
+    extractTestArchive(reactArchive, work, { timeout: 5000, env }, reactMembers)
     const modules = join(work, trustedRaycastDescriptors['google-translate'].artifactRoot, 'runtime/node_modules')
     assert.deepEqual(readdirSync(modules).sort(), ['react', 'react-reconciler', 'scheduler'], 'the Can I Use probe needs only the reviewed React runtime, not Translate dependencies')
     symlinkSync(modules, join(work, 'node_modules'))

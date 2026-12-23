@@ -2,13 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, mkdtempSync, readdirSync, rmSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join, relative, sep } from 'node:path'
 import { admitTrustedRaycastArtifact, assertTrustedRaycastBuildIdentity } from '../src/trusted-raycast-artifact-admission.ts'
 import { trustedRaycastDescriptors } from '../src/trusted-raycast-descriptors.ts'
-// @ts-expect-error Build helper is JavaScript.
-import { trustedRaycastTarPath } from '../scripts/trusted-raycast-build.mjs'
+import { extractTestArchive } from './fixtures/trusted-raycast-archive.ts'
 
 const PINNED_SHA256 = '5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54'
 
@@ -39,7 +37,7 @@ test('Google Translate checksums cover every packaged file and preserve the revi
   const bytes = admitTrustedRaycastArtifact(descriptor, path)
   const work = mkdtempSync(join(tmpdir(), 'raycast-source-check-'))
   try {
-    execFileSync(trustedRaycastTarPath(), ['xf', '-', '-C', work], { input: bytes, timeout: 15000 })
+    extractTestArchive(bytes, work, { timeout: 15000 })
     const root = join(work, descriptor.artifactRoot)
     const files = readdirSync(root, { recursive: true, withFileTypes: true })
       .filter(entry => entry.isFile())
