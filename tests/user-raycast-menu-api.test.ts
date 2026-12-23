@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { commandExited, writeCommandRelay } from './fixtures/user-raycast-command-relay.ts'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
@@ -22,25 +23,17 @@ async function fixture(t: TestContext, source: string, mode: 'view' | 'menu-bar'
   // A real pipe wrapper delays a previously admitted click until the child has rendered again.
   // It preserves input order: the held click is forwarded before the newer acknowledgement.
   const delayed = delayMenuClickUntilRender || delayToastActionUntilRender
-  const exitMarker = join(root, 'command-exited')
   const nodePath = delayed ? join(root, 'delayed-input.cjs') : process.execPath
-  if (delayed) writeFileSync(nodePath, `#!${process.execPath}
-const {spawn}=require('node:child_process'),fs=require('node:fs'),path=require('node:path'),readline=require('node:readline');
-const child=spawn(${JSON.stringify(process.execPath)},process.argv.slice(2),{stdio:['pipe','pipe','pipe']});
-process.once('SIGTERM',()=>child.stdin.end());
-child.stdout.pipe(process.stdout);child.stderr.pipe(process.stderr);
-child.on('exit',code=>{
-  if(code===0)fs.writeFileSync(${JSON.stringify(exitMarker)},'ok',{flag:'wx'});
-  process.exit(code??1);
-});
+  if (delayed) writeCommandRelay(nodePath, `
+child.stdout.pipe(process.stdout);
 let held,delayed=false,queued=[];
 readline.createInterface({input:child.stdout}).on('line',line=>{if(${!!delayToastActionUntilRender}&&held&&JSON.parse(line).type==='patch'){child.stdin.write(JSON.stringify(held)+'\\n');held=undefined;for(const input of queued)child.stdin.write(input+'\\n');queued=[]}});
 readline.createInterface({input:process.stdin}).on('line',line=>{const message=JSON.parse(line);
 if(!delayed&&message.type==='event'&&message.kind===${JSON.stringify(delayToastActionUntilRender ? 'toastAction' : 'menuAction')}){held=message;delayed=true;fs.writeFileSync(path.join(process.env.TMPDIR,'release-click'),'1');return}
 if(${!!delayToastActionUntilRender}&&held){queued.push(line);return}
 if(held&&message.type==='menu-projection-ack'&&message.revision>held.revision){child.stdin.write(JSON.stringify(held)+'\\n');held=undefined}
-child.stdin.write(line+'\\n')}).on('close',()=>child.stdin.end());
-`, { mode: 0o700 })
+child.stdin.write(line+'\\n')});
+`)
   const messages: UserRaycastMessage[] = [], errors: string[] = []
   const manager = new UserRaycastManager({ install, runtime, nodePath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
     onMessage: (_owner, message) => {
@@ -58,7 +51,7 @@ child.stdin.write(line+'\\n')}).on('close',()=>child.stdin.end());
       receipt.assertRetired()
       t.diagnostic(`Retired SDK fixture child: ${receipt.pid}`)
     }
-    const cleanExit = !delayed || existsSync(exitMarker)
+    const cleanExit = !delayed || commandExited(t, root)
     rmSync(root, { recursive: true })
     assert.equal(existsSync(root), false)
     t.diagnostic(`Removed SDK fixture root: ${basename(root)}`)
@@ -67,10 +60,7 @@ child.stdin.write(line+'\\n')}).on('close',()=>child.stdin.end());
   await buildUserRaycast(runtime); mkdirSync(folder)
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'menu-api-fixture', title: 'Menu API Fixture', commands: [{ name: 'run', mode }] }))
   if (mode === 'menu-bar') writeFileSync(join(folder, 'icon.png'), readFileSync(resolve('assets/icon.png')))
-  // The owner signals the relay and then the command. Let stdin EOF shut down
-  // the command so the second signal cannot interrupt its coverage write.
-  const waitForEOF = delayed ? "process.on('SIGTERM', () => {});" : ''
-  writeFileSync(join(folder, 'run.js'), `${waitForEOF}const React=require('react'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};\n${source}`)
+  writeFileSync(join(folder, 'run.js'), `const React=require('react'),api=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};\n${source}`)
   const selected = install.prepare(folder, 'run'); install.approve(selected.digest); install.enable()
   beforeStart?.()
   const opening = manager.start(owner); if (manager.childPid) receipts.push(children.capture(manager.childPid)); await opening

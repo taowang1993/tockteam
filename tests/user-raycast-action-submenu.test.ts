@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { commandExited, writeCommandRelay } from './fixtures/user-raycast-command-relay.ts'
 import { closeSync, mkdtempSync, mkdirSync, openSync, readFileSync, readSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -17,19 +18,16 @@ async function fixture(t: TestContext, source: string, delaySubmenuUntilPatch = 
   const root = mkdtempSync(join(tmpdir(), 'tockteam-action-submenu-')), runtime = join(root, 'runtime'), folder = join(root, 'source'), owner = { webContentsId: 23 }
   const install = new UserRaycastInstall(join(root, 'installed')), messages: UserRaycastMessage[] = [], errors: string[] = [], groups = new Set<number>(), effects: string[] = []
   const trace = join(root, 'submenu-wire.jsonl'), nodePath = delaySubmenuUntilPatch ? join(root, 'delayed-submenu.cjs') : process.execPath
-  if (delaySubmenuUntilPatch) writeFileSync(nodePath, `#!${process.execPath}
-const {spawn}=require('node:child_process'),fs=require('node:fs'),path=require('node:path'),readline=require('node:readline');
-const child=spawn(${JSON.stringify(process.execPath)},process.argv.slice(2),{stdio:['pipe','pipe','pipe']});
+  if (delaySubmenuUntilPatch) writeCommandRelay(nodePath, `
 let held,delayed=false;const record=value=>fs.appendFileSync(${JSON.stringify(trace)},JSON.stringify(value)+'\\n');
 readline.createInterface({input:process.stdin}).on('line',line=>{const message=JSON.parse(line);
 if(message.type==='event'&&(message.kind==='submenuOpened'||message.kind==='submenuSearchChanged'))record({direction:'input',message});
 if(!delayed&&message.type==='event'&&message.kind==='submenuOpened'){held=message;delayed=true;fs.writeFileSync(path.join(process.env.TMPDIR,'release-submenu'),'1');return}
-child.stdin.write(line+'\\n')}).on('close',()=>child.stdin.end());
+child.stdin.write(line+'\\n')});
 readline.createInterface({input:child.stdout}).on('line',line=>{const message=JSON.parse(line);process.stdout.write(line+'\\n');
 if(message.type==='field-retry')record({direction:'retry',message});
 if(held&&message.type==='patch'&&message.revision>held.revision){child.stdin.write(JSON.stringify(held)+'\\n');held=undefined}});
-child.stderr.pipe(process.stderr);child.on('error',()=>process.exit(1));child.on('exit',code=>process.exit(code??1));
-`, { mode: 0o700 })
+`)
   const manager = new UserRaycastManager({ install, runtime, nodePath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
     onMessage: (_owner, message) => { rememberChild(); messages.push(message) }, onError: (_owner, error) => errors.push(error.message),
     copyText: (_owner, text) => { effects.push(text); throw Error('Clipboard prohibited') }, openWebURL: (_owner, url) => { effects.push(url); throw Error('Browser prohibited') } })
@@ -39,6 +37,7 @@ child.stderr.pipe(process.stderr);child.on('error',()=>process.exit(1));child.on
     finally {
       try {
         if (delaySubmenuUntilPatch) {
+          assert.ok(commandExited(t, root), 'The input relay must wait for a clean command exit')
           let fd: number | undefined, wire = ''
           try {
             fd = openSync(trace, 'r')

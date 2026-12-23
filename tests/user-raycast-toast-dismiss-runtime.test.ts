@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
+import { commandExited, writeCommandRelay } from './fixtures/user-raycast-command-relay.ts'
 import { test } from 'node:test'
 import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
 import type { CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 import type { UserRaycastEvent } from '../src/user-raycast-contract.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
-import { writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import type { TestContext } from 'node:test'
 import type { UserRaycastFeedbackClock } from '../src/user-raycast-toast-contract.ts'
@@ -46,13 +46,11 @@ async function withDelayedDismiss(t: TestContext, mode: 'cross' | 'hold', run: (
   let original: CapturedChildRetirement | undefined
   const wrapper = join(f.root, 'delayed-dismiss.cjs'), read = Promise.withResolvers<unknown>(), messages: UserRaycastMessage[] = [], errors: Error[] = []
   // The real child inherits this wrapper's owned process group. Hold only the dismissal input.
-  writeFileSync(wrapper, `#!${process.execPath}
-const {spawn}=require('node:child_process'),readline=require('node:readline');
-const child=spawn(${JSON.stringify(process.execPath)},process.argv.slice(2),{stdio:['pipe','pipe','pipe']});const held=[];
+  writeCommandRelay(wrapper, `
+const held=[];
 readline.createInterface({input:process.stdin}).on('line',line=>{if(JSON.parse(line).type==='toast-dismiss'){held.push(line);return}child.stdin.write(line+'\\n')});
 readline.createInterface({input:child.stdout}).on('line',line=>{process.stdout.write(line+'\\n');const message=JSON.parse(line);if(${JSON.stringify(mode)}==='cross'&&message.type==='toast'&&message.toastOperation==='update'){for(const input of held.splice(0))child.stdin.write(input+'\\n')}});
-child.stderr.pipe(process.stderr);process.stdin.on('end',()=>child.stdin.end());child.on('error',error=>{process.stderr.write(String(error));process.exit(1)});child.on('exit',code=>process.exit(code??1));
-`, { mode: 0o700 })
+`)
   const manager = new UserRaycastManager({ install: f.install, runtime: join(f.root, 'user-raycast'), nodePath: wrapper, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), applicationLookup: () => read.promise, ...(feedbackClock ? { feedbackClock } : {}),
     onSession: () => { original = f.registerChild(manager) },
     onMessage: (_owner, message) => {
@@ -73,6 +71,7 @@ child.stderr.pipe(process.stderr);process.stdin.on('end',()=>child.stdin.end());
     await manager.close()
     if (original) {
       original.assertRetired()
+      assert.ok(commandExited(t, f.root), 'The input relay must wait for a clean command exit')
       t.diagnostic(`Retired SDK fixture child: ${original.pid}`)
     }
   }

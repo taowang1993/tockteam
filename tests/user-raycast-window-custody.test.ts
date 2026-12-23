@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { commandExited, writeCommandRelay } from './fixtures/user-raycast-command-relay.ts'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
@@ -27,9 +28,11 @@ async function fixture(t: TestContext, code: (root: string) => string, closeMain
     try {
       await manager?.close()
       for (const receipt of retirements) receipt.assertRetired()
+      const cleanExit = !pipeMode || commandExited(t, root)
       rmSync(root, { recursive: true, force: true }); assert.equal(existsSync(root), false)
       for (const receipt of retirements) t.diagnostic(`Retired owned effect fixture child: ${receipt.pid}`)
       t.diagnostic(`Removed owned effect fixture root: ${basename(root)}`)
+      assert.ok(cleanExit, 'The input relay must wait for a clean command exit')
     } finally { await stop() }
   })
   await buildUserRaycast(runtime); mkdirSync(source)
@@ -40,9 +43,8 @@ async function fixture(t: TestContext, code: (root: string) => string, closeMain
   let nodePath = process.execPath
   if (pipeMode) {
     nodePath = join(root, 'owned-node-pipe-wrapper.cjs')
-    writeFileSync(nodePath, `#!${process.execPath}
-const {spawn}=require('node:child_process'),readline=require('node:readline'),fs=require('node:fs');
-const mode=${JSON.stringify(pipeMode)}, marker=${JSON.stringify(droppedAck)}, child=spawn(process.execPath,process.argv.slice(2),{stdio:['pipe','pipe','pipe']});
+    writeCommandRelay(nodePath, `
+const mode=${JSON.stringify(pipeMode)}, marker=${JSON.stringify(droppedAck)};
 const output=message=>process.stdout.write(JSON.stringify(message)+'\\n');
 readline.createInterface({input:process.stdin}).on('line',line=>{const message=JSON.parse(line);
 if(message.type==='window-result'&&(mode==='wrong-result-revision'||mode==='future-result-request'))output({type:'window-result-ack',extensionId:message.extensionId,sessionId:message.sessionId,revision:mode==='wrong-result-revision'?message.revision+1:message.revision,requestId:mode==='future-result-request'?'window-999':message.requestId});
@@ -51,9 +53,7 @@ readline.createInterface({input:child.stdout}).on('line',line=>{const message=JS
 if(message.type==='window-close'&&mode==='early-result-ack')output({type:'window-result-ack',extensionId:message.extensionId,sessionId:message.sessionId,revision:message.revision,requestId:message.requestId});
 if(message.type==='window-result-ack'&&mode==='drop-result-ack'){fs.writeFileSync(marker,line);return}
 process.stdout.write(line+'\\n')});
-child.stderr.pipe(process.stderr);child.on('exit',(code,signal)=>process.exit(signal?0:code??1));
 `)
-    chmodSync(nodePath, 0o700)
   }
   const candidate = install.prepare(source, 'run'); install.approve(candidate.digest); install.enable()
   const feedbackClock: UserRaycastFeedbackClock = {
