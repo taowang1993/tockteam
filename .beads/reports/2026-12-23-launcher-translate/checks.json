@@ -1,0 +1,436 @@
+{
+  "app": {
+    "productName": "TockTeam Desktop",
+    "appId": "ai.deepseek.tockteam-desktop",
+    "version": "0.1.14",
+    "electron": {
+      "architecture": "arm64",
+      "version": "42.3.0"
+    },
+    "node": {
+      "executed": true,
+      "architecture": "arm64",
+      "version": "v24.20.0"
+    },
+    "assetCount": 66,
+    "assetsVerified": true,
+    "noticesVerified": true
+  },
+  "before": {
+    "source": "54539a6f7930178be0b2f513ed1db823e1ec7ced",
+    "asarSha256": "299ed90a30c8309bb2e48cb837d3dd64eef05591e3a10656010d9570deac7687",
+    "buildMapSha256": "1d22e80ced35b09be508326777afc39a5cfdb0b96d8290a122d94c6d097dbd7e",
+    "filesBuilt": 208,
+    "packagedMatches": 150,
+    "repeatBuildMatched": true,
+    "inventory": {
+      "entries": 696,
+      "files": 696,
+      "listSha256": "efa0026c21c94ddad8719028d976d637e51c312c18fdf1b2eb454f8bccf38848"
+    },
+    "signature": "ad hoc",
+    "checks": {
+      "C01": {
+        "command": "can-i-use/index",
+        "namespace": "bundled",
+        "identity": {
+          "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+          "childSha256": "0cd449ea762cd72ca98f2b5de7d5d5519c92a53094f966b4a9d36e93931c30d5",
+          "command": "index",
+          "extensionId": "can-i-use",
+          "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+          "react": "19.0.0",
+          "reconciler": "0.31.0",
+          "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+          "metadataSha256": "0bd0d6e1787420dd7231b20a51fdd8d415f71527fd173af605584ad6bc1808ea"
+        },
+        "stages": [
+          "details",
+          "warm",
+          "restart"
+        ],
+        "approvedAtStartAndRestart": true
+      },
+      "C02": {
+        "command": "google-translate/translate",
+        "namespace": "bundled",
+        "identity": {
+          "artifactSha256": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+          "childSha256": "0a9a0b720a4306863ed6d4044c93ee60671968287a1bd53c1a719d7c01d89c5a",
+          "command": "translate",
+          "extensionId": "google-translate",
+          "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+          "react": "19.0.0",
+          "reconciler": "0.31.0",
+          "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+          "metadataSha256": "86f0057c234ac414fb4223d39bd960ec118968cd3dd7303a646be5bbf5975b58"
+        },
+        "stages": [
+          "cold",
+          "warm",
+          "restart"
+        ],
+        "approvedAtStartAndRestart": true
+      },
+      "C03": {
+        "command": "kaomoji-search/index",
+        "namespace": "bundled",
+        "identity": {
+          "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+          "childSha256": "580ed7379a813bbaa1780e26529e21d8e7947e5a1604e981e1e46df35c85eca9",
+          "command": "index",
+          "extensionId": "kaomoji-search",
+          "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+          "react": "19.0.0",
+          "reconciler": "0.31.0",
+          "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+          "metadataSha256": "64535281d57b21de1a6a221d8540b505052ddf4b3fa8da6d276346a71857fb7d"
+        },
+        "stages": [
+          "cold",
+          "warm"
+        ],
+        "approvedAtStartAndRestart": true
+      }
+    },
+    "sessions": [
+      {
+        "browser": {
+          "driver": "Playwright over Loopback CDP",
+          "initialGeometry": {
+            "width": 1512,
+            "height": 949,
+            "dpr": 2,
+            "colorScheme": "dark",
+            "skin": null
+          },
+          "finalGeometry": {
+            "width": 1512,
+            "height": 949,
+            "dpr": 2,
+            "colorScheme": "dark",
+            "skin": null
+          },
+          "pageErrors": [],
+          "consoleErrors": [],
+          "shutdownPageErrors": [],
+          "shutdownConsoleErrors": [
+            "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+          ]
+        },
+        "focusedWindows": [
+          0,
+          0
+        ],
+        "observedProcesses": 67,
+        "remaining": 0
+      },
+      {
+        "browser": {
+          "driver": "Playwright over Loopback CDP",
+          "initialGeometry": {
+            "width": 1512,
+            "height": 949,
+            "dpr": 2,
+            "colorScheme": "dark",
+            "skin": null
+          },
+          "finalGeometry": {
+            "width": 1512,
+            "height": 949,
+            "dpr": 2,
+            "colorScheme": "dark",
+            "skin": null
+          },
+          "pageErrors": [],
+          "consoleErrors": [],
+          "shutdownPageErrors": [],
+          "shutdownConsoleErrors": [
+            "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+          ]
+        },
+        "focusedWindows": [
+          0,
+          0
+        ],
+        "observedProcesses": 11,
+        "remaining": 0
+      }
+    ],
+    "sample": {
+      "verified": true,
+      "rows": 2,
+      "initiallySelected": false,
+      "language": "fr",
+      "input": "project sample",
+      "shown": "Traceur de compatibilité TockTeam : bonjour tout le monde"
+    },
+    "managerTest": {
+      "at": "2026-12-23T18:22:27+08:00",
+      "passed": true,
+      "artifact": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+      "executable": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "test": "configured unchanged component translates interactive input and revokes owner",
+      "log": "9bf07a7cac0bb0bb5ef23473e9179466f838736907d4160021c09017c33282d4"
+    },
+    "form": null,
+    "saved": "Language set was saved!: Auto-Detect -> French",
+    "images": {
+      "before-translate-add-french.png": "875da2b341c1b067fea31cc1909d7216429d7a9d702dd8c75745241bc241b4bd",
+      "before-packaged-bundled-google-translate.png": "fbe022d75d5024c021424ef8dca9157ec74df183f86c22ebfc9a713ba2b29c02"
+    },
+    "allCaptures": 8,
+    "effectsDenied": [
+      "Clipboard Copy",
+      "Browser opening"
+    ],
+    "canIUseRows": 14,
+    "started": "2026-12-23T10:23:27.740Z",
+    "ended": "2026-12-23T10:24:52.572Z",
+    "removed": "2026-12-23T18:25:37+08:00",
+    "cleaned": true
+  },
+  "after": {
+    "source": "4b9bc4f58f179d5339684605f5b8192017b91c5d",
+    "asarSha256": "e2f377b5592279607d7ad646025128963501c168291a51c99480b4221f998ffd",
+    "buildMapSha256": "8423ce7aa48e154e2a46d2da2270a99ac7661b73a0a86cb021e3495b6507eaee",
+    "filesBuilt": 208,
+    "packagedMatches": 150,
+    "repeatBuildMatched": true,
+    "inventory": {
+      "entries": 696,
+      "files": 696,
+      "listSha256": "efa0026c21c94ddad8719028d976d637e51c312c18fdf1b2eb454f8bccf38848"
+    },
+    "signature": "ad hoc",
+    "checks": {
+      "C01": {
+        "command": "can-i-use/index",
+        "namespace": "bundled",
+        "identity": {
+          "artifactSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+          "childSha256": "7cd0170b2afa06196c44cb6b2c69e2388cc82565f8058c729dcf9311656383df",
+          "command": "index",
+          "extensionId": "can-i-use",
+          "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+          "react": "19.0.0",
+          "reconciler": "0.31.0",
+          "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+          "metadataSha256": "4555aaaad7de5db7e6f201cf5823dbbae2ba1410e81b6e92b99baf99dff0c2c0"
+        },
+        "stages": [
+          "details",
+          "warm",
+          "restart"
+        ],
+        "approvedAtStartAndRestart": true
+      },
+      "C02": {
+        "command": "google-translate/translate",
+        "namespace": "bundled",
+        "identity": {
+          "artifactSha256": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+          "childSha256": "27aa99acfc35ca2ad9361aad0c2642b20dd2e4531ef5d3baa62a004a553db9c7",
+          "command": "translate",
+          "extensionId": "google-translate",
+          "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+          "react": "19.0.0",
+          "reconciler": "0.31.0",
+          "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+          "metadataSha256": "e8be0092d36d8a6bab2af5e62ba0d437340ac7ad91aafc76c34cb15bdeb980a7"
+        },
+        "stages": [
+          "cold",
+          "warm",
+          "restart"
+        ],
+        "approvedAtStartAndRestart": true
+      },
+      "C03": {
+        "command": "kaomoji-search/index",
+        "namespace": "bundled",
+        "identity": {
+          "artifactSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+          "childSha256": "a74c774a9d2c7722c5a8a6264305a2856a30a72dfd9a6e8b4bbb29a8045805ac",
+          "command": "index",
+          "extensionId": "kaomoji-search",
+          "projectionSha256": "83ad6b2d90604c1ac4efa0a767a398a291860af24836c85952f9418228d719be",
+          "react": "19.0.0",
+          "reconciler": "0.31.0",
+          "resolutionSha256": "e9364a2ccfed1c9f28aba641b755e412e81281c72267128438b752ea63e89b47",
+          "metadataSha256": "1b8530db6bd78dc42af50d13fb60310714eac9f9cc28108f5f0746049369c672"
+        },
+        "stages": [
+          "cold",
+          "warm"
+        ],
+        "approvedAtStartAndRestart": true
+      }
+    },
+    "sessions": [
+      {
+        "browser": {
+          "driver": "Playwright over Loopback CDP",
+          "initialGeometry": {
+            "width": 1512,
+            "height": 949,
+            "dpr": 2,
+            "colorScheme": "dark",
+            "skin": null
+          },
+          "finalGeometry": {
+            "width": 1512,
+            "height": 949,
+            "dpr": 2,
+            "colorScheme": "dark",
+            "skin": null
+          },
+          "pageErrors": [],
+          "consoleErrors": [],
+          "shutdownPageErrors": [],
+          "shutdownConsoleErrors": [
+            "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+          ]
+        },
+        "focusedWindows": [
+          0,
+          0
+        ],
+        "observedProcesses": 49,
+        "remaining": 0
+      },
+      {
+        "browser": {
+          "driver": "Playwright over Loopback CDP",
+          "initialGeometry": {
+            "width": 1512,
+            "height": 949,
+            "dpr": 2,
+            "colorScheme": "dark",
+            "skin": null
+          },
+          "finalGeometry": {
+            "width": 1512,
+            "height": 949,
+            "dpr": 2,
+            "colorScheme": "dark",
+            "skin": null
+          },
+          "pageErrors": [],
+          "consoleErrors": [],
+          "shutdownPageErrors": [],
+          "shutdownConsoleErrors": [
+            "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+          ]
+        },
+        "focusedWindows": [
+          0,
+          0
+        ],
+        "observedProcesses": 10,
+        "remaining": 0
+      }
+    ],
+    "sample": {
+      "verified": true,
+      "rows": 2,
+      "initiallySelected": false,
+      "language": "fr",
+      "input": "project sample",
+      "shown": "Traceur de compatibilité TockTeam : bonjour tout le monde"
+    },
+    "managerTest": {
+      "at": "2026-12-23T18:41:22+08:00",
+      "passed": true,
+      "artifact": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+      "executable": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+      "test": "configured unchanged component translates interactive input and revokes owner",
+      "log": "320445cd3a99ce4d81652521c92b5d7fe246601f4b8ba681352bb731d269587e"
+    },
+    "form": {
+      "fields": [
+        {
+          "title": "Source Language",
+          "value": "auto",
+          "display": "Auto-Detect",
+          "right": 16
+        },
+        {
+          "title": "Target Language 1",
+          "value": "fr",
+          "display": "French",
+          "right": 16
+        },
+        {
+          "title": "Target Language 2",
+          "value": "",
+          "display": "",
+          "right": 16
+        }
+      ],
+      "left": 16,
+      "overflow": 0,
+      "saved": "Language set was saved! Auto-Detect -> French"
+    },
+    "saved": "Language set was saved! Auto-Detect -> French",
+    "images": {
+      "translate-first.png": "f18b6b1b938366425ba96c125ad1ebbbe4ec47fbe5ceb4b483f893c23a382e9e",
+      "translate-add-french.png": "0366cc5bc354d53f64ff71d517bd739dfee262c97bb7ec68afd5c7218f9926f2",
+      "packaged-bundled-google-translate.png": "0dc5edbac568df8086e50d98bc5074c365ab4db00c4a1c9a9c0061d356df134c",
+      "translate-warm.png": "f3691e194cbb3252148a8c134731bd08575e476d440456607d1712cb8bcacbe5",
+      "packaged-bundled-kaomoji.png": "5eefdd3e34fc64db87aadf958979287838f83a5fa19eb555dadb738a2f4132bf",
+      "packaged-bundled-can-i-use.png": "87a4e148b6742238fae358c6bc4c6770ab4bb6356ad2ee1ba3f821c956fa19a0",
+      "translate-restarted.png": "2fc12fde210cf71489ac4b1849bc4b36439be0ada8c6c9e537d5afd1e3e436c2",
+      "translate-sample.png": "70336d19299616f2416b9f85530edeecb5a1f89f0ad3af16c17b8c925079d7f6"
+    },
+    "allCaptures": 8,
+    "effectsDenied": [
+      "Clipboard Copy",
+      "Browser opening"
+    ],
+    "canIUseRows": 14,
+    "started": "2026-12-23T10:42:20.699Z",
+    "ended": "2026-12-23T10:43:31.767Z",
+    "removed": "2026-12-23T18:44:15+08:00",
+    "cleaned": true
+  },
+  "releaseApproved": false,
+  "localSuite": {
+    "pass": 7906,
+    "skipped": 48,
+    "fail": 0,
+    "cancelled": 0,
+    "tests": 7954,
+    "todo": 0
+  },
+  "ci": {
+    "source": "4b9bc4f58f179d5339684605f5b8192017b91c5d",
+    "run": 51311017997,
+    "url": "https://github.com/taowang1993/tockteam/actions/runs/51311017997",
+    "attempt": 1,
+    "jobs": {
+      "Nix package smoke": 158509903961,
+      "Core checks (macOS arm64)": 158509904423,
+      "Runtime smoke": 158509904507,
+      "Core checks (Windows x64)": 158509904560,
+      "Core checks (macOS x64)": 158509904563,
+      "Core checks (Linux x64)": 158509904590
+    }
+  },
+  "installation": {
+    "source": "4b9bc4f58f179d5339684605f5b8192017b91c5d",
+    "run": 51318868214,
+    "url": "https://github.com/taowang1993/tockteam/actions/runs/51318868214",
+    "attempt": 1,
+    "jobs": {
+      "Windows": 158536650851,
+      "Linux": 158536651453,
+      "macOS": 158536651480
+    },
+    "refreshed": 0,
+    "previousRun": 51225434970,
+    "previousSource": "c993cc9acff8714b2d820c6512c7aae87fe05b9d",
+    "failedStep": "Check out repository",
+    "dependency": "ccch1mneyyy/dsh-TUI"
+  }
+}
