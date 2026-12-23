@@ -570,16 +570,25 @@ const basicFormField = (fieldKind: UserRaycastFieldKind, fallback: UserRaycastFi
 const formDropdown = (props: Record<string, unknown>) => {
   const collected = React.useContext(FormContext)?.values ?? null
   const fieldId = React.useRef(`field-${++handleSequence}`).current
-  let value = typeof props.value === 'string' ? props.value : ''
-  if (collected !== null) {
-    if (!collected.has(String(props.id))) {
-      // Raycast defaults an uncontrolled dropdown to its first item; the submitted values must match.
-      const first = React.Children.toArray(props.children as React.ReactNode).find((item: unknown) => typeof item === 'object' && item !== null && (item as { props?: Record<string, unknown> }).props?.value !== '' && (item as { props?: Record<string, unknown> }).props?.value !== undefined)
-      collected.set(String(props.id), value !== '' ? value : String((first as { props: Record<string, unknown> }).props.value))
+  const id = String(props.id)
+  const children = React.Children.toArray(props.children as React.ReactNode)
+  // An explicit empty value is a valid selection, including Translate's unused target.
+  let value = typeof props.value === 'string' ? props.value : collected?.get(id)
+  if (typeof value !== 'string') {
+    value = ''
+    for (const item of children) {
+      if (React.isValidElement<{ value?: unknown }>(item) && typeof item.props.value === 'string') {
+        value = item.props.value
+        break
+      }
     }
-    value = String(collected.get(String(props.id))!)
   }
-  return element('raycast-form-dropdown', { title: String(props.title ?? ''), value, fieldEventId: fieldId, onChange: (next: string) => { collected?.set(String(props.id), next); if (typeof props.onChange === 'function') props.onChange(next) } }, React.Children.toArray(props.children as React.ReactNode))
+  collected?.set(id, value)
+  // Translate numbers its extra empty slot from zero, unlike its filled targets.
+  let title = String(props.title ?? '')
+  const target = process.env.TRUSTED_RAYCAST_EXTENSION_ID === 'google-translate' && /^langTo\.(\d+)$/u.exec(id)
+  if (target && title === `Target Language ${target[1]}`) title = `Target Language ${Number(target[1]) + 1}`
+  return element('raycast-form-dropdown', { title, value, fieldEventId: fieldId, onChange: (next: string) => { collected?.set(id, next); if (typeof props.onChange === 'function') props.onChange(next) } }, children)
 }
 const dropdownItem = function DropdownItem(props: Record<string, unknown>) {
   const chooseFirstOption = React.useContext(DropdownDefaultContext)

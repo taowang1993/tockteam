@@ -431,6 +431,11 @@ test('reviewed artifact: language sets, nested AddLanguageForm, and restart pers
     // Choose English source and French target, then submit.
     const settledForm = await settle()
     const settledFormFields = fields(settledForm.root)
+    assert.deepEqual(settledFormFields.map(field => [field.props.title, field.props.value]), [
+      ['Source Language', 'auto'],
+      ['Target Language 1', 'en'],
+      ['Target Language 2', ''],
+    ])
     manager.send({ webContentsId: 1 }, { extensionId: 'google-translate' as const, sessionId: 's', generation: 'g', revision: settledForm.revision, eventId: settledFormFields[0]!.props.fieldEventId, kind: 'fieldChanged', value: 'en' })
     const targetMessage = await waitRoot(root => fields(root).find(field => field.props.title === 'Target Language 1')?.props.value === 'en')
     const target = fields(targetMessage.root).find(field => field.props.title === 'Target Language 1')!
@@ -440,6 +445,7 @@ test('reviewed artifact: language sets, nested AddLanguageForm, and restart pers
     const frMessage = await waitRoot(root => fields(root).find(field => field.props.title === 'Target Language 1')?.props.value === 'fr')
     assert.equal(fields(frMessage.root).find(field => field.props.title === 'Target Language 1')!.props.value, 'fr')
     const settledSubmit = await settle()
+    assert.deepEqual(fields(settledSubmit.root).map(field => field.props.value), ['en', 'fr', ''])
     const submit = action(settledSubmit.root, 'Add Language Set')
     manager.send({ webContentsId: 1 }, { extensionId: 'google-translate' as const, sessionId: 's', generation: 'g', revision: settledSubmit.revision, eventId: submit.props.actionEventId, kind: 'action' })
     await waitRoot(root => JSON.stringify(root).includes('English') && JSON.stringify(root).includes('French') && !JSON.stringify(root).includes('raycast-form'))

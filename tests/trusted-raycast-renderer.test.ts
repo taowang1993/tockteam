@@ -530,6 +530,24 @@ test('language-set ArrowUp and ArrowDown stay native while result rows retain na
   view.dispose()
 })
 
+test('a saved language set has one separator after its toast title', t => {
+  const nodes: Element[] = []
+  const document = { createElement() { const node = new Element(); nodes.push(node); return node } } as unknown as Document
+  const view = createTrustedRaycastView(document, { trustedRaycastEvent: async () => {} } as unknown as LauncherPreloadBridge, () => {})
+  t.after(() => view.dispose())
+  view.update({ ...projection(0), root: { type: 'raycast-list', props: { searchEventId: 'e0', searchText: '' }, children: [] } })
+  const status = nodes.find(node => node.getAttribute('role') === 'status')!
+  const toast = { type: 'toast', extensionId: 'google-translate', sessionId: 's', generation: 'g', revision: 0, querySequence: 0, style: 'success' } as const
+  view.update({ ...toast, title: 'Language set was saved!', message: 'Auto-Detect -> French' })
+  assert.equal(status.textContent, 'Language set was saved! Auto-Detect -> French')
+  view.update({ ...toast, title: 'Saved', message: 'French' })
+  assert.equal(status.textContent, 'Saved: French')
+  view.update({ ...toast, title: 'Saved', message: '' })
+  assert.equal(status.textContent, 'Saved')
+  view.update({ ...toast, style: 'failure', title: 'Failed', message: 'Try again' })
+  assert.equal(errorOf(nodes).textContent, 'Failed: Try again')
+})
+
 test('language set dropdown change sends a bounded fieldChanged event', async () => {
   const nodes: Element[] = []
   const document = { createElement() { const node = new Element(); nodes.push(node); return node } } as unknown as Document
@@ -626,7 +644,7 @@ test('first-run preferences use the Raycast-like centered hierarchy and keyboard
 
 test('nested AddLanguageForm renders fields and submits through the source action', async () => {
   const nodes: Element[] = []
-  const document = { createElement() { const node = new Element(); nodes.push(node); return node } } as unknown as Document
+  const document = { createElement(tagName: string) { const node = new Element(); node.tagName = tagName; nodes.push(node); return node } } as unknown as Document
   const sent: TrustedRaycastViewEvent[] = []
   const bridge = { async trustedRaycastEvent(event: TrustedRaycastViewEvent) { sent.push(event) } } as unknown as LauncherPreloadBridge
   const view = createTrustedRaycastView(document, bridge, () => {})
@@ -644,6 +662,8 @@ test('nested AddLanguageForm renders fields and submits through the source actio
   assert.equal(search.hidden, false, 'stub lacks real layout: search row visibility comes from searchEventId')
   const from = nodes.findLast(node => node.getAttribute('aria-label') === 'Source Language')!
   assert.equal(from.value, 'auto')
+  const form = nodes.find(node => node.tagName === 'form')!
+  assert.ok(form.className.includes('box-border'), 'the full-width language form must include its padding inside the panel')
   assert.equal(from.focused, true, 'an action-generated form patch focuses its first control')
   from.value = 'en'; from.dispatchEvent(new Event('change'))
   await flush()

@@ -493,7 +493,7 @@ export function createTrustedRaycastView(document: Document, bridge: LauncherPre
     formArea.replaceChildren(); footerActions.replaceChildren()
     firstFormControl = undefined; formSelects = []
     const spacing = current?.extensionId === 'can-i-use' ? 'gap-3 pt-3' : 'gap-[1.375rem] pt-5'
-    formArea.className = preferenceSetup ? `ml-[1.6875rem] flex w-[33.0625rem] max-w-[calc(100%-2.6875rem)] flex-col ${spacing} px-0 pb-3` : 'flex w-full flex-col items-start gap-3 px-4 py-3'
+    formArea.className = preferenceSetup ? `ml-[1.6875rem] flex w-[33.0625rem] max-w-[calc(100%-2.6875rem)] flex-col ${spacing} px-0 pb-3` : 'box-border flex w-full flex-col items-start gap-3 px-4 py-3'
     results.replaceChildren(); setHidden(results, true)
     setHidden(panelActions, true)
     setHidden(formArea, false)
@@ -626,7 +626,12 @@ export function createTrustedRaycastView(document: Document, bridge: LauncherPre
       if (current && (message.extensionId !== current.extensionId || message.sessionId !== current.sessionId || message.generation !== current.generation)) return
       if (message.type === 'toast') {
         if (pending !== undefined || sending || !current?.root || descendants(current.root, 'raycast-list').some(list => list.props.searchText !== input.value)) return
-        if (message.style === 'failure') fail(`${message.title}: ${message.message}`); else showToastText(message.message ? `${message.title}: ${message.message}` : String(message.title ?? '')); return }
+        const title = message.title ?? ''
+        const text = [title, message.message].filter(Boolean).join(/[.!?:…。！？：]$/u.test(title) ? ' ' : ': ')
+        if (message.style === 'failure') fail(text)
+        else showToastText(text)
+        return
+      }
       if (message.type === 'outcome') {
         if (actionPending !== message.eventId) return
         setActionPending()
