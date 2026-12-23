@@ -1,23 +1,23 @@
 {
-  "installerDir": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-wg6m8k\\installer",
+  "installerDir": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-w4ibTJ\\installer",
   "formats": [
     "tar.gz"
   ],
   "installed": {
     "portableArchive": {
-      "path": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-wg6m8k\\installer\\TockTeam-Desktop-0.1.14-x64.tar.gz",
+      "path": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-w4ibTJ\\installer\\TockTeam-Desktop-0.1.14-x64.tar.gz",
       "format": "tar.gz",
       "version": "0.1.14",
-      "sha256": "f20ff0640c041a368ebe18b59d893225b8189952808774b2959972de55833ee4"
+      "sha256": "6368c865ba0a0e3d2770c8878eb95b1ed920751b9b9cb89247f1e15169fae606"
     },
-    "installRoot": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-wg6m8k\\portable-installed",
+    "installRoot": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-w4ibTJ\\portable-installed",
     "package": {
       "appId": "ai.deepseek.tockteam-desktop",
-      "appPath": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-wg6m8k\\portable-installed\\win-unpacked\\resources\\app.asar",
+      "appPath": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-w4ibTJ\\portable-installed\\win-unpacked\\resources\\app.asar",
       "version": "0.1.14",
       "appPathUsesAsar": true,
       "assetCount": 66,
-      "executable": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-wg6m8k\\portable-installed\\win-unpacked\\TockTeam Desktop.exe",
+      "executable": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-w4ibTJ\\portable-installed\\win-unpacked\\TockTeam Desktop.exe",
       "electron": {
         "architecture": "x64",
         "version": "42.3.0"
@@ -119,7 +119,7 @@
           "userRaycastSymbolPreview"
         ],
         "csp": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'",
-        "href": "file:///D:/a/_temp/tockteam-installed-launcher-smoke-wg6m8k/portable-installed/win-unpacked/resources/app.asar/dist/launcher.html",
+        "href": "file:///D:/a/_temp/tockteam-installed-launcher-smoke-w4ibTJ/portable-installed/win-unpacked/resources/app.asar/dist/launcher.html",
         "hasNodeProcess": false,
         "hasRequire": false,
         "notificationPermission": "denied",
@@ -132,13 +132,13 @@
       },
       "runtimeArchitecture": "x64",
       "security": {
-        "appPath": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-wg6m8k\\portable-installed\\win-unpacked\\resources\\app.asar",
+        "appPath": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-w4ibTJ\\portable-installed\\win-unpacked\\resources\\app.asar",
         "appPathUsesAsar": true,
         "launcherSessionPartition": "persist:tockteam-launcher",
         "sessionMatches": true
       },
       "search": {
-        "actionId": "launcher-action:84be2692-a36d-45a8-9506-6edd550970dc",
+        "actionId": "launcher-action:e4237afd-1e39-415f-a0f0-d05650ea8282",
         "id": "ueli-local:Base64Conversion",
         "sourceExtension": "Base64Conversion"
       },
@@ -147,7 +147,7 @@
         "changed": 0.6
       },
       "workbench": {
-        "href": "http://127.0.0.1:49780/tockcoder",
+        "href": "http://127.0.0.1:53593/tockcoder",
         "marker": "workbench-before-dismiss",
         "title": "TockCoder"
       }
@@ -166,11 +166,11 @@
     "reinstall": {
       "package": {
         "appId": "ai.deepseek.tockteam-desktop",
-        "appPath": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-wg6m8k\\portable-installed\\win-unpacked\\resources\\app.asar",
+        "appPath": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-w4ibTJ\\portable-installed\\win-unpacked\\resources\\app.asar",
         "version": "0.1.14",
         "appPathUsesAsar": true,
         "assetCount": 66,
-        "executable": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-wg6m8k\\portable-installed\\win-unpacked\\TockTeam Desktop.exe",
+        "executable": "D:\\a\\_temp\\tockteam-installed-launcher-smoke-w4ibTJ\\portable-installed\\win-unpacked\\TockTeam Desktop.exe",
         "electron": {
           "architecture": "x64",
           "version": "42.3.0"
@@ -218,7 +218,7 @@
       }
     },
     "rollback": {
-      "preservedAsarSha256": "d2d551b34abd4f7893592ef9858b18de60ca5d637c5736ec46080bd0f0e9555b",
+      "preservedAsarSha256": "8866421f240d729281c378a30e357b364397bd0106b0b0d362b7dfad376bb576",
       "validationFailureRecovered": true
     },
     "cleanup": {
@@ -233,7 +233,7 @@
   "platform": "win32",
   "productName": "TockTeam Desktop",
   "result": "passed",
-  "sourceCommit": "c993cc9acff8714b2d820c6512c7aae87fe05b9d",
+  "sourceCommit": "0dc6195ff4402c2752e1ed831d82c0f021b15d7c",
   "cleanup": {
     "processTreesGone": true,
     "smokeRootRemoved": false,
