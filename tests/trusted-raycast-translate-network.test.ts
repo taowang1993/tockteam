@@ -49,10 +49,11 @@ const file=join(process.cwd(),'network-fixture.mjs');
 writeFileSync(file, ${JSON.stringify(`import {writeFileSync} from 'node:fs';
 export class ProxyAgent { constructor(uri) { this.uri=uri } }
 const requests=[];
+export async function fetch(url, options) { return (await request(url, options)).body }
 export async function request(url, options={}) {
   if(options.dispatcher?.uri !== 'http://127.0.0.1:12345') throw Error('Proxy was bypassed');
   if(!options.signal) throw Error('Request has no deadline');
-  requests.push({url,proxy:options.dispatcher.uri}); writeFileSync(${JSON.stringify(requestsFile)},JSON.stringify(requests));
+  requests.push({url,proxy:options.dispatcher.uri,encoding:options.headers?.['accept-encoding'],redirect:options.redirect}); writeFileSync(${JSON.stringify(requestsFile)},JSON.stringify(requests));
   const query=new URL(url).searchParams.get('q');
   if(query==='stalled') return {body:{json:()=>new Promise((_,reject)=>options.signal.addEventListener('abort',()=>reject(options.signal.reason),{once:true}))}};
   const data=[]; data[0]=[[new URL(url).searchParams.get('tl')==='zh-CN'?'硬拉':query]]; data[2]='en'; data[8]=[['en']];
@@ -83,9 +84,13 @@ registerHooks({resolve(specifier,context,next){return specifier==='undici'?{url:
     search('deadlift')
     await wait(() => JSON.stringify(latest().root).includes('硬拉'))
     assert.equal(resolutions, 1)
-    const requests = JSON.parse(readFileSync(requestsFile, 'utf8')) as { url: string }[]
-    assert.ok(requests.some(request => new URL(request.url).pathname === '/'))
-    assert.ok(requests.some(request => new URL(request.url).pathname === '/translate_a/single'))
+    const requests = JSON.parse(readFileSync(requestsFile, 'utf8')) as { url: string; encoding?: string; redirect?: string }[]
+    const page = requests.find(request => new URL(request.url).pathname === '/')
+    assert.equal(page?.encoding, 'gzip', 'request a compressed lookup page')
+    assert.equal(page?.redirect, 'manual', 'do not follow a redirect to another origin')
+    const translation = requests.find(request => new URL(request.url).pathname === '/translate_a/single')
+    assert.ok(translation)
+    assert.equal(translation.encoding, undefined)
     assert.ok(!JSON.stringify(messages).includes('127.0.0.1:12345'), 'proxy stays out of renderer projections')
     search('stalled')
     await wait(() => messages.some(message => message.type === 'toast' && message.style === 'failure'), 13000)

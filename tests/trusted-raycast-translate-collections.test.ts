@@ -166,7 +166,7 @@ test('oversized successful translation output stays recoverable without changing
   const shim = join(work, 'network.mjs')
   writeFileSync(shim, `import { registerHooks } from 'node:module'; import { writeFileSync } from 'node:fs'; import { pathToFileURL } from 'node:url'; import { join } from 'node:path';
 const file=join(process.cwd(),'network-fixture.mjs');
-writeFileSync(file, ${JSON.stringify("export class ProxyAgent {}\nexport async function request(url) { if(new URL(url).hostname !== 'translate.google.com') throw Error('External network denied'); const data=[]; data[0]=[['Successful translation']]; data[2]='en'; data[8]=[['en']]; return {body:{text:async()=>`tkk:'${Math.floor(Date.now()/3600000)}.1'`,json:async()=>data}} }")});
+writeFileSync(file, ${JSON.stringify("export class ProxyAgent {}\nexport async function fetch(url) { return (await request(url)).body }\nexport async function request(url) { if(new URL(url).hostname !== 'translate.google.com') throw Error('External network denied'); const data=[]; data[0]=[['Successful translation']]; data[2]='en'; data[8]=[['en']]; return {body:{text:async()=>`tkk:'${Math.floor(Date.now()/3600000)}.1'`,json:async()=>data}} }")});
 registerHooks({resolve(specifier,context,next){return specifier==='undici'?{url:pathToFileURL(file).href,shortCircuit:true}:next(specifier,context)}});`)
   const executable = join(work, 'node-fixture')
   const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`
