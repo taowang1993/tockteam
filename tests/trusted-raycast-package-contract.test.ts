@@ -1,14 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs'
+import { readFileSync, mkdtempSync, readdirSync, rmSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, relative, sep } from 'node:path'
 import { admitTrustedRaycastArtifact, assertTrustedRaycastBuildIdentity } from '../src/trusted-raycast-artifact-admission.ts'
 import { trustedRaycastDescriptors } from '../src/trusted-raycast-descriptors.ts'
+// @ts-expect-error Build helper is JavaScript.
+import { trustedRaycastTarPath } from '../scripts/trusted-raycast-build.mjs'
 
-const PINNED_SHA256 = '7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac'
+const PINNED_SHA256 = '5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54'
 
 test('owning package, build, staging and notices admit Desktop capability without browser injection', () => {
   const manifest = JSON.parse(readFileSync('plugins/trusted-raycast/package.json', 'utf8'))
@@ -18,7 +20,7 @@ test('owning package, build, staging and notices admit Desktop capability withou
   assert.ok(pkg.files.includes('dist/trusted-raycast/**'))
   assert.ok(pkg.build.files.includes('dist/trusted-raycast/**'))
   assert.match(readFileSync('scripts/stage-dsh.mjs', 'utf8'), /plugins\/trusted-raycast/)
-  assert.match(readFileSync('THIRD_PARTY_NOTICES.md', 'utf8'), /7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac/)
+  assert.ok(readFileSync('THIRD_PARTY_NOTICES.md', 'utf8').includes(PINNED_SHA256))
   // The distribution ships the reviewed archive plus its build identity; the install/trust surface adds no new third-party code.
   const distIdentity = join('dist', 'trusted-raycast', 'build.json')
   if (existsSync(distIdentity)) {
@@ -30,14 +32,27 @@ test('owning package, build, staging and notices admit Desktop capability withou
     for (const file of ['child.mjs', 'resolution.mjs']) assert.ok(readFileSync(join('dist', 'trusted-raycast', file)).length > 0, file)
   }
 })
-test('configured archive preserves all 35 source files and notice/dependency inventory', t => {
-  const path = process.env.TRUSTED_RAYCAST_ARTIFACT_TAR
-  if (!path) return t.skip('set TRUSTED_RAYCAST_ARTIFACT_TAR for source hash checks')
-  const bytes = admitTrustedRaycastArtifact(trustedRaycastDescriptors['google-translate'], path)
+
+test('Google Translate checksums cover every packaged file and preserve the reviewed sources and dependencies', () => {
+  const descriptor = trustedRaycastDescriptors['google-translate']
+  const path = process.env.TRUSTED_RAYCAST_ARTIFACT_TAR || join('plugins', 'trusted-raycast', 'vendor', descriptor.vendorFile)
+  const bytes = admitTrustedRaycastArtifact(descriptor, path)
   const work = mkdtempSync(join(tmpdir(), 'raycast-source-check-'))
   try {
-    execFileSync('/usr/bin/tar', ['xf', '-', '-C', work], { input: bytes, timeout: 15000 })
-    const root = join(work, 'tockteam-raycast-artifact')
+    execFileSync(trustedRaycastTarPath(), ['xf', '-', '-C', work], { input: bytes, timeout: 15000 })
+    const root = join(work, descriptor.artifactRoot)
+    const files = readdirSync(root, { recursive: true, withFileTypes: true })
+      .filter(entry => entry.isFile())
+      .map(entry => relative(root, join(entry.parentPath, entry.name)).split(sep).join('/'))
+      .filter(name => name !== 'SHA256SUMS')
+      .sort()
+    const sums = readFileSync(join(root, 'SHA256SUMS'), 'utf8').trimEnd().split('\n')
+    assert.equal(sums.length, files.length, 'SHA256SUMS must list every other file exactly once')
+    for (const [index, name] of files.entries()) {
+      const digest = createHash('sha256').update(readFileSync(join(root, name))).digest('hex')
+      assert.equal(sums[index], digest + '  ' + name, name)
+    }
+
     const checks = readFileSync(join(root, 'SOURCE-CHECKS.sha256'), 'utf8').trim().split('\n')
     assert.equal(checks.length, 35)
     for (const check of checks) {

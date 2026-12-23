@@ -87,7 +87,7 @@ test('reviewed build records exact original archive identity', async () => {
     await buildTrustedRaycast(root, artifact)
     assert.deepEqual(readFileSync(join(root, 'trusted-raycast', 'artifact.tar')), readFileSync(artifact))
     const metadata = JSON.parse(readFileSync(join(root, 'trusted-raycast', 'build.json'), 'utf8'))
-    assert.equal(metadata.artifactSha256, '7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac')
+    assert.equal(metadata.artifactSha256, '5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54')
     assert.equal(existsSync(join(root, 'trusted-raycast', 'child.mjs')), true)
     assert.equal(existsSync(join(root, 'trusted-raycast', 'google-translate.png')), true)
   } finally { rmSync(root, { recursive: true, force: true }) }
@@ -133,7 +133,7 @@ test('reviewed rebuilds are byte-identical: fixed work root keeps every emitted 
     // No machine-local paths leak into the emitted bundle.
     assert.doesNotMatch(readFileSync(join(first, 'trusted-raycast', 'child.mjs'), 'utf8'), /(?:\/private\/var|\/var\/folders)/)
     const metadata = JSON.parse(readFileSync(join(second, 'trusted-raycast', 'build.json'), 'utf8'))
-    assert.equal(metadata.artifactSha256, '7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac')
+    assert.equal(metadata.artifactSha256, '5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54')
     assert.equal(metadata.command, 'translate')
     assert.equal(metadata.react, '19.0.0')
     assert.equal(metadata.reconciler, '0.31.0')

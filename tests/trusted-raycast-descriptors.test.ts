@@ -9,9 +9,9 @@ import {
 const EXPECTED = Object.freeze({
   'google-translate': Object.freeze({
     artifactRoot: 'tockteam-raycast-artifact',
-    artifactSha256: '7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac',
+    artifactSha256: '5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54',
     command: 'translate',
-    previousArtifactSha256s: [],
+    previousArtifactSha256s: ['7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac'],
     react: '19.0.0',
     reconciler: '0.31.0',
     sourceEntry: 'src/translate.tsx',

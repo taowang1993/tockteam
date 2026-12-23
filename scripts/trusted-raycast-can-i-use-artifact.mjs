@@ -45,10 +45,15 @@ const defaultInputs = Object.freeze({
 export const TRUSTED_RAYCAST_CAN_I_USE_ARTIFACT_PINS = Object.freeze({
   artifactRoot: ARTIFACT_ROOT,
   sourceArchive: Object.freeze({ bytes: 3_246_080, sha256: 'cd79b55c49f36836970b56d9f7ecef39f89a4855bb5d20aca5576299edb2837c' }),
-  translateArchive: Object.freeze({ bytes: 9_031_680, sha256: '7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac' }),
+  translateArchive: Object.freeze({ bytes: 8_902_656, sha256: '5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54' }),
   dataAsset: Object.freeze({ bytes: 793_106, sha256: '6e919a283fcb9d940b129cf2796b6e2b1355630c24309db70177dde45d55a7bb' }),
   dataCapsule: Object.freeze({ bytes: DATA_CAPSULE_BYTES, sha256: DATA_CAPSULE_SHA256 }),
 })
+
+// Can I Use records the original Translate archive as the source of its React files.
+// Reproduce that provenance only if the entire runtime manifest still matches.
+const originalTranslateArchive = Object.freeze({ bytes: 9_031_680, sha256: '7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac' })
+const reviewedRuntimeManifestSha256 = 'fccffa827d61b19eafcb41549fce371320dc178420c4237c710554ab5acb07b3'
 
 const sourceArchiveMembers = Object.freeze([
   'can-i-use/',
@@ -488,17 +493,19 @@ export function assembleTrustedRaycastCanIUseArtifact(outputTarPath, inputOverri
       ...runtimePackageNames.map(name => `runtime/node_modules/${name}/LICENSE`),
     ]).join('\n') + '\n')
     writeTextExclusive(join(payload, 'LICENSE-INVENTORY.json'), `${JSON.stringify(licenseInventory(), null, 2)}\n`)
+    const runtimeChecks = runtimeManifest(payload, originalTranslateArchive.sha256)
+    if (sha256(runtimeChecks) !== reviewedRuntimeManifestSha256) fail('Can I Use runtime differs from the reviewed Translate files')
     writeTextExclusive(join(payload, 'PROVENANCE.txt'), [
       'Candidate-only Can I Use artifact; not production or distribution admission.',
       `Source archive: can-i-use-source.tar (${sourceBytes.length} bytes, SHA-256 ${sha256(sourceBytes)}), Raycast extensions commit ${SOURCE_REVISION}.`,
-      `Translate archive: google-translate.tar (${translateBytes.length} bytes, SHA-256 ${sha256(translateBytes)}); only the reviewed React closure is copied.`,
+      `Translate archive: google-translate.tar (${originalTranslateArchive.bytes} bytes, SHA-256 ${originalTranslateArchive.sha256}); only the reviewed React closure is copied.`,
       'Runtime closure: react@19.0.0, react-reconciler@0.31.0, scheduler@0.25.0; package.json files were inspected as JSON and no package code or lifecycle was evaluated.',
       `Data asset: can-i-use-data.json.gz (${dataBytes.length} bytes, SHA-256 ${sha256(dataBytes)}); capsule SHA-256 ${DATA_CAPSULE_SHA256}. The gzip is retained unchanged at the artifact root.`,
       'Source bytes are copied unchanged under source/. Capsule legal custody is materialized unchanged under the root licenses/ directory and includes the exact Raycast MIT text because its attribution covers this source.',
       'All output tar members are fixed, regular files or directories with sorted names, mode 0644/0755, uid/gid 0, and epoch mtime. No package was installed, imported, executed, or downloaded.',
     ].join('\n') + '\n')
     writeTextExclusive(join(payload, 'SOURCE-CHECKS.sha256'), sourceManifest(payload, sha256(sourceBytes)))
-    writeTextExclusive(join(payload, 'RUNTIME-CHECKS.sha256'), runtimeManifest(payload, sha256(translateBytes)))
+    writeTextExclusive(join(payload, 'RUNTIME-CHECKS.sha256'), runtimeChecks)
     writeTextExclusive(join(payload, 'SHA256SUMS'), checksumLines(payload, allRegularFiles(payload)))
     normalizeMetadata(payload)
     const temporaryTar = join(work, 'candidate.tar')

@@ -81,6 +81,7 @@ test('assembles the pinned candidate twice with exact source, legal bytes, and t
     const firstBytes = readFileSync(first)
     const secondBytes = readFileSync(second)
     assert.deepEqual(firstBytes, secondBytes)
+    assert.equal(digest(firstBytes), digest(readFileSync(join(vendor, 'can-i-use.tar'))))
     assert.equal(firstResult.sha256, digest(firstBytes))
     assert.equal(secondResult.sha256, firstResult.sha256)
     assert.equal(firstResult.bytes, firstBytes.length)

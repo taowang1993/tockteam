@@ -301,14 +301,16 @@ These commands run locally with the user's account privileges when approved.
 The bundled `translate` command comes from Raycast extensions
 revision `1063bfaa34be81528c4e397c91b57c42ec370d79`, Google Translate extension
 (MIT). The SHA-256 digest of `dist/trusted-raycast/artifact.tar` is
-`7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac`.
+`5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54`.
 
 The archive contains `LICENSE-FILES`, `LICENSE-INVENTORY.json`, `PROVENANCE.txt`,
 source checksums, assets and dependency locks. The private child uses the
 archive's exact React 19.0.0 (MIT), react-reconciler
 0.31.0 (MIT), scheduler 0.25.0 (MIT), and reviewed upstream dependency closure,
 including axios 0.31.1 (MIT). Full applicable MIT/ISC and dependency notices remain
-inside the original archive and are extracted before execution.
+inside the bundled archive and are extracted before execution. TockTeam rebuilt
+`SHA256SUMS` to match the bundled files. The source, dependencies and notices
+are unchanged.
 
 ## Kaomoji Search
 

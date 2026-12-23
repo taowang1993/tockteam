@@ -79,9 +79,9 @@ before(async () => {
   inputs = inputNames.map(inputSnapshot)
   const descriptor = trustedRaycastDescriptors['google-translate']
   assert.equal(descriptor.artifactRoot, 'tockteam-raycast-artifact')
-  assert.equal(descriptor.artifactSha256, '7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac')
+  assert.equal(descriptor.artifactSha256, '5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54')
   const bytes = admitTrustedRaycastArtifact(descriptor, join(repository, 'plugins/trusted-raycast/vendor/google-translate.tar'))
-  assert.equal(bytes.length, 9031680)
+  assert.equal(bytes.length, 8902656)
   execFileSync('/usr/bin/tar', ['xf', '-', '-C', root, 'tockteam-raycast-artifact/runtime/node_modules/react'], { input: bytes, timeout: 5000, maxBuffer: 65536, env: { PATH: '/usr/bin:/bin', TMPDIR: root, TMP: root, TEMP: root, LANG: 'C', TZ: 'UTC' } })
   const runtime = join(root, 'tockteam-raycast-artifact/runtime'), modules = join(runtime, 'node_modules'), reactRoot = join(modules, 'react')
   assert.deepEqual(readdirSync(root), ['tockteam-raycast-artifact'])
