@@ -1,0 +1,1120 @@
+{
+  "date": "2026-12-23",
+  "reviewedCommit": "19cd44d79ae9cd00b3b911bf81558f6c75dd7135",
+  "installedSource": "c993cc9acff8714b2d820c6512c7aae87fe05b9d",
+  "releaseApproved": false,
+  "decision": "Withhold full compatibility and release approval. Keep existing restrictions and the three exclusions.",
+  "originalInventory": {
+    "file": ".beads/reports/2026-12-21-raycast-acceptance-review/review.json",
+    "sha256": "5c7366ce4b118f83025502cc2f855b1a39a0612f645d8cfab9808e5b0cf90f74"
+  },
+  "issueCounts": {
+    "original": 13,
+    "originalClosed": 4,
+    "originalOpen": 9,
+    "openBefore": 17,
+    "closedThisReview": 3,
+    "openAfter": 14
+  },
+  "decisions": [
+    {
+      "id": "tockteam-qwzg.6.6",
+      "title": "Investigate the Linear Automatic Cleanup Warning Offline",
+      "original": true,
+      "before": "blocked",
+      "after": "blocked",
+      "basis": "The original September 30 cleanup response and exit details are missing. A new sign-in would be a separate observation."
+    },
+    {
+      "id": "tockteam-qwzg.7",
+      "title": "Publish measured compatibility and installed-release evidence",
+      "original": true,
+      "before": "in_progress",
+      "after": "in_progress",
+      "basis": "Coordinated build, Desktop, installed command, native permissions and human evidence remain incomplete."
+    },
+    {
+      "id": "tockteam-qwzg.8.2",
+      "title": "Complete the Shared SDK Data, Feedback and Environment Contract",
+      "original": true,
+      "before": "closed",
+      "after": "closed",
+      "basis": "Verified all 27 direct subchecks. The 50 named cases for clauses 59–77 cover SDK data, preferences, feedback and environment. Signed runs covered restart and isolation, updates and expiry, both preference editors and both notification actions with clean shutdown. See 89b093c7, 3947369c and 6428c4e0. This closes the API behavior only. Physical notification keys, spoken feedback and focus after dismissal remain explicitly required by .7, per the .8.2.12 disposition.",
+      "closedAt": "2026-12-21T01:26:50Z"
+    },
+    {
+      "id": "tockteam-qwzg.8.3.6",
+      "title": "Edit and Submit Typed Date Fields",
+      "original": true,
+      "before": "closed",
+      "after": "closed",
+      "basis": "All seven date subchecks closed. Signed Date and DateTime tests cover typed values, accepted saves, bounds, expressions and All Day. The native picker opened and one Escape preserved the value and numeric-field focus (89b093c7). Calendar navigation announced December 21 while keeping December 20 selected. Escape returned to Form Date without a change or submit (6428c4e0). 419 zones checked in e376941e. Coordinated release verification stays with .7.",
+      "closedAt": "2026-12-21T01:26:51Z"
+    },
+    {
+      "id": "tockteam-qwzg.8.4",
+      "title": "Reconcile Remaining Tinycast Coverage and Source Ownership",
+      "original": true,
+      "before": "in_progress",
+      "after": "in_progress",
+      "basis": "Artwork and the source ledger are reconciled. The written scope condition retains shared clause 130 until the required proof is complete."
+    },
+    {
+      "id": "tockteam-qwzg.8.5",
+      "title": "Conduct Raycast Compatibility to Verified Completion",
+      "original": true,
+      "before": "in_progress",
+      "after": "in_progress",
+      "basis": "The final review withholds release approval. The task requires verified compatibility through completion."
+    },
+    {
+      "id": "tockteam-qwzg.8.9",
+      "title": "Complete Action Convenience Behaviors and Acknowledged Native Effects",
+      "original": true,
+      "before": "in_progress",
+      "after": "in_progress",
+      "basis": "The action family requires current Desktop and installed evidence together. The earlier matrix and isolated file and app checks do not meet that condition."
+    },
+    {
+      "id": "tockteam-qwzg.8.13.9",
+      "title": "Run Installed Commands From Main Launcher Search",
+      "original": true,
+      "before": "closed",
+      "after": "closed",
+      "basis": "H01 and H02 passed on signed Mac build d883826b. One Return accepted 日本 in main search without launching a command. The installed search state confirmed the commit after the first recorder missed compositionend. One physical Down Arrow selected Packaged Fallback View and the operator heard that exact label with VoiceOver. Prior installed command, fallback and argument results are linked in f550bd27 .beads/reports/2026-12-21-raycast-launcher-search/report.md. All 87 focused tests, type checking, normal quit and cleanup passed. The broader release review stays open.",
+      "closedAt": "2026-12-21T03:19:09Z"
+    },
+    {
+      "id": "tockteam-qwzg.8.14.2",
+      "title": "Own Mac Menu Alternates and Typed Actions in Desktop",
+      "original": true,
+      "before": "closed",
+      "after": "closed",
+      "basis": "The live signed Mac check at f550bd27 verified H03 through H06, with one action per opening, including two separate Standard Action openings. H07 identified the refreshed circle by speech and verified both nested names. The operator reported Mac Menu on hover, menu, 4 items on open, More Actions and Nested Action. The accessibility tree exposed Mac Menu Actions. Exact playback of the last word is unconfirmed. A01, pointer and earlier native checks are linked in 0106dc11 .beads/reports/2026-12-21-raycast-menu-keyboard/report.md. The profile, app and build are gone. Broader release acceptance stays open.",
+      "closedAt": "2026-12-21T04:12:04Z"
+    },
+    {
+      "id": "tockteam-qwzg.8.33",
+      "title": "Complete Owned Selected-Text Reads",
+      "original": true,
+      "before": "in_progress",
+      "after": "in_progress",
+      "basis": "The live selection read passed. Its criteria require full parent acceptance."
+    },
+    {
+      "id": "tockteam-qwzg.8.34",
+      "title": "Complete Owned Finder Selection Reads",
+      "original": true,
+      "before": "in_progress",
+      "after": "in_progress",
+      "basis": "The same signed process returned 24 then four Finder items. Its criteria retain full goal acceptance."
+    },
+    {
+      "id": "tockteam-qwzg.8.35",
+      "title": "Complete Owned Clipboard Paste",
+      "original": true,
+      "before": "in_progress",
+      "after": "in_progress",
+      "basis": "One actual insertion and a separate refusal were verified. Full goal acceptance remains open."
+    },
+    {
+      "id": "tockteam-qwzg.10.4.5",
+      "title": "Verify Command Shortcuts on the Guarded Desktop",
+      "original": true,
+      "before": "in_progress",
+      "after": "in_progress",
+      "basis": "H12–17 remain paused. The required extended_display tool is unavailable."
+    },
+    {
+      "id": "tockteam-qwzg",
+      "title": "Plan user-installable Raycast compatibility for TockLauncher",
+      "original": false,
+      "before": "in_progress",
+      "after": "in_progress",
+      "basis": "Overall plan still contains unresolved compatibility, provider and shortcut requirements."
+    },
+    {
+      "id": "tockteam-qwzg.10",
+      "title": "Add User-Controlled Launcher Commands",
+      "original": false,
+      "before": "in_progress",
+      "after": "in_progress",
+      "basis": "Command shortcuts are incomplete."
+    },
+    {
+      "id": "tockteam-qwzg.10.4",
+      "title": "Launch Commands With Custom Shortcuts",
+      "original": false,
+      "before": "in_progress",
+      "after": "in_progress",
+      "basis": "The guarded physical shortcut run remains outstanding."
+    },
+    {
+      "id": "tockteam-qwzg.6",
+      "title": "Support a measured OAuth extension without taking over Raycast links",
+      "original": false,
+      "before": "in_progress",
+      "after": "in_progress",
+      "basis": "The live authorization and cleanup claim stays blocked. The Linear investigation remains open."
+    },
+    {
+      "id": "tockteam-qwzg.8",
+      "title": "Match Tinycast’s Raycast Extension Compatibility Scope",
+      "original": false,
+      "before": "in_progress",
+      "after": "in_progress",
+      "basis": "Required effects and human evidence remain open. The three agreed exclusions are unchanged."
+    },
+    {
+      "id": "tockteam-qwzg.8.13",
+      "title": "Launch Installed Commands Through the Public SDK",
+      "original": false,
+      "before": "in_progress",
+      "after": "closed",
+      "basis": "All 16 direct SDK launch items and 71 descendants closed. Rechecked first-party foreground, no-view and background starts, failure and cancellation. Two independent installations used separate storage and fresh consent, including refusal and retry. Verified 42 files in launcher-installed-selection-main-display and retirement of owned groups. Selected Main used simulated consent replies. Separate signed search and targeted URL delivery evidence stands. Default URL handling, provider access and final release remain separate. See .beads/reports/2026-12-23-launcher-acceptance/report.md.",
+      "closedAt": "2026-12-23T09:51:14Z",
+      "directChildrenClosed": 16,
+      "descendantsClosed": 71,
+      "relatedClauses": [
+        88,
+        93
+      ],
+      "distinctNamedPasses": 16
+    },
+    {
+      "id": "tockteam-qwzg.8.14",
+      "title": "Generalize Explicit Extension Menus and Bounded Refresh",
+      "original": false,
+      "before": "in_progress",
+      "after": "closed",
+      "basis": "All 16 direct menu items and 133 descendants closed. Rechecked 37 named tests for clauses 94–104, signed menu records for inert discovery, scheduling, isolation and teardown, physical clicks and shortcuts, and the 64-button timing comparison. The 960 recovery cases ran twice with simulated handles. See 2026-12-21-raycast-menu-keyboard and 2026-12-21-raycast-automatic-checks. Global command shortcuts stay open under .10.4.5. No release sign-off. See .beads/reports/2026-12-23-launcher-acceptance/report.md.",
+      "closedAt": "2026-12-23T09:51:17Z",
+      "directChildrenClosed": 16,
+      "descendantsClosed": 133,
+      "relatedClauses": [
+        94,
+        104
+      ],
+      "distinctNamedPasses": 37
+    },
+    {
+      "id": "tockteam-qwzg.8.3",
+      "title": "Support Controlled Form Editing and Typed Submission",
+      "original": false,
+      "before": "in_progress",
+      "after": "closed",
+      "basis": "All 17 direct forms items and 42 descendants closed. Verified 26 named tests for clauses 22–40 on 19cd44d7. Guarded editing, signed choices and native file receipts cover typed submissions, pending edits and focus, stale events, reset and errors. Signed date navigation and Escape passed. See launcher-current-form-editing, 2026-11-20-raycast-file-picker-reconciliation and 2026-12-20-raycast-keyboard-voiceover. Broader release gates remain with .7 and .8. See .beads/reports/2026-12-23-launcher-acceptance/report.md.",
+      "closedAt": "2026-12-23T09:51:10Z",
+      "directChildrenClosed": 17,
+      "descendantsClosed": 42,
+      "relatedClauses": [
+        22,
+        40
+      ],
+      "distinctNamedPasses": 26
+    }
+  ],
+  "entryCounts": {
+    "scoped-evidence": 59,
+    "skipped": 1,
+    "paused": 9,
+    "blocked": 1,
+    "restriction-retained": 1,
+    "approval-withheld": 1
+  },
+  "checks": [
+    {
+      "id": "H01",
+      "owner": "tockteam-qwzg.8.13.9",
+      "result": "scoped-evidence",
+      "check": "Compose and convert Japanese text in ordinary launcher search. Return accepts the conversion without running a command early."
+    },
+    {
+      "id": "H02",
+      "owner": "tockteam-qwzg.8.13.9",
+      "result": "scoped-evidence",
+      "check": "After a physical Down Arrow, hear VoiceOver name Packaged Fallback View."
+    },
+    {
+      "id": "H03",
+      "owner": "tockteam-qwzg.8.14.2",
+      "result": "scoped-evidence",
+      "check": "⌘K runs Standard Action once."
+    },
+    {
+      "id": "H04",
+      "owner": "tockteam-qwzg.8.14.2",
+      "result": "scoped-evidence",
+      "check": "⌥⌘K runs Option Action once."
+    },
+    {
+      "id": "H05",
+      "owner": "tockteam-qwzg.8.14.2",
+      "result": "scoped-evidence",
+      "check": "⌃⇧J runs Another Action once."
+    },
+    {
+      "id": "H06",
+      "owner": "tockteam-qwzg.8.14.2",
+      "result": "scoped-evidence",
+      "check": "⌃⌘M runs More Actions → Nested Action once."
+    },
+    {
+      "id": "H07",
+      "owner": "tockteam-qwzg.8.14.2",
+      "result": "scoped-evidence",
+      "check": "VoiceOver names the refreshed icon-only menu and its nested items as focus moves."
+    },
+    {
+      "id": "H08",
+      "owner": "tockteam-qwzg.7",
+      "result": "skipped",
+      "check": "Hear VoiceOver announce Session Toast."
+    },
+    {
+      "id": "H09",
+      "owner": "tockteam-qwzg.7",
+      "result": "paused",
+      "check": "Use the keyboard to run Record Primary once."
+    },
+    {
+      "id": "H10",
+      "owner": "tockteam-qwzg.7",
+      "result": "paused",
+      "check": "Use the keyboard to run Record Secondary once."
+    },
+    {
+      "id": "H11",
+      "owner": "tockteam-qwzg.7",
+      "result": "paused",
+      "check": "Use Dismiss by keyboard and verify command focus returns."
+    },
+    {
+      "id": "H12",
+      "owner": "tockteam-qwzg.10.4.5",
+      "result": "paused",
+      "check": "Reproduce a shortcut conflict and recover registration after the other app releases it."
+    },
+    {
+      "id": "H13",
+      "owner": "tockteam-qwzg.10.4.5",
+      "result": "paused",
+      "check": "Check Shortcut View focuses an empty Test Passphrase. Esc and reload clear drafts before one successful submission."
+    },
+    {
+      "id": "H14",
+      "owner": "tockteam-qwzg.10.4.5",
+      "result": "paused",
+      "check": "The silent shortcut produces one result per physical tap."
+    },
+    {
+      "id": "H15",
+      "owner": "tockteam-qwzg.10.4.5",
+      "result": "paused",
+      "check": "The original menu still handles its item after an independent silent command."
+    },
+    {
+      "id": "H16",
+      "owner": "tockteam-qwzg.10.4.5",
+      "result": "paused",
+      "check": "Capture the exact Command Could Not Run notification banner during the deliberate failure."
+    },
+    {
+      "id": "H17",
+      "owner": "tockteam-qwzg.10.4.5",
+      "result": "paused",
+      "check": "After the fallback warning closes, check Cancel focus through reactivation and the previous four-second loss of focus. Esc returns to search without a second attempt."
+    },
+    {
+      "id": "A01",
+      "owner": "tockteam-qwzg.8.14.2",
+      "result": "scoped-evidence"
+    },
+    {
+      "id": "A02",
+      "owner": "tockteam-qwzg.8.9",
+      "result": "scoped-evidence"
+    },
+    {
+      "id": "A03",
+      "owner": "tockteam-qwzg.8.9",
+      "result": "scoped-evidence"
+    },
+    {
+      "id": "A04",
+      "owner": "tockteam-qwzg.8.4",
+      "result": "scoped-evidence"
+    },
+    {
+      "id": "A05",
+      "owner": "tockteam-qwzg.8.4",
+      "result": "scoped-evidence"
+    },
+    {
+      "id": "X01",
+      "owner": "tockteam-qwzg.6.6",
+      "result": "blocked",
+      "check": "Establish the cause of the September 30 Linear cleanup warning from original diagnostic evidence. A later login cannot recover the missing result."
+    },
+    {
+      "id": "X02",
+      "owner": "tockteam-qwzg.7",
+      "result": "restriction-retained",
+      "check": "Resolve the provider prerequisite through an approved independent sign-in and cleanup check or retain the documented restriction on the compatibility claim. A fresh sign-in requires separate consent."
+    },
+    {
+      "id": "R01",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence"
+    },
+    {
+      "id": "R02",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence"
+    },
+    {
+      "id": "R03",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence"
+    },
+    {
+      "id": "R04",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence"
+    },
+    {
+      "id": "R05",
+      "owner": "tockteam-qwzg.8.4",
+      "result": "scoped-evidence"
+    },
+    {
+      "id": "R06",
+      "owner": "tockteam-qwzg.8.5",
+      "result": "approval-withheld"
+    },
+    {
+      "id": "C01",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "bundled",
+      "command": "can-i-use/index",
+      "measuredDigest": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "currentDigest": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858"
+    },
+    {
+      "id": "C02",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "bundled",
+      "command": "google-translate/translate",
+      "measuredDigest": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "currentDigest": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+      "limit": "Earlier signed command only. The corrected archive has separate package and fixed-input results."
+    },
+    {
+      "id": "C03",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "bundled",
+      "command": "kaomoji-search/index",
+      "measuredDigest": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "currentDigest": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f"
+    },
+    {
+      "id": "C04",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "reviewed",
+      "command": "google-chrome/search-tab",
+      "measuredDigest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e"
+    },
+    {
+      "id": "C05",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "reviewed",
+      "command": "google-translate/translate",
+      "measuredDigest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741"
+    },
+    {
+      "id": "C06",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "reviewed",
+      "command": "kill-process/index",
+      "measuredDigest": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f"
+    },
+    {
+      "id": "C07",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "reviewed",
+      "command": "visual-studio-code-recent-projects/index",
+      "measuredDigest": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2"
+    },
+    {
+      "id": "C08",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "reviewed",
+      "command": "brew/services-menu",
+      "measuredDigest": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba"
+    },
+    {
+      "id": "C09",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "reviewed",
+      "command": "color-picker/pick-color",
+      "measuredDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b"
+    },
+    {
+      "id": "C10",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "reviewed",
+      "command": "google-chrome/new-window",
+      "measuredDigest": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e"
+    },
+    {
+      "id": "C11",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "reviewed",
+      "command": "google-translate/instant-translate-copy",
+      "measuredDigest": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741"
+    },
+    {
+      "id": "C12",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "reviewed",
+      "command": "notion/search-page",
+      "measuredDigest": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+      "limit": "Provider registration refused. No authenticated service use."
+    },
+    {
+      "id": "C13",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "reviewed",
+      "command": "slack/search",
+      "measuredDigest": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+      "limit": "Provider registration refused. No authenticated service use."
+    },
+    {
+      "id": "C14",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "reviewed",
+      "command": "spotify-player/nowPlayingMenuBar",
+      "measuredDigest": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+      "limit": "Provider registration refused. No authenticated service use."
+    },
+    {
+      "id": "C15",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "measuredCommit": "14e3a27ef8e198046d8b099e3faecf6a659167a1",
+      "namespace": "reviewed",
+      "command": "color-picker/menu-bar",
+      "measuredDigest": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b"
+    },
+    {
+      "id": "I01",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "macOS:artifact-build",
+      "report": "scripts/ueli/evidence/installed-macos.json"
+    },
+    {
+      "id": "I02",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "macOS:identity-and-resources",
+      "report": "scripts/ueli/evidence/installed-macos.json"
+    },
+    {
+      "id": "I03",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "macOS:notices-and-bounded-vendor-scan",
+      "report": "scripts/ueli/evidence/installed-macos.json"
+    },
+    {
+      "id": "I04",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "macOS:ad-hoc-signature",
+      "report": "scripts/ueli/evidence/installed-macos.json"
+    },
+    {
+      "id": "I05",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "macOS:security-and-workbench",
+      "report": "scripts/ueli/evidence/installed-macos.json"
+    },
+    {
+      "id": "I06",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "macOS:launcher-action",
+      "report": "scripts/ueli/evidence/installed-macos.json"
+    },
+    {
+      "id": "I07",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "macOS:settings-session-compatibility",
+      "report": "scripts/ueli/evidence/installed-macos.json"
+    },
+    {
+      "id": "I08",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "macOS:reinstall-settings",
+      "report": "scripts/ueli/evidence/installed-macos.json"
+    },
+    {
+      "id": "I09",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "macOS:rollback",
+      "report": "scripts/ueli/evidence/installed-macos.json"
+    },
+    {
+      "id": "I10",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "macOS:provider-catalog",
+      "report": "scripts/ueli/evidence/installed-macos.json"
+    },
+    {
+      "id": "I11",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "macOS:permissions-and-cleanup",
+      "report": "scripts/ueli/evidence/installed-macos.json"
+    },
+    {
+      "id": "I12",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "macOS:shortcut-second-instance",
+      "report": "scripts/ueli/evidence/installed-macos.json"
+    },
+    {
+      "id": "I13",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Windows:portable-archive-install",
+      "report": "scripts/ueli/evidence/installed-windows.json"
+    },
+    {
+      "id": "I14",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Windows:identity-resources-notices",
+      "report": "scripts/ueli/evidence/installed-windows.json"
+    },
+    {
+      "id": "I15",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Windows:security-action-settings",
+      "report": "scripts/ueli/evidence/installed-windows.json"
+    },
+    {
+      "id": "I16",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Windows:notices-and-bounded-vendor-scan",
+      "report": "scripts/ueli/evidence/installed-windows.json"
+    },
+    {
+      "id": "I17",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Windows:control-panel-terminal-elevation",
+      "report": "scripts/ueli/evidence/installed-windows.json"
+    },
+    {
+      "id": "I18",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Windows:reinstall-rollback-cleanup",
+      "report": "scripts/ueli/evidence/installed-windows.json"
+    },
+    {
+      "id": "I19",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Windows:shortcut-second-instance-permissions",
+      "report": "scripts/ueli/evidence/installed-windows.json"
+    },
+    {
+      "id": "I20",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Linux:deb-install",
+      "report": "scripts/ueli/evidence/installed-linux.json"
+    },
+    {
+      "id": "I21",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Linux:appimage-install",
+      "report": "scripts/ueli/evidence/installed-linux.json"
+    },
+    {
+      "id": "I22",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Linux:identity-resources-notices",
+      "report": "scripts/ueli/evidence/installed-linux.json"
+    },
+    {
+      "id": "I23",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Linux:notices-and-bounded-vendor-scan",
+      "report": "scripts/ueli/evidence/installed-linux.json"
+    },
+    {
+      "id": "I24",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Linux:security-action-settings",
+      "report": "scripts/ueli/evidence/installed-linux.json"
+    },
+    {
+      "id": "I25",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Linux:file-search-custom-browser",
+      "report": "scripts/ueli/evidence/installed-linux.json"
+    },
+    {
+      "id": "I26",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Linux:reinstall-rollback-cleanup",
+      "report": "scripts/ueli/evidence/installed-linux.json"
+    },
+    {
+      "id": "I27",
+      "owner": "tockteam-qwzg.7",
+      "result": "scoped-evidence",
+      "catalogId": "Linux:shortcut-second-instance-permissions",
+      "report": "scripts/ueli/evidence/installed-linux.json"
+    }
+  ],
+  "hosted": {
+    "51243803482": {
+      "source": "19cd44d79ae9cd00b3b911bf81558f6c75dd7135",
+      "attempt": 2,
+      "passed": [
+        158308611447,
+        158308612821,
+        158308613765,
+        158308614403,
+        158308675246,
+        158308692615
+      ]
+    },
+    "51225434970": {
+      "source": "c993cc9acff8714b2d820c6512c7aae87fe05b9d",
+      "attempt": 1,
+      "passed": [
+        158225508227,
+        158225508723,
+        158225508957
+      ]
+    }
+  },
+  "installationReports": {
+    "scripts/ueli/evidence/installed-macos.json": {
+      "sha256": "bf9e20e5bf405567668da256687d632a4398045ace03b409ac8dc616868dbde2",
+      "cleanup": {
+        "processTreesGone": true,
+        "smokeRootRemoved": true,
+        "temporaryInstallRemoved": true
+      }
+    },
+    "scripts/ueli/evidence/installed-windows.json": {
+      "sha256": "4955c969a78d9435ec65844636088d63102d0e0d9b0ac53760d200378b860486",
+      "cleanup": {
+        "processTreesGone": true,
+        "smokeRootRemoved": false,
+        "temporaryInstallRemoved": true
+      }
+    },
+    "scripts/ueli/evidence/installed-linux.json": {
+      "sha256": "3937a0c4e55002d659db7932a62b5c7cefac2b7d623b5f0321a6d763fbc5f14d",
+      "cleanup": {
+        "processTreesGone": true,
+        "smokeRootRemoved": false,
+        "temporaryInstallRemoved": true
+      }
+    }
+  },
+  "publication": {
+    "installedArtifact": false,
+    "signed": false,
+    "notarized": false,
+    "publicDistribution": false
+  },
+  "packages": {
+    "google-translate": {
+      "sha256": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+      "prior": "7a27b1a75d4ee978fab04281dd93e187a6c32fd1de5de1f01eb66ce7682ea3ac",
+      "filesChecked": 696,
+      "sourceChecks": 35,
+      "notices": 35
+    },
+    "kaomoji-search": {
+      "sha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "prior": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "filesChecked": 96,
+      "sourceChecks": 25,
+      "notices": 5
+    },
+    "can-i-use": {
+      "sha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "prior": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+      "filesChecked": 85,
+      "sourceChecks": 14,
+      "notices": 12
+    }
+  },
+  "sourceEvidence": {
+    "main": {
+      "tests": 7953,
+      "pass": 7905,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 48,
+      "logSha256": "41aaad9a05ec0efebdc47318329265e8e8f30b9d62e83559af4f8915b633c069"
+    },
+    "supplement": {
+      "tests/user-raycast-appearance-runtime.test.ts": {
+        "titleMatches": [
+          "view captures app appearance before import and a later launch gets the new snapshot",
+          "no-view captures app appearance before import and a later launch gets the new snapshot",
+          "menu-bar captures app appearance before import and a later launch gets the new snapshot"
+        ],
+        "log": "2fe4e9734e8d05f87b1d4e1250575a6afb37e76affe7e76391d02e313f7bee3c",
+        "tag": "case0",
+        "passed": 4
+      },
+      "tests/user-raycast-launch.test.ts": {
+        "titleMatches": [
+          "selected view manual commands receive matching truthful SDK and top-level launch information",
+          "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+          "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+          "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state"
+        ],
+        "log": "1695027d1966fd5d39a14a3f5d8e639a60addbad74f9ab109d7da629b54c712e",
+        "tag": "case1",
+        "passed": 8
+      },
+      "tests/user-raycast-open-with-runtime.test.ts": {
+        "titleMatches": [
+          "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+          "lookup refusal, opening refusal and callback errors stay retryable without effect replay"
+        ],
+        "log": "a0f58900c1301cb0bba0b721e7d0220f10d144a6567f91c88a071169eac9f879",
+        "tag": "case2",
+        "passed": 7
+      },
+      "tests/user-raycast-search-dropdown-runtime.test.ts": {
+        "titleMatches": [
+          "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+          "child-only delayed choices initialize once and explicit defaults are used only when present",
+          "opt-in remembered values survive cold starts and remain isolated by extension and command",
+          "owner close rejects a pending dropdown search and never transfers it to a replacement command"
+        ],
+        "log": "89a2533a1ca653ba475f885ea5561ddd3a5cdd76a74a7c2634caef5253fab853",
+        "tag": "case3",
+        "passed": 8
+      },
+      "tests/user-raycast-command-owner-main.test.ts": {
+        "titleMatches": [],
+        "log": "57492f70699a660bf8b74224002d7fe5dbae7cfbc6300288d9d589b273c7d173",
+        "tag": "case4",
+        "passed": 4
+      },
+      "tests/user-raycast-command-owner-runtime.test.ts": {
+        "titleMatches": [],
+        "log": "66839503ffc66fe160751b03522f6eaaeee55112daceaaa2505d0ceb828aaa4f",
+        "tag": "case5",
+        "passed": 21
+      },
+      "tests/user-raycast-command-owner-renderer.test.ts": {
+        "titleMatches": [],
+        "log": "0637648cbeb53c6a0d0bd022b45a39f74a0c46ba40566d063914ee8199352fdc",
+        "tag": "case6",
+        "passed": 9
+      },
+      "tests/user-raycast-desktop-menu.test.ts": {
+        "titleMatches": [],
+        "log": "fd1c284fce0fca4102a1bfc8c2b0bcdef7df49b2818c014da01c402f74da92a1",
+        "tag": "case7",
+        "passed": 21
+      },
+      "tests/user-raycast-desktop-menus.test.ts": {
+        "titleMatches": [],
+        "log": "4abed661932d122a756ecf1aef98c19a597343497e94b1a40f88c81ee1639cd5",
+        "tag": "case8",
+        "passed": 76
+      }
+    },
+    "outputs": 208,
+    "outputInventorySha256": "0b5deee335fb511859e0c8b379b4a60e32a95f187ebccba21741e362f9975ae5",
+    "allNamed": 250,
+    "mainNamed": 237,
+    "separatelyVerifiedNamed": 13,
+    "filesWithNamedTests": 135,
+    "groups": 37,
+    "clauses": 131,
+    "implementationClauses": 123,
+    "exclusions": [
+      123,
+      124,
+      125
+    ],
+    "acceptanceClauses": [
+      126,
+      127,
+      128,
+      129,
+      130
+    ],
+    "base": "72ab26a2d73b543c3685ede998fde15eac4c2350",
+    "index": ".beads/reports/2026-12-18-raycast-overnight/compatibility.json",
+    "ledger": ".beads/reports/2026-12-18-raycast-overnight/ledger.json",
+    "referenceIds": 510,
+    "distinctLocations": 508,
+    "clauseLinks": 629,
+    "referencedFiles": 217,
+    "changedFiles": {
+      "scripts/user-raycast-build.mjs": {
+        "before": "3ae3238c82eb6fa1cc72ea00f002422c51501e064abfb01f36119d5099bac212",
+        "after": "8014140b9864fce4e088bd377df0d9dae0036dbd6751760da110124a47bd4053",
+        "lastChange": "0499511a71f68a1083191cf1f3af009e92d17d7d"
+      },
+      "src/launcher.ts": {
+        "before": "13881ae2c410fc6fced5d888082451fd9e3fd30d254a4e5da4a2a43ed5624d7f",
+        "after": "993406336041007975020710fd5033a2dc57fd73bc62db9cb46a2249921471eb",
+        "lastChange": "bb1572538d60bcc12f2c35d7272e220a7aec6a37"
+      },
+      "src/main.ts": {
+        "before": "5c16bc51af4ebb3c8f1ec99f4ab82e74e9eac91364178a08a5ec41eaa6b28c1c",
+        "after": "1c14c5a83c4c3690483acc07bc0a6e36eb084827356815e0ac8402fe327ae1d6",
+        "lastChange": "ef296695af08f496181cc5f000c204b7be1aefa5"
+      },
+      "src/user-raycast-bundle-files.ts": {
+        "before": "65e6bca852308529d1bf21cfd9f2662e6373a2311b864ac62e8c935310db2f56",
+        "after": "330b721d72f61fe02d1e9e77b9fb54d27bbf5864e4f29a0dd1803ff024263450",
+        "lastChange": "5142f9e353089a350ff7346a9f85bcef6408528d"
+      },
+      "src/user-raycast-catalog.ts": {
+        "before": "a838b2f5d9e6a9dfe09bcb4204936cf0fe90f11b8a52e60d9db30a01091307cd",
+        "after": "19600ae1dae7c6e4796d8d8e869c9f5633ed65f3372ba936b2c5d8a5c91f8a6d",
+        "lastChange": "099348e7b7957756520d8c49b429f446499520fc"
+      },
+      "src/user-raycast-desktop-menus.ts": {
+        "before": "9d3dc5b70f2c3dc5fdc7da5b70236742e527f97ecf7a49d2002d7e5bc65fb0ff",
+        "after": "2a65f3c74081cf06ce1fc757fe3828cd691e65d4ae7f92ffb86f2b7aa30d99d5",
+        "lastChange": "099348e7b7957756520d8c49b429f446499520fc"
+      },
+      "src/user-raycast-grid-image-renderer.ts": {
+        "before": "7887e1e49858dbabda15d5ff5639c46720349c0d7f436c5c4a1eabc29838a49f",
+        "after": "61dbd71ddf07c95002915988ab272e5b0f6691e4ef1eed2e4289a202717fba3b",
+        "lastChange": "4fef44be34263e4aad7b2a05cca347342f6218a0"
+      },
+      "src/user-raycast-install.ts": {
+        "before": "31fef77bdfe6dd1dcf6a65fd0824007dd4db5cfbd43990531919ac258f5e2654",
+        "after": "c429de6a2bda17e397e29e35d24c4e8c6a23ccafffb135b478829a6d1f1d916f",
+        "lastChange": "099348e7b7957756520d8c49b429f446499520fc"
+      },
+      "src/user-raycast-menu-native.mm": {
+        "before": "6bdb42d753e8e60874d06ef10706ff5b54a9a7838b4d307199af0525f8a3cf1f",
+        "after": "f23bd973a3bb54e0087d2dbf76086fdf80bf23d50492dd49654889b4af01f8f8",
+        "lastChange": "2c726d612805ac8224ed1ec3075f4645f250df2c"
+      },
+      "src/user-raycast-renderer.ts": {
+        "before": "9a781434e32b110f2a542149a6df46abfcfdbae6f06a91d07ee7ef4946b65dc1",
+        "after": "2c38768bc1a2a01d9f1457f75047ca81c4448c8ec9ff960f6a77c244d30a1380",
+        "lastChange": "98767b13a2a4a9ced69284d390aeb19e4f257c7e"
+      },
+      "tests/user-raycast-desktop-menus.test.ts": {
+        "before": "5ab3c37e8734994a6f63e6fdcf39651c8c73df37c61b8fe0d2e6b03584edbf7f",
+        "after": "322d4e36ce1d6b9c7aa8d6422d1d50a674c00dfdc38d74118dfef2b56c2f846b",
+        "lastChange": "099348e7b7957756520d8c49b429f446499520fc"
+      },
+      "tests/user-raycast-grid-content.test.ts": {
+        "before": "b5f008426eb4e311e02bef95a94d9334a73ce12c55b0897f43ca369aa3a48e3c",
+        "after": "04981c5c1e022a2590b3618d723847f09cbb2ab5b62f702ecac65bf939f70cf0",
+        "lastChange": "4fef44be34263e4aad7b2a05cca347342f6218a0"
+      },
+      "tests/user-raycast-menu-api.test.ts": {
+        "before": "c57059ad2f469f974dcf5bef1826a442a311f8d441d66d117df3f010b35e9417",
+        "after": "027a327f9c14d6bad9cabe3cc43b0102d6509365b5ebbad5ce9db6948d09bb8c",
+        "lastChange": "19cd44d79ae9cd00b3b911bf81558f6c75dd7135"
+      },
+      "tests/user-raycast-node-network-retirement.test.ts": {
+        "before": "a51c9e7a2d3afbfc2badee1709bb1816bc3c5719d27a36b36423aee5792980a2",
+        "after": "9f6a14f38f4dc4607e91c46adab1e3274dcbe9dbf5867b131c284c8009d8e1ed",
+        "lastChange": "6c4b3886c1561f30fccaf8710dec4402df609f20"
+      },
+      "tests/user-raycast-node-websocket.test.ts": {
+        "before": "64cb72552532815b973330b354fdad157857449c22caa6bae04b72dfafb46925",
+        "after": "cd54421a07f4304b66a594f2c3dfe7e3fc911c482d0a73aceb3d9ac058afc32d",
+        "lastChange": "77b3c05c973d3c9e8d58aa87a6ad5f79f089721a"
+      },
+      "tests/user-raycast-search-dropdown-renderer.test.ts": {
+        "before": "bcbb9840c2257247e762161376dd251ae005d705caf1b0c51f040e9b9e6e119f",
+        "after": "00d1dfa3ff4bd39561edaae11c8d41bd0ccdc25e2bbf98c9712cdf882b5e83c6",
+        "lastChange": "98767b13a2a4a9ced69284d390aeb19e4f257c7e"
+      },
+      "tests/user-raycast-source-output.test.ts": {
+        "before": "16a5bdf47373a4110f5907ea6eca2418fe5ffbea8da78d2a3fecc84040926f15",
+        "after": "0f4bb29336245a6c81faf546e035aca1083995f85a3ef6eb7b918c507524f796",
+        "lastChange": "a021fb4658efd9d4c0d5abe12d2f219d83f51f22"
+      }
+    },
+    "movedLines": {
+      "e5": 1685,
+      "e8": 1904,
+      "e11": 1651,
+      "e12": 1857,
+      "e15": 1603,
+      "e16": 1718,
+      "e37": 1554,
+      "e47": 1794,
+      "e75": 772,
+      "e82": 727,
+      "e118": 673,
+      "e121": 2015,
+      "e150": 1012,
+      "e168": 1556,
+      "e178": 724,
+      "e205": 563,
+      "e238": 734,
+      "e245": 986,
+      "e258": 3035,
+      "e267": 2989,
+      "e282": 2954,
+      "e284": 3136,
+      "e290": 1024,
+      "e306": 1651,
+      "e314": 569,
+      "e321": 591,
+      "e333": 91,
+      "e334": 102,
+      "e338": 361,
+      "e339": 114,
+      "e340": 130,
+      "e341": 436,
+      "e345": 376,
+      "e346": 109,
+      "e612": 3191,
+      "e617": 393,
+      "e619": 1391,
+      "e620": 1492,
+      "e621": 1507,
+      "e352": 216,
+      "e356": 1700,
+      "e623": 1538,
+      "e357": 226,
+      "e359": 2753,
+      "e362": 1713,
+      "e622": 1523,
+      "e364": 462,
+      "e390": 2890,
+      "e406": 2911,
+      "e444": 634,
+      "e447": 4103,
+      "e448": 4146,
+      "e450": 659,
+      "e453": 675,
+      "e462": 761,
+      "e474": 86,
+      "e482": 21
+    },
+    "issueStatus": {
+      "tockteam-qwzg.10.4.5": "in_progress",
+      "tockteam-qwzg.4": "closed",
+      "tockteam-qwzg.6.6": "blocked",
+      "tockteam-qwzg.7": "in_progress",
+      "tockteam-qwzg.8": "in_progress",
+      "tockteam-qwzg.8.10": "closed",
+      "tockteam-qwzg.8.13.10": "closed",
+      "tockteam-qwzg.8.13.9.1": "closed",
+      "tockteam-qwzg.8.14.2.1": "closed",
+      "tockteam-qwzg.8.2": "closed",
+      "tockteam-qwzg.8.2.15": "closed",
+      "tockteam-qwzg.8.2.18": "closed",
+      "tockteam-qwzg.8.2.20": "closed",
+      "tockteam-qwzg.8.2.8": "closed",
+      "tockteam-qwzg.8.3": "closed",
+      "tockteam-qwzg.8.3.10": "closed",
+      "tockteam-qwzg.8.3.5": "closed",
+      "tockteam-qwzg.8.3.6": "closed",
+      "tockteam-qwzg.8.3.6.5": "closed",
+      "tockteam-qwzg.8.3.6.6": "closed",
+      "tockteam-qwzg.8.3.7": "closed",
+      "tockteam-qwzg.8.33": "in_progress",
+      "tockteam-qwzg.8.34": "in_progress",
+      "tockteam-qwzg.8.35": "in_progress",
+      "tockteam-qwzg.8.4": "in_progress",
+      "tockteam-qwzg.8.4.3": "closed",
+      "tockteam-qwzg.8.5": "in_progress",
+      "tockteam-qwzg.8.7": "closed",
+      "tockteam-qwzg.8.7.11": "closed",
+      "tockteam-qwzg.8.9": "in_progress",
+      "tockteam-qwzg.8.9.27": "closed",
+      "tockteam-qwzg.8.9.28": "closed",
+      "tockteam-qwzg.8.9.29": "closed",
+      "tockteam-qwzg.8.9.31": "closed"
+    }
+  },
+  "cleanup": {
+    "separateChecks": {
+      "at": "2026-12-23T17:46:17+08:00",
+      "idle": true,
+      "removed": true
+    },
+    "evidenceChecks": {
+      "at": "2026-12-23T17:42:37+08:00",
+      "idle": true,
+      "removed": true
+    },
+    "historicalChecks": {
+      "at": "2026-12-23T17:45:48+08:00",
+      "idle": true,
+      "removed": true
+    },
+    "tracker": {
+      "at": "2026-12-23T17:51:39+08:00",
+      "idle": true,
+      "removed": true
+    }
+  }
+}
