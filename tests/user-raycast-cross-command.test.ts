@@ -158,7 +158,8 @@ test('closing the owner aborts a held approval, releases its transition and igno
   assert.equal(f.managers.length, 1); assert.equal(f.runtimeMessages.some(message => message.extensionId === 'other-extension'), false); assert.equal(f.nativeCalls(), 0)
 })
 
-test('the existing SDK deadline aborts an unanswered approval without retaining a permanent busy transition', { timeout: 20000 }, async t => {
+// Allow for both child launches and cleanup around the SDK's real 10-second deadline.
+test('the existing SDK deadline aborts an unanswered approval without retaining a permanent busy transition', { timeout: 45_000 }, async t => {
   let target: ReturnType<typeof targetInstall> | undefined, approvalSignal: AbortSignal | undefined
   const entered = Promise.withResolvers<void>(), decision = Promise.withResolvers<boolean>()
   const f = await commandOwnerFixture(t, source, 'view', { resolveInstall: () => target?.install, approveLaunch: async (_owner, _approval, _current, signal) => { approvalSignal = signal; entered.resolve(); return decision.promise } })
