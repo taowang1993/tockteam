@@ -40,6 +40,13 @@ async function until(predicate: () => boolean, label: string) {
   while (!predicate() && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 8))
   assert.ok(predicate(), label)
 }
+async function untilRetired(owner: UserRaycastCommandOwner, errors: string[], label: string) {
+  await until(() => {
+    // A failed cleanup retains the slot. Surface the error before the wait times out.
+    assert.deepEqual(errors, [], 'Command retirement failed')
+    return owner.liveCommandCount === 0
+  }, label)
+}
 type Projected = { type: string; props: Record<string, unknown>; children: Array<Projected | string> }
 const nodes = (node: Projected): Projected[] => [node, ...node.children.flatMap(child => typeof child === 'string' ? [] : nodes(child))]
 
@@ -156,7 +163,7 @@ for (const [mode, pop] of [['no-view', 'immediate'], ['view', 'immediate'], ['vi
       assert.equal(view.isConnected, true); assert.equal(draft.value, 'Draft 李'); assert.equal(runtimeCloses, 0)
     } else {
       assert.equal(view.isConnected, false)
-      await until(() => owner!.liveCommandCount === 0, 'root-pop command retired after its accepted caller finished')
+      await untilRetired(owner!, errors, 'root-pop command retired after its accepted caller finished')
     }
     assert.equal(contents.listenerCount('did-start-navigation'), 0); assert.equal(contents.listenerCount('render-process-gone'), 0)
     assert.equal(contents.listenerCount('destroyed'), 0); assert.equal(window.listenerCount('closed'), 0)
@@ -311,7 +318,7 @@ test('root search applies a real no-view close while startup confirmation is del
   assert.equal(hides, 1); assert.equal(visible, false); assert.deepEqual(errors, [])
   assert.equal(readFileSync(marker, 'utf8'), 'continued')
   startupGate.resolve()
-  await until(() => owner!.liveCommandCount === 0, 'no-view command retired after caller continuation')
+  await untilRetired(owner!, errors, 'no-view command retired after caller continuation')
   assert.equal(contents.listenerCount('did-start-navigation'), 0); assert.equal(contents.listenerCount('render-process-gone'), 0)
   assert.equal(contents.listenerCount('destroyed'), 0); assert.equal(window.listenerCount('closed'), 0)
 })

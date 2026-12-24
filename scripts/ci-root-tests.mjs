@@ -95,6 +95,8 @@ export function rootTestBatches(platform, arch, { coverage = false } = {}) {
     // Idle retirement checks a real process group before reopening the menu.
     'user-raycast-menu-idle-main.test.ts',
     'user-raycast-roster-benchmark.test.ts',
+    // Window close waits for a real child and its process group to exit.
+    'user-raycast-window-proof.test.ts',
   ])
   return [
     { concurrency: 1, files: files.filter(file => isolated.has(file)) },
