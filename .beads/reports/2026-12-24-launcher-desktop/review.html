@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'">
+<title>TockLauncher · Desktop Review</title>
+<style>
+  * { box-sizing: border-box }
+  :root { color-scheme: dark; background: #17171c; color: #f6f6f8; --line: #37373f; --hint: #b9b9c5; --accent: #c4bafa }
+  body { margin: auto; padding: clamp(20px, 4vw, 60px); max-width: 1712px; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif }
+  header, nav, footer { display: flex; flex-wrap: wrap; gap: 12px 26px; justify-content: space-between; align-items: center }
+  header { padding-bottom: 28px }
+  h1, h2, h3, p, figure { margin: 0 }
+  h1 { font-size: clamp(24px, 3vw, 36px); letter-spacing: -.04em }
+  h2 { font-size: 21px; letter-spacing: -.025em }
+  h3 { font-size: 16px; font-weight: 600 }
+  a { color: var(--accent); text-decoration: none }
+  nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+  p, footer, figcaption { color: var(--hint) }
+  header p, footer { font-size: 14px }
+  section { scroll-margin-top: 10px }
+  section, footer { border-top: 1px solid var(--line); padding: 28px 0 32px }
+  section p { margin: 4px 0 20px }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 26px }
+  .shot { display: grid; place-items: center; position: relative; overflow: hidden; margin: 10px 0; border: 1px solid var(--line); border-radius: 13px }
+  .shot img { display: block; width: 100%; height: auto }
+  .shot span { display: grid; place-items: center; position: absolute; inset: 0; background: #10101a42; opacity: 0 }
+  .shot svg { background: #f8f8fb; color: #242432; padding: 12px; width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 2px 12px #0003 }
+  .shot:focus-visible span { opacity: 1 }
+  @media (hover: hover) {
+    .shot:hover img { filter: blur(3px) }
+    .shot:hover span { opacity: 1 }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .shot img { transition: filter .16s }
+    .shot span { transition: opacity .16s }
+  }
+  @media (max-width: 850px) {
+    .pair { grid-template-columns: 1fr }
+    nav { justify-content: flex-start; gap: 10px 16px }
+  }
+</style>
+</head>
+<body>
+<header id="top">
+  <div><p>TockLauncher · December 24, 2026 · 6a8fcf1d</p><h1>Desktop Review</h1></div>
+  <nav aria-label="Review Sections"><a href="#translation">Google Translate</a><a href="#bundled">Bundled Tools</a><a href="#commands">Reviewed Commands</a><a href="#actions">Extension Actions</a><a href="#session">Session Toast</a><a href="#notifications">Notifications</a><a href="#expiry">Notification Expiry</a></nav>
+</header>
+<main>
+<section id="translation">
+  <h2>Google Translate</h2>
+  <p>The bundled command saves French, reopens the language set and translates the fixed English sample after restart.</p>
+  <div class="pair">
+    <figure>
+      <h3>First Launch</h3>
+      <a class="shot" href="translate-first.png" aria-label="Open First Launch at Full Size">
+        <img width="3024" height="1898" src="translate-first.png" alt="The fresh profile opens with an empty translation field and No Results.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The fresh profile opens with an empty translation field and No Results.</figcaption>
+    </figure>
+    <figure>
+      <h3>Add French</h3>
+      <a class="shot" href="translate-add-french.png" aria-label="Open Add French at Full Size">
+        <img width="3024" height="1898" src="translate-add-french.png" alt="The form pairs automatic source detection with a French target.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The form pairs automatic source detection with a French target.</figcaption>
+    </figure>
+    <figure>
+      <h3>Saved Language Set</h3>
+      <a class="shot" href="packaged-bundled-google-translate.png" aria-label="Open Saved Language Set at Full Size">
+        <img width="3024" height="1898" src="packaged-bundled-google-translate.png" alt="A confirmation shows that the French language set was saved.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>A confirmation shows that the French language set was saved.</figcaption>
+    </figure>
+    <figure>
+      <h3>Reopen</h3>
+      <a class="shot" href="translate-warm.png" aria-label="Open Reopen at Full Size">
+        <img width="3024" height="1898" src="translate-warm.png" alt="The command opens again in the same app session.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The command opens again in the same app session.</figcaption>
+    </figure>
+    <figure>
+      <h3>After Restart</h3>
+      <a class="shot" href="translate-restarted.png" aria-label="Open After Restart at Full Size">
+        <img width="3024" height="1898" src="translate-restarted.png" alt="The saved set is still available in the next session.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The saved set is still available in the next session.</figcaption>
+    </figure>
+    <figure>
+      <h3>Translation Result</h3>
+      <a class="shot" href="translate-sample.png" aria-label="Open Translation Result at Full Size">
+        <img width="3024" height="1898" src="translate-sample.png" alt="The fixed sample produces a French translation.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The fixed sample produces a French translation.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="bundled">
+  <h2>Bundled Tools</h2>
+  <p>The test keeps clipboard writes and browser launches disabled.</p>
+  <div class="pair">
+    <figure>
+      <h3>Kaomoji Search</h3>
+      <a class="shot" href="packaged-bundled-kaomoji.png" aria-label="Open Kaomoji Search at Full Size">
+        <img width="3024" height="1898" src="packaged-bundled-kaomoji.png" alt="The matching character stays visible when the copy request is refused.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The matching character stays visible when the copy request is refused.</figcaption>
+    </figure>
+    <figure>
+      <h3>Can I Use</h3>
+      <a class="shot" href="packaged-bundled-can-i-use.png" aria-label="Open Can I Use at Full Size">
+        <img width="3024" height="1898" src="packaged-bundled-can-i-use.png" alt="The detail view reports support for Node.textContent across 14 browsers.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The detail view reports support for Node.textContent across 14 browsers.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="commands">
+  <h2>Reviewed Commands</h2>
+  <p>Each pair shows the command and its action. The Translate command here uses a separately reviewed package.</p>
+  <div class="pair">
+    <figure>
+      <h3>Chrome Tabs</h3>
+      <a class="shot" href="reviewed-google-chrome.png" aria-label="Open Chrome Tabs at Full Size">
+        <img width="3024" height="1898" src="reviewed-google-chrome.png" alt="The list shows the test tab.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The list shows the test tab.</figcaption>
+    </figure>
+    <figure>
+      <h3>Chrome Action</h3>
+      <a class="shot" href="action-google-chrome.png" aria-label="Open Chrome Action at Full Size">
+        <img width="3024" height="1898" src="action-google-chrome.png" alt="The command explains that creating a Quicklink is unavailable.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The command explains that creating a Quicklink is unavailable.</figcaption>
+    </figure>
+    <figure>
+      <h3>Translate</h3>
+      <a class="shot" href="reviewed-google-translate.png" aria-label="Open Translate at Full Size">
+        <img width="3024" height="1898" src="reviewed-google-translate.png" alt="The reviewed command displays the sample.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The reviewed command displays the sample.</figcaption>
+    </figure>
+    <figure>
+      <h3>Translate Action</h3>
+      <a class="shot" href="action-google-translate.png" aria-label="Open Translate Action at Full Size">
+        <img width="3024" height="1898" src="action-google-translate.png" alt="The copy request is refused. The translation stays visible.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The copy request is refused. The translation stays visible.</figcaption>
+    </figure>
+    <figure>
+      <h3>Process List</h3>
+      <a class="shot" href="reviewed-kill-process.png" aria-label="Open Process List at Full Size">
+        <img width="3024" height="1898" src="reviewed-kill-process.png" alt="The test displays a sample process.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The test displays a sample process.</figcaption>
+    </figure>
+    <figure>
+      <h3>Refresh Process List</h3>
+      <a class="shot" href="action-kill-process.png" aria-label="Open Refresh Process List at Full Size">
+        <img width="3024" height="1898" src="action-kill-process.png" alt="Reloading changes the sample list without ending a process.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>Reloading changes the sample list without ending a process.</figcaption>
+    </figure>
+    <figure>
+      <h3>Recent Projects</h3>
+      <a class="shot" href="reviewed-visual-studio-code-recent-projects.png" aria-label="Open Recent Projects at Full Size">
+        <img width="3024" height="1898" src="reviewed-visual-studio-code-recent-projects.png" alt="Fixture Project appears with a lookup warning because the test blocks live app discovery.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>Fixture Project appears with a lookup warning because the test blocks live app discovery.</figcaption>
+    </figure>
+    <figure>
+      <h3>Project Action</h3>
+      <a class="shot" href="action-visual-studio-code-recent-projects.png" aria-label="Open Project Action at Full Size">
+        <img width="3024" height="1898" src="action-visual-studio-code-recent-projects.png" alt="The sample project stays visible after the copy request is refused.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The sample project stays visible after the copy request is refused.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="actions">
+  <h2>Extension Actions</h2>
+  <p>The action list follows the current selection. Filtering and clearing the search keep the command open.</p>
+  <div class="pair">
+    <figure>
+      <h3>Action Groups</h3>
+      <a class="shot" href="packaged-extension-actions-groups.png" aria-label="Open Action Groups at Full Size">
+        <img width="3024" height="1898" src="packaged-extension-actions-groups.png" alt="Routine Action 02 is highlighted in the scrollable menu.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>Routine Action 02 is highlighted in the scrollable menu.</figcaption>
+    </figure>
+    <figure>
+      <h3>No Results</h3>
+      <a class="shot" href="packaged-extension-actions-empty.png" aria-label="Open No Results at Full Size">
+        <img width="3024" height="1898" src="packaged-extension-actions-empty.png" alt="An unmatched search clears the highlighted action.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>An unmatched search clears the highlighted action.</figcaption>
+    </figure>
+    <figure>
+      <h3>Filtered Actions</h3>
+      <a class="shot" href="packaged-extension-actions-filtered.png" aria-label="Open Filtered Actions at Full Size">
+        <img width="3024" height="1898" src="packaged-extension-actions-filtered.png" alt="The short query matches Needle Beyond Sixteen.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The short query matches Needle Beyond Sixteen.</figcaption>
+    </figure>
+    <figure>
+      <h3>Detail View</h3>
+      <a class="shot" href="packaged-extension-actions-detail-scope.png" aria-label="Open Detail View at Full Size">
+        <img width="3024" height="1898" src="packaged-extension-actions-detail-scope.png" alt="The detail view offers Record Detail Primary and Remove Fixture Entry.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The detail view offers Record Detail Primary and Remove Fixture Entry.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="session">
+  <h2>Session Toast</h2>
+  <p>The test sends keys to the temporary window. The counters show which button ran. Dismissal should leave those counts unchanged.</p>
+  <div class="pair">
+    <figure>
+      <h3>Record Primary</h3>
+      <a class="shot" href="session-primary.png" aria-label="Open Record Primary at Full Size">
+        <img width="3024" height="1898" src="session-primary.png" alt="Return activates the primary action once.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>Return activates the primary action once.</figcaption>
+    </figure>
+    <figure>
+      <h3>Record Secondary</h3>
+      <a class="shot" href="session-secondary.png" aria-label="Open Record Secondary at Full Size">
+        <img width="3024" height="1898" src="session-secondary.png" alt="Space activates the secondary action once.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>Space activates the secondary action once.</figcaption>
+    </figure>
+    <figure>
+      <h3>Dismiss Notification</h3>
+      <a class="shot" href="session-dismiss.png" aria-label="Open Dismiss Notification at Full Size">
+        <img width="3024" height="1898" src="session-dismiss.png" alt="The third notification opens with one activation of each action.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The third notification opens with one activation of each action.</figcaption>
+    </figure>
+    <figure>
+      <h3>Back to Search</h3>
+      <a class="shot" href="session-return.png" aria-label="Open Back to Search at Full Size">
+        <img width="3024" height="1898" src="session-return.png" alt="After dismissal, focus returns to Back to Search.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>After dismissal, focus returns to Back to Search.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="notifications">
+  <h2>Notifications</h2>
+  <p>The first pair shows an update in place. The last screen is from the separate Desktop startup check.</p>
+  <div class="pair">
+    <figure>
+      <h3>In Progress</h3>
+      <a class="shot" href="packaged-sdk-toast-animated.png" aria-label="Open In Progress at Full Size">
+        <img width="3024" height="1898" src="packaged-sdk-toast-animated.png" alt="The notification reports an operation in progress.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The notification reports an operation in progress.</figcaption>
+    </figure>
+    <figure>
+      <h3>Updated Message</h3>
+      <a class="shot" href="packaged-sdk-toast-updated.png" aria-label="Open Updated Message at Full Size">
+        <img width="3024" height="1898" src="packaged-sdk-toast-updated.png" alt="The notification updates in place.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The notification updates in place.</figcaption>
+    </figure>
+    <figure>
+      <h3>Failure Message</h3>
+      <a class="shot" href="packaged-sdk-toast-failure.png" aria-label="Open Failure Message at Full Size">
+        <img width="3024" height="1898" src="packaged-sdk-toast-failure.png" alt="The test command deliberately reports a failure.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The test command deliberately reports a failure.</figcaption>
+    </figure>
+    <figure>
+      <h3>Background Action</h3>
+      <a class="shot" href="packaged-sdk-toast-background.png" aria-label="Open Background Action at Full Size">
+        <img width="3024" height="1898" src="packaged-sdk-toast-background.png" alt="The background command runs without placing a notification over the active view.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The background command runs without placing a notification over the active view.</figcaption>
+    </figure>
+    <figure>
+      <h3>Retained Notification</h3>
+      <a class="shot" href="packaged-sdk-toast-retained.png" aria-label="Open Retained Notification at Full Size">
+        <img width="3024" height="1898" src="packaged-sdk-toast-retained.png" alt="The test checks the notification while the command still owns it.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The test checks the notification while the command still owns it.</figcaption>
+    </figure>
+    <figure>
+      <h3>Desktop Startup</h3>
+      <a class="shot" href="startup.png" aria-label="Open Desktop Startup at Full Size">
+        <img width="3024" height="1898" src="startup.png" alt="The separate Desktop check opened Choose a Workspace in a fresh profile.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The separate Desktop check opened Choose a Workspace in a fresh profile.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="expiry">
+  <h2>Notification Expiry</h2>
+  <p>Each pair shows a notification before and after the timer expires.</p>
+  <div class="pair">
+    <figure>
+      <h3>Timer Paused</h3>
+      <a class="shot" href="packaged-sdk-toast-expiry-view-paused.png" aria-label="Open Timer Paused at Full Size">
+        <img width="3024" height="1898" src="packaged-sdk-toast-expiry-view-paused.png" alt="The notification stays visible while Dismiss has focus.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The notification stays visible while Dismiss has focus.</figcaption>
+    </figure>
+    <figure>
+      <h3>Timer Resumed</h3>
+      <a class="shot" href="packaged-sdk-toast-expiry-view-cleared.png" aria-label="Open Timer Resumed at Full Size">
+        <img width="3024" height="1898" src="packaged-sdk-toast-expiry-view-cleared.png" alt="After focus moves away, the notification expires.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>After focus moves away, the notification expires.</figcaption>
+    </figure>
+    <figure>
+      <h3>Completed Command</h3>
+      <a class="shot" href="packaged-sdk-toast-expiry-completed-pending.png" aria-label="Open Completed Command at Full Size">
+        <img width="3024" height="1898" src="packaged-sdk-toast-expiry-completed-pending.png" alt="The launcher keeps the completed command’s action available until expiry.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The launcher keeps the completed command’s action available until expiry.</figcaption>
+    </figure>
+    <figure>
+      <h3>After Expiry</h3>
+      <a class="shot" href="packaged-sdk-toast-expiry-completed-retired.png" aria-label="Open After Expiry at Full Size">
+        <img width="3024" height="1898" src="packaged-sdk-toast-expiry-completed-retired.png" alt="The final notification disappears.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The final notification disappears.</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+<footer><p>34 screenshots · 3024 × 1898 · Dark</p><a href="#top">Back to Top</a></footer>
+</body>
+</html>
