@@ -84,6 +84,7 @@ test('losing the action before target preparation or while waiting never writes,
     const f = fixture({ current: () => live, wait: async () => { f.log.push('wait'); live = false } })
     f.setReady(false)
     await assert.rejects(f.run(), /Paste is no longer current/)
+    assert.equal(f.log.filter(item => item === 'ready').length, 1)
     assert.equal(f.log.includes('write'), false); assert.equal(f.log.includes('post'), false); assert.equal(f.log.includes('input'), false); assert.equal(f.log.includes('hide'), false)
     assert.ok(f.log.includes('discard')); assert.ok(f.log.includes('discard-target'))
   })
@@ -97,6 +98,7 @@ test('losing the action before target preparation or while waiting never writes,
       return { target, signal: AbortSignal.any([signal, targetAbort.signal]), isCurrent: () => true }
     }, { bridge: f.bridge, isCurrent: () => true, hide: () => { f.log.push('hide') }, now: () => 0, wait: async () => { f.log.push('wait'); targetAbort.abort() } }), /captured Paste target is no longer current/)
     assert.ok(targetSignal)
+    assert.equal(f.log.filter(item => item === 'ready').length, 1)
     assert.equal(f.log.includes('write'), false); assert.equal(f.log.includes('post'), false); assert.equal(f.log.includes('input'), false); assert.equal(f.log.includes('hide'), false)
     assert.ok(f.log.includes('discard')); assert.ok(f.log.includes('discard-target'))
   })
@@ -122,8 +124,16 @@ test('activation refusal, readiness deadline and false commit report failure and
     f.setReady(false)
     if (delay < 1000) await f.run()
     else await assert.rejects(f.run(), /did not become active/)
+    assert.equal(f.log.filter(item => item === 'ready').length, delay < 1000 ? 2 : 1)
     const effects = f.log.filter(item => ['commit', 'write', 'input', 'hide'].includes(item))
     assert.deepEqual(effects, delay < 1000 ? ['commit', 'write', 'input', 'hide'] : [])
+    assert.deepEqual(f.log.slice(-2), ['discard', 'discard-target'])
+  })
+  await t.test('focus reported by a query that finishes at the deadline is too late', async () => {
+    let time = 0
+    const f = fixture({ now: () => time, pasteTargetReady: () => { time = 1000; return true } })
+    await assert.rejects(f.run(), /did not become active/)
+    assert.equal(f.log.includes('commit'), false)
     assert.deepEqual(f.log.slice(-2), ['discard', 'discard-target'])
   })
   await t.test('commit refused', async () => {

@@ -89,3 +89,26 @@ test('a refused clipboard publication cannot report Paste success or hide the la
   assert.equal(log.includes('input'), false)
   assert.deepEqual(log.slice(-2), ['discard', 'discard-target'])
 })
+
+test('a canceled Paste stops polling the captured application before the next native query', { timeout: 30_000 }, async t => {
+  const log: string[] = []
+  const reader = createUserRaycastSelectedTextReader({ helperPath: '/fixture/applications-helper', platform: 'darwin', ownProcessId: 7, query: async () => original })
+  t.after(() => reader.close())
+  await reader.capture()
+  const waiting: UserRaycastPasteBridge = { ...bridge(log), pasteTargetReady: () => { log.push('ready'); return false } }
+  const f = await commandOwnerFixture(t, pasteAction, 'view', {}, 'paste-main-poll', {
+    pasteTargetForSession: reader.targetForSession,
+    paste: (request, target, isCurrent, hide) => pastePreparedUserRaycastClipboard(request, target, {
+      bridge: waiting, isCurrent, hide,
+      wait: async () => { log.push('cancel'); reader.clear() },
+    }),
+  })
+  await f.open()
+  await f.invoke('Paste in Active App')
+  const outcome = await f.waitRuntime(message => message.type === 'outcome' && message.eventId === 'action-0')
+  assert.equal(outcome.succeeded, false)
+  assert.equal(f.runtimeMessages.some(message => message.type === 'metadata' && message.subtitle === 'Paste Callback Completed'), false)
+  assert.equal(f.windowVisible(), true)
+  assert.equal(f.nativeCalls(), 0)
+  assert.deepEqual(log, ['target', 'prepare', 'activate', 'ready', 'cancel', 'discard', 'discard-target'])
+})
