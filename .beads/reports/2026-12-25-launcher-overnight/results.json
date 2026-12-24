@@ -1,0 +1,205 @@
+{
+  "source": "c84ec4ee37a29c3d81a73e891e3f73a5de5e833b",
+  "baseForInstalledRecords": "65395fcdec49b1fa167585f97c63a9b88f5cf516",
+  "earlierShortcutTests": "a14e3a96389d0a470331a114676f6c730703ca38",
+  "longRunSource": "9a6cdbacac012e3dc9948c058c9eac157a7935ef",
+  "root": {
+    "tests": 7962,
+    "pass": 7914,
+    "skipped": 48,
+    "fail": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "preflight": {
+    "pass": 95,
+    "skipped": 1
+  },
+  "comparedBuildFiles": 208,
+  "changedFromInstalledBuild": [
+    "main.js",
+    "main.js.map"
+  ],
+  "coverage": {
+    "groups": 37,
+    "clauses": 131,
+    "references": 510,
+    "links": 629,
+    "root": 237,
+    "additional": 13,
+    "target": 250,
+    "focusedPasses": 158
+  },
+  "pasteTiming": [
+    {
+      "fault": "owner",
+      "polls": 1,
+      "elapsed": 37,
+      "dispatches": 0,
+      "discarded": 2
+    },
+    {
+      "fault": "requested",
+      "polls": 1,
+      "elapsed": 36,
+      "dispatches": 0,
+      "discarded": 2
+    },
+    {
+      "fault": "target",
+      "polls": 1,
+      "elapsed": 36,
+      "dispatches": 0,
+      "discarded": 2
+    },
+    {
+      "fault": "deadline",
+      "polls": 56,
+      "elapsed": 1002,
+      "dispatches": 0,
+      "discarded": 2
+    },
+    {
+      "fault": "past-deadline",
+      "polls": 1,
+      "elapsed": 1072,
+      "dispatches": 0,
+      "discarded": 2
+    },
+    {
+      "fault": "during-query",
+      "polls": 1,
+      "elapsed": 0,
+      "dispatches": 0,
+      "discarded": 2
+    },
+    {
+      "fault": "during-activate",
+      "polls": 0,
+      "elapsed": 0,
+      "dispatches": 0,
+      "discarded": 2
+    },
+    {
+      "fault": "prepared-too-late",
+      "polls": 0,
+      "elapsed": 5141,
+      "dispatches": 0,
+      "discarded": 2
+    },
+    {
+      "fault": "total-delay",
+      "polls": 1,
+      "elapsed": 5183,
+      "dispatches": 0,
+      "discarded": 2
+    },
+    {
+      "fault": "permission",
+      "polls": 1,
+      "elapsed": 0,
+      "dispatches": 0,
+      "discarded": 2
+    },
+    {
+      "fault": "recovered",
+      "polls": 2,
+      "elapsed": 37,
+      "dispatches": 1,
+      "discarded": 2
+    }
+  ],
+  "negativeControls": [
+    "after",
+    "banner",
+    "before",
+    "cancel",
+    "composition",
+    "fallback",
+    "focus",
+    "held_key",
+    "volume"
+  ],
+  "shortcutScenarios": 8,
+  "catalogAtOriginalCommit": {
+    "macOS": 12,
+    "Windows": 7,
+    "Linux": 8
+  },
+  "stalePaths": [
+    "scripts/ueli/installed-evidence.mjs",
+    "src/user-raycast-paste.ts"
+  ],
+  "releaseApproved": false,
+  "physicalChecks": {
+    "passed": [
+      "H09",
+      "H10",
+      "H11",
+      "H12",
+      "H14",
+      "H15"
+    ],
+    "skipped": [
+      "H08"
+    ],
+    "pending": [
+      "H13",
+      "H16",
+      "H17"
+    ]
+  },
+  "newPhysicalPasses": 0,
+  "keyboardRecordSha256": "8b7864c47200d169b72b0fefe564f6fdcfa44f9db1c8317f5ad80765a232f7b7",
+  "logsSha256": {
+    "root": "51bdb9752cae65780de1737a421bfd31870c2f823b2c4017ad33d8bc76f3bc2f",
+    "timing": "edf28dec7e585997aad26900e1a19aa6fb7775c2e9b305bc4a01ea2c33a8a194",
+    "shortcutScenarios": "cf05c81484791b43935558b837f8f77fb816e620c2cbe910d95da2a0e6202063",
+    "releaseGate": "8a1be9f7bfefc687ccaa2d82b6c4b5ac7b1fa404004fc824e9bc0e6cc28d02ea",
+    "longRun": "fabc4b8bedcbb06bc833466a85ce8344ac0855f475805cb82dc08e1a73eadde5"
+  },
+  "idlePeriods": [
+    {
+      "idleMinutes": 15,
+      "elapsedSeconds": 900,
+      "commandsBeforeResume": 0,
+      "commandsAfter": 1,
+      "alerts": 1,
+      "notifications": 1,
+      "simulatedWrites": 1,
+      "expiryCheckedAtSeconds": 305
+    },
+    {
+      "idleMinutes": 60,
+      "elapsedSeconds": 3600,
+      "commandsBeforeResume": 1,
+      "commandsAfter": 2,
+      "alerts": 2,
+      "notifications": 2,
+      "simulatedWrites": 2,
+      "expiryCheckedAtSeconds": 305
+    },
+    {
+      "idleMinutes": 120,
+      "elapsedSeconds": 7200,
+      "commandsBeforeResume": 2,
+      "commandsAfter": 3,
+      "alerts": 3,
+      "notifications": 3,
+      "simulatedWrites": 3,
+      "expiryCheckedAtSeconds": 305
+    },
+    {
+      "idleMinutes": 240,
+      "elapsedSeconds": 14400,
+      "commandsBeforeResume": 3,
+      "commandsAfter": 4,
+      "alerts": 4,
+      "notifications": 4,
+      "simulatedWrites": 4,
+      "expiryCheckedAtSeconds": 305
+    }
+  ],
+  "runSeconds": 26122.61,
+  "lastCleanup": "2026-12-25T05:28:51+08:00"
+}
