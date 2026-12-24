@@ -1,0 +1,622 @@
+{
+  "date": "2026-12-24",
+  "baseline": "1f3f257c3863a12002c61c107cdd4683e6274d8cdd7e7c1ff8118613b277643f",
+  "sources": [
+    "a93f0b2add5cfd3861da8c19a8c8e1692dcd30b0",
+    "7c8a5fe52e7bf1b7805da4a55afca4ef5b4cd858"
+  ],
+  "releaseApproved": false,
+  "inventory": {
+    "scoped-evidence": 65,
+    "skipped": 1,
+    "paused": 3,
+    "blocked": 1,
+    "restriction-retained": 1,
+    "approval-withheld": 1
+  },
+  "passed": [
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H14",
+    "H15"
+  ],
+  "pending": [
+    "H13",
+    "H16",
+    "H17"
+  ],
+  "skipped": [
+    "H08"
+  ],
+  "toast": {
+    "source": "a93f0b2add5cfd3861da8c19a8c8e1692dcd30b0",
+    "archive": "887612e52f9cb930b58bc6436599b3a7dc9d735d2a4fb8db642bd2735ac742f9",
+    "records": {
+      "H09": {
+        "item": "H09",
+        "label": "Record Primary",
+        "expectedKey": "Return",
+        "keyDown": 1,
+        "repeat": 0,
+        "keyboardClick": 1,
+        "otherClick": 0,
+        "counts": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "focusAfterDismiss": "Back to Search",
+        "dismissedBy": "app-scoped setup",
+        "childUnchanged": true
+      },
+      "H10": {
+        "item": "H10",
+        "label": "Record Secondary",
+        "expectedKey": "Space",
+        "keyDown": 1,
+        "repeat": 0,
+        "keyboardClick": 1,
+        "otherClick": 0,
+        "counts": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "focusAfterDismiss": "Back to Search",
+        "dismissedBy": "app-scoped setup",
+        "childUnchanged": true
+      },
+      "H11": {
+        "item": "H11",
+        "label": "Dismiss Notification",
+        "expectedKey": "Return",
+        "keyDown": 1,
+        "repeat": 0,
+        "keyboardClick": 1,
+        "otherClick": 0,
+        "counts": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "focusAfterDismiss": "Back to Search",
+        "dismissedBy": "keyboard",
+        "childUnchanged": true
+      }
+    },
+    "driver": "2aebd0548478f34f5caa4c78bad0a64dcdbb056ad1afdc35e066b36933d732b8",
+    "quit": 0,
+    "cleanup": {
+      "profileRemoved": true,
+      "installationRemoved": true,
+      "buildRemoved": true,
+      "handlersUnchanged": true,
+      "processesRetired": true
+    },
+    "userReportedCompletion": true,
+    "nativeReceipts": 6,
+    "imagesReviewed": 12,
+    "diagnostics": []
+  },
+  "shortcuts": {
+    "display": {
+      "id": 16,
+      "name": "OpenDisplay — iPad",
+      "bounds": {
+        "x": 1512,
+        "y": 0,
+        "width": 1366,
+        "height": 1024
+      },
+      "workArea": {
+        "x": 1512,
+        "y": 30,
+        "width": 1366,
+        "height": 994
+      },
+      "scale": 2
+    },
+    "compiled": 208,
+    "runtime": "42.3.0",
+    "fixture": "1480646ca7273f987cd24c6268afefd4ab117d02613af0a2a4d56838cae84a9d",
+    "runner": "bc8306519f374e15840dcb9cef9a0cb30b51bb5a73fd9145c338b9890264642a",
+    "guard": "af8665d9b1c3884518e8842b811e615b43600567f3f8d97477be6811cbac7e43",
+    "conflict": {
+      "source": "a93f0b2add5cfd3861da8c19a8c8e1692dcd30b0",
+      "capture": "bdf6847b58c4a33f966b3ef89fda441731c0fb2c16f9622ad6eff3d42d6d0589",
+      "events": [
+        {
+          "kind": "shortcut",
+          "type": "open",
+          "time": 1798118025637,
+          "activation": "review",
+          "command": "view"
+        },
+        {
+          "kind": "shortcut",
+          "type": "close",
+          "time": 1798118029053
+        }
+      ],
+      "visible": [
+        true,
+        true,
+        false
+      ],
+      "rendererErrors": 0,
+      "stopped": {
+        "inspected": 1,
+        "app": 78,
+        "holder": 3
+      },
+      "exit": 1,
+      "removed": true,
+      "taps": 2,
+      "status": [
+        "Control+Shift+J",
+        "unavailable"
+      ],
+      "delivered": 1,
+      "openedWhileHeld": 0,
+      "heldAt": 1798117910387,
+      "deliveredAt": 1798118015462,
+      "releasedAt": 1798118016471,
+      "reloaded": [
+        "Control+Shift+J",
+        "registered"
+      ],
+      "field": {
+        "empty": true,
+        "fieldSelected": true,
+        "windowFocused": false,
+        "focusable": false,
+        "pixels": [
+          1500,
+          950
+        ],
+        "nativeImageDigest": "230b5e97f2af9a4c6dac1d1aef7351c6ed55f28b2dacbef1b6b75e719df196a3"
+      }
+    },
+    "silent": {
+      "source": "a93f0b2add5cfd3861da8c19a8c8e1692dcd30b0",
+      "capture": "af0afb5b432f511ab2f0bd8193de4fde55eb87be5b65d998df26755a4daca29a",
+      "events": [
+        {
+          "kind": "shortcut",
+          "type": "open",
+          "time": 1798118241873,
+          "activation": "automatic",
+          "command": "no-view"
+        },
+        {
+          "kind": "sdk",
+          "type": "launching",
+          "time": 1798118241959,
+          "session": 1,
+          "fixture": true,
+          "mode": "no-view"
+        },
+        {
+          "kind": "sdk",
+          "type": "ready",
+          "time": 1798118242095,
+          "session": 1,
+          "fixture": true
+        },
+        {
+          "kind": "sdk",
+          "type": "outcome",
+          "time": 1798118242114,
+          "session": 1,
+          "fixture": true,
+          "success": true,
+          "action": "run"
+        }
+      ],
+      "visible": [
+        false
+      ],
+      "rendererErrors": 0,
+      "stopped": {
+        "inspected": 1,
+        "app": 55,
+        "holder": 3
+      },
+      "exit": 1,
+      "removed": true,
+      "taps": 1
+    },
+    "menu": {
+      "source": "7c8a5fe52e7bf1b7805da4a55afca4ef5b4cd858",
+      "capture": "6998c4b04edfbffd47818efc31b94bc4d492369366f505865e9be76ae0d54423",
+      "events": [
+        {
+          "kind": "shortcut",
+          "type": "open",
+          "time": 1798119662607,
+          "activation": "automatic",
+          "command": "menu"
+        },
+        {
+          "kind": "sdk",
+          "type": "ready",
+          "time": 1798119662795,
+          "session": 1,
+          "fixture": true,
+          "menu": "ready",
+          "item": true,
+          "loading": true,
+          "handler": "action-0"
+        },
+        {
+          "kind": "shortcut",
+          "type": "open",
+          "time": 1798119676002,
+          "activation": "automatic",
+          "command": "no-view"
+        },
+        {
+          "kind": "sdk",
+          "type": "launching",
+          "time": 1798119676089,
+          "session": 2,
+          "fixture": true,
+          "mode": "no-view"
+        },
+        {
+          "kind": "sdk",
+          "type": "ready",
+          "time": 1798119676179,
+          "session": 2,
+          "fixture": true
+        },
+        {
+          "kind": "sdk",
+          "type": "outcome",
+          "time": 1798119676187,
+          "session": 2,
+          "fixture": true,
+          "success": true,
+          "action": "run"
+        },
+        {
+          "kind": "sdk",
+          "type": "metadata",
+          "time": 1798119695477,
+          "session": 1,
+          "fixture": true,
+          "selected": true,
+          "commandMenu": true
+        },
+        {
+          "kind": "sdk",
+          "type": "patch",
+          "time": 1798119695531,
+          "session": 1,
+          "fixture": true,
+          "menu": "chosen",
+          "item": true,
+          "loading": false,
+          "handler": "action-0"
+        },
+        {
+          "kind": "sdk",
+          "type": "outcome",
+          "time": 1798119695537,
+          "session": 1,
+          "fixture": true,
+          "success": true,
+          "action": "action-0"
+        }
+      ],
+      "visible": [
+        false
+      ],
+      "rendererErrors": 0,
+      "stopped": {
+        "inspected": 2,
+        "app": 56,
+        "holder": 3
+      },
+      "exit": 0,
+      "removed": true,
+      "operatorSelected": true,
+      "samples": [
+        {
+          "at": 1798119662959,
+          "title": "Shortcut Menu Ready …",
+          "display": 16,
+          "visible": true,
+          "enabled": true,
+          "attached": true,
+          "window": true
+        },
+        {
+          "at": 1798119695538,
+          "title": "Menu Item Chosen",
+          "display": 16,
+          "visible": true,
+          "enabled": true,
+          "attached": true,
+          "window": true
+        },
+        {
+          "at": 1798119695769,
+          "title": "Menu Item Chosen",
+          "display": 16,
+          "visible": true,
+          "enabled": true,
+          "attached": true,
+          "window": true
+        }
+      ],
+      "display": 16,
+      "cleared": {
+        "view": [
+          "",
+          "unassigned"
+        ],
+        "no-view": [
+          "",
+          "unassigned"
+        ],
+        "menu": [
+          "",
+          "unassigned"
+        ],
+        "fail": [
+          "",
+          "unassigned"
+        ]
+      },
+      "available": {
+        "J": true,
+        "K": true,
+        "M": true
+      },
+      "nativeObserver": "57df1baa072d27a467ef93f486f1d19f8d4780163095843642dcf19199201e04"
+    }
+  },
+  "localReceipts": {
+    "toast": "8726acc1e039361f3b4d5a68795cb1984bb756ab5c1cd656e6e57db2fb7f4be8",
+    "shortcuts": "ecc378d02baea4055a87ca7f2e9909acc7d6f54d838d4c597919ebf39cb2e456"
+  },
+  "automated": {
+    "source": "a93f0b2add5cfd3861da8c19a8c8e1692dcd30b0",
+    "tests": 244,
+    "files": 43,
+    "pass": 244,
+    "skipped": 0,
+    "log": "ee5ddc5097d4502c8620fc617761f8fe294a81a6f5b87d428f1e0d2ae1e39e05"
+  },
+  "screenshots": {
+    "session-primary-ready-desktop.png": {
+      "sha256": "66fb37594d84303de5d671fc009b2b9c97a1b03d51c9133254ea44f225b82b48",
+      "css": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "skin": null,
+      "phase": "show-primary",
+      "focusInLauncher": true,
+      "route": "app.asar/dist/launcher.html",
+      "mode": "Session Toast"
+    },
+    "session-primary-result-desktop.png": {
+      "sha256": "f1084d07f2208646e3e3da114f6754ff191cdfb4713b17fa2c9512b308bed9a1",
+      "css": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "skin": null,
+      "phase": "verify-primary",
+      "focusInLauncher": true,
+      "route": "app.asar/dist/launcher.html",
+      "mode": "Session Toast"
+    },
+    "session-secondary-ready-desktop.png": {
+      "sha256": "1df9b00eecb797c4c925627643f8ce35f11b33e6e8e3c8c31b11642ff4f2a19a",
+      "css": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "skin": null,
+      "phase": "show-secondary",
+      "focusInLauncher": true,
+      "route": "app.asar/dist/launcher.html",
+      "mode": "Session Toast"
+    },
+    "session-secondary-result-desktop.png": {
+      "sha256": "966002cb7f704d610e522b28a257b9f9ee0794046d3688fd17df8c81d13ab858",
+      "css": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "skin": null,
+      "phase": "verify-secondary",
+      "focusInLauncher": true,
+      "route": "app.asar/dist/launcher.html",
+      "mode": "Session Toast"
+    },
+    "session-dismiss-ready-desktop.png": {
+      "sha256": "4d7e63a6fe51e639159f79a290830308acf17bbeafc4e3da41a3b77f97978e68",
+      "css": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "skin": null,
+      "phase": "show-dismiss",
+      "focusInLauncher": true,
+      "route": "app.asar/dist/launcher.html",
+      "mode": "Session Toast"
+    },
+    "session-return-desktop.png": {
+      "sha256": "030ceff1c1077a6babeb53622f0af4dc45e66ded32cc7ac1cb34b8f99c3df415",
+      "css": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "skin": null,
+      "phase": "verify-dismiss",
+      "focusInLauncher": true,
+      "route": "app.asar/dist/launcher.html",
+      "mode": "Session Toast"
+    },
+    "01-not-set.png": {
+      "sha256": "d0b27f78c1df7511e9380ee47d21f58d15d20a72582954b0a74dbc1356f964cc",
+      "css": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "skin": null,
+      "route": "dist/launcher.html",
+      "mode": "Command Shortcuts",
+      "row": {
+        "value": "",
+        "status": "Not Set",
+        "disabled": false
+      },
+      "command": "view",
+      "focusInLauncher": false
+    },
+    "02-unavailable.png": {
+      "sha256": "a0c0973c626a55b1f8f396289d5acb84cab574604a3e72a0310a96314b244ca5",
+      "css": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "skin": null,
+      "route": "dist/launcher.html",
+      "mode": "Command Shortcuts",
+      "row": {
+        "value": "Control+Shift+J",
+        "status": "Unavailable",
+        "disabled": false
+      },
+      "command": "view",
+      "focusInLauncher": false
+    },
+    "03-recovered.png": {
+      "sha256": "8d28ac54fb90de276e23fe2fa1fb094774e990f3ff2c6f0e2af0406ad525a3e2",
+      "css": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "skin": null,
+      "route": "dist/launcher.html",
+      "mode": "Command Shortcuts",
+      "row": {
+        "value": "Control+Shift+J",
+        "status": "Active",
+        "disabled": false
+      },
+      "command": "view",
+      "focusInLauncher": false
+    },
+    "active-menu.png": {
+      "sha256": "e32cdff881a126b0f74c527bc86e707ae480a79608f35f9b95a1da61e195b126",
+      "css": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "skin": null,
+      "route": "dist/launcher.html",
+      "mode": "Command Shortcuts",
+      "row": {
+        "value": "Control+Shift+M",
+        "status": "Active",
+        "disabled": false
+      },
+      "command": "menu",
+      "focusInLauncher": false
+    },
+    "active-no-view.png": {
+      "sha256": "12134edea3305c718dc0bb5ae201742d6c2b74a53600afb3e60ccd7e6823eeb3",
+      "css": [
+        1512,
+        949
+      ],
+      "scale": 2,
+      "pixels": [
+        3024,
+        1898
+      ],
+      "theme": "dark",
+      "skin": null,
+      "route": "dist/launcher.html",
+      "mode": "Command Shortcuts",
+      "row": {
+        "value": "Control+Shift+K",
+        "status": "Active",
+        "disabled": false
+      },
+      "command": "no-view",
+      "focusInLauncher": false
+    }
+  }
+}
