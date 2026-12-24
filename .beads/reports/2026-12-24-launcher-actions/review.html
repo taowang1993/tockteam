@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'">
+<title>TockLauncher · Action Review</title>
+<style>
+  * { box-sizing: border-box }
+  :root { color-scheme: dark; background: #17171c; color: #f6f6f8; --line: #37373f; --hint: #b9b9c5; --accent: #c4bafa }
+  body { margin: auto; padding: clamp(20px, 4vw, 60px); max-width: 1712px; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif }
+  header, nav, footer { display: flex; flex-wrap: wrap; gap: 12px 26px; justify-content: space-between; align-items: center }
+  header { padding-bottom: 28px }
+  h1, h2, h3, p, figure { margin: 0 }
+  h1 { font-size: clamp(24px, 3vw, 36px); letter-spacing: -.04em }
+  h2 { font-size: 21px; letter-spacing: -.025em }
+  h3 { font-size: 16px; font-weight: 600 }
+  a { color: var(--accent); text-decoration: none }
+  nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+  p, footer, figcaption { color: var(--hint) }
+  header p, footer { font-size: 14px }
+  section { scroll-margin-top: 10px }
+  section, footer { border-top: 1px solid var(--line); padding: 28px 0 32px }
+  section p { margin: 4px 0 20px }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 26px }
+  .shot { display: grid; place-items: center; position: relative; overflow: hidden; margin: 10px 0; border: 1px solid var(--line); border-radius: 13px }
+  .shot img { display: block; width: 100%; height: auto }
+  .shot span { display: grid; place-items: center; position: absolute; inset: 0; background: #10101a42; opacity: 0 }
+  .shot svg { background: #f8f8fb; color: #242432; padding: 12px; width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 2px 12px #0003 }
+  .shot:focus-visible span { opacity: 1 }
+  @media (hover: hover) {
+    .shot:hover img { filter: blur(3px) }
+    .shot:hover span { opacity: 1 }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .shot img { transition: filter .16s }
+    .shot span { transition: opacity .16s }
+  }
+  @media (max-width: 850px) {
+    .pair { grid-template-columns: 1fr }
+    nav { justify-content: flex-start; gap: 10px 16px }
+  }
+</style>
+</head>
+<body>
+<header id="top">
+  <div><p>TockLauncher · December 24, 2026 · 161efa41</p><h1>Action Review</h1></div>
+  <nav aria-label="Review Sections"><a href="#open">Open With a Named Viewer</a><a href="#choose">Choose an Application</a><a href="#actions">Action Search</a><a href="#submenu">Submenus and Forms</a></nav>
+</header>
+<main>
+<section id="open">
+  <h2>Open With a Named Viewer</h2>
+  <p>One test document, three routes. Each pair shows the action and the acknowledgment in the same session.</p>
+  <div class="pair">
+    <figure>
+      <h3>Find the Test Command</h3>
+      <a class="shot" href="open-search-result.png" aria-label="Open Find the Test Command at Full Size">
+        <img width="3024" height="1898" src="open-search-result.png" alt="The search result identifies the first-party command.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The search result identifies the first-party command.</figcaption>
+    </figure>
+    <figure>
+      <h3>File Opening Ready</h3>
+      <a class="shot" href="open-owned-application-open-ready-dark.png" aria-label="Open File Opening Ready at Full Size">
+        <img width="3024" height="1898" src="open-owned-application-open-ready-dark.png" alt="The sample is ready to open with a named application.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The sample is ready to open with a named application.</figcaption>
+    </figure>
+    <figure>
+      <h3>Open With Viewer</h3>
+      <a class="shot" href="open-menu-1.png" aria-label="Open Open With Viewer at Full Size">
+        <img width="3024" height="1898" src="open-menu-1.png" alt="The first action uses the current API.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The first action uses the current API.</figcaption>
+    </figure>
+    <figure>
+      <h3>Current Action.Open Succeeded</h3>
+      <a class="shot" href="open-success-1.png" aria-label="Open Current Action.Open Succeeded at Full Size">
+        <img width="3024" height="1898" src="open-success-1.png" alt="The viewer received the 73-byte document once.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The viewer received the 73-byte document once.</figcaption>
+    </figure>
+    <figure>
+      <h3>Legacy Open With Viewer</h3>
+      <a class="shot" href="open-menu-2.png" aria-label="Open Legacy Open With Viewer at Full Size">
+        <img width="3024" height="1898" src="open-menu-2.png" alt="The next action uses the legacy name.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The next action uses the legacy name.</figcaption>
+    </figure>
+    <figure>
+      <h3>Legacy OpenAction Succeeded</h3>
+      <a class="shot" href="open-success-2.png" aria-label="Open Legacy OpenAction Succeeded at Full Size">
+        <img width="3024" height="1898" src="open-success-2.png" alt="A second request delivered the same document once.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>A second request delivered the same document once.</figcaption>
+    </figure>
+    <figure>
+      <h3>Open With Viewer API</h3>
+      <a class="shot" href="open-menu-3.png" aria-label="Open Open With Viewer API at Full Size">
+        <img width="3024" height="1898" src="open-menu-3.png" alt="The last action calls the API directly.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The last action calls the API directly.</figcaption>
+    </figure>
+    <figure>
+      <h3>Direct Open API Succeeded</h3>
+      <a class="shot" href="open-success-3.png" aria-label="Open Direct Open API Succeeded at Full Size">
+        <img width="3024" height="1898" src="open-success-3.png" alt="The third request completed with three deliveries in total.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The third request completed with three deliveries in total.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="choose">
+  <h2>Choose an Application</h2>
+  <p>The chooser lists the test viewer for the sample document. The receiver verified the file path and contents for each action.</p>
+  <div class="pair">
+    <figure>
+      <h3>Find the Chooser Command</h3>
+      <a class="shot" href="choose-search-result.png" aria-label="Open Find the Chooser Command at Full Size">
+        <img width="3024" height="1898" src="choose-search-result.png" alt="The test command is selected in search.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The test command is selected in search.</figcaption>
+    </figure>
+    <figure>
+      <h3>Before Choosing</h3>
+      <a class="shot" href="choose-owned-open-with-ready-dark.png" aria-label="Open Before Choosing at Full Size">
+        <img width="3024" height="1898" src="choose-owned-open-with-ready-dark.png" alt="The command is ready to look up suitable applications.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The command is ready to look up suitable applications.</figcaption>
+    </figure>
+    <figure>
+      <h3>Choose an Application</h3>
+      <a class="shot" href="choose-menu-1.png" aria-label="Open Choose an Application at Full Size">
+        <img width="3024" height="1898" src="choose-menu-1.png" alt="The menu shows the current action.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The menu shows the current action.</figcaption>
+    </figure>
+    <figure>
+      <h3>Available Viewer</h3>
+      <a class="shot" href="choose-owned-open-with-chooser-dark.png" aria-label="Open Available Viewer at Full Size">
+        <img width="3024" height="1898" src="choose-owned-open-with-chooser-dark.png" alt="The lookup presents the registered test viewer.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The lookup presents the registered test viewer.</figcaption>
+    </figure>
+    <figure>
+      <h3>Current Viewer Action</h3>
+      <a class="shot" href="choose-menu-2.png" aria-label="Open Current Viewer Action at Full Size">
+        <img width="3024" height="1898" src="choose-menu-2.png" alt="The menu offers the action for the selected viewer.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The menu offers the action for the selected viewer.</figcaption>
+    </figure>
+    <figure>
+      <h3>Current Action.OpenWith Succeeded</h3>
+      <a class="shot" href="choose-success-1.png" aria-label="Open Current Action.OpenWith Succeeded at Full Size">
+        <img width="3024" height="1898" src="choose-success-1.png" alt="The first selection produced one verified delivery.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The first selection produced one verified delivery.</figcaption>
+    </figure>
+    <figure>
+      <h3>Choose an Application (Legacy)</h3>
+      <a class="shot" href="choose-menu-3.png" aria-label="Open Choose an Application (Legacy) at Full Size">
+        <img width="3024" height="1898" src="choose-menu-3.png" alt="The original command stays open for the legacy action.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The original command stays open for the legacy action.</figcaption>
+    </figure>
+    <figure>
+      <h3>Second Lookup</h3>
+      <a class="shot" href="choose-chooser-2.png" aria-label="Open Second Lookup at Full Size">
+        <img width="3024" height="1898" src="choose-chooser-2.png" alt="The chooser finds the same test viewer.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The chooser finds the same test viewer.</figcaption>
+    </figure>
+    <figure>
+      <h3>Legacy Viewer Action</h3>
+      <a class="shot" href="choose-menu-4.png" aria-label="Open Legacy Viewer Action at Full Size">
+        <img width="3024" height="1898" src="choose-menu-4.png" alt="The menu belongs to the selected viewer.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The menu belongs to the selected viewer.</figcaption>
+    </figure>
+    <figure>
+      <h3>Legacy OpenWithAction Succeeded</h3>
+      <a class="shot" href="choose-success-2.png" aria-label="Open Legacy OpenWithAction Succeeded at Full Size">
+        <img width="3024" height="1898" src="choose-success-2.png" alt="The second selection completed with two deliveries in total.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The second selection completed with two deliveries in total.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="actions">
+  <h2>Action Search</h2>
+  <p>The menu follows the selected item. The check also exercised the grid, an empty view and a form.</p>
+  <div class="pair">
+    <figure>
+      <h3>Action Groups</h3>
+      <a class="shot" href="actions-packaged-extension-actions-groups.png" aria-label="Open Action Groups at Full Size">
+        <img width="3024" height="1898" src="actions-packaged-extension-actions-groups.png" alt="The selection moves to Routine Action 02.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The selection moves to Routine Action 02.</figcaption>
+    </figure>
+    <figure>
+      <h3>No Results</h3>
+      <a class="shot" href="actions-packaged-extension-actions-empty.png" aria-label="Open No Results at Full Size">
+        <img width="3024" height="1898" src="actions-packaged-extension-actions-empty.png" alt="An unmatched query clears the selection.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>An unmatched query clears the selection.</figcaption>
+    </figure>
+    <figure>
+      <h3>Filtered Actions</h3>
+      <a class="shot" href="actions-packaged-extension-actions-filtered.png" aria-label="Open Filtered Actions at Full Size">
+        <img width="3024" height="1898" src="actions-packaged-extension-actions-filtered.png" alt="Needle Beyond Sixteen is the only match.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>Needle Beyond Sixteen is the only match.</figcaption>
+    </figure>
+    <figure>
+      <h3>Detail Action Scope</h3>
+      <a class="shot" href="actions-packaged-extension-actions-detail-scope.png" aria-label="Open Detail Action Scope at Full Size">
+        <img width="3024" height="1898" src="actions-packaged-extension-actions-detail-scope.png" alt="The current detail offers a primary action and a removal action.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The current detail offers a primary action and a removal action.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="submenu">
+  <h2>Submenus and Forms</h2>
+  <p>The command keeps its draft when you return from a detail view. The check verifies the sequence of callbacks before and after submission.</p>
+  <div class="pair">
+    <figure>
+      <h3>Dropdown Selection</h3>
+      <a class="shot" href="submenu-packaged-submenu-form-dropdown.png" aria-label="Open Dropdown Selection at Full Size">
+        <img width="3024" height="1898" src="submenu-packaged-submenu-form-dropdown.png" alt="English is selected. Japanese and French are available.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>English is selected. Japanese and French are available.</figcaption>
+    </figure>
+    <figure>
+      <h3>Tag Selection</h3>
+      <a class="shot" href="submenu-packaged-submenu-form-tags.png" aria-label="Open Tag Selection at Full Size">
+        <img width="3024" height="1898" src="submenu-packaged-submenu-form-tags.png" alt="Red and Blue remain selected together.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>Red and Blue remain selected together.</figcaption>
+    </figure>
+    <figure>
+      <h3>Nested Actions</h3>
+      <a class="shot" href="submenu-packaged-submenu-form-nested.png" aria-label="Open Nested Actions at Full Size">
+        <img width="3024" height="1898" src="submenu-packaged-submenu-form-nested.png" alt="Advanced Tools opens with Résumé Builder highlighted.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>Advanced Tools opens with Résumé Builder highlighted.</figcaption>
+    </figure>
+    <figure>
+      <h3>Submitted Values</h3>
+      <a class="shot" href="submenu-packaged-submenu-form-submitted.png" aria-label="Open Submitted Values at Full Size">
+        <img width="3024" height="1898" src="submenu-packaged-submenu-form-submitted.png" alt="The form submits the preserved draft, Japanese, two colors and Europe.">
+        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span>
+      </a>
+      <figcaption>The form submits the preserved draft, Japanese, two colors and Europe.</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+<footer><p>26 screenshots · 3024 × 1898 · Dark</p><a href="#top">Back to Top</a></footer>
+</body>
+</html>

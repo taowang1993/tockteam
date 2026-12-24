@@ -1,0 +1,1689 @@
+{
+  "source": "161efa41b0a37c83b18b6375ad5b2d1842fc4e23",
+  "baseline": {
+    "prior": {
+      "2026-12-19-raycast-finder-sdk/session.json": "45cbb3b979a1cba60a03c89bc7e261740c228a69e23005ee20a3cc1d7a97364d",
+      "2026-12-20-raycast-installed-access-retry/proof.json": "4147404c61b2fdd5ba26b606bf8c451e873fa924bd5d35a5a9ddb1c0dde13a3f",
+      "2026-12-20-raycast-file-actions/proof.json": "4554911fbea59a35c5f3061e78d416aebe95bf26f06e9245262b9b4959c1719d",
+      "2026-12-21-raycast-automatic-checks/results.json": "42aaeb7e6856f9f6debe79eed5cf29228340ef86ec49f5dd94bdfe361b27d05e",
+      "2026-12-23-launcher-acceptance/review.json": "149a496b154dee11b4e1b696f53da15394cfd26cb4d50c8dd5b33f996fc2fc33",
+      "2026-12-24-launcher-desktop/checks.json": "aa87e7ef56b6d077c0f8d7466c6eb7d5433d96f46e3b0c4800d402af54fcd27a",
+      "2026-12-18-raycast-overnight/compatibility.json": "2eff3faf9fe1314b684eb69f16c49e5df3c314569b6ac528252e8b02ce706bee",
+      "2026-12-18-raycast-overnight/ledger.json": "686eee4c8216185beb82844557324cac197ad7edb2485597d8ab27c364364ffb",
+      "2026-09-30-linear-readonly-ready-now.md": "e8eb777c81870cad3bb18a80d11a3d951b9c50da429555c66eeccba374251ad7",
+      "2026-10-01-linear-readonly-cleanup-status.md": "ae8fceee9b63b11f54f24422fb2a3a2860819b294209149781fdfda9eb238e03"
+    },
+    "restored": {
+      "revision": "3ef0f93d63fe69c3d7fdc9a7f1e7c224142fc7bf",
+      "file": ".beads/reports/2026-11-25-raycast-verified-trash-batch/proof.json",
+      "digest": "e7c41cb4020324fa13bcf4f1610f5d523dcd516585dcf16897bb2f03834cb63b",
+      "files": 3
+    },
+    "originalCase": {
+      "warning": "03cb6d4ceaea60ad45b513f2c63e0f9e9cf87b11",
+      "added": "3625701d898c3f0140620d794d161279c608cb25",
+      "reportVersions": 11901,
+      "directReferences": 4,
+      "olderIndexes": {
+        ".beads/reports/2026-11-30-raycast-linear-offline-runtime/proof.json": "391379e5a182634e3e9f6ea95fd9d9a8d2cfdd7e",
+        ".beads/reports/2026-12-01-raycast-dd11-linear-historical-evidence/proof.json": "4a8f816d0e705b4535635232f62f7a6410bab089",
+        ".beads/reports/2026-12-02-raycast-c6-linear-offline/proof.json": "bc980760d97e04c2b3cffe48505a05d306436b5e"
+      },
+      "localReports": 7,
+      "diagnosticRecovered": false
+    },
+    "inventory": {
+      "scoped-evidence": 59,
+      "skipped": 1,
+      "paused": 9,
+      "blocked": 1,
+      "restriction-retained": 1,
+      "approval-withheld": 1
+    },
+    "owners": {
+      "H09": "tockteam-qwzg.7",
+      "H10": "tockteam-qwzg.7",
+      "H11": "tockteam-qwzg.7",
+      "H12": "tockteam-qwzg.10.4.5",
+      "H13": "tockteam-qwzg.10.4.5",
+      "H14": "tockteam-qwzg.10.4.5",
+      "H15": "tockteam-qwzg.10.4.5",
+      "H16": "tockteam-qwzg.10.4.5",
+      "H17": "tockteam-qwzg.10.4.5",
+      "A02": "tockteam-qwzg.8.9",
+      "A03": "tockteam-qwzg.8.9"
+    }
+  },
+  "physicalInput": false,
+  "releaseApproved": false,
+  "scope": {
+    "source": "161efa41b0a37c83b18b6375ad5b2d1842fc4e23",
+    "checkout": "65395fcdec49b1fa167585f97c63a9b88f5cf516",
+    "revision": "161efa41b0a37c83b18b6375ad5b2d1842fc4e23",
+    "sourceCount": 217,
+    "refs": 510,
+    "links": 629,
+    "changedFiles": 19,
+    "moved": 79,
+    "total": 131,
+    "groups": 37,
+    "citedTests": 250,
+    "namedExtra": 13,
+    "outputs": 208,
+    "actionDescendants": 43,
+    "historicalReferences": 104,
+    "actionTitles": 33,
+    "actionClauses": [
+      {
+        "index": 41,
+        "clause": "CopyToClipboard, Paste, OpenInBrowser, Open, OpenWith",
+        "cases": 2,
+        "desktop": [
+          "current-bundled",
+          "native-browser-current-and-legacy-deliveries",
+          "native-browser-detail-and-legacy-callback"
+        ],
+        "installed": [
+          "current-bundled",
+          "native-browser-current-and-legacy-deliveries",
+          "native-browser-detail-and-legacy-callback"
+        ],
+        "assigned": "tockteam-qwzg.8.9",
+        "related": [
+          "tockteam-qwzg.8.35"
+        ],
+        "coveredBy": [
+          "actual Main sends rich Paste to the original TockTeam browser document and then hides only the launcher",
+          "an old held Paste completion cannot publish or run callbacks after close and reopen"
+        ]
+      },
+      {
+        "index": 42,
+        "clause": "ShowInFinder, Trash, Push, SubmitForm, PickDate",
+        "cases": 2,
+        "desktop": [
+          "current-installed-date-controls",
+          "signed-date-popup-placement-on-mac",
+          "signed-date-desktop-c709d381"
+        ],
+        "installed": [
+          "current-installed-date-controls",
+          "installed-form-and-action-date-expressions",
+          "installed-date-phrases-and-timed-midnight"
+        ],
+        "assigned": "tockteam-qwzg.8.9",
+        "related": [
+          "tockteam-qwzg.8.3.6.5",
+          "tockteam-qwzg.8.3.6.6"
+        ],
+        "coveredBy": [
+          "Clipboard.paste and Action.Paste are acknowledged through one captured session provider",
+          "actual Main sends rich Paste to the original TockTeam browser document and then hides only the launcher"
+        ]
+      },
+      {
+        "index": 43,
+        "clause": "documented legacy aliases and callback acknowledgement",
+        "cases": 2,
+        "desktop": [
+          "native-browser-detail-and-legacy-callback"
+        ],
+        "installed": [
+          "native-browser-detail-and-legacy-callback"
+        ],
+        "assigned": "tockteam-qwzg.8.9",
+        "related": [],
+        "coveredBy": [
+          "documented special keys and modifier aliases use native key names without replay",
+          "paste snapshots bounded content before native acknowledgement and detaches callback values"
+        ]
+      },
+      {
+        "index": 44,
+        "clause": "modern and legacy chooser",
+        "cases": 2,
+        "desktop": [
+          "native-open-with-two-chooser-deliveries"
+        ],
+        "installed": [
+          "native-open-with-two-chooser-deliveries"
+        ],
+        "assigned": "tockteam-qwzg.8.9.28",
+        "related": [],
+        "coveredBy": [
+          "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+          "the shared action proof provides a labeled modern/legacy Open With command"
+        ]
+      },
+      {
+        "index": 45,
+        "clause": "bounded app search/page/loading/retry/Back",
+        "cases": 2,
+        "desktop": [
+          "native-open-with-two-chooser-deliveries"
+        ],
+        "installed": [
+          "native-open-with-two-chooser-deliveries"
+        ],
+        "assigned": "tockteam-qwzg.8.9.28",
+        "related": [],
+        "coveredBy": [
+          "invalid Open With paths fail before looking up apps or invoking success callbacks",
+          "lookup refusal, opening refusal and callback errors stay retryable without effect replay"
+        ]
+      },
+      {
+        "index": 46,
+        "clause": "private selectors and accepted-only onOpen",
+        "cases": 2,
+        "desktop": [
+          "native-open-with-two-chooser-deliveries"
+        ],
+        "installed": [
+          "native-open-with-two-chooser-deliveries"
+        ],
+        "assigned": "tockteam-qwzg.8.9.28",
+        "related": [],
+        "coveredBy": [
+          "modern and legacy Open With expose the documented defaults without projecting private paths",
+          "modern and legacy choosers wait for selection and native acceptance before invoking onOpen"
+        ]
+      },
+      {
+        "index": 47,
+        "clause": "sections and flattened submenus",
+        "cases": 2,
+        "desktop": [
+          "current-installed-extension-actions",
+          "current-installed-extension-action-highlight",
+          "current-installed-extension-action-scopes",
+          "current-29422-installed-submenu-replacement-focus"
+        ],
+        "installed": [
+          "current-installed-extension-actions",
+          "current-installed-extension-action-highlight",
+          "current-installed-extension-action-scopes",
+          "current-29422-installed-submenu-replacement-focus"
+        ],
+        "assigned": "tockteam-qwzg.8.9",
+        "related": [
+          "tockteam-qwzg.8.9.31"
+        ],
+        "coveredBy": [
+          "Cmd+K opens current actions with fuzzy title search, sections and all actions beyond the old footer limit",
+          "public static action submenus expose both names and preserve nested child order and callbacks"
+        ]
+      },
+      {
+        "index": 48,
+        "clause": "primary Enter and Cmd+K action UI",
+        "cases": 2,
+        "desktop": [
+          "current-installed-extension-actions",
+          "current-installed-extension-action-highlight",
+          "current-installed-extension-action-scopes"
+        ],
+        "installed": [
+          "current-installed-extension-actions",
+          "current-installed-extension-action-highlight",
+          "current-installed-extension-action-scopes"
+        ],
+        "assigned": "tockteam-qwzg.8.9",
+        "related": [
+          "tockteam-qwzg.8.9.31"
+        ],
+        "coveredBy": [
+          "Cmd+K belongs to the action panel and Return keeps the first Detail action as the primary action",
+          "a selected command publishes 20+ public ActionPanel actions, flattens Submenu for fuzzy search and rejects a stale replay"
+        ]
+      },
+      {
+        "index": 49,
+        "clause": "fuzzy search/no-results and full ImageLike icons",
+        "cases": 2,
+        "desktop": [
+          "current-installed-extension-actions",
+          "current-installed-extension-action-highlight",
+          "current-installed-extension-action-scopes"
+        ],
+        "installed": [
+          "current-installed-extension-actions",
+          "current-installed-extension-action-highlight",
+          "current-installed-extension-action-scopes"
+        ],
+        "assigned": "tockteam-qwzg.8.9",
+        "related": [
+          "tockteam-qwzg.8.9.31"
+        ],
+        "coveredBy": [
+          "Cmd+K opens current actions with fuzzy title search, sections and all actions beyond the old footer limit",
+          "a selected command publishes 20+ public ActionPanel actions, flattens Submenu for fuzzy search and rejects a stale replay"
+        ]
+      },
+      {
+        "index": 50,
+        "clause": "shortcut dispatch and destructive presentation",
+        "cases": 2,
+        "desktop": [
+          "current-installed-extension-action-scopes"
+        ],
+        "installed": [
+          "current-installed-extension-action-scopes"
+        ],
+        "assigned": "tockteam-qwzg.8.9",
+        "related": [
+          "tockteam-qwzg.10.4.5",
+          "tockteam-qwzg.8.9.31"
+        ],
+        "coveredBy": [
+          "a modified shortcut activates its visible action using the current session and revision",
+          "panel results keep action artwork, destructive styling and shortcut hints through appearance and filtering"
+        ]
+      },
+      {
+        "index": 51,
+        "clause": "all 17 public Common names with macOS and Windows records",
+        "cases": 2,
+        "desktop": [
+          "installed-form-isolation-and-common-shortcuts"
+        ],
+        "installed": [
+          "installed-form-isolation-and-common-shortcuts"
+        ],
+        "assigned": "tockteam-qwzg.8.9.29",
+        "related": [
+          "tockteam-qwzg.10.4.5"
+        ],
+        "coveredBy": [
+          "documented special keys and modifier aliases use native key names without replay",
+          "selected Keyboard.Shortcut.Common exposes all documented macOS and Windows tuples as immutable serializable data"
+        ]
+      },
+      {
+        "index": 52,
+        "clause": "deeply immutable serializable tuples for selected commands",
+        "cases": 2,
+        "desktop": [
+          "installed-form-isolation-and-common-shortcuts"
+        ],
+        "installed": [
+          "installed-form-isolation-and-common-shortcuts"
+        ],
+        "assigned": "tockteam-qwzg.8.9.29",
+        "related": [
+          "tockteam-qwzg.10.4.5"
+        ],
+        "coveredBy": [
+          "platform editing stays native while non-editing Copy commands work in a focused form field",
+          "selected Keyboard.Shortcut.Common exposes all documented macOS and Windows tuples as immutable serializable data"
+        ]
+      },
+      {
+        "index": 53,
+        "clause": "exact original six mutable bundled values preserved",
+        "cases": 2,
+        "desktop": [
+          "installed-five-visible-bundled-common-shortcuts"
+        ],
+        "installed": [
+          "installed-five-visible-bundled-common-shortcuts"
+        ],
+        "assigned": "tockteam-qwzg.8.9.29",
+        "related": [
+          "tockteam-qwzg.10.4.5"
+        ],
+        "coveredBy": [
+          "a modified shortcut activates its visible action using the current session and revision",
+          "bundled Keyboard.Shortcut.Common retains exactly its prior six mutable shortcut values"
+        ]
+      },
+      {
+        "index": 54,
+        "clause": "command dispatch from focused search/Form without stealing native editing, caret or zoom",
+        "cases": 2,
+        "desktop": [
+          "earlier-installed-grid"
+        ],
+        "installed": [
+          "earlier-installed-grid"
+        ],
+        "assigned": "tockteam-qwzg.8.9.29",
+        "related": [
+          "tockteam-qwzg.10.4.5"
+        ],
+        "coveredBy": [
+          "a selected-mode visible action dispatches Copy, Pin and Remove keys without taking unmodified editing keys",
+          "documented command gestures work from primary search without taking native editing or browser zoom"
+        ]
+      },
+      {
+        "index": 82,
+        "clause": "all/suitable/default/frontmost application metadata",
+        "cases": 2,
+        "desktop": [
+          "current-four-views",
+          "current-notion-default"
+        ],
+        "installed": [
+          "current-four-views",
+          "current-notion-default"
+        ],
+        "assigned": "tockteam-qwzg.8.9.27",
+        "related": [],
+        "coveredBy": [
+          "Desktop application reads use the fixed native query and return fresh application data",
+          "the Manager privately returns an application read without native-action authority"
+        ]
+      },
+      {
+        "index": 83,
+        "clause": "immutable bounded private replies and cancellation",
+        "cases": 2,
+        "desktop": [
+          "native-open-with-two-chooser-deliveries"
+        ],
+        "installed": [
+          "native-open-with-two-chooser-deliveries"
+        ],
+        "assigned": "tockteam-qwzg.8.9.27",
+        "related": [],
+        "coveredBy": [
+          "application and clipboard reads share one eight-slot bound while keeping identities and cancellation separate",
+          "application reads receive private host results before the first view exists"
+        ]
+      },
+      {
+        "index": 84,
+        "clause": "view-captured versus menu-current frontmost",
+        "cases": 1,
+        "desktop": [],
+        "installed": [],
+        "assigned": "tockteam-qwzg.8.9.27",
+        "related": [],
+        "coveredBy": [
+          "each command keeps its captured app while background menus use the current app"
+        ]
+      },
+      {
+        "index": 85,
+        "clause": "open HTTP(S)/local paths/application selectors",
+        "cases": 2,
+        "desktop": [
+          "native-browser-current-and-legacy-deliveries",
+          "native-browser-detail-and-legacy-callback"
+        ],
+        "installed": [
+          "native-browser-current-and-legacy-deliveries",
+          "native-browser-detail-and-legacy-callback"
+        ],
+        "assigned": "tockteam-qwzg.8.9",
+        "related": [],
+        "coveredBy": [
+          "invalid local targets and explicit applications fail before dispatch or success callbacks",
+          "open API accepts an explicit application through a private acknowledged Host request"
+        ]
+      },
+      {
+        "index": 86,
+        "clause": "showInFinder and recoverable trash",
+        "cases": 2,
+        "desktop": [
+          "installed-native-trash-and-verified-background-restoration",
+          "installed-native-trash-three-file-batch-and-return"
+        ],
+        "installed": [
+          "installed-native-trash-and-verified-background-restoration",
+          "installed-native-trash-three-file-batch-and-return"
+        ],
+        "assigned": "tockteam-qwzg.8.9",
+        "related": [],
+        "coveredBy": [
+          "Finder reveal API sends a bounded private request and waits for its acknowledgement",
+          "trash API accepts a local file through a private acknowledged Host request"
+        ]
+      },
+      {
+        "index": 87,
+        "clause": "current-owner/action cancellation and real callbacks",
+        "cases": 3,
+        "desktop": [
+          "native-open-with-two-chooser-deliveries"
+        ],
+        "installed": [
+          "native-open-with-two-chooser-deliveries"
+        ],
+        "assigned": "tockteam-qwzg.8.9",
+        "related": [],
+        "coveredBy": [
+          "a field callback and ambient work cannot borrow a Trash action",
+          "a field callback cannot approve a Finder request",
+          "application Open snapshots selection and waits for acknowledgement; callback errors do not replay"
+        ]
+      }
+    ],
+    "archiveCommit": "3446cf5fc84987b58f69b87ff4d1d1bec0ad6788",
+    "historicalEvidence": {
+      "current-29422-installed-submenu-replacement-focus": {
+        "storage": "Git",
+        "receipt": ".beads/reports/2026-12-02-raycast-action-submenu-focus/installed-submenu-focus-proof.json",
+        "digest": "634ca679f1aca7c39f6ee468a3c37d679e94d1310c3cf92b13d25d76ad800a28"
+      },
+      "current-bundled": {
+        "storage": "Local archive",
+        "receipt": null,
+        "digest": "1f279d72a44a9405a9a26d04073550160ca58a3905051776db1f9eeff9fd29e1",
+        "verifiedLocally": true
+      },
+      "current-four-views": {
+        "storage": "Local archive",
+        "receipt": null,
+        "digest": "34fb9bca349a9543bab99936977d9ac57538912c07651d790b69a13f6b1ca8eb",
+        "verifiedLocally": true
+      },
+      "current-installed-date-controls": {
+        "storage": "Local archive",
+        "receipt": null,
+        "digest": "253630e7bb71e34967b4657f9cc0e9311704e7c4fd0aa9a98f9dfed8291fe6c4",
+        "verifiedLocally": true
+      },
+      "current-installed-extension-action-highlight": {
+        "storage": "Local archive",
+        "receipt": null,
+        "digest": "3a6a9ab3d675d5d12c1fb8a23401c2c1a422e00111e62e04e95e163fbe2569ee",
+        "verifiedLocally": true
+      },
+      "current-installed-extension-action-scopes": {
+        "storage": "Local archive",
+        "receipt": null,
+        "digest": "1842be5a16d6c173547f103d0702ca427bea16260c0c5c7c98562aeebce9a37c",
+        "verifiedLocally": true
+      },
+      "current-installed-extension-actions": {
+        "storage": "Local archive",
+        "receipt": null,
+        "digest": "a4536793e06f48b1b953ddf00826b30ca615bf8be3c090737fc9a020d5db536c",
+        "verifiedLocally": true
+      },
+      "current-notion-default": {
+        "storage": "Local archive",
+        "receipt": null,
+        "digest": "0f19d97f32f7ff3b47fe271788fa782f92b6c88cd9e9b28e6a9f62c9e5e1bb23",
+        "verifiedLocally": true
+      },
+      "earlier-installed-grid": {
+        "storage": "Git",
+        "receipt": ".beads/reports/launcher-packaged-collection-grid-installed/evidence/app.json",
+        "digest": "0a2736bb6b0e31148ebd37fff162fe662b937f44c1ad14b03fa422ba290dd10a"
+      },
+      "installed-date-phrases-and-timed-midnight": {
+        "storage": "Git",
+        "receipt": ".beads/reports/2026-11-22-raycast-installed-date-phrases/proof.json",
+        "digest": "6f206dccafae17da0a9e3857a8fe6eec8ad62c3f0ba8ecc6dfe1a4d1c5c2a9ef"
+      },
+      "installed-five-visible-bundled-common-shortcuts": {
+        "storage": "Git",
+        "receipt": ".beads/reports/2026-11-25-raycast-installed-bundled-shortcuts/proof.json",
+        "digest": "8ec49228fce4c596f60d5a4000394bec1dd43b7f2d4c81398ecfd910460b5efd"
+      },
+      "installed-form-and-action-date-expressions": {
+        "storage": "Git",
+        "receipt": ".beads/reports/2026-11-22-raycast-installed-date-controls/proof.json",
+        "digest": "1bc919445e4da7081fd6b1641b21de774a6de560eac65a178f46a1b179a925d8"
+      },
+      "installed-form-isolation-and-common-shortcuts": {
+        "storage": "Git",
+        "receipt": ".beads/reports/2026-11-24-raycast-installed-extension-contracts/proof.json",
+        "digest": "f977bc3099fc42d1074e4548a861a1aea253a22d0088f0af2fee6a99a1ed0ba8"
+      },
+      "installed-native-trash-and-verified-background-restoration": {
+        "storage": "Git",
+        "receipt": ".beads/reports/2026-11-24-raycast-verified-trash-restoration/proof.json",
+        "digest": "779bfb4d1dd0b2e83b53fc982dd8dd374a742b30ffdfe8813cf5e2c09d95e1e9"
+      },
+      "installed-native-trash-three-file-batch-and-return": {
+        "storage": "Git",
+        "receipt": ".beads/reports/2026-11-25-raycast-verified-trash-batch/proof.json",
+        "digest": "e7c41cb4020324fa13bcf4f1610f5d523dcd516585dcf16897bb2f03834cb63b"
+      },
+      "native-browser-current-and-legacy-deliveries": {
+        "storage": "Git",
+        "receipt": ".beads/reports/2026-11-23-raycast-browser-open-deliveries/proof.json",
+        "digest": "046aedd0b88f7fceaba53fcfa679154e7fb121c1152bec3f87846806bfa60f03"
+      },
+      "native-browser-detail-and-legacy-callback": {
+        "storage": "Git",
+        "receipt": ".beads/reports/2026-11-23-raycast-native-browser-open/proof.json",
+        "digest": "91db8df190256ab88c3d9703c5c2ac538ad3051e95a14337f6189a5171b0a643"
+      },
+      "native-open-with-two-chooser-deliveries": {
+        "storage": "Git",
+        "receipt": ".beads/reports/2026-11-21-raycast-native-open-with/proof.json",
+        "digest": "6bbcfd2c26db2f38ac5c6472ca0e8118716249085c68bc792cf0a1adb2ee9d6b"
+      },
+      "signed-date-desktop-c709d381": {
+        "storage": "Git",
+        "receipt": ".beads/reports/2026-11-26-raycast-signed-date-controls/proof.json",
+        "digest": "58db9ba66ce614c2a9b9f0bda200ed348dd8ebdd3b9f87beba68c97cc17b3275"
+      },
+      "signed-date-popup-placement-on-mac": {
+        "storage": "Git",
+        "receipt": ".beads/reports/2026-11-24-raycast-signed-date-controls/proof.json",
+        "digest": "dd9ae8d53495edbe071f9c160134df1aa6dd5203c0f48673c33bef564668f2f5"
+      }
+    }
+  },
+  "builds": [
+    {
+      "archive": "887612e52f9cb930b58bc6436599b3a7dc9d735d2a4fb8db642bd2735ac742f9",
+      "source": "161efa41b0a37c83b18b6375ad5b2d1842fc4e23",
+      "signature": {
+        "application": true,
+        "helper": {
+          "all": 1,
+          "arm64": 0,
+          "x86_64": 1
+        },
+        "packaged": "ea1af1c1afc57baa6377d6bb8c7b41addbac16deecf50a4f2808453a6eecdcfa",
+        "input": "ea1af1c1afc57baa6377d6bb8c7b41addbac16deecf50a4f2808453a6eecdcfa",
+        "bridge": "1183c772a20597577e4300bf6a6c973643f176d961902dfa0a842a18aa514491"
+      },
+      "retired": true,
+      "outputs": 208,
+      "stamp": "f5821643bbd12992af7ba8c514a0db9a1386c04958127ca3df3c117959780e44"
+    },
+    {
+      "archive": "887612e52f9cb930b58bc6436599b3a7dc9d735d2a4fb8db642bd2735ac742f9",
+      "source": "161efa41b0a37c83b18b6375ad5b2d1842fc4e23",
+      "signature": {
+        "application": true,
+        "helper": {
+          "all": 1,
+          "arm64": 0,
+          "x86_64": 1
+        },
+        "packaged": "ea1af1c1afc57baa6377d6bb8c7b41addbac16deecf50a4f2808453a6eecdcfa",
+        "input": "ea1af1c1afc57baa6377d6bb8c7b41addbac16deecf50a4f2808453a6eecdcfa",
+        "bridge": "1183c772a20597577e4300bf6a6c973643f176d961902dfa0a842a18aa514491"
+      },
+      "retired": true,
+      "outputs": 208,
+      "stamp": "f5821643bbd12992af7ba8c514a0db9a1386c04958127ca3df3c117959780e44"
+    },
+    {
+      "archive": "887612e52f9cb930b58bc6436599b3a7dc9d735d2a4fb8db642bd2735ac742f9",
+      "source": "161efa41b0a37c83b18b6375ad5b2d1842fc4e23",
+      "signature": {
+        "application": true,
+        "helper": {
+          "all": 1,
+          "arm64": 0,
+          "x86_64": 1
+        },
+        "packaged": "ea1af1c1afc57baa6377d6bb8c7b41addbac16deecf50a4f2808453a6eecdcfa",
+        "input": "ea1af1c1afc57baa6377d6bb8c7b41addbac16deecf50a4f2808453a6eecdcfa",
+        "bridge": "1183c772a20597577e4300bf6a6c973643f176d961902dfa0a842a18aa514491"
+      },
+      "retired": true,
+      "outputs": 208,
+      "stamp": "f5821643bbd12992af7ba8c514a0db9a1386c04958127ca3df3c117959780e44"
+    }
+  ],
+  "focused": {
+    "files": {
+      "tests": {
+        "tests": 309,
+        "pass": 309,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/launcher-owned-application-open-proof-mode.test.ts",
+        "tests/launcher-owned-file-picker-proof-mode.test.ts",
+        "tests/raycast-owned-application-open-installation.test.ts",
+        "tests/raycast-owned-application-open-proof.test.ts",
+        "tests/raycast-owned-application-open-runner.test.ts",
+        "tests/raycast-owned-application-open-runtime.test.ts",
+        "tests/raycast-owned-application-viewer.test.ts",
+        "tests/raycast-owned-file-picker-interruption.test.ts",
+        "tests/raycast-owned-file-picker-lifecycle.test.ts",
+        "tests/raycast-owned-file-picker-preparation-mode.test.ts",
+        "tests/raycast-owned-file-picker-preparation.test.ts",
+        "tests/raycast-owned-file-picker-timeout.test.ts",
+        "tests/user-raycast-application-open-proof.test.ts",
+        "tests/user-raycast-application-open.test.ts",
+        "tests/user-raycast-file-picker-mac.test.ts",
+        "tests/user-raycast-file-picker-main.test.ts",
+        "tests/user-raycast-file-picker.test.ts",
+        "tests/user-raycast-files.test.ts",
+        "tests/user-raycast-local-open-proof.test.ts",
+        "tests/user-raycast-native-action-lifetime.test.ts",
+        "tests/user-raycast-native-applications-main.test.ts",
+        "tests/user-raycast-native-applications.test.ts",
+        "tests/user-raycast-open-action-proof.test.ts",
+        "tests/user-raycast-open-with-api.test.ts",
+        "tests/user-raycast-open-with-proof.test.ts",
+        "tests/user-raycast-open-with-runtime.test.ts",
+        "tests/user-raycast-open.test.ts",
+        "tests/user-raycast-owned-application-open-main.test.ts"
+      ],
+      "tap": "dbefdede6042a04cefb41b707952581a1d8b37213e859fc112fca27cc276aaaa"
+    },
+    "actions": {
+      "tests": {
+        "tests": 563,
+        "pass": 563,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/raycast-action-panel-image-child.test.ts",
+        "tests/raycast-action-panel-image-visibility.test.ts",
+        "tests/user-raycast-action-aliases.test.ts",
+        "tests/user-raycast-action-image-boundaries.test.ts",
+        "tests/user-raycast-action-images-child.test.ts",
+        "tests/user-raycast-action-images.test.ts",
+        "tests/user-raycast-action-panel-boundaries.test.ts",
+        "tests/user-raycast-action-panel-build.test.ts",
+        "tests/user-raycast-action-panel-renderer.test.ts",
+        "tests/user-raycast-action-panel-runtime.test.ts",
+        "tests/user-raycast-action-panel-submenus.test.ts",
+        "tests/user-raycast-action-push.test.ts",
+        "tests/user-raycast-action-shortcuts.test.ts",
+        "tests/user-raycast-action-style-proof.test.ts",
+        "tests/user-raycast-action-style.test.ts",
+        "tests/user-raycast-action-submenu.test.ts",
+        "tests/user-raycast-application-lookup-child.test.ts",
+        "tests/user-raycast-application-lookup-contract.test.ts",
+        "tests/user-raycast-application-lookup-manager.test.ts",
+        "tests/user-raycast-application-lookup-runtime.test.ts",
+        "tests/user-raycast-common-shortcuts.test.ts",
+        "tests/user-raycast-finder-proof.test.ts",
+        "tests/user-raycast-finder.test.ts",
+        "tests/user-raycast-menu-action-keys.test.ts",
+        "tests/user-raycast-menu-idle-main.test.ts",
+        "tests/user-raycast-pick-date-renderer.test.ts",
+        "tests/user-raycast-pick-date.test.ts",
+        "tests/user-raycast-pop-action-proof.test.ts",
+        "tests/user-raycast-push-action-proof.test.ts",
+        "tests/user-raycast-toast-api.test.ts",
+        "tests/user-raycast-toast-completion.test.ts",
+        "tests/user-raycast-toast-concurrent-native.test.ts",
+        "tests/user-raycast-toast-contract.test.ts",
+        "tests/user-raycast-toast-deadline.test.ts",
+        "tests/user-raycast-toast-dismiss-contract.test.ts",
+        "tests/user-raycast-toast-dismiss-limits.test.ts",
+        "tests/user-raycast-toast-dismiss-runtime.test.ts",
+        "tests/user-raycast-toast-expiry-renderer.test.ts",
+        "tests/user-raycast-toast-expiry-runtime.test.ts",
+        "tests/user-raycast-toast-expiry-styles.test.ts",
+        "tests/user-raycast-toast-independent-limits.test.ts",
+        "tests/user-raycast-toast-independent.test.ts",
+        "tests/user-raycast-toast-late-native.test.ts",
+        "tests/user-raycast-toast-limits.test.ts",
+        "tests/user-raycast-toast-presentation-contract.test.ts",
+        "tests/user-raycast-toast-presentation-limits.test.ts",
+        "tests/user-raycast-toast-presentation-runtime.test.ts",
+        "tests/user-raycast-toast-renderer.test.ts",
+        "tests/user-raycast-toast-retirement-renderer.test.ts",
+        "tests/user-raycast-toast-running.test.ts",
+        "tests/user-raycast-toast-runtime.test.ts",
+        "tests/user-raycast-trash-proof.test.ts",
+        "tests/user-raycast-trash.test.ts"
+      ],
+      "tap": "45c231b92948dbf57032e5f79a59f30da7d70c1b6c03034f8286427654f6e224"
+    },
+    "access": {
+      "tests": {
+        "tests": 134,
+        "pass": 134,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/user-raycast-clipboard-native.test.ts",
+        "tests/user-raycast-clipboard-session.test.ts",
+        "tests/user-raycast-finder-access.test.ts",
+        "tests/user-raycast-finder-selection-api.test.ts",
+        "tests/user-raycast-finder-selection-channel.test.ts",
+        "tests/user-raycast-finder-selection-native.test.ts",
+        "tests/user-raycast-finder-selection-reader.test.ts",
+        "tests/user-raycast-finder-selection-runtime.test.ts",
+        "tests/user-raycast-paste-api.test.ts",
+        "tests/user-raycast-paste-main.test.ts",
+        "tests/user-raycast-paste-native.test.ts",
+        "tests/user-raycast-paste-policy.test.ts",
+        "tests/user-raycast-paste-runtime.test.ts",
+        "tests/user-raycast-selected-text-cleanup.test.ts",
+        "tests/user-raycast-selected-text-lease.test.ts",
+        "tests/user-raycast-selected-text-main.test.ts",
+        "tests/user-raycast-selection-api.test.ts",
+        "tests/user-raycast-selection-child.test.ts",
+        "tests/user-raycast-selection-helper.test.ts",
+        "tests/user-raycast-selection-runtime.test.ts"
+      ],
+      "tap": "4aa478205e70eaa52293e51c4030aa27d944ace2b1691e5f11377ab46900a087"
+    },
+    "offline": {
+      "tests": {
+        "tests": 24,
+        "pass": 24,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/user-raycast-oauth-cleanup.test.ts",
+        "tests/user-raycast-oauth-runtime.test.ts",
+        "tests/user-raycast-oauth-token-runtime.test.ts"
+      ],
+      "tap": "25d8433c5664f875b6fe751c46930ab240deefd2b0cb7e43b1decef1f16b66e4"
+    },
+    "shortcuts": {
+      "tests": {
+        "tests": 227,
+        "pass": 227,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/launcher-command-shortcut-contract.test.ts",
+        "tests/launcher-command-shortcut-dialog.test.ts",
+        "tests/launcher-command-shortcut-intent-lifecycle.test.ts",
+        "tests/launcher-command-shortcut-intents.test.ts",
+        "tests/launcher-command-shortcut-ipc.test.ts",
+        "tests/launcher-command-shortcut-main.test.ts",
+        "tests/launcher-command-shortcut-persistence.test.ts",
+        "tests/launcher-command-shortcut-preload.test.ts",
+        "tests/launcher-command-shortcut-recording-main.test.ts",
+        "tests/launcher-command-shortcut-recording-roundtrip.test.ts",
+        "tests/launcher-command-shortcut-recording.test.ts",
+        "tests/launcher-command-shortcut-registration-failures.test.ts",
+        "tests/launcher-command-shortcut-registrations.test.ts",
+        "tests/launcher-command-shortcut-roundtrip.test.ts",
+        "tests/launcher-command-shortcut-settings-lifecycle.test.ts",
+        "tests/launcher-command-shortcut-store.test.ts",
+        "tests/launcher-command-shortcuts.test.ts",
+        "tests/launcher-shortcut-pause.test.ts",
+        "tests/launcher-user-raycast-command-shortcuts.test.ts",
+        "tests/launcher-user-raycast-shortcut-recording-lifecycle.test.ts",
+        "tests/launcher-user-raycast-shortcut-recording.test.ts",
+        "tests/user-raycast-command-shortcut-contract.test.ts",
+        "tests/user-raycast-command-shortcut-edit-roundtrip.test.ts",
+        "tests/user-raycast-command-shortcut-inputs.test.ts",
+        "tests/user-raycast-command-shortcut-ipc.test.ts",
+        "tests/user-raycast-command-shortcut-key.test.ts",
+        "tests/user-raycast-command-shortcut-main.test.ts",
+        "tests/user-raycast-command-shortcut-preload.test.ts",
+        "tests/user-raycast-command-shortcut-recording-contract.test.ts",
+        "tests/user-raycast-command-shortcut-recording-ipc.test.ts",
+        "tests/user-raycast-command-shortcut-recording-preload.test.ts",
+        "tests/user-raycast-command-shortcut-recording-selection.test.ts",
+        "tests/user-raycast-command-shortcut-recording-transport.test.ts",
+        "tests/user-raycast-command-shortcut-recording-wiring.test.ts",
+        "tests/user-raycast-command-shortcut-renderer.test.ts",
+        "tests/user-raycast-command-shortcut-selection.test.ts",
+        "tests/user-raycast-command-shortcut-state.test.ts",
+        "tests/user-raycast-command-shortcut-targets.test.ts",
+        "tests/user-raycast-shortcut-availability.test.ts",
+        "tests/user-raycast-shortcut-proof.test.ts",
+        "tests/user-raycast-shortcut-recording-renderer.test.ts"
+      ],
+      "tap": "663ed3a1abcd48fee0032fbff07b1dcf66ed95dedd79b857ef58bf75ddbcc689"
+    }
+  },
+  "testFiles": {
+    "tests/launcher-owned-application-open-proof-mode.test.ts": "c758d7a7514ccb998b3682947b242bcf9b9218ae3cb3d2acbe31ed8742dfb2ac",
+    "tests/launcher-owned-file-picker-proof-mode.test.ts": "be6dee565038d762f8b0b6324002c7cdf709021e79bd099fc63f71ad493ebbda",
+    "tests/raycast-owned-application-open-installation.test.ts": "805f32fe1ec00cfd22d0133a3d1ce3c254af00e6c629e52cb1c746420de784ad",
+    "tests/raycast-owned-application-open-proof.test.ts": "6b3035d485208f52e2238daf9236b480f9f00269c66c8cbc2f77fefa6639a00f",
+    "tests/raycast-owned-application-open-runner.test.ts": "2392035448a2237ad63439ffc6c8767bd5316b8ed563fc41b2a9ae389bb5e436",
+    "tests/raycast-owned-application-open-runtime.test.ts": "ee38200a25cc5bf35a74ac44b21ec694cb2cf29ee6d85b085fa99845d6b16a72",
+    "tests/raycast-owned-application-viewer.test.ts": "73630bf37ddb33fe6413f1fc9ea03336d1852019a9e3ac26b611b1cb2e21a7e9",
+    "tests/raycast-owned-file-picker-interruption.test.ts": "0dd5ed6a648cc52debebec2cb5fbd57bbc4e5e9eca621a99b130edffdca558cc",
+    "tests/raycast-owned-file-picker-lifecycle.test.ts": "4640511d04d73363e8a13a3f1869aeda889bb9a04331a6781172efcd8acc3034",
+    "tests/raycast-owned-file-picker-preparation-mode.test.ts": "213ac635f3c88bd32a848df49283248d4ee0538b3c6000ef64dc8073144cbc56",
+    "tests/raycast-owned-file-picker-preparation.test.ts": "d136517981e81eb78c1e7cd47d69cfcc18efcbc562e0b6a1c468ac42763b6f68",
+    "tests/raycast-owned-file-picker-timeout.test.ts": "f0c0aa1dad6d38543262de68d2bf17a10f9f601b48280d2f18fa6867d2f74ec0",
+    "tests/user-raycast-application-open-proof.test.ts": "92cca40c61b818b1a332cbc0612e0603d8c9b4ebf6f72048c4bffadcbc3fb622",
+    "tests/user-raycast-application-open.test.ts": "cfe17cce25f3dc71ff946bf56ba82ff395f3c9125b199097d02303767f56be41",
+    "tests/user-raycast-file-picker-mac.test.ts": "b0c5b94320eb25e31737ca62a06d7f7e4c0a7c37c0d87acb20de47753e1c2103",
+    "tests/user-raycast-file-picker-main.test.ts": "5fb4526e4230fa8fc96c85b81fd70eb0a445b29bca6375bb0ced2d1a34d8cfe7",
+    "tests/user-raycast-file-picker.test.ts": "29365f3a1a6df6edbc09aa3b8c6d962b62c18bf76739d3c1dfddf09665340467",
+    "tests/user-raycast-files.test.ts": "2b42680feaec59d48dc3edb4769b94a132552868d09f50f56f596fdad9e5dd1a",
+    "tests/user-raycast-local-open-proof.test.ts": "4e5f4432a5b2e083b7d84b9c22945f7a17b4dac4408843014524286f082fbe85",
+    "tests/user-raycast-native-action-lifetime.test.ts": "3848379ead79c049fad043af820874308e5aba26a4e8b2b719c9f9d4942f4963",
+    "tests/user-raycast-native-applications-main.test.ts": "cf17d7770dad98241d3bdb4e5079bf1e68843d5cf7310a3db13857b2e529982b",
+    "tests/user-raycast-native-applications.test.ts": "b650c840a8f3973687ba4fbe5327b6ce2dbb2a42ebadd8c0b5f429e7b436631f",
+    "tests/user-raycast-open-action-proof.test.ts": "fb280fa87f6f01165cee217cc13ec7a70ca26c2ff051ad0f4f5cf413be8106d7",
+    "tests/user-raycast-open-with-api.test.ts": "f6bf0f6bf812762962bd41d312684ec43f77b94a21d2c72cd3b7ef1ba14b5099",
+    "tests/user-raycast-open-with-proof.test.ts": "9ec67851d45c9a0ffee11b2cc1bace832538d870e95d69f7c8390337e7811b87",
+    "tests/user-raycast-open-with-runtime.test.ts": "2d0c881be8a264db8ed1e4a95f18730798e7f2ef4c3fec45a9870c5af098bda8",
+    "tests/user-raycast-open.test.ts": "f679702fa1870d7e686c15a6ae33d2e1c537663b55220041fa0161529f432f0e",
+    "tests/user-raycast-owned-application-open-main.test.ts": "e6a66cdde9d1bf8d0b811487b62552df7c696a46040b801f13a72998bde07ac8",
+    "tests/raycast-action-panel-image-child.test.ts": "f03d76f86bc16ab2820f59832408e3e39e4d653b9798af77b4bfefc8ee62201c",
+    "tests/raycast-action-panel-image-visibility.test.ts": "ab7f7892087394458278c781553e943ad95ea1775dbb65d2e3b5aa85c3ae1506",
+    "tests/user-raycast-action-aliases.test.ts": "b1672307bd57c7221161a42917156100e65cd258e24b529d9b72f4b2091faec0",
+    "tests/user-raycast-action-image-boundaries.test.ts": "be8dbebc2fc842d3c6eae057079b04ce7b2150528e63b525d9e7d23df57f2201",
+    "tests/user-raycast-action-images-child.test.ts": "3ff187ea8c0dbbe166c3ae27e084ae2e88e071da6cf789645b40bb9d3b664ca6",
+    "tests/user-raycast-action-images.test.ts": "32450a21bfae800968d8e02eb9258f1023a20639d93a9b7df0c7939215d5c13b",
+    "tests/user-raycast-action-panel-boundaries.test.ts": "3ecba1e4bb816f10edb437acaa1a23cc1768e8008363d3f69b3a53fbc40b6c77",
+    "tests/user-raycast-action-panel-build.test.ts": "cd25af33ca2fefef1a3690cca857e56362a4a3dd7482f46c0bf9597fb4f96067",
+    "tests/user-raycast-action-panel-renderer.test.ts": "9778b3601106a34a962eb31aec44b89e6223250d59a277c01e8b714177ff6e7d",
+    "tests/user-raycast-action-panel-runtime.test.ts": "75d1be6cb7aab3e40430a36f0ea227d30db791fc4fb0797a8006f98f29535f0c",
+    "tests/user-raycast-action-panel-submenus.test.ts": "9f465607a90dd6c7515dba61216d620b2a9ead4004fa2254034704e964008b94",
+    "tests/user-raycast-action-push.test.ts": "d3bc73238a696aebfdf06ed4b9160d2199c2b44d9af677cf23e59b620bdae2e4",
+    "tests/user-raycast-action-shortcuts.test.ts": "9788b0a28d85eb85a13ac3dd7ecb11d0366de68bd224cb5775b050d021aeff62",
+    "tests/user-raycast-action-style-proof.test.ts": "b2a3393f26aafa09d3875f922fec719ec6e35023b804440057f75b0c2de05945",
+    "tests/user-raycast-action-style.test.ts": "5ce35c48a6d3c16f6f760ef8c8aa1a5147db3eefb8660c1decdbb508fdfc5493",
+    "tests/user-raycast-action-submenu.test.ts": "7c8a5517aeb48ca5e4c5791b67862b462641c0e1c0f9d2f0ed0418473229c8f7",
+    "tests/user-raycast-application-lookup-child.test.ts": "bf242a1c7c0d9477fc5165aee0f3dd301397bd82162eca231b453125f2080b44",
+    "tests/user-raycast-application-lookup-contract.test.ts": "58ee55a0cebde28dafe9d49ff740ff710af5719f73c33d6e74ea9c04d71b22e7",
+    "tests/user-raycast-application-lookup-manager.test.ts": "bba8765d50515c867237f7097e3dbc62332a5a11985f06342c8745be0a7e7a59",
+    "tests/user-raycast-application-lookup-runtime.test.ts": "594ab9b51f6a236759afd5e6a8c572807d94b1728c7713c77c3047d84d1b9042",
+    "tests/user-raycast-common-shortcuts.test.ts": "5dfab8840a45f031ed15224cdb1a98e2964ffbca592ee80343c7edeefd888553",
+    "tests/user-raycast-finder-proof.test.ts": "491007863ac4cb21a3fdd4fba56f64fe6cfb342383d8c0b5c49f47a39f6d4eb4",
+    "tests/user-raycast-finder.test.ts": "a341951be2af9c37554b4f724467c6252e48d13e44def2c1d23138e8aadec0a8",
+    "tests/user-raycast-menu-action-keys.test.ts": "9106b9b5ffe2f77f4f4055a50c736638103d69f12c8e7c81687c2c7a565b41ae",
+    "tests/user-raycast-menu-idle-main.test.ts": "003c774d6a44c75d0841c02ce71818ad79f317bd0c3ec01ed14f437ebad23aba",
+    "tests/user-raycast-pick-date-renderer.test.ts": "2142b1e569b2d0e954806400d00957f62bcae39e3afb129addcc4df0e597aafe",
+    "tests/user-raycast-pick-date.test.ts": "eb92c7c3c25db8fbfc5abd030e84c70fc1fb750313a302b84174162cf8c1fbb7",
+    "tests/user-raycast-pop-action-proof.test.ts": "744622dfadfa20165e6453ecf106a6feb3ab90a1bc670d67780f1de3d24c4cee",
+    "tests/user-raycast-push-action-proof.test.ts": "1e85190a868c68af8adb88556d79ea218169fbcb18ffb2434b59272547fd7d48",
+    "tests/user-raycast-toast-api.test.ts": "9f38cf256e0c8daffa5c9eeeb4956e6a3b27be2fa5d4da96075e43f9d8050050",
+    "tests/user-raycast-toast-completion.test.ts": "2c36b14cb2ca126165a1ac3efc02ea029f6d2d812ed03bac557295b8df85a0ae",
+    "tests/user-raycast-toast-concurrent-native.test.ts": "0f45d0c48f1ddc75cb0f007868821ab03d7ad981417bd63abdf57c86fbe45a21",
+    "tests/user-raycast-toast-contract.test.ts": "50f5156d6b3461f04155c450ff6c8b69d33f162d8e4a09b820030677a7d4faef",
+    "tests/user-raycast-toast-deadline.test.ts": "127783c0072bf2bbef008df802b2f67aa141af83246d44e191a6bf37f9f76e6c",
+    "tests/user-raycast-toast-dismiss-contract.test.ts": "3c67e82fc519341dda0b0be87709858682e656dbf9a1b163c504868c942af8ff",
+    "tests/user-raycast-toast-dismiss-limits.test.ts": "1c524e7be81799b3034f39738b5269d5f438c8c38fa714ee5d4326169232e80e",
+    "tests/user-raycast-toast-dismiss-runtime.test.ts": "1858e37b79dc9fad8f53ded3740e6075c41b4bc48d484f17012711777ad22b23",
+    "tests/user-raycast-toast-expiry-renderer.test.ts": "2b12f226069d668a16b8b2540a284748dea089ec4aa89af5918164f90c62f44d",
+    "tests/user-raycast-toast-expiry-runtime.test.ts": "a6801205a884b7bfc0923fbd3575d320f150655eb16fd54442f9a33d2055d031",
+    "tests/user-raycast-toast-expiry-styles.test.ts": "e5c538f9ee7c3b68309d24ae95b13f2a8b4cb8b707843c5b710d69d53abd92e9",
+    "tests/user-raycast-toast-independent-limits.test.ts": "c7d432bb00f53fae0967af2a492fda964df273313c3da4140782716746b9f281",
+    "tests/user-raycast-toast-independent.test.ts": "fa2c356dccd9eca0f9d12ec86c9a0001223036dc27abbd9cdaee8bd5ab5b19e8",
+    "tests/user-raycast-toast-late-native.test.ts": "f1a41cb9c4783ff1b44e731bfb0c75bd7257d2bc8f897fcae1e0a46601362e4d",
+    "tests/user-raycast-toast-limits.test.ts": "3c6ee663b86e4034f5f4cf4735f26cb885f8911cee0537c813c10a7c60b5903a",
+    "tests/user-raycast-toast-presentation-contract.test.ts": "7127020a9fb814e09a02b88269fedf07626549cf1d4e25c05b2f7c8042210673",
+    "tests/user-raycast-toast-presentation-limits.test.ts": "0435b212d34b89e9abaf1ca2d350a53bc55e493990fe152db0e9fe37fa4c321b",
+    "tests/user-raycast-toast-presentation-runtime.test.ts": "2ff6b2cad3c40bc63ab5e193a5dac1a7f6213f4720fb43c6f5e200192fce56a2",
+    "tests/user-raycast-toast-renderer.test.ts": "6d644e9b56c04f76f340952edfc9e2166af785d2b760c0d2b492cad8e54ae122",
+    "tests/user-raycast-toast-retirement-renderer.test.ts": "225edf8fea6cab5838c162fad2796193a16076bee45d5690b81e1bba8c105ae8",
+    "tests/user-raycast-toast-running.test.ts": "b9c9bfb03973a60f57c46c008362d796ccd7575dba136e1ee801fd63d5b39165",
+    "tests/user-raycast-toast-runtime.test.ts": "46f2400a9a19e586c1f99dfd68feee79d68e672d590a37163c29bcbff46f1bc1",
+    "tests/user-raycast-trash-proof.test.ts": "65b63e033f5bed74b7a16764704c8550f57129f7f1df3a54f4ff55c92f7fa3c7",
+    "tests/user-raycast-trash.test.ts": "98a269351126940a6e2d3cd80f5191ef44bda612f4551bb74000db3dd7e43c39",
+    "tests/user-raycast-clipboard-native.test.ts": "0bb298e57278c991ebb3b2953d525f32d90fe42a3fd937dfe90c68e14adfc191",
+    "tests/user-raycast-clipboard-session.test.ts": "07206b720ee133ff060bbeea82d45675083afe9ee61ce45f7cac6afa9bfd3c06",
+    "tests/user-raycast-finder-access.test.ts": "24119dce963915d0298f540ecca74b69e763387ad3723385f2fa4f3956a4c26e",
+    "tests/user-raycast-finder-selection-api.test.ts": "d929df34f87502a6ccd0da9af9903499021a723ac9c5c78fe6fdb3c6c2873af5",
+    "tests/user-raycast-finder-selection-channel.test.ts": "57b09e159b315d5c01fb63a89c0580c2fb7f6ff20eb96790f8a5698b2e8097fb",
+    "tests/user-raycast-finder-selection-native.test.ts": "8e7efbb11d1157c9108eeb3439a2f979f3940858ca593d3dd8c3b9d3b3b7ea35",
+    "tests/user-raycast-finder-selection-reader.test.ts": "66fe8ef525f3a6e8157d76a1ca6f2e440cdd360656d689df35b9e594b8847b51",
+    "tests/user-raycast-finder-selection-runtime.test.ts": "a0ee8c517a366b45e61b511cc2d9dc22ba35f649e2ea613389fcc3830ed8b77b",
+    "tests/user-raycast-paste-api.test.ts": "aea91186bf4845d3abfb3495639f8e5800a39d257fd50e9d714323bd1fb41cf9",
+    "tests/user-raycast-paste-main.test.ts": "3c14b43361a7e82bf02d979a9cf0479c5c53f971f473fd28510e296f819f777b",
+    "tests/user-raycast-paste-native.test.ts": "0a9349018f36d6d3cae5232de9f56eba26f543bede454dfc66ba61e5233ccb41",
+    "tests/user-raycast-paste-policy.test.ts": "1aefb70b61f4a7139a0147820f81e10b098f78fd7939a40d415d1d878c244c5a",
+    "tests/user-raycast-paste-runtime.test.ts": "efad10ead6036a159db5aa9232f833e07445c1a56be5d95149edbe3a7624536d",
+    "tests/user-raycast-selected-text-cleanup.test.ts": "34d6f99fef41a21b4748a3d4a3cd1c80c795cbdaf3e23bdcf63ae103d62ae8f7",
+    "tests/user-raycast-selected-text-lease.test.ts": "eb5be9b5e12b87e1df32dae420c22131783fa33db6d7e7b121bc1e1cb71950b2",
+    "tests/user-raycast-selected-text-main.test.ts": "8dcd79e3bc55d1447ecd0ec8ac56c0e853f100df11e49d5aa16788594f160dad",
+    "tests/user-raycast-selection-api.test.ts": "3f59ebcfc834f3f009127a3e79063d0ca83105dbaf818f541957c014a659723f",
+    "tests/user-raycast-selection-child.test.ts": "515279437ef630ff6418903e5881d80b0451bbe52d1b2f22a879ba3937ae0321",
+    "tests/user-raycast-selection-helper.test.ts": "ff8ba4a56acf4d6988d95ecaf7dbc2726c3e7df1142b9b14cee3fa21ceee92dd",
+    "tests/user-raycast-selection-runtime.test.ts": "adb4405147e81d5c5e594be4a5f0878b4b0b492661e4ddc14d807eac6869b30b",
+    "tests/user-raycast-oauth-cleanup.test.ts": "f47de1b7d56bb248c6b536f7c42df109f3fd79284935e39fefaecbb6ef0207f7",
+    "tests/user-raycast-oauth-runtime.test.ts": "79ec5f2e659d018f34c737ee6ed5e857bfc8cf1d9cbc313dfd53d32ea758312d",
+    "tests/user-raycast-oauth-token-runtime.test.ts": "a9ddaa7a3a1a7a50942afc0a08a7a734f2c4101b9f4b5568b4194493763e0ce5",
+    "tests/launcher-command-shortcut-contract.test.ts": "21cbc0eaf2f5814803a96edafcc4fdfe7f0a68d9ea26c60a92656ac69c234b0c",
+    "tests/launcher-command-shortcut-dialog.test.ts": "52b3abebcc246e4b505af96a95cab9331bfbdfc8f0cecc7f73237a3e2e71fa54",
+    "tests/launcher-command-shortcut-intent-lifecycle.test.ts": "e3f28aa9d671381387eb450c5b64094f3f9bb6bf92767fb0a7c75856410fb141",
+    "tests/launcher-command-shortcut-intents.test.ts": "fec0d03d5b50a46160f398c4cf36d4d305e0e86862a9152dd4e0cba480341082",
+    "tests/launcher-command-shortcut-ipc.test.ts": "3a9e4a44339ce715da5d5e193920c113089a2ff70c54148aac59d3597f57be9f",
+    "tests/launcher-command-shortcut-main.test.ts": "d6dace63982d6cc8eccdc00a6bc894009b9b394dbebfc3fbd783510ad6bf8c38",
+    "tests/launcher-command-shortcut-persistence.test.ts": "da6374b3cb4bcbae54f6b63d911cef36c619123198948a32209d4d5cbb4d09df",
+    "tests/launcher-command-shortcut-preload.test.ts": "4f0e4761e5b4571a60b3353d1a3ef3f3b91749df92a63b65887a73268c16b258",
+    "tests/launcher-command-shortcut-recording-main.test.ts": "ddaced578e4b2618e824f54b45b71160a6c13bb2245fe490c0e2afcf151a3906",
+    "tests/launcher-command-shortcut-recording-roundtrip.test.ts": "1944e7290fa1ad2972ea3319df2868eb3f94e113ad52aae080e4db9bed06167d",
+    "tests/launcher-command-shortcut-recording.test.ts": "dfdd1a998b9ac24ea97108187aa524fa2148632e07574bbc04a6ec540f0dbfa4",
+    "tests/launcher-command-shortcut-registration-failures.test.ts": "dd694a1f3d8adebe8995b4ca6a701cc8285733b3470bacadc24a292d78e954a9",
+    "tests/launcher-command-shortcut-registrations.test.ts": "8c5f53e8eb3560001edeee86482c34ea0f509b9258c9392c679a28b4cf6eafd7",
+    "tests/launcher-command-shortcut-roundtrip.test.ts": "8eb4708e9fe202c1056b1ae71b44b938151a70c326dd0dcf96a6e186822e5c9a",
+    "tests/launcher-command-shortcut-settings-lifecycle.test.ts": "839ff899d7eb05e2a6fd5b7c6e669c3e9504afbf360f56fad0c417befcb85fb1",
+    "tests/launcher-command-shortcut-store.test.ts": "27aed7015b8c3bde6cdea132137d5a4d5ed532974d9c290ced0185ebe4b98943",
+    "tests/launcher-command-shortcuts.test.ts": "3b5fa7a4e44816bc7e2bbed2cdce18ce8e49155388d190cccf42e4190e33b0bc",
+    "tests/launcher-shortcut-pause.test.ts": "a4c05683a6441e09e5f6ca188dbe08437a3b26f667e00be818ce7a454c191b37",
+    "tests/launcher-user-raycast-command-shortcuts.test.ts": "0b74c3c0b4d5475a04a4960d20ce759a6cb3563c4ebde96ff2a9382aab7e8687",
+    "tests/launcher-user-raycast-shortcut-recording-lifecycle.test.ts": "7bba7fdbc82e4b01586e70de07205bc84d549fde656058f63f56a17c9f410be3",
+    "tests/launcher-user-raycast-shortcut-recording.test.ts": "db747af01fc2408390322960951ee276b7335d45dbc48bcb1a616c9ea68afc55",
+    "tests/user-raycast-command-shortcut-contract.test.ts": "22350940bad9f3530d2fe242834019632cc8fdf16dff28872c1c61328c45a3c1",
+    "tests/user-raycast-command-shortcut-edit-roundtrip.test.ts": "f39d61c5b8b94bc93fb99ac250784082967d95066fbf8ecf37a4d7fda34bfe7a",
+    "tests/user-raycast-command-shortcut-inputs.test.ts": "93d58108f09d9e3b447e206f6e183a120cde8f8e718e8ef09c561b858ffbb56d",
+    "tests/user-raycast-command-shortcut-ipc.test.ts": "e2cac01dc3230acd7e390b17d5641b598ad351c1eac83132d2c6f2a4b353f86d",
+    "tests/user-raycast-command-shortcut-key.test.ts": "7a545a2d1bfdf1926b5da00caa901dad9006b8f4f0541262cd3867a0cea12b8a",
+    "tests/user-raycast-command-shortcut-main.test.ts": "6a194919952f40494292eb46fc520c809406caa7ea889150abc8fd961b8a40f1",
+    "tests/user-raycast-command-shortcut-preload.test.ts": "71b0d96fddd0711d491764016784d288626950ca356d00235cfd163b6417260f",
+    "tests/user-raycast-command-shortcut-recording-contract.test.ts": "0c8c29e2d3bd42830745bba120439b555f65bad6eed10a25d0e780a4e2932bc3",
+    "tests/user-raycast-command-shortcut-recording-ipc.test.ts": "b22457ceedd2471aa4376b4eff4a2afe1fb9d5f7d67515a23d14fb1f4b5c9ffd",
+    "tests/user-raycast-command-shortcut-recording-preload.test.ts": "811f317682770377e97d72e65882e17d225021a83844d3aa7ce7c73b83ea62f5",
+    "tests/user-raycast-command-shortcut-recording-selection.test.ts": "b270a69ddc7a263bbdb72e8646ac924210af03812aae74260de6be3b17c9d7d7",
+    "tests/user-raycast-command-shortcut-recording-transport.test.ts": "e32d2d709814cf0c3159c9c11a5551eb53710e5010f0227483f30e9efd1a7e0c",
+    "tests/user-raycast-command-shortcut-recording-wiring.test.ts": "2a5cf6f73a4eafcc8e26cf8f920439a612d535a0dc89a6f48034e403192436c6",
+    "tests/user-raycast-command-shortcut-renderer.test.ts": "eed4913228cfc64f0d869b307ae86bf23bff439a9daae0cea274a3d887cd16ab",
+    "tests/user-raycast-command-shortcut-selection.test.ts": "62a32019ae513ccce635c648219a1c0f2efd1f0e20d8657664cce920c8b8e045",
+    "tests/user-raycast-command-shortcut-state.test.ts": "c15b8553306c2472f0cc020cd958f2618a792cb0b084fdc0e0d208c9e55a947f",
+    "tests/user-raycast-command-shortcut-targets.test.ts": "e382d68408e069f65ffd4b70e6d65be599f93be92fa9b2e12d35e172c6a6c7ba",
+    "tests/user-raycast-shortcut-availability.test.ts": "e5cb550341d16e704ef77a50ebb579d3280fb7f4d82e6ad15cf8f56be5550951",
+    "tests/user-raycast-shortcut-proof.test.ts": "38603c343c70c66917a07a8777d99f39f519928fbdcaa0c35b25c5dba21c3f8f",
+    "tests/user-raycast-shortcut-recording-renderer.test.ts": "497683cbd874cfbd0429f9ddee8267a972ee0cfeb071957dddbee750f4d89468"
+  },
+  "sdk": {
+    "default-file": {
+      "label": "default-file",
+      "observed": [
+        {
+          "mode": "view",
+          "lookup": "default",
+          "viewer": "A",
+          "matchedPathAndId": true
+        }
+      ],
+      "deliveries": [
+        {
+          "dispatchedOnce": true,
+          "defaultMatchedBeforeDispatch": true,
+          "shellResult": "",
+          "electron": "42.3.0"
+        }
+      ],
+      "version": "24.20.0",
+      "received": {
+        "count": 1,
+        "samePath": true,
+        "sameBytes": true,
+        "windowVisible": true
+      },
+      "childrenRetired": true,
+      "viewerCount": 1,
+      "cleanup": true,
+      "code": {
+        "scripts": {
+          "applications.py": "d149bccbf46d03285ab1527c081680ce3421dce52cc055f8cbacc59759b3609d",
+          "sdk.mjs": "bb44c7f949d299032b3382fbb55831b9098a406fc3fa9f6265c79eece98b3e90",
+          "Receiver.m": "9c777e84d22ca8beed9f2fc4a63e67c26f0ab2e9f3c7f2878b8c3b341319797e",
+          "open.cjs": "c69f4149ae092af6493517ce790349f05c55f9733ec31f23f0b32fc4fc940855"
+        },
+        "electron": "42.3.0",
+        "worker": {
+          "api.mjs": "0c98b046e89c1c4d6574aa5d8da578907de5478a7678e26e431d9b1d2419e8fe",
+          "child.mjs": "d0697d34740282d09a54d780986ff094a7135eb046e6fa71cb70869db19a39ff",
+          "applications-helper": "ea1af1c1afc57baa6377d6bb8c7b41addbac16deecf50a4f2808453a6eecdcfa"
+        },
+        "node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      },
+      "receiverImages": {
+        "received.png": "99009153ac4ce86759849ee55684029f6e46a87c2ed1c568a32fd38491788b34",
+        "A-start.png": "0fa59123f7cc9631c325034d6fe21f86bbb1a1e7827beec49ef94268eac823c2"
+      }
+    },
+    "foreground-apps": {
+      "label": "foreground-apps",
+      "observed": [
+        {
+          "mode": "view",
+          "lookup": "frontmost",
+          "viewer": "A",
+          "matchedPathAndId": true
+        },
+        {
+          "mode": "menu-bar",
+          "lookup": "frontmost",
+          "viewer": "B",
+          "matchedPathAndId": true
+        }
+      ],
+      "deliveries": [],
+      "version": "24.20.0",
+      "inFlightHelpersRetired": 2,
+      "viewAfterRecapture": "A",
+      "newView": "B",
+      "abortedRejected": true,
+      "staleRejected": true,
+      "menuAfterCancellation": "B",
+      "menuOnReturn": "A",
+      "childrenRetired": true,
+      "viewerCount": 2,
+      "cleanup": true,
+      "code": {
+        "scripts": {
+          "applications.py": "d149bccbf46d03285ab1527c081680ce3421dce52cc055f8cbacc59759b3609d",
+          "sdk.mjs": "bb44c7f949d299032b3382fbb55831b9098a406fc3fa9f6265c79eece98b3e90",
+          "Receiver.m": "9c777e84d22ca8beed9f2fc4a63e67c26f0ab2e9f3c7f2878b8c3b341319797e",
+          "open.cjs": "c69f4149ae092af6493517ce790349f05c55f9733ec31f23f0b32fc4fc940855"
+        },
+        "electron": "42.3.0",
+        "worker": {
+          "api.mjs": "0c98b046e89c1c4d6574aa5d8da578907de5478a7678e26e431d9b1d2419e8fe",
+          "child.mjs": "d0697d34740282d09a54d780986ff094a7135eb046e6fa71cb70869db19a39ff",
+          "applications-helper": "ea1af1c1afc57baa6377d6bb8c7b41addbac16deecf50a4f2808453a6eecdcfa"
+        },
+        "node": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+      },
+      "receiverImages": {
+        "B-switch.png": "5eebf6a8ecf6f90fc77ddbe346480e8bff8be8e4bb8b798fe933ab316c12ad0b",
+        "A-return.png": "0fa59123f7cc9631c325034d6fe21f86bbb1a1e7827beec49ef94268eac823c2",
+        "A-start.png": "0fa59123f7cc9631c325034d6fe21f86bbb1a1e7827beec49ef94268eac823c2"
+      }
+    }
+  },
+  "installations": {
+    "macOS": 12,
+    "Windows": 7,
+    "Linux": 8
+  },
+  "priorCI": 51509125432,
+  "firstLaunch": {
+    "admission": {
+      "pathSeparate": true,
+      "distinctInodes": true,
+      "helper": "ea1af1c1afc57baa6377d6bb8c7b41addbac16deecf50a4f2808453a6eecdcfa",
+      "installed": "ea1af1c1afc57baa6377d6bb8c7b41addbac16deecf50a4f2808453a6eecdcfa",
+      "externalOnly": true
+    },
+    "desktop": {
+      "scene": "open-with",
+      "archive": "887612e52f9cb930b58bc6436599b3a7dc9d735d2a4fb8db642bd2735ac742f9",
+      "signedCopy": "11774f06926ac39165bf3ed95eb2538293c98a5c6785702c09ea73b35f1fd681",
+      "checkpoints": 3,
+      "appProcesses": 18,
+      "childCommands": 1,
+      "errors": [],
+      "remaining": [],
+      "exit": 0,
+      "profileAndCopyRemoved": true,
+      "defaultHandlersUnchanged": true,
+      "screens": [
+        {
+          "name": "launcher.png",
+          "sha256": "2f8f640d709d55118ea76055c96bb874d492ba33bc5192852b092bdda453dd46",
+          "textHash": "53ffad0fcab0c5e3b50e45b133b239707a261416f9a0447a3e754048f86f0c61"
+        },
+        {
+          "name": "search-result.png",
+          "sha256": "b5f93e57d1e9c62b628e249858f3f94ca52f199872816fc6758559b4aee0bfea",
+          "textHash": "c231a6b39ad17fb2705cd6767946efd6c653e5551c15ebacb3319c5f70385668"
+        },
+        {
+          "name": "owned-open-with-ready-dark.png",
+          "sha256": "7df1a41175801d90c67698a55f06a879f3a091f055e808004f185009df43ce80",
+          "textHash": "83feff4c5709505ca020f7d5e9f29a23987e1eff15db804f635e7afbdf54d214"
+        },
+        {
+          "name": "menu-1.png",
+          "sha256": "2f0eed3f4866f9e9d9a13880a16e012f5f051dff3dc1cae7cb7d858ca3273d54",
+          "textHash": "e15005ab74307ac726016742bd4f4ecc428c62c6cdf40887cddb195bb0dbc46b"
+        },
+        {
+          "name": "owned-open-with-chooser-dark.png",
+          "sha256": "f30fa0d522218ae2ca00200c845a11442f4aa0e13348e06dd9f63d4405a4d446",
+          "textHash": "c3e0d71f5bbe11843e247d609a900e194a5098246a12e2400925547b190a5496"
+        },
+        {
+          "name": "menu-2.png",
+          "sha256": "32f2ad8b7625cf761eb356e2782b2f3f9799021a7fa819ac3d185f9c7d9d75b0",
+          "textHash": "7a27a2815ce2672c034a38c470053aac1aed6f83c56a3b568d64cfd941c08d42"
+        },
+        {
+          "name": "success-1.png",
+          "sha256": "0fa50e32a57f4e46f38278a2e8d1261b189e58f863bea24c3986577804e1d0d5",
+          "textHash": "245c1a1286b3ef6dd04d0c31a2b67cdf6940b27e8c05b9f5f4ec360ccf915ab4"
+        },
+        {
+          "name": "menu-3.png",
+          "sha256": "5ba1abbc9a446649a9c547e0889d37b50cea6d4f78d80ebf3ea9fa28e7a8db90",
+          "textHash": "132ef4c24b8eeb7252aabad7a8724873d95eee0ed53eeebb15ed828ce70fa755"
+        },
+        {
+          "name": "chooser-2.png",
+          "sha256": "f30fa0d522218ae2ca00200c845a11442f4aa0e13348e06dd9f63d4405a4d446",
+          "textHash": "c3e0d71f5bbe11843e247d609a900e194a5098246a12e2400925547b190a5496"
+        },
+        {
+          "name": "menu-4.png",
+          "sha256": "32f2ad8b7625cf761eb356e2782b2f3f9799021a7fa819ac3d185f9c7d9d75b0",
+          "textHash": "7a27a2815ce2672c034a38c470053aac1aed6f83c56a3b568d64cfd941c08d42"
+        },
+        {
+          "name": "success-2.png",
+          "sha256": "2659f14a77b435ca41a9ba6267bf4500b3517bcd30d27cf14f1ea55c847939a9",
+          "textHash": "877c2833667a62c5fbdeaf66302fc47b3515feda0489f2dfae1aa060bb5662b1"
+        },
+        {
+          "name": "owned-open-with-completed-dark.png",
+          "sha256": "2659f14a77b435ca41a9ba6267bf4500b3517bcd30d27cf14f1ea55c847939a9",
+          "textHash": "877c2833667a62c5fbdeaf66302fc47b3515feda0489f2dfae1aa060bb5662b1"
+        },
+        {
+          "name": "back-to-search.png",
+          "sha256": "405d68bf6ee09c4e5cf9511b2533cc881f5cd25e88c9e6b5c02ac22ad3061a39",
+          "textHash": "c231a6b39ad17fb2705cd6767946efd6c653e5551c15ebacb3319c5f70385668"
+        }
+      ],
+      "deliveries": [
+        {
+          "sequence": 1,
+          "label": "Choose an Application",
+          "result": "Current Action.OpenWith Succeeded",
+          "bytes": 73,
+          "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+          "pathMatched": true,
+          "acknowledged": true,
+          "focused": true,
+          "receiverImage": "7dd3336d9569ed70cf7c8a0e7ed3f40b3a33ef94d78a6d3d95aebc7c666024df"
+        },
+        {
+          "sequence": 2,
+          "label": "Choose an Application (Legacy)",
+          "result": "Legacy OpenWithAction Succeeded",
+          "bytes": 73,
+          "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+          "pathMatched": true,
+          "acknowledged": true,
+          "focused": true,
+          "receiverImage": "7dd3336d9569ed70cf7c8a0e7ed3f40b3a33ef94d78a6d3d95aebc7c666024df"
+        }
+      ],
+      "lookups": 2,
+      "menus": 4,
+      "viewerQuit": true,
+      "eligibleTestViewers": 1,
+      "viewerUnregistered": true
+    },
+    "clickToLookupMs": [
+      145,
+      153
+    ],
+    "identicalFrames": [
+      "launcher.png",
+      "search-result.png",
+      "owned-open-with-ready-dark.png",
+      "menu-1.png",
+      "owned-open-with-chooser-dark.png",
+      "menu-2.png",
+      "success-1.png",
+      "menu-3.png",
+      "chooser-2.png",
+      "menu-4.png",
+      "success-2.png",
+      "owned-open-with-completed-dark.png",
+      "back-to-search.png"
+    ]
+  },
+  "chooserTiming": {
+    "firstUse": {
+      "phase": "native-discovery",
+      "error": "Mac read timed out",
+      "durationMs": 5138,
+      "launcherStarted": false,
+      "registrationRemoved": true,
+      "tempRemoved": true
+    },
+    "diagnosticMs": 21770,
+    "boundedMs": [
+      82
+    ],
+    "limitMs": 5000
+  },
+  "desktop": {
+    "direct": {
+      "scene": "direct",
+      "archive": "887612e52f9cb930b58bc6436599b3a7dc9d735d2a4fb8db642bd2735ac742f9",
+      "signedCopy": "f68fb00e02ec0c7e39f13b9351b905fb8a78bfe0128cb440d4a5904dea52e1a2",
+      "checkpoints": 3,
+      "appProcesses": 30,
+      "childCommands": 1,
+      "errors": [],
+      "remaining": [],
+      "exit": 0,
+      "profileAndCopyRemoved": true,
+      "defaultHandlersUnchanged": true,
+      "screens": [
+        {
+          "name": "launcher.png",
+          "sha256": "0f89a8f436621414fa8b8599bde9a23993ac052052de793271b40f72cd0ba7ec",
+          "textHash": "b26e2f0efbef53218f3ffe365c38d5f7f869572b3db1fd42acfd01e69bd4e4cd"
+        },
+        {
+          "name": "search-result.png",
+          "sha256": "4718cee0099d9102fb8621e00ae63b043dfc3c443e0471b3c42bfaaa1a6e65fb",
+          "textHash": "e25ee42ae6c6a7c368cd38ffb52f8195fad588704265cd2c979739bf097513b3"
+        },
+        {
+          "name": "owned-application-open-ready-dark.png",
+          "sha256": "0074235440ea9b0b18c2bc6d72d4090c05581714402fe22dc59eea8401917826",
+          "textHash": "8425348ae2cd7a3e3af2fe763562df6a0719109a4f6f4cf27034d50541327eef"
+        },
+        {
+          "name": "menu-1.png",
+          "sha256": "a8ff30ee2f1fef7888cfee8d5f8867a600cdb5425092a22ece9aa588bb2fef9e",
+          "textHash": "0ad9b0a62b78b012abd945f14b2ac6967737cfa253bbc890bdcd647bd93dc115"
+        },
+        {
+          "name": "success-1.png",
+          "sha256": "fdcec7e443c4c97a73650b007f324558a679d8e87250d322528dba4c47d2d4a4",
+          "textHash": "b11772f1e9b4109a3561fd05aac26c593d67375d138d461280784145cb83389b"
+        },
+        {
+          "name": "menu-2.png",
+          "sha256": "c2cef50c0368d7a0cccf36ed8d9850099aa8c3fa76505cb9966b0a7a37ef307b",
+          "textHash": "36156a3c8960452fff746d1a5d7a37c357822a2526d5bdb003a4f7f1da532a5d"
+        },
+        {
+          "name": "success-2.png",
+          "sha256": "4661c27d04ce35f677a46b993f48f54095f39dd3784a3da0c9a772beae692206",
+          "textHash": "68883418e4c5c43a1d20161e60fffedd4fb4c8b08c6685035517cfd455808182"
+        },
+        {
+          "name": "menu-3.png",
+          "sha256": "cc50efee9291ae68eba2c01be346be853cd068ca132760af1a171b5a86f3eb9f",
+          "textHash": "d6d2b7a1f3229ab4877b677b6f882f2f300ee2b6429bd28687d72fdb7e2670c7"
+        },
+        {
+          "name": "success-3.png",
+          "sha256": "eeec8852f1ee83be96d519542d1d0ba0ceed8590fcce64430bc3581ecac1ca35",
+          "textHash": "49c0d09f6775b2ce835c552677f25b778d43291955ed7cc30c956b44360f2ffa"
+        },
+        {
+          "name": "owned-application-open-completed-dark.png",
+          "sha256": "eeec8852f1ee83be96d519542d1d0ba0ceed8590fcce64430bc3581ecac1ca35",
+          "textHash": "49c0d09f6775b2ce835c552677f25b778d43291955ed7cc30c956b44360f2ffa"
+        },
+        {
+          "name": "back-to-search.png",
+          "sha256": "4f35c8cc7a114620c7dbf98170e1d06075904c77342d913ca3f4cd9a06b0edfe",
+          "textHash": "e25ee42ae6c6a7c368cd38ffb52f8195fad588704265cd2c979739bf097513b3"
+        }
+      ],
+      "deliveries": [
+        {
+          "sequence": 1,
+          "label": "Open With Viewer",
+          "result": "Current Action.Open Succeeded",
+          "bytes": 73,
+          "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+          "pathMatched": true,
+          "acknowledged": true,
+          "focused": true,
+          "receiverImage": "7dd3336d9569ed70cf7c8a0e7ed3f40b3a33ef94d78a6d3d95aebc7c666024df"
+        },
+        {
+          "sequence": 2,
+          "label": "Legacy Open With Viewer",
+          "result": "Legacy OpenAction Succeeded",
+          "bytes": 73,
+          "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+          "pathMatched": true,
+          "acknowledged": true,
+          "focused": true,
+          "receiverImage": "7dd3336d9569ed70cf7c8a0e7ed3f40b3a33ef94d78a6d3d95aebc7c666024df"
+        },
+        {
+          "sequence": 3,
+          "label": "Open With Viewer API",
+          "result": "Direct Open API Succeeded",
+          "bytes": 73,
+          "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+          "pathMatched": true,
+          "acknowledged": true,
+          "focused": true,
+          "receiverImage": "7dd3336d9569ed70cf7c8a0e7ed3f40b3a33ef94d78a6d3d95aebc7c666024df"
+        }
+      ],
+      "lookups": 0,
+      "menus": 3,
+      "viewerQuit": true
+    },
+    "open-with": {
+      "scene": "open-with",
+      "archive": "887612e52f9cb930b58bc6436599b3a7dc9d735d2a4fb8db642bd2735ac742f9",
+      "signedCopy": "33d4663e5ce4c8187562eded44b97f9caccb4e603a7ef868ee17c60ccc482586",
+      "checkpoints": 3,
+      "appProcesses": 25,
+      "childCommands": 1,
+      "errors": [],
+      "remaining": [],
+      "exit": 0,
+      "profileAndCopyRemoved": true,
+      "defaultHandlersUnchanged": true,
+      "screens": [
+        {
+          "name": "launcher.png",
+          "sha256": "2f8f640d709d55118ea76055c96bb874d492ba33bc5192852b092bdda453dd46",
+          "textHash": "53ffad0fcab0c5e3b50e45b133b239707a261416f9a0447a3e754048f86f0c61"
+        },
+        {
+          "name": "search-result.png",
+          "sha256": "b5f93e57d1e9c62b628e249858f3f94ca52f199872816fc6758559b4aee0bfea",
+          "textHash": "c231a6b39ad17fb2705cd6767946efd6c653e5551c15ebacb3319c5f70385668"
+        },
+        {
+          "name": "owned-open-with-ready-dark.png",
+          "sha256": "7df1a41175801d90c67698a55f06a879f3a091f055e808004f185009df43ce80",
+          "textHash": "83feff4c5709505ca020f7d5e9f29a23987e1eff15db804f635e7afbdf54d214"
+        },
+        {
+          "name": "menu-1.png",
+          "sha256": "2f0eed3f4866f9e9d9a13880a16e012f5f051dff3dc1cae7cb7d858ca3273d54",
+          "textHash": "e15005ab74307ac726016742bd4f4ecc428c62c6cdf40887cddb195bb0dbc46b"
+        },
+        {
+          "name": "owned-open-with-chooser-dark.png",
+          "sha256": "f30fa0d522218ae2ca00200c845a11442f4aa0e13348e06dd9f63d4405a4d446",
+          "textHash": "c3e0d71f5bbe11843e247d609a900e194a5098246a12e2400925547b190a5496"
+        },
+        {
+          "name": "menu-2.png",
+          "sha256": "32f2ad8b7625cf761eb356e2782b2f3f9799021a7fa819ac3d185f9c7d9d75b0",
+          "textHash": "7a27a2815ce2672c034a38c470053aac1aed6f83c56a3b568d64cfd941c08d42"
+        },
+        {
+          "name": "success-1.png",
+          "sha256": "0fa50e32a57f4e46f38278a2e8d1261b189e58f863bea24c3986577804e1d0d5",
+          "textHash": "245c1a1286b3ef6dd04d0c31a2b67cdf6940b27e8c05b9f5f4ec360ccf915ab4"
+        },
+        {
+          "name": "menu-3.png",
+          "sha256": "5ba1abbc9a446649a9c547e0889d37b50cea6d4f78d80ebf3ea9fa28e7a8db90",
+          "textHash": "132ef4c24b8eeb7252aabad7a8724873d95eee0ed53eeebb15ed828ce70fa755"
+        },
+        {
+          "name": "chooser-2.png",
+          "sha256": "f30fa0d522218ae2ca00200c845a11442f4aa0e13348e06dd9f63d4405a4d446",
+          "textHash": "c3e0d71f5bbe11843e247d609a900e194a5098246a12e2400925547b190a5496"
+        },
+        {
+          "name": "menu-4.png",
+          "sha256": "32f2ad8b7625cf761eb356e2782b2f3f9799021a7fa819ac3d185f9c7d9d75b0",
+          "textHash": "7a27a2815ce2672c034a38c470053aac1aed6f83c56a3b568d64cfd941c08d42"
+        },
+        {
+          "name": "success-2.png",
+          "sha256": "2659f14a77b435ca41a9ba6267bf4500b3517bcd30d27cf14f1ea55c847939a9",
+          "textHash": "877c2833667a62c5fbdeaf66302fc47b3515feda0489f2dfae1aa060bb5662b1"
+        },
+        {
+          "name": "owned-open-with-completed-dark.png",
+          "sha256": "2659f14a77b435ca41a9ba6267bf4500b3517bcd30d27cf14f1ea55c847939a9",
+          "textHash": "877c2833667a62c5fbdeaf66302fc47b3515feda0489f2dfae1aa060bb5662b1"
+        },
+        {
+          "name": "back-to-search.png",
+          "sha256": "405d68bf6ee09c4e5cf9511b2533cc881f5cd25e88c9e6b5c02ac22ad3061a39",
+          "textHash": "c231a6b39ad17fb2705cd6767946efd6c653e5551c15ebacb3319c5f70385668"
+        }
+      ],
+      "deliveries": [
+        {
+          "sequence": 1,
+          "label": "Choose an Application",
+          "result": "Current Action.OpenWith Succeeded",
+          "bytes": 73,
+          "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+          "pathMatched": true,
+          "acknowledged": true,
+          "focused": true,
+          "receiverImage": "7dd3336d9569ed70cf7c8a0e7ed3f40b3a33ef94d78a6d3d95aebc7c666024df"
+        },
+        {
+          "sequence": 2,
+          "label": "Choose an Application (Legacy)",
+          "result": "Legacy OpenWithAction Succeeded",
+          "bytes": 73,
+          "sha256": "d33e7fd4826334997a56fb59eed5a94308a4986692be42eec6fb91f7b00f2754",
+          "pathMatched": true,
+          "acknowledged": true,
+          "focused": true,
+          "receiverImage": "7dd3336d9569ed70cf7c8a0e7ed3f40b3a33ef94d78a6d3d95aebc7c666024df"
+        }
+      ],
+      "lookups": 2,
+      "menus": 4,
+      "viewerQuit": true,
+      "eligibleTestViewers": 1,
+      "viewerUnregistered": true
+    },
+    "extension-actions": {
+      "scene": "extension-actions",
+      "archive": "887612e52f9cb930b58bc6436599b3a7dc9d735d2a4fb8db642bd2735ac742f9",
+      "signedCopy": "24e910dd82380f0e61d6118fbacb765fe13cf44ddc974f6eeaf1699238395c46",
+      "checkpoints": 3,
+      "appProcesses": 21,
+      "childCommands": 1,
+      "errors": [],
+      "remaining": [],
+      "exit": 0,
+      "profileAndCopyRemoved": true,
+      "defaultHandlersUnchanged": true,
+      "screens": [
+        {
+          "name": "launcher.png",
+          "sha256": "a7d80539f3ba538b14ffa2f90461884cb4a7ae83546585ed2774f2c804695bb2",
+          "textHash": "5b947b786389b08449c74fb21261939c6594b91a89162041551287da2ee43cb9"
+        },
+        {
+          "name": "packaged-extension-actions-groups.png",
+          "sha256": "758c0f2fe049e804682744fc06b9505a3e2bce50a352a8df0c914673b09629ef",
+          "textHash": "2fce43e58c60e774c76e25a42eff4f07aa35c4a563114047fd6b35b14891fb78"
+        },
+        {
+          "name": "packaged-extension-actions-empty.png",
+          "sha256": "2682406d3eb3f3c0b1e77c43184fa07a1bf946c3684e2090a0661829b5e083fc",
+          "textHash": "3c3c6f81a74b64bae03218b7a091417dc2742107e607db827bf26bd520b25798"
+        },
+        {
+          "name": "packaged-extension-actions-filtered.png",
+          "sha256": "d58a93ab454442610640cf03e5cf26b0a1af059b0a31dc1cf6e6e3c00a69a43e",
+          "textHash": "c64d09981afeaec08e98ccb65d9b7d1c07fff39984b0724478279d9e9ec1bc34"
+        },
+        {
+          "name": "packaged-extension-actions-detail-scope.png",
+          "sha256": "4d4f4fdca6bdee0d27a94aab0e190226b63aeb8cf66dd52b91415e6fb4a83c49",
+          "textHash": "5d0b9ab1e8f3dc6ee79a9cf9dcf5f27f359d0907ab203cd9456c329f046b4cbc"
+        }
+      ],
+      "groups": {
+        "routine": 21,
+        "submenu": 1
+      },
+      "checks": {
+        "listPrimary": 2,
+        "gridPrimary": 2,
+        "gridGlobal": 2,
+        "detailPrimary": 2,
+        "detailDestructiveShortcut": 1,
+        "emptyPrimary": 2,
+        "formSubmissions": 2
+      },
+      "focusRestored": true,
+      "staleOptionDetached": true
+    },
+    "submenu-form": {
+      "scene": "submenu-form",
+      "archive": "887612e52f9cb930b58bc6436599b3a7dc9d735d2a4fb8db642bd2735ac742f9",
+      "signedCopy": "09fa650be43dc4842aebe706c43c844bbc8e6ad5bf0a35ba9c5b6d62a58e0cb3",
+      "checkpoints": 3,
+      "appProcesses": 26,
+      "childCommands": 1,
+      "errors": [],
+      "remaining": [],
+      "exit": 0,
+      "profileAndCopyRemoved": true,
+      "defaultHandlersUnchanged": true,
+      "screens": [
+        {
+          "name": "launcher.png",
+          "sha256": "f27ab39fb7574de99312c6abd4d272e0e05a147f271df2e6d163527e3546e304",
+          "textHash": "9b9fa12d2105e20e012685c0e34c0c2b42b99cdd4068e636d4229d448111281a"
+        },
+        {
+          "name": "packaged-submenu-form-dropdown.png",
+          "sha256": "08f48cffed5e5d7f2f64e78f62bc5ae1b54588c0f457a544a87f4377443990c0",
+          "textHash": "a35f9c4eaf06d7504efb53360edeaf402822f5fc1d0c737c1cff557793916370"
+        },
+        {
+          "name": "packaged-submenu-form-tags.png",
+          "sha256": "896d8dc58a9f05f5224c8f773884d4f27094accb1c1ad172440a8ebe918aa259",
+          "textHash": "227531bdbfbef2523d8284577228009be5c9c9f2ec5dec1e660c667b6c4d9d1d"
+        },
+        {
+          "name": "packaged-submenu-form-nested.png",
+          "sha256": "d555e21ea4c137fe03f07c62b359b341177195e473da296c227de40efd33862a",
+          "textHash": "ddb95920c3b4733e81300f90df0df0ebbefaeffcc9af0d777dd97f9aa9b689c6"
+        },
+        {
+          "name": "packaged-submenu-form-submitted.png",
+          "sha256": "83d1e162da57d99ca7ee7c79b573b4e3be41e5ba403e1b75ff4238fe16c95555",
+          "textHash": "a77792823a2749c36c27a0ab848d6d19fdab9196575ba0793083234eac74dd8d"
+        }
+      ],
+      "lazyOpenCount": 1,
+      "shortcutOpenCount": 2,
+      "draftRestored": true,
+      "nestedMenu": true
+    }
+  },
+  "gallery": {
+    "images": {
+      "open-search-result.png": [
+        "direct",
+        "search-result.png"
+      ],
+      "open-owned-application-open-ready-dark.png": [
+        "direct",
+        "owned-application-open-ready-dark.png"
+      ],
+      "open-menu-1.png": [
+        "direct",
+        "menu-1.png"
+      ],
+      "open-success-1.png": [
+        "direct",
+        "success-1.png"
+      ],
+      "open-menu-2.png": [
+        "direct",
+        "menu-2.png"
+      ],
+      "open-success-2.png": [
+        "direct",
+        "success-2.png"
+      ],
+      "open-menu-3.png": [
+        "direct",
+        "menu-3.png"
+      ],
+      "open-success-3.png": [
+        "direct",
+        "success-3.png"
+      ],
+      "choose-search-result.png": [
+        "open-with",
+        "search-result.png"
+      ],
+      "choose-owned-open-with-ready-dark.png": [
+        "open-with",
+        "owned-open-with-ready-dark.png"
+      ],
+      "choose-menu-1.png": [
+        "open-with",
+        "menu-1.png"
+      ],
+      "choose-owned-open-with-chooser-dark.png": [
+        "open-with",
+        "owned-open-with-chooser-dark.png"
+      ],
+      "choose-menu-2.png": [
+        "open-with",
+        "menu-2.png"
+      ],
+      "choose-success-1.png": [
+        "open-with",
+        "success-1.png"
+      ],
+      "choose-menu-3.png": [
+        "open-with",
+        "menu-3.png"
+      ],
+      "choose-chooser-2.png": [
+        "open-with",
+        "chooser-2.png"
+      ],
+      "choose-menu-4.png": [
+        "open-with",
+        "menu-4.png"
+      ],
+      "choose-success-2.png": [
+        "open-with",
+        "success-2.png"
+      ],
+      "actions-packaged-extension-actions-groups.png": [
+        "extension-actions",
+        "packaged-extension-actions-groups.png"
+      ],
+      "actions-packaged-extension-actions-empty.png": [
+        "extension-actions",
+        "packaged-extension-actions-empty.png"
+      ],
+      "actions-packaged-extension-actions-filtered.png": [
+        "extension-actions",
+        "packaged-extension-actions-filtered.png"
+      ],
+      "actions-packaged-extension-actions-detail-scope.png": [
+        "extension-actions",
+        "packaged-extension-actions-detail-scope.png"
+      ],
+      "submenu-packaged-submenu-form-dropdown.png": [
+        "submenu-form",
+        "packaged-submenu-form-dropdown.png"
+      ],
+      "submenu-packaged-submenu-form-tags.png": [
+        "submenu-form",
+        "packaged-submenu-form-tags.png"
+      ],
+      "submenu-packaged-submenu-form-nested.png": [
+        "submenu-form",
+        "packaged-submenu-form-nested.png"
+      ],
+      "submenu-packaged-submenu-form-submitted.png": [
+        "submenu-form",
+        "packaged-submenu-form-submitted.png"
+      ]
+    },
+    "sha256": "42440274c24e5e737c19b4aa3fb280d199f0acbcac468020fcf44705111b5b58",
+    "centered": true,
+    "layout": [
+      [
+        1512,
+        949,
+        2,
+        1512
+      ],
+      [
+        390,
+        844,
+        2,
+        390
+      ]
+    ]
+  }
+}
