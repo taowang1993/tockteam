@@ -854,18 +854,18 @@ test('installed evidence catalog owns validated hosted proof on every platform',
   assert.ok(inspectInstalledEvidenceCatalog(traversal).failures.some(failure => failure.includes('not checked in')))
 })
 
-test('installed evidence freshness rejects runtime drift after a report commit', () => {
+test('installed evidence freshness allows root guidance and still rejects runtime and installer changes', () => {
   const runGit = (args: readonly string[]) => args[0] === 'merge-base'
     ? { status: 0, stdout: '' }
-    : { status: 0, stdout: 'scripts/ueli/evidence/report.json\nscripts/ueli/installed-evidence-catalog.json\nsrc/main.ts\n' }
+    : { status: 0, stdout: 'scripts/ueli/evidence/report.json\nscripts/ueli/installed-evidence-catalog.json\nAGENTS.md\nsrc/main.ts\nscripts/launcher-installed-smoke.mjs\nsrc/AGENTS.md\n' }
   const commit = 'a'.repeat(40)
   const evidenceCatalog = structuredClone(catalog)
   for (const row of evidenceCatalog.rows) row.evidence = null
   evidenceCatalog.rows[0]!.evidence = { kind: 'checked-in-report', platform: 'darwin', commit, version: '0.1.14', identity: 'ai.deepseek.tockteam-desktop', result: 'passed', reference: 'scripts/ueli/evidence/report.json', reportSha256: 'b'.repeat(64) }
-  assert.deepEqual(inspectInstalledEvidenceFreshness(evidenceCatalog, { head: 'HEAD', repoRoot: root, runGit }).failures, [`installed evidence commit has later runtime changes: ${commit}: src/main.ts`])
+  assert.deepEqual(inspectInstalledEvidenceFreshness(evidenceCatalog, { head: 'HEAD', repoRoot: root, runGit }).failures, [`installed evidence commit has later runtime changes: ${commit}: scripts/launcher-installed-smoke.mjs, src/AGENTS.md, src/main.ts`])
   const allowedRunGit = (args: readonly string[]) => args[0] === 'merge-base'
     ? { status: 0, stdout: '' }
-    : { status: 0, stdout: '.agents/references/usage.md\n.agents/skills/oh-dsh/SKILL.md\n.beads/interactions.jsonl\n.beads/reports/report.json\nscripts/ueli/evidence/report.json\nscripts/ueli/installed-evidence-catalog.json\ntests/launcher-installed.test.ts\n' }
+    : { status: 0, stdout: 'AGENTS.md\n.agents/references/usage.md\n.agents/skills/oh-dsh/SKILL.md\n.beads/interactions.jsonl\n.beads/reports/report.json\nscripts/ueli/evidence/report.json\nscripts/ueli/installed-evidence-catalog.json\ntests/launcher-installed.test.ts\n' }
   assert.equal(inspectInstalledEvidenceFreshness(evidenceCatalog, { head: 'HEAD', repoRoot: root, runGit: allowedRunGit }).failures.length, 0)
 })
 

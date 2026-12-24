@@ -63,6 +63,7 @@ const ALLOWED_OWNERS = new Set([
   '.github/workflows/tocklauncher-installed.yml',
 ])
 const ALLOWED_POST_EVIDENCE_PATHS = new Set([
+  'AGENTS.md',
   '.agents/references/architecture.md',
   '.agents/references/usage.md',
   '.beads/interactions.jsonl',
