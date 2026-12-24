@@ -236,6 +236,28 @@ test('Desktop smoke records file reveals without opening Finder, even when fixtu
   }
 })
 
+test('the Electron smoke allows graceful runtime shutdown and requires a clean exit', async () => {
+  const source = ts.createSourceFile('smoke.mjs', electronSmoke, ts.ScriptTarget.ESNext, true)
+  const helpers = source.statements.filter(node => ts.isFunctionDeclaration(node)
+    && (node.name?.text === 'waitFor' || node.name?.text === 'waitForCleanExit'))
+  assert.equal(helpers.length, 2)
+  assert.ok(electronSmoke.includes('await waitForCleanExit(child)'))
+  assert.ok(electronSmoke.includes('await waitForCleanExit(restartedChild)'))
+
+  let elapsed = 0
+  const wait = runInNewContext(helpers.map(node => node.getText(source)).join('\n') + '\nwaitForCleanExit', {
+    assert, Date: { now: () => elapsed }, sleep: async (ms: number) => { elapsed += ms },
+  }) as (child: { exitCode: number | null; signalCode: string | null }) => Promise<void>
+
+  await wait({ get exitCode() { return elapsed >= 8_250 ? 0 : null }, signalCode: null })
+  assert.ok(elapsed >= 8_250)
+  await assert.rejects(wait({ exitCode: 1, signalCode: null }), /clean exit/u)
+  await assert.rejects(wait({ exitCode: null, signalCode: 'SIGTERM' }), /clean exit/u)
+  const beforeTimeout = elapsed
+  await assert.rejects(wait({ exitCode: null, signalCode: null }), /Timed out/u)
+  assert.equal(elapsed - beforeTimeout, 15_000)
+})
+
 test('the Electron smoke rejects pending and later requests when a page closes', async () => {
   const source = ts.createSourceFile('smoke.mjs', electronSmoke, ts.ScriptTarget.ESNext, true)
   const page = source.statements.find(node => ts.isClassDeclaration(node) && node.name?.text === 'CdpPage')

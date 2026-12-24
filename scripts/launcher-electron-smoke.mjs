@@ -34,6 +34,12 @@ async function freePort() {
   return port
 }
 
+async function waitForCleanExit(child) {
+  // DSH gets up to eight seconds to stop before Electron finishes quitting.
+  const status = await waitFor(() => child.exitCode ?? child.signalCode, value => value !== null, 15_000)
+  assert.equal(status, 0, 'Expected a clean exit from Electron')
+}
+
 async function waitFor(fetcher, predicate, timeout = 30_000) {
   const deadline = Date.now() + timeout
   let last
@@ -2672,11 +2678,7 @@ try {
   void workbenchConnection.call('Browser.close').catch(() => {})
   await waitForDraftDecision(workbenchConnection, 'Discard and Quit')
   assert.equal(await workbenchConnection.clickText('Discard and Quit'), true)
-  await waitFor(
-    () => Promise.resolve(child.exitCode),
-    exitCode => exitCode !== null,
-    5_000,
-  )
+  await waitForCleanExit(child)
 
   await retireInitial?.(1_000)
 
@@ -2752,7 +2754,7 @@ try {
   restartedLauncherConnection = undefined
   restartedWorkbenchConnection.close()
   restartedWorkbenchConnection = undefined
-  await waitFor(() => Promise.resolve(restartedChild.exitCode), exitCode => exitCode !== null, 15_000)
+  await waitForCleanExit(restartedChild)
   const resetPages = await waitFor(
     () => electronPages(restartPort),
     pages => pages.some(page => page.title === 'TockCoder'),
