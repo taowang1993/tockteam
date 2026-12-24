@@ -33,7 +33,7 @@ const tick = async () => { for (let index = 0; index < 20; index++) await new Pr
 const settings = parseLauncherSurfaceSettings({ fuzziness: 0.5, history: [], historyEnabled: true, historyLimit: 10, maxSearchResultItems: 50, searchEngineId: 'fuzzysort' })
 const evaluate = (part: string, context: Record<string, unknown>): any => runInNewContext(ts.transpileModule(`(${rootSearchMainBindings(part)})`, { compilerOptions: { target: ts.ScriptTarget.ES2024, module: ts.ModuleKind.CommonJS } }).outputText, context)
 
-async function fixture(t: TestContext, options: { arguments?: boolean; mode?: 'view' | 'no-view' | 'menu-bar'; buffered?: boolean; ttl?: number; holdSearch?: boolean; failStart?: boolean } = {}) {
+async function fixture(t: TestContext, options: { arguments?: boolean | 'passphrase'; mode?: 'view' | 'no-view' | 'menu-bar'; buffered?: boolean; ttl?: number; holdSearch?: boolean; failStart?: boolean } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-shortcut-roundtrip-')), source = mkdtempSync(join(root, 'source-')), marker = join(root, 'executed')
   const dom = new JSDOM(readFileSync(new URL('../src/launcher.html', import.meta.url), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })
   let cleanup = async () => {}
@@ -58,7 +58,9 @@ async function fixture(t: TestContext, options: { arguments?: boolean; mode?: 'v
     send: (channel: string, payload: LauncherCommandShortcutViewEvent) => { messages.push(payload); listeners.get(channel)?.({}, browser(payload)) } }
   const window = { webContents: contents, isDestroyed: () => false, isVisible: () => visible, isFocused: () => visible }
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'shortcut-roundtrip', title: 'Shortcut Roundtrip', commands: [
-    { name: 'run', title: 'Shortcut Command', mode: options.mode ?? 'view', ...(options.arguments ? { arguments: [
+    { name: 'run', title: 'Shortcut Command', mode: options.mode ?? 'view', ...(options.arguments ? { arguments: options.arguments === 'passphrase' ? [
+      { name: 'secret', type: 'password', placeholder: 'Test Passphrase', required: true },
+    ] : [
       { name: 'query', type: 'text', placeholder: 'Query', required: true },
       { name: 'secret', type: 'password', placeholder: 'Secret', required: false },
       { name: 'style', type: 'dropdown', placeholder: 'Style', required: false, data: [{ title: 'Brief', value: 'brief' }, { title: 'Full', value: 'full' }] },
@@ -223,6 +225,50 @@ test('cancel, hide, disable, and replacing a shortcut retire only its input fram
   }
 })
 
+test('a passphrase shortcut discards the canceled draft and submits only the replacement once', async t => {
+  const f = await fixture(t, { arguments: 'passphrase', buffered: true })
+  const dialog = f.document.querySelector<HTMLDialogElement>('[data-launcher-command-shortcut]')!
+  const input = () => dialog.querySelector<HTMLInputElement>('input[type="password"]')!
+  const first = input()
+  assert.equal(first.value, '')
+  assert.equal(f.document.activeElement, first)
+  first.value = 'canceled example'
+  first.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+  await tick()
+  assert.equal(dialog.open, false)
+  assert.equal(first.value, '')
+  assert.equal(f.starts.length, 0)
+
+  await f.trigger()
+  const second = input()
+  assert.equal(second.value, '')
+  assert.equal(f.document.activeElement, second)
+  second.value = 'replacement example'
+  for (const repeat of [false, true]) {
+    second.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', repeat, bubbles: true, cancelable: true }))
+  }
+  await tick()
+  assert.deepEqual(f.starts, [{ arguments: { secret: 'replacement example' } }])
+  assert.equal(dialog.open, false)
+  assert.equal(second.value, '')
+  assert.equal(f.historyWrites, 0)
+})
+
+test('pagehide clears a pending password and retires its submit handler', async t => {
+  const f = await fixture(t, { arguments: 'passphrase', buffered: true })
+  const dialog = f.document.querySelector<HTMLDialogElement>('[data-launcher-command-shortcut]')!
+  const input = dialog.querySelector<HTMLInputElement>('input[type="password"]')!
+  input.value = 'discard on reload'
+  f.dom.window.dispatchEvent(new f.dom.window.Event('pagehide'))
+  assert.equal(dialog.open, false)
+  assert.equal(input.value, '')
+  assert.equal(input.isConnected, false)
+  input.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+  await tick()
+  assert.equal(f.starts.length, 0)
+  assert.equal(f.historyWrites, 0)
+})
+
 test('shortcut inputs leave an existing SDK screen and its draft mounted behind the dialog', async t => {
   const f = await fixture(t, { arguments: true })
   const launch = { digest: 'c'.repeat(64), command: 'existing', title: 'Existing Screen', arguments: [] }
@@ -365,4 +411,36 @@ test('a failed hidden shortcut returns focus to Cancel after its warning and a l
   assert.equal(f.document.activeElement?.id, 'launcher-search')
   assert.equal(f.starts.length, 1)
   assert.equal(headings.length, 1)
+})
+
+test('an unavailable warning releases the launcher and leaves a failed shortcut cancelable', async t => {
+  const f = await fixture(t, { mode: 'no-view', failStart: true })
+  const calls: string[] = []
+  f.context.Notification = { isSupported() { calls.push('probe'); throw Error('notification unavailable') } }
+  f.context.nextController.retainForDialog = () => {
+    calls.push('retain')
+    return () => { calls.push('release') }
+  }
+  f.context.showDesktopMessageBox = async () => {
+    calls.push('warning')
+    throw Error('private warning failure')
+  }
+  f.context.notifyCommandShortcutFailure = evaluate('shortcut-failure', f.context)
+  await f.trigger()
+
+  const dialog = f.document.querySelector<HTMLDialogElement>('[data-launcher-command-shortcut]')!
+  const cancel = dialog.querySelector<HTMLButtonElement>('[data-command-shortcut-cancel]')!
+  assert.deepEqual(calls, ['probe', 'retain', 'warning', 'release'])
+  assert.equal(f.visible, true)
+  assert.equal(dialog.open, true)
+  assert.equal(f.document.activeElement, cancel)
+  assert.match(dialog.textContent!, /could not run.*shortcut again/iu)
+  assert.doesNotMatch(dialog.textContent!, /private/iu)
+  assert.equal(dialog.querySelector<HTMLButtonElement>('[data-command-shortcut-run]')!.disabled, true)
+  cancel.click()
+  await tick()
+  assert.equal(dialog.open, false)
+  assert.equal(f.document.activeElement?.id, 'launcher-search')
+  assert.equal(f.starts.length, 1)
+  assert.equal(f.historyWrites, 0)
 })

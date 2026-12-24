@@ -220,22 +220,27 @@ test('resetting an extension icon restores original artwork on the current short
 })
 
 test('a hidden shortcut failure uses generic owned feedback, with an owned dialog fallback', async () => {
+  const title = 'Command Could Not Run', body = 'Review the extension in TockLauncher, then try the shortcut again.'
   for (const route of ['notification', 'unsupported', 'notification-failed'] as const) {
     const f = ownerContext(), notices: unknown[] = [], dialogs: unknown[] = [], owner = { role: 'launcher', webContentsId: 81 }
     const context = { ...f.context, trustedRaycastDenyEffectsProofEnabled: false, launcherProofMode: { installedFirstUse: false },
       actions: { currentResultSet: () => 'launcher-results:1' }, Notification: class {
         static isSupported() { return route !== 'unsupported' }
-        constructor(options: unknown) { notices.push(options) }
-        show() { if (route === 'notification-failed') throw Error('inert notification failure') }
+        readonly options: unknown
+        constructor(options: unknown) { this.options = options }
+        show() {
+          notices.push(structuredClone(this.options))
+          if (route === 'notification-failed') throw Error('inert notification failure')
+        }
       },
-      showDesktopMessageBox: async (window: unknown, options: unknown) => { assert.equal(window, f.window); dialogs.push(options) },
+      showDesktopMessageBox: async (window: unknown, options: unknown) => { assert.equal(window, f.window); dialogs.push(structuredClone(options)) },
       nextController: { ...f.context.nextController, retainForDialog: () => { f.calls.push('retain'); return () => { f.calls.push('release') } } } }
     const notify = binding('shortcut-failure', context)
     await notify({ owner, resultSetId: 'launcher-results:1', argument: 'Private Synthetic Input Must Not Be Copied' })
-    if (route === 'notification') { assert.equal(notices.length, 1); assert.equal(dialogs.length, 0); assert.equal(f.window.isVisible(), false) }
-    else { assert.equal(dialogs.length, 1); assert.equal(f.window.isVisible(), true); assert.deepEqual(f.calls, ['show', 'retain', 'release']) }
-    assert.equal(JSON.stringify([...notices, ...dialogs]).includes('Private Synthetic Input'), false)
-    assert.match(JSON.stringify([...notices, ...dialogs]), /Command Could Not Run/u)
+    assert.deepEqual(notices, route === 'unsupported' ? [] : [{ title, body, silent: true }])
+    assert.deepEqual(dialogs, route === 'notification' ? [] : [{ title, message: title, detail: body, type: 'warning', buttons: ['OK'] }])
+    assert.equal(f.window.isVisible(), route !== 'notification')
+    assert.deepEqual(f.calls, route === 'notification' ? [] : ['show', 'retain', 'release'])
   }
 })
 
