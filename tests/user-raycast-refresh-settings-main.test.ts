@@ -3,7 +3,6 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import type { UserRaycastStatus } from '../src/user-raycast-contract.ts'
-import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { commandOwnerFixture } from './fixtures/user-raycast-command-owner.ts'
 import { userRaycastRefreshClock, untilUserRaycastRefresh } from './fixtures/user-raycast-refresh-clock.ts'
 
@@ -80,18 +79,25 @@ test('a post-retirement settings write failure preserves bad bytes and restores 
   const read = Promise.withResolvers<unknown>(), close = Promise.withResolvers<void>(), entered = Promise.withResolvers<void>()
   f.holdApplications(() => read.promise)
   try {
+    // Starting a refresh also starts catalog discovery. Finish publishing the peer
+    // first so discovery cannot see a partial catalog and retire the source early.
+    const { catalog } = f, source = join(f.root, 'peer-source')
+    mkdirSync(source)
+    writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'refresh-settings-peer', title: 'Healthy Peer', commands: [{ name: 'peer', mode: 'no-view', interval: '1m' }] }))
+    writeFileSync(join(source, 'peer.js'), 'throw Error("The peer stays inert during this settings check")')
+    const candidate = await catalog.prepare(source, 'peer'), peer = await catalog.approve(candidate.digest)
+    peer.install.enable()
+    await catalog.select('legacy', f.selected.digest)
+
     await f.mutate('enable-background-refresh', 'source')
     await untilUserRaycastRefresh(() => clock.timers.size === 1, 'enabled refresh discovery before write failure')
     const due = Math.min(...[...clock.timers.values()].map(timer => timer.at))
     await clock.advance(due - clock.now())
     await f.waitRuntime(message => message.subtitle === 'Held Before Write')
-    const child = f.captureChild(f.managers[0]!), catalog = new UserRaycastInstallCatalog({ root: join(f.root, 'catalog'), legacyRoot: join(f.root, 'installed') }), source = join(f.root, 'peer-source')
-    mkdirSync(source)
-    writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'refresh-settings-peer', title: 'Healthy Peer', commands: [{ name: 'peer', mode: 'no-view', interval: '1m' }] }))
-    writeFileSync(join(source, 'peer.js'), 'throw Error("The peer stays inert during this settings check")')
-    const candidate = await catalog.prepare(source, 'peer'), peer = await catalog.approve(candidate.digest)
-    peer.install.enable(); const savedPeer = peer.install.setNoViewRefresh('peer', candidate.digest, true)
-    await catalog.select('legacy', f.selected.digest); await f.restoreMenus()
+    const child = f.captureChild(f.managers[0]!)
+    const savedPeer = peer.install.setNoViewRefresh('peer', candidate.digest, true)
+    await f.restoreMenus()
+    child.assertRunning()
     f.delayNextClose(() => { entered.resolve(); return close.promise })
     const pending = f.mutate('disable-background-refresh', 'source'); void pending.catch(() => {})
     try {
