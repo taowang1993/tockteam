@@ -1,10 +1,33 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdtempSync, readdirSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
 import type { BrowserWindow } from 'electron'
 import type { FileDialogOptions } from '../src/user-raycast-file-picker.ts'
 import { runUserRaycastMacFileDialog } from '../src/user-raycast-file-picker-mac.ts'
 
 type Begin = Parameters<typeof runUserRaycastMacFileDialog>[3]
+
+test('the file dialog bridge is signed for both Mac architectures without opening a panel', { skip: process.platform !== 'darwin', timeout: 95_000 }, async () => {
+  const { buildUserRaycastMacFileDialog } = await import(new URL('../scripts/user-raycast-file-dialog-build.mjs', import.meta.url).href)
+  const { createUserRaycastOwnedTemporary } = await import(new URL('../scripts/user-raycast-owned-temporary.mjs', import.meta.url).href)
+  const root = mkdtempSync(join(tmpdir(), 'tockteam-file-dialog-build.noindex-'))
+  const owned = createUserRaycastOwnedTemporary(root)
+  owned.pin()
+  try {
+    await buildUserRaycastMacFileDialog(root)
+    assert.deepEqual(readdirSync(root), ['file-dialog-native.node'])
+    const path = join(root, 'file-dialog-native.node')
+    const architectures = execFileSync('/usr/bin/lipo', ['-archs', path], { encoding: 'utf8' })
+    assert.deepEqual(architectures.trim().split(/\s+/).sort(), ['arm64', 'x86_64'])
+    execFileSync('/usr/bin/codesign', ['--verify', '--strict', '--all-architectures', path])
+  } finally {
+    owned.remove()
+    assert.equal(existsSync(root), false)
+  }
+})
 
 function fakeWindow(handle: Buffer, onRead: () => void = () => {}) {
   return {

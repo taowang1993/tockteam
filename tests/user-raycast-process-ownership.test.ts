@@ -6,7 +6,7 @@ import test from 'node:test'
 
 for (const [name, fixture, count] of [
   ['public build ownership rejects reused actors and preserves failed cleanup custody', 'user-raycast-process-ownership.mjs', 24],
-  ['Git and compiler cleanup retains roots and routes helper cancellation through its owner', 'user-raycast-process-integration.mjs', 6],
+  ['Git and compiler cleanup retains roots and routes helper cancellation through its owner', 'user-raycast-process-integration.mjs', 8],
 ] as const) test(name, { timeout: 20_000 }, async t => {
   const env = Object.fromEntries(['HOME', 'TMPDIR', 'LANG', 'LC_ALL', 'TZ'].flatMap(key => process.env[key] === undefined ? [] : [[key, process.env[key]!]]))
   const { stdout } = await promisify(execFile)(process.execPath,

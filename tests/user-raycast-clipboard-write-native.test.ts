@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import type { ChildProcess } from 'node:child_process'
+import { type ChildProcess, execFileSync } from 'node:child_process'
 import { existsSync, lstatSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -175,6 +175,7 @@ test('the first-party universal clipboard bridge compiles privately and refuses 
     assert.equal(binary.readUInt32BE(0), 0xcafebabe)
     assert.equal(binary.readUInt32BE(4), 2)
     assert.deepEqual([binary.readUInt32BE(8), binary.readUInt32BE(28)].sort(), [0x1000007, 0x100000c])
+    execFileSync('/usr/bin/codesign', ['--verify', '--strict', '--all-architectures', path])
     const bridge = createRequire(import.meta.url)(path) as { abiVersion: number; pasteAbiVersion: number; hasPasteAccess(): boolean; preparePasteTarget: (wire: string) => unknown; write: (value: unknown) => boolean; prepare: (wire: string) => Promise<unknown>; discard: (value: unknown) => void; prepareImage: (wire: string) => Promise<unknown>; takePreparedImage: (value: unknown) => Buffer | undefined; attachPreparedImage: (value: unknown, image: Buffer) => void }
     assert.equal(bridge.abiVersion, 3)
     assert.equal(bridge.pasteAbiVersion, 1)

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, symlinkSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -23,6 +24,7 @@ test('the first-party universal bridge compiles in isolation and refuses to crea
     const path = join(root, 'menu-native.node'), binary = readFileSync(path)
     assert.equal(binary.readUInt32BE(0), 0xcafebabe); assert.equal(binary.readUInt32BE(4), 2)
     assert.deepEqual([binary.readUInt32BE(8), binary.readUInt32BE(28)].sort(), [0x1000007, 0x100000c])
+    execFileSync('/usr/bin/codesign', ['--verify', '--strict', '--all-architectures', path])
     const bridge = createRequire(import.meta.url)(path) as {
       abiVersion: number
       walkSavedMenuDirectory: (path: string) => Float64Array

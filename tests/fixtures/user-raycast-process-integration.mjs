@@ -201,8 +201,8 @@ const fakePath = {
   join: (...parts) => parts.join('/').replace(/\/+/g, '/'),
 }
 const fakeUrl = { fileURLToPath: () => '/fake/first-party-source.mm' }
-function fixture({ psFailure = false } = {}) {
-  const timeline = [], fs = fakeFs(timeline), spawned = fakeSpawn({ timeline }), processSignals = []
+function fixture({ psFailure = false, code = 1 } = {}) {
+  const timeline = [], fs = fakeFs(timeline), spawned = fakeSpawn({ timeline, code }), processSignals = []
   spawned.state.psFailure = psFailure
   const process = {
     platform: 'darwin', execPath: '/fake/node', env: {}, getuid: () => 501,
@@ -257,6 +257,24 @@ for (const [label, moduleName, buildName, imports] of [
   ['Applications', 'applicationsBuild', 'buildUserRaycastApplications', applicationsImports],
   ['Clipboard', 'clipboardBuild', 'buildUserRaycastMacClipboard', applicationsImports],
 ]) {
+  test(`${label} builder discards the candidate without publishing when signing fails`, async () => {
+    const f = fixture({ code: 0 })
+    const published = []
+    f.fs.renameSync = f.fs.copyFileSync = (_, target) => published.push(target)
+    f.spawned.execFileSync = (file, args) => {
+      assert.equal(file, '/usr/bin/codesign')
+      assert.equal(f.spawned.rows.length, 0)
+      const candidate = f.spawned.calls[0].args.at(-1)
+      assert.ok(candidate.startsWith(f.fs.roots[0] + '/'))
+      assert.deepEqual([...args], ['--force', '--sign', '-', '--timestamp=none', candidate])
+      throw Error('Injected signing failure')
+    }
+    const namespace = await evaluate(moduleName, imports(f.fs), { process: f.process, __spawned: f.spawned })
+    await assert.rejects(namespace[buildName]('/fake/output'), /Injected signing failure/)
+    assert.deepEqual(published, [])
+    assert.deepEqual(f.fs.removed.map(([root]) => root), f.fs.roots)
+  })
+
   test(`${label} builder retains compiler temp after stop failure and retries cleanup before new work`, async () => {
     const f = fixture({ psFailure: true })
     const namespace = await evaluate(moduleName, imports(f.fs), { process: f.process, __spawned: f.spawned })

@@ -1,7 +1,7 @@
-import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, renameSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync } from 'node:fs'
 import { dirname, isAbsolute, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { userRaycastMacToolchain, waitForMacCompiler } from './user-raycast-applications-build.mjs'
+import { publishUserRaycastMacBinary, userRaycastMacToolchain, waitForMacCompiler } from './user-raycast-applications-build.mjs'
 import { stopOwnedChild, spawnOwnedChild as spawn, createOwnedChildCleanupGate } from './trusted-raycast-process.mjs'
 import { createUserRaycastOwnedTemporary } from './user-raycast-owned-temporary.mjs'
 const cleanupGate = createOwnedChildCleanupGate()
@@ -42,7 +42,7 @@ export async function buildUserRaycastMacClipboard(output, options = {}) {
     })
     await waitForMacCompiler(child, completed, options.onProcess, 'Clipboard compilation timed out')
     await retire()
-    chmodSync(binary, 0o755); renameSync(binary, join(output, 'clipboard-native.node'))
+    publishUserRaycastMacBinary(binary, join(output, 'clipboard-native.node'))
     copyFileSync(fileURLToPath(new URL('./user-raycast-clipboard-preparer.mjs', import.meta.url)), join(output, 'clipboard-preparer.mjs'))
   })
 }

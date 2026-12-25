@@ -18,6 +18,13 @@ export function userRaycastMacToolchain() {
   return toolchain
 }
 
+export function publishUserRaycastMacBinary(binary, destination) {
+  chmodSync(binary, 0o755)
+  // The linker can leave the Intel slice unsigned. Seal both before publishing.
+  execFileSync('/usr/bin/codesign', ['--force', '--sign', '-', '--timestamp=none', binary], { timeout: 30_000, stdio: 'pipe' })
+  renameSync(binary, destination)
+}
+
 // A failed observer must prevent publication. Let the compiler driver reap its
 // own workers before propagating that failure, even if the observer throws at
 // spawn. Compiler errors and the original deadline still trigger immediate cleanup.
@@ -71,9 +78,6 @@ export async function buildUserRaycastApplications(output, options = {}) {
     })
     await waitForMacCompiler(child, completed, options.onProcess, 'Application helper compilation timed out')
     await retire()
-    chmodSync(binary, 0o755)
-    // The linker can leave the Intel slice unsigned. Seal both before publishing.
-    execFileSync('/usr/bin/codesign', ['--force', '--sign', '-', '--timestamp=none', binary], { timeout: 30_000, stdio: 'pipe' })
-    renameSync(binary, join(output, 'applications-helper'))
+    publishUserRaycastMacBinary(binary, join(output, 'applications-helper'))
   })
 }

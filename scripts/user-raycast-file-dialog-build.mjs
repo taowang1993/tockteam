@@ -1,7 +1,7 @@
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, renameSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync } from 'node:fs'
 import { dirname, isAbsolute, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { userRaycastMacToolchain } from './user-raycast-applications-build.mjs'
+import { publishUserRaycastMacBinary, userRaycastMacToolchain } from './user-raycast-applications-build.mjs'
 import { spawnOwnedChild, watchTrackedChild, createOwnedChildCleanupGate } from './trusted-raycast-process.mjs'
 import { createUserRaycastOwnedTemporary } from './user-raycast-owned-temporary.mjs'
 
@@ -48,6 +48,6 @@ export async function buildUserRaycastMacFileDialog(output, options = {}) {
         new Promise((_, reject) => { timer = setTimeout(() => reject(Error('File Dialog compilation timed out')), 60_000) })])
     } finally { clearTimeout(timer) }
     await retire()
-    chmodSync(binary, 0o755); renameSync(binary, join(output, 'file-dialog-native.node'))
+    publishUserRaycastMacBinary(binary, join(output, 'file-dialog-native.node'))
   })
 }

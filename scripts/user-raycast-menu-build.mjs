@@ -1,9 +1,9 @@
 import { execFile } from 'node:child_process'
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, renameSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { dirname, isAbsolute, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
-import { userRaycastMacToolchain } from './user-raycast-applications-build.mjs'
+import { publishUserRaycastMacBinary, userRaycastMacToolchain } from './user-raycast-applications-build.mjs'
 
 const execFileAsync = promisify(execFile)
 // One cold clang++ invocation compiles both architectures and links the bundle.
@@ -28,6 +28,6 @@ export async function buildUserRaycastMacMenu(output) {
       shell: false, timeout: MAC_MENU_COMPILE_TIMEOUT_MS, maxBuffer: 1024 * 1024,
       env: { ...process.env, TMPDIR: temporary, CLANG_MODULE_CACHE_PATH: join(temporary, 'modules') },
     })
-    chmodSync(binary, 0o755); renameSync(binary, join(output, 'menu-native.node'))
+    publishUserRaycastMacBinary(binary, join(output, 'menu-native.node'))
   } finally { rmSync(temporary, { recursive: true, force: true }) }
 }
