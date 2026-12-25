@@ -1,0 +1,186 @@
+{
+  "before": "7cc6ff3cd46446ba10d15dc72c4fe092075c58c1",
+  "source": "23c54cc0e9d65c2e554779207e937b2de108efda",
+  "root": {
+    "tests": 7973,
+    "pass": 7925,
+    "skipped": 48,
+    "fail": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "covered": {
+    "groups": 37,
+    "clauses": 131,
+    "references": 510,
+    "links": 629,
+    "target": 250,
+    "root": 237,
+    "additional": 13,
+    "focusedPasses": 158
+  },
+  "shortcutTests": 253,
+  "tutorTests": 30,
+  "signed": {
+    "signing": "ad hoc",
+    "arch": "macOS arm64",
+    "helperBefore": {
+      "all": 1,
+      "arm64": 0,
+      "x86_64": 1
+    },
+    "helperAfter": {
+      "all": 0,
+      "arm64": 0,
+      "x86_64": 0
+    },
+    "unchangedArchiveEntries": 3895,
+    "screens": {
+      "warning": {
+        "sha256": "0a7f0d349a20caa2c0a185dad42cae316e41656155b432292ecbb51f94a0787f",
+        "size": [
+          1500,
+          950
+        ]
+      },
+      "01-retry": {
+        "sha256": "243749bb3718b6aaff6e355d46c0955080be91a287fb3324ad228e319eada19a",
+        "size": [
+          1500,
+          950
+        ]
+      },
+      "02-retry-review": {
+        "sha256": "36c7726a9865695ba62beb85e2d7235a4c96cac890facb8e9f7543a1f89bbd2e",
+        "size": [
+          3024,
+          1898
+        ]
+      },
+      "03-search": {
+        "sha256": "a5d8e576179fe5e0df1edd3c570bceddca3b9f4cf05971c5c4451e46fe939f2d",
+        "size": [
+          1500,
+          950
+        ]
+      },
+      "04-search-review": {
+        "sha256": "59f82d7a65dcd5eb46e43d4ea928c01635b50b6d0d16ebf318f4e696827bbed4",
+        "size": [
+          3024,
+          1898
+        ]
+      }
+    },
+    "events": [
+      "OBSERVER",
+      "REGISTERED",
+      "HIDDEN",
+      "CALLBACK",
+      "REQUESTED",
+      "RETURNED",
+      "NOTICE_FAILED",
+      "WARNING",
+      "BEGIN",
+      "VISIBLE",
+      "DISMISS",
+      "END",
+      "SETTLED"
+    ],
+    "attempts": 1,
+    "focusMs": 5522,
+    "samples": 35,
+    "searchReturned": true,
+    "staleErrorVisible": false,
+    "dispatchError": false,
+    "profileAndBuildRemoved": true,
+    "registeredCallback": true,
+    "humanInput": false,
+    "guardedAcceptance": false
+  },
+  "shutdown": {
+    "red": {
+      "attempts": 3,
+      "denied": 3,
+      "pollsPerAttempt": 2
+    },
+    "green": {
+      "attempts": 3,
+      "denied": 0,
+      "pollsPerAttempt": 1
+    }
+  },
+  "simulated": {
+    "nativeCases": {
+      "finder": 386,
+      "paste": 983
+    },
+    "selectionTests": 41,
+    "selectionRegressionsDetected": [
+      "error-disclosure",
+      "late-error",
+      "late-value",
+      "owner-reuse",
+      "slots",
+      "wrong-permission"
+    ],
+    "notificationCases": 18,
+    "nativeEffects": 0
+  },
+  "physical": {
+    "passed": [
+      "H09",
+      "H10",
+      "H11",
+      "H12",
+      "H14",
+      "H15"
+    ],
+    "pending": [
+      "H13",
+      "H16",
+      "H17"
+    ],
+    "skipped": [
+      "H08"
+    ]
+  },
+  "releaseApproved": false,
+  "records": "b0b1eaab60ce53b5d0b779e0829f4a2959c6e7fd",
+  "linuxPriorRun": 51709598308,
+  "ci": {
+    "run": 51787738950,
+    "jobs": [
+      160101892768,
+      160101893044,
+      160101893203,
+      160101893249,
+      160101893253,
+      160101893257
+    ]
+  },
+  "installation": {
+    "run": 51794059683,
+    "jobs": [
+      160121876483,
+      160121876821,
+      160121876919
+    ]
+  },
+  "reports": {
+    "macOS": "a8791613accef3d5d627c4d00b56c3822a00db7e1bf0ae19b6511baedbe29c25",
+    "Linux": "a7a7a2822b6048e0ffef52ab9811f3b22eaefe98a399a9ff2d8ebe51037af76d",
+    "Windows": "58ad8b1744cc059a8550c3a8c97e73a9a5b855a7f6c6e72046d69735370de213"
+  },
+  "recordValidation": {
+    "tests": {
+      "tests": 555,
+      "pass": 553,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 2
+    },
+    "files": 57,
+    "rejected": 10
+  }
+}
