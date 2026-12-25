@@ -14,14 +14,22 @@ const resolved = (source: string, display: string | null) => ({
 
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
+// Live Preview renders the images before the ready effect attaches their controls.
+function waitForBothImageWidths(container: HTMLElement) {
+  return waitFor(() => {
+    expect(container.querySelectorAll('img[src="data:image/png;base64,iVBORw0KGgo="]')).toHaveLength(2)
+    const controls = within(container).getAllByRole<HTMLInputElement>('spinbutton', { name: 'Image Width' })
+    expect(controls).toHaveLength(2)
+    return controls
+  }, { timeout: 10_000 })
+}
+
 it('resizes only one Host-resolved wikilink with a keyboard width control, retaining its neighbour and undo history', async () => {
   const token = '![[photo.png|320x200]]'
   const source = `Before\n\n${token} and ${token}\n\nAfter\n`
   const ref = { current: null as any }, onChange = vi.fn()
   const { container, unmount } = render(<LivePreviewEditor content={source} resolvedEmbeds={[resolved(token, '320x200'), resolved(token, '320x200')]} editorViewRef={ref} onMarkdownChange={onChange} />)
-  await waitFor(() => expect(container.querySelectorAll('img[src="data:image/png;base64,iVBORw0KGgo="]').length).toBe(2), { timeout: 10_000 })
-  const controls = await screen.findAllByRole('spinbutton', { name: 'Image Width' })
-  expect(controls).toHaveLength(2)
+  const controls = await waitForBothImageWidths(container)
   const actions = controls[0]!.closest('[aria-label="Image Actions"]')
   expect(actions?.className).toContain('flex')
   expect(actions?.previousElementSibling?.tagName).toBe('IMG')
@@ -42,8 +50,8 @@ it('resizes only one Host-resolved wikilink with a keyboard width control, retai
   expect(onChange.mock.lastCall![0]).toContain('![[photo.png|420]] and ![[photo.png|320x200]]')
   unmount()
   const reopened = render(<LivePreviewEditor content={saved} resolvedEmbeds={[resolved('![[photo.png|420]]', '420'), resolved(token, '320x200')]} onMarkdownChange={() => {}} />)
-  await waitFor(() => expect(reopened.container.querySelectorAll('img[src="data:image/png;base64,iVBORw0KGgo="]').length).toBe(2), { timeout: 10_000 })
-  expect((within(reopened.container).getAllByRole('spinbutton', { name: 'Image Width' })[0] as HTMLInputElement).value).toBe('420')
+  const widths = await waitForBothImageWidths(reopened.container)
+  expect(widths.map(input => input.value)).toEqual(['420', '320'])
 }, 20_000)
 
 it('cancels a pointer drag without writing and commits one width-only image edit on release', async () => {
