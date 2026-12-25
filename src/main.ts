@@ -5843,6 +5843,7 @@ function installIpc(): void {
     const cleanup = watchMainDispatch(event.sender, frame, lifetime, () => operationId)
     try {
       const dispatched = await desktopDispatchChannel.next(lifetime.signal, consumerId)
+      if (dispatched === 'stopped') return 'stopped'
       if (dispatched === undefined) return null
       operationId = dispatched.identity.operationId
       if (lifetime.signal.aborted || event.sender.isDestroyed() || event.senderFrame !== frame) {

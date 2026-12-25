@@ -87,7 +87,8 @@ export interface TockTutorDesktopCallerBridge {
   ): Promise<{ authorization: string }>
   cancelDispatch(): Promise<void>
   completeDispatch(request: TockTutorDesktopDispatchCompletionRequest): Promise<'handled' | 'stale' | 'unavailable'>
-  nextDispatch(): Promise<TockTutorDesktopDispatchEvent | null>
+  /** A null result can be retried during startup. A stopped runtime has retired this consumer. */
+  nextDispatch(): Promise<TockTutorDesktopDispatchEvent | 'stopped' | null>
 }
 
 export type LauncherSettingsOperationResult = Readonly<{ canceled?: boolean; ok: true }>

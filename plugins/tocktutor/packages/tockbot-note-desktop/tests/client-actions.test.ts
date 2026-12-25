@@ -411,6 +411,25 @@ test('keeps polling after Desktop is briefly unavailable during client startup',
   }])
 })
 
+test('a stopped Desktop runtime ends the pending poll without a retry or completion', async () => {
+  let polls = 0
+  await runDesktopDispatchLoop({
+    bridge: {
+      async authorize() { throw new Error('unexpected authorization') },
+      async cancelDispatch() { throw new Error('unexpected cancellation') },
+      async completeDispatch() { throw new Error('unexpected completion') },
+      async nextDispatch() {
+        if (++polls > 1) throw new Error('Desktop IPC sender is unavailable')
+        return 'stopped' as const
+      },
+    },
+    owner: () => undefined,
+    remote: { tocktutorDesktop: {} } as DesktopActionRemote,
+    unavailableRetryLimit: 20,
+  })
+  assert.equal(polls, 1)
+})
+
 test('stops polling when Desktop stays unavailable through the startup retry budget', async () => {
   let polls = 0
   await runDesktopDispatchLoop({

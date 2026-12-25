@@ -325,7 +325,7 @@ const bridge: DesktopBridge = Object.freeze({
       return await ipcRenderer.invoke('desktop:tocktutor-dispatch-complete', request) as 'handled' | 'stale' | 'unavailable'
     },
     nextDispatch: async () => {
-      return await ipcRenderer.invoke('desktop:tocktutor-dispatch-next') as TockTutorDesktopDispatchEvent | null
+      return await ipcRenderer.invoke('desktop:tocktutor-dispatch-next') as TockTutorDesktopDispatchEvent | 'stopped' | null
     },
   }),
   webClip: Object.freeze({

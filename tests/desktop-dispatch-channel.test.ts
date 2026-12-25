@@ -81,11 +81,32 @@ test('dispatch provider aborts an empty subscription poll without stranding work
   await native.stop()
 })
 
+test('a pending workbench poll distinguishes a stopped runtime from temporary unavailability', async t => {
+  const native = channel()
+  t.after(() => native.stop())
+  const consumer = new AbortController()
+  assert.equal(await native.next(consumer.signal), undefined)
+  await native.start()
+  const canceled = native.next(consumer.signal)
+  consumer.abort()
+  assert.equal(await canceled, undefined)
+
+  const pending = native.next(new AbortController().signal)
+  await native.stop()
+  assert.equal(await pending, 'stopped')
+  await native.start()
+  assert.equal(native.publishQuickAction('daily'), true)
+  const fresh = await native.next(new AbortController().signal)
+  assert.ok(fresh && fresh !== 'stopped')
+  assert.equal(fresh.kind, 'quick-action')
+})
+
 test('trusted-main dispatch consumer receives normalized work and completes exact delivery', async () => {
   const native = channel()
   await native.start()
   assert.equal(native.publishQuickAction('search'), true)
   const event = await native.next(new AbortController().signal)
+  assert.ok(event && event !== 'stopped')
   assert.equal(event?.kind, 'quick-action')
   assert.equal(event?.identity.vaultId, 'vault')
   assert.equal((await native.complete({

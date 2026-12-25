@@ -76,8 +76,11 @@ export class DesktopDispatchChannel {
     return this.owner?.publishProtocol(raw) ?? false
   }
 
-  async next(signal: AbortSignal, consumerId = 'trusted-main'): Promise<DesktopDispatchEvent | undefined> {
-    return await this.owner?.next(signal, consumerId)
+  async next(signal: AbortSignal, consumerId = 'trusted-main'): Promise<DesktopDispatchEvent | 'stopped' | undefined> {
+    // A poll belongs to the runtime that accepted it, even if another starts before it settles.
+    const lifetime = this.lifetime.signal
+    const event = await this.owner?.next(signal, consumerId)
+    return lifetime.aborted ? 'stopped' : event
   }
 
   async complete(

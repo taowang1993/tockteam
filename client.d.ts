@@ -53,7 +53,8 @@ export interface TockTutorDesktopCallerBridge {
   authorize(operation: DesktopCallerOperation, expectedVault?: Readonly<{ generation: number; id: string }>): Promise<{ authorization: string }>
   cancelDispatch(): Promise<void>
   completeDispatch(request: TockTutorDesktopDispatchCompletionRequest): Promise<'handled' | 'stale' | 'unavailable'>
-  nextDispatch(): Promise<TockTutorDesktopDispatchEvent | null>
+  /** A null result can be retried during startup. A stopped runtime has retired this consumer. */
+  nextDispatch(): Promise<TockTutorDesktopDispatchEvent | 'stopped' | null>
 }
 export declare const SETTINGS_ROUTE_PREFIX: '/settings'
 export declare const TOCKCODER_ROUTE_PREFIX: '/tockcoder'
