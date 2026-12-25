@@ -91,6 +91,10 @@ export function rootTestBatches(platform, arch, { coverage = false } = {}) {
     'user-raycast-command-owner-runtime.test.ts',
     'user-raycast-cross-command.test.ts',
     'user-raycast-durable-cache.test.ts',
+    // The file picker compiles a universal native bridge.
+    'user-raycast-file-picker-mac.test.ts',
+    // Each cold form restart checks that the previous process group retired.
+    'user-raycast-form-persistence.test.ts',
     'user-raycast-menu-build.test.ts',
     // Idle retirement checks a real process group before reopening the menu.
     'user-raycast-menu-idle-main.test.ts',
