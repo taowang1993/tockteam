@@ -246,12 +246,12 @@ hosted runs. Historical run [#35339263744](https://github.com/taowang1993/tockte
 checked `a6326d27` using Linux baseline `35337301769`. The historical
 Linux package rollback row was workflow-required.
 
-[Run #51499196902](https://github.com/taowang1993/tockteam/actions/runs/51499196902) verified
-version `0.1.14` at commit `65395fcd`. The [three installed reports](../../scripts/ueli/evidence/)
+[Run #51691665389](https://github.com/taowang1993/tockteam/actions/runs/51691665389) verified
+version `0.1.14` at commit `248e9b4c`. The [three installed reports](../../scripts/ueli/evidence/)
 cover all 27 required checks on macOS arm64 (12), Windows x64 (7) and Linux
 x64 (8). The Mac used an ad-hoc signature for internal testing. On Linux,
 the test induced a validation failure, reinstalled the Debian package from
-[run #51403837824](https://github.com/taowang1993/tockteam/actions/runs/51403837824)
+[run #51678921845](https://github.com/taowang1993/tockteam/actions/runs/51678921845)
 and verified the restored application and settings. Windows Control Panel was unavailable
 on the runner. The test verified the confirmation requirement without
 requesting administrator privileges. These reports do not prove signing,
