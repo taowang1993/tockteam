@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { test, type TestContext } from 'node:test'
+import { EventEmitter } from 'node:events'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -366,6 +367,38 @@ test('a hidden no-view failure requests owned visible feedback and never retries
   await tick(); assert.equal(f.starts.length, 1); assert.equal(f.historyWrites, 0)
 })
 
+test('a shortcut banner that fails after show() returns raises one warning and leaves Cancel focused', async t => {
+  const f = await fixture(t, { mode: 'no-view', failStart: true })
+  const notices: EventEmitter[] = [], warnings: string[] = []
+  f.context.Notification = class extends EventEmitter {
+    static isSupported() { return true }
+    show() { notices.push(this) }
+  }
+  f.context.nextController.retainForDialog = () => () => {}
+  f.context.showDesktopMessageBox = async (_window: unknown, options: { message: string }) => { warnings.push(options.message) }
+  f.context.notifyCommandShortcutFailure = evaluate('shortcut-failure', f.context)
+
+  await f.trigger()
+  assert.equal(notices.length, 1)
+  assert.equal(f.visible, false)
+  assert.deepEqual(warnings, [])
+  notices[0]!.emit('failed', {}, 'Private system error')
+  await tick()
+
+  assert.deepEqual(warnings, ['Command Could Not Run'])
+  assert.equal(f.visible, true)
+  const dialog = f.document.querySelector<HTMLDialogElement>('[data-launcher-command-shortcut]')!
+  assert.ok(dialog.open)
+  const cancel = dialog.querySelector<HTMLButtonElement>('[data-command-shortcut-cancel]')!
+  assert.ok(f.document.activeElement === cancel)
+  cancel.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+  await tick()
+  assert.equal(dialog.open, false)
+  assert.equal(f.document.activeElement?.id, 'launcher-search')
+  assert.equal(f.starts.length, 1)
+  assert.equal(f.historyWrites, 0)
+})
+
 test('a failed hidden shortcut returns focus to Cancel after its warning and a later launcher refocus', async t => {
   const f = await fixture(t, { mode: 'no-view', failStart: true })
   const warning = Promise.withResolvers<void>()
@@ -413,10 +446,18 @@ test('a failed hidden shortcut returns focus to Cancel after its warning and a l
   assert.equal(headings.length, 1)
 })
 
-test('an unavailable warning releases the launcher and leaves a failed shortcut cancelable', async t => {
+for (const failure of ['probe', 'delivery'] as const) test(`an unavailable warning after notification ${failure} failure leaves a shortcut cancelable`, async t => {
   const f = await fixture(t, { mode: 'no-view', failStart: true })
-  const calls: string[] = []
-  f.context.Notification = { isSupported() { calls.push('probe'); throw Error('notification unavailable') } }
+  const calls: string[] = [], logs: string[] = []
+  f.context.appendLog = (_stream: string, message: string) => { logs.push(message) }
+  f.context.Notification = class extends EventEmitter {
+    static isSupported() {
+      calls.push('probe')
+      if (failure === 'probe') throw Error('notification unavailable')
+      return true
+    }
+    show() { setImmediate(() => this.emit('failed', {}, 'private delivery failure')) }
+  }
   f.context.nextController.retainForDialog = () => {
     calls.push('retain')
     return () => { calls.push('release') }
@@ -431,6 +472,7 @@ test('an unavailable warning releases the launcher and leaves a failed shortcut 
   const dialog = f.document.querySelector<HTMLDialogElement>('[data-launcher-command-shortcut]')!
   const cancel = dialog.querySelector<HTMLButtonElement>('[data-command-shortcut-cancel]')!
   assert.deepEqual(calls, ['probe', 'retain', 'warning', 'release'])
+  assert.deepEqual(logs, ['Command shortcut failure could not be shown.'])
   assert.equal(f.visible, true)
   assert.equal(dialog.open, true)
   assert.equal(f.document.activeElement, cancel)

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { EventEmitter } from 'node:events'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
@@ -224,10 +225,10 @@ test('a hidden shortcut failure uses generic owned feedback, with an owned dialo
   for (const route of ['notification', 'unsupported', 'notification-failed'] as const) {
     const f = ownerContext(), notices: unknown[] = [], dialogs: unknown[] = [], owner = { role: 'launcher', webContentsId: 81 }
     const context = { ...f.context, trustedRaycastDenyEffectsProofEnabled: false, launcherProofMode: { installedFirstUse: false },
-      actions: { currentResultSet: () => 'launcher-results:1' }, Notification: class {
+      actions: { currentResultSet: () => 'launcher-results:1' }, Notification: class extends EventEmitter {
         static isSupported() { return route !== 'unsupported' }
         readonly options: unknown
-        constructor(options: unknown) { this.options = options }
+        constructor(options: unknown) { super(); this.options = options }
         show() {
           notices.push(structuredClone(this.options))
           if (route === 'notification-failed') throw Error('inert notification failure')
@@ -241,6 +242,32 @@ test('a hidden shortcut failure uses generic owned feedback, with an owned dialo
     assert.deepEqual(dialogs, route === 'notification' ? [] : [{ title, message: title, detail: body, type: 'warning', buttons: ['OK'] }])
     assert.equal(f.window.isVisible(), route !== 'notification')
     assert.deepEqual(f.calls, route === 'notification' ? [] : ['show', 'retain', 'release'])
+  }
+})
+
+test('a late banner failure cannot interrupt a new command or a launcher that already received feedback', async () => {
+  for (const change of ['show', 'close', 'visible', 'result', 'reload', 'quit'] as const) {
+    const f = ownerContext(), owner = { role: 'launcher', webContentsId: 81 }
+    let resultSetId = 'launcher-results:1'
+    const banners: EventEmitter[] = []
+    const context = { ...f.context, trustedRaycastDenyEffectsProofEnabled: false, launcherProofMode: { installedFirstUse: false },
+      actions: { currentResultSet: () => resultSetId }, Notification: class extends EventEmitter {
+        static isSupported() { return true }
+        show() { banners.push(this) }
+      },
+      nextController: { ...f.context.nextController, retainForDialog: () => () => {} },
+      showDesktopMessageBox: async () => { f.calls.push('warning') } }
+    await binding('shortcut-failure', context)({ owner, resultSetId })
+    assert.equal(banners.length, 1)
+    if (change === 'show' || change === 'close') banners[0]!.emit(change)
+    if (change === 'visible') await context.nextController.show(() => true, { focusSearch: false })
+    if (change === 'result') resultSetId = 'launcher-results:2'
+    if (change === 'reload') context.launcherOwnerGeneration++
+    if (change === 'quit') context.quitting = true
+
+    banners[0]!.emit('failed', {}, 'Private system error')
+    await new Promise<void>(resolve => setImmediate(resolve))
+    assert.deepEqual(f.calls, change === 'visible' ? ['show'] : [], change)
   }
 })
 

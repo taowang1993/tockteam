@@ -3687,14 +3687,32 @@ function initializeLauncher(): void {
       && launcherWindowRegistry.roleOf(window as unknown as LauncherRegistryWindow) === 'launcher'
     if (!current()) return
     const title = 'Command Could Not Run', body = 'Review the extension in TockLauncher, then try the shortcut again.'
+    let pending = true
+    const settle = () => { pending = false }
+    const showWarning = async () => {
+      if (!pending) return
+      settle()
+      if (!current() || window.isVisible()) return
+      await nextController.show(current, { focusSearch: false })
+      if (!current() || !window.isVisible()) return
+      const release = nextController.retainForDialog(record.owner.webContentsId)
+      try { if (current()) await showDesktopMessageBox(window, { title, message: title, detail: body, type: 'warning', buttons: ['OK'] }) }
+      finally { release() }
+    }
     try {
-      if (Notification.isSupported()) { new Notification({ title, body, silent: true }).show(); return }
+      if (Notification.isSupported()) {
+        const notice = new Notification({ title, body, silent: true })
+        // Only the first delivery outcome counts, even when Electron reports it after show() returns.
+        notice.once('show', settle)
+        notice.once('close', settle)
+        notice.once('failed', () => {
+          void showWarning().catch(() => appendLog('desktop', 'Command shortcut failure could not be shown.'))
+        })
+        notice.show()
+        return
+      }
     } catch { /* An unavailable notification falls back to this exact owned launcher. */ }
-    await nextController.show(current, { focusSearch: false })
-    if (!current() || !window.isVisible()) return
-    const release = nextController.retainForDialog(record.owner.webContentsId)
-    try { if (current()) await showDesktopMessageBox(window, { title, message: title, detail: body, type: 'warning', buttons: ['OK'] }) }
-    finally { release() }
+    await showWarning()
   }
   launcherCoreFlush = async () => {
     launcherResultImages?.close()
