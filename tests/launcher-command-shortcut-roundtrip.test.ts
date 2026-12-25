@@ -355,6 +355,40 @@ test('failed starts require pressing the shortcut again instead of replaying the
   assert.equal(f.starts.length, 2)
 })
 
+for (const outcome of ['success', 'failure', 'superseded failure'] as const) {
+  test(`closing a no-view shortcut discards only its own failure feedback (${outcome})`, async t => {
+    const f = await fixture(t, { mode: 'no-view' })
+    const dialog = f.document.querySelector<HTMLDialogElement>('[data-launcher-command-shortcut]')!
+    const feedback = () => f.document.querySelector('[data-user-raycast-feedback]')
+    const session = { extensionId: 'fixture', sessionId: 'shortcut', revision: 0 }
+    f.setStartHook(async () => {
+      const frame = f.messages.at(-1)
+      assert.equal(frame?.type, 'open')
+      f.emitSdk({ type: 'launching', ...session, mode: 'no-view', launch: frame.info.launch })
+      if (outcome === 'success') return
+      f.emitSdk({ type: 'error', ...session, message: 'Extension exited' })
+      throw new Error('Extension exited')
+    })
+    await f.trigger()
+    assert.equal(f.starts.length, 1)
+    assert.equal(dialog.open, outcome !== 'success')
+    if (outcome === 'success') {
+      assert.ok(feedback(), 'the running command can still display feedback')
+      return
+    }
+    assert.match(feedback()?.textContent ?? '', /Extension exited/u)
+    if (outcome === 'superseded failure') {
+      f.emitSdk({ type: 'launching', extensionId: 'other', sessionId: 'newer', revision: 0, mode: 'no-view', launch: { digest: 'e'.repeat(64), command: 'other', title: 'Other Command', arguments: [] } })
+    }
+    const beforeCancel = feedback()
+    assert.ok(beforeCancel)
+    dialog.querySelector<HTMLButtonElement>('[data-command-shortcut-cancel]')!.click()
+    await tick()
+    assert.equal(dialog.open, false)
+    assert.equal(feedback(), outcome === 'failure' ? null : beforeCancel)
+  })
+}
+
 test('a hidden no-view failure requests owned visible feedback and never retries automatically', async t => {
   const f = await fixture(t, { mode: 'no-view', buffered: true, failStart: true })
   assert.equal(f.visible, false, 'the successful no-view presentation policy still avoids showing a window')

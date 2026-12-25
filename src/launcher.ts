@@ -316,10 +316,12 @@ async function bootstrap(): Promise<void> {
   let installedInvocationView: ReturnType<typeof createUserRaycastView> | undefined
   let installedInvocationSession: string | undefined
   let userFeedback: ReturnType<typeof createUserRaycastView> | undefined
+  let userFeedbackShortcutActionId: string | undefined
   const clearUserFeedback = (): void => {
     userFeedback?.dispose()
     userFeedback?.element.remove()
     userFeedback = undefined
+    userFeedbackShortcutActionId = undefined
   }
   const currentInstalledInvocationView = (): ReturnType<typeof createUserRaycastView> | undefined => userView && userView === installedInvocationView ? userView : undefined
   let cancellationPending = false
@@ -523,6 +525,7 @@ async function bootstrap(): Promise<void> {
   const closeCommandShortcut = (notify: boolean): Promise<void> => {
     const frame = commandShortcut
     if (!frame) return Promise.resolve()
+    if (shortcutUnavailable && userFeedbackShortcutActionId === frame.item.defaultAction.actionId) clearUserFeedback()
     commandShortcut = undefined; commandShortcutEpoch++; shortcutAutomaticAction = ''; shortcutUnavailable = false
     revision++; pendingImageSearchRevision = 0; pendingResultImagePatches.clear()
     if (shortcutDialog.open) shortcutDialog.close()
@@ -698,6 +701,10 @@ async function bootstrap(): Promise<void> {
           if (userFeedback === feedback) clearUserFeedback()
         }, { presentation: 'feedback' })
         userFeedback = feedback
+        if (invokingInstalledCommand && commandShortcut && message.launch?.digest === commandShortcut.info.launch.digest
+          && message.launch.command === commandShortcut.info.launch.command) {
+          userFeedbackShortcutActionId = commandShortcut.item.defaultAction.actionId
+        }
         footer.before(feedback.element); feedback.update(message)
         userHudOwner = { extensionId: message.extensionId, sessionId: message.sessionId, revision: 0, suspended: false, popped: true }
         installedInvocationSession = message.sessionId
