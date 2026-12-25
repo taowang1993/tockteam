@@ -79,8 +79,10 @@ export function rootTestFiles(platform, arch) {
 export function rootTestBatches(platform, arch, { coverage = false } = {}) {
   const files = rootTestFiles(platform, arch)
   if (platform !== 'darwin') return [{ concurrency: 4, files }]
+  // Three concurrent suites can starve process-group checks on Intel Mac runners.
+  const concurrency = arch === 'x64' ? 2 : 3
   // Node truncates the LCOV destination each time a test process starts.
-  if (coverage) return [{ concurrency: 3, files }]
+  if (coverage) return [{ concurrency, files }]
   // Keep unrelated compilers off the CPU during the real CPU-limit probe
   // and the single-commit SQLite interruption. The menu bridge also builds
   // both Mac architectures under a single compiler deadline. Measure the
@@ -104,7 +106,7 @@ export function rootTestBatches(platform, arch, { coverage = false } = {}) {
   ])
   return [
     { concurrency: 1, files: files.filter(file => isolated.has(file)) },
-    { concurrency: 3, files: files.filter(file => !isolated.has(file)) },
+    { concurrency, files: files.filter(file => !isolated.has(file)) },
   ]
 }
 

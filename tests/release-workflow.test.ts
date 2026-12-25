@@ -140,11 +140,15 @@ test('every root test has a CI host, including native Cache and the staged Graph
 test('Mac CPU, native compiler and SQLite recovery probes run alone without dropping or duplicating tests', async () => {
   // @ts-expect-error The CI runner is a standalone Node script.
   const { rootTestFiles, rootTestBatches } = await import('../scripts/ci-root-tests.mjs')
-  for (const [platform, arch] of [['darwin', 'arm64'], ['darwin', 'x64'], ['win32', 'x64'], ['linux', 'x64']] as const) {
+  for (const [platform, arch, concurrency] of [
+    ['darwin', 'arm64', 3], ['darwin', 'x64', 2], ['win32', 'x64', 4], ['linux', 'x64', 4],
+  ] as const) {
     const batches: { concurrency: number; files: string[] }[] = rootTestBatches(platform, arch)
     assert.deepEqual(batches.flatMap(batch => batch.files).sort(), rootTestFiles(platform, arch))
+    assert.equal(Math.max(...batches.map(batch => batch.concurrency)), concurrency)
     const coverage = rootTestBatches(platform, arch, { coverage: true })
     assert.equal(coverage.length, 1, 'A second Node process would overwrite the first coverage report')
+    assert.equal(coverage[0].concurrency, concurrency)
     assert.deepEqual(coverage[0].files, rootTestFiles(platform, arch))
     if (platform !== 'darwin') {
       assert.equal(batches.length, 1)
