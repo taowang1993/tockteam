@@ -15704,6 +15704,7 @@ async function runDesktopDispatchLoop(options) {
   let unavailablePolls = 0;
   while (active() && !options.signal?.aborted) {
     const event = await options.bridge.nextDispatch();
+    if (event === "stopped") return;
     if (event === null) {
       const retryLimit = options.unavailableRetryLimit ?? 0;
       if (!active() || options.signal?.aborted || unavailablePolls >= retryLimit) return;

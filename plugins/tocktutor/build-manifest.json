@@ -139,15 +139,15 @@
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client-actions.d.ts.map",
-      "sha256": "2f684b3ea9621b77b6264f9f182b6556ee3a726483825f759caa439ea4db1e34"
+      "sha256": "2451e6580dc2bd3cc1f263be72054fa22d6ed95f4f2deaf19749dd923a9d0649"
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client-actions.js",
-      "sha256": "3d086c6ba1a36a6c5427b53c2c70e97c21ff192e4b831473c2a0d067743e68fd"
+      "sha256": "ff61827b0a9482691350a140022c418feaa8b62a20a39430edcdb367a29f19b9"
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client-actions.js.map",
-      "sha256": "78a9d833610da22f72b8e39dc146958bf63d04a9f274196d8e9352e9c172f2e4"
+      "sha256": "bbe35352696b3384646433947bffe70528443c08412b97d9147ddf0d2eaf545a"
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client-api.d.ts",
@@ -175,11 +175,11 @@
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client.js",
-      "sha256": "44527f3822c7e9d6322da70a75150798c9667f0680a2de6d9f6f14f6793032e0"
+      "sha256": "cf1e2f3a82da3a25eedaaa545c882502b22f479c0ca22f641869725fd15e9040"
     },
     {
       "path": "packages/tockbot-note-desktop/dist/client.js.map",
-      "sha256": "d7bcaa0e40c0f777d0478d8e0e19ca2bc83d34bab57eaa9eb1f0a3fe9197f51c"
+      "sha256": "e820ec0f105c57e4fe1367fc01daad1e0b6e443776346a9ca3e5ed8732156f5e"
     },
     {
       "path": "packages/tockbot-note-desktop/dist/guard.d.ts",
@@ -279,7 +279,7 @@
     },
     {
       "path": "packages/tockbot-note-desktop/src/client-actions.tsx",
-      "sha256": "474325988855d824369caa899d57e379d182261b10ceaee51be36b224257f68a"
+      "sha256": "a1c906691320228a1ae0521d1fd6f6ccbae0923f8224f2cfeeabae887dc90fe9"
     },
     {
       "path": "packages/tockbot-note-desktop/src/client-api.ts",
