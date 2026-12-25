@@ -32,11 +32,22 @@ async function fixture(t: any, code: string) {
   let listener: any
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onError: (_owner, error) => errors.push(error.message), copyText: async () => { throw Error('Native effects prohibited') }, onMessage: (_owner, message) => { rememberChild(); listener?.(message) } })
   const rememberChild = () => { const pid = manager.childPid; if (pid) { groups.add(pid); retirements.set(pid, processes.capture(pid)) } }
-  const bridge = { userRaycastState: async () => ({ enabled: true, installed: true, digest: candidate.digest }), userRaycastOpen: () => { const opening = manager.start(owner); rememberChild(); return opening }, userRaycastClose: () => manager.close(), userRaycastEvent: (event: any) => { requests.push(event); return manager.send(owner, event) }, onUserRaycastView: (callback: any) => { listener = callback; return () => { listener = undefined } } }
+  let opening: Promise<void> | undefined
+  const start = () => {
+    opening = manager.start(owner)
+    rememberChild()
+    return opening
+  }
+  const bridge = { userRaycastState: async () => ({ enabled: true, installed: true, digest: candidate.digest }), userRaycastOpen: start, userRaycastClose: () => manager.close(), userRaycastEvent: (event: any) => { requests.push(event); return manager.send(owner, event) }, onUserRaycastView: (callback: any) => { listener = callback; return () => { listener = undefined } } }
   const view = createUserRaycastView(document, bridge as any, () => {}); document.body.append(view.element)
   t.after(async () => { await manager.close(); view.dispose(); dom.window.close(); for (const pid of groups) { const child = retirements.get(pid); assert.ok(child); child.assertRetired({ group: true }) } rmSync(root, { recursive: true, force: true }); console.log('Stopped presentation public groups: ' + [...groups].join(',')) })
   await wait(() => Boolean(document.querySelector('[data-user-raycast-action="open"]')))
-  const open = () => document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click()
+  const open = () => {
+    const previous = opening
+    document.querySelector<HTMLButtonElement>('[data-user-raycast-action="open"]')!.click()
+    assert.ok(opening && opening !== previous, 'Open Command must start a new presentation session')
+    return opening
+  }
   const action = (title: string) => { const control = Array.from(document.querySelectorAll<HTMLButtonElement>('form button')).find(button => (button.getAttribute('aria-label') ?? button.textContent) === title); assert.ok(control); control.click() }
   return { document, dom, errors, requests, manager, open, action }
 }
@@ -45,7 +56,7 @@ const prefix = `const React=require('react'),{Form,FormSeparator,ActionPanel,Act
 
 test('public descriptions and both separator names render in Form order without becoming submitted or saved fields', async t => {
   const f = await fixture(t, prefix + `module.exports.default=()=>{const [text,setText]=React.useState('Plain <button onclick="bad()">text</button>\\n**Not Markdown**'),[answer,setAnswer]=React.useState('');if(FormSeparator!==Form.Separator)throw Error('Legacy separator differs');return React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Save Fake Fields',onSubmit:values=>{setAnswer(JSON.stringify(values))}}))},React.createElement(Form.Description,{title:'Overview',text}),React.createElement(Form.TextField,{id:'name',title:'Name',defaultValue:'First',storeValue:true,onChange:value=>setText('Edited '+value)}),React.createElement(Form.Separator),React.createElement(React.Fragment,null,React.createElement(Form.Description,{text:'Choose a fake notification.'}),React.createElement(Form.Checkbox,{id:'enabled',title:'Notifications',label:'Enable Notifications',defaultValue:false,storeValue:true})),React.createElement(FormSeparator),React.createElement(Form.Description,{title:'Result',text:answer}),React.createElement(Form.Description,{text:''}))};`)
-  f.open(); await wait(() => Boolean(f.document.querySelector('input[aria-label="Name"]')))
+  await f.open(); await wait(() => Boolean(f.document.querySelector('input[aria-label="Name"]')))
   const form = f.document.querySelector('form')!, name = f.document.querySelector<HTMLInputElement>('input[aria-label="Name"]')!
   const order = Array.from(form.firstElementChild!.children).map(row => row.tagName === 'HR' ? 'Separator' : row.textContent)
   assert.deepEqual(order, ['OverviewPlain <button onclick="bad()">text</button>\n**Not Markdown**', 'Name', 'Separator', 'Choose a fake notification.', 'NotificationsEnable Notifications', 'Separator', 'Result', ''])
@@ -56,7 +67,7 @@ test('public descriptions and both separator names render in Form order without 
   assert.equal(f.document.querySelector('input[aria-label="Name"]'), name); assert.equal(f.document.activeElement, name); assert.equal(name.selectionStart, 3)
   const answer = () => Array.from(f.document.querySelectorAll('form p')).find(paragraph => paragraph.textContent?.startsWith('{'))?.textContent
   f.action('Save Fake Fields'); await wait(() => Boolean(answer())); assert.deepEqual(JSON.parse(answer()!), { name: 'Edited', enabled: false })
-  await f.manager.close(); f.open(); await wait(() => Boolean(f.document.querySelector('input[aria-label="Name"]')))
+  await f.manager.close(); await f.open(); await wait(() => Boolean(f.document.querySelector('input[aria-label="Name"]')))
   assert.equal(f.document.querySelector<HTMLInputElement>('input[aria-label="Name"]')!.value, 'Edited')
   assert.equal(f.document.querySelector<HTMLInputElement>('input[aria-label="Enable Notifications"]')!.checked, false)
   f.action('Save Fake Fields'); await wait(() => Boolean(answer())); assert.deepEqual(JSON.parse(answer()!), { name: 'Edited', enabled: false })
@@ -66,7 +77,7 @@ test('public descriptions and both separator names render in Form order without 
 
 test('a presentation-only Form submits no values and changes cannot replace another Form\'s focused field', async t => {
   const f = await fixture(t, prefix + `module.exports.default=()=>{const [answer,setAnswer]=React.useState('Ready');return React.createElement(React.Fragment,null,React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Submit Empty Form',onSubmit:values=>setAnswer(JSON.stringify(values))}))},React.createElement(Form.Description,{title:'Overview',text:answer}),React.createElement(Form.Separator)),React.createElement(Form,{actions:React.createElement(ActionPanel,null,React.createElement(Action.SubmitForm,{title:'Submit Second Form',onSubmit:values=>setAnswer(JSON.stringify(values))}))},React.createElement(Form.TextField,{id:'Overview',title:'Second Name',defaultValue:'Second',onChange:()=>setAnswer('Updated')})))};`)
-  f.open(); await wait(() => Boolean(f.document.querySelector('input[aria-label="Second Name"]')))
+  await f.open(); await wait(() => Boolean(f.document.querySelector('input[aria-label="Second Name"]')))
   assert.equal(f.document.querySelectorAll('form').length, 2)
   f.action('Submit Empty Form'); await wait(() => f.document.querySelector('form')!.textContent!.includes('{}'))
   // The response can render before the action outcome re-enables both forms.
@@ -81,7 +92,7 @@ test('a presentation-only Form submits no values and changes cannot replace anot
 
 test('bounded plain descriptions accept the existing text ceiling without exposing controls or executing extra props', async t => {
   const f = await fixture(t, prefix + `module.exports.default=()=>React.createElement(Form,null,React.createElement(Form.Description,{title:'Bounded',text:'A'.repeat(16384),id:'fake',onChange:()=>{throw Error('Must not run')},onAction:()=>{throw Error('Must not run')}}),React.createElement(Form.Separator,{id:'fake',text:'Ignored',onAction:()=>{throw Error('Must not run')}}));`)
-  f.open(); await wait(() => f.errors.length > 0 || Boolean(f.document.querySelector('form p')))
+  await f.open(); await wait(() => f.errors.length > 0 || Boolean(f.document.querySelector('form p')))
   assert.deepEqual(f.errors, [], 'A valid bounded description must reach the Form')
   assert.equal(f.document.querySelector('form p')!.textContent!.length, 16384)
   assert.equal(f.document.querySelectorAll('form input, form textarea, form select, form button').length, 0)
@@ -105,7 +116,8 @@ test('invalid public descriptions and counterfeit presentation handles fail clos
   ] as const
   for (const [label, element, error] of cases) await t.test(label, async child => {
     const f = await fixture(child, prefix + `module.exports.default=()=>React.createElement(Form,null,${element});`)
-    f.open(); await wait(() => f.errors.length > 0); assert.match(f.errors[0]!, error)
+    await assert.rejects(f.open(), error)
+    await wait(() => f.errors.length > 0); assert.match(f.errors[0]!, error)
     assert.equal(f.document.querySelector('form'), null); assert.equal(f.requests.length, 0)
   })
 })
