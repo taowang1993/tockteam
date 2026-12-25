@@ -86,9 +86,10 @@ async function evaluate(name, imports, globals = {}) {
       for (const [key, value] of Object.entries(exports)) this.setExport(key, value)
     }, { context, identifier: `fake:${specifier}` }))
   }
-  const childProcessModule = new SyntheticModule(['spawn', 'execFile'], function() {
+  const childProcessModule = new SyntheticModule(['spawn', 'execFile', 'execFileSync'], function() {
     this.setExport('spawn', spawn)
     this.setExport('execFile', spawned.execFile)
+    this.setExport('execFileSync', spawned.execFileSync)
   }, { context, identifier: 'fake:node:child_process' })
   const helperModule = new SourceTextModule(helperSource, {
     context, identifier: helperIdentifier,
@@ -188,8 +189,10 @@ function fakeSpawn({ code = 1, finish = true, timeline = [] } = {}) {
     queueMicrotask(() => { done(null, text, ''); query.finish(0) })
     return query
   }
+  const syncCalls = []
+  const execFileSync = (file, args) => { syncCalls.push({ file, args }) }
   const spawnedState = { psFailure: false }
-  return { spawn, execFile, calls, children, signalCalls, rows, psCalls, state: spawnedState }
+  return { spawn, execFile, execFileSync, syncCalls, calls, children, signalCalls, rows, psCalls, state: spawnedState }
 }
 
 const fakePath = {
@@ -274,6 +277,7 @@ for (const [label, moduleName, buildName, imports] of [
     assert.equal(f.fs.roots.length, 2)
     assert.equal(f.fs.removed.length, 2)
     assert.equal(f.spawned.calls.length, 2)
+    assert.deepEqual(f.spawned.syncCalls, [], 'failed compilations must never reach code signing')
     assert.deepEqual(f.processSignals, [], 'the fake process helper must not signal numeric PIDs for a naturally closed compiler')
   })
 }
