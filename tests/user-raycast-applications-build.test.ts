@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import type { ChildProcess } from 'node:child_process'
+import { type ChildProcess, execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -97,6 +97,7 @@ test('the universal applications helper build owns compiler cleanup and rejects 
     }
     allProcessesRetired = [...compilerChildren, ...helperChildren].every(child => Boolean(child.pid) && hasOwnedChildRetired(child, { group: true }))
     assert.equal(allProcessesRetired, true)
+    execFileSync('/usr/bin/codesign', ['--verify', '--strict', '--all-architectures', join(root, 'applications-helper')])
   } finally {
     const knownChildren = [...compilerChildren, ...helperChildren]
     const safeToRemove = allProcessesRetired && compilerChildren.length === 2 && helperChildren.length === 8 && knownChildren.every(child => Boolean(child?.pid) && hasOwnedChildRetired(child, { group: true }))

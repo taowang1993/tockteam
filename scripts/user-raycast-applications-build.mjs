@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { accessSync, chmodSync, constants, existsSync, mkdirSync, mkdtempSync, renameSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -71,6 +72,8 @@ export async function buildUserRaycastApplications(output, options = {}) {
     await waitForMacCompiler(child, completed, options.onProcess, 'Application helper compilation timed out')
     await retire()
     chmodSync(binary, 0o755)
+    // The linker can leave the Intel slice unsigned. Seal both before publishing.
+    execFileSync('/usr/bin/codesign', ['--force', '--sign', '-', '--timestamp=none', binary], { timeout: 30_000, stdio: 'pipe' })
     renameSync(binary, join(output, 'applications-helper'))
   })
 }
