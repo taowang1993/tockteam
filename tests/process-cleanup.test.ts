@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
-import { spawn, type ChildProcess } from 'node:child_process'
+import { execFile, spawn, type ChildProcess } from 'node:child_process'
 import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { EventEmitter } from 'node:events'
+import { join, win32 } from 'node:path'
 import { test } from 'node:test'
+import { promisify } from 'node:util'
 import { runInNewContext } from 'node:vm'
 // @ts-expect-error The executable ownership helper is covered at its JavaScript seam.
 import { hasOwnedChildRetired, stopOwnedChild, trackOwnedChild } from '../scripts/trusted-raycast-process.mjs'
@@ -70,6 +72,93 @@ function cleanupForChild(child: ChildProcess): typeof stopChildProcess {
     delay: (milliseconds: number) => new Promise<void>(resolve => { setTimeout(resolve, milliseconds) }),
   })
 }
+
+// Exercise the Windows shutdown path without sending a host signal, even on Windows.
+type WinProcess = { ProcessId: number; ParentProcessId: number; Created?: string }
+const root = { ProcessId: 10, ParentProcessId: 1, Created: '134111111111111110' }
+const helper = { ProcessId: 11, ParentProcessId: 10, Created: '134111111111111120' }
+
+function windowsShutdown(after: WinProcess[] | null, exit: 'prior' | 'graceful' | 'forced' = 'forced') {
+  const signals: string[] = []
+  let snapshots = 0
+  const child = Object.assign(new EventEmitter(), { pid: root.ProcessId, exitCode: exit === 'prior' ? 0 : null, signalCode: null })
+  const source = cleanupSource.slice(cleanupSource.indexOf('function delay(')).replaceAll('export ', '')
+  const stop = runInNewContext(source + '\nstopChildProcess', {
+    process: { platform: 'win32', env: { SystemRoot: 'C:\\Windows' } },
+    join: win32.join, isAbsolute: win32.isAbsolute,
+    setTimeout(callback: () => void) { queueMicrotask(callback); return { unref() {} } },
+    execFileAsync: async (file: string, args: string[]) => {
+      if (file.endsWith('powershell.exe')) {
+        snapshots++
+        return { stdout: JSON.stringify(snapshots === 1 ? [root, helper] : after) }
+      }
+      if (file.endsWith('taskkill.exe')) {
+        signals.push(args.join(' '))
+        if (exit === 'graceful' || args.includes('/F')) {
+          child.exitCode = 0
+          child.emit('close')
+        }
+        return { stdout: '' }
+      }
+      assert.ok(file.endsWith('tasklist.exe'))
+      if (after === null) return { stdout: '' }
+      return { stdout: [...after, { ProcessId: 99 }].map(row => '"app.exe","' + row.ProcessId + '","Console","1","30 K"').join('\r\n') }
+    },
+  }) as (owner: typeof child) => Promise<void>
+  return { signals, stop: () => stop(child) }
+}
+
+test('Windows cleanup keeps checking descendants without targeting a closed root PID', async () => {
+  const prior = windowsShutdown([], 'prior')
+  await prior.stop()
+  assert.deepEqual(prior.signals, [])
+  const graceful = windowsShutdown([], 'graceful')
+  await graceful.stop()
+  assert.deepEqual(graceful.signals, ['/PID 10 /T'])
+  const stuck = windowsShutdown([helper], 'prior')
+  await assert.rejects(stuck.stop(), /process tree for 10 did not stop/)
+  assert.deepEqual(stuck.signals, [])
+})
+
+test('Windows cleanup distinguishes a reused PID by creation time, even for the same image', async () => {
+  const replacement = { ...helper, ParentProcessId: 99, Created: '134111111111111130' }
+  const check = windowsShutdown([replacement])
+  await check.stop()
+  assert.deepEqual(check.signals, ['/PID 10 /T', '/PID 10 /T /F'])
+})
+
+test('Windows cleanup refuses a live, unverified or still related process after shutdown', async () => {
+  const replacement = { ...helper, ParentProcessId: 99, Created: '134111111111111130' }
+  for (const rows of [
+    [helper],
+    [{ ...replacement, Created: helper.Created }],
+    [{ ...replacement, Created: root.Created }],
+    [{ ...replacement, Created: 'unknown' }],
+    [{ ProcessId: 11, ParentProcessId: 99 }],
+    [{ ...replacement, ParentProcessId: root.ProcessId }],
+    [replacement, root],
+    [replacement, { ProcessId: 99, ParentProcessId: root.ProcessId }],
+    [replacement, { ProcessId: 99, ParentProcessId: 99 }],
+    [replacement, replacement],
+  ]) {
+    const check = windowsShutdown(rows)
+    await assert.rejects(check.stop(), /process tree for 10 did not stop/)
+    assert.deepEqual(check.signals, ['/PID 10 /T', '/PID 10 /T /F'])
+  }
+})
+
+test('Windows cleanup cannot certify absence from an empty task list', async () => {
+  await assert.rejects(windowsShutdown(null).stop(), /unable to inspect Windows process list/)
+})
+
+if (process.platform === 'win32') test('Windows reports the creation time of this test process losslessly', async () => {
+  const source = cleanupSource.slice(cleanupSource.indexOf('function trustedWindowsTool('), cleanupSource.indexOf('async function signalProcessTree('))
+  const inspect = runInNewContext(source.replaceAll('export ', '') + '\nreadWindowsSnapshot', {
+    process, join, isAbsolute: win32.isAbsolute, execFileAsync: promisify(execFile),
+  }) as () => Promise<ReturnType<typeof parseWindowsProcessSnapshot>>
+  const rows = await inspect()
+  assert.match(rows.find(row => row.pid === process.pid)?.created ?? '', /^[1-9][0-9]{16,18}$/u)
+})
 
 test('child cleanup handles prior signals and escalates ignored termination', async () => {
   const signalled = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'])

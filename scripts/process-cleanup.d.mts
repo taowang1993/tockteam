@@ -1,6 +1,6 @@
 import type { ChildProcess } from 'node:child_process'
 
-export function parseWindowsProcessSnapshot(output: string): readonly { pid: number; parentPid: number }[]
+export function parseWindowsProcessSnapshot(output: string): readonly { pid: number; parentPid: number; created?: string }[]
 
 export function windowsProcessTreePids(snapshot: readonly { pid: number; parentPid: number }[], rootPid: number): readonly number[]
 

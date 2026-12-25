@@ -24,8 +24,10 @@ export function parseWindowsProcessSnapshot(output) {
   return rows.flatMap(row => {
     const pid = Number(row?.ProcessId)
     const parentPid = Number(row?.ParentProcessId)
+    // Keep Windows file times as decimal strings. Converting them to Number loses precision.
+    const birth = typeof row?.Created === 'string' && /^[1-9][0-9]{16,18}$/u.test(row.Created) ? { created: row.Created } : {}
     return Number.isSafeInteger(pid) && pid > 0 && Number.isSafeInteger(parentPid) && parentPid > 0
-      ? [{ pid, parentPid }]
+      ? [{ pid, parentPid, ...birth }]
       : []
   })
 }
@@ -56,17 +58,48 @@ export function windowsTasklistPids(output) {
   return pids
 }
 
-async function snapshotWindowsProcessTree(rootPid) {
+async function readWindowsSnapshot() {
   const powershell = trustedWindowsTool('WindowsPowerShell\\v1.0\\powershell.exe')
-  const script = "$ErrorActionPreference = 'Stop'; Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId | ConvertTo-Json -Compress"
+  const script = [
+    "$ErrorActionPreference = 'Stop'; Get-CimInstance Win32_Process |",
+    "Select-Object ProcessId,ParentProcessId,@{Name='Created';Expression={",
+    'if ($_.CreationDate -is [datetime]) { $_.CreationDate.ToFileTimeUtc().ToString([Globalization.CultureInfo]::InvariantCulture) }',
+    '}} | ConvertTo-Json -Compress',
+  ].join(' ')
   const result = await execFileAsync(powershell, ['-NoProfile', '-NonInteractive', '-Command', script], { windowsHide: true })
-  return windowsProcessTreePids(parseWindowsProcessSnapshot(result.stdout), rootPid)
+  return parseWindowsProcessSnapshot(result.stdout)
+}
+
+async function snapshotWindowsProcessTree(rootPid) {
+  const rows = await readWindowsSnapshot()
+  return { pids: windowsProcessTreePids(rows, rootPid), rows }
+}
+
+// Only a later incarnation outside the observed tree explains a lingering PID.
+// This second snapshot can certify retirement, never authorize another signal.
+function windowsPidsReused(tree, remaining, latest) {
+  const before = new Map(tree.rows.map(row => [row.pid, row]))
+  const after = new Map(latest.map(row => [row.pid, row]))
+  if (before.size !== tree.rows.length || after.size !== latest.length) return false
+  const tracked = new Set(tree.pids)
+  return remaining.every(pid => {
+    const original = before.get(pid), replacement = after.get(pid)
+    if (!original?.created || !replacement?.created || BigInt(replacement.created) <= BigInt(original.created)) return false
+    const seen = new Set()
+    for (let parent = replacement.parentPid; parent; parent = after.get(parent)?.parentPid) {
+      if (tracked.has(parent) || seen.has(parent)) return false
+      seen.add(parent)
+    }
+    return true
+  })
 }
 
 async function signalProcessTree(child, force = false) {
   const pid = child.pid
   if (!Number.isSafeInteger(pid) || pid <= 0) return
   if (process.platform === 'win32') {
+    // A closed child no longer owns its numeric PID. Still verify the original tree below.
+    if (child.exitCode !== null || child.signalCode !== null) return
     await execFileAsync(trustedWindowsTool('taskkill.exe'), [
       '/PID', String(pid),
       '/T',
@@ -105,13 +138,18 @@ export async function assertProcessTreeGone(child, attempts = 20, treePids = und
   const pid = child.pid
   if (!Number.isSafeInteger(pid) || pid <= 0) return
   if (process.platform === 'win32') {
-    const expectedPids = treePids ?? await snapshotWindowsProcessTree(pid)
+    const tree = treePids ?? await snapshotWindowsProcessTree(pid)
+    const expectedPids = Array.isArray(tree) ? tree : tree.pids
+    let remaining = expectedPids
     for (let attempt = 0; attempt < attempts; attempt += 1) {
       const result = await execFileAsync(trustedWindowsTool('tasklist.exe'), ['/FO', 'CSV', '/NH'], { windowsHide: true })
       const livePids = windowsTasklistPids(result.stdout)
-      if (expectedPids.every(expectedPid => !livePids.has(expectedPid))) return
+      if (livePids.size === 0) throw new Error('unable to inspect Windows process list')
+      remaining = expectedPids.filter(expectedPid => livePids.has(expectedPid))
+      if (remaining.length === 0) return
       await new Promise(resolve => setTimeout(resolve, 100))
     }
+    if (!Array.isArray(tree) && windowsPidsReused(tree, remaining, await readWindowsSnapshot())) return
     throw new Error(`process tree for ${String(pid)} did not stop`)
   }
   for (let attempt = 0; attempt < attempts; attempt += 1) {
@@ -128,7 +166,7 @@ export async function assertProcessTreeGone(child, attempts = 20, treePids = und
 }
 
 export async function stopChildProcess(child, graceMs = 5_000, killMs = 1_000) {
-  const windowsTreePids = process.platform === 'win32' && Number.isSafeInteger(child.pid) && child.pid > 0
+  const windowsTree = process.platform === 'win32' && Number.isSafeInteger(child.pid) && child.pid > 0
     ? await snapshotWindowsProcessTree(child.pid)
     : undefined
   const closed = new Promise(resolve => {
@@ -138,12 +176,11 @@ export async function stopChildProcess(child, graceMs = 5_000, killMs = 1_000) {
     }
     child.once('close', () => { resolve('closed') })
   })
-  // Do not return early for an exited parent: its detached process group/tree
-  // may still contain Electron helpers.
+  // Even after parent exit, check for helpers in its original group or tree.
   await signalProcessTree(child)
   if (await Promise.race([closed, delay(graceMs)]) === 'closed') {
     await signalProcessTree(child, true)
-    await assertProcessTreeGone(child, 20, windowsTreePids)
+    await assertProcessTreeGone(child, 20, windowsTree)
     return
   }
   await signalProcessTree(child, true)
@@ -151,5 +188,5 @@ export async function stopChildProcess(child, graceMs = 5_000, killMs = 1_000) {
     && child.exitCode === null && child.signalCode === null) {
     throw new Error('child process did not stop after process-tree termination')
   }
-  await assertProcessTreeGone(child, 20, windowsTreePids)
+  await assertProcessTreeGone(child, 20, windowsTree)
 }
