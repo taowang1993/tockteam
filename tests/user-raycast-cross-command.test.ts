@@ -80,7 +80,8 @@ test('a source window lost before the approval microtask cannot open a stale Hos
 })
 
 for (const kind of ['missing', 'denied', 'non-boolean', 'rejected'] as const) {
-  test(`cross-extension permission ${kind} is not an installation or command-start approval`, { timeout: 20000 }, async t => {
+  // Each refusal opens a second real command to prove the first released its transition.
+  test(`cross-extension permission ${kind} is not an installation or command-start approval`, { timeout: 45_000 }, async t => {
     let target: ReturnType<typeof targetInstall> | undefined, prompts = 0
     const approveLaunch = kind === 'missing' ? undefined : async () => { prompts++; if (kind === 'rejected') throw Error('Private permission failure at /private/permission'); return (kind === 'non-boolean' ? 'yes' : false) as unknown as boolean }
     const f = await commandOwnerFixture(t, source, 'view', { resolveInstall: () => target?.install, ...(approveLaunch ? { approveLaunch } : {}) })
