@@ -67,14 +67,33 @@ test('revoking an active scheduled refresh cancels its full runtime without chan
 })
 
 test('unopened automatic menu work cannot surface a toast or launch a foreground command', { timeout: 20000 }, async t => {
-  const f = await commandOwnerFixture(t, `exports.default=()=>{React.useEffect(()=>{void(async()=>{await api.getApplications();await api.showToast({title:'Unattended Toast'});let refused=false;try{await api.launchCommand(${commandIntent('view')})}catch{refused=true}await api.updateCommandMetadata({subtitle:'Handoff: '+refused})})()},[]);return React.createElement(api.MenuBarExtra,{title:'Automatic'})}`, 'menu-bar')
+  // Keep the menu loading until the effect reports its result. Otherwise the
+  // idle timer can retire it between the lookup and the handoff on a slow host.
+  const f = await commandOwnerFixture(t, `
+    exports.default = () => {
+      const [isLoading, setLoading] = React.useState(true)
+      React.useEffect(() => {
+        void (async () => {
+          await api.getApplications()
+          await api.showToast({ title: 'Unattended Toast' })
+          let refused = false
+          try { await api.launchCommand(${commandIntent('view')}) } catch { refused = true }
+          await api.updateCommandMetadata({ subtitle: 'Handoff: ' + refused })
+          setLoading(false)
+        })()
+      }, [])
+      return React.createElement(api.MenuBarExtra, { title: 'Automatic', isLoading })
+    }
+  `, 'menu-bar')
   f.install.activateMenu('source', {}, f.selected.digest)
-  const pending = f.owner.refreshSavedMenu({ webContentsId: -1 }, f.install, f.install.menuRecords()[0]!)
-  void pending.catch(() => {})
   try {
-    const metadata = await f.waitRuntime(message => message.type === 'metadata' && message.subtitle?.startsWith('Handoff: ') === true)
-    assert.equal(metadata.subtitle, 'Handoff: true'); await pending
-    assert.equal(f.managers.length, 1); assert.equal(f.runtimeMessages.some(message => message.type === 'toast'), false)
-    assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
-  } finally { await f.owner.close(); await pending.catch(() => {}) }
+    await f.owner.refreshSavedMenu({ webContentsId: -1 }, f.install, f.install.menuRecords()[0]!)
+    const handoffs = f.runtimeMessages.filter(message => message.type === 'metadata').map(message => message.subtitle)
+    assert.deepEqual(handoffs, ['Handoff: true'])
+    assert.equal(f.managers.length, 1)
+    assert.equal(f.owner.liveCommandCount, 0)
+    assert.equal(f.runtimeMessages.some(message => message.type === 'toast'), false)
+    assert.equal(f.nativeCalls(), 0)
+    assert.deepEqual(f.errors, [])
+  } finally { await f.owner.close() }
 })
