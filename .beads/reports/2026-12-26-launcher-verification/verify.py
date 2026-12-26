@@ -1,6 +1,7 @@
 """Reconcile the December 26 record offline. Uses Python 3.10+ and local Git history."""
 from collections import Counter
 from difflib import SequenceMatcher
+from fnmatch import fnmatchcase
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -12,6 +13,7 @@ ROOT = HERE.parents[2]
 REPORTS = ROOT / ".beads/reports"
 REVIEW = "dcbe23f5da1769af112eb5f614721ed7b3c98ce3"
 INSTALLED = "a365f6bdf9734a744aa6e800d42f0f140b38b8d6"
+FOLLOWUP = "3b9f2aa51684a70db29a786952d94afbcc20c7089a77280a1c69266ba5078a56"
 RESULTS = "e2b408ba5b21fbf046b0ed09298c15d75af0ee589a440b78aa15be53dac753b4"
 
 
@@ -78,6 +80,17 @@ def check_references(summary):
     assert digest(json.dumps(moved, sort_keys=True).encode()) == summary["movesSha256"]
 
 
+def check_reinstall(result):
+    installed = result["installed"]
+    if result["platform"] == "linux":
+        installed = installed["deb"]
+    key = "reinstallSettings" if result["platform"] == "darwin" else "reinstall"
+    saved = installed["renderer"]["settingsRoundTrip"]
+    restored = installed[key]["settings"]
+    assert saved["restored"] == 0.5 and saved["changed"] == restored["restored"] == 0.6
+    assert restored["runtimeReady"] == "ready" and restored["processTreesGone"] is True
+
+
 def check_installs(data, checks):
     catalog = "scripts/ueli/installed-evidence-catalog.json"
     platforms = {"macOS": "darwin", "Windows": "win32", "Linux": "linux"}
@@ -100,6 +113,7 @@ def check_installs(data, checks):
         assert result["sourceCommit"] == INSTALLED == data["source"]
         assert result["result"] == "passed" and result["platform"] == platforms[platform]
         assert result["cleanup"]["processTreesGone"] and result["cleanup"]["temporaryInstallRemoved"]
+        check_reinstall(result)
         for r in (r for r in rows if r["platform"] == platform):
             proof = r["evidence"]
             assert r["required"] and r["state"] == "hosted-verified"
@@ -215,6 +229,106 @@ def check_observations(data):
     assert sdk["reopen"]["staleWrites"] == 0 and sdk["reopen"]["freshWrites"] == 12
 
 
+def check_mac(rec, data):
+    source = rec["source"]
+    assert source == "62b7f3b31123f179ffc35458dae34dfebf579727"
+    assert git("rev-parse", source + "^").decode().strip() == REVIEW
+    assert not git("diff", "--name-only", REVIEW, source, "--", ".", ":(exclude).beads/reports")
+    assert rec["releaseApproved"] is False and data["pendingShortcuts"] == ["H16"]
+    banner = rec["banner"]
+    main = git("show", f"{source}:src/main.ts").decode()
+    assert f"const title = '{banner['deliveryTitle']}', body = '{banner['deliveryBody']}'" in main
+    assert banner["preflight"] == "allowed" and banner["deliveredCount"] == 1
+    assert banner["signals"] == [
+        "OBSERVER", "REGISTERED", "HIDDEN", "CALLBACK", "REQUESTED", "RETURNED", "NOTICE_SHOW"
+    ]
+    assert banner["reason"] == "displayShared" and banner["history"] and banner["historyRemoved"]
+    assert not any(banner[k] for k in ("generatedInput", "physicalInput", "visibleWhenClosed",
+                                      "popup", "bannerCaptured", "accepted"))
+    times = banner["timesMs"]
+    assert times["appRequested"] == 0 < times["storedByMac"] < times["muted"]
+    assert times["muted"] == times["noPopup"] == times["history"] < times["delivered"] < times["cleared"]
+    assert banner["adHoc"] and banner["keysRestored"] and banner["removed"]
+    assert banner["tests"] == 18 and banner["identical"] == 3895
+    assert len(rec["localReceiptSha256"]) == 8
+    assert all(len(bytes.fromhex(h)) == 32 for h in rec["localReceiptSha256"].values())
+
+    desktop = rec["desktop"]
+    assert desktop["exits"] == [0, 0, 0] and desktop["checkpoints"] == 43
+    assert desktop["finderAttempts"] == desktop["focusChanges"] == 0 and desktop["removed"]
+    assert desktop["pixels"] == [3024, 1898] and len(bytes.fromhex(desktop["startupSha256"])) == 32
+
+    mac = rec["installed"]
+    assert mac["signature"] == "adhoc" and mac["architecture"] == "arm64"
+    assert mac["archive"] == rec["controlArchive"] and mac["validationFailureRecovered"]
+    assert mac["changed"] == mac["reinstalled"] == 0.6 and mac["appProcesses"] == 1
+    assert mac["toggleDelivered"] and mac["processTreesGone"] and mac["removed"]
+    assert mac["action"] == "Base64Conversion" and mac["providerCount"] == 24
+    contract = read("scripts/ueli/desktop-release-contract.json")["foundation"]
+    assert mac["assetCount"] == len(contract["launcherAssets"]) + 1 == 66
+    files = rec["files"]
+    assert files["built"] == data["build"]["restored"] == 208
+    assert files["missing"] == files["extra"] == files["different"] == []
+    assert files["vendor"] == {k: v["digest"] for k, v in data["packages"].items()}
+    check_notices(rec["notices"], data["build"], source)
+    check_files(files, rec["notices"], contract["launcherAssets"], source)
+
+
+def check_files(files, notices, assets, source):
+    # Derive the packaged file list from the release contract, Git and the recorded build.
+    sums = dict(files["otherOutputs"])
+    for asset in assets:
+        sums[asset["path"]] = asset["sha256"]
+    sums["dist/launcher-assets/tockteam-logo.svg"] = digest(git("show", f"{source}:assets/tockteam-logo.svg"))
+    for key, directory in (("google-translate", "trusted-raycast"),
+                           ("kaomoji-search", "trusted-raycast-kaomoji"),
+                           ("can-i-use", "trusted-raycast-can-i-use")):
+        sums[f"dist/{directory}/artifact.tar"] = files["vendor"][key]
+    prefix = "dist/user-raycast/third-party-notices/"
+    sums[prefix + "inventory.json"] = notices["inventorySha256"]
+    sums[prefix + "raycast-builtin-image-provenance.json"] = notices["imageProvenanceSha256"]
+    for _, _, filename, _, sha in notices["inventory"]:
+        sums[prefix + filename] = sha
+
+    build = read("package.json")["build"]
+    computed = {}
+    for path, sha in sums.items():
+        assert len(bytes.fromhex(sha)) == 32 and any(fnmatchcase(path, p) for p in build["files"])
+        computed[path] = dict(sha256=sha, unpacked=any(fnmatchcase(path, p) for p in build["asarUnpack"]))
+    assert sum(item["unpacked"] for item in computed.values()) == files["external"] == 73
+    assert len(computed) == files["packed"] + files["external"] == 150
+    encoded = json.dumps(computed, sort_keys=True, separators=(",", ":")).encode()
+    assert digest(encoded) == files["expectedSha256"] == files["actualSha256"] == files["reinstalledSha256"]
+
+
+def check_notices(notices, build, source):
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+        assert digest(git("show", f"{source}:{name}")) == notices["packed"][name]
+    provenance = "assets/raycast/builtin-image-provenance.json"
+    assert notices["imageProvenanceSha256"] == digest(git("show", f"{source}:{provenance}"))
+    packages = git("show", f"{source}:pnpm-lock.yaml").decode().split("\npackages:\n")[1]
+    keys = {line[2:-1].strip("'") for line in packages.split("\nsnapshots:")[0].splitlines()
+            if line.startswith("  ") and not line.startswith("   ") and line.endswith(":")}
+    rows = notices["inventory"]
+    assert len(rows) == len({r[0] for r in rows}) == len({r[2] for r in rows}) == build["runtimeNotices"] == 47
+    assert len(rows) + len(notices["packed"]) + 2 == notices["verifiedFiles"] == 51
+    inventory = []
+    for name, version, filename, origin, sha in rows:
+        assert f"{name}@{version}" in keys and len(bytes.fromhex(sha)) == 32
+        entry = dict(name=name, version=version, file=filename, supplemental=origin is None)
+        if origin is None:
+            assert name == "@nodable/entities" and filename == "_nodable_entities.LICENSE"
+        else:
+            assert origin == "LICENSE"
+            entry["source"] = origin
+        if name == "lucide":
+            proof = read(provenance)["lucide"]
+            assert sha == proof["licenseSha256"] and version == proof["version"]
+        inventory.append(entry)
+    assert sum(r["supplemental"] for r in inventory) == build["supplemental"] == 1
+    assert digest((json.dumps(inventory, indent=2) + "\n").encode()) == notices["inventorySha256"]
+
+
 def main():
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -223,9 +337,13 @@ def main():
     data = json.loads(payload)
     assert data["source"] == REVIEW and data["releaseApproved"] is False
     check_inventory(data)
+    followup = (HERE / "followup.json").read_bytes()
+    assert digest(followup) == FOLLOWUP
+    check_mac(json.loads(followup), data)
     check_references(data["coverage"])
     check_observations(data)
     print("Verified 72 observation statuses, 27 installed rows, 510 references and saved results.")
+    print("Verified the local Mac records and the three reinstall values. H16 still needs a visible banner.")
     print("This replays records only. Native input, CI and live permissions were not exercised.")
 
 
