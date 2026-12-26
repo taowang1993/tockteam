@@ -346,6 +346,43 @@ def check_files(files, notices, assets, source):
     assert len(computed) == files["packed"] + files["external"] == 150
     encoded = json.dumps(computed, sort_keys=True, separators=(",", ":")).encode()
     assert digest(encoded) == files["expectedSha256"] == files["actualSha256"] == files["reinstalledSha256"]
+    check_command_evidence(computed, files["vendor"])
+
+
+def check_command_evidence(computed, vendor):
+    # Compare the signed command run with the later installation, including unpacked helpers.
+    archive = git("show", f"{REVIEW}:.beads/reports/2026-12-24-launcher-desktop/checks.json")
+    assert digest(archive) == "aa87e7ef56b6d077c0f8d7466c6eb7d5433d96f46e3b0c4800d402af54fcd27a"
+    previous = json.loads(archive)["commands"]
+    assert previous["source"] == "6a8fcf1d5da70e0c68ab403a7274acf5cf3b906f"
+    installed = {path.removeprefix("dist/"): entry["sha256"] for path, entry in computed.items()}
+    before = previous["matched"]
+    assert len(installed) == len(computed) == 150 and installed.keys() == before.keys()
+    assert {path for path in installed if installed[path] != before[path]} == {
+        "launcher.js", "launcher.js.map", "main.js", "user-raycast/applications-helper",
+        "user-raycast/clipboard-native.node", "user-raycast/file-dialog-native.node",
+        "user-raycast/menu-native.node",
+    }
+
+    inventory = report("2026-12-23-launcher-acceptance/review.json")["checks"]
+    commands = previous["checks"]
+    rows = {row["id"]: row for row in inventory if row["id"].startswith("C")}
+    assert commands.keys() == rows.keys() == {f"C{i:02}" for i in range(1, 16)}
+    reviewed = set()
+    bundled = {}
+    for key, item in commands.items():
+        row = rows[key]
+        assert row["result"] == "scoped-evidence"
+        assert all(item[field] == row[field] for field in ("namespace", "command"))
+        assert item["previousDigest" if key == "C02" else "digest"] == row["measuredDigest"]
+        if item["namespace"] == "bundled":
+            assert item["digest"] == row["currentDigest"]
+            bundled[item["command"].split("/")[0]] = item["digest"]
+        else:
+            assert item["namespace"] == "reviewed"
+            reviewed.add(item["digest"])
+    assert bundled == vendor and len(bundled) == 3 and len(reviewed) == 9
+    assert commands["C02"]["digest"] != commands["C05"]["digest"] == commands["C11"]["digest"]
 
 
 def check_notices(notices, build, source):
@@ -429,6 +466,10 @@ def check_paste():
     assert run["releaseApproved"] is False
     assert run["after"] == "c84ec4ee37a29c3d81a73e891e3f73a5de5e833b"
     git("merge-base", "--is-ancestor", run["after"], revision)
+    previous = report("2026-12-20-raycast-installed-access-retry/proof.json")["source"]
+    git("merge-base", "--is-ancestor", previous, run["after"])
+    assert digest(git("show", f"{previous}:src/user-raycast-paste.ts")) != run["sourceFile"]
+    assert run["archive"] == json.loads((HERE / "followup.json").read_bytes())["controlArchive"]
     assert digest(git("show", f"{revision}:src/user-raycast-paste.ts")) == run["sourceFile"]
     assert run["adHoc"] and run["matchedOutputs"] == 208 and run["extended"]
     native = {"applications-helper", "clipboard-native.node", "file-dialog-native.node", "menu-native.node"}
@@ -529,6 +570,7 @@ def main():
     print("Verified the simulated Paste records for 62 direct cases and 78 public calls.")
     print("Verified the separate Finder grant, denial, relaunch and SDK replay records.")
     print("Verified 72 observation statuses, 27 installed rows, 510 references and saved results.")
+    print("Compared 15 earlier command records and 150 packaged files. Seven files changed.")
     print("Verified the signed Clipboard Paste record and cleanup.")
     print("Verified four closures and four remaining items. H16 waived, X01 inconclusive, H08 skipped.")
     print("This replays records only. Native input, CI and live permissions were not exercised.")

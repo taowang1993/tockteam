@@ -42,6 +42,8 @@ The first live run reported missing access on all 14 checks. The next signed cop
 
 The 199 focused tests, 16 receiver tests and ten driver checks passed. They include cancellation before the next focus query and a single simulated commit to the original target. Two earlier preparation attempts stopped before launch because the private runner misread the signature format and rejected its updated filename. I fixed both checks and verified the runner rejected mismatched inputs. The runner retired its processes and removed all temporary copies, profiles and builds.
 
+The [December 20 check](../2026-12-20-raycast-installed-access-retry/report.md) inserted the sample once on `aa24c36b`. That build predates the change to the focus deadline. The current build still needs one live insertion to confirm that Paste reaches the intended document.
+
 ### Isolated Paste Checks
 
 The [native Paste test](paste-dispatch.json) passed 62 direct cases. The public calls to `Clipboard.paste` and `Action.Paste` each matched the same 39 scenarios from that set. The test compiled the launcher's actual target validation and dispatch code for Apple silicon and Intel and ran the Apple silicon build. It simulated the Mac services, receiver and clipboard. No system input was sent.
@@ -73,6 +75,8 @@ Only review files changed between `dcbe23f5` and `62b7f3b3`. The signed control,
 - **Installation.** On Apple silicon, the installed launcher opened and closed **Base64 Conversion Tool**. A second launch toggled the existing window and left a single app running. A reinstall retained the search setting of 0.6. A deliberate validation failure restored the previous application archive, which matched the signed control. The runner stopped the test processes and removed the temporary installations, profiles and builds.
 - **Package contents.** All 150 files selected from the build matched both before and after reinstall. The application archive contained 77 of them and the other 73 shipped alongside it. All 66 launcher assets matched. The installed Google Translate, Kaomoji Search and Can I Use archives matched the pinned files in Git.
 - **Notices.** I verified 51 installed files. The packed license, third-party notices and image provenance matched Git. The installed inventory matched all 47 package versions in the lockfile. Of the 47 dependency notices, 46 matched their original license files byte for byte. `@nodable/entities` has no standalone license file. Its clearly labeled supplemental MIT text matched the text used by the build. This verifies file contents. Licensing approval remains open.
+
+The [December 24 command runs](../2026-12-24-launcher-desktop/report.md) covered three bundled commands and 12 commands from nine reviewed builds. All three bundled packages still match. The bundled Google Translate package and the separately reviewed version have distinct hashes. Of the 150 files compared across the two Mac installations, 143 matched. The launcher, its source map, the main process bundle and four native binaries changed. The 15 command results apply to the December 24 build.
 
 ## Existing Source and Installation Results
 
