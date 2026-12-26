@@ -20,7 +20,7 @@ I confirmed and corrected one reporting error. I found no new product defects.
 
 ## Six Remaining Items
 
-- **Selected text, Finder selection and Paste** (`.8.33`, `.8.34`, `.8.35`). Clause 81 covers actual results and permission failures. The earlier signed successes, later permission checks and controlled cancellation tests each cover part of that requirement. The issues also require final acceptance. The operator granted Finder access to a separate test app. A live denial remains open.
+- **Selected text, Finder selection and Paste** (`.8.33`, `.8.34`, `.8.35`). Clause 81 covers actual results and permission failures. The separate signed Finder check now covers both a grant and a live denial. No further denial retry is needed. The three issues still require final acceptance alongside the Desktop and installed results.
 - **Coverage, final review and release** (`.8.4`, `.8.5`, `.7`). These share the outstanding native evidence and the coordinated source, build, Desktop, installed, notices and human review requirements in clauses 128–130. R06 remains withheld. No public release or universal compatibility claim is approved.
 
 ## Signed Mac Observations
@@ -36,9 +36,11 @@ I confirmed and corrected one reporting error. I found no new product defects.
 
 At `d9b32484`, [TockLauncher Finder Check](finder-grant.json) used the launcher's native permission and selection code under a separate app identity. macOS returned `-1744` before the prompt and `0` after the operator chose **Allow**. The same signed executable confirmed the grant on relaunch without prompting. A test function blocked the one attempted read before it could reach Finder. The check sent no Finder events and read no selections.
 
-The operator's **Automation** list did not show the test app. No permissions were reset. The runner removed all temporary apps and builds. The grant may remain recorded for that test identity. **TockTeam Desktop** was unchanged.
+**The [live denial retry](finder-denial.json) passed.** The test app was missing from **Automation**. At `3647fefd`, the first reset attempt could not find the app in temporary storage. The runner registered a verified copy under Applications, confirmed a single matching app and reset only its AppleEvents permission with the operator's approval. The executable matched the one that received the grant.
 
-All 61 Finder tests and 78 selected-text and Paste tests passed. A separate SDK replay returned a permission error for the recorded consent-required result, then accepted an empty selection and a sample file in the same view. Three simulated checks covered denial and the English and Chinese messages. These results add no live denial or release approval.
+After one prompt, macOS returned `-1743` (access denied). The selection reader reported a permission error twice after denial and again after relaunch without another prompt. The test never reached the send function. It read no Finder selections and left **TockTeam Desktop** permissions unchanged. The runner stopped the test processes and removed all temporary copies and builds.
+
+All 61 Finder tests and 78 selected-text and Paste tests passed. Three additional checks replayed the actual retry responses. The access menu selected **Finder Access Is Off** in English and **访达访问权限已关闭** in Chinese. The SDK reported permission errors, then accepted an empty selection and a sample file in the same view. The recovery reads used sample data. This separate check carries no release approval.
 
 ## Automated Verification
 

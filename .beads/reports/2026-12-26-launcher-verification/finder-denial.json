@@ -1,0 +1,58 @@
+{
+  "source": "3647fefd6a93cd57738d136a03df923e5112984d",
+  "app": "TockLauncher Finder Check",
+  "binary": "d33b1fd30c47eea6b2a5e17b7046d5bb7fd87d03c2e43f6137ba9432003d5e3c",
+  "isolated": true,
+  "verifiedIdentity": true,
+  "reset": {
+    "service": "AppleEvents",
+    "scope": "test app only",
+    "success": true
+  },
+  "access": {
+    "statuses": [
+      -1744,
+      -1743,
+      -1743
+    ],
+    "decisions": [
+      "denied",
+      "denied"
+    ],
+    "prompts": 1
+  },
+  "reader": {
+    "preflight": [
+      -1744,
+      -1743,
+      -1743
+    ],
+    "responses": [
+      "permission",
+      "permission",
+      "permission"
+    ]
+  },
+  "relaunch": {
+    "preflight": [
+      -1743
+    ],
+    "responses": [
+      "permission"
+    ],
+    "prompts": 0
+  },
+  "senderCalls": 0,
+  "finderEvents": 0,
+  "selectionRead": false,
+  "desktopChanged": false,
+  "sdkReplay": {
+    "receiptSha256": "a4212cfcaf7dafc7f59de174e309f92bdae934f4d8b045f9cbafec42d88be322",
+    "logSha256": "96b8f318f64e713829e6238bb0720d8ca223f11523e59ff6258870b04ee03d09",
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "removed": true,
+  "localReceiptSha256": "03aca1432f442a2d02f2abbb271a131d92bf3f0f240d53796f73aec8de6544c2"
+}
