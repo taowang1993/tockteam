@@ -546,6 +546,58 @@ def check_paste_dispatch():
     assert run["retiredWorkers"] == run["removedFixtures"] == len(matrix) * len(run["routes"]) == 78
 
 
+def check_overnight(record):
+    assert record["simulated"] is True
+    assert record["livePasteVerified"] is False and record["releaseApproved"] is False
+    permission = record["permission"]
+    probe = "scripts/raycast-owned-external-effects-proof.mjs"
+    assert digest(git("show", f"{permission['source']}:{probe}")) == permission["probe"]
+    assert permission["counts"] == {"Blocked": 6, "Run Check": 5, "Rejected": 12, "Cancel": 1, "Expired": 1}
+    assert permission["choiceShown"] == 12 and permission["readsWithoutAccess"] == 45
+
+    overlap = record["overlap"]
+    assert overlap["cases"] == 720 == overlap["orders"] * 4 * 3
+    assert overlap["totals"] == dict(paste=100, copy=200, activated=260, discards=960, targetEnded=720, quit=720)
+    assert overlap["stoppedAfterActivation"] == overlap["totals"]["activated"] - overlap["totals"]["paste"]
+
+    paste, shortcuts = record["paste"], record["shortcuts"]
+    for run in (overlap, paste, shortcuts):
+        for path, value in run["files"].items():
+            assert digest(git("show", f"{run['source']}:{path}")) == value
+    assert paste["files"] == overlap["files"]
+    assert paste["source"] == shortcuts["source"]
+    assert paste["files"]["src/user-raycast-paste.ts"] == json.loads((HERE / "clipboard-paste.json").read_bytes())["sourceFile"]
+    for run, minutes, count in ((paste, 495, 14), (shortcuts, 400, 16)):
+        assert run["minutes"] == minutes and run["elapsedSeconds"] >= minutes * 60 - 0.01
+        assert run["checkpoints"] == count == len(run["samples"])
+        assert all(run[k] is True for k in ("retired", "idle", "removed"))
+        assert set(run["private"]) == {"cleanup", "log", "proof", "retirement"}
+        assert all(len(bytes.fromhex(value)) == 32 for value in run["private"].values())
+
+    schedule = [0, 1, 5, 15, 30, 60, 120, 180, 240, 300, 360, 420, 480, 495]
+    assert paste["firstTimeoutMs"] >= 998 and paste["firstTimeoutPolls"] > 0
+    for index, (point, minute) in enumerate(zip(paste["samples"], schedule, strict=True)):
+        assert point["offset"] == minute * 60 and point["elapsedMs"] >= minute * 60000 - 2
+        assert point["revokedBy"] == ("clear", "replace", "close")[index % 3]
+        if index:
+            assert point["elapsedLate"] >= 5000
+    counts = paste["totals"]
+    assert counts["prepared"] == counts["dataCleaned"] == counts["targets"] == counts["targetsCleaned"] == 100
+    assert counts["successful"] == counts["writes"] == counts["hides"] == 29
+    assert counts["delayed"] == 13 and counts["deadlines"] == counts["quit"] == 1
+    assert counts["cancelled"] == 29 and counts["declined"] == 28
+    assert counts["stale"] == 118 and counts["replays"] == 811
+
+    schedule = [0, 1, 5.25, 15, 30, 60, 90, 120, 180, 240, 300, 330, 360, 390, 396, 400]
+    assert shortcuts["totals"] == dict(samples=16, ignored=5, refocus=6, submitted=1, warnings=2)
+    for index, (point, minute) in enumerate(zip(shortcuts["samples"], schedule, strict=True)):
+        assert point["minute"] == minute and point["ms"] >= minute * 60000 - 2
+        assert point["warnings"] == int(minute >= 30) + int(minute >= 390)
+        assert point["retained"] == int(30 <= minute < 120)
+        assert point["attempts"] == 6 + int(minute >= 15) and point["submits"] == int(minute >= 396)
+        assert point["visibleRetry"] is (minute < 360) and point["passes"] == max(0, min(index - 6, 6))
+
+
 def main():
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -567,6 +619,10 @@ def main():
     check_finder_denial(grant)
     check_paste()
     check_paste_dispatch()
+    overnight = (HERE / "overnight.json").read_bytes()
+    assert digest(overnight) == "6da3723fda005e4bf6bad05cb99c2536685819d815257a47215bf65f1863234d"
+    check_overnight(json.loads(overnight))
+    print("Verified the 400-minute shortcut and 495-minute Paste records, including cleanup.")
     print("Verified the simulated Paste records for 62 direct cases and 78 public calls.")
     print("Verified the separate Finder grant, denial, relaunch and SDK replay records.")
     print("Verified 72 observation statuses, 27 installed rows, 510 references and saved results.")

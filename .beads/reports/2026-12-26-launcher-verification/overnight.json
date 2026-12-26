@@ -1,0 +1,391 @@
+{
+  "livePasteVerified": false,
+  "releaseApproved": false,
+  "simulated": true,
+  "permission": {
+    "source": "ed0930417161c67148f0a6c30223e7b5f5ff23b9",
+    "probe": "6739da8221ce5d093ae2e04bbd4b9fc9fd66dbe312f6e35f6c7647d33f584ac5",
+    "driver": "e19eee61d529daf9e72b37d51358bd84cf22508a1d4c05dc49c69b0363d25883",
+    "test": "c59bb5e6f9e3b0bd4d44422ee3b7d70cc89d4b6bdda4e7fd8002167b01ca1322",
+    "counts": {
+      "Blocked": 6,
+      "Run Check": 5,
+      "Cancel": 1,
+      "Expired": 1,
+      "Rejected": 12
+    },
+    "choiceShown": 12,
+    "readsWithoutAccess": 45,
+    "summary": "7969ace4e9ba6b87a786e32c2cd3380ddf4d80a07c25eaeaadc250b087c964b8",
+    "private": {
+      "log": "2098ca4f34c98cb09eb9129b89ba48d09113aadae9af4aa6edd65dda0ca232b5",
+      "retirement": "868b00c8a2a40c3154f660d10ef1953dd183aff4a05126c36f74335345f0f5a4",
+      "cleanup": "8503311fff165091aea3d0d3267c3bd3f5d2d2c15ddf51a6e4a1b09b86cbc07e"
+    }
+  },
+  "overlap": {
+    "source": "efa777ac8c815ea7149f3bc56b8cf3fbc2d7e260",
+    "files": {
+      "src/user-raycast-paste.ts": "7b266dd192dcaa1917d6bde1c302c7dc053020c277862dab3a7f180715d307f0",
+      "src/user-raycast-selected-text.ts": "ebfb8d22b26cc30683e736abbfa9add05adcffca4c484108951e3967c29cc9c6",
+      "src/user-raycast-clipboard-preparer.ts": "d5c6b02aa9853b03fe54724710b87407fa380e38e3ebe5c8940ea52c625a0d8d",
+      "src/user-raycast-mac-clipboard.ts": "77c014091016abb4bf5a564b627594cb807f3e3246ad87c7c36b0263b3210007",
+      "src/user-raycast-clipboard-write.ts": "6ea1383faee89b74df95bedb26515ea793488ac62667b2397a784f50f2496b4f",
+      "src/user-raycast-files.ts": "20ca8f457256089c811794ca395a90dfd8afa8cc8130febf97c54c0220151546",
+      "src/user-raycast-contract.ts": "5bc1823552a4c1093383297a403564d3740231d1c0fdba60bab99d5e7c2ba58b",
+      "src/user-raycast-application-helper.ts": "4c92a98e8f71bf4be750a68666b52cd606944049ee7f7d16416a698aed5393f7",
+      "src/user-raycast-selection-helper.ts": "1dbf2a6245e29df701e92cab519d0d29ce6071814379d95b225b3bc3a2fedfc5",
+      "src/user-raycast-process.ts": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4",
+      "scripts/trusted-raycast-process.mjs": "2f4fa46a5a41c302d2cab2c82ed6f01880b70fa4982719968bb004924901d359"
+    },
+    "test": "8168d751e11a88f8d55ad36815306e36958ed255952302ae59662275c8abf11d",
+    "matrix": "f6f6b743988fd02f2914c0d902a45b611de7df156eb82d91c17e535afbebc9c7",
+    "orders": 60,
+    "cases": 720,
+    "totals": {
+      "paste": 100,
+      "copy": 200,
+      "activated": 260,
+      "discards": 960,
+      "targetEnded": 720,
+      "quit": 720
+    },
+    "stoppedAfterActivation": 160,
+    "summary": "cbebabb13600993bc2566f4b7115208e7642a2f8c3b6545fa78e7155d476ebc4",
+    "private": {
+      "log": "de65e5fe705983ccc98b7ea45f87cce82b748e1a7a6579b30fbea7279ca9ac7d",
+      "retirement": "7206b853605d77a78ab01a48e717b937cb8d43e25d21bde549b859fdc0cf777f",
+      "cleanup": "e229e480e063dc6d3783b08b52b153462c30389beedcfb06e7d6a4d396107d1a"
+    }
+  },
+  "paste": {
+    "source": "b44633fbf6bb773ec0dc0812cbe0022c2ba1e23e",
+    "minutes": 495,
+    "elapsedSeconds": 29704.5,
+    "checkpoints": 14,
+    "test": "1c661cf27ec37bebc3880075d8a04e1bb4a9dc31b8584356ca38d92ea7e28513",
+    "runner": "e535fda1bf868c7c0c749b1d23f981b6a6c0f0446f3e5d7cf30e6769f4e1b2fe",
+    "private": {
+      "log": "41352f369a44a396472eb4b18deec90c5fb6f70bc8403d5f9b7a36aa06a76d1c",
+      "proof": "2a09214e82d545ebbb1748d47435b461a9a1028b958de820e985689fc08487bf",
+      "retirement": "1eda3079279e5a51e444381087dc286c96e25124fa203b3929be32e17488f984",
+      "cleanup": "1131352a31b29b11053d61de04d177c4a154aade6f7d4847b5d8800b20ff2f08"
+    },
+    "retired": true,
+    "idle": true,
+    "removed": true,
+    "files": {
+      "src/user-raycast-paste.ts": "7b266dd192dcaa1917d6bde1c302c7dc053020c277862dab3a7f180715d307f0",
+      "src/user-raycast-selected-text.ts": "ebfb8d22b26cc30683e736abbfa9add05adcffca4c484108951e3967c29cc9c6",
+      "src/user-raycast-clipboard-preparer.ts": "d5c6b02aa9853b03fe54724710b87407fa380e38e3ebe5c8940ea52c625a0d8d",
+      "src/user-raycast-mac-clipboard.ts": "77c014091016abb4bf5a564b627594cb807f3e3246ad87c7c36b0263b3210007",
+      "src/user-raycast-clipboard-write.ts": "6ea1383faee89b74df95bedb26515ea793488ac62667b2397a784f50f2496b4f",
+      "src/user-raycast-files.ts": "20ca8f457256089c811794ca395a90dfd8afa8cc8130febf97c54c0220151546",
+      "src/user-raycast-contract.ts": "5bc1823552a4c1093383297a403564d3740231d1c0fdba60bab99d5e7c2ba58b",
+      "src/user-raycast-application-helper.ts": "4c92a98e8f71bf4be750a68666b52cd606944049ee7f7d16416a698aed5393f7",
+      "src/user-raycast-selection-helper.ts": "1dbf2a6245e29df701e92cab519d0d29ce6071814379d95b225b3bc3a2fedfc5",
+      "src/user-raycast-process.ts": "15d942c3676df64e8cd5505592b6b016affbb6de531c38e43819e5bd1b21d1a4",
+      "scripts/trusted-raycast-process.mjs": "2f4fa46a5a41c302d2cab2c82ed6f01880b70fa4982719968bb004924901d359"
+    },
+    "totals": {
+      "captures": 30,
+      "prepared": 100,
+      "targets": 100,
+      "dataCleaned": 100,
+      "targetsCleaned": 100,
+      "successful": 29,
+      "writes": 29,
+      "hides": 29,
+      "stale": 118,
+      "cancelled": 29,
+      "declined": 28,
+      "delayed": 13,
+      "deadlines": 1,
+      "replays": 811,
+      "quit": 1
+    },
+    "firstTimeoutMs": 1012,
+    "firstTimeoutPolls": 57,
+    "samples": [
+      {
+        "offset": 0,
+        "elapsedMs": 1017,
+        "elapsedLate": 0,
+        "revokedBy": "clear"
+      },
+      {
+        "offset": 60,
+        "elapsedMs": 60007,
+        "elapsedLate": 58986,
+        "revokedBy": "replace"
+      },
+      {
+        "offset": 300,
+        "elapsedMs": 300004,
+        "elapsedLate": 239996,
+        "revokedBy": "close"
+      },
+      {
+        "offset": 900,
+        "elapsedMs": 900005,
+        "elapsedLate": 599996,
+        "revokedBy": "clear"
+      },
+      {
+        "offset": 1800,
+        "elapsedMs": 1800006,
+        "elapsedLate": 899999,
+        "revokedBy": "replace"
+      },
+      {
+        "offset": 3600,
+        "elapsedMs": 3600008,
+        "elapsedLate": 1799998,
+        "revokedBy": "close"
+      },
+      {
+        "offset": 7200,
+        "elapsedMs": 7200005,
+        "elapsedLate": 3599993,
+        "revokedBy": "clear"
+      },
+      {
+        "offset": 10800,
+        "elapsedMs": 10800006,
+        "elapsedLate": 3599996,
+        "revokedBy": "replace"
+      },
+      {
+        "offset": 14400,
+        "elapsedMs": 14400004,
+        "elapsedLate": 3599994,
+        "revokedBy": "close"
+      },
+      {
+        "offset": 18000,
+        "elapsedMs": 18000007,
+        "elapsedLate": 3599994,
+        "revokedBy": "clear"
+      },
+      {
+        "offset": 21600,
+        "elapsedMs": 21600004,
+        "elapsedLate": 3599995,
+        "revokedBy": "replace"
+      },
+      {
+        "offset": 25200,
+        "elapsedMs": 25200008,
+        "elapsedLate": 3599999,
+        "revokedBy": "close"
+      },
+      {
+        "offset": 28800,
+        "elapsedMs": 28800004,
+        "elapsedLate": 3599990,
+        "revokedBy": "clear"
+      },
+      {
+        "offset": 29700,
+        "elapsedMs": 29700014,
+        "elapsedLate": 899997,
+        "revokedBy": "replace"
+      }
+    ]
+  },
+  "shortcuts": {
+    "source": "b44633fbf6bb773ec0dc0812cbe0022c2ba1e23e",
+    "minutes": 400,
+    "elapsedSeconds": 24005.16,
+    "checkpoints": 16,
+    "test": "f44b8c49f8f77e4b214c2ef64b127184e90f8114123dc78e9fd3da446846597b",
+    "runner": "50b8d0ce2d89c91743bf6657c85d654e8a5c53b22f8269940ceb21e4d2227fd2",
+    "private": {
+      "log": "470318cf931278bc17dd5023e9a1ef5a530e52d56bbfb60dcaf7d11821be7cb8",
+      "proof": "dd8c86f233aa383d2856578b94ced3b8c53d04fe7548b8553e92d1bb869d2ccf",
+      "retirement": "f16935f95573eeb9bab997b9fb1c43c6243b3669b8a28cfddb3ad87eb4bf8547",
+      "cleanup": "e42921037027570ae279c75bcf51453af32d9fd0885be8ba2ed85accf9ca7fcf"
+    },
+    "retired": true,
+    "idle": true,
+    "removed": true,
+    "files": {
+      "src/main.ts": "7ea5b994e7cac28c78c36005d06388edc5c78b4921486563358efbcdcbf4da54",
+      "src/launcher.ts": "79b6cd82ea744e0ed3e2e46e2de019bd51fb717a741b20c71f1c29d301154cd7",
+      "src/launcher-command-shortcut-intents.ts": "c792c5f6c1b2c969072c408fe367ae2c1134f4387ea86ba8b7f62b3c276ab381",
+      "src/launcher-actions.ts": "f6eb80a45f97e4263a7af2934fe8cceb1de0b5e991838b4089eda9d30bf1d833",
+      "scripts/user-raycast-root-search-proof.mjs": "8c08564f506312834258527bf8ee4f28f00b193783dd6fe1a61abb9df8d7335c",
+      "tests/launcher-command-shortcut-roundtrip.test.ts": "14d4b74e6fff27ade73ffcbff550cd3e94689615995cb16d4270ccf2f1f125da"
+    },
+    "samples": [
+      {
+        "minute": 0,
+        "ms": 1987,
+        "warnings": 0,
+        "visibleRetry": true,
+        "retained": 0,
+        "attempts": 6,
+        "submits": 0,
+        "passes": 0
+      },
+      {
+        "minute": 1,
+        "ms": 60014,
+        "warnings": 0,
+        "visibleRetry": true,
+        "retained": 0,
+        "attempts": 6,
+        "submits": 0,
+        "passes": 0
+      },
+      {
+        "minute": 5.25,
+        "ms": 315002,
+        "warnings": 0,
+        "visibleRetry": true,
+        "retained": 0,
+        "attempts": 6,
+        "submits": 0,
+        "passes": 0
+      },
+      {
+        "minute": 15,
+        "ms": 900016,
+        "warnings": 0,
+        "visibleRetry": true,
+        "retained": 0,
+        "attempts": 7,
+        "submits": 0,
+        "passes": 0
+      },
+      {
+        "minute": 30,
+        "ms": 1800004,
+        "warnings": 1,
+        "visibleRetry": true,
+        "retained": 1,
+        "attempts": 7,
+        "submits": 0,
+        "passes": 0
+      },
+      {
+        "minute": 60,
+        "ms": 3600002,
+        "warnings": 1,
+        "visibleRetry": true,
+        "retained": 1,
+        "attempts": 7,
+        "submits": 0,
+        "passes": 0
+      },
+      {
+        "minute": 90,
+        "ms": 5400004,
+        "warnings": 1,
+        "visibleRetry": true,
+        "retained": 1,
+        "attempts": 7,
+        "submits": 0,
+        "passes": 0
+      },
+      {
+        "minute": 120,
+        "ms": 7200005,
+        "warnings": 1,
+        "visibleRetry": true,
+        "retained": 0,
+        "attempts": 7,
+        "submits": 0,
+        "passes": 1
+      },
+      {
+        "minute": 180,
+        "ms": 10800012,
+        "warnings": 1,
+        "visibleRetry": true,
+        "retained": 0,
+        "attempts": 7,
+        "submits": 0,
+        "passes": 2
+      },
+      {
+        "minute": 240,
+        "ms": 14400001,
+        "warnings": 1,
+        "visibleRetry": true,
+        "retained": 0,
+        "attempts": 7,
+        "submits": 0,
+        "passes": 3
+      },
+      {
+        "minute": 300,
+        "ms": 18000002,
+        "warnings": 1,
+        "visibleRetry": true,
+        "retained": 0,
+        "attempts": 7,
+        "submits": 0,
+        "passes": 4
+      },
+      {
+        "minute": 330,
+        "ms": 19800003,
+        "warnings": 1,
+        "visibleRetry": true,
+        "retained": 0,
+        "attempts": 7,
+        "submits": 0,
+        "passes": 5
+      },
+      {
+        "minute": 360,
+        "ms": 21600007,
+        "warnings": 1,
+        "visibleRetry": false,
+        "retained": 0,
+        "attempts": 7,
+        "submits": 0,
+        "passes": 6
+      },
+      {
+        "minute": 390,
+        "ms": 23400009,
+        "warnings": 2,
+        "visibleRetry": false,
+        "retained": 0,
+        "attempts": 7,
+        "submits": 0,
+        "passes": 6
+      },
+      {
+        "minute": 396,
+        "ms": 23760018,
+        "warnings": 2,
+        "visibleRetry": false,
+        "retained": 0,
+        "attempts": 7,
+        "submits": 1,
+        "passes": 6
+      },
+      {
+        "minute": 400,
+        "ms": 24000002,
+        "warnings": 2,
+        "visibleRetry": false,
+        "retained": 0,
+        "attempts": 7,
+        "submits": 1,
+        "passes": 6
+      }
+    ],
+    "totals": {
+      "samples": 16,
+      "ignored": 5,
+      "refocus": 6,
+      "submitted": 1,
+      "warnings": 2
+    },
+    "accelerated": "4ee150538e4a6d7302f7bc609a5ea40d7d35671c7d23dbda0ddad44e840e82b1"
+  }
+}

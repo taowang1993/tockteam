@@ -64,8 +64,17 @@ All 61 Finder tests and 78 selected-text and Paste tests passed. Three additiona
 
 - **Cancellation.** With a real extension worker and simulated native operations, 21 cases cleared, replaced or closed a pending selection. The new target reused the process ID with a different start time. All 63 old requests were rejected, all 21 new requests succeeded and only the 12 fresh Paste cases wrote to the simulated clipboard.
 - **Paste.** The public API and Paste action gave the same outcomes for all 38 old and current policy pairs. Each policy allowed 16 insertions. The current one avoided eight late focus probes and two after cancellation.
-- **Timing.** All 16 accelerated checkpoints passed. Two real-time runs passed the five-minute expiry check. A safety monitor stopped the planned 400-minute run after 229 minutes and 49 seconds. The trigger is unknown. All nine checkpoints through minute 180 passed. I ended the optional repeat after seven minutes to prioritize the live checks. Neither run proves the full planned duration. The test processes stopped and the temporary files were removed.
+- **Earlier timing runs.** All 16 accelerated checkpoints passed. Two real-time runs passed the five-minute expiry check. A safety monitor stopped the planned 400-minute run after 229 minutes and 49 seconds. The trigger is unknown. All nine checkpoints through minute 180 passed. I ended the optional repeat after seven minutes to prioritize the live checks. Neither run proves the full planned duration. The test processes stopped and the temporary files were removed.
 - **Package.** Restoring the package dependency layout reproduced all 208 files from the signed build inventory. Changing only the shared UI dependency location reproduced the differences in six Desktop bundles and their maps. The launcher files stayed identical. All 13 focused checks passed. The three bundled archives matched 877 files, 74 source checksums and 52 notice files. The launcher runtime contained 47 notice entries, including one supplemental notice. Licensing review remains open.
+
+### December 27 Overnight Checks
+
+The [overnight record](overnight.json) covers isolated launcher code. The timers used real elapsed time. The tests simulated clipboard writes, target changes, keyboard events and notifications. Both test processes exited normally and their temporary directories were removed.
+
+- **Shortcuts.** The repeat completed 400 minutes. All 16 checkpoints matched the accelerated run, including the first nine reached before the earlier interruption. Five late failures were ignored. Six focus checks returned to **Cancel**. The test ended with search focused, one valid submission and no history writes.
+- **Paste.** The 495-minute run passed 14 checkpoints. It rejected 118 stale requests, denied all 811 attempts to reuse callbacks and released all 100 prepared items and 100 target handles. Quit waited for the last pending preparation.
+- **Concurrent Copy and Paste.** All 720 combinations matched the expected outcome across 60 event orders, four ways to revoke a request and three preparation outcomes. In 160 cases Paste stopped after activation began. All 960 acquired items and 720 target handles were released.
+- **Permission checks.** Of 25 simulated scenarios, 13 stopped before the prompt and seven stopped at or after it. Five reached the point where the test could proceed. Highlighting the app without granting access left the check blocked. One live insertion on the current signed build remains open.
 
 ## Mac Build and Installation
 
