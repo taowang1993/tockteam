@@ -1,0 +1,449 @@
+{
+  "source": "dcbe23f5da1769af112eb5f614721ed7b3c98ce3",
+  "releaseApproved": false,
+  "installed": {
+    "source": "a365f6bdf9734a744aa6e800d42f0f140b38b8d6",
+    "byPlatform": {
+      "macOS": 12,
+      "Windows": 7,
+      "Linux": 8
+    },
+    "sha256": {
+      "macOS": "5412cafbc66e25b9128b985411649c0b05198542d52ea05b6e1df6e736cd9e4d",
+      "Windows": "ff8d87be351b6c5f21da0d4a10455d225716ce2a1234f7117b07f911309a47a3",
+      "Linux": "23dd2bbfabc98ae6b160b950ebfd61a00d4cf40906f717d7cf031fada5eab29e"
+    }
+  },
+  "observations": {
+    "scoped-evidence": 67,
+    "skipped": 1,
+    "paused": 1,
+    "blocked": 1,
+    "restriction-retained": 1,
+    "approval-withheld": 1
+  },
+  "coverage": {
+    "entries": 629,
+    "uniquePairs": 628,
+    "movesSha256": "3b0628d2f84e93ffc2e405d8c4f3dd6df3f18272900751e673978614bb2f9b46",
+    "rootSuite": {
+      "tests": 7974,
+      "pass": 7926,
+      "skipped": 48,
+      "fail": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "namedInSuite": 237,
+    "additionalNamed": 13,
+    "skipsCheckedElsewhere": {
+      "runtime": 27,
+      "offscreen": 7,
+      "matrix": 1,
+      "bundled": 2,
+      "linux": 8
+    },
+    "optInRemaining": 3
+  },
+  "packages": {
+    "google-translate": {
+      "files": 696,
+      "sourceChecks": 35,
+      "notices": 35,
+      "digest": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54"
+    },
+    "kaomoji-search": {
+      "files": 96,
+      "sourceChecks": 25,
+      "notices": 5,
+      "digest": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f"
+    },
+    "can-i-use": {
+      "files": 85,
+      "sourceChecks": 14,
+      "notices": 12,
+      "digest": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858"
+    }
+  },
+  "build": {
+    "exactOriginal": 208,
+    "mirrored": 208,
+    "restored": 208,
+    "affectedFiles": 12,
+    "unchangedLauncher": true,
+    "archiveChecks": 13,
+    "runtimeNotices": 47,
+    "supplemental": 1
+  },
+  "handsOn": {
+    "source": "44ef8e2c325e177992eb46b49be1ea5bb7f02f46",
+    "H13": {
+      "emptyFocused": 3,
+      "cancel": true,
+      "reload": true,
+      "submissions": 1
+    },
+    "H16": {
+      "bannerCaptured": false,
+      "first": [
+        "NORMAL",
+        "REQUESTED",
+        "FAILED"
+      ]
+    },
+    "H17": {
+      "appActivationConfirmed": false,
+      "escapeReturnedToSearch": true,
+      "extraAttemptsAfterSheet": 0
+    },
+    "events": 93,
+    "imageCount": 10
+  },
+  "separateMac": {
+    "architecture": "arm64",
+    "adHoc": true,
+    "published": false,
+    "selectedText": {
+      "completed": true,
+      "reason": "permission",
+      "alive": true
+    },
+    "delivery": [
+      "OBSERVER",
+      "REGISTERED",
+      "HIDDEN",
+      "CALLBACK",
+      "REQUESTED",
+      "RETURNED",
+      "NOTICE_FAILED",
+      "WARNING",
+      "BEGIN",
+      "VISIBLE",
+      "DISMISS",
+      "END",
+      "SETTLED",
+      "BLUR",
+      "FOCUS"
+    ],
+    "initialMs": 5470,
+    "afterMs": 5641,
+    "switched": true,
+    "sustained": true,
+    "dismissal": "dialog-request-close",
+    "search": true,
+    "counts": {
+      "views": 0,
+      "attempts": 1,
+      "launched": 0,
+      "failed": 1
+    },
+    "generatedInput": false,
+    "escaped": false,
+    "notification": "denied",
+    "receiver": "permission-refused",
+    "nativePasteCalls": {
+      "target": 1,
+      "prepare": 0,
+      "hide": 0,
+      "activate": 0,
+      "commit": 0,
+      "write": 0,
+      "discard": 0
+    },
+    "finder": {
+      "checks": 1,
+      "prompt": false,
+      "preflight": "would-require-consent",
+      "code": -1744,
+      "sent": 0,
+      "response": "permission"
+    },
+    "appSwitch": {
+      "verified": 20,
+      "elapsedMs": 1501,
+      "ownerFocusedDuring": false,
+      "stopped": true,
+      "blur": true,
+      "resumed": true
+    },
+    "cleanup": {
+      "idle": true,
+      "removed": true,
+      "profileRemoved": true,
+      "handlersUnchanged": true
+    }
+  },
+  "sdkFixture": {
+    "paste": {
+      "pairs": 38,
+      "outcomeChanges": 0,
+      "lateChecksRemoved": 8,
+      "revokedChecksRemoved": 2,
+      "simulatedInsertionsPerPolicy": 16
+    },
+    "reopen": {
+      "groups": 21,
+      "staleRejected": 63,
+      "freshSucceeded": 21,
+      "staleWrites": 0,
+      "freshWrites": 12
+    }
+  },
+  "interruptedRun": {
+    "plannedMinutes": 400,
+    "durationSeconds": 13788.88,
+    "exit": 1,
+    "retired": true,
+    "removed": true,
+    "checkpoints": [
+      0,
+      1,
+      5.25,
+      15,
+      30,
+      60,
+      90,
+      120,
+      180
+    ],
+    "logSha256": "e23f3f57210028ea8dc730d201afebff07b9bb2fe33dc453332606520ad4271c"
+  },
+  "simulatedShortcut": {
+    "mode": "pilot",
+    "summary": {
+      "samples": 16,
+      "ignored": 5,
+      "refocus": 6,
+      "submitted": 1,
+      "warnings": 2
+    },
+    "deviceEffects": false,
+    "samples": [
+      [0, 1918, 0, 0, 6, 0, 0],
+      [1, 1925, 0, 0, 6, 0, 0],
+      [5.25, 1928, 0, 0, 6, 0, 0],
+      [10, 1934, 0, 0, 7, 0, 0],
+      [15, 1935, 1, 1, 7, 0, 0],
+      [20, 1936, 1, 1, 7, 0, 0],
+      [25, 1936, 1, 1, 7, 0, 0],
+      [30, 1938, 1, 0, 7, 0, 1],
+      [45, 1943, 1, 0, 7, 0, 2],
+      [60, 1944, 1, 0, 7, 0, 3],
+      [75, 1945, 1, 0, 7, 0, 4],
+      [90, 1946, 1, 0, 7, 0, 5],
+      [100, 1948, 1, 0, 7, 0, 6],
+      [110, 1951, 2, 0, 7, 0, 6],
+      [115, 1960, 2, 0, 7, 1, 6],
+      [120, 1960, 2, 0, 7, 1, 6]
+    ],
+    "fields": [
+      "minute",
+      "elapsedMs",
+      "warnings",
+      "retained",
+      "attempts",
+      "submits",
+      "refocus"
+    ]
+  },
+  "localReceiptSha256": {
+    "local": "76939450e21e51b3213586d8702cc4b2a8d3350122d16abc9afb65c15e7b5b6e",
+    "index": "47bca76f90465a5423d8cf90b91d35661f46f8067fb6efc88646ee6a881d60bd",
+    "previous": "3c92a298ebc75c3fb57157911de59370e134a03e21ab401beeb727c061058dd5",
+    "build": "b39f7a9b9b05d0d176928635f87f78d271c1d9d590809f85f9f3b44a01303dc6",
+    "samples": "36a4730f348ea48426305309ff77ee47c2fa1b7fc8b360c7cf9f08d376f5aa0f",
+    "notices": "a1f5349d2aad482c4184a838047f25168adcffabd0e64e0436433281874be4c5",
+    "paste": "0adffcaf257116ec9f166d29e297f1c6a68ab8b6617e1e4fe6b4b5a068884f9e",
+    "cancellation": "798163a1998d6e3e961680e623e1e32bb1cddb5a3921ff03cc07aba818b708de",
+    "native": "89ac7d90d50b9a75696e2b072e8e8704bfd088a8066324724f4fa99c35cb12f2",
+    "pilot": "2195176eff02d1c6c1bc92c5208e3620f3da8d77a88117343febe79d8cd70dd9",
+    "physical": "22d79bb2b4c532f7a7fb2a39299121e97a3347dbd849b5c207dbfc6e76f5b514"
+  },
+  "physicalEscape": {
+    "signed": true,
+    "source": "dcbe23f5da1769af112eb5f614721ed7b3c98ce3",
+    "generatedInput": false,
+    "attempts": 1,
+    "escapes": 1,
+    "initialMs": 5484,
+    "afterMs": 5638,
+    "activated": true,
+    "cleanSearch": true,
+    "removed": true,
+    "retired": true,
+    "keysRestored": true,
+    "notification": "denied",
+    "warningCount": 1,
+    "warningClosedBy": "timer",
+    "screenshots": 7,
+    "driverAction": "none",
+    "buttonAtKeydown": false,
+    "focusAtKeydown": "dialog",
+    "focusChangedAfterReadyMs": 17915,
+    "searchAfterKeyMs": 113,
+    "eventLogSha256": "6c7aa92503018c29bce7e3ecbba30b09eb0700aa2a092b6c0de9c8fe15a7cc9e",
+    "cancelSamplesMs": {
+      "before": [
+        1,
+        151,
+        300,
+        450,
+        602,
+        750,
+        902,
+        1050,
+        1200,
+        1349,
+        1498,
+        1647,
+        1796,
+        1949,
+        2101,
+        2249,
+        2602,
+        2751,
+        2901,
+        3051,
+        3201,
+        3350,
+        3499,
+        3649,
+        3800,
+        3951,
+        4102,
+        4252,
+        4401,
+        4551,
+        4702,
+        4851,
+        5002,
+        5150,
+        5303
+      ],
+      "switching": [
+        0,
+        158,
+        319,
+        478,
+        638,
+        800,
+        956,
+        1116,
+        1276,
+        1433,
+        1590,
+        1752,
+        1913,
+        2072,
+        2248,
+        2413,
+        2571,
+        2756,
+        2920
+      ],
+      "after": [
+        1,
+        146,
+        296,
+        443,
+        590,
+        738,
+        884,
+        1033,
+        1181,
+        1326,
+        1473,
+        1620,
+        1768,
+        1916,
+        2061,
+        2208,
+        2354,
+        2503,
+        2648,
+        2794,
+        2942,
+        3089,
+        3236,
+        3383,
+        3529,
+        3677,
+        3823,
+        3971,
+        4118,
+        4279,
+        4427,
+        4573,
+        4721,
+        4867,
+        5015,
+        5161,
+        5309,
+        5457
+      ]
+    },
+    "activeDuringSwitch": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "timeline": [
+      [
+        0,
+        "ready",
+        "cancel",
+        true
+      ],
+      [
+        17915,
+        "focus",
+        "dialog",
+        true
+      ],
+      [
+        19735,
+        "Escape",
+        "dialog",
+        true
+      ],
+      [
+        19848,
+        "focus",
+        "search",
+        true
+      ]
+    ],
+    "captures": {
+      "warning": "0a7f0d349a20caa2c0a185dad42cae316e41656155b432292ecbb51f94a0787f",
+      "01-retry": "243749bb3718b6aaff6e355d46c0955080be91a287fb3324ad228e319eada19a",
+      "02-retry-review": "36c7726a9865695ba62beb85e2d7235a4c96cac890facb8e9f7543a1f89bbd2e",
+      "03-reactivated": "243749bb3718b6aaff6e355d46c0955080be91a287fb3324ad228e319eada19a",
+      "04-reactivated-review": "36c7726a9865695ba62beb85e2d7235a4c96cac890facb8e9f7543a1f89bbd2e",
+      "05-search": "f22908e7229db3193286b471ac24d4a3f7daeeebeb6911477be0e6ce897f409e",
+      "06-search-review": "9f4e059760b422e86134e4be1bb15ae82095123ea340796aece2cb97092f4489"
+    }
+  },
+  "acceptedSigned": [
+    "H13",
+    "H17"
+  ],
+  "pendingShortcuts": [
+    "H16"
+  ]
+}

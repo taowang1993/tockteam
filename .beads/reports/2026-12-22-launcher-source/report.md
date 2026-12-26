@@ -19,7 +19,7 @@ The counts overlap. The two root suites each used six serial files and 1,082 fil
 
 ### Coverage Review
 
-R05 reconciled the [fixed index](../2026-12-18-raycast-overnight/compatibility.json) with the tested revision. It retained all 37 groups, 131 clauses, 510 reference IDs and 629 distinct clause links. All 217 indexed files matched the [previous reconciliation](../2026-12-21-raycast-reconciliation/report.md). The 123 implementation clauses, three exclusions and five acceptance clauses keep their earlier boundaries. The [individual results](runs.tsv) link every named test to its passing TAP position. Historical screenshots and human observations remain tied to their original builds.
+R05 reconciled the [fixed index](../2026-12-18-raycast-overnight/compatibility.json) with the tested revision. It retained all 37 groups, 131 clauses, 510 reference IDs and 629 entries covering 628 distinct clause links. All 217 indexed files matched the [previous reconciliation](../2026-12-21-raycast-reconciliation/report.md). The 123 implementation clauses, three exclusions and five acceptance clauses keep their earlier boundaries. The [individual results](runs.tsv) link every named test to its passing TAP position. Historical screenshots and human observations remain tied to their original builds.
 
 R01 has source and type checks. R02 has [two matching Mac build and refresh sequences](../2026-12-21-launcher-ci/report.md). R04 has fresh packaging evidence. The packed archive matched the earlier receipt across 54 files and 20,341,236 bytes. The three bundled archives included all 11 checked notice and attribution files. The 47 inventory entries comprised 46 source filenames and one supplemental entry. These results establish file integrity only.
 

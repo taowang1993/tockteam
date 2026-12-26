@@ -9,7 +9,7 @@ December 21, 2026 · R05 · Source `0499511a` · `tockteam-qwzg.8.4`
 | Evidence | Result |
 | --- | --- |
 | Source and test references | 10 of 217 files changed since `72ab26a2`. 34 references moved. All 510 referenced lines retained their exact contents. |
-| Clause links | 629 distinct links to 510 IDs at 508 locations. Clause 54 lists `e121` twice. It counts once. |
+| Clause links | 629 entries, 628 distinct links to 510 IDs at 508 locations. Clause 54 lists `e121` twice. |
 | Individual test runs | 135 files, 1,927 passes, zero failures or cancellations. One optional upstream sample comparison was skipped in this run. All 250 named titles appeared as passes. |
 | Historical receipts | 60 Git records and 44 local archive records matched their recorded hashes. This checks the preserved evidence only. |
 | Issue ownership | All 34 primary and related issues resolved to tracker entries at 13:10 local time. 23 were closed, ten in progress and one blocked. This is a wider set than the [original 13](../2026-12-21-raycast-acceptance-review/report.md). |
