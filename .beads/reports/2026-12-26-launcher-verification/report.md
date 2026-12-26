@@ -20,7 +20,7 @@ I confirmed and corrected one reporting error. I found no new product defects.
 
 ## Six Remaining Items
 
-- **Selected text, Finder selection and Paste** (`.8.33`, `.8.34`, `.8.35`). Clause 81 covers actual results and permission failures. The earlier signed successes, later permission checks and controlled cancellation tests each cover part of that requirement. The issues also require final acceptance. The current Finder permission check stopped before a read. It established that consent would be needed.
+- **Selected text, Finder selection and Paste** (`.8.33`, `.8.34`, `.8.35`). Clause 81 covers actual results and permission failures. The earlier signed successes, later permission checks and controlled cancellation tests each cover part of that requirement. The issues also require final acceptance. The operator granted Finder access to a separate test app. A live denial remains open.
 - **Coverage, final review and release** (`.8.4`, `.8.5`, `.7`). These share the outstanding native evidence and the coordinated source, build, Desktop, installed, notices and human review requirements in clauses 128–130. R06 remains withheld. No public release or universal compatibility claim is approved.
 
 ## Signed Mac Observations
@@ -29,8 +29,16 @@ I confirmed and corrected one reporting error. I found no new product defects.
 - **H16.** With notifications denied at `dcbe23f5`, the registered callback ran once and the **Command Could Not Run** fallback dialog appeared with an OK button. The **Check Shortcut Failure** panel belongs to the launcher.
 - **H16 follow-up.** At `62b7f3b3`, the operator allowed notifications for **TockLauncher Banner Check**. The test invoked the registered callback once without a keystroke. macOS recorded **Command Could Not Run** once in notification history and suppressed the popup because the display was shared (`displayShared`). The history entry cleared on quit. The test captured no visible banner. The system-wide sharing setting stayed unchanged.
 - **H17.** The same deliberate failure also exercised the fallback. The warning closed on a timer. **Cancel** retained focus for 5.484 seconds and for another 5.638 seconds after switching to a temporary app and back. The captures confirm the focus ring. About 18 seconds after the ready signal, focus moved to the dialog. The original recorder required **Cancel** at keydown and left the dismissal unclassified. I checked the raw events separately against H17. One trusted Esc in the focused dialog returned to search in 113 ms without a retry or leftover error. The reason for the later focus change is unknown. The test generated no keystrokes. The launcher quit and released its shortcuts. The runner removed the test copy and profile.
-- **Finder.** The [fix for larger selections](../2026-12-19-raycast-finder-budget/report.md) passed cancellation, late reply and fresh read checks with four and 24 files. Its native selection header still matches the reviewed source. The [public SDK](../2026-12-19-raycast-finder-sdk/report.md) later returned 24 and then four items in one session. The current permission check returned `-1744` (consent required). No request was sent to Finder and no user decision was observed.
+- **Finder.** The [fix for larger selections](../2026-12-19-raycast-finder-budget/report.md) passed cancellation, late reply and fresh read checks with four and 24 files. Its native selection header still matches the reviewed source. The [public SDK](../2026-12-19-raycast-finder-sdk/report.md) later returned 24 and then four items in one session. The original permission check returned `-1744` (consent required) before any request to Finder.
 - **Selected text and Paste.** A [separate signed run](../2026-12-20-raycast-installed-access-retry/report.md) preserved selected text and inserted the sample once. An [earlier refusal](../2026-12-20-raycast-mac-paste/report.md) occurred before Paste. The current ad hoc signed build refused selected text and Paste for a controlled target before any write. The test used a temporary target and left the clipboard and permissions unchanged.
+
+### Finder Permission Follow-Up
+
+At `d9b32484`, [TockLauncher Finder Check](finder-grant.json) used the launcher's native permission and selection code under a separate app identity. macOS returned `-1744` before the prompt and `0` after the operator chose **Allow**. The same signed executable confirmed the grant on relaunch without prompting. A test function blocked the one attempted read before it could reach Finder. The check sent no Finder events and read no selections.
+
+The operator's **Automation** list did not show the test app. No permissions were reset. The runner removed all temporary apps and builds. The grant may remain recorded for that test identity. **TockTeam Desktop** was unchanged.
+
+All 61 Finder tests and 78 selected-text and Paste tests passed. A separate SDK replay returned a permission error for the recorded consent-required result, then accepted an empty selection and a sample file in the same view. Three simulated checks covered denial and the English and Chinese messages. These results add no live denial or release approval.
 
 ## Automated Verification
 

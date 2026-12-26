@@ -1,0 +1,64 @@
+{
+  "source": "d9b3248425fec142b3a25f23471f4f6810a64038",
+  "productionFiles": {
+    "user-raycast-process-target.h": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6",
+    "user-raycast-finder-selection.h": "b87f2c72b18c9d6d10590d57374f925432625f0d197b5d3c3de0ac007edc8597",
+    "user-raycast-finder-access.h": "137f5bea040c2b83141b2f11fbb2b3459570f12d88c533c1f15bb913efa0c846",
+    "user-raycast-applications.m": "19360c482f438996b97d971c712a2ec3b5f7d02203a45e775611bde752b51bbf"
+  },
+  "app": "TockLauncher Finder Check",
+  "adHoc": true,
+  "isolated": true,
+  "sendReplaced": true,
+  "initial": {
+    "binary": "d33b1fd30c47eea6b2a5e17b7046d5bb7fd87d03c2e43f6137ba9432003d5e3c",
+    "preflight": -1744,
+    "reader": "permission",
+    "authorization": [
+      -1744,
+      0
+    ],
+    "prompts": 1,
+    "decision": "granted",
+    "stubCalls": 0
+  },
+  "relaunch": {
+    "binary": "d33b1fd30c47eea6b2a5e17b7046d5bb7fd87d03c2e43f6137ba9432003d5e3c",
+    "preflight": 0,
+    "reader": "unavailable",
+    "prompts": 0,
+    "stubCalls": 1
+  },
+  "finderEvents": 0,
+  "selectionRead": false,
+  "desktopChanged": false,
+  "denialObserved": false,
+  "removed": true,
+  "tests": {
+    "finder": {
+      "passed": 61,
+      "failed": 0,
+      "skipped": 0,
+      "log": "b25d4fea7c91d647bbd60513d0f87a1883d1a32b3d8c94a87e5b4ffb543d43f9"
+    },
+    "textAndPaste": {
+      "passed": 78,
+      "failed": 0,
+      "skipped": 0,
+      "log": "e36a696a895b636f6ae1ec3643c15b03b31081b0726efca2f8be5572034f4069"
+    },
+    "consentReplay": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log": "743eb6dba81e62df8dc34d01867af4fa8dd8359d6a79f2530b37d6c2c4b49660"
+    },
+    "denialSimulation": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "log": "60612160a4c84a73d99ea4a2762e6557ad832a632ae5bae4345deeb9e53612f7"
+    }
+  },
+  "localReceiptSha256": "a0a3364623ca96068d730ff83566615ff336969f94a241dad494fa6dfec380c0"
+}

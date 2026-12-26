@@ -16,6 +16,7 @@ INSTALLED = "a365f6bdf9734a744aa6e800d42f0f140b38b8d6"
 FOLLOWUP = "3b9f2aa51684a70db29a786952d94afbcc20c7089a77280a1c69266ba5078a56"
 DECISIONS = "2886999d4a82c522436df2b6cd4205dbb27e61af0925001acb756ced8340be05"
 RESULTS = "e2b408ba5b21fbf046b0ed09298c15d75af0ee589a440b78aa15be53dac753b4"
+FINDER_GRANT = "252f4fb2a1d3376635071f7b3c996a7cc076f99cc54a02d32fe1b16086070022"
 
 
 def digest(payload):
@@ -354,6 +355,29 @@ def check_notices(notices, build, source):
     assert digest((json.dumps(inventory, indent=2) + "\n").encode()) == notices["inventorySha256"]
 
 
+def check_finder_grant():
+    payload = (HERE / "finder-grant.json").read_bytes()
+    assert digest(payload) == FINDER_GRANT
+    row = json.loads(payload)
+    assert row["app"] == "TockLauncher Finder Check" and row["isolated"] and row["adHoc"]
+    for name, expected in row["productionFiles"].items():
+        for commit in (REVIEW, row["source"]):
+            assert digest(git("show", f"{commit}:src/{name}")) == expected
+    first, again = row["initial"], row["relaunch"]
+    assert first["binary"] == again["binary"]
+    assert first["preflight"] == -1744 and first["reader"] == "permission"
+    assert first["authorization"] == [-1744, 0] and first["decision"] == "granted"
+    assert again["preflight"] == 0 and [first["prompts"], again["prompts"]] == [1, 0]
+    # The rejecting sender explains "unavailable" after the grant.
+    assert row["sendReplaced"] and [first["stubCalls"], again["stubCalls"]] == [0, 1]
+    assert again["reader"] == "unavailable" and row["finderEvents"] == 0
+    assert row["removed"] and not row["selectionRead"] and not row["desktopChanged"]
+    assert row["denialObserved"] is False
+    counts = {"finder": 61, "textAndPaste": 78, "consentReplay": 1, "denialSimulation": 3}
+    assert {k: v["passed"] for k, v in row["tests"].items()} == counts
+    assert all(v["failed"] == v["skipped"] == 0 for v in row["tests"].values())
+
+
 def main():
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -370,6 +394,8 @@ def main():
     check_decisions(history, json.loads(decisions))
     check_references(data["coverage"])
     check_observations(data)
+    check_finder_grant()
+    print("Verified the separate Finder grant and relaunch. Live denial remains open.")
     print("Verified 72 observation statuses, 27 installed rows, 510 references and saved results.")
     print("Verified both closures and six remaining items. H16 waived, X01 inconclusive, H08 skipped.")
     print("This replays records only. Native input, CI and live permissions were not exercised.")
