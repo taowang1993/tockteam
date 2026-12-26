@@ -1,0 +1,178 @@
+{
+  "source": "b44633fbf6bb773ec0dc0812cbe0022c2ba1e23e",
+  "livePasteVerified": false,
+  "releaseApproved": false,
+  "host": "arm64",
+  "compiled": [
+    "arm64",
+    "x86_64"
+  ],
+  "signed": "ad-hoc",
+  "services": "simulated",
+  "realClipboard": false,
+  "realInput": false,
+  "files": {
+    "src/user-raycast-paste.ts": "7b266dd192dcaa1917d6bde1c302c7dc053020c277862dab3a7f180715d307f0",
+    "src/user-raycast-paste-native.h": "9a9852cdcd5b3d729f9cf11afc6c62deaf5f001ae3b50d333b0a0f3cef9cde02",
+    "src/user-raycast-paste-dispatch.h": "f33fc33acac971fdf0589c6b78958b4bc50b97981c42e4d6392edb0611c62906",
+    "src/user-raycast-process-target.h": "d11db822cbcabf25cc1409d439b6ae03b5213f839c122d2f1d60ac1cc5f9a7b6",
+    "src/user-raycast-selected-text.ts": "ebfb8d22b26cc30683e736abbfa9add05adcffca4c484108951e3967c29cc9c6",
+    "src/user-raycast-mac-clipboard.ts": "77c014091016abb4bf5a564b627594cb807f3e3246ad87c7c36b0263b3210007",
+    "src/user-raycast-clipboard-preparer.ts": "d5c6b02aa9853b03fe54724710b87407fa380e38e3ebe5c8940ea52c625a0d8d",
+    "src/user-raycast-clipboard-write.ts": "6ea1383faee89b74df95bedb26515ea793488ac62667b2397a784f50f2496b4f",
+    "scripts/trusted-raycast-process.mjs": "2f4fa46a5a41c302d2cab2c82ed6f01880b70fa4982719968bb004924901d359",
+    "src/user-raycast-manager.ts": "dfb290645637de599c75ecfbbeb8fa4673f208e8bc4e823f8cbb3b9dc3cd6c4c",
+    "src/user-raycast-child.ts": "3381e15234a0a7e9f644b9b11748ca7336126288139616a93066b33bc3a6107b",
+    "src/user-raycast-command-owner.ts": "b8c141dfd3a5e0b6c6fc3223c115712cc2848cd79cd5d6bd0aaa2c43902b95bb",
+    "src/main.ts": "7ea5b994e7cac28c78c36005d06388edc5c78b4921486563358efbcdcbf4da54",
+    "scripts/user-raycast-argument-proof.mjs": "ff8c1012cc13542925aab0f400a94cb306e291774c8448e3ee33035add49dca1",
+    "tests/fixtures/user-raycast-command-owner.ts": "4b8d2db52f1bc25d7c3b1c8bd2b320e36f38d5b96168ac197f1bcd97675d7056"
+  },
+  "fixture": "759afbff4fa027e2a5aa39119cd990786d9bc827acee32d9db64f6bc4ff85db4",
+  "testBinary": "cf53ce879f27685867ff576508894fab944a69814a503f6581024115bfbe5ce1",
+  "links": [
+    "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+    "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+    "/usr/lib/libSystem.B.dylib",
+    "/usr/lib/libc++.1.dylib",
+    "/usr/lib/libobjc.A.dylib"
+  ],
+  "routes": [
+    "Clipboard.paste",
+    "Action.Paste"
+  ],
+  "cases": {
+    "accepted": [
+      "baseline-ok",
+      "delayed-arrived",
+      "recovery-ok"
+    ],
+    "blockedAtCommit": [
+      "before-axOff",
+      "before-bundle",
+      "before-gone",
+      "before-other",
+      "before-path",
+      "before-postOff",
+      "before-reused",
+      "before-terminated"
+    ],
+    "blockedBeforeCommit": [
+      "activation-axOff",
+      "activation-bundle",
+      "activation-gone",
+      "activation-other",
+      "activation-path",
+      "activation-postOff",
+      "activation-rejectActivation",
+      "activation-reused",
+      "activation-terminated",
+      "delayed-clear",
+      "delayed-owner",
+      "delayed-timeout",
+      "denied-axOff",
+      "denied-postOff"
+    ],
+    "inputException": [
+      "write-downThrows",
+      "write-upThrows"
+    ],
+    "publicationFailed": [
+      "write-refused",
+      "write-threw"
+    ],
+    "stoppedAfterPublication": [
+      "after-axOff",
+      "after-bundle",
+      "after-gone",
+      "after-other",
+      "after-path",
+      "after-postOff",
+      "after-reused",
+      "after-terminated",
+      "write-clear",
+      "write-owner"
+    ]
+  },
+  "extraNative": [
+    "gate-noApp",
+    "gate-axOff",
+    "gate-postOff",
+    "wire-ownPid",
+    "wire-badPid",
+    "wire-badStart",
+    "wire-tooLate",
+    "wire-badName",
+    "wire-badPath",
+    "wire-foreignKey",
+    "wire-empty",
+    "prepare-missingSource",
+    "prepare-missingDown",
+    "prepare-missingUp",
+    "prepare-address",
+    "prepare-emptyAddress",
+    "prepare-replacedDuringAddress",
+    "prepare-terminated",
+    "prepare-gone",
+    "prepare-path",
+    "prepare-bundle",
+    "capacity",
+    "expiry"
+  ],
+  "counters": {
+    "extraNative": {
+      "allocated": 34,
+      "disposed": 34,
+      "activated": 1,
+      "keyPairs": 0,
+      "prepared": 0,
+      "published": 0,
+      "writes": 0,
+      "hides": 0,
+      "committed": 0
+    },
+    "perRoute": {
+      "allocated": 111,
+      "disposed": 111,
+      "activated": 29,
+      "keyPairs": 5,
+      "prepared": 37,
+      "published": 15,
+      "writes": 17,
+      "hides": 3,
+      "committed": 25
+    },
+    "publicWorker": {
+      "allocated": 222,
+      "disposed": 222,
+      "activated": 58,
+      "keyPairs": 10,
+      "prepared": 74,
+      "published": 30,
+      "writes": 34,
+      "hides": 6,
+      "committed": 50
+    }
+  },
+  "retiredWorkers": 78,
+  "removedFixtures": 78,
+  "cleanupVerified": true,
+  "privateProofs": {
+    "direct": {
+      "tested.json": "7bdddf66607bc95e933ecf437a81cac8ba5ed5611223d9e518df234e6939b2a0",
+      "proof.json": "aa7ea1be0511a340d31ada63bb34ce979a95f73ff7ee5721ff887b30ec05981e",
+      "test.log": "0bb17ec10e15d040532868567987a940dad889828f263844112d0f66f06df7bc",
+      "cleanup.json": "6a760d0ea4354a0bcefaf2017c796d5cde2eb54a8ed0454fdefcc1fc64b5c2da",
+      "imports.log": "4f49938923e138c94bb0cc6d071e73c83c915cb209592516a171a02f1c8ecea8",
+      "links.log": "4f170c3628358772c247a89c6624638316cd44ebd87fbd748655952ccbf38b8a"
+    },
+    "public": {
+      "tested.json": "da13999e933a2e1dcf3c21ed3f104256702f835c3da8b5ec7e72ed3a4935f523",
+      "proof.json": "e76146ed66d2c7277ce4e9fd22553da31b37fe812cc532094d4be954ab109d07",
+      "test.log": "7eb0a063d95145d444cf1180a9584c762ced338a1681b2ff92030e6c70a1f7ed",
+      "cleanup.json": "f1d2dd97ca874cc539f51f43675aa5de97252bfd0095bfbeee07d76370136b73",
+      "imports.log": "2642862e5a6d734d942edffce1d8c657f4f739a1397b476f37f9e5ba4e098eb9",
+      "links.log": "87be24c1909681a08c06b32289ca2cc411fdaf18f083b9e88ac27221dd5ac246"
+    }
+  }
+}

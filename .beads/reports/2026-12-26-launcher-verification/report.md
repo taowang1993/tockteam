@@ -42,6 +42,12 @@ The first live run reported missing access on all 14 checks. The next signed cop
 
 The 199 focused tests, 16 receiver tests and ten driver checks passed. They include cancellation before the next focus query and a single simulated commit to the original target. Two earlier preparation attempts stopped before launch because the private runner misread the signature format and rejected its updated filename. I fixed both checks and verified the runner rejected mismatched inputs. The runner retired its processes and removed all temporary copies, profiles and builds.
 
+### Isolated Paste Checks
+
+The [native Paste test](paste-dispatch.json) passed 62 direct cases. The public calls to `Clipboard.paste` and `Action.Paste` each matched the same 39 scenarios from that set. The test compiled the launcher's actual target validation and dispatch code for Apple silicon and Intel and ran the Apple silicon build. It simulated the Mac services, receiver and clipboard. No system input was sent.
+
+Each route accepted a normal paste, a delayed activation and a successful retry. In ten cases per route, the target or permission changed or the command was canceled after the sample reached the simulated clipboard. The launcher stopped before sending the paste and reported failure. **A failed paste can still replace the clipboard.** In both simulated input exceptions the dispatcher attempted key release. All 78 worker groups stopped and their test directories were removed. The signed app still needs one attended insertion.
+
 ### Finder Permission Follow-Up
 
 At `d9b32484`, [TockLauncher Finder Check](finder-grant.json) used the launcher's native permission and selection code under a separate app identity. macOS returned `-1744` before the prompt and `0` after the operator chose **Allow**. The same signed executable confirmed the grant on relaunch without prompting. A test function blocked the one attempted read before it could reach Finder. The check sent no Finder events and read no selections.

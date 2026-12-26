@@ -457,6 +457,54 @@ def check_paste():
     assert run["choice"] == "Blocked" and run["decisionAt"] is None
 
 
+def check_paste_dispatch():
+    payload = (HERE / "paste-dispatch.json").read_bytes()
+    assert digest(payload) == "fb32f024e53cc7fddfdc95d1342463ef7acdfbc4eb4239a8d3c497e161058885"
+    run = json.loads(payload)
+    source = run["source"]
+    assert source == "b44633fbf6bb773ec0dc0812cbe0022c2ba1e23e"
+    assert not git("diff", "--name-only", REVIEW, source, "--", ".", ":(exclude).beads/reports")
+    assert len(run["files"]) == 15
+    for name, sha in run["files"].items():
+        assert digest(git("show", f"{source}:{name}")) == sha
+    assert run["services"] == "simulated" and run["signed"] == "ad-hoc"
+    assert all(run[key] is False for key in ("releaseApproved", "livePasteVerified", "realClipboard", "realInput"))
+    assert run["compiled"] == ["arm64", "x86_64"] and run["host"] == "arm64"
+    assert {Path(link).name for link in run["links"]} == {
+        "CoreFoundation", "Foundation", "libSystem.B.dylib", "libc++.1.dylib", "libobjc.A.dylib"
+    }
+    assert run["routes"] == ["Clipboard.paste", "Action.Paste"]
+    cases = run["cases"]
+    losses = ("axOff", "bundle", "gone", "other", "path", "postOff", "reused", "terminated")
+    assert cases["accepted"] == ["baseline-ok", "delayed-arrived", "recovery-ok"]
+    assert cases["blockedBeforeCommit"] == sorted(["activation-" + k for k in losses] + [
+        "activation-rejectActivation", "delayed-clear", "delayed-owner", "delayed-timeout",
+        "denied-axOff", "denied-postOff"
+    ])
+    assert cases["blockedAtCommit"] == ["before-" + k for k in losses]
+    assert cases["publicationFailed"] == ["write-refused", "write-threw"]
+    assert cases["stoppedAfterPublication"] == ["after-" + k for k in losses] + ["write-clear", "write-owner"]
+    assert cases["inputException"] == ["write-downThrows", "write-upThrows"]
+    matrix = [name for group in cases.values() for name in group]
+    assert len(matrix) == len(set(matrix)) == 39
+    extra = set(run["extraNative"])
+    assert len(extra) == 23 and not extra.intersection(matrix) and {"capacity", "expiry"} <= extra
+    stats = run["counters"]
+    assert stats["extraNative"] == dict(allocated=34, disposed=34, activated=1, keyPairs=0,
+                                       prepared=0, published=0, writes=0, hides=0, committed=0)
+    each = stats["perRoute"]
+    assert each == dict(allocated=111, disposed=111, activated=29, keyPairs=5,
+                        prepared=37, published=15, writes=17, hides=3, committed=25)
+    assert each["hides"] == len(cases["accepted"])
+    assert each["keyPairs"] == each["hides"] + len(cases["inputException"])
+    assert each["published"] == each["keyPairs"] + len(cases["stoppedAfterPublication"])
+    assert each["writes"] == each["published"] + len(cases["publicationFailed"])
+    assert each["committed"] == each["writes"] + len(cases["blockedAtCommit"])
+    assert stats["publicWorker"] == {k: v * len(run["routes"]) for k, v in each.items()}
+    assert run["cleanupVerified"] is True
+    assert run["retiredWorkers"] == run["removedFixtures"] == len(matrix) * len(run["routes"]) == 78
+
+
 def main():
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -477,6 +525,8 @@ def main():
     grant = check_finder_grant()
     check_finder_denial(grant)
     check_paste()
+    check_paste_dispatch()
+    print("Verified the simulated Paste records for 62 direct cases and 78 public calls.")
     print("Verified the separate Finder grant, denial, relaunch and SDK replay records.")
     print("Verified 72 observation statuses, 27 installed rows, 510 references and saved results.")
     print("Verified the signed Clipboard Paste record and cleanup.")
