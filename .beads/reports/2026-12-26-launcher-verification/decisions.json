@@ -1,0 +1,38 @@
+{
+  "review": "7bdf0f2c67cc3e6597288e9280c0e424dbb51f11",
+  "releaseApproved": false,
+  "outcomes": {
+    "H08": "skipped",
+    "H16": "visual-check-waived",
+    "X01": "inconclusive",
+    "X02": "restriction-retained",
+    "R06": "approval-withheld"
+  },
+  "closed": {
+    "H16": {
+      "issue": "tockteam-qwzg.10.4.5",
+      "closedAt": "2026-12-26T12:27:07Z",
+      "reason": "Closed with an owner-approved exception on December 26. The signed Mac check delivered Command Could Not Run once to notification history. macOS suppressed the popup during screen sharing. The owner accepted delivery and waived the H16 visual capture. No visible banner is claimed. See .beads/reports/2026-12-26-launcher-verification/report.md."
+    },
+    "X01": {
+      "issue": "tockteam-qwzg.6.6",
+      "closedAt": "2026-12-26T12:27:11Z",
+      "reason": "Closed as inconclusive with owner approval on December 26. The September 30 record contains the cleanup warning without the original reason or exit status. The later HTTP 401 cannot explain that run. Provider revocation remains unverified and the Linear restriction stays in force. No new sign-in or provider access. See .beads/reports/2026-12-26-launcher-verification/report.md."
+    }
+  },
+  "remaining": [
+    "tockteam-qwzg.7",
+    "tockteam-qwzg.8.4",
+    "tockteam-qwzg.8.5",
+    "tockteam-qwzg.8.33",
+    "tockteam-qwzg.8.34",
+    "tockteam-qwzg.8.35"
+  ],
+  "parentRecords": [
+    "tockteam-qwzg",
+    "tockteam-qwzg.6",
+    "tockteam-qwzg.8",
+    "tockteam-qwzg.10",
+    "tockteam-qwzg.10.4"
+  ]
+}

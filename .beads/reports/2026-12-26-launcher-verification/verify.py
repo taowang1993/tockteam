@@ -14,6 +14,7 @@ REPORTS = ROOT / ".beads/reports"
 REVIEW = "dcbe23f5da1769af112eb5f614721ed7b3c98ce3"
 INSTALLED = "a365f6bdf9734a744aa6e800d42f0f140b38b8d6"
 FOLLOWUP = "3b9f2aa51684a70db29a786952d94afbcc20c7089a77280a1c69266ba5078a56"
+DECISIONS = "2886999d4a82c522436df2b6cd4205dbb27e61af0925001acb756ced8340be05"
 RESULTS = "e2b408ba5b21fbf046b0ed09298c15d75af0ee589a440b78aa15be53dac753b4"
 
 
@@ -144,6 +145,30 @@ def check_inventory(data):
         blob = git("show", f"{REVIEW}:plugins/trusted-raycast/vendor/{name}.tar")
         assert digest(blob) == package["sha256"] == data["packages"][name]["digest"]
     check_installs(data["installed"], rows)
+    return statuses
+
+
+def check_decisions(history, record):
+    # Keep the original observations intact, including the missing banner capture.
+    assert record["review"] == "7bdf0f2c67cc3e6597288e9280c0e424dbb51f11"
+    assert record["releaseApproved"] is False
+    assert history["H16"] == "paused" and history["X01"] == "blocked"
+    assert record["outcomes"] == {
+        "H08": "skipped", "H16": "visual-check-waived", "X01": "inconclusive",
+        "X02": "restriction-retained", "R06": "approval-withheld",
+    }
+    current = history | record["outcomes"]
+    assert len(current) == 72 and Counter(current.values())["scoped-evidence"] == 67
+    assert {k for k in current if history[k] != current[k]} == {"H16", "X01"}
+    assert all(current[f"H{i:02}"] == "scoped-evidence" for i in range(9, 18) if i != 16)
+
+    prefix = "tockteam-qwzg"
+    closed = {k: v["issue"] for k, v in record["closed"].items()}
+    assert closed == {"H16": prefix + ".10.4.5", "X01": prefix + ".6.6"}
+    remaining = (".7", ".8.4", ".8.5", ".8.33", ".8.34", ".8.35")
+    parents = ("", ".6", ".8", ".10", ".10.4")
+    assert sorted(record["remaining"]) == sorted(prefix + suffix for suffix in remaining)
+    assert sorted(record["parentRecords"]) == sorted(prefix + suffix for suffix in parents)
 
 
 def check_observations(data):
@@ -336,14 +361,17 @@ def main():
     assert digest(payload) == RESULTS
     data = json.loads(payload)
     assert data["source"] == REVIEW and data["releaseApproved"] is False
-    check_inventory(data)
+    history = check_inventory(data)
     followup = (HERE / "followup.json").read_bytes()
     assert digest(followup) == FOLLOWUP
     check_mac(json.loads(followup), data)
+    decisions = (HERE / "decisions.json").read_bytes()
+    assert digest(decisions) == DECISIONS
+    check_decisions(history, json.loads(decisions))
     check_references(data["coverage"])
     check_observations(data)
     print("Verified 72 observation statuses, 27 installed rows, 510 references and saved results.")
-    print("Verified the local Mac records and the three reinstall values. H16 still needs a visible banner.")
+    print("Verified both closures and six remaining items. H16 waived, X01 inconclusive, H08 skipped.")
     print("This replays records only. Native input, CI and live permissions were not exercised.")
 
 
