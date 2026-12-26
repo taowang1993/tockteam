@@ -14,6 +14,8 @@ REPORTS = ROOT / ".beads/reports"
 REVIEW = "dcbe23f5da1769af112eb5f614721ed7b3c98ce3"
 INSTALLED = "a365f6bdf9734a744aa6e800d42f0f140b38b8d6"
 FOLLOWUP = "3b9f2aa51684a70db29a786952d94afbcc20c7089a77280a1c69266ba5078a56"
+PASTE = "8166b5e06d005d5d4ad8c600440833d736ebf2018d83e871897f8338faa6066d"
+SELECTIONS = "129b10ea960d3718c18baffd9669375740f2a8cdbe991e35339df97f02a27a4b"
 DECISIONS = "2886999d4a82c522436df2b6cd4205dbb27e61af0925001acb756ced8340be05"
 RESULTS = "e2b408ba5b21fbf046b0ed09298c15d75af0ee589a440b78aa15be53dac753b4"
 FINDER_GRANT = "252f4fb2a1d3376635071f7b3c996a7cc076f99cc54a02d32fe1b16086070022"
@@ -171,6 +173,24 @@ def check_decisions(history, record):
     parents = ("", ".6", ".8", ".10", ".10.4")
     assert sorted(record["remaining"]) == sorted(prefix + suffix for suffix in remaining)
     assert sorted(record["parentRecords"]) == sorted(prefix + suffix for suffix in parents)
+
+
+def check_selection_decisions(previous):
+    payload = (HERE / "selection-decisions.json").read_bytes()
+    assert digest(payload) == SELECTIONS
+    update = json.loads(payload)
+    assert update["releaseApproved"] is False
+    assert update["parentRecords"] == previous["parentRecords"]
+    assert not git("diff", "--name-only", REVIEW, update["review"], "--", ".", ":(exclude).beads/reports")
+    prefix = "tockteam-qwzg"
+    assert set(update["closed"]) == {prefix + ".8.33", prefix + ".8.34"}
+    assert update["remaining"] == [k for k in previous["remaining"] if k not in update["closed"]]
+    assert len(update["remaining"]) == 4 and prefix + ".8.35" in update["remaining"]
+    # The SDK, cancellation and permission records are checked separately below.
+    proof = report("2026-12-20-raycast-installed-access-retry/proof.json")
+    selection = proof["steps"][0]
+    assert proof["adHoc"] and proof["passed"] and selection["matched"] and selection["retired"]
+    assert selection["received"] == dict(phase="selection", fieldMatches=True, selectionMatches=True)
 
 
 def check_observations(data):
@@ -400,6 +420,43 @@ def check_finder_denial(grant):
     assert replay["passed"] == 3 and replay["failed"] == replay["skipped"] == 0
 
 
+def check_paste():
+    payload = (HERE / "clipboard-paste.json").read_bytes()
+    assert digest(payload) == PASTE
+    run = json.loads(payload)
+    revision = run["source"]
+    assert revision == "ada06adc42295a2152d5f48637657848e05a5a12"
+    assert run["releaseApproved"] is False
+    assert run["after"] == "c84ec4ee37a29c3d81a73e891e3f73a5de5e833b"
+    git("merge-base", "--is-ancestor", run["after"], revision)
+    assert digest(git("show", f"{revision}:src/user-raycast-paste.ts")) == run["sourceFile"]
+    assert run["adHoc"] and run["matchedOutputs"] == 208 and run["extended"]
+    native = {"applications-helper", "clipboard-native.node", "file-dialog-native.node", "menu-native.node"}
+    assert run["signatures"] == {name: dict(arm64=0, x86_64=0, all=0) for name in native}
+    assert run["tested"] == dict(focused=199, receivers=16, driver=10)
+    assert run["homePreserved"] and run["mockKeychain"] and not run["driverPermissionChanges"]
+    assert not run["clipboardReadByDriver"]
+    assert run["processesStopped"] and run["privateRootsRemoved"] == 4 and run["buildRemoved"]
+    assert run["issues"] == dict(errors=0, consoleErrors=0, failedRequests=0)
+    assert run["access"] and [row["at"] for row in run["access"]] == sorted(row["at"] for row in run["access"])
+    assert run["initialAttempt"] == dict(reason="signature-output-parser", appLaunched=False,
+                                         removed=True, validFormatsTested=3, negativeCases=7)
+    assert all(len(value) == 64 and int(value, 16) > 0 for value in run["localReceipts"].values())
+    assert set(run["localReceipts"]) == {"clean.json", "slices.json", "session/outcome.json",
+                                         "session/cleanup.json", "cleanup.json"}
+    earlier = run["earlierAccessCheck"]
+    assert earlier["result"] == "Blocked" and earlier["checks"] == 14
+    assert earlier["cleanedUp"] and earlier["pasteAttempts"] == 0
+    assert earlier["ended"] < run["access"][0]["at"] and len(earlier["receipt"]) == 64
+    assert run["retryPreparation"] == dict(reason="controller-name-check", appLaunched=False,
+                                           removed=True, matchingInputs=True)
+    assert not run["passed"] and run["pasteAttempts"] == 0
+    assert not run["steps"] and not run["captures"]
+    assert all(item["stage"] == "before" for item in run["access"])
+    assert not any(item["selection"] and item["paste"] for item in run["access"])
+    assert run["choice"] == "Blocked" and run["decisionAt"] is None
+
+
 def main():
     if not __debug__:
         raise SystemExit("Assertions are required.")
@@ -414,13 +471,16 @@ def main():
     decisions = (HERE / "decisions.json").read_bytes()
     assert digest(decisions) == DECISIONS
     check_decisions(history, json.loads(decisions))
+    check_selection_decisions(json.loads(decisions))
     check_references(data["coverage"])
     check_observations(data)
     grant = check_finder_grant()
     check_finder_denial(grant)
+    check_paste()
     print("Verified the separate Finder grant, denial, relaunch and SDK replay records.")
     print("Verified 72 observation statuses, 27 installed rows, 510 references and saved results.")
-    print("Verified both closures and six remaining items. H16 waived, X01 inconclusive, H08 skipped.")
+    print("Verified the signed Clipboard Paste record and cleanup.")
+    print("Verified four closures and four remaining items. H16 waived, X01 inconclusive, H08 skipped.")
     print("This replays records only. Native input, CI and live permissions were not exercised.")
 
 

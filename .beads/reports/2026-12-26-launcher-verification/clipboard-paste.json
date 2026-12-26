@@ -1,0 +1,98 @@
+{
+  "source": "ada06adc42295a2152d5f48637657848e05a5a12",
+  "sourceFile": "7b266dd192dcaa1917d6bde1c302c7dc053020c277862dab3a7f180715d307f0",
+  "after": "c84ec4ee37a29c3d81a73e891e3f73a5de5e833b",
+  "releaseApproved": false,
+  "adHoc": true,
+  "bundle": "fb8de2c285a913f94f7002c3155f59ce30e81e370218f62ef2e666c9aa3d8363",
+  "archive": "c9551be2f1ffc3ec10c6dbc86b0b5347fc39bd57541c5c2cbbe10040aba4b725",
+  "matchedOutputs": 208,
+  "clipboardBridge": "d0d921ef0e5ec57ed637900f23adc5df08748872c20675a17e2f724edf3c7d9e",
+  "signatures": {
+    "applications-helper": {
+      "all": 0,
+      "arm64": 0,
+      "x86_64": 0
+    },
+    "menu-native.node": {
+      "all": 0,
+      "arm64": 0,
+      "x86_64": 0
+    },
+    "clipboard-native.node": {
+      "all": 0,
+      "arm64": 0,
+      "x86_64": 0
+    },
+    "file-dialog-native.node": {
+      "all": 0,
+      "arm64": 0,
+      "x86_64": 0
+    }
+  },
+  "tested": {
+    "focused": 199,
+    "receivers": 16,
+    "driver": 10
+  },
+  "decisionAt": null,
+  "access": [
+    {
+      "at": "2026-12-26T13:52:16.642Z",
+      "stage": "before",
+      "selection": false,
+      "paste": false
+    }
+  ],
+  "homePreserved": true,
+  "mockKeychain": true,
+  "extended": true,
+  "choice": "Blocked",
+  "steps": [],
+  "pasteAttempts": 0,
+  "passed": false,
+  "clipboardReadByDriver": false,
+  "driverPermissionChanges": false,
+  "issues": {
+    "errors": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0
+  },
+  "captures": {},
+  "privateRootsRemoved": 4,
+  "buildRemoved": true,
+  "processesStopped": true,
+  "ended": "2026-12-26T13:52:23.936Z",
+  "localReceipts": {
+    "clean.json": "2e1ff62d1b3ce8e010f03124243810df7351366682df7ca1be0606cf14343e18",
+    "slices.json": "3160813e944e404e77a18ee24a5a449af49da0bc5625e05ee9e7939db4e3b53d",
+    "session/outcome.json": "a8fe3701c8afb0c17d0ee4b6bced697cbbdd4c72f171976185215c8abfede087",
+    "session/cleanup.json": "f30282fa3349461b6523c7ed80dffab37afb4639421c7d91aefd20d2743bfa3c",
+    "cleanup.json": "c98d4227070267f6c454cde4ec03bf5d51a7d17af479662e94f0a4c119f0211e"
+  },
+  "initialAttempt": {
+    "reason": "signature-output-parser",
+    "appLaunched": false,
+    "removed": true,
+    "validFormatsTested": 3,
+    "negativeCases": 7
+  },
+  "dispatchGuardTests": [
+    "a canceled Paste stops polling the captured application before the next native query",
+    "paste preparation stays inert until the captured target is active, then commits once and discards both receipts"
+  ],
+  "earlierAccessCheck": {
+    "result": "Blocked",
+    "ended": "2026-12-26T13:34:41.271Z",
+    "checks": 14,
+    "pasteAttempts": 0,
+    "cleanedUp": true,
+    "receipt": "8f5637dcee813ace1943e9f5f360d97769664bffe1a81ce43509c2106c88abe3"
+  },
+  "retryPreparation": {
+    "reason": "controller-name-check",
+    "appLaunched": false,
+    "removed": true,
+    "matchingInputs": true
+  }
+}

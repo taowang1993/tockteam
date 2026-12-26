@@ -1,10 +1,10 @@
 # TockLauncher Compatibility Review
 
-December 26, 2026 · [Reviewed source](https://github.com/taowang1993/tockteam/commit/dcbe23f5da1769af112eb5f614721ed7b3c98ce3) · [Original results](results.json) · [Mac follow-up](followup.json) · [Decisions](decisions.json) · [Offline verifier](verify.py)
+December 26, 2026 · [Reviewed source](https://github.com/taowang1993/tockteam/commit/dcbe23f5da1769af112eb5f614721ed7b3c98ce3) · [Original results](results.json) · [Mac follow-up](followup.json) · [Earlier decisions](decisions.json) · [Selection decisions](selection-decisions.json) · [Offline verifier](verify.py)
 
-**Six of the eight review items remain open.** The owner accepted notification delivery and waived the visible banner check for Global Shortcuts. The Linear cleanup investigation closed as inconclusive. The tracker also contains five parent records, counted separately.
+**Four of the eight review items remain open.** The owner accepted Selected Text, Finder Selection and notification delivery and waived the visible banner check for Global Shortcuts. The Linear cleanup investigation closed as inconclusive. The tracker also contains five parent records, counted separately.
 
-The evidence count remains **67 of [72 observations](../2026-12-23-launcher-acceptance/review.json)**. Neither closure adds a test pass. All 27 hosted installation records and the fresh local Desktop and Mac installation checks passed. Release approval remains withheld.
+The evidence count remains **67 of [72 observations](../2026-12-23-launcher-acceptance/review.json)**. The four tracker decisions leave the observation count unchanged. All 27 hosted installation records and the fresh local Desktop and Mac installation checks passed. Release approval remains withheld.
 
 ## Confirmed Findings
 
@@ -14,13 +14,15 @@ I confirmed and corrected one reporting error. I found no new product defects.
 
 ## Owner Decisions
 
+- **Selected Text** (`.8.33`, closed). The signed Mac check returned the selected sample without changing the document. A separate run verified refusal when Accessibility was unavailable.
+- **Finder Selection** (`.8.34`, closed). The public SDK returned 24 items and then four. The cancellation check rejected late replies, and the isolated signed app confirmed that denial persisted after relaunch.
 - **Global Shortcuts** (`.10.4.5`, closed). The [six earlier passes](../2026-12-24-launcher-keyboard/report.md) and two signed Mac results (H13 and H17) verify eight of the nine keyboard and shortcut checks. macOS recorded the notification and suppressed the popup during screen sharing. The owner accepted delivery and waived visual capture for H16. No keyboard retry is pending.
 - **Linear Cleanup** (`.6.6`, closed as inconclusive). The [September 30 record](../2026-09-30-linear-readonly-ready-now.md) preserved the warning without its cause or the child process exit status. The [later HTTP 401](../2026-10-01-linear-readonly-cleanup-status.md) cannot establish the earlier cause. X01 stays inconclusive. Revocation remains unverified and the provider restriction stays in force under X02.
 - **VoiceOver** (H08). The Session Toast announcement stays skipped at the owner's request.
 
-## Six Remaining Items
+## Four Remaining Items
 
-- **Selected text, Finder selection and Paste** (`.8.33`, `.8.34`, `.8.35`). Clause 81 covers actual results and permission failures. The separate signed Finder check now covers both a grant and a live denial. No further denial retry is needed. The three issues still require final acceptance alongside the Desktop and installed results.
+- **Clipboard Paste** (`.8.35`). The signed app stopped before Paste because macOS reported missing access. The live insertion remains open.
 - **Coverage, final review and release** (`.8.4`, `.8.5`, `.7`). These share the outstanding native evidence and the coordinated source, build, Desktop, installed, notices and human review requirements in clauses 128–130. R06 remains withheld. No public release or universal compatibility claim is approved.
 
 ## Signed Mac Observations
@@ -30,7 +32,15 @@ I confirmed and corrected one reporting error. I found no new product defects.
 - **H16 follow-up.** At `62b7f3b3`, the operator allowed notifications for **TockLauncher Banner Check**. The test invoked the registered callback once without a keystroke. macOS recorded **Command Could Not Run** once in notification history and suppressed the popup because the display was shared (`displayShared`). The history entry cleared on quit. The test captured no visible banner. The system-wide sharing setting stayed unchanged.
 - **H17.** The same deliberate failure also exercised the fallback. The warning closed on a timer. **Cancel** retained focus for 5.484 seconds and for another 5.638 seconds after switching to a temporary app and back. The captures confirm the focus ring. About 18 seconds after the ready signal, focus moved to the dialog. The original recorder required **Cancel** at keydown and left the dismissal unclassified. I checked the raw events separately against H17. One trusted Esc in the focused dialog returned to search in 113 ms without a retry or leftover error. The reason for the later focus change is unknown. The test generated no keystrokes. The launcher quit and released its shortcuts. The runner removed the test copy and profile.
 - **Finder.** The [fix for larger selections](../2026-12-19-raycast-finder-budget/report.md) passed cancellation, late reply and fresh read checks with four and 24 files. Its native selection header still matches the reviewed source. The [public SDK](../2026-12-19-raycast-finder-sdk/report.md) later returned 24 and then four items in one session. The original permission check returned `-1744` (consent required) before any request to Finder.
-- **Selected text and Paste.** A [separate signed run](../2026-12-20-raycast-installed-access-retry/report.md) preserved selected text and inserted the sample once. An [earlier refusal](../2026-12-20-raycast-mac-paste/report.md) occurred before Paste. The current ad hoc signed build refused selected text and Paste for a controlled target before any write. The test used a temporary target and left the clipboard and permissions unchanged.
+- **Selected text and Paste.** A [separate signed run](../2026-12-20-raycast-installed-access-retry/report.md) preserved selected text and inserted the sample once. An [earlier refusal](../2026-12-20-raycast-mac-paste/report.md) occurred before Paste. The earlier December 26 ad hoc signed build refused selected text and Paste for a controlled target before any write. The test used a temporary target and left the clipboard and permissions unchanged.
+
+### Clipboard Paste Follow-Up
+
+**The [fresh signed Mac check](clipboard-paste.json) stopped before input.** After the change to the focus deadline in `c84ec4ee`, I built `ada06adc` for Apple silicon. All 208 outputs matched the previous build. The private installation matched its source, and both native architectures passed signature checks. The test app ran on the extended iPad display.
+
+The first live run reported missing access on all 14 checks. The next signed copy also reported that neither selection nor Paste had access. I stopped waiting when the operator left. Neither run reached **Run Check**, opened the sample documents, read a selection, or attempted a paste. The runner left permissions and the clipboard unchanged. A later run requires effective Accessibility access for the new copy and an operator click on **Run Check**, which replaces the clipboard contents.
+
+The 199 focused tests, 16 receiver tests and ten driver checks passed. They include cancellation before the next focus query and a single simulated commit to the original target. Two earlier preparation attempts stopped before launch because the private runner misread the signature format and rejected its updated filename. I fixed both checks and verified the runner rejected mismatched inputs. The runner retired its processes and removed all temporary copies, profiles and builds.
 
 ### Finder Permission Follow-Up
 

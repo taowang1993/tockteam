@@ -1,0 +1,27 @@
+{
+  "review": "ada06adc42295a2152d5f48637657848e05a5a12",
+  "releaseApproved": false,
+  "closed": {
+    "tockteam-qwzg.8.33": {
+      "closedAt": "2026-12-26T13:11:00Z",
+      "reason": "Closed as a feature with owner approval on December 26. The signed Mac test matched selected text without changing the source document. The public SDK and native helper reported missing Accessibility permission in a separate test. Cancellation and stale-target checks passed. Release approval and final compatibility review remain separate under .7 and .8.5. See .beads/reports/2026-12-26-launcher-verification/report.md."
+    },
+    "tockteam-qwzg.8.34": {
+      "closedAt": "2026-12-26T13:11:05Z",
+      "reason": "Closed as a feature with owner approval on December 26. The SDK matched 24 and four items. Live cancellation and stale replies were checked separately. The isolated signed Finder test observed a grant and denial, confirmed denial on relaunch and sent no selection requests. Release approval and final compatibility review remain separate under .7 and .8.5. See .beads/reports/2026-12-26-launcher-verification/finder-denial.json."
+    }
+  },
+  "remaining": [
+    "tockteam-qwzg.7",
+    "tockteam-qwzg.8.4",
+    "tockteam-qwzg.8.5",
+    "tockteam-qwzg.8.35"
+  ],
+  "parentRecords": [
+    "tockteam-qwzg",
+    "tockteam-qwzg.6",
+    "tockteam-qwzg.8",
+    "tockteam-qwzg.10",
+    "tockteam-qwzg.10.4"
+  ]
+}
