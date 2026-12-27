@@ -67,5 +67,69 @@
   },
   "typecheckPassed": true,
   "disabledByDefault": true,
-  "temporaryRootsRemoved": true
+  "temporaryRootsRemoved": true,
+  "live": {
+    "source": "be67605de196b67565d3a441ab6f2caecca66550",
+    "inputsSha256": "705128182fcdbb98d9faad01c2d9b24d4aa299ab6a47b268b2c6bc470087b68c",
+    "attempts": [
+      {
+        "receiptSha256": "fba7be53afc4334d010f68dcef66ae9607a9aa6c24d58b48b77e450576c59b3f",
+        "attempt": "2026-12-27T22:32:58+08:00",
+        "result": {
+          "authorizationCompleted": false,
+          "tokenExchangeStatus": null,
+          "queryStatus": null,
+          "querySucceeded": false,
+          "localTokensCleared": false,
+          "cleanupStatus": "not-attempted",
+          "cleanupReasons": [],
+          "failure": "authorization-failed"
+        },
+        "exit": 1,
+        "originalGroupRetired": true,
+        "temporaryRootRemoved": true,
+        "listenersClosed": true
+      },
+      {
+        "receiptSha256": "f2db64b219b6793c6b6f28f5563575809d3b8a382a5f1bfb2a3edc334c30a7aa",
+        "attempt": "2026-12-27T22:34:22+08:00",
+        "result": {
+          "authorizationCompleted": true,
+          "tokenExchangeStatus": 200,
+          "queryStatus": 200,
+          "querySucceeded": true,
+          "localTokensCleared": true,
+          "cleanupStatus": "unconfirmed",
+          "cleanupReasons": [
+            "http-401"
+          ],
+          "cleanupCounts": {
+            "attempted": 2,
+            "confirmed": 1,
+            "failed": 1
+          },
+          "accessCheck": "denied",
+          "failure": "cleanup-failed"
+        },
+        "exit": 1,
+        "originalGroupRetired": true,
+        "temporaryRootRemoved": true,
+        "listenersClosed": true
+      }
+    ],
+    "offlineReplay": {
+      "suite": {
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "9d9214f03dbf4211f5b2082e7823a92c928c8d002cdbdc1ef879601b4c8b56d4"
+      },
+      "focused": {
+        "passed": 66,
+        "failed": 0,
+        "skipped": 0,
+        "logSha256": "4e49e410fbf4f6bd06c94abac583fef3cd8df1fac1e41ff8eb4a1584205eb34d"
+      }
+    }
+  }
 }
