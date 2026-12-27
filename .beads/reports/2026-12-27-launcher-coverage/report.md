@@ -2,7 +2,19 @@
 
 December 27, 2026 · [Source catalog](../2026-12-18-raycast-overnight/compatibility.json) · [Test results](cases.json) · [Verification record](../2026-12-26-launcher-verification/report.md)
 
-**All 250 named source tests passed at `dcbe23f5`.** The [catalog](../2026-12-18-raycast-overnight/ledger.json) defines 131 clauses in 37 groups. Passing a test supplies evidence for its stated behavior. Desktop use, installation, human acceptance and release each need their own evidence.
+**Clipboard Paste is closed. Three tasks remain open.** The December 27 tracker also shows five open parent records that group this work. The signed [Mac Paste check](../2026-12-26-launcher-verification/clipboard-paste-live.json) verified one insertion in the intended document and preserved the selection in the other document.
+
+I reconciled the [131 clauses in 37 groups](../2026-12-18-raycast-overnight/ledger.json) with their source files and evidence. **All 250 named source tests passed** at `dcbe23f5`. I also verified all [27 installation records](#hosted-installations-for-clause-129) from the earlier `a365f6bd` run. This review used saved results. Each result applies to the behavior, platform and revision tested.
+
+## Outstanding Evidence
+
+| Open Task | What Still Needs Review |
+| --- | --- |
+| Coverage (`.8.4`) | The [December 23 decision](../2026-12-23-launcher-acceptance/report.md) keeps clause 130 open. Check [Google Translate attribution](#notices-and-attribution-for-clause-130) and complete the human review of the supported scope. |
+| Final review (`.8.5`) | Review the [Mac permission checks](#mac-permissions-and-receivers) and [artwork checks](#image-sources-masks-and-appearance) against the final build before approval. A real Copy or Clear denial, artwork in an open native menu and artwork in a full modal confirmation remain unverified. |
+| Release (`.7`) | Coordinate the [release checks](#release-requirements) on one revision and record the final decision. Two of four prerequisites remain open, compatibility (`.8`) and sign-in (`.6`). |
+
+The owner’s VoiceOver skip and notification waiver stand. Linear remains restricted. No repeat keyboard check is requested. The [findings](#confirmed-findings) include one remaining weakness in the standalone installation report checker.
 
 ## Named Tests
 
@@ -140,7 +152,7 @@ Clauses 110 and 111 have **partial coverage**. The [artwork record](artwork.json
 - **Source tests.** At `dcbe23f5`, 23 artwork tests passed in the main suite. Two titles also belong to the original 250. The separate [AppKit pixel test](../../../tests/user-raycast-menu-artwork-pixels-native.test.ts) passed at `1b2906be`. The only change from there to `dcbe23f5` was a different test file. The main suite skipped this optional AppKit run.
 - **Renderer.** The [mask and fallback check](../2026-12-20-raycast-image-masks/report.md) used 14 input combinations in both appearances across ten views. Grid, List, their filters and empty states, Actions, Detail metadata, Dropdown and Tag Picker each had 28 final images. All 280 sequences finished visibly, with 868 center samples. The Finder responses in this run were simulated. The [December 22 comparison](../2026-12-22-launcher-renderers/report.md) preserved identical before and after hashes for 12 standard extension frames in six views.
 - **Mac file icons.** The [file icon check](../2026-12-20-raycast-file-icons/report.md) obtained actual Mac document and folder icons, then rendered them offscreen. Natural, circle and rounded variants produced 60 screenshots across the same ten views. I counted 186 visible placements and excluded 12 covered by the open List Filter. The [route counts](artwork.json) keep the two experiments separate.
-- **Three installed scenarios.** The [December 21 checks](../2026-12-21-raycast-automatic-checks/report.md) at `9ea90fca` captured 37 images. Across Grid, List actions, Detail metadata and the form picker, eight in-place appearance changes retained the same command process. All 59 sampled pixels matched the corresponding fresh dark launch. The file icon scenario covered 20 placements, with fallback for the sibling command. Of the 13 source paths reviewed below, only the helper build script changed after this run.
+- **Three installed scenarios for A04 and A05.** The [December 21 checks](../2026-12-21-raycast-automatic-checks/report.md) at `9ea90fca` captured 37 images. Across Grid, List actions, Detail metadata and the form picker, eight in-place appearance changes retained the same command process. All 59 sampled pixels matched the corresponding fresh dark launch. The file icon scenario covered 20 placements, with fallback for the sibling command. Of the 13 source paths reviewed below, only the helper build script changed after this run.
 - **Other installed and native evidence.** Earlier installations painted 20 owned Finder icon placements and retained a WebP fallback through a mounted dropdown appearance change. A separate signed test read back a menu item in Aqua and Dark Aqua with the app inactive. A nonmodal confirmation showed the two Finder icons and returned both expected responses. The [16 live menu captures](../2026-12-18-raycast-menu-icons/report.md) show icon sharing and reset for the two circle indicators. They establish the behavior of those indicators only.
 - **Source changes.** Of 13 cited image and helper paths compared with `4f396b99`, 11 were unchanged. The other two gained helper signing and menu accessibility handling. I compared the native drawing code at lines 135–245 and the two earlier mask patch files byte for byte. They matched the tested revision.
 
@@ -196,11 +208,21 @@ The [build inventory](builds.json) records 208 output hashes in their original o
 - **Fifteen** appear among the 35 additional outputs I traced into the [staged runtime](../../../scripts/stage-dsh.mjs). The earlier stage manifests establish their destinations. I have no separate installed readback for these 15.
 - **Two** are source maps outside both sets, `main.js.map` and `plugins/trusted-raycast/renderer.js.map`.
 
+Of the 208 paths, 187 matched in all three builds. Nine matched in both package layouts but differed in the source suite. The remaining 12 had three distinct hashes each. These six client scripts and their maps are already counted among the 21 differences above.
+
+In the retained comparison of the source suite with the alternate layout, the 11 JavaScript files matched after removing relative path prefixes in comments and module names. The ten source maps had identical embedded source contents. Only `main.js.map` needed generated column adjustments, across 25 lines. Comparing the two package layouts instead showed 18 additional copies of source entries across four of the six client maps. These observations describe the build outputs. The installed readback still covers the four changed files identified above.
+
 At `a365f6bd`, each Mac layout had two full stages and two quick refreshes. All four manifests matched within each layout, with 256,499 entries in the package layout and 260,296 in the alternate layout. Changing the shared UI dependency location at `dcbe23f5` reproduced the alternate layout’s 12 differing client files and maps. Restoring it reproduced all 208 original outputs.
 
 The [hosted Linux job](https://github.com/taowang1993/tockteam/actions/runs/51863240119/job/160361122891) built and staged `dcbe23f5`. The later Mac Desktop check at `62b7f3b3` used quick staging. Its 208 outputs matched the local installation and the [December 27 Paste build](../2026-12-26-launcher-verification/clipboard-paste-live.json). The installed app and the Paste build also shared the same `app.asar` hash. These comparisons preserve the original revisions of the full stages.
 
-The private esbuild comparison log has SHA-256 `0f78a1fc8c821c39242c7a8b81d10c62e65a84011312a2590798e52d0124c5d7`.
+The [build inventory](builds.json) lets a reviewer reproduce the three sets of hashes. The detailed comparisons use the following private records.
+
+| Comparison | SHA-256 of Retained Evidence |
+| --- | --- |
+| In-memory esbuild log for the four installed files | `0f78a1fc8c821c39242c7a8b81d10c62e65a84011312a2590798e52d0124c5d7` |
+| Relative paths and source map columns | `8c2a97352eced5ac57b35bb9ad6267c214b4f89b6c110a28cf2dddebed6d53b5` |
+| Shared UI dependency locations and repeated source entries | `2c22dfaec3c04e1babb15cc33130c3a175c4ac2d48815adf2d8b4895139f2f51` |
 
 ### Desktop Evidence for Clause 129
 
@@ -227,15 +249,20 @@ I checked two sets of files separately.
 
 **One attribution question remains for review.** The 35 notice entries in Google Translate all point to its 33 runtime dependencies. The extension declares MIT and three files in `source/vendor/@iamtraction-translate` carry MIT headers. The dependency list does not identify an applicable notice for those sources. The [earlier dependency audit](../2026-12-22-launcher-package/report.md) still matches all 651 dependency files. Its scope cannot settle that question. Licensing and human acceptance remain open.
 
-### Outstanding Evidence
+## Release Requirements
 
-The December 27 tracker snapshot has **three open tasks and five open parent records**. The tasks have no open children. These requirements explain why they remain open.
+The [six release questions](../2026-12-21-raycast-acceptance-review/review.json) distinguish the work already checked from the final decision. The [observation ledger](observations.json) preserves the evidence and revision for each answer.
 
-| Task | Verified | Still Required |
-| --- | --- | --- |
-| Coverage (`.8.4`) | The source inventory, ownership and scoped A04 and A05 results | The [December 23 decision](../2026-12-23-launcher-acceptance/report.md) retains shared clause 130, including licensing and human review. |
-| Final review (`.8.5`) | The implementation, test, Desktop, installation and cleanup records are linked. | Reconcile the native limits and supported scope against the final build. R06 remains withheld. |
-| Release (`.7`) | All 37 direct children are closed. | Two of four prerequisites remain open, compatibility (`.8`) and sign-in (`.6`). The coordinated checks in clauses 128–130 remain required. |
+| Question | Evidence and Limit |
+| --- | --- |
+| R01 · Source | The [source suite and type checks](#source-checks-for-clause-128) passed at `dcbe23f5`. Three optional service tests remain unrun. |
+| R02 · Build | The [build inventories](#build-and-staging-evidence-for-clause-128) reproduce the comparison across layouts. The repeated full Mac stages used `a365f6bd`. |
+| R03 · Desktop | The [Desktop and installed checks](#desktop-evidence-for-clause-129) at `62b7f3b3` recorded shutdown and cleanup. |
+| R04 · Notices | I verified the [installed notice files](#notices-and-attribution-for-clause-130) at `62b7f3b3`. Attribution for Google Translate and its vendored sources needs review. |
+| R05 · Inventory | The [clause inventory](#clause-and-tracker-inventory) accounts for all 37 groups and keeps the three exclusions. A04 and A05 cover the measured artwork scenarios. |
+| R06 · Decision | Approval is withheld. Final acceptance must address source, installation, human review and cleanup for the measured scope. |
+
+All 37 direct children of the release task are closed. Coverage and final review have no open children. The remaining acceptance requirements belong to the tasks themselves.
 
 The [window closure decision](../2026-11-18-raycast-window-close-component-acceptance.json) moved the final keyboard, accessibility and human checks to release. Its revised release criteria match the starting text of the [Copy and Clear decision](../2026-11-18-raycast-clipboard-component-acceptance.json). That decision’s revised criteria match the tracker exactly. Clause 81 still lacks a real OS denial of Copy or Clear. The later approvals for Selected Text, Finder Selection and Clipboard Paste cover their respective actions.
 
