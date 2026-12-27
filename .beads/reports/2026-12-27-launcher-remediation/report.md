@@ -26,7 +26,21 @@ Commit `103673d8` adds the [provider’s token type hint](https://linear.app/dev
 
 Seven offline checks passed against the checkout and again against the exact worker and API from the clean builds. They cover a successful read, failed revocation, shutdown during a request, process retirement and a single-use link bound to the original command. The builds agreed on all 208 output files. The worker built directly in the checkout differed from the exported builds only in 72 lines containing dependency paths.
 
-A live Linear sign-in and confirmed revocation still need separate approval and verification. The [full upstream Linear package](../2026-10-29-raycast-linear-capacity.md) remains over the installation limits. A successful sign-in with the pinned sample alone cannot establish support for that package.
+### Live Linear Check
+
+**Sign-in and the read-only query passed. Local cleanup passed. Provider revocation remains unconfirmed.** The [two sanitized results](linear.json) cover the [reviewed sample](../launcher-linear-oauth-prepared-v2/report.md) with the command manager and a temporary owner at `811362e6`. This used the same inputs as the offline check, an in-memory token store and a loopback callback. It did not use the packaged UI, Keychain or Raycast links.
+
+- The first approved link expired after two minutes. No token exchange or account query occurred. The local deletion check did not run because no tokens were issued to the test.
+- On a separately approved attempt, Linear accepted sign-in. The code exchange and the query for the viewer ID each returned HTTP 200. The test checked for a nonempty ID and discarded it. It read no issues. The SDK removed its local tokens, and a follow-up read returned no credentials.
+- The SDK sent two revocation requests. One returned HTTP 200 and one returned HTTP 401. The aggregate counts do not identify which token received which response. The runner correctly exited unsuccessfully. Both attempts stopped their process groups, closed their listeners and removed their temporary directories.
+
+The owner checked [Authorized applications](https://linear.app/docs/security-and-access) in personal settings and reported that **TockTeam Linear Test** was absent. There was no entry to remove. [Linear’s OAuth documentation](https://linear.app/developers/oauth-2-0-authentication) describes 401 as an authentication failure. It does not guarantee that a successful request for one token invalidates the other.
+
+All 11 offline checks passed with live access disabled. Four additional simulations used the same worker and sample. In one model the first successful request invalidated both tokens. In the other it invalidated only one and the other request failed. With either token processed first, all four cases reproduced the complete live result. The simulated provider retained zero tokens in one model and one in the other. The observed responses cannot distinguish the two. This run establishes no new product defect. Keep the cleanup warning and the release hold until provider evidence resolves that uncertainty.
+
+The [full upstream Linear package](../2026-10-29-raycast-linear-capacity.md) also exceeds the installation limits. This successful login covers only the pinned sample.
+
+### Release Status
 
 The [release review](../2026-12-27-launcher-release/report.md) covers the earlier version. The installation check correctly rejected its 27 records after the menu, confirmation and OAuth source changes. The updated version needs fresh installation records, the coordinated Desktop and command review, and an explicit release decision. No release was authorized.
 

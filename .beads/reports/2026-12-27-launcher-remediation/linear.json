@@ -1,0 +1,79 @@
+{
+  "source": "811362e6f42e1230f9126ef4c666177abd4cf2c2",
+  "scope": "linear/search-issues",
+  "inputsSha256": "95d97178fa569343672b96bd08ed66063fd16ed3b1afb2f1b4a74c8a3884d10d",
+  "candidate": [
+    {
+      "path": "candidate/package.json",
+      "sha256": "54a881b60fd8054e32805d0dfd91bd7f3d30c8c258a7f5518e6e97fe30dabf37"
+    },
+    {
+      "path": "candidate/search-issues.js",
+      "sha256": "29d9a49016efa0a7380c1d001e2c3798ed6543a08772824dec824ea86ed49774"
+    }
+  ],
+  "runtime": [
+    {
+      "name": "api.mjs",
+      "bytes": 205431,
+      "sha256": "90714ebacf3243c2a6b349c76d745f4b654fbbe97c8b0c9f34866948833c2297"
+    },
+    {
+      "name": "child.mjs",
+      "bytes": 789027,
+      "sha256": "d0697d34740282d09a54d780986ff094a7135eb046e6fa71cb70869db19a39ff"
+    }
+  ],
+  "runnerSha256": "e139ecbc915a29b09b4b8904ec2c48bf8d2ad293223e03ce435bb3e8117f6546",
+  "attempts": [
+    {
+      "receiptSha256": "80823ecb447c7adc3e77ced2b6bae18f9f89ccca080a5621bbd9cc0bf197f03d",
+      "attempt": "2026-12-27T22:08:46+08:00",
+      "result": {
+        "authorizationCompleted": false,
+        "tokenExchangeStatus": null,
+        "queryStatus": null,
+        "querySucceeded": false,
+        "localTokensCleared": false,
+        "cleanupStatus": "not-attempted",
+        "cleanupReasons": [],
+        "failure": "authorization-failed"
+      },
+      "originalGroupRetired": true,
+      "temporaryRootRemoved": true
+    },
+    {
+      "receiptSha256": "94aaed03b29ecfc0f250dc919587b42cc6c9242ee60c3832205f0f8fa8c61670",
+      "attempt": "2026-12-27T22:10:10+08:00",
+      "result": {
+        "authorizationCompleted": true,
+        "tokenExchangeStatus": 200,
+        "queryStatus": 200,
+        "querySucceeded": true,
+        "localTokensCleared": true,
+        "cleanupStatus": "unconfirmed",
+        "cleanupReasons": [
+          "http-401"
+        ],
+        "cleanupCounts": {
+          "attempted": 2,
+          "confirmed": 1,
+          "failed": 1
+        },
+        "failure": "cleanup-failed"
+      },
+      "originalGroupRetired": true,
+      "temporaryRootRemoved": true
+    }
+  ],
+  "offline": {
+    "green": 11,
+    "harnessSha256": "42d521b472522b348917e1f0473d2ff43dfb71aa0aff3b873380917f1a2898f0",
+    "liveEnabled": false
+  },
+  "ownerObservation": {
+    "location": "Security & Access → Authorized applications",
+    "testAppListed": false,
+    "manualRevoke": false
+  }
+}
