@@ -40,6 +40,30 @@ All 11 offline checks passed with live access disabled. Four additional simulati
 
 The [full upstream Linear package](../2026-10-29-raycast-linear-capacity.md) also exceeds the installation limits. This successful login covers only the pinned sample.
 
+### Linear Revocation Verification
+
+The [live attempt](#live-linear-check) still has one unconfirmed response. The app already deleted the local tokens. The earlier aggregate result cannot identify which token Linear rejected. There is no credential to retest.
+
+**One confirmed finding, fixed and verified offline.**
+
+1. **Medium · The two requests could complete in either order.** The [OAuth client](../../../src/user-raycast-oauth-client.ts#L187) previously sent both requests together. If the provider invalidates the entire grant on the first request, the access token could win that race and leave the renewable credential without direct confirmation. Both new ordering tests failed before `c992145f`. The SDK now tries the refresh token first. It reserves half of the existing 1.5-second budget for the second request if the first one stalls. Each HTTP 200 counts once. Every other response stays unconfirmed, and subsequent callers share the same result. Local removal still precedes the network calls. This reproduces an ordering problem. It does not establish the cause of the live 401.
+
+**Remaining provider check.** [Linear](https://linear.app/developers/oauth-2-0-authentication) distinguishes a successful revocation from a failure to authenticate. [RFC 7009](https://www.rfc-editor.org/rfc/rfc7009#section-2.1) allows one revocation to invalidate related credentials. The [one-command test helper](../../../tests/fixtures/linear-revocation-verification.mjs) at `38a4ffae` keeps direct results separate from proof that the same read no longer works. It runs only in an isolated check. The launcher performs no extra account read.
+
+The check needs one fresh owner-approved sign-in. After a successful viewer ID query, it can repeat that query once if the refresh revoke returned 200, the subsequent access revoke returned 401, local cleanup passed and the credential has enough time left. It checks for HTTP 401 with no data and the [authentication error type used by Linear’s SDK](https://github.com/linear/linear/blob/master/packages/sdk/src/error.ts). A valid viewer result means access still works. Ambiguous responses, expiry, incomplete cleanup and a refused refresh revoke cannot establish loss of access. The test never renews a token. It discards account identifiers and response bodies. No new live result or release approval is recorded here.
+
+The [offline evidence](linear-revocation.json) covers 188 OAuth tests, 21 checks of the isolated helper, 13 command manager and local sign-in page checks, and TypeScript. The earlier 26 focused checks overlap the 188. Testing included both ways to receive one 200 and one 401, a surviving credential, an oversized response and shutdown during verification. The temporary build and callback listeners were removed. An initial port check found recently closed connections in `TIME_WAIT`. The unchanged check passed after they cleared, with sign-in disabled.
+
+Run the source checks from the repository root with Node 24.20.0.
+
+```sh
+node node_modules/typescript/bin/tsc --noEmit --incremental false
+node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-oauth*.test.ts
+node --test --test-reporter=tap tests/user-raycast-oauth-linear-verification.test.mjs
+```
+
+The 13 additional checks used a temporary copy of the [pinned sample](../launcher-linear-oauth-prepared-v2/report.md), the helper, a freshly built child and a simulated provider. The copy used the new runtime hashes and checked token type hints. The command in the temporary directory was `node --experimental-strip-types --test --test-reporter=tap green-harness.test.mjs page-current-owner.test.mjs` with `SOURCE_RUNNER_SHA` set to the recorded runner hash. The archived sample remains unchanged.
+
 ### Release Status
 
 The [release review](../2026-12-27-launcher-release/report.md) covers the earlier version. The installation check correctly rejected its 27 records after the menu, confirmation and OAuth source changes. The updated version needs fresh installation records, the coordinated Desktop and command review, and an explicit release decision. No release was authorized.

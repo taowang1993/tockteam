@@ -1,0 +1,71 @@
+{
+  "source": "38a4ffae17cda4019e2264dba74918df84c0738c",
+  "scope": "linear/search-issues",
+  "inputsSha256": "c34c69064d3326083e441e477dda0415650f009ec186d4ac990a592aaab06cf6",
+  "candidate": [
+    {
+      "path": "candidate/package.json",
+      "sha256": "54a881b60fd8054e32805d0dfd91bd7f3d30c8c258a7f5518e6e97fe30dabf37"
+    },
+    {
+      "path": "candidate/search-issues.js",
+      "sha256": "8d889d732aa25ff5b947585e00810b3b8f2c2167dea90fec9f6d42b4865485f7"
+    }
+  ],
+  "runtime": [
+    {
+      "name": "api.mjs",
+      "bytes": 205701,
+      "sha256": "e99bd688c7eb03925d3adf794baea032d2f01dbb1acb873103e9e980df9b85de"
+    },
+    {
+      "name": "child.mjs",
+      "bytes": 789027,
+      "sha256": "d0697d34740282d09a54d780986ff094a7135eb046e6fa71cb70869db19a39ff"
+    }
+  ],
+  "verifierSha256": "19f543110dd612ef2c4dc99f3d7a4b640383775772eb0269a1313edad7f39599",
+  "harnessSha256": "8b5d5f113ee36de8904b7a6b165a58aa4816aaff956e264b34e73d885f834bda",
+  "runnerSha256": "3bd80f4cf1da7b7e536f41dafe4bf8efbb34148b41aa99b712a8b923f486b79f",
+  "checks": {
+    "beforeOrder": {
+      "passed": 19,
+      "failed": 3,
+      "skipped": 0,
+      "logSha256": "0c50c27f377bd0690b4b23d9cb9b336ad7d7ed59092835b542f1405071dc1a47"
+    },
+    "order": {
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "40fa3b8616e3ad09e574fefcf7d9f600dc8821c6b9ac96ff17eb0d4bb49b7465"
+    },
+    "oauth": {
+      "passed": 188,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "1244786aa6c08861282279885e96dd73812d3484380d9aab1eb131bb0ad1f001"
+    },
+    "beforeVerification": {
+      "passed": 10,
+      "failed": 8,
+      "skipped": 0,
+      "logSha256": "077cc5521691ca996ff4d3b56dc1cd308338ce5750c3cd13e5126a64fd17cb7b"
+    },
+    "verification": {
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "a66adad4f235322d6eedf972ec45a3183df879ea397b8dcebf63a11fc08c5dcf"
+    },
+    "manager": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "96338a0d669c8ef56d8f1a78523be7b9d113448fea53a1e55b4dc61b39de7311"
+    }
+  },
+  "typecheckPassed": true,
+  "disabledByDefault": true,
+  "temporaryRootsRemoved": true
+}
