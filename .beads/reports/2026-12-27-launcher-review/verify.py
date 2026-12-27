@@ -64,6 +64,48 @@ def reports():
     return result
 
 
+def check_icons(data):
+    """Validate the two observations separately from the unsuccessful runner exits."""
+    require(data["source"] == SOURCE and data["scope"] == "separate-electron"
+            and data["clipboardUsed"] is False, "Fixture scope")
+    outputs = json.loads(content(f"{PRIOR}/builds.json"))["outputs"]
+    expected = ("user-raycast/menu-native.node", "user-raycast/applications-helper",
+                "user-raycast-alert-preload.cjs")
+    require(data["components"] == {key: outputs[key] for key in expected}, "Native component mismatch")
+    require(len(data["attempts"]) == 3, "Live attempts")
+    for run in data["attempts"]:
+        require(run["exit"] == 1 and all(run[key] is True for key in ("removed", "idle", "retired")),
+                "Runner outcome or cleanup")
+
+    state = data["inspection"]
+    menu, sheet = state["menu"], state["modal"]
+    require(menu["title"] == "Finder Menu Artwork" and menu["event"] == "action-0"
+            and menu["delegate"] == "TockTeamExtensionMenu" and menu["started"] == menu["stopped"] == 1
+            and all(menu[k] is True for k in ("visible", "attached", "during"))
+            and menu["after"] is False, "Native menu lifecycle")
+    require(state["jsTransitions"] is False and menu["tracking"] == [], "Unobserved JavaScript events")
+    require(menu["display"] == sheet["display"] and sheet["parentFocused"] is False
+            and all(sheet[k] is True for k in ("parent", "visible", "focused", "modal", "sourceMatched",
+                                              "canonicalTint")), "Modal ownership or artwork")
+    require(sheet["requested"] == [520, 420] and sheet["frame"] == [520, 388]
+            and sheet["frame"] == [sheet["width"], sheet["height"]]
+            and sheet["viewport"] == [*sheet["frame"], 2] and sheet["png"] == [1040, 776],
+            "Preserve the measured size discrepancy")
+    require(data["dismissed"] == dict(errors=[], closed=True, dismissed=True) and not state["errors"],
+            "Confirmation dismissal")
+    require(state["projection"] == dict(viewport=[1512, 949, 2], png=[3024, 1898], mode="dark",
+                                        skin=None, title="Finder Artwork Confirmation"), "Review capture")
+    require(len(state["samples"]) == 9 and all(p["rgba"] == [192, 255, 238, 255]
+                                               for p in state["samples"]), "Review tint")
+    images = data["pictures"]
+    require(images["menu.png"]["tinted"] == menu["tinted"] == 582 and
+            images["native-modal.png"]["tinted"] == images["modal.png"]["tinted"] == sheet["tinted"] == 5384,
+            "Measured icon pixels")
+    # This is the original compact JSON written before the runner's frame-size assertion.
+    require(digest(json.dumps(state, separators=(",", ":")).encode()) ==
+            "b061e33f3d27a510ea9a429e7d718a2c42ded14d17f40c14857fc7f9ffe60b44", "Capture record")
+
+
 def coverage():
     owners = json.loads(content(f"{PRIOR}/ownership.json"))["paths"]
     clauses = json.loads(content(f"{PRIOR}/coverage.json"))["clauses"]
@@ -82,8 +124,10 @@ def coverage():
             "Outside the recorded documentation decision")
     require(content(LIMITS) == content(LIMITS, SOURCE) and content(CREDITS) == content(CREDITS, SOURCE),
             "Review and installed source documents differ")
+    icons = (HERE / "icons.json").read_bytes()
+    check_icons(json.loads(icons))
     return dict(limitsSha256=limits, creditsSha256=credits, documentationAccepted=True,
-                releaseApproved=False, nativeGaps=[81, 110, 111],
+                releaseApproved=False, nativeGaps=[81], separateIconEvidenceSha256=digest(icons),
                 source=SOURCE, evidence=EVIDENCE, clauses=len(clauses),
                 groups=len({entry["group"] for entry in clauses.values()}),
                 files=len(owners), citations=citations, changes=changes, installs=reports())
@@ -148,6 +192,7 @@ def main():
     check_mac(json.loads((HERE / "checks.json").read_bytes()))
     print("Verified the saved Mac build, Desktop and 15 command records.")
     print("Verified 798 files, 510 citations, 27 installation records and seven package checks.")
+    print("Verified both icon records. The three live runner exits remain unsuccessful.")
     print("The recorded decision covers the feature limits and credits only.")
 
 

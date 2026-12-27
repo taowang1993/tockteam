@@ -4,9 +4,7 @@
   "documentationAccepted": true,
   "releaseApproved": false,
   "nativeGaps": [
-    81,
-    110,
-    111
+    81
   ],
   "source": "c206941fdf481b843c26a7c75fa34365f4b3a40f",
   "evidence": "08fb7903596b2e337343498bb1cb5270aacdcd8a",
@@ -37,5 +35,6 @@
       "packages": 3,
       "report": "0ec338bdaffa17ce2b8d473bd17b42f12acf91516a14d90463a508fba606e5e3"
     }
-  }
+  },
+  "separateIconEvidenceSha256": "4077adb5c1d94b458b8dd309d05030b684ca993a31099b9bd49e3bba126a392e"
 }

@@ -1,0 +1,256 @@
+{
+  "source": "c206941fdf481b843c26a7c75fa34365f4b3a40f",
+  "head": "57fd349a4b79fe26f578ea96866c6eecf312ddfc",
+  "components": {
+    "user-raycast-alert-preload.cjs": "e57b77e38b9afe0561c7c3f4b8fa936a1e906b14416e372c24a03c5dceb9cbd0",
+    "user-raycast/applications-helper": "1da1f345f1d9ceef521e53ef66312384c73c6ba7e012cb32025e7d0be3b2c763",
+    "user-raycast/menu-native.node": "2fd50b870b396a269bd0070ac7d3569134b80a794cb265bf2630075d6e5f3182"
+  },
+  "attempts": [
+    {
+      "at": "2026-12-27T20:52:51+08:00",
+      "exit": 1,
+      "retired": true,
+      "idle": true,
+      "removed": true,
+      "observationsSha256": "428f1b6618a31fbbf3209de62445f10c7ec33cbe6cbdd15f4a89a9dcad9f3df6",
+      "logSha256": "411f75e2d3f3ad7a472ab0843e70b1c772679e70eb386cca704b7f2acaa950c2"
+    },
+    {
+      "at": "2026-12-27T20:58:18+08:00",
+      "exit": 1,
+      "retired": true,
+      "idle": true,
+      "removed": true,
+      "observationsSha256": "11f283f080e95ff0e7acbac80dfefcdc0c4aa1c62c8162e26340cc1bc579344d",
+      "logSha256": "6e876594c02d084c695ac1516e74bfe6ec2a5d70467f82615833ca6436b32aa7"
+    },
+    {
+      "at": "2026-12-27T20:59:41+08:00",
+      "exit": 1,
+      "retired": true,
+      "idle": true,
+      "removed": true,
+      "observationsSha256": "4554ddc2fbbd2d001cb65d5dde302f58fb88fb46a5ea3b09546a7f708f30f56a",
+      "logSha256": "29b2a8cb4261e59421ef4499689344cf91a78634ddd7503642153432ba959bad"
+    }
+  ],
+  "inspection": {
+    "menu": {
+      "during": true,
+      "display": 18,
+      "visible": true,
+      "stopped": 1,
+      "title": "Finder Menu Artwork",
+      "attached": true,
+      "event": "action-0",
+      "after": false,
+      "delegate": "TockTeamExtensionMenu",
+      "started": 1,
+      "tracking": [],
+      "sample": "cb769a25e220e36923ab331d2dfad917a9af29b7d7b70a789729614069676fcb",
+      "width": 362,
+      "height": 68,
+      "tinted": 582
+    },
+    "jsTransitions": false,
+    "modal": {
+      "display": 18,
+      "requested": [
+        520,
+        420
+      ],
+      "frame": [
+        520,
+        388
+      ],
+      "modal": true,
+      "parent": true,
+      "visible": true,
+      "focused": true,
+      "parentFocused": false,
+      "width": 520,
+      "height": 388,
+      "mode": "dark",
+      "url": "e6876ed15d5f6a78281fd3f9467a5fd35a2795913f1cfd1560f49a6f7a1ea9b2",
+      "scale": 2,
+      "png": [
+        1040,
+        776
+      ],
+      "viewport": [
+        520,
+        388,
+        2
+      ],
+      "tinted": 5384,
+      "sourceMatched": true,
+      "canonicalTint": true
+    },
+    "ownerAppearance": {
+      "mode": "dark",
+      "skin": null
+    },
+    "projection": {
+      "viewport": [
+        1512,
+        949,
+        2
+      ],
+      "mode": "dark",
+      "skin": null,
+      "png": [
+        3024,
+        1898
+      ],
+      "title": "Finder Artwork Confirmation"
+    },
+    "errors": [],
+    "samples": [
+      {
+        "name": "0-0",
+        "x": 1100,
+        "y": 839,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "0-1",
+        "x": 1100,
+        "y": 861,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "0-2",
+        "x": 1100,
+        "y": 882,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "1-0",
+        "x": 1122,
+        "y": 839,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "1-1",
+        "x": 1122,
+        "y": 861,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "1-2",
+        "x": 1122,
+        "y": 882,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "2-0",
+        "x": 1143,
+        "y": 839,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "2-1",
+        "x": 1143,
+        "y": 861,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "2-2",
+        "x": 1143,
+        "y": 882,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      }
+    ]
+  },
+  "dismissed": {
+    "errors": [],
+    "closed": true,
+    "dismissed": true
+  },
+  "pictures": {
+    "menu.png": {
+      "width": 362,
+      "height": 68,
+      "tinted": 582,
+      "bounds": [
+        34,
+        22,
+        61,
+        44
+      ],
+      "sha256": "779cdebc56187422e1ca04f256c0ffb1a9300ffb9a958b2577551acf124475df"
+    },
+    "native-modal.png": {
+      "width": 1040,
+      "height": 776,
+      "tinted": 5384,
+      "bounds": [
+        87,
+        265,
+        172,
+        333
+      ],
+      "sha256": "8e37d979dc7e24b94f5589b0f757a54cc986757539a1b689e3f2ed163df63d63"
+    },
+    "modal.png": {
+      "width": 3024,
+      "height": 1898,
+      "tinted": 5384,
+      "bounds": [
+        1079,
+        826,
+        1164,
+        894
+      ],
+      "sha256": "c32d079efd25699bf93cd07700f804d8b9ea33e86184ef993432b5303847f6ca"
+    }
+  },
+  "scope": "separate-electron",
+  "clipboardUsed": false
+}

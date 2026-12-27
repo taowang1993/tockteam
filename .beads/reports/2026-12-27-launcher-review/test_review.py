@@ -12,6 +12,25 @@ content = review["content"]
 
 
 class Review(unittest.TestCase):
+    def test_separate_icon_observations(self):
+        data = json.loads((HERE / "icons.json").read_bytes())
+        check = review["check_icons"]
+        check(data)
+        proof = data["inspection"]
+        for target, key, bad in [
+            (data["attempts"][0], "removed", False), (data["attempts"][2], "exit", 0),
+            (data, "clipboardUsed", True), (proof["menu"], "during", False),
+            (proof["menu"], "after", True), (proof["menu"], "attached", False),
+            (proof, "jsTransitions", True), (proof["modal"], "modal", False),
+            (proof["modal"], "parentFocused", True), (proof["modal"], "frame", [520, 420]),
+            (proof["modal"], "sourceMatched", False), (data["dismissed"], "closed", False),
+            (proof["samples"][0], "rgba", [0, 0, 0, 255]), (proof, "errors", ["Error"]),
+            (data["pictures"]["menu.png"], "tinted", 0),
+        ]:
+            with self.subTest(key=key), patch.dict(target, {key: bad}):
+                with self.assertRaises(ValueError):
+                    check(data)
+
     def test_mac_observations(self):
         check = review["check_mac"]
         data = json.loads((HERE / "checks.json").read_bytes())
@@ -39,7 +58,7 @@ class Review(unittest.TestCase):
         self.assertEqual(sum(r["packages"] for r in saved["installs"].values()), 7)
         self.assertIs(saved["documentationAccepted"], True)
         self.assertIs(saved["releaseApproved"], False)
-        self.assertEqual(saved["nativeGaps"], [81, 110, 111])
+        self.assertEqual(saved["nativeGaps"], [81])
 
     def reject(self, overrides, message):
         def patched(name, *args):

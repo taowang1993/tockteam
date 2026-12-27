@@ -34,18 +34,28 @@ The [local receipts](checks.json) cover the same candidate used for the installa
 - **Commands.** The fresh signed application archive matched the [inspected Mac package](../2026-12-27-launcher-coverage/followup.json). I matched 150 packaged files and checked the [15 selected commands](../2026-12-27-launcher-coverage/observations.json) in five sessions across four sequential installations. All 12 expected refusals matched their requests. The French language preference persisted across restart. The reviewed extension examples used controlled data. No new Google translation request or provider sign-in was made.
 - **Screenshots.** I reviewed the startup image and 15 command captures. The text of each command capture matched its corresponding earlier observation. The captures used dark mode with no skin at 1512 × 949 CSS pixels and 2× scale. The five command sessions had no page or console errors during interaction. Each recorded one incomplete response during shutdown, as in the [earlier review](../2026-12-24-launcher-desktop/report.md). All five stopped with no processes left over. The screenshots and raw traces remain private.
 
+## Native Icon Observations
+
+The [separate Electron check](icons.json) captured the two missing visual states for clauses 110 and 111 on the iPad. I inspected both native images and the larger confirmation capture. This check used a synthetic folder and document with the production menu and alert code from `c206941f`. The menu bridge, file icon helper and confirmation preload matched the [package inventory](../2026-12-27-launcher-coverage/builds.json) byte for byte. The fixture ran separately from the installed application. It did not use the clipboard.
+
+- **Finder Menu Artwork.** The mint folder appeared to the left of the title in the open Mac menu. AppKit recorded one opening and one close. The [menu delegate](../../../src/user-raycast-menu-native.mm#L432-L437) was tracking during capture and stopped afterward. The 362 × 68 image contains 582 pixels matching the tint. All three menu images have the same digest.
+- **Finder Artwork Confirmation.** The visible modal had focus and its parent did not. The folder, title, message and both buttons were fully visible. The source matched the dark folder icon. The 1040 × 776 native capture and the 3024 × 1898 review capture each contain 5,384 matching icon pixels. All nine review samples matched `#c0ffee`. **Dismiss Finder Artwork** returned a negative answer with no saved choice and closed the dialog.
+
+**All three live attempts exited with code 1.** These are visual observations only. The first attempt attached the debugger before the confirmation loaded. A hidden diagnostic traced a preload error to the empty initial document. Attaching after load avoided it. The second attempt expected 420 pixels of content height. The third recorded both sizes and dismissed the dialog before its outer-height assertion failed. The [requested size](../../../src/user-raycast-desktop-alert.ts#L48-L58) was 520 × 420. Electron reported 520 × 388 for both frame and content, consistent with the browser viewport and the native capture at 2×. The cause of the 32-pixel difference remains unverified.
+
+The JavaScript listener recorded no transitions during the synchronous popup. The native [notification queue](../../../src/user-raycast-menu-native.mm#L351-L358) can combine pending updates. The observations establish the AppKit state only. The final interaction recorded no renderer errors. Electron logged service shutdown messages during teardown. All test processes stopped and the temporary profiles and builds were removed. The original logs and images remain private.
+
 ## Findings and Remaining Checks
 
-**Zero new confirmed findings.** The earlier report records the four prior fixes. Three observations remain unverified.
+**Zero new confirmed findings.** The earlier report records the four prior fixes. One of the three native observations remains outstanding. The original partial classifications for clauses 110 and 111 remain unchanged.
 
 - Clause 81 requires an actual macOS refusal of Copy or Clear. The [native writer](../../../src/user-raycast-clipboard-native.mm#L48-L72) clears the general clipboard before writing. The prior policy, simulated and Accessibility refusals do not exercise this case. Use a disposable Mac session for that test.
-- Clauses 110 and 111 still need observations of icons in an open native menu and a full modal confirmation. The [existing checks](../../../scripts/raycast-owned-finder-presentations-proof-scene.mjs) inspect the attached menu item and a nonmodal window.
 
-Final review (`.8.5`) and release (`.7`) retain those requirements. Release also requires resolving the compatibility and sign-in prerequisites and obtaining the owner's release decision. The sign-in restriction is unchanged.
+Final review (`.8.5`) and release (`.7`) remain open. Release also requires resolving the compatibility and sign-in prerequisites and obtaining the owner's release decision. The sign-in restriction is unchanged.
 
 ## Verification
 
-From the repository root with both commits available locally, run the following checks.
+From the repository root with the source and evidence commits available locally, run the following checks.
 
 ```sh
 python3 -IB .beads/reports/2026-12-27-launcher-review/verify.py
