@@ -227,6 +227,66 @@ def encoded(data):
     return ("{\n" + ",\n".join(fields) + "\n}\n").encode()
 
 
+def check_builds(data):
+    """Rebuild the ordered inventories and separate direct files from runtime copies."""
+    suite = json.loads((HERE / "cases.json").read_bytes())
+    review = json.loads(pinned(f"{REVIEW}/results.json"))
+    live = json.loads(pinned(f"{REVIEW}/clipboard-paste-live.json"))
+    installed = json.loads(pinned(f"{REVIEW}/followup.json"))
+    files, changes = data["outputs"], data["sourceSuite"]
+    need(data["source"] == suite["source"] == SOURCE and len(files) == 208, "Build source")
+
+    def manifest(entries):
+        return digest((json.dumps(entries, indent=2) + "\n").encode())
+
+    need(manifest(files) == live["localReceipts"]["clean.json"], "Paste build")
+    need(manifest(files | changes) == suite["buildManifestSha256"], "Source build")
+    need(live["archive"] == installed["installed"]["archive"] == installed["controlArchive"],
+         "Recorded application archive")
+    for label, size in (("sourceSuite", 21), ("alternateLayout", 12)):
+        patch = data[label]
+        need(len(patch) == size and patch.keys() <= files.keys()
+             and all(files[k] != v for k, v in patch.items()), label)
+    for label, entries in (("alternateLayout", 260296), ("outputs", 256499)):
+        record = data["stages"][label]
+        need(record["source"] == review["installed"]["source"] and record["entries"] == entries,
+             "Earlier Mac stages")
+
+    package = json.loads(pinned("package.json", SOURCE))["build"]
+
+    def matches(name, patterns):
+        return any(name == pat or (pat.endswith("/**") and name.startswith(pat[:-2]))
+                   for pat in patterns)
+
+    direct = {}
+    for path, sha in files.items():
+        name = f"dist/{path}"
+        if matches(name, package["files"]):
+            direct[name] = dict(sha256=sha, unpacked=matches(name, package["asarUnpack"]))
+    actual = digest(json.dumps(direct, sort_keys=True, separators=(",", ":")).encode())
+    recorded = installed["files"]
+    need(actual == recorded["expectedSha256"] == recorded["actualSha256"]
+         == recorded["reinstalledSha256"] and len(direct) == 150, "Installed entries")
+
+    runtime = data["stagedRuntime"]
+    need(any(v.get("from") == ".stage" and "dsh-runtime/**/*" in v["filter"]
+             for v in package["extraResources"]), "Staged resources")
+    need(len(runtime) == 35 and data["alternateLayout"].keys() <= runtime.keys(), "Runtime paths")
+    for path, dest in runtime.items():
+        key = Path(path)
+        owner = key.parent.name or "desktop"
+        need(path in files and f"dist/{path}" not in direct
+             and dest == f"node_modules/@tockteam/{owner}/dist/{key.name}", path)
+    first = {k for k in changes if f"dist/{k}" in direct}
+    staged = changes.keys() & runtime.keys()
+    other = changes.keys() - first - staged
+    need(len(first) == 4 and len(staged) == 15
+         and other == {"main.js.map", "plugins/trusted-raycast/renderer.js.map"}, "Build paths")
+    need(digest(encoded(data)) == "eb22a5c130b30e7261df27d441effb559d25ac754c54fafb82ee884dcfc95bff",
+         "Changed stage receipt extract")
+    return first, staged, other
+
+
 BRANCH_BOOK = ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json"
 ISSUE = "tockteam-qwzg."
 LIMITS = {"H08": "skipped", "H16": "visual-check-waived", "X01": "inconclusive",
@@ -1019,6 +1079,8 @@ def observations(load=pinned):
 if __name__ == "__main__":
     index, cases = evidence()
     print(f"Confirmed {len(cases)} distinct named test records at {SOURCE[:8]}.")
+    check_builds(json.loads((HERE / "builds.json").read_bytes()))
+    print("Verified 208 build entries and 150 direct package files against recorded digests.")
     owners = ownership(index)
     need((HERE / "ownership.json").read_bytes() == encoded(owners), "Source inventory")
     print("Verified 798 files, 510 citations and 425 changes from the frozen snapshot.")

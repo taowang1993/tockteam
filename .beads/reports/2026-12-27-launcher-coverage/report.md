@@ -155,11 +155,19 @@ The 48 skipped tests in the main suite have four distinct outcomes.
 
 Only [one menu test](../../../tests/user-raycast-menu-refresh-owner.test.ts) changed between those revisions. It owns none of the 48 skips. I kept the ten earlier results separate. The local and hosted results support source verification. The coordinated build and staging decision remains open.
 
-### Build Paths
+### Build and Staging Evidence for Clause 128
 
-I compared the [December 26 source suite](cases.json) with the [staged build](../2026-12-26-launcher-verification/results.json) at `dcbe23f5`. Their manifests differed on 21 of 208 files. Four of those files shipped in the [inspected Mac package](../2026-12-26-launcher-verification/followup.json).
+The [build inventory](builds.json) records 208 output hashes in their original order. Applying the `sourceSuite` or `alternateLayout` changes reconstructs the other two inventories. The verifier checks the source and package manifests against the recorded digests, then uses the [package rules](../../../package.json) to reproduce the [150 directly inspected files](../2026-12-26-launcher-verification/followup.json).
 
-I rebuilt the three entry points in memory with esbuild 0.25.12 using both dependency layouts. Each build reproduced its recorded hashes. The input files matched by content. Removing the relative dependency prefix alone made `launcher.js`, `launcher.js.map`, `main.js` and `user-raycast/child.mjs` match byte for byte. The other 17 files were outside the package. The [December 27 Paste build](../2026-12-26-launcher-verification/clipboard-paste-live.json) matched the staged manifest on all 208 files. This comparison leaves the seven changes since December 24 intact.
+**The source and package builds at `dcbe23f5` differ on 21 paths.**
+
+- **Four** appear among the 150 files read back from the installation. I rebuilt three entry points in memory with esbuild 0.25.12. The input contents matched. Removing the relative dependency prefix made `launcher.js`, `launcher.js.map`, `main.js` and `user-raycast/child.mjs` match byte for byte.
+- **Fifteen** appear among the 35 additional outputs I traced into the [staged runtime](../../../scripts/stage-dsh.mjs). The earlier stage manifests establish their destinations. I have no separate installed readback for these 15.
+- **Two** are source maps outside both sets, `main.js.map` and `plugins/trusted-raycast/renderer.js.map`.
+
+At `a365f6bd`, each Mac layout had two full stages and two quick refreshes. All four manifests matched within each layout, with 256,499 entries in the package layout and 260,296 in the alternate layout. Changing the shared UI dependency location at `dcbe23f5` reproduced the alternate layout’s 12 differing client files and maps. Restoring it reproduced all 208 original outputs.
+
+The [hosted Linux job](https://github.com/taowang1993/tockteam/actions/runs/51863240119/job/160361122891) built and staged `dcbe23f5`. The later Mac Desktop check at `62b7f3b3` used quick staging. Its 208 outputs matched the local installation and the [December 27 Paste build](../2026-12-26-launcher-verification/clipboard-paste-live.json). The installed app and the Paste build also shared the same `app.asar` hash. These comparisons preserve the original revisions of the full stages.
 
 The private comparison log has SHA-256 `0f78a1fc8c821c39242c7a8b81d10c62e65a84011312a2590798e52d0124c5d7`.
 
@@ -169,9 +177,10 @@ Three tasks remain open. Coverage (`.8.4`) has its source reconciliation and the
 
 ## Confirmed Findings
 
-**One reporting error corrected. No product defects confirmed.**
+**Two reporting errors corrected. No product defects confirmed.**
 
-1. **Low · Duplicate decision links.** The initial [coverage ledger](coverage.json) counted the same Linear closure twice in each of clauses 105, 106 and 108 because the original catalog also listed the owner as a related issue. I preserved the original ownership fields and verified 28 distinct links across 22 clauses. The number of closed items stayed the same.
+1. **Medium · Runtime files omitted from the build comparison.** The earlier [build section](#build-and-staging-evidence-for-clause-128) treated all 17 differences outside the direct installation check as absent from the package. This understated the scope of the build differences. I traced 15 of them to runtime staging and verified the corrected split in [builds.json](builds.json).
+2. **Low · Duplicate decision links.** The initial [coverage ledger](coverage.json) counted the same Linear closure twice in each of clauses 105, 106 and 108 because the original catalog also listed the owner as a related issue. I preserved the original ownership fields and verified 28 distinct links across 22 clauses. The number of closed items stayed the same.
 
 ## Verification
 
