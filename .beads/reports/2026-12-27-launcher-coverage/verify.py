@@ -532,6 +532,48 @@ def supplement():
     return dict(roster=roster, releaseApproved=False, records=result)
 
 
+def check_mac_examples(earlier, later):
+    """Tie real, bounded Mac observations to the relevant source owners."""
+    old = earlier["applications"]["foreground-apps"]
+    new = later["sdk"]["foreground-apps"]
+    for run in (old, new):
+        need([(r["mode"], r["lookup"], r["viewer"], r["matchedPathAndId"])
+              for r in run["observed"]] == [("view", "frontmost", "A", True),
+                                          ("menu-bar", "frontmost", "B", True)], "App capture")
+        need(run["viewAfterRecapture"] == run["menuOnReturn"] == "A" and
+             run["newView"] == run["menuAfterCancellation"] == "B", "Captured and current apps")
+        need(run["staleRejected"] and run["abortedRejected"] and run["inFlightHelpersRetired"] == 2
+             and run["childrenRetired"] and not run["deliveries"], "Lookup cancellation")
+    need(old["profileRemoved"] and old["receiversRemoved"] and new["cleanup"], "Viewer cleanup")
+    need(not git("diff", "--name-only", later["source"], SOURCE, "--",
+                 "src/user-raycast-manager.ts", "src/user-raycast-applications.ts",
+                 "src/user-raycast-applications.m", "src/user-raycast-open.ts"), "App owners changed")
+
+    art = earlier["artwork"]
+    captures = [x for x in earlier["cleanup"]["installations"] if x["label"] in art]
+    need(Counter(x["label"] for x in captures if x["fullCheck"]) == Counter(art.keys()),
+         "Completed installations")
+    need(all(x["idle"] and x["removed"] and x["appAbsent"] for x in captures)
+         and all(x["profileRemoved"] for x in art.values()), "Artwork cleanup")
+    need(sum(len(x["photos"]) for x in art.values()) == 37, "Installed images")
+    for name, count in (("source-images", 30), ("raster-images", 29)):
+        dark, light = art[name]["results"]
+        need((dark["theme"], light["theme"]) == ("dark", "light") and
+             len(dark["scenes"]) == len(light["switches"]) == 4, name)
+        samples = []
+        for original, switch in zip(dark["scenes"], light["switches"], strict=True):
+            need(switch["sameChild"] and original["pixels"] == switch["samples"], name)
+            need(len(switch["delta"]) == len(original["pixels"]), name)
+            samples.extend(switch["delta"])
+        need(samples == [0] * count, name)
+    icons, = art["file-icons"]["results"]
+    need(sum(len(x["placements"]) for x in icons["captures"]) == 20 and
+         icons["siblingNoNativeArtwork"] and not icons["externalRequests"], "Installed Finder icons")
+    paths = json.loads((HERE / "artwork.json").read_bytes())["comparedPaths"]
+    need(git("diff", "--name-only", earlier["build"]["revision"], SOURCE, "--", *paths)
+         .decode().splitlines() == ["scripts/user-raycast-applications-build.mjs"], "Image owners changed")
+
+
 if __name__ == "__main__":
     index, cases = evidence()
     print(f"Confirmed {len(cases)} distinct named test records at {SOURCE[:8]}.")
@@ -545,4 +587,7 @@ if __name__ == "__main__":
     print("Verified 38 artwork records, 10 renderer views and the separate AppKit test record.")
     need((HERE / "archive.json").read_bytes() == encoded(supplement()), "Historical supplement")
     print("Verified 358 records with 917 direct clause links and four context-only links.")
+    check_mac_examples(json.loads(pinned(".beads/reports/2026-12-21-raycast-automatic-checks/results.json")),
+                       json.loads(pinned(".beads/reports/2026-12-24-launcher-actions/checks.json")))
+    print("Verified two foreground app runs and three installed artwork scenarios.")
     print("Offline evidence check only. No tests or native actions were repeated.")
