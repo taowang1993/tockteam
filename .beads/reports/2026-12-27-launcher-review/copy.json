@@ -1,0 +1,65 @@
+{
+  "source": "c206941fdf481b843c26a7c75fa34365f4b3a40f",
+  "base": "08fb7903596b2e337343498bb1cb5270aacdcd8a",
+  "revision": "6482332eb887602cd484b91a1eb4be9cb05617fd",
+  "tree": "8ed671ae1fdc83c9d6b759bc205f88ac8508522b",
+  "testFiles": {
+    ".github/workflows/launcher-clipboard-refusal.yml": "c2bd7cbea743c8add999948ecdded6e9ea5db8da",
+    "scripts/launcher-clipboard-refusal.mjs": "f49144dc23b4f989aa59f8d7bac22e65b8506e61",
+    "tests/fixtures/launcher-clipboard-host.mm": "3f24b7ede2e5e6f3d318408a22b107206e763587",
+    "tests/launcher-clipboard-refusal.test.mjs": "fa69b349040174c11f9a577c3d264804149f6613"
+  },
+  "productionFiles": {
+    "src/user-raycast-clipboard-native.mm": "bdbc112e75aa759773a762d4f34bbc9996ae754d",
+    "src/user-raycast-clipboard-content.h": "cc8563812e0cf98702b61ad30a9927cc3e4eeb7e",
+    "src/user-raycast-clipboard-preparation.h": "2e3bdaa6dc36f250cf13a6f8edbb20c062099489",
+    "src/user-raycast-mac-clipboard.ts": "b57478b861233f71d3d7e64445dbede0278f7257",
+    "src/user-raycast-clipboard-write.ts": "91b1b34c2226de2422e0b85e5ddc951dba8b3355",
+    "scripts/user-raycast-clipboard-build.mjs": "a26ca989fdb89a820683946a5136c29b9c51d6df"
+  },
+  "run": 52115257158,
+  "jobs": {
+    "clipboard-refusal": {
+      "id": 161147255812,
+      "conclusion": "success",
+      "logSha256": "11f941b7813f0840ef0748e8a6b1808e684025823004db02513e00a56e7852e4"
+    },
+    "cleanup": {
+      "id": 161147685993,
+      "conclusion": "success",
+      "logSha256": "9f135a59c6a12ec2e826b8a729dee1a184b4ed059bad8e22d12c93ae0154da17"
+    }
+  },
+  "runner": {
+    "os": "macOS 15.8.3",
+    "image": "macos-15-arm64",
+    "node": "24.20.0",
+    "testsPassed": 7
+  },
+  "scope": "native-copy-bridge",
+  "operation": "copy",
+  "recorded": "2026-12-27T13:26:15.1148180Z",
+  "receipt": {
+    "revision": "6482332eb887602cd484b91a1eb4be9cb05617fd",
+    "evidence": {
+      "control": {
+        "lookup": 0,
+        "result": "accepted"
+      },
+      "denied": {
+        "lookup": 1100,
+        "result": "refused"
+      },
+      "recovery": {
+        "lookup": 0,
+        "result": "accepted"
+      },
+      "unchanged": true
+    },
+    "retired": true,
+    "removed": true
+  },
+  "branch": "codex/launcher-clipboard-refusal-20261227",
+  "deletedAt": "2026-12-27T13:26:32.2978576Z",
+  "deletionVerified": "2026-12-27 13:27:22 UTC"
+}

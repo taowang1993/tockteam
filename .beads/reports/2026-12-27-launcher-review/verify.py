@@ -107,6 +107,38 @@ def check_icons(data):
             "b061e33f3d27a510ea9a429e7d718a2c42ded14d17f40c14857fc7f9ffe60b44", "Capture record")
 
 
+def check_copy(data):
+    require(data["source"] == SOURCE and data["base"] == EVIDENCE and
+            data["revision"] == "6482332eb887602cd484b91a1eb4be9cb05617fd" and
+            data["tree"] == "8ed671ae1fdc83c9d6b759bc205f88ac8508522b", "Hosted revision")
+    require(data["scope"] == "native-copy-bridge" and data["operation"] == "copy" and
+            data["runner"]["testsPassed"] == 7 and data["runner"]["image"] == "macos-15-arm64",
+            "Native Copy scope")
+    require(set(data["testFiles"]) == {
+        ".github/workflows/launcher-clipboard-refusal.yml", "scripts/launcher-clipboard-refusal.mjs",
+        "tests/fixtures/launcher-clipboard-host.mm", "tests/launcher-clipboard-refusal.test.mjs",
+    }, "Unexpected test paths")
+    receipt = data["receipt"]
+    require(receipt["revision"] == data["revision"] and receipt["retired"] is True
+            and receipt["removed"] is True, "Native Copy cleanup")
+    proof = receipt["evidence"]
+    accepted = dict(lookup=0, result="accepted")
+    require(proof["control"] == proof["recovery"] == accepted and proof["unchanged"] is True
+            and proof["denied"] == dict(lookup=1100, result="refused"), "Native Copy refusal")
+    require(data["run"] == 52115257158 and data["recorded"] < data["deletedAt"] and
+            all(data["jobs"][name]["conclusion"] == "success" for name in ("clipboard-refusal", "cleanup")),
+            "Hosted result or branch cleanup")
+    files = data["productionFiles"]
+    require(len(files) == 6 and "src/user-raycast-clipboard-native.mm" in files and
+            "src/user-raycast-mac-clipboard.ts" in files, "Missing Copy sources")
+    for revision in (SOURCE, EVIDENCE):
+        actual = {}
+        for entry in git("ls-tree", "-r", revision, "--", *files).decode().splitlines():
+            meta, path = entry.split("\t", 1)
+            actual[path] = meta.split()[-1]
+        require(actual == files, "Copy source mismatch")
+
+
 def coverage():
     owners = json.loads(content(f"{PRIOR}/ownership.json"))["paths"]
     clauses = json.loads(content(f"{PRIOR}/coverage.json"))["clauses"]
@@ -127,8 +159,11 @@ def coverage():
             "Review and installed source documents differ")
     icons = (HERE / "icons.json").read_bytes()
     check_icons(json.loads(icons))
+    copy = (HERE / "copy.json").read_bytes()
+    check_copy(json.loads(copy))
     return dict(limitsSha256=limits, creditsSha256=credits, documentationAccepted=True,
-                releaseApproved=False, nativeGaps=[81], separateIconEvidenceSha256=digest(icons),
+                releaseApproved=False, nativeGaps=[], copyEvidenceSha256=digest(copy),
+                separateIconEvidenceSha256=digest(icons),
                 source=SOURCE, evidence=EVIDENCE, clauses=len(clauses),
                 groups=len({entry["group"] for entry in clauses.values()}),
                 files=len(owners), citations=citations, changes=changes, installs=reports())
@@ -229,6 +264,7 @@ def main():
     print("Verified the saved Mac build, Desktop and 15 command records.")
     print("Verified 798 files, 510 citations, 27 installation records and seven package checks.")
     print("Verified both icon records. The three live runner exits remain unsuccessful.")
+    print("Verified the hosted native Copy refusal, unchanged control text, recovery and cleanup record.")
     if args.captures:
         count = check_captures(args.captures)
         print(f"Verified three PNG digests and matched all {count:,} native confirmation pixels.")

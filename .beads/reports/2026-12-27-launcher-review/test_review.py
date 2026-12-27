@@ -62,6 +62,25 @@ class Review(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, message):
                     check(data)
 
+    def test_native_copy_refusal(self):
+        data = json.loads((HERE / "copy.json").read_bytes())
+        check = review["check_copy"]
+        check(data)
+        receipt = data["receipt"]
+        proof = receipt["evidence"]
+        for target, key, bad in [
+            (data, "source", "stale"), (data, "operation", "clear"), (data, "scope", "simulated"),
+            (data, "productionFiles", {}), (data, "testFiles", {}), (data, "deletedAt", data["recorded"]),
+            (data["jobs"]["clipboard-refusal"], "conclusion", "failure"),
+            (data["jobs"]["cleanup"], "conclusion", "skipped"), (receipt, "revision", "different"),
+            (receipt, "retired", False), (receipt, "removed", False), (proof, "unchanged", False),
+            (proof["control"], "result", "refused"), (proof["denied"], "lookup", 1102),
+            (proof["denied"], "result", "accepted"), (proof["recovery"], "result", "refused"),
+        ]:
+            with self.subTest(key=key), patch.dict(target, {key: bad}):
+                with self.assertRaises(ValueError):
+                    check(data)
+
     def test_record(self):
         saved = json.loads((HERE / "coverage.json").read_bytes())
         self.assertEqual(coverage(), saved)
@@ -71,7 +90,8 @@ class Review(unittest.TestCase):
         self.assertEqual(sum(r["packages"] for r in saved["installs"].values()), 7)
         self.assertIs(saved["documentationAccepted"], True)
         self.assertIs(saved["releaseApproved"], False)
-        self.assertEqual(saved["nativeGaps"], [81])
+        self.assertEqual(saved["nativeGaps"], [])
+        self.assertEqual(saved["copyEvidenceSha256"], review["digest"]((HERE / "copy.json").read_bytes()))
 
     def reject(self, overrides, message):
         def patched(name, *args):
