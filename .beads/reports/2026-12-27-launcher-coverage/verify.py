@@ -229,6 +229,8 @@ def encoded(data):
 
 BRANCH_BOOK = ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json"
 ISSUE = "tockteam-qwzg."
+LIMITS = {"H08": "skipped", "H16": "visual-check-waived", "X01": "inconclusive",
+          "X02": "restriction-retained", "R06": "approval-withheld"}
 
 
 def tracker_changes(original):
@@ -244,9 +246,7 @@ def tracker_changes(original):
          "Paste evidence")
     need(paste["buildRemoved"] and paste["privateRootsRemoved"] and paste["processesStopped"],
          "Paste cleanup")
-    need(decisions["outcomes"] == {"H08": "skipped", "H16": "visual-check-waived",
-         "X01": "inconclusive", "X02": "restriction-retained", "R06": "approval-withheld"},
-         "Decision limits")
+    need(decisions["outcomes"] == LIMITS, "Decision limits")
     changes = {ISSUE + "8.9": dict(closedAt="2026-12-24T11:02:21Z",
                                   evidence="2026-12-24-launcher-actions/checks.json")}
     for name, record in decisions["closed"].items():
@@ -574,6 +574,159 @@ def check_mac_examples(earlier, later):
          .decode().splitlines() == ["scripts/user-raycast-applications-build.mjs"], "Image owners changed")
 
 
+def observations(load=pinned):
+    """Match each original question to the measured scope and the separate owner decision."""
+    sources = {}
+
+    def report(label, file):
+        path = ".beads/reports/" + file
+        sources[label] = path
+        return json.loads(load(path))
+
+    base = report("baseline", "2026-12-23-launcher-acceptance/review.json")
+    original = base["originalInventory"]
+    sources["inventory"] = original["file"]
+    inventory = load(original["file"])
+    need(digest(inventory) == original["sha256"], "Original observation list")
+    planned = {r["id"]: r for r in json.loads(inventory)["checks"]}
+    rows = {r["id"]: r for r in base["checks"]}
+    need(len(planned) == len(rows) == len(base["checks"]) == 72 and planned.keys() == rows.keys(),
+         "Observation identifiers")
+    observed = {k: r["result"] for k, r in rows.items()}
+    need(Counter(observed.values()) == base["entryCounts"], "December 23 counts")
+    for k, r in rows.items():
+        need(planned[k]["item"] == r["owner"], k)
+        if k.startswith(("H", "X")):
+            need(planned[k]["outcome"] == r["check"], k)
+
+    keys = report("keyboard", "2026-12-24-launcher-keyboard/checks.json")
+    checks = report("verification", "2026-12-26-launcher-verification/results.json")
+    final = report("decisions", "2026-12-26-launcher-verification/decisions.json")
+    later = report("followup", "2026-12-26-launcher-verification/followup.json")
+    for run, ids, tally in ((keys, keys["passed"], keys["inventory"]),
+                            (checks, checks["acceptedSigned"], checks["observations"])):
+        need(not run["releaseApproved"], "Interim results")
+        for k in ids:
+            need(observed[k] == "paused", k)
+            observed[k] = "scoped-evidence"
+        need(Counter(observed.values()) == tally, "Observation count")
+    need(set(keys["passed"]) == {"H09", "H10", "H11", "H12", "H14", "H15"}
+         and checks["acceptedSigned"] == ["H13", "H17"], "Keyboard results")
+    limits = final["outcomes"]
+    need(limits == LIMITS, "Review limits")
+    need(observed["H16"] == "paused" and observed["X01"] == "blocked" and
+         {k for k in observed if observed[k] != "scoped-evidence"} == set(limits), "Open observations")
+    result = {}
+
+    def add(k, tier, label, source=None, **more):
+        need(k not in result and label in sources, k)
+        result[k] = dict(owner=rows[k]["owner"], december23=rows[k]["result"],
+                         observation=observed[k], disposition=limits.get(k, observed[k]),
+                         tier=tier, record=label, source=source, **more)
+
+    search = report("search", "2026-12-21-raycast-launcher-search/proof.json")
+    menu = report("menu", "2026-12-21-raycast-menu-keyboard/proof.json")
+    for label, proof, ids in (("search", search, ["H01", "H02"]),
+                              ("menu", menu, ["H03", "H04", "H05", "H06", "H07"])):
+        need(proof["build"]["signatureVerified"] and proof["checks"]["passed"] == ids, label)
+        for k in ids:
+            tier = "reported-speech" if k in ("H02", "H07") else "physical-keys"
+            add(k, tier, label, proof["build"]["revision"])
+    state = search["H01"]["installedSearchState"]
+    need(state["converted"] and not state["invoking"] and state["committedSearchTerm"] == "japan"
+         and search["H02"]["operator"]["spoken"] == "Packaged Fallback View", "Search")
+    names = menu["operator"]["voiceOver"]
+    need([x[0] for x in menu["observed"]["samples"]] == ["Standard", "Standard", "Option", "Another", "Nested"]
+         and (names["hover"], names["submenu"], names["item"]) == ("Mac Menu", "More Actions", "Nested Action")
+         and not names["spokenFullControlNameVerified"], "Spoken menu labels")
+    add("H08", "owner-skip", "decisions")
+    for k, r in keys["toast"]["records"].items():
+        need(k == r["item"] and r["keyDown"] == r["keyboardClick"] == 1
+             and r["repeat"] == r["otherClick"] == 0, k)
+        add(k, "physical-keys", "keyboard", keys["toast"]["source"])
+    for k, name in (("H12", "conflict"), ("H14", "silent"), ("H15", "menu")):
+        r = keys["shortcuts"][name]
+        need(r["removed"] and not r["rendererErrors"], name)
+        add(k, "physical-keys", "keyboard", r["source"])
+    manual, esc, banner = checks["handsOn"], checks["physicalEscape"], later["banner"]
+    need(manual["H13"] == dict(emptyFocused=3, cancel=True, reload=True, submissions=1), "H13")
+    need(esc["signed"] and not esc["generatedInput"] and esc["attempts"] == esc["escapes"] == 1
+         and esc["activated"] and esc["cleanSearch"] and esc["focusAtKeydown"] == "dialog", "H17")
+    need(banner["history"] and banner["deliveredCount"] == 1 and banner["reason"] == "displayShared"
+         and not banner["bannerCaptured"] and not banner["popup"], "H16")
+    add("H13", "physical-keys", "verification", manual["source"])
+    add("H16", "history-only", "followup", later["source"])
+    add("H17", "physical-keys", "verification", esc["source"])
+
+    auto = report("automatic", "2026-12-21-raycast-automatic-checks/results.json")
+    sdk = report("sdk", "2026-12-24-launcher-actions/checks.json")
+    check_mac_examples(auto, sdk)
+    samples = auto["menu"]["native"]["samples"]
+    need(len(samples) == 3 and all(x["wireMatches"] == x["closedOnce"] == 64 and x["normalExit"]
+                                   for x in samples), "Live restore samples")
+    add("A01", "native-menu", "automatic", auto["build"]["revision"])
+    for k in ("A02", "A03"):
+        add(k, "installed-sdk", "sdk", sdk["source"])
+    for k in ("A04", "A05"):
+        add(k, "installed-artwork", "automatic", auto["build"]["revision"])
+
+    mac = report("commands", "2026-12-24-launcher-desktop/checks.json")["commands"]
+    need(mac["inventoryDigest"] == digest(inventory) and mac["signature"] == "ad hoc"
+         and len(mac["installations"]) == 8 and all(x["removed"] and x["success"] and not x["remaining"]
+         for x in mac["installations"]), "Installed command sessions")
+    for k, case in mac["checks"].items():
+        row = rows[k]
+        need(all(planned[k][key] == case[key] == row[key] for key in ("namespace", "command")), k)
+        need(case["results"] and planned[k]["digest"] == row["measuredDigest"], k)
+        expected = row["measuredDigest"]
+        if k == "C02":
+            need(case["previousDigest"] == expected != row["currentDigest"], k)
+            expected = row["currentDigest"]
+        if case["namespace"] == "bundled":
+            need(checks["packages"][case["command"].split("/")[0]]["digest"] == expected, k)
+        need(case["digest"] == expected, k)
+        add(k, "controlled-command", "commands", mac["source"], namespace=case["namespace"],
+            command=case["command"], digest=expected)
+
+    sources["hosted"] = "scripts/ueli/installed-evidence-catalog.json"
+    hosted = json.loads(load(sources["hosted"]))["rows"]
+    catalog = {item["id"]: item for item in hosted}
+    need(len(hosted) == len(catalog) == 27, "Hosted records")
+    reports = {}
+    for k in (key for key in planned if key.startswith("I")):
+        cid = planned[k]["catalogId"]
+        need(cid == rows[k]["catalogId"] and cid in catalog, k)
+        item = catalog.pop(cid)
+        proof = item["evidence"]
+        need(item["required"] and item["state"] == "hosted-verified" and proof["result"] == "passed"
+             and proof["commit"] == checks["installed"]["source"] and item["platform"] == planned[k]["platform"]
+             and proof["reference"] == rows[k]["report"]
+             and proof["reportSha256"] == checks["installed"]["sha256"][item["platform"]], k)
+        path = proof["reference"]
+        if path not in reports:
+            reports[path] = load(path)
+            body = json.loads(reports[path])
+            need(body["sourceCommit"] == proof["commit"] and body["result"] == "passed"
+                 and body["cleanup"]["temporaryInstallRemoved"] and body["cleanup"]["processTreesGone"], k)
+        need(digest(reports[path]) == proof["reportSha256"], k)
+        add(k, "hosted-installation", "hosted", proof["commit"], catalogId=cid)
+    need(not catalog and len(reports) == 3 and checks["source"] == SOURCE, "Installation inventory")
+    need(checks["coverage"]["rootSuite"]["fail"] == 0 and checks["build"]["restored"] == 208
+         and later["desktop"]["removed"] and later["desktop"]["exits"] == [0, 0, 0]
+         and later["notices"]["verifiedFiles"] == 51, "Supporting release evidence")
+
+    add("X01", "inconclusive", "decisions")
+    add("X02", "restriction", "decisions")
+    add("R01", "source-suite", "verification", SOURCE)
+    add("R02", "build-comparison", "verification", SOURCE)
+    add("R03", "desktop", "followup", later["source"])
+    add("R04", "notice-files", "followup", later["source"])
+    add("R05", "source-map", "verification", SOURCE)
+    add("R06", "decision", "decisions")
+    need(result.keys() == planned.keys() and not final["releaseApproved"], "Final inventory")
+    return dict(snapshot=SNAPSHOT, records=sources, checks={k: result[k] for k in planned})
+
+
 if __name__ == "__main__":
     index, cases = evidence()
     print(f"Confirmed {len(cases)} distinct named test records at {SOURCE[:8]}.")
@@ -587,7 +740,6 @@ if __name__ == "__main__":
     print("Verified 38 artwork records, 10 renderer views and the separate AppKit test record.")
     need((HERE / "archive.json").read_bytes() == encoded(supplement()), "Historical supplement")
     print("Verified 358 records with 917 direct clause links and four context-only links.")
-    check_mac_examples(json.loads(pinned(".beads/reports/2026-12-21-raycast-automatic-checks/results.json")),
-                       json.loads(pinned(".beads/reports/2026-12-24-launcher-actions/checks.json")))
-    print("Verified two foreground app runs and three installed artwork scenarios.")
+    need((HERE / "observations.json").read_bytes() == encoded(observations()), "Observation ledger")
+    print("Verified 72 observations, including 67 scoped results and five separate dispositions.")
     print("Offline evidence check only. No tests or native actions were repeated.")

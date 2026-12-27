@@ -80,9 +80,23 @@ Clauses 110 and 111 have **partial coverage**. The [artwork record](artwork.json
 
 The evidence covers specific inputs, placements and observed pixels. It leaves artwork tracking in an open native menu, full modal confirmation artwork and final human acceptance unverified. The source checks cannot establish what an open system menu displayed. No new installation or permission change was made.
 
+### Acceptance Observations
+
+The [observation ledger](observations.json) links all 72 [original questions](../2026-12-21-raycast-acceptance-review/review.json) to the December 23 result, later observation, owner decision, evidence type and measured revision. **67 have evidence within their stated scope.** The count rose from 59 to 65 after the December 24 keyboard checks, then to 67 with the signed H13 and H17 results. The separate Clipboard Paste decision closed a tracker item without adding another question.
+
+| Evidence | Count | What the Records Establish |
+| --- | ---: | --- |
+| Keyboard and speech | 15 | Physical input and operator reports. The spoken menu label was “Mac Menu”. H17 recorded Esc in the dialog after focus left Cancel. |
+| Automated Mac checks | 5 | Three live 64-item restores, two application checks and two installed artwork checks. |
+| Controlled commands | 15 | Eight signed Mac installations at `6a8fcf1d`, including expected refusals. C02 used the corrected `5445d02e` package. C05 and C11 used `2181b951`. |
+| Hosted installations | 27 | 12 macOS, seven Windows and eight Linux checks at `a365f6bd`. |
+| Review evidence | 5 | R01–R05 cover separate source, build, Desktop, notice and inventory records. No single release revision was approved. |
+
+Five outcomes remain distinct. H08 stays skipped. macOS recorded **Command Could Not Run** in notification history and suppressed the popup during screen sharing. The owner waived the visual check for H16. X01 closed as inconclusive, X02 retains the Linear restriction and R06 withholds approval. None of these decisions requires repeating a keyboard check.
+
 ### Outstanding Evidence
 
-Three tasks remain open. Coverage (`.8.4`) needs the evidence assessment for supported behavior, including the remaining native presentation limits in 110 and 111. Final review (`.8.5`) needs a combined assessment of implementation, native checks, installations and cleanup. Release (`.7`) retains coordinated source, build, Desktop, installation, notices and human review under clauses 128–130. R06 remains withheld.
+Three tasks remain open. Coverage (`.8.4`) has its source reconciliation and the scoped A04 and A05 results. The [December 23 review](../2026-12-23-launcher-acceptance/report.md) keeps it open for shared clause 130, including final licensing and human review. Final review (`.8.5`) still needs the combined implementation, native, installed and cleanup evidence. Release (`.7`) requires a coordinated decision on clauses 128–130. The three tasks share evidence requirements.
 
 ## Confirmed Findings
 
