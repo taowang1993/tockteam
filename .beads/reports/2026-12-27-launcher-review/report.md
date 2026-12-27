@@ -47,11 +47,15 @@ I verified the three original PNG digests and compared the entire native confirm
 
 The JavaScript listener recorded no transitions during the synchronous popup. The native [notification queue](../../../src/user-raycast-menu-native.mm#L351-L358) can combine pending updates. The observations establish the AppKit state only. The final interaction recorded no renderer errors. Electron logged service shutdown messages during teardown. All test processes stopped and the temporary profiles and builds were removed. The original logs and images remain private.
 
+I reproduced the empty log in a separate windowless test with the production delegate, Node callback queue and [JavaScript listener](../../../src/user-raycast-desktop-menu.ts#L134-L148). The test supplied stand-ins for the menu and status item and called the delegate methods directly. When both ran before JavaScript got control, the queue delivered only the final closed state. The listener already considered the menu closed, so it forwarded nothing. When the first callback ran before closing, the listener forwarded both transitions in order. This explains how the synchronous test can miss the opening. The actual popup still has no JavaScript transition record.
+
 ## Findings and Remaining Checks
 
 **Zero new confirmed findings.** The earlier report records the four prior fixes. One of the three native observations remains outstanding. The original partial classifications for clauses 110 and 111 remain unchanged.
 
 - Clause 81 requires an actual macOS refusal of Copy or Clear. The [native writer](../../../src/user-raycast-clipboard-native.mm#L48-L72) clears the general clipboard before writing. The prior policy, simulated and Accessibility refusals do not exercise this case. Use a disposable Mac session for that test.
+
+I prepared a separate hosted Mac test at local commit `4e8486c8`, based on the existing installation records at `08fb7903`. The four new files contain only the test and its workflow. The test requires a successful control write, a denied pasteboard service lookup and a failed native Copy, unchanged control text, then a successful retry. It uses the production bridge in a windowless AppKit host. It does not test the installed Desktop UI or a privacy prompt. Seven local tests passed, including compilation, signature checks and cleanup after a deliberate stop. No live clipboard access, public push or hosted run occurred during this preparation. Clause 81 remains open.
 
 Final review (`.8.5`) and release (`.7`) remain open. Release also requires resolving the compatibility and sign-in prerequisites and obtaining the owner's release decision. The sign-in restriction is unchanged.
 
@@ -64,5 +68,14 @@ python3 -IB .beads/reports/2026-12-27-launcher-review/verify.py
 python3 -IB .beads/reports/2026-12-27-launcher-review/test_review.py
 node scripts/ueli/installed-evidence.mjs --release
 ```
+
+The following focused checks also passed on the review branch, covering 79 menu and alert tests and seven clipboard tests.
+
+```sh
+node --test tests/user-raycast-alert-document.test.ts tests/user-raycast-alert-desktop.test.ts tests/user-raycast-desktop-menu.test.ts tests/user-raycast-desktop-menu-main.test.ts
+node --test --test-name-pattern='^clipboard (snapshots|requests|wire)|^the native clipboard loader' tests/user-raycast-clipboard-write-native.test.ts
+```
+
+The separate test branch uses `node --test tests/launcher-clipboard-refusal.test.mjs` for its seven local checks. That command never loads the compiled clipboard module.
 
 The offline verifier checks saved evidence against Git. It cannot repeat an owner decision, a live Mac observation or a hosted installation. To compare the original captures locally, append `--captures "$CAPTURES"` to the first command with `CAPTURES` set to the private folder containing `menu.png`, `native-modal.png` and `modal.png`. This optional step uses ImageMagick 7 to read the two modal images.
