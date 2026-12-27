@@ -307,10 +307,40 @@ The archive contains `LICENSE-FILES`, `LICENSE-INVENTORY.json`, `PROVENANCE.txt`
 source checksums, assets and dependency locks. The private child uses the
 archive's exact React 19.0.0 (MIT), react-reconciler
 0.31.0 (MIT), scheduler 0.25.0 (MIT), and reviewed upstream dependency closure,
-including axios 0.31.1 (MIT). Full applicable MIT/ISC and dependency notices remain
-inside the bundled archive and are extracted before execution. TockTeam rebuilt
-`SHA256SUMS` to match the bundled files. The source, dependencies and notices
-are unchanged.
+including axios 0.31.1 (MIT). The archive retains the runtime dependency notices.
+TockTeam rebuilt `SHA256SUMS` to match the bundled files without changing the
+source, dependencies or notices inside the archive.
+
+The [Raycast extension](https://github.com/raycast/extensions/blob/1063bfaa34be81528c4e397c91b57c42ec370d79/LICENSE)
+and the code from [TRACTION’s Google Translate project](https://github.com/iamtraction/google-translate/blob/217407f982f0e2422612b7b3e71cb46e483af153/LICENSE)
+in `source/vendor/@iamtraction-translate` share the following MIT terms.
+The TRACTION link identifies the license text. The extension snapshot does
+not specify which upstream revision it adapted.
+
+```text
+MIT License
+
+Copyright (c) 2021 Raycast
+Copyright (c) 2020 TRACTION
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## Kaomoji Search
 

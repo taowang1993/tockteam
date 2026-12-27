@@ -31,6 +31,27 @@ test('owning package, build, staging and notices admit Desktop capability withou
   }
 })
 
+test('Google Translate ships the extension and vendored source notices alongside its dependency licenses', () => {
+  const descriptor = trustedRaycastDescriptors['google-translate']
+  const section = readFileSync('THIRD_PARTY_NOTICES.md', 'utf8').replaceAll('\r\n', '\n')
+    .split(/^## /mu).find(text => text.includes('dist/trusted-raycast/artifact.tar'))
+  assert.ok(section, 'Missing Google Translate notice')
+  assert.ok(section.includes('source/vendor/@iamtraction-translate'))
+  assert.match(section, /^MIT License$/mu)
+  const terms = section.match(/Permission is hereby granted,[\s\S]*?DEALINGS IN THE\s+SOFTWARE\./u)?.[0]
+  assert.ok(terms, 'The full MIT terms must accompany the source attributions')
+
+  // Both upstream licenses have the same terms. Reconstruct each notice and compare with its pinned file.
+  for (const [url, holder, sha256] of [
+    [`raycast/extensions/blob/${descriptor.sourceRevision}/LICENSE`, '2021 Raycast', '7f727f8b20cdd0e65f84e70b9cac2fce337dcecee4dc88955eb012ea27f02755'],
+    ['iamtraction/google-translate/blob/217407f982f0e2422612b7b3e71cb46e483af153/LICENSE', '2020 TRACTION', '1cfea171529ce7dab5f928ddd39fca23f01faa800cb7f87a82851748f06bcc89'],
+  ] as const) {
+    const copyright = `Copyright (c) ${holder}`
+    assert.ok(section.includes(`https://github.com/${url}`) && section.includes(copyright), holder)
+    assert.equal(createHash('sha256').update(`MIT License\n\n${copyright}\n\n${terms}\n`).digest('hex'), sha256, holder)
+  }
+})
+
 test('Google Translate checksums cover every packaged file and preserve the reviewed sources and dependencies', () => {
   const descriptor = trustedRaycastDescriptors['google-translate']
   const path = process.env.TRUSTED_RAYCAST_ARTIFACT_TAR || join('plugins', 'trusted-raycast', 'vendor', descriptor.vendorFile)
