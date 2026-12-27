@@ -2,7 +2,7 @@
 
 December 28, 2026 · Mac app and source `59536210` · Test corrections `5346fae3` and `e4970034`
 
-**The 15 selected Mac command outcomes match. Release remains on hold.** The extended refresh check is still in progress. The compatibility decision will follow that check.
+**The measured Mac compatibility review is complete. Release remains on hold.** All 41 direct subtasks and their descendants are closed. The 15 selected command outcomes match and both previously unresolved icons have live proof. The 27 installation records need a fresh hosted run. Approval for a release is separate.
 
 The target is the [October 1 scope](../../plans/2026-09-29-user-installable-raycast-compatibility.md#expanded-owner-approved-target--2026-10-01) at Tinycast `6fc6aa1b`. It covers documented Mac behaviors for approved commands. Booting a command, drawing a view, accepting an action and completing an external effect are separate observations. There is no claim for the entire Store, every platform or every sign-in provider. The [shortcut review](../2026-12-27-launcher-controls/report.md) closed the shortcut and launcher control records separately.
 
@@ -71,7 +71,13 @@ I checked the implementation, named tests and the observation for each group sep
 
 ### Menu Refresh and Cancellation
 
-The [refresh exercise](refresh.mjs) uses the real scheduler and a temporary six-command profile with a simulated executor. Loading the profile never imports an extension or opens a native menu. The accelerated run covered two eight-hour deadlines, a disabled command, a temporary opt-in, three planned failures, increasing retry intervals, cold reopening and cancellation. At most one timer and one call were active. Stopping and disabling the restored commands left no timers.
+The [refresh exercise](refresh.mjs) uses the real scheduler and a temporary six-command profile with a simulated executor. Loading the profile never imports an extension or opens a native menu. I checked [the recorded start times](refresh.json) against the original scheduler inputs. The fixtures in the report use the same scenarios with local imports. The timed runs used isolated imports and a supervisor that verified process exit and cleanup.
+
+Both the accelerated run and the eight-hour, one-minute run started 107 commands. The seven-minute task ran 64 times, the 13-minute menu ran 35 times, and the temporary opt-in ran six times. The manual-only command never ran. Three planned failures exercised increasing retry delays. The menu and the command without a view each ran once at the eight-hour mark, 584 and 737 milliseconds after it respectively. No calls overlapped. Reopening the saved state armed one timer. Canceling the remaining subscriptions cleared it.
+
+There were 114 timer callbacks on the real clock and 107 in the accelerated run. A callback can check whether work is due and return without starting anything. The original log records each command start and only the total number of timer callbacks. It cannot attribute the seven extra callbacks to a particular cause.
+
+In a separate 31½-minute test, I deliberately moved seven callbacks forward by 550 ms and one back by 2.1 seconds. The real clock delivered the early callbacks 548–550 ms ahead and the late one 2,068 ms behind. Fourteen timer callbacks occurred during the 30-second pause. No command started during that pause. The timed run and its simulation each recorded 70 callbacks and 49 starts. The two long-interval commands ran once each. All four scheduler runs stopped with no active calls, live timers or leftover test profiles.
 
 ## What Remains Open
 
@@ -81,7 +87,7 @@ The documentation decision covers the [feature limits](../../../.agents/referenc
 
 ## Reproduction
 
-Run the offline receipt checks from the repository root with the cited Git history present. The default checks inspect Git and public receipts. The original logs, screenshots and private paths stay local. For a private replay, `--work` points at the original evidence directory named `work`, `--logs` supplies the named case logs, `--worker-log` supplies the packaged run, `--rerun-log` supplies the root log after the interpreter fix and `--final-log` supplies the one after the route fix. Both repeats require the original log. All 12 negative checks rejected the altered evidence, including retained processes, a missing restart safeguard and an unexpected adapter.
+Run the offline receipt checks from the repository root with the cited Git history present. The default checks inspect Git and public receipts. The original logs, screenshots and private paths stay local. For a private replay, `--work` points at the original evidence directory named `work`, `--logs` supplies the named case logs, `--worker-log` supplies the packaged run, `--rerun-log` supplies the root log after the interpreter fix and `--final-log` supplies the one after the route fix. Both repeats require the original log. All 16 negative checks rejected the altered evidence, including retained processes, a missing restart safeguard and an unexpected adapter.
 
 ```sh
 review=.beads/reports/2026-12-28-launcher-compatibility
@@ -89,10 +95,11 @@ python3 -IB "$review/verify.py"
 python3 -IB "$review/test_review.py"
 node --test --test-reporter=tap "$review/capacity.mjs"
 node "$review/refresh.mjs"
+node "$review/refresh.mjs" timing
 node --test --test-reporter=tap "$review/routes.mjs"
 ```
 
-The optional `node "$review/refresh.mjs" elapsed` takes eight hours and one minute. Both modes use disposable local fixtures.
+Append `elapsed` to either refresh command to use real time. The first takes eight hours and one minute. The `timing` scenario takes 31 minutes and 30 seconds. Both use disposable local fixtures.
 
 The launcher verification used the pinned Node runtime and isolated source copies. The relevant commands were
 
