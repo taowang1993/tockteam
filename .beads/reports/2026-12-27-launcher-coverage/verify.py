@@ -464,6 +464,74 @@ def artwork(extract=None):
                 earlierRendererPairs=pairs, retainedMenu=dict(frames=16, maxChannelDeltas=comparison))
 
 
+
+def supporting_files(record):
+    primary = record.get("receipt")
+    if primary and "path" in primary:
+        return {"receipt": primary}
+    # Seven multipart records use individual steps rather than one result file.
+    return {key: ref for key, ref in (primary or record).items()
+            if isinstance(ref, dict) and {"sha256", "path"} <= ref.keys()}
+
+
+def supplement():
+    """Separate scene receipts, supporting records and contextual cross-references."""
+    ledger = json.loads(pinned(f"{ARCHIVE}/ledger.json"))
+    roster = ledger["roster"]
+    saved = json.loads(pinned(BRANCH_BOOK, roster))
+    pool, earlier = saved["receipts"], ledger["receipts"]
+    linked = {}
+    for clause in saved["clauses"]:
+        names = clause["desktop"]["receipts"] + clause["installed"]["receipts"] + clause["otherReceipts"]
+        for name in set(names):
+            linked.setdefault(name, set()).add(clause["index"])
+    need(set(linked) == {k for k, item in pool.items() if item.get("clauses")}, "Orphan clauses")
+    need(len(linked) == 358 and set(earlier) <= linked.keys(), "Receipt index")
+    result, lookup, context = {}, {}, {}
+    for key, indices in sorted(linked.items()):
+        item = pool[key]
+        explicit = set(item["clauses"])
+        need(explicit <= indices, key)
+        extra = sorted(indices - explicit)
+        if extra:
+            context[key] = extra
+        if key in earlier:
+            claim = earlier[key]
+            refs = {claim["field"]: item[claim["field"]]}
+        else:
+            refs = supporting_files(item)
+        need(bool(refs), key)
+        proofs = {}
+        for field, ref in refs.items():
+            recorded = ref["path"]
+            prefix = ".beads/reports/"
+            archived = prefix in recorded
+            if archived:
+                name = prefix + recorded.split(prefix, 1)[1]
+                rev = ref.get("commit", roster)
+                lookup.setdefault(rev, {}).setdefault(name, []).append(ref)
+            proofs[field] = dict(sha256=ref["sha256"], git=archived)
+        result[key] = dict(clauses=sorted(explicit), contextOnly=extra, tier=item["tier"],
+                           previousScenes=key in earlier, proofs=proofs)
+    need(context == {
+        "installed-oauth-refusals-and-per-extension-uninstall": [108],
+        "installed-public-source-prepare-a8a7": [114],
+        "current-artwork-recovery-mac-release": [128, 130],
+    }, "Unreviewed contextual links")
+    helper = REPO / ARCHIVE / "verify.py"
+    need(helper.read_bytes() == pinned(f"{ARCHIVE}/verify.py"), "Changed Git helper")
+    blobs = runpy.run_path(str(helper))["git_files"]
+    for revision, refs in lookup.items():
+        for name, data in blobs(REPO, revision, sorted(refs)):
+            for ref in refs[name]:
+                need(digest(data) == ref["sha256"] and ref.get("bytes") in (None, len(data)), name)
+    all_refs = [p for r in result.values() for p in r["proofs"].values()]
+    need(len(all_refs) == 377 and len({p["sha256"] for p in all_refs}) == 369, "Receipt overlap")
+    need(sum(p["git"] for p in all_refs) == 298, "Tracked evidence")
+    need(sum(len(item["clauses"]) for item in result.values()) == 917, "Clause links")
+    return dict(roster=roster, releaseApproved=False, records=result)
+
+
 if __name__ == "__main__":
     index, cases = evidence()
     print(f"Confirmed {len(cases)} distinct named test records at {SOURCE[:8]}.")
@@ -475,4 +543,6 @@ if __name__ == "__main__":
     print("Verified 131 clauses, 37 groups, 104 historical receipt records and six tracker updates.")
     need((HERE / "artwork.json").read_bytes() == encoded(artwork()), "Artwork evidence")
     print("Verified 38 artwork records, 10 renderer views and the separate AppKit test record.")
+    need((HERE / "archive.json").read_bytes() == encoded(supplement()), "Historical supplement")
+    print("Verified 358 records with 917 direct clause links and four context-only links.")
     print("Offline evidence check only. No tests or native actions were repeated.")

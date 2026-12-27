@@ -36,6 +36,20 @@ The two historical columns answer different questions.
 
 I matched the [December 23 inventory](../2026-12-23-launcher-acceptance/review.json) against the tracker on December 27. Of 34 directly linked issues, 30 are closed. Three tasks and one parent are in progress. The six adjacent controls are tracked separately. Five are closed and the shortcut parent remains open. The full tracker has five open parent records, counted separately from the three tasks.
 
+### Evidence Outside the Scene Index
+
+I checked the [broader archive](archive.json) for evidence omitted from the 104 scene records. It contains **254 additional records across 89 clauses**. They include source checks, simulated calls, permission preflights, partial outcomes and earlier release audits. Every clause has at least one attached record. The seven gaps in the scene index still matter because a source check or simulated response cannot stand in for a native result.
+
+Across both sets, 358 linked records have 917 direct links to clauses. Some records have multiple parts. I verified 377 file references against 369 distinct digests, including 298 Git references and 79 local references. The published index retains file digests and evidence types. The offline verifier rechecks the Git files and reconciles the local references to the archived metadata.
+
+Four additional links in the clause lists provide context only. The records themselves do not list those clauses in their scope.
+
+- The simulated OAuth refusal and uninstall check covers 107. It cannot establish provider cleanup for 108.
+- The public-source preparation check covers 113. It stopped before the approvals needed for 114.
+- The earlier Mac artwork recovery review provides context for 128 and 130. It cannot decide the final build or human review.
+
+The archive preserves these under `contextOnly` so they cannot count as direct evidence.
+
 ### Decisions Since December 23
 
 Six changes affect 22 distinct clauses. `laterDecisions` links the applicable records for each clause. A decision applies only to the behavior it describes.
@@ -52,10 +66,10 @@ Clauses 110 and 111 have **partial coverage**. The [artwork record](artwork.json
 - **Source tests.** At `dcbe23f5`, 23 artwork tests passed in the main suite. Two titles also belong to the original 250. The separate [AppKit pixel test](../../../tests/user-raycast-menu-artwork-pixels-native.test.ts) passed at `1b2906be`. The only change from there to `dcbe23f5` was a different test file. The main suite skipped this optional AppKit run.
 - **Renderer.** The [mask and fallback check](../2026-12-20-raycast-image-masks/report.md) used 14 input combinations in both appearances across ten views. Grid, List, their filters and empty states, Actions, Detail metadata, Dropdown and Tag Picker each had 28 final images. All 280 sequences finished visibly, with 868 center samples. The Finder responses in this run were simulated. The [December 22 comparison](../2026-12-22-launcher-renderers/report.md) preserved identical before and after hashes for 12 standard extension frames in six views.
 - **Mac file icons.** The [file icon check](../2026-12-20-raycast-file-icons/report.md) obtained actual Mac document and folder icons, then rendered them offscreen. Natural, circle and rounded variants produced 60 screenshots across the same ten views. I counted 186 visible placements and excluded 12 covered by the open List Filter. The [route counts](artwork.json) keep the two experiments separate.
-- **Installed and native evidence.** Earlier installations painted 20 owned Finder icon placements and retained a WebP fallback through a mounted dropdown appearance change. A separate signed test read back a menu item in Aqua and Dark Aqua with the app inactive. The [16 live menu captures](../2026-12-18-raycast-menu-icons/report.md) show icon sharing and reset for the two circle indicators. They establish the behavior of those indicators only.
+- **Installed and native evidence.** Earlier installations painted 20 owned Finder icon placements and retained a WebP fallback through a mounted dropdown appearance change. A separate signed test read back a menu item in Aqua and Dark Aqua with the app inactive. A nonmodal confirmation showed the two Finder icons and returned both expected responses. The [16 live menu captures](../2026-12-18-raycast-menu-icons/report.md) show icon sharing and reset for the two circle indicators. They establish the behavior of those indicators only.
 - **Source changes.** Of 13 cited image and helper paths compared with `4f396b99`, 11 were unchanged. The other two gained helper signing and menu accessibility handling. I compared the native drawing code at lines 135–245 and the two earlier mask patch files byte for byte. They matched the tested revision.
 
-The evidence covers specific inputs, placements and observed pixels. It leaves full native menu and confirmation artwork presentation and final human acceptance unverified. The source checks cannot establish what an open system menu displayed. No new installation or permission change was made.
+The evidence covers specific inputs, placements and observed pixels. It leaves artwork tracking in an open native menu, full modal confirmation artwork and final human acceptance unverified. The source checks cannot establish what an open system menu displayed. No new installation or permission change was made.
 
 ### Outstanding Evidence
 
