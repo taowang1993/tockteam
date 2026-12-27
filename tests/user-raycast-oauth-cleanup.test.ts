@@ -57,7 +57,7 @@ test('first-party OAuth cleanup stays honest under mocked provider failures', as
   symlinkSync(join(root, descriptor.artifactRoot, 'runtime/node_modules'), join(root, 'node_modules'))
   await buildUserRaycast(root)
   process.env.TOCKTEAM_USER_RAYCAST_ID = 'linear'
-  for (const scenario of ['success', 'http', 'unauthorized', 'unconfirmed-success', 'redirect', 'unknown-status', 'transport', 'sync-transport', 'timeout', 'mixed-revocation', 'mixed-unauthorized', 'all-unauthorized', 'repeated-failure', 'concurrent-failure', 'all-clients', 'invalid-shared-cause', 'lifetime-counts', 'bounded-counts'] as const) {
+  for (const scenario of ['success', 'http', 'unauthorized', 'unconfirmed-success', 'redirect', 'unknown-status', 'transport', 'sync-transport', 'timeout', 'ordered-pair', 'stalled-refresh', 'mixed-revocation', 'mixed-unauthorized', 'all-unauthorized', 'repeated-failure', 'concurrent-failure', 'all-clients', 'invalid-shared-cause', 'lifetime-counts', 'bounded-counts'] as const) {
     await t.test(scenario, async () => {
       globalThis.fetch = async () => { throw new Error('Network prohibited by test') }
       // Each module instance owns only this scenario's fake clients.
@@ -166,6 +166,35 @@ test('first-party OAuth cleanup stays honest under mocked provider failures', as
         await assert.rejects(revokeUserRaycastOAuthTokens(), check)
         assert.equal(aborted, true)
         assert.equal(await client.getTokens(), null)
+      } else if (scenario === 'ordered-pair' || scenario === 'stalled-refresh') {
+        const seen: string[] = []
+        let refreshSettled = false, overlapped = false
+        globalThis.fetch = async (_input, init) => {
+          const hint = new URLSearchParams(String(init?.body)).get('token_type_hint')!
+          seen.push(hint)
+          if (hint === 'refresh_token') {
+            try {
+              if (scenario === 'stalled-refresh') {
+                const signal = init?.signal
+                assert.ok(signal instanceof AbortSignal)
+                await once(signal, 'abort', { signal: AbortSignal.timeout(2500) })
+                throw signal.reason
+              }
+              await Promise.resolve()
+              return new Response(null, { status: 200 })
+            } finally { refreshSettled = true }
+          }
+          overlapped = !refreshSettled
+          assert.equal(init?.signal?.aborted, false, 'leave time to revoke access after a stalled refresh')
+          return new Response(null, { status: scenario === 'ordered-pair' ? 401 : 200 })
+        }
+        await client.setTokens({ access_token: 'fake-access', refresh_token: 'fake-refresh' })
+        const check = { cause: [scenario === 'ordered-pair' ? 'http-401' : 'timeout'], cleanupCounts: { attempted: 2, confirmed: 1, failed: 1 } }
+        const direct = assert.rejects(client.removeTokens(), check)
+        assert.equal(await client.getTokens(), null)
+        await Promise.all([direct, assert.rejects(client.removeTokens(), check), assert.rejects(revokeUserRaycastOAuthTokens(), check)])
+        assert.deepEqual(seen, ['refresh_token', 'access_token'])
+        assert.equal(overlapped, false, 'an access-token request must not win the race to revoke a shared grant')
       } else if (scenario === 'mixed-revocation' || scenario === 'mixed-unauthorized' || scenario === 'all-unauthorized') {
         const tokens = ['fake-unconfirmed-refresh', 'fake-revoked-access'] as const, seen: string[] = []
         const status = scenario === 'mixed-revocation' ? 400 : 401

@@ -191,8 +191,7 @@ export function createUserRaycastOAuthClients(host: Readonly<{
       this.tokens = null
       if (!tokens) return
       const values = [...new Set([tokens.refreshToken, tokens.accessToken].filter((value): value is string => !!value))]
-      this.cleanup = Promise.all(values.map(async (token): Promise<UserRaycastOAuthCleanupReason | undefined> => {
-        const signal = AbortSignal.timeout(1500)
+      const revoke = async (token: string, signal: AbortSignal): Promise<UserRaycastOAuthCleanupReason | undefined> => {
         try {
           const body = new URLSearchParams({ token })
           // A shared value is revoked once, without guessing which credential it represents.
@@ -208,7 +207,16 @@ export function createUserRaycastOAuthClients(host: Readonly<{
           if (status === 200) return
           return Number.isInteger(status) && status >= 100 && status <= 599 ? `http-${status}` : 'unknown'
         } catch { return signal.aborted ? 'timeout' : 'transport' }
-      })).then(results => {
+      }
+      this.cleanup = Promise.resolve().then(async () => {
+        // A provider can invalidate the whole grant on the first revoke. Retire the
+        // renewable credential first, leaving time for access within the shutdown budget.
+        const deadline = AbortSignal.timeout(1500)
+        const results = []
+        for (const token of values) {
+          const signal = values.length === 2 && token === tokens.refreshToken ? AbortSignal.timeout(750) : deadline
+          results.push(await revoke(token, signal))
+        }
         const reasons = results.filter((reason): reason is UserRaycastOAuthCleanupReason => reason !== undefined)
         const cleanupCounts = { attempted: results.length, confirmed: results.length - reasons.length, failed: reasons.length }
         for (const key of ['attempted', 'confirmed', 'failed'] as const) oauthCleanupCounts[key] += cleanupCounts[key]
