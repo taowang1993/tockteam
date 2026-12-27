@@ -2,7 +2,7 @@
 
 December 27, 2026 · Candidate `c206941f` · Imported evidence `08fb7903`
 
-**Coverage is closed. Final review and release remain open.** The owner accepted the [feature limits](../../../.agents/references/tocklauncher.md#bundled-trusted-compatibility-features) and [credits](../../../THIRD_PARTY_NOTICES.md#bundled-raycast-commands) as written. That decision covers the two files identified in [coverage.json](coverage.json). It grants no release approval. No additional VoiceOver work or notification retry was requested.
+**Coverage and final review are complete for the measured scope. Release remains open.** The owner accepted the [feature limits](../../../.agents/references/tocklauncher.md#bundled-trusted-compatibility-features) and [credits](../../../THIRD_PARTY_NOTICES.md#bundled-raycast-commands) as written. That decision covers the two files identified in [coverage.json](coverage.json). It grants no release approval. No additional VoiceOver work or notification retry was requested.
 
 ## Coverage Decision
 
@@ -49,15 +49,23 @@ The JavaScript listener recorded no transitions during the synchronous popup. Th
 
 I reproduced the empty log in a separate windowless test with the production delegate, Node callback queue and [JavaScript listener](../../../src/user-raycast-desktop-menu.ts#L134-L148). The test supplied stand-ins for the menu and status item and called the delegate methods directly. When both ran before JavaScript got control, the queue delivered only the final closed state. The listener already considered the menu closed, so it forwarded nothing. When the first callback ran before closing, the listener forwarded both transitions in order. This explains how the synchronous test can miss the opening. The actual popup still has no JavaScript transition record.
 
-## Findings and Remaining Checks
+## Native Copy Refusal
 
-**Zero new confirmed findings.** The earlier report records the four prior fixes. One of the three native observations remains outstanding. The original partial classifications for clauses 110 and 111 remain unchanged.
+The [hosted Mac check](https://github.com/taowang1993/tockteam/actions/runs/52115257158/job/161147255812) passed on macOS 15.8.3, Apple silicon and Node 24.20.0. The [receipt](copy.json) records the result for clause 81. The [test revision](https://github.com/taowang1993/tockteam/commit/6482332eb887602cd484b91a1eb4be9cb05617fd) added four test files to `08fb7903`. The six recorded production files, including the [native writer](../../../src/user-raycast-clipboard-native.mm#L48-L72) and [publication check](../../../src/user-raycast-mac-clipboard.ts#L49-L61), match the reviewed candidate.
 
-- Clause 81 requires an actual macOS refusal of Copy or Clear. The [native writer](../../../src/user-raycast-clipboard-native.mm#L48-L72) clears the general clipboard before writing. The prior policy, simulated and Accessibility refusals do not exercise this case. Use a disposable Mac session for that test.
+1. An unrestricted writer copied a random marker. A separate receiver read it back.
+2. macOS denied the second writer access to the pasteboard service. The service lookup returned `BOOTSTRAP_NOT_PRIVILEGED` (1100), and the native Copy failed. The receiver still read the first marker.
+3. An unrestricted writer then copied the second marker. The receiver read it back successfully.
 
-I prepared a separate hosted Mac test at local commit `4e8486c8`, based on the existing installation records at `08fb7903`. The four new files contain only the test and its workflow. The test requires a successful control write, a denied pasteboard service lookup and a failed native Copy, unchanged control text, then a successful retry. It uses the production bridge in a windowless AppKit host. It does not test the installed Desktop UI or a privacy prompt. Seven local tests passed, including compilation, signature checks and cleanup after a deliberate stop. No live clipboard access, public push or hosted run occurred during this preparation. Clause 81 remains open.
+The test used the production clipboard bridge in a windowless AppKit process on a disposable GitHub Mac. The restriction applied only to the second writer. This establishes a real OS refusal of Copy. It leaves Clear, privacy prompts and the installed Desktop UI outside this observation. The user's clipboard was untouched.
 
-Final review (`.8.5`) and release (`.7`) remain open. Release also requires resolving the compatibility and sign-in prerequisites and obtaining the owner's release decision. The sign-in restriction is unchanged.
+All seven supporting tests passed. The Mac job confirmed process retirement and temporary build removal. A [separate cleanup job](https://github.com/taowang1993/tockteam/actions/runs/52115257158/job/161147685993) deleted the temporary branch after matching its revision. I verified the branch was absent, preserved the job logs and test sources privately, and removed the local test branch. The public test commit and logs remain accessible through GitHub.
+
+## Review Decision
+
+**Zero new confirmed findings.** The earlier report records four prior fixes. The three outstanding native observations for this review now have evidence. The historical classifications for clauses 110 and 111, the nonzero icon runner exits and the measured window size discrepancy remain recorded.
+
+Final review (`.8.5`) is complete for the measured scope. Release (`.7`) stays open. The [release requirements](../2026-12-27-launcher-coverage/report.md#release-requirements) still apply. Linear sign-in remains restricted, real provider cleanup remains unverified, and the owner has not approved a release or a broader compatibility claim.
 
 ## Verification
 
@@ -76,6 +84,6 @@ node --test tests/user-raycast-alert-document.test.ts tests/user-raycast-alert-d
 node --test --test-name-pattern='^clipboard (snapshots|requests|wire)|^the native clipboard loader' tests/user-raycast-clipboard-write-native.test.ts
 ```
 
-The separate test branch uses `node --test tests/launcher-clipboard-refusal.test.mjs` for its seven local checks. That command never loads the compiled clipboard module.
+At the separate test revision, `node --test tests/launcher-clipboard-refusal.test.mjs` verified the test controls and compilation. Only the hosted Mac ran `node scripts/launcher-clipboard-refusal.mjs` to exercise the real pasteboard.
 
 The offline verifier checks saved evidence against Git. It cannot repeat an owner decision, a live Mac observation or a hosted installation. To compare the original captures locally, append `--captures "$CAPTURES"` to the first command with `CAPTURES` set to the private folder containing `menu.png`, `native-modal.png` and `modal.png`. This optional step uses ImageMagick 7 to read the two modal images.
