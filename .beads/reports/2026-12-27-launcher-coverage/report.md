@@ -140,6 +140,21 @@ Clauses 126 and 127 have evidence for the [December 24 build](../2026-12-24-laun
 
 The three bundled archives and their three worker files still match the December 26 installation. Seven of 150 installed files changed, including the launcher and main process. The measured command outcomes remain tied to December 24.
 
+### Source Checks for Clause 128
+
+I compared the December 26 test manifest with Git at `dcbe23f5` and with the checkout. All **1,109 test files** matched, including 1,091 TypeScript and 18 JavaScript files. Preparation, build, type checking, preflight and the main suite exited successfully. The two temporary source and test folders were removed. The saved [CI result](https://github.com/taowang1993/tockteam/actions/runs/51863240119/attempts/2) records six successful jobs on the second attempt.
+
+The 48 skipped tests in the main suite have four distinct outcomes.
+
+| Count | Evidence | Revision |
+| ---: | --- | --- |
+| 27 | Passed in separate focused runs | `dcbe23f5` |
+| 8 | Passed in the hosted Linux job | `dcbe23f5` |
+| 10 | Seven offscreen checks, one source comparison and two bundled extension checks passed earlier | `1b2906be` |
+| 3 | Model cancellation, interactive translation and speech playback need opt-in services and remain unrun | `dcbe23f5` |
+
+Only [one menu test](../../../tests/user-raycast-menu-refresh-owner.test.ts) changed between those revisions. It owns none of the 48 skips. I kept the ten earlier results separate. The local and hosted results support source verification. The coordinated build and staging decision remains open.
+
 ### Build Paths
 
 I compared the [December 26 source suite](cases.json) with the [staged build](../2026-12-26-launcher-verification/results.json) at `dcbe23f5`. Their manifests differed on 21 of 208 files. Four of those files shipped in the [inspected Mac package](../2026-12-26-launcher-verification/followup.json).
