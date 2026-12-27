@@ -1,0 +1,286 @@
+{
+  "desktop": {
+    "source": "595362105d12d60b09761735934441d350adbc76",
+    "shutdowns": 3,
+    "connections": 8,
+    "checkpoints": 42,
+    "focus": 0,
+    "finderAttempts": 0,
+    "inMemoryWrites": 6,
+    "startup": "ca2b8a0277eb5f2be9e8af9e0869f91972510d114ccaa5ceb8ddf5a19a09a991",
+    "observed": 31,
+    "leftover": 0,
+    "removed": true,
+    "idle": true,
+    "events": "9784b1ff908eda1fd5819b55a207d2317ece5c174603fd74c1dd50418d93e83a"
+  },
+  "commands": {
+    "source": "595362105d12d60b09761735934441d350adbc76",
+    "archive": "e648e9ad29441ab51bd23e659ed4f53ad4b56013006c296fab09b9a312c94b2c",
+    "outputs": "bf9f7d27a288e9a994652e214f94d769b505b0cde3716d47f70e98af1c149f62",
+    "matched": 150,
+    "confirmed": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15"
+    ],
+    "reports": {
+      "bundled": {
+        "reportDigest": "318af3c2f7d4f78fd064fb9967c6e8bbe76798e6cd57a2b6d0b5e15c108ac31e",
+        "driverDigest": "a3b41d2958afac408d40aab08bca4b90a69465dbf226f74d711f18e7feab1627",
+        "sessions": 2,
+        "observed": 52,
+        "leftover": 0,
+        "removed": true,
+        "idle": true,
+        "success": true
+      },
+      "views": {
+        "reportDigest": "e51eae575584ec310a0ea4999fbe83bb711461c788f234fdca038cb24e1010e4",
+        "driverDigest": "98788767a9a131aee3f75955c28219a96cb4988fccf3e807e2e314130fc81f60",
+        "sessions": 1,
+        "observed": 24,
+        "leftover": 0,
+        "removed": true,
+        "idle": true,
+        "success": true
+      },
+      "guards": {
+        "reportDigest": "4414de82cf8266c0bc6af6588a881038e0f8f6fc17285656ba203dad9f8f2420",
+        "driverDigest": "98788767a9a131aee3f75955c28219a96cb4988fccf3e807e2e314130fc81f60",
+        "sessions": 1,
+        "observed": 25,
+        "leftover": 0,
+        "removed": true,
+        "idle": true,
+        "success": true
+      },
+      "color": {
+        "reportDigest": "cb1e0734f5ea6bec35e4713e2940b79cc3bb5c3254db7b5851fbfe28ed3d57e9",
+        "driverDigest": "98788767a9a131aee3f75955c28219a96cb4988fccf3e807e2e314130fc81f60",
+        "sessions": 1,
+        "observed": 12,
+        "leftover": 0,
+        "removed": true,
+        "idle": true,
+        "success": true
+      }
+    },
+    "sessions": [
+      {
+        "scene": "bundled",
+        "mockKeychain": true,
+        "shutdownConsole": [
+          "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+        ],
+        "observed": 33,
+        "remaining": 0
+      },
+      {
+        "scene": "bundled",
+        "mockKeychain": true,
+        "shutdownConsole": [
+          "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+        ],
+        "observed": 9,
+        "remaining": 0
+      },
+      {
+        "scene": "views",
+        "mockKeychain": true,
+        "shutdownConsole": [
+          "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+        ],
+        "observed": 12,
+        "remaining": 0
+      },
+      {
+        "scene": "guards",
+        "mockKeychain": true,
+        "shutdownConsole": [
+          "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+        ],
+        "observed": 24,
+        "remaining": 0
+      },
+      {
+        "scene": "color",
+        "mockKeychain": true,
+        "shutdownConsole": [
+          "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+        ],
+        "observed": 8,
+        "remaining": 0
+      }
+    ],
+    "captures": [
+      {
+        "file": "translate-first.png",
+        "sha256": "5e3965cd69a239ba7519c68657ee1c02971219d413820733ff8309b09b2b6ab0",
+        "scene": "bundled",
+        "textSha256": "8b9759a9403ecb817ecfd6cd88735b897195fd67f1b0b949d46516618f7bdd26"
+      },
+      {
+        "file": "translate-add-french.png",
+        "sha256": "9cd85b4ce2bb38ffc785b74803db58ff045ff2984ad97bfb8eb57eee5b3b4120",
+        "scene": "bundled",
+        "textSha256": "4995481172bddbe43c59a039afe124c36e5d84caa824c429456cc4e85beb7d25"
+      },
+      {
+        "file": "packaged-bundled-google-translate.png",
+        "sha256": "ae8bc09d5728b89353ad4e676ec540235763d87b336ed656dbf9528f4e99a896",
+        "scene": "bundled",
+        "textSha256": "de5b374de4537d3672a480126ac23c20c8e3722892298027a9980d8c86934f39"
+      },
+      {
+        "file": "translate-warm.png",
+        "sha256": "6254f5f2859931c69393d763f1da9b7838b6eb2ed21c7c4bbb6434ad8c3d92af",
+        "scene": "bundled",
+        "textSha256": "e4d6ace9c5f335b38d245cbbf1a969df63ae696c67ba5f7aebe5d5d225ebacee"
+      },
+      {
+        "file": "packaged-bundled-kaomoji.png",
+        "sha256": "f68345170c98910d4d124045607d524ca1994485df69a4d91bc9ea971d750cde",
+        "scene": "bundled",
+        "textSha256": "51c71e88cc5346c94e896775d5bb2abce53e4e973635b3605528ae2d732f88e0"
+      },
+      {
+        "file": "packaged-bundled-can-i-use.png",
+        "sha256": "c7e6421d18b82268f3facc2e2160a69c4e97afb14463f73453241286ff8ace3f",
+        "scene": "bundled",
+        "textSha256": "68d58c3d0dc4b2fe7172aad864f0cadea5d0835acd2a034679c69b77b6c4eec9"
+      },
+      {
+        "file": "translate-restarted.png",
+        "sha256": "d58b5fbdca70853481d99aac15bc7774d9aa943ea97449cf63bf2e68603f91fc",
+        "scene": "bundled",
+        "textSha256": "c30cbe7b6073d7eab93c4b79c71241b99ce1d41b7e8ea04b99f6143c9f030b97"
+      },
+      {
+        "file": "reviewed-google-chrome.png",
+        "sha256": "2f6c959efa7d5c27453bfb83fa4a56a93c1754bacbceb66a363385b6a0fec344",
+        "scene": "views",
+        "textSha256": "6b19e43bc28764cd1340f9aafe149363dd0c19fdfa0b16a63f80d3fcb7e13d0c"
+      },
+      {
+        "file": "action-google-chrome.png",
+        "sha256": "4358549edd2cfa53c09e3fb748ac0629a9b5f5efb95329d4ce30f3920a4e6e08",
+        "scene": "views",
+        "textSha256": "bb257709e236ad6211952c83d2a297dc89cbbfcffe702fe9289d5bcfb7e38284"
+      },
+      {
+        "file": "reviewed-google-translate.png",
+        "sha256": "1aaf9919885bac527bd25b27fe5bc03a5a8e821c2db4f1a213d6ddc5632e2de3",
+        "scene": "views",
+        "textSha256": "3cf6d6d6d44b16a746654ea502d71df7dd72d00a2e33ea53c5a13c249ec5e284"
+      },
+      {
+        "file": "action-google-translate.png",
+        "sha256": "94fc27582b8f4fe56922457915e4d6537dbc5db7d585f18355bfe938c9b45a83",
+        "scene": "views",
+        "textSha256": "49690884342bfa158a5299548e77c2b3741c2ffe2a5913ca057a635a7d16f979"
+      },
+      {
+        "file": "reviewed-kill-process.png",
+        "sha256": "1487729df1aecc9fc6282517c7db0c42a75aec54d13cf029b4a455eaf989e611",
+        "scene": "views",
+        "textSha256": "d626c9482037cd88fc9df4d30100d3fad7472487f9392a813ce3cea41b6708e6"
+      },
+      {
+        "file": "action-kill-process.png",
+        "sha256": "349269a3b1703be25e31961be4442a143d468a7c6bc7a2f4167eef4222e03d79",
+        "scene": "views",
+        "textSha256": "7c72f80af636aa0dc90181963b3a79950fb046ce33f27447b7dc6d31908a4c5d"
+      },
+      {
+        "file": "reviewed-visual-studio-code-recent-projects.png",
+        "sha256": "a2f5f1d0d4b2e1612eda94cbe20b18c4ee9052f1cca69a5d70b03c799ebb7b8b",
+        "scene": "views",
+        "textSha256": "2624c1eb782c17be6819657bd69a8664061ff14eb3c9a7b314ae6201961121db"
+      },
+      {
+        "file": "action-visual-studio-code-recent-projects.png",
+        "sha256": "31dea216db2fc5e03702e3e97e0c8339b33d53bea5b0952a32264fc9f65e59e5",
+        "scene": "views",
+        "textSha256": "670ff21ec7483a4d7c7045ab1151e5029a16b1408493f0fd1140f154c6b6dd88"
+      }
+    ],
+    "refusals": 12,
+    "liveTranslation": false,
+    "translationFiles": 696,
+    "pixelDifferences": {
+      "translate-first.png": [
+        0,
+        0
+      ],
+      "translate-add-french.png": [
+        1,
+        1
+      ],
+      "packaged-bundled-google-translate.png": [
+        1,
+        1
+      ],
+      "translate-warm.png": [
+        56,
+        1
+      ],
+      "packaged-bundled-kaomoji.png": [
+        0,
+        0
+      ],
+      "packaged-bundled-can-i-use.png": [
+        61,
+        1
+      ],
+      "translate-restarted.png": [
+        2,
+        1
+      ],
+      "reviewed-google-chrome.png": [
+        0,
+        0
+      ],
+      "action-google-chrome.png": [
+        0,
+        0
+      ],
+      "reviewed-google-translate.png": [
+        29,
+        1
+      ],
+      "action-google-translate.png": [
+        0,
+        0
+      ],
+      "reviewed-kill-process.png": [
+        0,
+        0
+      ],
+      "action-kill-process.png": [
+        0,
+        0
+      ],
+      "reviewed-visual-studio-code-recent-projects.png": [
+        29,
+        1
+      ],
+      "action-visual-studio-code-recent-projects.png": [
+        0,
+        0
+      ]
+    }
+  }
+}

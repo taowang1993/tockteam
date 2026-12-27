@@ -1,0 +1,67 @@
+{
+  "source": "e4970034d01586a574f5476e95fd3d4192260fdc",
+  "batches": [
+    10,
+    1079
+  ],
+  "processes": 1049,
+  "desktop": 0,
+  "runs": {
+    "build": {
+      "log": "40d41b3e36850f83759b2ec1f502ddb33eefeacb91a6bfb9b9810f9e1eb18227",
+      "lines": 155,
+      "exit": 0
+    },
+    "prepare": {
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "exit": 0
+    },
+    "types": {
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "exit": 0
+    },
+    "preflight": {
+      "log": "aa650c8dc71f24a6cf1a91a9af97945e1ce73ffacf70fb975bcce29f50e60a8e",
+      "lines": 605,
+      "exit": 0,
+      "totals": {
+        "tests": 96,
+        "pass": 95,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "files": [
+        "tests/desktop-picker-lifecycle.test.ts",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts",
+        "tests/user-raycast-window-child.test.ts",
+        "tests/user-raycast-selection-helper.test.ts",
+        "tests/user-raycast-helper-modes.test.ts",
+        "tests/historical-runner.test.ts",
+        "tests/tocktutor-main-display-proof.test.ts",
+        "tests/tui.test.ts",
+        "tests/tocktutor-graph-capture-handoff.test.ts"
+      ]
+    },
+    "ci": {
+      "log": "2004d93ae2870ac4ae415f7b088a7f40d9a0e7510e1271429cb19ff07ac0a88e",
+      "lines": 13372,
+      "exit": 0,
+      "totals": {
+        "tests": 7984,
+        "pass": 7936,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 48,
+        "todo": 0
+      }
+    }
+  },
+  "unchangedTitles": true,
+  "added": "a helper launches the exact packaged Node from a spaced path without changing PID or arguments",
+  "outputs": "9da63af3f470ca3a4b9405a8cbe4783be5c55151aea25b1ef38690584a6d3dcd",
+  "retired": true
+}

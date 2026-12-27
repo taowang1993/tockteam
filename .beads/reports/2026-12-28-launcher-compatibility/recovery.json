@@ -1,0 +1,172 @@
+{
+  "source": "5346fae3aa3e990ec9ca215cbf844f24a6a3c0c3",
+  "driver": "960238ee0ea6727d5da9a6fa5ad524a7f211b50edaf460b9b25a3f3394f632c6",
+  "smoke": "09c5826e014f90a48ca5f8d3d3b8e6651fa6108e635bd4e4ae7263d5ef9d12be",
+  "startup": "ca2b8a0277eb5f2be9e8af9e0869f91972510d114ccaa5ceb8ddf5a19a09a991",
+  "initialDriver": "d330696965927d88248e675a56a8efef88c907e08fc50ba0d066d0afe50178f9",
+  "first": {
+    "code": 1,
+    "mockKeychain": true,
+    "focus": 0,
+    "nativeAttempts": 0,
+    "closed": 1,
+    "checkpoints": 20,
+    "idle": true,
+    "removed": true,
+    "leftover": 0,
+    "log": "aeee268c5ee7252f957b558cf9222a070e430aede5b4bf036912fdfb2f30e2cc",
+    "events": "536d0013c72b86a6879b0b779e5d286e40c31e784a86c2923b5727a533a6cf47"
+  },
+  "second": {
+    "code": 1,
+    "mockKeychain": true,
+    "focus": 0,
+    "nativeAttempts": 0,
+    "closed": 1,
+    "checkpoints": 19,
+    "idle": true,
+    "removed": true,
+    "leftover": 0,
+    "log": "cd361415755d51291c97fbf979d240ac606adae7378d2079e892bdc764fe0531",
+    "events": "3eb91eae8118a03ccc046ea19d1bdbacc7759b9eedc6bfb513261d9ae1b2aa2f"
+  },
+  "rerun": {
+    "code": 0,
+    "mockKeychain": true,
+    "focus": 0,
+    "nativeAttempts": 0,
+    "closed": 3,
+    "checkpoints": 40,
+    "idle": true,
+    "removed": true,
+    "leftover": 0,
+    "log": "3abfe97b36e4ab2dcf656e72c477954e353a959732cd84aef1cddb7429560833",
+    "events": "0880588a1cedf05044f3597e2064a76ea9f4ccc6ccb121f236f9f318cb1e7e99"
+  },
+  "early": [
+    [
+      15,
+      23
+    ],
+    [
+      5,
+      64
+    ]
+  ],
+  "settled": [
+    {
+      "ok": true,
+      "before": 7,
+      "after": 8,
+      "pressed": 15,
+      "settled": 78
+    },
+    {
+      "ok": true,
+      "before": 9,
+      "after": 10,
+      "pressed": 36,
+      "settled": 67
+    }
+  ],
+  "barrier": [
+    50,
+    50
+  ],
+  "seed": {
+    "before": "cb9d5b3ff07d2748a13edfc4384b583d7ed21378b93df33c74d7eefd28014738",
+    "update": "e6194dc1329d7092755ec591b3521f6018202464f968113b1aa396a2fc3ef3d4",
+    "legacy": "13f50bd3b90f9d65416d7cee30ce2c6c30ef9716ac5e32cff30190a90ad88973",
+    "other": "eb2e358531b8232c8914e23e58f54321af5b8bac2b35218adbc86fb942acebf2",
+    "pinOther": "8b860a71c64806c2be2c1722c52a443b19be4def60a7dc4a13f071bbc93b10a3",
+    "pinLegacy": "2de7560aa29d41ba3429df03b73cbc671593fc065a8d58efb240317d37cba52b"
+  },
+  "steps": [
+    {
+      "phase": "initial",
+      "label": "updated",
+      "digest": "e6194dc1329d7092755ec591b3521f6018202464f968113b1aa396a2fc3ef3d4",
+      "enabled": false,
+      "previous": true,
+      "installedCount": 3,
+      "readback": true,
+      "disk": true,
+      "otherUnchanged": true,
+      "legacyUnchanged": true,
+      "executionMarker": false,
+      "errors": 0
+    },
+    {
+      "phase": "initial",
+      "label": "enabled",
+      "digest": "e6194dc1329d7092755ec591b3521f6018202464f968113b1aa396a2fc3ef3d4",
+      "enabled": true,
+      "previous": true,
+      "installedCount": 3,
+      "readback": true,
+      "disk": true,
+      "otherUnchanged": true,
+      "legacyUnchanged": true,
+      "executionMarker": false,
+      "errors": 0
+    },
+    {
+      "phase": "initial",
+      "label": "disabled",
+      "digest": "e6194dc1329d7092755ec591b3521f6018202464f968113b1aa396a2fc3ef3d4",
+      "enabled": false,
+      "previous": true,
+      "installedCount": 3,
+      "readback": true,
+      "disk": true,
+      "otherUnchanged": true,
+      "legacyUnchanged": true,
+      "executionMarker": false,
+      "errors": 0
+    },
+    {
+      "phase": "initial",
+      "label": "recovered",
+      "digest": "cb9d5b3ff07d2748a13edfc4384b583d7ed21378b93df33c74d7eefd28014738",
+      "enabled": false,
+      "previous": false,
+      "installedCount": 3,
+      "readback": true,
+      "disk": true,
+      "otherUnchanged": true,
+      "legacyUnchanged": true,
+      "executionMarker": false,
+      "errors": 0
+    },
+    {
+      "phase": "restart",
+      "label": "cold",
+      "digest": "cb9d5b3ff07d2748a13edfc4384b583d7ed21378b93df33c74d7eefd28014738",
+      "enabled": false,
+      "previous": false,
+      "installedCount": 3,
+      "readback": true,
+      "disk": true,
+      "otherUnchanged": true,
+      "legacyUnchanged": true,
+      "executionMarker": false,
+      "errors": 0
+    },
+    {
+      "phase": "restart",
+      "label": "removed",
+      "digest": "13f50bd3b90f9d65416d7cee30ce2c6c30ef9716ac5e32cff30190a90ad88973",
+      "enabled": false,
+      "previous": false,
+      "installedCount": 2,
+      "readback": true,
+      "disk": true,
+      "otherUnchanged": true,
+      "legacyUnchanged": true,
+      "executionMarker": false,
+      "errors": 0
+    }
+  ],
+  "coldRestart": true,
+  "outputs": "bf9f7d27a288e9a994652e214f94d769b505b0cde3716d47f70e98af1c149f62"
+}

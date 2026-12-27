@@ -1,0 +1,1009 @@
+{
+  "source": "595362105d12d60b09761735934441d350adbc76",
+  "catalog": "9ff3378c93d86425e05959ce94c977fe1bffc2d3b849a5e5368c939932e87a9e",
+  "changed": {
+    ".agents/references/tocklauncher.md": {
+      "blob": "2d1a5761f77c271e4b73e836e1cfed137e81d6b5",
+      "mapped": {}
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "blob": "402ef26d05d8d02bb468e4f0ea8fa4ec904c25be",
+      "mapped": {}
+    },
+    "scripts/check-installed-report.mjs": {
+      "blob": "84b7ed60df942e20520fa7f63792565ab9055bd6",
+      "mapped": {}
+    },
+    "scripts/launcher-packaged-smoke.mjs": {
+      "blob": "ebc3cad4b5dd5dab4bfc9cbba00a49ef6c953c4a",
+      "mapped": {}
+    },
+    "src/user-raycast-desktop-alert.ts": {
+      "blob": "c29648437bc9636f1e9e9c89bf00f66bb90a1948",
+      "mapped": {}
+    },
+    "src/user-raycast-menu-native.mm": {
+      "blob": "c53e6aca639f013f44e1c2ea20e8e7ca6df9e751",
+      "mapped": {
+        "e338": [
+          361,
+          371
+        ]
+      }
+    },
+    "src/user-raycast-oauth-client.ts": {
+      "blob": "580fcd346b04d9711f767c487efcf982b26078fb",
+      "mapped": {}
+    },
+    "tests/launcher-installed.test.ts": {
+      "blob": "803a36a1fe67da0d0bb8976e6a69f719971e4503",
+      "mapped": {}
+    },
+    "tests/launcher-packaged-brand.test.ts": {
+      "blob": "47b1477834deca55a95bc13295c0689074c30860",
+      "mapped": {}
+    },
+    "tests/user-raycast-alert-desktop.test.ts": {
+      "blob": "dadae53d8eb57d401f6fb6b562801aac3ab0ea70",
+      "mapped": {}
+    },
+    "tests/user-raycast-oauth-cleanup.test.ts": {
+      "blob": "2f2ba6f36a03323cc6956fa7310855852716ec48",
+      "mapped": {}
+    }
+  },
+  "runs": {
+    "case0": {
+      "log": "c84382c80b16e7dc77bfc6ae305e91466fe7fdb2c2d1fe8d3ba4447dbf0d1a99",
+      "lines": 38,
+      "exit": 0,
+      "totals": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/user-raycast-appearance-runtime.test.ts"
+      ]
+    },
+    "case1": {
+      "log": "cdce67ea762b34f02a4401d5654175cb4a2f32785d1b7b0735589384bd8821e9",
+      "lines": 66,
+      "exit": 0,
+      "totals": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/user-raycast-launch.test.ts"
+      ]
+    },
+    "case2": {
+      "log": "8e84230e164c35d6b15f0a35cacac67597ac9d38ec85b1af37ea84586b2f0fbd",
+      "lines": 59,
+      "exit": 0,
+      "totals": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/user-raycast-open-with-runtime.test.ts"
+      ]
+    },
+    "case3": {
+      "log": "5af8a1789c6987f9b6a8e257b3b63c4128734ba4469042860def90812018244a",
+      "lines": 67,
+      "exit": 0,
+      "totals": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/user-raycast-search-dropdown-runtime.test.ts"
+      ]
+    },
+    "bundled": {
+      "log": "e02bd30d03aae8151bafd0fa82b5b3e6a3053ae99764212042a2eeb0b2862061",
+      "lines": 183,
+      "exit": 0,
+      "totals": {
+        "tests": 26,
+        "pass": 26,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/trusted-raycast-can-i-use-manager.test.ts",
+        "tests/trusted-raycast-can-i-use-actions.test.ts",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts",
+        "tests/trusted-raycast-preferences.test.ts",
+        "tests/trusted-raycast-language-sets.test.ts"
+      ]
+    },
+    "translate": {
+      "log": "3b2e683859ef6ea9d7e0cd8ccf5533cca8f4001395e87b92ea5da755795d7950",
+      "lines": 16,
+      "exit": 0,
+      "totals": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/trusted-raycast-manager.test.ts"
+      ]
+    },
+    "art": {
+      "log": "408c5bf4b9f10de730569d61236018a2273ced00c34e47b556c943c0a8ba0fa6",
+      "lines": 21,
+      "exit": 0,
+      "totals": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/user-raycast-menu-artwork-pixels-native.test.ts"
+      ]
+    },
+    "geometry": {
+      "log": "4cd393e8296966133d81db879b7e1b70b50671ea284f45685c03327a31071843",
+      "lines": 21,
+      "exit": 0,
+      "totals": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/user-raycast-svg-curved-outline-native.test.ts"
+      ]
+    },
+    "fill": {
+      "log": "e1eccbad69ffd9aa69a9bfc02ac35a19a681d3c8010a0db255b2ba609d9c711e",
+      "lines": 20,
+      "exit": 0,
+      "totals": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/user-raycast-svg-stroke-coverage-native.test.ts"
+      ]
+    },
+    "curves": {
+      "log": "e6924753e6cda5ab8c7bfb96a2202439f595b3efb000dd37da8e752b5d24e6da",
+      "lines": 19,
+      "exit": 0,
+      "totals": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/user-raycast-svg-arcs-coverage-native.test.ts"
+      ]
+    },
+    "text": {
+      "log": "52dc83cef61c56af5d031520300574ee84c4ee400f17b2c68a646e9ffba9f81a",
+      "lines": 20,
+      "exit": 0,
+      "totals": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/user-raycast-svg-text-render-native.test.ts"
+      ]
+    },
+    "helper": {
+      "log": "a2c89982dda99a06b9b19e97061978cc909052e26e6852d21dd24ed6efe3b1ee",
+      "lines": 65,
+      "exit": 0,
+      "totals": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/user-raycast-native-applications-runtime.test.ts"
+      ]
+    },
+    "idle": {
+      "log": "bda87e2c6e071a2ee27674c85cef145f74ca5bc5fc9338d7b3519c45d42e0b77",
+      "lines": 16,
+      "exit": 0,
+      "totals": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/trusted-raycast-activation.test.ts"
+      ]
+    },
+    "matrix": {
+      "log": "fe68a979e489e34e8a85cf91121e61b28b5ce20147cf8a96089fca5fd776b8d8",
+      "lines": 22,
+      "exit": 0,
+      "totals": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/raycast-compatibility-matrix.test.ts"
+      ]
+    },
+    "edges": {
+      "log": "e69c7aaf83236779221e70215c367c9e23e0caa75012c7faefc877a4f1ab452e",
+      "lines": 818,
+      "exit": 0,
+      "totals": {
+        "tests": 118,
+        "pass": 118,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/user-raycast-oauth-linear-verification.test.mjs",
+        "tests/user-raycast-oauth-cleanup.test.ts",
+        "tests/user-raycast-unsupported-services.test.ts",
+        "tests/user-raycast-source-output.test.ts",
+        "tests/user-raycast-source-capacity.test.ts",
+        "tests/user-raycast-source-capacity-git.test.ts",
+        "tests/user-raycast-alert-desktop.test.ts",
+        "tests/user-raycast-menu-appkit.test.ts"
+      ]
+    },
+    "preflight": {
+      "log": "b66fa26b0f23b90b60ba7a532eb48dd8e9345008c4ce20b2ce9c88b65f9b373e",
+      "lines": 605,
+      "exit": 0,
+      "totals": {
+        "tests": 96,
+        "pass": 95,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "files": [
+        "tests/desktop-picker-lifecycle.test.ts",
+        "tests/trusted-raycast-kaomoji-runtime.test.ts",
+        "tests/user-raycast-window-child.test.ts",
+        "tests/user-raycast-selection-helper.test.ts",
+        "tests/user-raycast-helper-modes.test.ts",
+        "tests/historical-runner.test.ts",
+        "tests/tocktutor-main-display-proof.test.ts",
+        "tests/tui.test.ts",
+        "tests/tocktutor-graph-capture-handoff.test.ts"
+      ]
+    },
+    "capacity": {
+      "log": "21cc3070ddc96065bb72faf90b4c099d7c8ce7615428bf1522e130021dfef262",
+      "lines": 22,
+      "exit": 0,
+      "totals": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "ci": {
+      "log": "40812ebbce1f8b9117919b79a7c754163caaac25e6440a39196b6b0e85b20284",
+      "lines": 13371,
+      "exit": 0,
+      "totals": {
+        "tests": 7983,
+        "pass": 7935,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 48,
+        "todo": 0
+      }
+    },
+    "build": {
+      "log": "73a5c7e925b60afe9be9d1aa2a86b573014740e4924f69668808ee032da51ccc",
+      "lines": 155,
+      "exit": 0
+    },
+    "types": {
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "exit": 0
+    },
+    "prepare": {
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 0,
+      "exit": 0
+    }
+  },
+  "initialPreflight": {
+    "log": "506df89582c1784523ad7c2b7eba0a2e80e328e589bb20bc56adadb855c314cb",
+    "lines": 623,
+    "exit": 1,
+    "totals": {
+      "tests": 96,
+      "pass": 94,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0
+    },
+    "files": [
+      "tests/desktop-picker-lifecycle.test.ts",
+      "tests/trusted-raycast-kaomoji-runtime.test.ts",
+      "tests/user-raycast-window-child.test.ts",
+      "tests/user-raycast-selection-helper.test.ts",
+      "tests/user-raycast-helper-modes.test.ts",
+      "tests/historical-runner.test.ts",
+      "tests/tocktutor-main-display-proof.test.ts",
+      "tests/tui.test.ts",
+      "tests/tocktutor-graph-capture-handoff.test.ts"
+    ]
+  },
+  "controls": [
+    "550468c32aadf6de8f4686c13fda736d6213bd42bec49426c7d4fb3534d9d61b",
+    "6d66203128d514dc6347f2b85c2e7ddc419e0cc17a2b8a9c98643fbb9fc43964",
+    "446e49a675a563a92c8ed7c2baec74fc7600f9e080fef5f4797d46ef8b2cc2a2"
+  ],
+  "cases": [
+    ["ci", 810],
+    ["ci", 817],
+    ["ci", 4012],
+    ["ci", 5458],
+    ["ci", 5459],
+    ["ci", 5488],
+    ["ci", 5515],
+    ["ci", 5556],
+    ["ci", 5557],
+    ["ci", 5558],
+    ["ci", 5561],
+    ["ci", 5580],
+    ["ci", 5617],
+    ["ci", 5804],
+    ["ci", 5826],
+    ["ci", 5829],
+    ["ci", 5837],
+    ["ci", 5865],
+    ["ci", 5879],
+    ["ci", 6031],
+    ["ci", 6075],
+    ["ci", 6207],
+    ["ci", 6566],
+    ["ci", 6600],
+    ["ci", 6601],
+    ["ci", 6603],
+    ["ci", 6605],
+    ["ci", 6610],
+    ["ci", 6636],
+    ["ci", 6637],
+    ["ci", 6638],
+    ["ci", 6685],
+    ["ci", 6736],
+    ["ci", 6851],
+    ["ci", 6857],
+    ["ci", 6859],
+    ["ci", 6860],
+    ["ci", 6867],
+    ["ci", 6900],
+    ["ci", 7034],
+    ["ci", 7049],
+    ["ci", 7055],
+    ["ci", 7190],
+    ["ci", 7221],
+    ["ci", 7222],
+    ["ci", 7223],
+    ["ci", 100],
+    ["ci", 188],
+    ["ci", 7349],
+    ["ci", 7386],
+    ["ci", 7391],
+    ["ci", 7406],
+    ["ci", 7410],
+    ["ci", 7426],
+    ["ci", 7446],
+    ["ci", 7458],
+    ["ci", 7478],
+    ["ci", 7482],
+    ["ci", 7545],
+    ["ci", 7548],
+    ["ci", 7549],
+    ["ci", 7550],
+    ["ci", 7551],
+    ["ci", 7566],
+    ["ci", 7567],
+    ["ci", 7573],
+    ["ci", 7575],
+    ["ci", 7654],
+    ["ci", 7657],
+    ["ci", 7790],
+    ["ci", 7810],
+    ["ci", 198],
+    ["ci", 248],
+    ["ci", 7978],
+    ["ci", 7980],
+    ["ci", 7982],
+    ["ci", 7984],
+    ["ci", 7992],
+    ["ci", 7998],
+    ["ci", 8000],
+    ["ci", 8040],
+    ["ci", 8102],
+    ["ci", 8128],
+    ["ci", 8133],
+    ["ci", 8134],
+    ["ci", 8135],
+    ["ci", 8150],
+    ["ci", 8189],
+    ["ci", 8225],
+    ["ci", 8361],
+    ["ci", 8362],
+    ["ci", 8363],
+    ["ci", 8382],
+    ["ci", 8385],
+    ["ci", 8396],
+    ["ci", 8404],
+    ["ci", 8484],
+    ["ci", 8508],
+    ["ci", 8520],
+    ["ci", 8569],
+    ["ci", 8596],
+    ["ci", 8625],
+    ["ci", 275],
+    ["ci", 287],
+    ["ci", 291],
+    ["ci", 8634],
+    ["ci", 8682],
+    ["ci", 8684],
+    ["ci", 8685],
+    ["ci", 8698],
+    ["ci", 8772],
+    ["ci", 8782],
+    ["ci", 8813],
+    ["ci", 8836],
+    ["ci", 8837],
+    ["ci", 8838],
+    ["ci", 8907],
+    ["ci", 8957],
+    ["ci", 8966],
+    ["ci", 8974],
+    ["ci", 8992],
+    ["ci", 8993],
+    ["ci", 9018],
+    ["ci", 9019],
+    ["ci", 9021],
+    ["ci", 9118],
+    ["ci", 9185],
+    ["ci", 9187],
+    ["ci", 9192],
+    ["ci", 9232],
+    ["ci", 9279],
+    ["ci", 9309],
+    ["ci", 9311],
+    ["ci", 9319],
+    ["ci", 9321],
+    ["ci", 9415],
+    ["ci", 9474],
+    ["ci", 9477],
+    ["ci", 9503],
+    ["ci", 9522],
+    ["ci", 9525],
+    ["ci", 9528],
+    ["ci", 9531],
+    ["ci", 9589],
+    ["ci", 9633],
+    ["ci", 9700],
+    ["ci", 9705],
+    ["ci", 9724],
+    ["ci", 9764],
+    ["ci", 9780],
+    ["ci", 9781],
+    ["ci", 9782],
+    ["ci", 9786],
+    ["ci", 9789],
+    ["ci", 9790],
+    ["ci", 9791],
+    ["ci", 9796],
+    ["ci", 9818],
+    ["ci", 9823],
+    ["ci", 9850],
+    ["ci", 9855],
+    ["ci", 9938],
+    ["ci", 9948],
+    ["ci", 9950],
+    ["ci", 9964],
+    ["ci", 9986],
+    ["ci", 10072],
+    ["ci", 10165],
+    ["ci", 10174],
+    ["ci", 10179],
+    ["ci", 10183],
+    ["ci", 10188],
+    ["ci", 10193],
+    ["ci", 10236],
+    ["ci", 10280],
+    ["ci", 10290],
+    ["ci", 10306],
+    ["ci", 10318],
+    ["ci", 10418],
+    ["ci", 10469],
+    ["ci", 10489],
+    ["ci", 10505],
+    ["ci", 10525],
+    ["ci", 10534],
+    ["ci", 10558],
+    ["ci", 10573],
+    ["ci", 10664],
+    ["ci", 10665],
+    ["ci", 10666],
+    ["ci", 10699],
+    ["ci", 10836],
+    ["ci", 10837],
+    ["ci", 10908],
+    ["ci", 10924],
+    ["ci", 11061],
+    ["ci", 11129],
+    ["ci", 11130],
+    ["ci", 11135],
+    ["ci", 11140],
+    ["ci", 11179],
+    ["ci", 11182],
+    ["ci", 11192],
+    ["ci", 11195],
+    ["ci", 11219],
+    ["ci", 11223],
+    ["ci", 11487],
+    ["ci", 11490],
+    ["ci", 11495],
+    ["ci", 11603],
+    ["ci", 11689],
+    ["ci", 11701],
+    ["ci", 11707],
+    ["ci", 11905],
+    ["ci", 11939],
+    ["ci", 11940],
+    ["ci", 11944],
+    ["ci", 11946],
+    ["ci", 11981],
+    ["ci", 11984],
+    ["ci", 12051],
+    ["ci", 12059],
+    ["ci", 12070],
+    ["ci", 12074],
+    ["ci", 12178],
+    ["ci", 12286],
+    ["ci", 12288],
+    ["ci", 12559],
+    ["ci", 12578],
+    ["ci", 12867],
+    ["ci", 12875],
+    ["ci", 12887],
+    ["ci", 12938],
+    ["ci", 12987],
+    ["ci", 12988],
+    ["ci", 12989],
+    ["ci", 13015],
+    ["ci", 13094],
+    ["case0", 3],
+    ["case0", 10],
+    ["case0", 17],
+    ["case1", 3],
+    ["case1", 10],
+    ["case1", 17],
+    ["case1", 24],
+    ["case2", 3],
+    ["case2", 17],
+    ["case3", 3],
+    ["case3", 10],
+    ["case3", 24],
+    ["case3", 45]
+  ],
+  "skips": [
+    {
+      "line": 1019,
+      "title": "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent"
+    },
+    {
+      "line": 1721,
+      "title": "Linux trash deletion is bounded, home-derived, and no-follow"
+    },
+    {
+      "line": 1722,
+      "title": "Linux trash deletion skips symlinked queued directories and preserves outside entries"
+    },
+    {
+      "line": 1723,
+      "title": "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links"
+    },
+    {
+      "line": 1724,
+      "title": "Linux trash deletion observes cancellation and does not leak descriptors"
+    },
+    {
+      "line": 1725,
+      "title": "Linux trash deletion rejects a symlinked fixed directory"
+    },
+    {
+      "line": 1726,
+      "title": "Linux Trash capability stays fail-closed when an open root is moved outside"
+    },
+    {
+      "line": 1769,
+      "title": "foreground FilePicker mode rejects unsupported hosts before child spawn"
+    },
+    {
+      "line": 4013,
+      "title": "optional local research samples match pinned source and command blobs without executing them",
+      "passed": ["matrix", 9]
+    },
+    {
+      "line": 4691,
+      "title": "a signal during successful consumer finalization cannot publish acceptance"
+    },
+    {
+      "line": 4994,
+      "title": "Host activation remains live beyond fetch body timeout and disposal revokes it",
+      "passed": ["idle", 3]
+    },
+    {
+      "line": 5175,
+      "title": "reviewed Kaomoji default and search projections stay finite in disposable trust",
+      "passed": ["bundled", 84]
+    },
+    {
+      "line": 5212,
+      "title": "configured unchanged component translates interactive input and revokes owner"
+    },
+    {
+      "line": 5213,
+      "title": "configured isolated preview boots the staged runtime to first readiness and tears down cleanly",
+      "passed": ["translate", 3]
+    },
+    {
+      "line": 5236,
+      "title": "configured artifact: TTS runs the upstream https.get + afplay flow in private temp and cleans up"
+    },
+    {
+      "line": 5822,
+      "title": "view captures app appearance before import and a later launch gets the new snapshot",
+      "passed": ["case0", 3]
+    },
+    {
+      "line": 5823,
+      "title": "no-view captures app appearance before import and a later launch gets the new snapshot",
+      "passed": ["case0", 10]
+    },
+    {
+      "line": 5824,
+      "title": "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+      "passed": ["case0", 17]
+    },
+    {
+      "line": 5825,
+      "title": "an unavailable appearance remains explicit and malformed provider data never spawns a command",
+      "passed": ["case0", 24]
+    },
+    {
+      "line": 9198,
+      "title": "selected view manual commands receive matching truthful SDK and top-level launch information",
+      "passed": ["case1", 3]
+    },
+    {
+      "line": 9199,
+      "title": "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+      "passed": ["case1", 10]
+    },
+    {
+      "line": 9200,
+      "title": "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+      "passed": ["case1", 17]
+    },
+    {
+      "line": 9201,
+      "title": "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+      "passed": ["case1", 24]
+    },
+    {
+      "line": 9202,
+      "title": "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "passed": ["case1", 31]
+    },
+    {
+      "line": 9203,
+      "title": "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "passed": ["case1", 38]
+    },
+    {
+      "line": 9204,
+      "title": "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+      "passed": ["case1", 45]
+    },
+    {
+      "line": 9205,
+      "title": "rejected launch inputs never import a command or create support data and do not prevent a valid next launch",
+      "passed": ["case1", 52]
+    },
+    {
+      "line": 9585,
+      "title": "native menu artwork decodes and paints bounded pixels by appearance",
+      "passed": ["art", 3]
+    },
+    {
+      "line": 9849,
+      "title": "the packaged macOS read helper and its bounded Host executor handle controlled data",
+      "passed": ["helper", 52]
+    },
+    {
+      "line": 10668,
+      "title": "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+      "passed": ["case2", 3]
+    },
+    {
+      "line": 10669,
+      "title": "Open With looks up web applications privately and opens only after an application is chosen",
+      "passed": ["case2", 10]
+    },
+    {
+      "line": 10670,
+      "title": "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+      "passed": ["case2", 17]
+    },
+    {
+      "line": 10671,
+      "title": "empty and malformed app lists remain honest empty/error states without any native request",
+      "passed": ["case2", 24]
+    },
+    {
+      "line": 10672,
+      "title": "large app lists page within the action limit and search the entire admitted collection",
+      "passed": ["case2", 31]
+    },
+    {
+      "line": 10673,
+      "title": "Back discards a late lookup instead of reopening the chooser over the original screen",
+      "passed": ["case2", 38]
+    },
+    {
+      "line": 10674,
+      "title": "owner close aborts pending chooser reads and refuses late application data",
+      "passed": ["case2", 45]
+    },
+    {
+      "line": 11964,
+      "title": "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+      "passed": ["case3", 3]
+    },
+    {
+      "line": 11965,
+      "title": "child-only delayed choices initialize once and explicit defaults are used only when present",
+      "passed": ["case3", 10]
+    },
+    {
+      "line": 11966,
+      "title": "controlled values override defaults and async edits/searches retain ownership without native authority",
+      "passed": ["case3", 17]
+    },
+    {
+      "line": 11967,
+      "title": "opt-in remembered values survive cold starts and remain isolated by extension and command",
+      "passed": ["case3", 24]
+    },
+    {
+      "line": 11968,
+      "title": "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+      "passed": ["case3", 31]
+    },
+    {
+      "line": 11969,
+      "title": "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+      "passed": ["case3", 38]
+    },
+    {
+      "line": 11970,
+      "title": "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+      "passed": ["case3", 45]
+    },
+    {
+      "line": 11971,
+      "title": "the approved collection choices scene flows through its child, Manager, and actual renderer",
+      "passed": ["case3", 52]
+    },
+    {
+      "line": 12342,
+      "title": "fixed first-party SVG arcs Sink pixel coverage",
+      "passed": ["curves", 3]
+    },
+    {
+      "line": 12357,
+      "title": "opt-in fixed CoreGraphics path geometry is captured without rendering",
+      "passed": ["geometry", 3]
+    },
+    {
+      "line": 12471,
+      "title": "opt-in fixed first-party CoreGraphics fill coverage characterization",
+      "passed": ["fill", 3]
+    },
+    {
+      "line": 12513,
+      "title": "first-party SVG text produces native pixels through the Host walker",
+      "passed": ["text", 3]
+    }
+  ],
+  "outputs": "9da63af3f470ca3a4b9405a8cbe4783be5c55151aea25b1ef38690584a6d3dcd",
+  "bundles": {
+    "trusted-raycast-can-i-use/child.mjs": {
+      "added": 9,
+      "removed": 3,
+      "diff": "9f613a61ff9b78737006268058fe5552f1441c987a4fb9e19f329f51c630a18a"
+    },
+    "trusted-raycast-kaomoji/child.mjs": {
+      "added": 9,
+      "removed": 3,
+      "diff": "9f613a61ff9b78737006268058fe5552f1441c987a4fb9e19f329f51c630a18a"
+    },
+    "trusted-raycast/child.mjs": {
+      "added": 9,
+      "removed": 3,
+      "diff": "9f613a61ff9b78737006268058fe5552f1441c987a4fb9e19f329f51c630a18a"
+    },
+    "user-raycast/api.mjs": {
+      "added": 9,
+      "removed": 3,
+      "diff": "9f613a61ff9b78737006268058fe5552f1441c987a4fb9e19f329f51c630a18a"
+    }
+  },
+  "static": {
+    "revision": "595362105d12d60b09761735934441d350adbc76",
+    "assets": 66,
+    "outputs": "5dae2b1a4808b9945be93287dbec72a35a7a127634cb1fb40d3e98fba5727635",
+    "archive": "e648e9ad29441ab51bd23e659ed4f53ad4b56013006c296fab09b9a312c94b2c",
+    "hashes": {
+      "THIRD_PARTY_NOTICES.md": "f41e0f687f470eec2a3537ba1883a9f0f19429b3eae3db512d2cae494c0ab1ea",
+      "LICENSE": "912b1f17bad78e9de8ff2e7811148646e1cd5f384e6d9006bb19b57ac7b3e14f",
+      "dist/trusted-raycast/artifact.tar": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+      "dist/trusted-raycast-kaomoji/artifact.tar": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "dist/trusted-raycast-can-i-use/artifact.tar": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858"
+    },
+    "signature": "adhoc",
+    "static": true,
+    "launched": false,
+    "installed": false,
+    "changed": {
+      "main.js": "bc7b74aebdc35a6b305ee2b4cecf1fba229ed70d819dbc13b0ae91013b5c03ec",
+      "main.js.map": "c9bb706e01010e64959faf224fc6f781161860f3d0a5732cf05d8164ff1b260b",
+      "trusted-raycast/build.json": "418d7f33da86c86b1899ccb6334b4f6512094d6282b2cccd0738581714f3dd32",
+      "trusted-raycast/child.mjs": "13ad25ed34f5d4db548e5d87778190ff981f80dddd2f088f20724a5863ba9bfb",
+      "trusted-raycast-can-i-use/build.json": "5b2ff9896879e3e6815af691ebe68c1733d07253553774ac076f44f902e44845",
+      "trusted-raycast-can-i-use/child.mjs": "d4046011625d42e74d0a1dc64176a771b4456d3233bb797b014c4506eedc5461",
+      "trusted-raycast-kaomoji/build.json": "e7f237396e16c182bf5b0e4a5bfb3a025f2246b2446c8f01f981c5b1277a0b06",
+      "trusted-raycast-kaomoji/child.mjs": "0eca5b4c00023321a6fca33c100e0dc4d1be329aaf011a0c6258197bd6120d8f",
+      "user-raycast/api.mjs": "e99bd688c7eb03925d3adf794baea032d2f01dbb1acb873103e9e980df9b85de",
+      "user-raycast/menu-native.node": "49065ab3d09a9e8fbd3bbca71a94fa1a1f2c43204c50e82127453d3a28e65cad"
+    },
+    "previous": "c206941fdf481b843c26a7c75fa34365f4b3a40f",
+    "checks": {
+      "build": {
+        "log": "56e788e9c0dab2b3b9610bcaaba8403f9547368af6a7dfafb9dce55964b65699",
+        "lines": 156,
+        "exit": 0
+      },
+      "dsh-build": {
+        "log": "96fbdfbab8c6772b8b4fc8e27d3a94ed52a0ad23cecb62d56c15a68e406d6922",
+        "lines": 3,
+        "exit": 0
+      },
+      "stage": {
+        "log": "8d20fe23b6d639064b471d5073c32ddad01d932c167cb0e2e617dd575f7ffcdb",
+        "lines": 12,
+        "exit": 0
+      },
+      "desktop": {
+        "log": "e1b7e0b313a42a3cde9bcecf32101283a0ece65ecad2f40c944e591799b728e2",
+        "lines": 33,
+        "exit": 0
+      },
+      "signature": {
+        "log": "5893a651c4c420903ba14f4b270acee3a8c95107d968cc6c7b0bdeaef806d11f",
+        "lines": 20,
+        "exit": 0
+      },
+      "identity": {
+        "log": "4c17139823a6e425eaf0be7126222411c69c4868675657f9f88bf80c831fa37f",
+        "lines": 23,
+        "exit": 0
+      },
+      "package-gate": {
+        "log": "11c0574301cefc3559f87a5ae577967ced9b4d568aa07629f68f59954644026d",
+        "lines": 1,
+        "exit": 0
+      }
+    }
+  },
+  "staleGuard": {
+    "log": "8a17c3584a56cafa07561efc2178ce18e977aef58ec8f893e80fdef46c9ba073",
+    "lines": 1,
+    "exit": 1
+  },
+  "released": false,
+  "inventory": {
+    "previous": "0664c999c6cde5421804f2c5f293bf89cb1463e95d37aeec8bfbb861f0b1dabd",
+    "mac": "bf9f7d27a288e9a994652e214f94d769b505b0cde3716d47f70e98af1c149f62",
+    "alternate": "51fd20c8fb5efe09e6a7bf9ad7b4ca7f8bb704e72b0b9a2080acfc906679227a",
+    "alternateChanges": {
+      "client.js": "891525c488bbb1fa836ae56d4c91ad61c5e875d54d52226aab07da7db4ec2edc",
+      "client.js.map": "243f138dad340b8cf5f01d33956e27145539adadaeec940f248cf1171cc5c088",
+      "launcher.js": "407d08d2dbe39a67bb849ee85ededadb7379cb359f1a1557de0232b50e42f800",
+      "launcher.js.map": "038b270076c3e8a21c6817e6a09b568ffb250dbb33fe378298e992905630fef0",
+      "main.js": "a17d49ae3dbec8f936460e301a295d35cc8c297f6d090dbe24baf10cb0ec931d",
+      "main.js.map": "b9034257b5a4abbf67bc072619ff545d98ab29361310676c89ea24eb42c698b7",
+      "plugins/panel-controls/client.js": "e11c36f2b75c3a0cf1048fcb90d7d50a935b5f092857fb7b3f14b9454aa8b06f",
+      "plugins/panel-controls/client.js.map": "c94119ee75ef497a0e1f94932bcd428a8c36d4a7e571127fe8240cc35f5246fb",
+      "plugins/pinned-summary/client.js": "da002825d9217fa13b74424c639ba9aaa084c75c2a37661aa1090710297793a4",
+      "plugins/pinned-summary/client.js.map": "90b0925020f1fa556401d13ba92354935deb8ae62b79a48d832372c5b143f426",
+      "plugins/plugin-marketplace/client.js": "712e3f3e097c5b64c4e421a7cbc5f7afd781a3d972b137ac6cb6fb740ebb8fb1",
+      "plugins/plugin-marketplace/client.js.map": "862e55b645c85de820dab9eba62d17f6b29a6907349cc28369e6be697360621b",
+      "plugins/save-as-image/client.js": "cb7326fb55624656a56df7b6b91f26870b6a13577be88acea8704334aa72a6d0",
+      "plugins/save-as-image/client.js.map": "ed9f105d13abb391cd009c0b5a02963772238cff983b249dc2aef915531bad37",
+      "plugins/sidebar/client.js": "efb1fe347019ea0611f237fc3fa9749bd4bc4c4009e66fb540b685299274cf53",
+      "plugins/sidebar/client.js.map": "0eed8f5bfd251a2e62a987fd531268189262b6ebadc380dad74c65b1725357ed",
+      "plugins/skins/client.js": "e2f751764f5c1dc69d135a9cba3aa04f39ec59f903e08c9bd1b4c48cfb270bfa",
+      "plugins/skins/client.js.map": "bf9fea617786103d384daf8029d0e9b7c7211744483f17f6373e8b1f24982624",
+      "plugins/trusted-raycast/renderer.js": "eea420003d490984c46c4f208779bfb76064e6c0ac868d3a627d2fa0c20d7fe0",
+      "plugins/trusted-raycast/renderer.js.map": "8b0c76463b8e6ef15f146c6802ee86d50c1905a97b1d3445d2ebdd40133bf2b0",
+      "user-raycast/child.mjs": "e335b41889a16fe24cf916f9b46d34958ab5c0f7babf631dc9d6917f36f9ff5a"
+    }
+  }
+}

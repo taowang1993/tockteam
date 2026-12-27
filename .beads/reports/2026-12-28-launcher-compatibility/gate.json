@@ -1,0 +1,15 @@
+{
+  "source": "e4970034d01586a574f5476e95fd3d4192260fdc",
+  "checks": "c206941fdf481b843c26a7c75fa34365f4b3a40f",
+  "stale": 27,
+  "contract": 1,
+  "release": 1,
+  "changes": [
+    ".agents/references/tocklauncher.md",
+    "scripts/launcher-electron-smoke.mjs",
+    "src/user-raycast-desktop-alert.ts",
+    "src/user-raycast-menu-native.mm",
+    "src/user-raycast-oauth-client.ts"
+  ],
+  "log": "b930707f72ca0709c2326a5c7559704605864ee34ea458e7d98e14072807438b"
+}
