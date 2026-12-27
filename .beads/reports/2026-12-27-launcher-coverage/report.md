@@ -91,6 +91,12 @@ For clauses 41 and 78–81, `accessEvidence` in [coverage.json](coverage.json) s
 
 I traced the 21 [clause 81 records](archive.json) to 19 distinct reports. At two revisions the Finder and selection readiness checks shared a report. Of the 15 [signed command checks](observations.json), four attempted Copy. The [Kaomoji capture](../2026-12-24-launcher-desktop/packaged-bundled-kaomoji.png) shows the [test restriction](../../../src/main.ts#L3309-L3311) in C03. C05, C07 and C15 reported “Copy is unavailable for this owner” before [the write](../../../src/main.ts#L3131-L3134). The December 26 tests also covered a [simulated refusal and retry](../../../tests/user-raycast-clipboard-write-native.test.ts#L40-L50) and a [missing Desktop application](../../../src/user-raycast-clipboard-native.mm#L53-L68). None reached an OS refusal of the write.
 
+### Closing the Launcher Window
+
+For clause 58, the [immediate close](../launcher-current-owned-window-close-installed/report.md) refused another command’s request. An early options check timed out at **Back to Search**. I kept that failure separate from the [later installed check](../2026-11-18-raycast-window-close-component-acceptance.json) at `fa963e2b`. The default close preserved the query. The suspended close kept the draft and selection. The test set focus while hidden. It also logged a sender rejection outside the scene errors.
+
+For all three successful closes, the app read the window as hidden once and recorded the caller continuing one millisecond later. None recorded a native hide event timestamp. These timings cannot establish when the window disappeared on screen. Three of the four cited files changed by `dcbe23f5`. All four cited lines and the three lines on either side still matched.
+
 ### Foreground App and Cancellation
 
 The older scene index had no entry for 80 or 84. I found real foreground lookups in [December 21 A03](../2026-12-21-raycast-automatic-checks/report.md) and the [December 24 Action check](../2026-12-24-launcher-actions/checks.json).
