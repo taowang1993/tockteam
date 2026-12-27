@@ -267,6 +267,100 @@ def tracker_changes(original):
                 remaining=paste["remaining"], parents=paste["parentRecords"])
 
 
+def access_evidence(refs, load=pinned):
+    """Scope the Mac receipts to their measured behavior and compare the same source slice."""
+    checks = {}
+    review = Path(REVIEW).name
+
+    def add(key, path, kind, clauses, *apis):
+        data = load(f".beads/reports/{path}.json")
+        doc = json.loads(data)
+        if key == "budget":
+            doc = doc["post"]
+        checks[key] = dict(path=path + ".json", sha256=digest(data), kind=kind, clauses=clauses,
+                           apis=list(apis), source=doc.get("source") or doc["revision"])
+        return doc
+
+    budget = add("budget", "2026-12-19-raycast-finder-budget/record", "native-timing", [80, 81])
+    sdk = add("sdk", "2026-12-19-raycast-finder-sdk/session", "installed-sdk", [79, 81], "getSelectedFinderItems")
+    need(budget["cleaned"] == sdk["cleanup"] == dict(verifiedIdle=True, installationAndProfile=2,
+                                                     buildRemoved=True), "Finder cleanup")
+    need([r["files"] for r in budget["rounds"]] == [4, 24], "Finder timing")
+    for r in budget["rounds"]:
+        reads = r["reads"]
+        need(r["passed"] and [t["mode"] for t in reads] == ["control", "cancel", "crossed", "control"]
+             and all(t["retired"] and t["delivered"] == (t["mode"] == "control") for t in reads)
+             and reads[0]["items"] == reads[3]["items"] == r["files"]
+             and reads[1]["cancelled"] and reads[2]["cancelled"] and reads[2]["late"], "Finder cancellation")
+    need(not sdk["errors"] and sdk["runnerExit"] == 0 and len({x["host"] for x in sdk["checks"]}) == 1
+         and [(x["files"], x["selectedRows"], x["result"]) for x in sdk["checks"]] ==
+         [(24, 24, "matched"), (4, 4, "matched")], "Finder SDK")
+
+    denied = add("refusal", "2026-12-20-raycast-mac-paste/proof", "installed-refusal", [79, 81], "getSelectedText")
+    need(denied["selection"]["actionAttempted"] and "permission" in denied["selection"]["outcome"]
+         and not denied["pasteAttempts"] and denied["cleanup"]["processesStopped"], "Early refusal")
+    effects = [41, 78, 79, 80, 81]
+    previous = add("previous", "2026-12-20-raycast-installed-access-retry/proof", "installed-before-fix",
+                   effects, "getSelectedText", "Action.Paste")
+    need(previous["passed"] and previous["receiverExactMatch"] and previous["pasteAttempts"] == 1
+         and not previous["remainingTestInstallations"], "Earlier insertion")
+    native = add("native", f"{review}/results", "controlled-target", [78, 79, 81])["separateMac"]
+    calls = native["nativePasteCalls"]
+    need(native["selectedText"]["reason"] == "permission" and native["receiver"] == "permission-refused"
+         and calls["target"] == 1 and sum(calls.values()) == 1, "Controlled refusal")
+    grant = add("grant", f"{review}/finder-grant", "isolated-permission", [81])
+    denial = add("denial", f"{review}/finder-denial", "isolated-permission", [81])
+    need(grant["sendReplaced"] and grant["initial"]["prompts"] == denial["access"]["prompts"] == 1
+         and grant["initial"]["authorization"] == [-1744, 0] and grant["relaunch"]["preflight"] == 0
+         and grant["relaunch"]["prompts"] == denial["relaunch"]["prompts"] == 0
+         and denial["access"]["statuses"] == [-1744, -1743, -1743] and denial["relaunch"]["preflight"] == [-1743]
+         and all(r["removed"] and not r["finderEvents"] and not r["selectionRead"] and not r["desktopChanged"]
+                 for r in (grant, denial)), "Finder permission boundaries")
+    dispatch = add("dispatch", f"{review}/paste-dispatch", "simulated", [41, 78, 80, 81],
+                   "Clipboard.paste", "Action.Paste")
+    samples = dispatch["cases"]
+    need(len(set().union(*samples.values())) == 39 and len(dispatch["extraNative"]) == 23
+         and len(samples["accepted"]) == 3 and len(samples["stoppedAfterPublication"]) == 10, "Dispatch cases")
+    need(dispatch["services"] == "simulated" and not dispatch["livePasteVerified"] and not dispatch["realInput"]
+         and not dispatch["realClipboard"] and dispatch["routes"] == checks["dispatch"]["apis"]
+         and dispatch["retiredWorkers"] == dispatch["removedFixtures"] == 78, "Simulated routes")
+    blocked = add("blocked", f"{review}/clipboard-paste", "preflight", [81])
+    need(blocked["choice"] == "Blocked" and not blocked["pasteAttempts"] and not blocked["steps"]
+         and blocked["earlierAccessCheck"]["checks"] == 14 and len(blocked["access"]) == 1
+         and not blocked["access"][0]["paste"] and not blocked["access"][0]["selection"], "Access only")
+    live = add("live", f"{review}/clipboard-paste-live", "installed-attended", effects, "getSelectedText", "Action.Paste")
+    scene = "scripts/raycast-owned-external-effects-scene.mjs"
+    fixture = load(scene, live["source"])
+    need(fixture == load(scene, previous["source"]) == load(scene, denied["source"])
+         and b"await getSelectedText()" in fixture and b"React.createElement(Action.Paste," in fixture
+         and b"Clipboard.paste" not in fixture, "External test API")
+    before, after = live["steps"]
+    need(live["passed"] and live["choice"] == "Run Check" and live["pasteAttempts"] == 1
+         and [(x["selection"], x["paste"]) for x in live["access"]] == [(False, False)] * 7 + [(True, True)] * 2
+         and [x["stage"] for x in live["access"]] == ["before"] * 8 + ["after"]
+         and live["access"][-2]["at"] <= live["readyAt"] < live["decisionAt"] <= live["access"][-1]["at"]
+         and before["status"] == "External Selected Text Matched" and after["status"] == "External Paste Succeeded"
+         and before["received"] == dict(phase="selection", fieldMatches=True, selectionMatches=True)
+         and after["received"] == dict(phase="paste", fieldMatches=True, selectionMatches=False)
+         and all(s["stableForeground"] and s["retired"] and s["matched"] for s in live["steps"])
+         and live["processesStopped"] and live["buildRemoved"], "Live receiver confirmation")
+
+    files = {r["path"] for r in refs if r["kind"] != "test" and set(r["clauses"]).intersection(effects)}
+    for pins in (dispatch["files"], {"src/" + k: v for k, v in grant["productionFiles"].items()}):
+        need(all(digest(load(k, live["source"])) == h for k, h in pins.items()), "Access inputs")
+        files.update(pins)
+    current = manifest(live["source"], sorted(files))
+    need(len(files) == 22 and current.keys() == files, "Access source set")
+    for key, check in checks.items():
+        prior = manifest(check["source"], sorted(files))
+        changed = sorted(k for k in files if prior.get(k) != current[k])
+        need(len(changed) == {"budget": 5, "sdk": 5, "refusal": 5, "previous": 3}.get(key, 0)
+             and "src/user-raycast-finder-selection.h" not in changed, "Mac source changes")
+        check["changedFiles"] = changed
+    return dict(comparedTo=live["source"], sourceFiles=sorted(files), scene=scene, sceneSha256=digest(fixture),
+                checks=checks)
+
+
 def coverage(index, passed):
     ledger = json.loads(pinned(f"{ARCHIVE}/ledger.json"))
     branch = json.loads(pinned(BRANCH_BOOK))
@@ -343,8 +437,11 @@ def coverage(index, passed):
     need([i for i, r in enumerate(rows) if r["implementation"] == "partial"] == [110, 111], "Partial")
     need([i for i, r in enumerate(rows) if r["implementation"] == "acceptance-only"] ==
          older["sourceEvidence"]["acceptanceClauses"] == [126, 127, 128, 129, 130], "Final gates")
+    access = access_evidence(refs)
+    checks = access.pop("checks")
     return dict(source=SOURCE, snapshot=SNAPSHOT, releaseApproved=False,
-                exclusions=ledger["exclusions"], **tracker, controls=controls, clauses=result)
+                exclusions=ledger["exclusions"], **tracker, controls=controls,
+                accessSources=access, accessEvidence=checks, clauses=result)
 
 
 def artwork_routes(masks, icons):
@@ -880,6 +977,7 @@ if __name__ == "__main__":
     catalog = coverage(index, cases)
     need((HERE / "coverage.json").read_bytes() == encoded(catalog), "Coverage inventory")
     print("Verified 131 clauses, 37 groups, 104 historical receipt records and six tracker updates.")
+    print("Verified ten Mac access records and compared their 22 source files.")
     need((HERE / "artwork.json").read_bytes() == encoded(artwork()), "Artwork evidence")
     print("Verified 38 artwork records, 10 renderer views and the separate AppKit test record.")
     need((HERE / "archive.json").read_bytes() == encoded(supplement()), "Historical supplement")

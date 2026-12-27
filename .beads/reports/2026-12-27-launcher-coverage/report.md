@@ -59,6 +59,14 @@ Six changes affect 22 distinct clauses. `laterDecisions` links the applicable re
 - [Clipboard Paste](../2026-12-26-launcher-verification/clipboard-paste-live.json) closed after the signed Mac check at `3e7be110`. The first document retained its selection, the second received the expected text in one paste, and cleanup succeeded. This applies to the Paste and selection portions of clauses 41 and 78–81.
 - [Global Shortcuts and the Linear investigation](../2026-12-26-launcher-verification/decisions.json) closed under different conditions. H16 accepts notification delivery with visible presentation waived. X01 closed inconclusively. Revocation remains unverified and the X02 provider restriction stays in force. H08 remains skipped by request.
 
+### Mac Permissions and Receivers
+
+For clauses 41 and 78–81, `accessEvidence` in [coverage.json](coverage.json) separates ten results. I compared 22 relevant files against `3e7be110`. Five changed since the December 19 Finder tests, including the applications helper. The Finder selection header stayed identical. All 22 match across the six December 26–27 records.
+
+- **Finder.** The [public SDK](../2026-12-19-raycast-finder-sdk/session.json) matched 24 and then four items in one session. Separate [timing checks](../2026-12-19-raycast-finder-budget/record.json) canceled a read and discarded a late reply at each size. A fresh read succeeded each time. The [grant](../2026-12-26-launcher-verification/finder-grant.json) and [denial](../2026-12-26-launcher-verification/finder-denial.json) tests measured permissions on relaunch with Finder requests disabled.
+- **Live Paste.** The [test command](../../../scripts/raycast-owned-external-effects-scene.mjs) used `getSelectedText()` and `Action.Paste` with a fixed plain-text sample. I checked six captures at two sizes. Both ready labels share a screen, so the captures contain four distinct images. The receiving document confirms the insertion after the launcher hid.
+- **Simulated Paste.** The [dispatch check](../2026-12-26-launcher-verification/paste-dispatch.json) exercised 62 direct cases and 39 scenarios each through `Clipboard.paste` and `Action.Paste`. In ten scenarios per route the simulated clipboard changed before Paste stopped. The live result covers a single text insertion through `Action.Paste`. It leaves other formats and the direct API outside that result.
+
 ### Foreground App and Cancellation
 
 The older scene index had no entry for 80 or 84. I found real foreground lookups in [December 21 A03](../2026-12-21-raycast-automatic-checks/report.md) and the [December 24 Action check](../2026-12-24-launcher-actions/checks.json).
