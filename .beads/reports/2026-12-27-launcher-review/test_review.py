@@ -12,6 +12,19 @@ content = review["content"]
 
 
 class Review(unittest.TestCase):
+    def test_centered_modal_pixels(self):
+        check = review["compare_centered"]
+        dark, mint = bytes([20, 20, 20, 255]), bytes([192, 255, 238, 255])
+        native = mint + dark + dark + mint
+        # A 2 × 2 dialog inside a 4 × 4 review at the same device scale.
+        larger = dark * 5 + native[:8] + dark * 2 + native[8:] + dark * 5
+        self.assertEqual(check(native, (2, 2), larger, (4, 4)), 4)
+        for actual, size in [(larger[4:] + dark, (4, 4)), (larger[:-1], (4, 4)),
+                             (larger + dark * 4, (5, 4)), (dark * 16, (4, 4)),
+                             (dark, (1, 1)), (larger[:27] + b"\x00" + larger[28:], (4, 4))]:
+            with self.subTest(size=size), self.assertRaises(ValueError):
+                check(native, (2, 2), actual, size)
+
     def test_separate_icon_observations(self):
         data = json.loads((HERE / "icons.json").read_bytes())
         check = review["check_icons"]

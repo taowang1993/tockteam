@@ -1,4 +1,5 @@
-"""Replay the December 27 review from Git. No apps, network or system permissions."""
+"""Replay the December 27 review from Git, optionally checking the private PNGs."""
+import argparse
 from collections import Counter
 from hashlib import sha256
 import json
@@ -186,13 +187,51 @@ def check_mac(checks):
             {s["file"]: (s["textSha256"], s["scene"]) for s in current}, "Screenshot text or scene")
 
 
+def compare_centered(native, size, larger, review_size):
+    width, height = size
+    wide, tall = review_size
+    require(0 < width <= wide and 0 < height <= tall and
+            (wide - width) % 2 == (tall - height) % 2 == 0, "Unaligned capture sizes")
+    require(len(native) == width * height * 4 and len(larger) == wide * tall * 4, "RGBA byte count")
+    left, top = (wide - width) // 2, (tall - height) // 2
+    stride = width * 4
+    for row in range(height):
+        start = 4 * ((row + top) * wide + left)
+        require(native[row * stride:(row + 1) * stride] == larger[start:start + stride],
+                f"Native and review pixels differ on row {row}")
+    return width * height
+
+
+def check_captures(directory):
+    # coverage() has already verified the digest of icons.json. Check the original bytes
+    # before decoding and compare the two views without resampling or color conversion.
+    data = json.loads((HERE / "icons.json").read_bytes())
+    images = {}
+    for name in ("menu.png", "native-modal.png", "modal.png"):
+        png = (directory / name).read_bytes()
+        require(digest(png) == data["pictures"][name]["sha256"], f"Capture digest for {name}")
+        if name != "menu.png":
+            images[name] = subprocess.check_output(
+                ["magick", "png:-", "-depth", "8", "rgba:-"], input=png, timeout=15
+            )
+    state = data["inspection"]
+    return compare_centered(images["native-modal.png"], state["modal"]["png"],
+                            images["modal.png"], state["projection"]["png"])
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--captures", type=Path, help="Private capture directory, requires ImageMagick 7")
+    args = parser.parse_args()
     saved = json.loads((HERE / "coverage.json").read_bytes())
     require(coverage() == saved, "The recorded review differs from the pinned evidence")
     check_mac(json.loads((HERE / "checks.json").read_bytes()))
     print("Verified the saved Mac build, Desktop and 15 command records.")
     print("Verified 798 files, 510 citations, 27 installation records and seven package checks.")
     print("Verified both icon records. The three live runner exits remain unsuccessful.")
+    if args.captures:
+        count = check_captures(args.captures)
+        print(f"Verified three PNG digests and matched all {count:,} native confirmation pixels.")
     print("The recorded decision covers the feature limits and credits only.")
 
 
