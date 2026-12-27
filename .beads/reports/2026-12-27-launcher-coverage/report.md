@@ -38,9 +38,11 @@ I matched the [December 23 inventory](../2026-12-23-launcher-acceptance/review.j
 
 ### Evidence Outside the Scene Index
 
-I checked the [broader archive](archive.json) for evidence omitted from the 104 scene records. It contains **254 additional records across 89 clauses**. They include source checks, simulated calls, permission preflights, partial outcomes and earlier release audits. Every clause has at least one attached record. The seven gaps in the scene index still matter because a source check or simulated response cannot stand in for a native result.
+The [broader archive](archive.json) has 377 records. **358 have direct clause links.** They include the 104 scene records and 254 additional records covering 89 clauses. The 917 direct links reach every clause. They include source checks, simulations, permission checks and partial results, so the seven gaps in the scene index still matter.
 
-Across both sets, 358 linked records have 917 direct links to clauses. Some records have multiple parts. I verified 377 file references against 369 distinct digests, including 298 Git references and 79 local references. The published index retains file digests and evidence types. The offline verifier rechecks the Git files and reconciles the local references to the archived metadata.
+The other 19 records have no direct clause assignment. Twelve support adjacent controls. The other seven cover older source checks, settings, action order and a partial iPad keyboard observation. The archive keeps these under `otherRecords`. Their original outcomes remain in force.
+
+I checked **725 file references** across the entire archive, including package records, screenshots, process cleanup and earlier source files. All matched their recorded hashes, with 678 distinct digests. The offline verifier checks 428 references against Git and uses the pinned metadata for the 297 that I checked against private files. The primary files for the 358 linked records account for 377 of the 725 references.
 
 Four additional links in the clause lists provide context only. The records themselves do not list those clauses in their scope.
 

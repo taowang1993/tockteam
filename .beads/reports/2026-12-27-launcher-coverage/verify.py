@@ -574,6 +574,68 @@ def supporting_files(record):
             if isinstance(ref, dict) and {"sha256", "path"} <= ref.keys()}
 
 
+def attachments(value, trail=()):
+    if isinstance(value, list):
+        for i, item in enumerate(value):
+            yield from attachments(item, (*trail, str(i)))
+    elif isinstance(value, dict):
+        if "path" in value and "sha256" in value:
+            yield ".".join(trail), value
+        else:
+            for key, item in value.items():
+                yield from attachments(item, (*trail, key))
+
+
+def archive_attachments(saved, roster, linked):
+    """Include nested files and controls without assigning extra clauses to a record."""
+    pool = saved["receipts"]
+    controls = saved["approvedLauncherControls"]
+    need(controls == json.loads(pinned(BRANCH_BOOK))["approvedLauncherControls"], "Control drift")
+    uses = {}
+    for control in controls:
+        for name in control["receipts"]:
+            uses.setdefault(name, []).append(control["id"])
+    need(len(uses) == 13 and uses.keys() <= pool.keys() and uses.keys() & linked.keys() == {"signed-native-glyphs"},
+         "Control receipt links")
+    lookup, other, digests = {}, {}, []
+    local = 0
+    for key, item in sorted(pool.items()):
+        parts = {}
+        for field, ref in attachments(item):
+            recorded = ref["path"]
+            path = None
+            revision = ref.get("commit", roster)
+            if ".beads/reports/" in recorded:
+                path = ".beads/reports/" + recorded.split(".beads/reports/", 1)[1]
+            elif "object" in ref:
+                revision = item["proofHead"]
+                path = "/".join(Path(recorded).parts[-2:])
+                need(manifest(revision, [path]).get(path) == ref["object"], "Historical source object")
+            else:
+                local += 1
+            if path:
+                lookup.setdefault(revision, {}).setdefault(path, []).append(ref)
+            need(field not in parts and len(ref["sha256"]) == 64 and ref.get("bytes", 0) >= 0, key)
+            parts[field] = dict(sha256=ref["sha256"], git=bool(path))
+            digests.append(ref["sha256"])
+        need(bool(parts), key)
+        if key not in linked:
+            other[key] = dict(tier=item["tier"], status=item.get("status"), controls=uses.get(key, []), proofs=parts)
+    need(len(other) == 19 and sum(bool(x["controls"]) for x in other.values()) == 12, "Unassigned records")
+    need(len(digests) == 725 and len(set(digests)) == 678 and local == 297, "File coverage")
+    helper = REPO / ARCHIVE / "verify.py"
+    need(helper.read_bytes() == pinned(f"{ARCHIVE}/verify.py"), "Changed Git helper")
+    blobs = runpy.run_path(str(helper))["git_files"]
+    for revision, refs in lookup.items():
+        found = set()
+        for name, data in blobs(REPO, revision, sorted(refs)):
+            found.add(name)
+            for ref in refs[name]:
+                need(digest(data) == ref["sha256"] and ref.get("bytes", len(data)) == len(data), name)
+        need(found == refs.keys(), "Missing historical file")
+    return dict(references=len(digests), distinctDigests=len(set(digests)), git=len(digests) - local, local=local), other
+
+
 def supplement():
     """Separate scene receipts, supporting records and contextual cross-references."""
     ledger = json.loads(pinned(f"{ARCHIVE}/ledger.json"))
@@ -587,7 +649,7 @@ def supplement():
             linked.setdefault(name, set()).add(clause["index"])
     need(set(linked) == {k for k, item in pool.items() if item.get("clauses")}, "Orphan clauses")
     need(len(linked) == 358 and set(earlier) <= linked.keys(), "Receipt index")
-    result, lookup, context = {}, {}, {}
+    result, context = {}, {}
     for key, indices in sorted(linked.items()):
         item = pool[key]
         explicit = set(item["clauses"])
@@ -601,16 +663,8 @@ def supplement():
         else:
             refs = supporting_files(item)
         need(bool(refs), key)
-        proofs = {}
-        for field, ref in refs.items():
-            recorded = ref["path"]
-            prefix = ".beads/reports/"
-            archived = prefix in recorded
-            if archived:
-                name = prefix + recorded.split(prefix, 1)[1]
-                rev = ref.get("commit", roster)
-                lookup.setdefault(rev, {}).setdefault(name, []).append(ref)
-            proofs[field] = dict(sha256=ref["sha256"], git=archived)
+        proofs = {field: dict(sha256=ref["sha256"], git=".beads/reports/" in ref["path"])
+                  for field, ref in refs.items()}
         result[key] = dict(clauses=sorted(explicit), contextOnly=extra, tier=item["tier"],
                            previousScenes=key in earlier, proofs=proofs)
     need(context == {
@@ -618,19 +672,13 @@ def supplement():
         "installed-public-source-prepare-a8a7": [114],
         "current-artwork-recovery-mac-release": [128, 130],
     }, "Unreviewed contextual links")
-    helper = REPO / ARCHIVE / "verify.py"
-    need(helper.read_bytes() == pinned(f"{ARCHIVE}/verify.py"), "Changed Git helper")
-    blobs = runpy.run_path(str(helper))["git_files"]
-    for revision, refs in lookup.items():
-        for name, data in blobs(REPO, revision, sorted(refs)):
-            for ref in refs[name]:
-                need(digest(data) == ref["sha256"] and ref.get("bytes") in (None, len(data)), name)
+    files, extra_records = archive_attachments(saved, roster, result)
     all_refs = [p for r in result.values() for p in r["proofs"].values()]
     need(len(all_refs) == 377 and len({p["sha256"] for p in all_refs}) == 369, "Receipt overlap")
     need(sum(p["git"] for p in all_refs) == 298, "Tracked evidence")
     need(sum(len(item["clauses"]) for item in result.values()) == 917, "Clause links")
     check_provider_limits(lambda name: json.loads(pinned(pool[name]["receipt"]["path"], roster)))
-    return dict(roster=roster, releaseApproved=False, records=result)
+    return dict(roster=roster, releaseApproved=False, attachments=files, records=result, otherRecords=extra_records)
 
 
 def check_provider_limits(receipt):
@@ -981,7 +1029,8 @@ if __name__ == "__main__":
     need((HERE / "artwork.json").read_bytes() == encoded(artwork()), "Artwork evidence")
     print("Verified 38 artwork records, 10 renderer views and the separate AppKit test record.")
     need((HERE / "archive.json").read_bytes() == encoded(supplement()), "Historical supplement")
-    print("Verified 358 records with 917 direct clause links and four context-only links.")
+    print("Verified 358 records with 917 direct clause links, four context links and 19 separate records.")
+    print("Checked 428 Git references and the pinned metadata for 297 private references.")
     need((HERE / "observations.json").read_bytes() == encoded(observations()), "Observation ledger")
     print("Verified 72 observations, including 67 scoped results and five separate dispositions.")
     print("Offline evidence check only. No tests or native actions were repeated.")

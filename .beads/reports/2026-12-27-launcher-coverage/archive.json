@@ -1,6 +1,12 @@
 {
   "roster": "3446cf5fc84987b58f69b87ff4d1d1bec0ad6788",
   "releaseApproved": false,
+  "attachments": {
+    "references": 725,
+    "distinctDigests": 678,
+    "git": 428,
+    "local": 297
+  },
   "records": {
     "accepted-six-mac-menu-interactions": {"clauses": [95], "contextOnly": [], "tier": "native", "previousScenes": false, "proofs": {"receipt": {"sha256": "8ecc6556fd850b8e211734bcc5eb62d00b8c4a2dfa04c360976d3411031519b2", "git": true}}},
     "action-date-popup-button-placement": {"clauses": [29, 30, 42, 130], "contextOnly": [], "tier": "source-and-packaged-worker-browser-proof", "previousScenes": false, "proofs": {"receipt": {"sha256": "7984bc108251a0bf49ed748e819a179321df4fe70b458abef7f1ae6199b10581", "git": true}}},
@@ -360,5 +366,26 @@
     "tagged-mac-distribution-workflow-configuration": {"clauses": [128], "contextOnly": [], "tier": "verified-workflow-configuration", "previousScenes": false, "proofs": {"receipt": {"sha256": "a66af772018ced19c5a1ce05b7e0f1a575b469c5a422ee4f837bdb5873af3175", "git": true}}},
     "tagged-release-complete-installed-evidence-gate": {"clauses": [129], "contextOnly": [], "tier": "verified-workflow-configuration", "previousScenes": false, "proofs": {"receipt": {"sha256": "c6765bff5df92ca70fa16ab4f44a388a7c01d591e114c50bcbddb85dc45e9d06", "git": true}}},
     "trash-batch-command-search-regression": {"clauses": [86], "contextOnly": [], "tier": "test-recorder", "previousScenes": false, "proofs": {"receipt": {"sha256": "edc7d175746fd35d8aa8da74402bea5b5a6e0f75b0be3143abd3ad8084158688", "git": true}}}
+  },
+  "otherRecords": {
+    "approved-build-storage": {"tier": "installed", "status": null, "controls": ["tockteam-qwzg.10.5"], "proofs": {"receipt": {"sha256": "0eb3db70a75887c904d3b3a76b78b2e2e2aaacc31c9de6e5756d376b0175e30a", "git": true}}},
+    "approved-command-icon-editor": {"tier": "desktop", "status": null, "controls": ["tockteam-qwzg.10.3", "tockteam-qwzg.10.6"], "proofs": {"receipt": {"sha256": "917541f93556d9972650b3b9910f7f3a45e0c6eef6b85da656c4af84ceccae6c", "git": true}}},
+    "approved-command-shortcut-wiring": {"tier": "source-fixture", "status": null, "controls": ["tockteam-qwzg.10.4"], "proofs": {"receipt": {"sha256": "f87ed91c28d2ab59393b07bdb02a7485f7f52e0406e7ef33c3d22ae937126ba3", "git": true}}},
+    "approved-nicknames": {"tier": "desktop", "status": null, "controls": ["tockteam-qwzg.10.1"], "proofs": {"receipt": {"sha256": "f41cddbf9ebf0f27a0e961bb6967c427b73e6c94c01364333fc5c31575afadd5", "git": true}}},
+    "approved-visibility": {"tier": "desktop", "status": null, "controls": ["tockteam-qwzg.10.2"], "proofs": {"receipt": {"sha256": "11df486980457b18c595468f63680de488b6fb58cbf8d16b5dc4f7757e910aa7", "git": true}}},
+    "async-host-wait-audit": {"tier": "first-party-component-and-linked-installed-checks", "status": "verified-in-listed-scenes", "controls": [], "proofs": {"receipt": {"sha256": "ccf1c52a40f70d57375b225b90a0d01eb5e2583d9d4b3d1ff93c8310cf4ad6dd", "git": true}}},
+    "bundled-action-opt-in-source-suite": {"tier": "source", "status": "verified-in-listed-cases", "controls": [], "proofs": {"receipt": {"sha256": "143127b962cea1b77fd5ba3b517abfff06a6363da076e45dbb1b11c50fa94200", "git": true}}},
+    "current-build-removal-custody": {"tier": "source", "status": null, "controls": ["tockteam-qwzg.10.5"], "proofs": {"receipt": {"sha256": "b2eeee5336e446a23d7b5ef8c57ed20d724bd7ce770fa11e0b6d375f1f11801d", "git": false}}},
+    "current-build-storage-process-custody": {"tier": "current-source-with-bound-prior-installed-evidence", "status": null, "controls": ["tockteam-qwzg.10.5"], "proofs": {"report": {"sha256": "e87e4fd30848cb8da0eb793fe7888b29930326dc732495debbfebb82c2b0004d", "git": true}, "callers": {"sha256": "52526986d5bef3c47c17f67a72bd032a20a2cb0de9bab4627cacff7a03d2af99", "git": false}, "signedMemberBinding": {"sha256": "05da6ad4cbb04e6028ea88a46da78eb3bb154ea30baa628af874e45f2a7dd990", "git": false}, "focused": {"sha256": "b6a6ad7dacc37739fabb0b3b59a0b8066adf314fd8d596d163abfa8fc34f524b", "git": false}, "toolFixtures": {"sha256": "5211dbe87ea2d579aef580f75412ec5b524a5826fcdd827edda9f67c72b41d20", "git": false}, "types": {"sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "git": false}}},
+    "current-installed-build-storage": {"tier": "installed", "status": null, "controls": ["tockteam-qwzg.10.5"], "proofs": {"receipt": {"sha256": "f764662640080288108f7ce3a0ac5ae07721dce2d4ae61fbc2fb2e9ca8d70a73", "git": false}}},
+    "current-installed-command-nicknames": {"tier": "installed", "status": null, "controls": ["tockteam-qwzg.10.1"], "proofs": {"receipt": {"sha256": "3d2330fe565474cd4c573c79bde698fe54d6b073f6f43686f4b0bf48f688aa78", "git": false}, "retirement": {"sha256": "e4f9bf205e076e0b737b60555a6d3b1d8c8a429b5a95a6a8580c5939970bdda3", "git": false}}},
+    "current-installed-command-visibility": {"tier": "installed", "status": null, "controls": ["tockteam-qwzg.10.2"], "proofs": {"receipt": {"sha256": "25b5ad43d9d1aca3ce8a91df2c66fa78e36b1e6ef34b6362e45262533d970098", "git": false}, "retirement": {"sha256": "cec01c5382f81822b299ec13bd805f3d5c1d1e22b3c187034c2c81a9274b2bd7", "git": false}}},
+    "current-installed-icon-editor": {"tier": "installed", "status": null, "controls": ["tockteam-qwzg.10.3"], "proofs": {"receipt": {"sha256": "963994af5d7c1d92fc91b3c441d89f1ae42f0a87d3c94edcb8d52947d8d82149", "git": false}, "retirement": {"sha256": "dd3d7ffe469ab0255910243f812e57efd91c1a33691cf68b6b4c25718fd831df", "git": false}}},
+    "current-signed-source-6c2a1de1": {"tier": "signed-candidate-source-reconciliation", "status": "verified-at-recorded-source-scope", "controls": [], "proofs": {"receipt": {"sha256": "d120c0bd4aeb94ae525d8e654d1c5dbc172b709a583b324c6080e984d1b3b579", "git": true}}},
+    "earlier-desktop-search-fallback-privacy-removal": {"tier": "desktop", "status": null, "controls": ["tockteam-qwzg.10.2"], "proofs": {"receipt": {"sha256": "b57de9c6043095b8819dd3158560b048d3a457346d38083e075e322f01db6fcd", "git": true}}},
+    "first-party-settings-ten-host-readbacks": {"tier": "first-party-settings-component", "status": "verified-in-listed-scenes", "controls": [], "proofs": {"receipt": {"sha256": "ce582da9fad90bf4993deaa113051d289bcf7fb1abdb23a40978fbafcf2356f3", "git": true}}},
+    "installed-bundled-action-order": {"tier": "installed", "status": "verified-in-listed-scenes", "controls": [], "proofs": {"receipt": {"sha256": "0d5bbe81c15ab540b79750715e3ea1a080c60672fe89028a3bf8eaf8f7762776", "git": true}}},
+    "ipad-keyboard-date-edit-a8a7": {"tier": "installed", "status": "partial-operator-observation", "controls": [], "proofs": {"receipt": {"sha256": "2869932fcdefc2bbd5a3d78487266ff6b08829ee779965d27eb21323bb11d594", "git": true}}},
+    "signed-bundled-action-order": {"tier": "signed-package", "status": "verified-static-package", "controls": [], "proofs": {"receipt": {"sha256": "15ccca541ac46ee44e947432d5559760f8f7128417680935ea32c83f1307aef4", "git": true}}}
   }
 }
