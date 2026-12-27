@@ -89,6 +89,14 @@ I matched **203 distinct passing titles** from 35 command shortcut test files to
 
 The six checks span five revisions. The 13 source files with `command-shortcut` in their paths matched across all five. Other files changed, including launcher feedback and the fallback warning in Main. The [menu benchmark](../2026-12-21-raycast-automatic-checks/report.md) measured a worst pause of 680.482 ms against the 735.324 ms baseline with simulated buttons. The three separate native runs peaked at 99.490 ms. These measurements describe the tested configurations.
 
+### Storage, Cache, Preferences, Feedback and Environment
+
+Clauses 59–77 account for 50 of the 250 passing titles. I matched 85 distinct citations across 39 files and all 15 [earlier records](archive.json). The following checks establish different parts of the behavior.
+
+- **Saved data and feedback.** In four earlier installed scenarios I verified 18 screenshot files against their receipts. [Storage](../launcher-current-sdk-storage/report.md) preserved typed values and kept a second extension separate. An [existing command](../launcher-current-sdk-environment/report.md) retained its dark appearance while a fresh one picked up light. The [notification card](../launcher-current-sdk-toast/report.md) kept focus during an update. The [expiry test](../launcher-current-sdk-toast-expiry/report.md) held focus for over five seconds.
+- **Confirmations.** [Dismiss](../2026-11-17-raycast-installed-confirmation-cancel/proof.json) and [Confirm](../2026-11-18-raycast-installed-confirmation-primary/proof.json) each returned twice in separate sessions with nonmodal windows. The November 25 test seeded saved choices in storage. Two launches preserved both answers, and resetting one command left its sibling unchanged. The test did not operate the checkbox.
+- **December 19.** The [first run](../2026-12-19-raycast-automated-checks/report.md) and [retry](../2026-12-19-raycast-installed-retry/report.md) together passed all 24 Mac scenarios across 30 launches with cleanup. I checked the hashes and dimensions of the [87 signed Mac images](../2026-12-19-raycast-installed-retry/review.html) separately from the 58 browser images. The two builds matched on 208 outputs. By December 26, 22 source files had changed, including two of the 39 cited here. All 11 citations in those two files still matched with three lines of context on either side.
+
 ### Mac Permissions and Receivers
 
 For clauses 41 and 78–81, `accessEvidence` in [coverage.json](coverage.json) separates ten results. I compared 22 relevant files against `3e7be110`. Five changed since the December 19 Finder tests, including the applications helper. The Finder selection header stayed identical. All 22 match across the six December 26–27 records.
