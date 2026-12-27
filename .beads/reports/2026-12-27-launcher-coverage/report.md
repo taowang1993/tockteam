@@ -10,11 +10,19 @@ I reconciled the [131 clauses in 37 groups](../2026-12-18-raycast-overnight/ledg
 
 | Open Task | What Still Needs Review |
 | --- | --- |
-| Coverage (`.8.4`) | The [December 23 decision](../2026-12-23-launcher-acceptance/report.md) keeps clause 130 open. Check [Google Translate attribution](#notices-and-attribution-for-clause-130) and complete the human review of the supported scope. |
+| Coverage (`.8.4`) | The [December 23 decision](../2026-12-23-launcher-acceptance/report.md) keeps clause 130 open. Verify the [updated notices](#notices-and-attribution-for-clause-130) in a fresh installation and complete the human review of licensing and supported features. |
 | Final review (`.8.5`) | Review the [Mac permission checks](#mac-permissions-and-receivers) and [artwork checks](#image-sources-masks-and-appearance) against the final build before approval. A real Copy or Clear denial, artwork in an open native menu and artwork in a full modal confirmation remain unverified. |
 | Release (`.7`) | Coordinate the [release checks](#release-requirements) on one revision and record the final decision. Two of four prerequisites remain open, compatibility (`.8`) and sign-in (`.6`). |
 
-The owner’s VoiceOver skip and notification waiver stand. Linear remains restricted. No repeat keyboard check is requested. The [findings](#confirmed-findings) include one remaining weakness in the standalone installation report checker.
+The owner’s VoiceOver skip and notification waiver stand. Linear remains restricted. No repeat keyboard check is requested.
+
+## December 27 Follow-Up
+
+At `2114fbdb`, **118 focused tests passed** and one test for unsupported FilePicker hosts was skipped on macOS. TypeScript and package feasibility checks passed. The [reinstall checker](#confirmed-findings) now rejects a changed search setting. The package includes the [updated Google Translate notices](#notices-and-attribution-for-clause-130).
+
+I built from a clean export after a test picked up an older Google Translate archive in the existing `dist` directory. I left that directory untouched. All 208 files matched the [December 26 source build](#build-and-staging-evidence-for-clause-128) byte for byte. I opened the new package and verified its root license, the revised notices and the three unchanged extension archives.
+
+The [27 earlier records](#hosted-installations-for-clause-129) still validate at `a365f6bd`. The release check requires a fresh run because both `THIRD_PARTY_NOTICES.md` and `scripts/check-installed-report.mjs` changed. This local run did not install a signed app.
 
 ## Named Tests
 
@@ -247,7 +255,9 @@ I checked two sets of files separately.
 - **51 installed files.** The [Mac installation record](../2026-12-26-launcher-verification/followup.json) covers the two root files, 47 runtime notices, a dependency inventory and the [image inventory](../../../assets/raycast/builtin-image-provenance.json). I matched 46 licenses to their locked packages and reproduced the labeled supplement for `@nodable/entities` 2.1.1. The [image generator](../../../scripts/user-raycast-icon-build.mjs) reproduced the saved images and inventory in memory. The 477 SDK names refer to 458 images, including 315 Lucide derivatives and 143 recorded as original shapes.
 - **52 notice entries inside three archives.** I verified 877 checksums and 74 source checks across the bundled commands without running them. The three archive hashes match the [descriptors](../../../src/trusted-raycast-descriptors.ts) and [Desktop notices](../../../THIRD_PARTY_NOTICES.md#bundled-raycast-commands). All three command names match the [launcher reference](../../../.agents/references/tocklauncher.md#bundled-trusted-compatibility-features). The Kaomoji archive labels the supplement for `asciilib`. The Can I Use attribution matches its data version and revision.
 
-**One attribution question remains for review.** The 35 notice entries in Google Translate all point to its 33 runtime dependencies. The extension declares MIT and three files in `source/vendor/@iamtraction-translate` carry MIT headers. The dependency list does not identify an applicable notice for those sources. The [earlier dependency audit](../2026-12-22-launcher-package/report.md) still matches all 651 dependency files. Its scope cannot settle that question. Licensing and human acceptance remain open.
+**Google Translate.** The 35 notices inside this archive cover 33 runtime dependencies. The [earlier audit](../2026-12-22-launcher-package/report.md) verified 651 dependency files. Three source files in `source/vendor/@iamtraction-translate` also carry MIT headers. All four files in that directory matched the pinned Raycast snapshot.
+
+At `2114fbdb`, the [Desktop notices](../../../THIRD_PARTY_NOTICES.md#google-translate) now include the [Raycast](https://github.com/raycast/extensions/blob/1063bfaa34be81528c4e397c91b57c42ec370d79/LICENSE) and [TRACTION](https://github.com/iamtraction/google-translate/blob/217407f982f0e2422612b7b3e71cb46e483af153/LICENSE) copyright lines and shared MIT terms. The [regression test](../../../tests/trusted-raycast-package-contract.test.ts) checks both texts against their recorded hashes. The TRACTION link identifies the license text. The extension snapshot leaves the adapted source revision unspecified. The packaged notice file matched the source (SHA-256 `f41e0f687f470eec2a3537ba1883a9f0f19429b3eae3db512d2cae494c0ab1ea`). Installed copies and human acceptance remain open.
 
 ## Release Requirements
 
@@ -258,7 +268,7 @@ The [six release questions](../2026-12-21-raycast-acceptance-review/review.json)
 | R01 · Source | The [source suite and type checks](#source-checks-for-clause-128) passed at `dcbe23f5`. Three optional service tests remain unrun. |
 | R02 · Build | The [build inventories](#build-and-staging-evidence-for-clause-128) reproduce the comparison across layouts. The repeated full Mac stages used `a365f6bd`. |
 | R03 · Desktop | The [Desktop and installed checks](#desktop-evidence-for-clause-129) at `62b7f3b3` recorded shutdown and cleanup. |
-| R04 · Notices | I verified the [installed notice files](#notices-and-attribution-for-clause-130) at `62b7f3b3`. Attribution for Google Translate and its vendored sources needs review. |
+| R04 · Notices | The [installed files](#notices-and-attribution-for-clause-130) were verified at `62b7f3b3`. The revised credits were verified in the package at `2114fbdb`. Installation and licensing review remain open. |
 | R05 · Inventory | The [clause inventory](#clause-and-tracker-inventory) accounts for all 37 groups and keeps the three exclusions. A04 and A05 cover the measured artwork scenarios. |
 | R06 · Decision | Approval is withheld. Final acceptance must address source, installation, human review and cleanup for the measured scope. |
 
@@ -270,12 +280,30 @@ The sign-in task permits an explicit limit on the compatibility claim. The Linea
 
 ## Confirmed Findings
 
-**Three findings. Two reporting errors corrected. The installed report checker still has one gap.**
+**Three confirmed findings. All three corrections passed local verification.**
 
 1. **Medium · Runtime files omitted from the build comparison.** The earlier [build section](#build-and-staging-evidence-for-clause-128) treated all 17 differences outside the direct installation check as absent from the package. This understated the scope of the build differences. I traced 15 of them to runtime staging and verified the corrected split in [builds.json](builds.json).
-2. **Medium · Incorrect reinstall values pass the standalone checker.** [`inspectSettings`](../../../scripts/check-installed-report.mjs#L77-L82) checks that the value exists. In memory I changed only the restored value from 0.6 to 0.5. The standalone checker accepted the change on all three platforms and rejected a missing value. This could hide lost settings during report review. All three original reports restore 0.6. The [live test](../../../scripts/launcher-installed-smoke.mjs#L622-L640) compares the actual value with the expected one, and the [December 26 verifier](../2026-12-26-launcher-verification/verify.py#L88-L96) rejected all three changes. The standalone checker should also compare the value with the saved setting.
+2. **Medium · The standalone checker accepted incorrect reinstall values.** A change from 0.6 to 0.5 passed on all three platforms, which could hide lost settings. All three original reports restored 0.6. The [live test](../../../scripts/launcher-installed-smoke.mjs#L622-L640) and [December 26 verifier](../2026-12-26-launcher-verification/verify.py#L88-L96) already checked the saved value. At `773cea42`, [`inspectSettings`](../../../scripts/check-installed-report.mjs#L78-L86) also requires numeric 0.6. The [three regression tests](../../../tests/launcher-installed.test.ts#L873-L890) failed before the fix and passed afterward. They cover an incorrect number, a numeric string, null and a missing value.
 3. **Low · Duplicate decision links.** The initial [coverage ledger](coverage.json) counted the same Linear closure twice in each of clauses 105, 106 and 108 because the original catalog also listed the owner as a related issue. I preserved the original ownership fields and verified 28 distinct links across 22 clauses. The number of closed items stayed the same.
 
 ## Verification
 
 Run `python3 -IB .beads/reports/2026-12-27-launcher-coverage/verify.py` from the repository root with local history available. It checks the saved evidence and its relationships. It cannot recreate the private logs, rerun CI or grant release approval.
+
+### Local Build and Regression Tests
+
+The two focused checks reproduced the original failures before each fix. The wider runs below include those same cases. Use Node 24.20.0 with the locked dependencies in a disposable export of `2114fbdb`. Set `$tmp` to a private temporary directory outside the export.
+
+```sh
+node scripts/prepare-core-tests.mjs
+node scripts/build.mjs
+node --test --test-name-pattern='installed report must retain' tests/launcher-installed.test.ts
+node --test --test-name-pattern='Google Translate ships' tests/trusted-raycast-package-contract.test.ts
+node --test --test-concurrency=2 tests/launcher-installed.test.ts tests/trusted-raycast-package-contract.test.ts tests/trusted-raycast-build.test.ts tests/desktop-package-notices.test.ts
+node node_modules/typescript/bin/tsc --noEmit --pretty false
+node node_modules/pnpm/bin/pnpm.mjs pack --pack-destination "$tmp/pack"
+node --test --test-concurrency=2 tests/release-workflow.test.ts tests/ueli-package-feasibility.test.ts tests/launcher-packaged-brand.test.ts tests/launcher-packaged.test.ts
+node scripts/ueli/check-package-feasibility.mjs
+```
+
+Run `node scripts/ueli/installed-evidence.mjs --release` in the repository with Git history to check whether the hosted results still apply. This command exited with status 1 at `2114fbdb` because the two files listed [above](#december-27-follow-up) changed.
