@@ -194,10 +194,15 @@ export function createUserRaycastOAuthClients(host: Readonly<{
       this.cleanup = Promise.all(values.map(async (token): Promise<UserRaycastOAuthCleanupReason | undefined> => {
         const signal = AbortSignal.timeout(1500)
         try {
+          const body = new URLSearchParams({ token })
+          // A shared value is revoked once, without guessing which credential it represents.
+          if (tokens.accessToken !== tokens.refreshToken) {
+            body.set('token_type_hint', token === tokens.refreshToken ? 'refresh_token' : 'access_token')
+          }
           const { status } = await fetch('https://api.linear.app/oauth/revoke', {
             method: 'POST', redirect: 'manual',
             headers: { 'content-type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({ token }), signal,
+            body, signal,
           })
           // Count only a direct HTTP 200 from the revocation endpoint. Leave failure bodies unread.
           if (status === 200) return

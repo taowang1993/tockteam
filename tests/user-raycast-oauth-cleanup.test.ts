@@ -74,16 +74,28 @@ test('first-party OAuth cleanup stays honest under mocked provider failures', as
         await client.setTokens({ access_token: access, refresh_token: refresh })
         await client.removeTokens(); await client.removeTokens(); await revokeUserRaycastOAuthTokens()
         assert.equal(await client.getTokens(), null)
-        assert.deepEqual(requests.map(init => {
+        const forms = requests.map(init => {
           assert.equal(init.method, 'POST')
+          assert.equal(init.redirect, 'manual')
           assert.equal(new Headers(init.headers).get('content-type'), 'application/x-www-form-urlencoded')
           assert.ok(init.signal instanceof AbortSignal)
-          return String(init.body)
-        }).sort(), [access, refresh].map(token => String(new URLSearchParams({ token }))).sort())
+          return new URLSearchParams(String(init.body))
+        })
+        for (const [token, hint] of [[access, 'access_token'], [refresh, 'refresh_token']] as const) {
+          const form = forms.find(body => body.get('token') === token)
+          assert.ok(form)
+          assert.equal(form.get('token_type_hint'), hint)
+          assert.equal(form.size, 2)
+        }
         assert.equal(requests.length, 2, 'successful repeated cleanup does not send more credentials')
         await client.setTokens({ access_token: 'fake-new-token', refresh_token: 'fake-new-token' })
         await client.removeTokens()
         assert.equal(requests.length, 3, 'a new token set receives its own cleanup')
+        assert.equal(String(requests[2]!.body), 'token=fake-new-token', 'a shared token has no unambiguous type')
+        await client.setTokens({ access_token: access })
+        await client.removeTokens()
+        assert.equal(requests.length, 4)
+        assert.equal(new URLSearchParams(String(requests[3]!.body)).get('token_type_hint'), 'access_token')
       } else if (scenario === 'redirect') {
         const requests: string[] = []
         const server = createServer((request, response) => {
