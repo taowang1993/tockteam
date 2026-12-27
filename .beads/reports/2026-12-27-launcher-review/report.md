@@ -24,6 +24,16 @@ All three jobs reported that their process trees stopped and temporary installat
 
 [Candidate CI](https://github.com/taowang1993/tockteam/actions/runs/52084408578) and [evidence CI](https://github.com/taowang1993/tockteam/actions/runs/52090934608) each passed six jobs. The installation checker accepted all 27 records. The [earlier full Mac suite](../2026-12-27-launcher-coverage/report.md#source-checks-for-clause-128) ran at `1594c80c`. Only reports changed between that revision and the candidate. Three optional live-service tests remain unrun.
 
+## Mac Build and Desktop Checks
+
+The [local receipts](checks.json) cover the same candidate used for the installations.
+
+- **Builds.** Two independent clean builds and both refreshes agreed within each layout. The root layout covered 260,296 paths and the Mac layout covered 256,499. The layouts differed in 12 client scripts and source maps. Each produced 208 files. I compared the 208 paths and digests after sorting the JSON keys because the two inventories list them in different orders. All four relocation checks passed, with 251 command wrappers and 1,506 references per run.
+- **Baseline change.** Both initial comparisons with `a365f6bd` stopped because they expected the old credits. A second check compared the old and new notice files against their respective Git revisions and every other entry against its previous value. Only `.stage/dsh-runtime/THIRD_PARTY_NOTICES.md` changed, from 22,816 to 24,351 bytes. Both layouts contain the accepted notice. The original comparison failures remain recorded.
+- **Desktop.** Three launches exited normally. The guard recorded 50 checkpoints and eight connections with no focus changes or Finder requests. Six writes used an in-memory test clipboard. All owned processes and temporary profiles were removed.
+- **Commands.** The fresh signed application archive matched the [inspected Mac package](../2026-12-27-launcher-coverage/followup.json). I matched 150 packaged files and checked the [15 selected commands](../2026-12-27-launcher-coverage/observations.json) in five sessions across four sequential installations. All 12 expected refusals matched their requests. The French language preference persisted across restart. The reviewed extension examples used controlled data. No new Google translation request or provider sign-in was made.
+- **Screenshots.** I reviewed the startup image and 15 command captures. The text of each command capture matched its corresponding earlier observation. The captures used dark mode with no skin at 1512 × 949 CSS pixels and 2× scale. The five command sessions had no page or console errors during interaction. Each recorded one incomplete response during shutdown, as in the [earlier review](../2026-12-24-launcher-desktop/report.md). All five stopped with no processes left over. The screenshots and raw traces remain private.
+
 ## Findings and Remaining Checks
 
 **Zero new confirmed findings.** The earlier report records the four prior fixes. Three observations remain unverified.

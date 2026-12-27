@@ -89,9 +89,64 @@ def coverage():
                 files=len(owners), citations=citations, changes=changes, installs=reports())
 
 
+def check_mac(checks):
+    # Verify internal agreement and prior public anchors. The private PNGs stay on the test Mac.
+    baseline = json.loads(content(f"{PRIOR}/builds.json"))["stages"]
+    prior = json.loads(content(f"{PRIOR}/followup.json"))
+    layouts = checks["layouts"]
+    for key, label in (("mac", "outputs"), ("root", "alternateLayout")):
+        item, old = layouts[key], baseline[label]
+        require(item["previous"] == old["fullAndQuickSha256"], "Different baseline stage")
+        require(sum(v["paths"] for v in item["artifacts"].values()) == old["entries"], "Path count")
+        require(item["artifacts"]["dist"]["file"] == 208, "Build output count")
+        require(len(item["cleanups"]) == 2 and item["manifest"] != item["previous"], "Separate stages")
+        for pair in item["cleanups"]:
+            require(pair["full"] == item["manifest"] == pair["refresh"], "Stage mismatch")
+            require(pair["idle"] is True and pair["removed"] is True, "Stage cleanup")
+        for rev in (old["source"], SOURCE):
+            notice = content(CREDITS, rev)
+            require(item["notices"][rev[:8]] == ["0o644", "file", len(notice), digest(notice)],
+                    "Staged notice differs from Git")
+        require(item["relocation"] == dict(shims=251, references=1506, syntax=True, rootAbsent=True,
+                                           yaml="4.3.2", dsh="0.1.2-rc.1", metadataAbsent=True),
+                "Relocation mismatch")
+    require(len(set(checks["differences"])) == 12, "Layout comparison")
+    desktop, matrix = checks["desktop"], checks["commands"]
+    require(desktop["source"] == matrix["source"] == SOURCE, "Desktop source")
+    require(desktop["removed"] is True and desktop["idle"] is True and desktop["leftover"] == 0,
+            "Desktop cleanup")
+    require((desktop["shutdowns"], desktop["checkpoints"], desktop["connections"],
+             desktop["focus"], desktop["finderAttempts"]) == (3, 50, 8, 0, 0), "Desktop checks")
+    require(matrix["archive"] == prior["macPackage"]["asarSha256"] and matrix["matched"] == 150,
+            "Signed package identity")
+    require(matrix["outputs"] == layouts["mac"]["outputs"], "Signed build outputs")
+    require(matrix["refusals"] == 12 and matrix["liveTranslation"] is False, "Observed command limits")
+    ledger = json.loads(content(f"{PRIOR}/observations.json"))["checks"]
+    commands = sorted(k for k in ledger if k.startswith("C"))
+    require(matrix["confirmed"] == commands and len(commands) == 15, "Command identities")
+    groups = {"bundled": 2, "views": 1, "guards": 1, "color": 1}
+    require(Counter(s["scene"] for s in matrix["sessions"]) == groups, "Missing session")
+    require(set(matrix["reports"]) == groups.keys(), "Installation groups")
+    for name, row in matrix["reports"].items():
+        require(row["sessions"] == groups[name] and row["leftover"] == 0
+                and all(row[k] is True for k in ("idle", "removed", "success")), "Install cleanup")
+    for session in matrix["sessions"]:
+        require(session["mockKeychain"] is True and session["remaining"] == 0, "Session isolation")
+        require(session["shutdownConsole"] == ["Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"],
+                "Shutdown messages changed")
+    earlier = json.loads(content(".beads/reports/2026-12-24-launcher-desktop/checks.json"))["commands"]
+    expected = {s["file"]: (s["textSha256"], s["scene"]) for s in earlier["screens"]
+                if s["scene"] in ("bundled", "views") and s["file"] != "translate-sample.png"}
+    current = matrix["captures"]
+    require(len(expected) == len(current) == 15 and expected ==
+            {s["file"]: (s["textSha256"], s["scene"]) for s in current}, "Screenshot text or scene")
+
+
 def main():
     saved = json.loads((HERE / "coverage.json").read_bytes())
     require(coverage() == saved, "The recorded review differs from the pinned evidence")
+    check_mac(json.loads((HERE / "checks.json").read_bytes()))
+    print("Verified the saved Mac build, Desktop and 15 command records.")
     print("Verified 798 files, 510 citations, 27 installation records and seven package checks.")
     print("The recorded decision covers the feature limits and credits only.")
 

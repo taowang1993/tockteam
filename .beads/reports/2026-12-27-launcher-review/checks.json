@@ -1,0 +1,378 @@
+{
+  "layouts": {
+    "root": {
+      "layout": "root",
+      "manifest": "a56eabfb12577edaae2c5bbc97c983b247e7c59a8d2c69e0d06b2d2d2edcec88",
+      "previous": "9c069278b1cbff874045b59044e8c10dc18c88ac4edeaebafe68ef59785c533c",
+      "artifacts": {
+        "dist": {
+          "paths": 225,
+          "bytes": 67600840,
+          "sha256": "60e7e71fb552f729e90bf736abf92b6d41dff39f716d2ad6f8f9ce823396e51c",
+          "file": 208,
+          "dir": 17
+        },
+        ".stage/dsh-runtime": {
+          "paths": 253624,
+          "bytes": 2186002216,
+          "sha256": "e2501e57dec440d2a09d90f64eb34ac3f239435ba83bfe611416c9fa6b9384d0",
+          "file": 202840,
+          "dir": 35519,
+          "link": 15265
+        },
+        ".stage/node-runtime": {
+          "paths": 6447,
+          "bytes": 215623445,
+          "sha256": "c2e1533743ea576e612eaef872af882d50762d2bf257f8db6fbb98cbda1e4413",
+          "file": 5250,
+          "dir": 1193,
+          "link": 4
+        }
+      },
+      "notices": {
+        "a365f6bd": [
+          "0o644",
+          "file",
+          22816,
+          "af2d6edc7251b01f725237586e1e98c44bfe21a1ac650ebf22554ab1478a3b2a"
+        ],
+        "c206941f": [
+          "0o644",
+          "file",
+          24351,
+          "f41e0f687f470eec2a3537ba1883a9f0f19429b3eae3db512d2cae494c0ab1ea"
+        ]
+      },
+      "outputs": "bfbffbca9883da112d293c48d42c16b43097e66476aad368a4b4dfebe72b77bc",
+      "relocation": {
+        "shims": 251,
+        "references": 1506,
+        "syntax": true,
+        "rootAbsent": true,
+        "yaml": "4.3.2",
+        "dsh": "0.1.2-rc.1",
+        "metadataAbsent": true
+      },
+      "cleanups": [
+        {
+          "full": "a56eabfb12577edaae2c5bbc97c983b247e7c59a8d2c69e0d06b2d2d2edcec88",
+          "refresh": "a56eabfb12577edaae2c5bbc97c983b247e7c59a8d2c69e0d06b2d2d2edcec88",
+          "idle": true,
+          "removed": true
+        },
+        {
+          "full": "a56eabfb12577edaae2c5bbc97c983b247e7c59a8d2c69e0d06b2d2d2edcec88",
+          "refresh": "a56eabfb12577edaae2c5bbc97c983b247e7c59a8d2c69e0d06b2d2d2edcec88",
+          "idle": true,
+          "removed": true
+        }
+      ],
+      "outputsJson": "5f80125f75127e59048a0049c4612a3f52ce20db1aab3053d9c208282094b15a"
+    },
+    "mac": {
+      "layout": "mac",
+      "manifest": "4b88eade86bf8b189a3b91f7000d15a8860c3df9ef3bd0e22cc8ed4807289bb6",
+      "previous": "84a7e97a739dcfd36e387f9d0d0a543c94f620e3deeb331fb731ed07b8494ff6",
+      "artifacts": {
+        "dist": {
+          "paths": 225,
+          "bytes": 67665671,
+          "sha256": "87294f4acb212ed88f22fad4fb7582a01a79046a6967ecf18464799b39fca997",
+          "file": 208,
+          "dir": 17
+        },
+        ".stage/dsh-runtime": {
+          "paths": 249827,
+          "bytes": 2122042562,
+          "sha256": "428e505a5b2de15f2dc89cba6c4207c3f3a4b86156e25b02ebd931ea05c327d1",
+          "file": 199109,
+          "dir": 35472,
+          "link": 15246
+        },
+        ".stage/node-runtime": {
+          "paths": 6447,
+          "bytes": 215623445,
+          "sha256": "c2e1533743ea576e612eaef872af882d50762d2bf257f8db6fbb98cbda1e4413",
+          "file": 5250,
+          "dir": 1193,
+          "link": 4
+        }
+      },
+      "notices": {
+        "a365f6bd": [
+          "0o644",
+          "file",
+          22816,
+          "af2d6edc7251b01f725237586e1e98c44bfe21a1ac650ebf22554ab1478a3b2a"
+        ],
+        "c206941f": [
+          "0o644",
+          "file",
+          24351,
+          "f41e0f687f470eec2a3537ba1883a9f0f19429b3eae3db512d2cae494c0ab1ea"
+        ]
+      },
+      "outputs": "0664c999c6cde5421804f2c5f293bf89cb1463e95d37aeec8bfbb861f0b1dabd",
+      "relocation": {
+        "shims": 251,
+        "references": 1506,
+        "syntax": true,
+        "rootAbsent": true,
+        "yaml": "4.3.2",
+        "dsh": "0.1.2-rc.1",
+        "metadataAbsent": true
+      },
+      "cleanups": [
+        {
+          "full": "4b88eade86bf8b189a3b91f7000d15a8860c3df9ef3bd0e22cc8ed4807289bb6",
+          "refresh": "4b88eade86bf8b189a3b91f7000d15a8860c3df9ef3bd0e22cc8ed4807289bb6",
+          "idle": true,
+          "removed": true
+        },
+        {
+          "full": "4b88eade86bf8b189a3b91f7000d15a8860c3df9ef3bd0e22cc8ed4807289bb6",
+          "refresh": "4b88eade86bf8b189a3b91f7000d15a8860c3df9ef3bd0e22cc8ed4807289bb6",
+          "idle": true,
+          "removed": true
+        }
+      ],
+      "outputsJson": "3915a69df6c0795c2b7f342f63e7a0d274410cb8c3559d649c22a350f1516721"
+    }
+  },
+  "differences": [
+    "client.js",
+    "client.js.map",
+    "plugins/panel-controls/client.js",
+    "plugins/panel-controls/client.js.map",
+    "plugins/plugin-marketplace/client.js",
+    "plugins/plugin-marketplace/client.js.map",
+    "plugins/save-as-image/client.js",
+    "plugins/save-as-image/client.js.map",
+    "plugins/sidebar/client.js",
+    "plugins/sidebar/client.js.map",
+    "plugins/skins/client.js",
+    "plugins/skins/client.js.map"
+  ],
+  "desktop": {
+    "source": "c206941fdf481b843c26a7c75fa34365f4b3a40f",
+    "shutdowns": 3,
+    "checkpoints": 50,
+    "connections": 8,
+    "focus": 0,
+    "finderAttempts": 0,
+    "inMemoryWrites": 6,
+    "startup": "ca2b8a0277eb5f2be9e8af9e0869f91972510d114ccaa5ceb8ddf5a19a09a991",
+    "observed": 33,
+    "leftover": 0,
+    "removed": true,
+    "idle": true,
+    "events": "fea6e9a9077bbec496a50eef757001671cb7f10516113a4176338d2665f88ab2"
+  },
+  "commands": {
+    "source": "c206941fdf481b843c26a7c75fa34365f4b3a40f",
+    "archive": "202968b5fe2c0ec1d566d9cf85cdc24c078dd0e2ef99ac56bbcb68792361a6e9",
+    "outputs": "0664c999c6cde5421804f2c5f293bf89cb1463e95d37aeec8bfbb861f0b1dabd",
+    "matched": 150,
+    "confirmed": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15"
+    ],
+    "reports": {
+      "bundled": {
+        "reportDigest": "942111eb44874df5f89378302e5ca8fb215dab299029397267394f14f2aa20fd",
+        "driverDigest": "0cc9e1cc2fadc9e7d5b9f368a142b26f1c8aad582f1af6d7d5fcd50402cae98d",
+        "sessions": 2,
+        "observed": 44,
+        "leftover": 0,
+        "removed": true,
+        "idle": true,
+        "success": true
+      },
+      "views": {
+        "reportDigest": "1eaa5a8987f43097060cc1117a6790b139d811e609ef06b327737962df274283",
+        "driverDigest": "94a3a7a8c948ef419fd5a9677f56fa45821775c8ac817b7f0f811d8d074113b8",
+        "sessions": 1,
+        "observed": 24,
+        "leftover": 0,
+        "removed": true,
+        "idle": true,
+        "success": true
+      },
+      "guards": {
+        "reportDigest": "353ff39488b87378858faea3ba49631a73fcb1b834a465fcae3e42a42e882265",
+        "driverDigest": "94a3a7a8c948ef419fd5a9677f56fa45821775c8ac817b7f0f811d8d074113b8",
+        "sessions": 1,
+        "observed": 23,
+        "leftover": 0,
+        "removed": true,
+        "idle": true,
+        "success": true
+      },
+      "color": {
+        "reportDigest": "87c59fffb9447044d29182f4928791bbe9571e25e55071be919e7f12d3840551",
+        "driverDigest": "94a3a7a8c948ef419fd5a9677f56fa45821775c8ac817b7f0f811d8d074113b8",
+        "sessions": 1,
+        "observed": 16,
+        "leftover": 0,
+        "removed": true,
+        "idle": true,
+        "success": true
+      }
+    },
+    "sessions": [
+      {
+        "scene": "bundled",
+        "mockKeychain": true,
+        "shutdownConsole": [
+          "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+        ],
+        "observed": 63,
+        "remaining": 0
+      },
+      {
+        "scene": "bundled",
+        "mockKeychain": true,
+        "shutdownConsole": [
+          "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+        ],
+        "observed": 10,
+        "remaining": 0
+      },
+      {
+        "scene": "views",
+        "mockKeychain": true,
+        "shutdownConsole": [
+          "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+        ],
+        "observed": 13,
+        "remaining": 0
+      },
+      {
+        "scene": "guards",
+        "mockKeychain": true,
+        "shutdownConsole": [
+          "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+        ],
+        "observed": 23,
+        "remaining": 0
+      },
+      {
+        "scene": "color",
+        "mockKeychain": true,
+        "shutdownConsole": [
+          "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+        ],
+        "observed": 8,
+        "remaining": 0
+      }
+    ],
+    "captures": [
+      {
+        "file": "translate-first.png",
+        "sha256": "5e3965cd69a239ba7519c68657ee1c02971219d413820733ff8309b09b2b6ab0",
+        "scene": "bundled",
+        "textSha256": "8b9759a9403ecb817ecfd6cd88735b897195fd67f1b0b949d46516618f7bdd26"
+      },
+      {
+        "file": "translate-add-french.png",
+        "sha256": "a920936cc460cba6f7a6a97f9f0524ab47b1cd178568a7f15cac5f4eb2f9f66c",
+        "scene": "bundled",
+        "textSha256": "4995481172bddbe43c59a039afe124c36e5d84caa824c429456cc4e85beb7d25"
+      },
+      {
+        "file": "packaged-bundled-google-translate.png",
+        "sha256": "46c7f5c6c9a7ffa808ba594083218beb829e9766dc3de908826e27cfff6b68dc",
+        "scene": "bundled",
+        "textSha256": "de5b374de4537d3672a480126ac23c20c8e3722892298027a9980d8c86934f39"
+      },
+      {
+        "file": "translate-warm.png",
+        "sha256": "bb1872ad29c9f39951e0b59a2640c557bc6fa3c1352fded7fca3811189e089e1",
+        "scene": "bundled",
+        "textSha256": "e4d6ace9c5f335b38d245cbbf1a969df63ae696c67ba5f7aebe5d5d225ebacee"
+      },
+      {
+        "file": "packaged-bundled-kaomoji.png",
+        "sha256": "f68345170c98910d4d124045607d524ca1994485df69a4d91bc9ea971d750cde",
+        "scene": "bundled",
+        "textSha256": "51c71e88cc5346c94e896775d5bb2abce53e4e973635b3605528ae2d732f88e0"
+      },
+      {
+        "file": "packaged-bundled-can-i-use.png",
+        "sha256": "6dd2b94aeff44b41af4f8aca451f9250a704258129feaa404b8180a998970c8d",
+        "scene": "bundled",
+        "textSha256": "68d58c3d0dc4b2fe7172aad864f0cadea5d0835acd2a034679c69b77b6c4eec9"
+      },
+      {
+        "file": "translate-restarted.png",
+        "sha256": "bb4b65ff4138145106eee0506809499190fb2dc0fda32561b6d7be45d552f9ec",
+        "scene": "bundled",
+        "textSha256": "c30cbe7b6073d7eab93c4b79c71241b99ce1d41b7e8ea04b99f6143c9f030b97"
+      },
+      {
+        "file": "reviewed-google-chrome.png",
+        "sha256": "2f6c959efa7d5c27453bfb83fa4a56a93c1754bacbceb66a363385b6a0fec344",
+        "scene": "views",
+        "textSha256": "6b19e43bc28764cd1340f9aafe149363dd0c19fdfa0b16a63f80d3fcb7e13d0c"
+      },
+      {
+        "file": "action-google-chrome.png",
+        "sha256": "4358549edd2cfa53c09e3fb748ac0629a9b5f5efb95329d4ce30f3920a4e6e08",
+        "scene": "views",
+        "textSha256": "bb257709e236ad6211952c83d2a297dc89cbbfcffe702fe9289d5bcfb7e38284"
+      },
+      {
+        "file": "reviewed-google-translate.png",
+        "sha256": "1a90504418ed637e40ad3e7a6ca794973713e2154d2533f1f314228fccb26253",
+        "scene": "views",
+        "textSha256": "3cf6d6d6d44b16a746654ea502d71df7dd72d00a2e33ea53c5a13c249ec5e284"
+      },
+      {
+        "file": "action-google-translate.png",
+        "sha256": "94fc27582b8f4fe56922457915e4d6537dbc5db7d585f18355bfe938c9b45a83",
+        "scene": "views",
+        "textSha256": "49690884342bfa158a5299548e77c2b3741c2ffe2a5913ca057a635a7d16f979"
+      },
+      {
+        "file": "reviewed-kill-process.png",
+        "sha256": "1487729df1aecc9fc6282517c7db0c42a75aec54d13cf029b4a455eaf989e611",
+        "scene": "views",
+        "textSha256": "d626c9482037cd88fc9df4d30100d3fad7472487f9392a813ce3cea41b6708e6"
+      },
+      {
+        "file": "action-kill-process.png",
+        "sha256": "349269a3b1703be25e31961be4442a143d468a7c6bc7a2f4167eef4222e03d79",
+        "scene": "views",
+        "textSha256": "7c72f80af636aa0dc90181963b3a79950fb046ce33f27447b7dc6d31908a4c5d"
+      },
+      {
+        "file": "reviewed-visual-studio-code-recent-projects.png",
+        "sha256": "0b61d0ee4b435763f51c2d412e59d7f2e0b720b1098a62cc479e21f51502a499",
+        "scene": "views",
+        "textSha256": "2624c1eb782c17be6819657bd69a8664061ff14eb3c9a7b314ae6201961121db"
+      },
+      {
+        "file": "action-visual-studio-code-recent-projects.png",
+        "sha256": "31dea216db2fc5e03702e3e97e0c8339b33d53bea5b0952a32264fc9f65e59e5",
+        "scene": "views",
+        "textSha256": "670ff21ec7483a4d7c7045ab1151e5029a16b1408493f0fd1140f154c6b6dd88"
+      }
+    ],
+    "refusals": 12,
+    "liveTranslation": false,
+    "outputsJson": "2e1ff62d1b3ce8e010f03124243810df7351366682df7ca1be0606cf14343e18"
+  }
+}

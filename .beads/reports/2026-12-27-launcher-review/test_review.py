@@ -12,6 +12,24 @@ content = review["content"]
 
 
 class Review(unittest.TestCase):
+    def test_mac_observations(self):
+        check = review["check_mac"]
+        data = json.loads((HERE / "checks.json").read_bytes())
+        check(data)
+        edits = [
+            (data["layouts"]["root"]["cleanups"][1], "refresh", "", "Stage mismatch"),
+            (data["layouts"]["mac"]["notices"], "c206941f", [], "Staged notice"),
+            (data["desktop"], "focus", 1, "Desktop checks"),
+            (data["commands"], "liveTranslation", True, "Observed command limits"),
+            (data["commands"]["reports"]["color"], "removed", False, "Install cleanup"),
+            (data["commands"]["captures"][0], "scene", "actions", "Screenshot text"),
+            (data["commands"]["captures"][2], "textSha256", "", "Screenshot text"),
+        ]
+        for row, field, invalid, message in edits:
+            with self.subTest(field=field), patch.dict(row, {field: invalid}):
+                with self.assertRaisesRegex(ValueError, message):
+                    check(data)
+
     def test_record(self):
         saved = json.loads((HERE / "coverage.json").read_bytes())
         self.assertEqual(coverage(), saved)
