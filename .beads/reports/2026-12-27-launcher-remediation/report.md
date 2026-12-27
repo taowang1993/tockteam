@@ -1,0 +1,88 @@
+# Mac Menu and Confirmation Verification
+
+December 27, 2026 · Source `96e94ac6` · Release on hold
+
+**Both live icon checks passed.** The [new observations](icons.json) resolve the two open artwork checks in the [previous review](../2026-12-27-launcher-review/report.md#native-icon-observations). They cover the measured menu and confirmation in clauses 110 and 111. The earlier three failed runs remain in that review.
+
+## Confirmed Findings
+
+Two findings were confirmed and fixed.
+
+1. **Medium · A short menu opening could disappear from JavaScript.** The [Mac menu bridge](../../../src/user-raycast-menu-native.mm#L302) kept only the last state when a menu opened and closed before the callback ran. The launcher could miss the whole interaction. Commit `21df36e2` preserves the first and final states in one pending callback and checks that the menu still exists before the second delivery. The [AppKit regression](../../../tests/user-raycast-menu-appkit.test.ts#L74) reproduced the missing opening for a single popup and a burst. It now passes, including suppression of a queued update after teardown. The live menu opened and closed once. JavaScript received `[true, false]` in order.
+2. **Low · A confirmation lost 32 points of content height.** The [confirmation window](../../../src/user-raycast-desktop-alert.ts) started at 520 × 420, then shrank to 520 × 388 as macOS attached the sheet. Commit `96e94ac6` measures the attached window and corrects a mismatch using the dimensions already bounded by the display. The [regression](../../../tests/user-raycast-alert-desktop.test.ts#L117) failed with the short sheet before the fix. It now covers a small work area and a window that already fits. The focused sheet, content and viewport were 520 × 420 before and after the inspector attached.
+
+## What Appeared on the iPad
+
+The separate Electron test used a temporary folder and document on the extended display. The production menu bridge, file icon helper and confirmation preload matched both clean builds byte for byte. The test left the clipboard alone.
+
+- **Finder Menu Artwork** displayed a mint folder beside the label while AppKit tracked the menu. The capture contained 582 tinted pixels.
+- **Finder Artwork Confirmation** displayed the folder beside the title. Both buttons were readable, the full focus outline was visible and the parent lacked focus. The capture contained 5,384 tinted pixels.
+
+I inspected both captures and the dark review image. The menu and review PNGs matched their previous hashes. All 873,600 pixels of the 1,040 × 840 native confirmation matched the center of the 3,024 × 1,898 review image. The test dismissed the confirmation, stopped its processes and removed the temporary app and profile. The screenshots remain private.
+
+## Linear and Release Status
+
+Commit `103673d8` adds the [provider’s token type hint](https://linear.app/developers/oauth-2-0-authentication) when the access and refresh tokens can be distinguished. Identical values still produce one request with no guessed type. The [cleanup code](../../../src/user-raycast-oauth-client.ts#L194) requires a direct HTTP 200 and does not retry a refusal. The new [request assertions](../../../tests/user-raycast-oauth-cleanup.test.ts#L84) failed before the change and passed afterward.
+
+Seven offline checks passed against the checkout and again against the exact worker and API from the clean builds. They cover a successful read, failed revocation, shutdown during a request, process retirement and a single-use link bound to the original command. The builds agreed on all 208 output files. The worker built directly in the checkout differed from the exported builds only in 72 lines containing dependency paths.
+
+A live Linear sign-in and confirmed revocation still need separate approval and verification. The [full upstream Linear package](../2026-10-29-raycast-linear-capacity.md) remains over the installation limits. A successful sign-in with the pinned sample alone cannot establish support for that package.
+
+The [release review](../2026-12-27-launcher-release/report.md) covers the earlier version. The installation check correctly rejected its 27 records after the menu, confirmation and OAuth source changes. The updated version needs fresh installation records, the coordinated Desktop and command review, and an explicit release decision. No release was authorized.
+
+## Verification
+
+The focused run passed 667 tests and skipped the opt-in AppKit pixel check. Running that check separately passed all 17 image cases. TypeScript passed. The 35 release tooling tests and seven prior review tests also passed. The matrix matched all 1,085 source files. All 27 bundled-command tests passed.
+
+In two clean source exports, `node scripts/prepare-core-tests.mjs` and `node scripts/build.mjs` succeeded. The first attempt to run the appearance tests skipped four cases because its private test directory was missing. With a separate owned directory per suite, all 27 checks for appearance, command launch, Open With and search dropdowns passed. The temporary exports and test directories were removed.
+
+### Focused Commands
+
+Run from the repository root on macOS with Node 24.20.0. The first three commands reproduce the targeted regressions. The final command reports the stale installation evidence.
+
+```sh
+node --test tests/user-raycast-menu-appkit.test.ts
+node --test tests/user-raycast-alert-desktop.test.ts
+node --test tests/user-raycast-oauth-cleanup.test.ts
+node --test --test-concurrency=2 'tests/user-raycast-alert*.test.ts' 'tests/user-raycast-file-icon*.test.ts' tests/user-raycast-launcher-artwork.test.ts 'tests/user-raycast-menu-*.test.ts' 'tests/user-raycast-desktop-menu*.test.ts' 'tests/user-raycast-oauth*.test.ts' tests/launcher-owned-keyboard-session-proof-mode.test.ts
+TOCKTEAM_RAYCAST_ARTWORK_PIXELS_MODE=run node --test tests/user-raycast-menu-artwork-pixels-native.test.ts
+node node_modules/typescript/bin/tsc --noEmit
+node --test tests/release-version.test.ts tests/release-workflow.test.ts tests/ueli-package-feasibility.test.ts
+node scripts/ueli/check-package-feasibility.mjs
+python3 -IB .beads/reports/2026-12-27-launcher-review/verify.py
+python3 -IB .beads/reports/2026-12-27-launcher-review/test_review.py
+node scripts/ueli/installed-evidence.mjs --release
+```
+
+### Private Capture Replay
+
+Set `CAPTURES` to the directory containing the original PNGs and `record.json`. This uses ImageMagick and the earlier review’s pixel comparison without opening an app.
+
+```sh
+python3 -IB - <<'PY'
+from hashlib import sha256
+from pathlib import Path
+from subprocess import check_output
+import json, os, runpy
+
+reports = Path(".beads/reports")
+prior = reports / "2026-12-27-launcher-review"
+compare = runpy.run_path(str(prior / "verify.py"))["compare_centered"]
+old = json.loads((prior / "icons.json").read_bytes())
+data = json.loads((reports / "2026-12-27-launcher-remediation/icons.json").read_bytes())
+captures = Path(os.environ["CAPTURES"])
+for name, digest in data["hashes"].items():
+    assert sha256((captures / name).read_bytes()).hexdigest() == digest
+for name in ("menu.png", "modal.png"):
+    assert data["hashes"][name] == old["pictures"][name]["sha256"]
+state = json.loads((captures / "record.json").read_bytes())
+assert data["inspection"] == state and not state["errors"]
+assert state["jsTransitions"] and state["menu"]["tracking"] == [True, False]
+sheet = state["modal"]
+assert sheet["frame"] == sheet["requested"] == [520, 420] and sheet["viewport"] == [520, 420, 2]
+def pixels(name):
+    return check_output(["magick", "png:-", "-depth", "8", "rgba:-"], input=(captures / name).read_bytes(), timeout=15)
+assert compare(pixels("native-modal.png"), sheet["png"], pixels("modal.png"), state["projection"]["png"]) == 873600
+print("Verified both menu events and all 873,600 confirmation pixels.")
+PY
+```

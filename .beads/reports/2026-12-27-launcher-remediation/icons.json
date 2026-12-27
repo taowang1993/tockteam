@@ -1,0 +1,322 @@
+{
+  "source": "96e94ac6053cb16a892503d52c556d37bfddc7b8",
+  "scope": "separate-electron",
+  "at": "2026-12-27T21:55:26+08:00",
+  "clipboardUsed": false,
+  "exit": 0,
+  "components": {
+    "user-raycast/menu-native.node": "49065ab3d09a9e8fbd3bbca71a94fa1a1f2c43204c50e82127453d3a28e65cad",
+    "user-raycast/applications-helper": "1da1f345f1d9ceef521e53ef66312384c73c6ba7e012cb32025e7d0be3b2c763",
+    "user-raycast-alert-preload.cjs": "e57b77e38b9afe0561c7c3f4b8fa936a1e906b14416e372c24a03c5dceb9cbd0"
+  },
+  "status": {
+    "errors": [],
+    "closed": true,
+    "dismissed": true,
+    "retired": true,
+    "at": "2026-12-27T21:55:34+08:00",
+    "idle": true,
+    "removed": true
+  },
+  "hashes": {
+    "record.json": "42c43a5386d75ff48c8ae490fe54d8f30620953f30f3e0e53ce6c5892281718b",
+    "menu.png": "779cdebc56187422e1ca04f256c0ffb1a9300ffb9a958b2577551acf124475df",
+    "native-modal.png": "680aa0d583762d86a5bfba518f4277cc22a1efeaf99a14bde65b83b7a9f9ed52",
+    "modal.png": "c32d079efd25699bf93cd07700f804d8b9ea33e86184ef993432b5303847f6ca"
+  },
+  "inspection": {
+    "menu": {
+      "during": true,
+      "display": 18,
+      "visible": true,
+      "stopped": 1,
+      "title": "Finder Menu Artwork",
+      "attached": true,
+      "event": "action-0",
+      "after": false,
+      "delegate": "TockTeamExtensionMenu",
+      "started": 1,
+      "tracking": [
+        true,
+        false
+      ],
+      "sample": "cb769a25e220e36923ab331d2dfad917a9af29b7d7b70a789729614069676fcb",
+      "width": 362,
+      "height": 68,
+      "tinted": 582
+    },
+    "jsTransitions": true,
+    "modal": {
+      "sizes": [
+        {
+          "phase": "constructed",
+          "size": [
+            520,
+            420
+          ],
+          "content": [
+            520,
+            420
+          ],
+          "visible": false,
+          "focused": false
+        },
+        {
+          "phase": "loaded",
+          "size": [
+            520,
+            420
+          ],
+          "content": [
+            520,
+            420
+          ],
+          "visible": false,
+          "focused": false
+        },
+        {
+          "phase": "resize",
+          "size": [
+            520,
+            388
+          ],
+          "content": [
+            520,
+            388
+          ],
+          "visible": false,
+          "focused": false
+        },
+        {
+          "phase": "resize",
+          "size": [
+            520,
+            420
+          ],
+          "content": [
+            520,
+            420
+          ],
+          "visible": true,
+          "focused": true
+        },
+        {
+          "phase": "show",
+          "size": [
+            520,
+            420
+          ],
+          "content": [
+            520,
+            420
+          ],
+          "visible": true,
+          "focused": true
+        },
+        {
+          "phase": "visible",
+          "size": [
+            520,
+            420
+          ],
+          "content": [
+            520,
+            420
+          ],
+          "visible": true,
+          "focused": true
+        },
+        {
+          "phase": "focus",
+          "size": [
+            520,
+            420
+          ],
+          "content": [
+            520,
+            420
+          ],
+          "visible": true,
+          "focused": true
+        },
+        {
+          "phase": "before-attach",
+          "size": [
+            520,
+            420
+          ],
+          "content": [
+            520,
+            420
+          ],
+          "visible": true,
+          "focused": true
+        },
+        {
+          "phase": "after-attach",
+          "size": [
+            520,
+            420
+          ],
+          "content": [
+            520,
+            420
+          ],
+          "visible": true,
+          "focused": true
+        }
+      ],
+      "display": 18,
+      "requested": [
+        520,
+        420
+      ],
+      "frame": [
+        520,
+        420
+      ],
+      "modal": true,
+      "parent": true,
+      "visible": true,
+      "focused": true,
+      "parentFocused": false,
+      "width": 520,
+      "height": 420,
+      "mode": "dark",
+      "url": "e6876ed15d5f6a78281fd3f9467a5fd35a2795913f1cfd1560f49a6f7a1ea9b2",
+      "scale": 2,
+      "png": [
+        1040,
+        840
+      ],
+      "viewport": [
+        520,
+        420,
+        2
+      ],
+      "tinted": 5384,
+      "sourceMatched": true,
+      "canonicalTint": true
+    },
+    "ownerAppearance": {
+      "mode": "dark",
+      "skin": null
+    },
+    "projection": {
+      "viewport": [
+        1512,
+        949,
+        2
+      ],
+      "mode": "dark",
+      "skin": null,
+      "png": [
+        3024,
+        1898
+      ],
+      "title": "Finder Artwork Confirmation"
+    },
+    "errors": [],
+    "samples": [
+      {
+        "name": "0-0",
+        "x": 1100,
+        "y": 839,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "0-1",
+        "x": 1100,
+        "y": 861,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "0-2",
+        "x": 1100,
+        "y": 882,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "1-0",
+        "x": 1122,
+        "y": 839,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "1-1",
+        "x": 1122,
+        "y": 861,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "1-2",
+        "x": 1122,
+        "y": 882,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "2-0",
+        "x": 1143,
+        "y": 839,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "2-1",
+        "x": 1143,
+        "y": 861,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      },
+      {
+        "name": "2-2",
+        "x": 1143,
+        "y": 882,
+        "rgba": [
+          192,
+          255,
+          238,
+          255
+        ]
+      }
+    ]
+  }
+}
