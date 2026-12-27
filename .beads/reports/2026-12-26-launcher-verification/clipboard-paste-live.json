@@ -1,0 +1,225 @@
+{
+  "source": "3e7be1109bb7040f42637a7826a2d7b773be2e7f",
+  "sourceFile": "7b266dd192dcaa1917d6bde1c302c7dc053020c277862dab3a7f180715d307f0",
+  "after": "c84ec4ee37a29c3d81a73e891e3f73a5de5e833b",
+  "releaseApproved": false,
+  "adHoc": true,
+  "bundle": "fb8de2c285a913f94f7002c3155f59ce30e81e370218f62ef2e666c9aa3d8363",
+  "archive": "c9551be2f1ffc3ec10c6dbc86b0b5347fc39bd57541c5c2cbbe10040aba4b725",
+  "matchedOutputs": 208,
+  "clipboardBridge": "d0d921ef0e5ec57ed637900f23adc5df08748872c20675a17e2f724edf3c7d9e",
+  "signatures": {
+    "applications-helper": {
+      "all": 0,
+      "arm64": 0,
+      "x86_64": 0
+    },
+    "menu-native.node": {
+      "all": 0,
+      "arm64": 0,
+      "x86_64": 0
+    },
+    "clipboard-native.node": {
+      "all": 0,
+      "arm64": 0,
+      "x86_64": 0
+    },
+    "file-dialog-native.node": {
+      "all": 0,
+      "arm64": 0,
+      "x86_64": 0
+    }
+  },
+  "tested": {
+    "focused": 199,
+    "driver": 10,
+    "receivers": 16
+  },
+  "decisionAt": "2026-12-27T01:13:32.807Z",
+  "access": [
+    {
+      "at": "2026-12-27T01:10:50.562Z",
+      "stage": "before",
+      "selection": false,
+      "paste": false
+    },
+    {
+      "at": "2026-12-27T01:11:12.900Z",
+      "stage": "before",
+      "selection": false,
+      "paste": false
+    },
+    {
+      "at": "2026-12-27T01:11:35.173Z",
+      "stage": "before",
+      "selection": false,
+      "paste": false
+    },
+    {
+      "at": "2026-12-27T01:11:57.439Z",
+      "stage": "before",
+      "selection": false,
+      "paste": false
+    },
+    {
+      "at": "2026-12-27T01:12:19.693Z",
+      "stage": "before",
+      "selection": false,
+      "paste": false
+    },
+    {
+      "at": "2026-12-27T01:12:41.947Z",
+      "stage": "before",
+      "selection": false,
+      "paste": false
+    },
+    {
+      "at": "2026-12-27T01:13:04.231Z",
+      "stage": "before",
+      "selection": false,
+      "paste": false
+    },
+    {
+      "at": "2026-12-27T01:13:26.596Z",
+      "stage": "before",
+      "selection": true,
+      "paste": true
+    },
+    {
+      "at": "2026-12-27T01:13:34.192Z",
+      "stage": "after",
+      "selection": true,
+      "paste": true
+    }
+  ],
+  "homePreserved": true,
+  "mockKeychain": true,
+  "extended": true,
+  "choice": "Run Check",
+  "steps": [
+    {
+      "kind": "selection",
+      "matched": true,
+      "actionAttempted": true,
+      "status": "External Selected Text Matched",
+      "received": {
+        "phase": "selection",
+        "fieldMatches": true,
+        "selectionMatches": true
+      },
+      "retired": true,
+      "invoked": "2026-12-27T01:13:43.503Z",
+      "completed": "2026-12-27T01:13:43.650Z",
+      "stableForeground": true,
+      "receiverArmed": true
+    },
+    {
+      "kind": "paste",
+      "matched": true,
+      "actionAttempted": true,
+      "status": "External Paste Succeeded",
+      "received": {
+        "phase": "paste",
+        "fieldMatches": true,
+        "selectionMatches": false
+      },
+      "retired": true,
+      "invoked": "2026-12-27T01:13:50.420Z",
+      "completed": "2026-12-27T01:13:50.651Z",
+      "stableForeground": true,
+      "receiverArmed": true
+    }
+  ],
+  "pasteAttempts": 1,
+  "passed": true,
+  "clipboardReadByDriver": false,
+  "driverPermissionChanges": false,
+  "issues": {
+    "errors": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0
+  },
+  "captures": {
+    "selection-ready": {
+      "sha256": "bb6e3f9a8f2daca98d7e7ad993a49e3a5f8882f46365218ca2a0ec00ccb6a50d",
+      "size": [
+        1500,
+        950
+      ],
+      "visible": "External Selection Ready"
+    },
+    "selection-ready-desktop": {
+      "sha256": "14a124b3be10e511c34e8b793dab6ee70054bccb29b8aca62cc339c0be001139",
+      "size": [
+        3024,
+        1898
+      ],
+      "visible": "External Selection Ready"
+    },
+    "selection-result": {
+      "sha256": "9628d36af47bffeeee5c1af997a35f3c264dafd83d1b49bc3b9f36e004924a82",
+      "size": [
+        1500,
+        950
+      ],
+      "visible": "External Selected Text Matched"
+    },
+    "selection-result-desktop": {
+      "sha256": "166796d3eebf37d4fba7500ab1819a89e0a1a2afc8af09f4dfa6f3de89a4fa92",
+      "size": [
+        3024,
+        1898
+      ],
+      "visible": "External Selected Text Matched"
+    },
+    "paste-ready": {
+      "sha256": "bb6e3f9a8f2daca98d7e7ad993a49e3a5f8882f46365218ca2a0ec00ccb6a50d",
+      "size": [
+        1500,
+        950
+      ],
+      "visible": "External Paste Ready"
+    },
+    "paste-ready-desktop": {
+      "sha256": "14a124b3be10e511c34e8b793dab6ee70054bccb29b8aca62cc339c0be001139",
+      "size": [
+        3024,
+        1898
+      ],
+      "visible": "External Paste Ready"
+    }
+  },
+  "privateRootsRemoved": 4,
+  "buildRemoved": true,
+  "processesStopped": true,
+  "ended": "2026-12-27T01:13:50.982Z",
+  "localReceipts": {
+    "clean.json": "2e1ff62d1b3ce8e010f03124243810df7351366682df7ca1be0606cf14343e18",
+    "slices.json": "3160813e944e404e77a18ee24a5a449af49da0bc5625e05ee9e7939db4e3b53d",
+    "session/outcome.json": "c281284b7ed100829c2ad456d34bec91977341908b86fa98f4661d56647e2e78",
+    "session/cleanup.json": "04cf95cbf3d150d24a569f95d524ca98f960d1317e1aae514153622196426938",
+    "cleanup.json": "a5a1bf858e088348a1a53392c132f564b27206617c55e06bb6c5c6a5fa43c345"
+  },
+  "focusedSource": "ada06adc42295a2152d5f48637657848e05a5a12",
+  "dryRun": "c017c41c0666df19478cf02898e1232744697f20efa91cd42e63661bcd3b48c3",
+  "readyAt": "2026-12-27T01:13:26.988Z",
+  "closed": {
+    "tockteam-qwzg.8.35": {
+      "closedAt": "2026-12-27T01:16:29Z",
+      "reason": "Closed with owner approval on December 27. A fresh ad hoc signed Mac build at 3e7be110 included the focus deadline fix in c84ec4ee. Access was verified before and after Run Check. The first document retained its selection. The second received the exact expected text in one paste. Cleanup was verified. Coverage, final review and release remain separate. See .beads/reports/2026-12-26-launcher-verification/clipboard-paste-live.json."
+    }
+  },
+  "remaining": [
+    "tockteam-qwzg.7",
+    "tockteam-qwzg.8.4",
+    "tockteam-qwzg.8.5"
+  ],
+  "parentRecords": [
+    "tockteam-qwzg",
+    "tockteam-qwzg.6",
+    "tockteam-qwzg.8",
+    "tockteam-qwzg.10",
+    "tockteam-qwzg.10.4"
+  ],
+  "privateProof": "25527a226b8969b67c4bf52109f81e92202e780f469174b9539d1f2c9c5d2c26"
+}

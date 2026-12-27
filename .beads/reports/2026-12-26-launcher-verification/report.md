@@ -1,10 +1,10 @@
 # TockLauncher Compatibility Review
 
-December 26, 2026 · [Reviewed source](https://github.com/taowang1993/tockteam/commit/dcbe23f5da1769af112eb5f614721ed7b3c98ce3) · [Original results](results.json) · [Mac follow-up](followup.json) · [Earlier decisions](decisions.json) · [Selection decisions](selection-decisions.json) · [Offline verifier](verify.py)
+December 26–27, 2026 · [Reviewed source](https://github.com/taowang1993/tockteam/commit/dcbe23f5da1769af112eb5f614721ed7b3c98ce3) · [Original results](results.json) · [Mac follow-up](followup.json) · [Earlier decisions](decisions.json) · [Selection decisions](selection-decisions.json) · [Offline verifier](verify.py)
 
-**Four of the eight review items remain open.** The owner accepted Selected Text, Finder Selection and notification delivery and waived the visible banner check for Global Shortcuts. The Linear cleanup investigation closed as inconclusive. The tracker also contains five parent records, counted separately.
+**Three of the eight review items remain open.** The owner accepted Clipboard Paste, Selected Text, Finder Selection and notification delivery and waived the visible banner check for Global Shortcuts. The Linear cleanup investigation closed as inconclusive. The tracker also contains five parent records, counted separately.
 
-The evidence count remains **67 of [72 observations](../2026-12-23-launcher-acceptance/review.json)**. The four tracker decisions leave the observation count unchanged. All 27 hosted installation records and the fresh local Desktop and Mac installation checks passed. Release approval remains withheld.
+The evidence count remains **67 of [72 observations](../2026-12-23-launcher-acceptance/review.json)**. Closing Clipboard Paste does not change that separate count. All 27 hosted installation records and the fresh local Desktop and Mac installation checks passed. Release approval remains withheld.
 
 ## Confirmed Findings
 
@@ -16,14 +16,16 @@ I confirmed and corrected one reporting error. I found no new product defects.
 
 - **Selected Text** (`.8.33`, closed). The signed Mac check returned the selected sample without changing the document. A separate run verified refusal when Accessibility was unavailable.
 - **Finder Selection** (`.8.34`, closed). The public SDK returned 24 items and then four. The cancellation check rejected late replies, and the isolated signed app confirmed that denial persisted after relaunch.
+- **Clipboard Paste** (`.8.35`, closed). The owner accepted the [December 27 live check](clipboard-paste-live.json). The target document received the expected text in one paste after the focus deadline fix.
 - **Global Shortcuts** (`.10.4.5`, closed). The [six earlier passes](../2026-12-24-launcher-keyboard/report.md) and two signed Mac results (H13 and H17) verify eight of the nine keyboard and shortcut checks. macOS recorded the notification and suppressed the popup during screen sharing. The owner accepted delivery and waived visual capture for H16. No keyboard retry is pending.
 - **Linear Cleanup** (`.6.6`, closed as inconclusive). The [September 30 record](../2026-09-30-linear-readonly-ready-now.md) preserved the warning without its cause or the child process exit status. The [later HTTP 401](../2026-10-01-linear-readonly-cleanup-status.md) cannot establish the earlier cause. X01 stays inconclusive. Revocation remains unverified and the provider restriction stays in force under X02.
 - **VoiceOver** (H08). The Session Toast announcement stays skipped at the owner's request.
 
-## Four Remaining Items
+## Three Remaining Items
 
-- **Clipboard Paste** (`.8.35`). The signed app stopped before Paste because macOS reported missing access. The live insertion remains open.
-- **Coverage, final review and release** (`.8.4`, `.8.5`, `.7`). These share the outstanding native evidence and the coordinated source, build, Desktop, installed, notices and human review requirements in clauses 128–130. R06 remains withheld. No public release or universal compatibility claim is approved.
+1. **Coverage** (`.8.4`). Reconcile the supported behaviors, their source owners and the evidence for each.
+2. **Final Review** (`.8.5`). Check the implementation and the Desktop and installed results together. Keep any gaps explicit.
+3. **Release** (`.7`). Clauses 128–130 still require coordinated source, build, Desktop, installation, notices and human review. R06 remains withheld. No public release or universal compatibility claim is approved.
 
 ## Signed Mac Observations
 
@@ -34,21 +36,31 @@ I confirmed and corrected one reporting error. I found no new product defects.
 - **Finder.** The [fix for larger selections](../2026-12-19-raycast-finder-budget/report.md) passed cancellation, late reply and fresh read checks with four and 24 files. Its native selection header still matches the reviewed source. The [public SDK](../2026-12-19-raycast-finder-sdk/report.md) later returned 24 and then four items in one session. The original permission check returned `-1744` (consent required) before any request to Finder.
 - **Selected text and Paste.** A [separate signed run](../2026-12-20-raycast-installed-access-retry/report.md) preserved selected text and inserted the sample once. An [earlier refusal](../2026-12-20-raycast-mac-paste/report.md) occurred before Paste. The earlier December 26 ad hoc signed build refused selected text and Paste for a controlled target before any write. The test used a temporary target and left the clipboard and permissions unchanged.
 
-### Clipboard Paste Follow-Up
+### December 27 Live Paste
+
+**[Clipboard Paste passed](clipboard-paste-live.json) on the fresh signed Mac build at `3e7be110`.** All 208 outputs matched the December 26 build. Both architectures of the native components passed signature verification. The live check ran on Apple silicon with the iPad as an extended display.
+
+Seven checks found no access. The eighth confirmed access to both commands. The operator clicked **Run Check** at 9:13:32 AM (UTC+08:00), and the ninth check confirmed access again before any input.
+
+The first test document retained its contents and selection. The launcher showed **External Selected Text Matched**. The second document started empty and received exactly `TockLauncher External Paste Check Complete 李` in one paste. The test replaced the clipboard with the sample. It did not save or restore the previous contents.
+
+The launcher hid after Paste. The receiving document confirmed the insertion. Six private screenshots show both ready states and the selection result at 750 × 475 and 1512 × 949 CSS pixels at 2×. No runtime errors or failed requests were recorded. All test processes exited. Cleanup removed both documents, the test profile, the installed copy and the disposable build.
+
+### December 26 Access Checks
 
 **The [fresh signed Mac check](clipboard-paste.json) stopped before input.** After the change to the focus deadline in `c84ec4ee`, I built `ada06adc` for Apple silicon. All 208 outputs matched the previous build. The private installation matched its source, and both native architectures passed signature checks. The test app ran on the extended iPad display.
 
-The first live run reported missing access on all 14 checks. The next signed copy also reported that neither selection nor Paste had access. I stopped waiting when the operator left. Neither run reached **Run Check**, opened the sample documents, read a selection, or attempted a paste. The runner left permissions and the clipboard unchanged. A later run requires effective Accessibility access for the new copy and an operator click on **Run Check**, which replaces the clipboard contents.
+The first live run reported missing access on all 14 checks. The next signed copy also reported that neither selection nor Paste had access. I stopped waiting when the operator left. Neither run reached **Run Check**, opened the sample documents, read a selection, or attempted a paste. The runner left permissions and the clipboard unchanged.
 
 The 199 focused tests, 16 receiver tests and ten driver checks passed. They include cancellation before the next focus query and a single simulated commit to the original target. Two earlier preparation attempts stopped before launch because the private runner misread the signature format and rejected its updated filename. I fixed both checks and verified the runner rejected mismatched inputs. The runner retired its processes and removed all temporary copies, profiles and builds.
 
-The [December 20 check](../2026-12-20-raycast-installed-access-retry/report.md) inserted the sample once on `aa24c36b`. That build predates the change to the focus deadline. The current build still needs one live insertion to confirm that Paste reaches the intended document.
+The [December 20 check](../2026-12-20-raycast-installed-access-retry/report.md) inserted the sample once on `aa24c36b`. That build predates the change to the focus deadline.
 
 ### Isolated Paste Checks
 
 The [native Paste test](paste-dispatch.json) passed 62 direct cases. The public calls to `Clipboard.paste` and `Action.Paste` each matched the same 39 scenarios from that set. The test compiled the launcher's actual target validation and dispatch code for Apple silicon and Intel and ran the Apple silicon build. It simulated the Mac services, receiver and clipboard. No system input was sent.
 
-Each route accepted a normal paste, a delayed activation and a successful retry. In ten cases per route, the target or permission changed or the command was canceled after the sample reached the simulated clipboard. The launcher stopped before sending the paste and reported failure. **A failed paste can still replace the clipboard.** In both simulated input exceptions the dispatcher attempted key release. All 78 worker groups stopped and their test directories were removed. The signed app still needs one attended insertion.
+Each route accepted a normal paste, a delayed activation and a successful retry. In ten cases per route, the target or permission changed or the command was canceled after the sample reached the simulated clipboard. The launcher stopped before sending the paste and reported failure. **A failed paste can still replace the clipboard.** In both simulated input exceptions the dispatcher attempted key release. All 78 worker groups stopped and their test directories were removed.
 
 ### Finder Permission Follow-Up
 
@@ -74,7 +86,7 @@ The [overnight record](overnight.json) covers isolated launcher code. The timers
 - **Shortcuts.** The repeat completed 400 minutes. All 16 checkpoints matched the accelerated run, including the first nine reached before the earlier interruption. Five late failures were ignored. Six focus checks returned to **Cancel**. The test ended with search focused, one valid submission and no history writes.
 - **Paste.** The 495-minute run passed 14 checkpoints. It rejected 118 stale requests, denied all 811 attempts to reuse callbacks and released all 100 prepared items and 100 target handles. Quit waited for the last pending preparation.
 - **Concurrent Copy and Paste.** All 720 combinations matched the expected outcome across 60 event orders, four ways to revoke a request and three preparation outcomes. In 160 cases Paste stopped after activation began. All 960 acquired items and 720 target handles were released.
-- **Permission checks.** Of 25 simulated scenarios, 13 stopped before the prompt and seven stopped at or after it. Five reached the point where the test could proceed. Highlighting the app without granting access left the check blocked. One live insertion on the current signed build remains open.
+- **Permission checks.** Of 25 simulated scenarios, 13 stopped before the prompt and seven stopped at or after it. Five reached the point where the test could proceed. Highlighting the app without granting access left the check blocked.
 
 ## Mac Build and Installation
 

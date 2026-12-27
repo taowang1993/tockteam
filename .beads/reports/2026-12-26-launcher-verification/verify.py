@@ -498,6 +498,51 @@ def check_paste():
     assert run["choice"] == "Blocked" and run["decisionAt"] is None
 
 
+def check_live_paste(run):
+    blocked = json.loads((HERE / "clipboard-paste.json").read_bytes())
+    assert run["source"] == "3e7be1109bb7040f42637a7826a2d7b773be2e7f"
+    assert run["focusedSource"] == blocked["source"]
+    assert not git("diff", "--name-only", blocked["source"], run["source"], "--", ".", ":(exclude).beads/reports")
+    for key in ("sourceFile", "after", "adHoc", "archive", "bundle", "matchedOutputs", "clipboardBridge",
+                "signatures", "tested", "extended", "homePreserved", "mockKeychain", "clipboardReadByDriver",
+                "driverPermissionChanges", "privateRootsRemoved", "processesStopped", "buildRemoved", "issues"):
+        assert run[key] == blocked[key], key
+    assert run["releaseApproved"] is False and run["passed"] is True
+    assert run["choice"] == "Run Check" and run["pasteAttempts"] == 1
+    checks = run["access"]
+    assert len(checks) == 9 and [r["stage"] for r in checks] == ["before"] * 8 + ["after"]
+    assert all(not r["selection"] and not r["paste"] for r in checks[:-2])
+    assert all(r["selection"] and r["paste"] for r in checks[-2:])
+    times = [r["at"] for r in checks]
+    assert blocked["ended"] < times[0] and times == sorted(set(times))
+    assert times[-2] <= run["readyAt"] < run["decisionAt"] <= times[-1]
+
+    read, paste = run["steps"]
+    assert times[-1] < read["invoked"] < read["completed"] < paste["invoked"] < paste["completed"] <= run["ended"]
+    for step, kind, status in ((read, "selection", "External Selected Text Matched"),
+                               (paste, "paste", "External Paste Succeeded")):
+        assert step["kind"] == kind and step["status"] == status
+        assert all(step[k] is True for k in ("matched", "actionAttempted", "retired", "stableForeground", "receiverArmed"))
+        assert step["received"] == dict(phase=kind, fieldMatches=True, selectionMatches=kind == "selection")
+
+    captures = run["captures"]
+    assert len(captures) == 6
+    for suffix, size in (("", [1500, 950]), ("-desktop", [3024, 1898])):
+        for state, label in (("selection-ready", "External Selection Ready"), ("selection-result", read["status"]),
+                             ("paste-ready", "External Paste Ready")):
+            image = captures[state + suffix]
+            assert image["size"] == size and image["visible"] == label
+            assert len(bytes.fromhex(image["sha256"])) == 32
+        assert captures["paste-ready" + suffix]["sha256"] == captures["selection-ready" + suffix]["sha256"]
+        assert captures["selection-result" + suffix]["sha256"] != captures["selection-ready" + suffix]["sha256"]
+
+    previous = json.loads((HERE / "selection-decisions.json").read_bytes())
+    issue = "tockteam-qwzg.8.35"
+    assert set(run["closed"]) == {issue} and run["closed"][issue]["closedAt"] > run["ended"]
+    assert run["remaining"] == [k for k in previous["remaining"] if k != issue]
+    assert run["parentRecords"] == previous["parentRecords"]
+
+
 def check_paste_dispatch():
     payload = (HERE / "paste-dispatch.json").read_bytes()
     assert digest(payload) == "fb32f024e53cc7fddfdc95d1342463ef7acdfbc4eb4239a8d3c497e161058885"
@@ -618,6 +663,9 @@ def main():
     grant = check_finder_grant()
     check_finder_denial(grant)
     check_paste()
+    live = (HERE / "clipboard-paste-live.json").read_bytes()
+    assert digest(live) == "3ed4550dd2125060e607505d178c77f5dd625a596b7bf50f1cfd8f4b1362afbd"
+    check_live_paste(json.loads(live))
     check_paste_dispatch()
     overnight = (HERE / "overnight.json").read_bytes()
     assert digest(overnight) == "6da3723fda005e4bf6bad05cb99c2536685819d815257a47215bf65f1863234d"
@@ -627,8 +675,8 @@ def main():
     print("Verified the separate Finder grant, denial, relaunch and SDK replay records.")
     print("Verified 72 observation statuses, 27 installed rows, 510 references and saved results.")
     print("Compared 15 earlier command records and 150 packaged files. Seven files changed.")
-    print("Verified the signed Clipboard Paste record and cleanup.")
-    print("Verified four closures and four remaining items. H16 waived, X01 inconclusive, H08 skipped.")
+    print("Verified the blocked and successful signed Clipboard Paste runs and cleanup.")
+    print("Verified five closures and three remaining items. H16 waived, X01 inconclusive, H08 skipped.")
     print("This replays records only. Native input, CI and live permissions were not exercised.")
 
 
