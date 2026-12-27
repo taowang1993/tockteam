@@ -630,6 +630,90 @@ def check_mac_examples(earlier, later):
          .decode().splitlines() == ["scripts/user-raycast-applications-build.mjs"], "Image owners changed")
 
 
+def command_phases(k, case, mode, mac, later):
+    """Record the furthest observed step, including refusals before a view could render."""
+    r = case["results"]
+    if case["namespace"] == "bundled":
+        directory, title, action = {
+            "C01": ("trusted-raycast-can-i-use", "Node.textContent", "Open in Browser"),
+            "C02": ("trusted-raycast", "Auto-Detect -> French", "Add Language Set"),
+            "C03": ("trusted-raycast-kaomoji", "Upside Down Lenny", "Copy"),
+        }[k]
+        child = directory + "/child.mjs"
+        name = case["command"].split("/")[0]
+        need(case["digest"] == mac["matched"][directory + "/artifact.tar"] == later["vendor"][name]
+             and r["childDigest"] == mac["matched"][child] == later["otherOutputs"]["dist/" + child]
+             and "warm" in r["observations"], k)
+        return dict(boot="worker-observed", render=title, action=action, effect=r["verified"])
+
+    if k in ("C04", "C05", "C06", "C07"):
+        action = r["action"]
+        need(mode == "view" and r["projection"] and len(r["images"]) == 2, k)
+        if k == "C06":
+            need(action["original"] == 1 and action["updated"] == 2 and action["projection"] == r["projection"], k)
+            effect = "Fixture list refreshed"
+        else:
+            effect = action["response"]
+            need("unavailable" in effect, k)
+        if k == "C05":
+            need(r["controls"] == [dict(kind="network", method="undici.dispatch", fixture=True)] * 4, k)
+        return dict(boot="worker-observed", render=r["projection"], action=action["label"], effect=effect)
+
+    frames = r["childFrames"]
+    need(r["request"] in frames and "unavailable" in r["refusal"], k)
+    if k in ("C12", "C13", "C14"):
+        need(frames == ["oauth-credentials", "error"], k)
+        return dict(boot="credential-request", render="stopped-before-ready",
+                    action=r["request"], effect=r["refusal"])
+    need(frames[0] == "ready" and "outcome" in frames, k)
+    if mode == "menu-bar":
+        need(r["menuClosed"] and ((k == "C08" and r["starts"] == 1)
+             or (k == "C15" and r["savedColorMatch"])), k)
+        effect = "One start request for fixture-service. " if k == "C08" else "Requested #3B82F6. "
+        return dict(boot="ready", render="menu-projection", action="Start" if k == "C08" else "Copy",
+                    effect=effect + r["refusal"])
+    need(mode == "no-view" and k in ("C09", "C10", "C11"), k)
+    return dict(boot="ready", render=mode, action=r["request"], effect=r["refusal"])
+
+
+def command_matrix(mac, history, builds, files):
+    raw = pinned(history["path"], history["commit"])
+    need(digest(raw) == history["sha256"], "Original command observations")
+    earlier = json.loads(raw)
+    admitted = builds["admissionReceipt"]["results"]
+    need([x["folder"] for x in admitted if not x["success"]] == ["linear"], "Reviewed builds")
+    selected = {(x["folder"] + "/" + c["command"], x["digest"]): c["mode"]
+                for x in admitted if x["success"] for c in x["selectedCommands"]}
+    need(len(selected) == 12 and len({sha for _, sha in selected}) == 9, "Reviewed commands")
+    need(len(earlier) == len(mac["checks"]) == 15, "Command matrix")
+    matrix = {}
+    for i, old in enumerate(earlier, 1):
+        k = f"C{i:02}"
+        case = mac["checks"][k]
+        need(all(old[p] == case[p] for p in ("namespace", "command"))
+             and old["digest"] == case.get("previousDigest", case["digest"])
+             and all(old["initial"][p] for p in ("boot", "render", "action", "effect")), k)
+        mode = "view"
+        if case["namespace"] == "reviewed":
+            mode = selected.pop((case["command"], case["digest"]), None)
+            need(mode is not None, k)
+        entry = dict(scene=old["scene"], phases=command_phases(k, case, mode, mac, files))
+        if mode == "view" and entry["phases"]["boot"] == "worker-observed":
+            r = case["results"]
+            entry["capture"] = [r["image"]] if "image" in r else r["images"]
+            for image in entry["capture"]:
+                screen, = (s for s in mac["screens"] if s["file"] == image)
+                path = ".beads/reports/2026-12-24-launcher-desktop/" + image
+                need(screen["scene"] == entry["scene"] and digest(pinned(path)) == screen["sha256"], k)
+        matrix[k] = entry
+    scenes = Counter(r["scene"] for r in matrix.values())
+    need(not selected and scenes == {"bundled": 3, "views": 4, "guards": 7, "color": 1}, "Command scenes")
+    sessions = [s for key in scenes for s in mac["groups"][key]["sessions"]]
+    need(len(sessions) == 5 and all(s["mockKeychain"] and s["remaining"] == 0 for s in sessions),
+         "Isolated command sessions")
+    return matrix
+
+
 def observations(load=pinned):
     """Match each original question to the measured scope and the separate owner decision."""
     sources = {}
@@ -644,7 +728,8 @@ def observations(load=pinned):
     sources["inventory"] = original["file"]
     inventory = load(original["file"])
     need(digest(inventory) == original["sha256"], "Original observation list")
-    planned = {r["id"]: r for r in json.loads(inventory)["checks"]}
+    baseline = json.loads(inventory)
+    planned = {r["id"]: r for r in baseline["checks"]}
     rows = {r["id"]: r for r in base["checks"]}
     need(len(planned) == len(rows) == len(base["checks"]) == 72 and planned.keys() == rows.keys(),
          "Observation identifiers")
@@ -730,6 +815,9 @@ def observations(load=pinned):
     need(mac["inventoryDigest"] == digest(inventory) and mac["signature"] == "ad hoc"
          and len(mac["installations"]) == 8 and all(x["removed"] and x["success"] and not x["remaining"]
          for x in mac["installations"]), "Installed command sessions")
+    history = baseline["historicalInputs"]["controlledCommands"]
+    builds = report("reviewedBuilds", "2026-10-29-raycast-reviewed-builds.json")
+    matrix = command_matrix(mac, history, builds, later["files"])
     for k, case in mac["checks"].items():
         row = rows[k]
         need(all(planned[k][key] == case[key] == row[key] for key in ("namespace", "command")), k)
@@ -742,7 +830,7 @@ def observations(load=pinned):
             need(checks["packages"][case["command"].split("/")[0]]["digest"] == expected, k)
         need(case["digest"] == expected, k)
         add(k, "controlled-command", "commands", mac["source"], namespace=case["namespace"],
-            command=case["command"], digest=expected)
+            command=case["command"], digest=expected, **matrix[k])
 
     sources["hosted"] = "scripts/ueli/installed-evidence-catalog.json"
     hosted = json.loads(load(sources["hosted"]))["rows"]
@@ -780,7 +868,7 @@ def observations(load=pinned):
     add("R05", "source-map", "verification", SOURCE)
     add("R06", "decision", "decisions")
     need(result.keys() == planned.keys() and not final["releaseApproved"], "Final inventory")
-    return dict(snapshot=SNAPSHOT, records=sources, checks={k: result[k] for k in planned})
+    return dict(snapshot=SNAPSHOT, commandBaseline=history, records=sources, checks={k: result[k] for k in planned})
 
 
 if __name__ == "__main__":

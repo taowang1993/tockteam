@@ -95,11 +95,20 @@ The [observation ledger](observations.json) links all 72 [original questions](..
 | --- | ---: | --- |
 | Keyboard and speech | 15 | Physical input and operator reports. The spoken menu label was “Mac Menu”. H17 recorded Esc in the dialog after focus left Cancel. |
 | Automated Mac checks | 5 | Three live 64-item restores, two application checks and two installed artwork checks. |
-| Controlled commands | 15 | Eight signed Mac installations at `6a8fcf1d`, including expected refusals. C02 used the corrected `5445d02e` package. C05 and C11 used `2181b951`. |
+| Controlled commands | 15 | Five sessions across four signed Mac test installations at `6a8fcf1d`. The other four installations tested separate features. |
 | Hosted installations | 27 | 12 macOS, seven Windows and eight Linux checks at `a365f6bd`. |
 | Review evidence | 5 | R01–R05 cover separate source, build, Desktop, notice and inventory records. No single release revision was approved. |
 
 Five outcomes remain distinct. H08 stays skipped. macOS recorded **Command Could Not Run** in notification history and suppressed the popup during screen sharing. The owner waived the visual check for H16. X01 closed as inconclusive, X02 retains the Linear restriction and R06 withholds approval. None of these decisions requires repeating a keyboard check.
+
+### Command Matrix
+
+Clauses 126 and 127 have evidence for the [December 24 build](../2026-12-24-launcher-desktop/report.md). In [observations.json](observations.json), C01–C15 record startup, rendering, action and effect separately. I checked the three bundled commands and all 12 selected commands from the nine [admitted builds](../2026-10-29-raycast-reviewed-builds.json). The set excludes Linear.
+
+- **Seven views.** I checked 16 [captures](../2026-12-24-launcher-desktop/review.html) against the recorded text and file digests. Bundled Translate (C02) restored French and returned two rows for the fixed sample using `5445d02e`. The reviewed C05 and C11 used `2181b951`. Reload in C06 refreshed the sample list.
+- **Eight other commands.** Two produced menu data, three ran without a view and three stopped at credential lookup before becoming ready. I matched 12 refused requests to their replies. The results cover the intended guard behavior. External services and user data stayed outside the test.
+
+The three bundled archives and their three worker files still match the December 26 installation. Seven of 150 installed files changed, including the launcher and main process. The measured command outcomes remain tied to December 24.
 
 ### Outstanding Evidence
 
