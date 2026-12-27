@@ -13,6 +13,7 @@ type Listener = (...args: any[]) => void
 type Events = { on: (event: string, listener: Listener) => unknown; removeListener: (event: string, listener: Listener) => unknown }
 export type UserRaycastAlertWindow = Events & {
   isDestroyed: () => boolean; isVisible: () => boolean; destroy: () => void; show: () => void; showInactive: () => void; focus: () => void;
+  getContentSize: () => number[]; setContentSize: (width: number, height: number) => void;
   loadURL: (url: string) => Promise<unknown>; removeMenu: () => void;
   webContents: Events & { isDestroyed: () => boolean; mainFrame: unknown; getURL: () => string;
     setWindowOpenHandler: (handler: () => { action: 'deny' }) => void; session: Parameters<typeof applyLauncherSessionPolicy>[0] }
@@ -124,7 +125,16 @@ export function createUserRaycastDesktopAlerts(options: {
           // The initial about:blank frame may be replaced by the data document.
           shown = true
           if (inactive) window.showInactive()
-          else { window.show(); window.focus() }
+          else {
+            window.show()
+            // AppKit can shrink a frameless window when it becomes a sheet.
+            // Measure after attachment and reuse the work-area limit, never a fixed title bar offset.
+            if (captured.parent && current() && !window.isDestroyed()) {
+              const [actualWidth, actualHeight] = window.getContentSize()
+              if (actualWidth !== width || actualHeight !== height) window.setContentSize(width, height)
+            }
+            if (!window.isDestroyed() && current()) window.focus()
+          }
           if (!window.isVisible() || !current()) throw Error('Confirmation could not be shown')
         }).catch(error => result.reject(error))
       } }

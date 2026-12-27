@@ -44,12 +44,18 @@ class FakeWindow extends EventEmitter {
   showCalls = 0
   inactiveShowCalls = 0
   focusCalls = 0
+  sheetInset = 0
+  sizeChanges: number[][] = []
   removedMenu = false
   constructor(options: Record<string, unknown>) { super(); this.options = options }
   isDestroyed() { return this.dead }
   isVisible() { return this.visible }
   loadURL(url: string) { this.url = url; this.loadCalls.push(url); this.webContents.url = url; this.webContents.mainFrame = { url }; return this.load.promise }
   show() { this.visible = true; this.showCalls++ }
+  getContentSize() {
+    return this.sizeChanges.at(-1) ?? [Number(this.options.width), Number(this.options.height) - (this.visible ? this.sheetInset : 0)]
+  }
+  setContentSize(width: number, height: number) { this.sizeChanges.push([width, height]) }
   showInactive() { this.visible = true; this.inactiveShowCalls++ }
   focus() { this.focusCalls++ }
   removeMenu() { this.removedMenu = true }
@@ -71,7 +77,7 @@ const request: UserRaycastAlertRequest & { origin: UserRaycastAlertOrigin } = {
 }
 const theme = () => ({ mode: 'dark' as const, skinId: null, revision: 2 })
 
-function fixture(watchFailure = false, selectedTheme: () => LauncherThemeProjection = theme) {
+function fixture(watchFailure = false, selectedTheme: () => LauncherThemeProjection = theme, area = { width: 1000, height: 700 }) {
   const windows: FakeWindow[] = []
   const launcherParent = new FakeWindow({ role: 'launcher' })
   const owners: Array<{ owner: unknown; menu: boolean }> = []
@@ -85,7 +91,7 @@ function fixture(watchFailure = false, selectedTheme: () => LauncherThemeProject
       return {
         ...(!menu ? { parent: launcherParent as unknown as NonNullable<UserRaycastAlertDesktopOwner['parent']> } : {}),
         current: () => true,
-        workArea: { x: -120, y: 40, width: 1000, height: 700 },
+        workArea: { x: -120, y: 40, ...area },
         retain: () => { retained++; let done = false; return () => { if (!done) { released++; done = true } } },
         watch: (invalidate: () => void) => { if (watchFailure) throw Error('Owner observation failed'); watched.push(invalidate); return () => {} },
       } as UserRaycastAlertDesktopOwner
@@ -107,6 +113,24 @@ function answer(window: FakeWindow, value: unknown, frame = window.webContents.m
   window.webContents.emit('ipc-message', { senderFrame: frame }, channel, value)
   delete window.webContents.reportedURL
 }
+
+test('a parented confirmation preserves its display-bounded content size when attached as a sheet', async () => {
+  for (const [width, height, inset] of [[520, 420, 32], [390, 365, 32], [520, 420, 0]] as const) {
+    const f = fixture(false, theme, { width, height })
+    const handle = await presentation(f), window = f.windows[0]!
+    try {
+      window.sheetInset = inset
+      assert.deepEqual(window.getContentSize(), [width, height])
+      await loaded(window)
+      assert.equal(window.visible, true)
+      assert.deepEqual(window.getContentSize(), [width, height])
+      assert.deepEqual(window.sizeChanges, inset ? [[width, height]] : [])
+      assert.equal(window.focusCalls, 1)
+      answer(window, { confirmed: false, remember: false })
+      assert.deepEqual(await handle.result, { confirmed: false, remember: false })
+    } finally { await handle.close() }
+  }
+})
 
 test('an owned inactive confirmation keeps its choice and cleanup while staying nonfocusable', async () => {
   const f = fixture()
