@@ -177,16 +177,27 @@ At `62b7f3b3`, the [Desktop smoke test](../../../scripts/launcher-electron-smoke
 
 The [installed Mac run](../2026-12-26-launcher-verification/followup.json) used a disposable, ad hoc signed copy on Apple silicon. **Base64 Conversion Tool** opened and closed. Launching again toggled the window and left one app process. Reinstall preserved the 0.6 search setting. A deliberate validation failure restored the prior archive. The [installed report checker](../../../scripts/check-installed-report.mjs) passed for that revision. Both process inventories ended with zero leftovers, and the test folders were removed.
 
+### Hosted Installations for Clause 129
+
+I matched the three [installation reports](../../../scripts/ueli/evidence/) to their extracted files, the saved [workflow results](https://github.com/taowang1993/tockteam/actions/runs/51842762906) and the six files imported at `b9c44d99`. The workflow tested `a365f6bd` in three jobs. I compared ZIP hashes using saved download receipts. Only the extracted reports were available for a fresh byte comparison. The offline catalog check validated **all 27 records** against the reviewed checkout.
+
+- **macOS arm64** used an ad hoc signature. Launch Services delivered the toggle to one running app.
+- **Windows x64** used a portable archive. Control Panel was unavailable. The test observed the confirmation requirement without requesting elevation.
+- **Linux x64** tested both a Debian package and an AppImage. Only the Debian installation tested reinstall and rollback. The test reinstalled the [previous package](https://github.com/taowang1993/tockteam/actions/runs/51794059683) after a deliberate failure. The prior and recovered copies matched on their `app.asar` hash, architecture, version and setting.
+
+All three reports recorded process shutdown and removal of their temporary installations. The [workflow](../../../.github/workflows/tocklauncher-installed.yml) kept Windows and Linux staging folders for artifact collection. The Mac removed its staging folder. The Windows and Linux reports exclude trusted Raycast command execution.
+
 ### Outstanding Evidence
 
 Three tasks remain open. Coverage (`.8.4`) has its source reconciliation and the scoped A04 and A05 results. The [December 23 review](../2026-12-23-launcher-acceptance/report.md) keeps it open for shared clause 130, including final licensing and human review. Final review (`.8.5`) still needs the combined implementation, native, installed and cleanup evidence. Release (`.7`) requires a coordinated decision on clauses 128–130. The three tasks share evidence requirements.
 
 ## Confirmed Findings
 
-**Two reporting errors corrected. No product defects confirmed.**
+**Three findings. Two reporting errors corrected. The installed report checker still has one gap.**
 
 1. **Medium · Runtime files omitted from the build comparison.** The earlier [build section](#build-and-staging-evidence-for-clause-128) treated all 17 differences outside the direct installation check as absent from the package. This understated the scope of the build differences. I traced 15 of them to runtime staging and verified the corrected split in [builds.json](builds.json).
-2. **Low · Duplicate decision links.** The initial [coverage ledger](coverage.json) counted the same Linear closure twice in each of clauses 105, 106 and 108 because the original catalog also listed the owner as a related issue. I preserved the original ownership fields and verified 28 distinct links across 22 clauses. The number of closed items stayed the same.
+2. **Medium · Incorrect reinstall values pass the standalone checker.** [`inspectSettings`](../../../scripts/check-installed-report.mjs#L77-L82) checks that the value exists. In memory I changed only the restored value from 0.6 to 0.5. The standalone checker accepted the change on all three platforms and rejected a missing value. This could hide lost settings during report review. All three original reports restore 0.6. The [live test](../../../scripts/launcher-installed-smoke.mjs#L622-L640) compares the actual value with the expected one, and the [December 26 verifier](../2026-12-26-launcher-verification/verify.py#L88-L96) rejected all three changes. The standalone checker should also compare the value with the saved setting.
+3. **Low · Duplicate decision links.** The initial [coverage ledger](coverage.json) counted the same Linear closure twice in each of clauses 105, 106 and 108 because the original catalog also listed the owner as a related issue. I preserved the original ownership fields and verified 28 distinct links across 22 clauses. The number of closed items stayed the same.
 
 ## Verification
 
