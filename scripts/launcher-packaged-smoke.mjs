@@ -1134,8 +1134,9 @@ export async function inspectPackage(outputDir, target, options = {}) {
   assert.equal(packageJson.build?.asar, true)
   assert.equal(packageJson.build?.linux?.executableName, contract.identity.executableName)
   assert.equal(packedManifest.build, undefined)
-  const noticeText = await readAsarText(asarPath, asar, 'THIRD_PARTY_NOTICES.md')
-  const archiveInventory = await assertArchiveInventory(files, asar, noticeText, asarPath)
+  const notices = await readAsarBuffer(asarPath, asar, 'THIRD_PARTY_NOTICES.md')
+  assert.ok(notices.equals(await readFile(join(root, 'THIRD_PARTY_NOTICES.md'))), 'ASAR third-party notices differ from source')
+  const archiveInventory = await assertArchiveInventory(files, asar, notices.toString('utf8'), asarPath)
   const extraResources = await inspectExtraResources(asarPath)
   if (target.key === 'mac') {
     const appRoot = dirname(dirname(dirname(asarPath)))

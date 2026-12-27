@@ -33,13 +33,13 @@ const unpackedRuntimeDirs = [
 const unpackedRuntimeFiles = ['artifact.tar', 'build.json', 'child.mjs', 'resolution.mjs'] as const
 
 type PackagedFixture = Readonly<{ outputDir: string; executable: string }>
-type AssetMutation = (assetDirectory: string) => Promise<void>
+type PackageMutation = (assetDirectory: string, sourceDir: string) => Promise<void>
 type StaticInspection = Readonly<{
   assetCount: number
   node: Readonly<{ executed: boolean; version?: string; architecture?: string }>
 }>
 
-async function withPackagedFixture<T>(mutateAssets: AssetMutation | undefined, inspect: (fixture: PackagedFixture) => Promise<T>): Promise<T> {
+async function withPackagedFixture<T>(mutatePackage: PackageMutation | undefined, inspect: (fixture: PackagedFixture) => Promise<T>): Promise<T> {
   const temporaryRoot = await mkdtemp(join(tmpdir(), 'tockteam-packaged-brand-'))
 
   try {
@@ -96,7 +96,7 @@ async function withPackagedFixture<T>(mutateAssets: AssetMutation | undefined, i
     const assetDirectory = join(sourceDir, 'dist/launcher-assets')
     const launcherAssetCount = (await readdir(assetDirectory)).length
     assert.equal(launcherAssetCount, 66, 'fixture must contain the 65 contract assets and first-party brand asset')
-    await mutateAssets?.(assetDirectory)
+    await mutatePackage?.(assetDirectory, sourceDir)
 
     await mkdir(join(resources, 'dsh-runtime'), { recursive: true })
     await mkdir(join(resources, 'node-runtime', 'bin'), { recursive: true })
@@ -138,11 +138,23 @@ test('packaged Mac verifier accepts all first-party launcher assets without exec
   })
 })
 
+test('packaged verifier rejects missing Google Translate credit even when all launcher notices remain', async () => {
+  await withPackagedFixture(async (_assetDirectory, sourceDir) => {
+    const path = join(sourceDir, 'THIRD_PARTY_NOTICES.md')
+    const notices = await readFile(path, 'utf8')
+    const missingCredit = notices.replace('Copyright (c) 2020 TRACTION\n', '')
+    assert.notEqual(missingCredit, notices)
+    await writeFile(path, missingCredit)
+  }, async fixture => {
+    await assert.rejects(inspectFixture(fixture), /ASAR third-party notices differ from source/u)
+  })
+})
+
 const logoPath = 'tockteam-logo.svg'
 
 const invalidAssetCases: ReadonlyArray<Readonly<{
   name: string
-  mutate: AssetMutation
+  mutate: PackageMutation
   expectedFailure: RegExp
 }>> = [
   {
