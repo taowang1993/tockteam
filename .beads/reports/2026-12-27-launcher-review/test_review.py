@@ -1,0 +1,69 @@
+"""Run offline with python3 -IB path/to/test_review.py."""
+import json
+from pathlib import Path
+import runpy
+import unittest
+from unittest.mock import patch
+
+HERE = Path(__file__).resolve().parent
+review = runpy.run_path(str(HERE / "verify.py"))
+coverage = review["coverage"]
+content = review["content"]
+
+
+class Review(unittest.TestCase):
+    def test_record(self):
+        saved = json.loads((HERE / "coverage.json").read_bytes())
+        self.assertEqual(coverage(), saved)
+        self.assertEqual((saved["clauses"], saved["groups"]), (131, 37))
+        self.assertEqual((saved["files"], saved["citations"], len(saved["changes"])), (798, 510, 5))
+        self.assertEqual(sum(r["records"] for r in saved["installs"].values()), 27)
+        self.assertEqual(sum(r["packages"] for r in saved["installs"].values()), 7)
+        self.assertIs(saved["documentationAccepted"], True)
+        self.assertIs(saved["releaseApproved"], False)
+        self.assertEqual(saved["nativeGaps"], [81, 110, 111])
+
+    def reject(self, overrides, message):
+        def patched(name, *args):
+            if not args and name in overrides:
+                return overrides[name]
+            return content(name, *args)
+
+        with patch.dict(coverage.__globals__, content=patched):
+            with self.assertRaisesRegex(ValueError, message):
+                coverage()
+
+    def test_documentation_bound_to_reviewed_bytes(self):
+        for path in (review["LIMITS"], review["CREDITS"]):
+            with self.subTest(path=path):
+                self.reject({path: content(path) + b" changed"}, "documentation decision")
+
+    def test_inconsistent_installation_evidence(self):
+        path = "scripts/ueli/evidence/installed-linux.json"
+        catalog = review["CATALOG"]
+        for case in ("revision", "notice", "missing", "digest", "cleanup"):
+            with self.subTest(case=case):
+                report = json.loads(content(path))
+                deb = report["installed"]["deb"]
+                if case == "revision":
+                    report["sourceCommit"] = review["EVIDENCE"]
+                elif case == "notice":
+                    deb["package"]["noticesVerified"] = False
+                elif case == "missing":
+                    del deb["reinstall"]["package"]["noticesVerified"]
+                elif case == "cleanup":
+                    report["cleanup"]["temporaryInstallRemoved"] = False
+
+                rows = json.loads(content(catalog))
+                data = json.dumps(report).encode() + b"\n"
+                # Keep every other digest consistent so the intended check must fail.
+                for row in rows["rows"]:
+                    if row["platform"] == "Linux" and case != "digest":
+                        row["evidence"]["reportSha256"] = review["digest"](data)
+                msg = {"revision": "^Linux$", "notice": "Linux notices", "missing": "Linux notices",
+                       "digest": "Linux report digest", "cleanup": "Linux cleanup"}[case]
+                self.reject({path: data, catalog: json.dumps(rows).encode()}, msg)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

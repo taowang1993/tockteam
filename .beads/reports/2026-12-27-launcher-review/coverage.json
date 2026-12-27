@@ -1,0 +1,41 @@
+{
+  "limitsSha256": "f78516459f2b3c7d9a3ff0f884a9f2a688cabbb100ebda09496a28a2f9ef4629",
+  "creditsSha256": "f41e0f687f470eec2a3537ba1883a9f0f19429b3eae3db512d2cae494c0ab1ea",
+  "documentationAccepted": true,
+  "releaseApproved": false,
+  "nativeGaps": [
+    81,
+    110,
+    111
+  ],
+  "source": "c206941fdf481b843c26a7c75fa34365f4b3a40f",
+  "evidence": "08fb7903596b2e337343498bb1cb5270aacdcd8a",
+  "clauses": 131,
+  "groups": 37,
+  "files": 798,
+  "citations": 510,
+  "changes": {
+    "THIRD_PARTY_NOTICES.md": "402ef26d05d8d02bb468e4f0ea8fa4ec904c25be",
+    "scripts/check-installed-report.mjs": "84b7ed60df942e20520fa7f63792565ab9055bd6",
+    "scripts/launcher-packaged-smoke.mjs": "ebc3cad4b5dd5dab4bfc9cbba00a49ef6c953c4a",
+    "tests/launcher-installed.test.ts": "803a36a1fe67da0d0bb8976e6a69f719971e4503",
+    "tests/launcher-packaged-brand.test.ts": "47b1477834deca55a95bc13295c0689074c30860"
+  },
+  "installs": {
+    "macOS": {
+      "records": 12,
+      "packages": 2,
+      "report": "8fd96f740e79ce6c2a21f70be781f0ca278b87452e156b222c1426bc7c95e4a6"
+    },
+    "Windows": {
+      "records": 7,
+      "packages": 2,
+      "report": "92c712ecde3d1d90f36f7aaaad1d62c30763ec99365bcb41735e240ebfbb0806"
+    },
+    "Linux": {
+      "records": 8,
+      "packages": 3,
+      "report": "0ec338bdaffa17ce2b8d473bd17b42f12acf91516a14d90463a508fba606e5e3"
+    }
+  }
+}
