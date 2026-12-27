@@ -9,6 +9,7 @@ import { LauncherPersistenceRepository } from '../../../src/launcher-persistence
 import { createLauncherCommandShortcutStore } from '../../../src/launcher-command-shortcut-store.ts'
 import { createLauncherCommandShortcutRegistrations } from '../../../src/launcher-command-shortcut-registrations.ts'
 import { createLauncherCommandSettingsRetirement } from '../../../src/launcher-command-settings-retirement.ts'
+import { resolveLauncherShortcut } from '../../../src/launcher-window-controller.ts'
 import { UserRaycastInstallCatalog } from '../../../src/user-raycast-catalog.ts'
 import { createUserRaycastLauncherSearch } from '../../../src/user-raycast-launcher-search.ts'
 
@@ -18,6 +19,7 @@ const id = binding => 'user-raycast:' + binding.installationId + ':' + binding.c
 const always = () => true
 const choices = bindings => ({
   favorites: [...bindings.map(id), 'other:favorite'],
+  'general.hotkey': 'Control+Shift+F9',
   'general.hotkey.enabled': false,
   'searchEngine.excludedItems': [...bindings.map(id), 'other:hidden'],
   'searchEngine.commandAliases': bindings.map(({ installationId, command, accelerator }) =>
@@ -76,6 +78,8 @@ async function phase({ root, step, bindings = [], digest, stale }) {
     return (await catalog.prepare(dir, 'run')).digest
   }
   async function check(expected) {
+    // A saved compatibility value must survive independently of the fixed Mac accelerator.
+    assert.equal(resolveLauncherShortcut('darwin'), 'Option+Space')
     const settings = { ...choices(bindings), [key]: bindings }
     for (const [k, value] of Object.entries(settings)) assert.deepEqual(repo.getSetting(k), value, k)
     await search.loadIndexedItems()
