@@ -532,7 +532,60 @@ def supplement():
     need(len(all_refs) == 377 and len({p["sha256"] for p in all_refs}) == 369, "Receipt overlap")
     need(sum(p["git"] for p in all_refs) == 298, "Tracked evidence")
     need(sum(len(item["clauses"]) for item in result.values()) == 917, "Clause links")
+    check_provider_limits(lambda name: json.loads(pinned(pool[name]["receipt"]["path"], roster)))
     return dict(roster=roster, releaseApproved=False, records=result)
+
+
+def check_provider_limits(receipt):
+    """Keep synthetic authorization and removal distinct from provider confirmation."""
+    flow = receipt("signed-current-oauth-state-verifier-and-token-exchange")
+    need(flow["scope"]["localhostOnly"] and flow["scope"]["syntheticCredentials"]
+         and [r["status"] for r in flow["tokenExchanges"]] == [400, 200]
+         and flow["cleanup"]["callbackListenerReleased"] and flow["cleanup"]["tokenListenerReleased"],
+         "Local callback and exchange")
+    recovery = receipt("signed-oauth-owner-cancel-cold-recovery-and-removal")
+    local = recovery["observations"]
+    need(recovery["scope"]["syntheticProviderOnly"] and not recovery["scope"]["nativeProviderRevocation"]
+         and local["restore"]["renderedMarker"] == "Cold Credential Read Matched"
+         and local["cleanup"]["credentialStoreEmpty"] and local["cancellation"]["callbackListenerClosed"]
+         and local["uninstall"]["noProviderRevocationRequested"], "Local removal")
+    installed = receipt("installed-oauth-refusals-and-per-extension-uninstall")
+    need(all(installed["operations"][k] == "refused" for k in ("getTokens", "setTokens", "removeTokens"))
+         and all(installed["beforeRemoval"].values()) and installed["afterRemoval"]["primaryCredentialFileAbsent"]
+         and installed["afterRemoval"]["siblingCredentialFileUnchanged"]
+         and installed["afterRemoval"]["siblingColdReadMatched"], "Installed refusal")
+
+    warnings = receipt("signed-current-oauth-cleanup-warning-diagnostics")
+    cases = {r["scenario"]: r for r in warnings["results"]}
+    need(warnings["scope"]["syntheticProviderOnly"] and not warnings["scope"]["realProviderRevocationVerified"]
+         and len(cases) == len(warnings["results"]) == warnings["cleanup"]["originalWorkersRetired"] == 15
+         and all(r["warningCount"] == 1 and r["noPrivateDiagnosticInView"] for r in cases.values())
+         and cases["mixed-unauthorized"]["counts"] == dict(attempted=2, confirmed=1, failed=1)
+         and cases["all-unauthorized"]["counts"] == dict(attempted=2, confirmed=0, failed=2), "Cleanup warnings")
+    test = receipt("signed-linear-cleanup-redirect-loopback")["verification"]
+    need(not test["actualProviderContact"] and test["requests"] == [["POST", "/revoke"]]
+         and test["warnings"][0]["reasons"] == ["http-307"] and test["workerRetired"], "Local redirect")
+    original = receipt("current-53b6-signed-offline-linear")
+    later = receipt("current-signed-linear-offline-continuity-1bcea8cf")
+    need(original["pass"] == later["originalOfflinePasses"] == 8 and later["newTestsRun"] == 0
+         and original["usedOnlySyntheticProviderAndLocalLoopback"] and not later["originalWarningCauseKnown"]
+         and all(not x["actualProviderContact"] and not x["liveRevocationConfirmed"]
+                 for x in (original, later)), "Offline continuity")
+
+    owners = json.loads((HERE / "ownership.json").read_bytes())["paths"]
+    paths = {k: [line for ref, line in v["lines"].items() if 386 <= int(ref[1:]) <= 417]
+             for k, v in owners.items()}
+    cited = [k for k, lines in paths.items() if lines]
+    changes = git("diff", "--name-only", test["product"], SOURCE, "--", *cited).decode().splitlines()
+    need(len(cited) == 19 and changes == ["src/main.ts", "src/user-raycast-child.ts",
+                                         "src/user-raycast-install.ts"], "OAuth source changes")
+    for path in changes:
+        before = pinned(path, test["product"]).splitlines()
+        current = pinned(path, SOURCE).splitlines()
+        for line in paths[path]:
+            window = current[line - 4:line + 3]
+            need(len(window) == 7 and sum(before[i:i + 7] == window for i in range(len(before))) == 1,
+                 f"Changed OAuth citation in {path}")
 
 
 def check_mac_examples(earlier, later):

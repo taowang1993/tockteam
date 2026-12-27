@@ -67,6 +67,13 @@ In each run the original view retained Viewer A, the menu followed Viewer B and 
 
 These checks used the packaged SDK worker and native helper with a separate dispatcher. They establish that part of the public API behavior on a Mac. The [live Paste check](../2026-12-26-launcher-verification/clipboard-paste-live.json) separately establishes selection retention and one external insertion. Neither test exercises the entire foreground switching sequence through the installed launcher window.
 
+### Sign-In and Cleanup
+
+For clauses 105–108, I matched 12 named tests and nine additional checks to the December 26 log. The extra checks appear at lines 10230–10249, 10603, 10637–10642 and 11727. They include 18 simulated cleanup scenarios under one test. Of 19 cited files, 16 matched `53b6e224` byte for byte. The five citations in the three changed files still matched with three lines of context on each side.
+
+- **Signed and installed evidence.** The signed worker sent one request to a local test server and reported an HTTP 307 warning. All 15 simulated warning cases kept private diagnostics out of the view. The installed check refused three credential operations. Uninstall removed the target file and preserved the sibling. The later byte comparison at `1bcea8cf` added no test runs.
+- **Provider evidence.** The [September 30 read](../2026-09-30-linear-readonly-ready-now.md) returned four issue rows. The [October 1 response](../2026-10-01-linear-readonly-cleanup-status.md) recorded HTTP 401 on a separate attempt. Neither establishes the cause of the September warning or confirms revocation. The original provider restriction remains in effect.
+
 ### Image Sources, Masks and Appearance
 
 Clauses 110 and 111 have **partial coverage**. The [artwork record](artwork.json) adds evidence missing from the earlier scene counts. I checked 38 distinct records attached to these clauses, including 29 outside the previous 104-record index. Thirty were recoverable from Git and eight from the private archive. The records cover different builds and types of evidence.
