@@ -11,7 +11,7 @@ import { fileIconPNG } from './fixtures/user-raycast-file-icon.ts'
 const { userRaycastMacToolchain } = await import(new URL('../scripts/user-raycast-applications-build.mjs', import.meta.url).href)
 const { createUserRaycastOwnedTemporary } = await import(new URL('../scripts/user-raycast-owned-temporary.mjs', import.meta.url).href)
 
-async function readMenus(wires: string[]) {
+async function runMenuFixture(wires?: string[]) {
   const [clang, sdk] = userRaycastMacToolchain()
   const repo = fileURLToPath(new URL('../', import.meta.url))
   const headers = [dirname(dirname(process.execPath)), join(repo, '.stage/node-runtime')]
@@ -45,11 +45,23 @@ async function readMenus(wires: string[]) {
       await stopOwnedChild(child, 250, true)
     }
   }
-  const binary = join(root, 'read-menu')
+  const binary = join(root, wires ? 'read-menu' : 'tracking.node')
   try {
     await run(clang + '++', ['-isysroot', sdk, '-std=c++17', '-mmacosx-version-min=12.0', '-fobjc-arc', '-Wall', '-Wextra', '-Werror',
       '-I', headers, '-I', join(repo, 'src'), '-Wl,-undefined,dynamic_lookup', '-framework', 'AppKit', '-framework', 'Foundation',
-      '-framework', 'CoreGraphics', '-framework', 'CoreText', '-framework', 'Carbon', join(repo, 'tests/fixtures/user-raycast-menu-appkit.mm'), '-o', binary])
+      '-framework', 'CoreGraphics', '-framework', 'CoreText', '-framework', 'Carbon',
+      ...(wires ? [join(repo, 'tests/fixtures/user-raycast-menu-appkit.mm')] : ['-bundle', join(repo, 'tests/fixtures/user-raycast-menu-tracking.mm')]), '-o', binary])
+    if (!wires) {
+      const output = await run(process.execPath, ['--input-type=commonjs', '-e', `
+        const simulate = require(process.argv[1])
+        const samples = [[], [], []]
+        simulate(open => samples[0].push(open), 1, false)
+        simulate(open => samples[1].push(open), 1024, false)
+        simulate(open => samples[2].push(open), 1, true)
+        process.on('exit', () => require('node:fs').writeSync(1, JSON.stringify(samples)))
+      `, binary])
+      return JSON.parse(output)
+    }
     const output = await run(binary, [], wires.join('\n') + '\n')
     return output.trim().split('\n').map(line => JSON.parse(line))
   } finally {
@@ -58,6 +70,10 @@ async function readMenus(wires: string[]) {
     assert.ok(!existsSync(root))
   }
 }
+
+test('a synchronous Mac menu popup delivers both edges, bounds bursts and drops retired owners', { skip: process.platform !== 'darwin', timeout: 135_000 }, async () => {
+  assert.deepEqual(await runMenuFixture(), [[true, false], [true, false], []])
+})
 
 test('Mac menu labels and shortcuts follow the current action across refreshes', { skip: process.platform !== 'darwin', timeout: 135_000 }, async () => {
   const wires: string[] = []
@@ -90,7 +106,7 @@ test('Mac menu labels and shortcuts follow the current action across refreshes',
     show(3, '', '', [item('', 0, 'k', ['cmd'], { icon: 'Circle' })])
     show(4, 'Help', '', [{ type: 'raycast-menu-item', props: { title: 'Unavailable', shortcut: JSON.stringify({ key: 'k', modifiers: ['cmd'] }) }, children: [] }])
   } finally { menu.close() }
-  const [first, next, last, unnamed, disabled] = await readMenus(wires)
+  const [first, next, last, unnamed, disabled] = await runMenuFixture(wires)
   assert.deepEqual(first.presses, [['action-0'], ['action-1'], ['action-2'], ['action-3']])
   assert.deepEqual(next.presses, [['action-1'], [], ['action-0'], []])
   assert.deepEqual(last.presses, [[], [], [], ['action-0']])

@@ -292,6 +292,7 @@ static CGFloat statusButtonLength(NSString *title) {
 @property(nonatomic) napi_threadsafe_function dispatch;
 @property(nonatomic) napi_threadsafe_function trackingDispatch;
 @property(nonatomic) BOOL trackingQueued;
+@property(nonatomic) BOOL firstQueuedTracking;
 @property(nonatomic) BOOL tracking;
 @property(nonatomic) BOOL closed;
 - (void)update:(NSDictionary *)snapshot;
@@ -300,11 +301,19 @@ static CGFloat statusButtonLength(NSString *title) {
 
 static void deliverTracking(napi_env env, napi_value callback, void *, void *data) {
   TockTeamExtensionMenu *owner = (__bridge_transfer TockTeamExtensionMenu *)data;
+  // A synchronous popup can open and close before Node runs. Snapshot both ends
+  // before calling JS, which can retire the menu or start a new tracking cycle.
+  const BOOL first = owner.firstQueuedTracking, last = owner.tracking;
   owner.trackingQueued = NO;
   if (!env || !callback || owner.closed) return;
-  napi_value open, receiver;
-  if (napi_get_undefined(env, &receiver) != napi_ok || napi_get_boolean(env, owner.tracking, &open) != napi_ok) return;
-  napi_call_function(env, receiver, callback, 1, &open, nullptr);
+  napi_value receiver;
+  if (napi_get_undefined(env, &receiver) != napi_ok) return;
+  auto send = [&](BOOL state) {
+    napi_value open;
+    return napi_get_boolean(env, state, &open) == napi_ok &&
+      napi_call_function(env, receiver, callback, 1, &open, nullptr) == napi_ok;
+  };
+  if (send(first) && first != last && !owner.closed) send(last);
 }
 
 static void revokeMenuItem(NSMenuItem *item) {
@@ -352,6 +361,7 @@ static void reconcileMenu(NSMenu *menu, NSMenu *prepared) {
   if (self.closed || !self.trackingDispatch || self.trackingQueued) return;
   // One coalesced lifecycle slot is independent of the bounded action queue, so a full
   // click queue cannot drop closure and leave an expired action exempt indefinitely.
+  self.firstQueuedTracking = self.tracking;
   self.trackingQueued = YES;
   void *data = (__bridge_retained void *)self;
   if (napi_call_threadsafe_function(self.trackingDispatch, data, napi_tsfn_nonblocking) != napi_ok) {
