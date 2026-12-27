@@ -169,7 +169,13 @@ At `a365f6bd`, each Mac layout had two full stages and two quick refreshes. All 
 
 The [hosted Linux job](https://github.com/taowang1993/tockteam/actions/runs/51863240119/job/160361122891) built and staged `dcbe23f5`. The later Mac Desktop check at `62b7f3b3` used quick staging. Its 208 outputs matched the local installation and the [December 27 Paste build](../2026-12-26-launcher-verification/clipboard-paste-live.json). The installed app and the Paste build also shared the same `app.asar` hash. These comparisons preserve the original revisions of the full stages.
 
-The private comparison log has SHA-256 `0f78a1fc8c821c39242c7a8b81d10c62e65a84011312a2590798e52d0124c5d7`.
+The private esbuild comparison log has SHA-256 `0f78a1fc8c821c39242c7a8b81d10c62e65a84011312a2590798e52d0124c5d7`.
+
+### Desktop Evidence for Clause 129
+
+At `62b7f3b3`, the [Desktop smoke test](../../../scripts/launcher-electron-smoke.mjs) reported 35 areas of behavior. The separate 43 checkpoints measured focus across three launches. None showed a focused test window. All three launches exited normally. The guard intercepted six clipboard writes and reported zero Finder attempts. I reviewed the saved **Choose a Workspace** image. It shows TockCoder startup only. The launcher checks use the event records.
+
+The [installed Mac run](../2026-12-26-launcher-verification/followup.json) used a disposable, ad hoc signed copy on Apple silicon. **Base64 Conversion Tool** opened and closed. Launching again toggled the window and left one app process. Reinstall preserved the 0.6 search setting. A deliberate validation failure restored the prior archive. The [installed report checker](../../../scripts/check-installed-report.mjs) passed for that revision. Both process inventories ended with zero leftovers, and the test folders were removed.
 
 ### Outstanding Evidence
 
