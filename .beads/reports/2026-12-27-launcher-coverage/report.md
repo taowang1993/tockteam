@@ -187,6 +187,15 @@ I matched the three [installation reports](../../../scripts/ueli/evidence/) to t
 
 All three reports recorded process shutdown and removal of their temporary installations. The [workflow](../../../.github/workflows/tocklauncher-installed.yml) kept Windows and Linux staging folders for artifact collection. The Mac removed its staging folder. The Windows and Linux reports exclude trusted Raycast command execution.
 
+### Notices and Attribution for Clause 130
+
+I checked two sets of files separately.
+
+- **51 installed files.** The [Mac installation record](../2026-12-26-launcher-verification/followup.json) covers the two root files, 47 runtime notices, a dependency inventory and the [image inventory](../../../assets/raycast/builtin-image-provenance.json). I matched 46 licenses to their locked packages and reproduced the labeled supplement for `@nodable/entities` 2.1.1. The [image generator](../../../scripts/user-raycast-icon-build.mjs) reproduced the saved images and inventory in memory. The 477 SDK names refer to 458 images, including 315 Lucide derivatives and 143 recorded as original shapes.
+- **52 notice entries inside three archives.** I verified 877 checksums and 74 source checks across the bundled commands without running them. The three archive hashes match the [descriptors](../../../src/trusted-raycast-descriptors.ts) and [Desktop notices](../../../THIRD_PARTY_NOTICES.md#bundled-raycast-commands). All three command names match the [launcher reference](../../../.agents/references/tocklauncher.md#bundled-trusted-compatibility-features). The Kaomoji archive labels the supplement for `asciilib`. The Can I Use attribution matches its data version and revision.
+
+**One attribution question remains for review.** The 35 notice entries in Google Translate all point to its 33 runtime dependencies. The extension declares MIT and three files in `source/vendor/@iamtraction-translate` carry MIT headers. The dependency list does not identify an applicable notice for those sources. The [earlier dependency audit](../2026-12-22-launcher-package/report.md) still matches all 651 dependency files. Its scope cannot settle that question. Licensing and human acceptance remain open.
+
 ### Outstanding Evidence
 
 Three tasks remain open. Coverage (`.8.4`) has its source reconciliation and the scoped A04 and A05 results. The [December 23 review](../2026-12-23-launcher-acceptance/report.md) keeps it open for shared clause 130, including final licensing and human review. Final review (`.8.5`) still needs the combined implementation, native, installed and cleanup evidence. Release (`.7`) requires a coordinated decision on clauses 128–130. The three tasks share evidence requirements.
