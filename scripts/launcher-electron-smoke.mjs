@@ -258,6 +258,16 @@ async function showLauncherFromWorkbench(page) {
   return await page.evaluate('window.dshDesktop?.launcher?.show()')
 }
 
+async function openWorkbenchRoute(launcher, name) {
+  const resultRevision = () => launcher.evaluate('Number(document.documentElement.dataset.launcherResultRevision)')
+  const before = await resultRevision()
+  assert.ok(Number.isSafeInteger(before) && before > 0)
+  assert.equal(await launcher.clickSelector(`#launcher-details button[aria-label^="Open ${name}"]`), true)
+  // The workbench can change routes while the launcher is still finishing the
+  // previous action. Wait for its search to finish before sending another query.
+  await waitFor(resultRevision, revision => Number.isSafeInteger(revision) && revision > before)
+}
+
 async function openLauncherSettingsPage(page, id) {
   const nav = '[data-tocklauncher-navigation]'
   const selector = id === 'general'
@@ -905,7 +915,7 @@ try {
     })()`),
     found => found === true,
   )
-  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-label^="Open TockTutor"]'), true)
+  await openWorkbenchRoute(launcherConnection, 'TockTutor')
   await waitFor(
     () => workbenchConnection.evaluate('location.pathname'),
     pathname => pathname === '/tocktutor',
@@ -950,7 +960,7 @@ try {
     })()`),
     found => found === true,
   )
-  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-label^="Open TockCoder"]'), true)
+  await openWorkbenchRoute(launcherConnection, 'TockCoder')
   await waitFor(
     () => workbenchConnection.evaluate('location.pathname'),
     pathname => pathname === '/tockcoder',
@@ -977,7 +987,7 @@ try {
     })()`),
     found => found === true,
   )
-  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-label^="Open TockTutor"]'), true)
+  await openWorkbenchRoute(launcherConnection, 'TockTutor')
   await waitFor(
     () => workbenchConnection.evaluate('location.href'),
     href => typeof href === 'string' && href.endsWith('/tocktutor?smoke-session=1'),
