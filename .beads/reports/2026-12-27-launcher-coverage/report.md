@@ -52,6 +52,25 @@ Four additional links in the clause lists provide context only. The records them
 
 The archive preserves these under `contextOnly` so they cannot count as direct evidence.
 
+### Adjacent Controls and Exclusions
+
+The six controls cite 13 distinct records. The icon editor and draft checks share a record, and the signed glyph check also supports clauses 109 and 111. I matched all 12 closed descendants of the shortcut parent to the tracker. Its umbrella status remains open. The December 26 suite contains 28 additional passes for nickname search, visibility, icons, shortcuts, build storage and draft retention. These sit outside the 250 named catalog tests.
+
+I also checked 13 image hashes and confirmed the eight disposable folders were absent for four earlier installed runs.
+
+| Earlier revision | Evidence |
+| --- | --- |
+| `a4263317` | Nickname saved and found with fuzzysort, restored and cleared with Fuse.js |
+| `4134a3b9` | Command order matched across restart |
+| `8e5445c3` | The red `star.fill` icon survived restart and reset to the original |
+| `f4fa8c3a` | Five captures of the build storage check across two starts. The later removal review covers source only. |
+
+The [scope](coverage.json) preserves three independent limits.
+
+1. **Reserved sign-in handlers.** At `dcbe23f5`, the [Mac package](../../../package.json) and [app registration calls](../../../src/main.ts) use `tocktutor` and `tockteam`. The suite also passed its Mac protocol audit. Providers requiring takeover of `raycast://` or `com.raycast://` remain incompatible.
+2. **Unavailable services.** For clauses 123–125, cases 184, 223 and 233–235 cover registration refusal, build omissions and imports that resolve with unavailable services. The [seven unsupported methods](../../../src/user-raycast-unavailable-services.ts) match the earlier installed observations. The separate tool and provider check returned only the ordinary command and refused OAuth locally without an authorization or token call. These checks establish unsupported behavior.
+3. **Platform and Store limits.** The [27 installation records](../2026-12-26-launcher-verification/results.json) cover 12 macOS, seven Windows and eight Linux checks. Broader Store compatibility and feature parity require separate evidence.
+
 ### Decisions Since December 23
 
 Six changes affect 22 distinct clauses. `laterDecisions` links the applicable records for each clause. A decision applies only to the behavior it describes.
