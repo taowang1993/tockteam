@@ -7,11 +7,13 @@ import { UserRaycastInstall } from '../../../src/user-raycast-install.ts'
 import { UserRaycastMenuRefreshScheduler } from '../../../src/user-raycast-menu-refresh-scheduler.ts'
 import { setImmediate as tick, setTimeout as delay } from 'node:timers/promises'
 
-const live = process.argv[2] === 'elapsed'
-assert(
-  process.argv.length === 2 || (live && process.argv.length === 3),
-  'Use elapsed for the wall-clock run or omit it for the simulation.',
-)
+const args = process.argv.slice(2)
+const timing = args[0] === 'timing'
+if (timing) args.shift()
+const live = args[0] === 'elapsed'
+assert(args.length === Number(live), 'Usage: node refresh.mjs [timing] [elapsed]')
+const periods = timing ? { retry: 2, brief: 1, toggled: 1 } : { retry: 7, brief: 13, toggled: 9 }
+const slow = timing ? '30m' : '8h'
 const root = mkdtempSync(join(tmpdir(), 'tockteam-refresh-'))
 try {
   const profile = join(root, 'fixture-profile'),
@@ -20,12 +22,12 @@ try {
   assert(!existsSync(profile) && !existsSync(source) && !existsSync(marker))
   mkdirSync(source)
   const commands = [
-    ['retry', 'no-view', '7m'],
-    ['brief', 'menu-bar', '13m'],
-    ['toggled', 'no-view', '9m'],
+    ['retry', 'no-view', periods.retry + 'm'],
+    ['brief', 'menu-bar', periods.brief + 'm'],
+    ['toggled', 'no-view', periods.toggled + 'm'],
     ['manual', 'menu-bar', '1m'],
-    ['slow-menu', 'menu-bar', '8h'],
-    ['slow-command', 'no-view', '8h'],
+    ['slow-menu', 'menu-bar', slow],
+    ['slow-command', 'no-view', slow],
   ].map(([name, mode, interval]) => ({ name, mode, interval, title: 'Sample ' + name }))
   const name = 'elapsed-refresh'
   writeFileSync(join(source, 'package.json'), JSON.stringify({ name, title: 'Elapsed Refresh', commands }))
@@ -55,6 +57,9 @@ try {
     peak = 0,
     peakTimers = 0,
     fired = 0,
+    early = 0,
+    late = 0,
+    heldWakes = 0,
     blocked = false
   const now = () => (live ? Date.now() : simulated)
   const elapsed = () => now() - start
@@ -67,12 +72,22 @@ try {
       assert(ms >= 1)
       const token = {},
         at = now() + ms
+      // Perturb the callback only. Leave the scheduler's deadline and clock untouched.
+      let shift = 0
+      if (timing && ms > 5000) {
+        if (early < 7) shift = -550
+        else if (!late) shift = 2100
+      }
       const fire = () => {
         assert(armed.delete(token))
+        if (shift < 0) early++
+        if (shift > 0) late++
+        if (blocked) heldWakes++
         fired++
+        if (timing) note('wake', { due: at - start, shift, blocked, skew: now() - at })
         fn()
       }
-      armed.set(token, { at, fire, handle: live ? setTimeout(fire, ms) : undefined })
+      armed.set(token, { at: at + shift, fire, handle: live ? setTimeout(fire, ms + shift) : undefined })
       peakTimers = Math.max(peakTimers, armed.size)
       return token
     },
@@ -141,51 +156,59 @@ try {
       },
     })
   }
+  async function hold(from, until) {
+    await advance(from)
+    blocked = true
+    const held = events.length
+    await advance(until)
+    assert.equal(events.length, held)
+    blocked = false
+    if (!timing) await scheduler.sync()
+    note('unblocked', { heldWakes })
+  }
+
   const scheduler = create(install)
   try {
     await scheduler.sync()
     note('armed', { live })
-    await advance(60)
+    if (timing) await hold(3.75, 4.25)
+    const enableAt = timing ? 7.5 : 60
+    await advance(enableAt)
     assert.equal(count('toggled'), 0)
     install.setNoViewRefresh('toggled', digest, true)
     await scheduler.sync()
-    await advance(120)
+    await advance(timing ? 15.5 : 120)
     const before = count('toggled')
     assert(before > 0)
     install.setNoViewRefresh('toggled', digest, false)
     await scheduler.sync()
     note('untoggled', { before })
-    await advance(180)
-    blocked = true
-    const held = events.length
-    await advance(181)
-    assert.equal(events.length, held)
-    blocked = false
-    await scheduler.sync()
-    note('unblocked')
-    for (const n of [240, 300, 360, 420, 479]) {
+    if (!timing) await hold(180, 181)
+    for (const n of timing ? [29.75] : [240, 300, 360, 420, 479]) {
       await advance(n)
       assert.equal(count('toggled'), before)
       assert.equal(count('manual'), 0)
       assert.equal(count('slow-command') + count('slow-menu'), 0)
       assert(!existsSync(marker))
-      await scheduler.sync()
+      if (!timing) await scheduler.sync()
       note('checkpoint', { minutes: n, events: events.length })
     }
-    await advance(481)
+    await advance(timing ? 31.5 : 481)
+    if (timing) {
+      assert.equal(early, 7)
+      assert.equal(late, 1)
+      assert(heldWakes > 0)
+    }
     assert.equal(count('slow-menu'), 1)
     assert.equal(count('slow-command'), 1)
-    assert(events.filter((e) => e.command.startsWith('slow-')).every((e) => e.at >= 480 * minute))
+    assert(events.filter((e) => e.command.startsWith('slow-')).every((e) => e.at >= (timing ? 30 : 480) * minute))
     assert.equal(count('toggled'), before)
     assert.equal(count('manual'), 0)
     assert.deepEqual([...errors].sort(), ['planned brief', 'planned retry', 'planned retry'])
-    for (const [cmd, period] of [
-      ['retry', 7],
-      ['brief', 13],
-      ['toggled', 9],
-    ]) {
+    for (const [cmd, period] of Object.entries(periods)) {
       const runs = events.filter((e) => e.command === cmd)
       assert(runs.length >= 3)
+      assert(runs[0].at >= (period + (cmd === 'toggled' ? enableAt : 0)) * minute)
       let failures = 0
       for (let i = 1; i < runs.length; i++) {
         failures = runs[i - 1].fail ? failures + 1 : 0
