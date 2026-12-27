@@ -333,9 +333,12 @@ def coverage(index, passed):
                               tests=row["tests"], passedCases=sorted(tests[t] for t in titles),
                               earlierBranch=row["branchHistory"], archivedScenes=row["historical"],
                               owner=owners[0], related=owners[1:],
-                              laterDecisions=[k for k in owners if k in tracker["updates"]],
+                              laterDecisions=[k for k in dict.fromkeys(owners) if k in tracker["updates"]],
                               catalogAcceptance=row["requirementAcceptance"])
     need(used == passed.keys() and receipts == ledger["receipts"].keys(), "Unlinked proof")
+    decisions = [(i, k) for i, r in result.items() for k in r["laterDecisions"]]
+    need(len(decisions) == len(set(decisions)) == 28 and {k for _, k in decisions} == tracker["updates"].keys(),
+         "Tracker decision links")
     need([i for i, r in enumerate(rows) if r["exclusion"]] == [123, 124, 125], "Scope exclusions")
     need([i for i, r in enumerate(rows) if r["implementation"] == "partial"] == [110, 111], "Partial")
     need([i for i, r in enumerate(rows) if r["implementation"] == "acceptance-only"] ==

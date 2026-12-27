@@ -100,7 +100,9 @@ Three tasks remain open. Coverage (`.8.4`) has its source reconciliation and the
 
 ## Confirmed Findings
 
-**0 confirmed product defects** in this reconciliation.
+**One reporting error corrected. No product defects confirmed.**
+
+1. **Low · Duplicate decision links.** The initial [coverage ledger](coverage.json) counted the same Linear closure twice in each of clauses 105, 106 and 108 because the original catalog also listed the owner as a related issue. I preserved the original ownership fields and verified 28 distinct links across 22 clauses. The number of closed items stayed the same.
 
 ## Verification
 
