@@ -19,6 +19,8 @@ The [file inventory](ownership.json) follows the Tinycast scope pinned at `6fc6a
 - **Hosted installations → source review.** Two of the 798 paths changed after `a365f6bd`, both tests. The complete comparison outside reports adds two documentation files and four installation evidence files. The 27 hosted records retain their original revision.
 - **Source review → signed Paste check → tracker decision.** All 798 blobs match at `dcbe23f5`, `3e7be110` and `a6107367`. The source review and the tracker decision differ only in reports. This comparison establishes file identity. Each run retains its own scope and date.
 
+I also checked the [five November corrections](../2026-11-06-raycast-current-member-semantics/launcher-current-member-source-semantic-corrections-01.json) for clauses 73, 76, 80, 83 and 84. Their 22 supporting citations point to 21 distinct lines across six files. All 21 still occur exactly once in their respective files. Six surrounding blocks changed. The December catalog uses different starting points for these behaviors. For example, `e278` points to [request dispatch](../../../src/user-raycast-manager.ts#L421-L428). The [cancellation branch](../../../src/user-raycast-manager.ts#L413-L420) above it removes a pending request and aborts it.
+
 Use the `lines` map under each path to look up the one-based location of a reference in the tested revision. `fromDecember18` and `fromHosted` contain previous blobs only for paths that changed.
 
 ## Clause and Tracker Inventory
