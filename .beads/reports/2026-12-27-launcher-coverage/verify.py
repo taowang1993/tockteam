@@ -227,6 +227,50 @@ def encoded(data):
     return ("{\n" + ",\n".join(fields) + "\n}\n").encode()
 
 
+def check_followup(builds, cases):
+    """Check the new receipt against the tested revision and the earlier inventories."""
+    payload = (HERE / "followup.json").read_bytes()
+    need(digest(payload) == "b3db828fc808dd22906aff3fb8da701b28365173a41008fb835b13d6b89e6847", "Changed follow-up receipt")
+    record = json.loads(payload)
+    rev = "1594c80cc065d1d28797c8ec0d1b7dcedd38b251"
+    need(record["testedRevision"] == rev and record["previousSourceRevision"] == SOURCE,
+         "Follow-up revisions")
+    paths = git("diff", "--name-only", SOURCE, rev, "--", ".", ":(exclude).beads/reports").decode().splitlines()
+    need(record["changedFiles"] == {path: digest(pinned(path, rev)) for path in paths}, "Source changes")
+    index = pinned(f"{ARCHIVE}/compatibility.json", rev)
+    named = record["namedSourceTests"]
+    need(named["catalogSha256"] == digest(index) and named["passed"] == len(cases), "Test catalog")
+    need(all(row["file"] not in paths for row in json.loads(index)["tests"]), "Named tests changed")
+    groups = named["lineNumbersByCatalogOrder"]
+    expected = Counter(row["run"] for row in cases.values())
+    need({key: len(rows) for key, rows in groups.items()} == expected, "Named results by run")
+    for tag, rows in groups.items():
+        need(len(set(rows)) == len(rows) and all(type(i) is int and i > 0 for i in rows), tag)
+    suite = record["macSuite"]
+    extra = sum(r["matchedSkipped"] for r in suite["supplementaryRuns"].values())
+    need(suite["tests"] == suite["pass"] + suite["skipped"] and
+         suite["fail"] == suite["cancelled"] == suite["todo"] == 0, "Local Mac tests")
+    need(extra == suite["skipsPassedSeparately"] and
+         extra + suite["priorLinuxOnly"] + len(suite["notRun"]) == suite["skipped"], "Skipped tests")
+
+    outputs = builds["outputs"]
+    for key, files in (("source", outputs | builds["sourceSuite"]), ("desktop", outputs)):
+        actual = digest(json.dumps(files, sort_keys=True, separators=(",", ":")).encode())
+        need(record["builds"][key + "InventorySha256"] == actual, key + " inventory")
+    contents = {p: digest(pinned(p, rev)) for p in ("LICENSE", "THIRD_PARTY_NOTICES.md")}
+    for folder in ("trusted-raycast", "trusted-raycast-kaomoji", "trusted-raycast-can-i-use"):
+        path = folder + "/artifact.tar"
+        contents["dist/" + path] = outputs[path]
+    mac = record["macPackage"]
+    need(mac["contentsSha256"] == contents and mac["runtimeNoticesMatch"], "Package notices and archives")
+    need(not mac["appLaunched"] and not mac["installed"] and mac["removed"], "Static Mac check")
+    install = record["installed"]
+    need(install["changedReleaseInputs"] == [p for p in paths if not p.startswith("tests/")],
+         "Installation changes")
+    need(not install["freshnessPassed"] and not install["refreshedRecords"] and
+         not record["releaseApproved"] and record["cleanupVerified"], "Release status")
+
+
 def check_builds(data):
     """Rebuild the ordered inventories and separate direct files from runtime copies."""
     suite = json.loads((HERE / "cases.json").read_bytes())
@@ -1079,8 +1123,11 @@ def observations(load=pinned):
 if __name__ == "__main__":
     index, cases = evidence()
     print(f"Confirmed {len(cases)} distinct named test records at {SOURCE[:8]}.")
-    check_builds(json.loads((HERE / "builds.json").read_bytes()))
+    builds = json.loads((HERE / "builds.json").read_bytes())
+    check_builds(builds)
     print("Verified 208 build entries and 150 direct package files against recorded digests.")
+    check_followup(builds, cases)
+    print("Checked the December 27 follow-up against the source, build and package records at 1594c80c.")
     owners = ownership(index)
     need((HERE / "ownership.json").read_bytes() == encoded(owners), "Source inventory")
     print("Verified 798 files, 510 citations and 425 changes from the frozen snapshot.")

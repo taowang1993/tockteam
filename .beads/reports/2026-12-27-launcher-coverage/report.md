@@ -4,7 +4,7 @@ December 27, 2026 · [Source catalog](../2026-12-18-raycast-overnight/compatibil
 
 **Clipboard Paste is closed. Three tasks remain open.** The December 27 tracker also shows five open parent records that group this work. The signed [Mac Paste check](../2026-12-26-launcher-verification/clipboard-paste-live.json) verified one insertion in the intended document and preserved the selection in the other document.
 
-I reconciled the [131 clauses in 37 groups](../2026-12-18-raycast-overnight/ledger.json) with their source files and evidence. **All 250 named source tests passed** at `dcbe23f5`. I also verified all [27 installation records](#hosted-installations-for-clause-129) from the earlier `a365f6bd` run. This review used saved results. Each result applies to the behavior, platform and revision tested.
+I reconciled the [131 clauses in 37 groups](../2026-12-18-raycast-overnight/ledger.json) with their source files and evidence. **All 250 named source tests passed** at `dcbe23f5`. I also verified all [27 installation records](#hosted-installations-for-clause-129) from the earlier `a365f6bd` run. The [December 27 follow-up](#december-27-follow-up) repeats the source checks and verifies a new signed Mac package at `1594c80c`. Each result applies to the revision and environment tested.
 
 ## Outstanding Evidence
 
@@ -18,11 +18,13 @@ The owner’s VoiceOver skip and notification waiver stand. Linear remains restr
 
 ## December 27 Follow-Up
 
-At `2114fbdb`, **118 focused tests passed** and one test for unsupported FilePicker hosts was skipped on macOS. TypeScript and package feasibility checks passed. The [reinstall checker](#confirmed-findings) now rejects a changed search setting. The package includes the [updated Google Translate notices](#notices-and-attribution-for-clause-130).
+At `1594c80c`, **119 focused tests passed** and one test for unsupported FilePicker hosts was skipped on macOS. TypeScript and package feasibility checks passed. The [reinstall checker](#confirmed-findings) now rejects a changed search setting. The package includes the [updated Google Translate notices](#notices-and-attribution-for-clause-130).
 
-I built from a clean export after a test picked up an older Google Translate archive in the existing `dist` directory. I left that directory untouched. All 208 files matched the [December 26 source build](#build-and-staging-evidence-for-clause-128) byte for byte. I opened the new package and verified its root license, the revised notices and the three unchanged extension archives.
+The [local Mac suite](followup.json) ran 7,979 tests across 1,088 files. **7,931 passed, 48 skipped and none failed.** Separate runs passed 37 of the skipped tests, including all 27 controlled runtime checks. Eight have earlier Linux results and three service tests remain unrun. The [250 named tests](#named-tests) all passed again, 237 in the main run and 13 in separate runs. These counts overlap.
 
-The [27 earlier records](#hosted-installations-for-clause-129) still validate at `a365f6bd`. The release check requires a fresh run because both `THIRD_PARTY_NOTICES.md` and `scripts/check-installed-report.mjs` changed. This local run did not install a signed app.
+I built in isolation after a test picked up an older Google Translate archive in the existing `dist` directory. That directory was left untouched. The source and Desktop builds each matched all 208 files in the [corresponding December 26 inventory](#build-and-staging-evidence-for-clause-128). The 21 differences between layouts were unchanged. I verified the [signed Mac package](#desktop-evidence-for-clause-129) before removing it.
+
+The [27 earlier records](#hosted-installations-for-clause-129) still validate at `a365f6bd`. The release check requires a fresh run after changes to `THIRD_PARTY_NOTICES.md`, `scripts/check-installed-report.mjs` and `scripts/launcher-packaged-smoke.mjs`. The local check did not launch or install the app.
 
 ## Named Tests
 
@@ -191,7 +193,9 @@ The three bundled archives and their three worker files still match the December
 
 ### Source Checks for Clause 128
 
-I compared the December 26 test manifest with Git at `dcbe23f5` and with the checkout. All **1,109 test files** matched, including 1,091 TypeScript and 18 JavaScript files. Preparation, build, type checking, preflight and the main suite exited successfully. The two temporary source and test folders were removed. The saved [CI result](https://github.com/taowang1993/tockteam/actions/runs/51863240119/attempts/2) records six successful jobs on the second attempt.
+**December 27.** At `1594c80c`, three of the 1,109 test files had changed since `dcbe23f5`. The 250 named tests use other files. The new suite passed all five new regressions. The separate runs also verified the 1,085 pinned sample files, the two bundled extension checks and seven Mac checks. These included 17 offscreen artwork comparisons, an applications helper verified for both architectures and a connection that remained active for at least 305 seconds. The [receipt](followup.json) records the source changes, test results and package contents.
+
+**December 26.** I compared the December 26 test manifest with Git at `dcbe23f5` and with the checkout at that time. All **1,109 test files** matched, including 1,091 TypeScript and 18 JavaScript files. Preparation, build, type checking, preflight and the main suite exited successfully. The two temporary source and test folders were removed. The saved [CI result](https://github.com/taowang1993/tockteam/actions/runs/51863240119/attempts/2) records six successful jobs on the second attempt.
 
 The 48 skipped tests in the main suite have four distinct outcomes.
 
@@ -234,6 +238,8 @@ The [build inventory](builds.json) lets a reviewer reproduce the three sets of h
 
 ### Desktop Evidence for Clause 129
 
+At `1594c80c`, the Apple silicon Desktop package passed `codesign --verify --deep --strict` with an ad hoc signature. The inspector verified 66 launcher assets. The root license, third-party notices and all three unpacked extension archives matched the source package. I separately verified the runtime copy of the notices. The app remained closed, and teardown removed the package and temporary build directories. This checks the files on disk. The earlier runs below cover behavior.
+
 At `62b7f3b3`, the [Desktop smoke test](../../../scripts/launcher-electron-smoke.mjs) reported 35 areas of behavior. The separate 43 checkpoints measured focus across three launches. None showed a focused test window. All three launches exited normally. The guard intercepted six clipboard writes and reported zero Finder attempts. I reviewed the saved **Choose a Workspace** image. It shows TockCoder startup only. The launcher checks use the event records.
 
 The [installed Mac run](../2026-12-26-launcher-verification/followup.json) used a disposable, ad hoc signed copy on Apple silicon. **Base64 Conversion Tool** opened and closed. Launching again toggled the window and left one app process. Reinstall preserved the 0.6 search setting. A deliberate validation failure restored the prior archive. The [installed report checker](../../../scripts/check-installed-report.mjs) passed for that revision. Both process inventories ended with zero leftovers, and the test folders were removed.
@@ -265,10 +271,10 @@ The [six release questions](../2026-12-21-raycast-acceptance-review/review.json)
 
 | Question | Evidence and Limit |
 | --- | --- |
-| R01 · Source | The [source suite and type checks](#source-checks-for-clause-128) passed at `dcbe23f5`. Three optional service tests remain unrun. |
+| R01 · Source | The [local Mac suite and type checks](#source-checks-for-clause-128) passed at `1594c80c`. Three optional service tests remain unrun. |
 | R02 · Build | The [build inventories](#build-and-staging-evidence-for-clause-128) reproduce the comparison across layouts. The repeated full Mac stages used `a365f6bd`. |
 | R03 · Desktop | The [Desktop and installed checks](#desktop-evidence-for-clause-129) at `62b7f3b3` recorded shutdown and cleanup. |
-| R04 · Notices | The [installed files](#notices-and-attribution-for-clause-130) were verified at `62b7f3b3`. The revised credits were verified in the package at `2114fbdb`. Installation and licensing review remain open. |
+| R04 · Notices | The [installed files](#notices-and-attribution-for-clause-130) were verified at `62b7f3b3`. I verified the revised credits in the source package and signed Mac app at `1594c80c`. Installation and licensing review remain open. |
 | R05 · Inventory | The [clause inventory](#clause-and-tracker-inventory) accounts for all 37 groups and keeps the three exclusions. A04 and A05 cover the measured artwork scenarios. |
 | R06 · Decision | Approval is withheld. Final acceptance must address source, installation, human review and cleanup for the measured scope. |
 
@@ -280,11 +286,12 @@ The sign-in task permits an explicit limit on the compatibility claim. The Linea
 
 ## Confirmed Findings
 
-**Three confirmed findings. All three corrections passed local verification.**
+**Four confirmed findings. All four corrections passed local verification.**
 
 1. **Medium · Runtime files omitted from the build comparison.** The earlier [build section](#build-and-staging-evidence-for-clause-128) treated all 17 differences outside the direct installation check as absent from the package. This understated the scope of the build differences. I traced 15 of them to runtime staging and verified the corrected split in [builds.json](builds.json).
 2. **Medium · The standalone checker accepted incorrect reinstall values.** A change from 0.6 to 0.5 passed on all three platforms, which could hide lost settings. All three original reports restored 0.6. The [live test](../../../scripts/launcher-installed-smoke.mjs#L622-L640) and [December 26 verifier](../2026-12-26-launcher-verification/verify.py#L88-L96) already checked the saved value. At `773cea42`, [`inspectSettings`](../../../scripts/check-installed-report.mjs#L78-L86) also requires numeric 0.6. The [three regression tests](../../../tests/launcher-installed.test.ts#L873-L890) failed before the fix and passed afterward. They cover an incorrect number, a numeric string, null and a missing value.
-3. **Low · Duplicate decision links.** The initial [coverage ledger](coverage.json) counted the same Linear closure twice in each of clauses 105, 106 and 108 because the original catalog also listed the owner as a related issue. I preserved the original ownership fields and verified 28 distinct links across 22 clauses. The number of closed items stayed the same.
+3. **Medium · The package check missed a removed credit.** The [previous checks](../../../scripts/launcher-packaged-smoke.mjs#L1020-L1025) covered only four sets of launcher notices. A test package passed after I removed the TRACTION credit, so the installer could report that notices were verified when a credit was missing. At `1594c80c`, the [inspector](../../../scripts/launcher-packaged-smoke.mjs#L1137-L1139) also compares the entire notice file with the source. The [regression](../../../tests/launcher-packaged-brand.test.ts#L141-L151) failed before the fix and passed afterward. The signed package passed the same inspection.
+4. **Low · Duplicate decision links.** The initial [coverage ledger](coverage.json) counted the same Linear closure twice in each of clauses 105, 106 and 108 because the original catalog also listed the owner as a related issue. I preserved the original ownership fields and verified 28 distinct links across 22 clauses. The number of closed items stayed the same.
 
 ## Verification
 
@@ -292,13 +299,14 @@ Run `python3 -IB .beads/reports/2026-12-27-launcher-coverage/verify.py` from the
 
 ### Local Build and Regression Tests
 
-The two focused checks reproduced the original failures before each fix. The wider runs below include those same cases. Use Node 24.20.0 with the locked dependencies in a disposable export of `2114fbdb`. Set `$tmp` to a private temporary directory outside the export.
+The focused checks reproduced each failure before its fix. The wider runs below include those same cases. Use Node 24.20.0 with the locked dependencies in a disposable export of `1594c80c`. Set `$tmp` to a private temporary directory outside the export.
 
 ```sh
 node scripts/prepare-core-tests.mjs
 node scripts/build.mjs
 node --test --test-name-pattern='installed report must retain' tests/launcher-installed.test.ts
 node --test --test-name-pattern='Google Translate ships' tests/trusted-raycast-package-contract.test.ts
+node --test --test-name-pattern='missing Google Translate credit' tests/launcher-packaged-brand.test.ts
 node --test --test-concurrency=2 tests/launcher-installed.test.ts tests/trusted-raycast-package-contract.test.ts tests/trusted-raycast-build.test.ts tests/desktop-package-notices.test.ts
 node node_modules/typescript/bin/tsc --noEmit --pretty false
 node node_modules/pnpm/bin/pnpm.mjs pack --pack-destination "$tmp/pack"
@@ -306,4 +314,6 @@ node --test --test-concurrency=2 tests/release-workflow.test.ts tests/ueli-packa
 node scripts/ueli/check-package-feasibility.mjs
 ```
 
-Run `node scripts/ueli/installed-evidence.mjs --release` in the repository with Git history to check whether the hosted results still apply. This command exited with status 1 at `2114fbdb` because the two files listed [above](#december-27-follow-up) changed.
+The main suite used `node scripts/ci-root-tests.mjs` in a clean export with the pinned dependencies, local Git metadata and disposable test directories. The package check used the repository’s private Mac directory target and static inspection. The [receipt](followup.json) gives SHA-256 digests for the two file inventories using compact JSON with sorted keys. For each run, the named result line numbers follow the order of [cases.json](cases.json) filtered by that run.
+
+Run `node scripts/ueli/installed-evidence.mjs --release` in the repository with Git history to check whether the hosted results still apply. This command exited with status 1 at `1594c80c` because the three files listed [above](#december-27-follow-up) changed.
