@@ -198,7 +198,17 @@ I checked two sets of files separately.
 
 ### Outstanding Evidence
 
-Three tasks remain open. Coverage (`.8.4`) has its source reconciliation and the scoped A04 and A05 results. The [December 23 review](../2026-12-23-launcher-acceptance/report.md) keeps it open for shared clause 130, including final licensing and human review. Final review (`.8.5`) still needs the combined implementation, native, installed and cleanup evidence. Release (`.7`) requires a coordinated decision on clauses 128–130. The three tasks share evidence requirements.
+The December 27 tracker snapshot has **three open tasks and five open parent records**. The tasks have no open children. These requirements explain why they remain open.
+
+| Task | Verified | Still Required |
+| --- | --- | --- |
+| Coverage (`.8.4`) | The source inventory, ownership and scoped A04 and A05 results | The [December 23 decision](../2026-12-23-launcher-acceptance/report.md) retains shared clause 130, including licensing and human review. |
+| Final review (`.8.5`) | The implementation, test, Desktop, installation and cleanup records are linked. | Reconcile the native limits and supported scope against the final build. R06 remains withheld. |
+| Release (`.7`) | All 37 direct children are closed. | Two of four prerequisites remain open, compatibility (`.8`) and sign-in (`.6`). The coordinated checks in clauses 128–130 remain required. |
+
+The [window closure decision](../2026-11-18-raycast-window-close-component-acceptance.json) moved the final keyboard, accessibility and human checks to release. Its revised release criteria match the starting text of the [Copy and Clear decision](../2026-11-18-raycast-clipboard-component-acceptance.json). That decision’s revised criteria match the tracker exactly. Clause 81 still lacks a real OS denial of Copy or Clear. The later approvals for Selected Text, Finder Selection and Clipboard Paste cover their respective actions.
+
+The sign-in task permits an explicit limit on the compatibility claim. The Linear restriction is still in place. The separate shortcut parent (`.10.4`) has seven closed direct children and does not appear among the four direct release prerequisites.
 
 ## Confirmed Findings
 
