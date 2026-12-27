@@ -110,6 +110,14 @@ Clauses 126 and 127 have evidence for the [December 24 build](../2026-12-24-laun
 
 The three bundled archives and their three worker files still match the December 26 installation. Seven of 150 installed files changed, including the launcher and main process. The measured command outcomes remain tied to December 24.
 
+### Build Paths
+
+I compared the [December 26 source suite](cases.json) with the [staged build](../2026-12-26-launcher-verification/results.json) at `dcbe23f5`. Their manifests differed on 21 of 208 files. Four of those files shipped in the [inspected Mac package](../2026-12-26-launcher-verification/followup.json).
+
+I rebuilt the three entry points in memory with esbuild 0.25.12 using both dependency layouts. Each build reproduced its recorded hashes. The input files matched by content. Removing the relative dependency prefix alone made `launcher.js`, `launcher.js.map`, `main.js` and `user-raycast/child.mjs` match byte for byte. The other 17 files were outside the package. The [December 27 Paste build](../2026-12-26-launcher-verification/clipboard-paste-live.json) matched the staged manifest on all 208 files. This comparison leaves the seven changes since December 24 intact.
+
+The private comparison log has SHA-256 `0f78a1fc8c821c39242c7a8b81d10c62e65a84011312a2590798e52d0124c5d7`.
+
 ### Outstanding Evidence
 
 Three tasks remain open. Coverage (`.8.4`) has its source reconciliation and the scoped A04 and A05 results. The [December 23 review](../2026-12-23-launcher-acceptance/report.md) keeps it open for shared clause 130, including final licensing and human review. Final review (`.8.5`) still needs the combined implementation, native, installed and cleanup evidence. Release (`.7`) requires a coordinated decision on clauses 128–130. The three tasks share evidence requirements.
