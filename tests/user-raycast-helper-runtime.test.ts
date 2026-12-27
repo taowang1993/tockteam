@@ -9,6 +9,7 @@ import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
+import { nodeFixtureHeader } from './fixtures/user-raycast-node-script.ts'
 
 const require = createRequire(import.meta.url)
 const esbuild = require('esbuild')
@@ -58,7 +59,7 @@ test('selected helpers execute with reviewed mode, preserve failures and stop on
   const proof = join(root, 'helper-result.json'), helperPath = join(assets, 'helper.js')
   const extension = 'selected-helper-runtime'
   const writeManifest = (version: string): void => writeFileSync(join(source, 'package.json'), JSON.stringify({ name: extension, title: 'Selected Helper Runtime', version, commands: [{ name: 'run', title: 'Run', mode: 'no-view' }] }))
-  const helperSource = `#!${process.execPath}
+  const helperSource = `${nodeFixtureHeader()}
 const fs = require('node:fs');
 const chunks = [];
 process.stdin.on('data', chunk => chunks.push(chunk));
@@ -139,7 +140,7 @@ process.stdin.on('end', () => {
 
   const pidJournal = join(root, 'pending-helper.json'), heartbeat = join(root, 'pending-helper-heartbeat.txt')
   const shutdown = join(root, 'pending-helper-stopped.json')
-  const pendingHelper = `#!${process.execPath}
+  const pendingHelper = `${nodeFixtureHeader()}
 const fs = require('node:fs');
 const [ready, heartbeat, shutdown] = process.argv.slice(2);
 const owner = { pid: process.pid, ppid: process.ppid };

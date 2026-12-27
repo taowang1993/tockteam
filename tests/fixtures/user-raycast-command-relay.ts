@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import type { TestContext } from 'node:test'
+import { nodeFixtureHeader } from './user-raycast-node-script.ts'
 
 // These tests interpose a real Node process to delay or alter selected protocol frames.
 // The owner signals the relay and then its group. Let the command exit through its
@@ -9,7 +10,7 @@ export function writeCommandRelay(file: string, routing: string) {
   const root = dirname(file)
   const waitForEOF = join(root, 'wait-for-input-end.cjs')
   writeFileSync(waitForEOF, "process.on('SIGTERM', () => {})\n", { flag: 'wx' })
-  writeFileSync(file, `#!${process.execPath}
+  writeFileSync(file, `${nodeFixtureHeader()}
 const fs = require('node:fs'), path = require('node:path'), readline = require('node:readline')
 const child = require('node:child_process').spawn(process.execPath, [
   '--require', ${JSON.stringify(waitForEOF)}, ...process.argv.slice(2)
