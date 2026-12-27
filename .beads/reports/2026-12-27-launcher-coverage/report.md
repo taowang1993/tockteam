@@ -45,9 +45,21 @@ Six changes affect 22 distinct clauses. `laterDecisions` links the applicable re
 - [Clipboard Paste](../2026-12-26-launcher-verification/clipboard-paste-live.json) closed after the signed Mac check at `3e7be110`. The first document retained its selection, the second received the expected text in one paste, and cleanup succeeded. This applies to the Paste and selection portions of clauses 41 and 78–81.
 - [Global Shortcuts and the Linear investigation](../2026-12-26-launcher-verification/decisions.json) closed under different conditions. H16 accepts notification delivery with visible presentation waived. X01 closed inconclusively. Revocation remains unverified and the X02 provider restriction stays in force. H08 remains skipped by request.
 
+### Image Sources, Masks and Appearance
+
+Clauses 110 and 111 have **partial coverage**. The [artwork record](artwork.json) adds evidence missing from the earlier scene counts. I checked 38 distinct records attached to these clauses, including 29 outside the previous 104-record index. Thirty were recoverable from Git and eight from the private archive. The records cover different builds and types of evidence.
+
+- **Source tests.** At `dcbe23f5`, 23 artwork tests passed in the main suite. Two titles also belong to the original 250. The separate [AppKit pixel test](../../../tests/user-raycast-menu-artwork-pixels-native.test.ts) passed at `1b2906be`. The only change from there to `dcbe23f5` was a different test file. The main suite skipped this optional AppKit run.
+- **Renderer.** The [mask and fallback check](../2026-12-20-raycast-image-masks/report.md) used 14 input combinations in both appearances across ten views. Grid, List, their filters and empty states, Actions, Detail metadata, Dropdown and Tag Picker each had 28 final images. All 280 sequences finished visibly, with 868 center samples. The Finder responses in this run were simulated. The [December 22 comparison](../2026-12-22-launcher-renderers/report.md) preserved identical before and after hashes for 12 standard extension frames in six views.
+- **Mac file icons.** The [file icon check](../2026-12-20-raycast-file-icons/report.md) obtained actual Mac document and folder icons, then rendered them offscreen. Natural, circle and rounded variants produced 60 screenshots across the same ten views. I counted 186 visible placements and excluded 12 covered by the open List Filter. The [route counts](artwork.json) keep the two experiments separate.
+- **Installed and native evidence.** Earlier installations painted 20 owned Finder icon placements and retained a WebP fallback through a mounted dropdown appearance change. A separate signed test read back a menu item in Aqua and Dark Aqua with the app inactive. The [16 live menu captures](../2026-12-18-raycast-menu-icons/report.md) show icon sharing and reset for the two circle indicators. They establish the behavior of those indicators only.
+- **Source changes.** Of 13 cited image and helper paths compared with `4f396b99`, 11 were unchanged. The other two gained helper signing and menu accessibility handling. I compared the native drawing code at lines 135–245 and the two earlier mask patch files byte for byte. They matched the tested revision.
+
+The evidence covers specific inputs, placements and observed pixels. It leaves full native menu and confirmation artwork presentation and final human acceptance unverified. The source checks cannot establish what an open system menu displayed. No new installation or permission change was made.
+
 ### Outstanding Evidence
 
-Three tasks remain open. Coverage (`.8.4`) needs the evidence assessment for supported behavior, including the partial artwork entries 110 and 111. Final review (`.8.5`) needs a combined assessment of implementation, native checks, installations and cleanup. Release (`.7`) retains coordinated source, build, Desktop, installation, notices and human review under clauses 128–130. R06 remains withheld.
+Three tasks remain open. Coverage (`.8.4`) needs the evidence assessment for supported behavior, including the remaining native presentation limits in 110 and 111. Final review (`.8.5`) needs a combined assessment of implementation, native checks, installations and cleanup. Release (`.7`) retains coordinated source, build, Desktop, installation, notices and human review under clauses 128–130. R06 remains withheld.
 
 ## Confirmed Findings
 

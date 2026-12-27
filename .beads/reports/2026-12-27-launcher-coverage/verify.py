@@ -2,6 +2,7 @@
 from collections import Counter
 from difflib import SequenceMatcher
 from hashlib import sha256
+from itertools import product
 import json
 from pathlib import Path
 import runpy
@@ -342,6 +343,127 @@ def coverage(index, passed):
     return dict(source=SOURCE, snapshot=SNAPSHOT, releaseApproved=False,
                 exclusions=ledger["exclusions"], **tracker, controls=controls, clauses=result)
 
+
+def artwork_routes(masks, icons):
+    routes = ("grid", "grid-filter", "grid-empty", "list", "list-filter",
+              "list-empty", "actions", "detail", "dropdown", "labels")
+    modes = ("light", "dark")
+    samples = masks["results"]
+    shots = icons["screenshots"]
+    cases = masks["sampleCases"]
+    need(len(cases) == 14 and len(set(masks["profiles"])) == 8, "Mask inputs")
+    need(set(masks["profiles"]) == set(icons["profiles"]), "Palette mismatch")
+    need(Counter((x["route"], x["mode"], x["case"]) for x in samples) ==
+         Counter(product(routes, modes, cases)), "Missing or duplicate image combination")
+    need(Counter((x["route"], x["mode"], x["variant"]) for x in shots) ==
+         Counter(product(routes, modes, ("natural", "circle", "rounded"))), "Missing file icon")
+    for x in samples:
+        need(x["stages"][-1] == "visible" and 0 < x["samples"] <= x["rendered"], x["route"])
+    for x in shots:
+        need(x["first"] == x["last"] and x["frames"][-1] == "visible", x["file"])
+        need(x["covered"] == (2 if x["route"] == "list-filter" else 0), x["file"])
+        need(x["changed"] and min(x["changed"]) > 0 and
+             x["changed"] == [sum(delta >= 24 for delta in row) for row in x["controls"]], x["file"])
+    matrix = {}
+    for route in routes:
+        group = [r for r in samples if r["route"] == route]
+        icons_here = [r for r in shots if r["route"] == route]
+        matrix[route] = dict(imageCases=len(group), centerSamples=sum(r["samples"] for r in group),
+                             fileIconFrames=len(icons_here),
+                             fileIconPlacements=sum(len(r["controls"]) for r in icons_here),
+                             coveredIcons=sum(r["covered"] for r in icons_here))
+    need(sum(r["centerSamples"] for r in matrix.values()) == 868 and
+         sum(r["fileIconPlacements"] for r in matrix.values()) == 186, "Visible samples")
+    return matrix
+
+
+def artwork_history(ledger):
+    """Resolve additional records separately from the earlier list of scenes."""
+    roster = ledger["roster"]
+    saved = json.loads(pinned(BRANCH_BOOK, roster))
+    linked = {}
+    for i in (110, 111):
+        clause = saved["clauses"][i]
+        keys = set(clause["otherReceipts"] + clause["desktop"]["receipts"] + clause["installed"]["receipts"])
+        need(keys == {k for k, item in saved["receipts"].items() if i in item.get("clauses", [])},
+             "Artwork record membership")
+        for key in sorted(keys):
+            linked.setdefault(key, []).append(i)
+    result = {}
+    for key, ids in sorted(linked.items()):
+        item = saved["receipts"][key]
+        rec = item["receipt"]
+        path = rec["path"]
+        folder = ".beads/reports/"
+        archived = folder in path
+        if archived:
+            content = pinned(folder + path.split(folder, 1)[1], roster)
+            need(digest(content) == rec["sha256"] and len(content) == rec["bytes"], key)
+        result[key] = dict(clauses=ids, tier=item["tier"], sha256=rec["sha256"],
+                           git=archived, priorSceneIndex=key in ledger["receipts"])
+    need(len(result) == len({r["sha256"] for r in result.values()}) == 38, "Artwork provenance")
+    need(sum(r["git"] for r in result.values()) == 30 and
+         sum(r["priorSceneIndex"] for r in result.values()) == 9, "Artwork scope")
+    return result
+
+
+def artwork(extract=None):
+    if extract is None:
+        extract = json.loads((HERE / "artwork.json").read_bytes())
+    tests, native = extract["sourceTests"], extract["nativeOffscreen"]
+    need(digest(json.dumps([tests, native], sort_keys=True).encode()) ==
+         "fb2ca2ca2016c3f7da5aa7aab7b8037c8fed7e7641cdb14b119c3a1642eec903", "Artwork log extract")
+    catalog = json.loads((HERE / "cases.json").read_bytes())
+    names = {r["title"] for r in catalog["passed"]}
+    for title, entry in tests.items():
+        line = pinned(entry["path"], SOURCE).decode().splitlines()[entry["line"] - 1]
+        need(line.startswith("test('" + title + "',") and entry["namedCatalog"] == (title in names), title)
+    need(len(tests) == 23 and len(names.intersection(tests)) == 2, "Artwork source overlap")
+    spec = pinned(native["test"], native["source"])
+    need(digest(spec) == native["sha256"] and spec == pinned(native["test"], SOURCE), "AppKit test")
+    need(spec.decode().splitlines()[native["line"] - 1].startswith("test('" + native["title"] + "',"),
+         "AppKit test title")
+    need(git("diff", "--name-only", native["source"], SOURCE).decode().splitlines() ==
+         ["tests/user-raycast-menu-refresh-owner.test.ts"], "Offscreen source drift")
+
+    def saved(name):
+        return json.loads(pinned(".beads/reports/" + name + ".json"))
+
+    masks = saved("2026-12-20-raycast-image-masks/proof")
+    icons = saved("2026-12-20-raycast-file-icons/proof")
+    bar = saved("2026-12-18-raycast-menu-icons/manifest")
+    scenes = saved("2026-12-22-launcher-renderers/results")
+    index = json.loads(pinned(f"{ARCHIVE}/compatibility.json"))
+    paths = {ref["path"] for ref in index["references"]
+             if ref["kind"] == "source" and {110, 111}.intersection(ref["clauses"])}
+    paths.update(icons["sources"])
+    need(len(paths) == 13 and icons["source"] == masks["menu"]["after"]["source"], "Image scope")
+    for path, expected in masks["patch"].items():
+        need(digest(pinned(path, SOURCE)) == expected, path)
+    subject = "src/user-raycast-menu-native.mm"
+    changes = sorted(git("diff", "--name-only", icons["source"], SOURCE, "--", *sorted(paths))
+                     .decode().splitlines())
+    need(changes == ["scripts/user-raycast-applications-build.mjs", subject], "Source changes")
+    drawing = pinned(subject, SOURCE).splitlines()[134:245]
+    need(drawing == pinned(subject, icons["source"]).splitlines()[134:245]
+         and b"static NSImage *artworkImage" in b"\n".join(drawing), "Menu drawing")
+    pairs = {}
+    for suffix, mode in product(("grid", "list", "actions", "detail", "form", "tags"), ("light", "dark")):
+        image = f"extension-{suffix}-{mode}.png"
+        pair = scenes["galleryPairs"][image]
+        need(pair["before"] == pair["after"], image)
+        pairs[image] = pair["after"]
+    comparison = {key: info["maxChannelDelta"] for key, info in bar["comparison"].items()}
+    need(len(bar["sha256"]) == 16 and len(comparison) == 8 and
+         all(v == (2 if k.endswith("-open") else 0) for k, v in comparison.items()), "Menu comparison")
+    ledger = json.loads(pinned(f"{ARCHIVE}/ledger.json"))
+    return dict(source=SOURCE, fullAcceptance=False, sourceTests=tests, nativeOffscreen=native,
+                historical=artwork_history(ledger), routes=artwork_routes(masks, icons),
+                maskSource=masks["source"], fileIconSource=icons["source"],
+                comparedPaths=sorted(paths), ownershipChanges=changes,
+                earlierRendererPairs=pairs, retainedMenu=dict(frames=16, maxChannelDeltas=comparison))
+
+
 if __name__ == "__main__":
     index, cases = evidence()
     print(f"Confirmed {len(cases)} distinct named test records at {SOURCE[:8]}.")
@@ -351,4 +473,6 @@ if __name__ == "__main__":
     catalog = coverage(index, cases)
     need((HERE / "coverage.json").read_bytes() == encoded(catalog), "Coverage inventory")
     print("Verified 131 clauses, 37 groups, 104 historical receipt records and six tracker updates.")
+    need((HERE / "artwork.json").read_bytes() == encoded(artwork()), "Artwork evidence")
+    print("Verified 38 artwork records, 10 renderer views and the separate AppKit test record.")
     print("Offline evidence check only. No tests or native actions were repeated.")
