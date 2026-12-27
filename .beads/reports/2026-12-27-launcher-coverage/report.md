@@ -21,6 +21,34 @@ The [file inventory](ownership.json) follows the Tinycast scope pinned at `6fc6a
 
 Use the `lines` map under each path to look up the one-based location of a reference in the tested revision. `fromDecember18` and `fromHosted` contain previous blobs only for paths that changed.
 
+## Clause and Tracker Inventory
+
+The [coverage ledger](coverage.json) keeps the original clause numbers, 0–130. For a clause, use its source and test IDs in [ownership.json](ownership.json). Its `passedCases` numbers are one-based positions in the `passed` array in [cases.json](cases.json). The 629 citation entries represent 628 distinct pairs. Clause 54 repeats `e121`. The verifier checks both directions, including that duplicate.
+
+The frozen catalog lists **121 implemented within the cited scope, two partial, three excluded and five acceptance checks**. Those classifications describe the original inventory. The current source tests exercise all 131 entries, including the expected refusal paths. The separate scope limits still apply to reserved sign-in handlers, unsupported Raycast services and claims of general Store or platform support.
+
+I compared all 104 historical records with their SHA-256 digests and observed lengths. Sixty were available from Git and 44 from the local evidence archive. One early record for clause 90 omitted its original size. The preserved Git file has 6,596 bytes and matches the original digest. The offline verifier rereads the 60 Git files and checks the other 44 against the pinned metadata.
+
+The two historical columns answer different questions.
+
+- `earlierBranch` preserves listed scenes for 90 Desktop and 83 installed clauses on the earlier branch. They overlap on 83 clauses.
+- `archivedScenes` includes the broader December 14 review, with listed Desktop and installed scenes for 124 clauses. Its seven gaps were 80, 84, 105, 106, 108, 128 and 130. Neither column is a new run on December 27.
+
+I matched the [December 23 inventory](../2026-12-23-launcher-acceptance/review.json) against the tracker on December 27. Of 34 directly linked issues, 30 are closed. Three tasks and one parent are in progress. The six adjacent controls are tracked separately. Five are closed and the shortcut parent remains open. The full tracker has five open parent records, counted separately from the three tasks.
+
+### Decisions Since December 23
+
+Six changes affect 22 distinct clauses. `laterDecisions` links the applicable records for each clause. A decision applies only to the behavior it describes.
+
+- [Action behaviors](../2026-12-24-launcher-actions/report.md) closed at `161efa41`. The report distinguishes packaged command execution from physical input.
+- [Selected Text and Finder Selection](../2026-12-26-launcher-verification/selection-decisions.json) closed with owner approval. The isolated permission checks sent no Finder selection requests. The SDK selection runs used separate evidence.
+- [Clipboard Paste](../2026-12-26-launcher-verification/clipboard-paste-live.json) closed after the signed Mac check at `3e7be110`. The first document retained its selection, the second received the expected text in one paste, and cleanup succeeded. This applies to the Paste and selection portions of clauses 41 and 78–81.
+- [Global Shortcuts and the Linear investigation](../2026-12-26-launcher-verification/decisions.json) closed under different conditions. H16 accepts notification delivery with visible presentation waived. X01 closed inconclusively. Revocation remains unverified and the X02 provider restriction stays in force. H08 remains skipped by request.
+
+### Outstanding Evidence
+
+Three tasks remain open. Coverage (`.8.4`) needs the evidence assessment for supported behavior, including the partial artwork entries 110 and 111. Final review (`.8.5`) needs a combined assessment of implementation, native checks, installations and cleanup. Release (`.7`) retains coordinated source, build, Desktop, installation, notices and human review under clauses 128–130. R06 remains withheld.
+
 ## Confirmed Findings
 
 **0 confirmed product defects** in this reconciliation.

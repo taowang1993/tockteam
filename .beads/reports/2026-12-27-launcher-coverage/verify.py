@@ -225,10 +225,130 @@ def encoded(data):
         fields.append("  " + json.dumps(name) + ": " + value)
     return ("{\n" + ",\n".join(fields) + "\n}\n").encode()
 
+
+BRANCH_BOOK = ".beads/reports/launcher-current-clause-reconciliation/current-clause-reconciliation.json"
+ISSUE = "tockteam-qwzg."
+
+
+def tracker_changes(original):
+    """Retain decisions as scoped evidence, never as blanket feature acceptance."""
+    decisions = json.loads(pinned(f"{REVIEW}/decisions.json"))
+    selections = json.loads(pinned(f"{REVIEW}/selection-decisions.json"))
+    paste = json.loads(pinned(f"{REVIEW}/clipboard-paste-live.json"))
+    actions = json.loads(pinned(".beads/reports/2026-12-24-launcher-actions/checks.json"))
+    for item in (actions, decisions, selections, paste):
+        need(item["releaseApproved"] is False, "Unexpected release decision")
+    need(actions["source"].startswith("161efa41"), "Action review")
+    need(paste["passed"] and paste["pasteAttempts"] == 1 and paste["matchedOutputs"] == 208,
+         "Paste evidence")
+    need(paste["buildRemoved"] and paste["privateRootsRemoved"] and paste["processesStopped"],
+         "Paste cleanup")
+    need(decisions["outcomes"] == {"H08": "skipped", "H16": "visual-check-waived",
+         "X01": "inconclusive", "X02": "restriction-retained", "R06": "approval-withheld"},
+         "Decision limits")
+    changes = {ISSUE + "8.9": dict(closedAt="2026-12-24T11:02:21Z",
+                                  evidence="2026-12-24-launcher-actions/checks.json")}
+    for name, record in decisions["closed"].items():
+        changes[record["issue"]] = dict(closedAt=record["closedAt"],
+                                        evidence=f"2026-12-26-launcher-verification/decisions.json#closed/{name}")
+    for filename, doc in (("selection-decisions", selections), ("clipboard-paste-live", paste)):
+        for key, record in doc["closed"].items():
+            changes[key] = dict(closedAt=record["closedAt"],
+                                evidence=f"2026-12-26-launcher-verification/{filename}.json#closed/{key}")
+    need(set(changes) == {ISSUE + k for k in ("8.9", "10.4.5", "6.6", "8.33", "8.34", "8.35")},
+         "Tracker transitions")
+    need({issue for issue, status in original.items() if status != "closed"} ==
+         set(changes) | set(paste["remaining"]) | {ISSUE + "8"}, "Unexpected prior status")
+    issues = {key: "closed" if key in changes else status for key, status in original.items()}
+    need(set(paste["remaining"]) == {ISSUE + k for k in ("7", "8.4", "8.5")}, "Open work")
+    need(set(paste["parentRecords"]).isdisjoint(paste["remaining"]), "Parent count")
+    return dict(issues=issues, updates=changes, decisions=decisions["outcomes"],
+                remaining=paste["remaining"], parents=paste["parentRecords"])
+
+
+def coverage(index, passed):
+    ledger = json.loads(pinned(f"{ARCHIVE}/ledger.json"))
+    branch = json.loads(pinned(BRANCH_BOOK))
+    older = json.loads(pinned(".beads/reports/2026-12-23-launcher-acceptance/review.json"))
+    for path, expected in ledger["checksums"].items():
+        need(digest(pinned(path, ledger["roster"])) == expected, path)
+    frozen = [json.loads(line) for line in pinned(f"{BOOK}/clauses.jsonl", ledger["roster"]).splitlines()]
+    archive = json.loads(pinned(BRANCH_BOOK, ledger["roster"]))
+    rows, refs = ledger["rows"], index["references"]
+    need(len(rows) == len(frozen) == len(archive["clauses"]) == len(branch["clauses"]) == 131,
+         "Incomplete clause catalog")
+    need(len({r["group"] for r in rows}) == 37, "Group count")
+    links = Counter((ref["id"], i) for ref in refs for i in ref["clauses"])
+    need(links == Counter((key, r["index"]) for r in rows for key in r["source"] + r["tests"]),
+         "Forward and reverse references differ")
+    need(len(links) == 628 and links.total() == 629 and
+         {pair: n for pair, n in links.items() if n > 1} == {("e121", 54): 2}, "Link count")
+    need(len(ledger["receipts"]) == 104, "Missing receipts")
+    for name, item in ledger["receipts"].items():
+        source = archive["receipts"][name][item["field"]]
+        need(item["status"] == "Matched" and item["sha256"] == item["observedSha256"]
+             == source["sha256"] and item["observedBytes"] > 0, name)
+        # A single older Git record omitted the original byte count. Check its blob directly.
+        if item["location"] == "Git":
+            content = pinned(item["file"], ledger["roster"])
+            need(digest(content) == item["sha256"] and len(content) == item["observedBytes"], name)
+        else:
+            need(item["location"] == "Local archive", name)
+        if name == "installed-fallback-composition-a8a7":
+            need(item["bytes"] is None and item["observedBytes"] == 6596, name)
+        else:
+            need(item["bytes"] == item["observedBytes"], name)
+    status = older["sourceEvidence"]["issueStatus"]
+    need(set(status) == {k for r in rows for k in [r["beads"], *r["related"]]}, "Tracker owners")
+    tracker = tracker_changes(status)
+    controls = {c["id"]: dict(title=c["title"], status=c["status"], receipts=c["receipts"])
+                for c in branch["approvedLauncherControls"]}
+    need(len(controls) == ledger["controls"] == 6, "Adjacent controls")
+    lookup = {ref["id"]: ref for ref in refs}
+    tests = {c["title"]: i for i, c in enumerate(index["tests"], 1)}
+    need(tests.keys() == passed.keys(), "Test results missing")
+    result, used, receipts = {}, set(), set()
+    for i, row in enumerate(rows):
+        need(i == row["index"], "Clause order")
+        base, then, local = frozen[i], archive["clauses"][i], branch["clauses"][i]
+        for field in ("index", "group", "clause", "beads", "implementation", "exclusion",
+                      "requirementAcceptance"):
+            need(base[field] == then[field] == local[field] == row[field], f"{i} {field}")
+        for field in ("source", "tests", "related"):
+            need(base[field] == row[field], f"{i} {field}")
+        for field, kind in (("source", "source"), ("tests", "test")):
+            need(row[field] and all(lookup[k]["kind"] == kind for k in row[field]), f"{i} {kind}")
+        titles = {title for k in row["tests"] for title in lookup[k]["cases"]}
+        need(titles and sorted(titles) == row["namedCases"] and titles <= passed.keys(), f"{i} tests")
+        used.update(titles)
+        for tier in ("desktop", "installed"):
+            need(row["branchHistory"][tier] == local[tier]["status"], f"{i} branch {tier}")
+            need(base["historical" + tier.title()] == then[tier]["status"], f"{i} archive {tier}")
+            need(row["historical"][tier] == then[tier]["receipts"], f"{i} receipts {tier}")
+            receipts.update(row["historical"][tier])
+        owners = [row["beads"], *row["related"]]
+        result[str(i)] = dict(group=row["group"], clause=row["clause"],
+                              implementation=row["implementation"], source=row["source"],
+                              tests=row["tests"], passedCases=sorted(tests[t] for t in titles),
+                              earlierBranch=row["branchHistory"], archivedScenes=row["historical"],
+                              owner=owners[0], related=owners[1:],
+                              laterDecisions=[k for k in owners if k in tracker["updates"]],
+                              catalogAcceptance=row["requirementAcceptance"])
+    need(used == passed.keys() and receipts == ledger["receipts"].keys(), "Unlinked proof")
+    need([i for i, r in enumerate(rows) if r["exclusion"]] == [123, 124, 125], "Scope exclusions")
+    need([i for i, r in enumerate(rows) if r["implementation"] == "partial"] == [110, 111], "Partial")
+    need([i for i, r in enumerate(rows) if r["implementation"] == "acceptance-only"] ==
+         older["sourceEvidence"]["acceptanceClauses"] == [126, 127, 128, 129, 130], "Final gates")
+    return dict(source=SOURCE, snapshot=SNAPSHOT, releaseApproved=False,
+                exclusions=ledger["exclusions"], **tracker, controls=controls, clauses=result)
+
 if __name__ == "__main__":
     index, cases = evidence()
     print(f"Confirmed {len(cases)} distinct named test records at {SOURCE[:8]}.")
     owners = ownership(index)
     need((HERE / "ownership.json").read_bytes() == encoded(owners), "Source inventory")
     print("Verified 798 files, 510 citations and 425 changes from the frozen snapshot.")
+    catalog = coverage(index, cases)
+    need((HERE / "coverage.json").read_bytes() == encoded(catalog), "Coverage inventory")
+    print("Verified 131 clauses, 37 groups, 104 historical receipt records and six tracker updates.")
     print("Offline evidence check only. No tests or native actions were repeated.")
