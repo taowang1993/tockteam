@@ -79,6 +79,31 @@ class EvidenceChecks(unittest.TestCase):
         with self.assertRaises(AssertionError):
             api["check_freshness"](gate)
 
+    def test_a_timer_callback_is_not_a_command_start(self):
+        trace = read("refresh")
+        trace["runs"]["elapsed"]["counts"]["retry"] += 1
+        with self.assertRaises(AssertionError):
+            api["check_refresh"](trace)
+
+    def test_a_command_does_not_run_early_after_a_failure(self):
+        trace = read("refresh")
+        retry = trace["runs"]["timing"]["starts"]["retry"]
+        retry[1] = retry[0] + 120_000
+        with self.assertRaises(AssertionError):
+            api["check_refresh"](trace)
+
+    def test_an_eight_hour_command_cannot_run_in_the_first_seven_hours(self):
+        trace = read("refresh")
+        trace["runs"]["elapsed"]["starts"]["slow-menu"] = [7 * 60 * 60_000]
+        with self.assertRaises(AssertionError):
+            api["check_refresh"](trace)
+
+    def test_the_short_run_requires_a_wake_during_the_hold(self):
+        trace = read("refresh")
+        trace["runs"]["timingElapsed"]["mid"] = 0
+        with self.assertRaises(AssertionError):
+            api["check_refresh"](trace)
+
     def test_replay_with_a_missing_test(self):
         data = read("rerun")
         data["runs"]["ci"]["totals"]["pass"] -= 1

@@ -563,6 +563,63 @@ def check_unrepeated(record):
     assert not git("diff", "--name-only", previous, ROUTES, "--", *paths)
 
 
+def check_refresh(record):
+    # The elapsed and accelerated scripts were run in private temporary roots.
+    # refresh.mjs reproduces the scenarios with repository-relative imports.
+    drivers = record["drivers"]
+    assert drivers["overnight"]["source"] == SOURCE
+    assert drivers["timing"]["source"] == "2ce37b38d01451919886946fc55c5693324bb71f"
+    inputs = record["inputs"]
+    assert set(inputs) == {"assets/icon.png"} | {
+        "src/user-raycast-" + name + ".ts" for name in (
+            "menu-refresh-scheduler", "install", "menu-state", "no-view-refresh", "refresh-policy", "launch"
+        )
+    }
+    for name, pin in inputs.items():
+        assert digest(blob(name)) == pin == digest(blob(name, drivers["timing"]["source"]))
+    runs = record["runs"]
+    assert runs.keys() == {"accelerated", "elapsed", "timing", "timingElapsed"}
+    assert len(set(r["log"] for r in runs.values())) == 4
+    for tag, run in runs.items():
+        timing = tag.startswith("timing")
+        real = tag in ("elapsed", "timingElapsed")
+        assert run["clock"] is real and run["code"] == 0
+        assert all(run[k] for k in ("idle", "removed", "retired"))
+        assert run["peakTimers"] == run["peak"] == 1 and run["armed"] == run["active"] == 0
+        assert run["elapsed"] >= (31.5 if timing else 481) * 60_000
+        if real:
+            assert run["seconds"] * 1000 >= run["elapsed"]
+        starts = run["starts"]
+        assert {k: len(v) for k, v in starts.items()} == run["counts"]
+        assert len(starts) == 6 and not starts["manual"]
+        times = [t for cmd in starts.values() for t in cmd]
+        assert 0 < min(times) <= max(times) <= run["elapsed"]
+        for name in ("slow-menu", "slow-command"):
+            due, = starts[name]
+            assert due >= (30 if timing else 480) * 60_000
+        on, off = (7.5, 15.5) if timing else (60, 120)
+        assert max(starts["toggled"]) < off * 60_000
+        assert run["fired"] >= len(times)
+        if timing:
+            assert run["early"] == len(run["earlyOffsets"]) == 7 and max(run["earlyOffsets"]) < 0
+            assert run["late"] == len(run["lateOffsets"]) == 1 and run["lateOffsets"][0] > 1000
+            begin, end = run["hold"]
+            assert run["mid"] > 0 and end > begin and not any(begin <= t < end for t in times)
+        else:
+            assert run["counts"] == {"retry": 64, "brief": 35, "toggled": 6, "manual": 0, "slow-menu": 1, "slow-command": 1}
+            assert run["checkpoints"] == {"240": 53, "300": 66, "360": 79, "420": 92, "479": 105}
+            for minute, count in run["checkpoints"].items():
+                assert sum(t <= int(minute) * 60_000 for t in times) == count
+        for key, interval in zip(("retry", "brief", "toggled"), (2, 1, 1) if timing else (7, 13, 9)):
+            seq = starts[key]
+            assert len(seq) >= 3 and seq[0] >= (interval + (on if key == "toggled" else 0)) * 60_000
+            # Retry fails on the first two calls, brief on the second.
+            factors = {"retry": (2, 4), "brief": (1, 2), "toggled": (1, 1)}[key]
+            for i, (left, right) in enumerate(zip(seq, seq[1:])):
+                factor = factors[i] if i < len(factors) else 1
+                assert right - left >= interval * factor * 60_000 - 50
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run this verifier with assertions enabled.")
@@ -592,6 +649,8 @@ def main():
     check_again(json.loads((HERE / "final.json").read_bytes()), record, old_log, options.final_log, ROUTES)
     check_freshness(json.loads((HERE / "gate.json").read_bytes()))
     check_unrepeated(record)
+    check_refresh(json.loads((HERE / "refresh.json").read_bytes()))
+    print("Checked both menu refresh scenarios with simulated and real clocks.")
     if options.work:
         print("All 725 archived references matched, including 297 private files.")
     print("Checked 131 clauses, 250 case references, 510 citations and both 208-output inventories.")
