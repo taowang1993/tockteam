@@ -1,0 +1,155 @@
+{
+  "source": "a7ea1f5db5411e14a97ef1d4b98afe5ab4ff7e85",
+  "fixture": "801d7d40fa457ec487e0ca834bcd1ab0303f35eb",
+  "releaseApproved": false,
+  "node": "v24.20.0",
+  "runs": {
+    "controls": {
+      "at": "2026-12-27T22:58:36+08:00",
+      "code": 0,
+      "seconds": 39.51,
+      "logSHA256": "fdc8fd257040901569978b436a93c209281822c328b0783eb12e71900e56c370",
+      "stopped": true,
+      "removed": true,
+      "files": 112,
+      "namesSHA256": "67450b7f75a62b17448361d181d4b80493468527bc5bc14c97681a26d53fec80",
+      "totals": {
+        "tests": 702,
+        "pass": 702,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "<controls>"
+      ]
+    },
+    "shortcuts": {
+      "at": "2026-12-27T22:53:46+08:00",
+      "code": 0,
+      "seconds": 10.63,
+      "logSHA256": "df4ee4195394649d365df451771e315070e34ec3bc3d79194528326530e95dec",
+      "stopped": true,
+      "removed": true,
+      "files": 35,
+      "namesSHA256": "945b13fb184b1c89fb78ae68e55ccc6588c19043b03c2686fc78ca6dff31afa3",
+      "totals": {
+        "tests": 208,
+        "pass": 208,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "<shortcuts>"
+      ]
+    },
+    "restart": {
+      "at": "2026-12-27T23:13:24+08:00",
+      "code": 0,
+      "seconds": 1.52,
+      "logSHA256": "8f345feff99829682403ec889e8912a3e983122f61c2fe2513f49e11bc939b6c",
+      "stopped": true,
+      "removed": true,
+      "command": [
+        "node",
+        ".beads/reports/2026-12-27-launcher-controls/restart.mjs"
+      ]
+    },
+    "typecheck": {
+      "at": "2026-12-27T23:05:39+08:00",
+      "code": 0,
+      "seconds": 9.13,
+      "logSHA256": "f8e26c75967c9a87d1452df8ba15b1c36e71e317b87d8b990c39e35407eb9838",
+      "stopped": true,
+      "removed": true,
+      "command": [
+        "pnpm",
+        "run",
+        "typecheck"
+      ]
+    },
+    "coverage": {
+      "at": "2026-12-27T23:05:58+08:00",
+      "code": 0,
+      "seconds": 3.03,
+      "logSHA256": "5d250a51c820651fef1f65c361dfe9069e18ddc63c0ecf9f1a3e880123b9ea4c",
+      "stopped": true,
+      "removed": true,
+      "command": [
+        "python3",
+        "-IB",
+        ".beads/reports/2026-12-27-launcher-coverage/verify.py"
+      ]
+    }
+  },
+  "signed": {
+    "H12": {
+      "source": "a93f0b2add5cfd3861da8c19a8c8e1692dcd30b0",
+      "disposition": "scoped-evidence",
+      "tier": "physical-keys",
+      "record": "keyboard",
+      "otherSourceFilesChanged": 9
+    },
+    "H13": {
+      "source": "44ef8e2c325e177992eb46b49be1ea5bb7f02f46",
+      "disposition": "scoped-evidence",
+      "tier": "physical-keys",
+      "record": "verification",
+      "otherSourceFilesChanged": 8
+    },
+    "H14": {
+      "source": "a93f0b2add5cfd3861da8c19a8c8e1692dcd30b0",
+      "disposition": "scoped-evidence",
+      "tier": "physical-keys",
+      "record": "keyboard",
+      "otherSourceFilesChanged": 9
+    },
+    "H15": {
+      "source": "7c8a5fe52e7bf1b7805da4a55afca4ef5b4cd858",
+      "disposition": "scoped-evidence",
+      "tier": "physical-keys",
+      "record": "keyboard",
+      "otherSourceFilesChanged": 9
+    },
+    "H16": {
+      "source": "62b7f3b31123f179ffc35458dae34dfebf579727",
+      "disposition": "visual-check-waived",
+      "tier": "history-only",
+      "record": "followup",
+      "otherSourceFilesChanged": 3
+    },
+    "H17": {
+      "source": "dcbe23f5da1769af112eb5f614721ed7b3c98ce3",
+      "disposition": "scoped-evidence",
+      "tier": "physical-keys",
+      "record": "verification",
+      "otherSourceFilesChanged": 3
+    }
+  },
+  "matchingSourceFiles": [
+    "src/launcher-command-shortcut-contract.ts",
+    "src/launcher-command-shortcut-intents.ts",
+    "src/launcher-command-shortcut-ipc.ts",
+    "src/launcher-command-shortcut-native.h",
+    "src/launcher-command-shortcut-recording.ts",
+    "src/launcher-command-shortcut-registrations.ts",
+    "src/launcher-command-shortcut-store.ts",
+    "src/launcher-command-shortcuts.ts",
+    "src/launcher-user-raycast-command-shortcuts.ts",
+    "src/user-raycast-command-shortcut-contract.ts",
+    "src/user-raycast-command-shortcut-key.ts",
+    "src/user-raycast-command-shortcut-recording-contract.ts",
+    "src/user-raycast-command-shortcut-state.ts"
+  ]
+}
