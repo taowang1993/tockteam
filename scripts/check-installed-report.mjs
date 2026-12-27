@@ -11,6 +11,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const EXPECTED_ROOTS = Object.freeze(['dsh-runtime', 'node-runtime', 'tockteam-desktop.png', 'lib/tockteam/cli.js', 'lib/tockteam/package.json', 'bin/tockteam', 'bin/tockteam.cmd'])
 const { identity, launcherPreloadKeys } = JSON.parse(await readFile(join(root, 'scripts/ueli/desktop-release-contract.json'), 'utf8'))
 const EXPECTED_LAUNCHER_API_KEYS = Object.freeze([...launcherPreloadKeys])
+const SAVED_SEARCH_FUZZINESS = 0.6
 
 function failure(failures, condition, message) {
   if (!condition) failures.push(message)
@@ -68,7 +69,7 @@ function inspectPackage(failures, packageInventory, renderer, installRoot, expec
   failure(failures, launcher?.csp === (expected.launcherCsp ?? LAUNCHER_CSP) && launcher?.hasNodeProcess === false && launcher?.hasRequire === false, 'installed renderer security boundary differs from the exact contract')
   failure(failures, launcher?.notificationPermission === 'denied' && launcher?.ready === 'true' && launcher?.title === 'TockLauncher', 'installed renderer launcher evidence is incomplete')
   failure(failures, renderer.search?.sourceExtension === 'Base64Conversion', 'installed renderer action evidence is incomplete')
-  failure(failures, renderer.settingsRoundTrip?.changed === 0.6 && renderer.settingsRoundTrip?.restored === 0.5, 'installed renderer settings evidence is incomplete')
+  failure(failures, renderer.settingsRoundTrip?.changed === SAVED_SEARCH_FUZZINESS && renderer.settingsRoundTrip?.restored === 0.5, 'installed renderer settings evidence is incomplete')
   let workbenchUrl
   try { workbenchUrl = new URL(renderer.workbench?.href) } catch { workbenchUrl = undefined }
   failure(failures, workbenchUrl?.protocol === 'http:' && workbenchUrl.hostname === '127.0.0.1' && workbenchUrl.pathname === '/tockcoder' && renderer.workbench?.marker === 'workbench-before-dismiss' && renderer.workbench?.title === 'TockCoder', 'installed renderer workbench evidence is incomplete')
@@ -77,7 +78,10 @@ function inspectPackage(failures, packageInventory, renderer, installRoot, expec
 function inspectSettings(failures, settings, installRoot, expected) {
   failure(failures, object(settings), 'installed settings-reinstall evidence is missing')
   inspectPackageInventory(failures, settings?.package, installRoot, expected)
-  failure(failures, settings?.settings?.restored !== undefined, 'installed settings-reinstall value is missing')
+  const restored = settings?.settings?.restored
+  failure(failures, restored === SAVED_SEARCH_FUZZINESS, restored === undefined
+    ? 'installed settings-reinstall value is missing'
+    : 'installed settings-reinstall value differs from the saved value')
   failure(failures, settings?.settings?.runtimeReady === 'ready', 'installed settings-reinstall runtime was not ready')
 }
 
@@ -103,7 +107,7 @@ function inspectLinuxRollback(failures, rollback, installRoot, expected) {
   }
   failure(failures, /^[0-9a-f]{64}$/u.test(prior?.asarSha256 ?? '') && recovered?.asarSha256 === prior.asarSha256, 'Linux recovered deb ASAR differs from the preserved prior payload')
   failure(failures, /^[a-z0-9][a-z0-9-]*$/u.test(prior?.architecture ?? '') && recovered?.architecture === prior.architecture, 'Linux recovered deb architecture differs from the preserved prior artifact')
-  failure(failures, prior?.setting === 0.6 && recovered?.settings?.restored === prior.setting, 'Linux recovered deb setting differs from the saved value')
+  failure(failures, prior?.setting === SAVED_SEARCH_FUZZINESS && recovered?.settings?.restored === prior.setting, 'Linux recovered deb setting differs from the saved value')
   failure(failures, recovered?.settings?.runtimeReady === 'ready' && recovered?.settings?.processTreesGone === true, 'Linux recovered deb runtime or process cleanup was not verified')
 }
 

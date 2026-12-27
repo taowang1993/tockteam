@@ -869,6 +869,26 @@ test('installed evidence freshness allows root guidance and still rejects runtim
   assert.equal(inspectInstalledEvidenceFreshness(evidenceCatalog, { head: 'HEAD', repoRoot: root, runGit: allowedRunGit }).failures.length, 0)
 })
 
+for (const platform of ['macos', 'windows', 'linux']) {
+  test(`${platform} installed report must retain the saved search setting after reinstall`, () => {
+    const report = JSON.parse(readFileSync(join(root, 'scripts', 'ueli', 'evidence', `installed-${platform}.json`), 'utf8'))
+    const { appId, productName, version } = report
+    const expected = { appId, productName, version, platform: report.platform }
+    assert.deepEqual(inspectInstalledReport(report, expected).failures, [])
+
+    const installation = platform === 'linux' ? report.installed.deb : report.installed
+    const reinstall = platform === 'macos' ? installation.reinstallSettings : installation.reinstall
+    for (const value of [installation.renderer.settingsRoundTrip.restored, '0.6', null]) {
+      reinstall.settings.restored = value
+      assert.deepEqual(inspectInstalledReport(report, expected).failures, [
+        'installed settings-reinstall value differs from the saved value',
+      ])
+    }
+    delete reinstall.settings.restored
+    assert.deepEqual(inspectInstalledReport(report, expected).failures, ['installed settings-reinstall value is missing'])
+  })
+}
+
 test('installed report validation requires complete platform lifecycle evidence', () => {
   const { launcherPreloadKeys } = JSON.parse(readFileSync(join(root, 'scripts/ueli/desktop-release-contract.json'), 'utf8')) as { launcherPreloadKeys: string[] }
   const appPath = '/tmp/install/win-unpacked/resources/app.asar'
