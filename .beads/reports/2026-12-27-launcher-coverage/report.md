@@ -78,7 +78,16 @@ Six changes affect 22 distinct clauses. `laterDecisions` links the applicable re
 - [Action behaviors](../2026-12-24-launcher-actions/report.md) closed at `161efa41`. The report distinguishes packaged command execution from physical input.
 - [Selected Text and Finder Selection](../2026-12-26-launcher-verification/selection-decisions.json) closed with owner approval. The isolated permission checks sent no Finder selection requests. The SDK selection runs used separate evidence.
 - [Clipboard Paste](../2026-12-26-launcher-verification/clipboard-paste-live.json) closed after the signed Mac check at `3e7be110`. The first document retained its selection, the second received the expected text in one paste, and cleanup succeeded. This applies to the Paste and selection portions of clauses 41 and 78–81.
-- [Global Shortcuts and the Linear investigation](../2026-12-26-launcher-verification/decisions.json) closed under different conditions. H16 accepts notification delivery with visible presentation waived. X01 closed inconclusively. Revocation remains unverified and the X02 provider restriction stays in force. H08 remains skipped by request.
+- The [Desktop shortcut check and Linear investigation](../2026-12-26-launcher-verification/decisions.json) closed under different conditions. Their parent records remain open. H16 accepts notification delivery with visible presentation waived. X01 closed inconclusively. Revocation remains unverified and the X02 provider restriction stays in force. H08 remains skipped by request.
+
+### Shortcut Evidence Across Builds
+
+I matched **203 distinct passing titles** from 35 command shortcut test files to the December 26 log. They include the five shortcut edits counted above. The [profile test](../../../tests/launcher-command-shortcut-persistence.test.ts#L34-L51) preserved the launcher preference through backup, restore and reopen.
+
+- **H12, H14 and H15.** The [December 24 records](../2026-12-24-launcher-keyboard/report.md#mac-global-shortcuts) show conflict recovery and one result for one silent shortcut. Those two runs ended early, with exit code 1. The separate menu run exited normally. The original menu received the selection 19.29 seconds after the silent command succeeded. All three runs removed their temporary copies.
+- **H13, H16 and H17.** The later checks used [separate signed builds](../2026-12-26-launcher-verification/results.json). The passphrase cleared on cancel and reload. The failure check recorded one physical Esc in the dialog and focus returned to search 113 ms later. [Notification history](../2026-12-26-launcher-verification/followup.json) established delivery for H16.
+
+The six checks span five revisions. The 13 source files with `command-shortcut` in their paths matched across all five. Other files changed, including launcher feedback and the fallback warning in Main. The [menu benchmark](../2026-12-21-raycast-automatic-checks/report.md) measured a worst pause of 680.482 ms against the 735.324 ms baseline with simulated buttons. The three separate native runs peaked at 99.490 ms. These measurements describe the tested configurations.
 
 ### Mac Permissions and Receivers
 
@@ -111,6 +120,8 @@ For clauses 105–108, I matched 12 named tests and nine additional checks to th
 
 - **Signed and installed evidence.** The signed worker sent one request to a local test server and reported an HTTP 307 warning. All 15 simulated warning cases kept private diagnostics out of the view. The installed check refused three credential operations. Uninstall removed the target file and preserved the sibling. The later byte comparison at `1bcea8cf` added no test runs.
 - **Provider evidence.** The [September 30 read](../2026-09-30-linear-readonly-ready-now.md) returned four issue rows. The [October 1 response](../2026-10-01-linear-readonly-cleanup-status.md) recorded HTTP 401 on a separate attempt. Neither establishes the cause of the September warning or confirms revocation. The original provider restriction remains in effect.
+
+The wider December 26 log contains 165 distinct passing titles across 21 OAuth test files. Thirteen belong to the 250 named tests. The [Desktop tests](../../../tests/user-raycast-oauth-host-main.test.ts#L23-L103) use a controlled sign-in and test how the app rejects a late callback after Disable. This evidence leaves actual provider revocation unverified.
 
 ### Image Sources, Masks and Appearance
 
