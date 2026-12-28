@@ -101,6 +101,14 @@ function viewFiles(input, destination) {
     }
     return true
   })
+  // These exact SDK icons duplicate their fill attributes in inline styles or
+  // declare unused CSS variables. Retain the SVG geometry and fallback fills
+  // without triggering the launcher's style-src policy in image documents.
+  for (const [path, bytes] of files) {
+    if (!path.endsWith('.svg') || !bytes.includes(' style="')) continue
+    const icon = bytes.toString('utf8').replace(/ style="[^"]*"/g, '')
+    files.set(path, Buffer.from(icon), files.isExecutable(path))
+  }
   files.set('package.json', Buffer.from(JSON.stringify(manifest)))
   return files
 }

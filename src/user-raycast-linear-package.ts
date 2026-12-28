@@ -28,8 +28,8 @@ export const LINEAR_VIEWS = Object.freeze({
   commands: Object.freeze(['search-issues', 'assigned-issues', 'created-issues', 'active-cycle', 'search-projects',
     'search-custom-views', 'search-documents', 'notifications', 'favorites']),
   files: 297,
-  bytes: 29_462_206,
-  digest: 'ab608c698456560367f0692bc042b5f6f77c9997025f79033494999bf91e265e',
+  bytes: 29_455_200,
+  digest: '0a866591a9b758233b06abf5c23edfab221cd5d06aeff7f3b7bbcc416ef6bc07',
 })
 
 const emitted = { bytes: 9669, hash: 'be683c4133ada3a83db09a89ac7e817a7462e5a4abe57899aabe3ac2bb5e489d' }

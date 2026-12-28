@@ -29,8 +29,15 @@ function issueList(body) {
     .replaceAll('"No issues"', '"No Issues"')
     .replace('"No active cycles"', '"No Active Cycles"')
     .replace('"No team"', '"No Team"')
-    .replace('team.id === selectedTeam', 'team.id === (selectedTeam || teams[0]?.id)')
-    .replace('}, [selectedTeam]);', '}, [selectedTeam, teams]);')
+}
+
+function activeCycle(body) {
+  // The first render has only a placeholder team. Bind the displayed option
+  // and the query to the same team once the asynchronous list arrives.
+  return replaceRange(issueList(body), '  const cycleId =', '  const { issues, isLoadingIssues', `  const activeTeam = teams?.find(team => team.id === selectedTeam) ?? teams?.[0];
+  const cycleId = activeTeam?.activeCycle?.id;
+`).replace('onChange: setSelectedTeam,', 'value: activeTeam?.id ?? "-", onChange: setSelectedTeam,')
+    .replace('{ issues, mutateList }', '{ issues: cycleId ? issues : [], mutateList }')
 }
 
 const documents = `function DocumentActions({ doc, mutateDoc, mutateDocs }) {
@@ -79,9 +86,11 @@ export function adaptLinearView(command, source, actions) {
   switch (command) {
     case 'assigned-issues': return rewrite(view, 'MyIssues', issueList)
     case 'created-issues': return rewrite(view, 'CreatedIssues', issueList)
-    case 'active-cycle': return rewrite(view, 'ActiveCycle', issueList)
-    case 'search-custom-views':
-    case 'favorites': return rewrite(view, 'CustomViewIssues', withoutEditOptions)
+    case 'active-cycle': return rewrite(view, 'ActiveCycle', activeCycle)
+    case 'search-custom-views': return rewrite(view, 'CustomViewIssues', withoutEditOptions)
+    case 'favorites':
+      return rewrite(view, 'CustomViewIssues', withoutEditOptions)
+        .replace('title: "Open View in Linear"', 'title: "Open View"')
     case 'notifications': return rewrite(view, 'Notifications', notifications)
     case 'search-documents': return rewrite(view, 'DocumentActions', () => documents)
     case 'search-projects':

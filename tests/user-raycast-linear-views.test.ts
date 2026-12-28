@@ -13,7 +13,7 @@ import * as preparation from '../scripts/prepare-linear-search.mjs'
 
 const names = ['search-issues', 'assigned-issues', 'created-issues', 'active-cycle', 'search-projects',
   'search-custom-views', 'search-documents', 'notifications', 'favorites']
-const digestPin = 'ab608c698456560367f0692bc042b5f6f77c9997025f79033494999bf91e265e'
+const digestPin = '0a866591a9b758233b06abf5c23edfab221cd5d06aeff7f3b7bbcc416ef6bc07'
 const output = process.env.TOCKTEAM_LINEAR_OUTPUT
 
 test('the read-only command list is fixed and carries a separate package identity', () => {
@@ -48,6 +48,13 @@ test('read-only preparation omits write and background commands and has independ
   assert.deepEqual(manifest.commands.map((c: { name: string }) => c.name), names)
   assert.ok(manifest.commands.every((c: { mode: string }) => c.mode === 'view'))
   assert.deepEqual([...files.keys()].filter(p => p.endsWith('.js')).sort(), names.map(n => n + '.js').sort())
+  for (const [path, bytes] of original) {
+    if (!path.endsWith('.svg')) continue
+    const source = bytes.toString()
+    const icon = files.get(path)!.toString()
+    assert.doesNotMatch(icon, /\sstyle=|<style\b/, path)
+    assert.equal(icon, source.replace(/ style="[^"]*"/g, ''), path)
+  }
   for (const name of names) {
     const code = files.get(name + '.js')!.toString()
     new Script(code, { filename: name + '.js' }) // Parse only. No SDK code runs in this test.
@@ -70,6 +77,11 @@ test('read-only preparation omits write and background commands and has independ
     if (name === 'notifications') {
       assert.doesNotMatch(ui('Notifications'), /markAs|markAll|deleteNotification|updateNotification/i)
       assert.match(ui('Notifications'), /Show Issue/)
+    }
+    if (name === 'favorites') assert.doesNotMatch(ui('Favorites'), /Open View in Linear/)
+    if (name === 'active-cycle') {
+      assert.match(ui('ActiveCycle'), /value: activeTeam\?\.id/)
+      assert.match(ui('ActiveCycle'), /issues: cycleId \? issues : \[\]/)
     }
     const lists: Record<string, string> = {
       'assigned-issues': 'MyIssues', 'created-issues': 'CreatedIssues', 'active-cycle': 'ActiveCycle',
