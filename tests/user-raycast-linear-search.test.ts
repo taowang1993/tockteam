@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { digestFiles, readFiles, UserRaycastInstall } from '../src/user-raycast-install.ts'
+import { UserRaycastManager } from '../src/user-raycast-manager.ts'
 import { readSavedMenuBundle } from '../src/user-raycast-bundle-files.ts'
 import { readLinearBuildOutput } from '../src/user-raycast-build-output.ts'
 // @ts-expect-error First-party preparation tool is JavaScript.
@@ -24,7 +25,7 @@ test('preparation refuses an unreviewed folder and leaves the requested output u
   assert.equal(readFileSync(manifest, 'utf8'), '{"name":"linear"}')
 })
 
-test('explicit preparation keeps all 14 commands and changes only Search Issues and its manifest', { skip: !output }, t => {
+test('explicit preparation keeps all 14 commands and changes only Search Issues and its manifest', { skip: !output }, async t => {
   const root = mkdtempSync(join(tmpdir(), 'linear-search-'))
   t.after(() => {
     rmSync(root, { recursive: true, force: true })
@@ -50,6 +51,14 @@ test('explicit preparation keeps all 14 commands and changes only Search Issues 
   assert.equal(install.status().enabled, false)
   assert.equal(install.inventory()?.commands.length, 14)
   assert.equal(readSavedMenuBundle(folder).digest, digest)
+  // No runtime or artifact is provided. Registration must block launch before either is read.
+  install.enable()
+  const manager = new UserRaycastManager({ install, nodePath: process.execPath, runtime: join(root, 'no-runtime'),
+    artifact: join(root, 'no-artifact'), linearClientId: 'f'.repeat(32), onError: () => assert.fail(), onMessage: () => assert.fail() })
+  try {
+    await assert.rejects(manager.start({ webContentsId: 1 }, {}, digest, 'search-issues'), /Linear.*registration/)
+    assert.equal(manager.childPid, undefined)
+  } finally { await manager.close() }
   writeFileSync(join(folder, 'search-issues.js'), original.get('search-issues.js')!)
   assert.throws(() => readFiles(folder), /bound|digest/)
   assert.throws(() => readSavedMenuBundle(folder), /bound|digest/)

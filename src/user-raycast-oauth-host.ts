@@ -1,8 +1,34 @@
+import type { UserRaycastCommandLaunchOrigin } from './user-raycast-manager.ts'
+import { isUserRaycastAuthUrl } from './user-raycast-contract.ts'
+import { LINEAR_SEARCH } from './user-raycast-linear-package.ts'
 import type { UserRaycastOAuthRegistrationQuery } from './user-raycast-oauth-credential-contract.ts'
 import { snapshotUserRaycastOAuthCredentialIdentity } from './user-raycast-oauth-credentials.ts'
 import { snapshotUserRaycastPkceRegistration, type UserRaycastPkceRegistration } from './user-raycast-oauth.ts'
 
 export type UserRaycastOAuthHostIdentity = Readonly<{ installationId: string; extensionId: string; digest: string }>
+
+type Lookup = (origin: UserRaycastCommandLaunchOrigin, query: UserRaycastOAuthRegistrationQuery, current: () => boolean) => unknown
+
+/** A public ID for the separately prepared command, never a substitute for a provider registration. */
+export function bindLinearSearch(origin: UserRaycastCommandLaunchOrigin, lookup: Lookup | undefined, current: () => boolean) {
+  if (origin.extensionId !== 'linear' || origin.command !== 'search-issues' || origin.digest !== LINEAR_SEARCH.digest
+    || origin.mode !== 'view' || origin.launchType !== 'userInitiated') return
+  const query = Object.freeze({ providerId: 'linear', redirectMethod: 'web' })
+  const read = (active: () => boolean) => {
+    try {
+      const record = snapshotUserRaycastPkceRegistration(lookup?.(origin, query, active))
+      if (record?.endpoint === 'https://linear.app/oauth/authorize' && record.redirectURI === 'http://127.0.0.1:38437/linear/callback'
+        && /^[\da-f]{32}$/iu.test(record.clientId) && active()) return record.clientId
+    } catch { /* No public registration can be confirmed. */ }
+  }
+  const clientId = read(current)
+  if (!clientId) throw new Error('Linear Search Issues needs a matching read-only registration.')
+  return Object.freeze({
+    clientId,
+    accepts: (url: unknown, active: () => boolean) => isUserRaycastAuthUrl(url)
+      && new URL(url).searchParams.get('client_id') === clientId && read(active) === clientId,
+  })
+}
 
 /** Public provider registrations belong to Desktop Host configuration, never an extension or renderer. */
 export function createUserRaycastOAuthRegistrations(raw: string | undefined) {

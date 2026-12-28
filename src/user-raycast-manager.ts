@@ -13,6 +13,7 @@ import type { UserRaycastHudPresenter } from './user-raycast-hud-contract.ts'
 import { createUserRaycastAlertSession } from './user-raycast-alert-session.ts'
 import type { UserRaycastAlertChoices, UserRaycastAlertPresenter } from './user-raycast-alert-presentation.ts'
 import { createUserRaycastReadinessDeadline } from './user-raycast-readiness-deadline.ts'
+import { bindLinearSearch } from './user-raycast-oauth-host.ts'
 import type { UserRaycastOAuthAuthorizationQuery } from './user-raycast-oauth-credential-contract.ts'
 import type { UserRaycastOAuthPresenter } from './user-raycast-oauth-authorization-session.ts'
 import { resolveUserRaycastPreferenceApplications } from './user-raycast-preference-applications.ts'
@@ -237,8 +238,6 @@ export class UserRaycastManager {
     try {
       const chosen = this.options.install.snapshotTo(join(workspace, 'source'), selectedCommand)
       if (expectedDigest !== undefined && (typeof expectedDigest !== 'string' || !/^[a-f0-9]{64}$/.test(expectedDigest) || chosen.digest !== expectedDigest)) throw new Error('The installed command changed. Review its inputs again.')
-      const linearClientId = chosen.extensionId === 'linear' && chosen.command === 'search-issues' ? this.options.linearClientId : undefined
-      if (linearClientId !== undefined && !/^[a-f0-9]{32}$/i.test(linearClientId)) throw new Error('Invalid Linear test client ID')
       const manifest = JSON.parse(readFileSync(join(workspace, 'source', 'package.json'), 'utf8')) as { preferences?: unknown; commands?: Array<{ name: string; preferences?: unknown }> }
       const launch = prepareUserRaycastLaunch(manifest.commands?.find(item => item.name === chosen.command), input)
       if (this.options.backgroundRefresh && (chosen.mode !== 'menu-bar' && chosen.mode !== 'no-view' || launch.launchType !== 'background')) throw new Error('Invalid automatic command launch')
@@ -299,18 +298,25 @@ export class UserRaycastManager {
           if (!current() || !this.options.install.runtimeDir() || this.options.install.preferences(chosen.command, chosen.digest).revision !== preferenceRevision) throw Error('Extension preferences changed before the command opened')
         } finally { clearTimeout(timer) }
       }
+      const id = randomUUID()
+      const launchOrigin: UserRaycastCommandLaunchOrigin = Object.freeze({ extensionId: chosen.extensionId, command: chosen.command, digest: chosen.digest, sessionId: id, mode: chosen.mode ?? 'view', launchType: launch.launchType })
+      const currentApproval = () => {
+        const status = this.options.install.status()
+        return status.installed && status.enabled && status.digest === chosen.digest
+      }
+      const search = bindLinearSearch(launchOrigin, this.options.oauthRegistration, () => !this.session && !this.stopping && currentApproval())
+      const linearClientId = !search && chosen.extensionId === 'linear' && chosen.command === 'search-issues' ? this.options.linearClientId : undefined
+      if (linearClientId !== undefined && !/^[a-f0-9]{32}$/i.test(linearClientId)) throw new Error('Invalid Linear test client ID')
       const descriptor = getTrustedRaycastRuntimeDescriptor('google-translate')!
       const bytes = admitTrustedRaycastArtifact(descriptor, this.options.artifact)
       execFileSync('/usr/bin/tar', ['xf', '-', '-C', workspace], { input: bytes, timeout: 15000 })
       symlinkSync(join(workspace, descriptor.artifactRoot, 'runtime', 'node_modules'), join(workspace, 'node_modules'))
       for (const file of ['api.mjs', 'child.mjs']) copyFileSync(join(this.options.runtime, file), join(workspace, file))
       mkdirSync(join(workspace, 'tmp'))
-      const id = randomUUID()
-      const launchOrigin: UserRaycastCommandLaunchOrigin = Object.freeze({ extensionId: chosen.extensionId, command: chosen.command, digest: chosen.digest, sessionId: id, mode: chosen.mode ?? 'view', launchType: launch.launchType })
       support = this.options.install.prepareSupportDirectory(chosen.extensionId, chosen.digest)
       const cacheLocators = JSON.stringify(this.options.install.cacheLocators(chosen.extensionId, chosen.digest))
       if (preparing?.controller.signal.aborted) throw Error('Application preferences are no longer current')
-      const child = spawn(this.options.nodePath, [join(workspace, 'child.mjs')], { cwd: workspace, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { PATH: '/usr/bin:/bin', HOME: workspace, TMPDIR: join(workspace, 'tmp'), TOCKTEAM_USER_RAYCAST_ID: chosen.extensionId, TOCKTEAM_USER_RAYCAST_SESSION: id, TOCKTEAM_USER_RAYCAST_COMMAND: chosen.command, TOCKTEAM_USER_RAYCAST_MODE: chosen.mode ?? 'view', TOCKTEAM_USER_RAYCAST_LAUNCH: JSON.stringify(launch), TOCKTEAM_USER_RAYCAST_ASSETS: assets, TOCKTEAM_USER_RAYCAST_SUPPORT: support.path, TOCKTEAM_USER_RAYCAST_CACHE: cacheLocators, ...(appearance === undefined ? {} : { TOCKTEAM_USER_RAYCAST_APPEARANCE: appearance }), ...(ownerOrAuthorName === undefined ? {} : { TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME: ownerOrAuthorName }), ...(linearClientId ? { TOCKTEAM_LINEAR_TEST_CLIENT_ID: linearClientId } : {}), TOCKTEAM_USER_RAYCAST_STATE: this.options.install.statePath(chosen.extensionId), TRUSTED_RAYCAST_EXTENSION_ID: chosen.extensionId, TRUSTED_RAYCAST_PREFERENCES: preferences } })
+      const child = spawn(this.options.nodePath, [join(workspace, 'child.mjs')], { cwd: workspace, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { PATH: '/usr/bin:/bin', HOME: workspace, TMPDIR: join(workspace, 'tmp'), TOCKTEAM_USER_RAYCAST_ID: chosen.extensionId, TOCKTEAM_USER_RAYCAST_SESSION: id, TOCKTEAM_USER_RAYCAST_COMMAND: chosen.command, TOCKTEAM_USER_RAYCAST_MODE: chosen.mode ?? 'view', TOCKTEAM_USER_RAYCAST_LAUNCH: JSON.stringify(launch), TOCKTEAM_USER_RAYCAST_ASSETS: assets, TOCKTEAM_USER_RAYCAST_SUPPORT: support.path, TOCKTEAM_USER_RAYCAST_CACHE: cacheLocators, ...(appearance === undefined ? {} : { TOCKTEAM_USER_RAYCAST_APPEARANCE: appearance }), ...(ownerOrAuthorName === undefined ? {} : { TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME: ownerOrAuthorName }), ...(search ? { TOCKTEAM_LINEAR_SEARCH_CLIENT_ID: search.clientId } : linearClientId ? { TOCKTEAM_LINEAR_TEST_CLIENT_ID: linearClientId } : {}), TOCKTEAM_USER_RAYCAST_STATE: this.options.install.statePath(chosen.extensionId), TRUSTED_RAYCAST_EXTENSION_ID: chosen.extensionId, TRUSTED_RAYCAST_PREFERENCES: preferences } })
       let resolve!: () => void; let reject!: (error: Error) => void
       const ready = new Promise<void>((yes, no) => { resolve = yes; reject = no })
       const session: Session = { windowReceipts: new Map(), toastDismissals: new Map(), toastPresentations: new Map(), toastActions: new Map(), toastRevision: 0, toasts: new Map(), ...(applicationLookup ? { applicationLookup } : {}), ...(clipboardRead ? { clipboardRead } : {}), ...(selectionRead ? { selectionRead } : {}), ...(pasteClipboard ? { pasteClipboard } : {}), readSequences: { internal: 0, application: 0, clipboard: 0, selection: 0, launch: 0, preferences: 0, window: 0 }, metadataSequence: 0, reads: new Map(), child, workspace, owner, launchOrigin, candidate: chosen, id, revision: -1, actions: new Set(), menuActions: new Set(), menuQueue: [], dateActions: new Map(), searchable: false, submenus: new Map(), submenuRequestSequence: 0, fields: new Map(), ...(chosen.mode === 'no-view' ? { run: { eventId: 'run', revision: 0, nativeUsed: false } } : {}), resolve, reject, settled: false }
@@ -386,7 +392,9 @@ export class UserRaycastManager {
             if (session.alerts?.receive(raw)) continue
             if (session.oauth?.receive(raw)) continue
             if (message.type === 'auth-url') {
-              if (!interactive() || chosen.extensionId !== 'linear' || chosen.command !== 'search-issues' || message.revision !== Math.max(0, session.revision) || !isUserRaycastAuthUrl(message.url) || linearClientId !== undefined && new URL(message.url).searchParams.get('client_id') !== linearClientId) throw new Error('Unapproved OAuth request')
+              if (!interactive() || chosen.extensionId !== 'linear' || chosen.command !== 'search-issues' || message.revision !== Math.max(0, session.revision) || !isUserRaycastAuthUrl(message.url)
+                || search && !search.accepts(message.url, () => this.session === session && interactive() && currentApproval())
+                || linearClientId !== undefined && new URL(message.url).searchParams.get('client_id') !== linearClientId) throw new Error('Unapproved OAuth request')
               this.options.onMessage(owner, message)
               if (!session.settled) { session.settled = true; session.resolve() }
             } else if (message.type === 'metadata-cancel') {
