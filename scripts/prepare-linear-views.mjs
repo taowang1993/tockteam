@@ -93,7 +93,10 @@ function notifications(body) {
         const notificationTitle = truncate(labels.title, 60);
         const notificationSubtitle = truncate(labels.subtitle, 80);
 `)
-  const list = replaceRange(rows, '  async function markAsRead(', '  return /* @__PURE__ */', `  const { createElement: h } = require("react");
+  // The full app logo exceeds the 64 KiB list icon limit. Keep bot names
+  // in the subtitle and use a built-in bell when there is no user avatar.
+  const icons = rows.replace('notification.botActor ? getBotIcon(notification.botActor) : "linear-app-icon.png"', 'Icon.Bell')
+  const list = replaceRange(icons, '  async function markAsRead(', '  return /* @__PURE__ */', `  const { createElement: h } = require("react");
   const { ActionPanel, Action, Icon } = require("@raycast/api");
 `)
   return replaceRange(list, '            actions:', '\n          },\n          notification.id', `            actions: h(ActionPanel, null,

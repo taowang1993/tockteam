@@ -38,14 +38,19 @@ test('only the separately reviewed user-initiated search can obtain the register
 })
 
 test('the corrected view package cannot inherit a prior registration', () => {
-  const previous = '0a866591a9b758233b06abf5c23edfab221cd5d06aeff7f3b7bbcc416ef6bc07'
+  const packages = [LINEAR_VIEWS.digest,
+    '0a866591a9b758233b06abf5c23edfab221cd5d06aeff7f3b7bbcc416ef6bc07',
+    'da4c951f6d0abe93a85f3ed6a46ca14087222956d68f23d988eb2f90441b3a30',
+  ]
   const view = { ...origin, command: 'notifications' }
-  for (const [digest, other] of [[previous, LINEAR_VIEWS.digest], [LINEAR_VIEWS.digest, previous]] as const) {
+  for (const digest of packages) {
     const registry = createUserRaycastOAuthRegistrations(JSON.stringify([{ ...row, digest }]))
     const bind = (candidate: string) => bindLinearSearch({ ...view, digest: candidate },
       (source, query, current) => registry.get({ ...source, installationId: 'legacy' }, query, current), live)
     assert.ok(bind(digest))
-    assert.throws(() => bind(other), /registration/)
+    for (const other of packages) {
+      if (other !== digest) assert.throws(() => bind(other), /registration/)
+    }
   }
 })
 

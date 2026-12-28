@@ -87,7 +87,7 @@ function viewFiles(input, destination) {
   const files = searchFiles(input, destination)
   const manifest = JSON.parse(files.get('package.json').toString('utf8'))
   manifest.title = 'Linear (Read-Only Views)'
-  manifest.description = 'Search issues, projects, custom views and documents. Browse your issues, active cycle and favorites. View notifications without marking them as read.'
+  manifest.description = 'Search issues, projects, custom views and documents. Browse your issues, active cycle and favorites. Browse your inbox without marking notifications as read.'
   manifest.commands = manifest.commands.filter(({ name, mode }) => {
     const path = name + '.js'
     if (!LINEAR_VIEWS.commands.includes(name)) {

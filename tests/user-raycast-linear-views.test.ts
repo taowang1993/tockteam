@@ -15,7 +15,7 @@ import { notificationLabels } from '../scripts/prepare-linear-views.mjs'
 
 const names = ['search-issues', 'assigned-issues', 'created-issues', 'active-cycle', 'search-projects',
   'search-custom-views', 'search-documents', 'notifications', 'favorites']
-const digestPin = 'da4c951f6d0abe93a85f3ed6a46ca14087222956d68f23d988eb2f90441b3a30'
+const digestPin = '8e76c62fdceaf15e7564bf1113a9c971d59ecc1e08665c7fed5794b83b2f81f4'
 const output = process.env.TOCKTEAM_LINEAR_OUTPUT
 
 test('the read-only command list is fixed and carries a separate package identity', () => {
@@ -90,6 +90,8 @@ test('read-only preparation omits write and background commands and has independ
     if (name === 'notifications') {
       assert.doesNotMatch(ui('Notifications'), /markAs|markAll|deleteNotification|updateNotification/i)
       assert.match(ui('Notifications'), /Show Issue/)
+      assert.match(ui('Notifications'), /getUserIcon\(notification\.actor\) : Icon\.Bell,/)
+      assert.doesNotMatch(ui('Notifications'), /linear-app-icon\.png|getBotIcon/)
       const query = ui('getNotifications')
       assert.doesNotMatch(query, /\bsnoozedUntilAt\s+(?:title|subtitle|url)\b/)
       assert.match(query, /snoozedUntilAt\s+actor\s*\{/)
