@@ -5,6 +5,44 @@ import { digestFiles } from '../src/user-raycast-bundle-files.ts'
 import { writeUserRaycastFiles } from '../src/user-raycast-file-modes.ts'
 import { LINEAR_SEARCH, checkLinearDigest } from '../src/user-raycast-linear-package.ts'
 
+// The SDK uses the same action panel on list rows and issue details. Only expose
+// read-only actions, and avoid loading people, priority choices or installed apps.
+const actions = `function IssueActions({ issue, mutateDetail, mutateList }) {
+  const { createElement: h, Fragment } = require("react");
+  const { Action, Icon, Keyboard } = require("@raycast/api");
+  return h(Fragment, null,
+    h(Action.OpenInBrowser, { title: "Open Issue in Browser", url: issue.url }),
+    h(Action.CopyToClipboard, { title: "Copy Issue URL", content: issue.url }),
+    h(Action.CopyToClipboard, { title: "Copy Issue ID", content: issue.identifier }),
+    h(Action.CopyToClipboard, { title: "Copy Issue Title", content: issue.title }),
+    h(Action, { title: "Refresh", icon: Icon.ArrowClockwise, shortcut: Keyboard.Shortcut.Common.Refresh,
+      onAction: () => (mutateDetail ?? mutateList)() })
+  );
+}
+
+`
+
+function prepareSearchView(source) {
+  // readLinearBuildOutput has already verified every file in the normalized SDK build.
+  const start = source.indexOf('function IssueActions(')
+  const end = source.indexOf('// src/components/IssueListItem.tsx', start)
+  const view = source.indexOf('function View({ children }) {', end)
+  const boundary = source.indexOf('var AuthErrorBoundary =', view)
+  const search = source.indexOf('function SearchIssues()', boundary)
+  if (!(0 < start && start < end && end < view && view < boundary && boundary < search)) {
+    throw Error('Unexpected Linear search view')
+  }
+  const list = source.slice(search)
+    .replace('  const { priorities, isLoadingPriorities } = usePriorities();\n', '')
+    .replace('  const { me, isLoadingMe } = useMe();\n', '')
+    .replace('isLoading: isLoading || isLoadingPriorities || isLoadingMe,', 'isLoading,')
+    .replace('mutateList: mutate, priorities, me', 'mutateList: mutate')
+    .replace('navigationTitle: "Search issues"', 'navigationTitle: "Search Issues"')
+    .replace('title: "Updated Recently"', 'title: query ? "Search Results" : "Updated Recently"')
+  return source.slice(0, start) + actions + source.slice(end, view)
+    + 'function View({ children }) { return children; }\n' + source.slice(boundary, search) + list
+}
+
 // Only the reviewed SDK build is eligible. Keep the original package and its approval intact.
 // The host supplies the matching public client ID at launch. Never fall back to a proxy client.
 export function prepareLinearSearch(input, destination) {
@@ -30,7 +68,7 @@ export function prepareLinearSearch(input, destination) {
   tokenUrl: "https://api.linear.app/oauth/token",
   refreshTokenUrl: "https://api.linear.app/oauth/token",
   bodyEncoding: "url-encoded",`
-  files.set(command, Buffer.from(source.replace(marker, options)))
+  files.set(command, Buffer.from(prepareSearchView(source.replace(marker, options))))
   const digest = digestFiles(files)
   checkLinearDigest(digest, LINEAR_SEARCH.digest)
   writeUserRaycastFiles(destination, files)

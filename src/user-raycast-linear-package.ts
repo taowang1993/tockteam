@@ -14,12 +14,12 @@ export const LINEAR_BUILD = Object.freeze({
   digest: 'c6dd5924c9c9ba22cf3d2ed9035c4919607e933038c5a3f5b2f3040209b9b38b',
 })
 
-// An explicitly prepared copy keeps every command and changes the search provider.
+// An explicitly prepared copy keeps every command and adapts the search view and provider.
 // It has its own review identity and requires its own public client registration.
 export const LINEAR_SEARCH = Object.freeze({
   files: LINEAR_BUILD.files,
-  bytes: 43_850_874,
-  digest: '9357dd86bfdbe22430009e6c1ce8d4415574beb52bd6ef20d99c6ae6dfd755a3',
+  bytes: 43_834_170,
+  digest: '03f1279d65a790ab2cdd98fc59e176111261a72f766014bde71510a87cad0664',
 })
 
 const emitted = { bytes: 9669, hash: 'be683c4133ada3a83db09a89ac7e817a7462e5a4abe57899aabe3ac2bb5e489d' }

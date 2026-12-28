@@ -11,7 +11,7 @@ import { readLinearBuildOutput } from '../src/user-raycast-build-output.ts'
 // @ts-expect-error First-party preparation tool is JavaScript.
 import { prepareLinearSearch } from '../scripts/prepare-linear-search.mjs'
 
-const digest = '9357dd86bfdbe22430009e6c1ce8d4415574beb52bd6ef20d99c6ae6dfd755a3'
+const digest = '03f1279d65a790ab2cdd98fc59e176111261a72f766014bde71510a87cad0664'
 const output = process.env.TOCKTEAM_LINEAR_OUTPUT
 
 test('preparation refuses an unreviewed folder and leaves the requested output untouched', t => {
@@ -40,7 +40,14 @@ test('explicit preparation keeps all 14 commands and changes only Search Issues 
   assert.deepEqual([...after.keys()].filter(key => !after.get(key)!.equals(original.get(key)!)).sort(), ['package.json', 'search-issues.js'])
   for (const path of original.keys()) assert.equal(after.isExecutable(path), original.isExecutable(path))
   assert.equal(digestFiles(after), digest)
-  assert.equal(createHash('sha256').update(after.get('search-issues.js')!).digest('hex'), '4e806f9022a597b5cc20f07a3b3ffddc5d8003d71bc697e28adea051441c4efd')
+  const code = after.get('search-issues.js')!.toString('utf8')
+  const actions = code.slice(code.indexOf('function IssueActions('), code.lastIndexOf('// src/components/IssueListItem.tsx'))
+  const search = code.slice(code.indexOf('function SearchIssues()'), code.indexOf('function Command()'))
+  assert.ok(actions.includes('Open Issue in Browser') && actions.includes('Copy Issue URL'))
+  assert.ok(!/updateIssue|deleteIssue|useUsers|Edit Issue|Set Status|Add Comment/.test(actions))
+  assert.ok(search.includes('Search Results') && !/useMe\(|usePriorities\(/.test(search))
+  assert.ok(!code.includes('checkLinearApp();'))
+  assert.equal(createHash('sha256').update(after.get('search-issues.js')!).digest('hex'), '7b2c78adbe99461021ffdc38f471fc8e24fac8f0101bd347cbb0c4b31b8c4623')
   const install = new UserRaycastInstall(join(root, 'install'))
   const chosen = install.prepare(folder)
   assert.equal(chosen.command, 'search-issues')
