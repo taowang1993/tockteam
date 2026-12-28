@@ -1,0 +1,90 @@
+{
+  "source": "0861e96de7dce582ef7aedb0f596cd937f4b6471",
+  "runtime": "9e0fcfedfdbd7a9046968bbab41604b63bb4bf6e",
+  "command": "linear/search-issues",
+  "packageDigest": "03f1279d65a790ab2cdd98fc59e176111261a72f766014bde71510a87cad0664",
+  "workerSha256": {
+    "child.mjs": "d0697d34740282d09a54d780986ff094a7135eb046e6fa71cb70869db19a39ff",
+    "api.mjs": "e99bd688c7eb03925d3adf794baea032d2f01dbb1acb873103e9e980df9b85de"
+  },
+  "testHost": "macOS, isolated catalog and command manager with a synthetic launcher owner",
+  "installedDesktopLaunched": false,
+  "pageSha256": "172aded511fc0742677126034322a836a8487811b0e678514db3eff42eab58e9",
+  "runnerSha256": "2dc97f45bf6b488b449739fbe08717b2858dbfb411aca04e22a5d2cb243463c5",
+  "offline": {
+    "passed": 219,
+    "failed": 0,
+    "skipped": 0,
+    "logSha256": "6d8526ea90fc75a91a815609a28f48eb06a8bce6c52c149cd3291aa2c84e1ddc",
+    "startPageScreenshotSha256": "8c10cc41388afa9a6d80ddf7defd2c5fdd8317d56280464b340c56f4bb85ece3",
+    "simulatedBrowserReturn": true,
+    "expiredBeforeCommandStart": true
+  },
+  "earlierPages": {
+    "started": [
+      "2026-12-28T14:50:25+08:00",
+      "2026-12-28T14:53:42+08:00"
+    ],
+    "continued": 0,
+    "tokenExchanges": 0,
+    "reads": 0,
+    "removed": true
+  },
+  "live": {
+    "started": "2026-12-28T15:08:49+08:00",
+    "finished": "2026-12-28T15:09:13+08:00",
+    "receiptSha256": "e6f70759c1aca984d5d60f0a76200fcedc7a012cb2ce750c66e6948d1abe7495",
+    "consentCompleted": true,
+    "tokenExchangeStatus": 200,
+    "requestedScope": "read",
+    "returnedScope": "read",
+    "actor": "user",
+    "pkce": "S256",
+    "reads": [
+      {
+        "operation": "issues",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "operation": "searchIssues",
+        "status": 200,
+        "ok": true
+      }
+    ],
+    "views": [
+      "recent",
+      "search"
+    ],
+    "mutations": 0,
+    "searchCompleted": true,
+    "revocation": [
+      {
+        "kind": "refresh",
+        "status": 200
+      },
+      {
+        "kind": "access",
+        "status": 401
+      }
+    ],
+    "directConfirmations": 1,
+    "cleanupWarning": true,
+    "strictRunnerExit": 1,
+    "independentCheck": {
+      "operation": "searchIssues",
+      "sameRequest": true,
+      "sameUnexpiredToken": true,
+      "status": 401,
+      "authenticationError": true,
+      "dataReturned": false,
+      "access": "denied"
+    },
+    "workerRetired": true,
+    "callbackClosed": true,
+    "commandWorkspaceRemoved": true,
+    "temporaryRootRemoved": true
+  },
+  "otherLinearCommandsRun": 0,
+  "releaseApproved": false
+}
