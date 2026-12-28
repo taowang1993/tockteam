@@ -1,0 +1,844 @@
+{
+  "source": "55e3cb83f9ba427ffa767c24a0dae08229b06c8e",
+  "documentation": "160648e02eed26591a11c9aed3703cdbcf9efc39",
+  "readChecks": "b99f52874113d1fd9c8e51d1ed9f0ebbac7c35f9",
+  "live": false,
+  "package": {
+    "files": 297,
+    "digest": "8e76c62fdceaf15e7564bf1113a9c971d59ecc1e08665c7fed5794b83b2f81f4",
+    "bytes": 29455644,
+    "manifestBytes": 4236,
+    "manifestSha": "6d0efb10d7d82cfabb5cf31f053e7a869f7b5be74706e89a29c7e9c4fe450d97",
+    "hashes": {
+      "notifications.js": "b0abd42ab5487961da614574668c9b645631e27f80a37f2e5dc7965019c45dc5",
+      "package.json": "6d0efb10d7d82cfabb5cf31f053e7a869f7b5be74706e89a29c7e9c4fe450d97"
+    },
+    "priorRevisions": [
+      {
+        "digest": "0a866591a9b758233b06abf5c23edfab221cd5d06aeff7f3b7bbcc416ef6bc07",
+        "changes": [
+          "active-cycle.js",
+          "notifications.js",
+          "package.json"
+        ],
+        "recovered": true
+      },
+      {
+        "digest": "da4c951f6d0abe93a85f3ed6a46ca14087222956d68f23d988eb2f90441b3a30",
+        "changes": [
+          "notifications.js",
+          "package.json"
+        ],
+        "recovered": true
+      }
+    ]
+  },
+  "verifiedOnMac": {
+    "signature": "adhoc",
+    "outputs": 208,
+    "packageArchive": "59b44e7d02df6a6bd4715125468650485f692955b6de2f14acfec8591474eeb3",
+    "bundleSha256": "b8913da92d40860f3360c626e52b3e08ce9392ca70633c51dc550be4341392b6",
+    "installed": true,
+    "launched": false,
+    "rollback": {
+      "validationFailureRecovered": true,
+      "preservedAsarSha256": "59b44e7d02df6a6bd4715125468650485f692955b6de2f14acfec8591474eeb3"
+    },
+    "cleanup": {
+      "temporaryInstallRemoved": true,
+      "backupsRemoved": true,
+      "sourcePreserved": true
+    },
+    "files": {
+      "user-raycast/api.mjs": "fb6221a5cde36860b52a82c96d5234b9fb09ed19bd7d222eb874a91a557ea088",
+      "user-raycast/child.mjs": "d0697d34740282d09a54d780986ff094a7135eb046e6fa71cb70869db19a39ff",
+      "launcher.js": "7dc7f6ea806f5e9ea7873cf8304d43e723563e7d72c75681380d0fd15fd3abc4",
+      "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+      "launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+      "launcher-preload.cjs": "d83742bc6989af4f670de77c8609b9ded579ebde808e6227dd975f53d1f9df3f",
+      "main.js": "5f64ff95d5e3c1ff83926e0b38adbac01a94bb3ecf79c17b73d202a630a9ffd3",
+      "trusted-raycast/artifact.tar": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54"
+    }
+  },
+  "tests": {
+    "root": {
+      "pass": 7953,
+      "fail": 0,
+      "skipped": 52,
+      "tests": 8005,
+      "logSha256": "e94d84823320f8bb8716a699fe15fb9574c986155accfff3c200cbb98467f6f1"
+    },
+    "groupsWithOverlap": {
+      "ui": 101,
+      "features": 14,
+      "focus": 149,
+      "oauth": 222,
+      "recovery": 2,
+      "installedRegistration": 10,
+      "readAndSignIn": 44,
+      "packageAndRecovery": 12,
+      "macHistoricalAndWorkflow": 34,
+      "schemaAssertions": 10
+    }
+  },
+  "schema": {
+    "owner": "linear/linear",
+    "path": "packages/sdk/src/schema.graphql",
+    "commit": "aacef3137086c3c57fd854227919e997e58f62dc",
+    "blob": "430960cee9dd5bbce0345bd5e974b8dc235d4d76",
+    "schemaSha256": "c9392e267aef8f743afbbcf6113001612f877e436b7917149c9381c61cba481c",
+    "validator": "15.10.2",
+    "integrity": "sha512-1PRqdDPAmViWr4h1GVBT8RoPZfWSGZa7kDzleTilOfVIslsgf+cia3Nl95v1KDmR4iERPaT7WzQ+tN4MJmbg3w==",
+    "files": 141,
+    "requestCount": 43,
+    "queryCount": 20,
+    "invalid": 0,
+    "deprecated": 0
+  },
+  "renderer": {
+    "chromium": "155.0.8059.12",
+    "cssViewport": [
+      1512,
+      949
+    ],
+    "scale": 2,
+    "mode": "dark",
+    "skin": null,
+    "launcher": [
+      750,
+      475
+    ],
+    "matchedCaptures": 55,
+    "startPageCaptures": 9,
+    "narrowPage": [
+      320,
+      640
+    ],
+    "runtimeErrors": 0,
+    "browserWarning": "meta frame-ancestors",
+    "changed": [
+      "notifications/start",
+      "notifications/start-actions"
+    ],
+    "views": {
+      "search-issues": {
+        "title": "Search Issues",
+        "pageSha256": "d92acdf75ae005efcac4c60f8aba072f1c1d66c0828f35f34c6c77fcf2252431",
+        "captures": {
+          "start": "124c1d77d8cbedf611f88778bba8a66f311a7c1f1d76d5390706391726e97a01",
+          "start-actions": "108f1ee16540c2bb83d1a00adfef40c9f2a2346d2c4c67e7471be4c2f2095780",
+          "found": "059052644112348659b40932c026a75440d0597dda8c56713c21d589db02a769",
+          "found-actions": "59e0a9aa7104e313e17c0cf38252ba940b41aa2a6ce9c3253b95a3ec5617a53d",
+          "detail": "dbc5eec7b83f9d0858421bfd09576376241cc8ccde516f7d5796e972de61315d",
+          "detail-actions": "212352a11e3ca11bd3573258dd957ab089c21e6cc0a9e0d7965c45a62fb7a2c7"
+        },
+        "reads": [
+          "issues",
+          "issues",
+          "search",
+          "detail"
+        ],
+        "queryHashes": [
+          "048f67bb5f1808942096228a540ae378340416963a7bdad66af611fe5f590898",
+          "345338caa260c3d63edfdc99a29ab137b1392b769ed40db7ed05e0c72cc7baec",
+          "5feb5b62eaa8e601bf948517d89917e4abd6499b57ca343e49c55fba5e2f64ca"
+        ]
+      },
+      "assigned-issues": {
+        "title": "My Issues",
+        "pageSha256": "7a408edb7901cd451d69d969c66ecd793f7cd2c275dbeedee84c6b4e286bd2cf",
+        "captures": {
+          "start": "9bbdf1e2801b075acb622203ebf5e892b0a95ad620833dd2499989b2543b8578",
+          "start-actions": "c211f1878aa7aca4042b5e546390ee1fedc9e50cabda885eb8b75331c2b29416",
+          "created": "c7f6edd554f6cc90165547b82cd258a9f5b6351db3036f69bf29c4ded8828518",
+          "created-actions": "3bcd89899c54791276ecf90b7c329318301a94872580a89a1cb101ac41966ba1",
+          "subscribed": "882f0e60ec52a9d5898558a2a45c270229752fc7ea54828e5f5581a9a8b56458",
+          "subscribed-actions": "3cba76b9efe635c83cb26ee24c6b572b7294df5ad53417d808f8719595f52785",
+          "detail": "69ace249d9076dbfb6c62a1f151446decc72b8d6bef04b348f412f040a436a89",
+          "detail-actions": "cc11eb9dbf845f1c4f0c8366844c91993277e52864adf48ece938ba859fffd25"
+        },
+        "reads": [
+          "assigned",
+          "created",
+          "issues",
+          "assigned",
+          "assigned",
+          "detail"
+        ],
+        "queryHashes": [
+          "0e6406bf757ae9c9a8ef68e17d0570b70d076dc48919f8ca6f12e2d2d1fd2fe4",
+          "193e58f287dfb3430a23e86588560ea7467ff34295d6b5b1964b60a1e0a89ddb",
+          "5feb5b62eaa8e601bf948517d89917e4abd6499b57ca343e49c55fba5e2f64ca",
+          "96f3a0a472ae5a5abae7bfba69614e7f496a08b006385437359a379091eae9f8"
+        ]
+      },
+      "created-issues": {
+        "title": "Created Issues",
+        "pageSha256": "8eae5d2a5d2827b1cbc2c81db343831e661ad93e38aa8adfd4b2ebd88e7d38e5",
+        "captures": {
+          "start": "6c83757f93563d98a22c2ba10234ba2ddfcdcbcaa7b3bc9989bad95cf95f4d1b",
+          "start-actions": "905a252bb33e3a6565f5825cb57f2e517cf58395f280e5009f818d32b9da7c30",
+          "detail": "70590562f102fb9dc91ca31d56a6c32b45c0158772f978a7a1c7f1277167b693",
+          "detail-actions": "e38bfe9a0a2da3532af1e8ce40782cc941495f3b0a8655aa82fe2b61bba4340c"
+        },
+        "reads": [
+          "created",
+          "created",
+          "detail"
+        ],
+        "queryHashes": [
+          "5feb5b62eaa8e601bf948517d89917e4abd6499b57ca343e49c55fba5e2f64ca",
+          "96f3a0a472ae5a5abae7bfba69614e7f496a08b006385437359a379091eae9f8"
+        ]
+      },
+      "active-cycle": {
+        "title": "Active Cycle",
+        "pageSha256": "cde70fe7ccbaf649cee67ddec47bfab37b29b8066baa678ba0cb9548b32f31a7",
+        "captures": {
+          "start": "1e53d0ca52483d1955a8d8cfa906e99e962e4fc22eeaef38f24ad561503e2af5",
+          "start-actions": "811f0fa74edf82e6891c853b22501b38df4bc8f5e5baa1d9c84b27697bec2011",
+          "empty": "b39eff29917be57c146dd1637c2b81b878be1cbd93fb285bda0cadf5a2929fdd",
+          "cycle": "1e53d0ca52483d1955a8d8cfa906e99e962e4fc22eeaef38f24ad561503e2af5",
+          "cycle-actions": "811f0fa74edf82e6891c853b22501b38df4bc8f5e5baa1d9c84b27697bec2011",
+          "detail": "f42ffd81d7bfc369138314ec5dc3e434891b5936c4763d44a98b0497c6b8f4fb",
+          "detail-actions": "812b39c42be00b74da56bd43d14c2e2ac40a31c5ff8f4116bd89684c418c2f7d"
+        },
+        "reads": [
+          "viewer",
+          "teams",
+          "cycle",
+          "cycle",
+          "cycle",
+          "detail"
+        ],
+        "queryHashes": [
+          "2bc37c1266cb1ed845971009ea0e370dd1a7d12ae34940fcfa714229e7126d02",
+          "30415eaba984ac3f6651e6c5d597fdd6980a5d040d2f1a57a1015ea0b07fff84",
+          "5feb5b62eaa8e601bf948517d89917e4abd6499b57ca343e49c55fba5e2f64ca",
+          "fbacd10bfd1c027e76780fd78532ec68888262274ca2c07748d597a36094f402"
+        ]
+      },
+      "search-projects": {
+        "title": "Search Projects",
+        "pageSha256": "4a6203f8ca95d317341c5947de37e68aecb484fa267b5ecca2f7a6c3b06261eb",
+        "captures": {
+          "start": "fcf34d124dd2ce7cf987a22a1363415ec13118bea4397850a9f53bdcf80fd44a",
+          "start-actions": "7d2040de505dd02070709283f956f4003d2e07371da0e21da3df279a2ebb2d58",
+          "issues": "7fc20b0ac924c82a9cacec14fe5ad3b737bf43a50ecf20cf1e595a296282406b",
+          "issues-actions": "2145f566f5cd0d95a88cc7673cfc907775c8c8ee995ea871d1f055d12dc47757",
+          "detail": "dd266f3fa27a762c07ecc7f61a859ab224779896a28d5f13bb5d0037ade3548d",
+          "detail-actions": "385b98053be1c73f5f6a8b77654fb0e75a8f529935cf5a51d56616ddd80f6691",
+          "documents": "e0c213afd9e19df67ae4ac8674ac4b59b2992f720df99f324df01b4b261f1043",
+          "documents-actions": "424d8cfad81f05edadd68f68727b64211cf7cffceb23b250268f688ee3d5f0d3",
+          "updates": "cf31342c78b78a4c6f6bb17e641481d2c973cf965d3485f4a259d0fc74bd4caa",
+          "updates-actions": "2f06c890f8c726eaa7e44510566c8a867219a161a0f457f604e676fad315b3c1"
+        },
+        "reads": [
+          "projects",
+          "initiatives",
+          "projects",
+          "issues",
+          "milestones",
+          "detail",
+          "projects",
+          "initiatives",
+          "documents",
+          "updates"
+        ],
+        "queryHashes": [
+          "0d3d6a7bc0bf11d1f021f40061b0c19dc0d98d04dc2c5e3eb789d69fb2fe16b4",
+          "355f142884209a621b5b41e6c3148e2a889480db4b1f24f278a098ce1b1e9818",
+          "5feb5b62eaa8e601bf948517d89917e4abd6499b57ca343e49c55fba5e2f64ca",
+          "97ee77a551bd4f0443acc0e729b41cda653f34f5171f4e3a8e12504fca3eada1",
+          "af5ac5599722d7b87115e662ad96d3729924fa209381b515e97e56456c0122e0",
+          "d8ea8e3c17ca0528a27c62d22c035494ceccd3afc65abc5c36dfd934d6ff203d",
+          "e6b7afcfdd0d5360be2bead7e6023cedbdf4f7492a3717479b03ecde89ca2141"
+        ]
+      },
+      "search-custom-views": {
+        "title": "Search Custom Views",
+        "pageSha256": "57ebeb6c8a0bf5ae5804f106cbf8e5dae5aefa1e3f5b42a2509d83c6d817a370",
+        "captures": {
+          "start": "c4d2a60147977a9123c39907be24fa4fb4a771e529181787a1a0f3ffe709cd02",
+          "start-actions": "89a5f66af945c606f2bcef9b347cb7a2bb94708aeb52e27cd9e6ab7461678c93",
+          "issues": "f61269efb3f72b5f0e023550fbc64f30b7598d3e02b59f8c5df8169ce149dfa0",
+          "issues-actions": "7d62a389b886ac5075fd99d4824c3d39fb0535b6bbe1c57077b4cd379b0b8ce2",
+          "detail": "dc773819c83fad7549ee345dcdc9ee76673690fc20e0470aac02a41a8203012a",
+          "detail-actions": "b377bcae8d52e6fde96b8856f28793c469dc0377913700d02c4a10fd702ec270"
+        },
+        "reads": [
+          "views",
+          "view-issues",
+          "detail"
+        ],
+        "queryHashes": [
+          "158678671000d7d3f97abfb972bcbe6e295a0af05ca74e34d18f08bb3dc535ed",
+          "4fa580e264893367717c9962a218f8afda575314d9c5d01e6ecbabfccafceb87",
+          "5feb5b62eaa8e601bf948517d89917e4abd6499b57ca343e49c55fba5e2f64ca"
+        ]
+      },
+      "search-documents": {
+        "title": "Search Documents",
+        "pageSha256": "766d958fc44d0472a49760a0764f5914d8920b4cfc6073c9251ac12f7b700032",
+        "captures": {
+          "start": "baaa3aa62e41c27d2497b8f2b8b77d193fe285785843bdf9863f512fa9252348",
+          "start-actions": "75ceda82bcaf9ede01c30d45a68907dfd2e5a8b037d6302dc8d8f58d2ed4a52e",
+          "document": "4d3591f5b7115ae81adf0f2b39891bda94cc672c96e949bd228cfe9adf1eecd7",
+          "document-actions": "b6163e82096475404e9a104d98532470c1bf333b51dcada9fc2327e4055be494"
+        },
+        "reads": [
+          "projects",
+          "initiatives",
+          "documents",
+          "documents",
+          "document"
+        ],
+        "queryHashes": [
+          "0d3d6a7bc0bf11d1f021f40061b0c19dc0d98d04dc2c5e3eb789d69fb2fe16b4",
+          "408a96479c41414ce06d83c1f449ee0d6ef894a8c8067470302627a5a76b737a",
+          "97ee77a551bd4f0443acc0e729b41cda653f34f5171f4e3a8e12504fca3eada1",
+          "e6b7afcfdd0d5360be2bead7e6023cedbdf4f7492a3717479b03ecde89ca2141"
+        ]
+      },
+      "notifications": {
+        "title": "Notifications",
+        "pageSha256": "24d2ec0476e4a918b790442a0497d4f0f9edf59f93b8be54455146f69f78ec1e",
+        "captures": {
+          "start": "103b9c62d85ba4e9186220e0108ac15356324b0c356eb46817b6550f2a8dc1c1",
+          "start-actions": "a9a7aec1027b67718455a0de790a2f6405f4cb23eb76889890e390008e495fcf",
+          "issue": "2b56658361a87e6ce546831e81d961fc6d4441e080a7efe0b0c7b4c11ff42b19",
+          "issue-actions": "814f576ba3dbda853bcca264b79d527faa46cfe16ac8543c33b758caea289a9d"
+        },
+        "reads": [
+          "notifications",
+          "notifications",
+          "detail"
+        ],
+        "queryHashes": [
+          "5feb5b62eaa8e601bf948517d89917e4abd6499b57ca343e49c55fba5e2f64ca",
+          "ddd1ea6a34bb141d1506c57d77c2ee39f2768de6773bd73be716f3f145903be2"
+        ]
+      },
+      "favorites": {
+        "title": "Favorites",
+        "pageSha256": "67563a40a9f9810b1711196e87656b7588bf14adb7a1c415423bbdc28f9ed93f",
+        "captures": {
+          "start": "16d2aa265d4d4db824175c18353cba8eaaa43a42783bd7a844e3fb45bda98378",
+          "start-actions": "6c8aa76f558148cec8ddee511e71f82c1ac177012051483d23bd536430cf88dc",
+          "issues": "06f2758ec5b33beca189830d92467b8ead365b89e54c406544f98cb1d1e1292b",
+          "issues-actions": "099b016cbbbcebef096a4e7e05083f0f9eff93e632a57dc41273d45b18f34b90",
+          "detail": "319d3efee6131106f147a9bfc2371c95510924bc9cf90ad033eb23acc1c06aea",
+          "detail-actions": "f7cba6636dae9d6053c58203e71738ff5081b60fc6432853f4d51ec3debe633b"
+        },
+        "reads": [
+          "favorites",
+          "view-issues",
+          "detail"
+        ],
+        "queryHashes": [
+          "4fa580e264893367717c9962a218f8afda575314d9c5d01e6ecbabfccafceb87",
+          "5feb5b62eaa8e601bf948517d89917e4abd6499b57ca343e49c55fba5e2f64ca",
+          "6690aa4a95f49b535a7410fc23d1c70ce8678ca7d1f14907c8802716c3d500f1"
+        ]
+      }
+    },
+    "test": "Installed files in a browser with a simulated Desktop bridge"
+  },
+  "simulation": {
+    "guardSha256": "88c699f5dd5ada5e263b21ae2173cd890699114bff1f0ff158ac3c02d9bb9e19",
+    "snapshot": [
+      {
+        "scenario": "populated, delayed cleanup",
+        "runnerSha256": "7944c48403a534b7e4d30752fcd979804a9247ab29c8b2ef397788bae540b306",
+        "workersClosed": 9,
+        "readRequests": 15,
+        "successfulInitialViews": 9,
+        "runnerExit": 1,
+        "receipts": [
+          {
+            "command": "active-cycle",
+            "operations": [
+              "viewer",
+              "teams",
+              "cycle"
+            ],
+            "receiptSha256": "44b5eb5d5bcd5025c57212379ec374be9afd573aff793f692fd763fe2977ddbc"
+          },
+          {
+            "command": "assigned-issues",
+            "operations": [
+              "assigned"
+            ],
+            "receiptSha256": "4d878bd6fabc0625ae44d711c662402a0e29ff4ec9b8338641d363ff8fcd374f"
+          },
+          {
+            "command": "created-issues",
+            "operations": [
+              "created"
+            ],
+            "receiptSha256": "e5041b6f2aa99c499c34a71164696cf7dbe6cb9dc6cb5eee97a877129790c00e"
+          },
+          {
+            "command": "favorites",
+            "operations": [
+              "favorites"
+            ],
+            "receiptSha256": "99a8e7585ea2afcf41f6a82a043a18c291e8517001fa8135493bac53f0dc17b7"
+          },
+          {
+            "command": "notifications",
+            "operations": [
+              "notifications"
+            ],
+            "receiptSha256": "aa58397ce6b1cf8ff066d349d5f6ad026d249465a29b8730d8e7e3e9ec867213"
+          },
+          {
+            "command": "search-custom-views",
+            "operations": [
+              "views"
+            ],
+            "receiptSha256": "e7805d93e9805861a8159e99dc60b0f111b61954e956963a8bea569f6264b920"
+          },
+          {
+            "command": "search-documents",
+            "operations": [
+              "projects",
+              "initiatives",
+              "documents"
+            ],
+            "receiptSha256": "c02674df9555aec58377a2391f5ea85805b11a61caedb556333649646fa37e5e"
+          },
+          {
+            "command": "search-issues",
+            "operations": [
+              "issues",
+              "search"
+            ],
+            "receiptSha256": "fb96cd4a9963376ab56441145bbb811b58919e0bfb4c0fb89c5d590142a9747e"
+          },
+          {
+            "command": "search-projects",
+            "operations": [
+              "projects",
+              "initiatives"
+            ],
+            "receiptSha256": "4e241f993b6377f119f3a8b16ab9116d43b581e1e32669c07b4cf716418516f5"
+          }
+        ]
+      },
+      {
+        "scenario": "empty, delayed cleanup",
+        "runnerSha256": "f4b8972b32c4094393ca3c51f297ea76d2eb8a22e1d11fdbd1fe25bb89a24e1f",
+        "workersClosed": 9,
+        "readRequests": 14,
+        "successfulInitialViews": 9,
+        "runnerExit": 1,
+        "receipts": [
+          {
+            "command": "active-cycle",
+            "operations": [
+              "viewer",
+              "teams"
+            ],
+            "receiptSha256": "d7c8b8ec952dd003095e9efe8f93213d1f81f14c64570fea29dfe9f0b32bfe67"
+          },
+          {
+            "command": "assigned-issues",
+            "operations": [
+              "assigned"
+            ],
+            "receiptSha256": "c559b1161e4203813b2303336ecbfc8b6845914718276b5c3d32ce37188699cd"
+          },
+          {
+            "command": "created-issues",
+            "operations": [
+              "created"
+            ],
+            "receiptSha256": "ab373d4fc0bf1327bcaac7702d55fa86850b51053b4d5bce5a4778734f497089"
+          },
+          {
+            "command": "favorites",
+            "operations": [
+              "favorites"
+            ],
+            "receiptSha256": "114481c2eacf479a09f532fac5093bbea8c4804a8647943fdf90a69e495b3302"
+          },
+          {
+            "command": "notifications",
+            "operations": [
+              "notifications"
+            ],
+            "receiptSha256": "1f1d17017e786e865f7039e66815d86183fffe552d625d6c90958a484de58d09"
+          },
+          {
+            "command": "search-custom-views",
+            "operations": [
+              "views"
+            ],
+            "receiptSha256": "2ba4bbb634a05ec9345c145ed43f4cd5a814b2da3e9fc07486a602b10435b5c1"
+          },
+          {
+            "command": "search-documents",
+            "operations": [
+              "projects",
+              "initiatives",
+              "documents"
+            ],
+            "receiptSha256": "302bd57d050c38893afb5a82442390e4f00ca7edbbf6956d3774bba4ea6c3525"
+          },
+          {
+            "command": "search-issues",
+            "operations": [
+              "issues",
+              "search"
+            ],
+            "receiptSha256": "4c51748acf0e1ea7ac4367e2927aacd6b8671615685159f6721474cfd3d15a99"
+          },
+          {
+            "command": "search-projects",
+            "operations": [
+              "projects",
+              "initiatives"
+            ],
+            "receiptSha256": "70a33c1e1c100783dba1acffda8a59a38428ed904d3f21fa3dcde371ac77896b"
+          }
+        ]
+      },
+      {
+        "scenario": "partial data with errors",
+        "runnerSha256": "e8898caea67c68e0a0f717579b90c3b628fdd4fa7b5949a077bd1cd75e1f4f06",
+        "workersClosed": 9,
+        "readRequests": 12,
+        "successfulInitialViews": 0,
+        "runnerExit": 1,
+        "receipts": [
+          {
+            "command": "active-cycle",
+            "operations": [
+              "viewer"
+            ],
+            "receiptSha256": "6df135932e3696bfa86c823962103eb69bc5e8b2d6aaa072079cc16540d6a1e7"
+          },
+          {
+            "command": "assigned-issues",
+            "operations": [
+              "assigned"
+            ],
+            "receiptSha256": "4c5e293e664db63668fdc064d075846521eb967fcf2824470e387c17c17a52a4"
+          },
+          {
+            "command": "created-issues",
+            "operations": [
+              "created"
+            ],
+            "receiptSha256": "d4f264a4c31bf2e1db3b8e8bc18767e74596ba0782bd76dae06a4cf331bc42f6"
+          },
+          {
+            "command": "favorites",
+            "operations": [
+              "favorites"
+            ],
+            "receiptSha256": "dd05bf3ffafcc0290fb7110e056f83f05bed2453df3b6d85de56d96dd3fe42dc"
+          },
+          {
+            "command": "notifications",
+            "operations": [
+              "notifications"
+            ],
+            "receiptSha256": "24965eaa4009a17429bc7e1c797a88bf99a7f6902cfac0a91a90f9f3b3b613bc"
+          },
+          {
+            "command": "search-custom-views",
+            "operations": [
+              "views"
+            ],
+            "receiptSha256": "c0a06d48c965512a3e577fb38eaac171fcb14a38cc0a95df63c32097f788056d"
+          },
+          {
+            "command": "search-documents",
+            "operations": [
+              "projects",
+              "initiatives",
+              "documents"
+            ],
+            "receiptSha256": "db90a309350a35102121e225dd3e6fe5c28d34a53bd72dcecca79eb79ef23136"
+          },
+          {
+            "command": "search-issues",
+            "operations": [
+              "issues"
+            ],
+            "receiptSha256": "25e3657298d7dbe3d589fe53315219c5329004a36bf4a80011d146d533813756"
+          },
+          {
+            "command": "search-projects",
+            "operations": [
+              "projects",
+              "initiatives"
+            ],
+            "receiptSha256": "1ece01a2c29df52bdfda593505aeee80760057e8e9509b625037c4124d37b269"
+          }
+        ]
+      },
+      {
+        "scenario": "unexpected write permission",
+        "runnerSha256": "8807c9422880d9e609206bf089b0bd0f43f6efd7bec80a7f106458f68fa3888f",
+        "workersClosed": 9,
+        "readRequests": 0,
+        "successfulInitialViews": 0,
+        "runnerExit": 1,
+        "receipts": [
+          {
+            "command": "active-cycle",
+            "operations": [],
+            "receiptSha256": "6589f840cbbe03eed6e7e3a756f970fe83bfa1235e32eb83e8e8e40e85ebcd7f"
+          },
+          {
+            "command": "assigned-issues",
+            "operations": [],
+            "receiptSha256": "2a15927bf9272728888efa6fc05c655d375473f1ca1a92e9082316b9c3462bd4"
+          },
+          {
+            "command": "created-issues",
+            "operations": [],
+            "receiptSha256": "2a01f8463e3412b95ecfaa16fb5c65b125abad56937dd6f88f758aaa7d0c3a71"
+          },
+          {
+            "command": "favorites",
+            "operations": [],
+            "receiptSha256": "b9a418b69b9d417189dd80ea354c2dabe3cbc7ec55b8f6b06ab434327fd0b3f6"
+          },
+          {
+            "command": "notifications",
+            "operations": [],
+            "receiptSha256": "15eefa92a0312e33d9bff2d731b914680f49afe61aed92f889d84910f1e090dc"
+          },
+          {
+            "command": "search-custom-views",
+            "operations": [],
+            "receiptSha256": "b95ea7569c36dcc480fa83aa40b1c582a273bea1b20c9cb28d83de2e13f7fbbd"
+          },
+          {
+            "command": "search-documents",
+            "operations": [],
+            "receiptSha256": "c5200572c3b246f020fe74b3182bc96e655988cf49ee834deefa277e67f691dc"
+          },
+          {
+            "command": "search-issues",
+            "operations": [],
+            "receiptSha256": "24d2b1137e851709dd62bc198cfabdaf0146b6d2d1d64261e02ce9725bdbdb89"
+          },
+          {
+            "command": "search-projects",
+            "operations": [],
+            "receiptSha256": "1a98fa3e6ccda7d270e64e15d6d9aa5a5de52b5b11b2918976872e84ad901f18"
+          }
+        ]
+      },
+      {
+        "scenario": "both revocations confirmed",
+        "runnerSha256": "8ca3bdfe8246c481912187aaaeafea64f52d05b0870a2d8d31f2359730c0d790",
+        "workersClosed": 9,
+        "readRequests": 15,
+        "successfulInitialViews": 9,
+        "runnerExit": 0,
+        "receipts": [
+          {
+            "command": "active-cycle",
+            "operations": [
+              "viewer",
+              "teams",
+              "cycle"
+            ],
+            "receiptSha256": "9f7631c7b150f9f716c9f494d8d239ec82d4fbe8714091a237bfa330f10b1b7b"
+          },
+          {
+            "command": "assigned-issues",
+            "operations": [
+              "assigned"
+            ],
+            "receiptSha256": "177072dc6f90e5b8925dda78ed2193992f938f52e33ce042a7d08ffc645dc7bd"
+          },
+          {
+            "command": "created-issues",
+            "operations": [
+              "created"
+            ],
+            "receiptSha256": "767135bde70e24889e1ebc703576cae0e2a4123560b5ee064984207c76d6d76e"
+          },
+          {
+            "command": "favorites",
+            "operations": [
+              "favorites"
+            ],
+            "receiptSha256": "4cbb5ddac3e323ef1df59cbe1b8277cff1dc5ea58f3dd7d78711ef30cad8b540"
+          },
+          {
+            "command": "notifications",
+            "operations": [
+              "notifications"
+            ],
+            "receiptSha256": "cbd63d72d5404e341d0c5b747c0ee8a3029a435c9536196bf6bdf8f98c8934b7"
+          },
+          {
+            "command": "search-custom-views",
+            "operations": [
+              "views"
+            ],
+            "receiptSha256": "e00e491abf95d60da55b0830f6c4a41ae0cd1f442ff2009d736feb267b2e1915"
+          },
+          {
+            "command": "search-documents",
+            "operations": [
+              "projects",
+              "initiatives",
+              "documents"
+            ],
+            "receiptSha256": "3d6c61b4378782fe743b8b374f24626c4eb52b55c1b80310101edea7952fafbc"
+          },
+          {
+            "command": "search-issues",
+            "operations": [
+              "issues",
+              "search"
+            ],
+            "receiptSha256": "029093246e3157a9061b66522303ce98e4771cfc269472dfa8b169106392b67c"
+          },
+          {
+            "command": "search-projects",
+            "operations": [
+              "projects",
+              "initiatives"
+            ],
+            "receiptSha256": "d8eabf795e93412789ea48a15c5a971362c9e357047b74cc353aa7e25844ff68"
+          }
+        ]
+      }
+    ],
+    "committed": [
+      {
+        "scenario": "signed worker match, delayed cleanup",
+        "runnerSha256": "45718d13a67a38cb307d49b29ac318e0cbc795a53ebc23dc6205af18b4e4e6f9",
+        "workersClosed": 9,
+        "readRequests": 15,
+        "successfulInitialViews": 9,
+        "runnerExit": 1,
+        "receipts": [
+          {
+            "command": "active-cycle",
+            "operations": [
+              "viewer",
+              "teams",
+              "cycle"
+            ],
+            "receiptSha256": "44b5eb5d5bcd5025c57212379ec374be9afd573aff793f692fd763fe2977ddbc"
+          },
+          {
+            "command": "assigned-issues",
+            "operations": [
+              "assigned"
+            ],
+            "receiptSha256": "7bdbd2ccb5881a2555dc2d9c6932002e4dd84e4319ab8e39a5c493111a993754"
+          },
+          {
+            "command": "created-issues",
+            "operations": [
+              "created"
+            ],
+            "receiptSha256": "e5041b6f2aa99c499c34a71164696cf7dbe6cb9dc6cb5eee97a877129790c00e"
+          },
+          {
+            "command": "favorites",
+            "operations": [
+              "favorites"
+            ],
+            "receiptSha256": "28133fe5d0dd2fc0ea9229830e12a4248c5262b053ed900a6ff089b8116b4f9e"
+          },
+          {
+            "command": "notifications",
+            "operations": [
+              "notifications"
+            ],
+            "receiptSha256": "33ae5cc862ce74ed0257d2c946885d927fdcc9e4e2a68e8deac2a42e06fa8494"
+          },
+          {
+            "command": "search-custom-views",
+            "operations": [
+              "views"
+            ],
+            "receiptSha256": "a6a8fe9abea19390f9b2c72540e7bc81ff91844a5702fbf724011654aee9d406"
+          },
+          {
+            "command": "search-documents",
+            "operations": [
+              "projects",
+              "initiatives",
+              "documents"
+            ],
+            "receiptSha256": "32efd4d299fedfff18f7af9573c7a5022ff338f6eead9110a583d977093b77b3"
+          },
+          {
+            "command": "search-issues",
+            "operations": [
+              "issues",
+              "search"
+            ],
+            "receiptSha256": "bfed537451f803336b366f215a07a124acfc6920bfd89dac357e96d975699876"
+          },
+          {
+            "command": "search-projects",
+            "operations": [
+              "projects",
+              "initiatives"
+            ],
+            "receiptSha256": "5043afa9623532b7d9dbd19a176087a14dde08949edde0a8b080fd4600115cf1"
+          }
+        ]
+      }
+    ],
+    "snapshotBase": "bd3c753a71f2973dd3c2143b489632f4576a4a99",
+    "snapshotOverrides": [
+      "scripts/prepare-linear-search.mjs",
+      "scripts/prepare-linear-views.mjs",
+      "src/user-raycast-linear-package.ts"
+    ],
+    "harness": "Isolated catalog and manager with a simulated launcher owner and a local test provider",
+    "expectedWarning": "The delayed scenario returned 200 for refresh and 401 for access. Each worker confirmed one token. Each repeated read returned 401 and no data."
+  },
+  "hostedCI": {
+    "run": 52327135991,
+    "commit": "55e3cb83f9ba427ffa767c24a0dae08229b06c8e",
+    "checks": [
+      {
+        "id": 161836466848,
+        "name": "Core checks (macOS x64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 161836467255,
+        "name": "Runtime smoke",
+        "conclusion": "success"
+      },
+      {
+        "id": 161836467273,
+        "name": "Core checks (macOS arm64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 161836467379,
+        "name": "Nix package smoke",
+        "conclusion": "success"
+      },
+      {
+        "id": 161836467439,
+        "name": "Core checks (Windows x64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 161836467462,
+        "name": "Core checks (Linux x64)",
+        "conclusion": "success"
+      }
+    ]
+  }
+}
