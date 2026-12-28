@@ -1,0 +1,127 @@
+{
+  "source": "f45a1b29b46cae0a5f5f6d03b898e22204a34347",
+  "runtime": "566208b86ab67e954949e3b65289a02c58e53f19",
+  "command": "linear/search-issues",
+  "packageDigest": "0a866591a9b758233b06abf5c23edfab221cd5d06aeff7f3b7bbcc416ef6bc07",
+  "workerSha256": {
+    "child.mjs": "d0697d34740282d09a54d780986ff094a7135eb046e6fa71cb70869db19a39ff",
+    "api.mjs": "e99bd688c7eb03925d3adf794baea032d2f01dbb1acb873103e9e980df9b85de"
+  },
+  "testHost": "macOS, isolated catalog and command manager with a synthetic launcher owner",
+  "installedDesktopLaunched": false,
+  "pageSha256": "172aded511fc0742677126034322a836a8487811b0e678514db3eff42eab58e9",
+  "runnerSha256": "30a00906ea716b29e97e202ea45be6ecac83535d984b3cf588a510b30d074664",
+  "earlierPage": {
+    "started": "2026-12-28T20:34:41+08:00",
+    "ended": "2026-12-28T20:44:45+08:00",
+    "continued": false,
+    "exchanges": 0,
+    "reads": 0,
+    "temporaryRootRemoved": true
+  },
+  "live": {
+    "started": "2026-12-28T22:05:47+08:00",
+    "finished": "2026-12-28T22:06:26+08:00",
+    "receiptSha256": "f8b57bc9bb2768e594aa250ac0db3dd89d96027f3c42b2998a15d410af124922",
+    "consentCompleted": true,
+    "tokenExchangeStatus": 200,
+    "requestedScope": "read",
+    "returnedScope": "read",
+    "actor": "user",
+    "pkce": "S256",
+    "reads": [
+      {
+        "operation": "issues",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "operation": "searchIssues",
+        "status": 200,
+        "ok": true
+      }
+    ],
+    "views": [
+      "recent",
+      "search"
+    ],
+    "mutations": 0,
+    "revocationObservedByRelay": [
+      {
+        "kind": "refresh",
+        "status": 200
+      },
+      {
+        "kind": "access",
+        "status": 401
+      }
+    ],
+    "workerCleanupCounts": {
+      "attempted": 2,
+      "confirmed": 0,
+      "failed": 2
+    },
+    "workerCleanupReasonRecorded": false,
+    "liveResponseTimesRecorded": false,
+    "cleanupWarning": true,
+    "strictRunnerExit": 1,
+    "independentCheck": {
+      "operation": "searchIssues",
+      "sameRequest": true,
+      "sameUnexpiredToken": true,
+      "status": 401,
+      "authenticationError": true,
+      "dataReturned": false,
+      "access": "denied"
+    },
+    "workerRetired": true,
+    "callbackClosed": true,
+    "commandWorkspaceRemoved": true,
+    "temporaryRootRemoved": true
+  },
+  "offline": {
+    "sameSimulatedRevocationStatuses": [
+      200,
+      401
+    ],
+    "refreshDeadlineMs": 750,
+    "sharedDeadlineMs": 1500,
+    "controls": [
+      {
+        "refreshReplyDelayMs": 0,
+        "refreshTimeObservedMs": 1,
+        "workerDisconnectedBeforeReply": false,
+        "causes": [
+          "http-401"
+        ],
+        "workerCounts": {
+          "attempted": 2,
+          "confirmed": 1,
+          "failed": 1
+        }
+      },
+      {
+        "refreshReplyDelayMs": 1050,
+        "refreshTimeObservedMs": 1051,
+        "workerDisconnectedBeforeReply": true,
+        "causes": [
+          "http-401",
+          "timeout"
+        ],
+        "workerCounts": {
+          "attempted": 2,
+          "confirmed": 0,
+          "failed": 2
+        }
+      }
+    ],
+    "tests": {
+      "passed": 56,
+      "skipped": 0,
+      "failed": 0,
+      "logSha256": "0592bb3645a440c01e4508fc95f93c4bc16931b80a020575bb8e7f4068589fcd"
+    }
+  },
+  "otherLinearCommandsRunLive": 0,
+  "releaseApproved": false
+}

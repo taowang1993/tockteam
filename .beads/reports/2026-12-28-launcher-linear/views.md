@@ -1,6 +1,6 @@
 # Linear Read-Only Views
 
-**Nine views passed with simulated sign-in and synthetic data.** The real command worker made 43 simulated reads across nine isolated sessions. No session sent a mutation, used the system clipboard or connected to a Linear account. The [earlier live sign-in](report.md#live-search-issues) covered only **Search Issues** in a different package.
+**Search Issues passed a [live read-only check](#live-search-issues) in the nine-view package.** All nine commands also passed offline with synthetic data. The offline sessions made 43 simulated reads without using a Linear account or touching the system clipboard.
 
 ## Confirmed Findings
 
@@ -63,8 +63,24 @@ node node_modules/typescript/bin/tsc --noEmit --pretty false
 node scripts/ci-root-tests.mjs
 ```
 
+## Live Search Issues
+
+On December 28, 2026, the owner approved read-only access for **TockTeam Linear Test** in Microsoft Edge. This run used **Linear (Read-Only Views)**, a fresh macOS catalog and the command manager with a simulated launcher window. The worker and API matched the [signed Mac build](usability.md). The [session record](views-live.json) separates this run from the [single-command check](report.md#live-search-issues).
+
+- **Sign-in and search passed.** Linear granted only `read`. Both `issues` and `searchIssues` returned HTTP 200 with valid lists and no GraphQL errors. The worker rendered the recent and search views. No mutations were sent.
+- **The test token lost access.** After the worker stopped and its callback closed, the test repeated the successful search once with the same unexpired access token. Linear returned HTTP 401 with an authentication error and no data. The temporary catalog and workspace were removed.
+- **Direct confirmation remained incomplete.** The test service received HTTP 200 for refresh token revocation and HTTP 401 for access token revocation. The worker recorded zero confirmations from two attempts. The runner kept the warning and exited with code 1.
+
+The [worker](../../../src/user-raycast-oauth-client.ts) allows 750 ms for the refresh request within a 1,500 ms total deadline. Two offline checks simulated the same HTTP responses. With an immediate refresh reply the worker counted one confirmation. With a 1,050 ms delay it disconnected before the reply and counted zero. The live check recorded neither response times nor the worker’s reason, so the cause of the live discrepancy remains uncertain.
+
+The following 56 offline checks passed with no failures or skips.
+
+```sh
+node --test --test-reporter=tap --test-concurrency=1 tests/user-raycast-oauth-cleanup.test.ts tests/user-raycast-oauth-runtime.test.ts tests/user-raycast-oauth-linear-verification.test.mjs .beads/reports/2026-12-28-launcher-linear/sign-in-page.test.mjs
+```
+
 ## Open Verification
 
-The [signed Mac check](installed.md) found all nine commands by title and verified the blocked launch. The nine-view package still needs live verification. **Create Issue**, **Create Project**, **Create Issue for Myself** and **Quick Add Comment to Issue** require changes to Linear data. The **Unread Notifications** menu can mark notifications as read when opening them. All five are excluded from this package. Write access remains untested.
+The other eight commands have offline coverage only. The [signed Mac check](usability.md) verified search and setup guidance with sign-in blocked. Live sign-in through the installed Desktop window remains unverified. **Create Issue**, **Create Project**, **Create Issue for Myself** and **Quick Add Comment to Issue** require changes to Linear data. The **Unread Notifications** menu can mark notifications as read when opening them. All five are excluded from this package. Write access remains untested.
 
-The original installation records from `ac0cbf8a` were stale when this review ran. The [subsequent installation run](https://github.com/taowang1993/tockteam/actions/runs/52251686405) verified 12 macOS, seven Windows and eight Linux records. Commit `0ac8df0a` records those results. Release remains on hold.
+The original installation records from `ac0cbf8a` were stale when this review ran. The [subsequent installation run](https://github.com/taowang1993/tockteam/actions/runs/52251686405) verified 12 macOS, seven Windows and eight Linux records. Commit `0ac8df0a` records those results. The [later launcher fixes](usability.md#remaining-verification) require fresh records for all 27 checks. Release remains on hold.

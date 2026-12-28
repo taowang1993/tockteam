@@ -55,4 +55,4 @@ node scripts/ci-root-tests.mjs
 
 ## Remaining Verification
 
-No Linear account was accessed. The [earlier live check](report.md#live-search-issues) used the single-command package. A live read-only check of **Search Issues** remains pending for the nine-view package. The 27 installation records cover an earlier runtime. Both `node scripts/ueli/installed-evidence.mjs` and `node scripts/ueli/installed-evidence.mjs --release` correctly reported the eight newer source files. Hosted CI and a fresh cross-platform installation run remain pending. Release is on hold.
+The usability checks ran offline. A [subsequent live check](views.md#live-search-issues) verified **Search Issues** and loss of access after cleanup in the nine-view package. Direct revocation confirmation remained incomplete. The 27 installation records cover an earlier runtime. Both `node scripts/ueli/installed-evidence.mjs` and `node scripts/ueli/installed-evidence.mjs --release` correctly reported the eight newer source files. Hosted CI and a fresh cross-platform installation run remain pending. Release is on hold.
