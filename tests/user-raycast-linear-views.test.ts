@@ -10,10 +10,12 @@ import { digestFiles, readFiles, UserRaycastInstall } from '../src/user-raycast-
 import { LINEAR_BUILD, LINEAR_SEARCH, LINEAR_VIEWS } from '../src/user-raycast-linear-package.ts'
 // @ts-expect-error First-party preparation tool is JavaScript.
 import * as preparation from '../scripts/prepare-linear-search.mjs'
+// @ts-expect-error First-party preparation tool is JavaScript.
+import { notificationLabels } from '../scripts/prepare-linear-views.mjs'
 
 const names = ['search-issues', 'assigned-issues', 'created-issues', 'active-cycle', 'search-projects',
   'search-custom-views', 'search-documents', 'notifications', 'favorites']
-const digestPin = '0a866591a9b758233b06abf5c23edfab221cd5d06aeff7f3b7bbcc416ef6bc07'
+const digestPin = 'da4c951f6d0abe93a85f3ed6a46ca14087222956d68f23d988eb2f90441b3a30'
 const output = process.env.TOCKTEAM_LINEAR_OUTPUT
 
 test('the read-only command list is fixed and carries a separate package identity', () => {
@@ -22,6 +24,16 @@ test('the read-only command list is fixed and carries a separate package identit
   assert.equal(LINEAR_VIEWS.digest, digestPin)
   assert.notEqual(digestPin, LINEAR_BUILD.digest)
   assert.notEqual(digestPin, LINEAR_SEARCH.digest)
+})
+
+test('notification rows use returned issue, project and event data without private comment text', () => {
+  assert.deepEqual(notificationLabels({ type: 'issueAssignedToYou', issue: { identifier: 'ABC-12', title: 'Review Patch' } }, 'Rae'),
+    { title: 'Review Patch', subtitle: 'ABC-12 · Issue Assigned to You · Rae' })
+  assert.deepEqual(notificationLabels({ type: 'projectUpdateCreated', project: { name: 'Launch' } }, 'Linear'),
+    { title: 'Launch', subtitle: 'Project Update Created · Linear' })
+  assert.deepEqual(notificationLabels({ type: 'issueNewComment', comment: { body: 'private' } }, 'Rae'),
+    { title: 'Issue New Comment', subtitle: 'Rae' })
+  assert.deepEqual(notificationLabels({ type: '' }, ''), { title: 'Notification', subtitle: '' })
 })
 
 test('the additional read-only views require a separate reviewed input and a new output', t => {
@@ -44,6 +56,7 @@ test('read-only preparation omits write and background commands and has independ
   assert.equal(digest, digestPin)
   assert.throws(() => preparation.prepareLinearViews(output, dest))
   const files = readFiles(dest)
+  assert.equal([...files.values()].reduce((sum, bytes) => sum + bytes.length, 0), LINEAR_VIEWS.bytes)
   const manifest = JSON.parse(files.get('package.json')!.toString())
   assert.deepEqual(manifest.commands.map((c: { name: string }) => c.name), names)
   assert.ok(manifest.commands.every((c: { mode: string }) => c.mode === 'view'))
@@ -77,9 +90,19 @@ test('read-only preparation omits write and background commands and has independ
     if (name === 'notifications') {
       assert.doesNotMatch(ui('Notifications'), /markAs|markAll|deleteNotification|updateNotification/i)
       assert.match(ui('Notifications'), /Show Issue/)
+      const query = ui('getNotifications')
+      assert.doesNotMatch(query, /\bsnoozedUntilAt\s+(?:title|subtitle|url)\b/)
+      assert.match(query, /snoozedUntilAt\s+actor\s*\{/)
+      assert.match(query, /comment\s*\{\s*url\s*\}/)
+      assert.doesNotMatch(ui('Notifications'), /notification\.(title|subtitle)\b/)
+      assert.doesNotMatch(ui('getNotificationURL'), /notification\.url\b/)
+      assert.match(ui('useNotifications'), /Date\.parse\(notification\.snoozedUntilAt\)/)
     }
     if (name === 'favorites') assert.doesNotMatch(ui('Favorites'), /Open View in Linear/)
     if (name === 'active-cycle') {
+      const teams = ui('getTeams')
+      assert.match(teams, /query\s*\{\s*viewer\s*\{\s*id\s*\}\s*\}/)
+      assert.doesNotMatch(teams, /linearClient2\.viewer/)
       assert.match(ui('ActiveCycle'), /value: activeTeam\?\.id/)
       assert.match(ui('ActiveCycle'), /issues: cycleId \? issues : \[\]/)
     }

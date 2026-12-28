@@ -1,5 +1,5 @@
 // These edits target only the digest-checked SDK 1.104.19 output. Keep the SDK's
-// queries and presentation. Replace action panels with explicit read-only lists.
+// presentation and limit queries and action panels to the read-only views.
 // The manifest and complete output must also match their own pins before writing.
 function replaceRange(text, start, end, value) {
   const from = text.indexOf(start)
@@ -67,8 +67,33 @@ function project(body) {
       )`)
 }
 
+// This function is included in the reviewed output. Keep it independent of the host.
+export function notificationLabels(notification, actor) {
+  const event = (notification.type || 'notification')
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/^./, c => c.toUpperCase())
+    .replace(/ (To|By|In|Of|On|For|At) /g, word => word.toLowerCase())
+  const subject = notification.issue?.title || notification.project?.name
+  const subtitle = [notification.issue?.identifier, subject && event, actor].filter(Boolean).join(' · ')
+  return { title: subject || event, subtitle }
+}
+
+function notificationQuery(view) {
+  // The public Notification interface has no title, subtitle or URL. Use the
+  // linked resource for navigation and leave comment bodies on the server.
+  return view
+    .replace('            title\n            subtitle\n            url\n            actor {', '            actor {')
+    .replace('              comment {\n                body\n                url', '              comment {\n                url')
+    .replace('  if (notification.url) return notification.url;\n', '')
+    .replace('notification.snoozedUntilAt < now', 'Date.parse(notification.snoozedUntilAt) <= now.getTime()')
+}
+
 function notifications(body) {
-  const list = replaceRange(withoutEditOptions(body), '  async function markAsRead(', '  return /* @__PURE__ */', `  const { createElement: h } = require("react");
+  const rows = replaceRange(withoutEditOptions(body), '        const notificationTitle =', '        return /* @__PURE__ */', `        const labels = notificationLabels(notification, displayName);
+        const notificationTitle = truncate(labels.title, 60);
+        const notificationSubtitle = truncate(labels.subtitle, 80);
+`)
+  const list = replaceRange(rows, '  async function markAsRead(', '  return /* @__PURE__ */', `  const { createElement: h } = require("react");
   const { ActionPanel, Action, Icon } = require("@raycast/api");
 `)
   return replaceRange(list, '            actions:', '\n          },\n          notification.id', `            actions: h(ActionPanel, null,
@@ -86,12 +111,20 @@ export function adaptLinearView(command, source, actions) {
   switch (command) {
     case 'assigned-issues': return rewrite(view, 'MyIssues', issueList)
     case 'created-issues': return rewrite(view, 'CreatedIssues', issueList)
-    case 'active-cycle': return rewrite(view, 'ActiveCycle', activeCycle)
+    case 'active-cycle':
+      // Team ordering needs only the viewer ID. Avoid the SDK's full profile query.
+      view = replaceRange(view, 'async function getTeams(query = "") {', '  const { data } = await graphQLClient.rawRequest(', `async function getTeams(query = "") {
+  const { graphQLClient } = getLinearClient();
+  const { data: { viewer: me } } = await graphQLClient.rawRequest("query { viewer { id } }", {});
+`)
+      return rewrite(view, 'ActiveCycle', activeCycle)
     case 'search-custom-views': return rewrite(view, 'CustomViewIssues', withoutEditOptions)
     case 'favorites':
       return rewrite(view, 'CustomViewIssues', withoutEditOptions)
         .replace('title: "Open View in Linear"', 'title: "Open View"')
-    case 'notifications': return rewrite(view, 'Notifications', notifications)
+    case 'notifications':
+      return rewrite(notificationQuery(view), 'Notifications', body =>
+        notificationLabels.toString().replaceAll('\r\n', '\n') + '\n' + notifications(body))
     case 'search-documents': return rewrite(view, 'DocumentActions', () => documents)
     case 'search-projects':
       view = rewrite(view, 'ProjectList', withoutEditOptions)

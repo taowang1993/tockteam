@@ -28,21 +28,32 @@ export const LINEAR_VIEWS = Object.freeze({
   commands: Object.freeze(['search-issues', 'assigned-issues', 'created-issues', 'active-cycle', 'search-projects',
     'search-custom-views', 'search-documents', 'notifications', 'favorites']),
   files: 297,
+  bytes: 29_455_708,
+  digest: 'da4c951f6d0abe93a85f3ed6a46ca14087222956d68f23d988eb2f90441b3a30',
+})
+
+// Keep existing installations readable for recovery. Approval and registration
+// still require the exact digest and never move to the corrected copy.
+const previousViews = Object.freeze({
+  files: 297,
   bytes: 29_455_200,
   digest: '0a866591a9b758233b06abf5c23edfab221cd5d06aeff7f3b7bbcc416ef6bc07',
 })
 
+export const REVIEWED_LINEAR_PACKAGES = Object.freeze([LINEAR_BUILD, LINEAR_SEARCH, previousViews, LINEAR_VIEWS])
+
 export function isReadOnlyLinearView(extensionId: string, digest: string, command: string): boolean {
   return extensionId === 'linear' && ((digest === LINEAR_SEARCH.digest && command === 'search-issues')
-    || (digest === LINEAR_VIEWS.digest && LINEAR_VIEWS.commands.includes(command)))
+    || ((digest === LINEAR_VIEWS.digest || digest === previousViews.digest) && LINEAR_VIEWS.commands.includes(command)))
 }
 
 const emitted = { bytes: 9669, hash: 'be683c4133ada3a83db09a89ac7e817a7462e5a4abe57899aabe3ac2bb5e489d' }
 const normalized = { bytes: 7115, hash: 'd5d53e9df33c6ecc81e9706352198d59a9cc14c9ba8057b0ea91c7591a5037c3' }
 
 const search = { bytes: 7126, hash: '3ae429d1255133d734b6e9b3dc0d41acee417b06381f614d11db7cfe296ebba7' }
-const views = { bytes: 4194, hash: '70b93d52b64b5968c6eba43151e97e7f714707e39df042b13feadfc13dd4479f' }
-const manifests = { emitted, normalized, search, views }
+const priorViews = { bytes: 4194, hash: '70b93d52b64b5968c6eba43151e97e7f714707e39df042b13feadfc13dd4479f' }
+const views = { bytes: 4228, hash: 'f99911b331aeeec8c07e65ee852de71db1d4c6d9c712578f959959e66f92279f' }
+const manifests = { emitted, normalized, search, priorViews, views }
 
 export function matchesLinearManifest(bytes: Buffer, kind: keyof typeof manifests): boolean {
   const pin = manifests[kind]
@@ -63,6 +74,7 @@ export function linearPackageBudget(directory: string) {
   if (readLinearManifest(directory, 'normalized')) return LINEAR_BUILD
   if (readLinearManifest(directory, 'search')) return LINEAR_SEARCH
   if (readLinearManifest(directory, 'views')) return LINEAR_VIEWS
+  if (readLinearManifest(directory, 'priorViews')) return previousViews
 }
 
 export function checkLinearDigest(digest: string, expected: string): void {
