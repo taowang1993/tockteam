@@ -116,12 +116,12 @@ hosted runs. Historical run [#35339263744](https://github.com/taowang1993/tockte
 checked `a6326d27` using Linux baseline `35337301769`. The historical
 Linux package rollback row was workflow-required.
 
-[Run #52084440870](https://github.com/taowang1993/tockteam/actions/runs/52084440870) verified
-version `0.1.14` at commit `c206941f`. The [three installed reports](../../scripts/ueli/evidence/)
+[Run #52194972087](https://github.com/taowang1993/tockteam/actions/runs/52194972087) verified
+version `0.1.14` at commit `ac0cbf8a`. The [three installed reports](../../scripts/ueli/evidence/)
 cover all 27 required checks on macOS arm64 (12), Windows x64 (7) and Linux
 x64 (8). The Mac used an ad-hoc signature for internal testing. On Linux,
 the test induced a validation failure, reinstalled the Debian package from
-[run #51842762906](https://github.com/taowang1993/tockteam/actions/runs/51842762906)
+[run #52084440870](https://github.com/taowang1993/tockteam/actions/runs/52084440870)
 and verified the restored application and settings. Windows Control Panel was unavailable
 on the runner. The test verified the confirmation requirement without
 requesting administrator privileges. The smoke requires exact
