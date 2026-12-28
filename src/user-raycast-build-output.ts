@@ -1,6 +1,7 @@
 import { lstatSync, opendirSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
-import { readFiles } from './user-raycast-install.ts'
+import { digestFiles, readFiles, USER_RAYCAST_BUNDLE_LIMITS } from './user-raycast-bundle-files.ts'
+import { checkLinearDigest, LINEAR_BUILD, matchesLinearManifest, readLinearManifest } from './user-raycast-linear-package.ts'
 import { readTrustedRaycastFileSnapshot } from './trusted-raycast-artifact-admission.ts'
 import { UserRaycastFiles } from './user-raycast-file-modes.ts'
 import { validMenuIcon } from './user-raycast-menu.ts'
@@ -14,11 +15,25 @@ function withoutInlineSourceMap(bytes: Buffer): Buffer {
   return Buffer.from(bytes.subarray(0, start + 1))
 }
 
+/** Recognize the SDK directory chosen by the user without executing its build or commands. */
+export function readLinearBuildOutput(directory: string): UserRaycastFiles | undefined {
+  const raw = readLinearManifest(directory, 'emitted')
+  if (!raw) return
+  const record = JSON.parse(raw.toString('utf8')) as { commands: { name: string }[] }
+  const manifest = Buffer.from(JSON.stringify({ ...record, repository: LINEAR_BUILD.source }))
+  return readUserRaycastBuildOutput(directory, record.commands.map(command => command.name), manifest)
+}
+
 /** Admit the supported layout, keeping SDK debug maps out of installable files. */
 export function readUserRaycastBuildOutput(directory: string, commands: readonly string[], manifest: Buffer): UserRaycastFiles {
   if (!isAbsolute(directory) || !lstatSync(directory).isDirectory()) throw new Error('Extension build output is not a real directory')
+  const linear = matchesLinearManifest(manifest, 'normalized')
   const expected = JSON.parse(manifest.toString('utf8')) as { name: string; icon?: unknown; commands: { mode?: unknown }[] }
-  const allowed = new Set(['package.json', 'assets', 'HELP.md', ...commands.flatMap(name => [`${name}.js`, `${name}.js.map`])])
+  const allowed = new Set(['package.json', 'assets', ...commands.map(name => `${name}.js`)])
+  if (!linear) {
+    allowed.add('HELP.md')
+    for (const command of commands) allowed.add(`${command}.js.map`)
+  }
   const present = new Set<string>(), entries = opendirSync(directory)
   try {
     let entry
@@ -31,25 +46,29 @@ export function readUserRaycastBuildOutput(directory: string, commands: readonly
   } finally { entries.closeSync() }
   const raw = readTrustedRaycastFileSnapshot(join(directory, 'package.json'), 128 * 1024)
   if (raw.mode & 0o7000) throw new Error('Extension build output contains a privileged manifest')
+  if (linear && !matchesLinearManifest(raw.bytes, 'emitted')) throw new Error('Extension build manifest changed after review')
   const emitted: unknown = JSON.parse(raw.bytes.toString('utf8'))
   if (!emitted || typeof emitted !== 'object' || Array.isArray(emitted)) throw new Error('Extension build manifest is invalid')
   const record = emitted as Record<string, unknown>
   if (record.name !== expected.name || !Array.isArray(record.commands) || JSON.stringify(record.commands.map(command => command?.name)) !== JSON.stringify(commands)) throw new Error('Extension build manifest changed its identity or commands')
   const files = new UserRaycastFiles()
+  const maxFiles = linear ? LINEAR_BUILD.files : USER_RAYCAST_BUNDLE_LIMITS.files - 1
+  const maxBytes = linear ? LINEAR_BUILD.bytes : USER_RAYCAST_BUNDLE_LIMITS.bytes - 4096
+  const maxRawBytes = linear ? LINEAR_BUILD.rawCommandBytes : MAX_RAW_COMMAND_BYTES
   let total = 0
   const add = (path: string, bytes: Buffer, executable = false): void => {
-    if (files.size >= 127 || total + bytes.length > 16 * 1024 * 1024 - 4096) throw new Error('Extension build output exceeds its installable file or byte bound')
+    if (files.size >= maxFiles || total + bytes.length > maxBytes) throw new Error('Extension build output exceeds its installable file or byte bound')
     total += bytes.length; files.set(path, bytes, executable)
   }
   if (manifest.length > 128 * 1024) throw new Error('Extension build manifest exceeds its size bound')
   add('package.json', manifest)
   if (present.has('assets')) {
-    const assets = readFiles(join(directory, 'assets'))
+    const assets = readFiles(join(directory, 'assets'), linear ? 'source' : 'built')
     for (const [path, bytes] of assets) add(`assets/${path}`, bytes, assets.isExecutable(path))
   }
   let rawCommandBytes = 0
   for (const command of commands) {
-    const { bytes, mode } = readTrustedRaycastFileSnapshot(join(directory, `${command}.js`), Math.min(16 * 1024 * 1024 - 4096, MAX_RAW_COMMAND_BYTES - rawCommandBytes))
+    const { bytes, mode } = readTrustedRaycastFileSnapshot(join(directory, `${command}.js`), Math.min(16 * 1024 * 1024 - 4096, maxRawBytes - rawCommandBytes))
     rawCommandBytes += bytes.length
     if (mode & 0o7000) throw new Error('Extension build output contains a privileged command')
     add(`${command}.js`, withoutInlineSourceMap(bytes), (mode & 0o100) !== 0)
@@ -58,5 +77,6 @@ export function readUserRaycastBuildOutput(directory: string, commands: readonly
     const icon = files.get(`assets/${expected.icon}`)
     if (validMenuIcon(icon)) add('icon.png', icon!)
   }
+  if (linear) checkLinearDigest(digestFiles(files))
   return files
 }

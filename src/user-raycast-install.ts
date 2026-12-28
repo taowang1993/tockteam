@@ -3,7 +3,9 @@ import { closeSync, existsSync, fchmodSync, fsyncSync, lstatSync, mkdirSync, ope
 import { isAbsolute, join } from 'node:path'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { UserRaycastFiles, writeUserRaycastFiles } from './user-raycast-file-modes.ts'
-import { digestFiles, readFiles, readSavedMenuBundle, readSavedMenuBundles, prepareSavedMenuBundles, USER_RAYCAST_BUNDLE_LIMITS, type UserRaycastCandidateFiles,
+import { readLinearBuildOutput } from './user-raycast-build-output.ts'
+import { LINEAR_BUILD } from './user-raycast-linear-package.ts'
+import { digestFiles, readBundle, readFiles, readSavedMenuBundle, readSavedMenuBundles, prepareSavedMenuBundles, USER_RAYCAST_BUNDLE_LIMITS, type UserRaycastCandidateFiles,
   type UserRaycastSavedMenuBatchReader, type UserRaycastSavedMenuBundle } from './user-raycast-bundle-files.ts'
 import { validMenuIcon, userRaycastMenuButton } from './user-raycast-menu.ts'
 import { createUserRaycastMenuState, readUserRaycastMenuState, type UserRaycastMenuRefresh, type UserRaycastSavedMenu } from './user-raycast-menu-state.ts'
@@ -145,9 +147,10 @@ export class UserRaycastInstall {
   }
   private inspectSnapshot(directory: string): InstallSnapshot | undefined {
     try {
-      const files = readFiles(directory), selection = files.get('selection.json')
+      const { files, verifiedDigest } = readBundle(directory)
+      const selection = files.get('selection.json')
       files.delete('selection.json')
-      return verifySelectedCandidate(files, selection, () => digestFiles(files))
+      return verifySelectedCandidate(files, selection, () => verifiedDigest ?? digestFiles(files))
     } catch { return undefined }
   }
   private inspectSavedMenuSnapshot(readBundle: () => UserRaycastSavedMenuBundle | undefined) {
@@ -633,7 +636,7 @@ export class UserRaycastInstall {
   }
   prepare(folder: string, command?: string): UserRaycastCandidate {
     this.ensureRoot()
-    return this.prepareFiles(readFiles(folder), command)
+    return this.prepareFiles(readLinearBuildOutput(folder) ?? readFiles(folder), command)
   }
   /** Host-only transfer of an already reviewed immutable candidate; never reread its live source. */
   prepareReviewed(source: UserRaycastInstall, expectedDigest: string): UserRaycastCandidate {
@@ -643,8 +646,11 @@ export class UserRaycastInstall {
     return this.prepareFiles(snapshot.files, snapshot.candidate.command)
   }
   private prepareFiles(files: UserRaycastFiles, command?: string): UserRaycastCandidate {
-    if (files.size >= USER_RAYCAST_BUNDLE_LIMITS.files || [...files.values()].reduce((total, bytes) => total + bytes.length, 0) > USER_RAYCAST_BUNDLE_LIMITS.bytes - 4096) throw new Error('Extension bundle leaves no room for selection metadata')
-    const selected = candidate(files, command)
+    const large = files.size >= USER_RAYCAST_BUNDLE_LIMITS.files
+      || [...files.values()].reduce((total, bytes) => total + bytes.length, 0) > USER_RAYCAST_BUNDLE_LIMITS.bytes - 4096
+    const digest = large ? digestFiles(files) : undefined
+    if (large && digest !== LINEAR_BUILD.digest) throw new Error('Extension bundle leaves no room for selection metadata')
+    const selected = candidate(files, command, digest)
     const temporary = this.path(`stage.${randomUUID()}`)
     writeUserRaycastFiles(temporary, files)
     try {
@@ -762,13 +768,13 @@ export class UserRaycastInstall {
     const status = this.status()
     if (!status.installed || !status.enabled) throw new Error('Approved extension is not enabled')
     if (!isAbsolute(directory) || existsSync(directory)) throw new Error('Snapshot destination must not exist')
-    const files = readFiles(this.path('current'))
+    const { files, verifiedDigest } = readBundle(this.path('current'))
     const selected = JSON.parse(files.get('selection.json')?.toString('utf8') ?? 'null') as UserRaycastCandidate
     files.delete('selection.json')
-    const actual = candidate(files, selected?.command)
+    const actual = candidate(files, selected?.command, verifiedDigest)
     if (actual.digest !== status.digest || JSON.stringify(actual) !== JSON.stringify(selected)) throw new Error('Approved extension changed before launch')
     // Resolve another command only after authenticating the saved selection and the entire approved bundle.
-    const target = selectedCommand === undefined ? actual : candidate(files, selectedCommand)
+    const target = selectedCommand === undefined ? actual : candidate(files, selectedCommand, actual.digest)
     writeUserRaycastFiles(directory, files)
     return target
   }

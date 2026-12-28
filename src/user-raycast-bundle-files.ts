@@ -3,6 +3,7 @@ import { lstatSync, opendirSync, type BigIntStats, type Stats } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { hashTrustedRaycastFileSnapshot, readTrustedRaycastFileSnapshot } from './trusted-raycast-artifact-admission.ts'
 import { UserRaycastFiles, userRaycastFileMode } from './user-raycast-file-modes.ts'
+import { checkLinearDigest, LINEAR_BUILD, readLinearManifest } from './user-raycast-linear-package.ts'
 import { USER_RAYCAST_SOURCE_LIMITS } from './user-raycast-source-limits.ts'
 
 const MAX_FILES = 128
@@ -49,20 +50,48 @@ function walkBundleFiles<T extends Stat>(
   walk(directory, '', root, 0)
 }
 
-export function readFiles(directory: string, kind: 'built' | 'source' = 'built'): UserRaycastFiles {
-  if (kind !== 'built' && kind !== 'source') throw new Error('Invalid extension file limits')
+// Share bounds across staging, immutable launch copies and every saved menu reader.
+// Defer the manifest probe until we would otherwise refuse a built directory.
+function bundleBudget(directory: string, kind: 'built' | 'source') {
   const limits = kind === 'source' ? USER_RAYCAST_SOURCE_LIMITS : USER_RAYCAST_BUNDLE_LIMITS
+  let linear = false
+  return {
+    entries: limits.entries,
+    get linear() { return linear },
+    remaining(name: string, stat: Stat, count: number, total: number) {
+      const maximum = name === 'selection.json' ? selectionLimit : limits.bytes
+      if (!stat.isFile() || stat.size > maximum) throw new Error('Extension folder exceeds its regular-file bound')
+      if (!linear && (count >= limits.files || stat.size > limits.bytes - total)) {
+        if (kind !== 'built' || !readLinearManifest(directory, 'normalized')) throw new Error('Extension folder exceeds its regular-file bound')
+        linear = true
+      }
+      const remaining = (linear ? LINEAR_BUILD.bytes + selectionLimit : limits.bytes) - total
+      if (count >= (linear ? LINEAR_BUILD.files + 1 : limits.files) || stat.size > remaining) throw new Error('Extension folder exceeds its regular-file bound')
+      return Math.min(maximum, remaining)
+    },
+  }
+}
+
+export function readFiles(directory: string, kind: 'built' | 'source' = 'built'): UserRaycastFiles {
+  return readBundle(directory, kind).files
+}
+
+export function readBundle(directory: string, kind: 'built' | 'source' = 'built'): { files: UserRaycastFiles; verifiedDigest?: string } {
+  if (kind !== 'built' && kind !== 'source') throw new Error('Invalid extension file limits')
+  const limits = bundleBudget(directory, kind)
   const files = new UserRaycastFiles()
   let total = 0
   walkBundleFiles(directory, limits.entries, path => lstatSync(path), (name, path, stat) => {
-    const maxBytes = Math.min(limits.bytes - total, name === 'selection.json' ? selectionLimit : limits.bytes)
-    if (!stat.isFile() || files.size >= limits.files || stat.size > maxBytes) throw new Error('Extension folder exceeds its regular-file bound')
+    const maxBytes = limits.remaining(name, stat, files.size, total)
     const { bytes, mode } = readTrustedRaycastFileSnapshot(path, maxBytes)
     if (mode & 0o7000) throw new Error('Extension folder contains a privileged file mode')
     total += bytes.length
     files.set(name, bytes, (mode & 0o100) !== 0)
   })
-  return files
+  if (!limits.linear) return { files }
+  const verifiedDigest = bundleDigest(files, true)
+  checkLinearDigest(verifiedDigest)
+  return { files, verifiedDigest }
 }
 
 const comparePaths = (left: string, right: string): number => left.localeCompare(right, 'en')
@@ -77,9 +106,14 @@ function frameBundleFile(path: string, size: number, executable: boolean, ownerE
 }
 
 export function digestFiles(files: Map<string, Buffer>): string {
-  const executable = [...files.keys()].some(path => userRaycastFileMode(files, path) === 0o700)
+  return bundleDigest(files, false)
+}
+
+function bundleDigest(files: Map<string, Buffer>, excludeSelection: boolean): string {
+  const entries = excludeSelection ? [...files].filter(([path]) => path !== 'selection.json') : [...files]
+  const executable = entries.some(([path]) => userRaycastFileMode(files, path) === 0o700)
   const hash = startBundleDigest(executable)
-  for (const [path, bytes] of [...files].sort(([left], [right]) => comparePaths(left, right))) {
+  for (const [path, bytes] of entries.sort(([left], [right]) => comparePaths(left, right))) {
     hash.update(frameBundleFile(path, bytes.length, executable, userRaycastFileMode(files, path) === 0o700))
     hash.update(bytes)
   }
@@ -111,11 +145,10 @@ function retainedFile(name: string, stat: BigIntStats): RetainedFile {
 }
 
 function planSavedMenuBundle(directory: string) {
-  const limits = USER_RAYCAST_BUNDLE_LIMITS, plan = new Map<string, FilePlan>(), directories: FilePlan[] = []
+  const limits = bundleBudget(directory, 'built'), plan = new Map<string, FilePlan>(), directories: FilePlan[] = []
   let total = 0, largestBody = 0
   walkBundleFiles(directory, limits.entries, path => lstatSync(path, { bigint: true }), (name, path, stat) => {
-    const maxBytes = Math.min(limits.bytes - total, name === 'selection.json' ? selectionLimit : limits.bytes)
-    if (!stat.isFile() || plan.size >= limits.files || stat.size > BigInt(maxBytes)) throw new Error('Extension folder exceeds its regular-file bound')
+    limits.remaining(name, stat, plan.size, total)
     if (stat.mode & 0o7000n) throw new Error('Extension folder contains a privileged file mode')
     const size = Number(stat.size)
     total += size
@@ -130,7 +163,7 @@ function planSavedMenuBundle(directory: string) {
   const frames = [...plan].sort(([left], [right]) => comparePaths(left, right)).map(([name, { path, stat }]) => ({
     path, stat, frame: frameBundleFile(name, Number(stat.size), executable, ownsExecute(stat)), retain: retainedFile(name, stat),
   }))
-  return { plan, directories, selectionFile, largestBody, executable, frames }
+  return { plan, directories, selectionFile, largestBody, executable, frames, linear: limits.linear }
 }
 type BundlePlan = ReturnType<typeof planSavedMenuBundle>
 type BundleBytes = Readonly<{ get: UserRaycastCandidateFiles['get']; digest: string }>
@@ -140,7 +173,8 @@ function currentEntry({ path, stat }: FilePlan): boolean {
   return current.dev === stat.dev && current.ino === stat.ino && current.mode === stat.mode && current.size === stat.size
     && current.mtimeNs === stat.mtimeNs && current.ctimeNs === stat.ctimeNs
 }
-function completeBundle({ plan, directories, selectionFile }: BundlePlan, { get, digest }: BundleBytes): UserRaycastSavedMenuBundle {
+function completeBundle({ plan, directories, selectionFile, linear }: BundlePlan, { get, digest }: BundleBytes): UserRaycastSavedMenuBundle {
+  if (linear) checkLinearDigest(digest)
   const selection = selectionFile && readTrustedRaycastFileSnapshot(selectionFile.path, selectionLimit, selectionFile.stat).bytes
   // File checks bind the bytes to their descriptors. Recheck the directory namespace
   // too, so a new leaf added after enumeration cannot be omitted from approval.
@@ -177,7 +211,8 @@ export function readSavedMenuBundle(directory: string): UserRaycastSavedMenuBund
   return completeBundle(plan, readPlannedBytes(plan))
 }
 
-function nativeJob({ plan, executable, frames }: BundlePlan): NativeJob | undefined {
+function nativeJob({ plan, executable, frames, linear }: BundlePlan): NativeJob | undefined {
+  if (linear) return // The native reader retains the ordinary 128-file, 16 MiB caps.
   const manifest = plan.get('package.json'), icon = plan.get('icon.png')
   // A non-menu selection can legitimately lack an icon. Keep the general reader
   // for any bundle outside the native metadata limits.
