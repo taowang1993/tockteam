@@ -116,6 +116,20 @@ test('a failed shortcut review moves focus from the disabled action to Cancel', 
   assert.equal(app.document.activeElement?.id, 'launcher-search')
 })
 
+test('a shortcut with missing Linear registration explains setup without retrying', async t => {
+  const app = await launcher(t, async () => ({ ok: false, reason: 'linear-registration-required' }))
+  app.open(101, 'automatic')
+  await drain()
+  assert.equal(app.dialog.open, true)
+  assert.match(app.dialog.textContent!, /Linear sign-in.*read-only registration/)
+  assert.equal(app.submit.disabled, true)
+  assert.ok(app.document.activeElement === app.cancel)
+  app.cancel.click()
+  await app.deliverClose()
+  assert.deepEqual(app.calls, ['launcher-action:open-101'])
+  assert.equal(app.document.activeElement?.id, 'launcher-search')
+})
+
 test('a native close dismisses the current shortcut review exactly once', async t => {
   const app = await launcher(t)
   app.open(101)

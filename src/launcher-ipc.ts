@@ -6,13 +6,14 @@ import {
   parseLauncherCancelActionArgs,
   parseLauncherInvokeActionArgs,
   parseLauncherSearchArgs,
+  type LauncherInvokeResult,
   type LauncherSearchResponse,
   type LauncherSurfaceSettings,
 } from './launcher-contract.ts'
 import type { LauncherCoreSearchSection, LauncherCoreStatus, LauncherSearchOptions } from './launcher-core-search.ts'
 import type { LauncherIpcGuard, LauncherIpcMain } from './launcher-window-ipc.ts'
 import { registerLauncherOwnedIpcHandlers } from './launcher-window-ipc.ts'
-import type { UserRaycastRootCommandInfo } from './user-raycast-contract.ts'
+import { LinearRegistrationRequiredError, type UserRaycastRootCommandInfo } from './user-raycast-contract.ts'
 
 export type LauncherSearchProvider = (
   searchTerm: string,
@@ -144,7 +145,7 @@ export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): Launch
     ],
     [
       LAUNCHER_IPC_CHANNELS.invokeAction,
-      async (event: unknown, input: unknown, ...extra: unknown[]): Promise<Readonly<{ ok: true } | { ok: false; reason: 'expired' }>> => {
+      async (event: unknown, input: unknown, ...extra: unknown[]): Promise<LauncherInvokeResult> => {
         const owner = assertActiveOwner(event)
         assertNoArguments(LAUNCHER_IPC_CHANNELS.invokeAction, extra)
         // Fence searches already waiting in main before consuming the action. The action store
@@ -155,6 +156,7 @@ export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): Launch
           return await args.actions.invoke({ actionId, owner, ...(commandInput ? { commandInput } : {}) })
         } catch (error) {
           if (error instanceof LauncherActionExpiredError) return Object.freeze({ ok: false as const, reason: 'expired' as const })
+          if (error instanceof LinearRegistrationRequiredError) return Object.freeze({ ok: false, reason: 'linear-registration-required' } as const)
           throw operationFailure()
         }
       },

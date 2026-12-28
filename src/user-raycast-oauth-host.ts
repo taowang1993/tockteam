@@ -1,5 +1,5 @@
 import type { UserRaycastCommandLaunchOrigin } from './user-raycast-manager.ts'
-import { isUserRaycastAuthUrl } from './user-raycast-contract.ts'
+import { isUserRaycastAuthUrl, LinearRegistrationRequiredError } from './user-raycast-contract.ts'
 import { isReadOnlyLinearView } from './user-raycast-linear-package.ts'
 import type { UserRaycastOAuthRegistrationQuery } from './user-raycast-oauth-credential-contract.ts'
 import { snapshotUserRaycastOAuthCredentialIdentity } from './user-raycast-oauth-credentials.ts'
@@ -22,7 +22,10 @@ export function bindLinearSearch(origin: UserRaycastCommandLaunchOrigin, lookup:
     } catch { /* No public registration can be confirmed. */ }
   }
   const clientId = read(current)
-  if (!clientId) throw new Error('This Linear view needs a matching read-only registration.')
+  if (!clientId) {
+    if (!current()) throw new Error('Linear registration is no longer current.')
+    throw new LinearRegistrationRequiredError()
+  }
   return Object.freeze({
     clientId,
     accepts: (url: unknown, active: () => boolean) => isUserRaycastAuthUrl(url)

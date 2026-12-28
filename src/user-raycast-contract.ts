@@ -378,6 +378,11 @@ export function isUserRaycastWebUrl(value: unknown): value is string {
   try { const url = new URL(value); return url.href.length <= 4096 && (url.protocol === 'https:' || url.protocol === 'http:') && !!url.hostname && !url.username && !url.password }
   catch { return false }
 }
+
+export class LinearRegistrationRequiredError extends Error {
+  constructor() { super('This Linear view needs a matching read-only registration.') }
+}
+
 export function isUserRaycastAuthUrl(value: unknown): value is string {
   if (typeof value !== 'string' || value.length > 4096 || value.trim() !== value) return false
   try {

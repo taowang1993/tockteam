@@ -561,6 +561,31 @@ test('an installed command reveals bounded fields and Enter focuses a missing re
   } finally { f.dom.window.close() }
 })
 
+test('missing Linear registration explains setup in the current language and keeps search usable', async () => {
+  const f = await launcher(async () => ({ ok: false, reason: 'linear-registration-required' }))
+  try {
+    f.dom.window.tockteamLauncher.commandInfo = async () => f.dom.window.JSON.parse(JSON.stringify({
+      ...info, launch: { ...info.launch, arguments: [] },
+    }))
+    for (const [locale, expected] of [
+      ['en-US', 'Linear sign-in isn’t set up for this installation. Add a read-only registration, then restart TockTeam Desktop.'],
+      ['zh-CN', '此安装尚未配置 Linear 登录。请添加只读应用注册信息，然后重启 TockTeam Desktop。'],
+    ] as const) {
+      f.dom.window.tockteamLauncher.recordSearch = async () => ({ ...settings, locale })
+      f.editSearch('Search Projects')
+      await drain()
+      f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+      await drain()
+      assert.equal(f.document.querySelector('#launcher-status')?.textContent, expected)
+      assert.equal(f.search.value, 'Search Projects')
+      assert.equal(f.search.disabled, false)
+      assert.equal(f.document.activeElement, f.search)
+    }
+    assert.equal(f.actions.length, 2)
+    assert.notEqual(f.actions[0]?.actionId, f.actions[1]?.actionId)
+  } finally { f.dom.window.close() }
+})
+
 test('failed invocation keeps draft values and password for a fresh retry, then success clears the password', async () => {
   let fail = true
   const f = await launcher(async () => { if (fail) throw new Error('Fixture failure'); return { ok: true } })
@@ -577,6 +602,7 @@ test('failed invocation keeps draft values and password for a fresh retry, then 
     await drain()
     assert.equal(f.actions.length, 1)
     assert.equal(query.value, 'Preserve Me'); assert.equal(secret.value, 'Keep Secret'); assert.equal(category.value, 'one')
+    assert.equal(f.document.querySelector('#launcher-status')?.textContent, 'Open Command could not be completed.')
     assert.equal(f.search.disabled, false)
     fail = false
     query.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))

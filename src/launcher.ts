@@ -5,7 +5,7 @@ import { createUserRaycastView } from './user-raycast-renderer.ts'
 import { createUserRaycastPreferencesDialog } from './launcher-user-raycast-preferences.ts'
 import { createLauncherCommandInputs } from './launcher-command-inputs.ts'
 import type { LauncherCommandShortcutOpenFrame, LauncherCommandShortcutViewEvent } from './launcher-command-shortcut-contract.ts'
-import { isUserRaycastViewMessage } from './user-raycast-contract.ts'
+import { isUserRaycastViewMessage, LinearRegistrationRequiredError } from './user-raycast-contract.ts'
 import { createTrustedRaycastFirstUseView, createTrustedRaycastTrustView } from './trusted-raycast-trust-view.ts'
 import { trustedRaycastCommands, trustedRaycastSetupId, trustedRaycastAssetUrl, TRUSTED_RAYCAST_TRUST_RESULT_ID } from './trusted-raycast-catalog.ts'
 import {
@@ -82,6 +82,7 @@ type LauncherMessages = Readonly<{
   fileSearchUnavailable: string
   indexed: (count: number) => string
   invokeFailed: (action: string) => string
+  linearRegistrationRequired: string
   invoking: (action: string) => string
   history: string
   noHistory: string
@@ -121,6 +122,7 @@ const LAUNCHER_MESSAGES: Readonly<Record<'en' | 'zh', LauncherMessages>> = Objec
     history: 'History',
     indexed: (count: number) => `${count} indexed destinations`,
     invokeFailed: (action: string) => `${action} could not be completed.`,
+    linearRegistrationRequired: 'Linear sign-in isn’t set up for this installation. Add a read-only registration, then restart TockTeam Desktop.',
     invoking: (action: string) => `${action}…`,
     noHistory: 'No Recent Searches',
     noResults: 'No Results',
@@ -157,6 +159,7 @@ const LAUNCHER_MESSAGES: Readonly<Record<'en' | 'zh', LauncherMessages>> = Objec
     history: '历史',
     indexed: (count: number) => `${count} 个已索引目标`,
     invokeFailed: (action: string) => `${action} 无法完成。`,
+    linearRegistrationRequired: '此安装尚未配置 Linear 登录。请添加只读应用注册信息，然后重启 TockTeam Desktop。',
     invoking: (action: string) => `${action}…`,
     noHistory: '没有最近搜索',
     noResults: '没有匹配结果',
@@ -1022,6 +1025,7 @@ async function bootstrap(): Promise<void> {
       }
       if (sequence !== toolSequence) return
       if (!result.ok) {
+        if (result.reason === 'linear-registration-required') throw new LinearRegistrationRequiredError()
         if (invocationShortcut) {
           if (commandShortcut !== invocationShortcut) return
           const epoch = commandShortcutEpoch
@@ -1074,9 +1078,11 @@ async function bootstrap(): Promise<void> {
       setSearchValue(invocationSearchTerm(action))
       await renderSearch()
       restoreSearchFocus()
-    } catch {
+    } catch (error) {
       if (sequence !== toolSequence) return
       trustedOpening = false
+      const needsRegistration = isInstalledCommand && error instanceof LinearRegistrationRequiredError
+      const failure = needsRegistration ? messages().linearRegistrationRequired : messages().invokeFailed(action.description)
       if (isInstalledCommand) {
         const failedView = currentInstalledInvocationView()
         if (failedView && (!userHudOwner || userHudOwner.sessionId === installedInvocationSession)) {
@@ -1089,18 +1095,18 @@ async function bootstrap(): Promise<void> {
       if (invocationShortcut) {
         if (commandShortcut === invocationShortcut) {
           shortcutUnavailable = true; shortcutRun.disabled = true
-          shortcutMessage.textContent = 'Could not run this command. Use the shortcut again to retry.'
+          shortcutMessage.textContent = needsRegistration ? failure : 'Could not run this command. Use the shortcut again to retry.'
           if (!shortcutDialog.open) {
             commandInputs.element.classList.remove('px-5', 'pb-3'); shortcutButtons.before(commandInputs.element)
             try { shortcutDialog.showModal() } catch { cancelCommandShortcut() }
           }
           if (shortcutDialog.open) focusShortcutDialog()
         }
-        setStatus(messages().invokeFailed(action.description), 'error')
+        setStatus(failure, 'error')
         return
       }
       await renderSearch().catch(() => undefined)
-      setStatus(cancellationRequested && isWorkflowAction ? messages().canceled : messages().invokeFailed(action.description), cancellationRequested && isWorkflowAction ? 'muted' : 'error')
+      setStatus(cancellationRequested && isWorkflowAction ? messages().canceled : failure, cancellationRequested && isWorkflowAction ? 'muted' : 'error')
       restoreSearchFocus()
     } finally {
       if (sequence === toolSequence) {

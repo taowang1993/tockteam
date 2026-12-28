@@ -3,6 +3,8 @@ import { test } from 'node:test'
 import { LauncherActionExpiredError, LauncherActionStore } from '../src/launcher-actions.ts'
 import { LAUNCHER_IPC_CHANNELS, LAUNCHER_SURFACE_IPC_CHANNELS } from '../src/launcher-contract.ts'
 import { registerLauncherIpcHandlers } from '../src/launcher-ipc.ts'
+import { bindLinearSearch } from '../src/user-raycast-oauth-host.ts'
+import { LINEAR_VIEWS } from '../src/user-raycast-linear-package.ts'
 
 class FakeIpc {
   readonly handlers = new Map<string, (...args: any[]) => any>()
@@ -157,6 +159,33 @@ test('launcher IPC rechecks ownership after search and maps expiry without expos
   const result = await invoke(event, { actionId: 'launcher-action:expired' })
   assert.deepEqual(result, { ok: false, reason: 'expired' })
   dispose()
+})
+
+test('only a current Linear registration failure returns a setup hint without provider details', async t => {
+  const ipc = new FakeIpc()
+  const origin = { extensionId: 'linear', command: 'search-projects', digest: LINEAR_VIEWS.digest,
+    mode: 'view', launchType: 'userInitiated', sessionId: 'test' } as const
+  let active = true, imitate = false
+  const dispose = registerLauncherIpcHandlers({
+    actions: {
+      cancel: async () => ({ ok: true as const }),
+      invoke: async () => {
+        if (imitate) throw new Error('This Linear view needs a matching read-only registration.')
+        bindLinearSearch(origin, () => { throw new Error('private setup details') }, () => active)
+        return { ok: true as const }
+      },
+      publish: () => ({ items: [], resultSetId: 'launcher-results:1' }),
+    },
+    guard: { assert: () => ({ role: 'launcher', webContentsId: 41 }) }, ipcMain: ipc,
+    search: async () => { throw new Error('unexpected search') },
+  })
+  t.after(() => dispose())
+  const invoke = () => ipc.handlers.get(LAUNCHER_IPC_CHANNELS.invokeAction)!({ sender: {} }, { actionId: 'launcher-action:opaque' })
+  assert.deepEqual(await invoke(), { ok: false, reason: 'linear-registration-required' })
+  active = false
+  await assert.rejects(invoke(), /^Error: TockLauncher operation failed$/)
+  imitate = true
+  await assert.rejects(invoke(), /^Error: TockLauncher operation failed$/)
 })
 
 test('overlay operations hide downstream path errors', async () => {

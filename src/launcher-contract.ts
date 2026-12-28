@@ -106,7 +106,7 @@ export type LauncherSearchResponse = Readonly<{
 
 export type LauncherInvokeResult =
   | Readonly<{ ok: true }>
-  | Readonly<{ ok: false; reason: 'expired' }>
+  | Readonly<{ ok: false; reason: 'expired' | 'linear-registration-required' }>
 
 export type LauncherSurfacePlatform = 'Linux' | 'macOS' | 'Windows'
 export type LauncherLocale = 'en-US' | 'zh-CN'
@@ -483,11 +483,9 @@ export function parseLauncherInvokeResult(value: unknown): LauncherInvokeResult 
   if (isRecord(value) && hasExactKeys(value, ['ok']) && value.ok === true) {
     return Object.freeze({ ok: true as const })
   }
-  if (isRecord(value)
-    && hasExactKeys(value, ['ok', 'reason'])
-    && value.ok === false
-    && value.reason === 'expired') {
-    return Object.freeze({ ok: false as const, reason: 'expired' as const })
+  if (isRecord(value) && hasExactKeys(value, ['ok', 'reason']) && value.ok === false) {
+    const reason = value.reason
+    if (reason === 'expired' || reason === 'linear-registration-required') return Object.freeze({ ok: false, reason } as const)
   }
   throw new Error('Invalid launcher invocation result')
 }
