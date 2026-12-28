@@ -14,24 +14,40 @@ export const LINEAR_BUILD = Object.freeze({
   digest: 'c6dd5924c9c9ba22cf3d2ed9035c4919607e933038c5a3f5b2f3040209b9b38b',
 })
 
+// An explicitly prepared copy keeps every command and changes the search provider.
+// It has its own review identity and requires its own public client registration.
+export const LINEAR_SEARCH = Object.freeze({
+  files: LINEAR_BUILD.files,
+  bytes: 43_850_874,
+  digest: '9357dd86bfdbe22430009e6c1ce8d4415574beb52bd6ef20d99c6ae6dfd755a3',
+})
+
 const emitted = { bytes: 9669, hash: 'be683c4133ada3a83db09a89ac7e817a7462e5a4abe57899aabe3ac2bb5e489d' }
 const normalized = { bytes: 7115, hash: 'd5d53e9df33c6ecc81e9706352198d59a9cc14c9ba8057b0ea91c7591a5037c3' }
 
-export function matchesLinearManifest(bytes: Buffer, kind: 'emitted' | 'normalized'): boolean {
-  const pin = kind === 'emitted' ? emitted : normalized
+const search = { bytes: 7126, hash: '3ae429d1255133d734b6e9b3dc0d41acee417b06381f614d11db7cfe296ebba7' }
+const manifests = { emitted, normalized, search }
+
+export function matchesLinearManifest(bytes: Buffer, kind: keyof typeof manifests): boolean {
+  const pin = manifests[kind]
   return bytes.length === pin.bytes && createHash('sha256').update(bytes).digest('hex') === pin.hash
 }
 
-export function readLinearManifest(directory: string, kind: 'emitted' | 'normalized'): Buffer | undefined {
+export function readLinearManifest(directory: string, kind: keyof typeof manifests): Buffer | undefined {
   if (!isAbsolute(directory) || !lstatSync(directory).isDirectory()) return
   const file = join(directory, 'package.json')
   const stat = lstatSync(file, { bigint: true, throwIfNoEntry: false })
-  const size = kind === 'emitted' ? emitted.bytes : normalized.bytes
+  const size = manifests[kind].bytes
   if (!stat?.isFile() || stat.size !== BigInt(size)) return
   const raw = readTrustedRaycastFileSnapshot(file, size, stat)
   if (!(raw.mode & 0o7000) && matchesLinearManifest(raw.bytes, kind)) return raw.bytes
 }
 
-export function checkLinearDigest(digest: string): void {
-  if (digest !== LINEAR_BUILD.digest) throw new Error('Extension exceeds the ordinary bundle bound and does not match the reviewed Linear digest')
+export function linearPackageBudget(directory: string) {
+  if (readLinearManifest(directory, 'normalized')) return LINEAR_BUILD
+  if (readLinearManifest(directory, 'search')) return LINEAR_SEARCH
+}
+
+export function checkLinearDigest(digest: string, expected: string): void {
+  if (digest !== expected) throw new Error('Extension exceeds the ordinary bundle bound and does not match the reviewed Linear digest')
 }

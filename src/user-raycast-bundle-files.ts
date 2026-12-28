@@ -3,7 +3,7 @@ import { lstatSync, opendirSync, type BigIntStats, type Stats } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { hashTrustedRaycastFileSnapshot, readTrustedRaycastFileSnapshot } from './trusted-raycast-artifact-admission.ts'
 import { UserRaycastFiles, userRaycastFileMode } from './user-raycast-file-modes.ts'
-import { checkLinearDigest, LINEAR_BUILD, readLinearManifest } from './user-raycast-linear-package.ts'
+import { checkLinearDigest, linearPackageBudget } from './user-raycast-linear-package.ts'
 import { USER_RAYCAST_SOURCE_LIMITS } from './user-raycast-source-limits.ts'
 
 const MAX_FILES = 128
@@ -54,7 +54,7 @@ function walkBundleFiles<T extends Stat>(
 // Defer the manifest probe until we would otherwise refuse a built directory.
 function bundleBudget(directory: string, kind: 'built' | 'source') {
   const limits = kind === 'source' ? USER_RAYCAST_SOURCE_LIMITS : USER_RAYCAST_BUNDLE_LIMITS
-  let linear = false
+  let linear: ReturnType<typeof linearPackageBudget>
   return {
     entries: limits.entries,
     get linear() { return linear },
@@ -62,11 +62,11 @@ function bundleBudget(directory: string, kind: 'built' | 'source') {
       const maximum = name === 'selection.json' ? selectionLimit : limits.bytes
       if (!stat.isFile() || stat.size > maximum) throw new Error('Extension folder exceeds its regular-file bound')
       if (!linear && (count >= limits.files || stat.size > limits.bytes - total)) {
-        if (kind !== 'built' || !readLinearManifest(directory, 'normalized')) throw new Error('Extension folder exceeds its regular-file bound')
-        linear = true
+        if (kind === 'built') linear = linearPackageBudget(directory)
+        if (!linear) throw new Error('Extension folder exceeds its regular-file bound')
       }
-      const remaining = (linear ? LINEAR_BUILD.bytes + selectionLimit : limits.bytes) - total
-      if (count >= (linear ? LINEAR_BUILD.files + 1 : limits.files) || stat.size > remaining) throw new Error('Extension folder exceeds its regular-file bound')
+      const remaining = (linear ? linear.bytes + selectionLimit : limits.bytes) - total
+      if (count >= (linear ? linear.files + 1 : limits.files) || stat.size > remaining) throw new Error('Extension folder exceeds its regular-file bound')
       return Math.min(maximum, remaining)
     },
   }
@@ -90,7 +90,7 @@ export function readBundle(directory: string, kind: 'built' | 'source' = 'built'
   })
   if (!limits.linear) return { files }
   const verifiedDigest = bundleDigest(files, true)
-  checkLinearDigest(verifiedDigest)
+  checkLinearDigest(verifiedDigest, limits.linear.digest)
   return { files, verifiedDigest }
 }
 
@@ -174,7 +174,7 @@ function currentEntry({ path, stat }: FilePlan): boolean {
     && current.mtimeNs === stat.mtimeNs && current.ctimeNs === stat.ctimeNs
 }
 function completeBundle({ plan, directories, selectionFile, linear }: BundlePlan, { get, digest }: BundleBytes): UserRaycastSavedMenuBundle {
-  if (linear) checkLinearDigest(digest)
+  if (linear) checkLinearDigest(digest, linear.digest)
   const selection = selectionFile && readTrustedRaycastFileSnapshot(selectionFile.path, selectionLimit, selectionFile.stat).bytes
   // File checks bind the bytes to their descriptors. Recheck the directory namespace
   // too, so a new leaf added after enumeration cannot be omitted from approval.

@@ -77,6 +77,6 @@ export function readUserRaycastBuildOutput(directory: string, commands: readonly
     const icon = files.get(`assets/${expected.icon}`)
     if (validMenuIcon(icon)) add('icon.png', icon!)
   }
-  if (linear) checkLinearDigest(digestFiles(files))
+  if (linear) checkLinearDigest(digestFiles(files), LINEAR_BUILD.digest)
   return files
 }
