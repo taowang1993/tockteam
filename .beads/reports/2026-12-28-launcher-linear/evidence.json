@@ -1,0 +1,167 @@
+{
+  "runtime": "9e0fcfedfdbd7a9046968bbab41604b63bb4bf6e",
+  "scope": "Offline Linear Search Issues only",
+  "usedAccount": false,
+  "externalExtensionConnections": false,
+  "review": {
+    "receiptSha256": "2e409e9e12e6f853a5140a3f4e0064ce6cc93204fec59b626d61c7f5b0beaa2b",
+    "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+    "input": {
+      "folder": "linear",
+      "digest": "7c607e6199b932208059bf0ba6e5633bc69f4b03bcbeaea39679411c76e2783f",
+      "files": 485,
+      "bytes": 7701377
+    },
+    "rawFiles": 301,
+    "rawCommandBytes": 222172154,
+    "commandCount": 14,
+    "normalized": {
+      "digest": "c6dd5924c9c9ba22cf3d2ed9035c4919607e933038c5a3f5b2f3040209b9b38b",
+      "files": 302,
+      "bytes": 43850613
+    },
+    "adapted": {
+      "digest": "03f1279d65a790ab2cdd98fc59e176111261a72f766014bde71510a87cad0664",
+      "files": 302,
+      "bytes": 43834170,
+      "manifestSha256": "3ae429d1255133d734b6e9b3dc0d41acee417b06381f614d11db7cfe296ebba7",
+      "searchCommandSha256": "7b2c78adbe99461021ffdc38f471fc8e24fac8f0101bd347cbb0c4b31b8c4623"
+    }
+  },
+  "offline": {
+    "scope": "read",
+    "actor": "user",
+    "pkce": "S256",
+    "provider": "simulated",
+    "queriesPerCompletedSession": [
+      "recent",
+      "search",
+      "search",
+      "detail",
+      "detail",
+      "no matches",
+      "recent"
+    ],
+    "outcomes": [
+      {
+        "installation": "legacy",
+        "simulatedRevokeHTTP": [
+          200,
+          200
+        ],
+        "cleanupWarning": false
+      },
+      {
+        "installation": "catalog",
+        "simulatedRevokeHTTP": [
+          200,
+          401
+        ],
+        "cleanupWarning": true
+      }
+    ],
+    "blockedPresentation": [
+      "wrong client",
+      "removed registration",
+      "disabled installation"
+    ],
+    "interruptedSessions": [
+      "cancel before exchange",
+      "access declined",
+      "invalid responses then cancel",
+      "cancel again"
+    ],
+    "interruptedSessionProviderCalls": 0,
+    "exit": {
+      "remainingChildren": 0,
+      "callbackClosed": true,
+      "temporaryInstallRemoved": true
+    }
+  },
+  "browser": {
+    "viewport": [
+      1512,
+      949
+    ],
+    "scale": 2,
+    "mode": "dark",
+    "skin": null,
+    "launcher": [
+      750,
+      475
+    ],
+    "route": "/launcher.html",
+    "pixels": [
+      3024,
+      1898
+    ],
+    "version": "155.0.8059.12",
+    "runtimeErrors": [],
+    "warnings": [
+      "meta frame-ancestors"
+    ],
+    "identicalScreenshots": true,
+    "screenshotSha256": {
+      "recent": "c8fcd0b097615da3f4f7510f07edc5c63ad0883e128e045e36bd6a44899d510f",
+      "found": "70e6f3ca7d148a5da05eb9f9939e56b6f3941b658893464905b60079e989e04e",
+      "actions": "15004050859f562175ca4c4d616ff8e688c0eae61ebc2bc6bc4e2a9c2a9665d1",
+      "detail": "dbc5eec7b83f9d0858421bfd09576376241cc8ccde516f7d5796e972de61315d",
+      "back": "f7990d39b41b053afab325bc6f1566a4b57763d45ddbd5f9b6cee4008d1abf2a",
+      "empty": "1d9c8fee8c398186861ea43e627520553bd4f945235c6e431ddf7957a636eec5",
+      "cleared": "bd927402937cfe0509c360173087675012b2e0caa427c99c43cfc0bacf879f61"
+    },
+    "galleryProofSha256": "79427864f359e2e65de8d1809bb81acbe0ffb1eb0d04033cece4634a9345c2d4"
+  },
+  "package": {
+    "target": "mac-arm64",
+    "signature": "adhoc",
+    "staticOnly": true,
+    "launched": false,
+    "installed": false,
+    "removed": true,
+    "assets": 66,
+    "outputs": 208,
+    "readback": 11,
+    "asarSha256": "80a6f86ee9e379245733caa61f7ec49be905992e89942cfe9b07b3c1f17804e5",
+    "fileSha256": {
+      "launcher.js": "7b25eacbf3c59589a8b66b1fac0c9edca406a2b1e168d4c1b4b70ef380077f25",
+      "launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+      "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+      "main.js": "826be8b533724a765cf321a4e8d204845764ae23940d8a246c3cc162184b4bbf",
+      "user-raycast/child.mjs": "d0697d34740282d09a54d780986ff094a7135eb046e6fa71cb70869db19a39ff",
+      "user-raycast/api.mjs": "e99bd688c7eb03925d3adf794baea032d2f01dbb1acb873103e9e980df9b85de"
+    }
+  },
+  "installationEvidence": {
+    "source": "ac0cbf8a720ba1c7fb1f938735f9ea2c156b1ccc",
+    "stale": {
+      "macOS": 12,
+      "Windows": 7,
+      "Linux": 8
+    },
+    "defaultExit": 1,
+    "releaseExit": 1
+  },
+  "released": false,
+  "focusedChecks": {
+    "passed": 465,
+    "breakdown": {
+      "ui": 100,
+      "features": 6,
+      "focus": 149,
+      "oauth": 209,
+      "registration": 1
+    },
+    "failed": 0,
+    "skipped": 0
+  },
+  "localCI": {
+    "runtime": "9e0fcfedfdbd7a9046968bbab41604b63bb4bf6e",
+    "platform": "macOS arm64",
+    "passed": 7942,
+    "skipped": 51,
+    "failed": 0,
+    "typescript": "passed",
+    "hosted": false
+  }
+}
