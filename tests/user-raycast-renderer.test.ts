@@ -79,7 +79,7 @@ test('a Linear sign-in link stays user-controlled and disappears after the comma
   view.dispose(); dom.window.close()
 })
 
-test('Linear sign-in hands focus to issue search without taking it back from another control', () => {
+test('Linear sign-in hands focus to issue search without taking it back from another control', async () => {
   for (const target of ['link', 'back', 'outside']) {
     const dom = new JSDOM('<!doctype html><html><body><button>Outside</button></body></html>')
     const document = dom.window.document as Document
@@ -94,6 +94,9 @@ test('Linear sign-in hands focus to issue search without taking it back from ano
       assert.match(view.element.textContent ?? '', /Waiting for Linear sign-in/)
       if (target === 'link') view.element.querySelector<HTMLButtonElement>('[data-user-raycast-action="select-sign-in-link"]')!.click()
       if (target === 'outside') outside.focus()
+      // The browser callback arrives after the selection click has settled.
+      await flush()
+      assert.match(view.element.textContent ?? '', /Waiting for Linear sign-in/)
       const root = { type: 'root', props: { searchable: true, searchText: '' }, children: [
         { type: 'raycast-list', props: { filtering: false, isLoading: true }, children: [] },
       ] }

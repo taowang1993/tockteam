@@ -1479,7 +1479,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       const hint = document.createElement('p')
       hint.className = 'm-0 text-sm text-muted-foreground'
       hint.textContent = 'Select and copy this link into your browser to sign in. Return here afterward. This test does not open a browser for you.'
-      const select = button('Select Sign-In Link', 'select-sign-in-link', () => { field.focus(); field.select() })
+      // Selecting text must not complete the pending sign-in or clear its feedback.
+      const select = createButton('Select Sign-In Link', 'select-sign-in-link', () => { field.focus(); field.select() })
       select.disabled = false
       stopAccessoryClock()
       rendered.replaceChildren(label, hint, select)
