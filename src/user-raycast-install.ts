@@ -649,7 +649,7 @@ export class UserRaycastInstall {
     const large = files.size >= USER_RAYCAST_BUNDLE_LIMITS.files
       || [...files.values()].reduce((total, bytes) => total + bytes.length, 0) > USER_RAYCAST_BUNDLE_LIMITS.bytes - 4096
     const digest = large ? digestFiles(files) : undefined
-    if (large && ![LINEAR_BUILD.digest, LINEAR_SEARCH.digest, LINEAR_VIEWS.digest].includes(digest)) throw new Error('Extension bundle leaves no room for selection metadata')
+    if (large && ![LINEAR_BUILD, LINEAR_SEARCH, LINEAR_VIEWS].some(reviewed => reviewed.digest === digest)) throw new Error('Extension bundle leaves no room for selection metadata')
     const selected = candidate(files, command, digest)
     const temporary = this.path(`stage.${randomUUID()}`)
     writeUserRaycastFiles(temporary, files)
