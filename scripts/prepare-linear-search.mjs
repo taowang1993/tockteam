@@ -3,7 +3,8 @@ import { dirname, resolve, sep } from 'node:path'
 import { readLinearBuildOutput } from '../src/user-raycast-build-output.ts'
 import { digestFiles } from '../src/user-raycast-bundle-files.ts'
 import { writeUserRaycastFiles } from '../src/user-raycast-file-modes.ts'
-import { LINEAR_SEARCH, checkLinearDigest } from '../src/user-raycast-linear-package.ts'
+import { adaptLinearView } from './prepare-linear-views.mjs'
+import { LINEAR_SEARCH, LINEAR_VIEWS, checkLinearDigest } from '../src/user-raycast-linear-package.ts'
 
 // The SDK uses the same action panel on list rows and issue details. Only expose
 // read-only actions, and avoid loading people, priority choices or installed apps.
@@ -43,9 +44,21 @@ function prepareSearchView(source) {
     + 'function View({ children }) { return children; }\n' + source.slice(boundary, search) + list
 }
 
+function readOnlySignIn(source) {
+  const marker = '  scope: "read write",'
+  if (!source.includes(marker) || source.indexOf(marker) !== source.lastIndexOf(marker)) throw Error('Unexpected Linear sign-in options')
+  const options = `  scope: "read",
+  clientId: process.env.TOCKTEAM_LINEAR_SEARCH_CLIENT_ID || "",
+  authorizeUrl: "https://linear.app/oauth/authorize",
+  tokenUrl: "https://api.linear.app/oauth/token",
+  refreshTokenUrl: "https://api.linear.app/oauth/token",
+  bodyEncoding: "url-encoded",`
+  return source.replace(marker, options)
+}
+
 // Only the reviewed SDK build is eligible. Keep the original package and its approval intact.
 // The host supplies the matching public client ID at launch. Never fall back to a proxy client.
-export function prepareLinearSearch(input, destination) {
+function searchFiles(input, destination) {
   const files = readLinearBuildOutput(input)
   if (!files) throw Error('Expected the reviewed Linear SDK output')
   if (realpathSync(input) !== input || resolve(destination) !== destination || realpathSync(dirname(destination)) !== dirname(destination)
@@ -60,24 +73,52 @@ export function prepareLinearSearch(input, destination) {
 
   const command = 'search-issues.js'
   const source = files.get(command).toString('utf8')
-  const marker = '  scope: "read write",'
-  if (!source.includes(marker) || source.indexOf(marker) !== source.lastIndexOf(marker)) throw Error('Unexpected Linear sign-in options')
-  const options = `  scope: "read",
-  clientId: process.env.TOCKTEAM_LINEAR_SEARCH_CLIENT_ID || "",
-  authorizeUrl: "https://linear.app/oauth/authorize",
-  tokenUrl: "https://api.linear.app/oauth/token",
-  refreshTokenUrl: "https://api.linear.app/oauth/token",
-  bodyEncoding: "url-encoded",`
-  files.set(command, Buffer.from(prepareSearchView(source.replace(marker, options))))
-  const digest = digestFiles(files)
-  checkLinearDigest(digest, LINEAR_SEARCH.digest)
+  files.set(command, Buffer.from(prepareSearchView(readOnlySignIn(source))), files.isExecutable(command))
+  checkLinearDigest(digestFiles(files), LINEAR_SEARCH.digest)
+  return files
+}
+
+export function prepareLinearSearch(input, destination) {
+  writeUserRaycastFiles(destination, searchFiles(input, destination))
+  return LINEAR_SEARCH.digest
+}
+
+function viewFiles(input, destination) {
+  const files = searchFiles(input, destination)
+  const manifest = JSON.parse(files.get('package.json').toString('utf8'))
+  manifest.title = 'Linear (Read-Only Views)'
+  manifest.description = 'Search issues, projects, custom views and documents. Browse your issues, active cycle, notifications and favorites.'
+  manifest.commands = manifest.commands.filter(({ name, mode }) => {
+    const path = name + '.js'
+    if (!LINEAR_VIEWS.commands.includes(name)) {
+      files.delete(path)
+      return false
+    }
+    if (mode !== 'view') throw Error('Expected a Linear view')
+    if (name !== 'search-issues') {
+      const source = readOnlySignIn(files.get(path).toString('utf8'))
+      files.set(path, Buffer.from(adaptLinearView(name, source, actions)), files.isExecutable(path))
+    }
+    return true
+  })
+  files.set('package.json', Buffer.from(JSON.stringify(manifest)))
+  return files
+}
+
+export function prepareLinearViews(input, destination) {
+  const files = viewFiles(input, destination)
+  checkLinearDigest(digestFiles(files), LINEAR_VIEWS.digest)
   writeUserRaycastFiles(destination, files)
-  return digest
+  return LINEAR_VIEWS.digest
 }
 
 if (import.meta.main) {
-  if (process.argv.length !== 4) throw Error('Usage: node scripts/prepare-linear-search.mjs <sdk-output> <new-folder>')
-  const digest = prepareLinearSearch(resolve(process.argv[2]), resolve(process.argv[3]))
-  console.log('Prepared Linear for separate review. Only Search Issues uses direct read-only sign-in.')
+  const views = process.argv[2] === '--views'
+  const args = process.argv.slice(views ? 3 : 2)
+  if (args.length !== 2) throw Error('Usage: node scripts/prepare-linear-search.mjs [--views] <sdk-output> <new-folder>')
+  const prepare = views ? prepareLinearViews : prepareLinearSearch
+  const digest = prepare(resolve(args[0]), resolve(args[1]))
+  console.log(views ? 'Prepared nine read-only Linear views for separate review.'
+    : 'Prepared Linear for separate review. Only Search Issues uses direct read-only sign-in.')
   console.log(digest)
 }

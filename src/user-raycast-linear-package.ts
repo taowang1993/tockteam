@@ -22,11 +22,22 @@ export const LINEAR_SEARCH = Object.freeze({
   digest: '03f1279d65a790ab2cdd98fc59e176111261a72f766014bde71510a87cad0664',
 })
 
+// An independent review identity for the nine interactive, read-only commands.
+// The other five entry points are absent from both the manifest and the file set.
+export const LINEAR_VIEWS = Object.freeze({
+  commands: Object.freeze(['search-issues', 'assigned-issues', 'created-issues', 'active-cycle', 'search-projects',
+    'search-custom-views', 'search-documents', 'notifications', 'favorites']),
+  files: 297,
+  bytes: 29_462_206,
+  digest: 'ab608c698456560367f0692bc042b5f6f77c9997025f79033494999bf91e265e',
+})
+
 const emitted = { bytes: 9669, hash: 'be683c4133ada3a83db09a89ac7e817a7462e5a4abe57899aabe3ac2bb5e489d' }
 const normalized = { bytes: 7115, hash: 'd5d53e9df33c6ecc81e9706352198d59a9cc14c9ba8057b0ea91c7591a5037c3' }
 
 const search = { bytes: 7126, hash: '3ae429d1255133d734b6e9b3dc0d41acee417b06381f614d11db7cfe296ebba7' }
-const manifests = { emitted, normalized, search }
+const views = { bytes: 4194, hash: '70b93d52b64b5968c6eba43151e97e7f714707e39df042b13feadfc13dd4479f' }
+const manifests = { emitted, normalized, search, views }
 
 export function matchesLinearManifest(bytes: Buffer, kind: keyof typeof manifests): boolean {
   const pin = manifests[kind]
@@ -46,6 +57,7 @@ export function readLinearManifest(directory: string, kind: keyof typeof manifes
 export function linearPackageBudget(directory: string) {
   if (readLinearManifest(directory, 'normalized')) return LINEAR_BUILD
   if (readLinearManifest(directory, 'search')) return LINEAR_SEARCH
+  if (readLinearManifest(directory, 'views')) return LINEAR_VIEWS
 }
 
 export function checkLinearDigest(digest: string, expected: string): void {

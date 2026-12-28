@@ -4,7 +4,7 @@ import { isAbsolute, join } from 'node:path'
 import { readTrustedRaycastFile } from './trusted-raycast-artifact-admission.ts'
 import { UserRaycastFiles, writeUserRaycastFiles } from './user-raycast-file-modes.ts'
 import { readLinearBuildOutput } from './user-raycast-build-output.ts'
-import { LINEAR_BUILD, LINEAR_SEARCH } from './user-raycast-linear-package.ts'
+import { LINEAR_BUILD, LINEAR_SEARCH, LINEAR_VIEWS } from './user-raycast-linear-package.ts'
 import { digestFiles, readBundle, readFiles, readSavedMenuBundle, readSavedMenuBundles, prepareSavedMenuBundles, USER_RAYCAST_BUNDLE_LIMITS, type UserRaycastCandidateFiles,
   type UserRaycastSavedMenuBatchReader, type UserRaycastSavedMenuBundle } from './user-raycast-bundle-files.ts'
 import { validMenuIcon, userRaycastMenuButton } from './user-raycast-menu.ts'
@@ -649,7 +649,7 @@ export class UserRaycastInstall {
     const large = files.size >= USER_RAYCAST_BUNDLE_LIMITS.files
       || [...files.values()].reduce((total, bytes) => total + bytes.length, 0) > USER_RAYCAST_BUNDLE_LIMITS.bytes - 4096
     const digest = large ? digestFiles(files) : undefined
-    if (large && digest !== LINEAR_BUILD.digest && digest !== LINEAR_SEARCH.digest) throw new Error('Extension bundle leaves no room for selection metadata')
+    if (large && ![LINEAR_BUILD.digest, LINEAR_SEARCH.digest, LINEAR_VIEWS.digest].includes(digest)) throw new Error('Extension bundle leaves no room for selection metadata')
     const selected = candidate(files, command, digest)
     const temporary = this.path(`stage.${randomUUID()}`)
     writeUserRaycastFiles(temporary, files)
