@@ -6,6 +6,7 @@ import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
+import { setTimeout as delay } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 // @ts-expect-error First-party build helper is JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
@@ -57,7 +58,7 @@ test('first-party OAuth cleanup stays honest under mocked provider failures', as
   symlinkSync(join(root, descriptor.artifactRoot, 'runtime/node_modules'), join(root, 'node_modules'))
   await buildUserRaycast(root)
   process.env.TOCKTEAM_USER_RAYCAST_ID = 'linear'
-  for (const scenario of ['success', 'http', 'unauthorized', 'unconfirmed-success', 'redirect', 'unknown-status', 'transport', 'sync-transport', 'timeout', 'ordered-pair', 'stalled-refresh', 'mixed-revocation', 'mixed-unauthorized', 'all-unauthorized', 'repeated-failure', 'concurrent-failure', 'all-clients', 'invalid-shared-cause', 'lifetime-counts', 'bounded-counts'] as const) {
+  for (const scenario of ['success', 'http', 'unauthorized', 'unconfirmed-success', 'redirect', 'unknown-status', 'transport', 'sync-transport', 'timeout', 'ordered-pair', 'slow-refresh', 'stalled-refresh', 'mixed-revocation', 'mixed-unauthorized', 'all-unauthorized', 'repeated-failure', 'concurrent-failure', 'all-clients', 'invalid-shared-cause', 'lifetime-counts', 'bounded-counts'] as const) {
     await t.test(scenario, async () => {
       globalThis.fetch = async () => { throw new Error('Network prohibited by test') }
       // Each module instance owns only this scenario's fake clients.
@@ -166,7 +167,7 @@ test('first-party OAuth cleanup stays honest under mocked provider failures', as
         await assert.rejects(revokeUserRaycastOAuthTokens(), check)
         assert.equal(aborted, true)
         assert.equal(await client.getTokens(), null)
-      } else if (scenario === 'ordered-pair' || scenario === 'stalled-refresh') {
+      } else if (scenario === 'ordered-pair' || scenario === 'slow-refresh' || scenario === 'stalled-refresh') {
         const seen: string[] = []
         let refreshSettled = false, overlapped = false
         globalThis.fetch = async (_input, init) => {
@@ -180,16 +181,17 @@ test('first-party OAuth cleanup stays honest under mocked provider failures', as
                 await once(signal, 'abort', { signal: AbortSignal.timeout(2500) })
                 throw signal.reason
               }
-              await Promise.resolve()
+              if (scenario === 'slow-refresh') await delay(1050, undefined, { signal: init?.signal ?? undefined })
+              else await Promise.resolve()
               return new Response(null, { status: 200 })
             } finally { refreshSettled = true }
           }
           overlapped = !refreshSettled
           assert.equal(init?.signal?.aborted, false, 'leave time to revoke access after a stalled refresh')
-          return new Response(null, { status: scenario === 'ordered-pair' ? 401 : 200 })
+          return new Response(null, { status: scenario === 'stalled-refresh' ? 200 : 401 })
         }
         await client.setTokens({ access_token: 'fake-access', refresh_token: 'fake-refresh' })
-        const check = { cause: [scenario === 'ordered-pair' ? 'http-401' : 'timeout'], cleanupCounts: { attempted: 2, confirmed: 1, failed: 1 } }
+        const check = { cause: [scenario === 'stalled-refresh' ? 'timeout' : 'http-401'], cleanupCounts: { attempted: 2, confirmed: 1, failed: 1 } }
         const direct = assert.rejects(client.removeTokens(), check)
         assert.equal(await client.getTokens(), null)
         await Promise.all([direct, assert.rejects(client.removeTokens(), check), assert.rejects(revokeUserRaycastOAuthTokens(), check)])

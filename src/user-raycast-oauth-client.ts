@@ -209,12 +209,13 @@ export function createUserRaycastOAuthClients(host: Readonly<{
         } catch { return signal.aborted ? 'timeout' : 'transport' }
       }
       this.cleanup = Promise.resolve().then(async () => {
-        // A provider can invalidate the whole grant on the first revoke. Retire the
-        // renewable credential first, leaving time for access within the shutdown budget.
+        // A provider can invalidate the whole grant on the first revoke. Give the
+        // renewable credential priority, reserving 300 ms for access if it stalls.
+        // Fast refreshes leave the entire remaining budget for the access request.
         const deadline = AbortSignal.timeout(1500)
         const results = []
         for (const token of values) {
-          const signal = values.length === 2 && token === tokens.refreshToken ? AbortSignal.timeout(750) : deadline
+          const signal = values.length === 2 && token === tokens.refreshToken ? AbortSignal.timeout(1200) : deadline
           results.push(await revoke(token, signal))
         }
         const reasons = results.filter((reason): reason is UserRaycastOAuthCleanupReason => reason !== undefined)
