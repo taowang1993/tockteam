@@ -89,6 +89,8 @@ export function rootTestBatches(platform, arch, { coverage = false } = {}) {
   // full roster fixture without competing for disk and CPU with other tests.
   // Chained handoffs start up to eleven fresh command processes in sequence.
   const isolated = new Set([
+    // The historical worker and pnpm probes have short process deadlines.
+    'historical-runner.test.ts',
     'user-raycast-clipboard-write-native.test.ts',
     'user-raycast-command-owner-runtime.test.ts',
     'user-raycast-cross-command.test.ts',

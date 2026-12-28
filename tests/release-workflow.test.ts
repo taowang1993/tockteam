@@ -155,6 +155,7 @@ test('Mac CPU, native compiler and SQLite recovery probes run alone without drop
       continue
     }
     const isolated = batches.filter(batch => batch.concurrency === 1).flatMap(batch => batch.files)
+    assert.ok(isolated.includes('historical-runner.test.ts'))
     assert.ok(isolated.includes('user-raycast-menu-build.test.ts'))
     assert.ok(isolated.includes('user-raycast-menu-idle-main.test.ts'))
     assert.ok(isolated.includes('user-raycast-window-proof.test.ts'))
