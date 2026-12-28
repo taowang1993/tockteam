@@ -65,6 +65,6 @@ node scripts/ci-root-tests.mjs
 
 ## Open Verification
 
-The nine-view package has no live provider or installed Desktop result. **Create Issue**, **Create Project**, **Create Issue for Myself** and **Quick Add Comment to Issue** require changes to Linear data. The **Unread Notifications** menu can mark notifications as read when opening them. All five are excluded from this package. Write access remains untested.
+The [signed Mac check](installed.md) found all nine commands by title and verified the blocked launch. The nine-view package still needs live verification. **Create Issue**, **Create Project**, **Create Issue for Myself** and **Quick Add Comment to Issue** require changes to Linear data. The **Unread Notifications** menu can mark notifications as read when opening them. All five are excluded from this package. Write access remains untested.
 
-Both `node scripts/ueli/installed-evidence.mjs` and `node scripts/ueli/installed-evidence.mjs --release` rejected the installation records from `ac0cbf8a` because the runtime changed. A fresh run must cover 12 macOS, seven Windows and eight Linux records. The compatibility review and release remain open.
+The original installation records from `ac0cbf8a` were stale when this review ran. The [subsequent installation run](https://github.com/taowang1993/tockteam/actions/runs/52251686405) verified 12 macOS, seven Windows and eight Linux records. Commit `0ac8df0a` records those results. Release remains on hold.

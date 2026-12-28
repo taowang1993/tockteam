@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-28",
+  "source": "0ac8df0ae05295f3235d9a9b28e0c2716f4b4fd5",
+  "platform": "macOS arm64",
+  "liveLinear": false,
+  "clipboard": false,
+  "released": false,
+  "packageDigest": "0a866591a9b758233b06abf5c23edfab221cd5d06aeff7f3b7bbcc416ef6bc07",
+  "build": {
+    "signature": "adhoc",
+    "asarSha256": "7646d52e15bddf86eba000524402a0e4ec9e2ee0e8d09ea4fbc427ac6cb2d5b9",
+    "files": 208,
+    "installedFiles": {
+      "user-raycast/api.mjs": "e99bd688c7eb03925d3adf794baea032d2f01dbb1acb873103e9e980df9b85de",
+      "user-raycast/child.mjs": "d0697d34740282d09a54d780986ff094a7135eb046e6fa71cb70869db19a39ff",
+      "launcher.js": "7b25eacbf3c59589a8b66b1fac0c9edca406a2b1e168d4c1b4b70ef380077f25",
+      "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+      "launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+      "launcher-preload.cjs": "87147b5cfe90bdfce404b71a54b7e05f80766592927d32836bdf5f9886d3ed48",
+      "main.js": "65b4510031e155938ed7510c82e0911e0ad81bc1eefccb3ed6f4716c9fb16008",
+      "trusted-raycast/artifact.tar": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54"
+    },
+    "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "temporaryInstall": {
+      "temporaryInstallRemoved": true,
+      "backupsRemoved": true,
+      "sourcePreserved": true
+    },
+    "rollback": {
+      "validationFailureRecovered": true,
+      "preservedAsarSha256": "7646d52e15bddf86eba000524402a0e4ec9e2ee0e8d09ea4fbc427ac6cb2d5b9"
+    }
+  },
+  "registration": {
+    "file": "installed-registration.mjs",
+    "sha256": "6c52fd102126d3eabc6c7f80ec39de1c0f759b7284549c7ef95ea88523abdaf7",
+    "lookupSha256": "9151db6a42b07b6a22e5a4ffdd909b53c7200abe62663ae7e99f022c73cf2201",
+    "passed": 10,
+    "alteredLookupRejected": true,
+    "legacyControlRejected": 9
+  },
+  "focusedTests": {
+    "ui": 100,
+    "features": 12,
+    "focus": 149,
+    "oauth": 219,
+    "recovery": 2,
+    "registration": 10,
+    "passed": 493,
+    "skipped": 0,
+    "failed": 0,
+    "shutdown": 1
+  },
+  "simulation": {
+    "worker": "Installed Node runtime, child and API",
+    "view": "Installed HTML, CSS and JavaScript via test bridge in headless Chromium",
+    "provider": "Simulated on loopback",
+    "scope": "read",
+    "load": [
+      "/review.html",
+      1512,
+      949,
+      2,
+      "dark",
+      false
+    ],
+    "browser": "155.0.8059.12",
+    "warnings": [
+      "meta frame-ancestors"
+    ],
+    "queries": 43,
+    "requestSequenceMatches": "views.json",
+    "mutations": 0,
+    "verifiedSessions": 9,
+    "oldRegistrationRefused": 9,
+    "effectsGuardRefused": 9,
+    "wrongStateRefused": 9,
+    "validCallbackAccepted": 9,
+    "listenerClosed": 9,
+    "simulatedRevocationOrder": [
+      "refresh_token",
+      "access_token"
+    ],
+    "remainingProcesses": 0,
+    "temporaryProfilesRemoved": true,
+    "screenshots": {
+      "states": 28,
+      "menus": 27,
+      "total": 55,
+      "identical": 55,
+      "comparedWith": "Gallery for bf5a6cfbba15ff61ba27cd1402ed476597764aa9",
+      "digestOfSortedFileHashes": "e6d3ca2ef473508999f2c770d8221bb996eb64a554dec7f4f871a75ad0fafa35"
+    },
+    "commands": [
+      {
+        "command": "search-issues",
+        "queries": 4,
+        "frames": 6
+      },
+      {
+        "command": "assigned-issues",
+        "queries": 6,
+        "frames": 8
+      },
+      {
+        "command": "created-issues",
+        "queries": 3,
+        "frames": 4
+      },
+      {
+        "command": "active-cycle",
+        "queries": 6,
+        "frames": 7
+      },
+      {
+        "command": "search-projects",
+        "queries": 10,
+        "frames": 10
+      },
+      {
+        "command": "search-custom-views",
+        "queries": 3,
+        "frames": 6
+      },
+      {
+        "command": "search-documents",
+        "queries": 5,
+        "frames": 4
+      },
+      {
+        "command": "notifications",
+        "queries": 3,
+        "frames": 4
+      },
+      {
+        "command": "favorites",
+        "queries": 3,
+        "frames": 6
+      }
+    ]
+  },
+  "hosted": {
+    "installationSource": "1e5ba3560d6c9fbc3a8a7d3d7ac1648aeaee9b24",
+    "records": "0ac8df0ae05295f3235d9a9b28e0c2716f4b4fd5",
+    "installationRun": 52251686405,
+    "rows": {
+      "macOS": 12,
+      "Windows": 7,
+      "Linux": 8
+    },
+    "sourceCI": 52251701797,
+    "recordsCI": 52259392592
+  },
+  "desktop": {
+    "driver": "Playwright with a private installed Desktop session on the extended display",
+    "signature": "adhoc",
+    "sameArchive": true,
+    "registrationConfigured": false,
+    "effectsBlocked": true,
+    "isolatedProfile": true,
+    "commandTitlesFound": [
+      "search-issues",
+      "assigned-issues",
+      "created-issues",
+      "active-cycle",
+      "search-custom-views",
+      "search-documents",
+      "notifications",
+      "favorites",
+      "search-projects"
+    ],
+    "linearNameMatches": [],
+    "attemptedCommand": "search-projects",
+    "visibleMessage": "Open Command could not be completed.",
+    "disabledAtRest": true,
+    "focusedWindowCount": 0,
+    "remainingProcesses": 0,
+    "interceptedHttpRequestsDuringProof": 0,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "shutdownConsoleErrors": [
+      "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+    ],
+    "geometry": {
+      "width": 1512,
+      "height": 949,
+      "dpr": 2,
+      "colorScheme": "dark",
+      "skin": null
+    },
+    "route": "dist/launcher.html",
+    "png": [
+      3024,
+      1898
+    ],
+    "screenshots": {
+      "disabled": "4f25ba432a991a4941c5dc93177b392fe9b5e8243c0770a0f48c98f17fb6d8dc",
+      "enabled": "e50db62b59152454ad786e11a89322141f543133665956abe6841525a49ff21d",
+      "projects": "476c38eeeb347b79c13e4958caa5e405d3035b7ad0599584b3a9ad49929b4f9a",
+      "refused": "c9267fb4693dd1ed012ac550229ac87fc693dcbe675f2739b181fa364815b4c3",
+      "disabled-again": "8bc5d070652565da3ca1ee9d1db8967de25f3d27b179549ba4a2486ed4c59f88"
+    },
+    "cleanup": {
+      "temporaryInstallRemoved": true,
+      "backupsRemoved": true,
+      "sourcePreserved": true
+    }
+  }
+}
