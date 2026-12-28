@@ -105,3 +105,33 @@ for (const [reason, options] of [
     assert.equal((await submit()).status, 410)
   })
 }
+
+test('the start page identifies the requested view and its read-only check', async t => {
+  for (const [command, title, subject] of [
+    ['search-issues', 'Search Issues', 'recent issues'],
+    ['assigned-issues', 'My Issues', 'assigned to you'],
+    ['created-issues', 'Created Issues', 'you created'],
+    ['active-cycle', 'Active Cycle', 'teams'],
+    ['search-projects', 'Search Projects', 'projects and initiatives'],
+    ['search-custom-views', 'Search Custom Views', 'custom views'],
+    ['search-documents', 'Search Documents', 'documents'],
+    ['notifications', 'Notifications', 'marking them as read'],
+    ['favorites', 'Favorites', 'favorites'],
+  ]) {
+    const { page } = await fixture(t, { command })
+    const html = await (await fetch(page.address)).text()
+    assert.ok(html.includes('<h1>' + title + '</h1>'), command)
+    assert.ok(html.includes(subject), title)
+    assert.match(html, /read-only access/)
+    assert.match(html, /repeat one request/)
+    assert.doesNotMatch(html, /client_id|code_challenge|oauth\/authorize/)
+    if (command !== 'search-issues') assert.doesNotMatch(html, /recent issues/)
+    await page.close()
+  }
+})
+
+test('unreviewed commands cannot open a sign-in page', async t => {
+  for (const command of ['create-issue', 'constructor', '__proto__', '<img>', ['favorites'], null]) {
+    await assert.rejects(fixture(t, { command }), /Unknown Linear view/)
+  }
+})
