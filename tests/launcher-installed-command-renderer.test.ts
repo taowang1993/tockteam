@@ -5,6 +5,7 @@ import { createRequire } from 'node:module'
 import { test } from 'node:test'
 import { buildSync } from 'esbuild'
 import { LauncherActionExpiredError, LauncherActionStore } from '../src/launcher-actions.ts'
+import { createUserRaycastPkceRequest } from '../src/user-raycast-oauth.ts'
 import { parseLauncherSurfaceSettings } from '../src/launcher-contract.ts'
 import type { UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import type { UserRaycastEvent, UserRaycastRootCommandInfo, UserRaycastRootInput } from '../src/user-raycast-contract.ts'
@@ -585,6 +586,49 @@ test('failed invocation keeps draft values and password for a fresh retry, then 
     assert.equal(f.actions[1]?.input?.arguments.secret, 'Keep Secret')
     assert.equal(secret.value, '', 'A successful launch clears the password control')
   } finally { f.dom.window.close() }
+})
+
+test('returning from Linear restores only the sign-in that hid the launcher', async () => {
+  for (const step of ['pending', 'ready', 'visible', 'retired', 'different-session']) {
+    const f = await launcher()
+    try {
+      const owner = { extensionId: 'linear', sessionId: 'linear-view', revision: 0 }
+      const launch = { ...info.launch, command: 'search-issues', title: 'Search Issues', arguments: [] }
+      const show = () => f.document.dispatchEvent(new f.dom.window.Event('tockteam-launcher-focus-search'))
+      const search = () => f.document.querySelector<HTMLInputElement>('input[aria-label="Search Extension"]')
+      f.emit({ ...owner, type: 'launching', mode: 'view', launch })
+      const url = createUserRaycastPkceRequest({
+        endpoint: 'https://linear.app/oauth/authorize', clientId: 'a'.repeat(32),
+        redirectURI: 'http://127.0.0.1:38437/linear/callback', scope: 'read', extraParameters: { actor: 'user' },
+      }).toURL()
+      f.emit({ ...owner, type: 'auth-url', url })
+      assert.ok(f.document.querySelector('[aria-label="Linear Sign-In Link"]'))
+      let hidden = step !== 'visible'
+      Object.defineProperty(f.document, 'hidden', { get: () => hidden })
+      if (step === 'pending') {
+        hidden = false
+        show()
+        assert.ok(f.document.querySelector('[aria-label="Linear Sign-In Link"]'), 'Reopening before the callback must keep the listener alive')
+        hidden = true
+      }
+      const root = { type: 'root', props: { searchable: true, searchText: '' }, children: [
+        { type: 'raycast-list', props: { filtering: false }, children: [] },
+      ] }
+      f.emit({ ...owner, type: 'ready', root })
+      f.emit({ ...owner, type: 'patch', revision: 1, root })
+      assert.ok(search())
+      if (step === 'retired') f.emit({ ...owner, type: 'retired', revision: 1 })
+      if (step === 'different-session') f.emit({ ...owner, type: 'launching', sessionId: 'new-view', mode: 'view', launch })
+      hidden = false
+      show()
+      if (step === 'pending' || step === 'ready') {
+        assert.ok(search(), 'The first return should keep the same command')
+        assert.equal(f.document.activeElement, search())
+        show()
+      }
+      assert.equal(f.document.querySelector('[data-user-raycast]'), null, step)
+    } finally { await drain(); f.dom.window.close() }
+  }
 })
 
 test('view launch opens the existing extension view and repeated submits are single-flight', async () => {

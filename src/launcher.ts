@@ -342,7 +342,7 @@ async function bootstrap(): Promise<void> {
   let toolSequence = 0
   let trustedView: ReturnType<typeof createTrustedRaycastView> | undefined
   let userView: ReturnType<typeof createUserRaycastView> | undefined
-  let userHudOwner: { extensionId: string; sessionId: string; revision: number; suspended: boolean; popped: boolean } | undefined
+  let userHudOwner: { extensionId: string; sessionId: string; revision: number; suspended: boolean; popped: boolean; linearSignIn?: 'pending' | 'return' } | undefined
   let activeLocalTool: HTMLElement | undefined
   let activeLocalToolId: LauncherLocalToolId | undefined
 
@@ -718,6 +718,13 @@ async function bootstrap(): Promise<void> {
       userHudOwner = { extensionId: message.extensionId, sessionId: message.sessionId, revision: 0, suspended: false, popped: false }
       if (invokingInstalledCommand && installedInvocationSession === undefined) { installedInvocationView = userView; installedInvocationSession = message.sessionId }
     } else if (userHudOwner?.sessionId === message.sessionId && userHudOwner.extensionId === message.extensionId) {
+      if (message.type === 'auth-url' && !userHudOwner.popped && message.revision === userHudOwner.revision) {
+        userHudOwner.linearSignIn = 'pending'
+      }
+      if (message.type === 'ready' && userHudOwner.linearSignIn === 'pending') {
+        if (document.hidden) userHudOwner.linearSignIn = 'return'
+        else delete userHudOwner.linearSignIn
+      }
       if (message.type === 'ready' || message.type === 'patch') userHudOwner.revision = Math.max(userHudOwner.revision, message.revision)
       else if (message.type === 'retired' || message.type === 'error') {
         userHudOwner = undefined
@@ -869,7 +876,15 @@ async function bootstrap(): Promise<void> {
       if (!userView.element.contains(document.activeElement)) userView.focus()
       return
     }
-    // Hiding revoked the main-owned child; its old view cannot be resumed.
+    // Switching to the browser can hide the launcher. Keep the pending link or resume
+    // the search once if this session completed sign-in while hidden.
+    if (userView && userHudOwner?.linearSignIn) {
+      const pending = userHudOwner.linearSignIn === 'pending'
+      const input = userView.element.querySelector<HTMLInputElement>(pending
+        ? 'input[aria-label="Linear Sign-In Link"]' : 'input[aria-label="Search Extension"]')
+      if (!pending) delete userHudOwner.linearSignIn
+      if (input && !input.closest('[hidden], [inert]')) { input.focus(); return }
+    }
     if (trustedView || trustedOpening || trustedInvocation || firstUseView || userView) { closeLocalTool(); return }
     actionMenuOpen = false
     historyOpen = false

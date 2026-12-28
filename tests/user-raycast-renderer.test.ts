@@ -79,6 +79,35 @@ test('a Linear sign-in link stays user-controlled and disappears after the comma
   view.dispose(); dom.window.close()
 })
 
+test('Linear sign-in hands focus to issue search without taking it back from another control', () => {
+  for (const target of ['link', 'back', 'outside']) {
+    const dom = new JSDOM('<!doctype html><html><body><button>Outside</button></body></html>')
+    const document = dom.window.document as Document
+    const outside = document.querySelector('button')!
+    const bridge = { onUserRaycastView: () => () => {} } as unknown as LauncherPreloadBridge
+    const view = createUserRaycastView(document, bridge, () => {}, { presentation: 'command' })
+    try {
+      document.body.append(view.element)
+      view.focus()
+      const owner = { extensionId: 'linear', sessionId: 'linear-session', revision: 0 }
+      view.update({ ...owner, type: 'auth-url', url: 'https://linear.app/oauth/authorize?state=test-only' })
+      assert.match(view.element.textContent ?? '', /Waiting for Linear sign-in/)
+      if (target === 'link') view.element.querySelector<HTMLButtonElement>('[data-user-raycast-action="select-sign-in-link"]')!.click()
+      if (target === 'outside') outside.focus()
+      const root = { type: 'root', props: { searchable: true, searchText: '' }, children: [
+        { type: 'raycast-list', props: { filtering: false, isLoading: true }, children: [] },
+      ] }
+      view.update({ ...owner, type: 'ready', root })
+      assert.doesNotMatch(view.element.textContent ?? '', /Waiting for Linear sign-in|Linear Sign-In Link/)
+      const search = () => view.element.querySelector<HTMLInputElement>('input[aria-label="Search Extension"]')!
+      assert.equal(document.activeElement, target === 'outside' ? outside : search(), target)
+      outside.focus()
+      view.update({ ...owner, type: 'patch', revision: 1, root })
+      assert.equal(document.activeElement, outside)
+    } finally { view.dispose(); dom.window.close() }
+  }
+})
+
 test('a reviewed menu command activates separately and stays out of the List view', async () => {
   const dom = new JSDOM('<!doctype html><html><body></body></html>')
   const document = dom.window.document as Document

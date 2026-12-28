@@ -190,6 +190,24 @@ test('custom filtering retains extension results while explicit native filtering
   } finally { f.close() }
 })
 
+test('an extension that filters remotely distinguishes a miss from an empty initial list', async () => {
+  const f = await setup(frame([], { filtering: false }))
+  try {
+    const message = () => f.document.querySelector('[aria-label="Extension Results"]')?.textContent ?? ''
+    assert.match(message(), /No items yet\./)
+    f.search('Empty')
+    f.emit(frame([], { filtering: false, isLoading: true }))
+    assert.doesNotMatch(message(), /No Matching Items|No items yet/)
+    f.emit(frame([], { filtering: false }))
+    assert.match(message(), /No Matching Items/)
+    f.emit(frame([item('Server Result')], { filtering: false }))
+    assert.deepEqual(f.names(), ['Server Result'])
+    f.search('')
+    f.emit(frame([], { filtering: false }))
+    assert.match(message(), /No items yet\./)
+  } finally { f.close() }
+})
+
 test('matching sections disappear when empty, rank by matching items, and can preserve their declared order', async () => {
   const children = [section('First Section', [item('Windows Terminal')]), section('Second Section', [item('win')]), section('No Match', [item('Banana')])]
   const f = await setup(frame(children))

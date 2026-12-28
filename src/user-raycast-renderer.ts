@@ -140,6 +140,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   feedback.setAttribute('role', 'status')
   feedback.setAttribute('aria-live', 'polite')
   let feedbackRevision = 0
+  let linearSignInFeedback: number | undefined
   let artworkFeedback: { revision: number; error: ArtworkError } | undefined
   const setFeedback = (text: string, role?: 'status' | 'alert'): void => {
     feedbackRevision++
@@ -1416,6 +1417,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     stopAccessoryClock()
     toasts.clear()
     completedRun = undefined
+    linearSignInFeedback = undefined
     closeDatePicker?.()
     lastFormFocus = pendingFormActionFocus = undefined
     actionRoot = undefined; actionsMenu?.update([], '')
@@ -1482,6 +1484,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       stopAccessoryClock()
       rendered.replaceChildren(label, hint, select)
       setFeedback('Waiting for Linear sign-in.')
+      linearSignInFeedback = feedbackRevision
       return
     }
     if (message.type !== 'ready' && active && message.sessionId !== active.sessionId) return
@@ -1543,7 +1546,11 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     closeDatePicker?.()
     if (runtimeMode() === 'menu-bar') { rendered.replaceChildren(); setFeedback('Menu Bar Active'); return }
     if (runtimeMode() === 'no-view') { rendered.replaceChildren(); setFeedback('Running Command'); return }
-    if (message.type === 'ready' && feedback.textContent === 'Starting Command') setFeedback('', 'status')
+    // Only replace this session's waiting message. Leave newer feedback and outside focus alone.
+    const returningFromLinear = message.extensionId === 'linear' && linearSignInFeedback === feedbackRevision
+    const focusIssueSearch = returningFromLinear && (document.activeElement === close || rendered.contains(document.activeElement))
+    linearSignInFeedback = undefined
+    if (returningFromLinear || message.type === 'ready' && feedback.textContent === 'Starting Command') setFeedback('', 'status')
     const root = message.root as Node
     actionRoot = root
     const nextKey = Number(root.props.navigationKey ?? 0), nextDepth = Number(root.props.navigationDepth ?? 0), nextRequest = Number(root.props.searchRequest ?? 0)
@@ -1859,7 +1866,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         const actions: Node[] = [], sessionId = active!.sessionId, revision = active!.revision
         if (empty) collect(empty, 'raycast-action', actions)
         results.append(createUserRaycastEmptyView(document, empty, {
-          fallbackTitle: query ? 'No Matching Items' : 'No items yet.', actions,
+          fallbackTitle: root.props.searchable === true && searchText.trim() ? 'No Matching Items' : 'No items yet.', actions,
           current: () => !disposed && active?.sessionId === sessionId && active.revision === revision,
           createAction: (action, visible) => {
             const control = button(String(action.props.title ?? 'Run Action'), String(action.props.actionEventId), () => activateAction(action, control, sessionId, undefined, visible))
@@ -1932,6 +1939,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (!draft) {
         rendered.append(search)
         if (searchFocused) { search.focus(); if (selection?.[0] != null && selection[1] != null) search.setSelectionRange(selection[0], selection[1]) }
+        else if (focusIssueSearch && canFocus(search)) search.focus()
       }
     }
     if (detailPane) {
