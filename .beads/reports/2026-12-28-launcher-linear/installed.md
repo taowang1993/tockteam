@@ -6,7 +6,7 @@
 
 The temporary app opened on the extended display with sign-in and other external actions blocked. It kept zero focused windows at the start and finish. All nine commands appeared when searched by title. The test selected **Search Projects** and clicked **Open Command** once. The selection stayed visible. Desktop reported the extension disabled again before exit, and the reopened catalog confirmed that state.
 
-Two usability findings were confirmed in this run.
+Two usability findings were confirmed in this run. The [follow-up on `566208b8`](usability.md) verified both fixes.
 
 1. **Medium. A blocked launch gives no setup guidance.** The [launcher](../../../src/launcher.ts) displayed “Open Command could not be completed.” That leaves the user without a way to distinguish a missing registration from another failure. Verified on the guarded build. A live sign-in failure could look different. No product change was made.
 2. **Low. Searching by package name misses the commands.** Entering `Linear` showed **No Results** even when the extension was enabled. [Search](../../../src/launcher-core-search.ts) matches names and aliases. The [installed command](../../../src/user-raycast-launcher-search.ts) displays its package name separately. Verified on the installed build. Use a command title such as **My Issues** or **Search Projects**. The matching rules are unchanged.

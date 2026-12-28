@@ -1,0 +1,264 @@
+{
+  "date": "2026-12-28",
+  "source": "566208b86ab67e954949e3b65289a02c58e53f19",
+  "platform": "macOS arm64",
+  "liveLinear": false,
+  "released": false,
+  "packageDigest": "0a866591a9b758233b06abf5c23edfab221cd5d06aeff7f3b7bbcc416ef6bc07",
+  "tests": {
+    "typecheck": true,
+    "focused": 193,
+    "related": {
+      "ui": 101,
+      "features": 12,
+      "focus": 149,
+      "oauth": 219,
+      "recovery": 2
+    },
+    "overlap": true
+  },
+  "installationRecords": {
+    "source": "1e5ba3560d6c9fbc3a8a7d3d7ac1648aeaee9b24",
+    "current": false,
+    "count": 27,
+    "refreshed": false
+  },
+  "signInRehearsals": [
+    {
+      "live": false,
+      "scope": "read",
+      "views": [
+        "recent",
+        "search"
+      ],
+      "revocation": [
+        {
+          "kind": "refresh",
+          "status": 200
+        },
+        {
+          "kind": "access",
+          "status": 401
+        }
+      ],
+      "verification": "denied",
+      "cleanupConfirmed": false,
+      "callbackClosed": true,
+      "remainingWorkers": 0
+    },
+    {
+      "live": false,
+      "scope": "read",
+      "views": [
+        "recent",
+        "search"
+      ],
+      "revocation": [
+        {
+          "kind": "refresh",
+          "status": 200
+        },
+        {
+          "kind": "access",
+          "status": 200
+        }
+      ],
+      "verification": "not-run",
+      "cleanupConfirmed": true,
+      "callbackClosed": true,
+      "remainingWorkers": 0
+    }
+  ],
+  "previews": {
+    "driver": "Headless Chromium with a test bridge",
+    "version": "155.0.8059.12",
+    "viewport": [
+      1512,
+      949,
+      2
+    ],
+    "launcher": [
+      750,
+      475,
+      2
+    ],
+    "route": "/launcher.html",
+    "png": [
+      3024,
+      1898
+    ],
+    "appearances": {
+      "dark": {
+        "locale": "en-US",
+        "engine": "fuzzysort",
+        "mode": "dark",
+        "skin": null,
+        "setup": "Linear sign-in isn’t set up for this installation. Add a read-only registration, then restart TockTeam Desktop.",
+        "focused": "launcher-search",
+        "overflow": false,
+        "warning": "meta frame-ancestors",
+        "pageErrors": 0,
+        "screenshots": {
+          "dark-enabled": "71d0ec8234bf351228da200b3e6b654ba98ca36b00e8568284ef74bcacf0a949",
+          "dark-setup": "1449e304be9e9c122fa4392e68b76bcd62f2b309ee748c22fa47530a549dd310"
+        }
+      },
+      "light": {
+        "locale": "zh-CN",
+        "engine": "Fuse.js",
+        "mode": "light",
+        "skin": null,
+        "setup": "此安装尚未配置 Linear 登录。请添加只读应用注册信息，然后重启 TockTeam Desktop。",
+        "focused": "launcher-search",
+        "overflow": false,
+        "warning": "meta frame-ancestors",
+        "pageErrors": 0,
+        "screenshots": {
+          "light-enabled": "6a70010e153ed683fa8d9c4815e473d989dbf7e5e2013eaa08d464e654fa17c9",
+          "light-setup": "3ee66848f30cac7dc9af2efe8ef4e877496c44b14075399055e2857e58e8eeb3"
+        }
+      }
+    },
+    "remainingProcesses": 0
+  },
+  "localRootCI": {
+    "tests": 8002,
+    "pass": 7950,
+    "fail": 0,
+    "skipped": 52,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "registration": {
+    "file": ".beads/reports/2026-12-28-launcher-linear/installed-registration.mjs",
+    "sha256": "6c52fd102126d3eabc6c7f80ec39de1c0f759b7284549c7ef95ea88523abdaf7",
+    "mainHash": "73820f5232dd37dfb7ffebcab285cdcef758eea240211b79fe5cc65caf1ae54c",
+    "passed": 10,
+    "skipped": 0,
+    "failures": 0,
+    "changedLookupRejected": true
+  },
+  "build": {
+    "platform": "macOS arm64",
+    "signature": "adhoc",
+    "matchingDesktopFiles": 208,
+    "matchingRootLauncherFiles": true,
+    "asarSha256": "a5b19cebadc166ddd8f6fca2040d5e4800116e7317c71ae2a853dc7fb4b43741",
+    "installedFiles": {
+      "user-raycast/api.mjs": "e99bd688c7eb03925d3adf794baea032d2f01dbb1acb873103e9e980df9b85de",
+      "user-raycast/child.mjs": "d0697d34740282d09a54d780986ff094a7135eb046e6fa71cb70869db19a39ff",
+      "launcher.js": "7dc7f6ea806f5e9ea7873cf8304d43e723563e7d72c75681380d0fd15fd3abc4",
+      "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+      "launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+      "launcher-preload.cjs": "d83742bc6989af4f670de77c8609b9ded579ebde808e6227dd975f53d1f9df3f",
+      "main.js": "73820f5232dd37dfb7ffebcab285cdcef758eea240211b79fe5cc65caf1ae54c",
+      "trusted-raycast/artifact.tar": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54"
+    },
+    "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "desktop": {
+    "driver": "Playwright with the installed Desktop app on the extended display",
+    "registrationConfigured": false,
+    "effectsBlocked": true,
+    "isolatedProfile": true,
+    "commandTitlesFound": [
+      "search-issues",
+      "assigned-issues",
+      "created-issues",
+      "active-cycle",
+      "search-custom-views",
+      "search-documents",
+      "notifications",
+      "favorites",
+      "search-projects"
+    ],
+    "linearNameMatches": [
+      "search-issues",
+      "assigned-issues",
+      "created-issues",
+      "active-cycle",
+      "search-projects",
+      "search-custom-views",
+      "search-documents",
+      "notifications",
+      "favorites"
+    ],
+    "attemptedCommand": "search-projects",
+    "visibleMessage": "Linear sign-in isn’t set up for this installation. Add a read-only registration, then restart TockTeam Desktop.",
+    "feedback": {
+      "tone": "error",
+      "role": "status",
+      "live": "polite",
+      "w": 1510,
+      "h": 36,
+      "sw": 1510,
+      "sh": 36,
+      "query": "Search Projects",
+      "focused": "launcher-search"
+    },
+    "disabledAtRest": true,
+    "focusedWindowCount": 0,
+    "remainingProcesses": 0,
+    "rendererHttpRequests": 0,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "shutdownConsoleMessages": [
+      "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+    ],
+    "geometry": {
+      "width": 1512,
+      "height": 949,
+      "dpr": 2,
+      "colorScheme": "dark",
+      "skin": null
+    },
+    "route": "dist/launcher.html",
+    "png": [
+      3024,
+      1898
+    ],
+    "screenshots": {
+      "disabled": "4f25ba432a991a4941c5dc93177b392fe9b5e8243c0770a0f48c98f17fb6d8dc",
+      "enabled": "ff1dfbdf937c2cee374fee1d48c7fdf0a12e1d7044bfb3025f3aa1544f819b63",
+      "projects": "d3141be0cdd8163224aee319ce4d1b17c49fbe082cbfbd11d78a318f4da978bf",
+      "refused": "71fcc8d56ef784708731ffa77bbc851a0d7b0e71c089a91cd6e10ce5fef7d0e8",
+      "disabled-again": "6604d0503c364e5b963321104f2f62b28b3574cf60fb4e0d27b2dd2abb294d4d"
+    },
+    "cleanup": {
+      "temporaryInstallRemoved": true,
+      "backupsRemoved": true,
+      "sourcePreserved": true
+    }
+  },
+  "offlineViews": {
+    "commands": [
+      "search-issues",
+      "assigned-issues",
+      "created-issues",
+      "active-cycle",
+      "search-projects",
+      "search-custom-views",
+      "search-documents",
+      "notifications",
+      "favorites"
+    ],
+    "driver": "Installed worker and UI files under a test bridge in headless Chromium",
+    "readOnly": true,
+    "externalConnections": false,
+    "syntheticData": true,
+    "readCount": 43,
+    "allRequestSequencesMatch": true,
+    "revocation": [
+      "refresh_token",
+      "access_token"
+    ],
+    "callbacksClosed": true,
+    "remainingProcesses": 0,
+    "screenshots": {
+      "views": 28,
+      "menus": 27,
+      "comparedWith": "bf5a6cfbba15ff61ba27cd1402ed476597764aa9",
+      "identical": 55
+    }
+  }
+}
