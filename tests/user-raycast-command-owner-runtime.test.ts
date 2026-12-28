@@ -20,16 +20,26 @@ test('actual Desktop ownership acknowledges an approved background start before 
   await f.owner.close(); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
 })
 
-test('actual Desktop foreground handoff retires the caller and announces the target without altering saved primary or private state', { timeout: 20000 }, async t => {
+async function waitForReplacementView(f: Awaited<ReturnType<typeof commandOwnerFixture>>, sourceSession: string) {
+  // Retiring the caller and importing the target are separate stages. The manager
+  // allows 15 seconds for import, longer than the fixture's usual event wait.
+  const handoff = await f.wait(message => message.type === 'launching' && message.launch?.command === 'view', false, 15_000)
+  assert.notEqual(handoff.sessionId, sourceSession)
+  const target = await f.wait(message => message.sessionId !== sourceSession &&
+    (message.type === 'ready' || message.type === 'error'), false, 15_000)
+  assert.equal(target.type, 'ready', target.message)
+  assert.equal(handoff.sessionId, target.sessionId, 'The first replacement must match the announced session')
+  return { handoff, target }
+}
+
+test('actual Desktop foreground handoff retires the caller and announces the target without altering saved primary or private state', { timeout: 45_000 }, async t => {
   const f = await commandOwnerFixture(t, actionSource(sourceAction('Open View', `await api.launchCommand(${commandIntent('view', 'api.LaunchType.Background')});throw Error('Retired caller must not resume')`)))
   await f.open(); const source = await f.ready(), sourceChild = f.captureChild(f.managers[0]!), sourcePid = f.managers[0]!.childPid!
   const selection = readFileSync(join(f.root, 'installed', 'current', 'selection.json')), trust = readFileSync(join(f.root, 'installed', 'trust.json'))
   const state = f.install.statePath(f.selected.extensionId); writeFileSync(state, '{"preserved":"source"}')
   await f.invoke('Open View')
-  const handoff = await f.wait(message => message.type === 'launching' && message.launch?.command === 'view')
-  const target = await f.wait(message => message.type === 'ready' && message.sessionId !== source.sessionId)
+  const { handoff, target } = await waitForReplacementView(f, source.sessionId)
   assert.equal(handoff.mode, 'view'); assert.equal(handoff.launch!.title, 'view'); assert.equal(handoff.launch!.arguments[0]!.name, 'query')
-  assert.equal(handoff.sessionId, target.sessionId, 'Handoff must name the actual owned target, not an invented runtime')
   assert.match(JSON.stringify(target.root), /Target View/); assert.equal(f.owner.liveCommandCount, 1)
   sourceChild.assertRetired()
   assert.equal(f.install.launchInfo()!.command, 'source'); assert.deepEqual(readFileSync(join(f.root, 'installed', 'current', 'selection.json')), selection); assert.deepEqual(readFileSync(join(f.root, 'installed', 'trust.json')), trust); assert.equal(readFileSync(state, 'utf8'), '{"preserved":"source"}')
@@ -58,7 +68,7 @@ test('unknown commands, undeclared/missing arguments and foreign namespaces fail
   assert.equal(f.managers.length, 1); assert.equal(f.messages.filter(message => message.type === 'ready').length, 1); assert.equal(f.messages.find(message => message.type === 'ready')!.sessionId, source.sessionId); assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
 })
 
-test('the shared two-command ceiling rejects a second background and still permits a retiring foreground replacement', { timeout: 20000 }, async t => {
+test('the shared two-command ceiling rejects a second background and still permits a retiring foreground replacement', { timeout: 45_000 }, async t => {
   const second = sourceAction('Try Second Background', `let busy=false;try{await api.launchCommand(${commandIntent('background', 'api.LaunchType.Background')})}catch(error){busy=error.message==='Command launching is busy. Try again.'}if(!busy)throw Error('Third command admitted')`)
   const foreground = sourceAction('Replace Foreground', `await api.launchCommand(${commandIntent('view')})`)
   const f = await commandOwnerFixture(t, actionSource([backgroundAction, second, foreground].join(','))), lookup = Promise.withResolvers<void>(), release = Promise.withResolvers<unknown>()
@@ -66,7 +76,8 @@ test('the shared two-command ceiling rejects a second background and still permi
   await f.invoke('Start Background'); await lookup.promise; await f.wait(message => message.type === 'outcome' && message.eventId === 'action-0')
   await f.invoke('Try Second Background'); assert.equal((await f.wait(message => message.type === 'outcome' && message.eventId === 'action-1')).succeeded, true)
   assert.equal(f.owner.liveCommandCount, 2); assert.equal(f.managers.length, 2)
-  await f.invoke('Replace Foreground'); await f.wait(message => message.type === 'ready' && message.sessionId !== source.sessionId)
+  await f.invoke('Replace Foreground')
+  await waitForReplacementView(f, source.sessionId)
   assert.equal(f.owner.liveCommandCount, 2); assert.equal(f.managers.length, 3); sourceChild.assertRetired()
   release.resolve([]); await f.wait(message => message.type === 'metadata' && message.command === 'background')
   await f.owner.close(); assert.equal(f.owner.liveCommandCount, 0); assert.equal(f.nativeCalls(), 0); assert.deepEqual(f.errors, [])
