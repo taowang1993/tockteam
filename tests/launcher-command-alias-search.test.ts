@@ -23,11 +23,25 @@ test('both search engines find a command nickname while retaining title, provide
       assert.deepEqual(result.after.map(row => row.id), [command.id])
       assert.equal(result.after[0]?.name, command.name)
       assert.deepEqual(result.after[0]?.defaultAction, command.defaultAction)
-      assert.equal((await core.search('Provider Search Term', { ...options, fuzziness: 0.5 })).after[0]?.id, command.id)
+      assert.equal((await core.search('Provider Search Term', options)).after[0]?.id, command.id)
       assert.deepEqual(command.searchAliases, ['Provider Search Term'])
       assert.deepEqual(persisted[0]?.[0], command, 'Nicknames must not enter the provider index')
     } finally { await core.close() }
   }
+})
+
+test('an exact nickname still wins a limited search for a shared provider alias', async () => {
+  const other = { ...command, id: 'user-raycast:legacy:other', name: 'Different Command' }
+  const core = createLauncherCoreSearch({
+    initialCommandAliases: [{ installationId: 'legacy', command: 'other', alias: 'Provider Search Term' }],
+    loadIndexedItems: async () => [command, other],
+  })
+  try {
+    for (const searchEngineId of ['fuzzysort', 'Fuse.js'] as const) {
+      const options = { fuzziness: 0, maxSearchResultItems: 1, searchEngineId }
+      assert.deepEqual((await core.search('provider search term', options)).after.map(row => row.id), [other.id])
+    }
+  } finally { await core.close() }
 })
 
 test('nickname changes clear old matches, preserve exclusions and cannot customize another provider', async () => {

@@ -32,6 +32,11 @@ export const LINEAR_VIEWS = Object.freeze({
   digest: '0a866591a9b758233b06abf5c23edfab221cd5d06aeff7f3b7bbcc416ef6bc07',
 })
 
+export function isReadOnlyLinearView(extensionId: string, digest: string, command: string): boolean {
+  return extensionId === 'linear' && ((digest === LINEAR_SEARCH.digest && command === 'search-issues')
+    || (digest === LINEAR_VIEWS.digest && LINEAR_VIEWS.commands.includes(command)))
+}
+
 const emitted = { bytes: 9669, hash: 'be683c4133ada3a83db09a89ac7e817a7462e5a4abe57899aabe3ac2bb5e489d' }
 const normalized = { bytes: 7115, hash: 'd5d53e9df33c6ecc81e9706352198d59a9cc14c9ba8057b0ea91c7591a5037c3' }
 

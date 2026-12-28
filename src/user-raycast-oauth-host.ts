@@ -1,6 +1,6 @@
 import type { UserRaycastCommandLaunchOrigin } from './user-raycast-manager.ts'
 import { isUserRaycastAuthUrl } from './user-raycast-contract.ts'
-import { LINEAR_SEARCH, LINEAR_VIEWS } from './user-raycast-linear-package.ts'
+import { isReadOnlyLinearView } from './user-raycast-linear-package.ts'
 import type { UserRaycastOAuthRegistrationQuery } from './user-raycast-oauth-credential-contract.ts'
 import { snapshotUserRaycastOAuthCredentialIdentity } from './user-raycast-oauth-credentials.ts'
 import { snapshotUserRaycastPkceRegistration, type UserRaycastPkceRegistration } from './user-raycast-oauth.ts'
@@ -11,10 +11,8 @@ type Lookup = (origin: UserRaycastCommandLaunchOrigin, query: UserRaycastOAuthRe
 
 /** A public ID for a separately prepared read-only Linear view, never a substitute for a provider registration. */
 export function bindLinearSearch(origin: UserRaycastCommandLaunchOrigin, lookup: Lookup | undefined, current: () => boolean) {
-  if (origin.extensionId !== 'linear' || origin.mode !== 'view' || origin.launchType !== 'userInitiated') return
-  const reviewed = (origin.digest === LINEAR_SEARCH.digest && origin.command === 'search-issues')
-    || (origin.digest === LINEAR_VIEWS.digest && LINEAR_VIEWS.commands.includes(origin.command))
-  if (!reviewed) return
+  if (origin.mode !== 'view' || origin.launchType !== 'userInitiated'
+    || !isReadOnlyLinearView(origin.extensionId, origin.digest, origin.command)) return
   const query = Object.freeze({ providerId: 'linear', redirectMethod: 'web' })
   const read = (active: () => boolean) => {
     try {

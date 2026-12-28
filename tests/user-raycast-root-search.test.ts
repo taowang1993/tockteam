@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import type { LauncherActionRecord, LauncherInternalResultItem } from '../src/launcher-actions.ts'
+import { createLauncherCoreSearch } from '../src/launcher-core-search.ts'
+import { LINEAR_BUILD, LINEAR_SEARCH, LINEAR_VIEWS } from '../src/user-raycast-linear-package.ts'
 import { UserRaycastInstallCatalog } from '../src/user-raycast-catalog.ts'
 import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_SEARCH_SOURCE } from '../src/user-raycast-launcher-search.ts'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
@@ -41,6 +43,39 @@ function action(item: LauncherInternalResultItem): LauncherActionRecord {
 }
 
 const command = (name: string, mode: unknown = 'view', subtitle?: string) => ({ name, mode, ...(subtitle === undefined ? {} : { subtitle }) })
+
+test('Linear finds all nine enabled read-only views in both engines without losing command nicknames or visibility', async t => {
+  const entry = (id: string, digest: string, commands: readonly string[], enabled = true) => ({
+    id, inventory: { enabled, candidate: { title: 'Linear', extensionId: 'linear', digest },
+      commands: commands.map(command => ({ command, mode: 'view', launch: { digest, command, title: command.replaceAll('-', ' '), arguments: [] } })) },
+  })
+  const provider = (...entries: ReturnType<typeof entry>[]) => createUserRaycastLauncherSearch(() =>
+    ({ iterateEntries: () => entries } as unknown as UserRaycastInstallCatalog))
+  const { loadIndexedItems } = provider(
+    entry('legacy', LINEAR_VIEWS.digest, LINEAR_VIEWS.commands),
+    entry('c'.repeat(64), LINEAR_VIEWS.digest, LINEAR_VIEWS.commands, false),
+  )
+  const projects = 'user-raycast:legacy:search-projects'
+  const core = createLauncherCoreSearch({ loadIndexedItems,
+    initialCommandAliases: [{ installationId: 'legacy', command: 'search-projects', alias: 'Roadmap' }] })
+  const hidden = createLauncherCoreSearch({ loadIndexedItems, initialExcludedItemIds: [projects] })
+  t.after(async () => { await core.close(); await hidden.close() })
+  for (const searchEngineId of ['fuzzysort', 'Fuse.js'] as const) {
+    const options = { fuzziness: 0.5, maxSearchResultItems: 20, searchEngineId }
+    for (const fuzziness of [0.5, 0]) {
+      const results = (await core.search('linear', { ...options, fuzziness })).after
+      assert.deepEqual(results.map(item => item.id).sort(), LINEAR_VIEWS.commands.map(command => 'user-raycast:legacy:' + command).sort(),
+        `${searchEngineId} with fuzziness ${fuzziness}`)
+    }
+    assert.equal((await core.search('Roadmap', options)).after[0]?.id, projects)
+    assert.equal((await core.search('Search Projects', options)).after[0]?.id, projects)
+    assert.equal((await hidden.search('Linear', options)).after.length, 8)
+  }
+  const other = provider(entry('legacy', LINEAR_SEARCH.digest, ['search-issues', 'create-issue']),
+    entry('a'.repeat(64), LINEAR_BUILD.digest, ['search-issues']), entry('b'.repeat(64), LINEAR_VIEWS.digest, ['create-issue']))
+  const rows = await other.loadIndexedItems()
+  assert.deepEqual(rows.filter(row => row.searchAliases?.includes('Linear')).map(row => row.id), ['user-raycast:legacy:search-issues'])
+})
 
 test('indexes enabled commands by exact installation namespace without importing command files', async t => {
   const f = fixture(t)

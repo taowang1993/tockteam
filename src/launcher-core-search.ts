@@ -376,10 +376,12 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
       ? searchIndexedItems(available, trimmedSearchTerm, searchOptions, ranking, favorites, now())
       : available.toSorted(alphabetically)
     if (trimmedSearchTerm) {
-      // An explicit exact nickname remains usable at the strictest fuzzy threshold.
-      const nicknameTerm = trimmedSearchTerm.toLocaleLowerCase('en-US')
+      // Fuzzy scoring discounts aliases even at an exact match. Keep personal nicknames first.
+      const aliasTerm = trimmedSearchTerm.toLocaleLowerCase('en-US')
+      const isNickname = (item: LauncherInternalResultItem) => commandAliases.get(item.id)?.toLocaleLowerCase('en-US') === aliasTerm
       const exact = available.filter(item => item.sourceExtension === 'User Extensions'
-        && commandAliases.get(item.id)?.toLocaleLowerCase('en-US') === nicknameTerm)
+        && item.searchAliases?.some(alias => alias.toLocaleLowerCase('en-US') === aliasTerm))
+        .sort((left, right) => Number(isNickname(right)) - Number(isNickname(left)))
       if (exact.length) {
         const ids = new Set(exact.map(item => item.id))
         filtered = [...exact, ...filtered.filter(item => !ids.has(item.id))].slice(0, searchOptions.maxSearchResultItems)

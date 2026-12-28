@@ -4,6 +4,7 @@ import { LAUNCHER_MAX_COMMAND_FALLBACKS, snapshotLauncherCommandFallbacks, type 
 import { snapshotLauncherCommandShortcuts } from './launcher-command-shortcuts.ts'
 import type { UserRaycastInstallCatalog } from './user-raycast-catalog.ts'
 import type { UserRaycastInstalledCommand } from './user-raycast-install.ts'
+import { isReadOnlyLinearView } from './user-raycast-linear-package.ts'
 import { isLauncherImageUrl } from './launcher-image-url.ts'
 import { snapshotUserRaycastRootCommandInfo, type UserRaycastRootCommandInfo } from './user-raycast-contract.ts'
 
@@ -176,7 +177,10 @@ export function createUserRaycastLauncherSearch(catalog: () => UserRaycastInstal
               if (!command.launch) { scanError ??= 'Some extension commands are unavailable. Review Extensions.'; continue }
               const imageUrl = await originalIcon(command, scan, current)
               current()
-              items.push(row(entry.id, entry.inventory.candidate.title, command, choices, false, imageUrl))
+              const { title, extensionId } = entry.inventory.candidate
+              const item = row(entry.id, title, command, choices, false, imageUrl)
+              items.push(command.mode === 'view' && isReadOnlyLinearView(extensionId, command.launch.digest, command.command)
+                ? Object.freeze({ ...item, searchAliases: Object.freeze(['Linear']) }) : item)
             }
           }
           await setImmediate(); current()
