@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { bindLinearSearch, createUserRaycastOAuthRegistrations } from '../src/user-raycast-oauth-host.ts'
-import { LINEAR_BUILD, LINEAR_SEARCH } from '../src/user-raycast-linear-package.ts'
+import { LINEAR_BUILD, LINEAR_SEARCH, LINEAR_VIEWS } from '../src/user-raycast-linear-package.ts'
 import { createUserRaycastPkceRequest } from '../src/user-raycast-oauth.ts'
 import { isUserRaycastAuthUrl } from '../src/user-raycast-contract.ts'
 
@@ -53,4 +53,37 @@ test('missing, mismatched or stale registrations cannot start or present sign-in
   const request = createUserRaycastPkceRequest({ ...valid, scope: 'read', extraParameters: { actor: 'user' } })
   current = { ...valid, clientId: 'c'.repeat(32) }
   assert.equal(binding.accepts(request.toURL(), live), false)
+})
+
+test('each read-only Linear view requires the matching installation and package registration', () => {
+  const registration = { ...row, digest: LINEAR_VIEWS.digest }
+  const registry = createUserRaycastOAuthRegistrations(JSON.stringify([registration]))
+  const request = createUserRaycastPkceRequest({ endpoint: row.endpoint, clientId: row.clientId,
+    redirectURI: row.redirectURI, scope: 'read', extraParameters: { actor: 'user' } })
+  const approved = { ...origin, digest: LINEAR_VIEWS.digest }
+  for (const command of LINEAR_VIEWS.commands) {
+    const view = { ...approved, command }
+    const binding = bindLinearSearch(view, (source, query, current) =>
+      registry.get({ ...source, installationId: 'legacy' }, query, current), live)
+    assert.ok(binding, command)
+    assert.equal(binding.clientId, row.clientId)
+    assert.equal(binding.accepts(request.toURL(), live), true)
+    const write = new URL(request.toURL())
+    write.searchParams.set('scope', 'read write')
+    assert.equal(binding.accepts(write.href, live), false)
+    assert.equal(binding.accepts(request.toURL(), () => false), false)
+    assert.throws(() => bindLinearSearch(view, () => undefined, live), /registration/)
+    assert.throws(() => bindLinearSearch(view, (source, query, current) =>
+      registry.get({ ...source, digest: LINEAR_SEARCH.digest, installationId: 'legacy' }, query, current), live), /registration/)
+  }
+  for (const other of [
+    ...['unread-notifications', 'create-issue', 'create-project', 'create-issue-for-myself', 'quick-add-comment-to-issue',
+      'favorites-extra'].map(command => ({ ...approved, command })),
+    { ...approved, command: 'favorites', launchType: 'background' as const },
+    { ...approved, command: 'favorites', mode: 'menu-bar' as const },
+    { ...approved, command: 'favorites', extensionId: 'other' },
+    { ...origin, command: 'favorites' },
+  ]) {
+    assert.equal(bindLinearSearch(other, () => assert.fail('unexpected registration lookup'), live), undefined)
+  }
 })
