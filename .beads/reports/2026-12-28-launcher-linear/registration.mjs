@@ -5,12 +5,12 @@ import { existsSync, lstatSync, mkdirSync, mkdtempSync, realpathSync, rmSync, wr
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
-import { prepareLinearSearch } from '../../../scripts/prepare-linear-search.mjs'
+import { prepareLinearSearch, prepareLinearViews } from '../../../scripts/prepare-linear-search.mjs'
 import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
 import { argumentMainBindings } from '../../../scripts/user-raycast-argument-proof.mjs'
 import { UserRaycastInstallCatalog } from '../../../src/user-raycast-catalog.ts'
-import { LINEAR_SEARCH } from '../../../src/user-raycast-linear-package.ts'
+import { LINEAR_SEARCH, LINEAR_VIEWS } from '../../../src/user-raycast-linear-package.ts'
 import { UserRaycastManager } from '../../../src/user-raycast-manager.ts'
 import { createUserRaycastOAuthRegistrations } from '../../../src/user-raycast-oauth-host.ts'
 import { createUserRaycastPkceRequest } from '../../../src/user-raycast-oauth.ts'
@@ -33,14 +33,14 @@ function mainRegistration(install, catalog, registry) {
   return { host, lookup: runInNewContext(code, host, { timeout: 3000 }) }
 }
 
-function worker(url) {
+function worker(url, command) {
   return `
     import assert from 'node:assert/strict'
     const env = process.env
     assert.equal(env.TOCKTEAM_LINEAR_SEARCH_CLIENT_ID, 'b'.repeat(32))
     assert.equal(env.TOCKTEAM_LINEAR_TEST_CLIENT_ID, undefined)
     assert.equal(env.TOCKTEAM_RAYCAST_OAUTH_REGISTRATIONS, undefined)
-    assert.equal(env.TOCKTEAM_USER_RAYCAST_COMMAND, 'search-issues')
+    assert.equal(env.TOCKTEAM_USER_RAYCAST_COMMAND, ${JSON.stringify(command)})
     process.on('SIGTERM', () => process.exit(0))
     process.stdin.resume()
     process.stdin.on('end', () => process.exit(0))
@@ -52,7 +52,13 @@ function worker(url) {
   `
 }
 
-test('only the currently registered read-only search can present its URL', async t => {
+test('only the currently registered read-only search can present its URL', t =>
+  checkView(t, prepareLinearSearch, LINEAR_SEARCH, 'search-issues'))
+
+test('a separately installed read-only project list rechecks its own registration before presenting a URL', t =>
+  checkView(t, prepareLinearViews, LINEAR_VIEWS, 'search-projects'))
+
+async function checkView(t, prepare, reviewed, command) {
   const input = process.env.TOCKTEAM_LINEAR_OUTPUT
   assert.ok(input, 'Set TOCKTEAM_LINEAR_OUTPUT to the reviewed SDK output')
   const children = observeSpawnedChildren(t)
@@ -68,11 +74,11 @@ test('only the currently registered read-only search can present its URL', async
   })
 
   const prepared = join(root, 'prepared')
-  const digest = prepareLinearSearch(input, prepared)
-  assert.equal(digest, LINEAR_SEARCH.digest)
+  const digest = prepare(input, prepared)
+  assert.equal(digest, reviewed.digest)
   const paths = { root: join(root, 'catalog'), legacyRoot: join(root, 'legacy') }
   const catalog = new UserRaycastInstallCatalog(paths)
-  const choice = await catalog.prepare(prepared, 'search-issues')
+  const choice = await catalog.prepare(prepared, command)
   assert.equal(choice.digest, digest)
   const approved = await catalog.approve(digest)
   assert.equal(approved.install.status().enabled, false)
@@ -105,7 +111,7 @@ test('only the currently registered read-only search can present its URL', async
       endpoint, redirectURI, clientId: scenario === 'wrong-client' ? 'e'.repeat(32) : clientId,
       scope: 'read', extraParameters: { actor: 'user' },
     }).toURL()
-    writeFileSync(join(runtime, 'child.mjs'), worker(url))
+    writeFileSync(join(runtime, 'child.mjs'), worker(url, command))
     const forwarded = [], errors = []
     let reads = 0
     const manager = new UserRaycastManager({
@@ -121,7 +127,7 @@ test('only the currently registered read-only search can present its URL', async
       },
     })
     try {
-      const started = manager.start({ webContentsId: 15 }, {}, digest, 'search-issues')
+      const started = manager.start({ webContentsId: 15 }, {}, digest, command)
       if (manager.childPid) receipts.push(children.capture(manager.childPid))
       if (scenario === 'registered' || scenario === 'restored') {
         await started
@@ -142,4 +148,4 @@ test('only the currently registered read-only search can present its URL', async
   }
   assert.equal(receipts.length, 5)
   assert.equal(existsSync(paths.legacyRoot), false)
-})
+}
