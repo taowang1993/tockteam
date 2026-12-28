@@ -1,0 +1,361 @@
+{
+  "date": "2026-12-28",
+  "source": "bf5a6cfbba15ff61ba27cd1402ed476597764aa9",
+  "packageDigest": "0a866591a9b758233b06abf5c23edfab221cd5d06aeff7f3b7bbcc416ef6bc07",
+  "mode": "Offline Desktop renderer with a simulated provider",
+  "accountAccess": false,
+  "externalConnections": false,
+  "clipboard": false,
+  "sessions": [
+    {
+      "command": "search-issues",
+      "title": "Search Issues",
+      "queries": [
+        "issues",
+        "issues",
+        "search",
+        "detail"
+      ],
+      "scope": "read",
+      "provider": "simulated",
+      "revoked": [
+        "refresh_token",
+        "access_token"
+      ],
+      "temporaryCopyRemoved": true,
+      "remainingProcesses": 0,
+      "states": [
+        "start",
+        "start-actions",
+        "found",
+        "found-actions",
+        "detail",
+        "detail-actions"
+      ]
+    },
+    {
+      "command": "assigned-issues",
+      "title": "My Issues",
+      "queries": [
+        "assigned",
+        "created",
+        "issues",
+        "assigned",
+        "assigned",
+        "detail"
+      ],
+      "scope": "read",
+      "provider": "simulated",
+      "revoked": [
+        "refresh_token",
+        "access_token"
+      ],
+      "temporaryCopyRemoved": true,
+      "remainingProcesses": 0,
+      "states": [
+        "start",
+        "start-actions",
+        "created",
+        "created-actions",
+        "subscribed",
+        "subscribed-actions",
+        "detail",
+        "detail-actions"
+      ]
+    },
+    {
+      "command": "created-issues",
+      "title": "Created Issues",
+      "queries": [
+        "created",
+        "created",
+        "detail"
+      ],
+      "scope": "read",
+      "provider": "simulated",
+      "revoked": [
+        "refresh_token",
+        "access_token"
+      ],
+      "temporaryCopyRemoved": true,
+      "remainingProcesses": 0,
+      "states": [
+        "start",
+        "start-actions",
+        "detail",
+        "detail-actions"
+      ]
+    },
+    {
+      "command": "active-cycle",
+      "title": "Active Cycle",
+      "queries": [
+        "viewer",
+        "teams",
+        "cycle",
+        "cycle",
+        "cycle",
+        "detail"
+      ],
+      "scope": "read",
+      "provider": "simulated",
+      "revoked": [
+        "refresh_token",
+        "access_token"
+      ],
+      "temporaryCopyRemoved": true,
+      "remainingProcesses": 0,
+      "states": [
+        "start",
+        "start-actions",
+        "empty",
+        "cycle",
+        "cycle-actions",
+        "detail",
+        "detail-actions"
+      ]
+    },
+    {
+      "command": "search-projects",
+      "title": "Search Projects",
+      "queries": [
+        "projects",
+        "initiatives",
+        "projects",
+        "issues",
+        "milestones",
+        "detail",
+        "projects",
+        "initiatives",
+        "documents",
+        "updates"
+      ],
+      "scope": "read",
+      "provider": "simulated",
+      "revoked": [
+        "refresh_token",
+        "access_token"
+      ],
+      "temporaryCopyRemoved": true,
+      "remainingProcesses": 0,
+      "states": [
+        "start",
+        "start-actions",
+        "issues",
+        "issues-actions",
+        "detail",
+        "detail-actions",
+        "documents",
+        "documents-actions",
+        "updates",
+        "updates-actions"
+      ]
+    },
+    {
+      "command": "search-custom-views",
+      "title": "Search Custom Views",
+      "queries": [
+        "views",
+        "view-issues",
+        "detail"
+      ],
+      "scope": "read",
+      "provider": "simulated",
+      "revoked": [
+        "refresh_token",
+        "access_token"
+      ],
+      "temporaryCopyRemoved": true,
+      "remainingProcesses": 0,
+      "states": [
+        "start",
+        "start-actions",
+        "issues",
+        "issues-actions",
+        "detail",
+        "detail-actions"
+      ]
+    },
+    {
+      "command": "search-documents",
+      "title": "Search Documents",
+      "queries": [
+        "projects",
+        "initiatives",
+        "documents",
+        "documents",
+        "document"
+      ],
+      "scope": "read",
+      "provider": "simulated",
+      "revoked": [
+        "refresh_token",
+        "access_token"
+      ],
+      "temporaryCopyRemoved": true,
+      "remainingProcesses": 0,
+      "states": [
+        "start",
+        "start-actions",
+        "document",
+        "document-actions"
+      ]
+    },
+    {
+      "command": "notifications",
+      "title": "Notifications",
+      "queries": [
+        "notifications",
+        "notifications",
+        "detail"
+      ],
+      "scope": "read",
+      "provider": "simulated",
+      "revoked": [
+        "refresh_token",
+        "access_token"
+      ],
+      "temporaryCopyRemoved": true,
+      "remainingProcesses": 0,
+      "states": [
+        "start",
+        "start-actions",
+        "issue",
+        "issue-actions"
+      ]
+    },
+    {
+      "command": "favorites",
+      "title": "Favorites",
+      "queries": [
+        "favorites",
+        "view-issues",
+        "detail"
+      ],
+      "scope": "read",
+      "provider": "simulated",
+      "revoked": [
+        "refresh_token",
+        "access_token"
+      ],
+      "temporaryCopyRemoved": true,
+      "remainingProcesses": 0,
+      "states": [
+        "start",
+        "start-actions",
+        "issues",
+        "issues-actions",
+        "detail",
+        "detail-actions"
+      ]
+    }
+  ],
+  "assets": {
+    "/launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+    "/launcher.js": "7b25eacbf3c59589a8b66b1fac0c9edca406a2b1e168d4c1b4b70ef380077f25",
+    "/launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+    "/review.html": "78e34f5ff3793a86396d48878d8c254119b14b24e939752fd1e285319f38d3d2"
+  },
+  "viewport": [
+    "/review.html",
+    1512,
+    949,
+    2,
+    "dark",
+    false
+  ],
+  "browser": "155.0.8059.12",
+  "errors": [],
+  "warnings": [
+    "meta frame-ancestors"
+  ],
+  "gallery": {
+    "index.html": "70b93aee558bdd7250697420017f0f64effce8769f032ebdb9d94d554a6bdaad",
+    "proof.json": "344f9265bbf0fb7c6f797511f3097ee1c04b62843563e0ae72d846dea9da3af5"
+  },
+  "package": {
+    "title": "Linear (Read-Only Views)",
+    "sdk": "1.104.19",
+    "revision": "1063bfaa34be81528c4e397c91b57c42ec370d79",
+    "manifestBytes": 4194,
+    "manifestSHA256": "70b93d52b64b5968c6eba43151e97e7f714707e39df042b13feadfc13dd4479f",
+    "files": 297,
+    "bytes": 29455200
+  },
+  "excluded": [
+    "create-issue",
+    "create-project",
+    "create-issue-for-myself",
+    "quick-add-comment-to-issue",
+    "unread-notifications"
+  ],
+  "verification": {
+    "syntheticQueries": 43,
+    "mutations": 0,
+    "callbackStatus": {
+      "incorrectState": 400,
+      "validState": 200
+    },
+    "subprocessProbe": "blocked",
+    "outboundSocketProbe": "blocked",
+    "outsideReadWriteProbe": "blocked",
+    "systemClipboardUsed": false,
+    "liveSignIn": false
+  },
+  "captures": {
+    "route": "/launcher.html",
+    "launcherCSS": [
+      750,
+      475
+    ],
+    "viewportCSS": [
+      1512,
+      949
+    ],
+    "scale": 2,
+    "png": [
+      3024,
+      1898
+    ],
+    "colorScheme": "dark",
+    "skinId": null,
+    "skinAttribute": false,
+    "states": 28,
+    "actionMenus": 27,
+    "total": 55
+  },
+  "tests": {
+    "macOS": {
+      "source": "bf5a6cfbba15ff61ba27cd1402ed476597764aa9",
+      "filesBuilt": 208,
+      "typecheck": "passed",
+      "passed": 7945,
+      "skipped": 52,
+      "failed": 0
+    },
+    "focused": {
+      "registrationRevision": "a582e8a4e761c38c6862379d5740c3c0b1a4ea61",
+      "recoveryRevision": "dd53d82cb14eaf0287a7d8d2c258518cb952500f",
+      "renderer": 100,
+      "packageAndRegistration": 12,
+      "catalogAndInstallation": 149,
+      "signIn": 219,
+      "recovery": 2,
+      "passed": 482,
+      "failed": 0,
+      "skipped": 0,
+      "overlapsRoot": true
+    }
+  },
+  "installedEvidence": {
+    "commit": "ac0cbf8a720ba1c7fb1f938735f9ea2c156b1ccc",
+    "current": false,
+    "reason": "runtime changed",
+    "requiredRows": {
+      "macOS": 12,
+      "Windows": 7,
+      "Linux": 8
+    }
+  },
+  "released": false
+}

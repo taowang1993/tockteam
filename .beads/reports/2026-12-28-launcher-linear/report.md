@@ -87,6 +87,6 @@ The updated sign-in tests above passed 219 checks at `0861e96d` with zero failur
 
 ## Open Verification
 
-The live check covered the adapted read-only command. The other 13 commands and write access remain outside this review. The original package still requests broader access.
+The live check covered **Search Issues** in **Linear (Read-Only Issue Search)**. A [separate offline review](views.md) covered a new package with nine read-only views. The other 13 commands have no live results from this review. The original package still requests broader access.
 
 Both `node scripts/ueli/installed-evidence.mjs` and `node scripts/ueli/installed-evidence.mjs --release` rejected the 27 installation records at `ac0cbf8a` after the runtime changed. The 12 macOS, seven Windows and eight Linux records need a hosted refresh. The broader compatibility and publication decisions remain open. No push, release or distribution took place.
