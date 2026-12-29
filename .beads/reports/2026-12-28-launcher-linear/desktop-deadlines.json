@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-29",
+  "source": "710a5ae71a3f749e0fbc77f75de8ef49a86c7703",
+  "live": false,
+  "linearAccountRequests": 0,
+  "provider": "Simulated",
+  "desktop": {
+    "platform": "darwin-arm64",
+    "signature": "adhoc",
+    "matchingBuildFiles": 208,
+    "asarSha256": "ad6921704fdb4f502ad5f5b6123058d356ca2946c44f7a914a6272ad026ebfbb",
+    "archiveFilesSha256": {
+      "user-raycast/api.mjs": "fa1724ce52c4651723c937286312f10d0b7939651164d8054f168f723d6919a8",
+      "user-raycast/child.mjs": "e0ee39f10be7a4c7977b18b54462699b561efe5709c390bb86bdfd69b1acd2dc",
+      "launcher.js": "7dc7f6ea806f5e9ea7873cf8304d43e723563e7d72c75681380d0fd15fd3abc4",
+      "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+      "launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+      "launcher-preload.cjs": "d83742bc6989af4f670de77c8609b9ded579ebde808e6227dd975f53d1f9df3f",
+      "main.js": "ea342772fa065e1782489ba52ada32e4b64230f80aa89f1a0ac04f9740578590",
+      "trusted-raycast/artifact.tar": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54"
+    },
+    "bundledNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "matchingRootRuntimeFiles": 8,
+    "unpackedRuntimeMatched": true,
+    "reviewedLinearFiles": 301,
+    "installation": {
+      "source": "710a5ae71a3f749e0fbc77f75de8ef49a86c7703",
+      "archiveMatched": true,
+      "launch": "Blocked by desktop lock before launch",
+      "screenshots": 0,
+      "privateInstallRemoved": true
+    }
+  },
+  "cleanup": {
+    "perRequestMs": 1500,
+    "linearShutdownGraceMs": 3500,
+    "orderedRequests": true,
+    "successfulDelayedPair": true,
+    "delayedAccessRejectionReported": true,
+    "stalledPairTimeoutsReported": true,
+    "workerRetirementsVerified": 19,
+    "temporaryBuildsRemoved": true
+  },
+  "httpComparison": {
+    "method": "Local HTTP server with synthetic credentials, two calls per pair despite three concurrent cleanup requests",
+    "originalSource": "4dd042c59096707183c237aa5268c0b86ad4c9db",
+    "fixedSource": "710a5ae71a3f749e0fbc77f75de8ef49a86c7703",
+    "externalRequests": 0,
+    "originalSha256": {
+      "user-raycast/api.mjs": "ecd1ef44b357e6874e47aaeedfa4b0bd5aa0bc63ac7faae5807f8f41f28506e1",
+      "user-raycast/child.mjs": "e0ee39f10be7a4c7977b18b54462699b561efe5709c390bb86bdfd69b1acd2dc"
+    },
+    "scenarios": [
+      {
+        "scenario": "immediate",
+        "responses": [
+          {
+            "delayMs": 10,
+            "httpStatus": 200
+          },
+          {
+            "delayMs": 10,
+            "httpStatus": 200
+          }
+        ],
+        "original": {
+          "refresh": "confirmed",
+          "access": "confirmed",
+          "elapsedMs": 34
+        },
+        "fixed": {
+          "refresh": "confirmed",
+          "access": "confirmed",
+          "elapsedMs": 34
+        }
+      },
+      {
+        "scenario": "two-delayed",
+        "responses": [
+          {
+            "delayMs": 900,
+            "httpStatus": 200
+          },
+          {
+            "delayMs": 900,
+            "httpStatus": 200
+          }
+        ],
+        "original": {
+          "refresh": "confirmed",
+          "access": "timeout",
+          "elapsedMs": 1504
+        },
+        "fixed": {
+          "refresh": "confirmed",
+          "access": "confirmed",
+          "elapsedMs": 1811
+        }
+      },
+      {
+        "scenario": "delayed-401",
+        "responses": [
+          {
+            "delayMs": 1150,
+            "httpStatus": 200
+          },
+          {
+            "delayMs": 1150,
+            "httpStatus": 401
+          }
+        ],
+        "original": {
+          "refresh": "confirmed",
+          "access": "timeout",
+          "elapsedMs": 1502
+        },
+        "fixed": {
+          "refresh": "confirmed",
+          "access": "http-401",
+          "elapsedMs": 2309
+        }
+      },
+      {
+        "scenario": "slow-second",
+        "responses": [
+          {
+            "delayMs": 900,
+            "httpStatus": 200
+          },
+          {
+            "delayMs": 2000,
+            "httpStatus": 200
+          }
+        ],
+        "original": {
+          "refresh": "confirmed",
+          "access": "timeout",
+          "elapsedMs": 1502
+        },
+        "fixed": {
+          "refresh": "confirmed",
+          "access": "timeout",
+          "elapsedMs": 2410
+        }
+      },
+      {
+        "scenario": "slow-first",
+        "responses": [
+          {
+            "delayMs": 2100,
+            "httpStatus": 200
+          },
+          {
+            "delayMs": 700,
+            "httpStatus": 200
+          }
+        ],
+        "original": {
+          "refresh": "timeout",
+          "access": "timeout",
+          "elapsedMs": 1503
+        },
+        "fixed": {
+          "refresh": "timeout",
+          "access": "confirmed",
+          "elapsedMs": 2210
+        }
+      },
+      {
+        "scenario": "both-stalled",
+        "responses": [
+          {
+            "delayMs": 3500,
+            "httpStatus": 200
+          },
+          {
+            "delayMs": 2100,
+            "httpStatus": 200
+          }
+        ],
+        "original": {
+          "refresh": "timeout",
+          "access": "timeout",
+          "elapsedMs": 1504
+        },
+        "fixed": {
+          "refresh": "timeout",
+          "access": "timeout",
+          "elapsedMs": 3006
+        }
+      }
+    ]
+  },
+  "tests": {
+    "requestDeadlines": 23,
+    "shutdown": 1,
+    "processAndOAuth": 62,
+    "linearAndOAuth": 283,
+    "installationContracts": 77,
+    "preflight": 71,
+    "registration": 10,
+    "archiveRegistration": 10,
+    "launcher": 59,
+    "archiveCleanup": 29,
+    "macRoot": {
+      "tests": 8008,
+      "pass": 7956,
+      "fail": 0,
+      "skipped": 52,
+      "cancelled": 0,
+      "todo": 0
+    }
+  },
+  "receiptSha256": {
+    "read-start-page.log": "7d5c270292d2db86a4f1d3fda070f82af891ae4cc9daeb70d5f96dc6dd5c48e7",
+    "registration.log": "3704afbe0193e1e93498e9d4515cc21c598d5e0c2a9d839e46f8689315fbf36e",
+    "pre-install-registration.log": "6f09e4a58332b19de5a50647e4dd919816414a17e0ef99be5ced4bf1db9364b8",
+    "installed-cleanup.log": "a4b9bf7ac11830bbd87eaa3113fd810bbefd6f6eaa190c58fa8b17c905de657b",
+    "expiry.log": "fefb8f0b5a690050828c7af8477055a4fdaf269b46961cde5a94ee4adc918e62",
+    "outputs.json": "0a74bc3982bb423b750f1f94befb7eb7d12b858fe6092041dcf5d98c918115f4",
+    "readback.json": "ed1e145598ad4a54ecf2e15c9fafaf17e7d7037cd2bde862d7cb6c8788627921",
+    "cleanup.json": "87c25ad9aa0a25b0eeb1c9c5e63a77edadefe345cef6a2761a3e8751deac2630",
+    "finished.json": "2c6380ec92c97fc6597796606d66e2f12f453e6285bfa791150c248906c0d65b",
+    "controlHTTP": "6c7be910ae03d090d5b2ab2a4ec3aed4f47cf0e9a058930f82b79cb08d88a4cf",
+    "fixedHTTP": "d17115775e1a2fc4233d0ec87d9b8d0df0fd2791628fee828d926d6d0efa636c",
+    "guardedLog": "946eace41010971c136afeaf8ac9d7e063afc8dd09d24967a00a9c2267df7162",
+    "localCI": "ab560e29f53e9b451153eca96c90a99ea8b4d1a3f0ba6524b936c5254b72aad4",
+    "linearAndOAuth": "6ee687f013725ae9b91761753df1c3e408a07a601dcfba9346540f61ab0bc025",
+    "processAndOAuth": "6b19491c3008b9a5a1d689794e4df13da25d3e529d072e78ddde1cdcef22d293",
+    "installationContracts": "c3fb9724565e29dbaf4fce958f0168763cd4bcc5907cae19d6f486df869a8bda"
+  },
+  "releaseApproved": false
+}

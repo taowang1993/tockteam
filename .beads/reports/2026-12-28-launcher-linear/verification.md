@@ -2,20 +2,22 @@
 
 December 28–29, 2026 · [Runtime 55e3cb83](https://github.com/taowang1993/tockteam/commit/55e3cb83f9ba427ffa767c24a0dae08229b06c8e) · [Offline results and file hashes](verification.json)
 
-**Search Issues passed in the signed Mac app.** The [live check](#live-search-issues-on-desktop) verified sign-in, recent issues, one search and the return to the launcher. Automatic revocation remains unconfirmed. The other eight views have offline coverage only.
+**Search Issues passed in the signed Mac app.** The [live check](#live-search-issues-on-desktop) verified sign-in, recent issues, one search and the return to the launcher. Linear confirmed revoking the refresh token. The access token request timed out. The other eight views have offline coverage only.
 
 **All nine read-only views passed with simulated data.** The offline run used the worker and renderer recovered from a private Mac installation. The installer rolled back after a deliberate validation failure. That run kept the Desktop window closed.
 
 ## Confirmed Findings
 
-**Six confirmed findings.** Four affect Linear behavior, one affects Mac CI and one affects sign-out diagnostics. Live revocation remains unconfirmed.
+**Eight confirmed findings.** Five affect Linear behavior, two affect shutdown reporting and one affects Mac CI. Live verification of the new deadlines remains open.
 
 1. **High. Notifications requested three unavailable fields.** Both the initial list and refresh requested `title`, `subtitle` and `url` from the base notification type. The earlier simulated response had hidden the failure. [Preparation](../../../scripts/prepare-linear-views.mjs) now derives labels and available links from the event and its related resources. Both requests passed the [schema check](audit-read.mjs).
 2. **High. A missing sender could prevent the inbox from opening.** The first corrected package tried to use a 213,961-byte app logo where a list icon may be at most 65,536 bytes. The failure reproduced with installed files. [Notification rows](../../../scripts/prepare-linear-views.mjs) now use the built-in bell for missing senders and bots, while user rows keep their avatars. Verified the original case and an unknown bot with simulated data. The [regression test](../../../tests/user-raycast-linear-views.test.ts) protects the fallback.
-3. **Medium. A slow refresh reply could arrive after the worker stopped listening.** A 1,050 ms reply reliably missed the old 750 ms limit. The [client](../../../src/user-raycast-oauth-client.ts) now gives refresh up to 1,200 ms when both tokens exist. It keeps the 1,500 ms total deadline and the existing shutdown limit. The delayed reply and stalled endpoint tests passed. Only a direct HTTP 200 counts as confirmation.
-4. **Medium. The Intel Mac job missed a process check.** The [failing run](https://github.com/taowang1993/tockteam/actions/runs/52314425144/job/161792907660) missed a descendant during a five-second observation. A package inventory probe also exceeded ten seconds. All 17 tests in the affected file passed alone. The [Mac runner](../../../scripts/ci-root-tests.mjs) now schedules that file in its serial group. The timeouts and process assertions are unchanged. The two focused files passed all 34 tests. [All six hosted jobs](https://github.com/taowang1993/tockteam/actions/runs/52327135991) passed on `55e3cb83`, including the [Intel Mac job](https://github.com/taowang1993/tockteam/actions/runs/52327135991/job/161836466848).
-5. **Low. Active Cycle requested an unused, deprecated viewer field.** The old viewer query included `User.inviteHash`. [Preparation](../../../scripts/prepare-linear-views.mjs) now requests only the ID for this lookup. The three initial cycle requests and follow-up screens passed without deprecation warnings.
-6. **Low. Desktop discarded the details behind the cleanup warning.** A simulated HTTP 503 left only a generic warning in the log. The [manager](../../../src/user-raycast-manager.ts) now associates validated results with the original error. [Desktop](../../../src/main.ts) writes the summary to the local file. The [shutdown tests](../../../tests/user-raycast-oauth-runtime.test.ts) verified the fix with simulated responses.
+3. **Medium. A slow refresh reply could arrive after the worker stopped listening.** A 1,050 ms reply missed the old 750 ms limit. The [client](../../../src/user-raycast-oauth-client.ts) initially allowed 1,200 ms for refresh. The [independent deadlines](#independent-sign-out-deadlines) now give it 1,500 ms. The delayed reply and stalled endpoint tests passed.
+4. **Medium. The first request could leave too little time for the second.** Two successful 900 ms replies reproduced a timeout. The [client](../../../src/user-raycast-oauth-client.ts) now starts a new deadline for each distinct token. The same test passed, with refresh still first.
+5. **Medium. Desktop could stop the worker before it reported the second response.** With two 1,150 ms replies, the [manager](../../../src/user-raycast-manager.ts) received an unknown error. The [process helper](../../../scripts/trusted-raycast-process.mjs) now supports a longer wait that only the Linear worker requests. The test recovered the exact HTTP 401 response. The worker also reported both timeouts when neither request settled.
+6. **Medium. The Intel Mac job missed a process check.** The [failing run](https://github.com/taowang1993/tockteam/actions/runs/52314425144/job/161792907660) missed a descendant during a five-second observation. A package inventory probe also exceeded ten seconds. All 17 tests in the affected file passed alone. The [Mac runner](../../../scripts/ci-root-tests.mjs) now schedules that file in its serial group. The timeouts and process assertions are unchanged. The two focused files passed all 34 tests. [All six hosted jobs](https://github.com/taowang1993/tockteam/actions/runs/52327135991) passed on `55e3cb83`, including the [Intel Mac job](https://github.com/taowang1993/tockteam/actions/runs/52327135991/job/161836466848).
+7. **Low. Active Cycle requested an unused, deprecated viewer field.** The old viewer query included `User.inviteHash`. [Preparation](../../../scripts/prepare-linear-views.mjs) now requests only the ID for this lookup. The three initial cycle requests and follow-up screens passed without deprecation warnings.
+8. **Low. Desktop discarded the details behind the cleanup warning.** A simulated HTTP 503 left only a generic warning in the log. The [manager](../../../src/user-raycast-manager.ts) now associates validated results with the original error. [Desktop](../../../src/main.ts) writes the summary to the local file. The [shutdown tests](../../../tests/user-raycast-oauth-runtime.test.ts) verified the fix with simulated responses.
 
 ## Corrected Package
 
@@ -102,9 +104,29 @@ The 56 offline runs used a simulated launcher owner and provider. The first 22 u
 
 The local Mac suite passed 7,955 tests with 52 skipped and no failures. TypeScript, the packaging check and 77 installation and release contract tests passed. All eight installed Linear inputs matched the standard test build. Six other client bundles and their source maps differed. The builds resolved the same sources through different dependency paths and four bundles included repeated modules.
 
+## Independent Sign-Out Deadlines
+
+At `710a5ae7`, each request gets up to 1,500 ms. The Linear worker has 3,500 ms for two requests and shutdown. The other workers retain their existing limits. A shared token value is sent once. Following [Linear’s documented responses](https://linear.app/developers/oauth-2-0-authentication#revoke-an-access-token), the client counts a direct HTTP 200 as confirmation. It keeps the warning for a timeout or HTTP 401.
+
+The original and fixed clients ran through six [local HTTP cases](desktop-deadlines.json). The client and worker files for each version matched the corresponding Mac package. A local server handled all 24 requests with fake credentials. Each case made three concurrent calls to clean up the same two credentials. In each run the server received exactly two requests, with refresh first.
+
+With two 900 ms replies, the original client reported an access timeout after 1,504 ms. The fix received both confirmations in 1,811 ms. Two 1,150 ms replies ending in HTTP 401 produced the correct rejection in 2,309 ms. When refresh stalled, the second request still succeeded. Two stalled replies timed out in 3,006 ms. These results reproduce the failure mode. The live log lacks separate request durations, so the cause of that particular timeout remains uncertain.
+
+The Mac locked before the temporary installation could launch. The test removed the copy. A separate offline check verified the signature of a fresh ad hoc signed Mac package. Its app archive was byte-for-byte identical to the one in the stopped run. The check read the files directly from that archive. All 208 build files matched two independent builds. The eight runtime files also matched the local Mac suite. The package passed ten registration tests and 29 cleanup tests using the packaged worker and API. All 19 tracked workers exited.
+
+The broader run passed 283 tests. The local Mac suite passed 7,956 with 52 skipped and no failures. These counts overlap. The checks made no Linear account requests. The temporary files were removed. The five screens in the earlier report still describe the previous build.
+
+The first command reproduced the shared timeout. The second reproduced the forced shutdown. Both passed after the fixes. The third includes the process ownership and retirement checks.
+
+```sh
+node --test --test-concurrency=1 --test-reporter=tap '--test-name-pattern=first-party OAuth cleanup' tests/user-raycast-oauth-cleanup.test.ts
+node --test --test-concurrency=1 --test-reporter=tap '--test-name-pattern=mocked shutdown' tests/user-raycast-oauth-runtime.test.ts
+node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-oauth-cleanup.test.ts tests/user-raycast-oauth-runtime.test.ts tests/user-raycast-oauth-linear-verification.test.mjs tests/trusted-raycast-process.test.ts tests/trusted-raycast-lifecycle-faults.test.ts tests/user-raycast-process-descendants.test.ts tests/user-raycast-process-ownership.test.ts
+```
+
 ## What Remains Unverified
 
-The first signed run at `c9c4c81b` recorded only a warning. The second confirmed that Linear revoked the refresh token. The access token result is still unknown. Neither signed run repeated the read after sign-out. The [earlier live search](views.md#live-search-issues) verified loss of access on a different package.
+The first signed run at `c9c4c81b` recorded only a warning. The second at `4dd042c5` confirmed that Linear revoked the refresh token. The access token result is still unknown. Neither signed run repeated the read after sign-out. The [earlier live search](views.md#live-search-issues) verified loss of access on a different package. The new deadlines at `710a5ae7` still need a signed Desktop run with the owner’s approval for a fresh read-only sign-in.
 
 The four commands that change Linear data and the background menu remain outside this read-only package. No permission was widened. Both installation evidence checks rejected the 27 saved records because the runtime changed after `160648e0`. The new source still needs fresh macOS, Windows and Linux results. Release remains on hold.
 
