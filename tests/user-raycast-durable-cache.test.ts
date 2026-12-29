@@ -915,12 +915,16 @@ for (const phase of ['Read-Only Classification', 'Before Durable Touch'] as cons
     let stderr = '', interrupted = false
     child.stderr!.on('data', bytes => { stderr += bytes })
     const interrupt = (): void => {
-      child.send!('commit')
-      const end = performance.now() + 1000, header = Buffer.alloc(8), fd = fs.openSync(journalPath, 'r')
+      // A fast COMMIT can truncate the journal before a late open. Arm the reader first.
+      const magic = Buffer.from('d9d505f920a163d7', 'hex'), header = Buffer.alloc(magic.length)
+      const fd = fs.openSync(journalPath, 'r')
       try {
+        const isHot = () => fs.readSync(fd, header, 0, header.length, 0) === header.length && header.equals(magic)
+        assert.equal(isHot(), false, 'The journal must be cold before the worker starts its single COMMIT')
+        const end = performance.now() + 1000
+        child.send!('commit')
         while (performance.now() < end) {
-          header.fill(0); fs.readSync(fd, header, 0, 8, 0)
-          if (header.toString('hex') === 'd9d505f920a163d7') {
+          if (isHot()) {
             assert.ok(child.pid, 'The retained hot-journal worker must have a PID')
             assert.equal(child.exitCode, null); assert.equal(child.signalCode, null, 'The exact worker must still be live at the hot header')
             assert.equal(child.kill('SIGSTOP'), true, 'The retained worker must accept the synchronous pause')
