@@ -2,7 +2,9 @@
 
 December 28–29, 2026 · [Runtime 55e3cb83](https://github.com/taowang1993/tockteam/commit/55e3cb83f9ba427ffa767c24a0dae08229b06c8e) · [Offline results and file hashes](verification.json)
 
-**All nine read-only views passed with simulated data.** The Mac package was signed, installed in a private folder and rolled back after a deliberate validation failure. The checks used the worker and renderer recovered from the installation. The Desktop window stayed closed and there was no live sign-in.
+**Search Issues passed in the signed Mac app.** The [live check](#live-search-issues-on-desktop) verified sign-in, recent issues, one search and the return to the launcher. Automatic revocation remains unconfirmed. The other eight views have offline coverage only.
+
+**All nine read-only views passed with simulated data.** The offline run used the worker and renderer recovered from a private Mac installation. The installer rolled back after a deliberate validation failure. That run kept the Desktop window closed.
 
 ## Confirmed Findings
 
@@ -45,13 +47,30 @@ The [request checker](read-check.mjs) allows only the initial requests for the c
 - **Partial data with errors** failed the check in every view. In a separate scenario the test relay rejected unexpected write access before sending any data requests and cleaned up the simulated grants.
 - **Two successful revocations** produced nine clean exits. A slow successful refresh revocation followed by a 401 for access produced one confirmation and a warning. The harness intentionally returned a failure for that scenario. After the delayed cleanup, one repeated request per completed view was denied. The additional request exists only in the test.
 
+## Live Search Issues on Desktop
+
+On December 29, the owner approved a separate live check of **Search Issues** at [`c9c4c81b`](https://github.com/taowang1993/tockteam/commit/c9c4c81bbed96e5813aab81084ac4e5472679411). The [sanitized results](desktop-live.json) cover an ad hoc signed Mac installation with an isolated profile on the extended display. All 208 build files matched the earlier signed build. The installed app archive and bundle matched the offline record.
+
+The first attempt stopped before the browser redirect. The [launcher action](../../../src/launcher-actions.ts) expires after 30 seconds. In a separate control, waiting 31.6 seconds left **Search Issues** selected, but opening it only refreshed the results. The test then requested fresh results, verified the selected command and registration, checked the read-only sign-in link and canceled locally. No browser redirect occurred during this control.
+
+For the live run, the test refreshed the selection when the owner clicked **Continue to Linear**. The owner saw “Sign-in complete. You can return to TockTeam.” The signed window finished loading recent issues and one search. **Back to Search** returned to the launcher. Only read access was requested. The test saved no issue text, search term, tokens or screenshots of account data.
+
+The command was disabled again. The callback and debugging listeners closed. No tracked processes remained. The private app, build and profile were removed.
+
 ## What Remains Unverified
 
-The [earlier live search](views.md#live-search-issues) ran on a different package. That session lost access, but the worker recorded zero confirmations and no timing measurements. The offline timeout reproduction cannot establish why that happened. The current package needs an attended read-only check in the installed Desktop window. No live provider outcome can be inferred from these simulations.
+Desktop logged a cleanup warning during the run. The owner checked **Authorized applications** and found **TockTeam Linear Test** absent. The log retained neither per-request status codes nor confirmation counts. The signed app did not repeat the search after shutdown. These observations leave automatic token revocation unconfirmed. The [earlier live search](views.md#live-search-issues) verified loss of access on a different package.
 
 The four commands that change Linear data and the background menu remain outside this read-only package. No permission was widened. Release remains on hold.
 
 ## Verification Commands
+
+The Desktop check also ran these focused groups. The 59 launcher tests and 59 sign-in and cleanup tests passed without skips. The ten registration tests ran before installation and again against the installed files.
+
+```sh
+node --test --test-concurrency=1 --test-reporter=tap tests/launcher-actions.test.ts tests/launcher-installed-command-renderer.test.ts tests/launcher-ipc.test.ts
+node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-oauth-cleanup.test.ts tests/user-raycast-oauth-runtime.test.ts tests/user-raycast-oauth-linear-verification.test.mjs .beads/reports/2026-12-28-launcher-linear/sign-in-page.test.mjs
+```
 
 Counts overlap. The root suite passed 7,953 tests with 52 skipped and zero failures. The five focused groups passed 488 with no skips. The separate sign-in, request and cleanup run passed 44 tests. The schema verifier passed ten assertions.
 

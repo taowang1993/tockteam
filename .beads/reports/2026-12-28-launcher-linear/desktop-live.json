@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-29",
+  "source": "c9c4c81bbed96e5813aab81084ac4e5472679411",
+  "command": "linear/search-issues",
+  "packageDigest": "8e76c62fdceaf15e7564bf1113a9c971d59ecc1e08665c7fed5794b83b2f81f4",
+  "desktop": {
+    "platform": "darwin-arm64",
+    "signature": "adhoc",
+    "installedWindow": true,
+    "extendedDisplay": true,
+    "isolatedProfile": true,
+    "matchingBuildFiles": 208,
+    "bundleSha256": "b8913da92d40860f3360c626e52b3e08ce9392ca70633c51dc550be4341392b6",
+    "asarSha256": "59b44e7d02df6a6bd4715125468650485f692955b6de2f14acfec8591474eeb3",
+    "installedFilesSha256": {
+      "user-raycast/api.mjs": "fb6221a5cde36860b52a82c96d5234b9fb09ed19bd7d222eb874a91a557ea088",
+      "user-raycast/child.mjs": "d0697d34740282d09a54d780986ff094a7135eb046e6fa71cb70869db19a39ff",
+      "launcher.js": "7dc7f6ea806f5e9ea7873cf8304d43e723563e7d72c75681380d0fd15fd3abc4",
+      "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+      "launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+      "launcher-preload.cjs": "d83742bc6989af4f670de77c8609b9ded579ebde808e6227dd975f53d1f9df3f",
+      "main.js": "5f64ff95d5e3c1ff83926e0b38adbac01a94bb3ecf79c17b73d202a630a9ffd3",
+      "trusted-raycast/artifact.tar": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54"
+    },
+    "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "beforeSignIn": {
+    "firstAttempt": {
+      "phase": "sign-in-link",
+      "redirected": false,
+      "recentIssues": false,
+      "search": false
+    },
+    "expiredSelection": {
+      "waitMs": 31602,
+      "selectionUnchanged": true,
+      "resultsRefreshed": true,
+      "commandLaunched": false,
+      "signInPresented": false
+    },
+    "localCheck": {
+      "renewalMs": 461,
+      "linkChecked": true,
+      "canceled": true,
+      "externalRedirects": 0
+    }
+  },
+  "live": {
+    "scopeRequested": "read",
+    "selectionRenewalMs": 436,
+    "commandRuns": 1,
+    "signInPresented": true,
+    "redirected": true,
+    "ownerConfirmedSignIn": true,
+    "recentIssuesViewSettled": true,
+    "searchViewSettled": true,
+    "returnedToSearch": true,
+    "otherCommandsRunLive": 0,
+    "commandErrors": 0,
+    "rendererErrors": 0
+  },
+  "providerCleanup": {
+    "warningObservedDuringRun": true,
+    "ownerReportedTestAppAbsent": true,
+    "revocationConfirmed": false,
+    "responseCodes": null,
+    "confirmationCounts": null,
+    "repeatedReadAfterShutdown": false
+  },
+  "localCleanup": {
+    "callbackClosed": true,
+    "debugListenerClosed": true,
+    "disabledAtRest": true,
+    "workerDirectoryRemoved": true,
+    "processesRemaining": 0,
+    "privateInstallRemoved": true,
+    "buildAndProfileRemoved": true
+  },
+  "tests": {
+    "launcher": 59,
+    "registration": 10,
+    "registrationRepeatedOnInstalledFiles": 10,
+    "mockedSignInAndCleanup": 59,
+    "failures": 0,
+    "skips": 0
+  },
+  "receiptSha256": {
+    "app-result.json": "3ea258728b2abe5b887e3802a9432a131e40a11725c26868c32bc29490d0bdb0",
+    "app-aged.json": "29807b4b81a9810177d4bfff14a87cea5aecb5c6558d3c113d48a8eeb7c3553c",
+    "app-preflight.json": "db38d200acd8f27f7fbeb2e9c0554a2cba39be50b4005e4cd808d806db9fc974",
+    "attended-installed.json": "72222ddad001bee2896e5bc9c274fcff8e66068b1f951b5a7b41157e336fe004",
+    "expiry.log": "dfb14e0b40f22c37686639694bf737b263d92015ebe88a9ed68c051db5f066f2",
+    "registration.log": "717a658393e589281a6b9571053c7561bc7c89a6f1cd263ef92e9df6653163a2",
+    "verified-install.log": "531cc291012064be33b8f4ee2a1f5d253dd00fa02b0ee91a2f9ad32576bc55af",
+    "cleanup.json": "e80ce7c5bdfd7d54fab4e568929e0ff0f853be841815b8f123ae0a46ffc10d7e",
+    "control.log": "8ff83b404eb9a9139b8792b4f2e35fda73a2c076897c55549da518580da1ff0b"
+  },
+  "releaseApproved": false
+}
