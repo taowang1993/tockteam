@@ -3,12 +3,16 @@ import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 import { test } from 'node:test'
+import { runInNewContext } from 'node:vm'
+import ts from 'typescript'
+// @ts-expect-error First-party Main binding extractor.
+import { argumentMainBindings } from '../scripts/user-raycast-argument-proof.mjs'
 import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 // @ts-expect-error First-party build helper is JavaScript.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { isUserRaycastViewMessage } from '../src/user-raycast-contract.ts'
-import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { UserRaycastManager, userRaycastOAuthCleanupLogDetail } from '../src/user-raycast-manager.ts'
 
 test('an approved local fixture signs in by PKCE without exposing a token to the launcher', async t => {
   const root = mkdtempSync(join(tmpdir(), 'tockteam-linear-fixture-'))
@@ -70,7 +74,32 @@ test('an approved local fixture signs in by PKCE without exposing a token to the
   assert.equal(await fetch(callback).then(response => response.status).catch(() => 'closed'), 'closed')
 })
 
+// Exercise the Desktop error handler and both destinations without starting Electron.
+function desktopLogs() {
+  const main = ts.createSourceFile('main.ts', readFileSync('src/main.ts', 'utf8'), ts.ScriptTarget.ES2024, true)
+  const append = main.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === 'appendLog')
+  assert.ok(append)
+  const { owner } = argumentMainBindings({ commandOwner: true })
+  const source = `${append.getText(main)}\n(${owner}).onError`
+  const file: string[] = [], tail: string[] = []
+  const onError = runInNewContext(ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText, {
+    UserRaycastCommandOwner: function (options: object) { return options },
+    logStream: { write: (line: string) => file.push(line) }, logTail: tail, userRaycastOAuthCleanupLogDetail,
+  }) as (owner: { webContentsId: number }, error: Error) => void
+  return { file, tail, onError }
+}
+
+test('Desktop ignores cleanup details on ordinary extension errors', () => {
+  const desktop = desktopLogs()
+  const error = new Error('Linear OAuth cleanup could not be confirmed; revoke access in Linear settings', { cause: ['fake-runtime-token'] })
+  desktop.onError({ webContentsId: 17 }, Object.assign(error, { cleanupCounts: { failed: 1 }, logDetail: 'fake-runtime-refresh' }))
+  assert.equal(desktop.tail.length, 1)
+  assert.ok(desktop.tail[0]?.endsWith('User extension failed: ' + error.message))
+  assert.deepEqual(desktop.file, [desktop.tail[0] + '\n'])
+})
+
 test('mocked shutdown rejection or timeout stays visible and stops every owned process', async t => {
+  const desktop = desktopLogs()
   const root = mkdtempSync(join(tmpdir(), 'tockteam-linear-cleanup-runtime-'))
   const runtime = join(root, 'host'), children = observeSpawnedChildren(t), receipts: CapturedChildRetirement[] = []
   let pending = false
@@ -124,7 +153,10 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
       };`)
     const install = new UserRaycastInstall(join(root, `installed-${scenario}`))
     const messages: any[] = [], errors: string[] = [], causes: unknown[] = [], counts: unknown[] = []
-    const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => { errors.push(error.message); causes.push(error.cause); counts.push('cleanupCounts' in error ? error.cleanupCounts : undefined) } })
+    const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onMessage: (_owner, message) => messages.push(message), onError: (owner, error) => {
+      errors.push(error.message); causes.push(error.cause); counts.push('cleanupCounts' in error ? error.cleanupCounts : undefined)
+      desktop.onError(owner, error)
+    } })
     let receipt: CapturedChildRetirement | undefined
     try {
       const candidate = install.prepare(folder, 'search-issues')
@@ -145,6 +177,12 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
       assert.deepEqual(causes, [[expected]], 'safe reason codes reach the parent observer without changing the warning')
       const expectedCounts = expected === 'unknown' || scenario === 'legacy-frame' ? undefined : { attempted: scenario === 'mixed-unauthorized' || scenario === 'all-unauthorized' ? 2 : 1, confirmed: scenario === 'mixed-unauthorized' ? 1 : 0, failed: scenario === 'all-unauthorized' ? 2 : 1 }
       assert.deepEqual(counts, [expectedCounts], 'only complete, valid owned-shutdown counts reach the Host observer')
+      assert.equal(desktop.tail.length, receipts.length)
+      assert.equal(desktop.file.length, receipts.length)
+      const warning = desktop.tail.at(-1)
+      assert.ok(warning?.endsWith('User extension failed: ' + errors[0]))
+      const totals = expectedCounts ? ` attempted=${expectedCounts.attempted} confirmed=${expectedCounts.confirmed} failed=${expectedCounts.failed}` : ''
+      assert.equal(desktop.file.at(-1), `${warning} [reasons=${expected}${totals}]\n`, scenario)
       assert.doesNotMatch(JSON.stringify({ messages, errors, causes, counts }), /fake-runtime-token|fake-runtime-refresh|oauth-cleanup/)
       assert.equal(messages.some(message => ['reasons', 'cause', 'counts', 'cleanupCounts'].some(key => Object.hasOwn(message, key))), false)
       assert.equal(messages.some(message => message.type === 'auth-url'), false)

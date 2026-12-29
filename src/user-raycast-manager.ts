@@ -38,7 +38,7 @@ import { isUserRaycastDropdownItemProjection } from './user-raycast-dropdown-ite
 import { isUserRaycastEmptyViewProjection } from './user-raycast-empty-view.ts'
 import { parseUserRaycastDetailContent, readUserRaycastMarkdownLinkHandles, readUserRaycastMarkdownImages } from './user-raycast-detail-content.ts'
 import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
-import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastViewMessage, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
+import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastViewMessage, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupDiagnostic } from './user-raycast-contract.ts'
 import { getTrustedRaycastRuntimeDescriptor } from './trusted-raycast-descriptors.ts'
 import { createTrustedRaycastLineReader, inspectTrustedRaycastProjection } from './trusted-raycast-contract.ts'
 import { snapshotUserRaycastClipboardWrite, snapshotUserRaycastClipboardPaste, type UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
@@ -86,7 +86,7 @@ type AcceptedToastAction = AcceptedAction & { toastId: string; timer?: ReturnTyp
 // Toast replies remain independent of the primary run/action/field lane, with one bounded callback per Toast.
 type ToastDismissAck = Readonly<{ type: 'toast-dismiss-ack'; extensionId: string; sessionId: string; revision: number; toastId: string; toastRevision: number; disposition: 'dismissed' | 'superseded' }>
 type PendingToastDismissal = { toastRevision: number; timer?: ReturnType<typeof setTimeout> }
-type Session = { oauth?: ReturnType<typeof createUserRaycastOAuthCredentialSession>; windowReceipts: Map<string, PendingWindowReceipt>; alerts?: ReturnType<typeof createUserRaycastAlertSession>; hudPopped?: true; hud?: ReturnType<typeof createUserRaycastHudSession>; toastDismissals: Map<string, PendingToastDismissal>; run?: AcceptedAction; runFinished?: true; feedbackExpired?: true; feedbackTimer?: ReturnType<typeof setTimeout>; toastActions: Map<string, AcceptedToastAction>; toastPresentations: Map<number, PendingToastPresentation>; toastRevision: number; toasts: Map<string, {revision: number; bytes: number; actions: Set<string>}>; menuOpen?: boolean; menuLifetime?: UserRaycastMenuLifetime; metadataSequence: number; applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; selectionRead?: SelectionReadProvider; pasteClipboard?: PasteClipboardProvider; readSequences: { internal: number; application: number; clipboard: number; selection: number; launch: number; preferences: number; window: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; launchOrigin: UserRaycastCommandLaunchOrigin; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; menuActions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; submenus: Map<string, { open: boolean; search: boolean }>; submenuRequestSequence: number; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean; initialSelection?: string; fileOptions?: UserRaycastFilePickerOptions }>; field?: PendingField; action?: AcceptedAction; menuQueue: AcceptedAction[]; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReasons?: readonly UserRaycastOAuthCleanupReason[]; cleanupCounts?: UserRaycastOAuthCleanupCounts }
+type Session = { oauth?: ReturnType<typeof createUserRaycastOAuthCredentialSession>; windowReceipts: Map<string, PendingWindowReceipt>; alerts?: ReturnType<typeof createUserRaycastAlertSession>; hudPopped?: true; hud?: ReturnType<typeof createUserRaycastHudSession>; toastDismissals: Map<string, PendingToastDismissal>; run?: AcceptedAction; runFinished?: true; feedbackExpired?: true; feedbackTimer?: ReturnType<typeof setTimeout>; toastActions: Map<string, AcceptedToastAction>; toastPresentations: Map<number, PendingToastPresentation>; toastRevision: number; toasts: Map<string, {revision: number; bytes: number; actions: Set<string>}>; menuOpen?: boolean; menuLifetime?: UserRaycastMenuLifetime; metadataSequence: number; applicationLookup?: ApplicationLookupProvider; clipboardRead?: ClipboardReadProvider; selectionRead?: SelectionReadProvider; pasteClipboard?: PasteClipboardProvider; readSequences: { internal: number; application: number; clipboard: number; selection: number; launch: number; preferences: number; window: number }; reads: Map<string, PendingRead>; child: ChildProcessWithoutNullStreams; workspace: string; owner: UserRaycastOwner; launchOrigin: UserRaycastCommandLaunchOrigin; candidate: UserRaycastCandidate; id: string; revision: number; actions: Set<string>; menuActions: Set<string>; dateActions: Map<string, { type: unknown; min?: string; max?: string }>; searchable: boolean; navigation?: string; selection?: { eventId: string; ids: Set<string> }; submenus: Map<string, { open: boolean; search: boolean }>; submenuRequestSequence: number; fields: Map<string, { kind: UserRaycastFieldKind; searchable: boolean; initialSelection?: string; fileOptions?: UserRaycastFilePickerOptions }>; field?: PendingField; action?: AcceptedAction; menuQueue: AcceptedAction[]; resolve: () => void; reject: (error: Error) => void; settled: boolean; cleanupReport?: UserRaycastOAuthCleanupDiagnostic }
 type FieldOutcome = { type: 'field-outcome'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string; succeeded: boolean; message: string }
 type FieldRetry = { type: 'field-retry'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string }
 type NativeRequest = { type: 'native'; extensionId: string; sessionId: string; revision: number; eventId: string; requestId: string } & ({ kind: 'clipboard'; clipboard: UserRaycastClipboardWrite } | { kind: 'paste'; clipboard: UserRaycastClipboardWrite } | { kind: 'copy'; text: string } | { kind: 'openWeb'; url: string } | { kind: 'showInFinder'; path: string } | { kind: 'openFile'; path: string } | { kind: 'trash'; paths: readonly string[] } | { kind: 'openApplication'; target: string; application: UserRaycastApplication })
@@ -210,6 +210,26 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
     state.fields.add(props.fieldEventId)
   }
   return node.children.every(child => typeof child === 'string' ? (state.text += Buffer.byteLength(child)) <= USER_RAYCAST_PROJECTION_TEXT_BYTES && Buffer.byteLength(child) <= 16384 : validNode(child, state, depth + 1, node.type as string, choiceType))
+}
+
+/** Only the manager's validated, session-matched shutdown report can supply log details. */
+class UserRaycastOAuthCleanupError extends Error {
+  readonly logDetail: string
+  declare readonly cleanupCounts?: UserRaycastOAuthCleanupCounts
+
+  constructor(report?: UserRaycastOAuthCleanupDiagnostic) {
+    const reasons = report ? [...new Set(report.reasons)].sort() : ['unknown']
+    const counts = report?.counts
+    super('Linear OAuth cleanup could not be confirmed; revoke access in Linear settings', { cause: reasons })
+    if (counts) this.cleanupCounts = { ...counts }
+    const codes = reasons.slice(0, 8).join(',') + (reasons.length > 8 ? ',…' : '')
+    const totals = counts ? ` attempted=${counts.attempted} confirmed=${counts.confirmed} failed=${counts.failed}` : ''
+    this.logDetail = ` [reasons=${codes}${totals}]`
+  }
+}
+
+export function userRaycastOAuthCleanupLogDetail(error: Error): string {
+  return error instanceof UserRaycastOAuthCleanupError ? error.logDetail : ''
 }
 
 /** The approved code has account authority; this child protects the renderer and owns teardown, not a sandbox. */
@@ -685,11 +705,7 @@ export class UserRaycastManager {
           for (const line of readDiagnostics(chunk.toString('utf8'))) {
             let diagnostic: unknown
             try { diagnostic = JSON.parse(line) } catch { continue }
-            if (isUserRaycastOAuthCleanupDiagnostic(diagnostic) && diagnostic.sessionId === id) {
-              session.cleanupReasons = [...new Set(diagnostic.reasons)].sort()
-              if (diagnostic.counts) session.cleanupCounts = { ...diagnostic.counts }
-              else delete session.cleanupCounts
-            }
+            if (isUserRaycastOAuthCleanupDiagnostic(diagnostic) && diagnostic.sessionId === id) session.cleanupReport = diagnostic
           }
         } catch { fail(new Error('Extension diagnostic output exceeded its bound')) }
       })
@@ -947,9 +963,7 @@ export class UserRaycastManager {
       session.child.stdout.resume(); session.child.stderr.resume()
       const cleanup = await Promise.allSettled([session.oauth?.close(), stopOwnedChild(session.child, session.candidate.extensionId === 'linear' ? 2000 : 250, true), session.hud?.close(), session.alerts?.close()])
       if (session.candidate.extensionId === 'linear' && session.child.exitCode !== 0) {
-        const error = new Error('Linear OAuth cleanup could not be confirmed; revoke access in Linear settings', { cause: session.cleanupReasons ?? ['unknown'] })
-        if (session.cleanupCounts) Object.assign(error, { cleanupCounts: { ...session.cleanupCounts } })
-        this.options.onError?.(session.owner, error)
+        this.options.onError?.(session.owner, new UserRaycastOAuthCleanupError(session.cleanupReport))
       }
       const errors = cleanup.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)
       if (errors.length === 1) throw errors[0]

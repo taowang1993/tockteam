@@ -34,7 +34,7 @@ import { retryUserRaycastGitSourceCleanup } from './user-raycast-git-source.ts'
 import { createUserRaycastBuildStorageOwner } from './user-raycast-build-storage-owner.ts'
 import { createUserRaycastBuildRecoveryOwner } from './user-raycast-build-recovery-owner.ts'
 import { createUserRaycastBuildPresenceProbe } from './user-raycast-build-recovery.ts'
-import { UserRaycastManager, type UserRaycastCommandLaunchOrigin, type UserRaycastOwner } from './user-raycast-manager.ts'
+import { UserRaycastManager, userRaycastOAuthCleanupLogDetail, type UserRaycastCommandLaunchOrigin, type UserRaycastOwner } from './user-raycast-manager.ts'
 import { createUserRaycastOAuthRegistrations } from './user-raycast-oauth-host.ts'
 import { isUserRaycastPkceAuthorizationUrl } from './user-raycast-oauth.ts'
 import type { UserRaycastOAuthRegistrationQuery } from './user-raycast-oauth-credential-contract.ts'
@@ -1367,9 +1367,11 @@ function initializeDesktopPicker(): void {
   desktopPrintExportChannel = new DesktopPrintExportChannel(desktopPrintExportOwner)
 }
 
-function appendLog(stream: 'desktop' | 'stderr' | 'stdout', line: string): void {
+function appendLog(stream: 'desktop' | 'stderr' | 'stdout', line: string, error?: Error): void {
   const rendered = `${new Date().toISOString()} [${stream}] ${line}`
-  logStream?.write(rendered + '\n')
+  // The tail is also sent to the workbench and used in dialogs. Keep cleanup details on disk.
+  const fileOnly = error ? userRaycastOAuthCleanupLogDetail(error) : ''
+  logStream?.write(rendered + fileOnly + '\n')
   logTail.push(rendered)
   if (logTail.length > 200) logTail.splice(0, logTail.length - 200)
 }
@@ -2876,7 +2878,7 @@ function initializeLauncher(): void {
         const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
         if (window !== undefined && !window.isDestroyed()) window.webContents.send(USER_RAYCAST_IPC.view, message)
       },
-      onError: (_owner, error) => { appendLog('desktop', `User extension failed: ${error.message.slice(0, 512)}`) },
+      onError: (_owner, error) => { appendLog('desktop', `User extension failed: ${error.message.slice(0, 512)}`, error) },
       onMenuRun: command => userRaycastRefresh?.recordRun(command),
       onNoViewRun: command => userRaycastRefresh?.recordNoViewRun(command),
       onRetire: (_owner, sessionId, command, released) => {
