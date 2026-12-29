@@ -8,13 +8,14 @@ December 28–29, 2026 · [Runtime 55e3cb83](https://github.com/taowang1993/tock
 
 ## Confirmed Findings
 
-**Five confirmed findings.** Four affect Linear behavior and one affects Mac CI. The live sign-out question is separate.
+**Six confirmed findings.** Four affect Linear behavior, one affects Mac CI and one affects sign-out diagnostics. Live revocation remains unconfirmed.
 
 1. **High. Notifications requested three unavailable fields.** Both the initial list and refresh requested `title`, `subtitle` and `url` from the base notification type. The earlier simulated response had hidden the failure. [Preparation](../../../scripts/prepare-linear-views.mjs) now derives labels and available links from the event and its related resources. Both requests passed the [schema check](audit-read.mjs).
 2. **High. A missing sender could prevent the inbox from opening.** The first corrected package tried to use a 213,961-byte app logo where a list icon may be at most 65,536 bytes. The failure reproduced with installed files. [Notification rows](../../../scripts/prepare-linear-views.mjs) now use the built-in bell for missing senders and bots, while user rows keep their avatars. Verified the original case and an unknown bot with simulated data. The [regression test](../../../tests/user-raycast-linear-views.test.ts) protects the fallback.
 3. **Medium. A slow refresh reply could arrive after the worker stopped listening.** A 1,050 ms reply reliably missed the old 750 ms limit. The [client](../../../src/user-raycast-oauth-client.ts) now gives refresh up to 1,200 ms when both tokens exist. It keeps the 1,500 ms total deadline and the existing shutdown limit. The delayed reply and stalled endpoint tests passed. Only a direct HTTP 200 counts as confirmation.
 4. **Medium. The Intel Mac job missed a process check.** The [failing run](https://github.com/taowang1993/tockteam/actions/runs/52314425144/job/161792907660) missed a descendant during a five-second observation. A package inventory probe also exceeded ten seconds. All 17 tests in the affected file passed alone. The [Mac runner](../../../scripts/ci-root-tests.mjs) now schedules that file in its serial group. The timeouts and process assertions are unchanged. The two focused files passed all 34 tests. [All six hosted jobs](https://github.com/taowang1993/tockteam/actions/runs/52327135991) passed on `55e3cb83`, including the [Intel Mac job](https://github.com/taowang1993/tockteam/actions/runs/52327135991/job/161836466848).
 5. **Low. Active Cycle requested an unused, deprecated viewer field.** The old viewer query included `User.inviteHash`. [Preparation](../../../scripts/prepare-linear-views.mjs) now requests only the ID for this lookup. The three initial cycle requests and follow-up screens passed without deprecation warnings.
+6. **Low. Desktop discarded the details behind the cleanup warning.** A simulated HTTP 503 left only a generic warning in the log. The [manager](../../../src/user-raycast-manager.ts) now associates validated results with the original error. [Desktop](../../../src/main.ts) writes the summary to the local file. The [shutdown tests](../../../tests/user-raycast-oauth-runtime.test.ts) verified the fix with simulated responses.
 
 ## Corrected Package
 
@@ -56,6 +57,34 @@ The first attempt stopped before the browser redirect. The [launcher action](../
 For the live run, the test refreshed the selection when the owner clicked **Continue to Linear**. The owner saw “Sign-in complete. You can return to TockTeam.” The signed window finished loading recent issues and one search. **Back to Search** returned to the launcher. Only read access was requested. The test saved no issue text, search term, tokens or screenshots of account data.
 
 The command was disabled again. The callback and debugging listeners closed. No tracked processes remained. The private app, build and profile were removed.
+
+## Desktop Sign-Out Diagnostics
+
+At `6a5e0ecf`, the [worker](../../../src/user-raycast-child.ts) reports a refresh and access result only when the [client](../../../src/user-raycast-oauth-client.ts) made exactly those two requests for one pair. The [validator](../../../src/user-raycast-contract.ts) checks both outcomes against the counts and reason codes. Two unrelated single requests cannot produce a pair.
+
+For example, a simulated refresh confirmation followed by an access rejection produced this suffix in `desktop.log`.
+
+```text
+[reasons=http-401 attempted=2 confirmed=1 failed=1 refresh=confirmed access=http-401]
+```
+
+The visible warning, launcher messages and serialized errors carry no new details. The summary excludes token values, session IDs, URLs and provider response bodies. Missing or invalid reports yield `reasons=unknown` without invented counts. No extra request runs on sign-out.
+
+The focused tests first reproduced the missing details, ambiguous request order and a log field that could travel with a serialized error. They passed after the fixes. All 282 checks in the broader run passed without skips. All 301 reviewed SDK files matched before and after. TypeScript, the isolated Mac build and the packaging check passed. The compiled Main, worker and SDK bundles contained the new handling. This run used simulated Linear responses and did not sign in.
+
+Set `TOCKTEAM_LINEAR_OUTPUT` to the [reviewed SDK output](report.md#reviewed-build) for the broader run.
+
+```sh
+node --test --test-concurrency=1 --test-reporter=tap '--test-name-pattern=mocked shutdown' tests/user-raycast-oauth-runtime.test.ts
+node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-oauth-cleanup.test.ts tests/user-raycast-oauth-runtime.test.ts
+pnpm run typecheck
+report=.beads/reports/2026-12-28-launcher-linear
+node --test --test-concurrency=1 --test-reporter=tap \
+  "$report/sign-in-page.test.mjs" tests/user-raycast-command-owner-main.test.ts \
+  tests/user-raycast-command-owner-proof.test.ts tests/user-raycast-command-owner-runtime.test.ts \
+  tests/user-raycast-linear-*.test.ts tests/user-raycast-oauth*.test.* \
+  "$report/read-check.test.mjs" "$report/recovery.mjs" "$report/registration.mjs"
+```
 
 ## What Remains Unverified
 
