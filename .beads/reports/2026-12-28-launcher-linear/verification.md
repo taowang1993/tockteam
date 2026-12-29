@@ -58,6 +58,10 @@ For the live run, the test refreshed the selection when the owner clicked **Cont
 
 The command was disabled again. The callback and debugging listeners closed. No tracked processes remained. The private app, build and profile were removed.
 
+The [second signed run](desktop-retry.json) at `4dd042c5` repeated the read-only search on the extended display. The owner confirmed sign-in. Recent issues loaded, the search completed once and **Back to Search** returned to the launcher. All 208 files matched the independently verified build. The 139 preliminary tests passed, and all ten registration tests passed again against the installed files.
+
+The new log recorded a successful refresh token revocation and a timeout while waiting for the access token response. Both requests shared 1,500 ms. The log does not show how much time each consumed. The owner again found **TockTeam Linear Test** absent from **Authorized applications**. Both listeners closed, all tracked processes exited, and the temporary installation, profile and build were removed.
+
 ## Desktop Sign-Out Diagnostics
 
 At `6a5e0ecf`, the [worker](../../../src/user-raycast-child.ts) reports a refresh and access result only when the [client](../../../src/user-raycast-oauth-client.ts) made exactly those two requests for one pair. The [validator](../../../src/user-raycast-contract.ts) checks both outcomes against the counts and reason codes. Two unrelated single requests cannot produce a pair.
@@ -100,7 +104,7 @@ The local Mac suite passed 7,955 tests with 52 skipped and no failures. TypeScri
 
 ## What Remains Unverified
 
-Desktop logged a cleanup warning during the earlier live run at `c9c4c81b`. The owner checked **Authorized applications** and found **TockTeam Linear Test** absent. The log retained neither per-request status codes nor confirmation counts. The signed app did not repeat the search after shutdown. These observations leave automatic token revocation unconfirmed. The [earlier live search](views.md#live-search-issues) verified loss of access on a different package.
+The first signed run at `c9c4c81b` recorded only a warning. The second confirmed that Linear revoked the refresh token. The access token result is still unknown. Neither signed run repeated the read after sign-out. The [earlier live search](views.md#live-search-issues) verified loss of access on a different package.
 
 The four commands that change Linear data and the background menu remain outside this read-only package. No permission was widened. Both installation evidence checks rejected the 27 saved records because the runtime changed after `160648e0`. The new source still needs fresh macOS, Windows and Linux results. Release remains on hold.
 

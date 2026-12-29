@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-29",
+  "source": "4dd042c59096707183c237aa5268c0b86ad4c9db",
+  "command": "linear/search-issues",
+  "packageDigest": "8e76c62fdceaf15e7564bf1113a9c971d59ecc1e08665c7fed5794b83b2f81f4",
+  "desktop": {
+    "platform": "darwin-arm64",
+    "signature": "adhoc",
+    "installedWindow": true,
+    "extendedDisplay": true,
+    "isolatedProfile": true,
+    "matchingBuildFiles": 208,
+    "bundleSha256": "0e5f5d6ebdb59143cfc26004c53cd6bb21ee758d83781e6aea12c821e6310f9a",
+    "asarSha256": "87b714a15763ba27ad86c057d185f676e706529e8eace21d71ceaa81eb6a38c6",
+    "installedFilesSha256": {
+      "user-raycast/api.mjs": "ecd1ef44b357e6874e47aaeedfa4b0bd5aa0bc63ac7faae5807f8f41f28506e1",
+      "user-raycast/child.mjs": "e0ee39f10be7a4c7977b18b54462699b561efe5709c390bb86bdfd69b1acd2dc",
+      "launcher.js": "7dc7f6ea806f5e9ea7873cf8304d43e723563e7d72c75681380d0fd15fd3abc4",
+      "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+      "launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+      "launcher-preload.cjs": "d83742bc6989af4f670de77c8609b9ded579ebde808e6227dd975f53d1f9df3f",
+      "main.js": "44d759ea1c602650419cc49b75a53e5cd91a6a3f700b680f199a17ae01f6c52d",
+      "trusted-raycast/artifact.tar": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54"
+    },
+    "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "beforeSignIn": {
+    "expiredSelectionWaitMs": 31601,
+    "resultsRefreshed": true,
+    "commandLaunched": false,
+    "localCancellationCount": 1,
+    "externalRedirects": 0
+  },
+  "live": {
+    "scopeRequested": "read",
+    "selectionRenewalMs": 430,
+    "commandRuns": 1,
+    "signInPresented": true,
+    "redirected": true,
+    "ownerConfirmedSignIn": true,
+    "recentIssuesViewSettled": true,
+    "searchViewSettled": true,
+    "returnedToSearch": true,
+    "otherCommandsRunLive": 0,
+    "commandErrors": 0,
+    "rendererErrors": 0
+  },
+  "providerCleanup": {
+    "warnings": 1,
+    "reasons": [
+      "timeout"
+    ],
+    "counts": {
+      "attempted": 2,
+      "confirmed": 1,
+      "failed": 1
+    },
+    "pair": {
+      "refresh": "confirmed",
+      "access": "timeout"
+    },
+    "ownerReportedTestAppAbsent": true,
+    "revocationConfirmed": false,
+    "repeatedReadAfterShutdown": false
+  },
+  "localCleanup": {
+    "callbackClosed": true,
+    "debugListenerClosed": true,
+    "disabledAtRest": true,
+    "workerDirectoryRemoved": true,
+    "processesRemaining": 0,
+    "privateInstallRemoved": true,
+    "buildAndProfileRemoved": true
+  },
+  "tests": {
+    "launcher": 59,
+    "registration": 10,
+    "registrationRepeatedOnInstalledFiles": 10,
+    "mockedSignInAndCleanup": 70,
+    "failures": 0,
+    "skips": 0
+  },
+  "receiptSha256": {
+    "app-result.json": "065cdea1c98cf00ffc624e63f428e384d8e56f988be2249a6f561ce2ea409e12",
+    "app-aged.json": "29807b4b81a9810177d4bfff14a87cea5aecb5c6558d3c113d48a8eeb7c3553c",
+    "app-preflight.json": "5bd514289ebc7c859ebfcc93ecdc64effd1165c7006ac1056515f9a146cb08df",
+    "app-owned.json": "048b75e3d72daa685bfe6749356da4829ebb78382227839831c91944cb6358ab",
+    "app-selection.png": "f9280507baa17590681efb1ed8d82660a8e081b0d7cecd4461b49413214af5ad",
+    "attended-installed.json": "8a9c0f7bd1ff348ccccdb6304ae6284796ee4b01d87b1c7494ce1068f2c444a6",
+    "expiry.log": "1916031c07ea7b23c49f8b3f5d0385e20c30c46d8367002b05e9d123b3cf21b0",
+    "registration.log": "8985b0d498a2985363d614a26e9e3ccca7c2d80a730d82944532092a56b05fd0",
+    "verified-install.log": "610b812986a292afb8d377f79d18339552802666acbf5a3981d76b10958d5d2b",
+    "cleanup.json": "9d1bfb46c66ef95677f3ca92eb5811d5b5e7189c3d24ca8dd6e69b94199dea58",
+    "read-start-page.log": "a1355a0429e2895f553b72b1789497d59f206322f23aba9d16433e9c210487bf"
+  },
+  "releaseApproved": false
+}
