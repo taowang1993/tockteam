@@ -1,0 +1,324 @@
+{
+  "date": "2026-12-29",
+  "source": "5c6888c9cd1cec001646f12142c249c8a398c364",
+  "live": false,
+  "provider": "Simulated",
+  "linearAccountRequests": 0,
+  "packageDigest": "8e76c62fdceaf15e7564bf1113a9c971d59ecc1e08665c7fed5794b83b2f81f4",
+  "desktop": {
+    "platform": "darwin-arm64",
+    "signature": "adhoc",
+    "archiveSha256": "87b714a15763ba27ad86c057d185f676e706529e8eace21d71ceaa81eb6a38c6",
+    "matchingBuildFiles": 208,
+    "installedFileHashes": {
+      "user-raycast/api.mjs": "ecd1ef44b357e6874e47aaeedfa4b0bd5aa0bc63ac7faae5807f8f41f28506e1",
+      "user-raycast/child.mjs": "e0ee39f10be7a4c7977b18b54462699b561efe5709c390bb86bdfd69b1acd2dc",
+      "launcher.js": "7dc7f6ea806f5e9ea7873cf8304d43e723563e7d72c75681380d0fd15fd3abc4",
+      "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+      "launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+      "launcher-preload.cjs": "d83742bc6989af4f670de77c8609b9ded579ebde808e6227dd975f53d1f9df3f",
+      "main.js": "44d759ea1c602650419cc49b75a53e5cd91a6a3f700b680f199a17ae01f6c52d",
+      "trusted-raycast/artifact.tar": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54"
+    },
+    "screens": {
+      "disabled": "4f25ba432a991a4941c5dc93177b392fe9b5e8243c0770a0f48c98f17fb6d8dc",
+      "enabled": "1e0af25c61f89ed8159de78e7f921663b6283851d3319785893fe3f1b3a76ec2",
+      "search-selection": "ba86f0b56e78a2fd678372215025b1b3e3fa6ed2807c783fbedc4c35650c5666",
+      "refused": "8ac68ce5be9bdcd49021137d2e78a521ba948f731b8f40940e3e23a88a900ce8",
+      "disabled-again": "6604d0503c364e5b963321104f2f62b28b3574cf60fb4e0d27b2dd2abb294d4d"
+    },
+    "disabledAtRest": true,
+    "rendererNetworkRequests": 0,
+    "rendererErrors": 0,
+    "residualAppProcesses": 0,
+    "installRemoved": true,
+    "initialRunnerTimeoutSeconds": 300,
+    "completedRunnerLimitSeconds": 900,
+    "successfulRunSeconds": 354.63
+  },
+  "checks": {
+    "signInAndRead": 70,
+    "registration": 10,
+    "launcher": 59,
+    "installedRuntime": 28,
+    "retiredTestWorkers": 17,
+    "installationContract": 77,
+    "root": {
+      "tests": 8007,
+      "pass": 7955,
+      "fail": 0,
+      "skipped": 52,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "rootLogSha256": "8f7878faef19f6667f5ff74a48779c60de081f44618dd4dc2a209b353d34a940",
+    "typecheck": "passed",
+    "packaging": "passed"
+  },
+  "replay": {
+    "installedReplay": {
+      "runs": 22,
+      "requests": 102,
+      "captures": 134,
+      "warnings": 13
+    },
+    "delaysAndCancellation": {
+      "runs": 9,
+      "requests": 24,
+      "captures": 36,
+      "warnings": 4
+    },
+    "retry": {
+      "runs": 19,
+      "requests": 90,
+      "captures": 116,
+      "warnings": 5
+    },
+    "shortLifetime": {
+      "runs": 3,
+      "requests": 17,
+      "captures": 20,
+      "warnings": 2
+    },
+    "hourSessions": {
+      "runs": 3,
+      "requests": 17,
+      "captures": 20,
+      "warnings": 2
+    }
+  },
+  "replies": [
+    {
+      "refreshStatus": 200,
+      "accessStatus": 401,
+      "diagnostic": {
+        "warnings": 1,
+        "reasons": [
+          "http-401"
+        ],
+        "counts": {
+          "attempted": 2,
+          "confirmed": 1,
+          "failed": 1
+        },
+        "pair": {
+          "refresh": "confirmed",
+          "access": "http-401"
+        }
+      }
+    },
+    {
+      "refreshStatus": 200,
+      "accessStatus": 200,
+      "diagnostic": {
+        "warnings": 0
+      }
+    },
+    {
+      "refreshStatus": 401,
+      "accessStatus": 200,
+      "diagnostic": {
+        "warnings": 1,
+        "reasons": [
+          "http-401"
+        ],
+        "counts": {
+          "attempted": 2,
+          "confirmed": 1,
+          "failed": 1
+        },
+        "pair": {
+          "refresh": "http-401",
+          "access": "confirmed"
+        }
+      }
+    },
+    {
+      "refreshStatus": 400,
+      "accessStatus": 401,
+      "diagnostic": {
+        "warnings": 1,
+        "reasons": [
+          "http-400",
+          "http-401"
+        ],
+        "counts": {
+          "attempted": 2,
+          "confirmed": 0,
+          "failed": 2
+        },
+        "pair": {
+          "refresh": "http-400",
+          "access": "http-401"
+        }
+      }
+    },
+    {
+      "refreshStatus": 503,
+      "accessStatus": 503,
+      "diagnostic": {
+        "warnings": 1,
+        "reasons": [
+          "http-503"
+        ],
+        "counts": {
+          "attempted": 2,
+          "confirmed": 0,
+          "failed": 2
+        },
+        "pair": {
+          "refresh": "http-503",
+          "access": "http-503"
+        }
+      }
+    },
+    {
+      "refreshStatus": 200,
+      "accessStatus": 204,
+      "diagnostic": {
+        "warnings": 1,
+        "reasons": [
+          "http-204"
+        ],
+        "counts": {
+          "attempted": 2,
+          "confirmed": 1,
+          "failed": 1
+        },
+        "pair": {
+          "refresh": "confirmed",
+          "access": "http-204"
+        }
+      }
+    }
+  ],
+  "installationEvidence": {
+    "savedSource": "160648e02eed26591a11c9aed3703cdbcf9efc39",
+    "records": 27,
+    "current": false,
+    "reason": "Runtime changed since the saved installation reports"
+  },
+  "retryFirstAttempt": {
+    "cancel": 5,
+    "denied": 5,
+    "expired": 9
+  },
+  "requestTimeouts": [
+    {
+      "refresh": "timeout",
+      "access": "confirmed"
+    },
+    {
+      "refresh": "confirmed",
+      "access": "timeout"
+    },
+    {
+      "refresh": "timeout",
+      "access": "timeout"
+    }
+  ],
+  "simulatedLifetimeSeconds": 3600,
+  "hourSessions": [
+    {
+      "command": "search-issues",
+      "mode": "active",
+      "idleMilliseconds": 3490000,
+      "requestTimesMs": {
+        "firstRead": 6,
+        "lastRead": 3492958,
+        "refresh": 3494664,
+        "access": 3495717
+      },
+      "expiredAtClose": false,
+      "diagnostic": {
+        "warnings": 0
+      }
+    },
+    {
+      "command": "notifications",
+      "mode": "closing",
+      "idleMilliseconds": 3630000,
+      "requestTimesMs": {
+        "firstRead": 12,
+        "lastRead": 1618,
+        "refresh": 3633359,
+        "access": 3634152
+      },
+      "expiredAtClose": true,
+      "diagnostic": {
+        "warnings": 1,
+        "reasons": [
+          "http-401"
+        ],
+        "counts": {
+          "attempted": 2,
+          "confirmed": 1,
+          "failed": 1
+        },
+        "pair": {
+          "refresh": "confirmed",
+          "access": "http-401"
+        }
+      }
+    },
+    {
+      "command": "search-projects",
+      "mode": "closing",
+      "idleMilliseconds": 3630000,
+      "requestTimesMs": {
+        "firstRead": 7,
+        "lastRead": 7287,
+        "refresh": 3639060,
+        "access": 3640263
+      },
+      "expiredAtClose": true,
+      "diagnostic": {
+        "warnings": 1,
+        "reasons": [
+          "http-401",
+          "timeout"
+        ],
+        "counts": {
+          "attempted": 2,
+          "confirmed": 0,
+          "failed": 2
+        },
+        "pair": {
+          "refresh": "timeout",
+          "access": "http-401"
+        }
+      }
+    }
+  ],
+  "totals": {
+    "runs": 56,
+    "requests": 250,
+    "captures": 326,
+    "warnings": 26
+  },
+  "uniqueScreenStates": 55,
+  "changedScreens": 0,
+  "views": [
+    "search-issues",
+    "assigned-issues",
+    "created-issues",
+    "active-cycle",
+    "search-projects",
+    "search-custom-views",
+    "search-documents",
+    "notifications",
+    "favorites"
+  ],
+  "scope": "Simulated provider only. No new live authorization. Prior live revocation remains unconfirmed.",
+  "localBuildComparison": {
+    "rootBuilds": 2,
+    "comparedFiles": 208,
+    "differences": 12,
+    "clients": 6,
+    "sourceMaps": 6,
+    "differingUniqueSources": 0,
+    "clientsWithDuplicateSources": 4,
+    "matchingInstalledLinearInputs": 8
+  },
+  "replayMethod": "The first 22 runs used eight files copied from the installation. Later runs used matching outputs. Requests and images were compared to the existing query and screenshot hashes in verification.json."
+}

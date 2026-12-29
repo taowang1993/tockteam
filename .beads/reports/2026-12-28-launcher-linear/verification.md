@@ -86,13 +86,35 @@ node --test --test-concurrency=1 --test-reporter=tap \
   "$report/read-check.test.mjs" "$report/recovery.mjs" "$report/registration.mjs"
 ```
 
+## Signed Mac Follow-Up
+
+On December 29, a fresh ad hoc signed Mac build at `5c6888c9` passed the [offline checks](desktop-offline.json). All 208 build files matched an independent build. With no account configured, the installed launcher showed the nine read-only commands, explained why **Search Issues** could not sign in and hid the commands again when disabled. No Linear request was sent. The first runner stopped at 300 seconds after the app had quit. A fresh run with a 900-second limit completed in 355 seconds, including installer cleanup. All five screens matched the first run.
+
+**All nine views recovered after a real two-minute timeout with a simulated provider.** Each rejected the original page after reopening. Approval on the new page succeeded after 112 seconds. Five cancellation and five denial cases also recovered. No failed attempt exchanged a code or read issues.
+
+The 56 offline runs used a simulated launcher owner and provider. The first 22 used the worker and renderer copied from the installation. Later runs used builds with identical file hashes. All 250 simulated reads matched the previously checked queries and variables. All 326 captures matched their references across 55 distinct screens. These are repeat observations of the same states.
+
+**Desktop warned when either sign-out request lacked confirmation.** The checks distinguished failures of the refresh request, the access request and both requests. They verified the private log summary and the absence of those details in the visible warning. Search worked after 58 minutes idle. Notifications and Search Projects stayed open for more than an hour without further reads. Both warned on incomplete sign-out after the simulated credentials expired. These timings use a one-hour test lifetime.
+
+The local Mac suite passed 7,955 tests with 52 skipped and no failures. TypeScript, the packaging check and 77 installation and release contract tests passed. All eight installed Linear inputs matched the standard test build. Six other client bundles and their source maps differed. The builds resolved the same sources through different dependency paths and four bundles included repeated modules.
+
 ## What Remains Unverified
 
-Desktop logged a cleanup warning during the run. The owner checked **Authorized applications** and found **TockTeam Linear Test** absent. The log retained neither per-request status codes nor confirmation counts. The signed app did not repeat the search after shutdown. These observations leave automatic token revocation unconfirmed. The [earlier live search](views.md#live-search-issues) verified loss of access on a different package.
+Desktop logged a cleanup warning during the earlier live run at `c9c4c81b`. The owner checked **Authorized applications** and found **TockTeam Linear Test** absent. The log retained neither per-request status codes nor confirmation counts. The signed app did not repeat the search after shutdown. These observations leave automatic token revocation unconfirmed. The [earlier live search](views.md#live-search-issues) verified loss of access on a different package.
 
-The four commands that change Linear data and the background menu remain outside this read-only package. No permission was widened. Release remains on hold.
+The four commands that change Linear data and the background menu remain outside this read-only package. No permission was widened. Both installation evidence checks rejected the 27 saved records because the runtime changed after `160648e0`. The new source still needs fresh macOS, Windows and Linux results. Release remains on hold.
 
 ## Verification Commands
+
+The December 29 follow-up also checked the saved installation records. The final two commands validate the records without publishing a release.
+
+```sh
+node --test --test-concurrency=1 --test-reporter=tap tests/launcher-installed.test.ts tests/installed-baseline-run.test.mjs tests/release-version.test.ts tests/release-workflow.test.ts tests/ueli-package-feasibility.test.ts
+node scripts/ueli/check-package-feasibility.mjs
+node scripts/check-release-version.mjs --tag v0.1.14
+node scripts/ueli/installed-evidence.mjs
+node scripts/ueli/installed-evidence.mjs --release
+```
 
 The Desktop check also ran these focused groups. The 59 launcher tests and 59 sign-in and cleanup tests passed without skips. The ten registration tests ran before installation and again against the installed files.
 
@@ -101,7 +123,7 @@ node --test --test-concurrency=1 --test-reporter=tap tests/launcher-actions.test
 node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-oauth-cleanup.test.ts tests/user-raycast-oauth-runtime.test.ts tests/user-raycast-oauth-linear-verification.test.mjs .beads/reports/2026-12-28-launcher-linear/sign-in-page.test.mjs
 ```
 
-Counts overlap. The root suite passed 7,953 tests with 52 skipped and zero failures. The five focused groups passed 488 with no skips. The separate sign-in, request and cleanup run passed 44 tests. The schema verifier passed ten assertions.
+Counts overlap. The original root suite at `55e3cb83` passed 7,953 tests with 52 skipped and zero failures. The five focused groups passed 488 with no skips. The separate sign-in, request and cleanup run passed 44 tests. The schema verifier passed ten assertions.
 
 Use the project Node runtime and isolated temporary folders. `TOCKTEAM_LINEAR_OUTPUT` points to the [reviewed SDK output](report.md#reviewed-build). `TOCKTEAM_LINEAR_INSTALLED_MAIN` identifies the verified copy of `main.js` read back during this check. The schema verifier takes the absolute paths to the verified GraphQL module and pinned schema.
 
