@@ -38,7 +38,7 @@ import { isUserRaycastDropdownItemProjection } from './user-raycast-dropdown-ite
 import { isUserRaycastEmptyViewProjection } from './user-raycast-empty-view.ts'
 import { parseUserRaycastDetailContent, readUserRaycastMarkdownLinkHandles, readUserRaycastMarkdownImages } from './user-raycast-detail-content.ts'
 import { isUserRaycastSVGSource } from './user-raycast-svg.ts'
-import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastViewMessage, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupCounts, type UserRaycastOAuthCleanupDiagnostic } from './user-raycast-contract.ts'
+import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, type UserRaycastLaunchInfo, isUserRaycastApplicationLookup, snapshotUserRaycastApplicationInfo, snapshotUserRaycastApplications, type UserRaycastApplicationLookup, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastAuthUrl, isUserRaycastViewMessage, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupDiagnostic, type UserRaycastEvent, type UserRaycastFileEvent, type UserRaycastFieldKind, type UserRaycastOAuthCleanupDiagnostic } from './user-raycast-contract.ts'
 import { getTrustedRaycastRuntimeDescriptor } from './trusted-raycast-descriptors.ts'
 import { createTrustedRaycastLineReader, inspectTrustedRaycastProjection } from './trusted-raycast-contract.ts'
 import { snapshotUserRaycastClipboardWrite, snapshotUserRaycastClipboardPaste, type UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
@@ -212,25 +212,23 @@ const validNode = (value: unknown, state = { nodes: 0, text: 0, actions: new Set
   return node.children.every(child => typeof child === 'string' ? (state.text += Buffer.byteLength(child)) <= USER_RAYCAST_PROJECTION_TEXT_BYTES && Buffer.byteLength(child) <= 16384 : validNode(child, state, depth + 1, node.type as string, choiceType))
 }
 
-/** Only the manager's validated, session-matched shutdown report can supply log details. */
-class UserRaycastOAuthCleanupError extends Error {
-  readonly logDetail: string
-  declare readonly cleanupCounts?: UserRaycastOAuthCleanupCounts
+// Keep private file details off serialized errors. Only an owned shutdown can populate this map.
+const cleanupLogDetails = new WeakMap<Error, string>()
 
-  constructor(report?: UserRaycastOAuthCleanupDiagnostic) {
-    const reasons = report ? [...new Set(report.reasons)].sort() : ['unknown']
-    const counts = report?.counts
-    super('Linear OAuth cleanup could not be confirmed; revoke access in Linear settings', { cause: reasons })
-    if (counts) this.cleanupCounts = { ...counts }
-    const codes = reasons.slice(0, 8).join(',') + (reasons.length > 8 ? ',…' : '')
-    const totals = counts ? ` attempted=${counts.attempted} confirmed=${counts.confirmed} failed=${counts.failed}` : ''
-    const pair = report?.pair ? ` refresh=${report.pair.refresh} access=${report.pair.access}` : ''
-    this.logDetail = ` [reasons=${codes}${totals}${pair}]`
-  }
+function oauthCleanupError(report?: UserRaycastOAuthCleanupDiagnostic): Error {
+  const reasons = report ? [...new Set(report.reasons)].sort() : ['unknown']
+  const counts = report?.counts
+  const error = new Error('Linear OAuth cleanup could not be confirmed; revoke access in Linear settings', { cause: reasons })
+  if (counts) Object.assign(error, { cleanupCounts: { ...counts } })
+  const codes = reasons.slice(0, 8).join(',') + (reasons.length > 8 ? ',…' : '')
+  const totals = counts ? ` attempted=${counts.attempted} confirmed=${counts.confirmed} failed=${counts.failed}` : ''
+  const pair = report?.pair ? ` refresh=${report.pair.refresh} access=${report.pair.access}` : ''
+  cleanupLogDetails.set(error, ` [reasons=${codes}${totals}${pair}]`)
+  return error
 }
 
 export function userRaycastOAuthCleanupLogDetail(error: Error): string {
-  return error instanceof UserRaycastOAuthCleanupError ? error.logDetail : ''
+  return cleanupLogDetails.get(error) ?? ''
 }
 
 /** The approved code has account authority; this child protects the renderer and owns teardown, not a sandbox. */
@@ -964,7 +962,7 @@ export class UserRaycastManager {
       session.child.stdout.resume(); session.child.stderr.resume()
       const cleanup = await Promise.allSettled([session.oauth?.close(), stopOwnedChild(session.child, session.candidate.extensionId === 'linear' ? 2000 : 250, true), session.hud?.close(), session.alerts?.close()])
       if (session.candidate.extensionId === 'linear' && session.child.exitCode !== 0) {
-        this.options.onError?.(session.owner, new UserRaycastOAuthCleanupError(session.cleanupReport))
+        this.options.onError?.(session.owner, oauthCleanupError(session.cleanupReport))
       }
       const errors = cleanup.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)
       if (errors.length === 1) throw errors[0]

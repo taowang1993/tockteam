@@ -169,8 +169,10 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
       };`)
     const install = new UserRaycastInstall(join(root, `installed-${scenario}`))
     const messages: any[] = [], errors: string[] = [], causes: unknown[] = [], counts: unknown[] = []
+    const serialized: string[] = []
     const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onMessage: (_owner, message) => messages.push(message), onError: (owner, error) => {
       errors.push(error.message); causes.push(error.cause); counts.push('cleanupCounts' in error ? error.cleanupCounts : undefined)
+      serialized.push(JSON.stringify(error))
       desktop.onError(owner, error)
     } })
     let receipt: CapturedChildRetirement | undefined
@@ -193,6 +195,7 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
       assert.deepEqual(causes, [[expected]], 'safe reason codes reach the parent observer without changing the warning')
       const expectedCounts = expected === 'unknown' || scenario === 'legacy-frame' ? undefined : { attempted: pair ? 2 : 1, confirmed: pair && scenario !== 'all-unauthorized' ? 1 : 0, failed: scenario === 'all-unauthorized' ? 2 : 1 }
       assert.deepEqual(counts, [expectedCounts], 'only complete, valid owned-shutdown counts reach the Host observer')
+      assert.deepEqual(serialized, [JSON.stringify({ cleanupCounts: expectedCounts })], 'log-only details must not travel with serialized errors')
       assert.equal(desktop.tail.length, receipts.length)
       assert.equal(desktop.file.length, receipts.length)
       const warning = desktop.tail.at(-1)
