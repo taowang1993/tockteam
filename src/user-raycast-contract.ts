@@ -69,6 +69,7 @@ export function isUserRaycastFieldValue(kind: unknown, value: unknown): value is
     && new TextEncoder().encode(JSON.stringify(value)).byteLength <= 16384
   return kind === 'checkbox' ? typeof value === 'boolean' : ['text', 'password', 'textarea', 'dropdown'].includes(kind as string) && typeof value === 'string' && value.length <= 16384
 }
+export const USER_RAYCAST_LINEAR_REVOKE_MS = 1500
 export type UserRaycastOAuthCleanupReason = 'transport' | 'timeout' | 'unknown' | `http-${number}`
 export type UserRaycastOAuthCleanupCounts = Readonly<{ attempted: number; confirmed: number; failed: number }>
 export type UserRaycastOAuthCleanupPair = Readonly<Record<'refresh' | 'access', UserRaycastOAuthCleanupReason | 'confirmed'>>

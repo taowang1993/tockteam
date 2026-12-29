@@ -82,18 +82,20 @@ test('first-party OAuth cleanup stays honest under mocked provider failures', as
   symlinkSync(join(root, descriptor.artifactRoot, 'runtime/node_modules'), join(root, 'node_modules'))
   await buildUserRaycast(root)
   process.env.TOCKTEAM_USER_RAYCAST_ID = 'linear'
-  for (const scenario of ['success', 'http', 'unauthorized', 'unconfirmed-success', 'redirect', 'unknown-status', 'transport', 'sync-transport', 'timeout', 'ordered-pair', 'slow-refresh', 'stalled-refresh', 'mixed-revocation', 'mixed-unauthorized', 'all-unauthorized', 'repeated-failure', 'concurrent-failure', 'all-clients', 'invalid-shared-cause', 'lifetime-counts', 'bounded-counts'] as const) {
+  for (const scenario of ['success', 'slow-pair', 'http', 'unauthorized', 'unconfirmed-success', 'redirect', 'unknown-status', 'transport', 'sync-transport', 'timeout', 'ordered-pair', 'slow-refresh', 'stalled-refresh', 'mixed-revocation', 'mixed-unauthorized', 'all-unauthorized', 'repeated-failure', 'concurrent-failure', 'all-clients', 'invalid-shared-cause', 'lifetime-counts', 'bounded-counts'] as const) {
     await t.test(scenario, async () => {
       globalThis.fetch = async () => { throw new Error('Network prohibited by test') }
       // Each module instance owns only this scenario's fake clients.
       const { OAuth, revokeUserRaycastOAuthTokens } = await import(`${pathToFileURL(join(root, 'api.mjs')).href}?${scenario}`) as Api
       const create = () => new OAuth.PKCEClient({ providerId: 'linear', redirectMethod: OAuth.RedirectMethod.Web })
       const client = create()
-      if (scenario === 'success') {
+      if (scenario === 'success' || scenario === 'slow-pair') {
         const requests: RequestInit[] = [], access = 'fake-access+/=', refresh = 'fake-refresh&='
         globalThis.fetch = async (input, init) => {
           assert.equal(String(input), 'https://api.linear.app/oauth/revoke')
           requests.push(init!)
+          // Both replies are timely individually, but their combined delay exceeds the old shared deadline.
+          if (scenario === 'slow-pair' && requests.length <= 2) await delay(900, undefined, { signal: init?.signal ?? undefined })
           return new Response(null, { status: 200 })
         }
         await client.setTokens({ access_token: access, refresh_token: refresh })

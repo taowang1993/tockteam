@@ -117,6 +117,8 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
   const pairs = new Map([
     ['mixed-unauthorized', { refresh: 401, access: 200, detail: ' refresh=http-401 access=confirmed' }],
     ['access-unauthorized', { refresh: 200, access: 401, detail: ' refresh=confirmed access=http-401' }],
+    ['slow-access-unauthorized', { refresh: 200, access: 401, detail: ' refresh=confirmed access=http-401' }],
+    ['stalled-pair', { refresh: null, access: null, detail: ' refresh=timeout access=timeout' }],
     ['all-unauthorized', { refresh: 401, access: 401, detail: ' refresh=http-401 access=http-401' }],
   ])
   for (const scenario of ['http', 'unauthorized', ...pairs.keys(), 'unconfirmed-success', 'transport', 'timeout', 'fragmented', 'extra-field', 'invalid-pair', 'inconsistent-counts', 'legacy-frame', 'stale-session', 'no-frame', 'early-frame', 'interrupted']) {
@@ -129,11 +131,13 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
       global.fetch = async (url, options) => {
         if (url !== 'https://api.linear.app/oauth/revoke') throw Error('Network prohibited');
         const scenario = ${JSON.stringify(scenario)};
+        if (scenario === 'timeout' || scenario === 'stalled-pair') return new Promise((_resolve, reject) => options.signal.addEventListener('abort', () => reject(options.signal.reason), { once: true }));
+        // Exercise the real parent's termination deadline as well as the child's two request timers.
+        if (scenario === 'slow-access-unauthorized') await require('node:timers/promises').setTimeout(1150, undefined, { signal: options.signal });
         if (${!!pair}) return { status: new URLSearchParams(String(options.body)).get('token') === 'fake-runtime-refresh' ? ${pair?.refresh} : ${pair?.access} };
         if (scenario === 'unauthorized') return { ok: false, status: 401 };
         if (scenario === 'unconfirmed-success') return { ok: true, status: 202 };
         if (scenario === 'transport') throw Error('provider error includes fake-runtime-token');
-        if (scenario === 'timeout') return new Promise((_resolve, reject) => options.signal.addEventListener('abort', () => reject(options.signal.reason), { once: true }));
         return { ok: false, status: 503 };
       };
       // A synthetic SDK consumer corrupts/splits the private wire, not the Host parser.
@@ -191,9 +195,13 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
       assert.deepEqual(errors, [])
       await manager.close(); await manager.close()
       assert.deepEqual(errors, ['Linear OAuth cleanup could not be confirmed; revoke access in Linear settings'])
-      const expected = scenario === 'http' || scenario === 'fragmented' || scenario === 'legacy-frame' ? 'http-503' : scenario === 'unauthorized' || pair ? 'http-401' : scenario === 'unconfirmed-success' ? 'http-202' : scenario === 'transport' || scenario === 'timeout' ? scenario : 'unknown'
+      const expected = scenario === 'http' || scenario === 'fragmented' || scenario === 'legacy-frame' ? 'http-503'
+        : scenario === 'timeout' || scenario === 'stalled-pair' ? 'timeout'
+          : scenario === 'unauthorized' || pair ? 'http-401' : scenario === 'unconfirmed-success' ? 'http-202' : scenario === 'transport' ? scenario : 'unknown'
       assert.deepEqual(causes, [[expected]], 'safe reason codes reach the parent observer without changing the warning')
-      const expectedCounts = expected === 'unknown' || scenario === 'legacy-frame' ? undefined : { attempted: pair ? 2 : 1, confirmed: pair && scenario !== 'all-unauthorized' ? 1 : 0, failed: scenario === 'all-unauthorized' ? 2 : 1 }
+      const attempted = pair ? 2 : 1
+      const confirmed = Number(pair?.refresh === 200) + Number(pair?.access === 200)
+      const expectedCounts = expected === 'unknown' || scenario === 'legacy-frame' ? undefined : { attempted, confirmed, failed: attempted - confirmed }
       assert.deepEqual(counts, [expectedCounts], 'only complete, valid owned-shutdown counts reach the Host observer')
       assert.deepEqual(serialized, [JSON.stringify({ cleanupCounts: expectedCounts })], 'log-only details must not travel with serialized errors')
       assert.equal(desktop.tail.length, receipts.length)

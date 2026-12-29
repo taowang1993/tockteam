@@ -43,7 +43,7 @@ import { getTrustedRaycastRuntimeDescriptor } from './trusted-raycast-descriptor
 import { createTrustedRaycastLineReader, inspectTrustedRaycastProjection } from './trusted-raycast-contract.ts'
 import { snapshotUserRaycastClipboardWrite, snapshotUserRaycastClipboardPaste, type UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 import type { UserRaycastCandidate, UserRaycastInstall } from './user-raycast-install.ts'
-import { userRaycastSubmenuRequestSequence, type UserRaycastSubmenuEvent, type UserRaycastFieldEvent, type UserRaycastSelectionEvent } from './user-raycast-contract.ts'
+import { USER_RAYCAST_LINEAR_REVOKE_MS, userRaycastSubmenuRequestSequence, type UserRaycastSubmenuEvent, type UserRaycastFieldEvent, type UserRaycastSelectionEvent } from './user-raycast-contract.ts'
 import { createUserRaycastOAuthCredentialSession, type UserRaycastOAuthCredentialStore } from './user-raycast-oauth-credential-session.ts'
 
 export type UserRaycastOwner = Readonly<{ webContentsId: number }>
@@ -960,8 +960,14 @@ export class UserRaycastManager {
     if (!session.settled) { session.settled = true; session.reject(new Error('Extension was closed before readiness')) }
     this.stopping = (async () => {
       session.child.stdout.resume(); session.child.stderr.resume()
-      const cleanup = await Promise.allSettled([session.oauth?.close(), stopOwnedChild(session.child, session.candidate.extensionId === 'linear' ? 2000 : 250, true), session.hud?.close(), session.alerts?.close()])
-      if (session.candidate.extensionId === 'linear' && session.child.exitCode !== 0) {
+      // Allow two sequential revocations and 500 ms to flush the diagnostic and exit.
+      const linear = session.candidate.extensionId === 'linear'
+      const graceMs = linear ? 2 * USER_RAYCAST_LINEAR_REVOKE_MS + 500 : 250
+      const cleanup = await Promise.allSettled([
+        session.oauth?.close(), stopOwnedChild(session.child, graceMs, true, { allowExtendedGrace: linear }),
+        session.hud?.close(), session.alerts?.close(),
+      ])
+      if (linear && session.child.exitCode !== 0) {
         this.options.onError?.(session.owner, oauthCleanupError(session.cleanupReport))
       }
       const errors = cleanup.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)

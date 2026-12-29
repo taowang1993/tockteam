@@ -233,7 +233,7 @@ async function confirmGroupExit(groupPid, members, killRecipients) {
 }
 
 /** Retire actual handles and observed descendants; uncertainty keeps the caller's custody fence. */
-export function stopOwnedChild(child, graceMs = 500, group = false) {
+export function stopOwnedChild(child, graceMs = 500, group = false, options) {
   let state = children.get(child)
   if (!state) {
     // Root-only legacy workers have their own close observer. Group callers must register at spawn.
@@ -241,7 +241,9 @@ export function stopOwnedChild(child, graceMs = 500, group = false) {
     trackOwnedChild(child); state = children.get(child)
   }
   if (state.stopped && (!group || state.groupStopped)) return Promise.resolve()
-  if (state.stopping) return group && !state.stoppingGroup ? state.stopping.then(() => stopOwnedChild(child, graceMs, group)) : state.stopping
+  if (state.stopping) return group && !state.stoppingGroup ? state.stopping.then(() => stopOwnedChild(child, graceMs, group, options)) : state.stopping
+  // Preserve the two-second cap for ordinary callers, even when they pass a larger value.
+  const maxGraceMs = options?.allowExtendedGrace === true ? 3500 : 2000
   const owned = state
   const stopping = (async () => {
     if (group && owned.detached && child.pid === undefined) {
@@ -267,7 +269,7 @@ export function stopOwnedChild(child, graceMs = 500, group = false) {
     // Even a failed census must not prevent stopping the actual registered root.
     rootSignal('SIGTERM')
     if (registeredGroup) { const after = await observe(); if (after) memberSignal(after, 'SIGTERM') }
-    await waitClosed(owned, Math.max(0, Math.min(2000, graceMs)))
+    await waitClosed(owned, Math.max(0, Math.min(maxGraceMs, graceMs)))
     rootSignal('SIGKILL')
     if (registeredGroup) { const after = await observe(); if (after) memberSignal(after, 'SIGKILL', killRecipients) }
     if (!await waitClosed(owned, 2000)) errors.push(Error('Trusted command did not close'))

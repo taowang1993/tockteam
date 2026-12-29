@@ -1,5 +1,5 @@
 import { createUserRaycastPkceRequest, authorizeUserRaycastPkceRequest, snapshotUserRaycastPkceParameters, snapshotUserRaycastPkceRegistration, type UserRaycastPkceParameters, type UserRaycastPkceRequest } from './user-raycast-oauth.ts'
-import { isUserRaycastAuthUrl, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastOAuthCleanupPair, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
+import { USER_RAYCAST_LINEAR_REVOKE_MS, isUserRaycastAuthUrl, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastOAuthCleanupPair, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 import { isUserRaycastOAuthProviderId, snapshotUserRaycastOAuthCredentialResult, type UserRaycastOAuthCredentialProvider, type UserRaycastOAuthCredentialRequest, type UserRaycastOAuthRegistrationProvider, type UserRaycastOAuthAuthorizationProvider } from './user-raycast-oauth-credential-contract.ts'
 import { snapshotUserRaycastOAuthTokens, userRaycastOAuthTokenSet, type UserRaycastOAuthTokenValues, type UserRaycastOAuthTokenOptions, type UserRaycastOAuthTokenResponse } from './user-raycast-oauth-tokens.ts'
 
@@ -195,7 +195,8 @@ export function createUserRaycastOAuthClients(host: Readonly<{
       this.tokens = null
       if (!tokens) return
       const values = [...new Set([tokens.refreshToken, tokens.accessToken].filter((value): value is string => !!value))]
-      const revoke = async (token: string, signal: AbortSignal): Promise<UserRaycastOAuthCleanupReason | undefined> => {
+      const revoke = async (token: string): Promise<UserRaycastOAuthCleanupReason | undefined> => {
+        const signal = AbortSignal.timeout(USER_RAYCAST_LINEAR_REVOKE_MS)
         try {
           const body = new URLSearchParams({ token })
           // A shared value is revoked once, without guessing which credential it represents.
@@ -213,15 +214,10 @@ export function createUserRaycastOAuthClients(host: Readonly<{
         } catch { return signal.aborted ? 'timeout' : 'transport' }
       }
       this.cleanup = Promise.resolve().then(async () => {
-        // A provider can invalidate the whole grant on the first revoke. Give the
-        // renewable credential priority, reserving 300 ms for access if it stalls.
-        // Fast refreshes leave the entire remaining budget for the access request.
-        const deadline = AbortSignal.timeout(1500)
+        // Revoke refresh first in case it invalidates the grant. A slow first reply
+        // must not consume the second request's time to reach the provider.
         const results: (UserRaycastOAuthCleanupReason | undefined)[] = []
-        for (const token of values) {
-          const signal = values.length === 2 && token === tokens.refreshToken ? AbortSignal.timeout(1200) : deadline
-          results.push(await revoke(token, signal))
-        }
+        for (const token of values) results.push(await revoke(token))
         const reasons = results.filter((reason): reason is UserRaycastOAuthCleanupReason => reason !== undefined)
         const cleanupCounts = { attempted: results.length, confirmed: results.length - reasons.length, failed: reasons.length }
         for (const key of ['attempted', 'confirmed', 'failed'] as const) oauthCleanupCounts[key] += cleanupCounts[key]
