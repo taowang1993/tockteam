@@ -140,7 +140,7 @@ In a separate offline test, the [verification fixture](../../../tests/fixtures/l
 
 Separate access token revocation remains unconfirmed. [RFC 7009 §2.1](https://www.rfc-editor.org/rfc/rfc7009.html#section-2.1) allows refresh token revocation to invalidate related access tokens. That could explain the 401. None of the three signed Desktop runs repeated a read after sign-out, so the result for this grant remains unknown. The [earlier live search](views.md#live-search-issues) verified loss of access on a different package.
 
-The four commands that change Linear data and the background menu remain outside this read-only package. No permission was widened. Both installation evidence checks rejected the 27 saved records because the runtime changed after `160648e0`. The new source still needs fresh macOS, Windows and Linux results. Release remains on hold.
+The four commands that change Linear data and the background menu remain outside this read-only package. No permission was widened. The two earlier installation checks rejected the records from `160648e0` after the runtime changed. [Run #52505581311](https://github.com/taowang1993/tockteam/actions/runs/52505581311) refreshed [all 27 checks](../../../scripts/ueli/installed-evidence-catalog.json) at `1707bb52` across macOS, Windows and Linux. These checks cover installation and rollback. They do not verify Linear sign-out. Release remains on hold.
 
 ## Verification Commands
 
