@@ -6,7 +6,8 @@ import { test, type TestContext } from 'node:test'
 // @ts-expect-error First-party private-runtime builder.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
-import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { observeFormActions } from './fixtures/user-raycast-form-actions.ts'
+import { UserRaycastManager } from '../src/user-raycast-manager.ts'
 import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 
 const owner = { webContentsId: 17 }
@@ -23,11 +24,11 @@ async function fixture(t: TestContext, command: string) {
   writeFileSync(join(source, 'edit.js'), command)
   const install = new UserRaycastInstall(join(root, 'installed'))
   const children = observeSpawnedChildren(t), retirements: CapturedChildRetirement[] = []
-  const messages: UserRaycastMessage[] = [], errors: string[] = []
+  const { messages, errors, handlers, act: sendAction } = observeFormActions(t.signal)
   let started = 0
   let copyCalls = 0
   const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact,
-    onMessage: (_owner, message) => messages.push(message), onError: (_owner, error) => errors.push(error.message),
+    ...handlers,
     copyText: () => { copyCalls++; return Promise.resolve() },
   })
   t.after(async () => {
@@ -58,11 +59,8 @@ async function fixture(t: TestContext, command: string) {
   const edit = (node: any, value: unknown, kind = 'fieldChanged') => manager.send(owner, { sessionId: latest().sessionId, revision: latest().revision, eventId: node.props.fieldEventId, requestId: `request-${++requestSequence}`, kind, value } as any)
   const act = async (title = 'Submit Form') => {
     const action = nodes('raycast-action').find(node => node.props.title === title); assert.ok(action)
-    const before = messages.length
-    manager.send(owner, { sessionId: latest().sessionId, revision: latest().revision, eventId: action.props.actionEventId, kind: 'action' })
-    const deadline = Date.now() + 2500
-    while (!messages.slice(before).some(message => message.type === 'outcome') && !errors.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10))
-    assert.equal(messages.slice(before).find(message => message.type === 'outcome')?.succeeded, true, errors.join('\n'))
+    const outcome = await sendAction(manager, owner, latest(), action.props.actionEventId)
+    assert.equal(outcome.succeeded, true, outcome.message)
   }
   const submit = async () => { await act(); return JSON.parse(nodes('raycast-list-item')[0].props.title) }
   return { manager, messages, errors, copyCalls: () => copyCalls, latest, nodes, field, edit, act, submit, open }

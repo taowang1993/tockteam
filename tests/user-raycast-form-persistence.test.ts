@@ -7,7 +7,8 @@ import { test, type TestContext } from 'node:test'
 // @ts-expect-error First-party private-runtime builder.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
-import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { observeFormActions } from './fixtures/user-raycast-form-actions.ts'
+import { UserRaycastManager } from '../src/user-raycast-manager.ts'
 import { createUserRaycastCache } from '../src/user-raycast-cache.ts'
 import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
 import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
@@ -19,9 +20,9 @@ async function fixture(t: TestContext) {
  const rootIdentity=lstatSync(root)
  t.diagnostic(`Owned form fixture root: ${root} dev=${rootIdentity.dev} ino=${rootIdentity.ino}`)
  const children = observeSpawnedChildren(t), retirements: CapturedChildRetirement[] = []
- const messages: UserRaycastMessage[] = [], errors: string[] = []
+ const { messages, errors, handlers, act: sendAction } = observeFormActions(t.signal)
  let started = 0
- const manager=new UserRaycastManager({install,runtime,nodePath:process.execPath,artifact,onMessage:(_owner,message)=>messages.push(message),onError:(_owner,error)=>errors.push(error.message)})
+ const manager=new UserRaycastManager({install,runtime,nodePath:process.execPath,artifact,...handlers})
  t.after(async()=>{
   await manager.close()
   assert.equal(retirements.length, started, 'Every launched child needs an original retirement receipt')
@@ -52,7 +53,10 @@ async function fixture(t: TestContext) {
  const nodes=(type:string):any[]=>{const found:any[]=[];const walk=(node:any):void=>{if(!node||typeof node==='string')return;if(node.type===type)found.push(node);for(const child of node.children??[])walk(child)};walk(latest().root);return found}
  const field=(id:string,index=0)=>{const node=nodes('raycast-text-field').filter(n=>n.props.id===id)[index];assert.ok(node,`Missing field ${id}`);return node}
  const edit=(id:string,value:unknown,index=0)=>manager.send(owner,{sessionId:latest().sessionId,revision:latest().revision,eventId:field(id,index).props.fieldEventId,requestId:`store-${++requestSequence}`,kind:'fieldChanged',value} as any)
- const act=async(title='Submit Form')=>{const action=nodes('raycast-action').find(n=>n.props.title===title);assert.ok(action);const before=messages.length;manager.send(owner,{sessionId:latest().sessionId,revision:latest().revision,eventId:action.props.actionEventId,kind:'action'});const deadline=Date.now()+3000;while(!messages.slice(before).some(m=>m.type==='outcome')&&!errors.length&&Date.now()<deadline)await new Promise(r=>setTimeout(r,10));const outcome=messages.slice(before).find(m=>m.type==='outcome');assert.ok(outcome,JSON.stringify({errors,messages}));return outcome}
+ const act=async(title='Submit Form')=>{
+  const action=nodes('raycast-action').find(n=>n.props.title===title);assert.ok(action)
+  return sendAction(manager,owner,latest(),action.props.actionEventId)
+ }
  const cache=(name:string,command='edit')=>{const selected=install.status();assert.ok(selected.installed&&selected.enabled);return createUserRaycastCache(install.cacheLocators(name,selected.digest),createUserRaycastStorage(install.statePath(name)).legacyCache)(`form:${command}`)}
  const payloads=(name:string)=>{const directory=cache(name).storageDirectory;return Object.fromEntries(readdirSync(directory).sort().map(file=>[file,readFileSync(join(directory,file))]))}
  return{root,install,manager,messages,errors,select,open,latest,nodes,field,edit,act,cache,payloads}
