@@ -224,7 +224,8 @@ class UserRaycastOAuthCleanupError extends Error {
     if (counts) this.cleanupCounts = { ...counts }
     const codes = reasons.slice(0, 8).join(',') + (reasons.length > 8 ? ',…' : '')
     const totals = counts ? ` attempted=${counts.attempted} confirmed=${counts.confirmed} failed=${counts.failed}` : ''
-    this.logDetail = ` [reasons=${codes}${totals}]`
+    const pair = report?.pair ? ` refresh=${report.pair.refresh} access=${report.pair.access}` : ''
+    this.logDetail = ` [reasons=${codes}${totals}${pair}]`
   }
 }
 

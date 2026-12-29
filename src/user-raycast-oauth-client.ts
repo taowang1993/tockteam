@@ -1,5 +1,5 @@
 import { createUserRaycastPkceRequest, authorizeUserRaycastPkceRequest, snapshotUserRaycastPkceParameters, snapshotUserRaycastPkceRegistration, type UserRaycastPkceParameters, type UserRaycastPkceRequest } from './user-raycast-oauth.ts'
-import { isUserRaycastAuthUrl, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
+import { isUserRaycastAuthUrl, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastOAuthCleanupPair, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 import { isUserRaycastOAuthProviderId, snapshotUserRaycastOAuthCredentialResult, type UserRaycastOAuthCredentialProvider, type UserRaycastOAuthCredentialRequest, type UserRaycastOAuthRegistrationProvider, type UserRaycastOAuthAuthorizationProvider } from './user-raycast-oauth-credential-contract.ts'
 import { snapshotUserRaycastOAuthTokens, userRaycastOAuthTokenSet, type UserRaycastOAuthTokenValues, type UserRaycastOAuthTokenOptions, type UserRaycastOAuthTokenResponse } from './user-raycast-oauth-tokens.ts'
 
@@ -119,6 +119,7 @@ export function createUserRaycastOAuthClients(host: Readonly<{
   const linearPkceClients = new Set<Pick<LinearPkceClient, 'removeTokens'>>()
   // Count settled first-party requests across this child's lifetime, never repeated cleanup callers.
   const oauthCleanupCounts = { attempted: 0, confirmed: 0, failed: 0 }
+  let oauthCleanupPair: UserRaycastOAuthCleanupPair | undefined
   async function revokeUserRaycastOAuthTokens(): Promise<void> {
     await cancelUserRaycastOAuthAuthorizations()
     const results = await Promise.allSettled([...linearPkceClients].map(async client => client.removeTokens()))
@@ -129,7 +130,10 @@ export function createUserRaycastOAuthClients(host: Readonly<{
         && 'cleanupCounts' in result.reason && isUserRaycastOAuthCleanupCounts(result.reason.cleanupCounts) && result.reason.cleanupCounts.failed >= result.reason.cause.length)
       // Omit incomplete or over-bound totals rather than clamp them or imply zero failures.
       const counts = complete && isUserRaycastOAuthCleanupCounts(oauthCleanupCounts) && oauthCleanupCounts.failed > 0 ? { ...oauthCleanupCounts } : undefined
-      throw Object.assign(new Error('Linear OAuth token revocation could not be confirmed', { cause: [...new Set(reasons)].sort() }), counts ? { cleanupCounts: counts } : {})
+      throw Object.assign(new Error('Linear OAuth token revocation could not be confirmed', { cause: [...new Set(reasons)].sort() }), {
+        ...(counts ? { cleanupCounts: counts } : {}),
+        ...(counts && oauthCleanupPair ? { cleanupPair: oauthCleanupPair } : {}),
+      })
     }
   }
   class LinearPkceClient {
@@ -213,7 +217,7 @@ export function createUserRaycastOAuthClients(host: Readonly<{
         // renewable credential priority, reserving 300 ms for access if it stalls.
         // Fast refreshes leave the entire remaining budget for the access request.
         const deadline = AbortSignal.timeout(1500)
-        const results = []
+        const results: (UserRaycastOAuthCleanupReason | undefined)[] = []
         for (const token of values) {
           const signal = values.length === 2 && token === tokens.refreshToken ? AbortSignal.timeout(1200) : deadline
           results.push(await revoke(token, signal))
@@ -221,6 +225,10 @@ export function createUserRaycastOAuthClients(host: Readonly<{
         const reasons = results.filter((reason): reason is UserRaycastOAuthCleanupReason => reason !== undefined)
         const cleanupCounts = { attempted: results.length, confirmed: results.length - reasons.length, failed: reasons.length }
         for (const key of ['attempted', 'confirmed', 'failed'] as const) oauthCleanupCounts[key] += cleanupCounts[key]
+        // Only a single distinct refresh/access pair can explain the entire lifetime total.
+        // Two separate single-token cleanups must never be labelled as a pair.
+        oauthCleanupPair = results.length === 2 && oauthCleanupCounts.attempted === 2 && reasons.length > 0
+          ? Object.freeze<UserRaycastOAuthCleanupPair>({ refresh: results[0] ?? 'confirmed', access: results[1] ?? 'confirmed' }) : undefined
         if (reasons.length) throw Object.assign(new Error('Linear OAuth token revocation could not be confirmed', { cause: [...new Set(reasons)].sort() }), { cleanupCounts })
       })
       return this.cleanup

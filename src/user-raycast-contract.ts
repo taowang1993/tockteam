@@ -71,7 +71,11 @@ export function isUserRaycastFieldValue(kind: unknown, value: unknown): value is
 }
 export type UserRaycastOAuthCleanupReason = 'transport' | 'timeout' | 'unknown' | `http-${number}`
 export type UserRaycastOAuthCleanupCounts = Readonly<{ attempted: number; confirmed: number; failed: number }>
-export type UserRaycastOAuthCleanupDiagnostic = Readonly<{ type: 'oauth-cleanup'; extensionId: 'linear'; sessionId: string; reasons: readonly UserRaycastOAuthCleanupReason[]; counts?: UserRaycastOAuthCleanupCounts }>
+export type UserRaycastOAuthCleanupPair = Readonly<Record<'refresh' | 'access', UserRaycastOAuthCleanupReason | 'confirmed'>>
+export type UserRaycastOAuthCleanupDiagnostic = Readonly<{
+  type: 'oauth-cleanup'; extensionId: 'linear'; sessionId: string; reasons: readonly UserRaycastOAuthCleanupReason[]
+  counts?: UserRaycastOAuthCleanupCounts; pair?: UserRaycastOAuthCleanupPair
+}>
 const record = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value)
 const digest = (value: unknown): value is string => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value)
 const identity = (value: unknown): boolean => typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/.test(value)
@@ -203,10 +207,19 @@ export function isUserRaycastOAuthCleanupCounts(value: unknown): value is UserRa
   return typeof attempted === 'number' && typeof confirmed === 'number' && typeof failed === 'number'
     && [attempted, confirmed, failed].every(count => Number.isSafeInteger(count) && count >= 0 && count <= 512) && attempted === confirmed + failed
 }
+export function isUserRaycastOAuthCleanupPair(value: unknown, counts: unknown, reasons: readonly string[]): value is UserRaycastOAuthCleanupPair {
+  if (!record(value) || !exact(value, ['refresh', 'access']) || !isUserRaycastOAuthCleanupCounts(counts) || counts.attempted !== 2) return false
+  const failures = [value.refresh, value.access].filter(result => result !== 'confirmed')
+  if (!isUserRaycastOAuthCleanupReasons(failures) || failures.length !== counts.failed) return false
+  const codes = new Set<string>(failures)
+  return codes.size === reasons.length && reasons.every(reason => codes.delete(reason))
+}
 export function isUserRaycastOAuthCleanupDiagnostic(value: unknown): value is UserRaycastOAuthCleanupDiagnostic {
-  return record(value) && exact(value, ['type', 'extensionId', 'sessionId', 'reasons', ...(Object.hasOwn(value, 'counts') ? ['counts'] : [])]) && value.type === 'oauth-cleanup' && value.extensionId === 'linear'
+  return record(value) && exact(value, ['type', 'extensionId', 'sessionId', 'reasons', ...['counts', 'pair'].filter(key => Object.hasOwn(value, key))])
+    && value.type === 'oauth-cleanup' && value.extensionId === 'linear'
     && typeof value.sessionId === 'string' && value.sessionId.length <= 128 && isUserRaycastOAuthCleanupReasons(value.reasons)
     && (!Object.hasOwn(value, 'counts') || isUserRaycastOAuthCleanupCounts(value.counts) && value.counts.failed >= value.reasons.length)
+    && (!Object.hasOwn(value, 'pair') || isUserRaycastOAuthCleanupPair(value.pair, value.counts, value.reasons))
 }
 export function isUserRaycastCandidate(value: unknown): value is UserRaycastCandidate {
   return record(value) && exact(value, ['command', 'digest', 'extensionId', 'title', ...(['mode', 'version', 'license', 'source'] as const).filter(key => Object.hasOwn(value, key))])

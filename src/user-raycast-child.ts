@@ -38,7 +38,7 @@ import { userRaycastSystemIconPath } from './user-raycast-system-icon-contract.t
 import { resolveUserRaycastAlertArtwork } from './user-raycast-alert-artwork.ts'
 import { snapshotUserRaycastClipboardWrite, snapshotUserRaycastClipboardPaste, type UserRaycastClipboardWrite } from './user-raycast-clipboard-write.ts'
 import { appendTrustedRaycastChild, insertTrustedRaycastChild } from './trusted-raycast-projection.ts'
-import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, userRaycastSubmenuRequestSequence, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
+import { USER_RAYCAST_FRAME_BYTES, USER_RAYCAST_PROJECTION_NODE_LIMIT, USER_RAYCAST_PROJECTION_TEXT_BYTES, snapshotUserRaycastCommandMetadata, type UserRaycastCommandMetadata, userRaycastSubmenuRequestSequence, isUserRaycastApplication, isUserRaycastApplicationOpenTarget, type UserRaycastApplication, isUserRaycastTrashPaths, isUserRaycastFilePath, isUserRaycastWebUrl, isUserRaycastEvent, isUserRaycastFieldValue, isUserRaycastSelectionId, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupPair, isUserRaycastOAuthCleanupReasons, type UserRaycastFieldValue } from './user-raycast-contract.ts'
 
 type Node = { type: string; props: Record<string, unknown>; children: Array<Node | string>; selectionId?: string; actionId?: string; submenuId?: string; formIdentity?: FormHostIdentity }
 const markdownLinkNodes = new WeakSet<Node>()
@@ -681,8 +681,10 @@ if (extensionId === 'linear') process.once('SIGTERM', () => {
     const reasons = error instanceof Error && isUserRaycastOAuthCleanupReasons(error.cause) ? [...error.cause] : ['unknown']
     const counts = error instanceof Error && isUserRaycastOAuthCleanupReasons(error.cause) && 'cleanupCounts' in error && isUserRaycastOAuthCleanupCounts(error.cleanupCounts)
       && error.cleanupCounts.failed >= reasons.length ? { ...error.cleanupCounts } : undefined
+    const outcomes = error instanceof Error && 'cleanupPair' in error ? error.cleanupPair : undefined
+    const pair = isUserRaycastOAuthCleanupPair(outcomes, counts, reasons) ? { refresh: outcomes.refresh, access: outcomes.access } : undefined
     // Flush only allowlisted codes and counts on the private diagnostic pipe before exiting.
-    process.stderr.write(`${JSON.stringify({ type: 'oauth-cleanup', extensionId, sessionId, reasons, ...(counts ? { counts } : {}) })}\n`, () => process.exit(1))
+    process.stderr.write(`${JSON.stringify({ type: 'oauth-cleanup', extensionId, sessionId, reasons, counts, pair })}\n`, () => process.exit(1))
   })
 })
 const hostConfig: any = {

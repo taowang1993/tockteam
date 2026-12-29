@@ -39,6 +39,30 @@ test('cleanup details admit only bounded coarse codes and counts, never a render
   }
 })
 
+test('only a complete pair consistent with both the counts and reasons identifies the two requests', () => {
+  const diagnostic = {
+    type: 'oauth-cleanup', extensionId: 'linear', sessionId: 'fixture-session',
+    reasons: ['http-401'], counts: { attempted: 2, confirmed: 1, failed: 1 },
+    pair: { refresh: 'confirmed', access: 'http-401' },
+  }
+  assert.equal(isUserRaycastOAuthCleanupDiagnostic(diagnostic), true)
+  assert.equal(isUserRaycastViewMessage({ ...diagnostic, revision: 0 }), false)
+  const both = { ...diagnostic, counts: { attempted: 2, confirmed: 0, failed: 2 }, pair: { refresh: 'http-401', access: 'http-401' } }
+  assert.equal(isUserRaycastOAuthCleanupDiagnostic(both), true)
+  const different = { ...both, reasons: ['http-401', 'timeout'], pair: { refresh: 'timeout', access: 'http-401' } }
+  assert.equal(isUserRaycastOAuthCleanupDiagnostic(different), true)
+  for (const pair of [null, undefined, { access: 'http-401' }, { ...diagnostic.pair, token: 'fake-sensitive-token' },
+    { refresh: 'fake-sensitive-token', access: 'confirmed' }, { refresh: 'confirmed', access: 'http-200' },
+    { refresh: 'confirmed', access: 'timeout' }, { refresh: 'confirmed', access: 'confirmed' }, both.pair]) {
+    assert.equal(isUserRaycastOAuthCleanupDiagnostic({ ...diagnostic, pair }), false)
+  }
+  for (const counts of [undefined, { attempted: 1, confirmed: 0, failed: 1 }, { attempted: 3, confirmed: 2, failed: 1 }]) {
+    assert.equal(isUserRaycastOAuthCleanupDiagnostic({ ...diagnostic, counts }), false)
+  }
+  assert.equal(isUserRaycastOAuthCleanupDiagnostic({ ...different, reasons: ['http-401'] }), false)
+  assert.equal(isUserRaycastOAuthCleanupDiagnostic({ ...different, reasons: ['timeout', 'timeout'] }), false)
+})
+
 type Api = typeof import('../src/trusted-raycast-compat-api.ts')
 const failure = /Linear OAuth token revocation could not be confirmed/
 
@@ -194,7 +218,8 @@ test('first-party OAuth cleanup stays honest under mocked provider failures', as
         const check = { cause: [scenario === 'stalled-refresh' ? 'timeout' : 'http-401'], cleanupCounts: { attempted: 2, confirmed: 1, failed: 1 } }
         const direct = assert.rejects(client.removeTokens(), check)
         assert.equal(await client.getTokens(), null)
-        await Promise.all([direct, assert.rejects(client.removeTokens(), check), assert.rejects(revokeUserRaycastOAuthTokens(), check)])
+        const cleanupPair = scenario === 'stalled-refresh' ? { refresh: 'timeout', access: 'confirmed' } : { refresh: 'confirmed', access: 'http-401' }
+        await Promise.all([direct, assert.rejects(client.removeTokens(), check), assert.rejects(revokeUserRaycastOAuthTokens(), { ...check, cleanupPair })])
         assert.deepEqual(seen, ['refresh_token', 'access_token'])
         assert.equal(overlapped, false, 'an access-token request must not win the race to revoke a shared grant')
       } else if (scenario === 'mixed-revocation' || scenario === 'mixed-unauthorized' || scenario === 'all-unauthorized') {
@@ -208,7 +233,8 @@ test('first-party OAuth cleanup stays honest under mocked provider failures', as
         await client.setTokens({ access_token: tokens[1], refresh_token: tokens[0] })
         const cleanupCounts = { attempted: 2, confirmed: scenario === 'all-unauthorized' ? 0 : 1, failed: scenario === 'all-unauthorized' ? 2 : 1 }
         await assert.rejects(client.removeTokens(), { cause: [`http-${status}`], cleanupCounts })
-        await assert.rejects(revokeUserRaycastOAuthTokens(), { cause: [`http-${status}`], cleanupCounts })
+        const cleanupPair = { refresh: `http-${status}`, access: scenario === 'all-unauthorized' ? 'http-401' : 'confirmed' }
+        await assert.rejects(revokeUserRaycastOAuthTokens(), { cause: [`http-${status}`], cleanupCounts, cleanupPair })
         assert.equal(await client.getTokens(), null)
         assert.deepEqual(seen.sort(), [...tokens].sort(), 'a successful token response must not hide another unconfirmed response')
       } else if (scenario === 'repeated-failure') {
@@ -241,7 +267,11 @@ test('first-party OAuth cleanup stays honest under mocked provider failures', as
         await assert.rejects(client.removeTokens(), { cleanupCounts: { attempted: 1, confirmed: 0, failed: 1 } })
         const check = { cause: ['http-401'], cleanupCounts: { attempted: 2, confirmed: 1, failed: 1 } }
         await assert.rejects(revokeUserRaycastOAuthTokens(), check)
-        await assert.rejects(revokeUserRaycastOAuthTokens(), check)
+        await assert.rejects(revokeUserRaycastOAuthTokens(), error => {
+          assert.ok(error instanceof Error)
+          assert.equal(Object.hasOwn(error, 'cleanupPair'), false, 'two separate single requests do not form a token pair')
+          return failure.test(error.message)
+        })
         assert.equal(requests, 2, 'include earlier confirmed requests without recounting cached outcomes')
       } else if (scenario === 'bounded-counts') {
         let status = 200, requests = 0

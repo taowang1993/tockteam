@@ -114,7 +114,13 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
     t.diagnostic(`Removed owned runtime fixture root: ${basename(root)}`)
   })
   await buildUserRaycast(runtime)
-  for (const scenario of ['http', 'unauthorized', 'mixed-unauthorized', 'all-unauthorized', 'unconfirmed-success', 'transport', 'timeout', 'fragmented', 'extra-field', 'inconsistent-counts', 'legacy-frame', 'stale-session', 'no-frame', 'early-frame', 'interrupted'] as const) {
+  const pairs = new Map([
+    ['mixed-unauthorized', { refresh: 401, access: 200, detail: ' refresh=http-401 access=confirmed' }],
+    ['access-unauthorized', { refresh: 200, access: 401, detail: ' refresh=confirmed access=http-401' }],
+    ['all-unauthorized', { refresh: 401, access: 401, detail: ' refresh=http-401 access=http-401' }],
+  ])
+  for (const scenario of ['http', 'unauthorized', ...pairs.keys(), 'unconfirmed-success', 'transport', 'timeout', 'fragmented', 'extra-field', 'invalid-pair', 'inconsistent-counts', 'legacy-frame', 'stale-session', 'no-frame', 'early-frame', 'interrupted']) {
+    const pair = pairs.get(scenario)
     const folder = join(root, scenario)
     mkdirSync(folder)
     writeFileSync(join(folder, 'package.json'), JSON.stringify({ name: 'linear', title: 'Offline Cleanup Fixture', commands: [{ name: 'search-issues', title: 'Search Issues', mode: 'view' }] }))
@@ -122,7 +128,13 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
       const React = require('react'); const { OAuth, List } = require('@raycast/api');
       global.fetch = async (url, options) => {
         if (url !== 'https://api.linear.app/oauth/revoke') throw Error('Network prohibited');
-        ${scenario === 'mixed-unauthorized' ? "return { status: new URLSearchParams(String(options.body)).get('token') === 'fake-runtime-refresh' ? 401 : 200 };" : scenario === 'unauthorized' || scenario === 'all-unauthorized' ? "return { ok: false, status: 401 };" : scenario === 'unconfirmed-success' ? "return { ok: true, status: 202 };" : scenario === 'transport' ? "throw Error('provider error includes fake-runtime-token');" : scenario === 'timeout' ? "return new Promise((_resolve, reject) => options.signal.addEventListener('abort', () => reject(options.signal.reason), { once: true }));" : "return { ok: false, status: 503 };"}
+        const scenario = ${JSON.stringify(scenario)};
+        if (${!!pair}) return { status: new URLSearchParams(String(options.body)).get('token') === 'fake-runtime-refresh' ? ${pair?.refresh} : ${pair?.access} };
+        if (scenario === 'unauthorized') return { ok: false, status: 401 };
+        if (scenario === 'unconfirmed-success') return { ok: true, status: 202 };
+        if (scenario === 'transport') throw Error('provider error includes fake-runtime-token');
+        if (scenario === 'timeout') return new Promise((_resolve, reject) => options.signal.addEventListener('abort', () => reject(options.signal.reason), { once: true }));
+        return { ok: false, status: 503 };
       };
       // A synthetic SDK consumer corrupts/splits the private wire, not the Host parser.
       if (${JSON.stringify(scenario)} === 'interrupted') process.on('SIGTERM', () => { for (;;) {} });
@@ -132,6 +144,10 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
         if (!String(chunk).startsWith('{"type":"oauth-cleanup"')) return write(chunk, callback);
         const diagnostic = JSON.parse(String(chunk));
         if (${JSON.stringify(scenario)} === 'extra-field') diagnostic.token = 'fake-runtime-token';
+        if (${JSON.stringify(scenario)} === 'invalid-pair') {
+          diagnostic.counts = { attempted: 2, confirmed: 1, failed: 1 };
+          diagnostic.pair = { refresh: 'fake-runtime-refresh', access: 'http-503' };
+        }
         if (${JSON.stringify(scenario)} === 'inconsistent-counts') diagnostic.counts = { attempted: 2, confirmed: 2, failed: 1 };
         if (${JSON.stringify(scenario)} === 'legacy-frame') { write(JSON.stringify(diagnostic) + '\\n'); delete diagnostic.counts; }
         if (${JSON.stringify(scenario)} === 'stale-session') diagnostic.sessionId = 'another-session';
@@ -148,7 +164,7 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
       const client = new OAuth.PKCEClient({ redirectMethod: OAuth.RedirectMethod.Web, providerId: 'linear' });
       exports.default = function Browse() {
         const [ready, setReady] = React.useState(false);
-        React.useEffect(() => { client.setTokens({ access_token: 'fake-runtime-token'${scenario === 'mixed-unauthorized' || scenario === 'all-unauthorized' ? ", refresh_token: 'fake-runtime-refresh'" : ''} }).then(() => setReady(true)); }, []);
+        React.useEffect(() => { client.setTokens({ access_token: 'fake-runtime-token'${pair ? ", refresh_token: 'fake-runtime-refresh'" : ''} }).then(() => setReady(true)); }, []);
         return React.createElement(List, null, React.createElement(List.Item, { title: ready ? 'Cleanup Fixture Ready' : 'Starting' }));
       };`)
     const install = new UserRaycastInstall(join(root, `installed-${scenario}`))
@@ -173,18 +189,18 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
       assert.deepEqual(errors, [])
       await manager.close(); await manager.close()
       assert.deepEqual(errors, ['Linear OAuth cleanup could not be confirmed; revoke access in Linear settings'])
-      const expected = scenario === 'http' || scenario === 'fragmented' || scenario === 'legacy-frame' ? 'http-503' : scenario === 'unauthorized' || scenario === 'mixed-unauthorized' || scenario === 'all-unauthorized' ? 'http-401' : scenario === 'unconfirmed-success' ? 'http-202' : scenario === 'transport' || scenario === 'timeout' ? scenario : 'unknown'
+      const expected = scenario === 'http' || scenario === 'fragmented' || scenario === 'legacy-frame' ? 'http-503' : scenario === 'unauthorized' || pair ? 'http-401' : scenario === 'unconfirmed-success' ? 'http-202' : scenario === 'transport' || scenario === 'timeout' ? scenario : 'unknown'
       assert.deepEqual(causes, [[expected]], 'safe reason codes reach the parent observer without changing the warning')
-      const expectedCounts = expected === 'unknown' || scenario === 'legacy-frame' ? undefined : { attempted: scenario === 'mixed-unauthorized' || scenario === 'all-unauthorized' ? 2 : 1, confirmed: scenario === 'mixed-unauthorized' ? 1 : 0, failed: scenario === 'all-unauthorized' ? 2 : 1 }
+      const expectedCounts = expected === 'unknown' || scenario === 'legacy-frame' ? undefined : { attempted: pair ? 2 : 1, confirmed: pair && scenario !== 'all-unauthorized' ? 1 : 0, failed: scenario === 'all-unauthorized' ? 2 : 1 }
       assert.deepEqual(counts, [expectedCounts], 'only complete, valid owned-shutdown counts reach the Host observer')
       assert.equal(desktop.tail.length, receipts.length)
       assert.equal(desktop.file.length, receipts.length)
       const warning = desktop.tail.at(-1)
       assert.ok(warning?.endsWith('User extension failed: ' + errors[0]))
       const totals = expectedCounts ? ` attempted=${expectedCounts.attempted} confirmed=${expectedCounts.confirmed} failed=${expectedCounts.failed}` : ''
-      assert.equal(desktop.file.at(-1), `${warning} [reasons=${expected}${totals}]\n`, scenario)
+      assert.equal(desktop.file.at(-1), `${warning} [reasons=${expected}${totals}${pair?.detail ?? ''}]\n`, scenario)
       assert.doesNotMatch(JSON.stringify({ messages, errors, causes, counts }), /fake-runtime-token|fake-runtime-refresh|oauth-cleanup/)
-      assert.equal(messages.some(message => ['reasons', 'cause', 'counts', 'cleanupCounts'].some(key => Object.hasOwn(message, key))), false)
+      assert.equal(messages.some(message => ['reasons', 'cause', 'counts', 'cleanupCounts', 'pair', 'cleanupPair'].some(key => Object.hasOwn(message, key))), false)
       assert.equal(messages.some(message => message.type === 'auth-url'), false)
       assert.equal(manager.childPid, undefined)
     } finally {
