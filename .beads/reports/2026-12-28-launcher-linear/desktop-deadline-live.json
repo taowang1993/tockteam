@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-29",
+  "source": "7b5557b37a67bffe73383ad70b708ab4b0047baa",
+  "command": "linear/search-issues",
+  "packageDigest": "8e76c62fdceaf15e7564bf1113a9c971d59ecc1e08665c7fed5794b83b2f81f4",
+  "desktop": {
+    "platform": "darwin-arm64",
+    "signature": "adhoc",
+    "installedWindow": true,
+    "extendedDisplay": true,
+    "isolatedProfile": true,
+    "matchingBuildFiles": 208,
+    "bundleSha256": "fb823fccdbc0abb871f628c07cd38bad36c7a5599faa152a4bae450acb852084",
+    "asarSha256": "ad6921704fdb4f502ad5f5b6123058d356ca2946c44f7a914a6272ad026ebfbb",
+    "installedFilesSha256": {
+      "user-raycast/api.mjs": "fa1724ce52c4651723c937286312f10d0b7939651164d8054f168f723d6919a8",
+      "user-raycast/child.mjs": "e0ee39f10be7a4c7977b18b54462699b561efe5709c390bb86bdfd69b1acd2dc",
+      "launcher.js": "7dc7f6ea806f5e9ea7873cf8304d43e723563e7d72c75681380d0fd15fd3abc4",
+      "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+      "launcher.css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+      "launcher-preload.cjs": "d83742bc6989af4f670de77c8609b9ded579ebde808e6227dd975f53d1f9df3f",
+      "main.js": "ea342772fa065e1782489ba52ada32e4b64230f80aa89f1a0ac04f9740578590",
+      "trusted-raycast/artifact.tar": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54"
+    },
+    "nodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a"
+  },
+  "offline": {
+    "commands": 9,
+    "observed": 9,
+    "disabledAtRest": true,
+    "accountCalls": 0,
+    "screens": {
+      "disabled": {
+        "sha256": "4f25ba432a991a4941c5dc93177b392fe9b5e8243c0770a0f48c98f17fb6d8dc",
+        "matchesPrevious": true,
+        "changedPixels": 0,
+        "maximumChannelDelta": 0
+      },
+      "enabled": {
+        "sha256": "ff1dfbdf937c2cee374fee1d48c7fdf0a12e1d7044bfb3025f3aa1544f819b63",
+        "matchesPrevious": false,
+        "changedPixels": 18,
+        "maximumChannelDelta": 1
+      },
+      "search-selection": {
+        "sha256": "0cd286ff64201233fd799b9f6ce24edbdcfbd1e481aaf4d5ab507b21be855696",
+        "matchesPrevious": false,
+        "changedPixels": 18,
+        "maximumChannelDelta": 1
+      },
+      "refused": {
+        "sha256": "28088bb004a1eae8f43572a611bb7f0b9f5a9793d9c4d1d44fe2c026017cdfee",
+        "matchesPrevious": false,
+        "changedPixels": 18,
+        "maximumChannelDelta": 1
+      },
+      "disabled-again": {
+        "sha256": "6604d0503c364e5b963321104f2f62b28b3574cf60fb4e0d27b2dd2abb294d4d",
+        "matchesPrevious": true,
+        "changedPixels": 0,
+        "maximumChannelDelta": 0
+      }
+    },
+    "privateInstallRemoved": true,
+    "comparisonSource": "5c6888c9cd1cec001646f12142c249c8a398c364",
+    "screenPixels": [
+      3024,
+      1898
+    ]
+  },
+  "beforeSignIn": {
+    "expiredSelectionWaitMs": 31598,
+    "resultsRefreshed": true,
+    "commandLaunched": false,
+    "localCancellationCount": 1,
+    "externalRedirects": 0
+  },
+  "live": {
+    "scopeRequested": "read",
+    "selectionRenewalMs": 423,
+    "commandRuns": 1,
+    "signInPresented": true,
+    "redirected": true,
+    "recentIssuesViewSettled": true,
+    "searchViewSettled": true,
+    "returnedToSearch": true,
+    "otherCommandsRunLive": 0,
+    "commandErrors": 0,
+    "rendererErrors": 0,
+    "ownerConfirmedSignIn": true
+  },
+  "providerCleanup": {
+    "warnings": 1,
+    "reasons": [
+      "http-401"
+    ],
+    "counts": {
+      "attempted": 2,
+      "confirmed": 1,
+      "failed": 1
+    },
+    "pair": {
+      "refresh": "confirmed",
+      "access": "http-401"
+    },
+    "desktopLogChecked": true,
+    "repeatedReadAfterShutdown": false,
+    "ownerReportedTestAppAbsent": true,
+    "revocationConfirmed": false,
+    "timeoutObserved": false
+  },
+  "localCleanup": {
+    "callbackClosed": true,
+    "debugListenerClosed": true,
+    "disabledAtRest": true,
+    "workerDirectoryRemoved": true,
+    "processesRemaining": 0,
+    "privateInstallRemoved": true,
+    "buildAndProfileRemoved": true
+  },
+  "tests": {
+    "launcher": 59,
+    "registration": 10,
+    "registrationRepeatedOnInstalledFiles": 10,
+    "mockedSignInAndCleanup": 71,
+    "installedCleanup": 29,
+    "failures": 0,
+    "skips": 0
+  },
+  "receiptSha256": {
+    "app-result.json": "5465b54831af285f8751c15b463812fa8209c69d0b2ea6aa29757ffa6bbce85f",
+    "app-aged.json": "29807b4b81a9810177d4bfff14a87cea5aecb5c6558d3c113d48a8eeb7c3553c",
+    "app-preflight.json": "0c39013516ae35f127a857567b5b6422f6fe65164f3af92bb6b30b7d51180044",
+    "app-owned.json": "b84c9ada24ea61cad500074d387bc70e535f6f56dd8c6a950017c3916900bc5c",
+    "app-selection.png": "b1a158a7e360b3ecf7d0aa1cab41a7a11240fadf960bd499f1f8e117bd302f1b",
+    "guarded-installed.json": "6d8b81cabd43fbdca3c44975a1c80d8113daf20d51d812d4306a22ec74c98b37",
+    "session.json": "71670bbf7b60acc3e59b6fa8a47165cda3ebc8e8b1cb034457e609b3ed56a1ab",
+    "attended-installed.json": "6d8b81cabd43fbdca3c44975a1c80d8113daf20d51d812d4306a22ec74c98b37",
+    "expiry.log": "3c6a62c0a4fe7862c19cdd37c7555e56e0ce0d9377c8118f6a8b7f09b4ff8585",
+    "registration.log": "efdff31e6b225199f083658f321e3d02f2b08f6207e3dae1e5e0cf0c6c96a97d",
+    "verified-install.log": "09b2779862fe7078b2bff962e5d851751f65c7d07c14ce6e07ba508184743b22",
+    "cleanup.json": "2ba8a83b06d7c7f45502b037622bdc1ccb01daa1baaa3d422fb4402f3b07498e",
+    "read-start-page.log": "7e589dacef1f6dcd9163586e81b4fbeea61c20a8d901c337a7d5f22483383aff",
+    "installed-cleanup.log": "4a01cc4c2dd9345697f1ddcb1370af4d1393a3f7ad2559ff3afd25670fc77dfb",
+    "simulatedAccessLog": "d563eb21107a68ff95c8f5194ea3231e33b64864e75b7509b5d7920fdecb30ca"
+  },
+  "releaseApproved": false,
+  "separateSimulation": {
+    "source": "7b5557b37a67bffe73383ad70b708ab4b0047baa",
+    "provider": "simulated",
+    "externalRequests": 0,
+    "verified": [
+      {
+        "scenario": "denied",
+        "observation": "denied",
+        "revocation": "unconfirmed",
+        "extraRead": true
+      },
+      {
+        "scenario": "still-active",
+        "observation": "still-active",
+        "revocation": "unconfirmed",
+        "extraRead": true
+      },
+      {
+        "scenario": "other-error",
+        "observation": "inconclusive",
+        "revocation": "unconfirmed",
+        "extraRead": true
+      },
+      {
+        "scenario": "data-on-401",
+        "observation": "inconclusive",
+        "revocation": "unconfirmed",
+        "extraRead": true
+      },
+      {
+        "scenario": "near-expiry",
+        "observation": "not-run",
+        "revocation": "unconfirmed",
+        "extraRead": false
+      },
+      {
+        "scenario": "refresh-401",
+        "observation": "not-run",
+        "revocation": "unconfirmed",
+        "extraRead": false
+      },
+      {
+        "scenario": "unavailable",
+        "observation": "not-run",
+        "revocation": "unconfirmed",
+        "extraRead": false
+      },
+      {
+        "scenario": "both-confirmed",
+        "observation": "not-run",
+        "revocation": "confirmed",
+        "extraRead": false
+      }
+    ]
+  }
+}

@@ -2,13 +2,13 @@
 
 December 28–29, 2026 · [Runtime 55e3cb83](https://github.com/taowang1993/tockteam/commit/55e3cb83f9ba427ffa767c24a0dae08229b06c8e) · [Offline results and file hashes](verification.json)
 
-**Search Issues passed in the signed Mac app.** The [live check](#live-search-issues-on-desktop) verified sign-in, recent issues, one search and the return to the launcher. Linear confirmed revoking the refresh token. The access token request timed out. The other eight views have offline coverage only.
+**Search Issues passed in the signed Mac app.** The [latest run](#signed-mac-check-with-independent-deadlines) verified read-only sign-in, recent issues, one search and the return to the launcher. Both sign-out requests received replies. Linear confirmed refresh token revocation and returned HTTP 401 for the access token. Desktop kept the warning. The other eight views have offline coverage only.
 
 **All nine read-only views passed with simulated data.** The offline run used the worker and renderer recovered from a private Mac installation. The installer rolled back after a deliberate validation failure. That run kept the Desktop window closed.
 
 ## Confirmed Findings
 
-**Eight confirmed findings.** Five affect Linear behavior, two affect shutdown reporting and one affects Mac CI. Live verification of the new deadlines remains open.
+**Eight confirmed findings.** Five affect Linear behavior, two affect shutdown reporting and one affects Mac CI. The signed app received both replies with the new deadlines.
 
 1. **High. Notifications requested three unavailable fields.** Both the initial list and refresh requested `title`, `subtitle` and `url` from the base notification type. The earlier simulated response had hidden the failure. [Preparation](../../../scripts/prepare-linear-views.mjs) now derives labels and available links from the event and its related resources. Both requests passed the [schema check](audit-read.mjs).
 2. **High. A missing sender could prevent the inbox from opening.** The first corrected package tried to use a 213,961-byte app logo where a list icon may be at most 65,536 bytes. The failure reproduced with installed files. [Notification rows](../../../scripts/prepare-linear-views.mjs) now use the built-in bell for missing senders and bots, while user rows keep their avatars. Verified the original case and an unknown bot with simulated data. The [regression test](../../../tests/user-raycast-linear-views.test.ts) protects the fallback.
@@ -124,9 +124,21 @@ node --test --test-concurrency=1 --test-reporter=tap '--test-name-pattern=mocked
 node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-oauth-cleanup.test.ts tests/user-raycast-oauth-runtime.test.ts tests/user-raycast-oauth-linear-verification.test.mjs tests/trusted-raycast-process.test.ts tests/trusted-raycast-lifecycle-faults.test.ts tests/user-raycast-process-descendants.test.ts tests/user-raycast-process-ownership.test.ts
 ```
 
+## Signed Mac Check With Independent Deadlines
+
+The [third signed run](desktop-deadline-live.json) at `7b5557b3` used the fix from `710a5ae7` on an extended display. All 208 build files matched the independent build. Both private installations used the same ad hoc signed Mac archive. The package passed 59 launcher checks, 71 simulated sign-in and cleanup checks, ten registration checks and 29 installed cleanup checks. All 19 tracked test workers exited.
+
+The offline window showed all nine commands when enabled and hid them again when disabled. Both disabled screenshots matched the earlier captures exactly. In each of the three other screenshots, 18 pixels out of 3,024 × 1,898 changed by one level out of 255. No visible difference was found. No account data was captured.
+
+After a 31.6-second wait, opening an expired selection refreshed results without launching a command. The control attempt ended locally without a redirect. For the live check, the launcher renewed the selection in 423 ms. The owner confirmed sign-in. **Search Issues** loaded recent issues, completed one search and returned via **Back to Search**. The app recorded no command or renderer errors.
+
+The earlier [access token timeout](desktop-retry.json) did not recur. Linear confirmed revocation of the refresh token, then returned HTTP 401 for the access token. [Linear’s response definitions](https://linear.app/developers/oauth-2-0-authentication#revoke-an-access-token) identify 401 as an authentication failure. Desktop reported one confirmation and kept the warning. The owner found **TockTeam Linear Test** absent from **Authorized applications**. The command was disabled again. Both listeners closed, no tracked processes remained and the temporary apps, profiles and build were removed.
+
+In a separate offline test, the [verification fixture](../../../tests/fixtures/linear-revocation-verification.mjs) ran eight simulated scenarios against the same worker and API files. With the same pair of revocation replies, a follow-up read could still succeed, fail authentication or remain inconclusive. Only two direct confirmations counted as full revocation. All eight cases passed without external requests.
+
 ## What Remains Unverified
 
-The first signed run at `c9c4c81b` recorded only a warning. The second at `4dd042c5` confirmed that Linear revoked the refresh token. The access token result is still unknown. Neither signed run repeated the read after sign-out. The [earlier live search](views.md#live-search-issues) verified loss of access on a different package. The new deadlines at `710a5ae7` still need a signed Desktop run with the owner’s approval for a fresh read-only sign-in.
+Separate access token revocation remains unconfirmed. [RFC 7009 §2.1](https://www.rfc-editor.org/rfc/rfc7009.html#section-2.1) allows refresh token revocation to invalidate related access tokens. That could explain the 401. None of the three signed Desktop runs repeated a read after sign-out, so the result for this grant remains unknown. The [earlier live search](views.md#live-search-issues) verified loss of access on a different package.
 
 The four commands that change Linear data and the background menu remain outside this read-only package. No permission was widened. Both installation evidence checks rejected the 27 saved records because the runtime changed after `160648e0`. The new source still needs fresh macOS, Windows and Linux results. Release remains on hold.
 
