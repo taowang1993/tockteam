@@ -122,6 +122,10 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
     ['mixed-unauthorized', { refresh: 401, access: 200, detail: ' refresh=http-401 access=confirmed' }],
     ['access-unauthorized', { refresh: 200, access: 401, detail: ' refresh=confirmed access=http-401' }],
     ['slow-access-unauthorized', { refresh: 200, access: 401, detail: ' refresh=confirmed access=http-401' }],
+    ['counts-only', { refresh: 200, access: 401, detail: '' }],
+    ['conflicting-pairs', { refresh: 200, access: 401, detail: '' }],
+    ['interrupted-pair', { refresh: 200, access: 401, detail: '' }],
+    ['access-unavailable', { refresh: 200, access: 503, detail: ' refresh=confirmed access=http-503' }],
     ['stalled-pair', { refresh: null, access: null, detail: ' refresh=timeout access=timeout' }],
     ['all-unauthorized', { refresh: 401, access: 401, detail: ' refresh=http-401 access=http-401' }],
   ])
@@ -151,6 +155,11 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
       process.stderr.write = (chunk, callback) => {
         if (!String(chunk).startsWith('{"type":"oauth-cleanup"')) return write(chunk, callback);
         const diagnostic = JSON.parse(String(chunk));
+        if (${JSON.stringify(scenario)} === 'counts-only') delete diagnostic.pair;
+        if (${JSON.stringify(scenario)} === 'conflicting-pairs') {
+          write(JSON.stringify({ ...diagnostic, pair: { refresh: 'http-401', access: 'confirmed' } }) + '\\n');
+        }
+        if (${JSON.stringify(scenario)} === 'interrupted-pair') return write(chunk, () => process.exit(2));
         if (${JSON.stringify(scenario)} === 'extra-field') diagnostic.token = 'fake-runtime-token';
         if (${JSON.stringify(scenario)} === 'invalid-pair') {
           diagnostic.counts = { attempted: 2, confirmed: 1, failed: 1 };
@@ -200,13 +209,17 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
       await manager.close(); await manager.close()
       const expectedWarning = scenario === 'access-unauthorized' || scenario === 'slow-access-unauthorized' ? refreshOnly : unconfirmed
       assert.deepEqual(errors, [expectedWarning], scenario)
-      const expected = scenario === 'http' || scenario === 'fragmented' || scenario === 'legacy-frame' ? 'http-503'
-        : scenario === 'timeout' || scenario === 'stalled-pair' ? 'timeout'
-          : scenario === 'unauthorized' || pair ? 'http-401' : scenario === 'unconfirmed-success' ? 'http-202' : scenario === 'transport' ? scenario : 'unknown'
+      let expected = 'unknown'
+      if (['http', 'fragmented', 'legacy-frame', 'access-unavailable'].includes(scenario)) expected = 'http-503'
+      else if (scenario === 'timeout' || scenario === 'stalled-pair') expected = 'timeout'
+      else if (scenario === 'unauthorized' || (pair && scenario !== 'interrupted-pair')) expected = 'http-401'
+      else if (scenario === 'unconfirmed-success') expected = 'http-202'
+      else if (scenario === 'transport') expected = 'transport'
       assert.deepEqual(causes, [[expected]], 'safe reason codes reach the parent observer')
       const attempted = pair ? 2 : 1
       const confirmed = Number(pair?.refresh === 200) + Number(pair?.access === 200)
-      const expectedCounts = expected === 'unknown' || scenario === 'legacy-frame' ? undefined : { attempted, confirmed, failed: attempted - confirmed }
+      const omitCounts = expected === 'unknown' || scenario === 'legacy-frame' || scenario === 'conflicting-pairs'
+      const expectedCounts = omitCounts ? undefined : { attempted, confirmed, failed: attempted - confirmed }
       assert.deepEqual(counts, [expectedCounts], 'only complete, valid owned-shutdown counts reach the Host observer')
       assert.deepEqual(serialized, [JSON.stringify({ cleanupCounts: expectedCounts })], 'log-only details must not travel with serialized errors')
       assert.equal(desktop.tail.length, receipts.length)

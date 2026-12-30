@@ -709,7 +709,14 @@ export class UserRaycastManager {
           for (const line of readDiagnostics(chunk.toString('utf8'))) {
             let diagnostic: unknown
             try { diagnostic = JSON.parse(line) } catch { continue }
-            if (isUserRaycastOAuthCleanupDiagnostic(diagnostic) && diagnostic.sessionId === id) session.cleanupReport = diagnostic
+            if (!isUserRaycastOAuthCleanupDiagnostic(diagnostic) || diagnostic.sessionId !== id) continue
+            // The worker emits one final report. Multiple reports cannot establish
+            // a unique token pair or total, even when each report is valid alone.
+            const prior = session.cleanupReport
+            session.cleanupReport = prior ? {
+              type: 'oauth-cleanup', extensionId: 'linear', sessionId: id,
+              reasons: [...new Set([...prior.reasons, ...diagnostic.reasons])],
+            } : diagnostic
           }
         } catch { fail(new Error('Extension diagnostic output exceeded its bound')) }
       })
@@ -973,7 +980,9 @@ export class UserRaycastManager {
         session.hud?.close(), session.alerts?.close(),
       ])
       if (linear && session.child.exitCode !== 0) {
-        this.options.onError?.(session.owner, oauthCleanupError(session.cleanupReport))
+        // The cleanup writer exits with code 1. Discard reports from interrupted shutdowns.
+        const report = session.child.exitCode === 1 && cleanup.every(result => result.status === 'fulfilled') ? session.cleanupReport : undefined
+        this.options.onError?.(session.owner, oauthCleanupError(report))
       }
       const errors = cleanup.filter((result): result is PromiseRejectedResult => result.status === 'rejected').map(result => result.reason)
       if (errors.length === 1) throw errors[0]
