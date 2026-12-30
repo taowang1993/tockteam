@@ -5,6 +5,7 @@ import { createRequire } from 'node:module'
 import test from 'node:test'
 import { buildSync } from 'esbuild'
 import { parseLauncherSurfaceSettings } from '../src/launcher-contract.ts'
+import { trustedRaycastCatalog } from '../src/trusted-raycast-catalog.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const renderer = buildSync({ entryPoints: [fileURLToPath(new URL('../src/launcher.ts', import.meta.url))], bundle: true, format: 'iife', platform: 'browser', write: false }).outputFiles[0]!.text
@@ -54,3 +55,34 @@ for (const outcome of ['success', 'failure', 'cancel'] as const) {
     } finally { dom.window.close() }
   })
 }
+
+test('bundled command footer shows the setup action only when setup is required', async () => {
+  const dom = new JSDOM(readFileSync(new URL('../src/launcher.html', import.meta.url), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })
+  const document = dom.window.document as Document
+  const installed = { digest: 'd'.repeat(64), digestApproved: true, installed: true, enabled: true }
+  const disabled = { ...installed, enabled: false }
+  const rows = trustedRaycastCatalog(true, installed, disabled, disabled).map((item, index) => ({
+    ...item, defaultAction: { actionId: `launcher-action:${index}`, description: item.defaultAction.description },
+  }))
+  dom.window.tockteamLauncher = {
+    onTheme() {}, onLocale() {}, onTrustedRaycastView() {}, onUserRaycastView() { return () => {} }, onUserRaycastPreferencesView() { return () => {} },
+    getTheme: async () => ({ mode: 'dark', skinId: null, revision: 0 }),
+    getSurfaceSettings: async () => parseLauncherSurfaceSettings({}),
+    search: async () => ({
+      before: [], after: rows, sections: [{ id: 'commands', items: rows }], resultSetId: 'launcher-results:1',
+      status: { indexedItemCount: rows.length, rescanStatus: 'idle' },
+    }),
+  }
+  try {
+    dom.window.eval(renderer)
+    for (let i = 0; i < 20; i++) await new Promise(resolve => setImmediate(resolve))
+    const search = document.querySelector<HTMLInputElement>('#launcher-search')!
+    const primary = () => document.querySelector<HTMLButtonElement>('#launcher-details button[aria-keyshortcuts="Enter"]')!
+    assert.equal(primary().firstElementChild?.textContent, 'Open Command')
+    for (const label of ['Set Up Kaomoji Search', 'Set Up Can I Use']) {
+      search.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
+      assert.equal(primary().getAttribute('aria-label'), label)
+      assert.equal(primary().firstElementChild?.textContent, label)
+    }
+  } finally { dom.window.close() }
+})

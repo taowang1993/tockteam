@@ -921,6 +921,7 @@ async function bootstrap(): Promise<void> {
 
   const invocationSearchTerm = (action: LauncherPublicAction): string => surfaceSettings.preserveUserInput || action.preserveUserInput ? committedSearchTerm : ''
 
+  const setupCommandFor = (id: string) => trustedRaycastCommands.find(command => id === trustedRaycastSetupId(command.extensionId))
   const actionLabel = (action: LauncherPublicAction): string => (
     action.keyboardShortcut === undefined
       ? action.description
@@ -942,7 +943,7 @@ async function bootstrap(): Promise<void> {
     // A successful action uses the displayed result before focus leaves Search.
     if (composingSearch) setSearchValue(committedSearchTerm)
     const isInstalledCommand = candidate?.commandInput !== undefined && candidate.defaultAction.actionId === action.actionId
-    const setupCommand = trustedRaycastCommands.find(command => candidate?.defaultAction.actionId === action.actionId && candidate.id === trustedRaycastSetupId(command.extensionId))
+    const setupCommand = candidate?.defaultAction.actionId === action.actionId ? setupCommandFor(candidate.id) : undefined
     const runtimeCommand = trustedRaycastCommands.find(command => candidate?.defaultAction.actionId === action.actionId && candidate.id === command.id)
     const sequence = ++toolSequence
     trustedInvocation = !!(setupCommand || runtimeCommand)
@@ -1259,7 +1260,10 @@ async function bootstrap(): Promise<void> {
     if (openShortcut !== undefined) open.setAttribute('aria-keyshortcuts', openShortcut)
     const openText = document.createElement('span')
     const fallbackResult = currentSections.some(section => section.id === 'fallbacks' && section.items.some(row => row.id === item.id))
-    openText.textContent = item.commandInput || fallbackResult ? item.defaultAction.description : item.sourceExtension === 'Calculator' ? messages().copyAnswer : messages().openCommand
+    const setupCommand = setupCommandFor(item.id)
+    openText.textContent = item.commandInput || fallbackResult || setupCommand
+      ? item.defaultAction.description
+      : item.sourceExtension === 'Calculator' ? messages().copyAnswer : messages().openCommand
     open.append(openText, createLauncherShortcut('Enter'))
     open.addEventListener('pointerdown', event => {
       // Moving focus finalizes marked text and can replace the pressed button before click.
@@ -1363,7 +1367,7 @@ async function bootstrap(): Promise<void> {
       }
     })
     const extensionId = isLauncherExtensionId(item.sourceExtension) ? item.sourceExtension
-      : trustedRaycastCommands.find(command => command.id === item.id || trustedRaycastSetupId(command.extensionId) === item.id)?.extensionId
+      : setupCommand?.extensionId ?? trustedRaycastCommands.find(command => command.id === item.id)?.extensionId
     if (extensionId) {
       const settingsAction = document.createElement('button')
       settingsAction.type = 'button'
