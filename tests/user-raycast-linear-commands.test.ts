@@ -1,0 +1,118 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { Script } from 'node:vm'
+import { UserRaycastInstall } from '../src/user-raycast-install.ts'
+import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
+// @ts-expect-error First-party runtime builder.
+import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
+// @ts-expect-error JavaScript package generator.
+import { renderLinearAction } from '../scripts/linear-commands.mjs'
+
+const team = { id: 'team', name: 'Product', key: 'PR', states: { nodes: [{ id: 'triage', name: 'Triage' }] },
+  members: { nodes: [{ id: 'me', name: 'Sam' }] }, labels: { nodes: [{ id: 'ui', name: 'Design' }] },
+  cycles: { nodes: [] }, projects: { nodes: [] } }
+const sample = { viewer: { id: 'me' }, teams: { nodes: [team] }, team, users: team.members, projectStatuses: team.states,
+  issue: { id: 'issue', identifier: 'PR-42', title: 'Sample Issue', url: 'https://linear.app/example/issue/PR-42' },
+  organization: { urlKey: 'example' }, notifications: { nodes: [{ id: 'one', type: 'issueAssigned' }], pageInfo: { hasNextPage: false } },
+  notificationUpdate: { success: true }, issueCreate: { success: true, issue: { id: 'result', identifier: 'PR-43' } },
+  projectCreate: { success: true, project: { id: 'result', name: 'Demo', url: 'https://linear.app/example/project/demo' } },
+  commentCreate: { success: true, comment: { id: 'comment' } } }
+
+const commands = [
+  { name: 'create-issue', title: 'Create Issue', mode: 'view' },
+  { name: 'create-project', title: 'Create Project', mode: 'view' },
+  { name: 'create-issue-for-myself', title: 'Create Issue for Myself', mode: 'no-view', inputs: { title: 'Demo' } },
+  { name: 'quick-add-comment-to-issue', title: 'Quick Add Comment to Issue', mode: 'no-view', inputs: { issueId: 'PR-42', comment: 'A comment' } },
+  { name: 'unread-notifications', title: 'Unread Notifications', mode: 'menu-bar' },
+]
+type Node = { type: string; props: Record<string, string>; children: Node[] }
+const nodes = (root: Node): Node[] => [root, ...(root.children || []).flatMap(nodes)]
+
+test('The five first-party Linear commands run in the public worker with fake sign-in and no network', { timeout: 45000 }, async t => {
+  const root = mkdtempSync(join(tmpdir(), 'linear-command-fixture-')), source = join(root, 'source'), runtime = join(root, 'runtime')
+  const children = observeSpawnedChildren(t), receipts: CapturedChildRetirement[] = []
+  t.after(() => {
+    for (const child of receipts) child.assertRetired({ group: true })
+    rmSync(root, { recursive: true, force: true })
+    assert.equal(existsSync(root), false)
+  })
+  mkdirSync(source)
+  copyFileSync(resolve('assets/icon.png'), join(source, 'icon.png'))
+  await buildUserRaycast(runtime)
+  writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'linear-fixtures', title: 'Linear Fixtures',
+    commands: commands.map(({ inputs, ...command }) => ({ ...command,
+      arguments: Object.keys(inputs ?? {}).map(name => ({ name, placeholder: name, type: 'text', required: true })) })) }))
+  for (const { name } of commands) {
+    const code = renderLinearAction(name)
+    new Script(code)
+    // Replace only the transport. No SDK build, credentials, browser or external data.
+    const offline = code.replace(/^const connection = linearConnection\(.*$/m, `global.fetch = () => { throw Error('Network disabled') }
+      const connection = { connect: async () => {}, disconnect: async () => {}, graph: async () => (${JSON.stringify(sample)}) }`)
+    assert.notEqual(offline, code)
+    writeFileSync(join(source, name + '.js'), offline)
+  }
+  const install = new UserRaycastInstall(join(root, 'install'))
+  const candidate = install.prepare(source)
+  install.approve(candidate.digest)
+  install.enable()
+  for (const { name, mode, title, inputs } of commands) await t.test(title, async () => {
+    const owner = { webContentsId: 9 }, messages: UserRaycastMessage[] = [], warnings: string[] = [], questions: string[] = []
+    const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath,
+      artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
+      presentAlert: async (_owner, request) => {
+        questions.push(request.title)
+        return { result: Promise.resolve({ confirmed: true, remember: false }), closed: Promise.resolve(), close() {} }
+      },
+      onError: (_owner, error) => warnings.push(error.message),
+      onMessage: (_owner, message) => { messages.push(message) },
+    })
+    const latest = () => messages.findLast(m => m.type === 'patch' || m.type === 'ready')
+    const rows = () => latest()?.root ? nodes(latest()!.root as Node) : []
+    const wait = async (ok: () => boolean) => {
+      const end = Date.now() + 3500
+      while (!ok() && !warnings.length && Date.now() < end) await new Promise(resolve => setTimeout(resolve, 10))
+      assert.deepEqual(warnings, [])
+      assert.ok(ok(), JSON.stringify([messages.map(m => [m.type, m.message, m.title]), rows().map(n => [n.type, n.props.title])]).slice(-1600))
+    }
+    try {
+      const opening = manager.start(owner, inputs ? { arguments: inputs } : {}, candidate.digest, name)
+      if (manager.childPid) receipts.push(children.capture(manager.childPid))
+      await opening
+      if (mode === 'view') {
+        await wait(() => rows().some(n => n.props.title === title && n.type === 'raycast-action'))
+        assert.ok(rows().some(n => n.props.title === (name === 'create-issue' ? 'Title' : 'Name')))
+        assert.equal(questions.length, 0)
+        const frame = latest()!, field = rows().find(n => n.props.title === (name === 'create-issue' ? 'Title' : 'Name'))!
+        await manager.send(owner, { sessionId: frame.sessionId, revision: frame.revision, eventId: field.props.fieldEventId!,
+          requestId: 'sample-title', kind: 'fieldChanged', value: 'Demo' })
+        await wait(() => latest()!.revision > frame.revision)
+        const action = rows().find(n => n.type === 'raycast-action' && n.props.title === title)!
+        await manager.send(owner, { sessionId: frame.sessionId, revision: latest()!.revision,
+          eventId: action.props.actionEventId!, kind: 'action' })
+        await wait(() => questions.length === 1 && rows().some(n => n.type === 'raycast-detail'))
+        assert.deepEqual(questions, [title])
+      } else if (mode === 'no-view') {
+        await wait(() => questions.length > 0)
+        assert.deepEqual(questions, [name === 'create-issue-for-myself' ? 'Create Issue' : 'Add Comment'])
+        await wait(() => messages.some(m => m.type === 'toast' && m.style === 'success'))
+      } else {
+        const click = async (label: string) => {
+          await wait(() => rows().some(n => n.props.title === label))
+          const frame = latest()!, eventId = rows().find(n => n.props.title === label)!.props.actionEventId!
+          manager.send(owner, { sessionId: frame.sessionId, revision: frame.revision, kind: 'menuAction', clickType: 'left-click', eventId })
+          await wait(() => messages.some(m => m.type === 'outcome' && m.eventId === eventId && m.succeeded))
+        }
+        await click('Sign In to Linear')
+        assert.deepEqual(questions, [])
+        await click('Mark as Read')
+        assert.deepEqual(questions, ['Mark as Read'])
+        await click('Sign Out')
+        await wait(() => rows().some(n => n.props.title === 'Sign In to Linear'))
+      }
+    } finally { await manager.close() }
+  })
+})
