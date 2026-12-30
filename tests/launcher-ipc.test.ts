@@ -3,8 +3,8 @@ import { test } from 'node:test'
 import { LauncherActionExpiredError, LauncherActionStore } from '../src/launcher-actions.ts'
 import { LAUNCHER_IPC_CHANNELS, LAUNCHER_SURFACE_IPC_CHANNELS } from '../src/launcher-contract.ts'
 import { registerLauncherIpcHandlers } from '../src/launcher-ipc.ts'
-import { bindLinearSearch } from '../src/user-raycast-oauth-host.ts'
-import { LINEAR_VIEWS } from '../src/user-raycast-linear-package.ts'
+import { bindLinearSearch, bindLinearAction } from '../src/user-raycast-oauth-host.ts'
+import { LINEAR_VIEWS, LINEAR_COMMANDS } from '../src/user-raycast-linear-package.ts'
 
 class FakeIpc {
   readonly handlers = new Map<string, (...args: any[]) => any>()
@@ -165,12 +165,13 @@ test('only a current Linear registration failure returns a setup hint without pr
   const ipc = new FakeIpc()
   const origin = { extensionId: 'linear', command: 'search-projects', digest: LINEAR_VIEWS.digest,
     mode: 'view', launchType: 'userInitiated', sessionId: 'test' } as const
-  let active = true, imitate = false
+  let active = true, imitate = false, action = false
   const dispose = registerLauncherIpcHandlers({
     actions: {
       cancel: async () => ({ ok: true as const }),
       invoke: async () => {
         if (imitate) throw new Error('This Linear view needs a matching read-only registration.')
+        if (action) bindLinearAction({ ...origin, digest: LINEAR_COMMANDS.digest, command: 'create-issue' }, undefined, () => active)
         bindLinearSearch(origin, () => { throw new Error('private setup details') }, () => active)
         return { ok: true as const }
       },
@@ -182,6 +183,9 @@ test('only a current Linear registration failure returns a setup hint without pr
   t.after(() => dispose())
   const invoke = () => ipc.handlers.get(LAUNCHER_IPC_CHANNELS.invokeAction)!({ sender: {} }, { actionId: 'launcher-action:opaque' })
   assert.deepEqual(await invoke(), { ok: false, reason: 'linear-registration-required' })
+  action = true
+  assert.deepEqual(await invoke(), { ok: false, reason: 'linear-action-registration-required' })
+  action = false
   active = false
   await assert.rejects(invoke(), /^Error: TockLauncher operation failed$/)
   imitate = true

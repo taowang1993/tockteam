@@ -90,6 +90,9 @@ test('launcher public responses contain opaque action IDs only', () => {
   assert.deepEqual(parseLauncherInvokeResult({ ok: false, reason: 'expired' }), { ok: false, reason: 'expired' })
   const missing = { ok: false, reason: 'linear-registration-required' }
   assert.deepEqual(parseLauncherInvokeResult(missing), missing)
+  const actions = { ok: false, reason: 'linear-action-registration-required' }
+  assert.deepEqual(parseLauncherInvokeResult(actions), actions)
+  assert.throws(() => parseLauncherInvokeResult({ ...actions, clientId: 'private' }), /invocation result/)
   assert.throws(() => parseLauncherInvokeResult({ ...missing, clientId: 'private' }), /invocation result/)
   assert.throws(() => parseLauncherInvokeResult({ ...missing, reason: 'unrecognized' }), /invocation result/)
   const oversizedResultSetId = `launcher-results:${'1'.repeat(64)}`

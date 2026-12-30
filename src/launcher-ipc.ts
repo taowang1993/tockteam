@@ -156,7 +156,8 @@ export function registerLauncherIpcHandlers(args: LauncherSearchIpcArgs): Launch
           return await args.actions.invoke({ actionId, owner, ...(commandInput ? { commandInput } : {}) })
         } catch (error) {
           if (error instanceof LauncherActionExpiredError) return Object.freeze({ ok: false as const, reason: 'expired' as const })
-          if (error instanceof LinearRegistrationRequiredError) return Object.freeze({ ok: false, reason: 'linear-registration-required' } as const)
+          if (error instanceof LinearRegistrationRequiredError) return Object.freeze({ ok: false,
+            reason: error.action ? 'linear-action-registration-required' : 'linear-registration-required' } as const)
           throw operationFailure()
         }
       },

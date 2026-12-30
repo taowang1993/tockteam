@@ -83,6 +83,7 @@ type LauncherMessages = Readonly<{
   indexed: (count: number) => string
   invokeFailed: (action: string) => string
   linearRegistrationRequired: string
+  linearActionRegistrationRequired: string
   invoking: (action: string) => string
   history: string
   noHistory: string
@@ -123,6 +124,7 @@ const LAUNCHER_MESSAGES: Readonly<Record<'en' | 'zh', LauncherMessages>> = Objec
     indexed: (count: number) => `${count} indexed destinations`,
     invokeFailed: (action: string) => `${action} could not be completed.`,
     linearRegistrationRequired: 'Linear sign-in isn’t set up for this installation. Add a read-only registration, then restart TockTeam Desktop.',
+    linearActionRegistrationRequired: 'Add a separate registration for Linear actions, then restart TockTeam Desktop.',
     invoking: (action: string) => `${action}…`,
     noHistory: 'No Recent Searches',
     noResults: 'No Results',
@@ -160,6 +162,7 @@ const LAUNCHER_MESSAGES: Readonly<Record<'en' | 'zh', LauncherMessages>> = Objec
     indexed: (count: number) => `${count} 个已索引目标`,
     invokeFailed: (action: string) => `${action} 无法完成。`,
     linearRegistrationRequired: '此安装尚未配置 Linear 登录。请添加只读应用注册信息，然后重启 TockTeam Desktop。',
+    linearActionRegistrationRequired: '请单独配置 Linear 操作的应用注册信息，然后重启 TockTeam Desktop。',
     invoking: (action: string) => `${action}…`,
     noHistory: '没有最近搜索',
     noResults: '没有匹配结果',
@@ -1027,6 +1030,7 @@ async function bootstrap(): Promise<void> {
       if (sequence !== toolSequence) return
       if (!result.ok) {
         if (result.reason === 'linear-registration-required') throw new LinearRegistrationRequiredError()
+        if (result.reason === 'linear-action-registration-required') throw new LinearRegistrationRequiredError(true)
         if (invocationShortcut) {
           if (commandShortcut !== invocationShortcut) return
           const epoch = commandShortcutEpoch
@@ -1083,7 +1087,9 @@ async function bootstrap(): Promise<void> {
       if (sequence !== toolSequence) return
       trustedOpening = false
       const needsRegistration = isInstalledCommand && error instanceof LinearRegistrationRequiredError
-      const failure = needsRegistration ? messages().linearRegistrationRequired : messages().invokeFailed(action.description)
+      const failure = needsRegistration
+        ? error.action ? messages().linearActionRegistrationRequired : messages().linearRegistrationRequired
+        : messages().invokeFailed(action.description)
       if (isInstalledCommand) {
         const failedView = currentInstalledInvocationView()
         if (failedView && (!userHudOwner || userHudOwner.sessionId === installedInvocationSession)) {

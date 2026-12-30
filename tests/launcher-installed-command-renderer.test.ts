@@ -561,6 +561,24 @@ test('an installed command reveals bounded fields and Enter focuses a missing re
   } finally { f.dom.window.close() }
 })
 
+test('Linear actions never suggest adding a read-only registration', async () => {
+  const f = await launcher(async () => ({ ok: false, reason: 'linear-action-registration-required' }))
+  try {
+    f.dom.window.tockteamLauncher.commandInfo = async () => f.dom.window.JSON.parse(JSON.stringify({
+      ...info, launch: { ...info.launch, arguments: [] },
+    }))
+    for (const [locale, expected] of [['en-US', /separate registration for Linear actions/], ['zh-CN', /单独配置 Linear 操作/]] as const) {
+      f.dom.window.tockteamLauncher.recordSearch = async () => ({ ...settings, locale })
+      f.editSearch('Create Issue')
+      await drain()
+      f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+      await drain()
+      assert.match(f.document.querySelector('#launcher-status')?.textContent ?? '', expected)
+      assert.equal(f.document.activeElement, f.search)
+    }
+  } finally { f.dom.window.close() }
+})
+
 test('missing Linear registration explains setup in the current language and keeps search usable', async () => {
   const f = await launcher(async () => ({ ok: false, reason: 'linear-registration-required' }))
   try {
