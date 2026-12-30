@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -26,7 +26,7 @@ test('preparation refuses an unreviewed folder and leaves the requested output u
 })
 
 test('explicit preparation keeps all 14 commands and changes only Search Issues and its manifest', { skip: !output }, async t => {
-  const root = mkdtempSync(join(tmpdir(), 'linear-search-'))
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'linear-search-')))
   t.after(() => {
     rmSync(root, { recursive: true, force: true })
     assert.equal(existsSync(root), false)

@@ -394,7 +394,11 @@ export function isUserRaycastWebUrl(value: unknown): value is string {
 }
 
 export class LinearRegistrationRequiredError extends Error {
-  constructor() { super('This Linear view needs a matching read-only registration.') }
+  readonly action: boolean
+  constructor(action = false) {
+    super(action ? 'This Linear command needs a matching action registration.' : 'This Linear view needs a matching read-only registration.')
+    this.action = action
+  }
 }
 
 export function isUserRaycastAuthUrl(value: unknown): value is string {

@@ -46,7 +46,22 @@ const previousInbox = Object.freeze({
   digest: 'da4c951f6d0abe93a85f3ed6a46ca14087222956d68f23d988eb2f90441b3a30',
 })
 
-const reviewedViews = [previousViews, previousInbox, LINEAR_VIEWS]
+// The combined package reuses the nine exact read-only entry points. Installing
+// it, approving it and registering its action provider are independent choices.
+export const LINEAR_COMMANDS = Object.freeze({
+  files: 302,
+  bytes: 29_576_442,
+  digest: 'dddda91f9d70f7aeaff6eece04eed4dc54ed64f99fa64bbf655d3908587bd7dc',
+})
+
+export function linearActionScope(extensionId: string, digest: string, command: string, mode: string) {
+  if (extensionId !== 'linear' || digest !== LINEAR_COMMANDS.digest) return
+  if (command === 'create-issue' && mode === 'view' || command === 'create-issue-for-myself' && mode === 'no-view') return 'read,issues:create'
+  if (command === 'quick-add-comment-to-issue' && mode === 'no-view') return 'read,comments:create'
+  if (command === 'create-project' && mode === 'view' || command === 'unread-notifications' && mode === 'menu-bar') return 'read,write'
+}
+
+const reviewedViews = [previousViews, previousInbox, LINEAR_VIEWS, LINEAR_COMMANDS]
 export const REVIEWED_LINEAR_PACKAGES = Object.freeze([LINEAR_BUILD, LINEAR_SEARCH, ...reviewedViews])
 
 export function isReadOnlyLinearView(extensionId: string, digest: string, command: string): boolean {
@@ -61,7 +76,8 @@ const search = { bytes: 7126, hash: '3ae429d1255133d734b6e9b3dc0d41acee417b06381
 const priorViews = { bytes: 4194, hash: '70b93d52b64b5968c6eba43151e97e7f714707e39df042b13feadfc13dd4479f' }
 const priorInbox = { bytes: 4228, hash: 'f99911b331aeeec8c07e65ee852de71db1d4c6d9c712578f959959e66f92279f' }
 const views = { bytes: 4236, hash: '6d0efb10d7d82cfabb5cf31f053e7a869f7b5be74706e89a29c7e9c4fe450d97' }
-const manifests = { emitted, normalized, search, priorViews, priorInbox, views }
+const commands = { bytes: 6849, hash: '955cc4ca2e785cc2c17d74aca3d029bd2ba05a4ecc2dad662945d8d97e4be11b' }
+const manifests = { emitted, normalized, search, priorViews, priorInbox, views, commands }
 
 export function matchesLinearManifest(bytes: Buffer, kind: keyof typeof manifests): boolean {
   const pin = manifests[kind]
@@ -82,6 +98,7 @@ export function linearPackageBudget(directory: string) {
   if (readLinearManifest(directory, 'normalized')) return LINEAR_BUILD
   if (readLinearManifest(directory, 'search')) return LINEAR_SEARCH
   if (readLinearManifest(directory, 'views')) return LINEAR_VIEWS
+  if (readLinearManifest(directory, 'commands')) return LINEAR_COMMANDS
   if (readLinearManifest(directory, 'priorViews')) return previousViews
   if (readLinearManifest(directory, 'priorInbox')) return previousInbox
 }

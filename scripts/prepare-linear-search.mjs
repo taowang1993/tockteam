@@ -4,7 +4,8 @@ import { readLinearBuildOutput } from '../src/user-raycast-build-output.ts'
 import { digestFiles } from '../src/user-raycast-bundle-files.ts'
 import { writeUserRaycastFiles } from '../src/user-raycast-file-modes.ts'
 import { adaptLinearView } from './prepare-linear-views.mjs'
-import { LINEAR_SEARCH, LINEAR_VIEWS, checkLinearDigest } from '../src/user-raycast-linear-package.ts'
+import { renderLinearAction } from './linear-commands.mjs'
+import { LINEAR_SEARCH, LINEAR_VIEWS, LINEAR_COMMANDS, checkLinearDigest } from '../src/user-raycast-linear-package.ts'
 
 // The SDK uses the same action panel on list rows and issue details. Only expose
 // read-only actions, and avoid loading people, priority choices or installed apps.
@@ -83,14 +84,40 @@ export function prepareLinearSearch(input, destination) {
   return LINEAR_SEARCH.digest
 }
 
-function viewFiles(input, destination) {
+function viewFiles(input, destination, all = false) {
   const files = searchFiles(input, destination)
   const manifest = JSON.parse(files.get('package.json').toString('utf8'))
   manifest.title = 'Linear (Read-Only Views)'
   manifest.description = 'Search issues, projects, custom views and documents. Browse your issues, active cycle and favorites. Browse your inbox without marking notifications as read.'
-  manifest.commands = manifest.commands.filter(({ name, mode }) => {
+  if (all) {
+    manifest.title = 'Linear (Views and Actions)'
+    manifest.description = 'Nine read-only views and five commands that can create issues, projects and comments or mark notifications as read. Each change requires confirmation.'
+  }
+  manifest.commands = manifest.commands.filter(command => {
+    const { name, mode } = command
     const path = name + '.js'
     if (!LINEAR_VIEWS.commands.includes(name)) {
+      if (all) {
+        if (name === 'unread-notifications') {
+          // Refresh in the signed-in menu process only. A scheduled relaunch
+          // would lose the in-memory grant and must never reopen the browser.
+          delete command.interval
+          delete command.preferences
+          command.description = 'Sign in from the menu bar to browse unread notifications and mark them as read.'
+        }
+        for (const preference of command.preferences ?? []) {
+          if (preference.name === 'shouldCloseMainWindow') {
+            preference.label = 'Close After Success'
+            preference.description = 'Close the launcher after the change succeeds.'
+          }
+          if (preference.name === 'copyToastAction') {
+            preference.title = 'Copy Issue Action'
+            preference.description = 'Choose what to copy after creating an issue.'
+          }
+        }
+        files.set(path, Buffer.from(renderLinearAction(name)), files.isExecutable(path))
+        return true
+      }
       files.delete(path)
       return false
     }
@@ -120,13 +147,22 @@ export function prepareLinearViews(input, destination) {
   return LINEAR_VIEWS.digest
 }
 
+export function prepareLinearCommands(input, destination) {
+  const files = viewFiles(input, destination, true)
+  checkLinearDigest(digestFiles(files), LINEAR_COMMANDS.digest)
+  writeUserRaycastFiles(destination, files)
+  return LINEAR_COMMANDS.digest
+}
+
 if (import.meta.main) {
   const views = process.argv[2] === '--views'
-  const args = process.argv.slice(views ? 3 : 2)
-  if (args.length !== 2) throw Error('Usage: node scripts/prepare-linear-search.mjs [--views] <sdk-output> <new-folder>')
-  const prepare = views ? prepareLinearViews : prepareLinearSearch
+  const all = process.argv[2] === '--all'
+  const args = process.argv.slice(views || all ? 3 : 2)
+  if (args.length !== 2) throw Error('Usage: node scripts/prepare-linear-search.mjs [--views|--all] <sdk-output> <new-folder>')
+  const prepare = all ? prepareLinearCommands : views ? prepareLinearViews : prepareLinearSearch
   const digest = prepare(resolve(args[0]), resolve(args[1]))
-  console.log(views ? 'Prepared nine read-only Linear views for separate review.'
+  console.log(all ? 'Prepared nine read-only Linear views and five Linear actions for separate review.'
+    : views ? 'Prepared nine read-only Linear views for separate review.'
     : 'Prepared Linear for separate review. Only Search Issues uses direct read-only sign-in.')
   console.log(digest)
 }

@@ -1,6 +1,6 @@
 import type { UserRaycastCommandLaunchOrigin } from './user-raycast-manager.ts'
-import { isUserRaycastAuthUrl, LinearRegistrationRequiredError } from './user-raycast-contract.ts'
-import { isReadOnlyLinearView } from './user-raycast-linear-package.ts'
+import { isLinearAuthorizationUrl, LinearRegistrationRequiredError } from './user-raycast-contract.ts'
+import { isReadOnlyLinearView, linearActionScope } from './user-raycast-linear-package.ts'
 import type { UserRaycastOAuthRegistrationQuery } from './user-raycast-oauth-credential-contract.ts'
 import { snapshotUserRaycastOAuthCredentialIdentity } from './user-raycast-oauth-credentials.ts'
 import { snapshotUserRaycastPkceRegistration, type UserRaycastPkceRegistration } from './user-raycast-oauth.ts'
@@ -13,7 +13,17 @@ type Lookup = (origin: UserRaycastCommandLaunchOrigin, query: UserRaycastOAuthRe
 export function bindLinearSearch(origin: UserRaycastCommandLaunchOrigin, lookup: Lookup | undefined, current: () => boolean) {
   if (origin.mode !== 'view' || origin.launchType !== 'userInitiated'
     || !isReadOnlyLinearView(origin.extensionId, origin.digest, origin.command)) return
-  const query = Object.freeze({ providerId: 'linear', redirectMethod: 'web' })
+  return bindLinearRegistration(origin, lookup, current, 'read')
+}
+
+export function bindLinearAction(origin: UserRaycastCommandLaunchOrigin, lookup: Lookup | undefined, current: () => boolean) {
+  if (origin.launchType !== 'userInitiated' && origin.mode !== 'menu-bar') return
+  const scope = linearActionScope(origin.extensionId, origin.digest, origin.command, origin.mode)
+  if (scope) return bindLinearRegistration(origin, lookup, current, scope)
+}
+
+function bindLinearRegistration(origin: UserRaycastCommandLaunchOrigin, lookup: Lookup | undefined, current: () => boolean, scope: string) {
+  const query = Object.freeze({ providerId: scope === 'read' ? 'linear' : 'linear-actions', redirectMethod: 'web' })
   const read = (active: () => boolean) => {
     try {
       const record = snapshotUserRaycastPkceRegistration(lookup?.(origin, query, active))
@@ -24,13 +34,21 @@ export function bindLinearSearch(origin: UserRaycastCommandLaunchOrigin, lookup:
   const clientId = read(current)
   if (!clientId) {
     if (!current()) throw new Error('Linear registration is no longer current.')
-    throw new LinearRegistrationRequiredError()
+    throw new LinearRegistrationRequiredError(scope !== 'read')
   }
   return Object.freeze({
-    clientId,
-    accepts: (url: unknown, active: () => boolean) => isUserRaycastAuthUrl(url)
+    clientId, scope,
+    accepts: (url: unknown, active: () => boolean) => isLinearAuthorizationUrl(url, scope)
       && new URL(url).searchParams.get('client_id') === clientId && read(active) === clientId,
   })
+}
+
+// Generic provider authorization must not bypass a command's specific grant.
+export function allowLinearPresentation(query: { providerId: string; url: string }, action: ReturnType<typeof bindLinearAction>,
+  view: ReturnType<typeof bindLinearSearch>, current: () => boolean): boolean {
+  if (action) return query.providerId === 'linear-actions' && action.accepts(query.url, current)
+  if (view) return query.providerId === 'linear' && view.accepts(query.url, current)
+  return query.providerId !== 'linear-actions'
 }
 
 /** Public provider registrations belong to Desktop Host configuration, never an extension or renderer. */

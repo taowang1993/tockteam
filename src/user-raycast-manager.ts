@@ -13,7 +13,7 @@ import type { UserRaycastHudPresenter } from './user-raycast-hud-contract.ts'
 import { createUserRaycastAlertSession } from './user-raycast-alert-session.ts'
 import type { UserRaycastAlertChoices, UserRaycastAlertPresenter } from './user-raycast-alert-presentation.ts'
 import { createUserRaycastReadinessDeadline } from './user-raycast-readiness-deadline.ts'
-import { bindLinearSearch } from './user-raycast-oauth-host.ts'
+import { allowLinearPresentation, bindLinearAction, bindLinearSearch } from './user-raycast-oauth-host.ts'
 import type { UserRaycastOAuthAuthorizationQuery } from './user-raycast-oauth-credential-contract.ts'
 import type { UserRaycastOAuthPresenter } from './user-raycast-oauth-authorization-session.ts'
 import { resolveUserRaycastPreferenceApplications } from './user-raycast-preference-applications.ts'
@@ -328,7 +328,9 @@ export class UserRaycastManager {
         const status = this.options.install.status()
         return status.installed && status.enabled && status.digest === chosen.digest
       }
-      const linearView = bindLinearSearch(launchOrigin, this.options.oauthRegistration, () => !this.session && !this.stopping && currentApproval())
+      const active = () => !this.session && !this.stopping && currentApproval()
+      const linearView = bindLinearSearch(launchOrigin, this.options.oauthRegistration, active)
+      const linearAction = bindLinearAction(launchOrigin, this.options.oauthRegistration, active)
       const legacySearch = !linearView && chosen.extensionId === 'linear' && chosen.command === 'search-issues'
         && launchOrigin.mode === 'view' && launchOrigin.launchType === 'userInitiated'
       const linearClientId = legacySearch ? this.options.linearClientId : undefined
@@ -342,7 +344,7 @@ export class UserRaycastManager {
       support = this.options.install.prepareSupportDirectory(chosen.extensionId, chosen.digest)
       const cacheLocators = JSON.stringify(this.options.install.cacheLocators(chosen.extensionId, chosen.digest))
       if (preparing?.controller.signal.aborted) throw Error('Application preferences are no longer current')
-      const child = spawn(this.options.nodePath, [join(workspace, 'child.mjs')], { cwd: workspace, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { PATH: '/usr/bin:/bin', HOME: workspace, TMPDIR: join(workspace, 'tmp'), TOCKTEAM_USER_RAYCAST_ID: chosen.extensionId, TOCKTEAM_USER_RAYCAST_SESSION: id, TOCKTEAM_USER_RAYCAST_COMMAND: chosen.command, TOCKTEAM_USER_RAYCAST_MODE: chosen.mode ?? 'view', TOCKTEAM_USER_RAYCAST_LAUNCH: JSON.stringify(launch), TOCKTEAM_USER_RAYCAST_ASSETS: assets, TOCKTEAM_USER_RAYCAST_SUPPORT: support.path, TOCKTEAM_USER_RAYCAST_CACHE: cacheLocators, ...(appearance === undefined ? {} : { TOCKTEAM_USER_RAYCAST_APPEARANCE: appearance }), ...(ownerOrAuthorName === undefined ? {} : { TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME: ownerOrAuthorName }), ...(linearView ? { TOCKTEAM_LINEAR_SEARCH_CLIENT_ID: linearView.clientId } : linearClientId ? { TOCKTEAM_LINEAR_TEST_CLIENT_ID: linearClientId } : {}), TOCKTEAM_USER_RAYCAST_STATE: this.options.install.statePath(chosen.extensionId), TRUSTED_RAYCAST_EXTENSION_ID: chosen.extensionId, TRUSTED_RAYCAST_PREFERENCES: preferences } })
+      const child = spawn(this.options.nodePath, [join(workspace, 'child.mjs')], { cwd: workspace, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { PATH: '/usr/bin:/bin', HOME: workspace, TMPDIR: join(workspace, 'tmp'), TOCKTEAM_USER_RAYCAST_ID: chosen.extensionId, TOCKTEAM_USER_RAYCAST_SESSION: id, TOCKTEAM_USER_RAYCAST_COMMAND: chosen.command, TOCKTEAM_USER_RAYCAST_MODE: chosen.mode ?? 'view', TOCKTEAM_USER_RAYCAST_LAUNCH: JSON.stringify(launch), TOCKTEAM_USER_RAYCAST_ASSETS: assets, TOCKTEAM_USER_RAYCAST_SUPPORT: support.path, TOCKTEAM_USER_RAYCAST_CACHE: cacheLocators, ...(appearance === undefined ? {} : { TOCKTEAM_USER_RAYCAST_APPEARANCE: appearance }), ...(ownerOrAuthorName === undefined ? {} : { TOCKTEAM_USER_RAYCAST_OWNER_OR_AUTHOR_NAME: ownerOrAuthorName }), ...(linearAction ? { TOCKTEAM_LINEAR_ACTION_CLIENT_ID: linearAction.clientId, TOCKTEAM_LINEAR_ACTION_SCOPE: linearAction.scope } : linearView ? { TOCKTEAM_LINEAR_SEARCH_CLIENT_ID: linearView.clientId } : linearClientId ? { TOCKTEAM_LINEAR_TEST_CLIENT_ID: linearClientId } : {}), TOCKTEAM_USER_RAYCAST_STATE: this.options.install.statePath(chosen.extensionId), TRUSTED_RAYCAST_EXTENSION_ID: chosen.extensionId, TRUSTED_RAYCAST_PREFERENCES: preferences } })
       let resolve!: () => void; let reject!: (error: Error) => void
       const ready = new Promise<void>((yes, no) => { resolve = yes; reject = no })
       const session: Session = { windowReceipts: new Map(), toastDismissals: new Map(), toastPresentations: new Map(), toastActions: new Map(), toastRevision: 0, toasts: new Map(), ...(applicationLookup ? { applicationLookup } : {}), ...(clipboardRead ? { clipboardRead } : {}), ...(selectionRead ? { selectionRead } : {}), ...(pasteClipboard ? { pasteClipboard } : {}), readSequences: { internal: 0, application: 0, clipboard: 0, selection: 0, launch: 0, preferences: 0, window: 0 }, metadataSequence: 0, reads: new Map(), child, workspace, owner, launchOrigin, candidate: chosen, id, revision: -1, actions: new Set(), menuActions: new Set(), menuQueue: [], dateActions: new Map(), searchable: false, submenus: new Map(), submenuRequestSequence: 0, fields: new Map(), ...(chosen.mode === 'no-view' ? { run: { eventId: 'run', revision: 0, nativeUsed: false } } : {}), resolve, reject, settled: false }
@@ -361,7 +363,9 @@ export class UserRaycastManager {
       const readiness = createUserRaycastReadinessDeadline(() => fail(new Error('Extension readiness timed out')))
       let confirmationChoices: UserRaycastAlertChoices | undefined
       if (chosen.mode === 'menu-bar') session.menuLifetime = new UserRaycastMenuLifetime(() => fail(new Error('Extension menu work timed out')),
-        this.options.onMenuIdle ? () => { if (this.session === session) { try { this.options.onMenuIdle!(owner, id) } catch (error) { fail(error instanceof Error ? error : new Error('Menu release failed')) } } } : undefined,
+        // This exact menu owns a nonpersistent grant. Idle retirement would
+        // sign out on every menu close. Keep the normal action and loading deadlines.
+        !linearAction && this.options.onMenuIdle ? () => { if (this.session === session) { try { this.options.onMenuIdle!(owner, id) } catch (error) { fail(error instanceof Error ? error : new Error('Menu release failed')) } } } : undefined,
         () => session.reads.size > 0 || session.hud?.busy === true || session.alerts?.busy === true || session.oauth?.busy === true)
       session.alerts = createUserRaycastAlertSession({
         extensionId: chosen.extensionId, command: chosen.command, digest: chosen.digest, sessionId: id, owner,
@@ -395,7 +399,12 @@ export class UserRaycastManager {
         extensionId: chosen.extensionId, sessionId: id, revision: () => session.revision,
         current: () => this.session === session && this.options.install.runtimeDir() !== undefined && this.options.install.status().digest === chosen.digest,
         canPresent: () => preferencesInteractive() && !session.hud?.busy && !session.alerts?.busy && (owner.webContentsId >= 0 || chosen.mode === 'menu-bar'),
-        ...(this.options.presentOAuth ? { present: (query, current, signal) => this.options.presentOAuth!(owner, Object.freeze({ ...query, origin: launchOrigin }), current, signal) } : {}),
+        ...(this.options.presentOAuth ? { present: (query, current, signal) => {
+          if (chosen.extensionId === 'linear' && !allowLinearPresentation(query, linearAction, linearView, () => current() && currentApproval())) {
+            throw Error('Unapproved Linear sign-in')
+          }
+          return this.options.presentOAuth!(owner, Object.freeze({ ...query, origin: launchOrigin }), current, signal)
+        } } : {}),
         begin: () => { readiness.begin(); session.menuLifetime?.activity() },
         end: () => { readiness.end(); session.menuLifetime?.activity(); this.finishFeedback(session) },
         onError: error => fail(error),
