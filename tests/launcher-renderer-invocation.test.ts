@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import test from 'node:test'
 import { buildSync } from 'esbuild'
-import { parseLauncherSurfaceSettings } from '../src/launcher-contract.ts'
+import { parseLauncherSurfaceSettings, type LauncherSearchSection } from '../src/launcher-contract.ts'
 import { trustedRaycastCatalog } from '../src/trusted-raycast-catalog.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
@@ -57,19 +57,44 @@ for (const outcome of ['success', 'failure', 'cancel'] as const) {
 }
 
 test('bundled command footer shows the setup action only when setup is required', async () => {
-  const dom = new JSDOM(readFileSync(new URL('../src/launcher.html', import.meta.url), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })
-  const document = dom.window.document as Document
   const installed = { digest: 'd'.repeat(64), digestApproved: true, installed: true, enabled: true }
   const disabled = { ...installed, enabled: false }
   const rows = trustedRaycastCatalog(true, installed, disabled, disabled).map((item, index) => ({
-    ...item, defaultAction: { actionId: `launcher-action:${index}`, description: item.defaultAction.description },
+    id: item.id, name: item.name, description: item.description, sourceExtension: item.sourceExtension,
+    defaultAction: { actionId: `launcher-action:${index}`, description: item.defaultAction.description },
   }))
+  await assertFooterLabels([{ id: 'commands', items: rows }], [
+    'Open Command', 'Set Up Kaomoji Search', 'Set Up Can I Use', 'Open Command',
+  ])
+})
+
+test('launcher footer distinguishes calculator answers, command inputs and fallback actions', async () => {
+  await assertFooterLabels([
+    { id: 'results', items: [
+      { id: 'calculator:instantResult', name: '42', sourceExtension: 'Calculator', description: 'Calculation Result',
+        defaultAction: { actionId: 'launcher-action:copy', description: 'Copy result to clipboard' } },
+      { id: 'user-raycast:example:run', name: 'Example', sourceExtension: 'User Extensions', description: 'Installed Command', commandInput: 'command',
+        defaultAction: { actionId: 'launcher-action:run', description: 'Run Example' } },
+    ] },
+    { id: 'fallbacks', items: [
+      { id: 'fallback:unavailable', name: 'Unavailable', sourceExtension: 'User Extensions', description: 'Unavailable Fallback',
+        defaultAction: { actionId: 'launcher-action:remove', description: 'Remove From Fallbacks' } },
+    ] },
+  ], ['Copy Answer', 'Run Example', 'Remove From Fallbacks'])
+})
+
+async function assertFooterLabels(sections: readonly LauncherSearchSection[], expected: readonly string[]): Promise<void> {
+  const rows = sections.flatMap(section => section.items)
+  assert.equal(rows.length, expected.length)
+  const dom = new JSDOM(readFileSync(new URL('../src/launcher.html', import.meta.url), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })
+  const document = dom.window.document as Document
   dom.window.tockteamLauncher = {
     onTheme() {}, onLocale() {}, onTrustedRaycastView() {}, onUserRaycastView() { return () => {} }, onUserRaycastPreferencesView() { return () => {} },
     getTheme: async () => ({ mode: 'dark', skinId: null, revision: 0 }),
     getSurfaceSettings: async () => parseLauncherSurfaceSettings({}),
+    commandInfo: async () => undefined,
     search: async () => ({
-      before: [], after: rows, sections: [{ id: 'commands', items: rows }], resultSetId: 'launcher-results:1',
+      before: [], after: rows, sections, resultSetId: 'launcher-results:1',
       status: { indexedItemCount: rows.length, rescanStatus: 'idle' },
     }),
   }
@@ -77,12 +102,11 @@ test('bundled command footer shows the setup action only when setup is required'
     dom.window.eval(renderer)
     for (let i = 0; i < 20; i++) await new Promise(resolve => setImmediate(resolve))
     const search = document.querySelector<HTMLInputElement>('#launcher-search')!
-    const primary = () => document.querySelector<HTMLButtonElement>('#launcher-details button[aria-keyshortcuts="Enter"]')!
-    assert.equal(primary().firstElementChild?.textContent, 'Open Command')
-    for (const label of ['Set Up Kaomoji Search', 'Set Up Can I Use']) {
-      search.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
-      assert.equal(primary().getAttribute('aria-label'), label)
-      assert.equal(primary().firstElementChild?.textContent, label)
+    for (const [index, item] of rows.entries()) {
+      if (index > 0) search.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
+      const primary = document.querySelector<HTMLButtonElement>('#launcher-details button[aria-keyshortcuts="Enter"]')!
+      assert.equal(primary.getAttribute('aria-label'), item.defaultAction.description, item.id)
+      assert.equal(primary.firstElementChild?.textContent, expected[index], item.id)
     }
   } finally { dom.window.close() }
-})
+}

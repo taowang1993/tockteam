@@ -184,7 +184,6 @@ test('launcher renderer uses the compact Tockbot composition', () => {
   }
   assert.match(html, /id="launcher-details"[^>]+class="[^"]*ml-auto/u)
   assert.match(launcher, /openCommand: 'Open Command'/u)
-  assert.match(launcher, /openText\.textContent = item\.commandInput \|\| fallbackResult \? item\.defaultAction\.description : item\.sourceExtension === 'Calculator' \? messages\(\)\.copyAnswer : messages\(\)\.openCommand/u)
   assert.match(launcher, /row\.className = 'launcher-command-footer-actions'/u)
   assert.match(tailwind, /@utility launcher-command-footer-actions/u)
   assert.doesNotMatch(launcher, /RefreshCw|\brescan\.|event\.key === 'F5'/u)
