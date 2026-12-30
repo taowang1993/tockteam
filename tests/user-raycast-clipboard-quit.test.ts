@@ -10,6 +10,8 @@ import { createUserRaycastClipboardPreparer } from '../src/user-raycast-clipboar
 import { hasOwnedChildRetired, stopOwnedChild } from '../src/user-raycast-process.ts'
 // @ts-expect-error First-party Main binding helper is JavaScript-only.
 import { commandLinkMainBinding, commandLinkMainEvent } from '../scripts/user-raycast-deep-link-proof.mjs'
+// @ts-expect-error First-party AST helper reads the production launcher shutdown callback.
+import { rootSearchMainBindings } from '../scripts/user-raycast-root-search-proof.mjs'
 
 function pause(ms: number): Promise<void> { return new Promise(resolve => setTimeout(resolve, ms)) }
 
@@ -186,4 +188,51 @@ test('quit with a settings draft defers teardown, rejects stale approval and kee
   context.quitting = true
   await request('native-quit')
   assert.deepEqual(calls, [])
+})
+
+test('native quit waits for extension sign-out before ending the Desktop log', async () => {
+  const { context, calls, quit } = quitContext(Promise.resolve())
+  const signOut = Promise.withResolvers<void>()
+  const closed = { close: async () => {} }
+  Object.assign(context, {
+    mainWindow: undefined, reviewingLauncherQuit: false, requestSecureQuit: quit,
+    launcherResultImages: undefined, userRaycastIconAssets: undefined, userRaycastBuildStorage: undefined,
+    userRaycastBuildAbort: undefined, userRaycastBuildDone: undefined, userRaycastBuildOwners: new Set(),
+    userRaycastFetchAbort: undefined, userRaycastFetchDone: undefined, retryUserRaycastGitSourceCleanup: async () => {},
+    commandShortcutIntents: undefined, commandShortcutRecording: undefined, commandShortcutRegistrations: undefined,
+    userRaycastSelection: undefined, userRaycastApplications: closed, userRaycastSelections: closed,
+    userRaycastApplicationHelper: closed, userRaycastClipboardPreparer: closed, trustedRaycast: undefined,
+    discovery: closed, fileSearch: closed, network: closed, os: closed, terminal: closed, workflow: closed, local: closed, coreSearch: closed,
+    userRaycastRefresh: { stop: async () => { calls.push('stop refresh') } },
+    userRaycast: { close: async () => {
+      calls.push('sign out')
+      await signOut.promise
+      context.appendLog()
+    } },
+    destroyUserRaycastMenu() {}, logStream: { end: () => calls.push('end log') },
+  })
+  const source = [
+    `launcherCoreFlush = (${rootSearchMainBindings('flush')})`,
+    commandLinkMainBinding('requestInteractiveQuit'),
+    `(${commandLinkMainEvent('before-quit')})`,
+  ].join('\n')
+  const code = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2024 } }).outputText
+  const beforeQuit = runInNewContext(code, context) as (event: { preventDefault(): void }) => void
+  let prevented = 0
+  const event = { preventDefault: () => { prevented++ } }
+  beforeQuit(event)
+  try {
+    await pause(0)
+    beforeQuit(event)
+    assert.equal(prevented, 2)
+    assert.equal(context.secureTeardownReady, false)
+    assert.deepEqual(calls.slice(-2), ['stop refresh', 'sign out'])
+  } finally {
+    signOut.resolve()
+    await context.secureTeardownPromise
+  }
+  beforeQuit(event)
+  assert.equal(prevented, 2)
+  assert.equal(calls.filter(call => call === 'sign out').length, 1)
+  assert.deepEqual(calls.slice(-3), ['log', 'end log', 'quit'])
 })
