@@ -2878,7 +2878,11 @@ function initializeLauncher(): void {
         const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
         if (window !== undefined && !window.isDestroyed()) window.webContents.send(USER_RAYCAST_IPC.view, message)
       },
-      onError: (_owner, error) => { appendLog('desktop', `User extension failed: ${error.message.slice(0, 512)}`, error) },
+      onError: (_owner, error) => {
+        const message = error.message.slice(0, 512)
+        // An owned sign-out warning can follow a successful command.
+        appendLog('desktop', userRaycastOAuthCleanupLogDetail(error) ? message : `User extension failed: ${message}`, error)
+      },
       onMenuRun: command => userRaycastRefresh?.recordRun(command),
       onNoViewRun: command => userRaycastRefresh?.recordNoViewRun(command),
       onRetire: (_owner, sessionId, command, released) => {

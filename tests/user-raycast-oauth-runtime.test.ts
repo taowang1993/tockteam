@@ -89,9 +89,13 @@ function desktopLogs() {
   return { file, tail, onError }
 }
 
+const checkAccess = 'If this app still appears under Authorized applications in Linear, revoke its access.'
+const unconfirmed = 'TockTeam could not confirm Linear sign-out. ' + checkAccess
+const refreshOnly = 'Linear revoked the refresh token but could not confirm that access ended. ' + checkAccess
+
 test('Desktop ignores cleanup details on ordinary extension errors', () => {
   const desktop = desktopLogs()
-  const error = new Error('Linear OAuth cleanup could not be confirmed; revoke access in Linear settings', { cause: ['fake-runtime-token'] })
+  const error = new Error(refreshOnly, { cause: ['fake-runtime-token'] })
   desktop.onError({ webContentsId: 17 }, Object.assign(error, { cleanupCounts: { failed: 1 }, logDetail: 'fake-runtime-refresh' }))
   assert.equal(desktop.tail.length, 1)
   assert.ok(desktop.tail[0]?.endsWith('User extension failed: ' + error.message))
@@ -194,11 +198,12 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
       if (scenario === 'early-frame') await new Promise(resolve => setTimeout(resolve, 15))
       assert.deepEqual(errors, [])
       await manager.close(); await manager.close()
-      assert.deepEqual(errors, ['Linear OAuth cleanup could not be confirmed; revoke access in Linear settings'])
+      const expectedWarning = scenario === 'access-unauthorized' || scenario === 'slow-access-unauthorized' ? refreshOnly : unconfirmed
+      assert.deepEqual(errors, [expectedWarning], scenario)
       const expected = scenario === 'http' || scenario === 'fragmented' || scenario === 'legacy-frame' ? 'http-503'
         : scenario === 'timeout' || scenario === 'stalled-pair' ? 'timeout'
           : scenario === 'unauthorized' || pair ? 'http-401' : scenario === 'unconfirmed-success' ? 'http-202' : scenario === 'transport' ? scenario : 'unknown'
-      assert.deepEqual(causes, [[expected]], 'safe reason codes reach the parent observer without changing the warning')
+      assert.deepEqual(causes, [[expected]], 'safe reason codes reach the parent observer')
       const attempted = pair ? 2 : 1
       const confirmed = Number(pair?.refresh === 200) + Number(pair?.access === 200)
       const expectedCounts = expected === 'unknown' || scenario === 'legacy-frame' ? undefined : { attempted, confirmed, failed: attempted - confirmed }
@@ -207,7 +212,7 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
       assert.equal(desktop.tail.length, receipts.length)
       assert.equal(desktop.file.length, receipts.length)
       const warning = desktop.tail.at(-1)
-      assert.ok(warning?.endsWith('User extension failed: ' + errors[0]))
+      assert.ok(warning?.endsWith('[desktop] ' + expectedWarning), scenario)
       const totals = expectedCounts ? ` attempted=${expectedCounts.attempted} confirmed=${expectedCounts.confirmed} failed=${expectedCounts.failed}` : ''
       assert.equal(desktop.file.at(-1), `${warning} [reasons=${expected}${totals}${pair?.detail ?? ''}]\n`, scenario)
       assert.doesNotMatch(JSON.stringify({ messages, errors, causes, counts }), /fake-runtime-token|fake-runtime-refresh|oauth-cleanup/)

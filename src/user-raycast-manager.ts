@@ -218,7 +218,12 @@ const cleanupLogDetails = new WeakMap<Error, string>()
 function oauthCleanupError(report?: UserRaycastOAuthCleanupDiagnostic): Error {
   const reasons = report ? [...new Set(report.reasons)].sort() : ['unknown']
   const counts = report?.counts
-  const error = new Error('Linear OAuth cleanup could not be confirmed; revoke access in Linear settings', { cause: reasons })
+  // A 401 after a confirmed refresh revoke does not establish that access ended.
+  // Only a validated pair identifies which request Linear rejected.
+  const warning = report?.pair?.refresh === 'confirmed' && report.pair.access === 'http-401'
+    ? 'Linear revoked the refresh token but could not confirm that access ended.'
+    : 'TockTeam could not confirm Linear sign-out.'
+  const error = new Error(warning + ' If this app still appears under Authorized applications in Linear, revoke its access.', { cause: reasons })
   if (counts) Object.assign(error, { cleanupCounts: { ...counts } })
   const codes = reasons.slice(0, 8).join(',') + (reasons.length > 8 ? ',…' : '')
   const totals = counts ? ` attempted=${counts.attempted} confirmed=${counts.confirmed} failed=${counts.failed}` : ''
