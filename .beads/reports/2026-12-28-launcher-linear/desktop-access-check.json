@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-30",
+  "source": "e4828b1322ff7d7bb6f7df92f009ceb5dddeba68",
+  "command": "linear/search-issues",
+  "packageDigest": "8e76c62fdceaf15e7564bf1113a9c971d59ecc1e08665c7fed5794b83b2f81f4",
+  "desktop": {
+    "platform": "darwin-arm64",
+    "signature": "adhoc",
+    "installedWindow": true,
+    "extendedDisplay": true,
+    "isolatedProfile": true,
+    "bundleSha256": "c80a0f68c6f2728a7b5760baac67e619b7cd92ccb5939261c1c82551fee5f87a",
+    "asarSha256": "6c7197e16676f32cb781601018b1274bbe86acc310e9a4654533b3f29e4c49c7",
+    "baselineMatchingFiles": 208,
+    "unchangedFiles": 207,
+    "testOnlyChange": "user-raycast/api.mjs",
+    "originalApiSha256": "fa1724ce52c4651723c937286312f10d0b7939651164d8054f168f723d6919a8",
+    "testApiSha256": "66c555f98b15878a3c138a4628ec06956be5175f3fca463d4dbacb12da22977e",
+    "observerSha256": "c150eea311ed16e38b8d30fd4a095f610fb0edf3ed18b1b20aaf1508a1796da0",
+    "regularAppChanged": false
+  },
+  "offline": {
+    "startupCases": 8,
+    "accessCasesPerStage": 22,
+    "stages": [
+      "before-signing",
+      "after-signing",
+      "from-install"
+    ],
+    "commands": 9,
+    "screens": 5,
+    "accountCalls": 0,
+    "signInAndCleanup": 71,
+    "selection": 59,
+    "installedCleanup": 29,
+    "installedRegistration": 10
+  },
+  "live": {
+    "scope": "read",
+    "commandRuns": 1,
+    "recentIssues": true,
+    "search": true,
+    "returned": true,
+    "directCleanup": {
+      "warnings": 1,
+      "reasons": [
+        "http-401"
+      ],
+      "counts": {
+        "attempted": 2,
+        "confirmed": 1,
+        "failed": 1
+      },
+      "pair": {
+        "refresh": "confirmed",
+        "access": "http-401"
+      }
+    },
+    "warningRetained": true,
+    "accessCheck": {
+      "operation": "viewer.id",
+      "before": "active",
+      "after": "denied",
+      "sameAccessToken": true,
+      "withinReportedLifetime": true,
+      "repeatedReads": 1,
+      "httpStatusAfter": 401,
+      "authenticationError": true,
+      "returnedDataAfter": false,
+      "accountIdSaved": false
+    },
+    "accessLostForTestGrant": true,
+    "separateAccessRevocationConfirmed": false
+  },
+  "teardown": {
+    "callbackClosed": true,
+    "startPageClosed": true,
+    "disabledAtRest": true,
+    "workingFolderGone": true,
+    "remainingProcesses": 0,
+    "offlineInstallRemoved": true,
+    "liveInstallRemoved": true,
+    "buildFolderRemoved": true
+  }
+}

@@ -1,8 +1,8 @@
 # Linear Read-Only Verification
 
-December 28–29, 2026 · [Runtime 55e3cb83](https://github.com/taowang1993/tockteam/commit/55e3cb83f9ba427ffa767c24a0dae08229b06c8e) · [Offline results and file hashes](verification.json)
+December 28–30, 2026 · [Runtime 55e3cb83](https://github.com/taowang1993/tockteam/commit/55e3cb83f9ba427ffa767c24a0dae08229b06c8e) · [Offline results and file hashes](verification.json)
 
-**Search Issues passed in the signed Mac app.** The [latest run](#signed-mac-check-with-independent-deadlines) verified read-only sign-in, recent issues, one search and the return to the launcher. Both sign-out requests received replies. Linear confirmed refresh token revocation and returned HTTP 401 for the access token. Desktop kept the warning. The other eight views have offline coverage only.
+**Search Issues passed in the signed Mac app.** The [December 30 test copy](#signed-mac-check-after-sign-out) verified that the same read succeeded before sign-out and failed authentication afterward. The [regular app](#signed-mac-check-with-independent-deadlines) still warns when Linear confirms refresh token revocation and returns HTTP 401 for the separate access token request. The other eight views have offline coverage only.
 
 **All nine read-only views passed with simulated data.** The offline run used the worker and renderer recovered from a private Mac installation. The installer rolled back after a deliberate validation failure. That run kept the Desktop window closed.
 
@@ -136,9 +136,17 @@ The earlier [access token timeout](desktop-retry.json) did not recur. Linear con
 
 In a separate offline test, the [verification fixture](../../../tests/fixtures/linear-revocation-verification.mjs) ran eight simulated scenarios against the same worker and API files. With the same pair of revocation replies, a follow-up read could still succeed, fail authentication or remain inconclusive. Only two direct confirmations counted as full revocation. All eight cases passed without external requests.
 
+## Signed Mac Check After Sign-Out
+
+On December 30, the [temporary signed copy](desktop-access-check.json) at `e4828b13` ran **Search Issues** once with read-only access. Recent issues loaded, a search completed and **Back to Search** returned to the launcher. The first setup attempt had stopped before opening the browser. After correcting how the test created its private file, eight offline startup cases passed.
+
+The test made a small `viewer.id` request and discarded the ID. Linear confirmed refresh token revocation and returned HTTP 401 on the separate access token revocation request. After the SDK cleared its local tokens, the test repeated the same read once with the same access token, within its reported lifetime. Linear returned HTTP 401 with an authentication error and no data. **This grant had lost access.** Desktop retained the original warning.
+
+All 208 baseline files matched the previous Mac build. Only `user-raycast/api.mjs` changed in the temporary copy to observe the two reads. The regular app makes no extra read. The same 22 simulated cases passed before signing, after signing and using the installed file. Both listeners closed, the extension was disabled again and no test processes remained. The temporary installations and build folder were removed.
+
 ## What Remains Unverified
 
-Separate access token revocation remains unconfirmed. [RFC 7009 §2.1](https://www.rfc-editor.org/rfc/rfc7009.html#section-2.1) allows refresh token revocation to invalidate related access tokens. That could explain the 401. None of the three signed Desktop runs repeated a read after sign-out, so the result for this grant remains unknown. The [earlier live search](views.md#live-search-issues) verified loss of access on a different package.
+Linear did not confirm separate access token revocation. [RFC 7009 §2.1](https://www.rfc-editor.org/rfc/rfc7009.html#section-2.1) allows refresh token revocation to invalidate related access tokens. The follow-up read establishes the outcome for the December 30 grant, while the cause of the 401 remains unknown. The three earlier Desktop runs did not repeat the read. The [earlier live search](views.md#live-search-issues) verified loss of access on a different package.
 
 The four commands that change Linear data and the background menu remain outside this read-only package. No permission was widened. The two earlier installation checks rejected the records from `160648e0` after the runtime changed. [Run #52505581311](https://github.com/taowang1993/tockteam/actions/runs/52505581311) refreshed [all 27 checks](../../../scripts/ueli/installed-evidence-catalog.json) at `1707bb52` across macOS, Windows and Linux. These checks cover installation and rollback. They do not verify Linear sign-out. Release remains on hold.
 
