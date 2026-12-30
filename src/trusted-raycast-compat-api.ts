@@ -645,7 +645,8 @@ export const FormDropdown = Form.Dropdown, FormDropdownItem = dropdownItem, Form
 export const FormTagPicker = Form.TagPicker, FormTagPickerItem = dropdownItem
 
 const oauthClients = createUserRaycastOAuthClients({
-  verifyLinearAccess: !!process.env.TOCKTEAM_LINEAR_SEARCH_CLIENT_ID,
+  verifyLinearAccess: !!(process.env.TOCKTEAM_LINEAR_SEARCH_CLIENT_ID || process.env.TOCKTEAM_LINEAR_ACTION_CLIENT_ID),
+  linearActionScope: process.env.TOCKTEAM_LINEAR_ACTION_SCOPE,
   authorizeUrl: () => oauthAuthorizeUrl,
   registration: () => oauthRegistration,
   extensionId: () => process.env.TOCKTEAM_USER_RAYCAST_ID, owner: () => compatibilityOwner, credentials: () => oauthCredentials, authUrl: () => compatibility?.authUrl,

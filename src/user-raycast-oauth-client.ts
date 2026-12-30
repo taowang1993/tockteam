@@ -1,6 +1,6 @@
 import { linearAccessEnded, observeLinearAccess } from './user-raycast-linear-signout.ts'
 import { createUserRaycastPkceRequest, authorizeUserRaycastPkceRequest, snapshotUserRaycastPkceParameters, snapshotUserRaycastPkceRegistration, type UserRaycastPkceParameters, type UserRaycastPkceRequest } from './user-raycast-oauth.ts'
-import { USER_RAYCAST_LINEAR_REVOKE_MS, isUserRaycastAuthUrl, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastOAuthCleanupPair, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
+import { USER_RAYCAST_LINEAR_REVOKE_MS, isLinearAuthorizationUrl, isUserRaycastAuthUrl, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastOAuthCleanupPair, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 import { isUserRaycastOAuthProviderId, snapshotUserRaycastOAuthCredentialResult, type UserRaycastOAuthCredentialProvider, type UserRaycastOAuthCredentialRequest, type UserRaycastOAuthRegistrationProvider, type UserRaycastOAuthAuthorizationProvider } from './user-raycast-oauth-credential-contract.ts'
 import { snapshotUserRaycastOAuthTokens, userRaycastOAuthTokenSet, type UserRaycastOAuthTokenValues, type UserRaycastOAuthTokenOptions, type UserRaycastOAuthTokenResponse } from './user-raycast-oauth-tokens.ts'
 
@@ -22,6 +22,7 @@ export function snapshotUserRaycastOAuthClientOptions(raw: UserRaycastOAuthClien
 /** Separate legacy pilot cleanup from persistent clients without giving storage sign-in authority. */
 export function createUserRaycastOAuthClients(host: Readonly<{
   verifyLinearAccess?: boolean
+  linearActionScope?: string | undefined
   extensionId: () => string | undefined; owner: () => symbol; credentials: () => UserRaycastOAuthCredentialProvider | undefined
   registration?: () => UserRaycastOAuthRegistrationProvider | undefined
   authorizeUrl?: () => UserRaycastOAuthAuthorizationProvider | undefined
@@ -157,14 +158,15 @@ export function createUserRaycastOAuthClients(host: Readonly<{
         const fields = Object.getOwnPropertyDescriptors(options)
         if (Reflect.ownKeys(fields).some(key => !['endpoint', 'clientId', 'scope', 'extraParameters'].includes(String(key)))) throw new Error()
         request = createUserRaycastPkceRequest(Object.defineProperties({ redirectURI: 'http://127.0.0.1:38437/linear/callback' }, fields) as Parameters<typeof createUserRaycastPkceRequest>[0])
-        if (!isUserRaycastAuthUrl(request.toURL())) throw new Error()
-      } catch { throw new Error('Only direct read-only Linear OAuth is supported') }
+        if (!isLinearAuthorizationUrl(request.toURL(), host.linearActionScope ?? 'read')) throw new Error()
+      } catch { throw new Error(host.linearActionScope ? 'Unexpected Linear command permissions' : 'Only direct read-only Linear OAuth is supported') }
       this.requests.add(request); this.latestRequest = request
       return request
     }
     async authorize(options: LinearAuthRequest | { url: string }): Promise<{ authorizationCode: string }> {
-      const onAuthorizeUrl = host.authUrl()
-      if (!onAuthorizeUrl) throw new Error('Raycast API OAuth.PKCEClient.authorize is unavailable')
+      const presenter = host.linearActionScope ? host.authorizeUrl?.() : undefined
+      const readOnly = host.linearActionScope ? undefined : host.authUrl()
+      if (!presenter && !readOnly) throw new Error('Raycast API OAuth.PKCEClient.authorize is unavailable')
       if (this.pending) throw new Error('Linear sign-in is already pending')
       const direct = this.requests.has(options as LinearAuthRequest)
       const request = direct ? options as LinearAuthRequest : this.latestRequest
@@ -176,12 +178,17 @@ export function createUserRaycastOAuthClients(host: Readonly<{
           custom = fields.url!.value
         } catch { throw new Error('Invalid Linear OAuth authorization request') }
       }
-      if (!request || !direct && (typeof custom !== 'string' || !isUserRaycastAuthUrl(custom))) throw new Error('Invalid Linear OAuth authorization request')
-      this.pending = new AbortController()
+      if (!request || !direct && (presenter || typeof custom !== 'string' || !isUserRaycastAuthUrl(custom))) throw new Error('Invalid Linear OAuth authorization request')
+      const controller = new AbortController()
+      this.pending = controller
+      const onAuthorizeUrl = readOnly ?? (async (url: string) => {
+        const lease = await presenter!(Object.freeze({ providerId: 'linear-actions', redirectMethod: 'web', url }), controller.signal)
+        if (lease !== null || controller.signal.aborted) throw Error('Linear sign-in is unavailable')
+      })
       try {
         const result = await authorizeUserRaycastPkceRequest(request, { signal: this.pending.signal, onAuthorizeUrl, ...(typeof custom === 'string' ? { url: custom } : {}) })
         return { authorizationCode: result.code }
-      } finally { this.pending = undefined }
+      } finally { controller.abort(); this.pending = undefined }
     }
     async getTokens() { return this.tokens ? userRaycastOAuthTokenSet(this.tokens.values, this.tokens.updatedAt, () => Date.now()) : null }
     async setTokens(raw: UserRaycastOAuthTokenOptions | UserRaycastOAuthTokenResponse): Promise<void> {

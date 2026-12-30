@@ -398,6 +398,13 @@ export class LinearRegistrationRequiredError extends Error {
 }
 
 export function isUserRaycastAuthUrl(value: unknown): value is string {
+  return isLinearAuthorizationUrl(value, 'read')
+}
+
+// The renderer-facing auth-url message above stays read-only. The additional
+// scopes are only for the host-owned authorization lease of an approved action.
+export function isLinearAuthorizationUrl(value: unknown, scope: string): value is string {
+  if (!['read', 'read,issues:create', 'read,comments:create', 'read,write'].includes(scope)) return false
   if (typeof value !== 'string' || value.length > 4096 || value.trim() !== value) return false
   try {
     const url = new URL(value)
@@ -405,7 +412,7 @@ export function isUserRaycastAuthUrl(value: unknown): value is string {
     return url.protocol === 'https:' && url.host === 'linear.app' && url.pathname === '/oauth/authorize' && !value.includes('#') && !url.username && !url.password
       && [...params.keys()].sort().join(',') === 'actor,client_id,code_challenge,code_challenge_method,redirect_uri,response_type,scope,state'
       && params.get('redirect_uri') === 'http://127.0.0.1:38437/linear/callback' && params.get('response_type') === 'code'
-      && params.get('scope') === 'read' && params.get('actor') === 'user' && params.get('code_challenge_method') === 'S256'
+      && params.get('scope') === scope && params.get('actor') === 'user' && params.get('code_challenge_method') === 'S256'
       && /^[A-Za-z0-9_-]{43}$/.test(params.get('state') ?? '') && /^[A-Za-z0-9_-]{43}$/.test(params.get('code_challenge') ?? '')
       && /^[A-Za-z0-9_-]{1,128}$/.test(params.get('client_id') ?? '')
   } catch { return false }
