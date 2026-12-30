@@ -103,12 +103,12 @@
     "receiptSha256": "1d7a9508a66540d37302f75e6b88317a8341e2d9e08fed7f76d269a2c6ed2312"
   },
   "installed": {
-    "disposableCopies": 3,
-    "sessions": 4,
-    "focusChecks": 21,
+    "disposableCopies": 5,
+    "sessions": 7,
+    "focusChecks": 27,
     "focused": 0,
     "interactionErrors": 0,
-    "incompleteResourceMessagesDuringShutdown": 4,
+    "incompleteResourceMessagesDuringShutdown": 7,
     "footer": "Set Up Kaomoji Search",
     "accessibleName": "Set Up Kaomoji Search",
     "afterRestart": true,
@@ -118,13 +118,13 @@
       "childVersionStatus": null,
       "exit": 1,
       "removed": true,
-      "successfulRetry": false
+      "successfulRetry": true
     },
-    "matchedCommands": 12,
+    "matchedCommands": 15,
     "scope": "C01–C03 bundled, C04–C15 approved third-party outputs with test data",
     "reviewedFiles": 142,
     "reviewedPackages": 9,
-    "matchedRefusalsInNonViewAndGuardChecks": 11,
+    "matchedRefusalsInNonViewAndGuardChecks": 12,
     "checks": [
       {
         "id": "C01",
@@ -136,13 +136,13 @@
         "id": "C02",
         "command": "google-translate/translate",
         "archiveSha256": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
-        "status": "partial"
+        "status": "matched"
       },
       {
         "id": "C03",
         "command": "kaomoji-search/index",
         "archiveSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
-        "status": "partial"
+        "status": "matched"
       },
       {
         "id": "C04",
@@ -214,7 +214,7 @@
         "id": "C15",
         "command": "color-picker/menu-bar",
         "archiveSha256": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
-        "status": "blocked-before-start"
+        "status": "matched"
       }
     ]
   },
@@ -231,8 +231,8 @@
     "theme": "dark",
     "skin": null,
     "comparedWith": "595362105d12d60b09761735934441d350adbc76",
-    "compared": 8,
-    "identicalCount": 7,
+    "compared": 11,
+    "identicalCount": 10,
     "changedPeakChannelDelta": {
       "reviewed-google-translate.png": 1
     },
@@ -256,7 +256,10 @@
       "reviewed-kill-process.png": "1487729df1aecc9fc6282517c7db0c42a75aec54d13cf029b4a455eaf989e611",
       "action-kill-process.png": "349269a3b1703be25e31961be4442a143d468a7c6bc7a2f4167eef4222e03d79",
       "reviewed-visual-studio-code-recent-projects.png": "a2f5f1d0d4b2e1612eda94cbe20b18c4ee9052f1cca69a5d70b03c799ebb7b8b",
-      "action-visual-studio-code-recent-projects.png": "31dea216db2fc5e03702e3e97e0c8339b33d53bea5b0952a32264fc9f65e59e5"
+      "action-visual-studio-code-recent-projects.png": "31dea216db2fc5e03702e3e97e0c8339b33d53bea5b0952a32264fc9f65e59e5",
+      "packaged-bundled-google-translate.png": "ae8bc09d5728b89353ad4e676ec540235763d87b336ed656dbf9528f4e99a896",
+      "packaged-bundled-kaomoji.png": "f68345170c98910d4d124045607d524ca1994485df69a4d91bc9ea971d750cde",
+      "packaged-bundled-can-i-use.png": "c7e6421d18b82268f3facc2e2160a69c4e97afb14463f73453241286ff8ace3f"
     }
   },
   "linear": {
@@ -288,6 +291,47 @@
   "cleanup": {
     "temporaryCopiesRemoved": true,
     "buildsRemoved": true,
+    "processesStopped": true
+  },
+  "followUp": {
+    "source": "771878c949e36f1865be03d47471b603260a5d4b",
+    "previousChange": "Review records only",
+    "archiveSha256": "152e811f02bec516dfdd4011f94df06d2c95834c103699e7637752dadfa43261",
+    "inventorySha256": "1e8b7eb4f756bf33a949574c32c3741d54a1dd751dd96829004649dc2c91c792",
+    "matchingMacFiles": 208,
+    "signature": "ad hoc",
+    "strictSignatureVerified": true,
+    "successfulCopies": 2,
+    "sessions": 3,
+    "focusChecks": 6,
+    "focused": 0,
+    "shutdownMessages": 3,
+    "interactionErrors": 0,
+    "systemClipboardAccess": false,
+    "liveAccounts": false,
+    "colorProofSha256": "d7a29cb4ac8c6a3e885fc7fe3542cbca0e4935dd558fd05b1646db855f6f0354",
+    "bundledProofSha256": "2ec64c442c1d672d7039e8d206d9da4e08015db8532109053598745f5c9e0814",
+    "results": {
+      "C02": {
+        "target": "fr",
+        "saved": true,
+        "persistedAfterRestart": true
+      },
+      "C03": {
+        "query": "Upside Down Lenny",
+        "copyRefused": true,
+        "savedStateUnchanged": true
+      },
+      "C15": {
+        "menu": "simulated",
+        "savedColor": "#3B82F6",
+        "copyRequestMatched": true,
+        "copyRefused": true,
+        "closed": true
+      }
+    },
+    "copiesRemoved": true,
+    "buildRemoved": true,
     "processesStopped": true
   }
 }
