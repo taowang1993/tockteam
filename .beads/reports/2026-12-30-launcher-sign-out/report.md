@@ -39,27 +39,33 @@ The staged check reproduced all 208 Mac outputs and passed both preview tests, a
 
 After adding the quit test at `7d9a612f`, I repeated the clean build. All 208 outputs matched `64e21ca4`. The full suite passed 7,960 tests with 52 skips and zero failures. The 192 supplemental passes include overlapping tests and cover 39 of those skips. All 250 named cases passed again. All 77 installation and release contract tests passed.
 
-All six jobs in [hosted CI for 93547012](https://github.com/taowang1993/tockteam/actions/runs/52533255350) passed. The [last installation run](https://github.com/taowang1993/tockteam/actions/runs/52505581311) passed at `1707bb52`. Both installation validators correctly rejected those 27 records for this revision because the launcher reference, Desktop entry point and command manager changed. No release check was relaxed.
+All six jobs in [hosted CI for 93547012](https://github.com/taowang1993/tockteam/actions/runs/52533255350) passed. The [previous installation run](https://github.com/taowang1993/tockteam/actions/runs/52505581311) passed at `1707bb52`. Both installation validators correctly rejected those 27 records for this revision because the launcher reference, Desktop entry point and command manager changed. No release check was relaxed.
 
-GitHub still listed the Linux package from run `52505581311` on December 30. The [baseline check](../../../scripts/check-installed-baseline-run.mjs) accepted the run metadata and rejected three controls with the wrong workflow, the wrong trigger or a failed result. This checked the listing only. The next installation run must download and test the package.
+GitHub still listed the Linux package from run `52505581311` on December 30. The [baseline check](../../../scripts/check-installed-baseline-run.mjs) accepted the run metadata and rejected three controls with the wrong workflow, the wrong trigger or a failed result. This check covered the package listing.
+
+## Hosted Checks for `13d4a5ec`
+
+All six jobs in [CI](https://github.com/taowang1993/tockteam/actions/runs/52704449681) passed. The [first Windows attempt](https://github.com/taowang1993/tockteam/actions/runs/52704449681/job/163111403646) stopped when TockTutor could not save a temporary note during the search index recovery test. The [Windows retry](https://github.com/taowang1993/tockteam/actions/runs/52704449681/job/163135998650) passed on the same commit. Four local runs of the search index suite and 50 repetitions of the individual case also passed. The original log did not identify the underlying file error.
+
+The [installation run](https://github.com/taowang1993/tockteam/actions/runs/52704432308) passed all 27 checks, covering 12 on macOS, seven on Windows and eight on Linux. Linux restored the Debian package from [run 52505581311](https://github.com/taowang1993/tockteam/actions/runs/52505581311) after an intentional validation failure. All three [reports](../../../scripts/ueli/evidence/) matched the job logs and the tested commit. Both installation validators and all 77 related tests passed on the refreshed records in `19e4de42`.
 
 ## Remaining Decisions and Evidence
 
-The final review and its parent remain open. The [earlier Mac review](../2026-12-28-launcher-compatibility/report.md) verified both icons. The [scope and credits decision](../2026-12-28-launcher-compatibility/report.md#what-remains-open) covers documentation only. No push, tag or release was made.
+The final review and its parent remain open. The [earlier Mac review](../2026-12-28-launcher-compatibility/report.md) verified both icons. The [scope and credits decision](../2026-12-28-launcher-compatibility/report.md#what-remains-open) covers documentation only. No tag or release was made.
 
-- **Hosted checks.** Run CI and refresh the 12 macOS, seven Windows and eight Linux installation records for the updated branch. Check the resulting records against the final code.
-- **Mac verification.** The Mac was locked during this run. The coordinated check still needs an unlocked Mac and an extended display to exercise the installed Desktop window.
+- **Mac verification.** The Mac was locked during the local run. The coordinated check still needs an unlocked Mac and an extended display to exercise the installed Desktop window.
 - **Linear.** Only **Search Issues** has live evidence. With a new read-only sign-in, start with **My Issues**. The other views with offline evidence only are **Created Issues**, **Active Cycle**, **Search Projects**, **Search Custom Views**, **Search Documents**, **Notifications** and **Favorites**. No repeat of the earlier **Search Issues** sign-in is needed to establish the outcome of that grant.
 - **Scope.** The four commands that change Linear data and the background menu remain outside this read-only package. The [documented limits](../../../.agents/references/tocklauncher.md#bundled-trusted-compatibility-features) still apply. Release requires a separate decision.
 
 ## Repeating the Checks
 
-From the repository root, the following commands exercise the focused checks, local suite and historical evidence. The final two validate the installation records and should reject stale inputs. The simulated provider results above were collected separately.
+From the repository root, the following commands exercise the focused checks, local suite and historical evidence. The final two validate the refreshed installation records and reject stale inputs. The simulated provider results above were collected separately.
 
 ```sh
 node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-oauth-runtime.test.ts
 node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-clipboard-quit.test.ts
 node --test --test-concurrency=1 --test-reporter=tap .beads/reports/2026-12-28-launcher-linear/read-check.test.mjs .beads/reports/2026-12-28-launcher-linear/sign-in-page.test.mjs
+node plugins/tocktutor/packages/tockbot-note-runtime/scripts/test-search-index.mjs
 node scripts/prepare-core-tests.mjs
 node scripts/build.mjs
 node node_modules/typescript/bin/tsc --noEmit --pretty false
