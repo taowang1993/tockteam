@@ -8,7 +8,7 @@ import { Script } from 'node:vm'
 // @ts-expect-error First-party private-runtime builder.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
-import { UserRaycastManager } from '../src/user-raycast-manager.ts'
+import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 import { createUserRaycastView } from '../src/user-raycast-renderer.ts'
 
@@ -30,7 +30,12 @@ async function fixture(t: any, code: string) {
   const processes = observeSpawnedChildren(t), retirements = new Map<number, CapturedChildRetirement>()
   const dom = new JSDOM('<!doctype html><html><body></body></html>'), document = dom.window.document as Document, groups = new Set<number>(), owner = { webContentsId: 45 }, errors: string[] = [], requests: any[] = []
   let listener: any
-  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onError: (_owner, error) => errors.push(error.message), copyText: async () => { throw Error('Native effects prohibited') }, onMessage: (_owner, message) => { rememberChild(); listener?.(message) } })
+  const outcomes: UserRaycastMessage[] = []
+  const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath, artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'), onError: (_owner, error) => errors.push(error.message), copyText: async () => { throw Error('Native effects prohibited') }, onMessage: (_owner, message) => {
+    rememberChild()
+    if (message.type === 'outcome') outcomes.push(message)
+    listener?.(message)
+  } })
   const rememberChild = () => { const pid = manager.childPid; if (pid) { groups.add(pid); retirements.set(pid, processes.capture(pid)) } }
   let opening: Promise<void> | undefined
   const start = () => {
@@ -49,7 +54,7 @@ async function fixture(t: any, code: string) {
     return opening
   }
   const action = (title: string) => { const control = Array.from(document.querySelectorAll<HTMLButtonElement>('form button')).find(button => (button.getAttribute('aria-label') ?? button.textContent) === title); assert.ok(control); control.click() }
-  return { document, dom, errors, requests, manager, open, action }
+  return { document, dom, errors, requests, manager, open, action, outcomes }
 }
 
 const prefix = `const React=require('react'),{Form,FormSeparator,ActionPanel,Action}=require('@raycast/api');global.fetch=()=>{throw Error('Network prohibited')};`
@@ -66,11 +71,25 @@ test('public descriptions and both separator names render in Form order without 
   await wait(() => form.textContent!.includes('Edited Edited'))
   assert.equal(f.document.querySelector('input[aria-label="Name"]'), name); assert.equal(f.document.activeElement, name); assert.equal(name.selectionStart, 3)
   const answer = () => Array.from(f.document.querySelectorAll('form p')).find(paragraph => paragraph.textContent?.startsWith('{'))?.textContent
-  f.action('Save Fake Fields'); await wait(() => Boolean(answer())); assert.deepEqual(JSON.parse(answer()!), { name: 'Edited', enabled: false })
+  const save = async () => {
+    const start = f.requests.length
+    f.action('Save Fake Fields')
+    // The handler renders the answer before SubmitForm commits stored values.
+    // Wait for the worker's action outcome before closing its session.
+    const outcome = () => {
+      const action = f.requests.slice(start).find(event => event.kind === 'action')
+      return action && f.outcomes.find(message => message.sessionId === action.sessionId && message.eventId === action.eventId)
+    }
+    await wait(() => Boolean(outcome()))
+    assert.equal(outcome().succeeded, true, outcome().message)
+    await wait(() => Boolean(answer()))
+    assert.deepEqual(JSON.parse(answer()!), { name: 'Edited', enabled: false })
+  }
+  await save()
   await f.manager.close(); await f.open(); await wait(() => Boolean(f.document.querySelector('input[aria-label="Name"]')))
   assert.equal(f.document.querySelector<HTMLInputElement>('input[aria-label="Name"]')!.value, 'Edited')
   assert.equal(f.document.querySelector<HTMLInputElement>('input[aria-label="Enable Notifications"]')!.checked, false)
-  f.action('Save Fake Fields'); await wait(() => Boolean(answer())); assert.deepEqual(JSON.parse(answer()!), { name: 'Edited', enabled: false })
+  await save()
   assert.equal(f.errors.length, 0)
   assert.ok(f.requests.filter(event => event.kind.startsWith('field')).every(event => typeof event.value === 'string' || typeof event.value === 'boolean'))
 })
