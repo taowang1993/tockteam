@@ -1,0 +1,293 @@
+{
+  "source": "ee361306d6fb67a7ff63b448108c0460c717a406",
+  "version": "0.1.14",
+  "releaseApproved": false,
+  "confirmedNewFindings": 0,
+  "hosted": {
+    "install": {
+      "run": 52729059582,
+      "commit": "3a73fcd9a46ccca39e2a95d93fbbbe8854d89bba",
+      "jobsPassed": 3
+    },
+    "ci": {
+      "run": 52731110112,
+      "commit": "3c9cc89c38346d319b39a51c467d680fd4ed05f4",
+      "jobsPassed": 6
+    },
+    "installationChecks": {
+      "macos": 12,
+      "windows": 7,
+      "linux": 8
+    },
+    "windows": "Portable archive, elevation confirmation only",
+    "linuxRollbackBaseline": 52704432308
+  },
+  "ledger": {
+    "clauses": 131,
+    "sourceFiles": 798,
+    "changedFiles": 39,
+    "unchangedLinesAtSamePosition": 436,
+    "unchangedLinesMoved": 70,
+    "reviewedChanges": {
+      "e470": {
+        "file": "scripts/trusted-raycast-process.mjs",
+        "before": 236,
+        "after": 236
+      },
+      "e415": {
+        "file": "src/user-raycast-contract.ts",
+        "before": 74,
+        "after": 76
+      },
+      "e473": {
+        "file": "src/user-raycast-manager.ts",
+        "before": 313,
+        "after": 345
+      },
+      "e480": {
+        "file": "src/user-raycast-manager.ts",
+        "before": 938,
+        "after": 979
+      }
+    },
+    "namedTests": 250,
+    "inFullSuite": 237,
+    "inSeparateTests": 13,
+    "baseline": "dcbe23f5da1769af112eb5f614721ed7b3c98ce3"
+  },
+  "macTests": {
+    "suiteCommit": "3c9cc89c38346d319b39a51c467d680fd4ed05f4",
+    "passed": 7962,
+    "skipped": 52,
+    "failures": 0,
+    "logSha256": "51b1a0ef19987003bbf5dfcd03ad993de1f0cc886dd74a0dc8daf6e85f748dba",
+    "focusedTests": {
+      "archiveControls": 16,
+      "capacityAndRoutes": 5,
+      "renderer": 21,
+      "readAndSignIn": 21,
+      "packageAndRecovery": 16,
+      "cleanupAndQuit": 36,
+      "installationContracts": 77,
+      "installedRegistration": 10,
+      "additionalRuntimeCases": 27,
+      "registrationAndChildShutdown": 60,
+      "menuAndBundledActions": 43
+    },
+    "simulatedRefreshStarts": [
+      107,
+      49
+    ],
+    "maxConcurrent": 1,
+    "remainingTimers": 0
+  },
+  "build": {
+    "signature": "ad hoc",
+    "archiveSha256": "152e811f02bec516dfdd4011f94df06d2c95834c103699e7637752dadfa43261",
+    "mainSha256": "9ba8f83a7344bff1e8a016dfa278be943ff5abb4248ea9a55f428bb715ffe7d7",
+    "launcherSha256": "be625a87b5fbb849c1b61eae3cf89db47759562e00459a20879c84b2f159c340",
+    "inventorySha256": "1e8b7eb4f756bf33a949574c32c3741d54a1dd751dd96829004649dc2c91c792",
+    "matchingMacFiles": 208,
+    "assets": 66,
+    "notices": true,
+    "arch": "arm64",
+    "node": "v24.20.0",
+    "nativeIconComponentsMatched": 3
+  },
+  "staged": {
+    "sessions": 3,
+    "focusChecks": 43,
+    "focused": 0,
+    "finderRequests": 0,
+    "simulatedWrites": 6,
+    "receiptSha256": "1d7a9508a66540d37302f75e6b88317a8341e2d9e08fed7f76d269a2c6ed2312"
+  },
+  "installed": {
+    "disposableCopies": 3,
+    "sessions": 4,
+    "focusChecks": 21,
+    "focused": 0,
+    "interactionErrors": 0,
+    "incompleteResourceMessagesDuringShutdown": 4,
+    "footer": "Set Up Kaomoji Search",
+    "accessibleName": "Set Up Kaomoji Search",
+    "afterRestart": true,
+    "startupInterruption": {
+      "scene": "color",
+      "beforeElectron": true,
+      "childVersionStatus": null,
+      "exit": 1,
+      "removed": true,
+      "successfulRetry": false
+    },
+    "matchedCommands": 12,
+    "scope": "C01–C03 bundled, C04–C15 approved third-party outputs with test data",
+    "reviewedFiles": 142,
+    "reviewedPackages": 9,
+    "matchedRefusalsInNonViewAndGuardChecks": 11,
+    "checks": [
+      {
+        "id": "C01",
+        "command": "can-i-use/index",
+        "archiveSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "status": "matched"
+      },
+      {
+        "id": "C02",
+        "command": "google-translate/translate",
+        "archiveSha256": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+        "status": "partial"
+      },
+      {
+        "id": "C03",
+        "command": "kaomoji-search/index",
+        "archiveSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "status": "partial"
+      },
+      {
+        "id": "C04",
+        "command": "google-chrome/search-tab",
+        "archiveSha256": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+        "status": "matched"
+      },
+      {
+        "id": "C05",
+        "command": "google-translate/translate",
+        "archiveSha256": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+        "status": "matched"
+      },
+      {
+        "id": "C06",
+        "command": "kill-process/index",
+        "archiveSha256": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+        "status": "matched"
+      },
+      {
+        "id": "C07",
+        "command": "visual-studio-code-recent-projects/index",
+        "archiveSha256": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+        "status": "matched"
+      },
+      {
+        "id": "C08",
+        "command": "brew/services-menu",
+        "archiveSha256": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+        "status": "matched"
+      },
+      {
+        "id": "C09",
+        "command": "color-picker/pick-color",
+        "archiveSha256": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+        "status": "matched"
+      },
+      {
+        "id": "C10",
+        "command": "google-chrome/new-window",
+        "archiveSha256": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+        "status": "matched"
+      },
+      {
+        "id": "C11",
+        "command": "google-translate/instant-translate-copy",
+        "archiveSha256": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+        "status": "matched"
+      },
+      {
+        "id": "C12",
+        "command": "notion/search-page",
+        "archiveSha256": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+        "status": "matched"
+      },
+      {
+        "id": "C13",
+        "command": "slack/search",
+        "archiveSha256": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+        "status": "matched"
+      },
+      {
+        "id": "C14",
+        "command": "spotify-player/nowPlayingMenuBar",
+        "archiveSha256": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+        "status": "matched"
+      },
+      {
+        "id": "C15",
+        "command": "color-picker/menu-bar",
+        "archiveSha256": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+        "status": "blocked-before-start"
+      }
+    ]
+  },
+  "images": {
+    "css": [
+      1512,
+      949
+    ],
+    "scale": 2,
+    "pixels": [
+      3024,
+      1898
+    ],
+    "theme": "dark",
+    "skin": null,
+    "comparedWith": "595362105d12d60b09761735934441d350adbc76",
+    "compared": 8,
+    "identicalCount": 7,
+    "changedPeakChannelDelta": {
+      "reviewed-google-translate.png": 1
+    },
+    "sha256": {
+      "startup-dark.png": "ca2b8a0277eb5f2be9e8af9e0869f91972510d114ccaa5ceb8ddf5a19a09a991",
+      "opening.png": "327fec3b5e2f1761189f43698f2875fdcf86022e0021cb8019b85c16c31bba58",
+      "google-translate-cold.png": "5c6fc38f7aef811adca112ad8ae5d1cde7455934808fc7dc521bb78972e92a81",
+      "google-translate-warm.png": "886788f351dd0e6fa43ec6d5f9061f696f46f96bce9e3390ed8682ef5dddf069",
+      "kaomoji-search-cold.png": "577041823ffdb34e7e2ccad168821d061eb79f832f5030a55837a79f4ee3e570",
+      "kaomoji-search-warm.png": "90ac94694432d40ef5fe8299ea7b462f865b81cf44a317c8978b3270a7244f2d",
+      "can-i-use-details.png": "3c80dafce8a3e0459a4f9d88e88efa3f64c42bc1a6e2c8b08855b99fe736edb1",
+      "can-i-use-warm.png": "d96ef741417324f00c75cbcb8d5bb007981fdca35cdaab501c504eb3843fa9e3",
+      "reopened.png": "65565bd16faa71f4b22e8cdcd5c9372c36d45c5967bf9983d5a14f70c60e07b4",
+      "google-translate-restart.png": "6e8317aa4b5bcca5bb927a55297d75076b9bfc2454317e6e6386196d90b024c3",
+      "can-i-use-restart.png": "c9ea3e0fa10bcf41cf7e5bcea9a559bc608642cc29655d81cea594ff0e1170de",
+      "kaomoji-disabled.png": "dfa795e162734c05c2aafe67cbc3b579508a943e503bc1cbdc3d0cedcc16cf49",
+      "reviewed-google-chrome.png": "2f6c959efa7d5c27453bfb83fa4a56a93c1754bacbceb66a363385b6a0fec344",
+      "action-google-chrome.png": "4358549edd2cfa53c09e3fb748ac0629a9b5f5efb95329d4ce30f3920a4e6e08",
+      "reviewed-google-translate.png": "27d97154c5e1132621b4144c6b7f4b1a92cb65ea33f0df08fa4b8aaf0125592c",
+      "action-google-translate.png": "94fc27582b8f4fe56922457915e4d6537dbc5db7d585f18355bfe938c9b45a83",
+      "reviewed-kill-process.png": "1487729df1aecc9fc6282517c7db0c42a75aec54d13cf029b4a455eaf989e611",
+      "action-kill-process.png": "349269a3b1703be25e31961be4442a143d468a7c6bc7a2f4167eef4222e03d79",
+      "reviewed-visual-studio-code-recent-projects.png": "a2f5f1d0d4b2e1612eda94cbe20b18c4ee9052f1cca69a5d70b03c799ebb7b8b",
+      "action-visual-studio-code-recent-projects.png": "31dea216db2fc5e03702e3e97e0c8339b33d53bea5b0952a32264fc9f65e59e5"
+    }
+  },
+  "linear": {
+    "offlineOnlyThisReview": true,
+    "priorReadOnlyViews": 9,
+    "priorSignedDesktop": [
+      "Search Issues"
+    ],
+    "priorSimulatedWindowWithLiveWorker": [
+      "My Issues",
+      "Created Issues",
+      "Active Cycle",
+      "Search Projects",
+      "Search Custom Views",
+      "Search Documents",
+      "Notifications",
+      "Favorites"
+    ],
+    "packageSha256": "8e76c62fdceaf15e7564bf1113a9c971d59ecc1e08665c7fed5794b83b2f81f4",
+    "sdkFiles": 301,
+    "refreshRevocationHttp": 200,
+    "accessRevocationHttp": 401,
+    "repeatReadHttp": 401,
+    "repeatReadsDenied": 9,
+    "accessRevocationConfirmed": false,
+    "warningPreserved": true,
+    "writesTested": false
+  },
+  "cleanup": {
+    "temporaryCopiesRemoved": true,
+    "buildsRemoved": true,
+    "processesStopped": true
+  }
+}
