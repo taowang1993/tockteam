@@ -1368,9 +1368,11 @@ function initializeDesktopPicker(): void {
 }
 
 function appendLog(stream: 'desktop' | 'stderr' | 'stdout', line: string, error?: Error): void {
-  const rendered = `${new Date().toISOString()} [${stream}] ${line}`
   // The tail is also sent to the workbench and used in dialogs. Keep cleanup details on disk.
   const fileOnly = error ? userRaycastOAuthCleanupLogDetail(error) : ''
+  // An owned sign-out warning can follow a successful command. Omit the failure prefix.
+  const message = error && fileOnly ? error.message.slice(0, 512) : line
+  const rendered = `${new Date().toISOString()} [${stream}] ${message}`
   logStream?.write(rendered + fileOnly + '\n')
   logTail.push(rendered)
   if (logTail.length > 200) logTail.splice(0, logTail.length - 200)
@@ -2878,11 +2880,7 @@ function initializeLauncher(): void {
         const window = BrowserWindow.getAllWindows().find(window => window.webContents.id === owner.webContentsId)
         if (window !== undefined && !window.isDestroyed()) window.webContents.send(USER_RAYCAST_IPC.view, message)
       },
-      onError: (_owner, error) => {
-        const message = error.message.slice(0, 512)
-        // An owned sign-out warning can follow a successful command.
-        appendLog('desktop', userRaycastOAuthCleanupLogDetail(error) ? message : `User extension failed: ${message}`, error)
-      },
+      onError: (_owner, error) => { appendLog('desktop', `User extension failed: ${error.message.slice(0, 512)}`, error) },
       onMenuRun: command => userRaycastRefresh?.recordRun(command),
       onNoViewRun: command => userRaycastRefresh?.recordNoViewRun(command),
       onRetire: (_owner, sessionId, command, released) => {
