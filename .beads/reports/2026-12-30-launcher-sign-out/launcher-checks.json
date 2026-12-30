@@ -1,0 +1,239 @@
+{
+  "source": "1b88825b9a3461f8165560bd69bd065d38bb7db1",
+  "date": "2026-12-30",
+  "checks": {
+    "launcher": 113,
+    "linearGuards": 21,
+    "linearPackage": 16,
+    "typescript": "passed"
+  },
+  "footer": {
+    "renderer": "Launcher renderer with isolated catalog fixture",
+    "viewport": [
+      1512,
+      949
+    ],
+    "scale": 2,
+    "pixels": [
+      3024,
+      1898
+    ],
+    "launcher": [
+      750,
+      475
+    ],
+    "states": [
+      {
+        "id": "kaomoji-setup",
+        "label": "Set Up Kaomoji Search",
+        "accessibleName": "Set Up Kaomoji Search",
+        "visible": true,
+        "review": false
+      },
+      {
+        "id": "kaomoji-review",
+        "label": "Set Up Kaomoji Search",
+        "accessibleName": "Set Up Kaomoji Search",
+        "visible": false,
+        "review": true
+      },
+      {
+        "id": "kaomoji-setup-light",
+        "label": "Set Up Kaomoji Search",
+        "accessibleName": "Set Up Kaomoji Search",
+        "visible": true,
+        "review": false
+      },
+      {
+        "id": "translate-setup",
+        "label": "Set Up Google Translate",
+        "accessibleName": "Set Up Google Translate",
+        "visible": true,
+        "review": false
+      },
+      {
+        "id": "can-i-use-setup",
+        "label": "Set Up Can I Use",
+        "accessibleName": "Set Up Can I Use",
+        "visible": true,
+        "review": false
+      },
+      {
+        "id": "kaomoji-enabled",
+        "label": "Open Command",
+        "accessibleName": "Open Kaomoji Search",
+        "visible": true,
+        "review": false
+      }
+    ],
+    "approved": 0,
+    "launched": 0,
+    "runtimeErrors": 0,
+    "warnings": [
+      "meta frame-ancestors"
+    ],
+    "captures": [
+      {
+        "file": "kaomoji-setup.png",
+        "sha256": "158c9947501520db6f1793cc2506048710ae0b6b7acd2574cfe3e67b152b13ba"
+      },
+      {
+        "file": "kaomoji-review.png",
+        "sha256": "104988c4bb4160a57c2315eaf4b0e37e786ceff71f6af3907234ac8bfd52ce3c"
+      },
+      {
+        "file": "kaomoji-setup-light.png",
+        "sha256": "49d5c3b7ebcd4e0e3cc8b03418980171edad8cfae77b4c050e565a5fb8077b9d"
+      },
+      {
+        "file": "kaomoji-enabled.png",
+        "sha256": "3f8198b5de47753de39e0d4390ada08d12c765ceb0cffcad6e31528ff1f24cf2"
+      }
+    ]
+  },
+  "linear": {
+    "host": "Isolated Mac command manager with simulated launcher owner",
+    "nativeDesktop": false,
+    "packageSha256": "8e76c62fdceaf15e7564bf1113a9c971d59ecc1e08665c7fed5794b83b2f81f4",
+    "reviewedInputs": 301,
+    "runnerSha256": {
+      "live": "c0886fe7f7a250dd6e4e255d2b82aa50497f506096fd53a73bacb3a26f55693e",
+      "offline": "03af2fa75f74cb9b061d8e48185e9c33ac555e420d0cbbd6a98c9e52bde8d566"
+    },
+    "readGuardSha256": "88c699f5dd5ada5e263b21ae2173cd890699114bff1f0ff158ac3c02d9bb9e19",
+    "signInPageSha256": "79a52cc860d06073c5edcae7d9b800374a04798c897ff104cf5594efd24a42a9",
+    "checksPerRun": {
+      "scope": "read",
+      "signInPages": 1,
+      "tokenExchangeHttp": 200,
+      "allInitialReadsHttp": 200,
+      "searchableListReady": true,
+      "refreshRevocationHttp": 200,
+      "accessRevocationHttp": 401,
+      "signOutWarning": true,
+      "runnerExit": 1,
+      "workerStopped": true,
+      "callbackClosed": true,
+      "repeatReads": 1,
+      "repeatHttp": 401,
+      "repeatResult": "Authentication error without data",
+      "workspaceRemoved": true
+    },
+    "liveReadsBeforeSignOut": 12,
+    "offlineReadsBeforeSignOut": 13,
+    "views": [
+      {
+        "title": "My Issues",
+        "command": "assigned-issues",
+        "offlineReads": [
+          "assigned"
+        ],
+        "offlineSummarySha256": "42be0883dea2eee50c71813b1ca21c32f9101003123a6e7265c964baa4918bb9",
+        "liveReads": [
+          "assigned"
+        ],
+        "liveSummarySha256": "3e0e80099a666bc53e62b0f0442ed4232472a5ef9b8d05f56a5cee83dd780ad3"
+      },
+      {
+        "title": "Created Issues",
+        "command": "created-issues",
+        "offlineReads": [
+          "created"
+        ],
+        "offlineSummarySha256": "ae94eea1a6bd50ac888a52ac90234eb33c4f1cff6352ec38572f5a0a9b354eef",
+        "liveReads": [
+          "created"
+        ],
+        "liveSummarySha256": "765cb0db3a9bea5f2b3a68e9b7cfc60c35d587d04246d4d7f418cd605e3f6a4b"
+      },
+      {
+        "title": "Active Cycle",
+        "command": "active-cycle",
+        "offlineReads": [
+          "viewer",
+          "teams",
+          "cycle"
+        ],
+        "offlineSummarySha256": "d514eac0f072ef3f8555e2c8bdf77abe5614f11b2caff097a5f189b2dd7f7534",
+        "liveReads": [
+          "viewer",
+          "teams"
+        ],
+        "liveSummarySha256": "535ffc2f2720c876e4e720e8040ee6db8dd97f056e548806209535fbd30bc81b"
+      },
+      {
+        "title": "Search Projects",
+        "command": "search-projects",
+        "offlineReads": [
+          "projects",
+          "initiatives"
+        ],
+        "offlineSummarySha256": "93e75dc4ae9ff402ae85d84931475ef29aabf40f09002709220c8662d80bb81c",
+        "liveReads": [
+          "projects",
+          "initiatives"
+        ],
+        "liveSummarySha256": "9550a24d60a2a2ef7e64a22d873d7f07a0d2a4e910fb8f4bdec5a827ee14b092"
+      },
+      {
+        "title": "Search Custom Views",
+        "command": "search-custom-views",
+        "offlineReads": [
+          "views"
+        ],
+        "offlineSummarySha256": "ab3cedf89cc09cc415106c16b126f1404e1380412d5240b1c444a5fe7d1bd863",
+        "liveReads": [
+          "views"
+        ],
+        "liveSummarySha256": "337d55cc73a88b696b54beb366acff1e5a3d8fda2f547f71ade3d7f6e06f64ee"
+      },
+      {
+        "title": "Search Documents",
+        "command": "search-documents",
+        "offlineReads": [
+          "projects",
+          "initiatives",
+          "documents"
+        ],
+        "offlineSummarySha256": "0a87d41d03cbdd92ec35de7d22acd390304888c2d22f1b798ea68b8d2d37d663",
+        "liveReads": [
+          "projects",
+          "documents",
+          "initiatives"
+        ],
+        "liveSummarySha256": "7cb47a169a7a8acffeb499ae1f538d531aaaa9c5031f0ea23cb82b5606d6f647"
+      },
+      {
+        "title": "Notifications",
+        "command": "notifications",
+        "offlineReads": [
+          "notifications"
+        ],
+        "offlineSummarySha256": "678bd779563a0bafe62ae5a25527ee93c924e18147a05d21bdcd53ba3538ef45",
+        "liveReads": [
+          "notifications"
+        ],
+        "liveSummarySha256": "a899ac579d4a0de85de8abd9c5eec751c4a5f57aa505940ad0bbfcdf75248c13"
+      },
+      {
+        "title": "Favorites",
+        "command": "favorites",
+        "offlineReads": [
+          "favorites"
+        ],
+        "offlineSummarySha256": "c4fe2d2930625772c7b2b4d739cd53ff463e1a711fc04eee9d45ff82ddd1146e",
+        "liveReads": [
+          "favorites"
+        ],
+        "liveSummarySha256": "1ef78db3db7f21c8b7b20f51f9404d67248cfe1749e6fab908312cb0c9179912"
+      }
+    ]
+  },
+  "installationRecords": {
+    "source": "13d4a5ec8f69e2fc628e8aa62e7d2b722d7af08f",
+    "acceptedForThisChange": false,
+    "changedRuntime": [
+      "src/launcher.ts"
+    ]
+  }
+}

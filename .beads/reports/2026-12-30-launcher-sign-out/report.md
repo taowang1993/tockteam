@@ -2,16 +2,16 @@
 
 December 30, 2026 · TockLauncher · `tockteam-qwzg.7`
 
-**Release remains on hold.** The [signed Search Issues check](../2026-12-28-launcher-linear/verification.md#signed-mac-check-after-sign-out) had already shown that the tested grant lost access. Desktop now distinguishes an uncertain sign-out from a command failure. The [results](verification.json) cover the application at `64e21ca4` and the additional quit test at `7d9a612f`. No new account connection was made.
+**Release remains on hold.** The [signed Search Issues check](../2026-12-28-launcher-linear/verification.md#signed-mac-check-after-sign-out) had already shown that the tested grant lost access. Desktop now distinguishes an uncertain sign-out from a command failure. The [results](verification.json) cover the application at `64e21ca4` and the additional quit test at `7d9a612f`. Those runs used simulated sign-in. The later [eight live checks](../2026-12-28-launcher-linear/verification.md#eight-live-read-only-views) used separate read-only sessions.
 
 ## Confirmed Findings
 
-Three of four confirmed findings are fixed. One wording issue remains open.
+All four confirmed findings are fixed.
 
 1. **Medium. A successful command could be reported as failed.** The [Desktop log writer](../../../src/main.ts) added the same failure label to an extension error and an uncertain sign-out. It now uses the sign-out message only for errors the manager marked for that purpose. The [runtime tests](../../../tests/user-raycast-oauth-runtime.test.ts) verified that a lookalike error still carries the command failure label.
 2. **Medium. Conflicting shutdown reports could identify the wrong token.** The [command manager](../../../src/user-raycast-manager.ts) kept the last report. Multiple reports now retain only general reason codes. Interrupted shutdown or failed teardown cannot support specific conclusions. A complete, validated pair is required to say that refresh revocation succeeded and access revocation returned HTTP 401. The tests reproduced the old behavior and passed after the fix.
 3. **Low. The first fix broke isolated Desktop tests.** The [command error callback](../../../src/main.ts) referenced a helper outside its test context. The first full run had 23 failures. Moving that decision into the log writer kept the callback independent of the helper. All 23 passed in the next full run.
-4. **Low. A disabled command still says Open Command.** After restart, searching for **Kaomoji Search** returned only the setup action. The [catalog](../../../src/trusted-raycast-catalog.ts#L43) supplies **Set Up Kaomoji Search**, but the [footer](../../../src/launcher.ts#L1262) displays **Open Command**. This can make the disabled command look runnable. The installed check verified disablement. The wording remains open.
+4. **Low. A disabled command looked ready to open.** After restart, the [footer](../../../src/launcher.ts#L1263) displayed **Open Command** when **Kaomoji Search** required setup. It now displays **Set Up Kaomoji Search** from the [catalog](../../../src/trusted-raycast-catalog.ts#L43). The [regression and browser checks](#bundled-command-footer) passed.
 
 ## What Sign-Out Established
 
@@ -62,14 +62,31 @@ I reviewed 11 installed launcher screenshots and one staged workbench screenshot
 
 Two setup problems required retries. The packager reused a temporary directory name from the staged check. The first screenshot checklist also omitted the second opening of **Can I Use**. The completed run used a fresh installation and captured both openings. Neither retry changed the application.
 
+## Bundled Command Footer
+
+The [fix](../../../src/launcher.ts#L1263) at `1b88825b` uses the same catalog entry to decide which setup label to show and which review to open. The [regression test](../../../tests/launcher-renderer-invocation.test.ts#L59) first reproduced **Open Command** on a disabled command. It passed after the change. All 113 focused launcher tests and the TypeScript check passed.
+
+The [browser checks](launcher-checks.json) used the launcher renderer with a simulated catalog. I checked **Set Up Kaomoji Search** in both themes. Return opened **Review Before You Open**. **Back to Results** preserved the query and left the command disabled. The test never approved or launched a command. The enabled result still showed **Open Command**. The setup labels for **Google Translate** and **Can I Use** also matched their accessible names.
+
+The 750 × 475 launcher fit within the 1512 × 949 preview with no skin at 2× scale. All four captures measured 3024 × 1898 pixels. Chromium reported only the existing warning about `frame-ancestors` in a meta tag. The installed Mac check above predates this change.
+
 ## Remaining Decisions and Evidence
 
 The final review and its parent remain open. The [earlier Mac review](../2026-12-28-launcher-compatibility/report.md) verified both icons. The [scope and credits decision](../2026-12-28-launcher-compatibility/report.md#what-remains-open) covers documentation only. No tag or release was made.
 
-- **Linear.** Only **Search Issues** has live evidence. With a new read-only sign-in, start with **My Issues**. The other views with offline evidence only are **Created Issues**, **Active Cycle**, **Search Projects**, **Search Custom Views**, **Search Documents**, **Notifications** and **Favorites**. No repeat of the earlier **Search Issues** sign-in is needed to establish the outcome of that grant.
+- **Linear.** [All nine views](../2026-12-28-launcher-linear/verification.md#eight-live-read-only-views) now have live read-only evidence. Only **Search Issues** ran live in the signed Desktop window. The separate access token revocation warning remains.
+- **Installation records.** Both installation checks rejected the 27 earlier results at `13d4a5ec` because the footer fix changed `src/launcher.ts`. Refresh CI and the macOS, Windows and Linux checks on the updated build.
 - **Scope.** The four commands that change Linear data and the background menu remain outside this read-only package. The [documented limits](../../../.agents/references/tocklauncher.md#bundled-trusted-compatibility-features) still apply. Release requires a separate decision.
 
 ## Repeating the Checks
+
+The focused footer test ran before and after the fix. The Linear package checks used `output` set to the [reviewed SDK output](../2026-12-28-launcher-linear/report.md#reviewed-build).
+
+```sh
+node --test '--test-name-pattern=bundled command footer' tests/launcher-renderer-invocation.test.ts
+node --test --test-concurrency=2 tests/launcher-renderer-invocation.test.ts tests/launcher-installed-command-renderer.test.ts tests/launcher-root-refresh-renderer.test.ts tests/launcher-renderer-contract.test.ts tests/launcher-calculator-caption.test.ts tests/launcher-fallback-results.test.ts tests/launcher-local-tools.test.ts tests/trusted-raycast-first-use.test.ts tests/trusted-raycast-composition.test.ts tests/launcher-command-inputs.test.ts
+TOCKTEAM_LINEAR_OUTPUT="$output" node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-linear-*.test.ts .beads/reports/2026-12-28-launcher-linear/registration.mjs .beads/reports/2026-12-28-launcher-linear/recovery.mjs
+```
 
 From the repository root, the following commands exercise the focused checks, local suite and historical evidence. The final two validate the refreshed installation records and reject stale inputs. The simulated provider results above were collected separately.
 
