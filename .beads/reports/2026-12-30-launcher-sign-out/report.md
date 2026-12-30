@@ -6,12 +6,13 @@ December 30, 2026 · TockLauncher · `tockteam-qwzg.7`
 
 ## Confirmed Findings
 
-All four confirmed findings are fixed.
+All five confirmed findings are fixed.
 
 1. **Medium. A successful command could be reported as failed.** The [Desktop log writer](../../../src/main.ts) added the same failure label to an extension error and an uncertain sign-out. It now uses the sign-out message only for errors the manager marked for that purpose. The [runtime tests](../../../tests/user-raycast-oauth-runtime.test.ts) verified that a lookalike error still carries the command failure label.
 2. **Medium. Conflicting shutdown reports could identify the wrong token.** The [command manager](../../../src/user-raycast-manager.ts) kept the last report. Multiple reports now retain only general reason codes. Interrupted shutdown or failed teardown cannot support specific conclusions. A complete, validated pair is required to say that refresh revocation succeeded and access revocation returned HTTP 401. The tests reproduced the old behavior and passed after the fix.
 3. **Low. The first fix broke isolated Desktop tests.** The [command error callback](../../../src/main.ts) referenced a helper outside its test context. The first full run had 23 failures. Moving that decision into the log writer kept the callback independent of the helper. All 23 passed in the next full run.
 4. **Low. A disabled command looked ready to open.** After restart, the [footer](../../../src/launcher.ts#L1263) displayed **Open Command** when **Kaomoji Search** required setup. It now displays **Set Up Kaomoji Search** from the [catalog](../../../src/trusted-raycast-catalog.ts#L43). The [regression and browser checks](#bundled-command-footer) passed.
+5. **Low. A test still expected the old footer code.** The [source check](https://github.com/taowang1993/tockteam/blob/3a73fcd9a46ccca39e2a95d93fbbbe8854d89bba/tests/launcher-renderer-build.test.ts#L187) failed on Windows after the setup label changed. The [replacement test](../../../tests/launcher-renderer-invocation.test.ts#L59) checks the visible text and accessible name for each action. The [hosted checks](#hosted-checks-after-the-footer-fix) passed.
 
 ## What Sign-Out Established
 
@@ -70,20 +71,28 @@ The [browser checks](launcher-checks.json) used the launcher renderer with a sim
 
 The 750 × 475 launcher fit within the 1512 × 949 preview with no skin at 2× scale. All four captures measured 3024 × 1898 pixels. Chromium reported only the existing warning about `frame-ancestors` in a meta tag. The installed Mac check above predates this change.
 
+## Hosted Checks After the Footer Fix
+
+The [first Windows job](https://github.com/taowang1993/tockteam/actions/runs/52729077630/job/163193715161) failed on `3a73fcd9`. I reproduced the failure locally. The two renderer files had one failure in 20 tests. After the [test-only fix](https://github.com/taowang1993/tockteam/commit/3c9cc89c38346d319b39a51c467d680fd4ed05f4), all 21 passed. The cases cover setup, ordinary commands, command inputs, fallback actions and calculator answers. All 202 focused tests passed, as did the TypeScript check. The full local suite passed 7,962 tests and skipped 52.
+
+All six [CI jobs](https://github.com/taowang1993/tockteam/actions/runs/52731110112) passed on `3c9cc89c`, including the [Windows job](https://github.com/taowang1993/tockteam/actions/runs/52731110112/job/163200875261). The [installation run](https://github.com/taowang1993/tockteam/actions/runs/52729059582) continued on `3a73fcd9` because only the two test files changed. All [27 checks](../../../scripts/ueli/installed-evidence-catalog.json) passed, with 12 on macOS, seven on Windows and eight on Linux.
+
+The Windows check used the portable archive. Control Panel was unavailable. The test verified that elevation required confirmation and stopped before invoking it. Linux restored the Debian package from [run 52704432308](https://github.com/taowang1993/tockteam/actions/runs/52704432308) after an intentional validation failure. I verified all three [reports](../../../scripts/ueli/evidence/) against their job logs and commit. Both installation validators and all 77 related tests passed with the refreshed records in `b719a4ba`.
+
 ## Remaining Decisions and Evidence
 
 The final review and its parent remain open. The [earlier Mac review](../2026-12-28-launcher-compatibility/report.md) verified both icons. The [scope and credits decision](../2026-12-28-launcher-compatibility/report.md#what-remains-open) covers documentation only. No tag or release was made.
 
 - **Linear.** [All nine views](../2026-12-28-launcher-linear/verification.md#eight-live-read-only-views) now have live read-only evidence. Only **Search Issues** ran live in the signed Desktop window. The separate access token revocation warning remains.
-- **Installation records.** Both installation checks rejected the 27 earlier results at `13d4a5ec` because the footer fix changed `src/launcher.ts`. Refresh CI and the macOS, Windows and Linux checks on the updated build.
 - **Scope.** The four commands that change Linear data and the background menu remain outside this read-only package. The [documented limits](../../../.agents/references/tocklauncher.md#bundled-trusted-compatibility-features) still apply. Release requires a separate decision.
 
 ## Repeating the Checks
 
-The focused footer test ran before and after the fix. The Linear package checks used `output` set to the [reviewed SDK output](../2026-12-28-launcher-linear/report.md#reviewed-build).
+The focused footer test ran before and after the UI fix. The two renderer files ran together before and after the test fix. The Linear package checks used `output` set to the [reviewed SDK output](../2026-12-28-launcher-linear/report.md#reviewed-build).
 
 ```sh
 node --test '--test-name-pattern=bundled command footer' tests/launcher-renderer-invocation.test.ts
+node --test --test-concurrency=1 tests/launcher-renderer-build.test.ts tests/launcher-renderer-invocation.test.ts
 node --test --test-concurrency=2 tests/launcher-renderer-invocation.test.ts tests/launcher-installed-command-renderer.test.ts tests/launcher-root-refresh-renderer.test.ts tests/launcher-renderer-contract.test.ts tests/launcher-calculator-caption.test.ts tests/launcher-fallback-results.test.ts tests/launcher-local-tools.test.ts tests/trusted-raycast-first-use.test.ts tests/trusted-raycast-composition.test.ts tests/launcher-command-inputs.test.ts
 TOCKTEAM_LINEAR_OUTPUT="$output" node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-linear-*.test.ts .beads/reports/2026-12-28-launcher-linear/registration.mjs .beads/reports/2026-12-28-launcher-linear/recovery.mjs
 ```
