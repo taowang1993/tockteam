@@ -4,6 +4,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, writeFileSync, rmSync
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { Script } from 'node:vm'
+import { execFileSync } from 'node:child_process'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
 import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
@@ -32,7 +33,8 @@ const commands = [
 type Node = { type: string; props: Record<string, string>; children: Node[] }
 const nodes = (root: Node): Node[] => [root, ...(root.children || []).flatMap(nodes)]
 
-test('The five first-party Linear commands run in the public worker with fake sign-in and no network', { timeout: 45000 }, async t => {
+test('The five first-party Linear commands run in the public worker with fake sign-in and no network', { timeout: 150000 }, async t => {
+  const frames: Record<string, unknown> = {}
   const root = mkdtempSync(join(tmpdir(), 'linear-command-fixture-')), source = join(root, 'source'), runtime = join(root, 'runtime')
   const children = observeSpawnedChildren(t), receipts: CapturedChildRetirement[] = []
   t.after(() => {
@@ -85,8 +87,12 @@ test('The five first-party Linear commands run in the public worker with fake si
       if (mode === 'view') {
         await wait(() => rows().some(n => n.props.title === title && n.type === 'raycast-action'))
         assert.ok(rows().some(n => n.props.title === (name === 'create-issue' ? 'Title' : 'Name')))
+        const pickers = rows().filter(n => n.props.fieldKind === 'tagpicker')
+        assert.deepEqual(pickers.map(n => n.props.info), name === 'create-issue'
+          ? ['Choose labels for this issue.'] : ['Choose at least one team.', 'Choose project members.'])
         assert.equal(questions.length, 0)
         const frame = latest()!, field = rows().find(n => n.props.title === (name === 'create-issue' ? 'Title' : 'Name'))!
+        frames[name] = frame.root
         await manager.send(owner, { sessionId: frame.sessionId, revision: frame.revision, eventId: field.props.fieldEventId!,
           requestId: 'sample-title', kind: 'fieldChanged', value: 'Demo' })
         await wait(() => latest()!.revision > frame.revision)
@@ -115,4 +121,11 @@ test('The five first-party Linear commands run in the public worker with fake si
       }
     } finally { await manager.close() }
   })
+  const cli = process.env.TOCKTEAM_LINEAR_BROWSER_CLI
+  if (cli) {
+    assert.deepEqual(Object.keys(frames), ['create-issue', 'create-project'])
+    execFileSync(process.execPath, ['scripts/user-raycast-submenu-browser-proof.mjs', cli, '--linear'], {
+      input: JSON.stringify(frames), encoding: 'utf8', stdio: ['pipe', 'inherit', 'inherit'],
+    })
+  }
 })

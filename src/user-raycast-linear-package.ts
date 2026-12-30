@@ -50,8 +50,8 @@ const previousInbox = Object.freeze({
 // it, approving it and registering its action provider are independent choices.
 export const LINEAR_COMMANDS = Object.freeze({
   files: 302,
-  bytes: 29_576_442,
-  digest: 'dddda91f9d70f7aeaff6eece04eed4dc54ed64f99fa64bbf655d3908587bd7dc',
+  bytes: 29_577_807,
+  digest: '64f9524e6fac46e0ec393b961a6c6a8e48e572be32ac8919c89128972c1625b5',
 })
 
 export function linearActionScope(extensionId: string, digest: string, command: string, mode: string) {

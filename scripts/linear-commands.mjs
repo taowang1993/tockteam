@@ -52,7 +52,9 @@ function command(name, api, React, connection) {
   function picker(id, title, items, options = {}) {
     const { multiple, required, ...props } = options
     const Control = multiple ? Form.TagPicker : Form.Dropdown
-    const choices = multiple || required ? items : [{ id: '-', name: 'None' }, ...items]
+    const choices = multiple || required ? items : [{ id: '-', name: id === 'stateId' || id === 'statusId' ? 'Default' : 'None' }, ...items]
+    if (multiple) props.info = { teamIds: 'Choose at least one team.', memberIds: 'Choose project members.',
+      labelIds: items.length ? 'Choose labels for this issue.' : 'No labels are available for this team.' }[id]
     return h(Control, { id, title, key: id, ...props }, choices.map(row =>
       h(Control.Item, { key: row.id, value: row.id, title: row.name || 'Cycle ' + row.number })))
   }
