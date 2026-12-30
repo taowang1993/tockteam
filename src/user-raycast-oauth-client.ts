@@ -1,3 +1,4 @@
+import { linearAccessEnded, observeLinearAccess } from './user-raycast-linear-signout.ts'
 import { createUserRaycastPkceRequest, authorizeUserRaycastPkceRequest, snapshotUserRaycastPkceParameters, snapshotUserRaycastPkceRegistration, type UserRaycastPkceParameters, type UserRaycastPkceRequest } from './user-raycast-oauth.ts'
 import { USER_RAYCAST_LINEAR_REVOKE_MS, isUserRaycastAuthUrl, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupReasons, type UserRaycastOAuthCleanupPair, type UserRaycastOAuthCleanupReason } from './user-raycast-contract.ts'
 import { isUserRaycastOAuthProviderId, snapshotUserRaycastOAuthCredentialResult, type UserRaycastOAuthCredentialProvider, type UserRaycastOAuthCredentialRequest, type UserRaycastOAuthRegistrationProvider, type UserRaycastOAuthAuthorizationProvider } from './user-raycast-oauth-credential-contract.ts'
@@ -20,6 +21,7 @@ export function snapshotUserRaycastOAuthClientOptions(raw: UserRaycastOAuthClien
 
 /** Separate legacy pilot cleanup from persistent clients without giving storage sign-in authority. */
 export function createUserRaycastOAuthClients(host: Readonly<{
+  verifyLinearAccess?: boolean
   extensionId: () => string | undefined; owner: () => symbol; credentials: () => UserRaycastOAuthCredentialProvider | undefined
   registration?: () => UserRaycastOAuthRegistrationProvider | undefined
   authorizeUrl?: () => UserRaycastOAuthAuthorizationProvider | undefined
@@ -142,6 +144,7 @@ export function createUserRaycastOAuthClients(host: Readonly<{
     private tokens: { values: UserRaycastOAuthTokenValues; updatedAt: number } | null = null
     private pending: AbortController | undefined
     private cleanup: Promise<void> | undefined
+    private accessCheck: ReturnType<typeof observeLinearAccess> | undefined
     private requests = new WeakSet<LinearAuthRequest>()
     private latestRequest: LinearAuthRequest | undefined
     constructor(options: { providerId?: string; redirectMethod?: string }) {
@@ -185,6 +188,10 @@ export function createUserRaycastOAuthClients(host: Readonly<{
       const values = snapshotUserRaycastOAuthTokens(raw)
       if (this.cleanup) await this.cleanup
       this.cleanup = undefined
+      this.accessCheck?.stop()
+      this.accessCheck = host.verifyLinearAccess && values.refreshToken && values.refreshToken !== values.accessToken
+        && values.expiresIn !== undefined && values.expiresIn > 5
+        ? observeLinearAccess(values.accessToken, values.expiresIn) : undefined
       this.tokens = { values, updatedAt: Date.now() }
     }
     async removeTokens(): Promise<void> {
@@ -193,7 +200,10 @@ export function createUserRaycastOAuthClients(host: Readonly<{
       if (this.cleanup) return this.cleanup
       const tokens = this.tokens?.values
       this.tokens = null
+      const expires = this.accessCheck?.stop()
+      this.accessCheck = undefined
       if (!tokens) return
+      const deadline = performance.now() + 2 * USER_RAYCAST_LINEAR_REVOKE_MS
       const values = [...new Set([tokens.refreshToken, tokens.accessToken].filter((value): value is string => !!value))]
       const revoke = async (token: string): Promise<UserRaycastOAuthCleanupReason | undefined> => {
         const signal = AbortSignal.timeout(USER_RAYCAST_LINEAR_REVOKE_MS)
@@ -225,6 +235,10 @@ export function createUserRaycastOAuthClients(host: Readonly<{
         // Two separate single-token cleanups must never be labelled as a pair.
         oauthCleanupPair = results.length === 2 && oauthCleanupCounts.attempted === 2 && reasons.length > 0
           ? Object.freeze<UserRaycastOAuthCleanupPair>({ refresh: results[0] ?? 'confirmed', access: results[1] ?? 'confirmed' }) : undefined
+        // Direct HTTP totals stay intact. Suppress the warning only on independent
+        // evidence for this exact pair, never on the revocation 401 alone.
+        if (expires !== undefined && results.length === 2 && results[0] === undefined && results[1] === 'http-401'
+          && await linearAccessEnded(tokens.accessToken, expires, deadline)) return
         if (reasons.length) throw Object.assign(new Error('Linear OAuth token revocation could not be confirmed', { cause: [...new Set(reasons)].sort() }), { cleanupCounts })
       })
       return this.cleanup
