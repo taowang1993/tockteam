@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-30",
+  "source": "582ee99bf8d20319b5849da57630ba48f43abccb",
+  "platform": "macOS arm64",
+  "purpose": "Installed Desktop first use, guarded commands, persistence and clean quit on an extended display",
+  "releaseApproved": false,
+  "liveAccountUsed": false,
+  "sources": {
+    "src/main.ts": "31ead055a0255f1c11c240011d9bf5f23fd7f908e7e7f7b1f209b2e67a41ab53",
+    "src/user-raycast-manager.ts": "0c3ee106f889cc56ce16cd29e3b53766cbe2d5c4aef4535446361cf88a2465c8",
+    "scripts/launcher-electron-smoke.mjs": "340ca24c514e725005853eb00e44943d62ccb1d696c8124dc7400a4a7207fd28",
+    "scripts/launcher-installed-smoke.mjs": "cf6173f8479271a01ed9f32490d070b090e4d654701b2b2f782bf9177ea5eb6b",
+    "scripts/launcher-packaged-smoke.mjs": "80d94f039dc94d16dc6c90645bc29f4a7a2e321232ceba3bc72eb83c7ffe0568",
+    "scripts/trusted-raycast-can-i-use-installed-proof.mjs": "ce07f1671fd805c88310b567134c042cfbbd5f80b5638c1b686eafe0e8c7ecd5",
+    "src/launcher.ts": "9a82dec437f7a6f64e67146e7ff16fc77578dfe9ec40fe9155379d0e12b9a7fd",
+    "src/trusted-raycast-catalog.ts": "775398ad5be64941beaeb1e1f344ec13843587dbf06d31d22c0b7cbe056272af"
+  },
+  "build": {
+    "signature": "adhoc",
+    "distribution": false,
+    "sameOutputSource": "64e21ca4e217970781ac5f502ba9b642afaf6976",
+    "matchedFiles": 208,
+    "outputManifestSha256": "a4a561e028174f15d2b5eb572183586dc0e96ca4bd709636d83245681afcf03e",
+    "asarSha256": "55b44dcecdd1f0c96d914ed29a9ec6ee05d3e3d58022843b22ea39f1cd44ea4b",
+    "files": {
+      "THIRD_PARTY_NOTICES.md": "f41e0f687f470eec2a3537ba1883a9f0f19429b3eae3db512d2cae494c0ab1ea",
+      "LICENSE": "912b1f17bad78e9de8ff2e7811148646e1cd5f384e6d9006bb19b57ac7b3e14f",
+      "dist/trusted-raycast/artifact.tar": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+      "dist/trusted-raycast-kaomoji/artifact.tar": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+      "dist/trusted-raycast-can-i-use/artifact.tar": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858"
+    },
+    "installedAssets": 66,
+    "noticesVerified": true,
+    "runtimeNodeSha256": "9d050fd455b56426e25d4d603c7c501cbb2630348e836cf221dcce748e90588a",
+    "node": "24.20.0",
+    "electron": "42.3.0",
+    "desktop": "0.1.14"
+  },
+  "staged": {
+    "starts": 3,
+    "secondaryRequests": 2,
+    "replacementRetired": 1,
+    "checkpoints": 42,
+    "focusEvents": 0,
+    "nativeActions": 0,
+    "ownedQuitConfirmations": 5,
+    "exitCodes": [
+      0,
+      0,
+      0
+    ],
+    "logSha256": "3abfe97b36e4ab2dcf656e72c477954e353a959732cd84aef1cddb7429560833",
+    "guardSha256": "b3fe3422f3371e0e414e417208b7d5b14af925fddbf31fa352a45195e61730ab",
+    "observerSha256": "e5267db68948ca2eff86760e005f9e58a397dea2ead5c8f8e9313240c4f87f5d"
+  },
+  "installed": {
+    "launches": 2,
+    "commandProcesses": 8,
+    "checkpoints": 17,
+    "checkpointsWithNativeFocus": 0,
+    "exitCodes": [
+      0,
+      0
+    ],
+    "processTreesGone": true,
+    "temporaryInstallRemoved": true,
+    "mockKeychain": true,
+    "settings": {
+      "before": null,
+      "changed": 0.6,
+      "restored": 0.6
+    },
+    "directEntryAndReopen": [
+      "translate",
+      "kaomoji"
+    ],
+    "canIUseDetailRows": 14,
+    "canIUsePreferencesPersisted": true,
+    "kaomojiDisabledAfterRestart": true,
+    "enabledCommandsAfterRestart": true,
+    "managementAccessible": true,
+    "browserOpenDenied": true,
+    "driverSha256": "a677c78a641162509afe766298823b585d0b85a27bcc64c959d11196ded26dc6",
+    "instrumentedTestSha256": "263f70c04176056d91b61b263c00d3658d383488ecfa5f112ebff7162559907e",
+    "logSha256": "63f6a198c7435c17bff830eca7ae0642d8e38ec359b2843c60bcbe0487999ca3",
+    "canIUseWarmReopen": true,
+    "canIUseBackPreservedQuery": true,
+    "setupOnly": {
+      "extensionId": "kaomoji-search",
+      "installed": true,
+      "enabled": false,
+      "setupVisible": true
+    },
+    "observedProcesses": 33,
+    "shutdownConsoleErrors": [
+      [
+        "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+      ],
+      [
+        "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+      ]
+    ],
+    "shutdownPageErrors": 0,
+    "warning": "The setup result for disabled Kaomoji Search still shows Open Command in the footer."
+  },
+  "captures": {
+    "private": true,
+    "theme": "dark",
+    "skin": null,
+    "css": [
+      1512,
+      949
+    ],
+    "deviceScaleFactor": 2,
+    "pixels": [
+      3024,
+      1898
+    ],
+    "interactionPageErrors": 0,
+    "interactionConsoleErrors": 0,
+    "playwright": [
+      {
+        "name": "playwright",
+        "version": "1.67.0-alpha-2026-12-17",
+        "sha256": "79cbf6dc4bc827679a64a9c491dcd5b8237f7eca67c9e33221a26c1285ca79da"
+      },
+      {
+        "name": "playwright-core",
+        "version": "1.67.0-alpha-2026-12-17",
+        "sha256": "f982c45a54c8e75357082173a3249f4ec0ef1cdfcdb4d3cdfbc5928b38095717"
+      }
+    ],
+    "stagedWorkbench": {
+      "startup-dark.png": "ca2b8a0277eb5f2be9e8af9e0869f91972510d114ccaa5ceb8ddf5a19a09a991"
+    },
+    "installedLauncher": {
+      "opening.png": "327fec3b5e2f1761189f43698f2875fdcf86022e0021cb8019b85c16c31bba58",
+      "google-translate-cold.png": "f1c71506da107e23c6b84936074381d95643a42f2d3269993971aac0b465f60d",
+      "google-translate-warm.png": "886788f351dd0e6fa43ec6d5f9061f696f46f96bce9e3390ed8682ef5dddf069",
+      "kaomoji-search-cold.png": "de12fb1c5a4035084523bd9be321f9ee9046a2220f1984f96dbd4238eb811ae1",
+      "kaomoji-search-warm.png": "577041823ffdb34e7e2ccad168821d061eb79f832f5030a55837a79f4ee3e570",
+      "can-i-use-details.png": "3c80dafce8a3e0459a4f9d88e88efa3f64c42bc1a6e2c8b08855b99fe736edb1",
+      "can-i-use-warm.png": "5b94bb20845e8e706ec6cb780cfc1985026e1d0a5a0982183359023debf4dc96",
+      "reopened.png": "65565bd16faa71f4b22e8cdcd5c9372c36d45c5967bf9983d5a14f70c60e07b4",
+      "google-translate-restart.png": "6e8317aa4b5bcca5bb927a55297d75076b9bfc2454317e6e6386196d90b024c3",
+      "can-i-use-restart.png": "06e902e9597e947ce0db753d61c5025f520a00a40dae8dd8a6eb9a1a9619a192",
+      "kaomoji-disabled.png": "ddab4ea279c75667af30d6afaed90e790b405eda892eed15cd023b3d68664ed8"
+    },
+    "galleryWidths": [
+      1512,
+      1024,
+      768,
+      390,
+      320
+    ],
+    "galleryIndexSha256": "cee78f43b112019bb9ad105f878e1460c1edbce63712072d36f44935484ec58b",
+    "visuallyReviewed": 12
+  },
+  "cleanup": {
+    "buildRootsRemoved": true,
+    "profileRemoved": true,
+    "homeFixtureRemoved": true
+  }
+}

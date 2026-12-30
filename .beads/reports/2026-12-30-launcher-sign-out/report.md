@@ -6,11 +6,12 @@ December 30, 2026 · TockLauncher · `tockteam-qwzg.7`
 
 ## Confirmed Findings
 
-All three confirmed findings are fixed.
+Three of four confirmed findings are fixed. One wording issue remains open.
 
 1. **Medium. A successful command could be reported as failed.** The [Desktop log writer](../../../src/main.ts) added the same failure label to an extension error and an uncertain sign-out. It now uses the sign-out message only for errors the manager marked for that purpose. The [runtime tests](../../../tests/user-raycast-oauth-runtime.test.ts) verified that a lookalike error still carries the command failure label.
 2. **Medium. Conflicting shutdown reports could identify the wrong token.** The [command manager](../../../src/user-raycast-manager.ts) kept the last report. Multiple reports now retain only general reason codes. Interrupted shutdown or failed teardown cannot support specific conclusions. A complete, validated pair is required to say that refresh revocation succeeded and access revocation returned HTTP 401. The tests reproduced the old behavior and passed after the fix.
 3. **Low. The first fix broke isolated Desktop tests.** The [command error callback](../../../src/main.ts) referenced a helper outside its test context. The first full run had 23 failures. Moving that decision into the log writer kept the callback independent of the helper. All 23 passed in the next full run.
+4. **Low. A disabled command still says Open Command.** After restart, searching for **Kaomoji Search** returned only the setup action. The [catalog](../../../src/trusted-raycast-catalog.ts#L43) supplies **Set Up Kaomoji Search**, but the [footer](../../../src/launcher.ts#L1262) displays **Open Command**. This can make the disabled command look runnable. The installed check verified disablement. The wording remains open.
 
 ## What Sign-Out Established
 
@@ -20,7 +21,7 @@ The [documented warning](../../../.agents/references/tocklauncher.md) now says �
 
 ## Offline Verification
 
-The Mac build used Node 24.20.0 and an ad hoc signature. The temporary installation passed file, signature and notice checks. Its 150 application archive files and 37 separate resources matched the build. Another 21 build outputs were outside that distribution. The verification used the files read back from the installation. No native Desktop window opened. Temporary builds and installations were removed.
+The Mac build used Node 24.20.0 and an ad hoc signature. The temporary installation passed file, signature and notice checks. Its 150 application archive files and 37 separate resources matched the build. Another 21 build outputs were outside that distribution. The verification used the files read back from the installation. This offline run did not open a native Desktop window. Temporary builds and installations were removed.
 
 The nine commands ran with sample data. The worker could communicate only with the local test relay. All 21 checks of the [sign-in page](../2026-12-28-launcher-linear/sign-in-page.test.mjs) and [request limits](../2026-12-28-launcher-linear/read-check.test.mjs) passed. For **My Issues**, the relay accepted the assigned issues query once and refused an unrelated query and a duplicate. The following groups cover different behaviors and overlap with the automated suites.
 
@@ -49,11 +50,22 @@ All six jobs in [CI](https://github.com/taowang1993/tockteam/actions/runs/527044
 
 The [installation run](https://github.com/taowang1993/tockteam/actions/runs/52704432308) passed all 27 checks, covering 12 on macOS, seven on Windows and eight on Linux. Linux restored the Debian package from [run 52505581311](https://github.com/taowang1993/tockteam/actions/runs/52505581311) after an intentional validation failure. All three [reports](../../../scripts/ueli/evidence/) matched the job logs and the tested commit. Both installation validators and all 77 related tests passed on the refreshed records in `19e4de42`.
 
+## Installed Mac Desktop Verification
+
+The [Mac check](mac-desktop.json) passed on `582ee99b` with an unlocked Mac and an extended display. The clean build reproduced all 208 outputs from `64e21ca4`. The temporary installation passed strict signature checks and verified 66 launcher assets, the notices and the three bundled command archives. It used a local ad hoc signature, an isolated profile and the mock Keychain.
+
+The [staged Desktop check](../../../scripts/launcher-electron-smoke.mjs) covered three starts, two requests from a second instance and a reset. All three sessions quit cleanly. The [installed first-use check](../../../scripts/launcher-installed-smoke.mjs) then opened **Google Translate**, **Kaomoji Search** and **Can I Use** twice each. **Can I Use** displayed 14 browser rows and the guard blocked **Open in Browser**. After restart, the changed search setting persisted, both enabled commands opened and **Kaomoji Search** offered setup only.
+
+None of the 42 staged or 17 installed checks detected native focus. Both installed sessions exited with code 0. Each logged one `net::ERR_INCOMPLETE_CHUNKED_ENCODING` during shutdown, which the [browser check](../../../scripts/launcher-installed-smoke.mjs#L59) permits only at that point. No page or console errors occurred during interaction. All observed processes stopped. The temporary installations, profiles and builds were removed.
+
+I reviewed 11 installed launcher screenshots and one staged workbench screenshot at 3024 × 1898 pixels. The local gallery passed a full-image check at five widths after removing the previous template’s crop. The tests used the bundled commands and made no Linear connection.
+
+Two setup problems required retries. The packager reused a temporary directory name from the staged check. The first screenshot checklist also omitted the second opening of **Can I Use**. The completed run used a fresh installation and captured both openings. Neither retry changed the application.
+
 ## Remaining Decisions and Evidence
 
 The final review and its parent remain open. The [earlier Mac review](../2026-12-28-launcher-compatibility/report.md) verified both icons. The [scope and credits decision](../2026-12-28-launcher-compatibility/report.md#what-remains-open) covers documentation only. No tag or release was made.
 
-- **Mac verification.** The Mac was locked during the local run. The coordinated check still needs an unlocked Mac and an extended display to exercise the installed Desktop window.
 - **Linear.** Only **Search Issues** has live evidence. With a new read-only sign-in, start with **My Issues**. The other views with offline evidence only are **Created Issues**, **Active Cycle**, **Search Projects**, **Search Custom Views**, **Search Documents**, **Notifications** and **Favorites**. No repeat of the earlier **Search Issues** sign-in is needed to establish the outcome of that grant.
 - **Scope.** The four commands that change Linear data and the background menu remain outside this read-only package. The [documented limits](../../../.agents/references/tocklauncher.md#bundled-trusted-compatibility-features) still apply. Release requires a separate decision.
 
