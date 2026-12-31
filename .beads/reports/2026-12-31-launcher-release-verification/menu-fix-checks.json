@@ -1,0 +1,1207 @@
+{
+  "source": "6b7c99ed9c782de94964503e0170e11a4a8f654e",
+  "version": "0.1.14",
+  "releaseApproved": false,
+  "signedMac": {
+    "signature": "adhoc",
+    "archiveSha256": "cac2af66db3ffd3d8eb09f98b30274eeefe5d60a13a0c5e41cfd17ffb22d9f93",
+    "outputManifestSha256": "86ea805debf8757a900b098b2952cfb6fd5360deb09c968d181eba6ee5d98562",
+    "outputCount": 208,
+    "readback": {
+      "expected": 150,
+      "count": 150,
+      "changed": [
+        "dist/main.js"
+      ],
+      "extra": [],
+      "missing": [],
+      "different": []
+    },
+    "assets": 66,
+    "noticesVerified": true
+  },
+  "linear": {
+    "packageDigest": "3ad77ad7315113539f5731bd5aac623e25c0dfc61451a14f5a561e810debcfbf",
+    "sampleProvider": true,
+    "liveChanges": false,
+    "externalConnectionsBlockedForWorker": true,
+    "scenarios": [
+      {
+        "scenario": "capped-and-interrupted",
+        "openings": 11,
+        "sampleWrites": 10,
+        "questions": [
+          "Mark as Read",
+          "Mark as Read",
+          "Mark Loaded as Read",
+          "Mark Loaded as Read",
+          "Mark Loaded as Read"
+        ],
+        "closed": 1,
+        "workerRetired": true
+      },
+      {
+        "scenario": "confirmed-exit",
+        "openings": 5,
+        "sampleWrites": 0,
+        "questions": [],
+        "closed": 1,
+        "grants": 2,
+        "cleanupPairs": 2,
+        "revokes": 2
+      },
+      {
+        "scenario": "failed-first-load",
+        "openings": 2,
+        "sampleWrites": 0,
+        "questions": [],
+        "closed": 1,
+        "workerRetired": true
+      },
+      {
+        "scenario": "failed-read-after-mark",
+        "openings": 5,
+        "sampleWrites": 1,
+        "questions": [
+          "Mark as Read"
+        ],
+        "closed": 1,
+        "workerRetired": true
+      },
+      {
+        "scenario": "lost-bulk-response",
+        "openings": 5,
+        "sampleWrites": 4,
+        "questions": [
+          "Mark All as Read"
+        ],
+        "closed": 1,
+        "workerRetired": true
+      },
+      {
+        "scenario": "lost-mark-response",
+        "openings": 5,
+        "sampleWrites": 1,
+        "questions": [
+          "Mark as Read"
+        ],
+        "closed": 1,
+        "workerRetired": true
+      },
+      {
+        "scenario": "quit-from-stale-menu",
+        "openings": 3,
+        "sampleWrites": 0,
+        "questions": [],
+        "closed": 1,
+        "workerRetired": true
+      },
+      {
+        "scenario": "quit-while-signed-in",
+        "openings": 4,
+        "sampleWrites": 0,
+        "questions": [],
+        "closed": 1,
+        "workerRetired": true
+      },
+      {
+        "scenario": "refresh-error",
+        "openings": 7,
+        "sampleWrites": 0,
+        "questions": [],
+        "closed": 1,
+        "workerRetired": true
+      },
+      {
+        "scenario": "signout-from-stale-menu",
+        "openings": 4,
+        "sampleWrites": 0,
+        "questions": [],
+        "closed": 1,
+        "workerRetired": true
+      },
+      {
+        "scenario": "single-page",
+        "openings": 9,
+        "sampleWrites": 10,
+        "questions": [
+          "Mark as Read",
+          "Mark as Read",
+          "Mark All as Read",
+          "Mark All as Read"
+        ],
+        "closed": 1,
+        "workerRetired": true
+      },
+      {
+        "scenario": "uncertain-exit",
+        "openings": 3,
+        "sampleWrites": 0,
+        "questions": [],
+        "closed": 1,
+        "grants": 1,
+        "cleanupPairs": 1,
+        "revokes": 1
+      }
+    ]
+  },
+  "nativeMenu": {
+    "runtime": "Electron 42.3.0 arm64",
+    "signature": "ad hoc",
+    "display": "extended iPad",
+    "scaleFactor": 2,
+    "nativeBridgeSha256": "49065ab3d09a9e8fbd3bbca71a94fa1a1f2c43204c50e82127453d3a28e65cad",
+    "observerSourceSha256": "111752a87c13a78afc8e87c2dcaac39c3ce151dbaababc691b8cdc89f1bf027f",
+    "driverSha256": "eb960cbc0ddf6f4d13928bc9c0892e117ac86170c9b1290ff469d3372478dcc5",
+    "hiddenOwner": {
+      "width": 1512,
+      "height": 949,
+      "scale": 2,
+      "theme": "dark",
+      "skin": null,
+      "route": "TockLauncher Sample Menu",
+      "documentHidden": false,
+      "ownerHidden": true
+    },
+    "screenCapture": "NSPopupMenuWindow",
+    "menuBarTitles": "NSStatusItem",
+    "actions": "programmatic AppKit selectors",
+    "main": 63,
+    "submenus": 6,
+    "menuScenarios": 12,
+    "statusItemsRemoved": 12,
+    "workerExitVerified": true,
+    "failures": [],
+    "comparisonSource": "0dd82f134eb8a63cb618d82d9024c1793d5daa23",
+    "changedMenuCaptures": [
+      "008.png",
+      "019.png"
+    ],
+    "zero": [
+      {
+        "capture": "008",
+        "count": "Linear 0",
+        "message": "No Unread Notifications",
+        "enabled": false
+      },
+      {
+        "capture": "019",
+        "count": "Linear 0+",
+        "message": "No Unread Notifications on Loaded Pages",
+        "enabled": false
+      }
+    ]
+  },
+  "confirmationCheck": {
+    "driverSha256": "d6422472334980682c148b7b6d212d18e653933f3b2c2a871720c62d7535667a",
+    "preloadSha256": "e57b77e38b9afe0561c7c3f4b8fa936a1e906b14416e372c24a03c5dceb9cbd0",
+    "window": "Desktop confirmation shown without taking focus",
+    "selection": "Cancel through the dialog control",
+    "otherAnswers": "simulated",
+    "measurements": [
+      {
+        "menu": "006",
+        "confirmation": "201",
+        "title": "Mark All as Read",
+        "message": "Mark 9 loaded notifications as read?",
+        "action": "Mark All as Read",
+        "dismiss": "Cancel",
+        "visible": true,
+        "focused": false,
+        "cancelled": true,
+        "changesOnCancel": 0
+      },
+      {
+        "menu": "015",
+        "confirmation": "202",
+        "title": "Mark Loaded as Read",
+        "message": "Mark 9 loaded notifications as read?",
+        "action": "Mark Loaded as Read",
+        "dismiss": "Cancel",
+        "visible": true,
+        "focused": false,
+        "cancelled": true,
+        "changesOnCancel": 0
+      }
+    ],
+    "repeatMainMenus": 20,
+    "repeatSubmenus": 4,
+    "highlightOnlyDifferences": {
+      "007.png": "8baabf18b7abf3589fe78690570992848d7f9258d46ebfe50a0d4aa052a545b6",
+      "009.png": "e5bf379914893c4a6fc0f739b65a900ad5d4dcbc94e121719ed46f3ffb237294"
+    },
+    "failures": []
+  },
+  "gallery": {
+    "sha256": "e8fbf6ba4c4cd2da20626d653ea04003a23220a4872a279d80d223fa91b3fafa",
+    "manifestSha256": "61e58c6b02fb8c4f581d384ba8c43ae9127feac020838e33fda212ecf7476362",
+    "decoded": 71,
+    "distinct": 19,
+    "reviewed": 19,
+    "geometry": {
+      "width": 1512,
+      "height": 949,
+      "scale": 2,
+      "theme": "dark",
+      "skin": null,
+      "route": "Unread Notifications · TockLauncher Mac Menu Review",
+      "documentHidden": false,
+      "ownerHidden": true
+    },
+    "overviewPixels": [
+      3024,
+      1898
+    ],
+    "overviewSha256": {
+      "empty": "91f4ea1bbd708f0c103d8cf49c00b45a11b5ecf1e529690964bc63ffd0de68b7",
+      "alerts": "549663cc0fac2fd3032893d9272193e956375f0e9ab5b6c74e2e7abff9f0c959"
+    },
+    "overflow": 0,
+    "failures": [],
+    "imageHashes": [
+      {
+        "id": "001",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "002",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "003",
+        "pixels": [
+          376,
+          426
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "ee85decc0379d4a281a3b2527eb8e1afed1a06d3233a01d73b7d4a9b4e7e7d36"
+      },
+      {
+        "id": "004",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "005",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "006",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 9",
+        "sha256": "4019c25c755a40b4f12ecd6f64bbc85a5cb3fdeec4c27bba05969f269dd6a591"
+      },
+      {
+        "id": "007",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 9",
+        "sha256": "4019c25c755a40b4f12ecd6f64bbc85a5cb3fdeec4c27bba05969f269dd6a591"
+      },
+      {
+        "id": "008",
+        "pixels": [
+          356,
+          234
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 0",
+        "sha256": "912d5756558b710b6068fba0a39c83577658cbd1096241a5344ef0874bbc16f1"
+      },
+      {
+        "id": "009",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "010",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "011",
+        "pixels": [
+          388,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10+",
+        "sha256": "68d932d9e687170c02620cbebebf74bf08e430c2d6a270cfb96f26d930932e1b"
+      },
+      {
+        "id": "012",
+        "pixels": [
+          388,
+          426
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10+",
+        "sha256": "aba773eff5069f940a63221c36750660290e2f1ddf94ea7cc0ed07410bf9f3af"
+      },
+      {
+        "id": "013",
+        "pixels": [
+          388,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10+",
+        "sha256": "68d932d9e687170c02620cbebebf74bf08e430c2d6a270cfb96f26d930932e1b"
+      },
+      {
+        "id": "014",
+        "pixels": [
+          388,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10+",
+        "sha256": "68d932d9e687170c02620cbebebf74bf08e430c2d6a270cfb96f26d930932e1b"
+      },
+      {
+        "id": "015",
+        "pixels": [
+          388,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 9+",
+        "sha256": "9bfa059be4a4d537709c5d05e7c58f9da87c053110e631781cfdbe0baefb3b27"
+      },
+      {
+        "id": "016",
+        "pixels": [
+          388,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 9+",
+        "sha256": "9bfa059be4a4d537709c5d05e7c58f9da87c053110e631781cfdbe0baefb3b27"
+      },
+      {
+        "id": "017",
+        "pixels": [
+          598,
+          212
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear Warning",
+        "sha256": "aefd4851bd039ee849f6295cf941baa930ada7d9215c619ce772b22989a278d6"
+      },
+      {
+        "id": "018",
+        "pixels": [
+          388,
+          618
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 7+",
+        "sha256": "6b694c321c7d922eb689bae2a79478dbba0fdca782262a314b44c8df1a55b8f7"
+      },
+      {
+        "id": "019",
+        "pixels": [
+          570,
+          234
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 0+",
+        "sha256": "7d53b5ef626e36e0115a221f934f18f781c77a513366dd7ca21ebe260274a5a1"
+      },
+      {
+        "id": "020",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "021",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "022",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "023",
+        "pixels": [
+          376,
+          426
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "ee85decc0379d4a281a3b2527eb8e1afed1a06d3233a01d73b7d4a9b4e7e7d36"
+      },
+      {
+        "id": "024",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "025",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "026",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "027",
+        "pixels": [
+          376,
+          426
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "ee85decc0379d4a281a3b2527eb8e1afed1a06d3233a01d73b7d4a9b4e7e7d36"
+      },
+      {
+        "id": "028",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "029",
+        "pixels": [
+          364,
+          212
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear Warning",
+        "sha256": "619c041723aa3b0185e76369b985a743e491d16d945a4498f96d472b258ff89e"
+      },
+      {
+        "id": "030",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "031",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "032",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "033",
+        "pixels": [
+          608,
+          116
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear Warning",
+        "sha256": "6f1b7dddaff9f71743302bf8a8af94fe6372146fc74e841ba45f351f0433f751"
+      },
+      {
+        "id": "034",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "035",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "036",
+        "pixels": [
+          598,
+          212
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear Warning",
+        "sha256": "aefd4851bd039ee849f6295cf941baa930ada7d9215c619ce772b22989a278d6"
+      },
+      {
+        "id": "037",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 9",
+        "sha256": "4019c25c755a40b4f12ecd6f64bbc85a5cb3fdeec4c27bba05969f269dd6a591"
+      },
+      {
+        "id": "038",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "039",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "040",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "041",
+        "pixels": [
+          644,
+          212
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear Warning",
+        "sha256": "5790856362cf72d9c81cab02317af0730ec1e209a4e2d54602974203273a22b4"
+      },
+      {
+        "id": "042",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 9",
+        "sha256": "4019c25c755a40b4f12ecd6f64bbc85a5cb3fdeec4c27bba05969f269dd6a591"
+      },
+      {
+        "id": "043",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "044",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "045",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "046",
+        "pixels": [
+          598,
+          212
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear Warning",
+        "sha256": "aefd4851bd039ee849f6295cf941baa930ada7d9215c619ce772b22989a278d6"
+      },
+      {
+        "id": "047",
+        "pixels": [
+          376,
+          570
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 6",
+        "sha256": "a371835f4c512a013658633416c2ab50a7331bd2ba433215385d4ef1a66440bd"
+      },
+      {
+        "id": "048",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "049",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "050",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "051",
+        "pixels": [
+          364,
+          212
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear Warning",
+        "sha256": "619c041723aa3b0185e76369b985a743e491d16d945a4498f96d472b258ff89e"
+      },
+      {
+        "id": "052",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "053",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "054",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "055",
+        "pixels": [
+          364,
+          212
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear Warning",
+        "sha256": "619c041723aa3b0185e76369b985a743e491d16d945a4498f96d472b258ff89e"
+      },
+      {
+        "id": "056",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "057",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "058",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "059",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "060",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "061",
+        "pixels": [
+          260,
+          68
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear",
+        "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+      },
+      {
+        "id": "062",
+        "pixels": [
+          376,
+          714
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4"
+      },
+      {
+        "id": "063",
+        "pixels": [
+          594,
+          116
+        ],
+        "kind": "menu",
+        "menuBarTitle": "Linear Warning",
+        "sha256": "7a21fdd803e03184d916bcde61d19975ac29e883da575aa188954fb1158f417b"
+      },
+      {
+        "id": "104",
+        "pixels": [
+          240,
+          116
+        ],
+        "kind": "submenu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "66365f4704cff0a24c2b11212f2c50302a7acf9b3d2d83615e480311c4bf6d40"
+      },
+      {
+        "id": "105",
+        "pixels": [
+          240,
+          116
+        ],
+        "kind": "submenu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "66365f4704cff0a24c2b11212f2c50302a7acf9b3d2d83615e480311c4bf6d40"
+      },
+      {
+        "id": "113",
+        "pixels": [
+          240,
+          116
+        ],
+        "kind": "submenu",
+        "menuBarTitle": "Linear 10+",
+        "sha256": "66365f4704cff0a24c2b11212f2c50302a7acf9b3d2d83615e480311c4bf6d40"
+      },
+      {
+        "id": "114",
+        "pixels": [
+          240,
+          116
+        ],
+        "kind": "submenu",
+        "menuBarTitle": "Linear 10+",
+        "sha256": "66365f4704cff0a24c2b11212f2c50302a7acf9b3d2d83615e480311c4bf6d40"
+      },
+      {
+        "id": "135",
+        "pixels": [
+          240,
+          116
+        ],
+        "kind": "submenu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "66365f4704cff0a24c2b11212f2c50302a7acf9b3d2d83615e480311c4bf6d40"
+      },
+      {
+        "id": "140",
+        "pixels": [
+          240,
+          116
+        ],
+        "kind": "submenu",
+        "menuBarTitle": "Linear 10",
+        "sha256": "66365f4704cff0a24c2b11212f2c50302a7acf9b3d2d83615e480311c4bf6d40"
+      },
+      {
+        "id": "201",
+        "pixels": [
+          1040,
+          840
+        ],
+        "kind": "confirmation",
+        "menuBarTitle": "Linear 9",
+        "sha256": "6db068046f73de4e5f3901ac04b5b5df20e739462df306bd4eec0151e8b4c07f"
+      },
+      {
+        "id": "202",
+        "pixels": [
+          1040,
+          840
+        ],
+        "kind": "confirmation",
+        "menuBarTitle": "Linear 9+",
+        "sha256": "c7c9912b0852c0a58c96198266e17860ecf950ac84c660d0ad525df8fb536525"
+      }
+    ]
+  },
+  "cleanupVerified": true,
+  "records": "e3ef78e0ebde3878175017929ec68e44f3adbdc0",
+  "local": {
+    "source": "e3ef78e0ebde3878175017929ec68e44f3adbdc0",
+    "checks": {
+      "contract": {
+        "code": 0,
+        "counts": {
+          "tests": 77,
+          "pass": 77,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "tests/launcher-installed.test.ts",
+          "tests/installed-baseline-run.test.mjs",
+          "tests/release-version.test.ts",
+          "tests/release-workflow.test.ts",
+          "tests/ueli-package-feasibility.test.ts"
+        ]
+      },
+      "packages": {
+        "code": 0,
+        "counts": {},
+        "args": [
+          "scripts/ueli/check-package-feasibility.mjs"
+        ]
+      },
+      "version": {
+        "code": 0,
+        "counts": {},
+        "args": [
+          "scripts/check-release-version.mjs",
+          "--tag",
+          "v0.1.14"
+        ]
+      },
+      "evidence": {
+        "code": 0,
+        "counts": {},
+        "args": [
+          "scripts/ueli/installed-evidence.mjs"
+        ]
+      },
+      "all": {
+        "code": 0,
+        "counts": {},
+        "args": [
+          "scripts/ueli/installed-evidence.mjs",
+          "--release"
+        ]
+      },
+      "linear": {
+        "code": 0,
+        "counts": {
+          "tests": 76,
+          "pass": 76,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "tests/user-raycast-linear-actions.test.ts",
+          "tests/user-raycast-linear-commands.test.ts",
+          "tests/user-raycast-linear-connection.test.ts",
+          "tests/user-raycast-linear-operations.test.ts",
+          "tests/user-raycast-linear-package.test.ts",
+          "tests/user-raycast-linear-registration.test.ts",
+          "tests/user-raycast-linear-search.test.ts",
+          "tests/user-raycast-linear-signout.test.ts",
+          "tests/user-raycast-linear-views.test.ts"
+        ]
+      },
+      "types": {
+        "code": 0,
+        "counts": {},
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--pretty",
+          "false"
+        ]
+      }
+    },
+    "focused": {
+      "command": ".stage/node-runtime/bin/node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-linear-commands.test.ts tests/user-raycast-linear-operations.test.ts",
+      "passed": 25,
+      "reproducedBeforeFix": true
+    }
+  },
+  "hosted": {
+    "ci": {
+      "run": 52939670882,
+      "number": 96,
+      "url": "https://github.com/taowang1993/tockteam/actions/runs/52939670882",
+      "source": "6b7c99ed9c782de94964503e0170e11a4a8f654e",
+      "attempt": 1,
+      "result": "success",
+      "jobs": [
+        {
+          "name": "Nix package smoke",
+          "job": 163902445666,
+          "result": "success"
+        },
+        {
+          "name": "Core checks (macOS x64)",
+          "job": 163902445862,
+          "result": "success",
+          "rootTests": {
+            "tests": 7991,
+            "pass": 7938,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 53,
+            "todo": 0
+          }
+        },
+        {
+          "name": "Core checks (Linux x64)",
+          "job": 163902445886,
+          "result": "success",
+          "rootTests": {
+            "tests": 7800,
+            "pass": 7656,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 144,
+            "todo": 0
+          }
+        },
+        {
+          "name": "Core checks (Windows x64)",
+          "job": 163902445947,
+          "result": "success",
+          "rootTests": {
+            "tests": 3566,
+            "pass": 3463,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 103,
+            "todo": 0
+          }
+        },
+        {
+          "name": "Core checks (macOS arm64)",
+          "job": 163902445994,
+          "result": "success",
+          "rootTests": {
+            "tests": 8079,
+            "pass": 8026,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 53,
+            "todo": 0
+          }
+        },
+        {
+          "name": "Runtime smoke",
+          "job": 163902446006,
+          "result": "success"
+        }
+      ]
+    },
+    "installed": {
+      "run": 52939658662,
+      "number": 34,
+      "url": "https://github.com/taowang1993/tockteam/actions/runs/52939658662",
+      "source": "6b7c99ed9c782de94964503e0170e11a4a8f654e",
+      "attempt": 1,
+      "result": "success",
+      "jobs": [
+        {
+          "name": "Linux x64 installed deb and AppImage TockLauncher evidence",
+          "job": 163902403257,
+          "result": "success"
+        },
+        {
+          "name": "macOS arm64 installed TockLauncher evidence",
+          "job": 163902403572,
+          "result": "success"
+        },
+        {
+          "name": "Windows x64 installed portable archive (tar.gz) TockLauncher evidence",
+          "job": 163902403612,
+          "result": "success"
+        }
+      ],
+      "priorLinuxRun": 52919985003,
+      "reports": [
+        {
+          "name": "macos",
+          "kind": "macos-arm64",
+          "id": 18321166205,
+          "digest": "0698319dc5e67ababa8bf994c944385bb68faffaa596a56c67a24dafdc647ce1",
+          "size": 9273,
+          "report": "installed-macos.json",
+          "sha256": "740ad256f8080c571559fe6af4a6b0540315362d8c435ea368f824c2e7e600fa",
+          "checks": 12
+        },
+        {
+          "name": "windows",
+          "kind": "windows-x64-report",
+          "id": 18319967166,
+          "digest": "671d7eb5bcc81622be8b7b98426a0c95d2970ffd519d7f9537c6f219b209a4c2",
+          "size": 8387,
+          "report": "installed-windows.json",
+          "sha256": "dbbdb98f104e12422a67b8c6964b9750c5e6ef894725a3889046cef79bdd4a8c",
+          "checks": 7
+        },
+        {
+          "name": "linux",
+          "kind": "linux-x64-report",
+          "id": 18320548162,
+          "digest": "64c2266fe6e6a2b36b1123a0d9ad9d41aad3b3c8b18be109aff4230cd6e13714",
+          "size": 14901,
+          "report": "installed-linux.json",
+          "sha256": "1541ec8b104d5729a6b2e20acce6549b4f74d0a0af9da3fb3958722d2a997e1d",
+          "checks": 8
+        }
+      ],
+      "verified": 27
+    }
+  },
+  "retries": []
+}

@@ -1,5 +1,30 @@
 # TockLauncher Release Verification
 
+**Menu fixes verified on [`6b7c99ed`](https://github.com/taowang1993/tockteam/commit/6b7c99ed9c782de94964503e0170e11a4a8f654e).** Both confirmed findings from the Mac menu review are fixed. [CI #96](https://github.com/taowang1993/tockteam/actions/runs/52939670882) passed all six jobs on the first attempt. The [installation run](https://github.com/taowang1993/tockteam/actions/runs/52939658662) passed all 27 checks. [`e3ef78e0`](https://github.com/taowang1993/tockteam/commit/e3ef78e0ebde3878175017929ec68e44f3adbdc0) records the three reports. Release approval remains withheld.
+
+## Unread Notifications on the Mac
+
+1. **Low — Empty inboxes looked identical.** The [command](../../../scripts/linear-commands.mjs#L222) now puts the explanation in a disabled menu row. **Linear 0** showed **No Unread Notifications** after a complete read. **Linear 0+** showed **No Unread Notifications on Loaded Pages** after the first 250 notifications. An unread sample remained on the next page. These were the only two changed images across 63 matching menu openings and six submenus.
+2. **Low — The confirmation overstated the scope of a change.** The [menu](../../../scripts/linear-commands.mjs#L230) and [confirmation](../../../scripts/linear-operations.mjs#L158) now use the same title from the latest successful inbox read. The heading and primary button matched **Mark Loaded as Read** for a partial inbox and **Mark All as Read** for a complete inbox. Both dialogs showed nine loaded notifications. **Cancel** left all nine unread and sent no update.
+
+The [verification record](menu-fix-checks.json) includes the screenshot hashes, titles and results. All 12 scenarios passed on the extended iPad. I inspected the 19 distinct images in the private gallery. The gallery loaded all 71 PNG files. The disabled rows, headings and buttons fit without clipping.
+
+The isolated, locally signed Electron app used the Desktop controller, a Mac menu bridge identical to the packaged binary and sample Linear data. It opened AppKit menus programmatically. A second pass displayed both Desktop confirmations without taking focus and used their **Cancel** buttons. Other replies were simulated. Attaching the capture tool before Electron left its blank page caused a preload warning. Attaching after the document loaded produced both captures without errors. All test windows, temporary installations and processes were removed. No live Linear account was used.
+
+### Build and Installation Results
+
+The fresh ad hoc Mac build passed strict signature verification, checks for 66 assets and the notice checks. All 150 files read back from the app matched. Of 208 build outputs, only `main.js` and its source map changed from `0dd82f13`. The [new Linear package](../../../src/user-raycast-linear-package.ts#L51) has its own identity. Existing installations are unchanged. To use the fixes, follow the [package instructions](../../../.agents/references/tocklauncher.md#L419) to prepare, approve, enable and register **Linear (Views and Actions)**, then restart the updated Desktop app.
+
+The installation reports verify 12 checks on macOS arm64, seven on Windows x64 and eight on Linux x64. The Linux check restored the Debian package and settings from [run 52919985003](https://github.com/taowang1993/tockteam/actions/runs/52919985003). The Windows test used the portable archive. Control Panel was unavailable. The test verified that administrator access requires confirmation without requesting it.
+
+The focused tests reproduced both issues before the fix and passed afterward. The full local run passed all 76 Linear tests with the offline package, all 77 installation and release tests, TypeScript, package feasibility, version and both installation validators. Reproduce the focused tests with this command.
+
+```sh
+.stage/node-runtime/bin/node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-linear-commands.test.ts tests/user-raycast-linear-operations.test.ts
+```
+
+## Previous Verification at `0dd82f13`
+
 **Update for [`0dd82f13`](https://github.com/taowang1993/tockteam/commit/0dd82f134eb8a63cb618d82d9024c1793d5daa23).** Both fixes are on the branch. [CI #95](https://github.com/taowang1993/tockteam/actions/runs/52920000641) passed all six jobs after two Apple silicon retries. The [installation workflow](https://github.com/taowang1993/tockteam/actions/runs/52919985003) passed on all three platforms. [`f5d0254e`](https://github.com/taowang1993/tockteam/commit/f5d0254e3aff77a5a9c662a351eb6aeae47b5281) records all 27 results. See the [follow-up checks](linear-fix-checks.json). Release approval remains withheld.
 
 ## Linear Fix Verification
@@ -21,10 +46,10 @@ All 12 action and lifecycle scenarios passed on the extended iPad display. The [
 - A failed first load offered **Sign In to Linear** after cleanup. An unconfirmed sign-out showed **Check Linear to confirm sign-out.** and **Restart the command after checking Linear.** Neither row was actionable. The simulated provider recorded one grant. Confirmed sign-out allowed a second sign-in.
 - The check covered both pages, individual and bulk changes, cancellation, lost replies, stale actions and quitting. It verified 63 menu openings and six separately opened notification submenus. All 12 status items were removed. The disposable apps, processes and profiles were cleaned up.
 
-**Two additional findings remain open.** Both affect what users see. The checks found no change to an unloaded item.
+**The initial Mac review found two additional issues.** Both are [fixed in the follow-up](#unread-notifications-on-the-mac). Both affect what users see. The checks found no change to an unloaded item.
 
-1. **Low — Missing empty inbox message.** Captures 008 and 019 were identical. **Linear 0** and **Linear 0+** both opened to three actions without an explanation. In the second case an unread sample was on page six, beyond the [250-item limit](../../../scripts/linear-operations.mjs#L144). The [command](../../../scripts/linear-commands.mjs#L222) puts **No Unread Notifications** in a section with no children. [Desktop](../../../src/user-raycast-desktop-menu.ts#L52) omits empty sections. Use a standalone message that distinguishes a complete inbox from a limited read. Reproduced on the Mac. No fix applied.
-2. **Low — Confirmation title overstates the scope of a partial batch.** The [menu](../../../scripts/linear-commands.mjs#L229) offered **Mark Loaded as Read**, but all three [confirmation requests](../../../scripts/linear-operations.mjs#L164) for that action said **Mark All as Read**. The body specifies the loaded count. The title can suggest a wider change than the action performs. Match the title to the action when more pages exist. Verified at the confirmation request, with simulated answers. No fix applied.
+1. **Low — Missing empty inbox message.** Captures 008 and 019 were identical. **Linear 0** and **Linear 0+** both opened to three actions without an explanation. In the second case an unread sample was on page six, beyond the [250-item limit](../../../scripts/linear-operations.mjs#L144). The [command](../../../scripts/linear-commands.mjs#L222) puts **No Unread Notifications** in a section with no children. [Desktop](../../../src/user-raycast-desktop-menu.ts#L52) omits empty sections. Use a standalone message that distinguishes a complete inbox from a limited read. Reproduced on the Mac. This describes the original build.
+2. **Low — Confirmation title overstates the scope of a partial batch.** The [menu](../../../scripts/linear-commands.mjs#L229) offered **Mark Loaded as Read**, but all three [confirmation requests](../../../scripts/linear-operations.mjs#L164) for that action said **Mark All as Read**. The body specifies the loaded count. The title can suggest a wider change than the action performs. Match the title to the action when more pages exist. Verified at the confirmation request, with simulated answers. This describes the original build.
 
 **Scope.** A locally signed, isolated Electron app used the Desktop controller and a native menu binary identical to the one in the verified build. The check invoked AppKit actions programmatically. Linear and confirmation replies used sample data. The screenshots show only the native menu windows at 2×. The menu bar titles were read from the status items. The check did not drive the pointer, display a confirmation dialog or exercise a live account. The private gallery and PNG files stay outside Git.
 
