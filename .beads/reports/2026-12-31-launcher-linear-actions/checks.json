@@ -1,0 +1,68 @@
+{
+  "source": "f1877d487280d91978bdcf1d5a7b95c2bf2f0b60",
+  "releaseApproved": false,
+  "hostedChecksForSource": false,
+  "macOS": {
+    "signature": "adhoc",
+    "archiveSha256": "736f4915bb005999c24889e66dbee74aff7eabca9983c49ea1088c1fefa5e86a",
+    "matchedOutputs": 208,
+    "comparedWith": "638fcf50870690c1d12e129e563a64ed952da46f",
+    "preSignInScreenshotSha256": "050d110734632878b37aa85e830a3e740a72f9cf2407f35b8c9c3273a707e8de",
+    "checksPassed": {
+      "read-start-page": 71,
+      "pre-install-registration": 10,
+      "sign-out-current": 23,
+      "verified-install": 10
+    },
+    "liveReadOnly": {
+      "command": "search-issues",
+      "scopeRequested": "read",
+      "installedWindow": true,
+      "profileIsolated": true,
+      "commandRuns": 1,
+      "continued": true,
+      "recent": true,
+      "search": true,
+      "backAction": true,
+      "returned": true,
+      "disabledAtRest": true,
+      "runtimeErrors": 0,
+      "commandErrors": 0,
+      "logChecked": true,
+      "warning": false,
+      "callbackClosed": true,
+      "listenerClosed": true,
+      "retired": true,
+      "workingFolderGone": true,
+      "sourceIntact": true
+    },
+    "directRevocationResponsesRecorded": false,
+    "installedCopyRemoved": true,
+    "ownedProcessesRemaining": 0
+  },
+  "actions": {
+    "verifiedWith": "simulated provider",
+    "liveChanges": 0,
+    "linearTestsPassed": 72,
+    "formImages": {
+      "linear-create-issue-dark.png": "1213c182bd271be4e0c940e7a751a22613ae40be9282d475dadf86ea28dc929f",
+      "linear-create-project-dark.png": "2886031a99d71154b10ad9d61ec9ac0eb039aeffa53f43ee6c643668091dfaa1"
+    }
+  },
+  "localCore": {
+    "tests": 8075,
+    "pass": 8022,
+    "fail": 0,
+    "skipped": 53,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "supplemental": {
+    "verifiedSkippedCases": 40,
+    "remainingSkippedCases": 13,
+    "controlledRuntimePasses": 36,
+    "nativeArtworkPasses": 5,
+    "idlePasses": 1,
+    "sourceFilesCompared": 1085
+  }
+}
