@@ -20,7 +20,7 @@ The reference is the supplied TockLauncher gallery. Its earlier frames show the 
 
 ## Confirmed Findings
 
-**7 total · 2 high · 4 medium · 1 low.** All seven remain open in the product. The two experiments described below ran only in disposable source copies.
+**7 total · 2 high · 4 medium · 1 low.** All seven remain open in the product. All experiments ran only in disposable copies.
 
 1. **High · Defect · Return Can Run the Previous Result**
 
@@ -44,7 +44,7 @@ The reference is the supplied TockLauncher gallery. Its earlier frames show the 
 
    [Switch between light and dark](index.html#finding-4). Nine of 30 sampled text colors fell below the [W3C 4.5 to 1 target for normal text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). Seven were in light mode. The selected number key measured 3.08 to 1, and its row subtitle measured 3.68 to 1. In dark mode both Search Actions… and the empty file search prompt measured 3.74 to 1. The cues are hardest to read where a shortcut should be easiest to spot.
 
-   **Change and verification.** Give secondary text, shortcut keys and placeholders explicit colors for each surface. Replacing the foreground on just these samples with `#54545e` on light backgrounds and `#a5a5af` on dark backgrounds yields a minimum above 4.76 to 1 in the estimate. Check the actual result after applying tokens, including selected and disabled states. A full conformance assessment would need broader coverage. [Keycaps](../../../src/launcher.ts#L241) · [Selection](../../../plugins/skins/src/client/tailwind.css#L515) · [Search prompt](../../../src/user-raycast-action-panel.ts#L74)
+   **Change and verification.** Give secondary text, shortcut keys and placeholders explicit colors for each surface. I tried `#54545e` for secondary text and keycaps on light backgrounds and `#a5a5af` for dark-mode placeholders. In 14 new captures, all nine affected samples reached at least 4.76 to 1. The selected number rose from 3.08 to 4.77 and both placeholders rose from 3.74 to 7.05. All 30 samples cleared 4.5 to 1. The other 21 measurements, focus and text positions were unchanged. Use **Show Trial Colors** in the viewer to compare three of the changes. Check disabled controls and skins separately. A full conformance assessment would need broader coverage. [Keycaps](../../../src/launcher.ts#L241) · [Selection](../../../plugins/skins/src/client/tailwind.css#L515) · [Search prompt](../../../src/user-raycast-action-panel.ts#L74)
 
 5. **Medium · Interaction Drift · Action Search Depends on Where You Start**
 
@@ -95,7 +95,7 @@ Type “Atlas”, open Actions with ⌘K, type “date” and press Esc. The pro
 - **Interaction.** 116 keyboard steps across 17 scenarios in two appearances, plus 70 steps in the ten search-enabled extension runs. Six delayed-reply scenarios ran in both appearances with identical traces. The real renderer, preload bridge, IPC registration and action store ran against in-memory services with a simulated executor. The trace records the action target separately from what the screenshot shows afterward.
 - **Contrast.** Used opaque computed foregrounds, including placeholder styles, and the most common painted background inside each text box after excluding a two-pixel CSS inset. Calculated relative luminance from sRGB values. The sample in `evidence.json` includes coordinates, measured colors and ratios.
 - **Experiments.** A failing check preceded each temporary change. Clearing stale selections and focusing ready collection searches passed their focused reproductions. All 123 existing tests below passed both before and after those two changes. TypeScript passed afterward. The production sources and the reference gallery were unchanged.
-- **Reader.** Checked every screenshot step in both modes, 38 displays drawn from 30 named illustrations. Two pairs of post-Esc frames reuse identical pixels. The viewer passed keyboard, selection, reset and deep-link checks. Additional layout probes at widths of 320, 390, 768, 1,024 and 1,280 pixels found no horizontal page overflow.
+- **Reader.** Checked every screenshot step in both modes, 38 displays drawn from 30 named illustrations. Two pairs of post-Esc frames reuse identical pixels. Three extra comparisons switch between original and trial colors. The viewer passed keyboard, selection, reset and deep-link checks. Additional layout probes at widths of 320, 390, 768, 1,024 and 1,280 pixels found no horizontal page overflow.
 
 From the checkout root, verify the stored measurements, image hashes and viewer data with the first command. The two Node commands repeat the existing regression checks on the current checkout with its staged dependencies. They do not reproduce the experimental patches.
 

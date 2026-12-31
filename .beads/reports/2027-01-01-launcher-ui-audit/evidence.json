@@ -2521,7 +2521,7 @@
       "guide": "Nine of 30 text samples fell below a 4.5 to 1 contrast target.",
       "impact": "In light mode, the selected number key measured 3.08 to 1. In dark mode, Search Actions… and the empty file search prompt each measured 3.74 to 1.",
       "recommend": "Use stronger secondary text on tinted rows and keycaps. Give empty search fields an explicit placeholder color. Recheck contrast and selection hierarchy in both themes.",
-      "verified": "I compared text colors with the backgrounds in the screenshots. Estimated replacements are in the full report.",
+      "verified": "In a temporary copy, stronger colors brought all nine samples above the target. Text, focus and layout stayed the same across 14 screens.",
       "locations": [
         [
           "src/launcher.ts",
@@ -4898,7 +4898,7 @@
   },
   "longChecks": [],
   "reader": {
-    "sha256": "5303d99d9a5aa204813a2eb4103636c27ddc498675523794e6d999068ec54281",
+    "sha256": "1e93bfd7f29cc360da2018f648fa13ea35ff9b2cd2d44942974623c512f8a21f",
     "checks": 38,
     "widths": [
       320,
@@ -4918,7 +4918,8 @@
     },
     "retired": true,
     "failures": [],
-    "ok": true
+    "ok": true,
+    "colorComparisons": 3
   },
   "interaction": {
     "views": 10,
@@ -5826,5 +5827,131 @@
     "backgroundIdentical": true,
     "simulatedComposition": true,
     "pointer": "Headless test page only"
+  },
+  "colorStudy": {
+    "views": 14,
+    "samples": 30,
+    "source": "ee2b46a0e3682179d87d00d33573b550a90ef680",
+    "sampleMinimum": 4.5795,
+    "result": [
+      {
+        "case": "home-light",
+        "label": "Selected Subtitle",
+        "ratio": 5.6933,
+        "ink": [
+          84,
+          84,
+          94
+        ]
+      },
+      {
+        "case": "home-light",
+        "label": "Selected Number",
+        "ratio": 4.767,
+        "ink": [
+          84,
+          84,
+          94
+        ]
+      },
+      {
+        "case": "home-light",
+        "label": "Other Number",
+        "ratio": 6.1348,
+        "ink": [
+          84,
+          84,
+          94
+        ]
+      },
+      {
+        "case": "home-light",
+        "label": "Footer Shortcut",
+        "ratio": 6.3334,
+        "ink": [
+          84,
+          84,
+          94
+        ]
+      },
+      {
+        "case": "actions-light",
+        "label": "Menu Shortcut",
+        "ratio": 6.3334,
+        "ink": [
+          84,
+          84,
+          94
+        ]
+      },
+      {
+        "case": "extension-list-light",
+        "label": "Project Subtitle",
+        "ratio": 5.6439,
+        "ink": [
+          84,
+          84,
+          94
+        ]
+      },
+      {
+        "case": "extension-list-light",
+        "label": "Selected Date",
+        "ratio": 5.5948,
+        "ink": [
+          84,
+          84,
+          94
+        ]
+      },
+      {
+        "case": "extension-actions-dark",
+        "label": "Actions Placeholder",
+        "ratio": 7.0546,
+        "ink": [
+          165,
+          165,
+          175
+        ]
+      },
+      {
+        "case": "tool-files-empty-dark",
+        "label": "File Search Placeholder",
+        "ratio": 7.0546,
+        "ink": [
+          165,
+          165,
+          175
+        ]
+      }
+    ],
+    "trial": {
+      "home": {
+        "file": "captures/trial-home-light.png",
+        "sha256": "a698326611edb96168d5f68efd15fd13680b99727490ec7dcd8eef93426278bb",
+        "mode": "light",
+        "label": "Selected Number",
+        "before": 3.0792,
+        "after": 4.767
+      },
+      "extension-actions": {
+        "file": "captures/trial-extension-actions-dark.png",
+        "sha256": "abe7a06ae129d64adaae2f702ad0a0aab0f1bc4e851831d4d946402892492c78",
+        "mode": "dark",
+        "label": "Actions Placeholder",
+        "before": 3.7383,
+        "after": 7.0546
+      },
+      "tool-files-empty": {
+        "file": "captures/trial-tool-files-empty-dark.png",
+        "sha256": "72fead8be3fbc0ce9735a1f065a431491096817bb39365effc46ef44fe0ebd93",
+        "mode": "dark",
+        "label": "File Search Placeholder",
+        "before": 3.7383,
+        "after": 7.0546
+      }
+    },
+    "css": "df1134b4c1ef29bcd9579222d9a54cfc68e1dbc5d7854edd63799b37b0c6d9da",
+    "unchangedGeometry": true
   }
 }

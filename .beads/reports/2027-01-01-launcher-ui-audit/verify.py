@@ -51,7 +51,7 @@ assert not any(s["status"] or s["issues"] for s in data["themeChecks"])
 payload = json.loads(page.split('<script id="dataset" type="application/json">', 1)[1].split("</script>", 1)[0])
 findings = data["findings"]
 illustrations = data["illustrations"]
-assert payload == {"findings": findings, "images": illustrations}
+assert payload == {"findings": findings, "images": illustrations, "palette": data["colorStudy"]["trial"]}
 assert data["confirmed"] == len(findings) == 7
 assert [f["severity"] for f in findings] == ["High"] * 2 + ["Medium"] * 4 + ["Low"]
 assert len(re.findall(r"^\d+\. \*\*", doc, re.M)) == 7
@@ -73,7 +73,16 @@ for name, figure in illustrations.items():
         original = frames[tuple(name.rsplit("-", 1))]
         assert figure["sha256"] == original["measured"] == original["gallery"]
     image(path, figure["sha256"])
-assert len(owned) == 12 and set((here / "captures").iterdir()) == owned
+study = data["colorStudy"]
+assert study["views"] == 14 and study["samples"] == 30 and study["unchangedGeometry"]
+assert len(study["trial"]) == 3
+for key, sample in study["trial"].items():
+    path = (here / sample["file"]).resolve()
+    assert path == here / "captures" / f"trial-{key}-{sample['mode']}.png"
+    assert sample["before"] < 4.5 < sample["after"]
+    image(path, sample["sha256"])
+    owned.add(path)
+assert len(owned) == 15 and set((here / "captures").iterdir()) == owned
 for link in re.findall(r"\]\(([^)]+)\)", doc):
     if link.startswith("#"):
         assert link == "#activation-checks" and "## Activation Checks" in doc
@@ -134,6 +143,12 @@ for m in samples:
 for m in below:
     proposed = [84, 84, 94] if m["case"].endswith("-light") else [165, 165, 175]
     assert contrast(proposed, m["background"]) > 4.76
+tried = {(row["case"], row["label"]): row for row in study["result"]}
+assert len(tried) == len(below)
+for m in below:
+    row = tried[m["case"], m["label"]]
+    assert row["ratio"] == m["proposed"] and abs(contrast(row["ink"], m["background"]) - row["ratio"]) < .00006
+assert min(tried.get((m["case"], m["label"]), m)["ratio"] for m in samples) == study["sampleMinimum"] >= 4.5
 assert data["reader"]["sha256"] == sha256(page.encode()).hexdigest()
 assert data["reader"]["ok"] and not data["reader"]["failures"]
-print("Verified 306 gallery frames, 918 skin checks, 38 viewer states, activation checks and 7 findings.")
+print("Verified 306 gallery frames, 918 skin checks, 38 viewer states, 3 color comparisons, activation checks and 7 findings.")
