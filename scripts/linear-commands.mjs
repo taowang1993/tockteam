@@ -219,14 +219,15 @@ function command(name, api, React, connection) {
     const count = items.length
     const offset = page * 8
     return h(Menu, { title: 'Linear ' + count + (more ? '+' : ''), isLoading: loading },
-      h(Menu.Section, { title: count ? 'Unread Notifications' : 'No Unread Notifications' },
+      count ? h(Menu.Section, { title: 'Unread Notifications' },
         items.slice(offset, offset + 8).map(row => h(Menu.Submenu, { key: row.id, title: Array.from(row.title).slice(0, 80).join('') },
-          item('Open in Linear', open(row.url)), item('Mark as Read', mark([row.id]))))),
+          item('Open in Linear', open(row.url)), item('Mark as Read', mark([row.id])))))
+        : item(more ? 'No Unread Notifications on Loaded Pages' : 'No Unread Notifications'),
       page > 0 && item('Previous Page', () => setPage(page - 1)),
       offset + 8 < count && item('Next Page', () => setPage(page + 1)),
       h(Menu.Separator),
       openInbox, reload,
-      count > 1 && item(more ? 'Mark Loaded as Read' : 'Mark All as Read', mark(items.map(row => row.id))),
+      count > 1 && item(inbox.bulkTitle, mark(items.map(row => row.id))),
       signOut)
   }
   if (issue || project) return createForm

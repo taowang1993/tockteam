@@ -108,6 +108,25 @@ test('Unread Notifications omits read, deferred and duplicate entries and update
   await assert.rejects(ops.mark(['outside']))
 })
 
+test('Unread Notifications confirms the loaded scope and resets the title after a complete refresh', async () => {
+  const pageInfo = { hasNextPage: true, endCursor: 'older' }
+  const { ops, writes, questions } = scenario('unread-notifications', false, {
+    notifications: { nodes: [{ id: 'one' }, { id: 'two' }], pageInfo }, organization: { urlKey: 'example' },
+  })
+  await ops.inbox()
+  await ops.mark(['one'])
+  await ops.mark(['one', 'two'])
+  pageInfo.hasNextPage = false
+  await ops.inbox()
+  await ops.mark(['one', 'two'])
+  assert.deepEqual(questions, [
+    'Mark as Read Mark this notification as read?',
+    'Mark Loaded as Read Mark 2 loaded notifications as read?',
+    'Mark All as Read Mark 2 loaded notifications as read?',
+  ])
+  assert.deepEqual(writes, [])
+})
+
 test('Mark All as Read requires confirmation and cannot modify hidden or stale items', async () => {
   const { ops, writes } = scenario('unread-notifications', false, {
     notifications: { nodes: [{ id: 'one' }, { id: 'two' }], pageInfo: { hasNextPage: false } }, organization: { urlKey: 'example' },

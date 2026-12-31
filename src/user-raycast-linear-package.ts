@@ -50,6 +50,13 @@ const previousInbox = Object.freeze({
 // it, approving it and registering its action provider are independent choices.
 export const LINEAR_COMMANDS = Object.freeze({
   files: 302,
+  bytes: 29_584_438,
+  digest: '3ad77ad7315113539f5731bd5aac623e25c0dfc61451a14f5a561e810debcfbf',
+})
+
+// The previous menu showed recovery warnings but omitted empty inbox messages.
+const warningCommands = Object.freeze({
+  files: 302,
   bytes: 29_583_851,
   digest: '5028b2bdb31a61c0ffbc0f7db36874a3c6ab64631947b1d574eb920a2483d415',
 })
@@ -61,14 +68,16 @@ const previousCommands = Object.freeze({
   digest: '64f9524e6fac46e0ec393b961a6c6a8e48e572be32ac8919c89128972c1625b5',
 })
 
+const actionPackages = [previousCommands, warningCommands, LINEAR_COMMANDS]
+
 export function linearActionScope(extensionId: string, digest: string, command: string, mode: string) {
-  if (extensionId !== 'linear' || (digest !== LINEAR_COMMANDS.digest && digest !== previousCommands.digest)) return
+  if (extensionId !== 'linear' || !actionPackages.some(pkg => pkg.digest === digest)) return
   if (command === 'create-issue' && mode === 'view' || command === 'create-issue-for-myself' && mode === 'no-view') return 'read,issues:create'
   if (command === 'quick-add-comment-to-issue' && mode === 'no-view') return 'read,comments:create'
   if (command === 'create-project' && mode === 'view' || command === 'unread-notifications' && mode === 'menu-bar') return 'read,write'
 }
 
-const reviewedViews = [previousViews, previousInbox, LINEAR_VIEWS, previousCommands, LINEAR_COMMANDS]
+const reviewedViews = [previousViews, previousInbox, LINEAR_VIEWS, ...actionPackages]
 export const REVIEWED_LINEAR_PACKAGES = Object.freeze([LINEAR_BUILD, LINEAR_SEARCH, ...reviewedViews])
 
 export function isReadOnlyLinearView(extensionId: string, digest: string, command: string): boolean {
@@ -83,9 +92,10 @@ const search = { bytes: 7126, hash: '3ae429d1255133d734b6e9b3dc0d41acee417b06381
 const priorViews = { bytes: 4194, hash: '70b93d52b64b5968c6eba43151e97e7f714707e39df042b13feadfc13dd4479f' }
 const priorInbox = { bytes: 4228, hash: 'f99911b331aeeec8c07e65ee852de71db1d4c6d9c712578f959959e66f92279f' }
 const views = { bytes: 4236, hash: '6d0efb10d7d82cfabb5cf31f053e7a869f7b5be74706e89a29c7e9c4fe450d97' }
-const commands = { bytes: 6883, hash: '4136f6ca09efee8e51170db3bb6940c90d96674ccb400a5cd0b4d87eb7520195' }
+const commands = { bytes: 6920, hash: '836b478e9fc2f306fdd945d418f0fd118cd6fe546ba18c30d2f311d5a2b56130' }
+const warningManifest = { bytes: 6883, hash: '4136f6ca09efee8e51170db3bb6940c90d96674ccb400a5cd0b4d87eb7520195' }
 const priorCommands = { bytes: 6849, hash: '955cc4ca2e785cc2c17d74aca3d029bd2ba05a4ecc2dad662945d8d97e4be11b' }
-const manifests = { emitted, normalized, search, priorViews, priorInbox, views, priorCommands, commands }
+const manifests = { emitted, normalized, search, priorViews, priorInbox, views, priorCommands, warningManifest, commands }
 
 export function matchesLinearManifest(bytes: Buffer, kind: keyof typeof manifests): boolean {
   const pin = manifests[kind]
@@ -107,6 +117,7 @@ export function linearPackageBudget(directory: string) {
   if (readLinearManifest(directory, 'search')) return LINEAR_SEARCH
   if (readLinearManifest(directory, 'views')) return LINEAR_VIEWS
   if (readLinearManifest(directory, 'commands')) return LINEAR_COMMANDS
+  if (readLinearManifest(directory, 'warningManifest')) return warningCommands
   if (readLinearManifest(directory, 'priorCommands')) return previousCommands
   if (readLinearManifest(directory, 'priorViews')) return previousViews
   if (readLinearManifest(directory, 'priorInbox')) return previousInbox

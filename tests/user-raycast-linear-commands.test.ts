@@ -49,7 +49,8 @@ const menuConnection = `
       if (query === documents.mark) return { notificationUpdate: { success: ++updates !== 2 && unread.delete(variables.id) } }
       if (query !== documents.inbox || [2, 4].includes(++reads)) throw Error('private fixture')
       return { organization: { urlKey: 'example' }, notifications: {
-        nodes: [...unread].map(id => ({ id, type: id })), pageInfo: { hasNextPage: false },
+        nodes: [...unread].map(id => ({ id, type: id })),
+        pageInfo: { hasNextPage: reads > 5, endCursor: String(reads) },
       } }
     },
   }`
@@ -182,7 +183,18 @@ test('The five first-party Linear commands run in the public worker with fake si
           await expectWarning('Marked as read. Refresh to see the latest count.')
           assert.ok(!has('Mark as Read') && !has('Mark All as Read'))
           await click('Refresh')
-          await wait(() => has('Linear 0'))
+          const expectEmpty = async (count: string, title: string) => {
+            await wait(() => has(count))
+            const row = rows().find(n => n.props.title === title)
+            assert.equal(row?.type, 'raycast-menu-item', title)
+            assert.ok(!row?.props.actionEventId)
+            assert.ok(has('Open Inbox') && has('Refresh') && has('Sign Out'))
+            assert.ok(!has('Mark as Read') && !has('Mark All as Read') && !has('Mark Loaded as Read'))
+          }
+          await expectEmpty('Linear 0', 'No Unread Notifications')
+          await click('Refresh')
+          await expectEmpty('Linear 0+', 'No Unread Notifications on Loaded Pages')
+          assert.ok(!has('No Unread Notifications'))
           assert.deepEqual(questions, ['Mark All as Read', 'Mark as Read'])
         }
         await click('Sign Out')

@@ -136,7 +136,7 @@ export function linearOperations(name, graph, confirm) {
     })
   }
 
-  let visible = new Set()
+  let visible = new Set(), bulkTitle
   async function inbox() {
     if (name !== 'unread-notifications') throw Error('Open Unread Notifications.')
     const items = new Map()
@@ -155,13 +155,14 @@ export function linearOperations(name, graph, confirm) {
       if (!more || !after) break
     }
     visible = new Set(items.keys())
-    return { items: [...items.values()], url, more }
+    bulkTitle = more ? 'Mark Loaded as Read' : 'Mark All as Read'
+    return { items: [...items.values()], url, more, bulkTitle }
   }
   async function mark(ids) {
     return exclusive(async () => {
       const wanted = list(ids)
       if (!wanted.length || wanted.some(id => !visible.has(id))) throw Error('Refresh the inbox first.')
-      const title = wanted.length === 1 ? 'Mark as Read' : 'Mark All as Read'
+      const title = wanted.length === 1 ? 'Mark as Read' : bulkTitle
       if (!await confirm(title, wanted.length === 1 ? 'Mark this notification as read?'
         : 'Mark ' + wanted.length + ' loaded notifications as read?')) return
       const readAt = new Date().toISOString()

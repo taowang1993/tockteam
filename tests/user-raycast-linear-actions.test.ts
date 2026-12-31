@@ -55,6 +55,18 @@ for (const [command, mode, scope] of actions) test(command + ' requires an exact
   if (mode !== 'menu-bar') assert.equal(bindLinearAction({ ...origin, launchType: 'background' }, () => assert.fail(), current), undefined)
 })
 
+test('Each reviewed action package keeps its own menu and view permissions', () => {
+  const packages = [LINEAR_COMMANDS.digest,
+    '5028b2bdb31a61c0ffbc0f7db36874a3c6ab64631947b1d574eb920a2483d415',
+    '64f9524e6fac46e0ec393b961a6c6a8e48e572be32ac8919c89128972c1625b5',
+  ]
+  assert.equal(new Set(packages).size, packages.length)
+  for (const digest of packages) {
+    for (const [command, mode, scope] of actions) assert.equal(linearActionScope('linear', digest, command, mode), scope)
+    for (const view of LINEAR_VIEWS.commands) assert.ok(isReadOnlyLinearView('linear', digest, view))
+  }
+})
+
 test('The nine views have a read-only browser boundary even in the full package', () => {
   for (const command of LINEAR_VIEWS.commands) {
     const origin = { command, mode: 'view' as const, launchType: 'userInitiated' as const, digest: LINEAR_COMMANDS.digest,
