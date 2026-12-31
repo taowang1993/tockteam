@@ -154,17 +154,22 @@ function command(name, api, React, connection) {
 
   function menu() {
     const [inbox, setInbox] = useState(), [loading, setLoading] = useState(false), [page, setPage] = useState(0)
+    // Normal toasts are suppressed for menu commands. Keep failures in the menu
+    // and withhold stale counts and actions until a fresh read succeeds.
+    const [warning, setWarning] = useState('')
+    const [signOutUnconfirmed, setSignOutUnconfirmed] = useState(false)
     const pending = useRef(false)
-    const run = async action => {
+    const run = async (action, message = 'Refresh failed. Try again.') => {
       if (pending.current) return
       pending.current = true
       setLoading(true)
-      try { await action() } catch (e) { await failure(e) }
+      try { await action() } catch { setWarning(message) }
       finally { pending.current = false; setLoading(false) }
     }
     const refresh = async () => {
       const next = await ops.inbox()
       setInbox(next)
+      setWarning('')
       setPage(value => Math.min(value, Math.max(0, Math.ceil(next.items.length / 8) - 1)))
     }
     useEffect(() => {
@@ -174,18 +179,43 @@ function command(name, api, React, connection) {
     }, [inbox])
     const item = (title, onAction) => h(Menu.Item, { title, onAction })
     const open = url => () => api.open(linearUrl(url) || inbox.url)
-    const signOut = () => run(async () => { setInbox(undefined); setPage(0); await connection.disconnect() })
-    if (!inbox) return h(Menu, { title: 'Linear', isLoading: loading },
+    const disconnect = async () => {
+      setInbox(undefined)
+      setPage(0)
+      try { await connection.disconnect() }
+      catch {
+        setSignOutUnconfirmed(true)
+        setWarning('Check Linear to confirm sign-out.')
+      }
+    }
+    const notice = warning && item(warning)
+    const status = { title: warning ? 'Linear Warning' : 'Linear', tooltip: warning, isLoading: loading }
+    if (signOutUnconfirmed) return h(Menu, status, notice, item('Restart the command after checking Linear.'))
+    if (!inbox) return h(Menu, status, notice,
       item('Sign In to Linear', () => run(async () => {
-        await connection.connect()
-        try { await refresh() } catch (e) { await connection.disconnect(); throw e }
+        let connected = false
+        try {
+          await connection.connect()
+          connected = true
+          await refresh()
+        } catch {
+          setWarning(connected ? 'Could not load the inbox. Sign in to try again.' : 'Sign-in failed. Try again.')
+          await disconnect()
+        }
       })))
     const mark = ids => () => run(async () => {
       try { if (!await ops.mark(ids)) return }
-      catch (e) { await refresh().catch(() => {}); throw e }
+      catch {
+        setWarning('Update incomplete. Refresh before retrying.')
+        return
+      }
       await refresh()
-    })
+    }, 'Marked as read. Refresh to see the latest count.')
     const { items, url, more } = inbox
+    const openInbox = item('Open Inbox', open(url))
+    const reload = item('Refresh', () => run(refresh))
+    const signOut = item('Sign Out', () => run(async () => { setWarning(''); await disconnect() }))
+    if (warning) return h(Menu, status, notice, openInbox, reload, signOut)
     const count = items.length
     const offset = page * 8
     return h(Menu, { title: 'Linear ' + count + (more ? '+' : ''), isLoading: loading },
@@ -195,9 +225,9 @@ function command(name, api, React, connection) {
       page > 0 && item('Previous Page', () => setPage(page - 1)),
       offset + 8 < count && item('Next Page', () => setPage(page + 1)),
       h(Menu.Separator),
-      item('Open Inbox', open(url)), item('Refresh', () => run(refresh)),
+      openInbox, reload,
       count > 1 && item(more ? 'Mark Loaded as Read' : 'Mark All as Read', mark(items.map(row => row.id))),
-      item('Sign Out', signOut))
+      signOut)
   }
   if (issue || project) return createForm
   return name === 'unread-notifications' ? menu : quick

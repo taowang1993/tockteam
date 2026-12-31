@@ -103,7 +103,7 @@ function viewFiles(input, destination, all = false) {
           // would lose the in-memory grant and must never reopen the browser.
           delete command.interval
           delete command.preferences
-          command.description = 'Sign in from the menu bar to browse unread notifications and mark them as read.'
+          command.description = 'Browse unread notifications and mark them as read from the menu bar. Refresh to check for changes after an error.'
         }
         for (const preference of command.preferences ?? []) {
           if (preference.name === 'shouldCloseMainWindow') {

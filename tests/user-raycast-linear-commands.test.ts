@@ -37,6 +37,23 @@ const commands = [
 type Node = { type: string; props: Record<string, string>; children: Node[] }
 const nodes = (root: Node): Node[] => [root, ...(root.children || []).flatMap(nodes)]
 
+// Keep the menu failures reproducible without an SDK build or a Linear account.
+// The first mark succeeds, the second is rejected, and a later refresh fails.
+const menuConnection = `
+  const unread = new Set(['first', 'second'])
+  let reads = 0, attempts = 0, updates = 0
+  const connection = {
+    async connect() { if (!attempts++) throw Error('private fixture') },
+    async disconnect() { if (attempts > 1) throw Error('private fixture') },
+    async graph(query, variables) {
+      if (query === documents.mark) return { notificationUpdate: { success: ++updates !== 2 && unread.delete(variables.id) } }
+      if (query !== documents.inbox || [2, 4].includes(++reads)) throw Error('private fixture')
+      return { organization: { urlKey: 'example' }, notifications: {
+        nodes: [...unread].map(id => ({ id, type: id })), pageInfo: { hasNextPage: false },
+      } }
+    },
+  }`
+
 test('The five first-party Linear commands run in the public worker with fake sign-in and no external connections', { timeout: 150000 }, async t => {
   const frames: Record<string, unknown> = {}
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'linear-command-fixture-'))), source = join(root, 'source'), runtime = join(root, 'runtime')
@@ -68,7 +85,8 @@ test('The five first-party Linear commands run in the public worker with fake si
       new Script(code)
       // A plain checkout can test the UI and operations without an SDK build.
       const offline = code.replace(/^const connection = linearConnection\(.*$/m, `global.fetch = () => { throw Error('Network disabled') }
-        const connection = { connect: async () => {}, disconnect: async () => {}, graph: async () => (${JSON.stringify(sample)}) }`)
+        ${name === 'unread-notifications' ? menuConnection
+          : `const connection = { connect: async () => {}, disconnect: async () => {}, graph: async () => (${JSON.stringify(sample)}) }`}`)
       assert.notEqual(offline, code)
       writeFileSync(join(source, name + '.js'), offline)
     }
@@ -127,15 +145,53 @@ test('The five first-party Linear commands run in the public worker with fake si
         const click = async (label: string) => {
           await wait(() => rows().some(n => n.props.title === label))
           const frame = latest()!, eventId = rows().find(n => n.props.title === label)!.props.actionEventId!
+          const start = messages.length
           manager.send(owner, { sessionId: frame.sessionId, revision: frame.revision, kind: 'menuAction', clickType: 'left-click', eventId })
-          await wait(() => messages.some(m => m.type === 'outcome' && m.eventId === eventId && m.succeeded))
+          await wait(() => messages.slice(start).some(m => m.type === 'outcome' && m.eventId === eventId && m.succeeded))
+        }
+        const has = (label: string) => rows().some(n => n.props.title === label)
+        const expectWarning = async (label: string) => {
+          await wait(() => has(label))
+          assert.ok(!rows().find(n => n.props.title === label)!.props.actionEventId)
+          assert.ok(has('Linear Warning'))
+          assert.ok(!JSON.stringify(rows()).includes('private fixture'))
+        }
+        if (!provider) {
+          await click('Sign In to Linear')
+          await expectWarning('Sign-in failed. Try again.')
         }
         await click('Sign In to Linear')
         assert.deepEqual(questions, [])
-        await click('Mark as Read')
-        assert.deepEqual(questions, ['Mark as Read'])
+        if (provider) {
+          await click('Mark as Read')
+          assert.deepEqual(questions, ['Mark as Read'])
+        } else {
+          await wait(() => has('Mark All as Read'))
+          assert.ok(!has('Sign-in failed. Try again.'))
+          await click('Mark All as Read')
+          await expectWarning('Update incomplete. Refresh before retrying.')
+          assert.deepEqual(questions, ['Mark All as Read'])
+          await click('Refresh')
+          await expectWarning('Refresh failed. Try again.')
+          assert.ok(!has('Mark as Read') && !has('Mark All as Read'))
+          assert.ok(has('Sign Out'))
+          await click('Refresh')
+          await wait(() => has('Mark as Read') && !has('Refresh failed. Try again.'))
+          assert.ok(has('second') && !has('first') && !has('Update incomplete. Refresh before retrying.'))
+          await click('Mark as Read')
+          await expectWarning('Marked as read. Refresh to see the latest count.')
+          assert.ok(!has('Mark as Read') && !has('Mark All as Read'))
+          await click('Refresh')
+          await wait(() => has('Linear 0'))
+          assert.deepEqual(questions, ['Mark All as Read', 'Mark as Read'])
+        }
         await click('Sign Out')
-        await wait(() => rows().some(n => n.props.title === 'Sign In to Linear'))
+        if (provider) await wait(() => has('Sign In to Linear'))
+        else {
+          await expectWarning('Check Linear to confirm sign-out.')
+          assert.ok(!has('Sign In to Linear'))
+          assert.ok(has('Restart the command after checking Linear.'))
+        }
       }
     } finally { await manager.close() }
     assert.deepEqual(warnings, [])

@@ -430,7 +430,9 @@ Inspect, approve and enable the new package separately. Each [public registratio
 
 The `write` permission grants broad access even though the package uses specific operations. Each command checks the returned permissions, keeps credentials in memory and requests confirmation before making a change. If the response is uncertain, check Linear before retrying. Retrying could create a duplicate.
 
-**Unread Notifications** waits for **Sign In to Linear** before accessing the account. The menu stays visible when empty so **Sign Out** remains reachable. A signed-in menu refreshes every 15 minutes while its process is alive. It reviews up to 250 recent notifications and displays unread, unsnoozed results eight at a time. When more results exist, **Mark Loaded as Read** applies only to the loaded entries. If a batch stops partway through, refresh before retrying. Closing the command or choosing **Sign Out** ends the session. No scheduled relaunch initiates a new sign-in.
+**Unread Notifications** waits for **Sign In to Linear** before accessing the account. The menu stays visible when empty so **Sign Out** remains reachable. A signed-in menu refreshes every 15 minutes while its process is alive. It reviews up to 250 recent notifications and displays unread, unsnoozed results eight at a time. When more results exist, **Mark Loaded as Read** applies only to the loaded entries. Closing the command or choosing **Sign Out** ends the session. No scheduled relaunch initiates a new sign-in.
+
+In a newly prepared copy, **Linear Warning** means the menu has a warning. After a failed refresh or an interrupted change, the menu hides the count and mark-as-read actions. Choose **Refresh** to check what remains unread. No change is retried automatically. If sign-out is uncertain, check **Authorized applications** in Linear before restarting the command. The command blocks another sign-in when it cannot confirm sign-out. Existing copies keep their own registrations. Prepare and approve a new copy to see the menu warnings.
 
 ### Linear Sign-In and Sign-Out
 
