@@ -518,8 +518,521 @@
       }
     ],
     "nativeMenu": {
-      "status": "pending",
-      "reason": "Mac locked"
+      "status": "passed",
+      "additionalFindings": [
+        "empty inbox message missing",
+        "limited batch confirmation title"
+      ],
+      "checkout": "5dd20c2b8344c5018ad97c43240fe3fc4c2cc7b5",
+      "productSource": "0dd82f134eb8a63cb618d82d9024c1793d5daa23",
+      "runtime": "Electron 42.3.0 arm64",
+      "signature": "ad hoc",
+      "display": "extended iPad",
+      "scaleFactor": 2,
+      "nativeBridgeSha256": "49065ab3d09a9e8fbd3bbca71a94fa1a1f2c43204c50e82127453d3a28e65cad",
+      "observerSourceSha256": "111752a87c13a78afc8e87c2dcaac39c3ce151dbaababc691b8cdc89f1bf027f",
+      "driverSha256": "85f158a8bd255bc625eaf7389c81ac060c8d28c790ff7bea55796de3339a3121",
+      "hiddenOwner": {
+        "width": 1512,
+        "height": 949,
+        "scale": 2,
+        "theme": "dark",
+        "skin": null,
+        "route": "TockLauncher Sample Menu",
+        "documentHidden": false,
+        "ownerHidden": true
+      },
+      "screenCapture": "NSPopupMenuWindow",
+      "menuBarTitles": "NSStatusItem",
+      "actions": "programmatic AppKit selectors",
+      "confirmations": "simulated answers",
+      "sampleProvider": true,
+      "outboundWorkerNetworkBlocked": true,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sampleWrites": 26,
+      "queries": 42,
+      "statusItemsRemoved": 12,
+      "errors": [],
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "cleanup": {
+        "at": "2026-12-31T17:17:43+08:00",
+        "idle": true,
+        "removed": true
+      },
+      "gallery": {
+        "private": true,
+        "menuWindows": 63,
+        "submenuWindows": 6,
+        "distinctImagesReviewed": 16,
+        "repeatedRecoveryCapturesMatched": 19,
+        "galleryImagesDecoded": 69,
+        "manifestSha256": "fe8cd68cf8c9b513c897d0b0d6eeaf961c4e2708b174b9e1e47cf9e1de4f8206"
+      },
+      "scenarios": [
+        {
+          "scenario": "single-page",
+          "firstCapture": "001",
+          "barTitles": [
+            "Linear",
+            "Linear 10",
+            "Linear 10",
+            "Linear 10",
+            "Linear 10",
+            "Linear 9",
+            "Linear 9",
+            "Linear 0",
+            "Linear"
+          ],
+          "actions": [
+            "Sign In to Linear",
+            "Next Page",
+            "Previous Page",
+            "Mark as Read",
+            "Mark as Read",
+            "Mark All as Read",
+            "Mark All as Read",
+            "Sign Out"
+          ],
+          "closed": true
+        },
+        {
+          "scenario": "capped-and-interrupted",
+          "firstCapture": "010",
+          "barTitles": [
+            "Linear",
+            "Linear 10+",
+            "Linear 10+",
+            "Linear 10+",
+            "Linear 10+",
+            "Linear 9+",
+            "Linear 9+",
+            "Linear Warning",
+            "Linear 7+",
+            "Linear 0+",
+            "Linear"
+          ],
+          "actions": [
+            "Sign In to Linear",
+            "Next Page",
+            "Previous Page",
+            "Mark as Read",
+            "Mark as Read",
+            "Mark Loaded as Read",
+            "Mark Loaded as Read",
+            "Refresh",
+            "Mark Loaded as Read",
+            "Sign Out"
+          ],
+          "closed": true
+        },
+        {
+          "scenario": "quit-while-signed-in",
+          "firstCapture": "021",
+          "barTitles": [
+            "Linear",
+            "Linear 10",
+            "Linear 10",
+            "Linear 10"
+          ],
+          "actions": [
+            "Sign In to Linear",
+            "Next Page",
+            "Previous Page"
+          ],
+          "closed": true
+        },
+        {
+          "scenario": "refresh-error",
+          "firstCapture": "025",
+          "barTitles": [
+            "Linear",
+            "Linear 10",
+            "Linear 10",
+            "Linear 10",
+            "Linear Warning",
+            "Linear 10",
+            "Linear"
+          ],
+          "actions": [
+            "Sign In to Linear",
+            "Next Page",
+            "Previous Page",
+            "Refresh",
+            "Refresh",
+            "Sign Out"
+          ],
+          "closed": true
+        },
+        {
+          "scenario": "failed-first-load",
+          "firstCapture": "032",
+          "barTitles": [
+            "Linear",
+            "Linear Warning"
+          ],
+          "actions": [
+            "Sign In to Linear"
+          ],
+          "closed": true
+        },
+        {
+          "scenario": "lost-mark-response",
+          "firstCapture": "034",
+          "barTitles": [
+            "Linear",
+            "Linear 10",
+            "Linear Warning",
+            "Linear 9",
+            "Linear"
+          ],
+          "actions": [
+            "Sign In to Linear",
+            "Mark as Read",
+            "Refresh",
+            "Sign Out"
+          ],
+          "closed": true
+        },
+        {
+          "scenario": "failed-read-after-mark",
+          "firstCapture": "039",
+          "barTitles": [
+            "Linear",
+            "Linear 10",
+            "Linear Warning",
+            "Linear 9",
+            "Linear"
+          ],
+          "actions": [
+            "Sign In to Linear",
+            "Mark as Read",
+            "Refresh",
+            "Sign Out"
+          ],
+          "closed": true
+        },
+        {
+          "scenario": "lost-bulk-response",
+          "firstCapture": "044",
+          "barTitles": [
+            "Linear",
+            "Linear 10",
+            "Linear Warning",
+            "Linear 6",
+            "Linear"
+          ],
+          "actions": [
+            "Sign In to Linear",
+            "Mark All as Read",
+            "Refresh",
+            "Sign Out"
+          ],
+          "closed": true
+        },
+        {
+          "scenario": "signout-from-stale-menu",
+          "firstCapture": "049",
+          "barTitles": [
+            "Linear",
+            "Linear 10",
+            "Linear Warning",
+            "Linear"
+          ],
+          "actions": [
+            "Sign In to Linear",
+            "Refresh",
+            "Sign Out"
+          ],
+          "closed": true
+        },
+        {
+          "scenario": "quit-from-stale-menu",
+          "firstCapture": "053",
+          "barTitles": [
+            "Linear",
+            "Linear 10",
+            "Linear Warning"
+          ],
+          "actions": [
+            "Sign In to Linear",
+            "Refresh"
+          ],
+          "closed": true
+        },
+        {
+          "scenario": "confirmed-exit",
+          "firstCapture": "056",
+          "barTitles": [
+            "Linear",
+            "Linear 10",
+            "Linear",
+            "Linear 10",
+            "Linear"
+          ],
+          "actions": [
+            "Sign In to Linear",
+            "Sign Out",
+            "Sign In to Linear",
+            "Sign Out"
+          ],
+          "closed": true
+        },
+        {
+          "scenario": "uncertain-exit",
+          "firstCapture": "061",
+          "barTitles": [
+            "Linear",
+            "Linear 10",
+            "Linear Warning"
+          ],
+          "actions": [
+            "Sign In to Linear",
+            "Sign Out"
+          ],
+          "closed": true
+        }
+      ],
+      "screenshots": [
+        {
+          "kind": "menu",
+          "sha256": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb",
+          "pixels": [
+            260,
+            68
+          ],
+          "captures": [
+            "001",
+            "009",
+            "010",
+            "020",
+            "021",
+            "025",
+            "031",
+            "032",
+            "034",
+            "038",
+            "039",
+            "043",
+            "044",
+            "048",
+            "049",
+            "052",
+            "053",
+            "056",
+            "058",
+            "060",
+            "061"
+          ]
+        },
+        {
+          "kind": "menu",
+          "sha256": "192ec4e8c9c1720c59578aca0655c2d3da4afa5dc7d4bcc1bad35a954e6223e4",
+          "pixels": [
+            376,
+            714
+          ],
+          "captures": [
+            "002",
+            "004",
+            "005",
+            "022",
+            "024",
+            "026",
+            "028",
+            "030",
+            "035",
+            "040",
+            "045",
+            "050",
+            "054",
+            "057",
+            "059",
+            "062"
+          ]
+        },
+        {
+          "kind": "menu",
+          "sha256": "ee85decc0379d4a281a3b2527eb8e1afed1a06d3233a01d73b7d4a9b4e7e7d36",
+          "pixels": [
+            376,
+            426
+          ],
+          "captures": [
+            "003",
+            "023",
+            "027"
+          ]
+        },
+        {
+          "kind": "menu",
+          "sha256": "4019c25c755a40b4f12ecd6f64bbc85a5cb3fdeec4c27bba05969f269dd6a591",
+          "pixels": [
+            376,
+            714
+          ],
+          "captures": [
+            "006",
+            "007",
+            "037",
+            "042"
+          ]
+        },
+        {
+          "kind": "menu",
+          "sha256": "8a526d382a6e04b29b2bd7738023c8c4a5913295e3cf169882516ffc29d2a6e5",
+          "pixels": [
+            204,
+            164
+          ],
+          "captures": [
+            "008",
+            "019"
+          ]
+        },
+        {
+          "kind": "menu",
+          "sha256": "68d932d9e687170c02620cbebebf74bf08e430c2d6a270cfb96f26d930932e1b",
+          "pixels": [
+            388,
+            714
+          ],
+          "captures": [
+            "011",
+            "013",
+            "014"
+          ]
+        },
+        {
+          "kind": "menu",
+          "sha256": "aba773eff5069f940a63221c36750660290e2f1ddf94ea7cc0ed07410bf9f3af",
+          "pixels": [
+            388,
+            426
+          ],
+          "captures": [
+            "012"
+          ]
+        },
+        {
+          "kind": "menu",
+          "sha256": "9bfa059be4a4d537709c5d05e7c58f9da87c053110e631781cfdbe0baefb3b27",
+          "pixels": [
+            388,
+            714
+          ],
+          "captures": [
+            "015",
+            "016"
+          ]
+        },
+        {
+          "kind": "menu",
+          "sha256": "aefd4851bd039ee849f6295cf941baa930ada7d9215c619ce772b22989a278d6",
+          "pixels": [
+            598,
+            212
+          ],
+          "captures": [
+            "017",
+            "036",
+            "046"
+          ]
+        },
+        {
+          "kind": "menu",
+          "sha256": "6b694c321c7d922eb689bae2a79478dbba0fdca782262a314b44c8df1a55b8f7",
+          "pixels": [
+            388,
+            618
+          ],
+          "captures": [
+            "018"
+          ]
+        },
+        {
+          "kind": "menu",
+          "sha256": "619c041723aa3b0185e76369b985a743e491d16d945a4498f96d472b258ff89e",
+          "pixels": [
+            364,
+            212
+          ],
+          "captures": [
+            "029",
+            "051",
+            "055"
+          ]
+        },
+        {
+          "kind": "menu",
+          "sha256": "6f1b7dddaff9f71743302bf8a8af94fe6372146fc74e841ba45f351f0433f751",
+          "pixels": [
+            608,
+            116
+          ],
+          "captures": [
+            "033"
+          ]
+        },
+        {
+          "kind": "menu",
+          "sha256": "5790856362cf72d9c81cab02317af0730ec1e209a4e2d54602974203273a22b4",
+          "pixels": [
+            644,
+            212
+          ],
+          "captures": [
+            "041"
+          ]
+        },
+        {
+          "kind": "menu",
+          "sha256": "a371835f4c512a013658633416c2ab50a7331bd2ba433215385d4ef1a66440bd",
+          "pixels": [
+            376,
+            570
+          ],
+          "captures": [
+            "047"
+          ]
+        },
+        {
+          "kind": "menu",
+          "sha256": "7a21fdd803e03184d916bcde61d19975ac29e883da575aa188954fb1158f417b",
+          "pixels": [
+            594,
+            116
+          ],
+          "captures": [
+            "063"
+          ]
+        },
+        {
+          "kind": "submenu",
+          "sha256": "66365f4704cff0a24c2b11212f2c50302a7acf9b3d2d83615e480311c4bf6d40",
+          "pixels": [
+            240,
+            116
+          ],
+          "captures": [
+            "104",
+            "105",
+            "113",
+            "114",
+            "135",
+            "140"
+          ]
+        }
+      ]
     }
   }
 }
