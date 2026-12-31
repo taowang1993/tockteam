@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import { test, type TestContext } from 'node:test'
+import { setTimeout as delay } from 'node:timers/promises'
+import { USER_RAYCAST_LINEAR_REVOKE_MS } from '../src/user-raycast-contract.ts'
 import { createUserRaycastOAuthClients } from '../src/user-raycast-oauth-client.ts'
 
 const active = { data: { viewer: { id: 'private-sample-id' } } }
@@ -9,6 +11,7 @@ const access = 'sample-access', refresh = 'sample-refresh'
 function fixture(t: TestContext, options: {
   registered?: boolean, before?: () => Response, after?: () => Response,
   refreshStatus?: number, accessStatus?: number,
+  revokeDelay?: { refresh: number, access: number },
 } = {}) {
   const owner = Symbol()
   const host = { extensionId: () => 'linear', owner: () => owner, credentials: () => undefined, authUrl: () => undefined,
@@ -21,6 +24,10 @@ function fixture(t: TestContext, options: {
     if (url === 'https://api.linear.app/oauth/revoke') {
       const hint = (init.body as URLSearchParams).get('token_type_hint')!
       events.push(hint)
+      if (options.revokeDelay) {
+        const ms = hint === 'refresh_token' ? options.revokeDelay.refresh : options.revokeDelay.access
+        await delay(ms, undefined, { signal: init.signal ?? undefined })
+      }
       return new Response(null, { status: hint === 'refresh_token' ? options.refreshStatus ?? 200 : options.accessStatus ?? 401 })
     }
     events.push(url)
@@ -76,6 +83,16 @@ test('a registered Linear command can verify that the same working grant is deni
     assert.deepEqual(JSON.parse(String(request.body)), { query: 'query { viewer { id } }' })
     assert.ok(request.signal instanceof AbortSignal)
   }
+})
+
+test('Linear confirms a delayed sign-out only after a previously working grant is denied', async t => {
+  // Replay the two response times measured during Quick Add Comment to Issue.
+  const { client, stop, events } = fixture(t, { revokeDelay: { refresh: 2887, access: 1719 } })
+  await client.setTokens(pair)
+  await new Promise(resolve => setImmediate(resolve))
+  await stop()
+  assert.equal(await client.getTokens(), null)
+  assert.deepEqual(events, [viewer, 'refresh_token', 'access_token', viewer])
 })
 
 // A revocation failure must remain visible when either read is inconclusive.
@@ -157,7 +174,7 @@ test('a provider response after the verification deadline cannot clear a warning
   let now = 0
   t.mock.method(performance, 'now', () => now)
   const { client, stop } = fixture(t, { after: () => {
-    now += 3100
+    now += 2 * USER_RAYCAST_LINEAR_REVOKE_MS + 100
     return Response.json(denied, { status: 401 })
   } })
   await client.setTokens(pair)

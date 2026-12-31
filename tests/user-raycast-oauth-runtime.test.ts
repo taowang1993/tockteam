@@ -140,8 +140,8 @@ test('mocked shutdown rejection or timeout stays visible and stops every owned p
         if (url !== 'https://api.linear.app/oauth/revoke') throw Error('Network prohibited');
         const scenario = ${JSON.stringify(scenario)};
         if (scenario === 'timeout' || scenario === 'stalled-pair') return new Promise((_resolve, reject) => options.signal.addEventListener('abort', () => reject(options.signal.reason), { once: true }));
-        // Exercise the real parent's termination deadline as well as the child's two request timers.
-        if (scenario === 'slow-access-unauthorized') await require('node:timers/promises').setTimeout(1150, undefined, { signal: options.signal });
+        // Each reply is on time, but the pair takes longer than a single request's deadline.
+        if (scenario === 'slow-access-unauthorized') await require('node:timers/promises').setTimeout(2250, undefined, { signal: options.signal });
         if (${!!pair}) return { status: new URLSearchParams(String(options.body)).get('token') === 'fake-runtime-refresh' ? ${pair?.refresh} : ${pair?.access} };
         if (scenario === 'unauthorized') return { ok: false, status: 401 };
         if (scenario === 'unconfirmed-success') return { ok: true, status: 202 };

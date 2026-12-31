@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url'
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 import { admitTrustedRaycastArtifact } from '../src/trusted-raycast-artifact-admission.ts'
 import { trustedRaycastDescriptors } from '../src/trusted-raycast-descriptors.ts'
-import { isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupDiagnostic, isUserRaycastOAuthCleanupReasons, isUserRaycastViewMessage } from '../src/user-raycast-contract.ts'
+import { USER_RAYCAST_LINEAR_REVOKE_MS, isUserRaycastOAuthCleanupCounts, isUserRaycastOAuthCleanupDiagnostic, isUserRaycastOAuthCleanupReasons, isUserRaycastViewMessage } from '../src/user-raycast-contract.ts'
 
 test('cleanup details admit only bounded coarse codes and counts, never a renderer message', () => {
   const reasons = ['http-400', 'http-503', 'http-202', 'transport', 'timeout', 'unknown']
@@ -67,6 +67,7 @@ type Api = typeof import('../src/trusted-raycast-compat-api.ts')
 const failure = /Linear OAuth token revocation could not be confirmed/
 
 test('first-party OAuth cleanup stays honest under mocked provider failures', async t => {
+  const watchdogMs = USER_RAYCAST_LINEAR_REVOKE_MS + 1000
   const root = mkdtempSync(join(tmpdir(), 'tockteam-oauth-cleanup-'))
   const oldFetch = globalThis.fetch, oldId = process.env.TOCKTEAM_USER_RAYCAST_ID
   t.after(() => {
@@ -181,7 +182,7 @@ test('first-party OAuth cleanup stays honest under mocked provider failures', as
           const signal = init?.signal
           assert.ok(signal instanceof AbortSignal)
           return new Promise<Response>((_resolve, reject) => {
-            const watchdog = setTimeout(() => reject(new Error('Offline timeout watchdog')), 2500)
+            const watchdog = setTimeout(() => reject(new Error('Offline timeout watchdog')), watchdogMs)
             const onAbort = () => { aborted = true; clearTimeout(watchdog); reject(signal.reason) }
             signal.addEventListener('abort', onAbort, { once: true })
             if (signal.aborted) onAbort()
@@ -204,7 +205,7 @@ test('first-party OAuth cleanup stays honest under mocked provider failures', as
               if (scenario === 'stalled-refresh') {
                 const signal = init?.signal
                 assert.ok(signal instanceof AbortSignal)
-                await once(signal, 'abort', { signal: AbortSignal.timeout(2500) })
+                await once(signal, 'abort', { signal: AbortSignal.timeout(watchdogMs) })
                 throw signal.reason
               }
               if (scenario === 'slow-refresh') await delay(1050, undefined, { signal: init?.signal ?? undefined })

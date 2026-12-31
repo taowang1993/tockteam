@@ -242,8 +242,9 @@ export function stopOwnedChild(child, graceMs = 500, group = false, options) {
   }
   if (state.stopped && (!group || state.groupStopped)) return Promise.resolve()
   if (state.stopping) return group && !state.stoppingGroup ? state.stopping.then(() => stopOwnedChild(child, graceMs, group, options)) : state.stopping
-  // Preserve the two-second cap for ordinary callers, even when they pass a larger value.
-  const maxGraceMs = options?.allowExtendedGrace === true ? 3500 : 2000
+  // Linear gets two 3.5-second revocations and 500 ms to report and exit.
+  // Ordinary callers still have a two-second cap, even if they request longer.
+  const maxGraceMs = options?.allowExtendedGrace === true ? 7500 : 2000
   const owned = state
   const stopping = (async () => {
     if (group && owned.detached && child.pid === undefined) {
