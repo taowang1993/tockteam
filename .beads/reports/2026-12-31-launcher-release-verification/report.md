@@ -1,0 +1,81 @@
+# TockLauncher Release Verification
+
+December 31, 2026 · Version 0.1.14 · [Source `0b1d2cd5`](https://github.com/taowang1993/tockteam/commit/0b1d2cd5f2559c6c0ef3d0b024cbca0ba4b6ff39)
+
+**Hold the release.** The recorded source, build and installed Desktop checks passed for this revision. Additional offline checks found two problems with Linear sign-out and notifications. Release approval remains withheld under clause 130. The owner previously accepted the documentation and credits for review purposes. No tag was created and no release was published. The [verification record](checks.json) identifies the tested revisions, jobs, command results and screenshot hashes.
+
+## Confirmed Findings
+
+This review found **two confirmed defects** in the pushed revision. Both reproduced with a simulated provider. Neither test contacted Linear. The [previous report](../2026-12-31-launcher-linear-actions/report.md#confirmed-findings) covers three earlier fixes.
+
+1. **High — Signing in after an uncertain sign-out could leave a new grant without cleanup.** The [client](../../../src/user-raycast-oauth-client.ts#L166) allowed another sign-in after the first revocation failed. The [command](../../../scripts/linear-connection.mjs#L45) exchanged the new code before [token storage](../../../src/user-raycast-oauth-client.ts#L196) rejected the outstanding error. The simulated provider recorded two grants and only one pair of cleanup requests. A shutdown warning appeared. Both grants received their own cleanup requests when the first sign-out succeeded. The proposed fix blocks authorization during and after an unconfirmed sign-out. Local checks passed with both the existing package and the proposed update. The pushed build still has the defect.
+2. **Medium — Unread Notifications could hide a failed refresh or a partial update.** The [command](../../../scripts/linear-commands.mjs#L162) routed failures to ordinary notices, which the [Desktop menu](../../../src/user-raycast-manager.ts#L681) suppresses. A failed refresh left the old count in place. In a separate batch, two updates succeeded before the next one failed. The visible count changed from **Linear 9+** to **Linear 7+** without explaining the interruption. A user could assume the operation had finished or retry without checking which changes took effect. The proposed menu shows a warning, hides stale actions and lets the user refresh. Local checks passed. The pushed build still has the defect.
+
+## Source and Installation Checks
+
+- [CI #94](https://github.com/taowang1993/tockteam/actions/runs/52881995477) passed all six jobs for `0b1d2cd5`. The local Mac run passed TypeScript, the build and 8,022 tests. Of 53 skips, 42 passed in separate Mac runs and 8 passed on Linux.
+- All 250 named [coverage tests](../2026-12-27-launcher-coverage/cases.json) passed, with 237 in the main suite and 13 in focused runs. I checked all 131 clauses and traced 510 [source references](../2026-12-27-launcher-coverage/ownership.json) across 798 files. Of these references, 416 stayed at their previous lines and 90 moved with unchanged text.
+- I reviewed the four changed references. The [worker shutdown helper](../../../scripts/trusted-raycast-process.mjs#L236) retains the two-second default limit. [Linear shutdown](../../../src/user-raycast-manager.ts#L988) allows up to 3.5 seconds. The [cleanup report](../../../src/user-raycast-contract.ts#L76) tracks direct revocation separately from warnings. The [worker](../../../src/user-raycast-manager.ts#L347) and [OAuth host](../../../src/user-raycast-oauth-host.ts#L13) bind each session to the selected installation and command.
+- The [installation run](https://github.com/taowang1993/tockteam/actions/runs/52870994505) at `5e4ddc50` supplied all 27 [records](../../../scripts/ueli/installed-evidence-catalog.json). The subsequent changes were limited to references, reports and installation records. Both validators passed on `0b1d2cd5` for 12 macOS, seven Windows and eight Linux checks. This preserves the earlier run's scope, including portable Windows installation and Linux deb and AppImage checks.
+- All 1,085 files in the ten sampled SDK trees matched the recorded inventory. The Mac package passed strict ad hoc signature, 66 asset and notice checks. All 208 outputs and the application archive matched the [signed Search Issues build](../2026-12-31-launcher-linear-actions/report.md#signed-mac-check) at `f1877d48`.
+
+## Intel Mac Retry
+
+The [first Intel job](https://github.com/taowang1993/tockteam/actions/runs/52881995477/job/163712731877) stopped two tests during the isolated batch. [Archive extraction](../../../src/user-raycast-manager.ts#L340) exceeded its 15-second limit during a form restart. [Command cleanup](../../../src/user-raycast-command-owner.ts#L455) reported an unconfirmed shutdown. The job did not report which cleanup step failed.
+
+On the local Mac, both tests passed ten consecutive runs and all 52 tests in their two files passed together. In disposable test processes, I reproduced the messages by forcing an extraction timeout and delaying one process check. Both passed again with normal timing. These experiments show how a slow runner can produce the errors. They cannot establish the exact cause of the hosted cleanup failure. Only the failed job was retried. The source, test assertions and production time limits stayed unchanged.
+
+## Mac Desktop
+
+I ran the staged Desktop check and one installation test on the extended display. Five fresh installations ran one at a time, including the four follow-up command checks. All 7 installed sessions passed their interaction checks. None of the 43 staged or 27 installed focus checks found a focused test window. First use left the legacy preferences unchanged. After restart, the disabled Kaomoji entry displayed **Set Up Kaomoji Search** with the same accessible name.
+
+All 15 commands matched the [per-command results](../2026-12-30-launcher-final-review/report.md#what-the-commands-did) and [recorded package digests](../2026-12-27-launcher-coverage/observations.json). I checked 142 files from nine approved packages before running their 12 commands with sample data and blocked external connections. The guarded commands and simulated color menu returned all 12 expected refusals. These refusals verify the restrictions. They do not establish successful external actions. In the bundled checks, **Can I Use** displayed 14 browser rows, **Google Translate** retained the French language set after restart and **Kaomoji Search** returned the requested result while copy was blocked.
+
+I visually reviewed all 23 dark screenshots. Against the [previous review](../2026-12-30-launcher-final-review/checks.json), 15 matched byte for byte. The largest difference in the remaining 8 was 1 level out of 255 per channel. No interaction errors occurred. The [shutdown check](../../../scripts/launcher-installed-smoke.mjs#L74) recorded 7 incomplete resource messages during teardown. All owned processes exited and temporary installs, build directories and profiles were removed. Private logs and images remain outside Git.
+
+## Mac Icon Evidence
+
+I verified all 725 [historical file references](../2026-12-27-launcher-coverage/archive.json), including 428 Git references and 297 private files. The earlier [Mac icon checks](../2026-12-27-launcher-remediation/report.md#what-appeared-on-the-ipad) cover an open menu and a focused confirmation. The menu bridge, file icon helper and confirmation preload in this build match all three [recorded hashes](../2026-12-27-launcher-remediation/icons.json). The relevant menu and confirmation source files are unchanged. I did not take control of the foreground to repeat those checks.
+
+## Additional Linear Checks
+
+I exercised the first-party actions with fake data in a separate, freshly signed Desktop copy. **Create Issue** and **Create Project** kept their drafts after cancellation. Each submitted one simulated change after confirmation. **Create Issue for Myself** and **Quick Add Comment to Issue** each rejected an empty required field and completed one simulated change after valid input. The form and command details in the record come from the control logs.
+
+The fifth interaction stopped while waiting for a menu action. The synthetic test sent a click without the normal menu tracking events. A second attempt stopped during its packaged runtime check. Neither run established native menu behavior. All temporary app copies and processes were removed. The independent menu checks used the actual first-party command files and Desktop menu controller with a simulated native menu and provider. The worker could accept its local callback. Outgoing connections were blocked.
+
+## Candidate Verification
+
+The proposed fixes are in a separate seven-file patch against `0b1d2cd5`. The patch applies cleanly. Its SHA-256 is `7975b22760daee5f3f01363ebc22da8079bbbe7d92f29b003af1712dcfcd630e`. It has not been applied to the branch or sent to GitHub. All candidate results below come from disposable copies.
+
+- TypeScript and the local build passed. The full suite passed 8,024 tests with the same 53 skips and no failures. The two added tests cover failed and successful sign-out. Separate runs passed 74 Linear tests and 496 related tests across 55 files. Those runs overlap with the full suite.
+- All 15 simulated menu interactions passed. The checks covered interrupted batches, lost replies, stale clicks, failed reads, mismatched permissions, quit and sign-out. Refreshing after a lost reply did not repeat a change. When cleanup failed, the proposed client blocked a second grant on both package versions. The old package still offered **Sign In to Linear**. The new one showed **Linear Warning** and asked the user to check Linear before restarting the command.
+- Of 302 files in the proposed Linear package, the manifest and the five first-party command files changed. The nine read-only views were byte-identical. The package checks accepted 28 matching registrations and refused 56 mismatches and two damaged copies. Earlier installations could reopen. A replacement still required its own approval. Restoring the old copy kept it disabled until explicitly enabled.
+- Clean builds reproduced all 208 outputs for each version. Nine files changed between versions. The main script and its source map contain the revised package identifiers. The shared API and three extension workers have the same sign-in changes. The three build records changed only their worker and metadata checksums. Both versions passed the integrity checks for all three bundles with unchanged extension archives.
+
+A separate Mac build of the patch passed strict ad hoc signature verification. All 150 Desktop files selected by the packaging rules matched the build, including the eight changed files that ship. The ninth change was a source map excluded by the packaging rules. All 66 assets, the notices, license and three bundled archives passed inspection. I removed this copy without installing or opening it.
+
+The updated client needs a new Desktop build. The menu warnings require a newly prepared and approved Linear package as well. GitHub CI, the 27 installation records and the previous live Linear results apply to the original build. The proposed version still needs its own CI, installation runs and native menu verification before release review.
+
+## Verification Limits
+
+The [Linear package instructions](../../../.agents/references/tocklauncher.md#linear-views-and-actions) and [third-party credits](../../../THIRD_PARTY_NOTICES.md#bundled-raycast-commands) still apply. The five [live Linear actions](../2026-12-31-launcher-linear-actions/report.md#live-linear-actions) used the Mac command manager and a simulated window. The subsequent [single reminder check](../2026-12-31-launcher-linear-actions/report.md#mark-as-read) verified **Mark as Read**. All six grants denied a repeat read after sign-out. This review made no new Linear requests.
+
+Live Linear interaction in the installed Desktop window for those five actions, live bulk notification changes and general Store compatibility remain unverified. **Create Project** and **Unread Notifications** require broad write access. The earlier [keyboard and accessibility decisions](../2026-12-27-launcher-controls/report.md) still apply. H08 was skipped and the H16 visual check was waived. The three optional tests left unrun require live Google translation, audible speech or credentialed model calls. Ad hoc signing covers local verification only.
+
+The first staging wrapper expected exactly 42 checkpoints. The event log contained 43. I checked all 43 against the three owned processes and confirmed clean shutdown. An initial offline test also blocked process inspection. The rerun restricted only the extension workers, kept external connections blocked and confirmed process exit. Neither adjustment changed the application.
+
+## Repeatable Checks
+
+Run these from the repository root with the project's prepared Node runtime. The full suite also needs the prepared test cache. The following commands leave the Linear account and release state unchanged. To check the proposed changes, use a disposable copy of the same source with the patch applied.
+
+```sh
+node node_modules/typescript/bin/tsc --noEmit --pretty false
+node scripts/ci-root-tests.mjs
+node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-linear-signout.test.ts
+node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-linear-commands.test.ts
+node scripts/check-release-version.mjs --tag v0.1.14
+node scripts/ueli/installed-evidence.mjs
+node scripts/ueli/installed-evidence.mjs --release
+```
+
+The [earlier verification instructions](../2026-12-31-launcher-linear-actions/report.md#repeating-the-automated-checks) cover the focused checks. The release task `tockteam-qwzg.7` and its parent `tockteam-qwzg` remain open.

@@ -1,0 +1,779 @@
+{
+  "source": "0b1d2cd5f2559c6c0ef3d0b024cbca0ba4b6ff39",
+  "version": "0.1.14",
+  "releaseApproved": false,
+  "newConfirmedFindings": 2,
+  "hosted": {
+    "ci": {
+      "id": 52881995477,
+      "number": 94,
+      "url": "https://github.com/taowang1993/tockteam/actions/runs/52881995477",
+      "source": "0b1d2cd5f2559c6c0ef3d0b024cbca0ba4b6ff39",
+      "attempt": 2,
+      "result": "success",
+      "jobs": [
+        {
+          "id": 163735228330,
+          "name": "Core checks (macOS x64)",
+          "result": "success",
+          "rootTests": {
+            "tests": 7987,
+            "pass": 7934,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 53,
+            "todo": 0
+          }
+        },
+        {
+          "id": 163735229498,
+          "name": "Core checks (macOS arm64)",
+          "result": "success",
+          "reusedJob": 163712731821,
+          "rootTests": {
+            "tests": 8075,
+            "pass": 8022,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 53,
+            "todo": 0
+          }
+        },
+        {
+          "id": 163735230152,
+          "name": "Core checks (Linux x64)",
+          "result": "success",
+          "reusedJob": 163712731734,
+          "rootTests": {
+            "tests": 7796,
+            "pass": 7652,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 144,
+            "todo": 0
+          }
+        },
+        {
+          "id": 163735278935,
+          "name": "Nix package smoke",
+          "result": "success",
+          "reusedJob": 163712731555
+        },
+        {
+          "id": 163735287217,
+          "name": "Core checks (Windows x64)",
+          "result": "success",
+          "reusedJob": 163712731962,
+          "rootTests": {
+            "tests": 3566,
+            "pass": 3463,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 103,
+            "todo": 0
+          }
+        },
+        {
+          "id": 163735296410,
+          "name": "Runtime smoke",
+          "result": "success",
+          "reusedJob": 163712731899
+        }
+      ]
+    },
+    "installation": {
+      "id": 52870994505,
+      "source": "5e4ddc509dd56c79dc7ddbe1a543d84b9581c21a",
+      "url": "https://github.com/taowang1993/tockteam/actions/runs/52870994505",
+      "attempt": 1,
+      "conclusion": "success",
+      "jobs": [
+        [
+          163676129515,
+          "macOS arm64 installed TockLauncher evidence",
+          "success"
+        ],
+        [
+          163676129967,
+          "Linux x64 installed deb and AppImage TockLauncher evidence",
+          "success"
+        ],
+        [
+          163676130013,
+          "Windows x64 installed portable archive (tar.gz) TockLauncher evidence",
+          "success"
+        ]
+      ],
+      "verifiedAt": "0b1d2cd5f2559c6c0ef3d0b024cbca0ba4b6ff39",
+      "records": {
+        "macOS": 12,
+        "Windows": 7,
+        "Linux": 8
+      }
+    }
+  },
+  "intelMacRetry": {
+    "initialFailedJob": 163712731877,
+    "initialFailures": [
+      {
+        "test": "an exact explicit source namespace remains an intra-extension launch without another-install lookup or permission",
+        "error": "Command teardown could not be completed"
+      },
+      {
+        "test": "false, rejected and cancelled asynchronous submissions preserve the last accepted choices",
+        "error": "spawnSync /usr/bin/tar ETIMEDOUT"
+      }
+    ],
+    "focusedPassesPerCase": 10,
+    "twoFileSuite": {
+      "tests": 52,
+      "pass": 52,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "isolatedErrorsReproducedWithSimulatedTimeouts": 2,
+    "normalTimingChecksPassedAfterSimulation": 2,
+    "timeoutsChangedInProduct": false
+  },
+  "localMac": {
+    "root": {
+      "tests": 8075,
+      "pass": 8022,
+      "fail": 0,
+      "skipped": 53,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "typecheck": true,
+    "build": true,
+    "supplementalMacPassesAmongSkips": 42,
+    "linuxPassesAmongSkips": 8,
+    "notRun": [
+      "a signal during successful consumer finalization cannot publish acceptance",
+      "configured artifact: TTS runs the upstream https.get + afplay flow in private temp and cleans up",
+      "configured unchanged component translates interactive input and revokes owner"
+    ],
+    "linearOffline": 72,
+    "installationContract": 77,
+    "registration": 10
+  },
+  "coverage": {
+    "baseline": "dcbe23f5da1769af112eb5f614721ed7b3c98ce3",
+    "clauses": 131,
+    "referenceFiles": 798,
+    "changedFiles": 42,
+    "sourceLines": {
+      "same": 416,
+      "changed": 4,
+      "moved": 90
+    },
+    "reviewedLines": {
+      "e470": {
+        "file": "scripts/trusted-raycast-process.mjs",
+        "line": 236
+      },
+      "e415": {
+        "file": "src/user-raycast-contract.ts",
+        "line": 76
+      },
+      "e473": {
+        "file": "src/user-raycast-manager.ts",
+        "line": 347
+      },
+      "e480": {
+        "file": "src/user-raycast-manager.ts",
+        "line": 988
+      }
+    },
+    "namedTests": 250,
+    "inFullSuite": 237,
+    "inSeparateTests": 13,
+    "sdkFiles": 1085,
+    "sdkTrees": 10
+  },
+  "macBuild": {
+    "archiveSha256": "736f4915bb005999c24889e66dbee74aff7eabca9983c49ea1088c1fefa5e86a",
+    "comparedTo": "f1877d487280d91978bdcf1d5a7b95c2bf2f0b60",
+    "matchingOutputs": 208,
+    "signing": "ad hoc",
+    "assets": 66,
+    "noticesVerified": true,
+    "staged": {
+      "roots": 3,
+      "checkpoints": 43,
+      "focused": 0,
+      "quitConfirmations": 5,
+      "finderRequests": 0
+    }
+  },
+  "installed": {
+    "disposableCopies": 5,
+    "sessions": 7,
+    "focusChecks": 27,
+    "focused": 0,
+    "interactionErrors": 0,
+    "shutdownIncompleteResourceMessages": 7,
+    "kaomojiAfterRestart": {
+      "visibleText": "Set Up Kaomoji Search",
+      "accessibleName": "Set Up Kaomoji Search",
+      "enabled": true,
+      "afterRestart": true
+    },
+    "reviewedFiles": 142,
+    "reviewedPackages": 9,
+    "matchedRefusalsInGuardAndColorChecks": 12,
+    "matchedCommands": 15,
+    "checks": [
+      {
+        "id": "C01",
+        "command": "can-i-use/index",
+        "archiveSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+        "status": "matched"
+      },
+      {
+        "id": "C02",
+        "command": "google-translate/translate",
+        "archiveSha256": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+        "status": "matched"
+      },
+      {
+        "id": "C03",
+        "command": "kaomoji-search/index",
+        "archiveSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+        "status": "matched"
+      },
+      {
+        "id": "C04",
+        "command": "google-chrome/search-tab",
+        "archiveSha256": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+        "status": "matched"
+      },
+      {
+        "id": "C05",
+        "command": "google-translate/translate",
+        "archiveSha256": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+        "status": "matched"
+      },
+      {
+        "id": "C06",
+        "command": "kill-process/index",
+        "archiveSha256": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+        "status": "matched"
+      },
+      {
+        "id": "C07",
+        "command": "visual-studio-code-recent-projects/index",
+        "archiveSha256": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+        "status": "matched"
+      },
+      {
+        "id": "C08",
+        "command": "brew/services-menu",
+        "archiveSha256": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+        "status": "matched"
+      },
+      {
+        "id": "C09",
+        "command": "color-picker/pick-color",
+        "archiveSha256": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+        "status": "matched"
+      },
+      {
+        "id": "C10",
+        "command": "google-chrome/new-window",
+        "archiveSha256": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+        "status": "matched"
+      },
+      {
+        "id": "C11",
+        "command": "google-translate/instant-translate-copy",
+        "archiveSha256": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+        "status": "matched"
+      },
+      {
+        "id": "C12",
+        "command": "notion/search-page",
+        "archiveSha256": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+        "status": "matched"
+      },
+      {
+        "id": "C13",
+        "command": "slack/search",
+        "archiveSha256": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+        "status": "matched"
+      },
+      {
+        "id": "C14",
+        "command": "spotify-player/nowPlayingMenuBar",
+        "archiveSha256": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+        "status": "matched"
+      },
+      {
+        "id": "C15",
+        "command": "color-picker/menu-bar",
+        "archiveSha256": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+        "status": "matched"
+      }
+    ],
+    "cleanupVerified": true
+  },
+  "screenshots": {
+    "pixels": [
+      3024,
+      1898
+    ],
+    "baseline": "ee361306d6fb67a7ff63b448108c0460c717a406",
+    "count": 23,
+    "byteIdentical": 15,
+    "maximumChannelDifferenceOutOf255": {
+      "can-i-use-details.png": 1,
+      "can-i-use-warm.png": 1,
+      "kaomoji-disabled.png": 1,
+      "kaomoji-search-warm.png": 1,
+      "packaged-bundled-can-i-use.png": 1,
+      "packaged-bundled-google-translate.png": 1,
+      "packaged-bundled-kaomoji.png": 1,
+      "reviewed-google-translate.png": 1
+    },
+    "sha256": {
+      "action-google-chrome.png": "4358549edd2cfa53c09e3fb748ac0629a9b5f5efb95329d4ce30f3920a4e6e08",
+      "action-google-translate.png": "94fc27582b8f4fe56922457915e4d6537dbc5db7d585f18355bfe938c9b45a83",
+      "action-kill-process.png": "349269a3b1703be25e31961be4442a143d468a7c6bc7a2f4167eef4222e03d79",
+      "action-visual-studio-code-recent-projects.png": "31dea216db2fc5e03702e3e97e0c8339b33d53bea5b0952a32264fc9f65e59e5",
+      "can-i-use-details.png": "73e01834ac08a3f91c8b10ee0dae4059d2e31f55b5cb08470b18b509581ceb4f",
+      "can-i-use-restart.png": "c9ea3e0fa10bcf41cf7e5bcea9a559bc608642cc29655d81cea594ff0e1170de",
+      "can-i-use-warm.png": "31ef4e08b8812a0d807202be2d97f5a260e3de218eff4efc9e43346b7d129861",
+      "google-translate-cold.png": "5c6fc38f7aef811adca112ad8ae5d1cde7455934808fc7dc521bb78972e92a81",
+      "google-translate-restart.png": "6e8317aa4b5bcca5bb927a55297d75076b9bfc2454317e6e6386196d90b024c3",
+      "google-translate-warm.png": "886788f351dd0e6fa43ec6d5f9061f696f46f96bce9e3390ed8682ef5dddf069",
+      "kaomoji-disabled.png": "29caf08e49478cf1ad77075738b97bb9755f843daaecf0e293987c50dedb6868",
+      "kaomoji-search-cold.png": "577041823ffdb34e7e2ccad168821d061eb79f832f5030a55837a79f4ee3e570",
+      "kaomoji-search-warm.png": "577041823ffdb34e7e2ccad168821d061eb79f832f5030a55837a79f4ee3e570",
+      "opening.png": "327fec3b5e2f1761189f43698f2875fdcf86022e0021cb8019b85c16c31bba58",
+      "packaged-bundled-can-i-use.png": "79325800adfd6fdea0c61ea04db9214ff2de36dcf7a462190b47ed183bd3c8e0",
+      "packaged-bundled-google-translate.png": "1f0ab293b790fa6adcf312f9201045f71b84f1fe4070677a57be570c39022511",
+      "packaged-bundled-kaomoji.png": "82bde93875357d91057becf30c367a86526a72e51a8ac76f519d0aae4211650c",
+      "reopened.png": "65565bd16faa71f4b22e8cdcd5c9372c36d45c5967bf9983d5a14f70c60e07b4",
+      "reviewed-google-chrome.png": "2f6c959efa7d5c27453bfb83fa4a56a93c1754bacbceb66a363385b6a0fec344",
+      "reviewed-google-translate.png": "1a90504418ed637e40ad3e7a6ca794973713e2154d2533f1f314228fccb26253",
+      "reviewed-kill-process.png": "1487729df1aecc9fc6282517c7db0c42a75aec54d13cf029b4a455eaf989e611",
+      "reviewed-visual-studio-code-recent-projects.png": "a2f5f1d0d4b2e1612eda94cbe20b18c4ee9052f1cca69a5d70b03c799ebb7b8b",
+      "startup-dark.png": "ca2b8a0277eb5f2be9e8af9e0869f91972510d114ccaa5ceb8ddf5a19a09a991"
+    }
+  },
+  "linear": {
+    "newLiveSessions": 0,
+    "previousEvidence": "../2026-12-31-launcher-linear-actions/checks.json",
+    "signedDesktopSearchIssues": "f1877d487280d91978bdcf1d5a7b95c2bf2f0b60",
+    "fiveActions": "85f2e1c4a183fd5b4770f98f12755c5e17816d80",
+    "markAsRead": "e054a3165881fecbc57f1d6ec6db84bddfba32be",
+    "nativeDesktopActionsVerified": false,
+    "bulkMarkAsReadVerified": false,
+    "repeatReadsDeniedAcrossSixGrants": 6,
+    "warningsAcrossSixGrants": 0
+  },
+  "gates": {
+    "128": "verified",
+    "129": "verified",
+    "130": "withheld",
+    "tagCreated": false,
+    "published": false
+  },
+  "historical": {
+    "earlierEvidence": {
+      "fileReferences": 725,
+      "git": 428,
+      "private": 297,
+      "distinctDigests": 678,
+      "rowsWithDirectLinks": 126
+    },
+    "icons": {
+      "source": "96e94ac6053cb16a892503d52c556d37bfddc7b8",
+      "receipt": "../2026-12-27-launcher-remediation/icons.json",
+      "sha256": "8c41776394981dbcd51a632a930d3fefa70f09b44873d81e3a36a126e1231c2c",
+      "matchingComponents": {
+        "user-raycast/menu-native.node": "49065ab3d09a9e8fbd3bbca71a94fa1a1f2c43204c50e82127453d3a28e65cad",
+        "user-raycast/applications-helper": "1da1f345f1d9ceef521e53ef66312384c73c6ba7e012cb32025e7d0be3b2c763",
+        "user-raycast-alert-preload.cjs": "e57b77e38b9afe0561c7c3f4b8fa936a1e906b14416e372c24a03c5dceb9cbd0"
+      },
+      "earlierMenuTracking": [
+        true,
+        false
+      ],
+      "earlierConfirmationViewport": [
+        520,
+        420,
+        2
+      ],
+      "newForegroundRun": false
+    }
+  },
+  "supplementalDesktop": {
+    "shippedCode": false,
+    "source": "0b1d2cd5f2559c6c0ef3d0b024cbca0ba4b6ff39",
+    "syntheticCommands": true,
+    "liveAccount": false,
+    "matchedApplicationArchive": true,
+    "matchingBuildOutputs": 208,
+    "formAndArgumentChecks": [
+      {
+        "command": "create-issue",
+        "sampleWrites": 1,
+        "result": "Issue Created",
+        "cancelRetained": true
+      },
+      {
+        "command": "create-project",
+        "sampleWrites": 1,
+        "result": "Project Created",
+        "cancelRetained": true
+      },
+      {
+        "command": "create-issue-for-myself",
+        "sampleWrites": 1,
+        "result": "Issue Created",
+        "requiredFieldChecked": true
+      },
+      {
+        "command": "quick-add-comment-to-issue",
+        "sampleWrites": 1,
+        "result": "Comment Added",
+        "requiredFieldChecked": true
+      }
+    ],
+    "fullRunPassed": false,
+    "menuResult": "unconfirmed",
+    "retryReachedDesktop": false,
+    "ownedCopiesRemoved": 2
+  },
+  "linearMenuFindings": {
+    "sampleDataOnly": true,
+    "network": "Worker could receive a local callback. All outgoing connections were blocked.",
+    "window": "Desktop menu controller with a simulated native presenter",
+    "package": "64f9524e6fac46e0ec393b961a6c6a8e48e572be32ac8919c89128972c1625b5",
+    "confirmedSignOut": {
+      "signIns": 2,
+      "cleanupPairs": 2
+    },
+    "uncertainSignOut": {
+      "signIns": 2,
+      "cleanupPairs": 1,
+      "shutdownWarnings": 1,
+      "offeredSecondSignIn": true
+    },
+    "interruptedBatch": {
+      "successfulBeforeStop": 2,
+      "initialCount": "9+",
+      "refreshedCount": "7+",
+      "menuWarning": false
+    },
+    "failedRefresh": {
+      "staleCountDisplayed": true,
+      "menuWarning": false
+    }
+  },
+  "candidate": {
+    "source": "0b1d2cd5f2559c6c0ef3d0b024cbca0ba4b6ff39",
+    "separatePatch": true,
+    "patchSha256": "7975b22760daee5f3f01363ebc22da8079bbbe7d92f29b003af1712dcfcd630e",
+    "changedSourceFiles": [
+      "src/user-raycast-oauth-client.ts",
+      "tests/user-raycast-linear-signout.test.ts",
+      "scripts/linear-commands.mjs",
+      "scripts/prepare-linear-search.mjs",
+      "src/user-raycast-linear-package.ts",
+      "tests/user-raycast-linear-commands.test.ts",
+      ".agents/references/tocklauncher.md"
+    ],
+    "packageChecks": {
+      "approved": "64f9524e6fac46e0ec393b961a6c6a8e48e572be32ac8919c89128972c1625b5",
+      "proposed": "5028b2bdb31a61c0ffbc0f7db36874a3c6ab64631947b1d574eb920a2483d415",
+      "files": 302,
+      "changed": [
+        "create-issue-for-myself.js",
+        "create-issue.js",
+        "create-project.js",
+        "package.json",
+        "quick-add-comment-to-issue.js",
+        "unread-notifications.js"
+      ],
+      "readOnlyIdentical": 9,
+      "bound": 28,
+      "wrong": 56,
+      "oldReopened": true,
+      "matchingApprovalOnly": true,
+      "explicitEnablement": true,
+      "corruptRejected": 2,
+      "recovered": true,
+      "recoveryDisabledUntilEnabled": true,
+      "noCommandsStarted": true
+    },
+    "typecheck": true,
+    "localTests": {
+      "tests": 8077,
+      "pass": 8024,
+      "fail": 0,
+      "skipped": 53,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "sameNamedSkips": true,
+    "additionalRuns": {
+      "overlapWithFullSuite": true,
+      "linear": {
+        "tests": 74,
+        "pass": 74,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "other": {
+        "tests": 496,
+        "pass": 496,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "totalTestFiles": 55
+    },
+    "menuModel": {
+      "network": "Blocked outgoing connections. Local test callback only.",
+      "simulatedProvider": true,
+      "new": "5028b2bdb31a61c0ffbc0f7db36874a3c6ab64631947b1d574eb920a2483d415",
+      "prior": "64f9524e6fac46e0ec393b961a6c6a8e48e572be32ac8919c89128972c1625b5",
+      "results": [
+        {
+          "package": "new",
+          "scenario": "capped-and-interrupted",
+          "passed": true,
+          "simulatedChanges": 10,
+          "menuText": "Update incomplete. Refresh before retrying.",
+          "staleClicksIgnored": true,
+          "repeatedReadDenied": true,
+          "workerExited": true
+        },
+        {
+          "package": "new",
+          "scenario": "quit-while-signed-in",
+          "passed": true,
+          "simulatedChanges": 0,
+          "repeatedReadDenied": true,
+          "workerExited": true
+        },
+        {
+          "package": "new",
+          "scenario": "refresh-error",
+          "passed": true,
+          "simulatedChanges": 0,
+          "menuText": "Refresh failed. Try again.",
+          "staleClicksIgnored": true,
+          "repeatedReadDenied": true,
+          "workerExited": true
+        },
+        {
+          "package": "new",
+          "scenario": "single-page",
+          "passed": true,
+          "simulatedChanges": 10,
+          "repeatedReadDenied": true,
+          "workerExited": true
+        },
+        {
+          "package": "new",
+          "scenario": "confirmed-exit",
+          "passed": true,
+          "simulatedChanges": 0,
+          "openings": 2,
+          "grants": 2,
+          "cleanupPairs": 2,
+          "shutdownWarnings": 0
+        },
+        {
+          "package": "new",
+          "scenario": "uncertain-exit",
+          "passed": true,
+          "simulatedChanges": 0,
+          "openings": 1,
+          "grants": 1,
+          "cleanupPairs": 1,
+          "shutdownWarnings": 1,
+          "signInOfferedAfterUnconfirmedSignOut": false,
+          "visibleWarning": true
+        },
+        {
+          "package": "prior",
+          "scenario": "confirmed-exit",
+          "passed": true,
+          "simulatedChanges": 0,
+          "openings": 2,
+          "grants": 2,
+          "cleanupPairs": 2,
+          "shutdownWarnings": 0
+        },
+        {
+          "package": "prior",
+          "scenario": "uncertain-exit",
+          "passed": true,
+          "simulatedChanges": 0,
+          "openings": 1,
+          "grants": 1,
+          "cleanupPairs": 1,
+          "shutdownWarnings": 1,
+          "signInOfferedAfterUnconfirmedSignOut": true,
+          "visibleWarning": false
+        },
+        {
+          "package": "new",
+          "scenario": "scope-then-signout-error",
+          "passed": true,
+          "simulatedChanges": 0,
+          "openings": 1,
+          "grants": 1,
+          "cleanupPairs": 1,
+          "shutdownWarnings": 1,
+          "signInOfferedAfterUnconfirmedSignOut": false,
+          "visibleWarning": true
+        },
+        {
+          "package": "new",
+          "scenario": "failed-first-load",
+          "passed": true,
+          "simulatedChanges": 0,
+          "menuText": "Could not load the inbox. Sign in to try again.",
+          "repeatedReadDenied": true,
+          "workerExited": true
+        },
+        {
+          "package": "new",
+          "scenario": "failed-read-after-mark",
+          "passed": true,
+          "simulatedChanges": 1,
+          "menuText": "Marked as read. Refresh to see the latest count.",
+          "staleClicksIgnored": true,
+          "repeatedReadDenied": true,
+          "workerExited": true
+        },
+        {
+          "package": "new",
+          "scenario": "lost-bulk-response",
+          "passed": true,
+          "simulatedChanges": 4,
+          "menuText": "Update incomplete. Refresh before retrying.",
+          "staleClicksIgnored": true,
+          "repeatedReadDenied": true,
+          "workerExited": true
+        },
+        {
+          "package": "new",
+          "scenario": "lost-mark-response",
+          "passed": true,
+          "simulatedChanges": 1,
+          "menuText": "Update incomplete. Refresh before retrying.",
+          "staleClicksIgnored": true,
+          "repeatedReadDenied": true,
+          "workerExited": true
+        },
+        {
+          "package": "new",
+          "scenario": "quit-from-stale-menu",
+          "passed": true,
+          "simulatedChanges": 0,
+          "menuText": "Refresh failed. Try again.",
+          "staleClicksIgnored": true,
+          "repeatedReadDenied": true,
+          "workerExited": true
+        },
+        {
+          "package": "new",
+          "scenario": "signout-from-stale-menu",
+          "passed": true,
+          "simulatedChanges": 0,
+          "menuText": "Refresh failed. Try again.",
+          "staleClicksIgnored": true,
+          "repeatedReadDenied": true,
+          "workerExited": true
+        }
+      ]
+    },
+    "build": {
+      "outputs": 208,
+      "changed": {
+        "main.js": {
+          "diffLines": 15,
+          "diffSha256": "2ffa0a4345355ae29e630e59415d5eaa4cfc277ab59f8457078bae916fd89bae"
+        },
+        "main.js.map": {
+          "sourceChanges": [
+            "../src/user-raycast-linear-package.ts"
+          ],
+          "sources": 1076
+        },
+        "trusted-raycast-can-i-use/build.json": {
+          "changedFields": [
+            "childSha256",
+            "metadataSha256"
+          ]
+        },
+        "trusted-raycast-can-i-use/child.mjs": {
+          "diffLines": 10,
+          "diffSha256": "b31128db47de54be098b93a61bab040f0c75dd0647274a1a7326ddc9cac8fabc"
+        },
+        "trusted-raycast-kaomoji/build.json": {
+          "changedFields": [
+            "childSha256",
+            "metadataSha256"
+          ]
+        },
+        "trusted-raycast-kaomoji/child.mjs": {
+          "diffLines": 10,
+          "diffSha256": "b31128db47de54be098b93a61bab040f0c75dd0647274a1a7326ddc9cac8fabc"
+        },
+        "trusted-raycast/build.json": {
+          "changedFields": [
+            "childSha256",
+            "metadataSha256"
+          ]
+        },
+        "trusted-raycast/child.mjs": {
+          "diffLines": 10,
+          "diffSha256": "b31128db47de54be098b93a61bab040f0c75dd0647274a1a7326ddc9cac8fabc"
+        },
+        "user-raycast/api.mjs": {
+          "diffLines": 10,
+          "diffSha256": "b31128db47de54be098b93a61bab040f0c75dd0647274a1a7326ddc9cac8fabc"
+        }
+      },
+      "matchedRebuilds": true,
+      "extensionBundlesAcceptedPerBuild": 3
+    },
+    "hostedCiVerified": false,
+    "installedChecksVerified": false,
+    "releaseApproved": false,
+    "staticMac": {
+      "sourcePlusPatch": true,
+      "signing": "ad hoc",
+      "signatureVerified": true,
+      "appLaunched": false,
+      "installed": false,
+      "packagedDesktopFilesMatched": 150,
+      "changedDesktopFilesInPackage": [
+        "dist/main.js",
+        "dist/user-raycast/api.mjs",
+        "dist/trusted-raycast/child.mjs",
+        "dist/trusted-raycast/build.json",
+        "dist/trusted-raycast-kaomoji/child.mjs",
+        "dist/trusted-raycast-kaomoji/build.json",
+        "dist/trusted-raycast-can-i-use/child.mjs",
+        "dist/trusted-raycast-can-i-use/build.json"
+      ],
+      "assetChecks": 66,
+      "creditsAndArchivesUnchanged": true,
+      "archiveSha256": "32eebfc9cd939c38b3e9054bf67965ab99a9c914feb5973be24f1af05e376c88",
+      "cleanedUp": true
+    }
+  }
+}
