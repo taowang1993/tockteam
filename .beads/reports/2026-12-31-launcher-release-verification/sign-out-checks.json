@@ -1,0 +1,1035 @@
+{
+  "source": "5af17fc0ee397e25e79e517c8687af582a8387da",
+  "version": "0.1.14",
+  "releaseApproved": false,
+  "published": false,
+  "confirmedProductFindings": 0,
+  "mac": {
+    "target": "Disposable installed macOS arm64 Desktop",
+    "signature": "ad hoc, verified locally",
+    "build": {
+      "older": "bd77fd460919900fd7b73b12065d4938acc8ebcd",
+      "candidate": "5af17fc0ee397e25e79e517c8687af582a8387da",
+      "inputs": [
+        "src/user-raycast-contract.ts",
+        "scripts/trusted-raycast-process.mjs"
+      ],
+      "passed": true,
+      "outputs": 208
+    },
+    "assets": 66,
+    "assetVerification": true,
+    "noticesVerified": true,
+    "archiveSha256": "9a84017a4a038b40166e839673c0e181940b9c87c4e753124ddc1cf3f7f2e05d",
+    "readback": {
+      "expected": 150,
+      "count": 150,
+      "changed": [
+        "dist/main.js",
+        "dist/trusted-raycast-can-i-use/build.json",
+        "dist/trusted-raycast-can-i-use/child.mjs",
+        "dist/trusted-raycast-kaomoji/build.json",
+        "dist/trusted-raycast-kaomoji/child.mjs",
+        "dist/trusted-raycast/build.json",
+        "dist/trusted-raycast/child.mjs",
+        "dist/user-raycast/api.mjs"
+      ],
+      "extra": [],
+      "missing": [],
+      "different": []
+    },
+    "linearPackage": {
+      "sha256": "3ad77ad7315113539f5731bd5aac623e25c0dfc61451a14f5a561e810debcfbf",
+      "files": 302
+    }
+  },
+  "linear": {
+    "command": "Unread Notifications",
+    "action": "Mark All as Read",
+    "liveAccountUsed": true,
+    "scope": "read,write",
+    "originalTestIssuesVerified": 2,
+    "remindersSet": 2,
+    "inboxBefore": 0,
+    "inboxAfter": 2,
+    "matchedPairVerified": false,
+    "confirmationPresented": false,
+    "notificationsMarkedRead": 0,
+    "actionVerified": false,
+    "outcome": "Test helper stopped before confirmation. It did not retain notification data identifying which condition failed.",
+    "signOut": {
+      "baselineReadSucceeded": true,
+      "refreshRevocationHTTP": 200,
+      "accessRevocationHTTP": 401,
+      "repeatReadAttempted": false,
+      "lossOfAccessConfirmed": false
+    },
+    "screenshot": {
+      "file": "unread-selected.png",
+      "sha256": "adbacf53aaa29ed9d1a12385ed76a306588a830b19d3426c16dab08e92fe7e01",
+      "pixels": [
+        3024,
+        1898
+      ],
+      "canonicalDark": true,
+      "cssPixels": [
+        1512,
+        949
+      ],
+      "deviceScaleFactor": 2,
+      "skinId": null,
+      "state": "Unread Notifications selected before sign-in",
+      "reviewed": true,
+      "rendererErrors": 0
+    },
+    "cleanup": {
+      "testProcessesGone": true,
+      "installationRemoved": true,
+      "buildAndProfilesRemoved": true
+    }
+  },
+  "local": {
+    "checks": {
+      "contract": {
+        "sha256": "671f9fb203ecc548e9fd9d205f084343810acc9d861cfea95729d20f821ba666",
+        "code": 0,
+        "retired": true,
+        "counts": {
+          "tests": 77,
+          "pass": 77,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      "linear": {
+        "sha256": "7eb14ce85cb21293cff8aea3baa5e1126fd9654fa4f2f8e56b46ebbed4e6e917",
+        "code": 0,
+        "retired": true,
+        "counts": {
+          "tests": 77,
+          "pass": 77,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      "packages": {
+        "sha256": "11c0574301cefc3559f87a5ae577967ced9b4d568aa07629f68f59954644026d",
+        "code": 0,
+        "retired": true
+      },
+      "version": {
+        "sha256": "f101edea40f486647e9da1e1f1450d4bf9d3ce574aa9980f3f6fe84a7ec45d5b",
+        "code": 0,
+        "retired": true
+      },
+      "types": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "code": 0,
+        "retired": true
+      },
+      "coverage": {
+        "sha256": "5d250a51c820651fef1f65c361dfe9069e18ddc63c0ecf9f1a3e880123b9ea4c",
+        "code": 0,
+        "retired": true
+      }
+    },
+    "earlierCoverageAudit": {
+      "clauses": 131,
+      "groups": 37,
+      "namedRecords": 250,
+      "observations": 72,
+      "citations": {
+        "same": 416,
+        "moved": 90,
+        "reviewed": 4
+      }
+    },
+    "offlineSignOut": {
+      "api": "a20c4e19b4b4b5ffc35f04b5bf37cce9eec598ab0f25a96c3b342653bec88402",
+      "results": [
+        {
+          "mode": "delayed",
+          "limit": 3500,
+          "trace": [
+            "baseline",
+            "refresh",
+            "access",
+            "repeat"
+          ],
+          "result": "confirmed",
+          "elapsed": 5487
+        },
+        {
+          "mode": "still-active",
+          "limit": 3500,
+          "trace": [
+            "baseline",
+            "refresh",
+            "access",
+            "repeat"
+          ],
+          "result": "http-401",
+          "elapsed": 5487
+        },
+        {
+          "mode": "stalled",
+          "limit": 3500,
+          "trace": [
+            "baseline",
+            "refresh",
+            "access"
+          ],
+          "result": "timeout",
+          "elapsed": 7002
+        }
+      ],
+      "offline": true,
+      "source": "5af17fc0ee397e25e79e517c8687af582a8387da"
+    },
+    "offlineReminderChecks": {
+      "networkAccess": false,
+      "controllerSha256": "6bb1208be52747899614ca26a0c3460cf66ec3e4a30f65442a0ef95792384c64",
+      "freshPairScenarios": 35,
+      "existingPairScenarios": 42,
+      "expirationCaseReproduced": true,
+      "liveCauseVerified": false,
+      "existingPairCanScheduleReminders": false,
+      "evidence": "Separate private fixtures. Node test runner with network denied. No additional provider access.",
+      "signOutScenarios": 8,
+      "liveAccessRechecked": false,
+      "privateTestCommand": "sandbox-exec -p '(version 1)(allow default)(deny network*)' node --test --test-reporter=tap <fixture>.test.mjs",
+      "privateTests": [
+        "scheduled",
+        "existing",
+        "relay"
+      ],
+      "fixtureDigests": {
+        "existing.mjs": "8c8047a35225bc5ac06eb02fbc270775bb5eeb997e1ed0466635039d8ec5ebf9",
+        "existing.test.mjs": "d2073d247c1cce2d49a7dda9450f123e408795e7456746e6d7019aa690cfd9f6",
+        "scheduled.test.mjs": "2890c81037e990cf4963297590ef50fa5deec9d83a7356e11cd3a331eef63b84",
+        "relay.test.mjs": "74a738cb95f035568b184dad50282970a1b7c10cd9e215d32692819cbe6879ea"
+      },
+      "reproduction": [
+        {
+          "case": "The helper rejected a delivered reminder with its exact scheduled time still set.",
+          "before": "1 failed out of 25",
+          "after": "25 passed. Expanded to 35."
+        },
+        {
+          "case": "The check can reuse previously scheduled reminders. It verifies both receipts before confirmation and checks for other unread items before each write.",
+          "before": "The helper rejected two existing test reminders.",
+          "after": "42 passed."
+        },
+        {
+          "case": "After an early stop and two different revocation responses, cleanup was missing a repeat read.",
+          "before": "The sample expected one repeat read and received zero.",
+          "after": "Eight offline scenarios passed. The helper tries one repeat read only when authorized and the baseline and response statuses match."
+        }
+      ],
+      "retryRehearsal": {
+        "networkAccess": false,
+        "usedRealAccount": false,
+        "actualReminderScheduleTimesWithSyntheticData": true,
+        "additionalScenarios": 20,
+        "validPairCases": 4,
+        "casesStoppingBeforeWrite": 16,
+        "stopReasonCases": 7,
+        "previousCasesRetested": 50,
+        "runnerSha256": "f64b158e5f7d86d03bd5315184ecaf7067188ab42ff97a5a2e042ccedf47ad10",
+        "helperSha256": "40e125bfe38683638a7653eb9ccbfa8ebc7be1eb66e6f8c18af55bd0d158badb",
+        "requiresFreshAuthorization": true,
+        "newReminders": 0
+      },
+      "queryValidation": {
+        "pinnedSchema": {
+          "owner": "linear/linear",
+          "path": "packages/sdk/src/schema.graphql",
+          "commit": "aacef3137086c3c57fd854227919e997e58f62dc",
+          "blob": "430960cee9dd5bbce0345bd5e974b8dc235d4d76"
+        },
+        "validator": "15.10.2",
+        "schemaSha256": "c9392e267aef8f743afbbcf6113001612f877e436b7917149c9381c61cba481c",
+        "queriesAndMutations": {
+          "lookupDoc": {
+            "hash": "5961fb6dd545295f35524f72c7467d8d39201472d20d59aacc2f6ccc361880af",
+            "errors": []
+          },
+          "readDoc": {
+            "hash": "321cfa90d267e2280ecf15d00857f6adb84eb26456c92c025b41d186a346dc40",
+            "errors": []
+          },
+          "viewerDoc": {
+            "hash": "2bc37c1266cb1ed845971009ea0e370dd1a7d12ae34940fcfa714229e7126d02",
+            "errors": []
+          },
+          "findDoc": {
+            "hash": "e5d0dd93581c79154cfe7c81bdbb26eb9bda76366993114172c16d3e41037950",
+            "errors": []
+          },
+          "identity0": {
+            "hash": "af77d4d534462c99bb8d947d6dd81bdb35135a14eafd5f55b59867b15ff893b2",
+            "errors": []
+          },
+          "identity1": {
+            "hash": "f9fce0fcb4bd0661add8544722bab0c294110cb1873edf62951f51159d0167fc",
+            "errors": []
+          },
+          "inbox": {
+            "hash": "4022de426448765f5e9d12f4589a6741050173ffa283f4476730b4ffb32c04b4",
+            "errors": []
+          },
+          "mark": {
+            "hash": "426eafe8259347f114a50625fff9d10ab37e1a92729fd178d722c52fc05f57ec",
+            "errors": []
+          }
+        }
+      }
+    }
+  },
+  "hosted": {
+    "ci": {
+      "id": 52976531972,
+      "url": "https://github.com/taowang1993/tockteam/actions/runs/52976531972",
+      "number": 97,
+      "attempt": 7,
+      "source": "5af17fc0ee397e25e79e517c8687af582a8387da",
+      "result": "success",
+      "jobs": [
+        {
+          "id": 164191385062,
+          "name": "Core checks (macOS x64)",
+          "result": "success"
+        },
+        {
+          "id": 164191386909,
+          "name": "Runtime smoke",
+          "result": "success"
+        },
+        {
+          "id": 164191388566,
+          "name": "Core checks (Windows x64)",
+          "result": "success"
+        },
+        {
+          "id": 164191451950,
+          "name": "Core checks (Linux x64)",
+          "result": "success"
+        },
+        {
+          "id": 164191453025,
+          "name": "Nix package smoke",
+          "result": "success"
+        },
+        {
+          "id": 164191454567,
+          "name": "Core checks (macOS arm64)",
+          "result": "success"
+        }
+      ],
+      "retry": {
+        "firstJob": 164025064278,
+        "rerunJob": 164191385062,
+        "platform": "macOS x64",
+        "testStepTimeoutMinutes": 60,
+        "reportedFailedSignals": [
+          "SIGTERM",
+          "SIGINT"
+        ],
+        "individualFailureDetailsAvailable": false,
+        "otherJobsRetained": 5,
+        "sourceChanged": false,
+        "localArchitecture": "arm64",
+        "localFullFilePassed": 9,
+        "localRepetitionsPerSignalIncludingFullFile": 10,
+        "localTestFile": "tests/raycast-packaged-interruption.test.ts",
+        "workerTimingExperiment": {
+          "before": {
+            "delayBeforeWorkerSetupMs": 0,
+            "exit": 0,
+            "counts": {
+              "tests": 2,
+              "pass": 2,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0
+            },
+            "durationMs": [
+              696.511041,
+              477.188708
+            ]
+          },
+          "slow": {
+            "delayBeforeWorkerSetupMs": 8500,
+            "exit": 1,
+            "counts": {
+              "tests": 2,
+              "pass": 0,
+              "fail": 2,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0
+            },
+            "durationMs": [
+              9266.393333,
+              9273.08875
+            ]
+          },
+          "restored": {
+            "delayBeforeWorkerSetupMs": 0,
+            "exit": 0,
+            "counts": {
+              "tests": 2,
+              "pass": 2,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0
+            },
+            "durationMs": [
+              483.796916,
+              489.473375
+            ]
+          }
+        },
+        "runnerCauseProven": false,
+        "jobOrTestLimitsChanged": false,
+        "secondJob": 164061241650,
+        "secondError": "spawnSync /usr/bin/tar ETIMEDOUT at user-raycast-manager.ts:340",
+        "secondTestFile": "tests/user-raycast-cross-command.test.ts",
+        "secondFailureTitle": "wrong-namespace is rejected without requesting cross-extension consent",
+        "otherBatchOnSecondJob": {
+          "pass": 7816,
+          "fail": 0
+        },
+        "archiveExperiment": {
+          "source": "5af17fc0ee397e25e79e517c8687af582a8387da",
+          "test": "tests/user-raycast-cross-command.test.ts",
+          "asset": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+          "timings": {
+            "normal": {
+              "counts": {
+                "tests": 1,
+                "pass": 1,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0,
+                "todo": 0
+              },
+              "cleanup": true,
+              "limit": 15000,
+              "input": 8902656,
+              "result": "success",
+              "durationMs": 63.061833000000036
+            },
+            "blocked": {
+              "counts": {
+                "tests": 1,
+                "pass": 0,
+                "fail": 1,
+                "cancelled": 0,
+                "skipped": 0,
+                "todo": 0
+              },
+              "cleanup": true,
+              "limit": 15000,
+              "input": 8902656,
+              "result": "ETIMEDOUT",
+              "durationMs": 15002.423834000001
+            },
+            "restored": {
+              "counts": {
+                "tests": 1,
+                "pass": 1,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0,
+                "todo": 0
+              },
+              "cleanup": true,
+              "limit": 15000,
+              "input": 8902656,
+              "result": "success",
+              "durationMs": 63.78341700000004
+            }
+          },
+          "surrogate": "/bin/sleep 19",
+          "stalledTestOnly": true,
+          "sourceChanged": false
+        },
+        "crossCommandChecks": [
+          {
+            "tests": 23,
+            "caseMs": 359.797334
+          },
+          {
+            "tests": 1,
+            "caseMs": 437.690083
+          },
+          {
+            "tests": 1,
+            "caseMs": 453.199625
+          },
+          {
+            "tests": 1,
+            "caseMs": 436.414333
+          },
+          {
+            "tests": 1,
+            "caseMs": 451.287333
+          },
+          {
+            "tests": 1,
+            "caseMs": 431.491
+          },
+          {
+            "tests": 1,
+            "caseMs": 444.393708
+          },
+          {
+            "tests": 1,
+            "caseMs": 434.139458
+          },
+          {
+            "tests": 1,
+            "caseMs": 438.110916
+          },
+          {
+            "tests": 1,
+            "caseMs": 435.356625
+          }
+        ],
+        "thirdJob": 164090081835,
+        "thirdError": "spawnSync /usr/bin/tar ETIMEDOUT at user-raycast-manager.ts:340",
+        "thirdCase": "tests/user-raycast-cross-command.test.ts:173",
+        "thirdLargeBatchPassed": 7816,
+        "localExtractionStudy": {
+          "normal": {
+            "fileCount": 697,
+            "bytes": 8260214,
+            "launches": 221,
+            "cases": 110,
+            "medianMs": 64.39,
+            "p95Ms": 68.42,
+            "maxMs": 79.01
+          },
+          "subset": {
+            "fileCount": 55,
+            "bytes": 1793153,
+            "launches": 221,
+            "cases": 110,
+            "medianMs": 11.42,
+            "p95Ms": 11.96,
+            "maxMs": 17.95
+          },
+          "sourceChanged": false,
+          "adopted": false,
+          "testedFiles": [
+            "tests/user-raycast-cross-command.test.ts",
+            "tests/user-raycast-command-owner-runtime.test.ts",
+            "tests/user-raycast-form-persistence.test.ts",
+            "tests/user-raycast-menu-idle-main.test.ts",
+            "tests/user-raycast-action-panel-runtime.test.ts",
+            "tests/user-raycast-alert-runtime.test.ts",
+            "tests/user-raycast-date-controls-runtime.test.ts"
+          ],
+          "dependencyResolution": {
+            "normal": {
+              "react": "local",
+              "react-reconciler": "local",
+              "scheduler": "local",
+              "axios": "local",
+              "undici": "local"
+            },
+            "subset": {
+              "react": "local",
+              "react-reconciler": "local",
+              "scheduler": "local",
+              "axios": "unavailable",
+              "undici": "unavailable"
+            }
+          },
+          "comparisons": "Both modes used the same verified archive and kept the 15 second limit. The subset experiment requested only react, react-reconciler and scheduler. Local timings exclude all other startup steps."
+        },
+        "fourthJob": 164115278220,
+        "fourthError": "Owned command observation timed out",
+        "fourthTestFile": "tests/user-raycast-command-owner-runtime.test.ts",
+        "localSwitchChecks": [
+          {
+            "tests": 21,
+            "caseMs": 2747.113542
+          },
+          {
+            "tests": 1,
+            "caseMs": 2836.842875
+          },
+          {
+            "tests": 1,
+            "caseMs": 2825.569458
+          },
+          {
+            "tests": 1,
+            "caseMs": 2845.273209
+          },
+          {
+            "tests": 1,
+            "caseMs": 2831.02025
+          },
+          {
+            "tests": 1,
+            "caseMs": 2829.483209
+          },
+          {
+            "tests": 1,
+            "caseMs": 2813.445
+          },
+          {
+            "tests": 1,
+            "caseMs": 2852.546917
+          },
+          {
+            "tests": 1,
+            "caseMs": 2820.034708
+          },
+          {
+            "tests": 1,
+            "caseMs": 2828.791709
+          }
+        ],
+        "hostedSampleByIntelJob": {
+          "164025064278": {
+            "records-SIGTERM": {
+              "result": "failed",
+              "ms": 12023.679267
+            },
+            "records-SIGINT": {
+              "result": "failed",
+              "ms": 10111.231918
+            },
+            "is-rejected": {
+              "result": "passed",
+              "ms": 4356.813352
+            },
+            "deadline-aborts": {
+              "result": "passed",
+              "ms": 14244.41198
+            },
+            "command-switches": {
+              "result": "passed",
+              "ms": 18180.395494
+            }
+          },
+          "164061241650": {
+            "records-SIGTERM": {
+              "result": "passed",
+              "ms": 1707.668298
+            },
+            "records-SIGINT": {
+              "result": "passed",
+              "ms": 1518.259895
+            },
+            "is-rejected": {
+              "result": "failed",
+              "ms": 20228.632898
+            },
+            "deadline-aborts": {
+              "result": "passed",
+              "ms": 12972.671073
+            },
+            "command-switches": {
+              "result": "passed",
+              "ms": 12117.889271
+            }
+          },
+          "164090081835": {
+            "records-SIGTERM": {
+              "result": "passed",
+              "ms": 1155.178066
+            },
+            "records-SIGINT": {
+              "result": "passed",
+              "ms": 1091.864834
+            },
+            "is-rejected": {
+              "result": "passed",
+              "ms": 1655.275396
+            },
+            "deadline-aborts": {
+              "result": "failed",
+              "ms": 27655.622957
+            },
+            "command-switches": {
+              "result": "passed",
+              "ms": 8405.367741
+            }
+          },
+          "164115278220": {
+            "records-SIGTERM": {
+              "result": "passed",
+              "ms": 1813.767399
+            },
+            "records-SIGINT": {
+              "result": "passed",
+              "ms": 1916.300645
+            },
+            "is-rejected": {
+              "result": "passed",
+              "ms": 1452.154626
+            },
+            "deadline-aborts": {
+              "result": "passed",
+              "ms": 12263.760717
+            },
+            "command-switches": {
+              "result": "failed",
+              "ms": 21225.041989
+            }
+          }
+        },
+        "localSwitchDelay": {
+          "source": "5af17fc0ee397e25e79e517c8687af582a8387da",
+          "test": "tests/user-raycast-command-owner-runtime.test.ts",
+          "observedFailure": "Owned command observation timed out",
+          "asset": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+          "timings": {
+            "normal": {
+              "counts": {
+                "tests": 1,
+                "pass": 1,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0,
+                "todo": 0
+              },
+              "cleanup": true,
+              "count": 11,
+              "limit": 15000,
+              "input": 8902656,
+              "result": "success",
+              "durationMs": 64.38650000000007
+            },
+            "blocked": {
+              "counts": {
+                "tests": 1,
+                "pass": 0,
+                "fail": 1,
+                "cancelled": 0,
+                "skipped": 0,
+                "todo": 0
+              },
+              "cleanup": true,
+              "count": 3,
+              "limit": 15000,
+              "input": 8902656,
+              "result": "ETIMEDOUT",
+              "durationMs": 15001.050292
+            },
+            "restored": {
+              "counts": {
+                "tests": 1,
+                "pass": 1,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0,
+                "todo": 0
+              },
+              "cleanup": true,
+              "count": 11,
+              "limit": 15000,
+              "input": 8902656,
+              "result": "success",
+              "durationMs": 64.56795799999963
+            }
+          },
+          "surrogate": "/bin/sleep 19",
+          "stalledTestOnly": true,
+          "sourceChanged": false
+        },
+        "fifthJob": 164139636004,
+        "fifthError": "Owned child census timed out in the SIGHUP case",
+        "fifthIsolatedPassed": 123,
+        "fifthLargeBatch": {
+          "passCount": 7815,
+          "failCount": 1
+        },
+        "fifthSamples": {
+          "records-SIGHUP": {
+            "result": "failed",
+            "ms": 7374.598933
+          },
+          "records-SIGTERM": {
+            "result": "passed",
+            "ms": 2389.596402
+          },
+          "records-SIGINT": {
+            "result": "passed",
+            "ms": 2918.005686
+          },
+          "is-rejected": {
+            "result": "passed",
+            "ms": 1550.993851
+          },
+          "deadline-aborts": {
+            "result": "passed",
+            "ms": 14334.745502
+          },
+          "command-switches": {
+            "result": "passed",
+            "ms": 10587.4769
+          }
+        },
+        "localThreeSignalChecks": {
+          "source": "5af17fc0ee397e25e79e517c8687af582a8387da",
+          "passCount": 36,
+          "signalCases": 30,
+          "timing": [
+            [
+              729.325375,
+              491.579375,
+              484.933417
+            ],
+            [
+              485.166958,
+              490.767625,
+              502.532875
+            ],
+            [
+              718.180708,
+              512.584708,
+              503.155833
+            ],
+            [
+              479.631875,
+              490.166917,
+              495.86325
+            ],
+            [
+              716.24725,
+              495.924833,
+              498.510583
+            ],
+            [
+              481.930458,
+              493.78025,
+              498.869334
+            ],
+            [
+              714.872959,
+              499.818833,
+              496.691208
+            ],
+            [
+              479.61325,
+              500.54975,
+              501.281917
+            ],
+            [
+              721.433334,
+              498.897333,
+              493.589208
+            ],
+            [
+              485.664458,
+              502.1285,
+              496.155541
+            ]
+          ],
+          "architecture": "arm64"
+        },
+        "temporaryScheduleTest": {
+          "source": "5af17fc0ee397e25e79e517c8687af582a8387da",
+          "patch": "2ed8c9c5bb5d1ea616c6a45b9e7fcb1ebc32a768662d12c1d5001303041a3514",
+          "applied": false,
+          "checks": {
+            "red": {
+              "tests": 1,
+              "pass": 0,
+              "fail": 1,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0
+            },
+            "green": {
+              "tests": 1,
+              "pass": 1,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0
+            }
+          },
+          "schedules": {
+            "darwin-x64": [
+              [
+                [
+                  1,
+                  10
+                ],
+                [
+                  2,
+                  1086
+                ]
+              ],
+              [
+                [
+                  1,
+                  11
+                ],
+                [
+                  2,
+                  1085
+                ]
+              ]
+            ],
+            "darwin-arm64": [
+              [
+                [
+                  1,
+                  11
+                ],
+                [
+                  3,
+                  1088
+                ]
+              ],
+              [
+                [
+                  1,
+                  11
+                ],
+                [
+                  3,
+                  1088
+                ]
+              ]
+            ],
+            "linux-x64": [
+              [
+                [
+                  4,
+                  1078
+                ]
+              ],
+              [
+                [
+                  4,
+                  1078
+                ]
+              ]
+            ],
+            "win32-x64": [
+              [
+                [
+                  4,
+                  509
+                ]
+              ],
+              [
+                [
+                  4,
+                  509
+                ]
+              ]
+            ]
+          },
+          "hosted": false
+        },
+        "sixthJob": 164169895697,
+        "sixthLastStep": "Set up Node.js",
+        "sixthHostedRunnerLostContact": true,
+        "sixthTestsStarted": false
+      }
+    },
+    "installed": {
+      "id": 52976557672,
+      "url": "https://github.com/taowang1993/tockteam/actions/runs/52976557672",
+      "number": 35,
+      "attempt": 1,
+      "source": "5af17fc0ee397e25e79e517c8687af582a8387da",
+      "result": "success",
+      "jobs": [
+        {
+          "id": 164025149491,
+          "name": "macOS arm64 installed TockLauncher evidence",
+          "result": "success"
+        },
+        {
+          "id": 164025149752,
+          "name": "Windows x64 installed portable archive (tar.gz) TockLauncher evidence",
+          "result": "success"
+        },
+        {
+          "id": 164025149940,
+          "name": "Linux x64 installed deb and AppImage TockLauncher evidence",
+          "result": "success"
+        }
+      ]
+    }
+  },
+  "installed": {
+    "recordsCommit": "113339b24fae0746e0070fcce7a72ec8ed26321c",
+    "catalog": "scripts/ueli/installed-evidence-catalog.json",
+    "records": {
+      "macOS": 12,
+      "Windows": 7,
+      "Linux": 8
+    },
+    "verified": 27,
+    "reports": [
+      {
+        "name": "macos",
+        "kind": "macos-arm64",
+        "id": 18336079336,
+        "digest": "3f37ac595d11030e40f4a39e56e0ce4b3acf75854edb9435fb3aead3bbe63fef",
+        "size": 9273,
+        "report": "installed-macos.json",
+        "sha256": "07a1efd0ae6ba50254a297930a46580bcba08dbff63fe20d5859c95db649a549",
+        "requiredRecords": 12,
+        "cleanup": {
+          "processTreesGone": true,
+          "smokeRootRemoved": true,
+          "temporaryInstallRemoved": true
+        }
+      },
+      {
+        "name": "windows",
+        "kind": "windows-x64-report",
+        "id": 18335342683,
+        "digest": "7ecf80550bd932ad011bce899d02584957c55326bc86868680fad671272561e2",
+        "size": 8387,
+        "report": "installed-windows.json",
+        "sha256": "91c6901e06a817148a3f86ac2ca0fc6b5d0a82edea2122017068ac503da8304f",
+        "requiredRecords": 7,
+        "cleanup": {
+          "processTreesGone": true,
+          "smokeRootRemoved": false,
+          "temporaryInstallRemoved": true
+        }
+      },
+      {
+        "name": "linux",
+        "kind": "linux-x64-report",
+        "id": 18335707168,
+        "digest": "12a2b460afce1592c17935d9871290077332d87ce147a26b5748146035d3ff71",
+        "size": 14901,
+        "report": "installed-linux.json",
+        "sha256": "cde1f81a77d8376f625510e3319f85ce5cbf18ba50a9f5445da6259a0b1e703f",
+        "requiredRecords": 8,
+        "cleanup": {
+          "processTreesGone": true,
+          "smokeRootRemoved": false,
+          "temporaryInstallRemoved": true
+        }
+      }
+    ],
+    "linuxPriorRun": 52939658662,
+    "priorLinuxApplicationAndSettingsRestored": true,
+    "windowsControlPanel": "unavailable",
+    "elevationRequested": false,
+    "artifactRetention": "Windows and Linux workflows keep the package files for upload. All temporary installations and test processes were removed."
+  }
+}

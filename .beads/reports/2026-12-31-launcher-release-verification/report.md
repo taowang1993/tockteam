@@ -1,5 +1,45 @@
 # TockLauncher Release Verification
 
+## Installation Checks and Linear Reminders at `5af17fc0`
+
+**All 27 installation checks and all six CI jobs passed. The live Mark All as Read action remains unverified.** The release is on hold. The installation and reminder checks identified no confirmed product defects. The [verification record](sign-out-checks.json) separates installed results, the incomplete live check and offline tests.
+
+[CI #97](https://github.com/taowang1993/tockteam/actions/runs/52976531972) and [installation run #35](https://github.com/taowang1993/tockteam/actions/runs/52976557672) tested version `0.1.14` at `5af17fc0`. The three downloaded reports account for 12 macOS, 7 Windows and 8 Linux checks. Linux recovered the prior Debian package and settings from [the previous run](https://github.com/taowang1993/tockteam/actions/runs/52939658662) after a deliberate failure. Windows used a portable archive. Control Panel was unavailable and the test stopped before requesting elevation. The Mac build used an ad hoc signature for internal testing.
+
+The [first Intel Mac job](https://github.com/taowang1993/tockteam/actions/runs/52976531972/job/164025064278) reached the 60-minute test limit after reporting failures in two shutdown cases. The log ended before the individual failure details. All nine [interruption tests](../../../tests/raycast-packaged-interruption.test.ts) passed locally. The SIGTERM and SIGINT cases each passed ten times including the full-file run. Delaying worker startup by 8.5 seconds in a temporary copy caused both cases to miss their eight-second readiness limit. They passed again without the delay. The precise cause on GitHub remains unknown.
+
+The [second attempt](https://github.com/taowang1993/tockteam/actions/runs/52976531972/job/164061241650) passed the shutdown tests but reported a different failure. The system archive tool timed out during [extension setup](../../../src/user-raycast-manager.ts#L340). It stopped before the [wrong-namespace case](../../../tests/user-raycast-cross-command.test.ts#L131) could evaluate the expected rejection. All 23 cases in that file passed locally. The affected case passed ten times, including the full-file run. A test-only stand-in that stalled for longer than the existing 15-second limit reproduced the timeout and the temporary folder was removed. The original tool completed in under 65 ms before and after that experiment on the local Mac. The GitHub runner’s delay remains unexplained.
+
+The [third attempt](https://github.com/taowang1993/tockteam/actions/runs/52976531972/job/164090081835) hit that same unpacking timeout at a different point. The [unanswered approval case](../../../tests/user-raycast-cross-command.test.ts#L163) had already confirmed the approval deadline. Its next command stalled in setup. The other 7,816 tests that passed in the second attempt’s larger batch passed again.
+
+I measured 221 extractions of the complete archive on the local Apple silicon Mac. They took a median of 64.39 ms each. Extracting only the three packages the renderer needs reduced the median to 11.42 ms over 221 extractions. Both versions passed the same 110 test executions. A separate resolution check showed that this experiment would remove access to `axios` and `undici` from an installed command that relies on the current package layout. The launcher still extracts the complete archive. The measurements cover local unpacking time only.
+
+In the [fourth attempt](https://github.com/taowang1993/tockteam/actions/runs/52976531972/job/164115278220) both archive cases passed. The [repeated-switch test](../../../tests/user-raycast-command-owner-runtime.test.ts#L145) timed out waiting for a command. It passed on the first three attempts and ten times in a separate local run. Stalling extraction on the third local launch reproduced the same observation timeout. Both control runs reached 11 distinct command sessions. The GitHub log does not identify the cause of that timeout.
+
+The [fifth attempt](https://github.com/taowang1993/tockteam/actions/runs/52976531972/job/164139636004) passed all 123 isolated tests. The SIGHUP case then timed out during the [one-second process check](../../../scripts/trusted-raycast-process.mjs#L150). Each of the three shutdown signals passed ten times locally in a separate run. In a disposable copy, I checked a scheduling change that runs this test file alone on Intel Macs. It preserved all 1,096 files, the other platforms and the coverage order. It has not run on GitHub.
+
+GitHub reported that the [sixth runner](https://github.com/taowang1993/tockteam/actions/runs/52976531972/job/164169895697) lost contact with the server during Node.js setup. No tests ran on that machine.
+
+The [seventh attempt](https://github.com/taowang1993/tockteam/actions/runs/52976531972/job/164191385062) passed on the original commit with all test limits unchanged. Only the Intel Mac job ran again.
+
+### Live Result on the Mac
+
+The signed test copy opened **Unread Notifications**. It verified the two existing test issues and found zero unread items. Linear accepted one reminder per issue. **Refresh** then returned two unread items. The test helper could not prove that both were the intended reminders. It stopped before confirmation and the menu showed **Linear Warning**. The test marked **zero** items read and created no new issues. The one retained screenshot shows the command selected before sign-in.
+
+The initial account read succeeded. Linear returned HTTP 200 for refresh-token revocation and HTTP 401 for access-token revocation. Cleanup ran after the check stopped and did not repeat the account read. These responses alone cannot confirm that access ended. The test processes exited and the disposable app, profile and build directory were removed.
+
+### Offline Verification
+
+Two builds of the same source produced 208 matching outputs. All 150 packaged files checked against the build matched, including the Linear sign-out code. The 77 Linear tests and 77 installation and release tests passed, along with type checking, package checks and the version check. With simulated replies, the packaged sign-out code confirmed a delayed denial in about 5.5 seconds. It kept the warning when access remained active and reported a timeout when replies stalled.
+
+The test helper rejected a simulated reminder whose scheduled time remained visible after delivery. The live run retained no notification details that could establish whether the same thing happened there. With network access blocked, 35 tests covered scheduled reminders, 42 covered reusing an existing pair without scheduling more, and eight covered the command and sign-out together. These changes affect the test helper only.
+
+A separate overnight rehearsal used sample data and the two recorded scheduling times. All 20 scenarios passed. Four valid pairs reached the simulated read action, and 16 unsafe cases stopped before any update. In seven rejection cases the helper reported only a category for the mismatch. All eight requests validated against the [pinned Linear schema](https://github.com/linear/linear/blob/aacef3137086c3c57fd854227919e997e58f62dc/packages/sdk/src/schema.graphql). This rehearsal used no live credentials and sent no requests to an account.
+
+### Remaining Verification
+
+A future authorized check can reuse the two existing reminders if they are still the only unread items and the test can verify their issue identities and delivery times. It must confirm the read status of each and check access after sign-out. Release approval remains separate. The compatibility claim stays limited to the reviewed Mac commands.
+
 ## Live Linear Checks at `bd77fd46` and Offline Fix at `978245db`
 
 **Four live actions completed. The bulk update remains unverified.** The [verification record](installed-linear-live.json) separates the live build from the later timing fix. Release remains on hold.
@@ -28,7 +68,7 @@ The offline replay confirmed sign-out in 5.49 seconds with the recorded delays a
 
 The live build passed local ad hoc signature verification and matched 208 build outputs and 150 files read back from the archive. The reviewed **Linear (Views and Actions)** package contained 302 files. I reviewed seven private launcher screenshots for project creation, comment submission and notification command selection. The first session retained only checksums for its six captures. The gallery passed a separate headless Chromium check. All test processes, disposable installations, profiles and build outputs were removed.
 
-### Remaining Release Checks
+### Checks Pending at the Time of the Earlier Run
 
 The live bulk update still requires a clean test inbox, two matching test reminders and a fresh decision to run it. The earlier [CI run](https://github.com/taowang1993/tockteam/actions/runs/52939670882) and [27 installation checks](https://github.com/taowang1993/tockteam/actions/runs/52939658662) cover `6b7c99ed`. Both local installation validators correctly rejected those records after the timing change. The version check passed for `v0.1.14`. New CI and installation checks and release approval remain outstanding. The scope stays limited to the reviewed Mac commands.
 
