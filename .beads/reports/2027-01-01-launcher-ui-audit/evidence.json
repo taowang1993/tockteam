@@ -1,0 +1,4932 @@
+{
+  "version": 1,
+  "source": "5af17fc0ee397e25e79e517c8687af582a8387da",
+  "measuredAt": "113339b24fae0746e0070fcce7a72ec8ed26321c",
+  "product": "TockLauncher",
+  "scope": "Offline browser fixtures",
+  "reference": {
+    "path": ".agents/uiux/tocklauncher/tocklauncher.html",
+    "sha256": "414755a9bf9c2dd0ba0d050942c30ee9caeceba71225cf75910c4c7684318c9c",
+    "capture": "666657eb81c387c78dd83363224f2e0513333841",
+    "tool": "c0046e1ec8f58818b627904f9b11ddafe5a64828"
+  },
+  "browser": "155.0.8059.12",
+  "playwright": "1.66.0-alpha-2026-12-10",
+  "css": "c4c5c7a571feef48d268c1be9ead9a0a886f2600a10b236cca3352e93a2b206d",
+  "viewport": [
+    1512,
+    949
+  ],
+  "scale": 2,
+  "primary": "dark",
+  "secondary": "light",
+  "skin": null,
+  "frames": [
+    {
+      "id": "home",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "ccc6b7b9be574b6872c487cfd26f7c45284fec9e7c0d07a9edce83911f72a2b6",
+      "measured": "ccc6b7b9be574b6872c487cfd26f7c45284fec9e7c0d07a9edce83911f72a2b6"
+    },
+    {
+      "id": "home",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "3c8bf5f05da8246515cc47c6793de853fb3c5db553126a7141f74550304d4773",
+      "measured": "3c8bf5f05da8246515cc47c6793de853fb3c5db553126a7141f74550304d4773"
+    },
+    {
+      "id": "results",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "05e73688bb596ccfc129a2a538bbaee65582cc2f1dc0f5bbe28906db9c7772fc",
+      "measured": "05e73688bb596ccfc129a2a538bbaee65582cc2f1dc0f5bbe28906db9c7772fc"
+    },
+    {
+      "id": "results",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "fc487631b4a76dee65dcb87950c9e3e032dffaa6eb55213a7625d53d7f5dd93a",
+      "measured": "fc487631b4a76dee65dcb87950c9e3e032dffaa6eb55213a7625d53d7f5dd93a"
+    },
+    {
+      "id": "actions",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "428c0d4dd319889b1133f5a47e1560ee387645772ca7db7b321a4f03fce88bf8",
+      "measured": "428c0d4dd319889b1133f5a47e1560ee387645772ca7db7b321a4f03fce88bf8"
+    },
+    {
+      "id": "actions",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "a4e81e922acd8f5c9600e3305faa7d9e8ec0f9d8f734541b38e788da3ce9ce14",
+      "measured": "a4e81e922acd8f5c9600e3305faa7d9e8ec0f9d8f734541b38e788da3ce9ce14"
+    },
+    {
+      "id": "history",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "f62dc25aea1692eaf8ebeba227623800c70e6512620b56563ee8c1b5f3e6f1d8",
+      "measured": "f62dc25aea1692eaf8ebeba227623800c70e6512620b56563ee8c1b5f3e6f1d8"
+    },
+    {
+      "id": "history",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "2daaf81120fa40f4c1f350472c557e4d0c2718aa1689a2fed5dba10fbb8d630b",
+      "measured": "2daaf81120fa40f4c1f350472c557e4d0c2718aa1689a2fed5dba10fbb8d630b"
+    },
+    {
+      "id": "history-empty",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "e10b24a315c1048cf11822b912a96b35fc418a27978ad902a88c6d00bce10db7",
+      "measured": "e10b24a315c1048cf11822b912a96b35fc418a27978ad902a88c6d00bce10db7"
+    },
+    {
+      "id": "history-empty",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "cb983b03f91f26f528b0f44435be10a3d7a87b70e31f550288b98f9a3d32da75",
+      "measured": "cb983b03f91f26f528b0f44435be10a3d7a87b70e31f550288b98f9a3d32da75"
+    },
+    {
+      "id": "no-matches",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "717ffb106c223c28deebacd7b6c939e2d89698ecc02d39c547707085653fa4d3",
+      "measured": "717ffb106c223c28deebacd7b6c939e2d89698ecc02d39c547707085653fa4d3"
+    },
+    {
+      "id": "no-matches",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "cf376749e557515a70879f6cfd7829d50b097522fd56d0c3e7bde0a4ad770076",
+      "measured": "cf376749e557515a70879f6cfd7829d50b097522fd56d0c3e7bde0a4ad770076"
+    },
+    {
+      "id": "no-items",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "57cb3d19eaf984ab53846fa9bed4486f90cc8b2062316e33131ac311349d6a9b",
+      "measured": "57cb3d19eaf984ab53846fa9bed4486f90cc8b2062316e33131ac311349d6a9b"
+    },
+    {
+      "id": "no-items",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "d4db0ed86ad732df7353e9c3665aef4ec35d4f3202d4b3276b45f7ffea12651b",
+      "measured": "d4db0ed86ad732df7353e9c3665aef4ec35d4f3202d4b3276b45f7ffea12651b"
+    },
+    {
+      "id": "unavailable",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "c5775eee045a381409c2d61c02d264692609e8d260f831d15cd36b00342674ca",
+      "measured": "c5775eee045a381409c2d61c02d264692609e8d260f831d15cd36b00342674ca"
+    },
+    {
+      "id": "unavailable",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "13f76d75f15dcd938392700a2cbece8e37c157d1daa7b1f49e454df4f3b5d615",
+      "measured": "13f76d75f15dcd938392700a2cbece8e37c157d1daa7b1f49e454df4f3b5d615"
+    },
+    {
+      "id": "warning",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "d65cf9ed0207224601e74da5a15d99763e929469a4700b68d416b93a3af1afba",
+      "measured": "d65cf9ed0207224601e74da5a15d99763e929469a4700b68d416b93a3af1afba"
+    },
+    {
+      "id": "warning",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "8f3a5cc6a9c1c727fbcce87b104410b40fe6ec7732b56bee5b9d68930eaea054",
+      "measured": "8f3a5cc6a9c1c727fbcce87b104410b40fe6ec7732b56bee5b9d68930eaea054"
+    },
+    {
+      "id": "providers",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "34f94c794d7cd261ca201ebfeba7d49e983bb098bebf689f932cee238dcb0be5",
+      "measured": "34f94c794d7cd261ca201ebfeba7d49e983bb098bebf689f932cee238dcb0be5"
+    },
+    {
+      "id": "providers",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "027d7cb70efdd983c236f89d23416c833473127dd7705d6067432cc57ecee3e5",
+      "measured": "027d7cb70efdd983c236f89d23416c833473127dd7705d6067432cc57ecee3e5"
+    },
+    {
+      "id": "calculator",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "dda159809571c10d740c878ea362b915d1fe4cad14c3f25b6825571d947675ca",
+      "measured": "dda159809571c10d740c878ea362b915d1fe4cad14c3f25b6825571d947675ca"
+    },
+    {
+      "id": "calculator",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "f24742fc6e9d8e23ac09261c677c6f902dbb5407d2c2021fc3b390bf4a7bda2b",
+      "measured": "f24742fc6e9d8e23ac09261c677c6f902dbb5407d2c2021fc3b390bf4a7bda2b"
+    },
+    {
+      "id": "expanded",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "d5395ed7dff8c32184b6a9967a40e47b3149f70e6584bfbf00a78ee560312fda",
+      "measured": "d5395ed7dff8c32184b6a9967a40e47b3149f70e6584bfbf00a78ee560312fda"
+    },
+    {
+      "id": "expanded",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "93cc1b0fdc9f252cfd69b1fd993cbbbda3c36ba79cb08d7f568a63703af5b93c",
+      "measured": "93cc1b0fdc9f252cfd69b1fd993cbbbda3c36ba79cb08d7f568a63703af5b93c"
+    },
+    {
+      "id": "localized",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "7e79b4bd12296716a474ac32e1dd492dc1b4f4f944d540866e10c1fdc890fcd8",
+      "measured": "7e79b4bd12296716a474ac32e1dd492dc1b4f4f944d540866e10c1fdc890fcd8"
+    },
+    {
+      "id": "localized",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "013768a9235ee501d14de5e891c5154e3d920e3a5b587c5884c19666b79a67e9",
+      "measured": "013768a9235ee501d14de5e891c5154e3d920e3a5b587c5884c19666b79a67e9"
+    },
+    {
+      "id": "long-labels",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "de697125d2b9307df44cf129640dce52cd543e70ba6f0b3fa561261953aec05b",
+      "measured": "de697125d2b9307df44cf129640dce52cd543e70ba6f0b3fa561261953aec05b"
+    },
+    {
+      "id": "long-labels",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "31a8de809a9933eb861cf84975cc8ecf1034e3deb28a4affbb6170e60d516cb9",
+      "measured": "31a8de809a9933eb861cf84975cc8ecf1034e3deb28a4affbb6170e60d516cb9"
+    },
+    {
+      "id": "workflow",
+      "group": "Search",
+      "mode": "dark",
+      "gallery": "a5c5b8aa0d12b5685ac6dad141f09a5ff9ff28dca5452c81109c28072d80b036",
+      "measured": "a5c5b8aa0d12b5685ac6dad141f09a5ff9ff28dca5452c81109c28072d80b036"
+    },
+    {
+      "id": "workflow",
+      "group": "Search",
+      "mode": "light",
+      "gallery": "115642bc17080672b19d759b57da6239dc962785490ad5126c4927a5172dcfee",
+      "measured": "115642bc17080672b19d759b57da6239dc962785490ad5126c4927a5172dcfee"
+    },
+    {
+      "id": "arguments",
+      "group": "Commands",
+      "mode": "dark",
+      "gallery": "b11b73c7ebbf43ba0251065fd0bb49c753e879ec984c1e4d603d1be0d022c40b",
+      "measured": "b11b73c7ebbf43ba0251065fd0bb49c753e879ec984c1e4d603d1be0d022c40b"
+    },
+    {
+      "id": "arguments",
+      "group": "Commands",
+      "mode": "light",
+      "gallery": "18dc8a52712585319f0dd8f7876528135a0612768d68bfc7b6dec557678294fa",
+      "measured": "18dc8a52712585319f0dd8f7876528135a0612768d68bfc7b6dec557678294fa"
+    },
+    {
+      "id": "required",
+      "group": "Commands",
+      "mode": "dark",
+      "gallery": "cc19cc88c1a3c939a2aa50601c31a5f23d31259e8dc2c1deef5d19da8489e1bf",
+      "measured": "cc19cc88c1a3c939a2aa50601c31a5f23d31259e8dc2c1deef5d19da8489e1bf"
+    },
+    {
+      "id": "required",
+      "group": "Commands",
+      "mode": "light",
+      "gallery": "1aa72860657812c79905d9a71ea5832caf707a57241a9f5eeb9aed0d797b4f43",
+      "measured": "1aa72860657812c79905d9a71ea5832caf707a57241a9f5eeb9aed0d797b4f43"
+    },
+    {
+      "id": "fallback",
+      "group": "Commands",
+      "mode": "dark",
+      "gallery": "9ec89c8881cc313c539884c70a5cc420d89d044ffa1194010df8a212f55a8dcd",
+      "measured": "9ec89c8881cc313c539884c70a5cc420d89d044ffa1194010df8a212f55a8dcd"
+    },
+    {
+      "id": "fallback",
+      "group": "Commands",
+      "mode": "light",
+      "gallery": "cfb7ad9694a3eaceca128aeabd087a711164cb8a81eaddb49b899f8bfc8d4536",
+      "measured": "cfb7ad9694a3eaceca128aeabd087a711164cb8a81eaddb49b899f8bfc8d4536"
+    },
+    {
+      "id": "inputs-loading",
+      "group": "Commands",
+      "mode": "dark",
+      "gallery": "3af3340cfe6da5cd86b68285278bdf86047751f00428655f910adf1935f5acb1",
+      "measured": "3af3340cfe6da5cd86b68285278bdf86047751f00428655f910adf1935f5acb1"
+    },
+    {
+      "id": "inputs-loading",
+      "group": "Commands",
+      "mode": "light",
+      "gallery": "057b7199d4be2638bf88955db1e2d2f1329a47150342220d631f4ce65402423b",
+      "measured": "057b7199d4be2638bf88955db1e2d2f1329a47150342220d631f4ce65402423b"
+    },
+    {
+      "id": "inputs-error",
+      "group": "Commands",
+      "mode": "dark",
+      "gallery": "ec917420fbc819500ed6b9dfbb212276f61739f3050a60a77244db4de363587a",
+      "measured": "ec917420fbc819500ed6b9dfbb212276f61739f3050a60a77244db4de363587a"
+    },
+    {
+      "id": "inputs-error",
+      "group": "Commands",
+      "mode": "light",
+      "gallery": "ec8ba03ae097e3adbaa08a29db9476f2d54f2e62e16cbde312f00956b69bcb74",
+      "measured": "ec8ba03ae097e3adbaa08a29db9476f2d54f2e62e16cbde312f00956b69bcb74"
+    },
+    {
+      "id": "tool-base64-empty",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "be37f16fd981b7abd8b806aa61138d0aeda60c2e337b16e7a866678701a4992f",
+      "measured": "be37f16fd981b7abd8b806aa61138d0aeda60c2e337b16e7a866678701a4992f"
+    },
+    {
+      "id": "tool-base64-empty",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "27b6f012d0f5a5428d44802088d3061123e71ce2b566b1a79e3bd59fa24a700d",
+      "measured": "27b6f012d0f5a5428d44802088d3061123e71ce2b566b1a79e3bd59fa24a700d"
+    },
+    {
+      "id": "tool-base64-encode",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "52225eb9e49d8033b42fbfa7ef02f98e941d6d4398feac238245acf1bffc9daf",
+      "measured": "52225eb9e49d8033b42fbfa7ef02f98e941d6d4398feac238245acf1bffc9daf"
+    },
+    {
+      "id": "tool-base64-encode",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "109eaa651ea45c5fcf84b03a73b7897d0053f35d1f1e9722777292d42f0b96e2",
+      "measured": "109eaa651ea45c5fcf84b03a73b7897d0053f35d1f1e9722777292d42f0b96e2"
+    },
+    {
+      "id": "tool-base64-invalid",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "9d845adb9eaef0e78f28be4f53bb7a11e9eba7fa282616529b202446085b9b54",
+      "measured": "9d845adb9eaef0e78f28be4f53bb7a11e9eba7fa282616529b202446085b9b54"
+    },
+    {
+      "id": "tool-base64-invalid",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "0b43e961e7d965305cff420194330bd30716ccc38d390525597b3f05263b7482",
+      "measured": "0b43e961e7d965305cff420194330bd30716ccc38d390525597b3f05263b7482"
+    },
+    {
+      "id": "tool-rowland-empty",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "e322360e146b446e54ab4da6d7c68ec37cfbeb2ccf15ccf1bb97e663c738bd88",
+      "measured": "e322360e146b446e54ab4da6d7c68ec37cfbeb2ccf15ccf1bb97e663c738bd88"
+    },
+    {
+      "id": "tool-rowland-empty",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "d091f9151d6926f3b88bad128396610a31980fae72fd5874fb3b7e0b28bd9edf",
+      "measured": "d091f9151d6926f3b88bad128396610a31980fae72fd5874fb3b7e0b28bd9edf"
+    },
+    {
+      "id": "tool-rowland-format",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "50dad3d7d5cb92f17c76fc3a33764e5b1a4e0b96e54788fd4adf2772413c3870",
+      "measured": "50dad3d7d5cb92f17c76fc3a33764e5b1a4e0b96e54788fd4adf2772413c3870"
+    },
+    {
+      "id": "tool-rowland-format",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "457d5decb9834a8f3df45d18326eda28ff3469e487b21c40d41961aee286033c",
+      "measured": "457d5decb9834a8f3df45d18326eda28ff3469e487b21c40d41961aee286033c"
+    },
+    {
+      "id": "tool-rowland-invalid",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "d6fc5685a0e1550a6bd735e2c7c2e4023633cd8cb86b5ac9996b0b5905bd6556",
+      "measured": "d6fc5685a0e1550a6bd735e2c7c2e4023633cd8cb86b5ac9996b0b5905bd6556"
+    },
+    {
+      "id": "tool-rowland-invalid",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "5cbd179ee4790d6ef20c40f97b0099547e1328811a63270c555ed7674a6f9e98",
+      "measured": "5cbd179ee4790d6ef20c40f97b0099547e1328811a63270c555ed7674a6f9e98"
+    },
+    {
+      "id": "tool-uuid-default",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "e5cbd3418dc9fbd5fefc2216ab730b49846d676043e6734520ccf36009005f01",
+      "measured": "0a4fe6aacdf3b80e9337cfaaba6f2bdcfc3054e387f37aa08ce48b76a8a591fb",
+      "replay": "Changes confined to UUID output box",
+      "replayDigest": "00e028ba657690fd4786a2096bad6d1a8e2eac57bf610adc2f584a3e54ea6dd2",
+      "changedRegion": [
+        186,
+        245,
+        443,
+        435
+      ]
+    },
+    {
+      "id": "tool-uuid-default",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "0d21d35c446ad55341fb313a6d8ee466447f981db063f5a7a1cfc3bd584e5814",
+      "measured": "681246e986265929bccb4c10bef6f97a9cec0ad09d57d116e800046cd3dba634",
+      "replay": "Changes confined to UUID output box",
+      "replayDigest": "9576e03ad0ab3c990a98ffc44c504fd69170e2690effbe4839f26fd46ba00ba6",
+      "changedRegion": [
+        186,
+        245,
+        443,
+        435
+      ]
+    },
+    {
+      "id": "tool-uuid-v7",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "cb0f0a8932f5d69e03a6f9072db159fd5411595a1e6c6b6c76d5e52409965469",
+      "measured": "09a11c6f4a6fd8ca85a434478b5d55c18a4e7ca1824600396b250b0992d9c9e8",
+      "replay": "Changes confined to UUID output box",
+      "replayDigest": "405c61ef0e230ef47d6a80d7aa997b23737c71c5605f6637bda10e82b1ee1cf0",
+      "changedRegion": [
+        216,
+        245,
+        428,
+        335
+      ]
+    },
+    {
+      "id": "tool-uuid-v7",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "9975f8f7753a61e7bb8fe30a11d9ab3dd020dc9f7e26eade6cf7eb96167fdcea",
+      "measured": "61845b885caaa85813c599d571725ddff006b319aa2f07e1e6563caeffb2ec15",
+      "replay": "Changes confined to UUID output box",
+      "replayDigest": "242c94dc7d099d42674a7381e3ded0dc1a867317d6e8fd55380cd0c9e22e98f1",
+      "changedRegion": [
+        216,
+        245,
+        432,
+        335
+      ]
+    },
+    {
+      "id": "tool-files-empty",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "3bea6f2a506b492c9bf4d5ba17556053dc841bd80bd0016145ae1a3f95d60c1f",
+      "measured": "3bea6f2a506b492c9bf4d5ba17556053dc841bd80bd0016145ae1a3f95d60c1f"
+    },
+    {
+      "id": "tool-files-empty",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "26400d49ac5881a7908c73ea739a1c5a5ca9b884faacb5926afc2c555478e995",
+      "measured": "26400d49ac5881a7908c73ea739a1c5a5ca9b884faacb5926afc2c555478e995"
+    },
+    {
+      "id": "tool-files-results",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "b7de1744c765b7993523fa89ece05373b173e0bc5d7900f58bf2b943756f99e7",
+      "measured": "b7de1744c765b7993523fa89ece05373b173e0bc5d7900f58bf2b943756f99e7"
+    },
+    {
+      "id": "tool-files-results",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "5aede97a3577675d5de4e6ace168a40341a6c235cad0375c1b6c3dfe0a9541cf",
+      "measured": "5aede97a3577675d5de4e6ace168a40341a6c235cad0375c1b6c3dfe0a9541cf"
+    },
+    {
+      "id": "tool-files-no-results",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "2a81d5fa67be883691d704c8a1a96a8aba6ae561e4d9242d323037148d0f7405",
+      "measured": "2a81d5fa67be883691d704c8a1a96a8aba6ae561e4d9242d323037148d0f7405"
+    },
+    {
+      "id": "tool-files-no-results",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "d56d0226feb103f59d59b205823dd28b083f53e0f556e0e16efebe07eee4ddff",
+      "measured": "d56d0226feb103f59d59b205823dd28b083f53e0f556e0e16efebe07eee4ddff"
+    },
+    {
+      "id": "tool-files-actions",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "79f7b4c33187264c261e18979eb6da82eec6a1bf4d5bb24eabe88ae9ec0adba3",
+      "measured": "79f7b4c33187264c261e18979eb6da82eec6a1bf4d5bb24eabe88ae9ec0adba3"
+    },
+    {
+      "id": "tool-files-actions",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "daa0f3495fadfdbea426d099f99e473e92a9b8da232b1e07c5875b5869f60104",
+      "measured": "daa0f3495fadfdbea426d099f99e473e92a9b8da232b1e07c5875b5869f60104"
+    },
+    {
+      "id": "tool-files-unavailable",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "9b3c156c0cdee41945165c242afe201be41b62e6f54842e565cb7f09df7285ab",
+      "measured": "9b3c156c0cdee41945165c242afe201be41b62e6f54842e565cb7f09df7285ab"
+    },
+    {
+      "id": "tool-files-unavailable",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "86703b6a7f109cee37af52fc62e5beaf5f6bde980765de540d6d5758a1003a35",
+      "measured": "86703b6a7f109cee37af52fc62e5beaf5f6bde980765de540d6d5758a1003a35"
+    },
+    {
+      "id": "tool-deepl-empty",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "36dbf8fd1e5b9b9416410fa415e43f0569ffbad07f8bfbab8caafb7dfd1b4f92",
+      "measured": "36dbf8fd1e5b9b9416410fa415e43f0569ffbad07f8bfbab8caafb7dfd1b4f92"
+    },
+    {
+      "id": "tool-deepl-empty",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "4810a479352246441d5e40b2f415b13f7ae3591cd2a253de48910f8d9d32730d",
+      "measured": "4810a479352246441d5e40b2f415b13f7ae3591cd2a253de48910f8d9d32730d"
+    },
+    {
+      "id": "tool-deepl-results",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "a14fd9c92fad7c20ae868555cc3e14a24edcd1bb2f5e9ce53612da7152d14786",
+      "measured": "a14fd9c92fad7c20ae868555cc3e14a24edcd1bb2f5e9ce53612da7152d14786"
+    },
+    {
+      "id": "tool-deepl-results",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "e0112208eac33dad4c2448b4a385038a9653a6ecc7af4e6fb05467597bc9bd0a",
+      "measured": "e0112208eac33dad4c2448b4a385038a9653a6ecc7af4e6fb05467597bc9bd0a"
+    },
+    {
+      "id": "tool-deepl-unavailable",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "8b1ecde44ce0dd5e3dfcd76d244d240c3125f38e0fa9ff235a122abd92041468",
+      "measured": "8b1ecde44ce0dd5e3dfcd76d244d240c3125f38e0fa9ff235a122abd92041468"
+    },
+    {
+      "id": "tool-deepl-unavailable",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "47c3217c7d5d0e635fc1e8b51edc744f592f7e03b77658562a4fa54be8716f29",
+      "measured": "47c3217c7d5d0e635fc1e8b51edc744f592f7e03b77658562a4fa54be8716f29"
+    },
+    {
+      "id": "tool-web-empty",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "1221a470a75cc24a7f9dcfeb52ac600733692dd06b1bead8af18a50631491e72",
+      "measured": "1221a470a75cc24a7f9dcfeb52ac600733692dd06b1bead8af18a50631491e72"
+    },
+    {
+      "id": "tool-web-empty",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "9620d4a62aace304ffc79713757de9cb00951f37cc98343e88bae256ea10e00a",
+      "measured": "9620d4a62aace304ffc79713757de9cb00951f37cc98343e88bae256ea10e00a"
+    },
+    {
+      "id": "tool-web-results",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "8471f14410cc2c4521f52f608b984d867bef2ca16554d0b3803bf7dd938f7e3b",
+      "measured": "8471f14410cc2c4521f52f608b984d867bef2ca16554d0b3803bf7dd938f7e3b"
+    },
+    {
+      "id": "tool-web-results",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "7ca78853539cb76f7a243a0db99149a6d692a64c8c3953bb859c1a2d3d43d640",
+      "measured": "7ca78853539cb76f7a243a0db99149a6d692a64c8c3953bb859c1a2d3d43d640"
+    },
+    {
+      "id": "tool-web-unavailable",
+      "group": "Built-In Tools",
+      "mode": "dark",
+      "gallery": "93f1c22789bc7480158c4824fd7fbb00c6bd1e1181e588508e36b250455dc8f9",
+      "measured": "93f1c22789bc7480158c4824fd7fbb00c6bd1e1181e588508e36b250455dc8f9"
+    },
+    {
+      "id": "tool-web-unavailable",
+      "group": "Built-In Tools",
+      "mode": "light",
+      "gallery": "2e9a42fbcdbf7d4c53ffa58706f7e7696bcd1b8f45da4f387133bcacf601bff2",
+      "measured": "2e9a42fbcdbf7d4c53ffa58706f7e7696bcd1b8f45da4f387133bcacf601bff2"
+    },
+    {
+      "id": "notice-progress",
+      "group": "Notifications",
+      "mode": "dark",
+      "gallery": "7b263fdf7d492c8bdc0b61f09e8752ee9a35306a06dfeca246043f5204e900b6",
+      "measured": "7b263fdf7d492c8bdc0b61f09e8752ee9a35306a06dfeca246043f5204e900b6"
+    },
+    {
+      "id": "notice-progress",
+      "group": "Notifications",
+      "mode": "light",
+      "gallery": "b7d23deead94cedc6cfdbeb166a9bb2fca224ced8c386180c9471b3612ea9b9b",
+      "measured": "b7d23deead94cedc6cfdbeb166a9bb2fca224ced8c386180c9471b3612ea9b9b"
+    },
+    {
+      "id": "notice-retry",
+      "group": "Notifications",
+      "mode": "dark",
+      "gallery": "db7c9a5c18446c47b7d093f379bd1d4d8488edee82bfa49dc7852dc938120df6",
+      "measured": "db7c9a5c18446c47b7d093f379bd1d4d8488edee82bfa49dc7852dc938120df6"
+    },
+    {
+      "id": "notice-retry",
+      "group": "Notifications",
+      "mode": "light",
+      "gallery": "a66cb4fecf8f3f264498e94d51b5822ad65368a89d92b4de5b57b5912cea8317",
+      "measured": "a66cb4fecf8f3f264498e94d51b5822ad65368a89d92b4de5b57b5912cea8317"
+    },
+    {
+      "id": "notice-stack",
+      "group": "Notifications",
+      "mode": "dark",
+      "gallery": "ce6fc41b2de613f11cefc38d4a4bfbf28dff85d1fa40f0f1192a78e1037b84c8",
+      "measured": "ce6fc41b2de613f11cefc38d4a4bfbf28dff85d1fa40f0f1192a78e1037b84c8"
+    },
+    {
+      "id": "notice-stack",
+      "group": "Notifications",
+      "mode": "light",
+      "gallery": "952f678d004d1d9f59f51962aa1f9bcefe06aa0d17a915f60a487e5dccf9a043",
+      "measured": "952f678d004d1d9f59f51962aa1f9bcefe06aa0d17a915f60a487e5dccf9a043"
+    },
+    {
+      "id": "notice-background",
+      "group": "Notifications",
+      "mode": "dark",
+      "gallery": "bd0919dbf6d0f06084c5c1e9fdad6d7bc71d275b659ccda1f585453b6ba5f900",
+      "measured": "bd0919dbf6d0f06084c5c1e9fdad6d7bc71d275b659ccda1f585453b6ba5f900"
+    },
+    {
+      "id": "notice-background",
+      "group": "Notifications",
+      "mode": "light",
+      "gallery": "5eec3df10c962f464588b8ea6c1db0f173e4781e6eb9be701e0df65d2a5785c5",
+      "measured": "5eec3df10c962f464588b8ea6c1db0f173e4781e6eb9be701e0df65d2a5785c5"
+    },
+    {
+      "id": "hud-done",
+      "group": "Notifications",
+      "mode": "dark",
+      "gallery": "0b1045ed0148182dadfbd1192e0eac297a146d0a5b0912d129b4df557d677767",
+      "measured": "0b1045ed0148182dadfbd1192e0eac297a146d0a5b0912d129b4df557d677767"
+    },
+    {
+      "id": "hud-done",
+      "group": "Notifications",
+      "mode": "light",
+      "gallery": "6dda541a4f3def16aaaa08d972a7b70e5e61dc756c9dad44ef11b525f168b1bc",
+      "measured": "6dda541a4f3def16aaaa08d972a7b70e5e61dc756c9dad44ef11b525f168b1bc"
+    },
+    {
+      "id": "hud-wrap",
+      "group": "Notifications",
+      "mode": "dark",
+      "gallery": "fffbaa4779ca130894caa02d8137a003ac4e6cb96b7db464e8c5f1806213f15a",
+      "measured": "fffbaa4779ca130894caa02d8137a003ac4e6cb96b7db464e8c5f1806213f15a"
+    },
+    {
+      "id": "hud-wrap",
+      "group": "Notifications",
+      "mode": "light",
+      "gallery": "0700adfb0fc8abd55781811d8f978cc29dd289486384100594d214c406d65cf6",
+      "measured": "0700adfb0fc8abd55781811d8f978cc29dd289486384100594d214c406d65cf6"
+    },
+    {
+      "id": "keyboard-calendar",
+      "group": "Keyboard and VoiceOver",
+      "mode": "dark",
+      "gallery": "1b234b07447de46d94095303fde14f6cbee94e3bc5b2e153929c79fb34360602",
+      "measured": "8bbfcc4829474b39a0472265306efa7b5ac194224f52915dcb234554fbd60178",
+      "replay": "Fixed clock reproduced gallery",
+      "replayDigest": "1b234b07447de46d94095303fde14f6cbee94e3bc5b2e153929c79fb34360602",
+      "changedRegion": [
+        312,
+        269,
+        327,
+        330
+      ]
+    },
+    {
+      "id": "keyboard-calendar",
+      "group": "Keyboard and VoiceOver",
+      "mode": "light",
+      "gallery": "5ca38d6400d782fde046565bafa2a0156cfa5abe2da4a10c4133c1c4811824df",
+      "measured": "82c114a4b97a9b82372dbe3312a830646b4be8c4f93f1963ca7dfbc29e03b7e0",
+      "replay": "Fixed clock reproduced gallery",
+      "replayDigest": "5ca38d6400d782fde046565bafa2a0156cfa5abe2da4a10c4133c1c4811824df",
+      "changedRegion": [
+        312,
+        269,
+        327,
+        330
+      ]
+    },
+    {
+      "id": "keyboard-numeric",
+      "group": "Keyboard and VoiceOver",
+      "mode": "dark",
+      "gallery": "e9b206813974ee4629cd267daf5c4d6906db2f5f009e6fb4146d3f04acc426ce",
+      "measured": "7edf09947a957d7cc3de234376987e4f946e37974c9d4d77371177a661332785",
+      "replay": "Fixed clock reproduced gallery",
+      "replayDigest": "e9b206813974ee4629cd267daf5c4d6906db2f5f009e6fb4146d3f04acc426ce",
+      "changedRegion": [
+        312,
+        269,
+        327,
+        330
+      ]
+    },
+    {
+      "id": "keyboard-numeric",
+      "group": "Keyboard and VoiceOver",
+      "mode": "light",
+      "gallery": "0b461fd6a6e1cac6bb500b3e4c5d9fb408fb1943bd1b20261700de9af634e526",
+      "measured": "e84fb7fe6f12bd4c2fb91a70b22c4c13802c7db5ace31a1c1cbaf9de4d8c1627",
+      "replay": "Fixed clock reproduced gallery",
+      "replayDigest": "0b461fd6a6e1cac6bb500b3e4c5d9fb408fb1943bd1b20261700de9af634e526",
+      "changedRegion": [
+        312,
+        269,
+        327,
+        330
+      ]
+    },
+    {
+      "id": "keyboard-search",
+      "group": "Keyboard and VoiceOver",
+      "mode": "dark",
+      "gallery": "51cd34eaa4c2b6046849e3e721327da425c408198b04c5c42536baf9d8e2b2db",
+      "measured": "51cd34eaa4c2b6046849e3e721327da425c408198b04c5c42536baf9d8e2b2db"
+    },
+    {
+      "id": "keyboard-search",
+      "group": "Keyboard and VoiceOver",
+      "mode": "light",
+      "gallery": "376ec96cb281a27e3e474f356b4350cc0cc917da15b169aa10fb4bad082d8e2f",
+      "measured": "376ec96cb281a27e3e474f356b4350cc0cc917da15b169aa10fb4bad082d8e2f"
+    },
+    {
+      "id": "keyboard-date",
+      "group": "Keyboard and VoiceOver",
+      "mode": "dark",
+      "gallery": "e7651a2eb1fd68d226ff6ce07732d41aad0a0afbe5ace254b027739dceb4a1eb",
+      "measured": "e7651a2eb1fd68d226ff6ce07732d41aad0a0afbe5ace254b027739dceb4a1eb"
+    },
+    {
+      "id": "keyboard-date",
+      "group": "Keyboard and VoiceOver",
+      "mode": "light",
+      "gallery": "de6baf9755183bb9649544c4cdaacc5e17b14ab7314492b9d497a1e823972b11",
+      "measured": "de6baf9755183bb9649544c4cdaacc5e17b14ab7314492b9d497a1e823972b11"
+    },
+    {
+      "id": "keyboard-action-calendar",
+      "group": "Keyboard and VoiceOver",
+      "mode": "dark",
+      "gallery": "6ef67238703a42444742b0f7e21dfb991e6e38f5119b996645034c49147ff339",
+      "measured": "00aa98151a52aa14022f10b17688b807c2549bbae973dfd43b347abff34e6557",
+      "replay": "Fixed clock reproduced gallery",
+      "replayDigest": "6ef67238703a42444742b0f7e21dfb991e6e38f5119b996645034c49147ff339",
+      "changedRegion": [
+        43,
+        102,
+        379,
+        314
+      ]
+    },
+    {
+      "id": "keyboard-action-calendar",
+      "group": "Keyboard and VoiceOver",
+      "mode": "light",
+      "gallery": "c7868bfe75da3c0a40fd3921debae9b4c3ea5f2177edeca18abadcfe382c5551",
+      "measured": "29bc13eaa67bc8c49bc375c3fc1276311ec7467497b2588ed8ee8ef091585c1f",
+      "replay": "Fixed clock reproduced gallery",
+      "replayDigest": "c7868bfe75da3c0a40fd3921debae9b4c3ea5f2177edeca18abadcfe382c5551",
+      "changedRegion": [
+        43,
+        102,
+        379,
+        314
+      ]
+    },
+    {
+      "id": "keyboard-cancel",
+      "group": "Keyboard and VoiceOver",
+      "mode": "dark",
+      "gallery": "2ff5612bc8a5116526c9d3b56cd9d2c086a09dfa04148ac910257368124ab721",
+      "measured": "2ff5612bc8a5116526c9d3b56cd9d2c086a09dfa04148ac910257368124ab721"
+    },
+    {
+      "id": "keyboard-cancel",
+      "group": "Keyboard and VoiceOver",
+      "mode": "light",
+      "gallery": "6c6095313dcc8854dc9d84572d0538e1509a796f6a6026de6043cd1118fc68da",
+      "measured": "6c6095313dcc8854dc9d84572d0538e1509a796f6a6026de6043cd1118fc68da"
+    },
+    {
+      "id": "extension-list",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "4b0cd509105c8ef1967683d8605f872629baae1c91c1241f3759bd3a55efdd9f",
+      "measured": "4b0cd509105c8ef1967683d8605f872629baae1c91c1241f3759bd3a55efdd9f"
+    },
+    {
+      "id": "extension-list",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "5662afcd5985c3d5b0819f298944225b09bbbc3bf17a98b70bf209fcb6653651",
+      "measured": "5662afcd5985c3d5b0819f298944225b09bbbc3bf17a98b70bf209fcb6653651"
+    },
+    {
+      "id": "extension-list-detail",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "9addac9cc630fc179287d273d059d3581d63b08fdfe4e22f7ec8177ceafa4b06",
+      "measured": "9addac9cc630fc179287d273d059d3581d63b08fdfe4e22f7ec8177ceafa4b06"
+    },
+    {
+      "id": "extension-list-detail",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "4ab6d42960e7df33b1c7cef08bb012843672714d88b4f7dab07dc6c3edde5ec3",
+      "measured": "4ab6d42960e7df33b1c7cef08bb012843672714d88b4f7dab07dc6c3edde5ec3"
+    },
+    {
+      "id": "extension-empty",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "43b5b695f7c7394ca7685850c36200ae709138890ad4116a986783f1dabab0e4",
+      "measured": "43b5b695f7c7394ca7685850c36200ae709138890ad4116a986783f1dabab0e4"
+    },
+    {
+      "id": "extension-empty",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "9ee7ef6d94a723e4723de46717f9375ec722041ee1c703dba679418f01598a74",
+      "measured": "9ee7ef6d94a723e4723de46717f9375ec722041ee1c703dba679418f01598a74"
+    },
+    {
+      "id": "extension-grid",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "ddf4c39c265f36cc1a4f54939514dc461baea5495d09517d059590301cc952fa",
+      "measured": "ddf4c39c265f36cc1a4f54939514dc461baea5495d09517d059590301cc952fa"
+    },
+    {
+      "id": "extension-grid",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "8fe74a1b2d673f78d6e8e2a045fc671ad6d101357dd960cbdc7614b68eb219e1",
+      "measured": "8fe74a1b2d673f78d6e8e2a045fc671ad6d101357dd960cbdc7614b68eb219e1"
+    },
+    {
+      "id": "extension-detail",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "93f91b0d927b6ff9e3e3fa39948565fbb2298b0992614d4fbd91ba96cf4cc8ce",
+      "measured": "93f91b0d927b6ff9e3e3fa39948565fbb2298b0992614d4fbd91ba96cf4cc8ce"
+    },
+    {
+      "id": "extension-detail",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "00fa5cf0701dc8dc53ed2d00e1880a09b684d9830205d0159ea1248b3f05ceb6",
+      "measured": "00fa5cf0701dc8dc53ed2d00e1880a09b684d9830205d0159ea1248b3f05ceb6"
+    },
+    {
+      "id": "extension-loading",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "c5a46ae3f23afe44ea7f9a66f449e32f2ed87c0e95b17d2267a35feb9379093b",
+      "measured": "c5a46ae3f23afe44ea7f9a66f449e32f2ed87c0e95b17d2267a35feb9379093b"
+    },
+    {
+      "id": "extension-loading",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "bc1a5643567b588c75376f5f4920ced9d724b582489661f9d4eb9641e1a35ddf",
+      "measured": "bc1a5643567b588c75376f5f4920ced9d724b582489661f9d4eb9641e1a35ddf"
+    },
+    {
+      "id": "extension-form",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "5afcca38cfb30604da855492ff1527513744387d57fd71bed7521b2068b3e5c8",
+      "measured": "5afcca38cfb30604da855492ff1527513744387d57fd71bed7521b2068b3e5c8"
+    },
+    {
+      "id": "extension-form",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "2245623be85184c714158069c10a66a1e1a870e73122fcaeca2a9662c93630b5",
+      "measured": "2245623be85184c714158069c10a66a1e1a870e73122fcaeca2a9662c93630b5"
+    },
+    {
+      "id": "extension-dropdown",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "6d83c3aae79236494852d8d70e78e6977f3ba446c72061e8a8a500814fb2cabe",
+      "measured": "6d83c3aae79236494852d8d70e78e6977f3ba446c72061e8a8a500814fb2cabe"
+    },
+    {
+      "id": "extension-dropdown",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "a1f38cacc40f4a4ed631c67ad97d0aa7dc870fde5f37bc0796859000a104d55d",
+      "measured": "a1f38cacc40f4a4ed631c67ad97d0aa7dc870fde5f37bc0796859000a104d55d"
+    },
+    {
+      "id": "extension-tags",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "fde723c0668d222785549ff269bf686984ac4a4b516206d43b0648ab5607ce61",
+      "measured": "fde723c0668d222785549ff269bf686984ac4a4b516206d43b0648ab5607ce61"
+    },
+    {
+      "id": "extension-tags",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "68cf195ad524318d9f23f4a25ad70920895e983e87faba472440b6ce18998a7c",
+      "measured": "68cf195ad524318d9f23f4a25ad70920895e983e87faba472440b6ce18998a7c"
+    },
+    {
+      "id": "extension-calendar",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "a6a4be2d418167b74b5d84524d322c222ecdc22967f331dc965ffde3327f4ceb",
+      "measured": "d8ec37551c047a7d7276b1e97b7b32d3d8bc298a09320a132505db7b7c3f5de4",
+      "replay": "Fixed clock reproduced gallery",
+      "replayDigest": "a6a4be2d418167b74b5d84524d322c222ecdc22967f331dc965ffde3327f4ceb",
+      "changedRegion": [
+        312,
+        191,
+        327,
+        252
+      ]
+    },
+    {
+      "id": "extension-calendar",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "ca5a0c2e2afabe5314828b3dfdda75ecb0e00ad8e6238ba8e7e721cf493ff2fb",
+      "measured": "051eb4eae71429606e0fd566843e1cd334b560f1e3b4f6d40dccc19fb2251e50",
+      "replay": "Fixed clock reproduced gallery",
+      "replayDigest": "ca5a0c2e2afabe5314828b3dfdda75ecb0e00ad8e6238ba8e7e721cf493ff2fb",
+      "changedRegion": [
+        312,
+        191,
+        327,
+        252
+      ]
+    },
+    {
+      "id": "extension-actions",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "ba5eff87411a3ca0bbd775c34e80cba99845aa521ba4faf4fb176294b6b73ed4",
+      "measured": "ba5eff87411a3ca0bbd775c34e80cba99845aa521ba4faf4fb176294b6b73ed4"
+    },
+    {
+      "id": "extension-actions",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "9be7623b51a8d821c87de7e9a2bc93f502127da4cbb03ea36d114a7e3a885bce",
+      "measured": "9be7623b51a8d821c87de7e9a2bc93f502127da4cbb03ea36d114a7e3a885bce"
+    },
+    {
+      "id": "extension-submenu",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "7b85f9dbaf991f475c72da61559fc26132488b8a3855c1ebb449190df6197730",
+      "measured": "7b85f9dbaf991f475c72da61559fc26132488b8a3855c1ebb449190df6197730"
+    },
+    {
+      "id": "extension-submenu",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "2192eadeed0aae11f8ad85043bde510a8e8a68dae74e3cfa6e704af11fd5717a",
+      "measured": "2192eadeed0aae11f8ad85043bde510a8e8a68dae74e3cfa6e704af11fd5717a"
+    },
+    {
+      "id": "extension-action-date",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "fb3a3b3541708baad063218af6c4579b6d93dc187581cf08af4935854cc22493",
+      "measured": "fb3a3b3541708baad063218af6c4579b6d93dc187581cf08af4935854cc22493"
+    },
+    {
+      "id": "extension-action-date",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "48ddf4fa05cf24d27718d5730bb0a8b52f46dac191413ecc4e9f021884306cec",
+      "measured": "48ddf4fa05cf24d27718d5730bb0a8b52f46dac191413ecc4e9f021884306cec"
+    },
+    {
+      "id": "extension-review",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "b17e2d2669d14f874fc1f8ce7c84e3c04104c6b9a029934c2a9317ac348b87d1",
+      "measured": "b17e2d2669d14f874fc1f8ce7c84e3c04104c6b9a029934c2a9317ac348b87d1"
+    },
+    {
+      "id": "extension-review",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "f96b415aeee3670649e5e2627fefd81cddbeb955a74a2c064208fd84b8b338fd",
+      "measured": "f96b415aeee3670649e5e2627fefd81cddbeb955a74a2c064208fd84b8b338fd"
+    },
+    {
+      "id": "extension-toast",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "bc9c7b0019ec6476eb084fc3031c994e5a20ef0140247d4e06dcea3f032cd371",
+      "measured": "bc9c7b0019ec6476eb084fc3031c994e5a20ef0140247d4e06dcea3f032cd371"
+    },
+    {
+      "id": "extension-toast",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "7044d0958715da2537427d4e65c3b3ec5c3cdf3b715d1e1fa900110d1369cd1f",
+      "measured": "7044d0958715da2537427d4e65c3b3ec5c3cdf3b715d1e1fa900110d1369cd1f"
+    },
+    {
+      "id": "extension-error",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "330423c56293a32a046bbaa07934fdf6df961ac14d72e472a4b98436779c34d5",
+      "measured": "330423c56293a32a046bbaa07934fdf6df961ac14d72e472a4b98436779c34d5"
+    },
+    {
+      "id": "extension-error",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "40c5a89b82ac8810f6a0b8ada2097e835e1deb93cf64b8908a5a32cbf4d435a6",
+      "measured": "40c5a89b82ac8810f6a0b8ada2097e835e1deb93cf64b8908a5a32cbf4d435a6"
+    },
+    {
+      "id": "more-action-search",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "0d989b135f53ffb26b97744a99660e6666690a4ed390bb30c9d74e32f254f8ab",
+      "measured": "0d989b135f53ffb26b97744a99660e6666690a4ed390bb30c9d74e32f254f8ab"
+    },
+    {
+      "id": "more-action-search",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "38a1e1ecf862f41aacb9769f8fe18ef59aa4ec57abe5aa5f02107048239fd1af",
+      "measured": "38a1e1ecf862f41aacb9769f8fe18ef59aa4ec57abe5aa5f02107048239fd1af"
+    },
+    {
+      "id": "more-action-empty",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "519bfd87293eaa2fc63924173142eb94de1d5c9d4db67ac8df3b274acac60f86",
+      "measured": "519bfd87293eaa2fc63924173142eb94de1d5c9d4db67ac8df3b274acac60f86"
+    },
+    {
+      "id": "more-action-empty",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "4a7ec067b82b8809791d654c2d2b21171f96d84a577273d169470e641577fb65",
+      "measured": "4a7ec067b82b8809791d654c2d2b21171f96d84a577273d169470e641577fb65"
+    },
+    {
+      "id": "more-nested-actions",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "bcb4a0e02534a1982208ab700d166d949ab26638b62f5d05d147e6b1ffabec9b",
+      "measured": "bcb4a0e02534a1982208ab700d166d949ab26638b62f5d05d147e6b1ffabec9b"
+    },
+    {
+      "id": "more-nested-actions",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "592c34a4bb339ac34521a9035e276e8f9fb8cc342233542101ad70bdd1d8a69e",
+      "measured": "592c34a4bb339ac34521a9035e276e8f9fb8cc342233542101ad70bdd1d8a69e"
+    },
+    {
+      "id": "more-filled-form",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "97eed733d2624c45e87b33d5f9c113833ddfec004fa1ab6d5e34052cce14f2a6",
+      "measured": "97eed733d2624c45e87b33d5f9c113833ddfec004fa1ab6d5e34052cce14f2a6"
+    },
+    {
+      "id": "more-filled-form",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "36be16f5120f78b6aab270ca5cbf47c8fbfb29c6f212e1369791839bb737ea5e",
+      "measured": "36be16f5120f78b6aab270ca5cbf47c8fbfb29c6f212e1369791839bb737ea5e"
+    },
+    {
+      "id": "more-invalid-form",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "a4655ac4e71520192ee4a5cb9b017a11b87a210e9637f75d04b0f61ce4f16a62",
+      "measured": "a4655ac4e71520192ee4a5cb9b017a11b87a210e9637f75d04b0f61ce4f16a62"
+    },
+    {
+      "id": "more-invalid-form",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "1bedf527bd79a1fa152107c8f230b44144e6cb0fd399b214a49daf3911175f68",
+      "measured": "1bedf527bd79a1fa152107c8f230b44144e6cb0fd399b214a49daf3911175f68"
+    },
+    {
+      "id": "more-date-suggestions",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "75c9504a79d2cdf6ef79b35d832b8386c68c6704e8e27f2db159bca9342f06ff",
+      "measured": "7f6febdae7b6f723836dc5ee12b01d7d67e3fe121af752815ef98684c5638473",
+      "replay": "Fixed clock reproduced gallery",
+      "replayDigest": "75c9504a79d2cdf6ef79b35d832b8386c68c6704e8e27f2db159bca9342f06ff",
+      "changedRegion": [
+        299,
+        353,
+        399,
+        364
+      ]
+    },
+    {
+      "id": "more-date-suggestions",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "0177983c9ff46d9f7652db63733531bbb897a76d4d60e08f414f635b7e372291",
+      "measured": "c26eae4f1c69ce0b9196e3a5908ff8542d13f601fedc5d74660b4e99e47ca143",
+      "replay": "Fixed clock reproduced gallery",
+      "replayDigest": "0177983c9ff46d9f7652db63733531bbb897a76d4d60e08f414f635b7e372291",
+      "changedRegion": [
+        299,
+        353,
+        399,
+        364
+      ]
+    },
+    {
+      "id": "more-artwork-grid",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "87ccb7b0ee202c451f54f36903acd88ad425ea779c617812d9ee4cf95e7ff174",
+      "measured": "87ccb7b0ee202c451f54f36903acd88ad425ea779c617812d9ee4cf95e7ff174"
+    },
+    {
+      "id": "more-artwork-grid",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "84ac66934b05aeaf493d3b23503400895134161c175554a4cf9a680c205d0055",
+      "measured": "84ac66934b05aeaf493d3b23503400895134161c175554a4cf9a680c205d0055"
+    },
+    {
+      "id": "more-artwork-search",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "ca076702677dd2caedea39b5810943ad53e1e82d9a0125730465dda0f15cf021",
+      "measured": "ca076702677dd2caedea39b5810943ad53e1e82d9a0125730465dda0f15cf021"
+    },
+    {
+      "id": "more-artwork-search",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "e1e903a752d3a83209584db1d922f6bad2dafc53ae8aaa4c8547cb0957ecbc8d",
+      "measured": "e1e903a752d3a83209584db1d922f6bad2dafc53ae8aaa4c8547cb0957ecbc8d"
+    },
+    {
+      "id": "more-loading",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "7f82cf9c76095d062dd2a4f98a7ea0336dca851517450c23a93da61899af323f",
+      "measured": "7f82cf9c76095d062dd2a4f98a7ea0336dca851517450c23a93da61899af323f"
+    },
+    {
+      "id": "more-loading",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "ff6dc2f7809b190b7a6617615e62258bcf56f9d3e9adccd3c36729a7e58767df",
+      "measured": "ff6dc2f7809b190b7a6617615e62258bcf56f9d3e9adccd3c36729a7e58767df"
+    },
+    {
+      "id": "more-failure",
+      "group": "Extensions",
+      "mode": "dark",
+      "gallery": "26529b0f2858a479beae87078859f6e6594b472cfd9062447e66bc8f996961a9",
+      "measured": "26529b0f2858a479beae87078859f6e6594b472cfd9062447e66bc8f996961a9"
+    },
+    {
+      "id": "more-failure",
+      "group": "Extensions",
+      "mode": "light",
+      "gallery": "cc74ad12ba687dd0b7f11c049f63ba9bfb336686ee8d12c2e2881aaf1d9a19ed",
+      "measured": "cc74ad12ba687dd0b7f11c049f63ba9bfb336686ee8d12c2e2881aaf1d9a19ed"
+    },
+    {
+      "id": "overlay-shortcut-failure",
+      "group": "Command Shortcuts",
+      "mode": "dark",
+      "gallery": "56017fdad3d19a5ef7452f193976a06cd27627cad0b013b570e8966559d3cfd2",
+      "measured": "56017fdad3d19a5ef7452f193976a06cd27627cad0b013b570e8966559d3cfd2"
+    },
+    {
+      "id": "overlay-shortcut-failure",
+      "group": "Command Shortcuts",
+      "mode": "light",
+      "gallery": "e11fa8eb61dc2017fe6ac9a8abf0c89ce6792e1bb0fa30366461824082448a8f",
+      "measured": "e11fa8eb61dc2017fe6ac9a8abf0c89ce6792e1bb0fa30366461824082448a8f"
+    },
+    {
+      "id": "overlay-shortcut-review",
+      "group": "Command Shortcuts",
+      "mode": "dark",
+      "gallery": "df0f2519b868d1045c69bfbb051df0152988ab0e501df34c64af2ea18076df44",
+      "measured": "df0f2519b868d1045c69bfbb051df0152988ab0e501df34c64af2ea18076df44"
+    },
+    {
+      "id": "overlay-shortcut-review",
+      "group": "Command Shortcuts",
+      "mode": "light",
+      "gallery": "c4aa7053f661888fa732ad3390d0795d84493e8640918d15cc499b1f89682dde",
+      "measured": "c4aa7053f661888fa732ad3390d0795d84493e8640918d15cc499b1f89682dde"
+    },
+    {
+      "id": "overlay-shortcut-inputs",
+      "group": "Command Shortcuts",
+      "mode": "dark",
+      "gallery": "fb78ed05fbcbd204795d36a89975bb6049f880f8bf85f94d1e27aecec626f5b9",
+      "measured": "fb78ed05fbcbd204795d36a89975bb6049f880f8bf85f94d1e27aecec626f5b9"
+    },
+    {
+      "id": "overlay-shortcut-inputs",
+      "group": "Command Shortcuts",
+      "mode": "light",
+      "gallery": "13e3ac865b881c030d493685ccdcc34ef8bc8f04d2051144019144571155e89f",
+      "measured": "13e3ac865b881c030d493685ccdcc34ef8bc8f04d2051144019144571155e89f"
+    },
+    {
+      "id": "overlay-preferences-single",
+      "group": "Preferences",
+      "mode": "dark",
+      "gallery": "d8d22e53df014f56d3a0fbda83ec0ef3382c5dd999f3456a82e8958f438bb786",
+      "measured": "d8d22e53df014f56d3a0fbda83ec0ef3382c5dd999f3456a82e8958f438bb786"
+    },
+    {
+      "id": "overlay-preferences-single",
+      "group": "Preferences",
+      "mode": "light",
+      "gallery": "f924f7d346c8b11af4b74b2e01e160edf260572470a53397e8499385af1f618d",
+      "measured": "f924f7d346c8b11af4b74b2e01e160edf260572470a53397e8499385af1f618d"
+    },
+    {
+      "id": "overlay-preferences-multiple",
+      "group": "Preferences",
+      "mode": "dark",
+      "gallery": "4d75957dbdb0191b6188336694664bf4c302a1efe1adc9d2b91ab413e246cd1b",
+      "measured": "4d75957dbdb0191b6188336694664bf4c302a1efe1adc9d2b91ab413e246cd1b"
+    },
+    {
+      "id": "overlay-preferences-multiple",
+      "group": "Preferences",
+      "mode": "light",
+      "gallery": "c1bb696b6d21ed474b637ad9584ce097aaa75d0c1d58f42823f5d6a6699c052d",
+      "measured": "c1bb696b6d21ed474b637ad9584ce097aaa75d0c1d58f42823f5d6a6699c052d"
+    },
+    {
+      "id": "overlay-preferences-save-error",
+      "group": "Preferences",
+      "mode": "dark",
+      "gallery": "2ae2bdc661d33601fce15c1e4f5e24d77080e9e1165be2fad8739e361af583bd",
+      "measured": "2ae2bdc661d33601fce15c1e4f5e24d77080e9e1165be2fad8739e361af583bd"
+    },
+    {
+      "id": "overlay-preferences-save-error",
+      "group": "Preferences",
+      "mode": "light",
+      "gallery": "1b7ac3ebdd915b132d767aab548842958f8892f8821afa9bed58edac2a63e0ce",
+      "measured": "1b7ac3ebdd915b132d767aab548842958f8892f8821afa9bed58edac2a63e0ce"
+    },
+    {
+      "id": "overlay-extension-preferences",
+      "group": "Preferences",
+      "mode": "dark",
+      "gallery": "4736e83c2c54ac5f54e924c9b42236bedf44ad2b3e315e5e0bf5982e7394f3f7",
+      "measured": "4736e83c2c54ac5f54e924c9b42236bedf44ad2b3e315e5e0bf5982e7394f3f7"
+    },
+    {
+      "id": "overlay-extension-preferences",
+      "group": "Preferences",
+      "mode": "light",
+      "gallery": "52033c1fc99cc1960920ea6aaae1be98a8162d1b56157722c2eedb21d97d11b0",
+      "measured": "52033c1fc99cc1960920ea6aaae1be98a8162d1b56157722c2eedb21d97d11b0"
+    },
+    {
+      "id": "overlay-local-empty",
+      "group": "Local Extensions",
+      "mode": "dark",
+      "gallery": "7573fdf341093284c0acddf4a4eb49906401a33d608ddbfd198c9a474cd74dbf",
+      "measured": "7573fdf341093284c0acddf4a4eb49906401a33d608ddbfd198c9a474cd74dbf"
+    },
+    {
+      "id": "overlay-local-empty",
+      "group": "Local Extensions",
+      "mode": "light",
+      "gallery": "39071375831bfede74613d0e7e928c9caa2c7c36ddb20cd6df5a90e6071e63ba",
+      "measured": "39071375831bfede74613d0e7e928c9caa2c7c36ddb20cd6df5a90e6071e63ba"
+    },
+    {
+      "id": "overlay-local-installed",
+      "group": "Local Extensions",
+      "mode": "dark",
+      "gallery": "579297314f02604a91d43165c91c93bb06ad36f56e15e86e3f458b5c189738b9",
+      "measured": "579297314f02604a91d43165c91c93bb06ad36f56e15e86e3f458b5c189738b9"
+    },
+    {
+      "id": "overlay-local-installed",
+      "group": "Local Extensions",
+      "mode": "light",
+      "gallery": "5449c7d2f6118be32de182111a36e9d259578bd8ba3b2441882a08674f96e401",
+      "measured": "5449c7d2f6118be32de182111a36e9d259578bd8ba3b2441882a08674f96e401"
+    },
+    {
+      "id": "overlay-local-review",
+      "group": "Local Extensions",
+      "mode": "dark",
+      "gallery": "0f712bc89f2b2ee8b37d5385cbae50b81c446cb602ac5c6d48d3db407c3eadf4",
+      "measured": "0f712bc89f2b2ee8b37d5385cbae50b81c446cb602ac5c6d48d3db407c3eadf4"
+    },
+    {
+      "id": "overlay-local-review",
+      "group": "Local Extensions",
+      "mode": "light",
+      "gallery": "c69f3ce460f41a27dea2b4cd2561e5c0dcc5acd3cef9da22d0d84d28ced06e65",
+      "measured": "c69f3ce460f41a27dea2b4cd2561e5c0dcc5acd3cef9da22d0d84d28ced06e65"
+    },
+    {
+      "id": "overlay-local-disabled",
+      "group": "Local Extensions",
+      "mode": "dark",
+      "gallery": "3deeafde21723fbdf74f5b2161ca4959c9260c9e572c45209b0b000498dac04f",
+      "measured": "3deeafde21723fbdf74f5b2161ca4959c9260c9e572c45209b0b000498dac04f"
+    },
+    {
+      "id": "overlay-local-disabled",
+      "group": "Local Extensions",
+      "mode": "light",
+      "gallery": "f62b2561919e6c2fb13d945defbc0c0b51f68df52af1e0abe5a8c85e65b9dc39",
+      "measured": "f62b2561919e6c2fb13d945defbc0c0b51f68df52af1e0abe5a8c85e65b9dc39"
+    },
+    {
+      "id": "overlay-local-visibility",
+      "group": "Local Extensions",
+      "mode": "dark",
+      "gallery": "6b36d0e6bf241df3b76064c5e250b7083d3939aa86b6e662834dc9527fb184de",
+      "measured": "6b36d0e6bf241df3b76064c5e250b7083d3939aa86b6e662834dc9527fb184de"
+    },
+    {
+      "id": "overlay-local-visibility",
+      "group": "Local Extensions",
+      "mode": "light",
+      "gallery": "c851b728d68ac2a6eaf222c57eacd0e10774e5672c3765efc732ec5a9563f1a8",
+      "measured": "c851b728d68ac2a6eaf222c57eacd0e10774e5672c3765efc732ec5a9563f1a8"
+    },
+    {
+      "id": "overlay-local-shortcuts",
+      "group": "Local Extensions",
+      "mode": "dark",
+      "gallery": "acb5083363d391639bcaf754f457c398e6086873a3e01bef2a86104cb91588f0",
+      "measured": "acb5083363d391639bcaf754f457c398e6086873a3e01bef2a86104cb91588f0"
+    },
+    {
+      "id": "overlay-local-shortcuts",
+      "group": "Local Extensions",
+      "mode": "light",
+      "gallery": "45540f015033389915f1ed42ba6f3fef1823e0d354099a06879f97181a342eb1",
+      "measured": "45540f015033389915f1ed42ba6f3fef1823e0d354099a06879f97181a342eb1"
+    },
+    {
+      "id": "overlay-local-storage",
+      "group": "Local Extensions",
+      "mode": "dark",
+      "gallery": "3fc82fc2344db9b90564e8778fcf09211ff7be4412370173bf1c91f510603a8e",
+      "measured": "3fc82fc2344db9b90564e8778fcf09211ff7be4412370173bf1c91f510603a8e"
+    },
+    {
+      "id": "overlay-local-storage",
+      "group": "Local Extensions",
+      "mode": "light",
+      "gallery": "796f49061aed683d3072a213b9f5c3f720c100fa326c832a989094ae5c38cd70",
+      "measured": "796f49061aed683d3072a213b9f5c3f720c100fa326c832a989094ae5c38cd70"
+    },
+    {
+      "id": "overlay-first-use-review",
+      "group": "First Use",
+      "mode": "dark",
+      "gallery": "870632bc0fb7731f222e6538b0792316e135202dd5adb014ddbe7ceab1ac7275",
+      "measured": "870632bc0fb7731f222e6538b0792316e135202dd5adb014ddbe7ceab1ac7275"
+    },
+    {
+      "id": "overlay-first-use-review",
+      "group": "First Use",
+      "mode": "light",
+      "gallery": "511ac4eb5a4d9e0f23a156af4f67d726cccdc4d83f339599b348f05ab2c66bf0",
+      "measured": "511ac4eb5a4d9e0f23a156af4f67d726cccdc4d83f339599b348f05ab2c66bf0"
+    },
+    {
+      "id": "overlay-first-use-disabled",
+      "group": "First Use",
+      "mode": "dark",
+      "gallery": "9c904e8bac878c025f5b0f3e1bebb80d2e3730cc973701cceac3888c2417d8cd",
+      "measured": "9c904e8bac878c025f5b0f3e1bebb80d2e3730cc973701cceac3888c2417d8cd"
+    },
+    {
+      "id": "overlay-first-use-disabled",
+      "group": "First Use",
+      "mode": "light",
+      "gallery": "e4f0099ff574ff469bbbbbce00466b067da59f0e2b886579f3e4f2e1e2577fb7",
+      "measured": "e4f0099ff574ff469bbbbbce00466b067da59f0e2b886579f3e4f2e1e2577fb7"
+    },
+    {
+      "id": "overlay-first-use-unavailable",
+      "group": "First Use",
+      "mode": "dark",
+      "gallery": "ee0055b94f27258edb8e380660feaad9fbe41feed3d1cbdeda940848917885e0",
+      "measured": "ee0055b94f27258edb8e380660feaad9fbe41feed3d1cbdeda940848917885e0"
+    },
+    {
+      "id": "overlay-first-use-unavailable",
+      "group": "First Use",
+      "mode": "light",
+      "gallery": "26740a95ab3af15ef0a24b71c3889f3303e6fd86366423fdbdd2cbeaa2cb4043",
+      "measured": "26740a95ab3af15ef0a24b71c3889f3303e6fd86366423fdbdd2cbeaa2cb4043"
+    },
+    {
+      "id": "overlay-first-use-recovery",
+      "group": "First Use",
+      "mode": "dark",
+      "gallery": "ce920392ec2deea82446e2eb2c1daac11a132c528e4e20623df22c16c22bb250",
+      "measured": "ce920392ec2deea82446e2eb2c1daac11a132c528e4e20623df22c16c22bb250"
+    },
+    {
+      "id": "overlay-first-use-recovery",
+      "group": "First Use",
+      "mode": "light",
+      "gallery": "5d26bd3c15ce5ba513557cd1fdc4612a7b5b59ef7a2144569075d67e82a4e41a",
+      "measured": "5d26bd3c15ce5ba513557cd1fdc4612a7b5b59ef7a2144569075d67e82a4e41a"
+    },
+    {
+      "id": "overlay-trust-available",
+      "group": "Extension Trust",
+      "mode": "dark",
+      "gallery": "c518c2c1563aea3eddcf0fca8c5ff529d2d5ce8daa0dbe83aab89efc89715cc3",
+      "measured": "c518c2c1563aea3eddcf0fca8c5ff529d2d5ce8daa0dbe83aab89efc89715cc3"
+    },
+    {
+      "id": "overlay-trust-available",
+      "group": "Extension Trust",
+      "mode": "light",
+      "gallery": "cfb6a16c387ebf7eb6bf5dc2845047a42ea0eb3d503ac99d366ff4b59c691324",
+      "measured": "cfb6a16c387ebf7eb6bf5dc2845047a42ea0eb3d503ac99d366ff4b59c691324"
+    },
+    {
+      "id": "overlay-trust-installed",
+      "group": "Extension Trust",
+      "mode": "dark",
+      "gallery": "8cfe5527aaf61a57394d2ecc749ec980d1636a61769f48e668060a350c2e095e",
+      "measured": "8cfe5527aaf61a57394d2ecc749ec980d1636a61769f48e668060a350c2e095e"
+    },
+    {
+      "id": "overlay-trust-installed",
+      "group": "Extension Trust",
+      "mode": "light",
+      "gallery": "93ef8d2270469ef8e7b59170e6cabedc692fe53a05bc6529a1c7ff9e507a182d",
+      "measured": "93ef8d2270469ef8e7b59170e6cabedc692fe53a05bc6529a1c7ff9e507a182d"
+    },
+    {
+      "id": "overlay-trust-recovery",
+      "group": "Extension Trust",
+      "mode": "dark",
+      "gallery": "f4822c94ac7a8b69425975ceb2a53a7d6f382deaf5d53508b5f0e123392c2b91",
+      "measured": "f4822c94ac7a8b69425975ceb2a53a7d6f382deaf5d53508b5f0e123392c2b91"
+    },
+    {
+      "id": "overlay-trust-recovery",
+      "group": "Extension Trust",
+      "mode": "light",
+      "gallery": "80a8ccf79e66b89b530e35dea4ab1795bcfe0b70212a76adf948fd50a5fff3a2",
+      "measured": "80a8ccf79e66b89b530e35dea4ab1795bcfe0b70212a76adf948fd50a5fff3a2"
+    },
+    {
+      "id": "bundled-translate",
+      "group": "Google Translate",
+      "mode": "dark",
+      "gallery": "05644c10a248b3555a7e2e500926a58a1e1e2702164134ad90eb30865a6c97e2",
+      "measured": "05644c10a248b3555a7e2e500926a58a1e1e2702164134ad90eb30865a6c97e2"
+    },
+    {
+      "id": "bundled-translate",
+      "group": "Google Translate",
+      "mode": "light",
+      "gallery": "ee7f11b809022a033ffd2aea03752b6b5232f315ecc924537ba670d33bf2034a",
+      "measured": "ee7f11b809022a033ffd2aea03752b6b5232f315ecc924537ba670d33bf2034a"
+    },
+    {
+      "id": "bundled-translate-setup",
+      "group": "Google Translate",
+      "mode": "dark",
+      "gallery": "1923824f02eab338c8977786932824bd269f3d5740985babc6eb5f7e484bfc73",
+      "measured": "1923824f02eab338c8977786932824bd269f3d5740985babc6eb5f7e484bfc73"
+    },
+    {
+      "id": "bundled-translate-setup",
+      "group": "Google Translate",
+      "mode": "light",
+      "gallery": "a42f04a5c377f349bf441d87d264719535e9832dc0d0889b4f7fea3a9da80e79",
+      "measured": "a42f04a5c377f349bf441d87d264719535e9832dc0d0889b4f7fea3a9da80e79"
+    },
+    {
+      "id": "bundled-translate-failure",
+      "group": "Google Translate",
+      "mode": "dark",
+      "gallery": "8480537e70caa2f14de950d183829f367ad6e35c96acc5aa972c1057e113f0f7",
+      "measured": "d0eb1e19b3a07541de302aa3ffd238aaa520d0b1aba0025686248107b9b7c82b",
+      "replay": "Back focus and missing empty footer group",
+      "replayDigest": "d0eb1e19b3a07541de302aa3ffd238aaa520d0b1aba0025686248107b9b7c82b",
+      "changedRegion": [
+        14,
+        6,
+        736,
+        468
+      ]
+    },
+    {
+      "id": "bundled-translate-failure",
+      "group": "Google Translate",
+      "mode": "light",
+      "gallery": "f8e57d9578d8b16ca2765066a3dcd2ca6982018f4b6a3b6bc2925efee5518a57",
+      "measured": "5c492fd478a39c242ca8e17a6d890d320c99399092290700eff6e28a926d93eb",
+      "replay": "Back focus and missing empty footer group",
+      "replayDigest": "5c492fd478a39c242ca8e17a6d890d320c99399092290700eff6e28a926d93eb",
+      "changedRegion": [
+        14,
+        6,
+        736,
+        468
+      ]
+    },
+    {
+      "id": "bundled-kaomoji",
+      "group": "Kaomoji Search",
+      "mode": "dark",
+      "gallery": "67154286c2c001385cee040907d437683693e2ded7c68788f05e62bfa2cdb4bc",
+      "measured": "67154286c2c001385cee040907d437683693e2ded7c68788f05e62bfa2cdb4bc"
+    },
+    {
+      "id": "bundled-kaomoji",
+      "group": "Kaomoji Search",
+      "mode": "light",
+      "gallery": "a9b5e41b182ae0be2737eeabc27fbc4e1999e369e203baebb6d39467e7383832",
+      "measured": "a9b5e41b182ae0be2737eeabc27fbc4e1999e369e203baebb6d39467e7383832"
+    },
+    {
+      "id": "bundled-can-i-use",
+      "group": "Can I Use",
+      "mode": "dark",
+      "gallery": "4d6f0031b3fb79e6f8f6125c228f3e872f98de16ebeb5410c6b08be24b7de086",
+      "measured": "4d6f0031b3fb79e6f8f6125c228f3e872f98de16ebeb5410c6b08be24b7de086"
+    },
+    {
+      "id": "bundled-can-i-use",
+      "group": "Can I Use",
+      "mode": "light",
+      "gallery": "30f970d4959e6d86c438c6a1b1e84369da3bff1d9c26cb39ef2cb112004a9265",
+      "measured": "30f970d4959e6d86c438c6a1b1e84369da3bff1d9c26cb39ef2cb112004a9265"
+    },
+    {
+      "id": "bundled-can-i-use-details",
+      "group": "Can I Use",
+      "mode": "dark",
+      "gallery": "5257b1984d9386bbebf119e9a9d63c393aafd24867402c438f96ccd943c5ce3e",
+      "measured": "5257b1984d9386bbebf119e9a9d63c393aafd24867402c438f96ccd943c5ce3e"
+    },
+    {
+      "id": "bundled-can-i-use-details",
+      "group": "Can I Use",
+      "mode": "light",
+      "gallery": "b3a2ee3763a8e7f796615321c199f94b030e5d5a3d62989677e777532db71516",
+      "measured": "b3a2ee3763a8e7f796615321c199f94b030e5d5a3d62989677e777532db71516"
+    },
+    {
+      "id": "bundled-can-i-use-setup",
+      "group": "Can I Use",
+      "mode": "dark",
+      "gallery": "34ed19d300b8cbc830a2daf09e4904180d5cf88b81383ea1cdedeaa5742b2620",
+      "measured": "34ed19d300b8cbc830a2daf09e4904180d5cf88b81383ea1cdedeaa5742b2620"
+    },
+    {
+      "id": "bundled-can-i-use-setup",
+      "group": "Can I Use",
+      "mode": "light",
+      "gallery": "e5a843d96fbdd37e99d20cde2c1e30f8f4139cbc6c7db5414c6c0878254f2aff",
+      "measured": "e5a843d96fbdd37e99d20cde2c1e30f8f4139cbc6c7db5414c6c0878254f2aff"
+    },
+    {
+      "id": "settings-general",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "2be707eb119bed1276d4fd65477ed873cb6ddd5eb70546618969a0147d7e26be",
+      "measured": "2be707eb119bed1276d4fd65477ed873cb6ddd5eb70546618969a0147d7e26be"
+    },
+    {
+      "id": "settings-general",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "6ef0029b0d69a0161a352c5aeeb0ffef391e6c9dff52158bb74514bdfb3fed8a",
+      "measured": "6ef0029b0d69a0161a352c5aeeb0ffef391e6c9dff52158bb74514bdfb3fed8a"
+    },
+    {
+      "id": "settings-history",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "3f08296d96d1fad9cc76df47348344879daee44a16c0e4311bff23563c8ad284",
+      "measured": "3f08296d96d1fad9cc76df47348344879daee44a16c0e4311bff23563c8ad284"
+    },
+    {
+      "id": "settings-history",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "971cb90a7a5386311f5c74f287ca8e31cfc277243571d0890d7404e1946de4ca",
+      "measured": "971cb90a7a5386311f5c74f287ca8e31cfc277243571d0890d7404e1946de4ca"
+    },
+    {
+      "id": "settings-appearance",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "e6c9cee8cdbaa589eb5e2c2f9a28574e89d81749459c654d3e223065e07c06af",
+      "measured": "e6c9cee8cdbaa589eb5e2c2f9a28574e89d81749459c654d3e223065e07c06af"
+    },
+    {
+      "id": "settings-appearance",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "08a57972c375b289a221fc4f192bbdbb5dc1149fc063c5984607d276a97ba0ea",
+      "measured": "08a57972c375b289a221fc4f192bbdbb5dc1149fc063c5984607d276a97ba0ea"
+    },
+    {
+      "id": "settings-desktop",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "bde14bdf8dcdd93fa37cc0f7823f397df8e8a3161b2ac0b04767dcf502baf571",
+      "measured": "bde14bdf8dcdd93fa37cc0f7823f397df8e8a3161b2ac0b04767dcf502baf571"
+    },
+    {
+      "id": "settings-desktop",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "9df84902e4595ca2e8fa399c3434dff4c1a1b7e44cd7112b98597806dd2827b3",
+      "measured": "9df84902e4595ca2e8fa399c3434dff4c1a1b7e44cd7112b98597806dd2827b3"
+    },
+    {
+      "id": "settings-keyboard",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "84562ee96d6a4156b71186eaec295559abae7375241b52552792f7b2e6b30852",
+      "measured": "84562ee96d6a4156b71186eaec295559abae7375241b52552792f7b2e6b30852"
+    },
+    {
+      "id": "settings-keyboard",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "5245372a72bc6eb959ab0cf3d7216c2419962e45641ccfffb9dc50a9d72d8526",
+      "measured": "5245372a72bc6eb959ab0cf3d7216c2419962e45641ccfffb9dc50a9d72d8526"
+    },
+    {
+      "id": "settings-browser",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "159eb436ac3671a490fcd11a935186ea0088dcedc938e00000e9fbc620a29940",
+      "measured": "159eb436ac3671a490fcd11a935186ea0088dcedc938e00000e9fbc620a29940"
+    },
+    {
+      "id": "settings-browser",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "5639317349beacb1b438e088aa191c3c8672f12dd96756a4e23d166786f80383",
+      "measured": "5639317349beacb1b438e088aa191c3c8672f12dd96756a4e23d166786f80383"
+    },
+    {
+      "id": "settings-storage",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "db9405aff29f9d7961868cd4bbc5457e675acbb3539470257427313708cc96f9",
+      "measured": "db9405aff29f9d7961868cd4bbc5457e675acbb3539470257427313708cc96f9"
+    },
+    {
+      "id": "settings-storage",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "92953b35e5a416eff665026dd13340f311a0805f86eda88df9fe9ea6beae2e72",
+      "measured": "92953b35e5a416eff665026dd13340f311a0805f86eda88df9fe9ea6beae2e72"
+    },
+    {
+      "id": "settings-reset",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "5187ae351ab429ba4a228944bc06c9f3a8840ab9ff851c99b86d8069b4b9bafe",
+      "measured": "5187ae351ab429ba4a228944bc06c9f3a8840ab9ff851c99b86d8069b4b9bafe"
+    },
+    {
+      "id": "settings-reset",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "43c02752130127b7e1ac5536a20227d6ebcf18f72d8bbb1a6f8d31e2ca9ca02c",
+      "measured": "43c02752130127b7e1ac5536a20227d6ebcf18f72d8bbb1a6f8d31e2ca9ca02c"
+    },
+    {
+      "id": "settings-updates",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "240ea36e84077beb731076c346f145c2bec1cd9892331ab2053e2e17ede5401e",
+      "measured": "240ea36e84077beb731076c346f145c2bec1cd9892331ab2053e2e17ede5401e"
+    },
+    {
+      "id": "settings-updates",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "3bfdb5b5d7b6122da46108a72a9490c2fadaeb11406edcbed936d840a9d896fa",
+      "measured": "3bfdb5b5d7b6122da46108a72a9490c2fadaeb11406edcbed936d840a9d896fa"
+    },
+    {
+      "id": "settings-about",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "01b2de9c956c8b585f88a3be8eb247af400cb1537cb8a160d0f290e02b4176cb",
+      "measured": "01b2de9c956c8b585f88a3be8eb247af400cb1537cb8a160d0f290e02b4176cb"
+    },
+    {
+      "id": "settings-about",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "10ffde2c272a0ca87502d495ea77dd057c3e536f9ed575c305663f0bd1eb9fd2",
+      "measured": "10ffde2c272a0ca87502d495ea77dd057c3e536f9ed575c305663f0bd1eb9fd2"
+    },
+    {
+      "id": "settings-workflow-editor",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "c5a9cf6a2e9751c067e9c4a61d58e151a7d611e0f62f8578e9e8c37912c76431",
+      "measured": "c5a9cf6a2e9751c067e9c4a61d58e151a7d611e0f62f8578e9e8c37912c76431"
+    },
+    {
+      "id": "settings-workflow-editor",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "316b6201828497e9120370a4e363be4db4b06c5c6e27f253b4f808229e63e478",
+      "measured": "316b6201828497e9120370a4e363be4db4b06c5c6e27f253b4f808229e63e478"
+    },
+    {
+      "id": "settings-workflow-actions",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "6b6a0176104a475c2ac5f0b6bd28c7ce33161ee4f8c54422c0fe58eae47bb343",
+      "measured": "6b6a0176104a475c2ac5f0b6bd28c7ce33161ee4f8c54422c0fe58eae47bb343"
+    },
+    {
+      "id": "settings-workflow-actions",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "b501fe01a85839c2588c1b49163575e0c037e5a2a1277b369936b4f91a27b0c3",
+      "measured": "b501fe01a85839c2588c1b49163575e0c037e5a2a1277b369936b4f91a27b0c3"
+    },
+    {
+      "id": "settings-workflow-delete",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "47312031cf63638c6673060a69eb2c4dc0196d7e2a1fbc3eca60d95681d23438",
+      "measured": "47312031cf63638c6673060a69eb2c4dc0196d7e2a1fbc3eca60d95681d23438"
+    },
+    {
+      "id": "settings-workflow-delete",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "807fabd4aa4a8d93728f668d51ef176d18ef658a92c153360a94d0da9ae422cd",
+      "measured": "807fabd4aa4a8d93728f668d51ef176d18ef658a92c153360a94d0da9ae422cd"
+    },
+    {
+      "id": "settings-workflow-discard",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "dbc64cd174a25fd2f5af50b75751665e7d5f22ebb35497fa15035a3055a4f32d",
+      "measured": "dbc64cd174a25fd2f5af50b75751665e7d5f22ebb35497fa15035a3055a4f32d"
+    },
+    {
+      "id": "settings-workflow-discard",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "20919e90c3c5ef969132a547c63f461a524819125c8eb0ad4a505bff74c07768",
+      "measured": "20919e90c3c5ef969132a547c63f461a524819125c8eb0ad4a505bff74c07768"
+    },
+    {
+      "id": "settings-discard",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "0b80411866a54eac34c8c9a02d5bec2f45ff0d3c7d63e702583fde29a7a6e5a3",
+      "measured": "0b80411866a54eac34c8c9a02d5bec2f45ff0d3c7d63e702583fde29a7a6e5a3"
+    },
+    {
+      "id": "settings-discard",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "bf6ec4e69dce2cf4d1cacb854999e7cc0062844677f83da282d7766087f4c3dc",
+      "measured": "bf6ec4e69dce2cf4d1cacb854999e7cc0062844677f83da282d7766087f4c3dc"
+    },
+    {
+      "id": "settings-setup",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "16764376196c8e5dd9be104fa14696a539518468e74df9104d54bca0fb47b2f1",
+      "measured": "16764376196c8e5dd9be104fa14696a539518468e74df9104d54bca0fb47b2f1"
+    },
+    {
+      "id": "settings-setup",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "585830f55fb930713eb30cd57a4a0a02f15515c0874f107d6ea224622587406c",
+      "measured": "585830f55fb930713eb30cd57a4a0a02f15515c0874f107d6ea224622587406c"
+    },
+    {
+      "id": "settings-recovery",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "f224dedcdffe943e740ea568c37d87e4e517ed467c3ee5afca40b661863add8e",
+      "measured": "f224dedcdffe943e740ea568c37d87e4e517ed467c3ee5afca40b661863add8e"
+    },
+    {
+      "id": "settings-recovery",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "041650db7e3031233c8aec2c1da2ef015addcb75d27c2c3cf6673a281ff2f5b5",
+      "measured": "041650db7e3031233c8aec2c1da2ef015addcb75d27c2c3cf6673a281ff2f5b5"
+    },
+    {
+      "id": "settings-save-error",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "ba0ce0e7341b198484274f8518d5106ef3d0b19b014997a0928c405bf92b17fd",
+      "measured": "ba0ce0e7341b198484274f8518d5106ef3d0b19b014997a0928c405bf92b17fd"
+    },
+    {
+      "id": "settings-save-error",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "a1ac872a3fc75d28996496e6fc39aa803ae1a5cd367fbaea14ccf381b4925ec6",
+      "measured": "a1ac872a3fc75d28996496e6fc39aa803ae1a5cd367fbaea14ccf381b4925ec6"
+    },
+    {
+      "id": "settings-appearanceswitcher",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "90f4b4988e47f5750495ed9f1200ca2ce81293345644b363bdd0627f110c8a0d",
+      "measured": "90f4b4988e47f5750495ed9f1200ca2ce81293345644b363bdd0627f110c8a0d"
+    },
+    {
+      "id": "settings-appearanceswitcher",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "3e00ad7ea8f9bedae8cacc569bbea2e96671fb7388e7cb3caaa74a3959c15775",
+      "measured": "3e00ad7ea8f9bedae8cacc569bbea2e96671fb7388e7cb3caaa74a3959c15775"
+    },
+    {
+      "id": "settings-applicationsearch",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "1eb3bdb7cfe1c17c0751aaf23128659c01028a5dae19c9c810f452d75e32e9e5",
+      "measured": "1eb3bdb7cfe1c17c0751aaf23128659c01028a5dae19c9c810f452d75e32e9e5"
+    },
+    {
+      "id": "settings-applicationsearch",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "05d172a493627a298ce240c5873117c1a372ff4394657e9f69044949a17ac86e",
+      "measured": "05d172a493627a298ce240c5873117c1a372ff4394657e9f69044949a17ac86e"
+    },
+    {
+      "id": "settings-base64conversion",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "ba67f8792b6703164a876363232993fc1478743be9ce7bc875111b182a2d1053",
+      "measured": "ba67f8792b6703164a876363232993fc1478743be9ce7bc875111b182a2d1053"
+    },
+    {
+      "id": "settings-base64conversion",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "769b668169f55419e69ccc58adc24a8f0f08af885c6c56ae4560321b1dec2aed",
+      "measured": "769b668169f55419e69ccc58adc24a8f0f08af885c6c56ae4560321b1dec2aed"
+    },
+    {
+      "id": "settings-browserbookmarks",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "bbfbf04e0ec9aa5db17b6adf89e2385153981ce86a6f8695237b810d80017903",
+      "measured": "bbfbf04e0ec9aa5db17b6adf89e2385153981ce86a6f8695237b810d80017903"
+    },
+    {
+      "id": "settings-browserbookmarks",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "62197042e7afc897ed00781bcadf60f911ddb9efbf5e70ee91a82fc69c18504b",
+      "measured": "62197042e7afc897ed00781bcadf60f911ddb9efbf5e70ee91a82fc69c18504b"
+    },
+    {
+      "id": "settings-calculator",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "8851dee04090e0f968fbbd46feacc6d7ef2aac9c84378977a3effe5e4ad62934",
+      "measured": "8851dee04090e0f968fbbd46feacc6d7ef2aac9c84378977a3effe5e4ad62934"
+    },
+    {
+      "id": "settings-calculator",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "4f43359a0682ce1f8a7571f15a9843cdd93a6232052309e9a12d97f8d2225c93",
+      "measured": "4f43359a0682ce1f8a7571f15a9843cdd93a6232052309e9a12d97f8d2225c93"
+    },
+    {
+      "id": "settings-colorconverter",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "8cd115a337866f48a957ecee96c0bfbb3ad5a134b1b761cdd4e7466313ca71c0",
+      "measured": "8cd115a337866f48a957ecee96c0bfbb3ad5a134b1b761cdd4e7466313ca71c0"
+    },
+    {
+      "id": "settings-colorconverter",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "0a07f4a7333bef8e26dd99a50ae453cf76fcb05b59a0993e5f84d936f38b9b43",
+      "measured": "0a07f4a7333bef8e26dd99a50ae453cf76fcb05b59a0993e5f84d936f38b9b43"
+    },
+    {
+      "id": "settings-currencyconversion",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "fea7f26af016bf5973d3c1d4182e18e2bd8b2fc8410fdab8876c1eefc394a61e",
+      "measured": "fea7f26af016bf5973d3c1d4182e18e2bd8b2fc8410fdab8876c1eefc394a61e"
+    },
+    {
+      "id": "settings-currencyconversion",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "4c6446a60f6412afa1b2c6d05826a73fb7c520fe8d159cc2fba207b720bed8a0",
+      "measured": "4c6446a60f6412afa1b2c6d05826a73fb7c520fe8d159cc2fba207b720bed8a0"
+    },
+    {
+      "id": "settings-customwebsearch",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "26972333187359dccf0ff21e36823e5cd6e32b0d4b82532f6df1860ea5ef87aa",
+      "measured": "26972333187359dccf0ff21e36823e5cd6e32b0d4b82532f6df1860ea5ef87aa"
+    },
+    {
+      "id": "settings-customwebsearch",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "d6856664ea6ad2083ee0fd035b2efd9b51841386ba6025832d6b7ffb058c2b11",
+      "measured": "d6856664ea6ad2083ee0fd035b2efd9b51841386ba6025832d6b7ffb058c2b11"
+    },
+    {
+      "id": "settings-deepltranslator",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "58b6295f75a4896c1c87471af6d0d3b1ff62694a30a8518bbbd4b895104e5ec0",
+      "measured": "58b6295f75a4896c1c87471af6d0d3b1ff62694a30a8518bbbd4b895104e5ec0"
+    },
+    {
+      "id": "settings-deepltranslator",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "eaeac47873c6007f74e5a838b7e789e2738edb1a3e0aec2bdbded7409f0016e3",
+      "measured": "eaeac47873c6007f74e5a838b7e789e2738edb1a3e0aec2bdbded7409f0016e3"
+    },
+    {
+      "id": "settings-filesearch",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "40dcd298dadda6fcc66f1412b9d8226f104e97a422bedece894539169d85385d",
+      "measured": "40dcd298dadda6fcc66f1412b9d8226f104e97a422bedece894539169d85385d"
+    },
+    {
+      "id": "settings-filesearch",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "ceecb0cfeb96fdafb98ea8d1cc10491a00b174f8758f1e0d824e252adeddb882",
+      "measured": "ceecb0cfeb96fdafb98ea8d1cc10491a00b174f8758f1e0d824e252adeddb882"
+    },
+    {
+      "id": "settings-jetbrainstoolbox",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "86c9b89ff9e3d560002f7251c0cee6842beefc6339d9826b73ce07e30de5b40d",
+      "measured": "86c9b89ff9e3d560002f7251c0cee6842beefc6339d9826b73ce07e30de5b40d"
+    },
+    {
+      "id": "settings-jetbrainstoolbox",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "18979bc75cef02807b16fef83aff32c2505c2d6c671c46d80f3ab749f22c9536",
+      "measured": "18979bc75cef02807b16fef83aff32c2505c2d6c671c46d80f3ab749f22c9536"
+    },
+    {
+      "id": "settings-passwordgenerator",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "90a33ef9d732229d30cbff646d0bc3cd4f40b7c7e53aca4571855258676902c0",
+      "measured": "90a33ef9d732229d30cbff646d0bc3cd4f40b7c7e53aca4571855258676902c0"
+    },
+    {
+      "id": "settings-passwordgenerator",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "8beac64e40feb542ed4ab23d6f15a1a9ca78fda710821a7f621843a8be5f9124",
+      "measured": "8beac64e40feb542ed4ab23d6f15a1a9ca78fda710821a7f621843a8be5f9124"
+    },
+    {
+      "id": "settings-quickformatter",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "4e3507cd98297b458c2b1c04f8385e3b0aa9bed1500a6323ddfeeb98c85b3ca1",
+      "measured": "4e3507cd98297b458c2b1c04f8385e3b0aa9bed1500a6323ddfeeb98c85b3ca1"
+    },
+    {
+      "id": "settings-quickformatter",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "df18dc3c693a5dad34c1efe74af197aa3a95f5d117ee198f57f1060836fdab03",
+      "measured": "df18dc3c693a5dad34c1efe74af197aa3a95f5d117ee198f57f1060836fdab03"
+    },
+    {
+      "id": "settings-rowlandtexteditor",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "2dc25202c5eeb2bce65ca3fc6f9e83bfdcc797099df39f0946c58692f2457d16",
+      "measured": "2dc25202c5eeb2bce65ca3fc6f9e83bfdcc797099df39f0946c58692f2457d16"
+    },
+    {
+      "id": "settings-rowlandtexteditor",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "aab68172ee4bc3818ec5a07005e913188de66dfcf4c60822315f05a116fdf80c",
+      "measured": "aab68172ee4bc3818ec5a07005e913188de66dfcf4c60822315f05a116fdf80c"
+    },
+    {
+      "id": "settings-simplefilesearch",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "5330a568297c5afb98acd66367c52c5eea3e509a6f74ddd79f242ed92b5b5bf0",
+      "measured": "5330a568297c5afb98acd66367c52c5eea3e509a6f74ddd79f242ed92b5b5bf0"
+    },
+    {
+      "id": "settings-simplefilesearch",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "9bbbb3e0e6aa7e63f63f7c50b7c668c4eb1eadc24051bc14a3e1cedcd17a4b34",
+      "measured": "9bbbb3e0e6aa7e63f63f7c50b7c668c4eb1eadc24051bc14a3e1cedcd17a4b34"
+    },
+    {
+      "id": "settings-systemcommands",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "fde422744de38f311b51bbbb9b54a9849b7dac451ad2891df163f9512afa2f8f",
+      "measured": "fde422744de38f311b51bbbb9b54a9849b7dac451ad2891df163f9512afa2f8f"
+    },
+    {
+      "id": "settings-systemcommands",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "bf98f7192451de52446bf340482e43e5323b61946a8a4dd60996a60fbba85506",
+      "measured": "bf98f7192451de52446bf340482e43e5323b61946a8a4dd60996a60fbba85506"
+    },
+    {
+      "id": "settings-systemsettings",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "e49ee452cc6f4de00ee27c025f0bbe19dd30f5c2b113e62592f51ecb79926339",
+      "measured": "e49ee452cc6f4de00ee27c025f0bbe19dd30f5c2b113e62592f51ecb79926339"
+    },
+    {
+      "id": "settings-systemsettings",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "e694c5f109ea0230891e846c170a52060b28e6a89b7af7e1dedb076fa62e27da",
+      "measured": "e694c5f109ea0230891e846c170a52060b28e6a89b7af7e1dedb076fa62e27da"
+    },
+    {
+      "id": "settings-terminallauncher",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "9fc76b2cdf7a3db97f17f1da23e652a1ea70388f4e065cf66e34ddb441bb9a76",
+      "measured": "9fc76b2cdf7a3db97f17f1da23e652a1ea70388f4e065cf66e34ddb441bb9a76"
+    },
+    {
+      "id": "settings-terminallauncher",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "0dbf7fd766e4f97b92c45c3c5fb9a754c4f0581fc4cb8d1ea394af4168ee8c8d",
+      "measured": "0dbf7fd766e4f97b92c45c3c5fb9a754c4f0581fc4cb8d1ea394af4168ee8c8d"
+    },
+    {
+      "id": "settings-uelicommand",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "162e08d0d8f050b6b20d3c8ae9e83a291a127e2b1b0bd9117063b9b5fb56b0b5",
+      "measured": "162e08d0d8f050b6b20d3c8ae9e83a291a127e2b1b0bd9117063b9b5fb56b0b5"
+    },
+    {
+      "id": "settings-uelicommand",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "d21fa9f89971dfaee77b367228c8fcbf63d5282e5d7a1752c42be7f6dd9f0544",
+      "measured": "d21fa9f89971dfaee77b367228c8fcbf63d5282e5d7a1752c42be7f6dd9f0544"
+    },
+    {
+      "id": "settings-uuidgenerator",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "bdca95e5dcaa6f0c9d56a4e6ce4170079991ba1286b1b60fd0650836d8bc3487",
+      "measured": "bdca95e5dcaa6f0c9d56a4e6ce4170079991ba1286b1b60fd0650836d8bc3487"
+    },
+    {
+      "id": "settings-uuidgenerator",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "37250edbd2609d6bcd110278c61fb5cc5a34e8d8b531260eb85633a30c56b9ec",
+      "measured": "37250edbd2609d6bcd110278c61fb5cc5a34e8d8b531260eb85633a30c56b9ec"
+    },
+    {
+      "id": "settings-vscode",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "3ac4eaa7a67a04e29511f0a463ec794a8b9b90a9fcc2e434b2b6353a53ef2304",
+      "measured": "3ac4eaa7a67a04e29511f0a463ec794a8b9b90a9fcc2e434b2b6353a53ef2304"
+    },
+    {
+      "id": "settings-vscode",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "56370ebbf7c58a27ad6edba9fd7d570932ca919a23910e3a27a1fccea61472b6",
+      "measured": "56370ebbf7c58a27ad6edba9fd7d570932ca919a23910e3a27a1fccea61472b6"
+    },
+    {
+      "id": "settings-websearch",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "7a46c0842f219984afe95a65bbf8d9cf3ed94318303ae6607f5cd7ee7e661e76",
+      "measured": "7a46c0842f219984afe95a65bbf8d9cf3ed94318303ae6607f5cd7ee7e661e76"
+    },
+    {
+      "id": "settings-websearch",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "d894367600055c341aa8303ad28f18690d16ad5b2d0a672b3a829bc97e946843",
+      "measured": "d894367600055c341aa8303ad28f18690d16ad5b2d0a672b3a829bc97e946843"
+    },
+    {
+      "id": "settings-workflow",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "3667a1d4fba4c3e7e911eaa746a28afc9955321c549eeba76b7c2526c1642173",
+      "measured": "3667a1d4fba4c3e7e911eaa746a28afc9955321c549eeba76b7c2526c1642173"
+    },
+    {
+      "id": "settings-workflow",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "2951a5497fe0ca3e5f7d83bd165c79bb6cbec59070cf229fab34423767decb9d",
+      "measured": "2951a5497fe0ca3e5f7d83bd165c79bb6cbec59070cf229fab34423767decb9d"
+    },
+    {
+      "id": "settings-google-translate",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "d052e9af87aedc07cfd94f2e9c5de160830fe331c09df1d7e20cd369454862f3",
+      "measured": "d052e9af87aedc07cfd94f2e9c5de160830fe331c09df1d7e20cd369454862f3"
+    },
+    {
+      "id": "settings-google-translate",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "f5c5996982be852dcf9e4296a52bc87896eb75ddde0a025349de907df0cbef21",
+      "measured": "f5c5996982be852dcf9e4296a52bc87896eb75ddde0a025349de907df0cbef21"
+    },
+    {
+      "id": "settings-kaomoji-search",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "538b1e8fa3dc26e0af6f6e3548c44f4935a80d1b90bc670f277079252902b9d7",
+      "measured": "538b1e8fa3dc26e0af6f6e3548c44f4935a80d1b90bc670f277079252902b9d7"
+    },
+    {
+      "id": "settings-kaomoji-search",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "96c11d1c9903085e0d02832d39b4befb2d191052894d2c5c367b5c5a01901ec0",
+      "measured": "96c11d1c9903085e0d02832d39b4befb2d191052894d2c5c367b5c5a01901ec0"
+    },
+    {
+      "id": "settings-can-i-use",
+      "group": "Settings",
+      "mode": "dark",
+      "gallery": "3b605c3b2ff73a94ea2db013a6f5d88e8c00f34bee1a309922cdf40f9b5d722a",
+      "measured": "3b605c3b2ff73a94ea2db013a6f5d88e8c00f34bee1a309922cdf40f9b5d722a"
+    },
+    {
+      "id": "settings-can-i-use",
+      "group": "Settings",
+      "mode": "light",
+      "gallery": "1888ba154490dee548f75261cbd140787009e4c62860f58036d49813eb738db9",
+      "measured": "1888ba154490dee548f75261cbd140787009e4c62860f58036d49813eb738db9"
+    },
+    {
+      "id": "alert-basic",
+      "group": "Confirmation Dialogs",
+      "mode": "dark",
+      "gallery": "b510a563b4868d59bea2db88f2bf21b4a5f41738fccfc5c113d22834ba2dddec",
+      "measured": "b510a563b4868d59bea2db88f2bf21b4a5f41738fccfc5c113d22834ba2dddec"
+    },
+    {
+      "id": "alert-basic",
+      "group": "Confirmation Dialogs",
+      "mode": "light",
+      "gallery": "c1c0441e7a34f6529934347e9e9bbb080393d3334d9d5c5d341f37a498cbb452",
+      "measured": "c1c0441e7a34f6529934347e9e9bbb080393d3334d9d5c5d341f37a498cbb452"
+    },
+    {
+      "id": "alert-danger",
+      "group": "Confirmation Dialogs",
+      "mode": "dark",
+      "gallery": "56ff8e210053c9aae64de95c8d558f73018c5113afe503d6f817dbcc556a487f",
+      "measured": "56ff8e210053c9aae64de95c8d558f73018c5113afe503d6f817dbcc556a487f"
+    },
+    {
+      "id": "alert-danger",
+      "group": "Confirmation Dialogs",
+      "mode": "light",
+      "gallery": "1f9f7aa2f91838fb24fef1abf0fa2dfa29e790eda6f5becdbdff0f0f50ab77e7",
+      "measured": "1f9f7aa2f91838fb24fef1abf0fa2dfa29e790eda6f5becdbdff0f0f50ab77e7"
+    },
+    {
+      "id": "alert-remember",
+      "group": "Confirmation Dialogs",
+      "mode": "dark",
+      "gallery": "41866790e1e353f02a7833fe7a2b2d5a95b96800c6e94d9db500587227f37d71",
+      "measured": "41866790e1e353f02a7833fe7a2b2d5a95b96800c6e94d9db500587227f37d71"
+    },
+    {
+      "id": "alert-remember",
+      "group": "Confirmation Dialogs",
+      "mode": "light",
+      "gallery": "eed2ec5080386fea5d3cd17ea7fc9fc5347aea3b89774e8a19704c02459216f0",
+      "measured": "eed2ec5080386fea5d3cd17ea7fc9fc5347aea3b89774e8a19704c02459216f0"
+    },
+    {
+      "id": "alert-long",
+      "group": "Confirmation Dialogs",
+      "mode": "dark",
+      "gallery": "2e794435c1fea75b0f32f735186644553e4646f9f6d027ad9338c22161245061",
+      "measured": "2e794435c1fea75b0f32f735186644553e4646f9f6d027ad9338c22161245061"
+    },
+    {
+      "id": "alert-long",
+      "group": "Confirmation Dialogs",
+      "mode": "light",
+      "gallery": "56264d70d45550640d1f09240549c102952b461fc60a6c5c7ecfef874db73543",
+      "measured": "56264d70d45550640d1f09240549c102952b461fc60a6c5c7ecfef874db73543"
+    }
+  ],
+  "themeChecks": [
+    {
+      "label": "navy-hud",
+      "states": 4,
+      "status": 0,
+      "issues": 0
+    },
+    {
+      "label": "navy-alert",
+      "states": 8,
+      "status": 0,
+      "issues": 0
+    },
+    {
+      "label": "navy-settings",
+      "states": 88,
+      "status": 0,
+      "issues": 0
+    },
+    {
+      "label": "navy-checks",
+      "states": 206,
+      "status": 0,
+      "issues": 0
+    },
+    {
+      "label": "jade-hud",
+      "states": 4,
+      "status": 0,
+      "issues": 0
+    },
+    {
+      "label": "jade-alert",
+      "states": 8,
+      "status": 0,
+      "issues": 0
+    },
+    {
+      "label": "jade-settings",
+      "states": 88,
+      "status": 0,
+      "issues": 0
+    },
+    {
+      "label": "jade-checks",
+      "states": 206,
+      "status": 0,
+      "issues": 0
+    },
+    {
+      "label": "ember-hud",
+      "states": 4,
+      "status": 0,
+      "issues": 0
+    },
+    {
+      "label": "ember-alert",
+      "states": 8,
+      "status": 0,
+      "issues": 0
+    },
+    {
+      "label": "ember-settings",
+      "states": 88,
+      "status": 0,
+      "issues": 0
+    },
+    {
+      "label": "ember-checks",
+      "states": 206,
+      "status": 0,
+      "issues": 0
+    }
+  ],
+  "confirmed": 7,
+  "findings": [
+    {
+      "short": "Wrong Result Runs",
+      "title": "Return Can Run the Previous Result",
+      "kind": "Defect",
+      "severity": "High",
+      "principle": "Command identity",
+      "scene": "search",
+      "guide": "Pressing Return while a new search loads can run the command from your last search.",
+      "impact": "With Sample Notes selected, I typed Atlas and pressed Return before results arrived. The launcher sent Sample Notes to the test handler. ⌘1 did the same.",
+      "recommend": "Clear the old selection as soon as the query changes. Keep the loading message visible. Wait for a new keypress after fresh results appear.",
+      "verified": "Reproduced in both themes with the real action store and a simulated executor. The trial blocked both stale actions.",
+      "locations": [
+        [
+          "src/launcher.ts",
+          938
+        ],
+        [
+          "src/launcher.ts",
+          1525
+        ],
+        [
+          "src/launcher.ts",
+          1725
+        ],
+        [
+          "src/launcher-ipc.ts",
+          153
+        ]
+      ],
+      "frames": [
+        [
+          "race-ready",
+          "Start",
+          "Sample Notes is selected for the query “Sample”."
+        ],
+        [
+          "race-typed",
+          "New Query",
+          "The search field says “Atlas”. The selected item and footer still say “Sample Notes”."
+        ],
+        [
+          "race-enter",
+          "Return",
+          "Return sent Sample Notes to the test handler. Atlas Design appeared when the search refreshed."
+        ]
+      ],
+      "default": 1,
+      "number": 1
+    },
+    {
+      "short": "Menu Loses Focus",
+      "title": "Actions Can Lose Focus and Change Targets",
+      "kind": "Defect",
+      "severity": "High",
+      "principle": "Focus and recovery",
+      "scene": "menu",
+      "guide": "A new search result can change which command the open menu controls.",
+      "impact": "I opened Actions while Atlas was loading. When results arrived, the menu switched from Sample Notes to Atlas Design. Focus moved to the page. Down Arrow and Esc stopped working.",
+      "recommend": "When the query changes, close Actions and keep focus in search. Never move an open menu to another result. If the list is empty or fails, keep search ready for input.",
+      "verified": "Reproduced in both themes. A trial kept focus in search through a late match, no matches and an error.",
+      "locations": [
+        [
+          "src/launcher.ts",
+          1244
+        ],
+        [
+          "src/launcher.ts",
+          1356
+        ],
+        [
+          "src/launcher.ts",
+          1568
+        ],
+        [
+          "src/launcher.ts",
+          1734
+        ]
+      ],
+      "frames": [
+        [
+          "race-key",
+          "Open Actions",
+          "The outline on Open Project shows keyboard focus. The footer still identifies Sample Notes."
+        ],
+        [
+          "race-settled",
+          "Reply Arrives",
+          "The footer now says Atlas Design. Open Project has lost its outline."
+        ],
+        [
+          "race-escape",
+          "After Esc",
+          "After Down Arrow and Esc, the menu is still open. Focus is on the document body."
+        ]
+      ],
+      "default": 0,
+      "number": 2
+    },
+    {
+      "short": "First Letter Is Lost",
+      "title": "Extension Search Misses the First Letter",
+      "kind": "Defect",
+      "severity": "Medium",
+      "principle": "Type immediately",
+      "scene": "entry",
+      "guide": "A visible search field ignores the first keystrokes until you press Tab.",
+      "impact": "Five searchable extension views opened with focus on Back to Search. Typing “a” left the field blank. Down Arrow did nothing in populated lists. After Tab, typing and navigation worked.",
+      "recommend": "Focus the first enabled search field once when a collection opens. Preserve focus during updates and keep existing rules for forms, dialogs and sign-in.",
+      "verified": "Reproduced in ten runs. The trial accepted the first letter in all ten and restored arrow navigation in populated lists and grids.",
+      "locations": [
+        [
+          "src/user-raycast-child.ts",
+          490
+        ],
+        [
+          "src/user-raycast-renderer.ts",
+          1552
+        ],
+        [
+          "src/user-raycast-renderer.ts",
+          1943
+        ],
+        [
+          "src/user-raycast-renderer.ts",
+          2109
+        ]
+      ],
+      "frames": [
+        [
+          "entry",
+          "Search Enabled",
+          "The fixture uses the app’s searchable flag. Focus starts on Back to Search."
+        ],
+        [
+          "extension-list",
+          "Gallery Fixture",
+          "The original sample sets the flag on a child. The resulting screen omits the search field."
+        ]
+      ],
+      "default": 0,
+      "number": 3
+    },
+    {
+      "short": "Faint Shortcut Hints",
+      "title": "Shortcut Hints Fade Into the Selection",
+      "kind": "Defect",
+      "severity": "Medium",
+      "principle": "Legibility",
+      "scene": "contrast",
+      "guide": "Nine of 30 text samples fell below a 4.5 to 1 contrast target.",
+      "impact": "In light mode, the selected number key measured 3.08 to 1. In dark mode, Search Actions… and the empty file search prompt each measured 3.74 to 1.",
+      "recommend": "Use stronger secondary text on tinted rows and keycaps. Give empty search fields an explicit placeholder color. Recheck contrast and selection hierarchy in both themes.",
+      "verified": "I compared text colors with the backgrounds in the screenshots. Estimated replacements are in the full report.",
+      "locations": [
+        [
+          "src/launcher.ts",
+          241
+        ],
+        [
+          "plugins/skins/src/client/tailwind.css",
+          515
+        ],
+        [
+          "src/user-raycast-action-panel.ts",
+          74
+        ]
+      ],
+      "frames": [
+        [
+          "home",
+          "Result Shortcuts",
+          "Check the ⌘1 keycaps on the selected row and ⌘K in the footer."
+        ],
+        [
+          "extension-actions",
+          "Actions Prompt",
+          "The prompt sits at the bottom of the extension panel."
+        ],
+        [
+          "tool-files-empty",
+          "File Search",
+          "Look for the placeholder in the empty search field."
+        ]
+      ],
+      "default": 0,
+      "theme": "light",
+      "number": 4
+    },
+    {
+      "short": "Inconsistent Action Search",
+      "title": "Action Search Depends on Where You Start",
+      "kind": "Interaction Drift",
+      "severity": "Medium",
+      "principle": "Consistent navigation",
+      "scene": "filter",
+      "guide": "The same shortcut opens two different kinds of menu.",
+      "impact": "Typing “copy” in the root menu leaves all four actions visible. Typing “date” in the extension panel narrows three choices to one. The filter sits at the bottom.",
+      "recommend": "Use one searchable Actions panel. Put the filter at the top, preserve the selected result and shortcut hints, and let Esc climb out one level at a time.",
+      "verified": "Verified in both themes. The keyboard demo shows one possible design using only sample items.",
+      "locations": [
+        [
+          "src/launcher.ts",
+          1326
+        ],
+        [
+          "src/launcher.ts",
+          1356
+        ],
+        [
+          "src/user-raycast-action-panel.ts",
+          74
+        ],
+        [
+          "src/user-raycast-action-panel.ts",
+          76
+        ]
+      ],
+      "frames": [
+        [
+          "actions",
+          "Root Search",
+          "Open Command takes focus. There is no field for filtering actions."
+        ],
+        [
+          "extension-actions",
+          "Extension",
+          "Search Actions… accepts text at the bottom of the panel."
+        ],
+        [
+          "more-action-search",
+          "Filtered",
+          "Typing “date” leaves Set Due Date as the only choice."
+        ]
+      ],
+      "default": 0,
+      "number": 5
+    },
+    {
+      "short": "Crowded Extension Rows",
+      "title": "Repeated Buttons Crowd Extension Results",
+      "kind": "Visual Inconsistency",
+      "severity": "Medium",
+      "principle": "Scan results before choosing an action",
+      "scene": "rows",
+      "guide": "Actions occupy more than half the width of a result in one sample.",
+      "impact": "Four project rows show eight buttons for just two actions, Open Project and Set Due Date. A four-action row uses 407 of 716 pixels for its controls. This squeezes the project name and description.",
+      "recommend": "Move the selected row’s primary action into a stable footer. Keep other actions, including destructive ones, in the panel. Preserve shortcuts and accessible action names.",
+      "verified": "Measured in both themes. The demo keeps all four actions available while returning space to project names.",
+      "locations": [
+        [
+          "src/user-raycast-renderer.ts",
+          1852
+        ],
+        [
+          "src/user-raycast-renderer.ts",
+          1856
+        ],
+        [
+          "plugins/skins/src/client/tailwind.css",
+          712
+        ]
+      ],
+      "frames": [
+        [
+          "extension-list",
+          "Four Projects",
+          "The same two buttons appear on each row."
+        ],
+        [
+          "more-action-search",
+          "Four Actions",
+          "The four buttons span 407 pixels. The entire row is 716 pixels wide."
+        ],
+        [
+          "home",
+          "Root Search",
+          "A single footer already shows the main action in root search."
+        ]
+      ],
+      "default": 0,
+      "number": 6
+    },
+    {
+      "short": "Inconsistent Alert Name",
+      "title": "An Alert Uses an Internal Name",
+      "kind": "Copy Inconsistency",
+      "severity": "Low",
+      "principle": "Recognition",
+      "scene": "copy",
+      "guide": "The alert and Settings use different names for the same feature.",
+      "impact": "Search displays “BrowserBookmarks: unavailable”. In Settings the feature is named Browser Bookmarks. The missing space makes it harder to match the alert to its setting.",
+      "recommend": "Use the name from Settings in the alert. For example, “Browser Bookmarks is unavailable.” Keep the internal ID for lookup only.",
+      "verified": "Confirmed in the sample failure state and in the status formatter. The browser was never queried.",
+      "locations": [
+        [
+          "src/launcher.ts",
+          419
+        ],
+        [
+          "src/launcher-extension-settings.ts",
+          9
+        ],
+        [
+          "src/main.ts",
+          1913
+        ]
+      ],
+      "frames": [
+        [
+          "providers",
+          "Search Alert",
+          "Read the status above the first result."
+        ],
+        [
+          "settings-browserbookmarks",
+          "Settings",
+          "The feature uses its display name in Settings."
+        ]
+      ],
+      "default": 0,
+      "number": 7
+    }
+  ],
+  "illustrations": {
+    "race-ready-dark": {
+      "file": "captures/race-ready-dark.png",
+      "sha256": "5f1294f550d9415cde926e8136301f1a1debe4e5ef1f2c3cc6f53cb0551611fb",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "race-ready-light": {
+      "file": "captures/race-ready-light.png",
+      "sha256": "efdfb4c632ea1bb4be2a95c1bfea424120a6a2d32f93f5a5374febec6da138bc",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "race-typed-dark": {
+      "file": "captures/race-typed-dark.png",
+      "sha256": "45b7883151c1949d697d4606933078f88cf10625c3e5aba02681dd94fe60d55f",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "race-typed-light": {
+      "file": "captures/race-typed-light.png",
+      "sha256": "3c6e81e5218408dc3a119f1d6176e40c675adfbc6dbf9a265e70b851624671ee",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "race-enter-dark": {
+      "file": "captures/race-enter-dark.png",
+      "sha256": "9e52d664a400eeeef5e31871b047cbfb2992840020eea0e29c72468bfad7b3b3",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "race-enter-light": {
+      "file": "captures/race-enter-light.png",
+      "sha256": "7bc93ea342ec8503759a113b82a983e3f8fccbb5e08236520d7b2f72bce0c5cb",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "race-key-dark": {
+      "file": "captures/race-key-dark.png",
+      "sha256": "faf6e715425a871bffffa3dbce7907c6d57e9c9b1927891c62f8e4f2f062427c",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "race-key-light": {
+      "file": "captures/race-key-light.png",
+      "sha256": "070bd2ba0de309dbc968c7064256535217d967b15defebe8d7bdbd282920ef28",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "race-settled-dark": {
+      "file": "captures/race-escape-dark.png",
+      "sha256": "26c77d11237879065514595b161a6bda8671612fee75b827b0481562fc7af1d7",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "race-settled-light": {
+      "file": "captures/race-escape-light.png",
+      "sha256": "48ab9804d529df711baa00113ab5ce5fbae4efca6d2dbf52f1d8d63538d6d344",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "race-escape-dark": {
+      "file": "captures/race-escape-dark.png",
+      "sha256": "26c77d11237879065514595b161a6bda8671612fee75b827b0481562fc7af1d7",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "race-escape-light": {
+      "file": "captures/race-escape-light.png",
+      "sha256": "48ab9804d529df711baa00113ab5ce5fbae4efca6d2dbf52f1d8d63538d6d344",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "entry-dark": {
+      "file": "captures/entry-dark.png",
+      "sha256": "c0fa692b6d3d5d95fa68337600027e0b2643bb38cff88578c05755c208956a8b",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "entry-light": {
+      "file": "captures/entry-light.png",
+      "sha256": "71119ba31123eeadcfc137bfaa2b51913e55dac908646a42f7717e82a286a8ca",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "extension-list-dark": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/extension-list-dark.png",
+      "sha256": "4b0cd509105c8ef1967683d8605f872629baae1c91c1241f3759bd3a55efdd9f",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "extension-list-light": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/extension-list-light.png",
+      "sha256": "5662afcd5985c3d5b0819f298944225b09bbbc3bf17a98b70bf209fcb6653651",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "home-dark": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/home-dark.png",
+      "sha256": "ccc6b7b9be574b6872c487cfd26f7c45284fec9e7c0d07a9edce83911f72a2b6",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "home-light": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/home-light.png",
+      "sha256": "3c8bf5f05da8246515cc47c6793de853fb3c5db553126a7141f74550304d4773",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "extension-actions-dark": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/extension-actions-dark.png",
+      "sha256": "ba5eff87411a3ca0bbd775c34e80cba99845aa521ba4faf4fb176294b6b73ed4",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "extension-actions-light": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/extension-actions-light.png",
+      "sha256": "9be7623b51a8d821c87de7e9a2bc93f502127da4cbb03ea36d114a7e3a885bce",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "tool-files-empty-dark": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/tool-files-empty-dark.png",
+      "sha256": "3bea6f2a506b492c9bf4d5ba17556053dc841bd80bd0016145ae1a3f95d60c1f",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "tool-files-empty-light": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/tool-files-empty-light.png",
+      "sha256": "26400d49ac5881a7908c73ea739a1c5a5ca9b884faacb5926afc2c555478e995",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "actions-dark": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/actions-dark.png",
+      "sha256": "428c0d4dd319889b1133f5a47e1560ee387645772ca7db7b321a4f03fce88bf8",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "actions-light": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/actions-light.png",
+      "sha256": "a4e81e922acd8f5c9600e3305faa7d9e8ec0f9d8f734541b38e788da3ce9ce14",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "more-action-search-dark": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/more-action-search-dark.png",
+      "sha256": "0d989b135f53ffb26b97744a99660e6666690a4ed390bb30c9d74e32f254f8ab",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "more-action-search-light": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/more-action-search-light.png",
+      "sha256": "38a1e1ecf862f41aacb9769f8fe18ef59aa4ec57abe5aa5f02107048239fd1af",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "providers-dark": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/providers-dark.png",
+      "sha256": "34f94c794d7cd261ca201ebfeba7d49e983bb098bebf689f932cee238dcb0be5",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "providers-light": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/providers-light.png",
+      "sha256": "027d7cb70efdd983c236f89d23416c833473127dd7705d6067432cc57ecee3e5",
+      "surface": {
+        "height": 475,
+        "width": 750,
+        "left": 381,
+        "top": 237
+      }
+    },
+    "settings-browserbookmarks-dark": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/settings-browserbookmarks-dark.png",
+      "sha256": "bbfbf04e0ec9aa5db17b6adf89e2385153981ce86a6f8695237b810d80017903",
+      "surface": {
+        "width": 1120,
+        "height": 780,
+        "left": 196,
+        "top": 84
+      }
+    },
+    "settings-browserbookmarks-light": {
+      "file": "../../../.agents/uiux/tocklauncher/screenshots/settings-browserbookmarks-light.png",
+      "sha256": "62197042e7afc897ed00781bcadf60f911ddb9efbf5e70ee91a82fc69c18504b",
+      "surface": {
+        "width": 1120,
+        "height": 780,
+        "left": 196,
+        "top": 84
+      }
+    }
+  },
+  "lateReply": [
+    {
+      "which": "arrived-first",
+      "phases": {
+        "ready": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Sample",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "typed": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "first": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "key": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Atlas Design",
+          "menu": "Actions for Atlas Design",
+          "query": "Atlas",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "settled": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Atlas Design",
+          "menu": "Actions for Atlas Design",
+          "query": "Atlas",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "arrow": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Atlas Design",
+          "menu": "Actions for Atlas Design",
+          "query": "Atlas",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "escape": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        }
+      },
+      "executed": [],
+      "queries": [
+        "Sample",
+        "Atlas"
+      ],
+      "errors": []
+    },
+    {
+      "which": "reply-during-menu",
+      "phases": {
+        "ready": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Sample",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "typed": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "key": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Atlas",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "settled": {
+          "focus": "body",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": "Actions for Atlas Design",
+          "query": "Atlas",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "arrow": {
+          "focus": "body",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": "Actions for Atlas Design",
+          "query": "Atlas",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "escape": {
+          "focus": "body",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": "Actions for Atlas Design",
+          "query": "Atlas",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        }
+      },
+      "executed": [],
+      "queries": [
+        "Sample",
+        "Atlas"
+      ],
+      "errors": []
+    },
+    {
+      "which": "no-matches",
+      "phases": {
+        "ready": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Sample",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "typed": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "key": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Atlas",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "settled": {
+          "focus": "body",
+          "underMenu": false,
+          "selected": "",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "",
+          "related": false,
+          "count": 0,
+          "dismissCount": 0
+        },
+        "arrow": {
+          "focus": "body",
+          "underMenu": false,
+          "selected": "",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "",
+          "related": false,
+          "count": 0,
+          "dismissCount": 0
+        },
+        "escape": {
+          "focus": "body",
+          "underMenu": false,
+          "selected": "",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "",
+          "related": false,
+          "count": 0,
+          "dismissCount": 0
+        }
+      },
+      "executed": [],
+      "queries": [
+        "Sample",
+        "Atlas"
+      ],
+      "errors": []
+    },
+    {
+      "which": "failed",
+      "phases": {
+        "ready": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Sample",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "typed": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "key": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Atlas",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "settled": {
+          "focus": "body",
+          "underMenu": false,
+          "selected": "",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "",
+          "related": false,
+          "count": 0,
+          "dismissCount": 0
+        },
+        "arrow": {
+          "focus": "body",
+          "underMenu": false,
+          "selected": "",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "",
+          "related": false,
+          "count": 0,
+          "dismissCount": 0
+        },
+        "escape": {
+          "focus": "body",
+          "underMenu": false,
+          "selected": "",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "",
+          "related": false,
+          "count": 0,
+          "dismissCount": 0
+        }
+      },
+      "executed": [],
+      "queries": [
+        "Sample",
+        "Atlas"
+      ],
+      "errors": [
+        "TockLauncher operation failed"
+      ]
+    },
+    {
+      "which": "enter-before-reply",
+      "phases": {
+        "ready": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Sample",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "typed": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "key": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "settled": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "arrow": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "escape": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 1
+        }
+      },
+      "executed": [
+        "sample"
+      ],
+      "queries": [
+        "Sample",
+        "Atlas",
+        "Atlas"
+      ],
+      "errors": []
+    },
+    {
+      "which": "shortcut-before-reply",
+      "phases": {
+        "ready": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Sample",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "typed": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "key": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "settled": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "arrow": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "escape": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Atlas",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 1
+        }
+      },
+      "executed": [
+        "sample"
+      ],
+      "queries": [
+        "Sample",
+        "Atlas",
+        "Atlas"
+      ],
+      "errors": []
+    }
+  ],
+  "keyboard": {
+    "scenarios": 17,
+    "steps": 116,
+    "root": [
+      {
+        "name": "initial",
+        "dismissals": 0,
+        "focus": "Open Command",
+        "activeId": null,
+        "scope": "menu",
+        "query": "code",
+        "filter": [],
+        "menus": 1,
+        "menuItems": [
+          "Open Command",
+          "Show in Finder (Cmd+O)",
+          "Copy Path (Cmd+Shift+C)",
+          "Extension Settings"
+        ],
+        "option": [
+          "Visual Studio Code Application ⌘ 1"
+        ],
+        "activeIsVisible": true,
+        "related": "Visual Studio Code Application ⌘ 1",
+        "panel": 0,
+        "mode": "dark",
+        "skin": null
+      },
+      {
+        "name": "type copy",
+        "dismissals": 0,
+        "focus": "Open Command",
+        "activeId": null,
+        "scope": "menu",
+        "query": "code",
+        "filter": [],
+        "menus": 1,
+        "menuItems": [
+          "Open Command",
+          "Show in Finder (Cmd+O)",
+          "Copy Path (Cmd+Shift+C)",
+          "Extension Settings"
+        ],
+        "option": [
+          "Visual Studio Code Application ⌘ 1"
+        ],
+        "activeIsVisible": true,
+        "related": "Visual Studio Code Application ⌘ 1",
+        "panel": 0,
+        "mode": "dark",
+        "skin": null
+      },
+      {
+        "name": "ArrowDown",
+        "dismissals": 0,
+        "focus": "Show in Finder (Cmd+O)",
+        "activeId": null,
+        "scope": "menu",
+        "query": "code",
+        "filter": [],
+        "menus": 1,
+        "menuItems": [
+          "Open Command",
+          "Show in Finder (Cmd+O)",
+          "Copy Path (Cmd+Shift+C)",
+          "Extension Settings"
+        ],
+        "option": [
+          "Visual Studio Code Application ⌘ 1"
+        ],
+        "activeIsVisible": true,
+        "related": "Visual Studio Code Application ⌘ 1",
+        "panel": 0,
+        "mode": "dark",
+        "skin": null
+      },
+      {
+        "name": "End",
+        "dismissals": 0,
+        "focus": "Extension Settings",
+        "activeId": null,
+        "scope": "menu",
+        "query": "code",
+        "filter": [],
+        "menus": 1,
+        "menuItems": [
+          "Open Command",
+          "Show in Finder (Cmd+O)",
+          "Copy Path (Cmd+Shift+C)",
+          "Extension Settings"
+        ],
+        "option": [
+          "Visual Studio Code Application ⌘ 1"
+        ],
+        "activeIsVisible": true,
+        "related": "Visual Studio Code Application ⌘ 1",
+        "panel": 0,
+        "mode": "dark",
+        "skin": null
+      },
+      {
+        "name": "ArrowDown",
+        "dismissals": 0,
+        "focus": "Open Command",
+        "activeId": null,
+        "scope": "menu",
+        "query": "code",
+        "filter": [],
+        "menus": 1,
+        "menuItems": [
+          "Open Command",
+          "Show in Finder (Cmd+O)",
+          "Copy Path (Cmd+Shift+C)",
+          "Extension Settings"
+        ],
+        "option": [
+          "Visual Studio Code Application ⌘ 1"
+        ],
+        "activeIsVisible": true,
+        "related": "Visual Studio Code Application ⌘ 1",
+        "panel": 0,
+        "mode": "dark",
+        "skin": null
+      },
+      {
+        "name": "ArrowUp",
+        "dismissals": 0,
+        "focus": "Extension Settings",
+        "activeId": null,
+        "scope": "menu",
+        "query": "code",
+        "filter": [],
+        "menus": 1,
+        "menuItems": [
+          "Open Command",
+          "Show in Finder (Cmd+O)",
+          "Copy Path (Cmd+Shift+C)",
+          "Extension Settings"
+        ],
+        "option": [
+          "Visual Studio Code Application ⌘ 1"
+        ],
+        "activeIsVisible": true,
+        "related": "Visual Studio Code Application ⌘ 1",
+        "panel": 0,
+        "mode": "dark",
+        "skin": null
+      },
+      {
+        "name": "Home",
+        "dismissals": 0,
+        "focus": "Open Command",
+        "activeId": null,
+        "scope": "menu",
+        "query": "code",
+        "filter": [],
+        "menus": 1,
+        "menuItems": [
+          "Open Command",
+          "Show in Finder (Cmd+O)",
+          "Copy Path (Cmd+Shift+C)",
+          "Extension Settings"
+        ],
+        "option": [
+          "Visual Studio Code Application ⌘ 1"
+        ],
+        "activeIsVisible": true,
+        "related": "Visual Studio Code Application ⌘ 1",
+        "panel": 0,
+        "mode": "dark",
+        "skin": null
+      },
+      {
+        "name": "Escape",
+        "dismissals": 0,
+        "focus": "Search TockTeam",
+        "activeId": "launcher-search",
+        "scope": "",
+        "query": "code",
+        "filter": [],
+        "menus": 0,
+        "menuItems": [],
+        "option": [
+          "Visual Studio Code Application ⌘ 1"
+        ],
+        "activeIsVisible": true,
+        "related": "Visual Studio Code Application ⌘ 1",
+        "panel": 0,
+        "mode": "dark",
+        "skin": null
+      },
+      {
+        "name": "ArrowDown",
+        "dismissals": 0,
+        "focus": "Search TockTeam",
+        "activeId": "launcher-search",
+        "scope": "",
+        "query": "code",
+        "filter": [],
+        "menus": 0,
+        "menuItems": [],
+        "option": [
+          "Visual Studio Code Application ⌘ 1"
+        ],
+        "activeIsVisible": true,
+        "related": "Visual Studio Code Application ⌘ 1",
+        "panel": 0,
+        "mode": "dark",
+        "skin": null
+      },
+      {
+        "name": "Meta+k",
+        "dismissals": 0,
+        "focus": "Open Command",
+        "activeId": null,
+        "scope": "menu",
+        "query": "code",
+        "filter": [],
+        "menus": 1,
+        "menuItems": [
+          "Open Command",
+          "Show in Finder (Cmd+O)",
+          "Copy Path (Cmd+Shift+C)",
+          "Extension Settings"
+        ],
+        "option": [
+          "Visual Studio Code Application ⌘ 1"
+        ],
+        "activeIsVisible": true,
+        "related": "Visual Studio Code Application ⌘ 1",
+        "panel": 0,
+        "mode": "dark",
+        "skin": null
+      },
+      {
+        "name": "Tab",
+        "dismissals": 0,
+        "focus": "Search TockTeam",
+        "activeId": "launcher-search",
+        "scope": "",
+        "query": "code",
+        "filter": [],
+        "menus": 0,
+        "menuItems": [],
+        "option": [
+          "Visual Studio Code Application ⌘ 1"
+        ],
+        "activeIsVisible": true,
+        "related": "Visual Studio Code Application ⌘ 1",
+        "panel": 0,
+        "mode": "dark",
+        "skin": null
+      }
+    ],
+    "extension": [
+      {
+        "name": "initial",
+        "dismissals": 0,
+        "focus": "Search Actions",
+        "activeId": null,
+        "scope": "dialog",
+        "filter": [
+          ""
+        ],
+        "menus": 1,
+        "menuItems": [
+          "Open Project",
+          "Set Due Date",
+          "Move to Workspace"
+        ],
+        "option": [
+          "Atlas Launch Design Open Project Set Due Date",
+          "Set Due Date"
+        ],
+        "activeIsVisible": true,
+        "related": null,
+        "panel": 0,
+        "mode": "dark",
+        "skin": null
+      },
+      {
+        "name": "type date",
+        "dismissals": 0,
+        "focus": "Search Actions",
+        "activeId": null,
+        "scope": "dialog",
+        "filter": [
+          "date"
+        ],
+        "menus": 1,
+        "menuItems": [
+          "Set Due Date"
+        ],
+        "option": [
+          "Atlas Launch Design Open Project Set Due Date",
+          "Set Due Date"
+        ],
+        "activeIsVisible": true,
+        "related": null,
+        "panel": 0,
+        "mode": "dark",
+        "skin": null
+      },
+      {
+        "name": "Escape",
+        "dismissals": 0,
+        "focus": "Search Actions",
+        "activeId": null,
+        "scope": "dialog",
+        "filter": [
+          ""
+        ],
+        "menus": 1,
+        "menuItems": [
+          "Open Project",
+          "Set Due Date",
+          "Move to Workspace"
+        ],
+        "option": [
+          "Atlas Launch Design Open Project Set Due Date",
+          "Open Project"
+        ],
+        "activeIsVisible": true,
+        "related": null,
+        "panel": 0,
+        "mode": "dark",
+        "skin": null
+      }
+    ],
+    "entry": {
+      "extension-list-light": [
+        {
+          "step": "initial",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "Tab",
+          "focus": "Search Extension",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Search Extension",
+          "query": [
+            "a"
+          ]
+        }
+      ],
+      "extension-list-detail-light": [
+        {
+          "step": "initial",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "Tab",
+          "focus": "Search Extension",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Search Extension",
+          "query": [
+            "a"
+          ]
+        }
+      ],
+      "extension-empty-light": [
+        {
+          "step": "initial",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "Tab",
+          "focus": "Search Extension",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Search Extension",
+          "query": [
+            "a"
+          ]
+        }
+      ],
+      "extension-grid-light": [
+        {
+          "step": "initial",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "Tab",
+          "focus": "Search Extension",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Search Extension",
+          "query": [
+            "a"
+          ]
+        }
+      ],
+      "extension-loading-light": [
+        {
+          "step": "initial",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "Tab",
+          "focus": "Search Extension",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Search Extension",
+          "query": [
+            "a"
+          ]
+        }
+      ],
+      "extension-list-dark": [
+        {
+          "step": "initial",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "Tab",
+          "focus": "Search Extension",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Search Extension",
+          "query": [
+            "a"
+          ]
+        }
+      ],
+      "extension-list-detail-dark": [
+        {
+          "step": "initial",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "Tab",
+          "focus": "Search Extension",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Search Extension",
+          "query": [
+            "a"
+          ]
+        }
+      ],
+      "extension-empty-dark": [
+        {
+          "step": "initial",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "Tab",
+          "focus": "Search Extension",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Search Extension",
+          "query": [
+            "a"
+          ]
+        }
+      ],
+      "extension-grid-dark": [
+        {
+          "step": "initial",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "Tab",
+          "focus": "Search Extension",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Search Extension",
+          "query": [
+            "a"
+          ]
+        }
+      ],
+      "extension-loading-dark": [
+        {
+          "step": "initial",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "ArrowDown",
+          "focus": "Back to Search",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "Tab",
+          "focus": "Search Extension",
+          "query": [
+            ""
+          ]
+        },
+        {
+          "step": "type a",
+          "focus": "Search Extension",
+          "query": [
+            "a"
+          ]
+        }
+      ]
+    }
+  },
+  "contrast": {
+    "checked": 30,
+    "samples": [
+      {
+        "case": "home-dark",
+        "label": "Root Placeholder",
+        "size": "15px",
+        "ink": [
+          170,
+          170,
+          170
+        ],
+        "background": [
+          27,
+          27,
+          27
+        ],
+        "ratio": 7.4143,
+        "proposed": 7.0546,
+        "area": [
+          17,
+          0.5,
+          716,
+          48
+        ]
+      },
+      {
+        "case": "home-dark",
+        "label": "Section Heading",
+        "size": "12px",
+        "ink": [
+          170,
+          170,
+          170
+        ],
+        "background": [
+          27,
+          27,
+          27
+        ],
+        "ratio": 7.4143,
+        "proposed": 7.0546,
+        "area": [
+          7,
+          55,
+          736,
+          28
+        ]
+      },
+      {
+        "case": "home-dark",
+        "label": "Selected Title",
+        "size": "13px",
+        "ink": [
+          224,
+          224,
+          224
+        ],
+        "background": [
+          46,
+          45,
+          58
+        ],
+        "ratio": 10.246,
+        "proposed": 5.5396,
+        "area": [
+          54,
+          96,
+          111.3,
+          15
+        ]
+      },
+      {
+        "case": "home-dark",
+        "label": "Selected Subtitle",
+        "size": "12px",
+        "ink": [
+          170,
+          170,
+          170
+        ],
+        "background": [
+          46,
+          45,
+          58
+        ],
+        "ratio": 5.8221,
+        "proposed": 5.5396,
+        "area": [
+          173.3,
+          96,
+          509.7,
+          16
+        ]
+      },
+      {
+        "case": "home-dark",
+        "label": "Selected Number",
+        "size": "11px",
+        "ink": [
+          170,
+          170,
+          170
+        ],
+        "background": [
+          62,
+          61,
+          75
+        ],
+        "ratio": 4.5795,
+        "proposed": 4.3573,
+        "area": [
+          712,
+          95,
+          18,
+          18
+        ]
+      },
+      {
+        "case": "home-dark",
+        "label": "Other Number",
+        "size": "11px",
+        "ink": [
+          170,
+          170,
+          170
+        ],
+        "background": [
+          45,
+          44,
+          48
+        ],
+        "ratio": 5.9686,
+        "proposed": 5.679,
+        "area": [
+          712,
+          137,
+          18,
+          18
+        ]
+      },
+      {
+        "case": "home-dark",
+        "label": "Footer Label",
+        "size": "12px",
+        "ink": [
+          170,
+          170,
+          170
+        ],
+        "background": [
+          27,
+          27,
+          27
+        ],
+        "ratio": 7.4143,
+        "proposed": 7.0546,
+        "area": [
+          164.1,
+          438.5,
+          106.7,
+          28
+        ]
+      },
+      {
+        "case": "home-dark",
+        "label": "Footer Shortcut",
+        "size": "11px",
+        "ink": [
+          170,
+          170,
+          170
+        ],
+        "background": [
+          44,
+          44,
+          44
+        ],
+        "ratio": 6.0114,
+        "proposed": 5.7197,
+        "area": [
+          707,
+          443.5,
+          18,
+          18
+        ]
+      },
+      {
+        "case": "home-light",
+        "label": "Root Placeholder",
+        "size": "15px",
+        "ink": [
+          113,
+          113,
+          122
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 4.8329,
+        "proposed": 7.482,
+        "area": [
+          17,
+          0.5,
+          716,
+          48
+        ]
+      },
+      {
+        "case": "home-light",
+        "label": "Section Heading",
+        "size": "12px",
+        "ink": [
+          113,
+          113,
+          122
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 4.8329,
+        "proposed": 7.482,
+        "area": [
+          7,
+          55,
+          736,
+          28
+        ]
+      },
+      {
+        "case": "home-light",
+        "label": "Selected Title",
+        "size": "13px",
+        "ink": [
+          39,
+          39,
+          42
+        ],
+        "background": [
+          225,
+          223,
+          237
+        ],
+        "ratio": 11.3337,
+        "proposed": 5.6933,
+        "area": [
+          54,
+          96,
+          111.3,
+          15
+        ]
+      },
+      {
+        "case": "home-light",
+        "label": "Selected Subtitle",
+        "size": "12px",
+        "ink": [
+          113,
+          113,
+          122
+        ],
+        "background": [
+          225,
+          223,
+          237
+        ],
+        "ratio": 3.6775,
+        "proposed": 5.6933,
+        "area": [
+          173.3,
+          96,
+          509.7,
+          16
+        ]
+      },
+      {
+        "case": "home-light",
+        "label": "Selected Number",
+        "size": "11px",
+        "ink": [
+          113,
+          113,
+          122
+        ],
+        "background": [
+          206,
+          205,
+          219
+        ],
+        "ratio": 3.0792,
+        "proposed": 4.767,
+        "area": [
+          712,
+          95,
+          18,
+          18
+        ]
+      },
+      {
+        "case": "home-light",
+        "label": "Other Number",
+        "size": "11px",
+        "ink": [
+          113,
+          113,
+          122
+        ],
+        "background": [
+          233,
+          232,
+          236
+        ],
+        "ratio": 3.9627,
+        "proposed": 6.1348,
+        "area": [
+          712,
+          137,
+          18,
+          18
+        ]
+      },
+      {
+        "case": "home-light",
+        "label": "Footer Label",
+        "size": "12px",
+        "ink": [
+          113,
+          113,
+          122
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 4.8329,
+        "proposed": 7.482,
+        "area": [
+          164.1,
+          438.5,
+          106.7,
+          28
+        ]
+      },
+      {
+        "case": "home-light",
+        "label": "Footer Shortcut",
+        "size": "11px",
+        "ink": [
+          113,
+          113,
+          122
+        ],
+        "background": [
+          236,
+          236,
+          236
+        ],
+        "ratio": 4.0909,
+        "proposed": 6.3334,
+        "area": [
+          707,
+          443.5,
+          18,
+          18
+        ]
+      },
+      {
+        "case": "actions-dark",
+        "label": "Menu Shortcut",
+        "size": "11px",
+        "ink": [
+          170,
+          170,
+          170
+        ],
+        "background": [
+          44,
+          44,
+          44
+        ],
+        "ratio": 6.0114,
+        "proposed": 5.7197,
+        "area": [
+          702,
+          320.5,
+          18,
+          18
+        ]
+      },
+      {
+        "case": "actions-light",
+        "label": "Menu Shortcut",
+        "size": "11px",
+        "ink": [
+          113,
+          113,
+          122
+        ],
+        "background": [
+          236,
+          236,
+          236
+        ],
+        "ratio": 4.0909,
+        "proposed": 6.3334,
+        "area": [
+          702,
+          320.5,
+          18,
+          18
+        ]
+      },
+      {
+        "case": "extension-list-dark",
+        "label": "Project Subtitle",
+        "size": "12px",
+        "ink": [
+          170,
+          170,
+          170
+        ],
+        "background": [
+          47,
+          46,
+          60
+        ],
+        "ratio": 5.7324,
+        "proposed": 5.4543,
+        "area": [
+          412.9,
+          100,
+          39.1,
+          16
+        ]
+      },
+      {
+        "case": "extension-list-dark",
+        "label": "Selected Date",
+        "size": "12px",
+        "ink": [
+          170,
+          170,
+          170
+        ],
+        "background": [
+          47,
+          46,
+          61
+        ],
+        "ratio": 5.7247,
+        "proposed": 5.4469,
+        "area": [
+          464.1,
+          100,
+          64.8,
+          16
+        ]
+      },
+      {
+        "case": "extension-list-light",
+        "label": "Project Subtitle",
+        "size": "12px",
+        "ink": [
+          113,
+          113,
+          122
+        ],
+        "background": [
+          224,
+          222,
+          237
+        ],
+        "ratio": 3.6456,
+        "proposed": 5.6439,
+        "area": [
+          412.9,
+          100,
+          39.1,
+          16
+        ]
+      },
+      {
+        "case": "extension-list-light",
+        "label": "Selected Date",
+        "size": "12px",
+        "ink": [
+          113,
+          113,
+          122
+        ],
+        "background": [
+          223,
+          221,
+          237
+        ],
+        "ratio": 3.6139,
+        "proposed": 5.5948,
+        "area": [
+          464.1,
+          100,
+          64.8,
+          16
+        ]
+      },
+      {
+        "case": "extension-actions-dark",
+        "label": "Actions Placeholder",
+        "size": "14px",
+        "ink": [
+          117,
+          117,
+          117
+        ],
+        "background": [
+          27,
+          27,
+          27
+        ],
+        "ratio": 3.7383,
+        "proposed": 7.0546,
+        "area": [
+          420,
+          365,
+          304,
+          38
+        ]
+      },
+      {
+        "case": "extension-actions-light",
+        "label": "Actions Placeholder",
+        "size": "14px",
+        "ink": [
+          117,
+          117,
+          117
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 4.6075,
+        "proposed": 7.482,
+        "area": [
+          420,
+          365,
+          304,
+          38
+        ]
+      },
+      {
+        "case": "providers-dark",
+        "label": "Provider Status",
+        "size": "12px",
+        "ink": [
+          170,
+          170,
+          170
+        ],
+        "background": [
+          27,
+          27,
+          27
+        ],
+        "ratio": 7.4143,
+        "proposed": 7.0546,
+        "area": [
+          1,
+          49,
+          748,
+          25
+        ]
+      },
+      {
+        "case": "providers-light",
+        "label": "Provider Status",
+        "size": "12px",
+        "ink": [
+          113,
+          113,
+          122
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 4.8329,
+        "proposed": 7.482,
+        "area": [
+          1,
+          49,
+          748,
+          25
+        ]
+      },
+      {
+        "case": "tool-files-empty-dark",
+        "label": "File Search Placeholder",
+        "size": "13px",
+        "ink": [
+          117,
+          117,
+          117
+        ],
+        "background": [
+          27,
+          27,
+          27
+        ],
+        "ratio": 3.7383,
+        "proposed": 7.0546,
+        "area": [
+          17,
+          61,
+          716,
+          38
+        ]
+      },
+      {
+        "case": "tool-files-empty-light",
+        "label": "File Search Placeholder",
+        "size": "13px",
+        "ink": [
+          117,
+          117,
+          117
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 4.6075,
+        "proposed": 7.482,
+        "area": [
+          17,
+          61,
+          716,
+          38
+        ]
+      },
+      {
+        "case": "arguments-dark",
+        "label": "Argument Placeholder",
+        "size": "14px",
+        "ink": [
+          170,
+          170,
+          170
+        ],
+        "background": [
+          27,
+          27,
+          27
+        ],
+        "ratio": 7.4143,
+        "proposed": 7.0546,
+        "area": [
+          21,
+          105,
+          708,
+          36
+        ]
+      },
+      {
+        "case": "arguments-light",
+        "label": "Argument Placeholder",
+        "size": "14px",
+        "ink": [
+          113,
+          113,
+          122
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 4.8329,
+        "proposed": 7.482,
+        "area": [
+          21,
+          105,
+          708,
+          36
+        ]
+      }
+    ]
+  },
+  "trials": {
+    "tests": [
+      "tests/launcher-actions.test.ts",
+      "tests/launcher-ipc.test.ts",
+      "tests/launcher-renderer-invocation.test.ts",
+      "tests/launcher-renderer-contract.test.ts",
+      "tests/launcher-renderer-build.test.ts",
+      "tests/user-raycast-renderer.test.ts",
+      "tests/user-raycast-action-panel-renderer.test.ts"
+    ],
+    "before": 123,
+    "after": 123,
+    "changes": [
+      "f7b3c1efd4bf8d7b06e6bd62dbbfa41ec226c5537b4746a1d878d13704a36a1d",
+      "8761d2abeb605bf585dbb1691457f064652690d326a610e30bc8827c7ad19793"
+    ],
+    "scope": "Isolated experiment only",
+    "typeCheck": true,
+    "entryInputs": 10,
+    "asynchronousCases": 12,
+    "changesApplied": false
+  },
+  "longChecks": [],
+  "reader": {
+    "sha256": "5303d99d9a5aa204813a2eb4103636c27ddc498675523794e6d999068ec54281",
+    "checks": 38,
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1280
+    ],
+    "geometry": {
+      "width": 1512,
+      "height": 949,
+      "scale": 2,
+      "theme": "dark",
+      "skin": null,
+      "route": "TockLauncher · UI Audit",
+      "hidden": false
+    },
+    "retired": true,
+    "failures": [],
+    "ok": true
+  },
+  "interaction": {
+    "views": 10,
+    "extensionSteps": 70,
+    "keyboardSequences": 34,
+    "lateReplyCases": 12,
+    "inlineButtons": 8,
+    "buttonSpan": 407,
+    "rowWidth": 716
+  }
+}

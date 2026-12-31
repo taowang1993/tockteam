@@ -1,0 +1,121 @@
+"""Check the archived audit against the local TockLauncher gallery. No network or app access."""
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+from struct import unpack
+
+if not __debug__:
+    raise SystemExit("Run Python with assertions enabled.")
+
+here = Path(__file__).resolve().parent
+root = here.parents[2]
+data = json.loads((here / "evidence.json").read_text(encoding="utf-8"))
+page = (here / "index.html").read_text(encoding="utf-8")
+doc = (here / "report.md").read_text(encoding="utf-8")
+reference = root / ".agents/uiux/tocklauncher/tocklauncher.html"
+gallery = reference.read_bytes()
+assert sha256(gallery).hexdigest() == data["reference"]["sha256"]
+states = json.loads(gallery.decode().split("const states = ", 1)[1].splitlines()[0].rstrip(";"))
+assert len(states) == 153 and len({s["group"] for s in states}) == 16
+assert data["viewport"] == [1512, 949] and data["scale"] == 2 and data["skin"] is None
+assert data["primary"] == "dark" and data["secondary"] == "light"
+
+
+def image(path, expected):
+    png = path.read_bytes()
+    assert png[:8] == b"\x89PNG\r\n\x1a\n" and unpack(">II", png[16:24]) == (3024, 1898), path
+    assert sha256(png).hexdigest() == expected, path
+
+
+frames = {(f["id"], f["mode"]): f for f in data["frames"]}
+assert len(frames) == len(data["frames"]) == 306
+for state in states:
+    for theme in ("dark", "light"):
+        frame = frames[state["id"], theme]
+        assert frame["group"] == state["group"]
+        assert re.fullmatch("[0-9a-f]{64}", frame["measured"])
+        image(reference.parent / state["now"][theme], frame["gallery"])
+changes = [f for f in frames.values() if f["measured"] != f["gallery"]]
+assert len(changes) == 16
+assert Counter(f["replay"] for f in changes) == {
+    "Fixed clock reproduced gallery": 10,
+    "Changes confined to UUID output box": 4,
+    "Back focus and missing empty footer group": 2,
+}
+assert all(f["replayDigest"] == f["gallery"] for f in changes if f["replay"].startswith("Fixed"))
+assert len(data["themeChecks"]) == 12 and sum(s["states"] for s in data["themeChecks"]) == 918
+assert not any(s["status"] or s["issues"] for s in data["themeChecks"])
+
+payload = json.loads(page.split('<script id="dataset" type="application/json">', 1)[1].split("</script>", 1)[0])
+findings = data["findings"]
+illustrations = data["illustrations"]
+assert payload == {"findings": findings, "images": illustrations}
+assert data["confirmed"] == len(findings) == 7
+assert [f["severity"] for f in findings] == ["High"] * 2 + ["Medium"] * 4 + ["Low"]
+assert len(re.findall(r"^\d+\. \*\*", doc, re.M)) == 7
+names = []
+for index, finding in enumerate(findings, 1):
+    assert index == finding["number"] and f"index.html#finding-{index}" in doc
+    assert finding["title"] in doc and finding["impact"] and finding["verified"]
+    for path, line in finding["locations"]:
+        assert f"../../../{path}#L{line}" in doc and (root / path).is_file()
+    names.extend(frame[0] + "-" + theme for frame in finding["frames"] for theme in ("light", "dark"))
+assert len(names) == 38 and len(illustrations) == 30 and set(names) == set(illustrations)
+owned = set()
+for name, figure in illustrations.items():
+    path = (here / figure["file"]).resolve()
+    if path.parent == here / "captures":
+        owned.add(path)
+    else:
+        assert path.parent == reference.parent / "screenshots" and path.name == name + ".png"
+        original = frames[tuple(name.rsplit("-", 1))]
+        assert figure["sha256"] == original["measured"] == original["gallery"]
+    image(path, figure["sha256"])
+assert len(owned) == 12 and set((here / "captures").iterdir()) == owned
+for link in re.findall(r"\]\(([^)]+)\)", doc):
+    if not link.startswith("https://"):
+        assert (here / link.split("#")[0]).is_file(), link
+
+traces = {case["which"]: case for case in data["lateReply"]}
+assert len(traces) == 6 and data["keyboard"]["steps"] == 116
+for control in ("enter-before-reply", "shortcut-before-reply"):
+    case = traces[control]
+    assert case["phases"]["typed"]["query"] == "Atlas" and case["executed"] == ["sample"]
+for control in ("reply-during-menu", "no-matches", "failed"):
+    assert traces[control]["phases"]["settled"]["focus"] == "body"
+assert traces["reply-during-menu"]["phases"]["escape"]["menu"] == "Actions for Atlas Design"
+assert traces["arrived-first"]["phases"]["escape"]["focus"] == "launcher-search"
+entries = data["keyboard"]["entry"]
+assert len(entries) == 10
+for events in entries.values():
+    assert events[0]["focus"] == "Back to Search" and events[1]["query"] == [""]
+    assert events[3]["focus"] == "Search Extension" and events[4]["query"] == ["a"]
+assert data["trials"]["before"] == data["trials"]["after"] == 123 and data["trials"]["typeCheck"]
+assert data["trials"]["changesApplied"] is False
+
+
+def luminance(rgb):
+    values = [c / 255 for c in rgb]
+    linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in values]
+    return sum(c * k for c, k in zip(linear, (.2126, .7152, .0722)))
+
+
+def contrast(ink, base):
+    dark, light = sorted([luminance(ink), luminance(base)])
+    return (light + .05) / (dark + .05)
+
+
+samples = data["contrast"]["samples"]
+assert len(samples) == data["contrast"]["checked"] == 30
+below = [m for m in samples if m["ratio"] < 4.5]
+assert len(below) == 9 and sum(m["case"].endswith("-light") for m in below) == 7
+for m in samples:
+    assert abs(contrast(m["ink"], m["background"]) - m["ratio"]) < .00006
+for m in below:
+    proposed = [84, 84, 94] if m["case"].endswith("-light") else [165, 165, 175]
+    assert contrast(proposed, m["background"]) > 4.76
+assert data["reader"]["sha256"] == sha256(page.encode()).hexdigest()
+assert data["reader"]["ok"] and not data["reader"]["failures"]
+print("Verified 306 gallery frames, 918 skin checks, 38 viewer states, 30 contrast samples and 7 findings.")

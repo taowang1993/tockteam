@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en" style="color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self' file:; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>TockLauncher · UI Audit</title>
+<style>
+:root{--bg:#111214;--edge:#2b2c30;--text:#f3f3f6;--soft:#b9bbc4;--dim:#a7a8b0;--accent:#bcb8ff;--hot:#ff9187;--mid:#efbf73;--low:#89bfff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:14px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+button,input{font:inherit;color:inherit;border:0;background:none;padding:0}
+button,a{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+svg{flex:none;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p,figure,ol{margin:0;padding:0}
+header{height:66px;border-bottom:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 30px;background:#141518}
+.brand,.links,.line,.tools,.toggle,.navButton,.sequence,.bottom,.switch,.source{display:flex;align-items:center}
+.brand{gap:11px;font-weight:625;font-size:15px;letter-spacing:-.25px}
+.brand span{font-weight:450;color:var(--soft);border-left:1px solid #404149;padding-left:14px;margin-left:4px}
+.mark{border-radius:10px;display:grid;place-items:center;width:32px;height:32px;background:linear-gradient(140deg,#ff8975,#db485d);color:white;box-shadow:inset 0 0 0 1px #ffffff35}
+.links{gap:26px;color:var(--soft);font-size:13px}
+.links a:hover,.source:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+.links svg,.source svg{margin-left:4px}
+.shell{max-width:1624px;margin:auto;display:grid;grid-template-columns:252px minmax(0,1fr)}
+aside{display:flex;flex-direction:column;min-height:calc(100vh - 66px);border-right:1px solid var(--edge);padding:37px 16px 28px;gap:23px}
+aside h2{font-size:14px;padding:0 10px;font-weight:560;display:flex;justify-content:space-between;align-items:center}
+aside h2 span{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+#findings{list-style:none}
+#findings li+li{margin-top:4px}
+.tag,.overline{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:550;color:var(--soft)}
+.tag{padding:0 11px 7px;margin-top:26px}
+#findings li:first-child .tag{margin-top:0}
+[data-level="High"]{--ink:var(--hot)}
+[data-level="Medium"]{--ink:var(--mid)}
+[data-level="Low"]{--ink:var(--low)}
+.tag:before,.severity:before{content:"";display:inline-block;background:var(--ink);height:7px;width:7px;border-radius:50%;flex:none}
+.navButton{width:100%;border-radius:8px;padding:10px 11px;gap:11px;text-align:left;color:#c5c6cf;font-size:13px}
+.navButton span{font-size:11px;letter-spacing:.15px;color:var(--dim);font-family:ui-monospace,monospace}
+.navButton:hover,.quiet:hover,.switch button:hover{background:#222327;color:white}
+.navButton[aria-current=true]{background:#292a31;color:#fff;box-shadow:inset 0 0 0 1px #373840}
+.navButton[aria-current=true] span{color:#dad7ff}
+.try{border-top:1px solid var(--edge);padding:19px 3px 0}
+#demo{width:100%;display:flex;align-items:center;justify-content:center;text-align:center;gap:9px;color:#dedbff;background:#26253a;box-shadow:inset 0 0 0 1px #433e63;font-weight:550;font-size:13px;border-radius:9px;padding:11px 4px}
+#demo:hover,#demo[aria-pressed=true]{background:#343155}
+.try p{margin:10px 7px;font-size:12px;color:var(--dim);line-height:1.6}
+.summary{padding:10px 10px 0;color:var(--dim);font-size:12px;line-height:1.6;margin-top:auto}
+.summary strong{color:#e5e5e8;display:block;font-weight:500}
+main{min-width:0;padding:30px clamp(26px,3.2vw,56px) 22px}
+.line{justify-content:space-between;gap:16px}
+.overline{gap:10px;color:var(--dim);font-size:13px}
+.overline>.severity{color:var(--ink);font-weight:580;display:flex;align-items:center;gap:7px}
+.overline>span+span{border-left:1px solid #37383d;padding-left:10px}
+.toggle{background:#1d1e22;border:1px solid #303136;border-radius:9px;padding:3px;gap:2px}
+.toggle button{border-radius:6px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:540;padding:5px 11px;color:#b6b6c1}
+.toggle button[aria-pressed=true]{background:#3a3b43;box-shadow:0 1px 3px #07080c42;color:#fff}
+.toggle button:hover{color:white}
+h1{font-size:clamp(24px,2.15vw,36px);letter-spacing:-.95px;line-height:1.22;font-weight:620;margin:10px 0 8px}
+.guide{color:var(--soft);font-size:15.5px;line-height:1.45}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(246px,20vw,310px);gap:clamp(24px,2.3vw,40px);align-items:start;margin-top:30px}
+figure,.layout>*{min-width:0}
+.tools{justify-content:space-between;margin-bottom:12px;gap:10px}
+.sequence{gap:6px;flex-wrap:wrap}
+.sequence button,.quiet,.switch button{padding:6px 11px;border-radius:7px;color:var(--soft);font-size:13px}
+.sequence button{color:#c3c3cc;box-shadow:inset 0 0 0 1px #33343b}
+.sequence button:hover{background:#23252a}
+.sequence button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #565174;color:#e0ddff;background:#302d45}
+.source{font-size:12px;color:var(--dim);white-space:nowrap}
+.mat{--base:#272437;position:relative;border-radius:18px;border:1px solid #ffffff14;background:radial-gradient(ellipse at 98% 96%,#192b39 0%,transparent 62%),radial-gradient(ellipse at 0 0,#4a3d55 0%,transparent 63%),var(--base);padding:clamp(14px,1.8vw,30px);display:grid;place-items:center}
+[data-appearance=light] .mat{background:radial-gradient(ellipse at 0 0,#f1d7c7,transparent 68%),linear-gradient(135deg,#b9b6cf,#a5b8d0)}
+#crop,.window{position:relative;overflow:hidden;width:100%;max-width:750px;box-shadow:0 12px 32px #0004,0 1px 5px #0002;border-radius:18px}
+#evidence{display:block;position:absolute;height:auto;max-width:none}
+figcaption{font-size:13.5px;line-height:1.55;margin-top:13px;color:#d7d7df}
+#caption{display:inline}
+#counter{font-size:12px;color:#bdb9ff;white-space:nowrap;margin-right:10px;font-variant-numeric:tabular-nums}
+article{padding-top:3px}
+article section+section{margin-top:22px;padding-top:20px;border-top:1px solid var(--edge)}
+article h2{font-size:15px;font-weight:575;letter-spacing:-.2px;display:flex;gap:8px;align-items:center}
+article h2 svg{color:var(--accent)}
+article p{font-size:14px;margin-top:7px;color:#c5c6ce;line-height:1.6}
+#locations{margin-top:11px;display:flex;flex-wrap:wrap;gap:6px}
+#locations a{font:11.5px/1.4 ui-monospace,Menlo,monospace;color:#bcbcc8;border-radius:5px;padding:4px 6px;background:#202126;overflow-wrap:anywhere}
+#locations a:hover{color:white;background:#33343d}
+.bottom{justify-content:space-between;gap:12px;margin-top:22px;border-top:1px solid var(--edge);padding:16px 0 0}
+.bottom span{font-size:12px;color:var(--dim)}
+.switch{gap:8px}
+.switch button{display:flex;align-items:center;gap:6px;border:1px solid #34353c;color:#e3e3e8}
+.switch button:disabled{opacity:.37;cursor:default}
+#back{display:flex;align-items:center;gap:7px;margin-left:-10px}
+.demoHeader{font-size:13px;color:#d4d3da}
+kbd{font:12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;min-width:19px;min-height:19px;display:inline-grid;place-content:center;border-radius:4px;padding:3px 4px;background:#38383e;border:1px solid #ffffff13;color:#ededf1;box-shadow:0 1px 1px #0001}
+.window{--paper:#1d1d20;--ink:#f1f1f4;--muted:#b2b2bb;--hair:#ffffff1f;--selected:#373641;--pop:#28282c;--key:#484851;--hover:#ffffff0c;--archive:#ff9c91;--focus:#c6c1ff;display:grid;grid-template-rows:52px minmax(0,1fr) 44px;width:100%;height:475px;background:var(--paper);color:var(--ink);border:1px solid var(--hair);font-size:14px}
+[data-appearance=light] .window{--paper:#f8f8fa;--ink:#222226;--muted:#56565f;--hair:#17172220;--selected:#e4e3ed;--pop:#fafafb;--key:#dedee5;--hover:#00000008;--archive:#a31f16;--focus:#4635bb}
+.window button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.window kbd{background:var(--key);border-color:var(--hair);color:var(--ink);font-weight:450}
+.qrow,.pfoot,.pname,.pbuttons,#panel label,.op,.row{display:flex;align-items:center}
+.qrow{padding:0 16px;gap:12px;border-bottom:1px solid var(--hair);color:var(--muted)}
+.window input{color:var(--ink);flex:1;min-width:0;outline:none;caret-color:var(--focus);font-size:16px}
+.window input::placeholder{color:var(--muted);opacity:1}
+.qrow:focus-within,#panel label:focus-within{box-shadow:inset 0 -1.5px 0 var(--focus)}
+.qrow small{font-size:12px}
+#projects{overflow:auto;padding:8px}
+.group{font-size:12px;line-height:27px;font-weight:540;color:var(--muted);padding:2px 10px}
+.row{min-width:0;height:42px;border-radius:9px;gap:10px;padding:0 11px;cursor:pointer}
+.row span,.pname span,.op span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.row .projectTitle,.op span{font-weight:515}
+.row small{font-size:12px;color:var(--muted);white-space:nowrap}
+.row small:last-child{margin-left:auto}
+.symbol{display:grid;place-content:center;height:24px;width:24px;flex:none;border-radius:7px;color:white;background:var(--swatch);box-shadow:inset 0 0 0 1px #ffffff2a}
+.row:hover,.op:hover,.pbuttons button:hover{background:var(--hover)}
+.row[aria-selected=true],.op[aria-selected=true]{background:var(--selected)}
+.noMatches{font-size:14px;color:var(--muted);padding:32px 14px;text-align:center}
+.pfoot{border-top:1px solid var(--hair);justify-content:space-between;padding:0 10px 0 16px;gap:16px;font-size:13px}
+.pname{font-size:12.5px;color:var(--muted);min-width:0;gap:8px}
+.pbuttons{gap:2px;flex:none}
+.pbuttons button{display:flex;align-items:center;padding:6px 8px;gap:3px;white-space:nowrap;border-radius:7px}
+.pbuttons button span{margin-right:4px}
+.pbuttons button:first-child{font-weight:560}
+.pbuttons button:disabled{opacity:.5}
+.pbuttons button[aria-expanded=true]{background:var(--selected)}
+#panel{position:absolute;right:9px;bottom:49px;background:var(--pop);width:min(calc(100% - 18px),310px);border:1px solid var(--hair);border-radius:13px;box-shadow:0 13px 36px #0003,0 3px 7px #0002;overflow:hidden}
+#panel label{height:43px;border-bottom:1px solid var(--hair);padding:0 14px;gap:10px;color:var(--muted)}
+#panel label input{font-size:14px}
+#choices{padding:6px}
+.op{padding:0 10px;height:37px;gap:10px;cursor:pointer;font-size:13px;border-radius:7px}
+.op span{flex:1}
+.op[data-kind=archive]{color:var(--archive)}
+#feedback{color:var(--text);display:block;min-height:23px}
+#prototype article kbd{margin-right:1px}
+.compare{color:#d4d1ff;text-decoration:underline;text-underline-offset:3px}
+.compare:hover{color:white}
+@media(max-width:1240px){
+.shell{grid-template-columns:234px minmax(0,1fr)}
+.layout{grid-template-columns:1fr;max-width:830px;margin:27px auto 0}
+article{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+article section+section{margin:0;padding:0;border:none}
+}
+@media(max-width:900px){
+.shell{grid-template-columns:1fr}
+aside{min-height:0;border-right:0;border-bottom:1px solid var(--edge);padding:14px 20px;gap:9px;display:grid;grid-template-columns:minmax(0,1fr) auto}
+aside h2,.summary,.try p,.tag{display:none}
+.try{padding:0;border:none}
+#findings{display:flex;align-items:center;overflow-x:auto;gap:4px}
+#findings li+li{margin:0}
+.navButton{white-space:nowrap;padding:10px}
+#demo{font-size:13px;padding:10px}
+main{padding:18px 22px 30px}
+header{padding:0 22px}
+}
+@media(max-width:620px){
+header{height:56px;gap:10px;padding:0 14px}.links{gap:15px;font-size:12px}.links svg,.brand span,.qrow small,.pname,.source svg,.try svg{display:none}
+.brand{font-size:14px;gap:7px}.mark{width:27px;height:27px}aside{padding:9px 12px;gap:6px}
+#demo{font-size:12px;padding:10px 8px}
+main{padding:16px 15px}.guide{font-size:14px}.layout{gap:18px;margin-top:22px}
+.line{gap:8px}.overline{gap:5px;font-size:12px;flex-wrap:wrap}.overline>span+span{padding-left:6px}
+.toggle button{padding:5px 8px}.toggle button svg{display:none}
+.tools{flex-wrap:wrap}.sequence button{font-size:12px;padding:6px 8px}.sequence{gap:5px}
+.mat{padding:9px;border-radius:13px}#crop{border-radius:2.4% / 3.8%}
+article{grid-template-columns:minmax(0,1fr);gap:19px}
+.bottom{flex-wrap:wrap}.bottom span{width:100%}
+.window{height:395px;border-radius:13px}.row{padding:0 7px;gap:7px}.row small:first-of-type{display:none}.pfoot{justify-content:center;padding:0}
+.qrow{padding:0 12px}.pbuttons button{font-size:12px;padding:6px 5px}.pbuttons{gap:0}
+}
+@media(max-width:380px){
+#report{display:none}.overline>span:last-child{display:none}.row small{display:none}.pbuttons button:first-child kbd{display:none}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m4 16 12-12q2-2 4 0t0 4L8 20l-5 1zm10-10 4 4M4 16l4 4"/></symbol>
+    <symbol id="scope" viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5M8 20H3v-4m5-4 3 3 5-6"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1.5" y="5" rx="2.5" width="21" height="14"/><path d="M5.5 9h.1m4 0h.1m4 0h.1m4 0h.1M6 12h.1m4 0h.1m4 0h.1m4 0h.1M8 15h8"/></symbol>
+    <symbol id="project" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-14 5h2"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 8 3-3a4.4 4.4 0 0 1 6 6l-3 3M8 10l-3 3a4.4 4.4 0 0 0 6 6l3-3m-6-1 8-8"/></symbol>
+    <symbol id="archive" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v11h16V9M9 13h6"/></symbol>
+  </defs>
+</svg>
+<header>
+  <div class="brand">
+    <div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" stroke-width="2.7"><path d="M5 6h14M12 6v12M5 12h2m10 0h2"/></svg></div>
+    TockLauncher <span>UI Audit</span>
+  </div>
+  <nav class="links" aria-label="Reference Material">
+    <a id="reference" href="../../../.agents/uiux/tocklauncher/tocklauncher.html" target="_blank" rel="noopener">Gallery<svg width="14" height="14"><use href="#arrow"/></svg></a>
+    <a id="report" href="report.md" target="_blank" rel="noopener">Full Report<svg width="14" height="14"><use href="#arrow"/></svg></a>
+  </nav>
+</header>
+<div class="shell">
+  <aside aria-label="Audit Navigation">
+    <h2>Findings <span>7</span></h2>
+    <ol id="findings" aria-label="Confirmed Findings by Severity"></ol>
+    <div class="try">
+      <button id="demo"><svg width="18" height="18"><use href="#keyboard"/></svg>Try the Proposal</button>
+      <p>Test a quieter project list and searchable Actions panel.</p>
+    </div>
+    <div class="summary"><strong>153 States · 16 Groups</strong>Dark and light appearances<br>Reviewed January 1, 2027</div>
+  </aside>
+  <main data-appearance="dark">
+    <div class="line">
+      <div id="meta" class="overline">
+        <span class="severity" id="priority"></span><span id="progress"></span><span id="kind"></span>
+      </div>
+      <button class="quiet" id="back" hidden><svg width="16" height="16"><use href="#left"/></svg>Back to Findings</button>
+      <div class="toggle" role="group" aria-label="Launcher Appearance">
+        <button id="dark"><svg width="14" height="14"><use href="#moon"/></svg>Dark</button>
+        <button id="light"><svg width="14" height="14"><use href="#sun"/></svg>Light</button>
+      </div>
+    </div>
+    <div id="review">
+      <h1 id="name" aria-live="polite"></h1>
+      <p class="guide" id="guide"></p>
+      <div class="layout">
+        <figure>
+          <div class="tools">
+            <div id="steps" class="sequence" role="group" aria-label="Screenshots"></div>
+            <a class="source" id="full" target="_blank" rel="noopener">Full Size<svg width="13" height="13"><use href="#arrow"/></svg></a>
+          </div>
+          <div class="mat">
+            <div id="crop"><img id="evidence" alt=""></div>
+          </div>
+          <figcaption aria-live="polite"><span id="counter"></span><p id="caption"></p></figcaption>
+        </figure>
+        <article aria-label="Finding Details">
+          <section><h2><svg width="18" height="18"><use href="#eye"/></svg>What Happened</h2><p id="impact"></p></section>
+          <section><h2><svg width="18" height="18"><use href="#pen"/></svg>Suggested Change</h2><p id="change"></p></section>
+          <section><h2><svg width="18" height="18"><use href="#scope"/></svg>Verification</h2><p id="proof"></p><div id="locations"></div></section>
+        </article>
+      </div>
+      <div class="bottom">
+        <span>Captured with sample data. The app is unchanged.</span>
+        <div class="switch">
+          <button id="prev"><svg width="15" height="15"><use href="#left"/></svg>Previous</button>
+          <button id="next">Next Finding<svg width="15" height="15"><use href="#right"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div id="prototype" hidden>
+      <h1>Find a Project and Act on It</h1>
+      <p class="guide">This interactive proposal uses four sample projects. All actions stay on this page.</p>
+      <div class="layout">
+        <figure>
+          <div class="tools">
+            <span class="demoHeader">Project Planner · Keyboard Demo</span>
+            <button class="quiet" id="reset">Reset Demo</button>
+          </div>
+          <div class="mat">
+            <section class="window" id="window" aria-label="Project Planner Prototype">
+              <label class="qrow">
+                <svg width="19" height="19"><use href="#search"/></svg>
+                <input id="query" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search Projects" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="projects" placeholder="Search Projects…">
+                <small>Project Planner</small>
+              </label>
+              <div id="projects" role="listbox" aria-label="Projects"></div>
+              <div class="pfoot">
+                <div class="pname"><svg width="16" height="16"><use href="#project"/></svg><span id="selection"></span></div>
+                <div class="pbuttons">
+                  <button id="open"><span>Open Project</span><kbd>↵</kbd></button>
+                  <button id="actions" aria-expanded="false" aria-controls="panel"><span>Actions</span><kbd>⌘</kbd><kbd>K</kbd></button>
+                </div>
+              </div>
+              <section id="panel" aria-label="Project Actions" hidden>
+                <label>
+                  <svg width="16" height="16"><use href="#search"/></svg>
+                  <input id="filter" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search Actions" role="combobox" aria-expanded="true" aria-controls="choices" aria-autocomplete="list" placeholder="Search Actions…">
+                </label>
+                <div id="choices" role="listbox" aria-label="Actions"></div>
+              </section>
+            </section>
+          </div>
+          <figcaption><output id="feedback" aria-live="polite"></output></figcaption>
+        </figure>
+        <article aria-label="Using the Demo">
+          <section><h2>1. Start Typing</h2><p>Search for “Atlas” or use <kbd>↑</kbd> <kbd>↓</kbd> to move through the list. The selected project stays in the footer.</p></section>
+          <section><h2>2. Find an Action</h2><p>Press <kbd>⌘</kbd> <kbd>K</kbd> or click Actions. Type “date” to filter. Press <kbd>Esc</kbd> to return to the same project.</p></section>
+          <section><h2>3. Try Return</h2><p>Press <kbd>↵</kbd> to preview the selected action. No project opens or changes. The demo never touches the clipboard.</p></section>
+          <section><h2>Compare the Original</h2><p>Compare <button class="compare" id="matchPanel">Action Search</button> and <button class="compare" id="matchRows">Project Rows</button> with the demo.</p></section>
+        </article>
+      </div>
+    </div>
+    <noscript>Open the <a href="report.md">full report</a> to read the audit without JavaScript.</noscript>
+  </main>
+</div>
+<script id="dataset" type="application/json">{"findings":[{"short":"Wrong Result Runs","title":"Return Can Run the Previous Result","kind":"Defect","severity":"High","principle":"Command identity","scene":"search","guide":"Pressing Return while a new search loads can run the command from your last search.","impact":"With Sample Notes selected, I typed Atlas and pressed Return before results arrived. The launcher sent Sample Notes to the test handler. ⌘1 did the same.","recommend":"Clear the old selection as soon as the query changes. Keep the loading message visible. Wait for a new keypress after fresh results appear.","verified":"Reproduced in both themes with the real action store and a simulated executor. The trial blocked both stale actions.","locations":[["src/launcher.ts",938],["src/launcher.ts",1525],["src/launcher.ts",1725],["src/launcher-ipc.ts",153]],"frames":[["race-ready","Start","Sample Notes is selected for the query “Sample”."],["race-typed","New Query","The search field says “Atlas”. The selected item and footer still say “Sample Notes”."],["race-enter","Return","Return sent Sample Notes to the test handler. Atlas Design appeared when the search refreshed."]],"default":1,"number":1},{"short":"Menu Loses Focus","title":"Actions Can Lose Focus and Change Targets","kind":"Defect","severity":"High","principle":"Focus and recovery","scene":"menu","guide":"A new search result can change which command the open menu controls.","impact":"I opened Actions while Atlas was loading. When results arrived, the menu switched from Sample Notes to Atlas Design. Focus moved to the page. Down Arrow and Esc stopped working.","recommend":"When the query changes, close Actions and keep focus in search. Never move an open menu to another result. If the list is empty or fails, keep search ready for input.","verified":"Reproduced in both themes. A trial kept focus in search through a late match, no matches and an error.","locations":[["src/launcher.ts",1244],["src/launcher.ts",1356],["src/launcher.ts",1568],["src/launcher.ts",1734]],"frames":[["race-key","Open Actions","The outline on Open Project shows keyboard focus. The footer still identifies Sample Notes."],["race-settled","Reply Arrives","The footer now says Atlas Design. Open Project has lost its outline."],["race-escape","After Esc","After Down Arrow and Esc, the menu is still open. Focus is on the document body."]],"default":0,"number":2},{"short":"First Letter Is Lost","title":"Extension Search Misses the First Letter","kind":"Defect","severity":"Medium","principle":"Type immediately","scene":"entry","guide":"A visible search field ignores the first keystrokes until you press Tab.","impact":"Five searchable extension views opened with focus on Back to Search. Typing “a” left the field blank. Down Arrow did nothing in populated lists. After Tab, typing and navigation worked.","recommend":"Focus the first enabled search field once when a collection opens. Preserve focus during updates and keep existing rules for forms, dialogs and sign-in.","verified":"Reproduced in ten runs. The trial accepted the first letter in all ten and restored arrow navigation in populated lists and grids.","locations":[["src/user-raycast-child.ts",490],["src/user-raycast-renderer.ts",1552],["src/user-raycast-renderer.ts",1943],["src/user-raycast-renderer.ts",2109]],"frames":[["entry","Search Enabled","The fixture uses the app’s searchable flag. Focus starts on Back to Search."],["extension-list","Gallery Fixture","The original sample sets the flag on a child. The resulting screen omits the search field."]],"default":0,"number":3},{"short":"Faint Shortcut Hints","title":"Shortcut Hints Fade Into the Selection","kind":"Defect","severity":"Medium","principle":"Legibility","scene":"contrast","guide":"Nine of 30 text samples fell below a 4.5 to 1 contrast target.","impact":"In light mode, the selected number key measured 3.08 to 1. In dark mode, Search Actions… and the empty file search prompt each measured 3.74 to 1.","recommend":"Use stronger secondary text on tinted rows and keycaps. Give empty search fields an explicit placeholder color. Recheck contrast and selection hierarchy in both themes.","verified":"I compared text colors with the backgrounds in the screenshots. Estimated replacements are in the full report.","locations":[["src/launcher.ts",241],["plugins/skins/src/client/tailwind.css",515],["src/user-raycast-action-panel.ts",74]],"frames":[["home","Result Shortcuts","Check the ⌘1 keycaps on the selected row and ⌘K in the footer."],["extension-actions","Actions Prompt","The prompt sits at the bottom of the extension panel."],["tool-files-empty","File Search","Look for the placeholder in the empty search field."]],"default":0,"theme":"light","number":4},{"short":"Inconsistent Action Search","title":"Action Search Depends on Where You Start","kind":"Interaction Drift","severity":"Medium","principle":"Consistent navigation","scene":"filter","guide":"The same shortcut opens two different kinds of menu.","impact":"Typing “copy” in the root menu leaves all four actions visible. Typing “date” in the extension panel narrows three choices to one. The filter sits at the bottom.","recommend":"Use one searchable Actions panel. Put the filter at the top, preserve the selected result and shortcut hints, and let Esc climb out one level at a time.","verified":"Verified in both themes. The keyboard demo shows one possible design using only sample items.","locations":[["src/launcher.ts",1326],["src/launcher.ts",1356],["src/user-raycast-action-panel.ts",74],["src/user-raycast-action-panel.ts",76]],"frames":[["actions","Root Search","Open Command takes focus. There is no field for filtering actions."],["extension-actions","Extension","Search Actions… accepts text at the bottom of the panel."],["more-action-search","Filtered","Typing “date” leaves Set Due Date as the only choice."]],"default":0,"number":5},{"short":"Crowded Extension Rows","title":"Repeated Buttons Crowd Extension Results","kind":"Visual Inconsistency","severity":"Medium","principle":"Scan results before choosing an action","scene":"rows","guide":"Actions occupy more than half the width of a result in one sample.","impact":"Four project rows show eight buttons for just two actions, Open Project and Set Due Date. A four-action row uses 407 of 716 pixels for its controls. This squeezes the project name and description.","recommend":"Move the selected row’s primary action into a stable footer. Keep other actions, including destructive ones, in the panel. Preserve shortcuts and accessible action names.","verified":"Measured in both themes. The demo keeps all four actions available while returning space to project names.","locations":[["src/user-raycast-renderer.ts",1852],["src/user-raycast-renderer.ts",1856],["plugins/skins/src/client/tailwind.css",712]],"frames":[["extension-list","Four Projects","The same two buttons appear on each row."],["more-action-search","Four Actions","The four buttons span 407 pixels. The entire row is 716 pixels wide."],["home","Root Search","A single footer already shows the main action in root search."]],"default":0,"number":6},{"short":"Inconsistent Alert Name","title":"An Alert Uses an Internal Name","kind":"Copy Inconsistency","severity":"Low","principle":"Recognition","scene":"copy","guide":"The alert and Settings use different names for the same feature.","impact":"Search displays “BrowserBookmarks: unavailable”. In Settings the feature is named Browser Bookmarks. The missing space makes it harder to match the alert to its setting.","recommend":"Use the name from Settings in the alert. For example, “Browser Bookmarks is unavailable.” Keep the internal ID for lookup only.","verified":"Confirmed in the sample failure state and in the status formatter. The browser was never queried.","locations":[["src/launcher.ts",419],["src/launcher-extension-settings.ts",9],["src/main.ts",1913]],"frames":[["providers","Search Alert","Read the status above the first result."],["settings-browserbookmarks","Settings","The feature uses its display name in Settings."]],"default":0,"number":7}],"images":{"race-ready-dark":{"file":"captures/race-ready-dark.png","sha256":"5f1294f550d9415cde926e8136301f1a1debe4e5ef1f2c3cc6f53cb0551611fb","surface":{"height":475,"width":750,"left":381,"top":237}},"race-ready-light":{"file":"captures/race-ready-light.png","sha256":"efdfb4c632ea1bb4be2a95c1bfea424120a6a2d32f93f5a5374febec6da138bc","surface":{"height":475,"width":750,"left":381,"top":237}},"race-typed-dark":{"file":"captures/race-typed-dark.png","sha256":"45b7883151c1949d697d4606933078f88cf10625c3e5aba02681dd94fe60d55f","surface":{"height":475,"width":750,"left":381,"top":237}},"race-typed-light":{"file":"captures/race-typed-light.png","sha256":"3c6e81e5218408dc3a119f1d6176e40c675adfbc6dbf9a265e70b851624671ee","surface":{"height":475,"width":750,"left":381,"top":237}},"race-enter-dark":{"file":"captures/race-enter-dark.png","sha256":"9e52d664a400eeeef5e31871b047cbfb2992840020eea0e29c72468bfad7b3b3","surface":{"height":475,"width":750,"left":381,"top":237}},"race-enter-light":{"file":"captures/race-enter-light.png","sha256":"7bc93ea342ec8503759a113b82a983e3f8fccbb5e08236520d7b2f72bce0c5cb","surface":{"height":475,"width":750,"left":381,"top":237}},"race-key-dark":{"file":"captures/race-key-dark.png","sha256":"faf6e715425a871bffffa3dbce7907c6d57e9c9b1927891c62f8e4f2f062427c","surface":{"height":475,"width":750,"left":381,"top":237}},"race-key-light":{"file":"captures/race-key-light.png","sha256":"070bd2ba0de309dbc968c7064256535217d967b15defebe8d7bdbd282920ef28","surface":{"height":475,"width":750,"left":381,"top":237}},"race-settled-dark":{"file":"captures/race-escape-dark.png","sha256":"26c77d11237879065514595b161a6bda8671612fee75b827b0481562fc7af1d7","surface":{"height":475,"width":750,"left":381,"top":237}},"race-settled-light":{"file":"captures/race-escape-light.png","sha256":"48ab9804d529df711baa00113ab5ce5fbae4efca6d2dbf52f1d8d63538d6d344","surface":{"height":475,"width":750,"left":381,"top":237}},"race-escape-dark":{"file":"captures/race-escape-dark.png","sha256":"26c77d11237879065514595b161a6bda8671612fee75b827b0481562fc7af1d7","surface":{"height":475,"width":750,"left":381,"top":237}},"race-escape-light":{"file":"captures/race-escape-light.png","sha256":"48ab9804d529df711baa00113ab5ce5fbae4efca6d2dbf52f1d8d63538d6d344","surface":{"height":475,"width":750,"left":381,"top":237}},"entry-dark":{"file":"captures/entry-dark.png","sha256":"c0fa692b6d3d5d95fa68337600027e0b2643bb38cff88578c05755c208956a8b","surface":{"height":475,"width":750,"left":381,"top":237}},"entry-light":{"file":"captures/entry-light.png","sha256":"71119ba31123eeadcfc137bfaa2b51913e55dac908646a42f7717e82a286a8ca","surface":{"height":475,"width":750,"left":381,"top":237}},"extension-list-dark":{"file":"../../../.agents/uiux/tocklauncher/screenshots/extension-list-dark.png","sha256":"4b0cd509105c8ef1967683d8605f872629baae1c91c1241f3759bd3a55efdd9f","surface":{"height":475,"width":750,"left":381,"top":237}},"extension-list-light":{"file":"../../../.agents/uiux/tocklauncher/screenshots/extension-list-light.png","sha256":"5662afcd5985c3d5b0819f298944225b09bbbc3bf17a98b70bf209fcb6653651","surface":{"height":475,"width":750,"left":381,"top":237}},"home-dark":{"file":"../../../.agents/uiux/tocklauncher/screenshots/home-dark.png","sha256":"ccc6b7b9be574b6872c487cfd26f7c45284fec9e7c0d07a9edce83911f72a2b6","surface":{"height":475,"width":750,"left":381,"top":237}},"home-light":{"file":"../../../.agents/uiux/tocklauncher/screenshots/home-light.png","sha256":"3c8bf5f05da8246515cc47c6793de853fb3c5db553126a7141f74550304d4773","surface":{"height":475,"width":750,"left":381,"top":237}},"extension-actions-dark":{"file":"../../../.agents/uiux/tocklauncher/screenshots/extension-actions-dark.png","sha256":"ba5eff87411a3ca0bbd775c34e80cba99845aa521ba4faf4fb176294b6b73ed4","surface":{"height":475,"width":750,"left":381,"top":237}},"extension-actions-light":{"file":"../../../.agents/uiux/tocklauncher/screenshots/extension-actions-light.png","sha256":"9be7623b51a8d821c87de7e9a2bc93f502127da4cbb03ea36d114a7e3a885bce","surface":{"height":475,"width":750,"left":381,"top":237}},"tool-files-empty-dark":{"file":"../../../.agents/uiux/tocklauncher/screenshots/tool-files-empty-dark.png","sha256":"3bea6f2a506b492c9bf4d5ba17556053dc841bd80bd0016145ae1a3f95d60c1f","surface":{"height":475,"width":750,"left":381,"top":237}},"tool-files-empty-light":{"file":"../../../.agents/uiux/tocklauncher/screenshots/tool-files-empty-light.png","sha256":"26400d49ac5881a7908c73ea739a1c5a5ca9b884faacb5926afc2c555478e995","surface":{"height":475,"width":750,"left":381,"top":237}},"actions-dark":{"file":"../../../.agents/uiux/tocklauncher/screenshots/actions-dark.png","sha256":"428c0d4dd319889b1133f5a47e1560ee387645772ca7db7b321a4f03fce88bf8","surface":{"height":475,"width":750,"left":381,"top":237}},"actions-light":{"file":"../../../.agents/uiux/tocklauncher/screenshots/actions-light.png","sha256":"a4e81e922acd8f5c9600e3305faa7d9e8ec0f9d8f734541b38e788da3ce9ce14","surface":{"height":475,"width":750,"left":381,"top":237}},"more-action-search-dark":{"file":"../../../.agents/uiux/tocklauncher/screenshots/more-action-search-dark.png","sha256":"0d989b135f53ffb26b97744a99660e6666690a4ed390bb30c9d74e32f254f8ab","surface":{"height":475,"width":750,"left":381,"top":237}},"more-action-search-light":{"file":"../../../.agents/uiux/tocklauncher/screenshots/more-action-search-light.png","sha256":"38a1e1ecf862f41aacb9769f8fe18ef59aa4ec57abe5aa5f02107048239fd1af","surface":{"height":475,"width":750,"left":381,"top":237}},"providers-dark":{"file":"../../../.agents/uiux/tocklauncher/screenshots/providers-dark.png","sha256":"34f94c794d7cd261ca201ebfeba7d49e983bb098bebf689f932cee238dcb0be5","surface":{"height":475,"width":750,"left":381,"top":237}},"providers-light":{"file":"../../../.agents/uiux/tocklauncher/screenshots/providers-light.png","sha256":"027d7cb70efdd983c236f89d23416c833473127dd7705d6067432cc57ecee3e5","surface":{"height":475,"width":750,"left":381,"top":237}},"settings-browserbookmarks-dark":{"file":"../../../.agents/uiux/tocklauncher/screenshots/settings-browserbookmarks-dark.png","sha256":"bbfbf04e0ec9aa5db17b6adf89e2385153981ce86a6f8695237b810d80017903","surface":{"width":1120,"height":780,"left":196,"top":84}},"settings-browserbookmarks-light":{"file":"../../../.agents/uiux/tocklauncher/screenshots/settings-browserbookmarks-light.png","sha256":"62197042e7afc897ed00781bcadf60f911ddb9efbf5e70ee91a82fc69c18504b","surface":{"width":1120,"height":780,"left":196,"top":84}}}}</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const {findings,images}=JSON.parse($('dataset').textContent)
+const pad=i=>String(i).padStart(2,'0')
+const el=(tag,cls='',text='')=>{
+  const node=document.createElement(tag)
+  node.className=cls
+  node.textContent=text
+  return node
+}
+const svg=(id,size=16)=>{
+  const ns='http://www.w3.org/2000/svg'
+  const icon=document.createElementNS(ns,'svg')
+  icon.setAttribute('width',size)
+  icon.setAttribute('height',size)
+  icon.setAttribute('aria-hidden','true')
+  const use=document.createElementNS(ns,'use')
+  use.setAttribute('href','#'+id)
+  icon.append(use)
+  return icon
+}
+let current=0,step=0,mode='dark'
+const setAttr=(node,name,value)=>node.setAttribute(name,String(value))
+function appearance(next){
+  mode=next
+  document.querySelector('main').dataset.appearance=next
+  for(const m of ['light','dark'])setAttr($(m),'aria-pressed',m===mode)
+  if(!$('review').hidden)showFrame(step)
+}
+function showFrame(n){
+  const f=findings[current]
+  step=n
+  const [id,label,note]=f.frames[n]
+  const {file,surface:s}=images[id+'-'+mode]
+  const img=$('evidence')
+  $('crop').style.aspectRatio=s.width+'/'+s.height
+  img.style.width=1512/s.width*100+'%'
+  img.style.left=-s.left/s.width*100+'%'
+  img.style.top=-s.top/s.height*100+'%'
+  img.src=file
+  img.alt=label+' in '+mode+' mode. '+note
+  $('full').href=file
+  $('counter').textContent=(n+1)+' / '+f.frames.length
+  $('caption').textContent=note
+  f.frames.forEach((row,i)=>setAttr($('step-'+(i+1)),'aria-pressed',i===n))
+}
+function displayProposal(enabled){
+  $('review').hidden=enabled
+  $('meta').hidden=enabled
+  $('prototype').hidden=!enabled
+  $('back').hidden=!enabled
+  setAttr($('demo'),'aria-pressed',enabled)
+  findings.forEach((f,i)=>setAttr($('finding-'+(i+1)),'aria-current',!enabled&&i===current))
+}
+function selectFinding(i,updateAddress=true){
+  if(!findings[i])return
+  current=i
+  const f=findings[i]
+  displayProposal(false)
+  $('priority').dataset.level=f.severity
+  $('priority').textContent=f.severity+' Priority'
+  $('progress').textContent=pad(i+1)+' / '+pad(findings.length)
+  $('kind').textContent=f.kind
+  $('name').textContent=f.title
+  $('guide').textContent=f.guide
+  $('impact').textContent=f.impact
+  $('proof').textContent=f.verified
+  $('change').textContent=f.recommend
+  $('locations').replaceChildren(...f.locations.map(([file,line])=>{
+    const a=el('a','',file.split('/').pop()+':'+line)
+    a.href='../../../'+file+'#L'+line
+    a.target='_blank'
+    a.title=file+' · Line '+line
+    a.rel='noopener'
+    return a
+  }))
+  $('steps').replaceChildren(...f.frames.map(([,label],j)=>{
+    const b=el('button','',label)
+    b.id='step-'+(j+1)
+    b.onclick=()=>showFrame(j)
+    return b
+  }))
+  $('prev').disabled=i===0
+  $('next').disabled=i===findings.length-1
+  step=f.default
+  appearance(f.theme??'dark')
+  const hash='finding-'+(i+1)
+  if(updateAddress&&location.hash!=='#'+hash)history.replaceState(null,'','#'+hash)
+  $('finding-'+(i+1)).scrollIntoView({block:'nearest',inline:'nearest'})
+  window.scrollTo(0,0)
+}
+findings.forEach((f,i)=>{
+  const li=el('li')
+  li.dataset.level=f.severity
+  if(f.severity!==findings[i-1]?.severity)li.append(el('div','tag',f.severity+' Priority'))
+  const b=el('button','navButton')
+  b.id='finding-'+(i+1)
+  b.append(el('span','',pad(i+1)),document.createTextNode(f.short))
+  setAttr(b,'aria-label',String(i+1)+'. '+f.short+', '+f.severity+' priority')
+  b.onclick=()=>selectFinding(i)
+  li.append(b)
+  $('findings').append(li)
+})
+$('dark').onclick=()=>appearance('dark')
+$('light').onclick=()=>appearance('light')
+$('next').onclick=()=>selectFinding(current+1)
+$('prev').onclick=()=>selectFinding(current-1)
+$('back').onclick=()=>{
+  selectFinding(current)
+  $('finding-'+(current+1)).focus()
+}
+
+const projects=[
+  ['Atlas Launch','Design','Dec 19','#6b62da'],
+  ['Mobile Navigation','Engineering','Dec 22','#bc5738'],
+  ['Research Library','Research','Jan 8','#087f7e'],
+  ['Accessibility Audit','Quality','Jan 12','#416ac9']
+]
+const choices=[
+  ['Open Project','arrow'],['Set Due Date','date'],['Copy Project Link','link'],['Archive Project','archive']
+]
+let visible=[],filtered=[],picked=0,active=0
+const selected=()=>visible[picked]?.[0]
+const openPanel=()=>!$('panel').hidden
+const includes=(s,q)=>s.toLowerCase().includes(q.value.trim().toLowerCase())
+function activate(input,option){
+  if(option){
+    setAttr(input,'aria-activedescendant',option.id)
+    option.scrollIntoView({block:'nearest'})
+  }else input.removeAttribute('aria-activedescendant')
+}
+function renderRows(){
+  const listing=$('projects')
+  const q=$('query')
+  visible=projects.filter(([name,team])=>includes(name+' '+team,q))
+  listing.replaceChildren()
+  let group=''
+  visible.forEach(([title,team,date,color],i)=>{
+    const label=title===projects[3][0]?'Upcoming':'Active Projects'
+    if(group!==label){
+      const sub=el('div','group',label)
+      sub.setAttribute('role','presentation')
+      listing.append(sub)
+      group=label
+    }
+    const row=el('div','row')
+    row.id='project-'+i
+    row.dataset.title=title
+    setAttr(row,'role','option')
+    setAttr(row,'aria-selected',i===picked)
+    const symbol=el('div','symbol')
+    symbol.style.setProperty('--swatch',color)
+    symbol.append(svg('project'))
+    row.append(symbol,el('span','projectTitle',title),el('small','',team),el('small','','Due '+date))
+    row.onclick=()=>{picked=i;closeActions(false);q.focus();renderRows()}
+    listing.append(row)
+  })
+  if(!visible.length)listing.append(el('p','noMatches','No projects match your search.'))
+  $('open').disabled=$('actions').disabled=!visible.length
+  $('selection').textContent=selected()??'No Selection'
+  activate(q,$('project-'+picked))
+}
+function renderActions(){
+  const filter=$('filter')
+  filtered=choices.filter(([action])=>includes(action,filter))
+  const panel=$('choices')
+  panel.replaceChildren(...filtered.map(([title,icon],i)=>{
+    const node=el('div','op')
+    node.id='action-'+i
+    node.dataset.title=title
+    node.dataset.kind=icon
+    setAttr(node,'role','option')
+    setAttr(node,'aria-selected',i===active)
+    node.append(svg(icon),el('span','',title))
+    if(i===active)node.append(el('kbd','','↵'))
+    node.onclick=()=>preview(title)
+    return node
+  }))
+  if(!filtered.length)panel.append(el('p','noMatches','No matching actions.'))
+  activate(filter,$('action-'+active))
+}
+function closeActions(refocus=true){
+  $('panel').hidden=true
+  $('choices').replaceChildren()
+  $('filter').removeAttribute('aria-activedescendant')
+  $('filter').value=''
+  filtered=[]
+  setAttr($('actions'),'aria-expanded',false)
+  if(refocus)$('query').focus()
+}
+function toggle(){
+  if(openPanel())return closeActions()
+  if(!selected())return
+  $('panel').hidden=false
+  $('panel').setAttribute('aria-label','Actions for '+selected())
+  $('filter').value=''
+  setAttr($('actions'),'aria-expanded',true)
+  active=0
+  renderActions()
+  $('filter').focus()
+}
+function preview(action){
+  if(!selected()||!action)return
+  $('feedback').textContent='Preview only. '+action+' · '+selected()
+  closeActions()
+}
+function resetBox(){
+  closeActions(false)
+  $('query').value=''
+  $('feedback').textContent='Select a project, then open Actions to search for “date”.'
+  picked=0
+  renderRows()
+  $('query').focus()
+}
+$('matchPanel').onclick=()=>selectFinding(4)
+$('matchRows').onclick=()=>selectFinding(5)
+$('demo').onclick=()=>{
+  displayProposal(true)
+  if(location.hash!=='#proposal')history.replaceState(null,'','#proposal')
+  window.scrollTo(0,0)
+  resetBox()
+}
+$('query').onfocus=()=>closeActions(false)
+$('query').oninput=()=>{picked=0;closeActions(false);$('feedback').textContent='';renderRows()}
+$('filter').oninput=()=>{active=0;renderActions()}
+$('reset').onclick=resetBox
+$('open').onclick=()=>preview(choices[0][0])
+$('actions').onclick=toggle
+$('window').onkeydown=event=>{
+  if(event.isComposing||event.altKey)return
+  const k=event.key
+  const menu=openPanel()
+  if((event.metaKey||event.ctrlKey)&&k.toLowerCase()==='k'){
+    event.preventDefault()
+    if(!event.repeat)toggle()
+    return
+  }
+  if(event.metaKey||event.ctrlKey||event.shiftKey)return
+  if(k==='Escape'){
+    event.preventDefault()
+    if(menu)closeActions()
+    else resetBox()
+  }else if(event.target.matches('input')){
+    if(k==='Enter'){
+      event.preventDefault()
+      if(!event.repeat)preview(menu?filtered[active]?.[0]:choices[0][0])
+    }else if(k==='ArrowUp'||k==='ArrowDown'){
+      event.preventDefault()
+      const length=menu?filtered.length:visible.length
+      if(!length)return
+      const delta=k==='ArrowDown'?1:-1
+      if(menu){active=(active+length+delta)%length;renderActions()}
+      else{picked=(picked+length+delta)%length;renderRows()}
+    }
+  }
+}
+document.addEventListener('pointerdown',event=>{
+  if(openPanel()&&!event.target.closest('#panel,#actions'))closeActions(false)
+})
+const entry=location.hash.match(/^#finding-([1-7])$/)
+selectFinding(entry?Number(entry[1])-1:0,false)
+if(location.hash==='#proposal')$('demo').click()
+</script>
+</body>
+</html>
