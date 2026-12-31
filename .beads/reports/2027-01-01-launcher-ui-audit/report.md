@@ -26,13 +26,13 @@ The reference is the supplied TockLauncher gallery. Its earlier frames show the 
 
    [Follow the three screens](index.html#finding-1). With Sample Notes selected, change the query from “Sample” to “Atlas” and press Return while Searching… is visible. The test executor received the Sample Notes action. ⌘1 did the same. The new query is visible before the old selection stops accepting commands. This can send an action to the wrong item. The executor recorded the request without opening a real project.
 
-   **Change and verification.** Tie every activation method to the query that produced its result. Invalidate the previous selection synchronously when the query changes, including the footer, number shortcuts and Actions. Require another keypress after fresh results arrive. This worked for Return and ⌘1 in the trial. Check pointer activation, input composition and passive refresh before shipping. [Search dispatch](../../../src/launcher.ts#L938) · [Query handling](../../../src/launcher.ts#L1525) · [Keyboard actions](../../../src/launcher.ts#L1725) · [Host boundary](../../../src/launcher-ipc.ts#L153)
+   **Change and verification.** Tie every activation method to the query that produced its result. Invalidate the previous selection synchronously when the query changes, including the footer, number shortcuts and Actions. Require another keypress after fresh results arrive. The trial blocked the wrong command for Return, ⌘1, a footer click, an Actions choice, a double-click and Return after simulated composition. See the [activation checks](#activation-checks). [Search dispatch](../../../src/launcher.ts#L938) · [Query handling](../../../src/launcher.ts#L1525) · [Keyboard actions](../../../src/launcher.ts#L1725) · [Host boundary](../../../src/launcher-ipc.ts#L153)
 
 2. **High · Defect · Actions Can Lose Focus and Change Targets**
 
    [Inspect the open menu](index.html#finding-2). Change the query as above and press ⌘K before the reply. The menu starts on Sample Notes. The new reply changes its target to Atlas Design and removes the focused control. Down Arrow and Esc then do nothing. The menu is still visible after Esc. Empty and failed replies also left focus on the document body. This interrupts keyboard recovery.
 
-   **Change and verification.** Dismiss Actions when its result becomes invalid, return focus to search and never transfer an open menu to a different result. The trial prevented opening the stale menu. Late matches, empty results and errors kept focus in search. The control case with results arriving first still worked. Test a refresh of the same query separately. [Menu creation](../../../src/launcher.ts#L1244) · [Menu key handling](../../../src/launcher.ts#L1356) · [Results update](../../../src/launcher.ts#L1568) · [Keyboard entry](../../../src/launcher.ts#L1734)
+   **Change and verification.** Dismiss Actions when its result becomes invalid, return focus to search and never transfer an open menu to a different result. The trial prevented opening the stale menu. Late matches, empty results and errors kept focus in search. The control case with results arriving first still worked. A [background refresh of an unchanged query](#activation-checks) already preserves the focused menu. [Menu creation](../../../src/launcher.ts#L1244) · [Menu key handling](../../../src/launcher.ts#L1356) · [Results update](../../../src/launcher.ts#L1568) · [Keyboard entry](../../../src/launcher.ts#L1734)
 
 3. **Medium · Defect · Extension Search Misses the First Letter**
 
@@ -63,6 +63,14 @@ The reference is the supplied TockLauncher gallery. Its earlier frames show the 
    [Check the alert against Settings](index.html#finding-7). The sample failure says “BrowserBookmarks: unavailable”. Settings says Browser Bookmarks. A person following the alert may search for the wrong label.
 
    **Change and verification.** Resolve the display name through the same localized label used by Settings. Suggested wording is “Browser Bookmarks is unavailable.” Keep the identifier for internal lookups. Confirmed in the sample UI and formatter in both appearances. No browser data was queried. [Formatter](../../../src/launcher.ts#L419) · [Display name](../../../src/launcher-extension-settings.ts#L9) · [Provider status](../../../src/main.ts#L1913)
+
+## Activation Checks
+
+**While a different query loads.** The first finding also affects the [Open Command button](../../../src/launcher.ts#L1278), an [Actions menu item](../../../src/launcher.ts#L1350) and a [double-click on a result](../../../src/launcher.ts#L1491). All three sent Sample Notes to the simulated executor during the wait for Atlas. A single click only selected the row with the tested settings. During synthetic [text composition](../../../src/launcher.ts#L1655), Return correctly stayed with the input method. A second Return after composition ended could still run the old selection before the next reply arrived.
+
+**After the reply.** The same actions ran Atlas Design as expected. The temporary change cleared the pending controls, prevented every stale invocation and preserved the settled behavior. Each variant ran five input paths before and after the reply in both themes, for 20 checks per variant. These were browser events confined to an offline test page.
+
+**When the query stays the same.** The [background refresh](../../../src/launcher.ts#L626) is a useful control. Ten scenarios per theme covered updates before and during menu use and composition. Whenever a reply arrived while Actions was open, the menu kept its target and focus. If a fresh result set invalidated the open action, Return safely refused to run it and showed “Open Project could not be completed.” In separate trials, Esc restored focus to search. The experiment preserved that behavior. Keep this distinction when changing interactive search.
 
 ## System Recommendations
 

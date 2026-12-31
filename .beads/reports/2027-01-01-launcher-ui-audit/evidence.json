@@ -4928,5 +4928,903 @@
     "inlineButtons": 8,
     "buttonSpan": 407,
     "rowWidth": 716
+  },
+  "extraInputs": {
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "revision": "f38f5ecb0876010471cc70ed463eb54628711ef6",
+    "current": [
+      {
+        "phase": "pending",
+        "action": "footer",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Sample Notes",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [
+          "sample"
+        ],
+        "queries": [
+          "Sample",
+          "Atlas",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "pending",
+        "action": "menu",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Sample Notes",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [
+          "sample"
+        ],
+        "queries": [
+          "Sample",
+          "Atlas",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "pending",
+        "action": "row",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Sample Notes",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [],
+        "queries": [
+          "Sample",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "pending",
+        "action": "double",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Sample Notes",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [
+          "sample"
+        ],
+        "queries": [
+          "Sample",
+          "Atlas",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "pending",
+        "action": "composition",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Sample Notes",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [
+          "sample"
+        ],
+        "queries": [
+          "Sample",
+          "Atlas",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "settled",
+        "action": "footer",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Atlas Design",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [
+          "atlas"
+        ],
+        "queries": [
+          "Sample",
+          "Atlas",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "settled",
+        "action": "menu",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Atlas Design",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [
+          "atlas"
+        ],
+        "queries": [
+          "Sample",
+          "Atlas",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "settled",
+        "action": "row",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Atlas Design",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [],
+        "queries": [
+          "Sample",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "settled",
+        "action": "double",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Atlas Design",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [
+          "atlas"
+        ],
+        "queries": [
+          "Sample",
+          "Atlas",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "settled",
+        "action": "composition",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Atlas Design",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [
+          "atlas"
+        ],
+        "queries": [
+          "Sample",
+          "Atlas",
+          "Atlas"
+        ],
+        "errors": []
+      }
+    ],
+    "experiment": [
+      {
+        "phase": "pending",
+        "action": "footer",
+        "actionable": false,
+        "initial": "Sample Notes",
+        "before": "",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [],
+        "queries": [
+          "Sample",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "pending",
+        "action": "menu",
+        "actionable": false,
+        "initial": "Sample Notes",
+        "before": "",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [],
+        "queries": [
+          "Sample",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "pending",
+        "action": "row",
+        "actionable": false,
+        "initial": "Sample Notes",
+        "before": "",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [],
+        "queries": [
+          "Sample",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "pending",
+        "action": "double",
+        "actionable": false,
+        "initial": "Sample Notes",
+        "before": "",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [],
+        "queries": [
+          "Sample",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "pending",
+        "action": "composition",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [],
+        "queries": [
+          "Sample",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "settled",
+        "action": "footer",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Atlas Design",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [
+          "atlas"
+        ],
+        "queries": [
+          "Sample",
+          "Atlas",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "settled",
+        "action": "menu",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Atlas Design",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [
+          "atlas"
+        ],
+        "queries": [
+          "Sample",
+          "Atlas",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "settled",
+        "action": "row",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Atlas Design",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [],
+        "queries": [
+          "Sample",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "settled",
+        "action": "double",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Atlas Design",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [
+          "atlas"
+        ],
+        "queries": [
+          "Sample",
+          "Atlas",
+          "Atlas"
+        ],
+        "errors": []
+      },
+      {
+        "phase": "settled",
+        "action": "composition",
+        "actionable": true,
+        "initial": "Sample Notes",
+        "before": "Atlas Design",
+        "after": "Atlas Design",
+        "focus": "launcher-search",
+        "executed": [
+          "atlas"
+        ],
+        "queries": [
+          "Sample",
+          "Atlas",
+          "Atlas"
+        ],
+        "errors": []
+      }
+    ],
+    "background": [
+      {
+        "action": "menu-before-refresh",
+        "change": "same",
+        "calls": 2,
+        "menu": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "sent": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "end": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "stable": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "info": "TockLauncher\nSearch TockTeam\nHistory\nResults\nS\nSample Notes\nSample Project\n⌘\n1\n\n1 indexed destinations\n\nS\nSample Notes\nLocal Extensions\nOpen Command\n↵\nActions\n⌘\nK",
+        "executed": [],
+        "errors": []
+      },
+      {
+        "action": "menu-before-refresh",
+        "change": "different",
+        "calls": 2,
+        "menu": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "sent": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "end": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Plan",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "stable": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Plan",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "info": "TockLauncher\nSearch TockTeam\nHistory\nResults\nA\nAtlas Design\nSample Project\n⌘\n1\n\n1 indexed destinations\n\nA\nAtlas Design\nLocal Extensions\nOpen Command\n↵\nActions\n⌘\nK",
+        "executed": [],
+        "errors": []
+      },
+      {
+        "action": "pending-escape",
+        "change": "same",
+        "calls": 3,
+        "menu": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "sent": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "reply": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "end": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "stable": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "info": "TockLauncher\nSearch TockTeam\nHistory\nResults\nS\nSample Notes\nSample Project\n⌘\n1\n\n1 indexed destinations\n\nS\nSample Notes\nLocal Extensions\nOpen Command\n↵\nActions\n⌘\nK",
+        "executed": [],
+        "errors": []
+      },
+      {
+        "action": "pending-escape",
+        "change": "different",
+        "calls": 3,
+        "menu": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "sent": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "reply": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "end": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Plan",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "stable": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Plan",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "info": "TockLauncher\nSearch TockTeam\nHistory\nResults\nA\nAtlas Design\nSample Project\n⌘\n1\n\n1 indexed destinations\n\nA\nAtlas Design\nLocal Extensions\nOpen Command\n↵\nActions\n⌘\nK",
+        "executed": [],
+        "errors": []
+      },
+      {
+        "action": "pending-enter",
+        "change": "same",
+        "calls": 3,
+        "menu": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "sent": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "reply": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "end": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "stable": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "info": "TockLauncher\nSearch TockTeam\nHistory\nResults\nS\nSample Notes\nSample Project\n⌘\n1\n\nOpen Project could not be completed.\n\nS\nSample Notes\nLocal Extensions\nOpen Command\n↵\nActions\n⌘\nK",
+        "executed": [],
+        "errors": [
+          "TockLauncher operation failed"
+        ]
+      },
+      {
+        "action": "pending-enter",
+        "change": "different",
+        "calls": 3,
+        "menu": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "sent": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "reply": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "end": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Plan",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "stable": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Plan",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "info": "TockLauncher\nSearch TockTeam\nHistory\nResults\nA\nAtlas Design\nSample Project\n⌘\n1\n\nOpen Project could not be completed.\n\nA\nAtlas Design\nLocal Extensions\nOpen Command\n↵\nActions\n⌘\nK",
+        "executed": [],
+        "errors": [
+          "TockLauncher operation failed"
+        ]
+      },
+      {
+        "action": "ready",
+        "change": "same",
+        "calls": 2,
+        "menu": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Sample Notes",
+          "menu": "Actions for Sample Notes",
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "sent": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "end": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "stable": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "info": "TockLauncher\nSearch TockTeam\nHistory\nResults\nS\nSample Notes\nSample Project\n⌘\n1\n\n1 indexed destinations\n\nS\nSample Notes\nLocal Extensions\nOpen Command\n↵\nActions\n⌘\nK",
+        "executed": [],
+        "errors": []
+      },
+      {
+        "action": "ready",
+        "change": "different",
+        "calls": 2,
+        "menu": {
+          "focus": "Open Project",
+          "underMenu": true,
+          "selected": "Atlas Design",
+          "menu": "Actions for Atlas Design",
+          "query": "Plan",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "sent": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Plan",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "end": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Plan",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "stable": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Plan",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "info": "TockLauncher\nSearch TockTeam\nHistory\nResults\nA\nAtlas Design\nSample Project\n⌘\n1\n\n1 indexed destinations\n\nA\nAtlas Design\nLocal Extensions\nOpen Command\n↵\nActions\n⌘\nK",
+        "executed": [],
+        "errors": []
+      },
+      {
+        "action": "composition",
+        "change": "same",
+        "calls": 2,
+        "sent": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "end": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "stable": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "info": "TockLauncher\nSearch TockTeam\nHistory\nResults\nS\nSample Notes\nSample Project\n⌘\n1\n\n1 indexed destinations\n\nS\nSample Notes\nLocal Extensions\nOpen Command\n↵\nActions\n⌘\nK",
+        "executed": [],
+        "errors": []
+      },
+      {
+        "action": "composition",
+        "change": "different",
+        "calls": 2,
+        "sent": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Sample Notes",
+          "menu": null,
+          "query": "Plan",
+          "footer": "S\nSample Notes",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "end": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Plan",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "stable": {
+          "focus": "launcher-search",
+          "underMenu": false,
+          "selected": "Atlas Design",
+          "menu": null,
+          "query": "Plan",
+          "footer": "A\nAtlas Design",
+          "related": true,
+          "count": 1,
+          "dismissCount": 0
+        },
+        "info": "TockLauncher\nSearch TockTeam\nHistory\nResults\nA\nAtlas Design\nSample Project\n⌘\n1\n\n1 indexed destinations\n\nA\nAtlas Design\nLocal Extensions\nOpen Command\n↵\nActions\n⌘\nK",
+        "executed": [],
+        "errors": []
+      }
+    ],
+    "backgroundIdentical": true,
+    "simulatedComposition": true,
+    "pointer": "Headless test page only"
   }
 }

@@ -75,7 +75,9 @@ for name, figure in illustrations.items():
     image(path, figure["sha256"])
 assert len(owned) == 12 and set((here / "captures").iterdir()) == owned
 for link in re.findall(r"\]\(([^)]+)\)", doc):
-    if not link.startswith("https://"):
+    if link.startswith("#"):
+        assert link == "#activation-checks" and "## Activation Checks" in doc
+    elif not link.startswith("https://"):
         assert (here / link.split("#")[0]).is_file(), link
 
 traces = {case["which"]: case for case in data["lateReply"]}
@@ -94,6 +96,22 @@ for events in entries.values():
     assert events[3]["focus"] == "Search Extension" and events[4]["query"] == ["a"]
 assert data["trials"]["before"] == data["trials"]["after"] == 123 and data["trials"]["typeCheck"]
 assert data["trials"]["changesApplied"] is False
+
+
+trials = data["extraInputs"]
+assert trials["themes"] == ["dark", "light"]
+for phase in ("current", "experiment"):
+    before = {row["action"]: row for row in trials[phase] if row["phase"] == "pending"}
+    after = {row["action"]: row for row in trials[phase] if row["phase"] == "settled"}
+    assert len(before) == len(after) == 5
+    for name in ("footer", "menu", "double", "composition", "row"):
+        assert before[name]["executed"] == (["sample"] if phase == "current" and name != "row" else [])
+        assert after[name]["executed"] == (["atlas"] if name != "row" else [])
+        assert not before[name]["errors"] and not after[name]["errors"]
+assert len(trials["background"]) == 10
+for case in trials["background"]:
+    assert not case["executed"] and case["stable"]["focus"] == "launcher-search"
+    assert bool(case["errors"]) == (case["action"] == "pending-enter")
 
 
 def luminance(rgb):
@@ -118,4 +136,4 @@ for m in below:
     assert contrast(proposed, m["background"]) > 4.76
 assert data["reader"]["sha256"] == sha256(page.encode()).hexdigest()
 assert data["reader"]["ok"] and not data["reader"]["failures"]
-print("Verified 306 gallery frames, 918 skin checks, 38 viewer states, 30 contrast samples and 7 findings.")
+print("Verified 306 gallery frames, 918 skin checks, 38 viewer states, activation checks and 7 findings.")
