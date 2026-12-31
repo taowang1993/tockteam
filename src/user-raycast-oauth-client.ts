@@ -151,8 +151,14 @@ export function createUserRaycastOAuthClients(host: Readonly<{
     constructor(options: { providerId?: string; redirectMethod?: string }) {
       if (host.extensionId() !== 'linear' || options.providerId !== 'linear' || options.redirectMethod !== 'web') throw new Error('Raycast API OAuth.PKCEClient is not admitted by this capability')
     }
-    async authorizationRequest(options: UserRaycastPkceParameters): Promise<LinearAuthRequest> {
+    private checkSignIn() {
       if (this.pending) throw new Error('Linear sign-in is already pending')
+      // A failed cleanup blocks setTokens. Do not open a browser for a grant
+      // this client could neither accept nor revoke.
+      if (this.cleanup) throw new Error('Confirm Linear sign-out before signing in again.')
+    }
+    async authorizationRequest(options: UserRaycastPkceParameters): Promise<LinearAuthRequest> {
+      this.checkSignIn()
       let request: LinearAuthRequest
       try {
         const fields = Object.getOwnPropertyDescriptors(options)
@@ -164,10 +170,10 @@ export function createUserRaycastOAuthClients(host: Readonly<{
       return request
     }
     async authorize(options: LinearAuthRequest | { url: string }): Promise<{ authorizationCode: string }> {
+      this.checkSignIn()
       const presenter = host.linearActionScope ? host.authorizeUrl?.() : undefined
       const readOnly = host.linearActionScope ? undefined : host.authUrl()
       if (!presenter && !readOnly) throw new Error('Raycast API OAuth.PKCEClient.authorize is unavailable')
-      if (this.pending) throw new Error('Linear sign-in is already pending')
       const direct = this.requests.has(options as LinearAuthRequest)
       const request = direct ? options as LinearAuthRequest : this.latestRequest
       let custom: unknown
@@ -247,7 +253,7 @@ export function createUserRaycastOAuthClients(host: Readonly<{
         if (expires !== undefined && results.length === 2 && results[0] === undefined && results[1] === 'http-401'
           && await linearAccessEnded(tokens.accessToken, expires, deadline)) return
         if (reasons.length) throw Object.assign(new Error('Linear OAuth token revocation could not be confirmed', { cause: [...new Set(reasons)].sort() }), { cleanupCounts })
-      })
+      }).then(() => { this.cleanup = undefined })
       return this.cleanup
     }
   }

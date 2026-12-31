@@ -34,6 +34,32 @@ function fixture(t: TestContext, options: {
 const viewer = 'https://api.linear.app/graphql'
 const pair = { accessToken: access, refreshToken: refresh, expiresIn: 3600 }
 
+const request = { scope: 'read', clientId: 'a'.repeat(32), endpoint: 'https://linear.app/oauth/authorize', extraParameters: { actor: 'user' } }
+
+test('Linear cannot start another grant during or after an unconfirmed sign-out', async t => {
+  const { client, stop, events } = fixture(t, { registered: false, refreshStatus: 503, accessStatus: 200 })
+  const prepared = await client.authorizationRequest(request)
+  await client.setTokens(pair)
+  const removing = assert.rejects(client.removeTokens(), { cause: ['http-503'] })
+  await assert.rejects(client.authorizationRequest(request), /sign-out/)
+  await removing
+  await assert.rejects(client.authorizationRequest(request), /sign-out/)
+  await assert.rejects(client.authorize(prepared), /sign-out/)
+  await assert.rejects(stop(), { cause: ['http-503'] })
+  assert.equal(await client.getTokens(), null)
+  assert.deepEqual(events, ['refresh_token', 'access_token'])
+})
+
+test('after confirmed Linear sign-out a new grant has its own cleanup', async t => {
+  const { client, stop, events } = fixture(t, { registered: false, accessStatus: 200 })
+  await client.setTokens(pair)
+  await client.removeTokens()
+  await client.authorizationRequest(request)
+  await client.setTokens({ ...pair, accessToken: 'next-access', refreshToken: 'next-refresh' })
+  await stop()
+  assert.deepEqual(events, ['refresh_token', 'access_token', 'refresh_token', 'access_token'])
+})
+
 test('a registered Linear command can verify that the same working grant is denied after mixed revocation', async t => {
   const { client, stop, events, requests } = fixture(t)
   await client.setTokens(pair)
