@@ -3,19 +3,19 @@
   "installed": {
     "identity": {
       "appId": "ai.deepseek.tockteam-desktop",
-      "asarPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-YjqNQW/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
-      "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-YjqNQW/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+      "asarPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-dw2UL0/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-dw2UL0/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
       "signature": "adhoc",
       "resources": true
     },
-    "installRoot": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-YjqNQW/Applications/TockTeam Desktop.app",
+    "installRoot": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-dw2UL0/Applications/TockTeam Desktop.app",
     "package": {
       "appId": "ai.deepseek.tockteam-desktop",
-      "appPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-YjqNQW/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+      "appPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-dw2UL0/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
       "version": "0.1.14",
       "appPathUsesAsar": true,
       "assetCount": 66,
-      "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-YjqNQW/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+      "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-dw2UL0/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
       "electron": {
         "architecture": "arm64",
         "version": "42.3.0"
@@ -117,7 +117,7 @@
           "userRaycastSymbolPreview"
         ],
         "csp": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'",
-        "href": "file:///Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-YjqNQW/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
+        "href": "file:///Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-dw2UL0/Applications/TockTeam%20Desktop.app/Contents/Resources/app.asar/dist/launcher.html",
         "hasNodeProcess": false,
         "hasRequire": false,
         "notificationPermission": "denied",
@@ -126,12 +126,12 @@
       },
       "runtimeArchitecture": "arm64",
       "search": {
-        "actionId": "launcher-action:5cb7a38c-ff3d-420f-8c97-080a0025762f",
+        "actionId": "launcher-action:4cbc8c21-b38c-49e8-8657-4c87826cbb39",
         "id": "ueli-local:Base64Conversion",
         "sourceExtension": "Base64Conversion"
       },
       "security": {
-        "appPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-YjqNQW/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+        "appPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-dw2UL0/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
         "appPathUsesAsar": true,
         "launcherSessionPartition": "persist:tockteam-launcher",
         "sessionMatches": true
@@ -141,7 +141,7 @@
         "changed": 0.6
       },
       "workbench": {
-        "href": "http://127.0.0.1:49572/tockcoder",
+        "href": "http://127.0.0.1:49582/tockcoder",
         "marker": "workbench-before-dismiss",
         "title": "TockCoder"
       }
@@ -150,18 +150,18 @@
       "backup": true,
       "identity": {
         "appId": "ai.deepseek.tockteam-desktop",
-        "asarPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-YjqNQW/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
-        "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-YjqNQW/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+        "asarPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-dw2UL0/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+        "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-dw2UL0/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
         "signature": "adhoc",
         "resources": true
       },
       "package": {
         "appId": "ai.deepseek.tockteam-desktop",
-        "appPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-YjqNQW/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
+        "appPath": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-dw2UL0/Applications/TockTeam Desktop.app/Contents/Resources/app.asar",
         "version": "0.1.14",
         "appPathUsesAsar": true,
         "assetCount": 66,
-        "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-YjqNQW/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
+        "executable": "/Users/runner/work/_temp/tockteam.noindex/tockteam-installed-launcher-smoke-dw2UL0/Applications/TockTeam Desktop.app/Contents/MacOS/TockTeam Desktop",
         "electron": {
           "architecture": "arm64",
           "version": "42.3.0"
@@ -210,7 +210,7 @@
       "version": "0.1.14"
     },
     "rollback": {
-      "preservedAsarSha256": "3b003c300c9431dd8a277316f3939acb9302e27bb6daa500a3fd29f369b55682",
+      "preservedAsarSha256": "9734a64d6fd87b3695dcf992960a68fb7ab1c92ab3ef20bd4c539441ae08613c",
       "validationFailureRecovered": true
     },
     "provider": {
@@ -235,7 +235,7 @@
   "platform": "darwin",
   "productName": "TockTeam Desktop",
   "result": "passed",
-  "sourceCommit": "0dd82f134eb8a63cb618d82d9024c1793d5daa23",
+  "sourceCommit": "6b7c99ed9c782de94964503e0170e11a4a8f654e",
   "cleanup": {
     "processTreesGone": true,
     "smokeRootRemoved": true,
