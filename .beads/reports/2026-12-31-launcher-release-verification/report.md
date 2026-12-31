@@ -1,5 +1,37 @@
 # TockLauncher Release Verification
 
+## Live Linear Checks at `bd77fd46` and Offline Fix at `978245db`
+
+**Four live actions completed. The bulk update remains unverified.** The [verification record](installed-linear-live.json) separates the live build from the later timing fix. Release remains on hold.
+
+The installed Mac app created two test issues, one assigned to the signed-in user. The next session matched both issues by title, creation time, creator and team, checked the second assignment, created one project and added one comment to the first issue. The final session checked the same issues again. No write was repeated.
+
+**Unread Notifications** found two unread items before either test reminder existed. The test stopped before scheduling a reminder or marking any item as read. It never confirmed **Mark All as Read** against live data. The menu showed **Linear Warning** after the test blocked the request. The [sample run](installed-linear-samples.json) covers successful bulk updates and cancellation.
+
+### Sign-Out Results
+
+Three sessions confirmed loss of access automatically. **Create Issue**, **Create Project** and **Unread Notifications** each read the account successfully before sign-out and received an authentication error on the repeat read. For **Create Issue for Myself**, the test relay timed out at 1,450 ms before it could confirm the baseline or either revocation. The test used a longer relay timeout for the last three pages so it could record late replies. For **Quick Add Comment to Issue**, the launcher stopped waiting before the relay received either reply. After each timeout, the account owner checked **Authorized applications** and reported the test app absent. Neither manual check establishes the result of a repeat read.
+
+### Confirmed Finding in This Run
+
+This run identified one product issue.
+
+1. **Medium. Slow Linear replies can leave sign-out unconfirmed after a successful command.** The comment session received a refresh response in 2,887 ms and an access response in 1,719 ms. Both exceeded the [worker's request limit](../../../src/user-raycast-contract.ts#L72). Simply increasing that limit still let the [process supervisor](../../../scripts/trusted-raycast-process.mjs#L245) stop the worker too early. Commit `978245db` allows 3,500 ms per request and 7,500 ms for Linear to finish and exit. Ordinary workers retain their two-second cap. The [sign-out test](../../../tests/user-raycast-linear-signout.test.ts#L88) and [shutdown test](../../../tests/user-raycast-oauth-runtime.test.ts#L104) reproduced the failures and passed after the fix. Live verification of the new timing is pending.
+
+### Verification and Cleanup
+
+The offline replay confirmed sign-out in 5.49 seconds with the recorded delays and a simulated denial on the repeat read. A successful repeat read and a stalled provider both preserved the warning. The 34-file Linear, OAuth and process suite passed all 298 checks with no skips. TypeScript passed. An initial test restriction blocked macOS process inspection. The passing run restricted the workers’ external connections and verified that all 64 workers exited. A separate run of the following focused command passed all 56 checks.
+
+```sh
+.stage/node-runtime/bin/node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-linear-signout.test.ts tests/user-raycast-oauth-cleanup.test.ts tests/user-raycast-oauth-runtime.test.ts tests/trusted-raycast-process.test.ts
+```
+
+The live build passed local ad hoc signature verification and matched 208 build outputs and 150 files read back from the archive. The reviewed **Linear (Views and Actions)** package contained 302 files. I reviewed seven private launcher screenshots for project creation, comment submission and notification command selection. The first session retained only checksums for its six captures. The gallery passed a separate headless Chromium check. All test processes, disposable installations, profiles and build outputs were removed.
+
+### Remaining Release Checks
+
+The live bulk update still requires a clean test inbox, two matching test reminders and a fresh decision to run it. The earlier [CI run](https://github.com/taowang1993/tockteam/actions/runs/52939670882) and [27 installation checks](https://github.com/taowang1993/tockteam/actions/runs/52939658662) cover `6b7c99ed`. Both local installation validators correctly rejected those records after the timing change. The version check passed for `v0.1.14`. New CI and installation checks and release approval remain outstanding. The scope stays limited to the reviewed Mac commands.
+
 ## Installed Linear Sample Checks at `30e82dfe`
 
 **All five commands passed on sample data.** This run had zero confirmed product findings. The [verification record](installed-linear-samples.json) covers the installed Mac app with a simulated Linear provider. The run used no live account and made no changes in Linear. The release remains on hold.
@@ -14,9 +46,9 @@ I reviewed 33 captures from the passing run, including 14 launcher screens, ten 
 
 Two earlier attempts stopped during verification. The first detected a dialog on the built-in display and logged warnings as the browser automation attached to new windows. The second treated normal menu tracking events after completion as a failure. The final run rechecked dialog placement, kept the browser automation disconnected while confirmations opened and waited for the last menu to close. No application code changed.
 
-### Remaining Verification
+### Verification Pending at the Time of the Sample Run
 
-The installed checks against a real Linear account, including a bulk update, remain unverified. The earlier [live actions](../2026-12-31-launcher-linear-actions/report.md#live-linear-actions) used a simulated window. The sample run does not authorize live changes or a release.
+The installed checks against a real Linear account, including a bulk update, were still pending at that point. The earlier [live actions](../2026-12-31-launcher-linear-actions/report.md#live-linear-actions) used a simulated window. The sample run does not authorize live changes or a release.
 
 ## Earlier Installed Linear Attempt at `2bb4c3e2`
 

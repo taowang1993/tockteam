@@ -1,0 +1,217 @@
+{
+  "source": "bd77fd460919900fd7b73b12065d4938acc8ebcd",
+  "version": "0.1.14",
+  "target": "Installed macOS Desktop",
+  "provider": "Linear",
+  "liveAccountUsed": true,
+  "build": {
+    "signature": "local ad hoc",
+    "verified": true,
+    "archiveSha256": "cac2af66db3ffd3d8eb09f98b30274eeefe5d60a13a0c5e41cfd17ffb22d9f93",
+    "referenceSource": "6b7c99ed9c782de94964503e0170e11a4a8f654e",
+    "matchedOutputs": 208,
+    "matchedReadback": 150
+  },
+  "package": {
+    "name": "Linear (Views and Actions)",
+    "digest": "3ad77ad7315113539f5731bd5aac623e25c0dfc61451a14f5a561e810debcfbf",
+    "files": 302
+  },
+  "commands": [
+    {
+      "command": "create-issue",
+      "scope": "read,issues:create",
+      "opened": "2026-12-31T13:05:50Z",
+      "lastEvent": "2026-12-31T13:07:17Z",
+      "outcome": "write confirmed",
+      "writes": [
+        "issueCreate"
+      ],
+      "exit": 0,
+      "baselineReadSucceeded": true,
+      "repeatReadDenied": true,
+      "refreshReply": 200,
+      "accessReply": 401,
+      "automaticSignOutVerified": true,
+      "ownerReportedApplicationAbsent": null,
+      "signOutNote": "Access ended."
+    },
+    {
+      "command": "create-issue-for-myself",
+      "scope": "read,issues:create",
+      "opened": "2026-12-31T13:07:17Z",
+      "lastEvent": "2026-12-31T13:07:49Z",
+      "outcome": "write confirmed",
+      "writes": [
+        "issueCreate"
+      ],
+      "exit": 1,
+      "baselineReadSucceeded": false,
+      "repeatReadDenied": false,
+      "refreshReply": null,
+      "accessReply": null,
+      "automaticSignOutVerified": false,
+      "ownerReportedApplicationAbsent": true,
+      "signOutNote": "The verification relay stopped waiting at 1450 ms."
+    },
+    {
+      "command": "create-project",
+      "scope": "read,write",
+      "opened": "2026-12-31T13:18:12Z",
+      "lastEvent": "2026-12-31T13:21:46Z",
+      "outcome": "write confirmed",
+      "writes": [
+        "projectCreate"
+      ],
+      "exit": 0,
+      "baselineReadSucceeded": true,
+      "repeatReadDenied": true,
+      "refreshReply": 200,
+      "accessReply": 401,
+      "automaticSignOutVerified": true,
+      "ownerReportedApplicationAbsent": null,
+      "signOutNote": "Access ended."
+    },
+    {
+      "command": "quick-add-comment-to-issue",
+      "scope": "read,comments:create",
+      "opened": "2026-12-31T13:21:46Z",
+      "lastEvent": "2026-12-31T13:22:14Z",
+      "outcome": "write confirmed",
+      "writes": [
+        "commentCreate"
+      ],
+      "exit": 1,
+      "baselineReadSucceeded": true,
+      "repeatReadDenied": false,
+      "refreshReply": 200,
+      "accessReply": 401,
+      "automaticSignOutVerified": false,
+      "ownerReportedApplicationAbsent": true,
+      "signOutNote": "The relay received the replies after 2887 ms and 1719 ms. Desktop had stopped waiting."
+    },
+    {
+      "command": "unread-notifications",
+      "scope": "read,write",
+      "opened": "2026-12-31T13:26:47Z",
+      "lastEvent": "2026-12-31T13:29:58Z",
+      "outcome": "blocked before scheduling",
+      "writes": [],
+      "exit": 0,
+      "baselineReadSucceeded": true,
+      "repeatReadDenied": true,
+      "refreshReply": 200,
+      "accessReply": 401,
+      "automaticSignOutVerified": true,
+      "ownerReportedApplicationAbsent": null,
+      "signOutNote": "Access ended after the inbox guard stopped the run."
+    }
+  ],
+  "liveSessions": [
+    [
+      "create-issue",
+      "create-issue-for-myself"
+    ],
+    [
+      "create-project",
+      "quick-add-comment-to-issue"
+    ],
+    [
+      "unread-notifications"
+    ]
+  ],
+  "verification": {
+    "workspaceAndTeamChecked": true,
+    "existingTestPairMatchedTwice": true,
+    "confirmedWrites": 4,
+    "duplicateWrites": 0,
+    "automaticSignOuts": 3,
+    "manualAccountChecks": 2,
+    "secondIssueAssignedToSelf": true,
+    "commentOnFirstIssue": true,
+    "initialInboxComplete": true,
+    "initialUnread": 2,
+    "remindersScheduled": 0,
+    "notificationsMarkedRead": 0,
+    "liveBulkUpdateVerified": false,
+    "menuStatus": "Linear Warning",
+    "alertReason": "Existing unread notifications blocked the test before scheduling.",
+    "mockKeychain": true,
+    "isolatedProfiles": true,
+    "extendedDisplay": true
+  },
+  "screenshots": {
+    "firstSessionImageHashesOnly": {
+      "issue-open.png": "9eb8ca48e20c9a1c45e49fba5fac582747b7929445548fc8f2ebffff1051c86b",
+      "issue-draft.png": "609525b6e5955427581d5955355c53f16c96a042386802a5ccdf24e07fe41685",
+      "issue-success.png": "a1531c0f37fd867453aa1d8ccd7d66c4251498370c23c4cbe1b385c3f552a58b",
+      "assigned-required.png": "ccb67307a74ed7c2926ae17700577620ed3062babccab02b1c4a1db4df428e0f",
+      "assigned-draft.png": "6ffa9e15b84ee1ea61847ed30dc7b40a6d8bd0d6b1424ee421b908d5fdc8d20d",
+      "assigned-result.png": "2ab828f8be1c8e9f1c639cebcb66a3aaef354933f57e85b4c3f0ff6f0342cb2c"
+    },
+    "reviewed": 7,
+    "galleryVerified": true,
+    "launcherCssPixels": [
+      1512,
+      949
+    ],
+    "launcherScale": 2,
+    "manifestSha256": "6a8b3d2648be25363039e4831d2a2c9bf080ce8328def85acf680ce790584ab8",
+    "imageSha256": {
+      "project-open.png": "c8b9ef958fb110c641a4bbc21859da62048df1eca3cfcb90fd456a522ff416df",
+      "project-draft.png": "f1ec559124b5fdc2fe328877fea650ca2a2a5d845492ff232d962e8b4a870933",
+      "project-success.png": "4b150bb475f06135c07746cfa4adb61f1f2abcffeef40c2170d901e56d94b427",
+      "comment-required.png": "9f837ef9fed734338f7513dd8b489ba8293664eb8d19f86c3166fdbef8f67de2",
+      "comment-draft.png": "08f10657553e199909791faac765747621831d10ddb99619522f858b623371c8",
+      "comment-result.png": "90d0f158f28719392befa53e089671f29f178aee6c20bf62aa5ace3a7854eb1f",
+      "unread-selected.png": "adbacf53aaa29ed9d1a12385ed76a306588a830b19d3426c16dab08e92fe7e01"
+    }
+  },
+  "cleanup": {
+    "ownedLaunchersStopped": true,
+    "temporaryInstallationsRemoved": true,
+    "profilesRemoved": true,
+    "temporaryBuildRemoved": true,
+    "verifiedAt": "2026-12-31T21:31:02+08:00"
+  },
+  "offlineFix": {
+    "source": "978245db0316d977b8a98b7767a8ba97df4131d6",
+    "requestLimitMs": 3500,
+    "linearWorkerGraceMs": 7500,
+    "normalWorkerCapMs": 2000,
+    "simulatedRevocationDelaysMs": [
+      2887,
+      1719
+    ],
+    "simulatedFollowUpDelayMs": 877,
+    "results": [
+      {
+        "scenario": "delayed",
+        "elapsedMs": 5490,
+        "outcome": "sign-out confirmed"
+      },
+      {
+        "scenario": "still-active",
+        "elapsedMs": 5490,
+        "outcome": "warning retained"
+      },
+      {
+        "scenario": "stalled",
+        "elapsedMs": 7003,
+        "outcome": "warning retained"
+      }
+    ],
+    "replayedWithoutLiveAccount": true,
+    "liveFixVerified": false,
+    "testsPassed": 298,
+    "testsSkipped": 0,
+    "offlineWorkersStopped": 64,
+    "focusedTestsPassed": 56,
+    "typeCheckPassed": true
+  },
+  "release": {
+    "versionCheckPassed": true,
+    "installationRecordsRequireRefresh": 27,
+    "approved": false
+  }
+}
