@@ -38,7 +38,7 @@ The dark **Create Issue** and **Create Project** previews used sample data in an
 
 ## Live Linear Actions
 
-All five commands connected to Linear on macOS at `85f2e1c4`. Linear confirmed four changes. **Unread Notifications** loaded and refreshed the menu. Neither read found an eligible notification for the first test issue, so the check left every notification unchanged.
+All five commands connected to Linear on macOS at `85f2e1c4`. Linear confirmed four changes on the first run. **Unread Notifications** loaded and refreshed the menu. Neither read found an eligible notification for the first test issue, so that run left every notification unchanged. A [separate live check](#mark-as-read) at `e054a316` verified the fifth change.
 
 The first read-only check stopped when the workspace name differed from the sign-in app’s name. The owner then selected the destination and approved the specific changes. Each command used its own browser consent and signed out before the next command. A temporary check verified the workspace, team and signed-in account across the run. It allowed one submission per approved action after matching the confirmation text and request fields.
 
@@ -48,9 +48,17 @@ The first read-only check stopped when the workspace name differed from the sign
 | **Create Issue for Myself** | Linear accepted the second issue with the signed-in user as assignee. |
 | **Quick Add Comment to Issue** | The command resolved the first test issue and added one comment to it. |
 | **Create Project** | Linear accepted one test project for the selected team. |
-| **Unread Notifications** | **Sign In to Linear**, **Refresh** and **Sign Out** passed. **Mark as Read** passed only with a simulated notification. |
+| **Unread Notifications** | **Sign In to Linear**, **Refresh** and **Sign Out** passed. **Mark as Read** passed on a new reminder for the first test issue. |
 
 The [redacted results](checks.json) cover the Mac command manager and five packaged workers with a simulated launcher window. The signed Desktop window check above covered **Search Issues**. All five live sessions received HTTP 200 on the initial account read, HTTP 200 on refresh-token revocation, HTTP 401 on access-token revocation and HTTP 401 on the repeated account read. The repeated read confirmed that access had ended. All five workers stopped without warnings. The callback closed and the temporary installation and identity files were removed. The approved test records remain in Linear.
+
+### Mark as Read
+
+The owner approved a separate sign-in and one reminder on the first test issue. A temporary helper verified the workspace, team, creator, issue identifier and title before scheduling the reminder. The reminder was test setup. The launcher itself made one change through **Mark as Read**.
+
+After delivery, the command loaded the new reminder. A read of that specific notification confirmed it was unread before the action. Linear accepted the update and returned a read timestamp for the same notification. Refreshing removed it from the unread list. No other notification was marked read.
+
+The follow-up used the same package and Mac command manager. As in the first five sessions, the account read succeeded before sign-out and failed authentication afterward. The worker exited without warnings, the callback closed and the temporary installation was removed. The [redacted results](checks.json) record this run separately under `markAsReadFollowUp`.
 
 ## Local Verification
 
@@ -117,6 +125,6 @@ node scripts/ueli/installed-evidence.mjs --release
 
 ## Remaining Verification and Release
 
-- Live **Mark as Read** remains unverified. A repeat needs an unread notification linked to an approved test issue. **Create Project** and **Unread Notifications** request broad write access. Use a test workspace for future runs.
+- All five actions passed through the Mac command manager. Native Desktop interaction for these five actions and bulk notification updates were outside these runs. **Create Project** and **Unread Notifications** request broad write access. Use a test workspace for future runs.
 - The new commands have bounded lists and a smaller feature set than the original extension. They omit template selection and file uploads. Parent issues use a typed identifier, estimates use whole numbers and pickers limit the number of options. The menu examines at most 250 recent items and displays eight at a time. A batch can partially succeed on a slow or interrupted connection. Refresh before retrying.
 - The [previous decisions](../2026-12-30-launcher-final-review/report.md) still apply. The final review, release check `tockteam-qwzg.7` and parent `tockteam-qwzg` remain open. Release approval is withheld. No release or tag was created.

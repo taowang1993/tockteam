@@ -140,7 +140,7 @@
   },
   "actions": {
     "verifiedWith": "simulated provider and live Linear",
-    "liveChanges": 4,
+    "liveChanges": 5,
     "linearTestsPassed": 72,
     "formImages": {
       "linear-create-issue-dark.png": "1213c182bd271be4e0c940e7a751a22613ae40be9282d475dadf86ea28dc929f",
@@ -184,7 +184,7 @@
         "loads": 2,
         "matchingTestEntry": false,
         "markedRead": 0,
-        "markAsReadVerifiedWith": "simulated provider"
+        "markAsReadVerifiedWith": "separate live check"
       },
       "signOut": {
         "grants": 5,
@@ -195,6 +195,30 @@
         "warnings": 0
       },
       "workersRetired": 5,
+      "callbackClosed": true,
+      "temporaryInstallRemoved": true
+    },
+    "markAsReadFollowUp": {
+      "source": "e054a3165881fecbc57f1d6ec6db84bddfba32be",
+      "host": "UserRaycastManager",
+      "installedDesktopWindow": false,
+      "command": "unread-notifications",
+      "scope": "read,write",
+      "separateConsent": true,
+      "setupReminders": 1,
+      "matchedNewReminder": true,
+      "unreadBefore": true,
+      "confirmedChanges": 1,
+      "readAtVerifiedAfter": true,
+      "absentFromUnreadAfterRefresh": true,
+      "signOut": {
+        "initialRead": 200,
+        "refreshRevocation": 200,
+        "accessRevocation": 401,
+        "subsequentRead": 401,
+        "warnings": 0
+      },
+      "workerRetired": true,
       "callbackClosed": true,
       "temporaryInstallRemoved": true
     }
