@@ -1,0 +1,222 @@
+{
+  "source": "30e82dfeca56248f74ce955099787c19b818406d",
+  "version": "0.1.14",
+  "started": "2026-12-31T12:19:44.700Z",
+  "ended": "2026-12-31T12:21:30.676Z",
+  "target": "Installed macOS Desktop",
+  "provider": "simulated",
+  "liveAccountUsed": false,
+  "releaseApproved": false,
+  "applicationCodeChanged": false,
+  "build": {
+    "signature": "local ad hoc",
+    "verified": true,
+    "archiveSha256": "cac2af66db3ffd3d8eb09f98b30274eeefe5d60a13a0c5e41cfd17ffb22d9f93",
+    "referenceSource": "6b7c99ed9c782de94964503e0170e11a4a8f654e",
+    "matchedOutputs": 208,
+    "matchedReadback": 150
+  },
+  "package": {
+    "name": "Linear (Views and Actions)",
+    "digest": "3ad77ad7315113539f5731bd5aac623e25c0dfc61451a14f5a561e810debcfbf",
+    "files": 302
+  },
+  "commands": [
+    {
+      "command": "create-issue",
+      "requests": 1,
+      "sampleOperation": "issueCreate",
+      "confirmations": [
+        "cancel",
+        "confirm"
+      ],
+      "repeatReadDenied": true,
+      "title": "Create Issue",
+      "entrySha256": "d97e4826ba598319d25da9c411444aac3705134dd3f43f14d2b9ab671605c7f5",
+      "passed": true
+    },
+    {
+      "command": "create-project",
+      "requests": 1,
+      "sampleOperation": "projectCreate",
+      "confirmations": [
+        "cancel",
+        "confirm"
+      ],
+      "repeatReadDenied": true,
+      "title": "Create Project",
+      "entrySha256": "65926780ec8fab127ab463fdf8c14535bb57e59c4b34036e1b77af7f160d00b6",
+      "passed": true
+    },
+    {
+      "command": "create-issue-for-myself",
+      "requests": 1,
+      "sampleOperation": "issueCreate",
+      "confirmations": [
+        "confirm"
+      ],
+      "repeatReadDenied": true,
+      "title": "Create Issue for Myself",
+      "entrySha256": "6b838c8f8d7dcdebf17aa0f0e80ce73de8939734e805be83dc65f2d50bdd4a3e",
+      "passed": true
+    },
+    {
+      "command": "quick-add-comment-to-issue",
+      "requests": 1,
+      "sampleOperation": "commentCreate",
+      "confirmations": [
+        "confirm"
+      ],
+      "repeatReadDenied": true,
+      "title": "Quick Add Comment to Issue",
+      "entrySha256": "1ef780d631a1aeb8e8af1b351c7559265b9dd28b8eb648bd0f81126330f2dbc9",
+      "passed": true
+    },
+    {
+      "command": "unread-notifications",
+      "requests": 10,
+      "sampleOperation": "mark",
+      "confirmations": [
+        "cancel",
+        "confirm",
+        "cancel",
+        "confirm"
+      ],
+      "repeatReadDenied": true,
+      "title": "Unread Notifications",
+      "entrySha256": "486b478653b4c62d16ca901697ec564ddfadb590c2e6b43a04c8deaa718083db",
+      "passed": true
+    }
+  ],
+  "menu": {
+    "inputs": "sample",
+    "presentation": "native",
+    "actions": [
+      "Sign In to Linear",
+      "Next Page",
+      "Previous Page",
+      "Mark as Read",
+      "Mark as Read",
+      "Mark All as Read",
+      "Mark All as Read",
+      "Sign Out"
+    ],
+    "states": [
+      {
+        "title": "Linear",
+        "firstRow": "Sign In to Linear"
+      },
+      {
+        "title": "Linear 10",
+        "firstRow": "Unread Notifications"
+      },
+      {
+        "title": "Linear 10",
+        "firstRow": "Unread Notifications"
+      },
+      {
+        "title": "Linear 10",
+        "firstRow": "Unread Notifications"
+      },
+      {
+        "title": "Linear 10",
+        "firstRow": "Unread Notifications"
+      },
+      {
+        "title": "Linear 9",
+        "firstRow": "Unread Notifications"
+      },
+      {
+        "title": "Linear 9",
+        "firstRow": "Unread Notifications"
+      },
+      {
+        "title": "Linear 0",
+        "firstRow": "No Unread Notifications"
+      },
+      {
+        "title": "Linear",
+        "firstRow": "Sign In to Linear"
+      }
+    ],
+    "unreadAfterSingleCancel": 10,
+    "unreadAfterSingleConfirm": 9,
+    "unreadAfterBulkCancel": 9,
+    "unreadAfterBulkConfirm": 0,
+    "distinctSampleNotificationsUpdated": 10,
+    "signedOut": true
+  },
+  "verification": {
+    "mockKeychain": true,
+    "isolatedProfile": true,
+    "extendedDisplay": true,
+    "launcherCssPixels": [
+      1512,
+      949
+    ],
+    "launcherScale": 2,
+    "browserErrors": 0,
+    "dialogCount": 10,
+    "notificationDialogsRepositioned": 4,
+    "menuWindowCaptures": 9,
+    "allFiveWorkersExited": true,
+    "repeatReadsDenied": 5,
+    "extensionDisabledAfterRun": true,
+    "promptTestsPassed": 2,
+    "menuEventTestsPassed": 3,
+    "playwright": "1.67.0-alpha-2026-12-17"
+  },
+  "screenshots": {
+    "reviewed": 33,
+    "distinct": 25,
+    "counts": {
+      "confirmation": 10,
+      "launcher": 14,
+      "menu": 9
+    },
+    "manifestSha256": "da3c18709c9338a2e0375d780a0cee06aa9d3766eda6f9eb9ca14d5dca10b099",
+    "imageSha256": {
+      "issue-open.png": "1d108241f9b925af8f9729260f78de26769c82f78412702254107883ef26e601",
+      "issue-draft.png": "a08ffe3a4ad5f4a91ee9174f8548cac14694ee2f99855df57d9c057f13d44031",
+      "prompt-1.png": "a6996ced28a5863b2f75299880971ac5c49acec9344b826e3fe781b6084bafaf",
+      "prompt-2.png": "a6996ced28a5863b2f75299880971ac5c49acec9344b826e3fe781b6084bafaf",
+      "issue-success.png": "a1531c0f37fd867453aa1d8ccd7d66c4251498370c23c4cbe1b385c3f552a58b",
+      "project-open.png": "5345d1fe1a81ebf45617d1b6b312defbb66106c33061e886f01e18a9b1ff0926",
+      "project-draft.png": "4b23e064792e628869533cb39cdf8cffb6fefd395e75320e167d90bd22634691",
+      "prompt-3.png": "87ee31f47f37ae8139e9a39bf8af6e3d158b566952a0c9999d00a8dd6339211d",
+      "prompt-4.png": "87ee31f47f37ae8139e9a39bf8af6e3d158b566952a0c9999d00a8dd6339211d",
+      "project-success.png": "4b150bb475f06135c07746cfa4adb61f1f2abcffeef40c2170d901e56d94b427",
+      "assigned-required.png": "ccb67307a74ed7c2926ae17700577620ed3062babccab02b1c4a1db4df428e0f",
+      "assigned-draft.png": "380bdab42cc2c01db0101b95093ae2f0b041aad94541e9a0781f9a8d510a33c5",
+      "prompt-5.png": "1dd4585500badafb0f72576c2ec235bbd4443c70d9f6160d197959be78ff5c2c",
+      "assigned-result.png": "ea772981220c794014b28f7641695eb1338204a7fa2e3809691f9af95ab583cf",
+      "comment-required.png": "3567f555f39087c90e3f395f783a1e61fc8dd3e73a384223b34f7e7b4f0ae713",
+      "comment-draft.png": "5606c1abda101f959158bc473277ab9aa66eb81c3ebbb3d73e4473b0abae926c",
+      "prompt-6.png": "ff80c0800cd1311405fa6348044b7c67e63e3323e089fd10fefe89840e3c451f",
+      "comment-result.png": "21d584d1f6c10a86fe45d8b372b53a9de42d159aff2a532b899db76d1f8ad3ca",
+      "unread-selected.png": "eab7e9a15eca6b811c2333b7403baf48612f52cc093df4eaecaf45e196b9ba7e",
+      "native-001.png": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb",
+      "native-002.png": "035d43c4dac0d0a2c3b29c353431a6863570d8e00d5ef2831319420626fa17a4",
+      "native-003.png": "e782b12f24b1c45530ed7c15b574ca9fe865f68adbfe3ef74b9cafc4f81fd24f",
+      "native-004.png": "035d43c4dac0d0a2c3b29c353431a6863570d8e00d5ef2831319420626fa17a4",
+      "prompt-7.png": "ca9a06e13b3c3868ea1944fad23c318be3947755de78535652972a95c0711d8a",
+      "native-005.png": "035d43c4dac0d0a2c3b29c353431a6863570d8e00d5ef2831319420626fa17a4",
+      "prompt-8.png": "ca9a06e13b3c3868ea1944fad23c318be3947755de78535652972a95c0711d8a",
+      "native-006.png": "064313b31e5cb9f72ce29c2d71349c1572f6fb8db07b25d69e11d376b2c1428e",
+      "prompt-9.png": "6db068046f73de4e5f3901ac04b5b5df20e739462df306bd4eec0151e8b4c07f",
+      "native-007.png": "064313b31e5cb9f72ce29c2d71349c1572f6fb8db07b25d69e11d376b2c1428e",
+      "prompt-10.png": "6db068046f73de4e5f3901ac04b5b5df20e739462df306bd4eec0151e8b4c07f",
+      "native-008.png": "912d5756558b710b6068fba0a39c83577658cbd1096241a5344ef0874bbc16f1",
+      "native-009.png": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb",
+      "unread-result.png": "6a253a25d570752495d77550e47298429fbd44d828ec74955c447fb19daeb49a"
+    },
+    "galleryVerified": true
+  },
+  "cleanup": {
+    "temporaryInstallationsRemoved": true,
+    "profilesRemoved": true,
+    "temporaryBuildRemoved": true,
+    "processesRetired": true,
+    "verifiedAt": "2026-12-31T20:22:18+08:00"
+  }
+}

@@ -1,6 +1,24 @@
 # TockLauncher Release Verification
 
-## Installed Linear Actions at `2bb4c3e2`
+## Installed Linear Sample Checks at `30e82dfe`
+
+**All five commands passed on sample data.** This run had zero confirmed product findings. The [verification record](installed-linear-samples.json) covers the installed Mac app with a simulated Linear provider. The run used no live account and made no changes in Linear. The release remains on hold.
+
+- **Create Issue** and **Create Project** kept the drafts after **Cancel** and sent no creation requests until confirmation. Each confirmed draft produced one sample record and the expected success message.
+- **Create Issue for Myself** and **Quick Add Comment to Issue** showed errors for missing values before sign-in. The completed requests assigned an issue to the sample user and added one comment to the sample issue PR-42. The launcher showed **Issue Created** and **Comment Added**.
+- **Unread Notifications** showed eight items on the first page and two on the next. **Previous Page** restored the first eight. Canceling **Mark as Read** kept all ten unread. Confirming removed only the first item. **Mark All as Read** counted nine, left them unchanged on **Cancel** and updated each one once on confirmation. The menu showed **No Unread Notifications**, then **Sign In to Linear** after **Sign Out**.
+
+The disposable, locally signed build matched all 208 reference outputs and the application archive. All 150 files checked inside the archive matched. The test used the reviewed 302-file **Linear (Views and Actions)** package. The simulated provider rejected a repeat read after each of the five sign-outs.
+
+I reviewed 33 captures from the passing run, including 14 launcher screens, ten confirmations and nine native menu windows. The test moved four notification confirmations to the iPad after they appeared on the built-in display. Automatic placement on the iPad remains unverified. Their captures show the dialogs after the move. The menu actions ran through the app’s native handlers. I verified that the test processes exited and the temporary installations, profiles and build folder were removed.
+
+Two earlier attempts stopped during verification. The first detected a dialog on the built-in display and logged warnings as the browser automation attached to new windows. The second treated normal menu tracking events after completion as a failure. The final run rechecked dialog placement, kept the browser automation disconnected while confirmations opened and waited for the last menu to close. No application code changed.
+
+### Remaining Verification
+
+The installed checks against a real Linear account, including a bulk update, remain unverified. The earlier [live actions](../2026-12-31-launcher-linear-actions/report.md#live-linear-actions) used a simulated window. The sample run does not authorize live changes or a release.
+
+## Earlier Installed Linear Attempt at `2bb4c3e2`
 
 **The release remains on hold.** I checked the [current branch snapshot](https://github.com/taowang1993/tockteam/commit/2bb4c3e2c1300977e09528cb706b1394a1d98ea4) against the [hosted results](menu-fix-checks.json). All eight files changed since the tested application commit contain documentation, reports or installation evidence. The fresh ad hoc Mac build matched all 208 outputs and the packaged application archive. All 150 files read back from that archive matched. The signature, 66 assets and notices passed verification.
 
