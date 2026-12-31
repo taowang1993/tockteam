@@ -1,5 +1,38 @@
 # TockLauncher Release Verification
 
+**Update for [`0dd82f13`](https://github.com/taowang1993/tockteam/commit/0dd82f134eb8a63cb618d82d9024c1793d5daa23).** Both fixes are on the branch. [CI #95](https://github.com/taowang1993/tockteam/actions/runs/52920000641) passed all six jobs after two Apple silicon retries. The [installation workflow](https://github.com/taowang1993/tockteam/actions/runs/52919985003) passed on all three platforms. [`f5d0254e`](https://github.com/taowang1993/tockteam/commit/f5d0254e3aff77a5a9c662a351eb6aeae47b5281) records all 27 results. See the [follow-up checks](linear-fix-checks.json). Release approval remains withheld.
+
+## Linear Fix Verification
+
+This update verifies fixes for both confirmed findings from the original review.
+
+1. **High — Repeat sign-in after unconfirmed sign-out.** The [OAuth client](../../../src/user-raycast-oauth-client.ts#L154) blocks a new request and authorization while sign-out is pending or unconfirmed. The regression test failed before the fix and passed afterward. With an uncertain sign-out, the simulated provider saw one grant and one cleanup attempt. A confirmed sign-out allowed the next sign-in.
+2. **Medium — Stale counts and actions in Unread Notifications.** The [menu](../../../scripts/linear-commands.mjs#L159) now replaces the stale count with **Linear Warning**. It hides the actions that change notifications until a refresh succeeds. The command test failed before the fix and passed afterward. The signed build includes the updated client. Existing installations need a newly prepared and approved Linear package to see the menu changes.
+
+There were no additional confirmed product defects in this pass. The 12 offline scenarios exercised the Desktop controller with a simulated menu, confirmations and provider. They covered pagination, cancellation, partial updates, failed reads, lost replies, quit and sign-out. Native menu screenshots remain pending because the Mac was locked. This pass made no live Linear requests.
+
+A fresh ad hoc Mac build matched the 208 candidate outputs. All 150 packaged files matched, including the eight changed files that ship. Strict signature verification and checks for 66 assets and the notices passed. The disposable copy was removed. The [installation records](../../../scripts/ueli/installed-evidence-catalog.json) cover macOS arm64 (12), Windows x64 (7) and Linux x64 (8). Linux restored the Debian package and settings from [run 52870994505](https://github.com/taowang1993/tockteam/actions/runs/52870994505). Windows Control Panel was unavailable. The test checked the confirmation requirement without elevation.
+
+### Apple Silicon CI Retries
+
+The [first job](https://github.com/taowang1993/tockteam/actions/runs/52920000641/job/163837579166) reported a broken pipe while listing the Can I Use archive. The archive matched its expected hash. All 500 local listings, 12 runs of the affected case and six tests across both related files passed.
+
+The [second job](https://github.com/taowang1993/tockteam/actions/runs/52920000641/job/163860496505) passed that case but failed the parent pipe cancellation and descendant shutdown tests. Both passed 14 times locally. In a disposable copy, delaying pipe closure and the shutdown handler reproduced the respective errors. Normal timing restored both passes. The exact causes on GitHub remain unknown. The [third job](https://github.com/taowang1993/tockteam/actions/runs/52920000641/job/163870534805) passed on the same source. The test assertions, time limits and product code stayed unchanged across attempts.
+
+### Local Checks
+
+On the records commit, 74 Linear tests and 77 installation and release tests passed. TypeScript, package feasibility, version and both installation checks passed. The full Linear suite used the reviewed offline package directory in `TOCKTEAM_LINEAR_OUTPUT`. The focused regression command was run before and after applying the fixes.
+
+```sh
+.stage/node-runtime/bin/node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-linear-signout.test.ts tests/user-raycast-linear-commands.test.ts
+.stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false
+.stage/node-runtime/bin/node scripts/ueli/installed-evidence.mjs --release
+```
+
+## Original Review of `0b1d2cd5`
+
+The following observations and candidate instructions describe the original review before the two fixes landed.
+
 December 31, 2026 · Version 0.1.14 · [Source `0b1d2cd5`](https://github.com/taowang1993/tockteam/commit/0b1d2cd5f2559c6c0ef3d0b024cbca0ba4b6ff39)
 
 **Hold the release.** The recorded source, build and installed Desktop checks passed for this revision. Additional offline checks found two problems with Linear sign-out and notifications. Release approval remains withheld under clause 130. The owner previously accepted the documentation and credits for review purposes. No tag was created and no release was published. The [verification record](checks.json) identifies the tested revisions, jobs, command results and screenshot hashes.
@@ -8,8 +41,8 @@ December 31, 2026 · Version 0.1.14 · [Source `0b1d2cd5`](https://github.com/ta
 
 This review found **two confirmed defects** in the pushed revision. Both reproduced with a simulated provider. Neither test contacted Linear. The [previous report](../2026-12-31-launcher-linear-actions/report.md#confirmed-findings) covers three earlier fixes.
 
-1. **High — Signing in after an uncertain sign-out could leave a new grant without cleanup.** The [client](../../../src/user-raycast-oauth-client.ts#L166) allowed another sign-in after the first revocation failed. The [command](../../../scripts/linear-connection.mjs#L45) exchanged the new code before [token storage](../../../src/user-raycast-oauth-client.ts#L196) rejected the outstanding error. The simulated provider recorded two grants and only one pair of cleanup requests. A shutdown warning appeared. Both grants received their own cleanup requests when the first sign-out succeeded. The proposed fix blocks authorization during and after an unconfirmed sign-out. Local checks passed with both the existing package and the proposed update. The pushed build still has the defect.
-2. **Medium — Unread Notifications could hide a failed refresh or a partial update.** The [command](../../../scripts/linear-commands.mjs#L162) routed failures to ordinary notices, which the [Desktop menu](../../../src/user-raycast-manager.ts#L681) suppresses. A failed refresh left the old count in place. In a separate batch, two updates succeeded before the next one failed. The visible count changed from **Linear 9+** to **Linear 7+** without explaining the interruption. A user could assume the operation had finished or retry without checking which changes took effect. The proposed menu shows a warning, hides stale actions and lets the user refresh. Local checks passed. The pushed build still has the defect.
+1. **High — Signing in after an uncertain sign-out could leave a new grant without cleanup.** The [client](../../../src/user-raycast-oauth-client.ts#L166) allowed another sign-in after the first revocation failed. The [command](../../../scripts/linear-connection.mjs#L45) exchanged the new code before [token storage](../../../src/user-raycast-oauth-client.ts#L196) rejected the outstanding error. The simulated provider recorded two grants and only one pair of cleanup requests. A shutdown warning appeared. Both grants received their own cleanup requests when the first sign-out succeeded. The proposed fix blocks authorization during and after an unconfirmed sign-out. Local checks passed with both the existing package and the proposed update. This defect was present at `0b1d2cd5`.
+2. **Medium — Unread Notifications could hide a failed refresh or a partial update.** The [command](../../../scripts/linear-commands.mjs#L162) routed failures to ordinary notices, which the [Desktop menu](../../../src/user-raycast-manager.ts#L681) suppresses. A failed refresh left the old count in place. In a separate batch, two updates succeeded before the next one failed. The visible count changed from **Linear 9+** to **Linear 7+** without explaining the interruption. A user could assume the operation had finished or retry without checking which changes took effect. The proposed menu shows a warning, hides stale actions and lets the user refresh. Local checks passed. This defect was present at `0b1d2cd5`.
 
 ## Source and Installation Checks
 

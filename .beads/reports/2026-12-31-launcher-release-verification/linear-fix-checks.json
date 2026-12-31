@@ -1,0 +1,525 @@
+{
+  "source": "0dd82f134eb8a63cb618d82d9024c1793d5daa23",
+  "version": "0.1.14",
+  "records": "f5d0254e3aff77a5a9c662a351eb6aeae47b5281",
+  "releaseApproved": false,
+  "hosted": {
+    "ci": {
+      "run": 52920000641,
+      "number": 95,
+      "url": "https://github.com/taowang1993/tockteam/actions/runs/52920000641",
+      "source": "0dd82f134eb8a63cb618d82d9024c1793d5daa23",
+      "attempt": 3,
+      "result": "success",
+      "jobs": [
+        {
+          "name": "Core checks (macOS arm64)",
+          "job": 163870534805,
+          "result": "success",
+          "rootTests": {
+            "tests": 8077,
+            "pass": 8024,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 53,
+            "todo": 0
+          }
+        },
+        {
+          "name": "Core checks (macOS x64)",
+          "job": 163837579384,
+          "result": "success",
+          "rootTests": {
+            "tests": 7989,
+            "pass": 7936,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 53,
+            "todo": 0
+          }
+        },
+        {
+          "name": "Core checks (Windows x64)",
+          "job": 163837579391,
+          "result": "success",
+          "rootTests": {
+            "tests": 3566,
+            "pass": 3463,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 103,
+            "todo": 0
+          }
+        },
+        {
+          "name": "Runtime smoke",
+          "job": 163837578898,
+          "result": "success"
+        },
+        {
+          "name": "Nix package smoke",
+          "job": 163837579180,
+          "result": "success"
+        },
+        {
+          "name": "Core checks (Linux x64)",
+          "job": 163837579232,
+          "result": "success",
+          "rootTests": {
+            "tests": 7798,
+            "pass": 7654,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 144,
+            "todo": 0
+          }
+        }
+      ]
+    },
+    "installed": {
+      "run": 52919985003,
+      "number": 33,
+      "url": "https://github.com/taowang1993/tockteam/actions/runs/52919985003",
+      "source": "0dd82f134eb8a63cb618d82d9024c1793d5daa23",
+      "attempt": 1,
+      "result": "success",
+      "jobs": [
+        {
+          "name": "Windows x64 installed portable archive (tar.gz) TockLauncher evidence",
+          "job": 163837533353,
+          "result": "success"
+        },
+        {
+          "name": "macOS arm64 installed TockLauncher evidence",
+          "job": 163837533738,
+          "result": "success"
+        },
+        {
+          "name": "Linux x64 installed deb and AppImage TockLauncher evidence",
+          "job": 163837533746,
+          "result": "success"
+        }
+      ],
+      "baseline": "52870994505",
+      "reports": [
+        {
+          "name": "macos",
+          "kind": "macos-arm64",
+          "id": 18310804794,
+          "digest": "dc32cb2a020fc6f1be1eee2fa64a229ffc04c7d51e7d607370c23dac948f610b",
+          "size": 9273,
+          "report": "installed-macos.json",
+          "sha256": "fd90eec0a49a65d075c23917f5e398053df6767e3e7c513ef2c0f35aec562be1",
+          "rows": 12
+        },
+        {
+          "name": "windows",
+          "kind": "windows-x64-report",
+          "id": 18311363277,
+          "digest": "82e5f5350aa62d70c0b27a7fb80d061c417e62998b379cac8456185e2c30a82e",
+          "size": 8387,
+          "report": "installed-windows.json",
+          "sha256": "8b4d9d51ec26711bcfa44ca23ab717c2fc1dcae8105020d612303beccb03a8a4",
+          "rows": 7
+        },
+        {
+          "name": "linux",
+          "kind": "linux-x64-report",
+          "id": 18312790831,
+          "digest": "33c7f0ebb72415ded9476038e48732f06b32ad5b67b398f480e6b1f391bb4aa8",
+          "size": 14901,
+          "report": "installed-linux.json",
+          "sha256": "441a3d676e152ace94f0a6df640ae40c93902204892fcf48f0ff0a55495366c6",
+          "rows": 8
+        }
+      ],
+      "checks": 27
+    }
+  },
+  "retries": [
+    {
+      "job": 163837579166,
+      "observed": "EPIPE while listing the Can I Use archive",
+      "localArchiveListings": 500,
+      "localCaseRuns": 12,
+      "localRelatedTests": 6
+    },
+    {
+      "job": 163860496505,
+      "observed": "Parent pipe and descendant stop checks",
+      "localRunsPerCase": 14,
+      "experiments": [
+        {
+          "file": "tests/user-raycast-build-storage-worker.test.ts",
+          "stage": "delayed",
+          "exit": 1,
+          "matched": true
+        },
+        {
+          "file": "tests/user-raycast-build-storage-worker.test.ts",
+          "stage": "normal",
+          "exit": 0,
+          "matched": false
+        },
+        {
+          "file": "tests/user-raycast-node-runtime.test.ts",
+          "stage": "delayed",
+          "exit": 1,
+          "matched": true
+        },
+        {
+          "file": "tests/user-raycast-node-runtime.test.ts",
+          "stage": "normal",
+          "exit": 0,
+          "matched": false
+        }
+      ]
+    }
+  ],
+  "local": {
+    "source": "f5d0254e3aff77a5a9c662a351eb6aeae47b5281",
+    "checks": {
+      "contract": {
+        "code": 0,
+        "counts": {
+          "tests": 77,
+          "pass": 77,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "tests/launcher-installed.test.ts",
+          "tests/installed-baseline-run.test.mjs",
+          "tests/release-version.test.ts",
+          "tests/release-workflow.test.ts",
+          "tests/ueli-package-feasibility.test.ts"
+        ]
+      },
+      "packages": {
+        "code": 0,
+        "counts": {},
+        "args": [
+          "scripts/ueli/check-package-feasibility.mjs"
+        ]
+      },
+      "version": {
+        "code": 0,
+        "counts": {},
+        "args": [
+          "scripts/check-release-version.mjs",
+          "--tag",
+          "v0.1.14"
+        ]
+      },
+      "evidence": {
+        "code": 0,
+        "counts": {},
+        "args": [
+          "scripts/ueli/installed-evidence.mjs"
+        ]
+      },
+      "all": {
+        "code": 0,
+        "counts": {},
+        "args": [
+          "scripts/ueli/installed-evidence.mjs",
+          "--release"
+        ]
+      },
+      "linear": {
+        "code": 0,
+        "counts": {
+          "tests": 74,
+          "pass": 74,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "args": [
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "tests/user-raycast-linear-actions.test.ts",
+          "tests/user-raycast-linear-commands.test.ts",
+          "tests/user-raycast-linear-connection.test.ts",
+          "tests/user-raycast-linear-operations.test.ts",
+          "tests/user-raycast-linear-package.test.ts",
+          "tests/user-raycast-linear-registration.test.ts",
+          "tests/user-raycast-linear-search.test.ts",
+          "tests/user-raycast-linear-signout.test.ts",
+          "tests/user-raycast-linear-views.test.ts"
+        ]
+      },
+      "types": {
+        "code": 0,
+        "counts": {},
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--pretty",
+          "false"
+        ]
+      }
+    },
+    "focused": {
+      "before": "failed",
+      "after": "passed",
+      "passed": 31,
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/user-raycast-linear-signout.test.ts",
+        "tests/user-raycast-linear-commands.test.ts"
+      ]
+    },
+    "signedPackage": {
+      "source": "0dd82f134eb8a63cb618d82d9024c1793d5daa23",
+      "signature": "adhoc",
+      "asarSha256": "32eebfc9cd939c38b3e9054bf67965ab99a9c914feb5973be24f1af05e376c88",
+      "outputs": 208,
+      "readBack": 150,
+      "changed": 8,
+      "assets": 66,
+      "notices": true,
+      "removed": true
+    }
+  },
+  "linear": {
+    "packageDigest": "5028b2bdb31a61c0ffbc0f7db36874a3c6ab64631947b1d574eb920a2483d415",
+    "sampleProvider": true,
+    "liveChanges": false,
+    "offlineCases": [
+      {
+        "scenario": "capped-and-interrupted",
+        "queries": 20,
+        "sampleWrites": 10,
+        "trackingPairs": 11,
+        "menuClosures": 1,
+        "repeatedReadDenied": true,
+        "notices": [
+          {
+            "title": "Linear Warning",
+            "warning": "Update incomplete. Refresh before retrying.",
+            "disabled": true,
+            "staleClicksIgnored": true
+          }
+        ],
+        "questions": [
+          "Mark as Read",
+          "Mark as Read",
+          "Mark All as Read",
+          "Mark All as Read",
+          "Mark All as Read"
+        ],
+        "answers": [
+          false,
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "scenario": "confirmed-exit",
+        "queries": 2,
+        "sampleWrites": 0,
+        "trackingPairs": 5,
+        "menuClosures": 1,
+        "grants": 2,
+        "cleanupPairs": 2,
+        "revokes": 2,
+        "shutdownWarnings": 0
+      },
+      {
+        "scenario": "failed-first-load",
+        "queries": 1,
+        "sampleWrites": 0,
+        "trackingPairs": 2,
+        "menuClosures": 1,
+        "repeatedReadDenied": true,
+        "notices": [
+          {
+            "title": "Linear Warning",
+            "warning": "Could not load the inbox. Sign in to try again."
+          }
+        ],
+        "questions": [],
+        "answers": []
+      },
+      {
+        "scenario": "failed-read-after-mark",
+        "queries": 3,
+        "sampleWrites": 1,
+        "trackingPairs": 5,
+        "menuClosures": 1,
+        "repeatedReadDenied": true,
+        "notices": [
+          {
+            "title": "Linear Warning",
+            "warning": "Marked as read. Refresh to see the latest count.",
+            "disabled": true,
+            "staleClicksIgnored": true
+          }
+        ],
+        "questions": [
+          "Mark as Read"
+        ],
+        "answers": [
+          true
+        ]
+      },
+      {
+        "scenario": "lost-bulk-response",
+        "queries": 2,
+        "sampleWrites": 4,
+        "trackingPairs": 5,
+        "menuClosures": 1,
+        "repeatedReadDenied": true,
+        "notices": [
+          {
+            "title": "Linear Warning",
+            "warning": "Update incomplete. Refresh before retrying.",
+            "disabled": true,
+            "staleClicksIgnored": true
+          }
+        ],
+        "questions": [
+          "Mark All as Read"
+        ],
+        "answers": [
+          true
+        ]
+      },
+      {
+        "scenario": "lost-mark-response",
+        "queries": 2,
+        "sampleWrites": 1,
+        "trackingPairs": 5,
+        "menuClosures": 1,
+        "repeatedReadDenied": true,
+        "notices": [
+          {
+            "title": "Linear Warning",
+            "warning": "Update incomplete. Refresh before retrying.",
+            "disabled": true,
+            "staleClicksIgnored": true
+          }
+        ],
+        "questions": [
+          "Mark as Read"
+        ],
+        "answers": [
+          true
+        ]
+      },
+      {
+        "scenario": "quit-from-stale-menu",
+        "queries": 2,
+        "sampleWrites": 0,
+        "trackingPairs": 3,
+        "menuClosures": 1,
+        "repeatedReadDenied": true,
+        "notices": [
+          {
+            "title": "Linear Warning",
+            "warning": "Refresh failed. Try again.",
+            "disabled": true,
+            "staleClicksIgnored": true
+          }
+        ],
+        "questions": [],
+        "answers": []
+      },
+      {
+        "scenario": "quit-while-signed-in",
+        "queries": 1,
+        "sampleWrites": 0,
+        "trackingPairs": 4,
+        "menuClosures": 1,
+        "repeatedReadDenied": true,
+        "notices": [],
+        "questions": [],
+        "answers": []
+      },
+      {
+        "scenario": "refresh-error",
+        "queries": 3,
+        "sampleWrites": 0,
+        "trackingPairs": 7,
+        "menuClosures": 1,
+        "repeatedReadDenied": true,
+        "notices": [
+          {
+            "title": "Linear Warning",
+            "warning": "Refresh failed. Try again.",
+            "disabled": true,
+            "staleClicksIgnored": true
+          }
+        ],
+        "questions": [],
+        "answers": []
+      },
+      {
+        "scenario": "signout-from-stale-menu",
+        "queries": 2,
+        "sampleWrites": 0,
+        "trackingPairs": 4,
+        "menuClosures": 1,
+        "repeatedReadDenied": true,
+        "notices": [
+          {
+            "title": "Linear Warning",
+            "warning": "Refresh failed. Try again.",
+            "disabled": true,
+            "staleClicksIgnored": true
+          }
+        ],
+        "questions": [],
+        "answers": []
+      },
+      {
+        "scenario": "single-page",
+        "queries": 3,
+        "sampleWrites": 10,
+        "trackingPairs": 9,
+        "menuClosures": 1,
+        "repeatedReadDenied": true,
+        "notices": [],
+        "questions": [
+          "Mark as Read",
+          "Mark as Read",
+          "Mark All as Read",
+          "Mark All as Read"
+        ],
+        "answers": [
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "scenario": "uncertain-exit",
+        "queries": 1,
+        "sampleWrites": 0,
+        "trackingPairs": 3,
+        "menuClosures": 1,
+        "grants": 1,
+        "cleanupPairs": 1,
+        "revokes": 1,
+        "shutdownWarnings": 1
+      }
+    ],
+    "nativeMenu": {
+      "status": "pending",
+      "reason": "Mac locked"
+    }
+  }
+}
