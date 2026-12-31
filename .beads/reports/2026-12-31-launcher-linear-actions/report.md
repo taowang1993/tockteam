@@ -1,6 +1,6 @@
 # Linear Sign-Out and Five Launcher Commands
 
-December 31, 2026. The local check used `f1877d48`. [Hosted checks](#hosted-checks-for-5e4ddc50) passed at `5e4ddc50`. Desktop runtime files were unchanged from `688fb209`. The [package instructions](../../../.agents/references/tocklauncher.md#linear-views-and-actions) cover opt-in setup and permission scopes. The [previous review](../2026-12-30-launcher-final-review/report.md) covers the earlier installed build.
+December 31, 2026. The signed Mac search check used `f1877d48`. [Hosted checks](#hosted-checks-for-5e4ddc50) passed at `5e4ddc50`. The [five live commands](#live-linear-actions) ran at `85f2e1c4`. Desktop runtime files were unchanged from `688fb209`. The [package instructions](../../../.agents/references/tocklauncher.md#linear-views-and-actions) cover opt-in setup and permission scopes. The [previous review](../2026-12-30-launcher-final-review/report.md) covers the earlier installed build.
 
 ## Confirmed Findings
 
@@ -35,6 +35,22 @@ Each change requires confirmation. The [operation tests](../../../tests/user-ray
 The [worker test](../../../tests/user-raycast-linear-commands.test.ts) prepared the exact package and ran only the five first-party actions. A [fake provider](../../../tests/fixtures/linear-action-provider.ts) replaced outgoing requests in each disposable worker. The launcher used its real local callback, session and sign-out logic. Each synthetic example produced one expected mutation after confirmation. The test recorded the initial successful read, both revocation attempts and denial on the repeated read. A separate control kept access active and all five checks detected the unresolved warning. No real workspace changes were made.
 
 The dark **Create Issue** and **Create Project** previews used sample data in an isolated Edge renderer at 1512 × 949 and 2× scale. I inspected both images and checked both forms' submit controls. The exact package with simulated authorization reproduced both images byte for byte. Both forms stayed within the viewport. The renderer reported zero outside requests and zero console or page errors. The first combined run wrote browser and runner cleanup records to the same filename. I verified removal separately and repeated the run with distinct filenames. All seven observed browser processes retired and both cleanup records passed. The image SHA-256 values were `1213c182bd271be4e0c940e7a751a22613ae40be9282d475dadf86ea28dc929f` and `2886031a99d71154b10ad9d61ec9ac0eb039aeffa53f43ee6c643668091dfaa1`, respectively.
+
+## Live Linear Actions
+
+All five commands connected to Linear on macOS at `85f2e1c4`. Linear confirmed four changes. **Unread Notifications** loaded and refreshed the menu. Neither read found an eligible notification for the first test issue, so the check left every notification unchanged.
+
+The first read-only check stopped when the workspace name differed from the sign-in app’s name. The owner then selected the destination and approved the specific changes. Each command used its own browser consent and signed out before the next command. A temporary check verified the workspace, team and signed-in account across the run. It allowed one submission per approved action after matching the confirmation text and request fields.
+
+| Command | Live Result |
+| --- | --- |
+| **Create Issue** | Linear returned the test issue with the requested title and an identifier. |
+| **Create Issue for Myself** | Linear accepted the second issue with the signed-in user as assignee. |
+| **Quick Add Comment to Issue** | The command resolved the first test issue and added one comment to it. |
+| **Create Project** | Linear accepted one test project for the selected team. |
+| **Unread Notifications** | **Sign In to Linear**, **Refresh** and **Sign Out** passed. **Mark as Read** passed only with a simulated notification. |
+
+The [redacted results](checks.json) cover the Mac command manager and five packaged workers with a simulated launcher window. The signed Desktop window check above covered **Search Issues**. All five live sessions received HTTP 200 on the initial account read, HTTP 200 on refresh-token revocation, HTTP 401 on access-token revocation and HTTP 401 on the repeated account read. The repeated read confirmed that access had ended. All five workers stopped without warnings. The callback closed and the temporary installation and identity files were removed. The approved test records remain in Linear.
 
 ## Local Verification
 
@@ -101,6 +117,6 @@ node scripts/ueli/installed-evidence.mjs --release
 
 ## Remaining Verification and Release
 
-- All five actions passed offline checks. Use a test workspace for live changes. These commands require a separate registration and consent for the requested scopes. **Create Project** and **Unread Notifications** request broad write access. No write grant was requested during the live search.
+- Live **Mark as Read** remains unverified. A repeat needs an unread notification linked to an approved test issue. **Create Project** and **Unread Notifications** request broad write access. Use a test workspace for future runs.
 - The new commands have bounded lists and a smaller feature set than the original extension. They omit template selection and file uploads. Parent issues use a typed identifier, estimates use whole numbers and pickers limit the number of options. The menu examines at most 250 recent items and displays eight at a time. A batch can partially succeed on a slow or interrupted connection. Refresh before retrying.
-- The [previous decisions](../2026-12-30-launcher-final-review/report.md) still apply. Live verification of the five actions and the final review remain open. The release check `tockteam-qwzg.7` and parent `tockteam-qwzg` remain open. Release approval is withheld. No release or tag was created.
+- The [previous decisions](../2026-12-30-launcher-final-review/report.md) still apply. The final review, release check `tockteam-qwzg.7` and parent `tockteam-qwzg` remain open. Release approval is withheld. No release or tag was created.

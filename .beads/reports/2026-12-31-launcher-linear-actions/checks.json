@@ -139,12 +139,64 @@
     "ownedProcessesRemaining": 0
   },
   "actions": {
-    "verifiedWith": "simulated provider",
-    "liveChanges": 0,
+    "verifiedWith": "simulated provider and live Linear",
+    "liveChanges": 4,
     "linearTestsPassed": 72,
     "formImages": {
       "linear-create-issue-dark.png": "1213c182bd271be4e0c940e7a751a22613ae40be9282d475dadf86ea28dc929f",
       "linear-create-project-dark.png": "2886031a99d71154b10ad9d61ec9ac0eb039aeffa53f43ee6c643668091dfaa1"
+    },
+    "live": {
+      "source": "85f2e1c4a183fd5b4770f98f12755c5e17816d80",
+      "platform": "macOS",
+      "host": "UserRaycastManager",
+      "installedDesktopWindow": false,
+      "packageDigest": "64f9524e6fac46e0ec393b961a6c6a8e48e572be32ac8919c89128972c1625b5",
+      "destinationChecks": 5,
+      "commands": [
+        {
+          "command": "create-issue",
+          "scope": "read,issues:create",
+          "confirmedChanges": 1
+        },
+        {
+          "command": "create-issue-for-myself",
+          "scope": "read,issues:create",
+          "confirmedChanges": 1
+        },
+        {
+          "command": "quick-add-comment-to-issue",
+          "scope": "read,comments:create",
+          "confirmedChanges": 1
+        },
+        {
+          "command": "create-project",
+          "scope": "read,write",
+          "confirmedChanges": 1
+        },
+        {
+          "command": "unread-notifications",
+          "scope": "read,write",
+          "confirmedChanges": 0
+        }
+      ],
+      "notifications": {
+        "loads": 2,
+        "matchingTestEntry": false,
+        "markedRead": 0,
+        "markAsReadVerifiedWith": "simulated provider"
+      },
+      "signOut": {
+        "grants": 5,
+        "initialRead200": 5,
+        "refreshRevocation200": 5,
+        "accessRevocation401": 5,
+        "subsequentRead401": 5,
+        "warnings": 0
+      },
+      "workersRetired": 5,
+      "callbackClosed": true,
+      "temporaryInstallRemoved": true
     }
   },
   "localCore": {
