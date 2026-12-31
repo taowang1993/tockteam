@@ -1,5 +1,29 @@
 # TockLauncher Release Verification
 
+## Installed Linear Actions at `2bb4c3e2`
+
+**The release remains on hold.** I checked the [current branch snapshot](https://github.com/taowang1993/tockteam/commit/2bb4c3e2c1300977e09528cb706b1394a1d98ea4) against the [hosted results](menu-fix-checks.json). All eight files changed since the tested application commit contain documentation, reports or installation evidence. The fresh ad hoc Mac build matched all 208 outputs and the packaged application archive. All 150 files read back from that archive matched. The signature, 66 assets and notices passed verification.
+
+### Package Scope
+
+I confirmed no new application defects. I found one ambiguity in the documentation.
+
+1. **Low — The package count needs context.** The [extension guide](../../../.agents/references/tocklauncher.md#L213) mentions two layouts. A reader could miss the newer choices or assume an earlier approval covers them. The [December 28 check](../2026-12-28-launcher-linear/report.md#reviewed-build) covered the normalized SDK build and **Linear (Read-Only Issue Search)**. The newer **Linear (Read-Only Views)** and [**Linear (Views and Actions)**](../../../.agents/references/tocklauncher.md#linear-views-and-actions) packages each need separate approval and start disabled. I verified the names against the [preparation script](../../../scripts/prepare-linear-search.mjs#L68). This clarification applies to the review. The guide is unchanged because the [installation validator](../../../scripts/ueli/installed-evidence.mjs#L185) requires new evidence after changes to that file.
+
+### What Passed
+
+- All 76 Linear tests and 77 installation and release tests passed with no skips. TypeScript, package feasibility, version `v0.1.14`, and both installation validators passed. The 27 required records match their reports for macOS (12), Windows (7) and Linux (8).
+- The [coverage verifier](../2026-12-27-launcher-coverage/verify.py) checked the saved evidence for 131 clauses. I compared the 510 source references with this revision. Of those, 416 still match at the same line, 90 moved with unchanged text, and the four [previously reviewed changes](#source-and-installation-checks) are unchanged since that review. This comparison reused the historical evidence.
+- I used a test harness to check the proposed two-reminder limit. It passed 29 checks for the target notifications and 25 simulated scenarios for the [bulk operation](../../../scripts/linear-operations.mjs#L153). It refused unrelated targets and incomplete lists. When an extra item appeared after the first update, the harness stopped before the second. This restriction belongs to the verification harness. The normal command applies to the unread items it loaded.
+
+### Installed Window and Account Checks
+
+The disposable installation used the reviewed 302-file package, the packaged Mac menu bridge and a simulated Linear account. The signed Desktop app opened on the extended display. **Unread Notifications** showed ten sample items. **Next Page** showed the last two and **Previous Page** returned to the first eight.
+
+The installed run stopped at **Mark as Read**. The automation missed the confirmation while looking for a fixed window title. It sent no notification changes. The simulated provider rejected the repeat read after cleanup. I revised the test to check the dialog content and wait for the window to close. Two isolated tests passed for that change. The Mac was locked before the installed retry. The temporary apps, profiles, captures from the incomplete run and build files were removed.
+
+The [earlier live actions](../2026-12-31-launcher-linear-actions/report.md#live-linear-actions) used a simulated window. All five actions still need verification in the installed Desktop window against Linear, including a live bulk update. No live account was used in this run. No release was approved, tagged or published.
+
 **Menu fixes verified on [`6b7c99ed`](https://github.com/taowang1993/tockteam/commit/6b7c99ed9c782de94964503e0170e11a4a8f654e).** Both confirmed findings from the Mac menu review are fixed. [CI #96](https://github.com/taowang1993/tockteam/actions/runs/52939670882) passed all six jobs on the first attempt. The [installation run](https://github.com/taowang1993/tockteam/actions/runs/52939658662) passed all 27 checks. [`e3ef78e0`](https://github.com/taowang1993/tockteam/commit/e3ef78e0ebde3878175017929ec68e44f3adbdc0) records the three reports. Release approval remains withheld.
 
 ## Unread Notifications on the Mac
