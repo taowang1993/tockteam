@@ -1,17 +1,21 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { Script } from 'node:vm'
 import { execFileSync } from 'node:child_process'
 import { UserRaycastInstall } from '../src/user-raycast-install.ts'
 import { UserRaycastManager, type UserRaycastMessage } from '../src/user-raycast-manager.ts'
+import { LINEAR_COMMANDS } from '../src/user-raycast-linear-package.ts'
+import { fakeLinearProvider } from './fixtures/linear-action-provider.ts'
 import { observeSpawnedChildren, type CapturedChildRetirement } from './fixtures/user-raycast-child-retirement.ts'
 // @ts-expect-error First-party runtime builder.
 import { buildUserRaycast } from '../scripts/user-raycast-build.mjs'
 // @ts-expect-error JavaScript package generator.
 import { renderLinearAction } from '../scripts/linear-commands.mjs'
+// @ts-expect-error First-party package generator.
+import { prepareLinearCommands } from '../scripts/prepare-linear-search.mjs'
 
 const team = { id: 'team', name: 'Product', key: 'PR', states: { nodes: [{ id: 'triage', name: 'Triage' }] },
   members: { nodes: [{ id: 'me', name: 'Sam' }] }, labels: { nodes: [{ id: 'ui', name: 'Design' }] },
@@ -33,38 +37,52 @@ const commands = [
 type Node = { type: string; props: Record<string, string>; children: Node[] }
 const nodes = (root: Node): Node[] => [root, ...(root.children || []).flatMap(nodes)]
 
-test('The five first-party Linear commands run in the public worker with fake sign-in and no network', { timeout: 150000 }, async t => {
+test('The five first-party Linear commands run in the public worker with fake sign-in and no external connections', { timeout: 150000 }, async t => {
   const frames: Record<string, unknown> = {}
-  const root = mkdtempSync(join(tmpdir(), 'linear-command-fixture-')), source = join(root, 'source'), runtime = join(root, 'runtime')
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'linear-command-fixture-'))), source = join(root, 'source'), runtime = join(root, 'runtime')
   const children = observeSpawnedChildren(t), receipts: CapturedChildRetirement[] = []
   t.after(() => {
     for (const child of receipts) child.assertRetired({ group: true })
     rmSync(root, { recursive: true, force: true })
     assert.equal(existsSync(root), false)
   })
-  mkdirSync(source)
-  copyFileSync(resolve('assets/icon.png'), join(source, 'icon.png'))
   await buildUserRaycast(runtime)
-  writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'linear-fixtures', title: 'Linear Fixtures',
-    commands: commands.map(({ inputs, ...command }) => ({ ...command,
-      arguments: Object.keys(inputs ?? {}).map(name => ({ name, placeholder: name, type: 'text', required: true })) })) }))
-  for (const { name } of commands) {
-    const code = renderLinearAction(name)
-    new Script(code)
-    // Replace only the transport. No SDK build, credentials, browser or external data.
-    const offline = code.replace(/^const connection = linearConnection\(.*$/m, `global.fetch = () => { throw Error('Network disabled') }
-      const connection = { connect: async () => {}, disconnect: async () => {}, graph: async () => (${JSON.stringify(sample)}) }`)
-    assert.notEqual(offline, code)
-    writeFileSync(join(source, name + '.js'), offline)
+  const sdk = process.env.TOCKTEAM_LINEAR_OUTPUT
+  let provider: ReturnType<typeof fakeLinearProvider> | undefined
+  if (sdk) {
+    // Exercise the exact five first-party files in the reviewed package.
+    // Leave the nine other entry points on disk without ever starting them.
+    assert.equal(prepareLinearCommands(sdk, source), LINEAR_COMMANDS.digest)
+    for (const { name } of commands) {
+      assert.equal(readFileSync(join(source, name + '.js'), 'utf8'), renderLinearAction(name))
+    }
+    provider = fakeLinearProvider(runtime, sample, commands.map(command => command.name))
+  } else {
+    mkdirSync(source)
+    copyFileSync(resolve('assets/icon.png'), join(source, 'icon.png'))
+    writeFileSync(join(source, 'package.json'), JSON.stringify({ name: 'linear-fixtures', title: 'Linear Fixtures',
+      commands: commands.map(({ inputs, ...command }) => ({ ...command,
+        arguments: Object.keys(inputs ?? {}).map(name => ({ name, placeholder: name, type: 'text', required: true })) })) }))
+    for (const { name } of commands) {
+      const code = renderLinearAction(name)
+      new Script(code)
+      // A plain checkout can test the UI and operations without an SDK build.
+      const offline = code.replace(/^const connection = linearConnection\(.*$/m, `global.fetch = () => { throw Error('Network disabled') }
+        const connection = { connect: async () => {}, disconnect: async () => {}, graph: async () => (${JSON.stringify(sample)}) }`)
+      assert.notEqual(offline, code)
+      writeFileSync(join(source, name + '.js'), offline)
+    }
   }
   const install = new UserRaycastInstall(join(root, 'install'))
-  const candidate = install.prepare(source)
+  const candidate = install.prepare(source, 'create-issue')
+  if (provider) assert.equal(candidate.digest, LINEAR_COMMANDS.digest)
   install.approve(candidate.digest)
   install.enable()
   for (const { name, mode, title, inputs } of commands) await t.test(title, async () => {
     const owner = { webContentsId: 9 }, messages: UserRaycastMessage[] = [], warnings: string[] = [], questions: string[] = []
     const manager = new UserRaycastManager({ install, runtime, nodePath: process.execPath,
       artifact: resolve('plugins/trusted-raycast/vendor/google-translate.tar'),
+      ...provider?.options,
       presentAlert: async (_owner, request) => {
         questions.push(request.title)
         return { result: Promise.resolve({ confirmed: true, remember: false }), closed: Promise.resolve(), close() {} }
@@ -75,7 +93,7 @@ test('The five first-party Linear commands run in the public worker with fake si
     const latest = () => messages.findLast(m => m.type === 'patch' || m.type === 'ready')
     const rows = () => latest()?.root ? nodes(latest()!.root as Node) : []
     const wait = async (ok: () => boolean) => {
-      const end = Date.now() + 3500
+      const end = Date.now() + (provider ? 10_000 : 3500)
       while (!ok() && !warnings.length && Date.now() < end) await new Promise(resolve => setTimeout(resolve, 10))
       assert.deepEqual(warnings, [])
       assert.ok(ok(), JSON.stringify([messages.map(m => [m.type, m.message, m.title]), rows().map(n => [n.type, n.props.title])]).slice(-1600))
@@ -120,6 +138,8 @@ test('The five first-party Linear commands run in the public worker with fake si
         await wait(() => rows().some(n => n.props.title === 'Sign In to Linear'))
       }
     } finally { await manager.close() }
+    assert.deepEqual(warnings, [])
+    provider?.verify(name)
   })
   const cli = process.env.TOCKTEAM_LINEAR_BROWSER_CLI
   if (cli) {
