@@ -1,6 +1,6 @@
 # Linear Sign-Out and Five Launcher Commands
 
-December 31, 2026. The latest source check used `f1877d48`. Desktop runtime files were unchanged from `688fb209`. The [package instructions](../../../.agents/references/tocklauncher.md#linear-views-and-actions) cover opt-in setup and permission scopes. The [previous review](../2026-12-30-launcher-final-review/report.md) covers the earlier installed build.
+December 31, 2026. The local check used `f1877d48`. [Hosted checks](#hosted-checks-for-5e4ddc50) passed at `5e4ddc50`. Desktop runtime files were unchanged from `688fb209`. The [package instructions](../../../.agents/references/tocklauncher.md#linear-views-and-actions) cover opt-in setup and permission scopes. The [previous review](../2026-12-30-launcher-final-review/report.md) covers the earlier installed build.
 
 ## Confirmed Findings
 
@@ -72,8 +72,35 @@ node --test --test-reporter=tap tests/raycast-compatibility-matrix.test.ts
 node --test --test-reporter=tap tests/tocktutor-graph-capture-handoff.test.ts
 ```
 
+## Hosted Checks for `5e4ddc50`
+
+[CI](https://github.com/taowang1993/tockteam/actions/runs/52871064246) and [the installation workflow](https://github.com/taowang1993/tockteam/actions/runs/52870994505) passed on their first attempts. Only the launcher reference and the two files in this report changed between the local test at `f1877d48` and the hosted test at `5e4ddc50`. The [results](checks.json) identify the tested commits, jobs, artifact digests and report hashes.
+
+All six CI jobs passed. The runtime and Nix smoke tests passed alongside four platform suites. The suites cover different and overlapping sets of tests.
+
+| Root Suite | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: |
+| macOS arm64 | 8,022 | 0 | 53 |
+| macOS x64 | 7,934 | 0 | 53 |
+| Windows x64 | 3,463 | 0 | 103 |
+| Linux x64 | 7,652 | 0 | 144 |
+
+Eight of the 13 outstanding local skips passed by name in the Linux log. Five optional tests remain unverified by this comparison. They cover one live model case, three Google Translate cases and one Kaomoji case.
+
+The [installation records](../../../scripts/ueli/installed-evidence-catalog.json) cover 12 [Mac checks](../../../scripts/ueli/evidence/installed-macos.json), seven [Windows checks](../../../scripts/ueli/evidence/installed-windows.json) and eight [Linux checks](../../../scripts/ueli/evidence/installed-linux.json). All 27 passed, including rollback and cleanup. The Mac build used an ad hoc signature. The Windows portable archive test verified that elevation required confirmation and stopped before elevation. Control Panel was unavailable. After a deliberate validation failure, Linux reinstalled the Debian package from [run 52729059582](https://github.com/taowang1993/tockteam/actions/runs/52729059582) and restored the saved setting.
+
+The two installation validators had rejected the earlier records at `3a73fcd9` because the runtime changed. Both accepted the new records before and after commit `d55da8cf`. All 77 related tests passed. These commands check the records without publishing a release.
+
+```zsh
+node --test --test-concurrency=1 --test-reporter=tap tests/launcher-installed.test.ts tests/installed-baseline-run.test.mjs tests/release-version.test.ts tests/release-workflow.test.ts tests/ueli-package-feasibility.test.ts
+node scripts/ueli/check-package-feasibility.mjs
+node scripts/check-release-version.mjs --tag v0.1.14
+node scripts/ueli/installed-evidence.mjs
+node scripts/ueli/installed-evidence.mjs --release
+```
+
 ## Remaining Verification and Release
 
 - All five actions passed offline checks. Use a test workspace for live changes. These commands require a separate registration and consent for the requested scopes. **Create Project** and **Unread Notifications** request broad write access. No write grant was requested during the live search.
 - The new commands have bounded lists and a smaller feature set than the original extension. They omit template selection and file uploads. Parent issues use a typed identifier, estimates use whole numbers and pickers limit the number of options. The menu examines at most 250 recent items and displays eight at a time. A batch can partially succeed on a slow or interrupted connection. Refresh before retrying.
-- Both `node scripts/ueli/installed-evidence.mjs` and `node scripts/ueli/installed-evidence.mjs --release` correctly rejected the 27 earlier installation records at `3a73fcd9` because the runtime changed. Catalog, document and workflow checks passed. The records were current at `ee361306`. Fresh hosted CI and installation checks on macOS, Windows and Linux remain necessary. The [previous decisions](../2026-12-30-launcher-final-review/report.md) still apply. Prior controlled Mac results retain their original scope. The release check `tockteam-qwzg.7` and parent `tockteam-qwzg` remain open until the final build and its installed checks are reviewed. Release approval is withheld. No release or tag was created.
+- The [previous decisions](../2026-12-30-launcher-final-review/report.md) still apply. Live verification of the five actions and the final review remain open. The release check `tockteam-qwzg.7` and parent `tockteam-qwzg` remain open. Release approval is withheld. No release or tag was created.

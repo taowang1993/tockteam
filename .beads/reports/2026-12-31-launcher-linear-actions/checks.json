@@ -2,6 +2,104 @@
   "source": "f1877d487280d91978bdcf1d5a7b95c2bf2f0b60",
   "releaseApproved": false,
   "hostedChecksForSource": false,
+  "hosted": {
+    "commit": "5e4ddc509dd56c79dc7ddbe1a543d84b9581c21a",
+    "sourceChangesSinceLocalRun": "Documentation and review records only",
+    "ci": {
+      "runId": 52871064246,
+      "jobs": [
+        {
+          "name": "Runtime smoke",
+          "jobId": 163676365431,
+          "result": "success"
+        },
+        {
+          "name": "Core checks (macOS arm64)",
+          "jobId": 163676365872,
+          "result": "success",
+          "rootTests": {
+            "pass": 8022,
+            "fail": 0,
+            "skipped": 53
+          }
+        },
+        {
+          "name": "Core checks (macOS x64)",
+          "jobId": 163676365873,
+          "result": "success",
+          "rootTests": {
+            "pass": 7934,
+            "fail": 0,
+            "skipped": 53
+          }
+        },
+        {
+          "name": "Nix package smoke",
+          "jobId": 163676365895,
+          "result": "success"
+        },
+        {
+          "name": "Core checks (Windows x64)",
+          "jobId": 163676365957,
+          "result": "success",
+          "rootTests": {
+            "pass": 3463,
+            "fail": 0,
+            "skipped": 103
+          }
+        },
+        {
+          "name": "Core checks (Linux x64)",
+          "jobId": 163676365962,
+          "result": "success",
+          "rootTests": {
+            "pass": 7652,
+            "fail": 0,
+            "skipped": 144
+          }
+        }
+      ]
+    },
+    "installation": {
+      "runId": 52870994505,
+      "priorLinuxRunId": 52729059582,
+      "recordsCommit": "d55da8cfa584d1eac9ce30bbc769baf592622cd4",
+      "reports": [
+        {
+          "platform": "macOS",
+          "jobId": 163676129515,
+          "result": "success",
+          "checks": 12,
+          "artifactId": 18293282190,
+          "artifactDigest": "sha256:ea3ecb030dad404405f129cd2fed10c35a39c53940d228abb010099636618cf8",
+          "reportSha256": "f029af0b52595428309fc87523b5b7ddec6ca85edac351ebaaa7f8ade3d0d1b2"
+        },
+        {
+          "platform": "Linux",
+          "jobId": 163676129967,
+          "result": "success",
+          "checks": 8,
+          "artifactId": 18290493903,
+          "artifactDigest": "sha256:15f05573287fd56c198368fbac8171eeb1070cffbf0f66bca3f093aa89f0e4e0",
+          "reportSha256": "faba16b1d1d09823da2476b4d787ce48dae3fc896e76eb545f8036a3d2cba9cd"
+        },
+        {
+          "platform": "Windows",
+          "jobId": 163676130013,
+          "result": "success",
+          "checks": 7,
+          "artifactId": 18292420762,
+          "artifactDigest": "sha256:8e24104ce31a947d4cde364d6f6c35261d3239db630e241a71ef99bc8b10310b",
+          "reportSha256": "8d2d26e32e2e8a94b127bf8e1b9576b0ae43325b9d9d0350adceb12bcb08f1ff"
+        }
+      ]
+    },
+    "localValidation": {
+      "contractPasses": 77,
+      "verifiedRecords": 27,
+      "releaseApproved": false
+    }
+  },
   "macOS": {
     "signature": "adhoc",
     "archiveSha256": "736f4915bb005999c24889e66dbee74aff7eabca9983c49ea1088c1fefa5e86a",
