@@ -10,6 +10,116 @@ import { trustedRaycastCatalog } from '../src/trusted-raycast-catalog.ts'
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const renderer = buildSync({ entryPoints: [fileURLToPath(new URL('../src/launcher.ts', import.meta.url))], bundle: true, format: 'iife', platform: 'browser', write: false }).outputFiles[0]!.text
 
+async function delayedSearch() {
+  const dom = new JSDOM(readFileSync(new URL('../src/launcher.html', import.meta.url), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })
+  const document = dom.window.document as Document
+  Object.defineProperty(dom.window.navigator, 'platform', { value: 'MacIntel' })
+  const search = document.querySelector<HTMLInputElement>('#launcher-search')!
+  const settings = parseLauncherSurfaceSettings({ fuzziness: 0.5, history: [], historyEnabled: false, historyLimit: 10, maxSearchResultItems: 50, searchEngineId: 'fuzzysort' })
+  const actions: string[] = []
+  const reply = Promise.withResolvers<void>()
+  const drain = () => new Promise<void>(resolve => setImmediate(resolve))
+  dom.window.tockteamLauncher = {
+    onTheme() {}, onLocale() {}, onTrustedRaycastView() {}, onUserRaycastView() {}, onUserRaycastPreferencesView() {},
+    getTheme: async () => ({ mode: 'dark', skinId: null, revision: 0 }),
+    getSurfaceSettings: async () => settings,
+    recordSearch: async () => settings,
+    search: async (query: string) => {
+      if (query) await reply.promise
+      const name = query || 'Sample Notes'
+      const item = { id: name, name, description: 'Test Result', sourceExtension: 'Applications',
+        defaultAction: { actionId: name, description: 'Open' } }
+      const sections = query === 'Empty' ? [] : [{ id: 'results', items: [item] }]
+      return { sections, resultSetId: name, status: { indexedItemCount: sections.length } }
+    },
+    invokeAction: async (id: string) => { actions.push(id); return { ok: true } },
+  }
+  const type = (value: string) => {
+    search.value = value
+    search.dispatchEvent(new dom.window.InputEvent('input', { bubbles: true }))
+  }
+  const press = (key: string, metaKey = false) => document.activeElement!.dispatchEvent(
+    new dom.window.KeyboardEvent('keydown', { key, metaKey, bubbles: true, cancelable: true }),
+  )
+  try {
+    dom.window.eval(renderer)
+    await drain()
+    assert.equal(document.activeElement, search)
+    assert.match(document.querySelector('[aria-selected="true"]')!.textContent!, /Sample Notes/)
+    return { dom, document, search, type, press, actions, reply, drain }
+  } catch (error) { dom.window.close(); throw error }
+}
+
+for (const key of ['Enter', '1']) test(`a changed query requires a fresh press of ${key} after its results arrive`, async () => {
+  const f = await delayedSearch()
+  try {
+    f.type('Atlas')
+    f.press(key, key === '1')
+    await f.drain()
+    assert.deepEqual(f.actions, [], 'the previous result must expire as soon as the query changes')
+    f.reply.resolve()
+    await f.drain()
+    assert.deepEqual(f.actions, [], 'an early Return must not run the new result either')
+    f.press(key, key === '1')
+    await f.drain()
+    assert.deepEqual(f.actions, ['Atlas'])
+  } finally { f.dom.window.close() }
+})
+
+test('a click from the old search cannot open or run an action after a new query', async () => {
+  const f = await delayedSearch()
+  try {
+    const row = f.document.querySelector<HTMLButtonElement>('[role="option"]')!
+    f.press('k', true)
+    const primary = f.document.querySelector<HTMLButtonElement>('#launcher-details button')!
+    const action = f.document.querySelector<HTMLButtonElement>('#launcher-actions-menu [role="menuitem"]')!
+    const toggle = f.document.querySelector<HTMLButtonElement>('[aria-controls="launcher-actions-menu"]')!
+    f.type('Atlas')
+    primary.click()
+    action.click()
+    row.dispatchEvent(new f.dom.window.MouseEvent('dblclick', { bubbles: true }))
+    await f.drain()
+    assert.deepEqual(f.actions, [])
+    f.reply.resolve()
+    await f.drain()
+    toggle.click()
+    assert.equal(f.document.querySelector('#launcher-actions-menu'), null)
+    row.click()
+    assert.match(f.document.querySelector('[aria-selected="true"]')!.textContent!, /Atlas/)
+    f.document.querySelector<HTMLButtonElement>('#launcher-details button')!.click()
+    await f.drain()
+    assert.deepEqual(f.actions, ['Atlas'])
+  } finally { f.dom.window.close() }
+})
+
+for (const outcome of ['Atlas', 'Empty', 'Failure']) test(`Actions cannot retarget or lose focus when search returns ${outcome}`, async () => {
+  const f = await delayedSearch()
+  try {
+    f.press('k', true)
+    assert.equal(f.document.activeElement?.getAttribute('role'), 'menuitem')
+    f.type(outcome)
+    assert.equal(f.document.activeElement, f.search, 'focus must leave the invalid menu before its controls disappear')
+    assert.equal(f.search.getAttribute('aria-expanded'), 'false')
+    assert.equal(f.search.hasAttribute('aria-activedescendant'), false)
+    f.press('k', true)
+    assert.equal(f.document.querySelector('#launcher-actions-menu'), null)
+    assert.equal(f.document.querySelector('#launcher-details button'), null)
+    if (outcome === 'Failure') f.reply.reject(new Error('Test search unavailable'))
+    else f.reply.resolve()
+    await f.drain()
+    assert.equal(f.document.activeElement, f.search)
+    assert.equal(f.document.querySelector('#launcher-actions-menu'), null)
+    assert.deepEqual(f.actions, [])
+    if (outcome === 'Atlas') {
+      f.press('k', true)
+      assert.match(f.document.querySelector('#launcher-actions-menu')!.getAttribute('aria-label')!, /Atlas/)
+      f.press('Escape')
+      assert.equal(f.document.activeElement, f.search)
+      assert.equal(f.document.querySelector('#launcher-actions-menu'), null)
+    }
+  } finally { f.dom.window.close() }
+})
+
 for (const outcome of ['success', 'failure', 'cancel'] as const) {
   test(`workflow ${outcome} refreshes consumed actions before allowing another invocation`, async () => {
     const dom = new JSDOM(readFileSync(new URL('../src/launcher.html', import.meta.url), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })

@@ -495,6 +495,7 @@ async function bootstrap(): Promise<void> {
   }
 
   const workflowInteractionBlocked = (): boolean => invokingWorkflow || invokingInstalledCommand || activeCancellation !== undefined || cancellationPending
+  const resultControlBlocked = (control: HTMLElement): boolean => !control.isConnected || workflowInteractionBlocked()
   const commandInputs = createLauncherCommandInputs({ document, search, bridge, submit: () => {
     const item = selectedItem()
     if (item) void invoke(item.defaultAction)
@@ -814,7 +815,7 @@ async function bootstrap(): Promise<void> {
         button.scrollIntoView?.({ behavior: launcherEffectiveScrollBehavior(surfaceSettings.scrollBehavior, reducedMotion), block: 'nearest' })
       }
     }
-    if (selectedItemId.length === 0) search.removeAttribute('aria-activedescendant')
+    if (!selectedItem()) search.removeAttribute('aria-activedescendant')
     renderDetails()
   }
 
@@ -1276,7 +1277,7 @@ async function bootstrap(): Promise<void> {
       if (event.button === 0 && composingSearch && document.activeElement === search) event.preventDefault()
     })
     open.addEventListener('click', () => {
-      if (workflowInteractionBlocked()) return
+      if (resultControlBlocked(open)) return
       void invoke(item.defaultAction)
     })
 
@@ -1293,7 +1294,7 @@ async function bootstrap(): Promise<void> {
     toggleText.textContent = messages().actions
     toggle.append(toggleText, createLauncherShortcut(`${isMac ? 'Cmd' : 'Ctrl'}+K`))
     toggle.addEventListener('click', () => {
-      if (workflowInteractionBlocked()) return
+      if (resultControlBlocked(toggle)) return
       if (!actionMenuOpen) {
         historyOpen = false
         historyPanel.hidden = true
@@ -1348,7 +1349,7 @@ async function bootstrap(): Promise<void> {
       actionText.textContent = action.description
       actionButton.append(icon(actionIcon), actionText, createLauncherShortcut(action.keyboardShortcut ?? 'Enter'))
       actionButton.addEventListener('click', () => {
-        if (workflowInteractionBlocked()) return
+        if (resultControlBlocked(actionButton)) return
         void invoke(action)
       })
       menu.append(actionButton)
@@ -1382,7 +1383,7 @@ async function bootstrap(): Promise<void> {
       settingsAction.textContent = surfaceSettings.locale === 'zh-CN' ? '扩展设置' : 'Extension Settings'
       settingsAction.prepend(icon(Settings))
       settingsAction.disabled = workflowInteractionBlocked()
-      settingsAction.addEventListener('click', () => { if (!workflowInteractionBlocked()) void bridge.openSettings(extensionId).catch(() => undefined) })
+      settingsAction.addEventListener('click', () => { if (!resultControlBlocked(settingsAction)) void bridge.openSettings(extensionId).catch(() => undefined) })
       menu.append(settingsAction)
     }
     details.append(menu)
@@ -1480,7 +1481,7 @@ async function bootstrap(): Promise<void> {
       }
       button.addEventListener('pointerdown', event => { event.preventDefault() })
       button.addEventListener('click', () => {
-        if (workflowInteractionBlocked()) return
+        if (resultControlBlocked(button)) return
         const wasActionMenuOpen = actionMenuOpen
         selectedItemId = item.id
         actionMenuOpen = false
@@ -1489,7 +1490,7 @@ async function bootstrap(): Promise<void> {
         else if (wasActionMenuOpen) restoreSearchFocus()
       })
       button.addEventListener('dblclick', () => {
-        if (workflowInteractionBlocked()) return
+        if (resultControlBlocked(button)) return
         if (surfaceSettings.singleClickBehavior !== 'invokeSearchResultItem' && surfaceSettings.doubleClickBehavior === 'invokeSearchResultItem') void invoke(item.defaultAction)
       })
       listItem.append(button)
@@ -1535,6 +1536,17 @@ async function bootstrap(): Promise<void> {
     const currentRevision = ++revision
     pendingImageSearchRevision = currentRevision
     pendingResultImagePatches.clear()
+    if (term !== displayedTerm && currentItems.length) {
+      // Keep only the selection ID for ranking the next reply. The previous
+      // actions must expire before a key or pointer event can reach them.
+      actionMenuOpen = false
+      if ([results, details, commandPanel].some(panel => panel.contains(document.activeElement))) search.focus()
+      currentItems = []
+      currentSections = []
+      currentResultSetId = ''
+      search.setAttribute('aria-expanded', 'false')
+      renderResults()
+    }
     if (!passive) setStatus(messages().searching, 'muted')
     const preserveSearch = (): false => {
       refreshSearchPending = true
