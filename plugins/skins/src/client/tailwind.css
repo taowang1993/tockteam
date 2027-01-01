@@ -594,6 +594,17 @@
   height: 1.125rem;
 }
 
+/* Keycaps add another tint over the selected row. Keep named skins and
+   explicit accessory colors in control of their own palettes. */
+:root:not([data-tockteam-skin]) #launcher-root :is(kbd, .launcher-result-hint, [data-slot='list-accessory']) {
+  color: light-dark(#54545e, var(--dsw-alias-label-secondary, CanvasText));
+}
+
+:root:not([data-tockteam-skin]) #launcher-root :is(input[role='combobox']:not(#launcher-search), input.launcher-command-control)::placeholder {
+  color: light-dark(var(--dsw-alias-label-secondary, CanvasText), #a5a5af);
+  opacity: 1;
+}
+
 @utility launcher-command-footer-identity {
   display: inline-flex;
   min-width: 0;

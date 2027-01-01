@@ -83,6 +83,30 @@ test('compiled launcher review text and keyboard focus use the readable foregrou
   assert.ok(!css.includes('outline-color:var(--dsw-alias-brand-primary,CanvasText)'))
 })
 
+test('default launcher hints stay readable on selected rows and empty search fields', async () => {
+  const css = await buildTailwindCss(root, launcherSources())
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/gu)]
+  const color = (selector: string) => {
+    const rule = rules.find(([, selectors]) => selectors!.includes(':root:not([data-tockteam-skin]) #launcher-root ')
+      && selectors!.includes(selector))
+    assert.ok(rule, `Missing default-only hint style for ${selector}`)
+    return rule[2]!.match(/color:light-dark\((#[\da-f]{6}),|color:light-dark\(var\([^)]+\),(#[\da-f]{6})\)/u)
+  }
+  const luminance = (hex: string) => [0.2126, 0.7152, 0.0722].reduce((value, weight, index) => {
+    const channel = parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16) / 255
+    return value + weight * (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+  }, 0)
+  // The composited light selection behind a keycap is darker than the row.
+  for (const selector of ['kbd', '.launcher-result-hint', '[data-slot=list-accessory]']) {
+    const light = color(selector)?.[1]
+    assert.ok(light && (luminance('#cecddb') + 0.05) / (luminance(light) + 0.05) >= 4.5, selector)
+  }
+  for (const selector of ['input[role=combobox]', 'input.launcher-command-control']) {
+    const dark = color(selector)?.[2]
+    assert.ok(dark && (luminance(dark) + 0.05) / (luminance('#1b1b1b') + 0.05) >= 4.5, selector)
+  }
+})
+
 test('the packaged Launcher stylesheet makes Markdown code blocks scroll horizontally', async () => {
   const scanned = new Set<string>()
   const css = await buildTailwindCss(root, launcherSources(), event => {

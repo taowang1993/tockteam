@@ -1461,6 +1461,7 @@ async function bootstrap(): Promise<void> {
         nameElement.textContent = displayName
         const description = document.createElement('span')
         description.className = compact ? 'min-w-0 flex-1 truncate text-xs font-medium text-[var(--dsw-alias-label-secondary,CanvasText)]' : 'block truncate text-xs text-[var(--dsw-alias-label-secondary,CanvasText)]'
+        description.classList.add('launcher-result-hint')
         description.textContent = item.description
         nameLine.append(nameElement)
         const refreshIndicator = createBackgroundRefreshIndicator(item)
@@ -1468,7 +1469,7 @@ async function bootstrap(): Promise<void> {
         copy.append(nameLine, description)
         if (!compact && item.details !== undefined) {
           const itemDetails = document.createElement('span')
-          itemDetails.className = 'block truncate text-xs text-[var(--dsw-alias-label-secondary,CanvasText)]'
+          itemDetails.className = 'launcher-result-hint block truncate text-xs text-[var(--dsw-alias-label-secondary,CanvasText)]'
           itemDetails.textContent = item.details
           copy.append(itemDetails)
         }

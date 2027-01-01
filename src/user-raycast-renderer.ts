@@ -1833,7 +1833,14 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
           }
           const name = document.createElement('span'); name.dataset.slot = 'item-title'; if (labels === row) name.setAttribute('role', 'gridcell'); name.className = `min-w-0 break-words text-sm${hasIcon || accessories.length ? ' flex-1' : ''}`; name.textContent = String(item.props.title ?? ''); labels.append(name)
           if (!isGrid) name.classList.add('basis-40', 'font-medium')
-          if (item.props.subtitle && !detailPane) { const subtitle = document.createElement('span'); if (labels === row) subtitle.setAttribute('role', 'gridcell'); subtitle.className = 'min-w-0 break-words text-xs text-muted-foreground'; if (labels !== row) subtitle.classList.add('block'); subtitle.textContent = String(item.props.subtitle); labels.append(subtitle) }
+          if (item.props.subtitle && !detailPane) {
+            const subtitle = document.createElement('span')
+            if (labels === row) subtitle.setAttribute('role', 'gridcell')
+            subtitle.className = 'launcher-result-hint min-w-0 break-words text-xs text-muted-foreground'
+            if (labels !== row) subtitle.classList.add('block')
+            subtitle.textContent = String(item.props.subtitle)
+            labels.append(subtitle)
+          }
           if (accessories.length) {
             const group = document.createElement('div'), sessionId = active!.sessionId
             group.dataset.slot = 'item-accessories'; group.setAttribute('role', 'gridcell'); group.className = 'flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2'
