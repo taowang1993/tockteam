@@ -1,0 +1,748 @@
+{
+  "reviewDate": "2027-01-02",
+  "app": "TockTeam Desktop",
+  "version": "0.1.14",
+  "branch": "codex/tocklauncher-quit-and-selection",
+  "pushedCommits": [
+    "f8dc2d9355c29dfedb98d6234538f5ab6515e638",
+    "5e62243fff34e681172159d24f59317a4b59c8b8"
+  ],
+  "ci": {
+    "run": 53151919566,
+    "source": "5e62243fff34e681172159d24f59317a4b59c8b8",
+    "attempt": 2,
+    "result": "success",
+    "jobs": [
+      "Core checks (macOS x64)",
+      "Runtime smoke",
+      "Nix package smoke",
+      "Core checks (Windows x64)",
+      "Core checks (Linux x64)",
+      "Core checks (macOS arm64)"
+    ],
+    "firstIntelJob": 164592838343,
+    "retryJob": 164614699218,
+    "firstIntelResult": "Archive extraction timeout",
+    "failedCase": "tests/user-raycast-form-persistence.test.ts:240",
+    "localAffectedCasePasses": 12,
+    "localFilePasses": 29,
+    "timeoutChanged": false
+  },
+  "installationEvidence": {
+    "run": 53140654310,
+    "source": "01175bd598390ebc8ec4c7b58fe59dffae96b98c",
+    "required": 27,
+    "passed": {
+      "macOS": 12,
+      "Windows": 7,
+      "Linux": 8
+    },
+    "reportSha256": {
+      "scripts/ueli/evidence/installed-macos.json": "2adf3d929c8c73e0c0a45979ab1a4f73684cd679385e8111d0d0a1823fc0cede",
+      "scripts/ueli/evidence/installed-windows.json": "5eca9660ee2ee1645298ad9bae5fe51e2e47a3ea19b63ad8dc4e091925f6f68e",
+      "scripts/ueli/evidence/installed-linux.json": "f1c9d776a76bbf0939b8be0be22679948eeeddb50ada230d0a99f3ccca9f0085"
+    },
+    "catalogSha256": "7d1904713aa21db763ce7ce7d4358572907ffb290c2f8d5a4491d8b18aa810d3",
+    "revalidatedAt": "5e62243fff34e681172159d24f59317a4b59c8b8",
+    "changedSinceRun": [
+      ".agents/references/architecture.md",
+      ".agents/references/usage.md",
+      "scripts/ueli/evidence/installed-linux.json",
+      "scripts/ueli/evidence/installed-macos.json",
+      "scripts/ueli/evidence/installed-windows.json",
+      "scripts/ueli/installed-evidence-catalog.json",
+      "tests/user-raycast-source-deadline.test.ts"
+    ],
+    "newHostedRun": false
+  },
+  "local": {
+    "source": "5e62243fff34e681172159d24f59317a4b59c8b8",
+    "command": "node scripts/ci-root-tests.mjs",
+    "counts": {
+      "tests": 8093,
+      "pass": 8040,
+      "fail": 0,
+      "skipped": 53,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "ciLogSha256": "dbd1d92b9f9a82cb3d500220c8deb397dec8ff0b4ec225939b05e7055c4a8971",
+    "typeCheck": "passed",
+    "packageCheck": "passed",
+    "versionCheck": "passed",
+    "coverage": {
+      "ci": 237,
+      "additional": 13,
+      "total": 250,
+      "clauses": 131,
+      "archivedReferences": 725,
+      "negativeTests": 16
+    },
+    "skipsCheckedElsewhere": {
+      "mac": 41,
+      "linux": 8,
+      "linuxJob": 164592838375,
+      "matches": {
+        "linux": [
+          "custom browser keeps POSIX anchored revoke paths from falling back to a swapped raw parent",
+          "Linux trash deletion is bounded, home-derived, and no-follow",
+          "Linux trash deletion skips symlinked queued directories and preserves outside entries",
+          "Linux trash deletion unlinks only the in-trash hardlink and skips special-looking links",
+          "Linux trash deletion observes cancellation and does not leak descriptors",
+          "Linux trash deletion rejects a symlinked fixed directory",
+          "Linux Trash capability stays fail-closed when an open root is moved outside",
+          "foreground FilePicker mode rejects unsupported hosts before child spawn"
+        ],
+        "sources": [
+          "optional local research samples match pinned source and command blobs without executing them"
+        ],
+        "idle": [
+          "Host activation remains live beyond fetch body timeout and disposal revokes it"
+        ],
+        "kaomoji": [
+          "reviewed Kaomoji default and search projections stay finite in disposable trust"
+        ],
+        "preview": [
+          "configured isolated preview boots the staged runtime to first readiness and tears down cleanly"
+        ],
+        "case0": [
+          "view captures app appearance before import and a later launch gets the new snapshot",
+          "no-view captures app appearance before import and a later launch gets the new snapshot",
+          "menu-bar captures app appearance before import and a later launch gets the new snapshot",
+          "an unavailable appearance remains explicit and malformed provider data never spawns a command"
+        ],
+        "case1": [
+          "selected view manual commands receive matching truthful SDK and top-level launch information",
+          "selected no-view manual commands receive matching truthful SDK and top-level launch information",
+          "selected menu-bar manual commands receive matching truthful SDK and top-level launch information",
+          "SDK launch metadata rejects unsupported and malformed providers without replacing active capability state",
+          "view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+          "no-view launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+          "menu-bar launch inputs survive the approved snapshot and reach import-time context and immutable command props",
+          "rejected launch inputs never import a command or create support data and do not prevent a valid next launch"
+        ],
+        "linear": [
+          "The full package has independent approval and keeps each reviewed view unchanged",
+          "reviewed Linear output survives approval and cold reads, but modified copies cannot inherit admission",
+          "explicit preparation keeps all 14 commands and changes only Search Issues and its manifest",
+          "read-only preparation omits write and background commands and has independent approval"
+        ],
+        "art": [
+          "native menu artwork decodes and paints bounded pixels by appearance"
+        ],
+        "applications": [
+          "the packaged macOS read helper and its bounded Host executor handle controlled data"
+        ],
+        "case2": [
+          "modern and legacy choosers wait for selection and native acceptance before invoking onOpen",
+          "Open With looks up web applications privately and opens only after an application is chosen",
+          "lookup refusal, opening refusal and callback errors stay retryable without effect replay",
+          "empty and malformed app lists remain honest empty/error states without any native request",
+          "large app lists page within the action limit and search the entire admitted collection",
+          "Back discards a late lookup instead of reopening the chooser over the original screen",
+          "owner close aborts pending chooser reads and refuses late application data"
+        ],
+        "case3": [
+          "List and Grid share a directly called, section-aware default and a single owned initialization callback",
+          "child-only delayed choices initialize once and explicit defaults are used only when present",
+          "controlled values override defaults and async edits/searches retain ownership without native authority",
+          "opt-in remembered values survive cold starts and remain isolated by extension and command",
+          "failed callbacks are acknowledged, retry works and field callbacks cannot borrow native mutation authority",
+          "leaving the screen retires old dropdown handles and Back keeps the mounted selection",
+          "owner close rejects a pending dropdown search and never transfers it to a replacement command",
+          "the approved collection choices scene flows through its child, Manager, and actual renderer"
+        ],
+        "arcs": [
+          "fixed first-party SVG arcs Sink pixel coverage"
+        ],
+        "geometry": [
+          "opt-in fixed CoreGraphics path geometry is captured without rendering"
+        ],
+        "strokes": [
+          "opt-in fixed first-party CoreGraphics fill coverage characterization"
+        ],
+        "text": [
+          "first-party SVG text produces native pixels through the Host walker"
+        ]
+      }
+    },
+    "skipsNotRepeated": [
+      "a signal during successful consumer finalization cannot publish acceptance",
+      "the actual pinned Playwright CDP failure path creates and cleans only admitted artifacts",
+      "configured unchanged component translates interactive input and revokes owner",
+      "configured artifact: TTS runs the upstream https.get + afplay flow in private temp and cleans up"
+    ],
+    "selectedRuns": {
+      "linear": {
+        "files": [
+          "tests/user-raycast-linear-actions.test.ts",
+          "tests/user-raycast-linear-commands.test.ts",
+          "tests/user-raycast-linear-connection.test.ts",
+          "tests/user-raycast-linear-operations.test.ts",
+          "tests/user-raycast-linear-package.test.ts",
+          "tests/user-raycast-linear-registration.test.ts",
+          "tests/user-raycast-linear-search.test.ts",
+          "tests/user-raycast-linear-signout.test.ts",
+          "tests/user-raycast-linear-views.test.ts"
+        ],
+        "passed": 77,
+        "logSha256": "af59fcd3f43a854364114562528a3120401f62e2b29e8b147621dfab02cb5cc1"
+      },
+      "launcher": {
+        "files": [
+          "tests/launcher-actions.test.ts",
+          "tests/launcher-ipc.test.ts",
+          "tests/launcher-renderer-invocation.test.ts",
+          "tests/launcher-renderer-contract.test.ts",
+          "tests/launcher-renderer-build.test.ts",
+          "tests/user-raycast-renderer.test.ts",
+          "tests/user-raycast-action-panel-renderer.test.ts"
+        ],
+        "passed": 135,
+        "logSha256": "0ecb8add177877de32923131a719fd6f9d83b678d620b4fcf26a061164d3bb34"
+      },
+      "contract": {
+        "files": [
+          "tests/launcher-installed.test.ts",
+          "tests/installed-baseline-run.test.mjs",
+          "tests/release-version.test.ts",
+          "tests/release-workflow.test.ts",
+          "tests/ueli-package-feasibility.test.ts"
+        ],
+        "passed": 77,
+        "logSha256": "ab8cb340e5634c66180abe592a2bcf41e8589d95576940fec4305e03d0b1ca74"
+      },
+      "kaomoji": {
+        "files": [
+          "tests/trusted-raycast-kaomoji-runtime.test.ts"
+        ],
+        "passed": 2,
+        "logSha256": "14626de87588f3ff598ac43533ec641d1ff095f28757cb4f80574c8a9dcfe14f"
+      },
+      "preview": {
+        "files": [
+          "tests/trusted-raycast-manager.test.ts"
+        ],
+        "passed": 1,
+        "logSha256": "20b2f7943a6239669ba222b02326e75ff7761b85d5022ecb041b9ee52b3e5bd5"
+      },
+      "case0": {
+        "files": [
+          "tests/user-raycast-appearance-runtime.test.ts"
+        ],
+        "passed": 4,
+        "logSha256": "b731851226c688e82f39603fabe738b1f9182ba5b5e7b36a5a9da68d27fe28f5"
+      },
+      "case1": {
+        "files": [
+          "tests/user-raycast-launch.test.ts"
+        ],
+        "passed": 8,
+        "logSha256": "7c9c88dc2aae04bbc763947cc39b2ceb75b8be9cdbf36a2c048bfd98f5d58306"
+      },
+      "case2": {
+        "files": [
+          "tests/user-raycast-open-with-runtime.test.ts"
+        ],
+        "passed": 7,
+        "logSha256": "8eaa9c8109385e0b393a3bab08771ad83018521534a56bb95b77d030715f7aef"
+      },
+      "case3": {
+        "files": [
+          "tests/user-raycast-search-dropdown-runtime.test.ts"
+        ],
+        "passed": 8,
+        "logSha256": "22535f03494c241b025d6c9fde5b29dcf27d85511c4816dfaab7d95209a9a56b"
+      },
+      "sources": {
+        "files": [
+          "tests/raycast-compatibility-matrix.test.ts"
+        ],
+        "passed": 2,
+        "logSha256": "97897583665443444b1a3d2be1ee332e256e0f8bf99dfbe36dc40db0f9a59e89"
+      },
+      "art": {
+        "files": [
+          "tests/user-raycast-menu-artwork-pixels-native.test.ts"
+        ],
+        "passed": 1,
+        "logSha256": "9d56ebf28cd88864723719e6d5e37afa032172220ea64c42834ce4248833bfd3"
+      },
+      "geometry": {
+        "files": [
+          "tests/user-raycast-svg-curved-outline-native.test.ts"
+        ],
+        "passed": 1,
+        "logSha256": "de9ac9dfed5c2cbaac36f9feb77c83ca511a9262e520e92772d644d6cb1381a7"
+      },
+      "arcs": {
+        "files": [
+          "tests/user-raycast-svg-arcs-coverage-native.test.ts"
+        ],
+        "passed": 1,
+        "logSha256": "b91afd3c7502ab6b14f84bffa5b87dfb8c47ed2814179bb15cde7cb7d84fbeeb"
+      },
+      "strokes": {
+        "files": [
+          "tests/user-raycast-svg-stroke-coverage-native.test.ts"
+        ],
+        "passed": 1,
+        "logSha256": "06308278c9e5acf50fc683c80d6c00fdbde714592f2ab119bdaa678a75d3742c"
+      },
+      "text": {
+        "files": [
+          "tests/user-raycast-svg-text-render-native.test.ts"
+        ],
+        "passed": 1,
+        "logSha256": "0d8ba0152db01445bd1115f3ca75b4b67614fde63522bd64d18463c61e78f230"
+      },
+      "applications": {
+        "files": [
+          "tests/user-raycast-native-applications-runtime.test.ts"
+        ],
+        "passed": 9,
+        "logSha256": "cd8e7a21dbb0464c1f2a09c63d11e84a097521bd823d8d5a8613398275daa2af"
+      },
+      "idle": {
+        "files": [
+          "tests/trusted-raycast-activation.test.ts"
+        ],
+        "passed": 5,
+        "logSha256": "3dcaed6ec9a501b9a919b511a1f9cad5afac2566b842ba090bdb5a4737111760"
+      }
+    },
+    "invocations": {
+      "types": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "version": [
+        "node",
+        "scripts/check-release-version.mjs",
+        "--tag",
+        "v0.1.14"
+      ],
+      "packages": [
+        "node",
+        "scripts/ueli/check-package-feasibility.mjs"
+      ],
+      "coverage": [
+        "python3",
+        "-IB",
+        ".beads/reports/2026-12-27-launcher-coverage/verify.py"
+      ],
+      "audit": [
+        "python3",
+        "-IB",
+        ".beads/reports/2027-01-01-launcher-ui-audit/verify.py"
+      ],
+      "uiProof": [
+        "python3",
+        "-IB",
+        ".beads/reports/2027-01-01-launcher-ui-verification/verify.py"
+      ],
+      "releaseRecord": [
+        "node",
+        "scripts/ueli/installed-evidence.mjs",
+        "--release"
+      ],
+      "installed": [
+        "node",
+        "scripts/ueli/installed-evidence.mjs"
+      ],
+      "contract": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/launcher-installed.test.ts",
+        "tests/installed-baseline-run.test.mjs",
+        "tests/release-version.test.ts",
+        "tests/release-workflow.test.ts",
+        "tests/ueli-package-feasibility.test.ts"
+      ],
+      "launcher": [
+        "node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-actions.test.ts",
+        "tests/launcher-ipc.test.ts",
+        "tests/launcher-renderer-invocation.test.ts",
+        "tests/launcher-renderer-contract.test.ts",
+        "tests/launcher-renderer-build.test.ts",
+        "tests/user-raycast-renderer.test.ts",
+        "tests/user-raycast-action-panel-renderer.test.ts"
+      ],
+      "linear": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/user-raycast-linear-actions.test.ts",
+        "tests/user-raycast-linear-commands.test.ts",
+        "tests/user-raycast-linear-connection.test.ts",
+        "tests/user-raycast-linear-operations.test.ts",
+        "tests/user-raycast-linear-package.test.ts",
+        "tests/user-raycast-linear-registration.test.ts",
+        "tests/user-raycast-linear-search.test.ts",
+        "tests/user-raycast-linear-signout.test.ts",
+        "tests/user-raycast-linear-views.test.ts"
+      ]
+    },
+    "offscreenNativeChecks": {
+      "artworkVectors": 17,
+      "svgTextCases": 202,
+      "applicationHelperSubtests": 8,
+      "idleWaitMs": 305000
+    },
+    "clean": true
+  },
+  "native": {
+    "source": "5e62243fff34e681172159d24f59317a4b59c8b8",
+    "outputs": "b332b05b236fd3709cf95a2552030947ed34d2625883f8592c79858c0ec0d1ac",
+    "archive": "179a77b8f03590995904befc13c4799ffee017ac6d3bb4e765498c9d1d9cb997",
+    "signing": "ad hoc",
+    "assets": 66,
+    "notices": true,
+    "staged": {
+      "roots": 3,
+      "focusChecks": 41,
+      "focusChanges": 0,
+      "quitConfirmations": 5,
+      "finderRequests": 0
+    },
+    "installed": {
+      "copies": 5,
+      "launches": 7,
+      "focusChecks": 27,
+      "focusChanges": 0,
+      "interactionErrors": 0,
+      "shutdownMessages": 7,
+      "disabledSetup": {
+        "visibleText": "Set Up Kaomoji Search",
+        "accessibleName": "Set Up Kaomoji Search",
+        "enabled": true,
+        "afterRestart": true
+      },
+      "linearRegistrationPasses": 10
+    },
+    "commands": {
+      "matched": 15,
+      "guardedRefusals": 12,
+      "checks": [
+        {
+          "id": "C01",
+          "command": "can-i-use/index",
+          "archiveSha256": "0e23b06703ad85e91f9c6793c5de689204e9fe3bdb0fed3106a1324406bf3858",
+          "status": "matched"
+        },
+        {
+          "id": "C02",
+          "command": "google-translate/translate",
+          "archiveSha256": "5445d02e4a45c2e9d196445e7d3adadb6db499b9ea2182a64c1022d495e71c54",
+          "status": "matched"
+        },
+        {
+          "id": "C03",
+          "command": "kaomoji-search/index",
+          "archiveSha256": "9b611940dc90e7ece19c370068d2eb087ea8d125613a034a70fbbb35390bc31f",
+          "status": "matched"
+        },
+        {
+          "id": "C04",
+          "command": "google-chrome/search-tab",
+          "archiveSha256": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+          "status": "matched"
+        },
+        {
+          "id": "C05",
+          "command": "google-translate/translate",
+          "archiveSha256": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+          "status": "matched"
+        },
+        {
+          "id": "C06",
+          "command": "kill-process/index",
+          "archiveSha256": "8faaf91b81f3d5734481fdf97b082bcebe40867bc04d18a1138b1b9c3924223f",
+          "status": "matched"
+        },
+        {
+          "id": "C07",
+          "command": "visual-studio-code-recent-projects/index",
+          "archiveSha256": "f4b8de470c514db051f641b862d55b2fbc8d739d496f3b7c869822843e7423c2",
+          "status": "matched"
+        },
+        {
+          "id": "C08",
+          "command": "brew/services-menu",
+          "archiveSha256": "6d4768d0ceb3f796c5463c13b6c5cbf6475d86369434a556504a1c4a2679cdba",
+          "status": "matched"
+        },
+        {
+          "id": "C09",
+          "command": "color-picker/pick-color",
+          "archiveSha256": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+          "status": "matched"
+        },
+        {
+          "id": "C10",
+          "command": "google-chrome/new-window",
+          "archiveSha256": "b2a32e2b69572073bc90e1ed3e49150acf33deb831d347d24ede20313724bf3e",
+          "status": "matched"
+        },
+        {
+          "id": "C11",
+          "command": "google-translate/instant-translate-copy",
+          "archiveSha256": "2181b951f0d49c5dbe6a85de1c9ff9cf4289283af164297f34220b7bd227a741",
+          "status": "matched"
+        },
+        {
+          "id": "C12",
+          "command": "notion/search-page",
+          "archiveSha256": "1af1978a203d122b99715aec0e948f66be826e21957a95fd210fd7b86febb7f4",
+          "status": "matched"
+        },
+        {
+          "id": "C13",
+          "command": "slack/search",
+          "archiveSha256": "cac5dcfc7d78eabbe9847c696e98c4b267e2b7cadbece761532655d85f89dc01",
+          "status": "matched"
+        },
+        {
+          "id": "C14",
+          "command": "spotify-player/nowPlayingMenuBar",
+          "archiveSha256": "51ae737c409d945286569c645f576c22772c94d6a54d5e8e95e7ee8b4cb8088b",
+          "status": "matched"
+        },
+        {
+          "id": "C15",
+          "command": "color-picker/menu-bar",
+          "archiveSha256": "d9dee6bcdbb193e3fb39e59ec95809144ab7d10807e84705b53601d898a3739b",
+          "status": "matched"
+        }
+      ],
+      "reviewedFiles": 142,
+      "reviewedPackages": 9,
+      "bundledPackages": 3
+    },
+    "electron": {
+      "architecture": "arm64",
+      "version": "42.3.0"
+    },
+    "builtFiles": 208,
+    "packagedFiles": 150,
+    "packageReadbackSha256": "31589bf6604eeb36936f4d5232318f94afd5daaa612560264b3e973e7044f8a8",
+    "signatureVerified": true,
+    "matchedArchiveAt": "5ab381da6b6d5abcd24ad5d860f070b2d5776f42",
+    "temporaryInstallsRemoved": true,
+    "processesStopped": true
+  },
+  "gallery": {
+    "viewportCSS": [
+      1512,
+      949
+    ],
+    "scale": 2,
+    "appearance": "dark",
+    "skin": null,
+    "reviewed": 23,
+    "baseline": "0b1d2cd5f2559c6c0ef3d0b024cbca0ba4b6ff39",
+    "screenshotsSha256": {
+      "startup-dark.png": "ca2b8a0277eb5f2be9e8af9e0869f91972510d114ccaa5ceb8ddf5a19a09a991",
+      "opening.png": "327fec3b5e2f1761189f43698f2875fdcf86022e0021cb8019b85c16c31bba58",
+      "google-translate-cold.png": "5c6fc38f7aef811adca112ad8ae5d1cde7455934808fc7dc521bb78972e92a81",
+      "google-translate-warm.png": "886788f351dd0e6fa43ec6d5f9061f696f46f96bce9e3390ed8682ef5dddf069",
+      "kaomoji-search-cold.png": "90ac94694432d40ef5fe8299ea7b462f865b81cf44a317c8978b3270a7244f2d",
+      "kaomoji-search-warm.png": "577041823ffdb34e7e2ccad168821d061eb79f832f5030a55837a79f4ee3e570",
+      "can-i-use-details.png": "3c80dafce8a3e0459a4f9d88e88efa3f64c42bc1a6e2c8b08855b99fe736edb1",
+      "can-i-use-warm.png": "5b94bb20845e8e706ec6cb780cfc1985026e1d0a5a0982183359023debf4dc96",
+      "reopened.png": "65565bd16faa71f4b22e8cdcd5c9372c36d45c5967bf9983d5a14f70c60e07b4",
+      "google-translate-restart.png": "6e8317aa4b5bcca5bb927a55297d75076b9bfc2454317e6e6386196d90b024c3",
+      "can-i-use-restart.png": "06e902e9597e947ce0db753d61c5025f520a00a40dae8dd8a6eb9a1a9619a192",
+      "kaomoji-disabled.png": "dfa795e162734c05c2aafe67cbc3b579508a943e503bc1cbdc3d0cedcc16cf49",
+      "reviewed-google-chrome.png": "1a392d3b657c039ab3319d3db36348edf4a356ffea00276474c0be89c5eb11a4",
+      "action-google-chrome.png": "4358549edd2cfa53c09e3fb748ac0629a9b5f5efb95329d4ce30f3920a4e6e08",
+      "reviewed-google-translate.png": "ecae1beb8adee4a031f6a497229065ce32bb6bf478519c577e2ff6b509134790",
+      "action-google-translate.png": "94fc27582b8f4fe56922457915e4d6537dbc5db7d585f18355bfe938c9b45a83",
+      "reviewed-kill-process.png": "a68c6657fbdf995507a9b60356d707bac466596d655678d3a5ae43d0c421a629",
+      "action-kill-process.png": "f1a36f483d8feaf0c3c7392d94f4c2bc8f73a4e07fceace6fc82968c12db7dc3",
+      "reviewed-visual-studio-code-recent-projects.png": "11131cc61437f8315f3a1c6550d4401c71658db5afdc49665b33efe8cd3703f9",
+      "action-visual-studio-code-recent-projects.png": "e46f822346845bd9ece3d2fdf420b4587f86ecfbea3587b5ab2a20b77b630d71",
+      "packaged-bundled-google-translate.png": "1f0ab293b790fa6adcf312f9201045f71b84f1fe4070677a57be570c39022511",
+      "packaged-bundled-kaomoji.png": "5048fbd6f0f703a6e7588ebf0a6dd97cad186ef071be13747b2be40ce949b02e",
+      "packaged-bundled-can-i-use.png": "c7e6421d18b82268f3facc2e2160a69c4e97afb14463f73453241286ff8ace3f"
+    },
+    "comparisonRGB": {
+      "action-google-chrome.png": {
+        "identical": true,
+        "changedPixels": 0,
+        "maxDelta": 0
+      },
+      "action-google-translate.png": {
+        "identical": true,
+        "changedPixels": 0,
+        "maxDelta": 0
+      },
+      "action-kill-process.png": {
+        "identical": false,
+        "changedPixels": 24,
+        "maxDelta": 1
+      },
+      "action-visual-studio-code-recent-projects.png": {
+        "identical": false,
+        "changedPixels": 26,
+        "maxDelta": 1
+      },
+      "can-i-use-details.png": {
+        "identical": false,
+        "changedPixels": 191,
+        "maxDelta": 1
+      },
+      "can-i-use-restart.png": {
+        "identical": false,
+        "changedPixels": 0,
+        "maxDelta": 0
+      },
+      "can-i-use-warm.png": {
+        "identical": false,
+        "changedPixels": 293,
+        "maxDelta": 1
+      },
+      "google-translate-cold.png": {
+        "identical": true,
+        "changedPixels": 0,
+        "maxDelta": 0
+      },
+      "google-translate-restart.png": {
+        "identical": true,
+        "changedPixels": 0,
+        "maxDelta": 0
+      },
+      "google-translate-warm.png": {
+        "identical": true,
+        "changedPixels": 0,
+        "maxDelta": 0
+      },
+      "kaomoji-disabled.png": {
+        "identical": false,
+        "changedPixels": 61,
+        "maxDelta": 1
+      },
+      "kaomoji-search-cold.png": {
+        "identical": false,
+        "changedPixels": 58,
+        "maxDelta": 1
+      },
+      "kaomoji-search-warm.png": {
+        "identical": true,
+        "changedPixels": 0,
+        "maxDelta": 0
+      },
+      "opening.png": {
+        "identical": true,
+        "changedPixels": 0,
+        "maxDelta": 0
+      },
+      "packaged-bundled-can-i-use.png": {
+        "identical": false,
+        "changedPixels": 251,
+        "maxDelta": 1
+      },
+      "packaged-bundled-google-translate.png": {
+        "identical": true,
+        "changedPixels": 0,
+        "maxDelta": 0
+      },
+      "packaged-bundled-kaomoji.png": {
+        "identical": false,
+        "changedPixels": 80,
+        "maxDelta": 1
+      },
+      "reopened.png": {
+        "identical": true,
+        "changedPixels": 0,
+        "maxDelta": 0
+      },
+      "reviewed-google-chrome.png": {
+        "identical": false,
+        "changedPixels": 240289,
+        "maxDelta": 228
+      },
+      "reviewed-google-translate.png": {
+        "identical": false,
+        "changedPixels": 143,
+        "maxDelta": 1
+      },
+      "reviewed-kill-process.png": {
+        "identical": false,
+        "changedPixels": 226930,
+        "maxDelta": 228
+      },
+      "reviewed-visual-studio-code-recent-projects.png": {
+        "identical": false,
+        "changedPixels": 200990,
+        "maxDelta": 228
+      },
+      "startup-dark.png": {
+        "identical": true,
+        "changedPixels": 0,
+        "maxDelta": 0
+      }
+    },
+    "indexSha256": "e6abf983ab11bb2afb45a2550b99482f30cfa3935ac369e1c343f4bca7cdb150",
+    "viewerChecks": 82
+  },
+  "keyboard": {
+    "input": "Playwright in Chromium with simulated responses",
+    "runs": [
+      {
+        "theme": "dark",
+        "rounds": 461,
+        "elapsedMs": 13800399,
+        "queries": 1844,
+        "byShortcut": {
+          "Enter": 154,
+          "Meta+k": 154,
+          "Meta+1": 153
+        },
+        "supersededReplies": 461,
+        "injectedErrors": 115,
+        "postponedRefreshes": 461,
+        "staleExecutions": 0,
+        "logSha256": "1cda2f181edd85158cb3a9cd20b3ec35cc9ff5602ac2cacb7df542e5fbb6035c",
+        "measurementsSha256": "f567649c81b06f98458209e514ac79b75000b8cd66d8903938763fb55f60f45a"
+      },
+      {
+        "theme": "light",
+        "rounds": 470,
+        "elapsedMs": 14070444,
+        "queries": 1880,
+        "byShortcut": {
+          "Enter": 157,
+          "Meta+k": 157,
+          "Meta+1": 156
+        },
+        "supersededReplies": 470,
+        "injectedErrors": 117,
+        "postponedRefreshes": 470,
+        "staleExecutions": 0,
+        "logSha256": "318dacf1f89b9154ef2eb23923b7bf9c1074991326edc872151d8e011ca38fd4",
+        "measurementsSha256": "344aa6139f66c28a22a8cc4c21d6b63c73f7f76669b9611460eef77f923ecc44"
+      }
+    ],
+    "rounds": 931,
+    "searches": 3724,
+    "staleExecutions": 0
+  },
+  "linear": {
+    "liveAccountUsed": false,
+    "lastReminderCheckSource": "1ec48a9e5bb9c70a0f4ca0c788c8dcbc83c9898b"
+  },
+  "confirmedNewProductFindings": 0,
+  "releaseApproved": false,
+  "published": false
+}
