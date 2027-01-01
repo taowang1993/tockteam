@@ -31,6 +31,12 @@
 - **Tests.** The clean local run reported 8,040 passes, 53 skips and zero failures. The skip names match the earlier run. Separate runs passed all 359 focused tests, 135 launcher tests, 77 installation contract tests and 77 offline Linear tests. These groups overlap. TypeScript, package feasibility and the version check passed.
 - **Compatibility.** All 250 named tests passed. The full run supplied 237 names and four supplemental files supplied 13. The historical verifier matched 725 archived references, 131 clauses and 510 citations. Of those citations, 416 stayed in place, 90 moved and four needed review. Sixteen negative tests passed. The [15 historical commands](../2026-12-27-launcher-coverage/observations.json) retained the same identifiers, package digests and measured outcomes in the two signed reviews. Some outcomes deliberately document a refused action.
 
+## Sustained Keyboard Checks
+
+**All 962 rounds passed.** Each round started a delayed search, pressed Return, ⌘K or ⌘1, then replaced the query. No command ran while results were pending. When the old request finished, the new selection remained intact. The test then moved to the last result, opened and dismissed Actions, and wrapped back to the first result.
+
+The [session record](keyboard.json) covers two four-hour runs with a simulated host in Chromium. Dark mode ran at `b8e7e49c` and light mode at `5ab381da`. Together they issued 1,924 queries and deliberately failed 240 delayed requests. Both runs discarded every superseded reply. These checks exercise keyboard behavior without measuring live providers or native Mac events.
+
 ## What Remains Unverified
 
 **A fresh installation run is required for the changed code.** The [six CI jobs](https://github.com/taowang1993/tockteam/actions/runs/52976531972) and [27 installation checks](https://github.com/taowang1993/tockteam/actions/runs/52976557672) passed on `5af17fc0`. Those installation records cover 12 Mac, 7 Windows and 8 Linux checks. Both local evidence checks now reject the old records because four runtime source files changed. No records were relabeled. The updated Mac app was inspected without launching it. Fresh native-window verification remains open.

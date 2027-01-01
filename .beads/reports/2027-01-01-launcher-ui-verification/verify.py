@@ -37,6 +37,20 @@ assert git("rev-parse", source) == source
 assert git("diff", "--name-only", proof["fixes"][0] + "^", source).splitlines() == proof["changes"]
 assert not proof["releaseApproved"] and not proof["hostedForThisRevision"]
 
+assert digest(here / "keyboard.json") == "f8b7456bc47b0d38c34b8341e996bd7197dad0bdd131441ea8d35d4d17e4df25"
+keyboard = data(here / "keyboard.json")
+assert keyboard["host"] == "simulated"
+dark, light = keyboard["sessions"]
+assert (dark["mode"], dark["source"]) == ("dark", proof["fixes"][1])
+assert (light["mode"], light["source"]) == ("light", source)
+assert dark["started"] < dark["finished"] <= light["started"] < light["finished"]
+for session in keyboard["sessions"]:
+    assert session["elapsedMs"] >= 4 * 60 * 60 * 1000
+    assert session["trials"] == session["invalidated"] == 481
+    assert session["pendingKeys"] == {"Enter": 161, "Meta+k": 160, "Meta+1": 160}
+    assert session["queries"] == session["trials"] * 2 and session["injectedFailures"] == 120
+    assert session["executed"] == 0 and session["checkpoints"] == 17
+
 # Intentional refusals count only as their recorded outcomes.
 matrix = data(coverage / "observations.json")["checks"]
 commands = data(release / "checks.json")["installed"]["checks"]
@@ -136,5 +150,6 @@ for row in records:
         if f.is_relative_to(here):
             added.add(f)
 assert len(added) == 9 and set((here / "captures").iterdir()) == added
+print("Verified two four-hour keyboard records covering 962 rounds and 1,924 simulated searches.")
 print("Verified 306 gallery frames, 918 skin comparisons, 30 contrast samples and 206 packaged comparisons in the record.")
 print("Verified the viewer, launcher captures and 15 historical commands. Release approval remains withheld.")

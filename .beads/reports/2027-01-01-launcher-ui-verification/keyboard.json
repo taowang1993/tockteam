@@ -1,0 +1,47 @@
+{
+  "host": "simulated",
+  "sessions": [
+    {
+      "mode": "dark",
+      "source": "b8e7e49cf818f99018a44dd1f6de590517d180a7",
+      "started": "2027-01-01T09:50:14+08:00",
+      "finished": "2027-01-01T13:50:16+08:00",
+      "elapsedMs": 14400262,
+      "chromium": "155.0.8059.12",
+      "playwright": "1.66.0-alpha-2026-12-10",
+      "trials": 481,
+      "queries": 962,
+      "pendingKeys": {
+        "Enter": 161,
+        "Meta+k": 160,
+        "Meta+1": 160
+      },
+      "invalidated": 481,
+      "injectedFailures": 120,
+      "executed": 0,
+      "checkpoints": 17,
+      "logSha256": "06475da60fdc1a098c5711cd022558f27e566e00a3555bc651a28b9c978aba9d"
+    },
+    {
+      "mode": "light",
+      "source": "5ab381da6b6d5abcd24ad5d860f070b2d5776f42",
+      "started": "2027-01-01T13:50:22+08:00",
+      "finished": "2027-01-01T17:50:25+08:00",
+      "elapsedMs": 14400273,
+      "chromium": "155.0.8059.12",
+      "playwright": "1.66.0-alpha-2026-12-10",
+      "trials": 481,
+      "queries": 962,
+      "pendingKeys": {
+        "Enter": 161,
+        "Meta+k": 160,
+        "Meta+1": 160
+      },
+      "invalidated": 481,
+      "injectedFailures": 120,
+      "executed": 0,
+      "checkpoints": 17,
+      "logSha256": "043d50df5d50598a33fb607b7bf186573aee0b34eeee9493d31d5858032a2af5"
+    }
+  ]
+}
