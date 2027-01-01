@@ -17,6 +17,7 @@ async function delayedSearch(alerts?: Pick<LauncherSurfaceSettings, 'locale' | '
   const search = document.querySelector<HTMLInputElement>('#launcher-search')!
   const settings = parseLauncherSurfaceSettings({ fuzziness: 0.5, history: [], historyEnabled: false, historyLimit: 10, maxSearchResultItems: 50, searchEngineId: 'fuzzysort', ...alerts })
   const actions: string[] = []
+  const queries: string[] = []
   const reply = Promise.withResolvers<void>()
   const drain = () => new Promise<void>(resolve => setImmediate(resolve))
   dom.window.tockteamLauncher = {
@@ -25,6 +26,7 @@ async function delayedSearch(alerts?: Pick<LauncherSurfaceSettings, 'locale' | '
     getSurfaceSettings: async () => settings,
     recordSearch: async () => settings,
     search: async (query: string) => {
+      queries.push(query)
       if (query) await reply.promise
       const name = query || 'Sample Notes'
       const item = { id: name, name, description: 'Test Result', sourceExtension: 'Applications',
@@ -46,7 +48,7 @@ async function delayedSearch(alerts?: Pick<LauncherSurfaceSettings, 'locale' | '
     await drain()
     assert.equal(document.activeElement, search)
     assert.match(document.querySelector('[aria-selected="true"]')!.textContent!, /Sample Notes/)
-    return { dom, document, search, type, press, actions, reply, drain }
+    return { dom, document, search, type, press, actions, queries, reply, drain }
   } catch (error) { dom.window.close(); throw error }
 }
 
@@ -108,6 +110,40 @@ test('a click from the old search cannot open or run an action after a new query
     f.document.querySelector<HTMLButtonElement>('#launcher-details button')!.click()
     await f.drain()
     assert.deepEqual(f.actions, ['Atlas'])
+  } finally { f.dom.window.close() }
+})
+
+test('replacing settled text with itself keeps the current action menu and focus', async () => {
+  const f = await delayedSearch()
+  try {
+    f.type('Atlas')
+    f.reply.resolve()
+    await f.drain()
+    f.type('Atlas')
+    f.press('k', true)
+    const active = f.document.activeElement
+    assert.equal(active?.getAttribute('role'), 'menuitem')
+    await f.drain()
+    assert.equal(f.document.activeElement, active)
+    assert.deepEqual(f.queries, ['', 'Atlas', 'Atlas'], 'ordinary same-value input still refreshes')
+    f.press('Escape')
+    await f.drain()
+    assert.equal(f.document.querySelector('#launcher-actions-menu'), null)
+    assert.equal(f.document.activeElement, f.search)
+    assert.deepEqual(f.actions, [])
+  } finally { f.dom.window.close() }
+})
+
+test('replacing an empty search result with the same query can try again', async () => {
+  const f = await delayedSearch()
+  try {
+    f.type('Empty')
+    f.reply.resolve()
+    await f.drain()
+    f.type('Empty')
+    await f.drain()
+    assert.deepEqual(f.queries, ['', 'Empty', 'Empty'])
+    assert.equal(f.document.activeElement, f.search)
   } finally { f.dom.window.close() }
 })
 

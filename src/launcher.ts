@@ -1666,6 +1666,13 @@ async function bootstrap(): Promise<void> {
     }, 300))
   }, { capture: true, passive: true })
   const commitSearchInput = (): void => {
+    // A same-value edit still requests fresh results. Reuse the background
+    // refresh rules so a late reply cannot replace a focused action menu.
+    if (!commandShortcut && currentItems.length && search.value === displayedTerm && search.value === committedSearchTerm) {
+      refreshSearchPending = true
+      refreshSearchWhenReady()
+      return
+    }
     committedSearchTerm = search.value
     if (!workflowInteractionBlocked()) void renderSearch()
   }
