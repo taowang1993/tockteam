@@ -105,6 +105,30 @@ python3 -IB .beads/reports/2027-01-01-launcher-ui-audit/verify.py
 .stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false
 ```
 
+## SuperCmd, Tinycast and Linear
+
+The two local projects are useful references for **which item an action belongs to**. I read both checkouts and the reviewed Linear extension source. I did not launch either reference app, run a third-party extension or access an account for this comparison.
+
+**SuperCmd** at `2da7b9e5dec0` captures the selected command when Actions opens. The panel uses that captured command independently of the moving list selection. See `src/renderer/src/hooks/useLauncherActionModel.tsx` lines 491–498 and 625–631. The menu bar routes a click by extension and item ID in `src/renderer/src/raycast-api/menubar-runtime-shared.ts` lines 85–99. Its Linear sign-in helper uses a SuperCmd authorization endpoint by default. Its generic logout clears local state. See `src/renderer/src/raycast-api/oauth/oauth-service.ts` lines 37–54 and `src/main/main.ts` lines 14995–15004.
+
+**Tinycast** at `6fc6aa1b909c` queues a click on a restored menu item only when it has a unique match. It checks the refreshed menu again before dispatch and rejects a missing or ambiguous match. The manager also checks the active session. See `Tinycast/Features/Extensions/UI/ExtensionMenuBarController.swift` lines 289–329 and `Service/ExtensionMenuBarManager.swift` under the same feature, lines 254–269. Its generic token removal deletes the local entry in `Service/ExtensionOAuthKeychain.swift` lines 103–118. Neither local removal path establishes that Linear has stopped accepting a credential.
+
+**The Linear extension** owns the inbox update. I found no host implementation of Mark All as Read in either checkout. The reviewed extension filters out future reminders in `src/hooks/useNotifications.ts` lines 11–15. Its `src/unread-notifications.tsx` lines 60–82 update each unread ID in parallel, show the change immediately and recheck the inbox. TockLauncher [confirms the loaded IDs and updates them one at a time](../../../scripts/linear-operations.mjs#L139), then [refreshes the menu](../../../scripts/linear-commands.mjs#L206). A separate test helper stopped before confirmation because it could not match both reminders to the authorized pair. See the [live result](../2026-12-31-launcher-release-verification/report.md#live-result-on-the-mac).
+
+**Offline comparison.** I ran the TockLauncher inbox operations with network access disabled. All 16 cases passed. The same two sample reminders were eligible with either a past delivery time or an empty schedule. Future reminders and previously read items stayed out of the list. In each combination I tried confirmation, cancellation, the first item disappearing during confirmation, and an unrelated item arriving during confirmation. The last case updated only the original pair. The new item stayed unread. These tests exercise the command. The live test helper has an additional check that stops the test if there are other unread items before confirmation.
+
+**Recommendation.** Keep the selection that opened Actions, invalidate it when its query changes and reject any item that no longer matches uniquely. Preserve explicit confirmation and the check for unrelated unread items. A future live run should reuse only the two test reminders and verify both the inbox change and sign-out. Changing sign-in providers would leave the reminder check unresolved.
+
+## Long-Running Checks
+
+**Three hours idle.** With a simulated save error, the preferences dialog retained its draft, warning, enabled Save Preferences button and keyboard focus for three hours. Esc dismissed the dialog and returned focus to search.
+
+**Extended keyboard session, incomplete.** The dark-mode run recorded 451 successful cycles over three hours and 45 minutes at 30-second intervals. The browser connection closed before final verification. The last recorded error occurred while disconnecting the test tools. The cause is unknown. I counted only the saved checkpoints. This run does not establish that the launcher can complete the full session at that pace.
+
+**Two completed replays.** I repeated the sequence at one-second intervals in each appearance. Each replay completed 469 cycles and 938 searches. I held back the earlier reply on every cycle, let the newer results appear, then released the older request. Of the 469 outdated requests, 352 returned old data and 117 simulated errors. None replaced the new results. Each cycle verified End, ⌘K, Esc and Down Arrow, selection, focus and the link between the input and the active row. No command ran. Queries mixed scripts, accents, emoji and a long string. Result counts ranged from one to 50.
+
+The median time from filling the new query to observing its first result was 4 ms in dark mode and 4 ms in light mode. The corresponding 95th percentiles were 6 ms and 6 ms. These times include browser automation with in-memory responses. They do not measure installed search speed. This test waits for the new results before pressing keys. Finding 1 covers what happens if you act **during** that wait.
+
 ## Limits and Unverified Behavior
 
 These are offline browser observations using controlled examples. Native Electron focus, physical keyboard input, screen reader speech, system permissions, real extension execution and account changes were outside this audit. The trials still need checks for flicker, draft preservation and composition before a product change. The review does not approve a release.

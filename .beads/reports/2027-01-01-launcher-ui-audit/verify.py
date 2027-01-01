@@ -149,6 +149,25 @@ for m in below:
     row = tried[m["case"], m["label"]]
     assert row["ratio"] == m["proposed"] and abs(contrast(row["ink"], m["background"]) - row["ratio"]) < .00006
 assert min(tried.get((m["case"], m["label"]), m)["ratio"] for m in samples) == study["sampleMinimum"] >= 4.5
+idle, partial, dark, light = data["longChecks"]
+assert idle["ms"] >= 10800000 and idle["after"] == idle["before"]
+assert len(idle["after"]) == 5 and all(idle["after"].values()) and idle["esc"] and idle["search"]
+assert partial["outcome"] == "interrupted" and partial["mode"] == "dark"
+assert partial["verifiedCycles"] == 451 and partial["plannedCycles"] == 469
+checkpoints = partial["completedCheckpoints"]
+assert [s["index"] for s in checkpoints] == list(range(0, 451, 30))
+assert checkpoints[-1]["elapsed"] >= 13500000
+assert all(s["items"] == 157 and s["unique"] == s["ids"] for s in checkpoints)
+for replay, mode in [(dark, "dark"), (light, "light")]:
+    assert replay["mode"] == mode and replay["outcome"] == "completed"
+    assert replay["cycles"] == replay["rejected"] == 469
+    assert replay["queries"] == 938 and replay["ms"] >= 468000 and replay["executions"] == 0
+    assert replay["delayedErrors"] == 117 and replay["delayedReplies"] == 352
+    assert [t["index"] for t in replay["snapshots"]] == [*range(0, 451, 30), 468]
+    assert all(t["ids"] == t["unique"] for t in replay["snapshots"])
+    samples_ms = sorted(replay["waitsMs"])
+    assert len(samples_ms) == 469 and min(samples_ms) >= 0
+    assert replay["timingMs"] == {"median": samples_ms[234], "p95": samples_ms[445], "max": samples_ms[-1]}
 assert data["reader"]["sha256"] == sha256(page.encode()).hexdigest()
 assert data["reader"]["ok"] and not data["reader"]["failures"]
-print("Verified 306 gallery frames, 918 skin checks, 38 viewer states, 3 color comparisons, activation checks and 7 findings.")
+print("Verified 306 gallery frames, 918 skin checks, 38 viewer states, 3 color comparisons, activation checks, idle state, 1 partial session, 2 replays and 7 findings.")
