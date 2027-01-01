@@ -1,0 +1,527 @@
+{
+  "source": "5ab381da6b6d5abcd24ad5d860f070b2d5776f42",
+  "builtFrom": "5af17fc0ee397e25e79e517c8687af582a8387da",
+  "releaseApproved": false,
+  "hostedForThisRevision": false,
+  "changes": [
+    "plugins/skins/src/client/tailwind.css",
+    "src/launcher-extension-settings.ts",
+    "src/launcher.ts",
+    "src/user-raycast-renderer.ts",
+    "tests/launcher-control-styles.test.ts",
+    "tests/launcher-renderer-invocation.test.ts",
+    "tests/user-raycast-renderer.test.ts"
+  ],
+  "fixes": [
+    "2594160650f916a53aa0762515b7104bd7ab1d87",
+    "b8e7e49cf818f99018a44dd1f6de590517d180a7",
+    "38fa66a4955bbb9b25c535b6c7657aca095027f7",
+    "07a644054f285079c91955479b0e574752ca02c1",
+    "5ab381da6b6d5abcd24ad5d860f070b2d5776f42"
+  ],
+  "gallery": {
+    "views": {
+      "checks": 206,
+      "settings": 88,
+      "alert": 8,
+      "hud": 4
+    },
+    "viewport": [
+      1512,
+      949
+    ],
+    "scale": 2,
+    "skin": null,
+    "browser": "155.0.8059.12",
+    "playwright": "1.66.0-alpha-2026-12-10",
+    "positionChanges": 0,
+    "comparedTo": "113339b24fae0746e0070fcce7a72ec8ed26321c",
+    "css": "5788da099b3f1cc8da416d9a2f9ee51794c7cd400ce9da1ac7b8ed041b8ab0be",
+    "records": [
+      {
+        "id": "race-key",
+        "mode": "dark",
+        "before": "../2027-01-01-launcher-ui-audit/captures/race-key-dark.png",
+        "after": "captures/race-key-dark.png",
+        "beforeSHA256": "faf6e715425a871bffffa3dbce7907c6d57e9c9b1927891c62f8e4f2f062427c",
+        "afterSHA256": "61ce9f4ce1251bb836c2a8e0bb41373ea4ba1a331a27fb8b126f89de354a7397",
+        "typedSHA256": "45b7883151c1949d697d4606933078f88cf10625c3e5aba02681dd94fe60d55f"
+      },
+      {
+        "id": "race-key",
+        "mode": "light",
+        "before": "../2027-01-01-launcher-ui-audit/captures/race-key-light.png",
+        "after": "captures/race-key-light.png",
+        "beforeSHA256": "070bd2ba0de309dbc968c7064256535217d967b15defebe8d7bdbd282920ef28",
+        "afterSHA256": "05fe2fb2e49ab07bd8fed7f111039ef2a28bbcf9fb0fcf72de00221cd45dbc31",
+        "typedSHA256": "3c6e81e5218408dc3a119f1d6176e40c675adfbc6dbf9a265e70b851624671ee"
+      },
+      {
+        "id": "entry",
+        "mode": "dark",
+        "before": "../2027-01-01-launcher-ui-audit/captures/entry-dark.png",
+        "after": "captures/entry-dark.png",
+        "beforeSHA256": "c0fa692b6d3d5d95fa68337600027e0b2643bb38cff88578c05755c208956a8b",
+        "afterSHA256": "188ab0a72f91ea6d02f8d2e547380ab0b0b3fb92d3f3e14d92118f7263f73d2e"
+      },
+      {
+        "id": "entry",
+        "mode": "light",
+        "before": "../2027-01-01-launcher-ui-audit/captures/entry-light.png",
+        "after": "captures/entry-light.png",
+        "beforeSHA256": "71119ba31123eeadcfc137bfaa2b51913e55dac908646a42f7717e82a286a8ca",
+        "afterSHA256": "afac29c5ee7589ed01337f030eb3c16163c82a745fe424c8b81a66da6c0e9c84"
+      },
+      {
+        "id": "home",
+        "mode": "dark",
+        "before": "../../../.agents/uiux/tocklauncher/screenshots/home-dark.png",
+        "after": "../../../.agents/uiux/tocklauncher/screenshots/home-dark.png",
+        "beforeSHA256": "ccc6b7b9be574b6872c487cfd26f7c45284fec9e7c0d07a9edce83911f72a2b6",
+        "afterSHA256": "ccc6b7b9be574b6872c487cfd26f7c45284fec9e7c0d07a9edce83911f72a2b6"
+      },
+      {
+        "id": "home",
+        "mode": "light",
+        "before": "../../../.agents/uiux/tocklauncher/screenshots/home-light.png",
+        "after": "captures/home-light.png",
+        "beforeSHA256": "3c8bf5f05da8246515cc47c6793de853fb3c5db553126a7141f74550304d4773",
+        "afterSHA256": "a698326611edb96168d5f68efd15fd13680b99727490ec7dcd8eef93426278bb"
+      },
+      {
+        "id": "extension-actions",
+        "mode": "dark",
+        "before": "../../../.agents/uiux/tocklauncher/screenshots/extension-actions-dark.png",
+        "after": "captures/extension-actions-dark.png",
+        "beforeSHA256": "ba5eff87411a3ca0bbd775c34e80cba99845aa521ba4faf4fb176294b6b73ed4",
+        "afterSHA256": "abe7a06ae129d64adaae2f702ad0a0aab0f1bc4e851831d4d946402892492c78"
+      },
+      {
+        "id": "extension-actions",
+        "mode": "light",
+        "before": "../../../.agents/uiux/tocklauncher/screenshots/extension-actions-light.png",
+        "after": "captures/extension-actions-light.png",
+        "beforeSHA256": "9be7623b51a8d821c87de7e9a2bc93f502127da4cbb03ea36d114a7e3a885bce",
+        "afterSHA256": "b4188f111631b4eeb42e31e2d9473235256da77fa650cfafcc301594f5efbc70"
+      },
+      {
+        "id": "providers",
+        "mode": "dark",
+        "before": "../../../.agents/uiux/tocklauncher/screenshots/providers-dark.png",
+        "after": "captures/providers-dark.png",
+        "beforeSHA256": "34f94c794d7cd261ca201ebfeba7d49e983bb098bebf689f932cee238dcb0be5",
+        "afterSHA256": "9b10a6b7c54b2117de6a3f09f1ee61bda6449591e439b79ef7395b3183e5a1ad"
+      },
+      {
+        "id": "providers",
+        "mode": "light",
+        "before": "../../../.agents/uiux/tocklauncher/screenshots/providers-light.png",
+        "after": "captures/providers-light.png",
+        "beforeSHA256": "027d7cb70efdd983c236f89d23416c833473127dd7705d6067432cc57ecee3e5",
+        "afterSHA256": "cb873e12316fe2cd9a4d174ec9e0209ce46db930ea1774f2a4f238d82ac88714"
+      }
+    ],
+    "viewerSHA256": "3f9d7738d73a52fae897a1db9cb33cb7dde0b7a3cd68d77143e476495af1582e",
+    "viewerChecks": 42,
+    "contrast": [
+      [
+        "actions-dark",
+        "Menu Shortcut",
+        6.0114,
+        6.0114
+      ],
+      [
+        "actions-light",
+        "Menu Shortcut",
+        4.0909,
+        6.3334
+      ],
+      [
+        "arguments-dark",
+        "Argument Placeholder",
+        7.4143,
+        7.4143
+      ],
+      [
+        "arguments-light",
+        "Argument Placeholder",
+        4.8329,
+        4.8329
+      ],
+      [
+        "extension-actions-dark",
+        "Actions Placeholder",
+        3.7383,
+        7.0546
+      ],
+      [
+        "extension-actions-light",
+        "Actions Placeholder",
+        4.6075,
+        4.8329
+      ],
+      [
+        "extension-list-dark",
+        "Project Subtitle",
+        5.7324,
+        5.7324
+      ],
+      [
+        "extension-list-dark",
+        "Selected Date",
+        5.7247,
+        5.7247
+      ],
+      [
+        "extension-list-light",
+        "Project Subtitle",
+        3.6456,
+        5.6439
+      ],
+      [
+        "extension-list-light",
+        "Selected Date",
+        3.6139,
+        5.5948
+      ],
+      [
+        "home-dark",
+        "Root Placeholder",
+        7.4143,
+        7.4143
+      ],
+      [
+        "home-dark",
+        "Section Heading",
+        7.4143,
+        7.4143
+      ],
+      [
+        "home-dark",
+        "Selected Title",
+        10.246,
+        10.246
+      ],
+      [
+        "home-dark",
+        "Selected Subtitle",
+        5.8221,
+        5.8221
+      ],
+      [
+        "home-dark",
+        "Selected Number",
+        4.5795,
+        4.5795
+      ],
+      [
+        "home-dark",
+        "Other Number",
+        5.9686,
+        5.9686
+      ],
+      [
+        "home-dark",
+        "Footer Label",
+        7.4143,
+        7.4143
+      ],
+      [
+        "home-dark",
+        "Footer Shortcut",
+        6.0114,
+        6.0114
+      ],
+      [
+        "home-light",
+        "Root Placeholder",
+        4.8329,
+        4.8329
+      ],
+      [
+        "home-light",
+        "Section Heading",
+        4.8329,
+        4.8329
+      ],
+      [
+        "home-light",
+        "Selected Title",
+        11.3337,
+        11.3337
+      ],
+      [
+        "home-light",
+        "Selected Subtitle",
+        3.6775,
+        5.6933
+      ],
+      [
+        "home-light",
+        "Selected Number",
+        3.0792,
+        4.767
+      ],
+      [
+        "home-light",
+        "Other Number",
+        3.9627,
+        6.1348
+      ],
+      [
+        "home-light",
+        "Footer Label",
+        4.8329,
+        4.8329
+      ],
+      [
+        "home-light",
+        "Footer Shortcut",
+        4.0909,
+        6.3334
+      ],
+      [
+        "providers-dark",
+        "Provider Status",
+        7.4143,
+        7.4143
+      ],
+      [
+        "providers-light",
+        "Provider Status",
+        4.8329,
+        4.8329
+      ],
+      [
+        "tool-files-empty-dark",
+        "File Search Placeholder",
+        3.7383,
+        7.0546
+      ],
+      [
+        "tool-files-empty-light",
+        "File Search Placeholder",
+        4.6075,
+        4.8329
+      ]
+    ],
+    "skins": {
+      "navy": {
+        "views": 306,
+        "sampledElements": 3694
+      },
+      "jade": {
+        "views": 306,
+        "sampledElements": 3694
+      },
+      "ember": {
+        "views": 306,
+        "sampledElements": 3694
+      }
+    },
+    "packagedComparison": {
+      "source": "5ab381da6b6d5abcd24ad5d860f070b2d5776f42",
+      "frames": 206,
+      "identicalPNG": 202,
+      "identicalMetadata": 206,
+      "values": [
+        {
+          "id": "tool-uuid-default-light.png",
+          "count": 69259,
+          "changedBounds": [
+            1134,
+            964,
+            1650,
+            1345
+          ],
+          "fieldBounds": [
+            1108,
+            936,
+            2228,
+            1372
+          ]
+        },
+        {
+          "id": "tool-uuid-v7-light.png",
+          "count": 29021,
+          "changedBounds": [
+            1219,
+            964,
+            1632,
+            1145
+          ],
+          "fieldBounds": [
+            1108,
+            936,
+            2228,
+            1372
+          ]
+        },
+        {
+          "id": "tool-uuid-default-dark.png",
+          "count": 68816,
+          "changedBounds": [
+            1135,
+            964,
+            1650,
+            1345
+          ],
+          "fieldBounds": [
+            1108,
+            936,
+            2228,
+            1372
+          ]
+        },
+        {
+          "id": "tool-uuid-v7-dark.png",
+          "count": 26118,
+          "changedBounds": [
+            1219,
+            964,
+            1623,
+            1145
+          ],
+          "fieldBounds": [
+            1108,
+            936,
+            2228,
+            1372
+          ]
+        }
+      ]
+    },
+    "keyboard": {
+      "newQuery": 12,
+      "repeatedQuery": 8,
+      "refreshAndComposition": 20,
+      "pointerAndComposition": 20,
+      "extensionSteps": 70,
+      "extensionSequences": 10
+    }
+  },
+  "prior": {
+    "installationRecords": {
+      "macOS": 12,
+      "Windows": 7,
+      "Linux": 8
+    },
+    "ci": "https://github.com/taowang1993/tockteam/actions/runs/52976531972",
+    "installationRun": "https://github.com/taowang1993/tockteam/actions/runs/52976557672",
+    "commands": 15,
+    "heldClause": 130,
+    "readOnlyViews": 9,
+    "sampleActions": 5,
+    "liveWrites": 4,
+    "bulkActionSource": "1ec48a9e5bb9c70a0f4ca0c788c8dcbc83c9898b",
+    "bulkAction": "passed",
+    "olderUnconfirmedSignOuts": 2,
+    "localInstallationGate": "stale",
+    "releaseGate": "stale"
+  },
+  "coverage": {
+    "clauses": 131,
+    "archived": 725,
+    "private": 297,
+    "negativeChecks": 16,
+    "mappedSourceLines": {
+      "same": 416,
+      "moved": 90,
+      "changed": 4
+    },
+    "updatedLineReview": {
+      "e470": {
+        "file": "scripts/trusted-raycast-process.mjs",
+        "line": 236
+      },
+      "e415": {
+        "file": "src/user-raycast-contract.ts",
+        "line": 76
+      },
+      "e473": {
+        "file": "src/user-raycast-manager.ts",
+        "line": 347
+      },
+      "e480": {
+        "file": "src/user-raycast-manager.ts",
+        "line": 988
+      }
+    },
+    "fullRun": 237,
+    "supplemental": 13,
+    "total": 250,
+    "testsInSupplementalFiles": 27
+  },
+  "checks": {
+    "root": {
+      "tests": 8093,
+      "pass": 8040,
+      "fail": 0,
+      "skipped": 53,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "rootLogSHA256": "4d274e2809cff552b66a1c0a90e8c4a18873f7bf931e7212c2e006ea18ce6013",
+    "focused": 359,
+    "additionalRuns": {
+      "linear": 77,
+      "launcher": 135,
+      "contract": 77
+    },
+    "commands": {
+      "build": ".stage/node-runtime/bin/node scripts/build.mjs",
+      "ci": ".stage/node-runtime/bin/node scripts/ci-root-tests.mjs",
+      "types": ".stage/node-runtime/bin/node node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "version": ".stage/node-runtime/bin/node scripts/check-release-version.mjs --tag v0.1.14",
+      "contract": ".stage/node-runtime/bin/node --test --test-concurrency=1 --test-reporter=tap tests/launcher-installed.test.ts tests/installed-baseline-run.test.mjs tests/release-version.test.ts tests/release-workflow.test.ts tests/ueli-package-feasibility.test.ts",
+      "linear": ".stage/node-runtime/bin/node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-linear-actions.test.ts tests/user-raycast-linear-commands.test.ts tests/user-raycast-linear-connection.test.ts tests/user-raycast-linear-operations.test.ts tests/user-raycast-linear-package.test.ts tests/user-raycast-linear-registration.test.ts tests/user-raycast-linear-search.test.ts tests/user-raycast-linear-signout.test.ts tests/user-raycast-linear-views.test.ts",
+      "packages": ".stage/node-runtime/bin/node scripts/ueli/check-package-feasibility.mjs",
+      "coverage": "python3 -IB .beads/reports/2026-12-27-launcher-coverage/verify.py",
+      "audit": "python3 -IB .beads/reports/2027-01-01-launcher-ui-audit/verify.py",
+      "launcher": ".stage/node-runtime/bin/node --test --test-concurrency=2 --test-reporter=tap tests/launcher-actions.test.ts tests/launcher-ipc.test.ts tests/launcher-renderer-invocation.test.ts tests/launcher-renderer-contract.test.ts tests/launcher-renderer-build.test.ts tests/user-raycast-renderer.test.ts tests/user-raycast-action-panel-renderer.test.ts",
+      "supplemental1": ".stage/node-runtime/bin/node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-appearance-runtime.test.ts",
+      "supplemental2": ".stage/node-runtime/bin/node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-launch.test.ts",
+      "supplemental3": ".stage/node-runtime/bin/node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-open-with-runtime.test.ts",
+      "supplemental4": ".stage/node-runtime/bin/node --test --test-concurrency=1 --test-reporter=tap tests/user-raycast-search-dropdown-runtime.test.ts",
+      "installed": ".stage/node-runtime/bin/node scripts/ueli/installed-evidence.mjs",
+      "release": ".stage/node-runtime/bin/node scripts/ueli/installed-evidence.mjs --release",
+      "focused": ".stage/node-runtime/bin/node --test --test-concurrency=2 --test-reporter=tap tests/launcher-actions.test.ts tests/launcher-ipc.test.ts tests/launcher-renderer-invocation.test.ts tests/launcher-renderer-contract.test.ts tests/launcher-renderer-build.test.ts tests/launcher-root-refresh-renderer.test.ts tests/launcher-refresh-now-renderer.test.ts tests/launcher-installed-command-renderer.test.ts tests/launcher-result-images-renderer.test.ts tests/launcher-command-inputs.test.ts tests/launcher-command-input.test.ts tests/user-raycast-renderer.test.ts tests/user-raycast-action-panel-renderer.test.ts tests/user-raycast-collection-renderer.test.ts tests/user-raycast-form-renderer.test.ts tests/user-raycast-search-dropdown-renderer.test.ts tests/user-raycast-argument-renderer.test.ts tests/launcher-control-styles.test.ts tests/launcher-theme.test.ts tests/user-raycast-list-accessory-renderer.test.ts tests/user-raycast-grid-accessory-renderer.test.ts tests/launcher-extension-settings.test.ts tests/launcher-settings-i18n.test.ts",
+      "regression": ".stage/node-runtime/bin/node --test --test-reporter=tap --test-name-pattern='replacing (settled text|an empty search result)' tests/launcher-renderer-invocation.test.ts"
+    }
+  },
+  "mac": {
+    "signature": "adhoc",
+    "archiveSHA256": "179a77b8f03590995904befc13c4799ffee017ac6d3bb4e765498c9d1d9cb997",
+    "assets": 66,
+    "noticesVerified": true,
+    "distFiles": 150,
+    "changedRuntime": [
+      "dist/launcher.css",
+      "dist/launcher.js",
+      "dist/splash.html"
+    ],
+    "packagedOutputs": {
+      "launcher.html": "b848a2832679f2ef2fa7f0af38db575b498124e1d95132707f736a7a69a5b1a7",
+      "launcher.js": "44df2caa423acc9588aa88663ed2a9029214a4b1b45a17bcb658209fd704d774",
+      "launcher.css": "5788da099b3f1cc8da416d9a2f9ee51794c7cd400ce9da1ac7b8ed041b8ab0be"
+    },
+    "static": true,
+    "signedBuildLaunched": false,
+    "compared": 208,
+    "matching": 196,
+    "webOnly": [
+      "client.js",
+      "client.js.map",
+      "plugins/panel-controls/client.js",
+      "plugins/panel-controls/client.js.map",
+      "plugins/plugin-marketplace/client.js",
+      "plugins/plugin-marketplace/client.js.map",
+      "plugins/save-as-image/client.js",
+      "plugins/save-as-image/client.js.map",
+      "plugins/sidebar/client.js",
+      "plugins/sidebar/client.js.map",
+      "plugins/skins/client.js",
+      "plugins/skins/client.js.map"
+    ]
+  }
+}

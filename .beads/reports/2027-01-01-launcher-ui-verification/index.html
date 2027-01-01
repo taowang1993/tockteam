@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" style="color-scheme: dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>TockLauncher · UI Verification</title>
+  <style>
+    * { box-sizing: border-box }
+    :root { font: 15px/1.52 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: #f6f6f7; background: #101114; --muted: #b1b4bf; --border: #34363e; --signal: #aba8ff }
+    body { margin: 0 auto; max-width: 1760px; padding: 0 clamp(16px,3.5vw,58px) 30px }
+    button,a { font: inherit; color: inherit }
+    button { background: none; border: 0; cursor: pointer; padding: 8px 13px; white-space: nowrap; font-size: 14px; font-weight: 550; border-radius: 8px }
+    button:hover { background: #25272d }
+    button:focus-visible,a:focus-visible { outline: solid 2px #cdcbff; outline-offset: 3px }
+    a { text-underline-offset: 4px; text-decoration-color: #626576 }
+    a:hover { color: white; text-decoration-color: currentColor }
+    header,nav,.line,.tabs,.switch,footer,.brand,.caption,.count { display: flex; align-items: center }
+    header,nav,.line,footer,.caption { justify-content: space-between }
+    header { gap: 15px; padding: 21px 0; border-bottom: 1px solid var(--border) }
+    .brand { font-size: 17px; font-weight: 650; gap: 10px; letter-spacing: -.4px }
+    .brand svg { height: 24px; width: 24px; color: var(--signal) }
+    .brand span { color: var(--muted); font-weight: 460 }
+    header a,footer { font-size: 14px; color: var(--muted) }
+    nav { margin: 20px 0 27px; flex-wrap: wrap; gap: 16px }
+    .tabs { flex-wrap: wrap; gap: 4px; color: #c0c3cd }
+    .tabs button[aria-pressed=true] { color: #dfdeff; background: #302e4c }
+    .switch { gap: 2px; background: #191b20; padding: 3px; border: 1px solid var(--border); border-radius: 10px }
+    .switch button { color: #b8bcc8; padding: 5px 14px }
+    .switch button[aria-pressed=true] { color: white; background: #393c45; box-shadow: 0 1px 4px #0003 }
+    h1 { margin: 0; font-weight: 620; font-size: clamp(25px,2.15vw,36px); letter-spacing: -.035em; line-height: 1.2; text-wrap: balance }
+    .line { gap: 18px }
+    .count { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted); white-space: nowrap; gap: 10px }
+    .count button { font-size: 20px; padding: 0; width: 34px; height: 34px; border: 1px solid var(--border); color: #f1f1f6; line-height: 1 }
+    p { margin: 9px 0 22px; max-width: 91ch; color: #c2c5ce; font-size: 16px }
+    .compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px,2vw,30px) }
+    figure { margin: 0 }
+    .caption { font-size: 14px; padding: 0 1px 9px; gap: 14px; font-weight: 600 }
+    .caption a { font-size: 13px; font-weight: 450; color: var(--muted); text-decoration: none }
+    .caption a:hover { color: #fff; text-decoration: underline }
+    .frame { position: relative; overflow: hidden; aspect-ratio: 840/565; isolation: isolate; border-radius: 16px; background: #12131b }
+    .frame::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1px solid #8c8d9d3d; pointer-events: none }
+    .frame img { position: absolute; width: 180%; height: auto; left: 50%; top: 50%; transform: translate(-50%,-50%) }
+    .status { display: inline-flex; align-items: center; gap: 7px }
+    .status::before { content: ''; display: block; width: 7px; height: 7px; border-radius: 50%; background: #8c91a3 }
+    #after .status::before { background: #72d9b1 }
+    figcaption { padding: 11px 1px 19px; color: #c0c3cc; font-size: 14px; max-width: 76ch }
+    footer { gap: 14px; border-top: 1px solid var(--border); padding-top: 17px; flex-wrap: wrap }
+    footer a { color: #d2d0ff }
+    code { font-family: ui-monospace, monospace; font-size: .92em }
+    @media(max-width: 1040px) { nav { gap: 12px; margin-bottom: 18px } .tabs button { padding: 7px 9px } }
+    @media(max-width: 790px) {
+      .compare { grid-template-columns: 1fr; gap: 6px }
+      .line { align-items: start }
+      .count { gap: 6px }
+      .count span,.brand span { display: none }
+      header { padding: 15px 0 }
+      nav { margin: 12px 0 18px }
+      p { font-size: 15px }
+      .tabs { gap: 2px }
+      .tabs button { font-size: 13px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.5 9h7m-7 3H10"/></svg>TockLauncher <span>/ UI Verification</span></div>
+    <a href="report.md">Verification Notes</a>
+  </header>
+  <nav aria-label="Screenshot Controls">
+    <div class="tabs" role="group" aria-label="Comparison"></div>
+    <div class="switch" role="group" aria-label="Appearance"><button data-mode="dark">Dark</button><button data-mode="light">Light</button></div>
+  </nav>
+  <main>
+    <div class="line">
+      <h1 id="heading" aria-live="polite"></h1>
+      <div class="count"><button aria-label="Previous Comparison" id="prev">←</button><span></span><button aria-label="Next Comparison" id="next">→</button></div>
+    </div>
+    <p id="description"></p>
+    <section class="compare" aria-label="Before and After">
+      <figure id="before"><div class="caption"><span class="status">Before</span><a target="_blank" rel="noopener">Full Frame ↗</a></div><div class="frame"><img alt=""></div><figcaption></figcaption></figure>
+      <figure id="after"><div class="caption"><span class="status">Updated</span><a target="_blank" rel="noopener">Full Frame ↗</a></div><div class="frame"><img alt=""></div><figcaption></figcaption></figure>
+    </section>
+  </main>
+  <footer>
+    <span>Local build <code>5ab381da</code> · Chromium with sample data · Use ← and → to switch views.</span>
+    <a href="../2027-01-01-launcher-ui-audit/index.html#proposal">Review the Two Layout Proposals</a>
+  </footer>
+  <script>
+    const records = [{"id":"race-key","mode":"dark","before":"../2027-01-01-launcher-ui-audit/captures/race-key-dark.png","after":"captures/race-key-dark.png"},{"id":"race-key","mode":"light","before":"../2027-01-01-launcher-ui-audit/captures/race-key-light.png","after":"captures/race-key-light.png"},{"id":"entry","mode":"dark","before":"../2027-01-01-launcher-ui-audit/captures/entry-dark.png","after":"captures/entry-dark.png"},{"id":"entry","mode":"light","before":"../2027-01-01-launcher-ui-audit/captures/entry-light.png","after":"captures/entry-light.png"},{"id":"home","mode":"dark","before":"../../../.agents/uiux/tocklauncher/screenshots/home-dark.png","after":"../../../.agents/uiux/tocklauncher/screenshots/home-dark.png"},{"id":"home","mode":"light","before":"../../../.agents/uiux/tocklauncher/screenshots/home-light.png","after":"captures/home-light.png"},{"id":"extension-actions","mode":"dark","before":"../../../.agents/uiux/tocklauncher/screenshots/extension-actions-dark.png","after":"captures/extension-actions-dark.png"},{"id":"extension-actions","mode":"light","before":"../../../.agents/uiux/tocklauncher/screenshots/extension-actions-light.png","after":"captures/extension-actions-light.png"},{"id":"providers","mode":"dark","before":"../../../.agents/uiux/tocklauncher/screenshots/providers-dark.png","after":"captures/providers-dark.png"},{"id":"providers","mode":"light","before":"../../../.agents/uiux/tocklauncher/screenshots/providers-light.png","after":"captures/providers-light.png"}]
+    const cases = [
+      ['focus','Extension Focus','The First Letter Reaches Search',
+        'Open Project Planner with search enabled. The focus ring shows where the first keystroke will go.',
+        'Back to Search has focus. Typing “a” leaves the search field empty.',
+        'Search Extension has focus. Typing “a” enters the field, and later updates respect a control you select.','entry'],
+      ['search','New Query','A New Search Clears the Old Result',
+        'Change “Sample” to “Atlas” and press Return before the new results arrive. These frames show the wait.',
+        'Sample Notes is still selected. A quick Return can open the wrong command.',
+        'The selection clears immediately. Once Atlas Design appears, a fresh Return opens it.','race-key'],
+      ['actions','Actions','Actions Stay With Their Result',
+        'Press ⌘K while waiting for results from a different query. The previous command should no longer be available.',
+        'The menu opens for Sample Notes. When the reply arrives, the menu loses keyboard focus.',
+        'The launcher keeps focus in search. Once the results arrive, ⌘K opens Actions for the new selection.','race-key'],
+      ['hints','Shortcut Hints','Shortcut Numbers on the Selected Row',
+        'Check the shortcut on the right of the first row. The contrast target for these small labels is 4.5 to 1.',
+        ['The selected shortcut measured 4.58 to 1 in dark mode.','The selected shortcut measured 3.08 to 1 in light mode.'],
+        ['Dark mode keeps the same 4.58 to 1 contrast. Switch to Light to see the fix.','The selected shortcut now measures 4.77 to 1. The subtitle improved from 3.68 to 5.69 to 1.'],'home'],
+      ['filter','Action Filter','A Clearer Search Hint in Actions',
+        'Open the extension’s Actions menu. Look for “Search Actions…” at the bottom of the panel.',
+        ['The hint measured 3.74 to 1 against the dark field.','The hint measured 4.61 to 1 in light mode.'],
+        ['The hint now measures 7.05 to 1. Its position and size stayed the same.','The hint now measures 4.83 to 1. Its position and size stayed the same.'],'extension-actions'],
+      ['labels','Provider Names','Warnings Use the Names in Settings',
+        'A provider is unavailable. The status line above the first result should tell you which entry to look for in Settings.',
+        'The warning reads “BrowserBookmarks: unavailable”.',
+        'The warning reads “Browser Bookmarks is unavailable.” The provider name matches Settings.','providers']
+    ]
+    const get = q => document.querySelector(q)
+    const parts = location.hash.slice(1).split('/')
+    let position = Math.max(0,cases.findIndex(v=>v[0]===parts[0]))
+    let mode = parts[1]==='light' ? 'light' : 'dark'
+    const copy = s=>Array.isArray(s)?s[mode==='light'?1:0]:s
+    function render() {
+      const [slug,tab,title,description,before,after,id] = cases[position]
+      get('#heading').textContent=title
+      get('#description').textContent=description
+      get('.count span').textContent=(position+1)+' / '+cases.length
+      const row=records.find(r=>r.id===id && r.mode===mode)
+      for(const [kind,label] of [['before',before],['after',after]]) {
+        const figure=get('#'+kind)
+        const url=(slug==='search'&&kind==='before') ? row.before.replace('race-key','race-typed') : row[kind]
+        const caption=copy(label)
+        figure.querySelector('a').href=url
+        figure.querySelector('a').setAttribute('aria-label',kind==='before'?'Open the Original Frame':'Open the Updated Frame')
+        figure.querySelector('img').alt=tab+', '+mode+' mode. '+caption
+        figure.querySelector('img').src=url
+        figure.querySelector('figcaption').textContent=caption
+      }
+      for(const button of document.querySelectorAll('.tabs button')) button.setAttribute('aria-pressed',button.dataset.view===slug)
+      for(const button of document.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed',button.dataset.mode===mode)
+      if(location.hash!=='#'+slug+'/'+mode) history.replaceState(null,'','#'+slug+'/'+mode)
+    }
+    function move(by) { position=(position+cases.length+by)%cases.length; render() }
+    for(const [i,row] of cases.entries()) {
+      const button=document.createElement('button')
+      button.textContent=row[1]
+      button.dataset.view=row[0]
+      button.addEventListener('click',()=>{ position=i; render() })
+      get('.tabs').append(button)
+    }
+    for(const button of document.querySelectorAll('[data-mode]')) button.onclick=()=>{ mode=button.dataset.mode; render() }
+    get('#prev').onclick=()=>move(-1)
+    get('#next').onclick=()=>move(1)
+    document.addEventListener('keydown',event=>{
+      if(event.altKey||event.metaKey||event.ctrlKey||event.shiftKey) return
+      if(event.key==='ArrowLeft'||event.key==='ArrowRight') {
+        event.preventDefault()
+        move(event.key==='ArrowLeft'?-1:1)
+      }
+    })
+    render()
+  </script>
+</body>
+</html>
