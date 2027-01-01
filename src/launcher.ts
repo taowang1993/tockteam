@@ -1,4 +1,5 @@
-import { isLauncherExtensionId, launcherProviderAlerts } from './launcher-extension-settings.ts'
+import { isLauncherExtensionId, launcherExtensionLabel, launcherProviderAlerts } from './launcher-extension-settings.ts'
+import { launcherFixedText } from './launcher-i18n.ts'
 import { launcherCalculatorCaptions, launcherCalculatorDisplayAnswer } from './launcher-calculator-caption.ts'
 import { createTrustedRaycastView } from './trusted-raycast-renderer.ts'
 import { createUserRaycastView } from './user-raycast-renderer.ts'
@@ -29,6 +30,7 @@ import {
   launcherSelectedResultId,
   launcherShortcutAriaLabel,
   launcherShortcutMatches,
+  type LauncherProviderState,
   type LauncherSearchSection,
   type LauncherInvokeResult,
   type LauncherSurfacePlatform,
@@ -94,7 +96,7 @@ type LauncherMessages = Readonly<{
   searchUnavailable: string
   openCommand: string
   pinned: string
-  providerState: (state: string) => string
+  providerAlert: (label: string, state: LauncherProviderState) => string
   recent: string
   refreshed: string
   results: string
@@ -135,7 +137,7 @@ const LAUNCHER_MESSAGES: Readonly<Record<'en' | 'zh', LauncherMessages>> = Objec
     openCommand: 'Open Command',
     refreshed: 'Results Refreshed. Try Again.',
     pinned: 'Pinned',
-    providerState: (state: string) => state,
+    providerAlert: (label: string, state: LauncherProviderState) => `${label} is ${state}.`,
     recent: 'Recent',
     results: 'Results',
     fallbacks: 'Use Search Text With',
@@ -173,7 +175,9 @@ const LAUNCHER_MESSAGES: Readonly<Record<'en' | 'zh', LauncherMessages>> = Objec
     openCommand: '打开命令',
     refreshed: '结果已刷新，请重试。',
     pinned: '置顶',
-    providerState: (state: string) => ({ disabled: '已禁用', unavailable: '不可用', unsupported: '不支持', ready: '就绪' } as Record<string, string>)[state] ?? state,
+    providerAlert: (label: string, state: LauncherProviderState) => state === 'unsupported'
+      ? `不支持 ${label}。`
+      : `${label}${{ disabled: '已禁用', unavailable: '不可用', ready: '已就绪' }[state]}。`,
     recent: '最近',
     results: '结果',
     fallbacks: '将搜索内容用于',
@@ -416,8 +420,8 @@ async function bootstrap(): Promise<void> {
     && currentItems[0]?.id === 'calculator:instantResult'
   const syncProviderStatuses = (): void => {
     providerStatuses.textContent = launcherProviderAlerts(surfaceSettings.providerStatuses, surfacePlatform)
-      .map(provider => `${provider.extensionId}: ${messages().providerState(provider.state)}`)
-      .join(' · ')
+      .map(provider => messages().providerAlert(launcherFixedText(launcherExtensionLabel(provider.extensionId), surfaceSettings.locale), provider.state))
+      .join(surfaceSettings.locale === 'zh-CN' ? '' : ' ')
     providerStatuses.hidden = calculatorActive() || providerStatuses.textContent.length === 0
   }
   const syncScrollBehavior = (): void => {

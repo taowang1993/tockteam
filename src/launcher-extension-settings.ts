@@ -30,6 +30,10 @@ export function isLauncherExtensionId(value: unknown): value is LauncherExtensio
   return typeof value === 'string' && Object.hasOwn(definitions, value)
 }
 
+export function launcherExtensionLabel(id: LauncherExtensionId): string {
+  return definitions[id][0]
+}
+
 export function launcherExtensionSettingOwner(key: string): LauncherExtensionId | undefined {
   const id = /^extension\[([^\]]+)\]\./u.exec(key)?.[1]
   return isLauncherExtensionId(id) ? id : undefined

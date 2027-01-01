@@ -4,18 +4,18 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import test from 'node:test'
 import { buildSync } from 'esbuild'
-import { parseLauncherSurfaceSettings, type LauncherSearchSection } from '../src/launcher-contract.ts'
+import { LAUNCHER_COMPOSITION, parseLauncherSurfaceSettings, type LauncherSearchSection, type LauncherSurfaceSettings } from '../src/launcher-contract.ts'
 import { trustedRaycastCatalog } from '../src/trusted-raycast-catalog.ts'
 
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const renderer = buildSync({ entryPoints: [fileURLToPath(new URL('../src/launcher.ts', import.meta.url))], bundle: true, format: 'iife', platform: 'browser', write: false }).outputFiles[0]!.text
 
-async function delayedSearch() {
+async function delayedSearch(alerts?: Pick<LauncherSurfaceSettings, 'locale' | 'providerStatuses'>) {
   const dom = new JSDOM(readFileSync(new URL('../src/launcher.html', import.meta.url), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })
   const document = dom.window.document as Document
   Object.defineProperty(dom.window.navigator, 'platform', { value: 'MacIntel' })
   const search = document.querySelector<HTMLInputElement>('#launcher-search')!
-  const settings = parseLauncherSurfaceSettings({ fuzziness: 0.5, history: [], historyEnabled: false, historyLimit: 10, maxSearchResultItems: 50, searchEngineId: 'fuzzysort' })
+  const settings = parseLauncherSurfaceSettings({ fuzziness: 0.5, history: [], historyEnabled: false, historyLimit: 10, maxSearchResultItems: 50, searchEngineId: 'fuzzysort', ...alerts })
   const actions: string[] = []
   const reply = Promise.withResolvers<void>()
   const drain = () => new Promise<void>(resolve => setImmediate(resolve))
@@ -49,6 +49,25 @@ async function delayedSearch() {
     return { dom, document, search, type, press, actions, reply, drain }
   } catch (error) { dom.window.close(); throw error }
 }
+
+for (const [locale, expected] of [
+  ['en-US', 'Browser Bookmarks is unavailable. Visual Studio Code is unsupported.'],
+  ['zh-CN', '浏览器书签不可用。不支持 Visual Studio Code。'],
+] as const) test(`provider alerts use the Settings labels in ${locale} and skip disabled and off-platform tools`, async () => {
+  const f = await delayedSearch({
+    locale,
+    providerStatuses: LAUNCHER_COMPOSITION.extensionIds.map(extensionId => ({
+      extensionId,
+      state: extensionId === 'BrowserBookmarks' || extensionId === 'WindowsControlPanel' ? 'unavailable'
+        : extensionId === 'VSCode' ? 'unsupported' : extensionId === 'Calculator' ? 'disabled' : 'ready',
+    })),
+  })
+  try {
+    const alert = f.document.getElementById('launcher-provider-statuses')!
+    assert.equal(alert.hidden, false)
+    assert.equal(alert.textContent, expected)
+  } finally { f.dom.window.close() }
+})
 
 for (const key of ['Enter', '1']) test(`a changed query requires a fresh press of ${key} after its results arrive`, async () => {
   const f = await delayedSearch()
