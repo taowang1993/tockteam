@@ -1549,7 +1549,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     if (runtimeMode() === 'no-view') { rendered.replaceChildren(); setFeedback('Running Command'); return }
     // Only replace this session's waiting message. Leave newer feedback and outside focus alone.
     const returningFromLinear = message.extensionId === 'linear' && linearSignInFeedback === feedbackRevision
-    const focusIssueSearch = returningFromLinear && (document.activeElement === close || rendered.contains(document.activeElement))
+    // Yield the initial Back button to search once. A later patch must respect
+    // the user's choice to return to Back or another control.
+    const focusCollectionSearch = (message.type === 'ready' && document.activeElement === close)
+      || (returningFromLinear && (document.activeElement === close || rendered.contains(document.activeElement)))
     linearSignInFeedback = undefined
     if (returningFromLinear || message.type === 'ready' && feedback.textContent === 'Starting Command') setFeedback('', 'status')
     const root = message.root as Node
@@ -1940,7 +1943,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (!draft) {
         rendered.append(search)
         if (searchFocused) { search.focus(); if (selection?.[0] != null && selection[1] != null) search.setSelectionRange(selection[0], selection[1]) }
-        else if (focusIssueSearch && canFocus(search)) search.focus()
+        else if (focusCollectionSearch && canFocus(search)) search.focus()
       }
     }
     if (detailPane) {

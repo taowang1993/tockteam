@@ -79,6 +79,43 @@ test('a Linear sign-in link stays user-controlled and disappears after the comma
   view.dispose(); dom.window.close()
 })
 
+for (const kind of ['raycast-list', 'raycast-grid']) {
+  test(`opening a searchable ${kind} accepts the first letter without stealing focus on updates`, async () => {
+    const dom = new JSDOM('<!doctype html><html><body><button>Outside</button></body></html>')
+    const document = dom.window.document as Document
+    const events: unknown[] = []
+    const bridge = {
+      onUserRaycastView: () => () => {},
+      userRaycastEvent: async (event: unknown) => { events.push(event) },
+    } as unknown as LauncherPreloadBridge
+    const view = createUserRaycastView(document, bridge, () => {}, { presentation: 'command' })
+    try {
+      document.body.append(view.element)
+      view.focus()
+      const back = document.activeElement as HTMLButtonElement
+      assert.equal(back.textContent, 'Back to Search')
+      const owner = { extensionId: 'sample', sessionId: 'first', revision: 0 }
+      const root = { type: 'root', props: { searchable: true }, children: [
+        { type: kind, props: { isLoading: true }, children: [] },
+      ] }
+      view.update({ ...owner, type: 'ready', root })
+      const input = view.element.querySelector<HTMLInputElement>('[aria-label="Search Extension"]')!
+      assert.equal(document.activeElement, input)
+      input.value = 'a'
+      input.dispatchEvent(new dom.window.InputEvent('input', { bubbles: true }))
+      await flush()
+      assert.deepEqual(events, [{ sessionId: 'first', revision: 0, eventId: 'search', kind: 'searchChanged', value: 'a' }])
+      back.focus()
+      view.update({ ...owner, type: 'patch', revision: 1, root })
+      assert.equal(document.activeElement, back)
+      const outside = document.querySelector('button')!
+      outside.focus()
+      view.update({ ...owner, type: 'ready', sessionId: 'second', root })
+      assert.equal(document.activeElement, outside)
+    } finally { view.dispose(); dom.window.close() }
+  })
+}
+
 test('Linear sign-in hands focus to issue search without taking it back from another control', async () => {
   for (const target of ['link', 'back', 'outside']) {
     const dom = new JSDOM('<!doctype html><html><body><button>Outside</button></body></html>')
