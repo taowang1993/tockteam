@@ -47,7 +47,14 @@ test('one source-review deadline cancels a hanging Git fallback and retains the 
   })
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
   const address = server.address(); assert.ok(address && typeof address !== 'string')
-  writeFileSync(gitPath, `#!${process.execPath}\nrequire('node:fs').writeFileSync(${JSON.stringify(marker)}, JSON.stringify({pid:process.pid,cwd:process.cwd(),args:process.argv.slice(2)}));setInterval(()=>{},1000)\n`, { mode: 0o700 })
+  // The reader treats the marker's existence as a complete Git invocation.
+  writeFileSync(gitPath, `#!${process.execPath}
+const fs = require('node:fs')
+const marker = ${JSON.stringify(marker)}
+fs.writeFileSync(marker + '.pending', JSON.stringify({ pid: process.pid, cwd: process.cwd(), args: process.argv.slice(2) }))
+fs.renameSync(marker + '.pending', marker)
+setInterval(() => {}, 1000)
+`, { mode: 0o700 })
   const registry = new UserRaycastRegistry(join(root, 'registry'), { baseUrl: `http://127.0.0.1:${address.port}`, gitPath })
   const previous = await registry.prepare('deadline-fixture', 'generate')
   limited = true
