@@ -1,8 +1,20 @@
 # TockLauncher Release Verification
 
+## Linear Reminder Verification on January 1 at `1ec48a9e`
+
+**Mark All as Read passed on the signed Mac build.** Linear confirmed both reminders as read and the menu showed **No Unread Notifications**. The [verification record](linear-reminder-result.json) covers the existing pair, the two updates and sign-out. This check found no product defects. Release approval remains on hold.
+
+Linear recorded both reminders about 45 seconds after the first delivery check. That explains why the earlier time limit rejected the pair. The owner reviewed the two issue numbers and creation times and approved those exact reminders. The test created no new reminders.
+
+The launcher asked **Mark 2 loaded notifications as read?** The test checked the complete inbox and matched the remaining reminders to the approved pair before each update. It verified each changed item separately. The unread count went from two to one to zero.
+
+After **Sign Out**, the menu returned to **Sign In to Linear**. Linear accepted the refresh token revocation and returned HTTP 401 for access token revocation. The same account read that succeeded before sign-out then returned HTTP 401, confirming that access had ended. The test processes stopped and the temporary app, profile and build were removed.
+
+The test helper passed 121 offline reminder checks and 12 approval checks. Missing, expired or mismatched approval prevented changes. The launcher code stayed unchanged.
+
 ## Installation Checks and Linear Reminders at `5af17fc0`
 
-**All 27 installation checks and all six CI jobs passed. The live Mark All as Read action remains unverified.** The release is on hold. The installation and reminder checks identified no confirmed product defects. The [verification record](sign-out-checks.json) separates installed results, the incomplete live check and offline tests.
+**All 27 installation checks and all six CI jobs passed. This run stopped before Mark All as Read.** The release is on hold. The installation and reminder checks identified no confirmed product defects. The [verification record](sign-out-checks.json) separates installed results, the incomplete live check and offline tests.
 
 [CI #97](https://github.com/taowang1993/tockteam/actions/runs/52976531972) and [installation run #35](https://github.com/taowang1993/tockteam/actions/runs/52976557672) tested version `0.1.14` at `5af17fc0`. The three downloaded reports account for 12 macOS, 7 Windows and 8 Linux checks. Linux recovered the prior Debian package and settings from [the previous run](https://github.com/taowang1993/tockteam/actions/runs/52939658662) after a deliberate failure. Windows used a portable archive. Control Panel was unavailable and the test stopped before requesting elevation. The Mac build used an ad hoc signature for internal testing.
 
@@ -36,9 +48,9 @@ The test helper rejected a simulated reminder whose scheduled time remained visi
 
 A separate overnight rehearsal used sample data and the two recorded scheduling times. All 20 scenarios passed. Four valid pairs reached the simulated read action, and 16 unsafe cases stopped before any update. In seven rejection cases the helper reported only a category for the mismatch. All eight requests validated against the [pinned Linear schema](https://github.com/linear/linear/blob/aacef3137086c3c57fd854227919e997e58f62dc/packages/sdk/src/schema.graphql). This rehearsal used no live credentials and sent no requests to an account.
 
-### Remaining Verification
+### Follow-Up Verification
 
-A future authorized check can reuse the two existing reminders if they are still the only unread items and the test can verify their issue identities and delivery times. It must confirm the read status of each and check access after sign-out. Release approval remains separate. The compatibility claim stays limited to the reviewed Mac commands.
+The [January 1 check](linear-reminder-result.json) verified the two original reminders, both updates and loss of access after sign-out. Release approval remains separate. The compatibility claim stays limited to the reviewed Mac commands.
 
 ## Live Linear Checks at `bd77fd46` and Offline Fix at `978245db`
 

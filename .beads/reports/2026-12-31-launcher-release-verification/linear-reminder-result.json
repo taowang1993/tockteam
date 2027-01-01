@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-01",
+  "source": "1ec48a9e5bb9c70a0f4ca0c788c8dcbc83c9898b",
+  "platform": "Signed macOS Desktop test installation",
+  "command": "Unread Notifications",
+  "action": "Mark All as Read",
+  "result": "passed",
+  "releaseApproved": false,
+  "verifiedPackageFiles": 150,
+  "review": {
+    "previousStop": "A reminder was created after the first delivery check. The time limit stopped the earlier attempt before confirmation.",
+    "ownerConfirmedIssueNumbersAndCreationTimes": true,
+    "existingTestIssuesOnly": true,
+    "checkedBeforeEachUpdate": true,
+    "inAppConfirmation": "Mark 2 loaded notifications as read?",
+    "inAppConfirmationAccepted": true
+  },
+  "inbox": {
+    "completeUnreadCounts": [
+      2,
+      2,
+      2,
+      1,
+      1,
+      0
+    ],
+    "remindersCreated": 0,
+    "updateHTTP": [
+      200,
+      200
+    ],
+    "confirmedReadIndividually": 2,
+    "finalMenu": "No Unread Notifications"
+  },
+  "signOut": {
+    "accountReadBeforeHTTP": 200,
+    "refreshRevocationHTTP": 200,
+    "accessRevocationHTTP": 401,
+    "accountReadAfterHTTP": 401,
+    "accessDeniedAfterSignOut": true
+  },
+  "offlineTestsPassed": {
+    "reminderChecks": 121,
+    "approvalChecks": 12
+  },
+  "cleanup": {
+    "appAndProfileRemoved": true,
+    "buildRemoved": true,
+    "remainingTestProcesses": 0
+  },
+  "privateEvidenceSHA256": {
+    "progress": "4ca3ae352b0bf74be8994c63087e51af75bb1985ce46d83171ce2848bdb3c458",
+    "nativeMenuLog": "d51498a51bd7937aa2dcbf65fe0a69b77a4f6f485bf2586a7c32f915a921deb0",
+    "nativeScreens": {
+      "native-001.png": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb",
+      "native-002.png": "2e357316479a92ff7e0f18d1d28bf4113074da6bd360143c6f0e905013513e7d",
+      "prompt-1.png": "04c551698aca272e8f14eb0a78b58109b745ed8134c66d2d033d9021e11909d2",
+      "native-003.png": "912d5756558b710b6068fba0a39c83577658cbd1096241a5344ef0874bbc16f1",
+      "native-004.png": "e7f023112cd32b29e9adef9cde648065853d33bbfd8791b858959fc7cb15b7bb"
+    },
+    "desktopCaptureRecord": "a279cd6e0fd25049f3fe0c453d35c5920df2070f81edb1aaaf669d4e1555c195",
+    "offlineReminderLog": "804e17e345b7762e6f408c59a5582169d78014bb3f984738827844ea790fe425",
+    "offlineApprovalLog": "21e744d2a764dea42f54bc4911348ae99a5b660a61c06fc3656997545c8747ce"
+  }
+}
