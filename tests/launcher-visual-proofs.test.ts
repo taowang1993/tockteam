@@ -66,3 +66,35 @@ test('installed scenes accept only a complete ordered screenshot set from the se
   }
   assert.throws(() => verifyBundledImages('kaomoji', names))
 })
+
+test('Settings uses a guarded, owned Electron endpoint and checks its receipt before using it', async () => {
+  const file = 'launcher-extension-settings-proof.mts'
+  const driver = source(file)
+  assert.doesNotMatch(driver, /node:child_process|process\.kill|playwright-cli|remote-debugging-port|app\.setPath|failure\.png/)
+  assert.match(driver, /pi\.extended-display\.electron/)
+  assert.match(driver, /registerWorkbenchLauncherIpcHandlers/)
+  assert.match(driver, /publishTrustedRaycastProofExclusive/)
+  const { assertSettingsOwner } = await import(new URL(file, scripts).href)
+  const expected = { id: 'sample', pid: 63, displayId: 8, port: 43991, birth: 'mock-birth' }
+  const observed = {
+    id: expected.id, pid: expected.pid, ready: true, port: expected.port, display: { id: 8 },
+    events: [{ visible: true, focused: false, displayId: 8 }],
+    processSnapshot: { version: 1, rootPid: 63, rootBirth: 'mock-birth', processes: [{ pid: 63, group: 63, birth: 'mock-birth' }] },
+  }
+  assert.equal(assertSettingsOwner(expected, observed), 'http://127.0.0.1:43991')
+  for (const change of [
+    { id: 'another' }, { pid: 24 }, { ready: false }, { error: 'stopped' }, { port: 43992 },
+    { display: { id: 11 } }, { events: [{ visible: true, focused: true, displayId: 8 }] },
+    { events: [{ visible: true, focused: false, displayId: 11 }] },
+    { processSnapshot: { ...observed.processSnapshot, rootBirth: 'replacement' } },
+    { processSnapshot: { ...observed.processSnapshot, processes: [] } },
+  ]) assert.throws(() => assertSettingsOwner(expected, { ...observed, ...change }))
+})
+
+test('every retired launcher proof delegates teardown to an owner', () => {
+  for (const file of [
+    'launcher-extension-settings-proof.mts', 'trusted-raycast-first-use-browser-proof.mts',
+    'trusted-raycast-preference-keyboard-proof.mts', 'trusted-raycast-kaomoji-electron-proof.mts',
+    'trusted-raycast-can-i-use-electron-proof.mts', 'user-raycast-main-display-proof.mjs',
+  ]) assert.doesNotMatch(source(file), /process\.kill\s*\(|\.kill\(\s*['"]SIG/u, file)
+})

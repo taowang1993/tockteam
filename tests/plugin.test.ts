@@ -115,7 +115,8 @@ test('skins publishes its Desktop service before asynchronous preference loading
 })
 
 test('Launcher Settings proof measures both palettes of every named skin', () => {
-  const proof = readFileSync(new URL('../scripts/launcher-extension-settings-proof.mts', import.meta.url), 'utf8')
+  const proof = ['launcher-extension-settings-proof.mts', 'raycast-extension-settings-proof-scene.mjs']
+    .map(name => readFileSync(new URL(`../scripts/${name}`, import.meta.url), 'utf8')).join('\n')
   assert.doesNotMatch(proof, /theme\.colorScheme|theme\.tokens/)
   assert.match(proof, /window\.proof\.theme\(theme\.mode, theme\.skin\)/)
   assert.match(proof, /skin\.palettes\[mode\]/)
