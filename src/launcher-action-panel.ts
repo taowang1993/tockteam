@@ -99,6 +99,12 @@ export function openResultActions(
   search.addEventListener('input', event => { if (!composing && !(event as InputEvent).isComposing) filter() })
   panel.addEventListener('keydown', event => {
     if (composing || event.isComposing || event.keyCode === 229) { event.stopPropagation(); return }
+    // Editing the filter must not dispatch a result action with the same shortcut.
+    if (event.target === search && !event.altKey && event.metaKey !== event.ctrlKey) {
+      const primary = document.defaultView?.navigator.platform.startsWith('Mac') ? event.metaKey : event.ctrlKey
+      const edits = event.shiftKey ? ['v', 'z'] : ['a', 'c', 'v', 'x', 'y', 'z', 'delete', 'backspace']
+      if (primary && edits.includes(event.key.toLowerCase())) { event.stopPropagation(); return }
+    }
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.getModifierState('AltGraph')) return
     if (event.shiftKey && event.key !== 'Tab') return
     const key = event.key
