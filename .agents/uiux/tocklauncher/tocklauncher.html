@@ -79,6 +79,7 @@ h3 .num{font:12px/1.2 ui-monospace,monospace;color:var(--muted);letter-spacing:0
 .native .frame img{inset:6%;width:88%;height:88%;max-width:calc(var(--original) / 2);max-height:calc(var(--original) / var(--ratio) / 2);margin:auto;object-fit:contain}
 .source{color:var(--muted);font-size:12px;font-weight:450;letter-spacing:0;margin-left:auto;text-align:right}
 .note{color:var(--muted);margin:-9px 0 20px;font-size:13px}
+.context{color:var(--muted);margin:20px 0 -10px;font-size:13px}
 .grid[data-layout="pair"] .native .photos{grid-template-columns:minmax(0,720px)}
 @media(min-width:936px){
   aside{gap:14px}
@@ -195,7 +196,13 @@ const sections = [['all','All States'], ['added','Added States'], ['changes','Ch
 function matchesGroup(state, key) {
   if (key === 'all') return true
   if (key === 'added') return !state.before.light
-  if (key === 'changes') return state.changed
+  if (key === 'changes') {
+    const earlier = layout === 'diff' && period.value === 'earlier'
+    const before = earlier ? state.original : state.before
+    const after = earlier ? state.before : state.now
+    const modes = layout === 'pair' ? ['dark','light'] : [theme.value]
+    return modes.some(mode => before[mode] && before[mode] !== after[mode])
+  }
   if (key === 'mac-menus') return state.native
   return groupKey(state.group) === key
 }
@@ -292,6 +299,9 @@ function render(keepPosition = false) {
     (words.every(word => [state.group, state.title, state.id, state.native && 'Mac Menus', state.preview && 'Permission Message Preview'].filter(Boolean).join(' ').toLowerCase().includes(word)) ||
       state.labels.some(text => text.toLowerCase().includes(phrase))))
   for (const link of document.querySelectorAll('nav a')) {
+    if (link.dataset.key === 'changes') {
+      link.querySelector('.n').textContent = states.filter(s => matchesGroup(s,'changes')).length
+    }
     if (link.dataset.key === key) link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')
   }
@@ -302,6 +312,12 @@ function render(keepPosition = false) {
   $('#count').textContent = found.length + (found.length === 1 ? ' State' : ' States')
   $('#empty').hidden = found.length > 0
   $('#sections').replaceChildren()
+  if (key === 'changes') {
+    const note = layout === 'diff' && period.value === 'earlier' ? 'Only changes through Dec 18, 2026 in the selected appearance are shown.' :
+      layout === 'pair' ? 'These states changed in at least one appearance since Dec 18, 2026.' :
+      'Only changes in ' + (theme.value === 'dark' ? 'Dark' : 'Light') + ' are shown. Choose Light & Dark to see changes in either appearance since Dec 18, 2026.'
+    $('#sections').append(node('p','context',note))
+  }
   slides = []
   for (const group of groups) {
     const members = found.filter(state => state.group === group)
@@ -322,7 +338,7 @@ function render(keepPosition = false) {
 }
 function navigate() {
   key = sections.some(([name]) => location.hash === '#' + name) ? location.hash.slice(1) : 'all'
-  const members = states.filter(state => matchesGroup(state, key))
+  const members = key === 'changes' ? states.filter(state => state.before.light) : states.filter(state => matchesGroup(state, key))
   $('[data-view="diff"]').disabled = !members.some(state => state.before.light)
   $('[data-view="pair"]').disabled = !members.some(state => !state.native)
   if ($('[data-view="' + layout + '"]').disabled) layout = 'grid'

@@ -23,7 +23,7 @@ type State = {
 const states: State[] = JSON.parse(page.match(/^const states = (.+)$/mu)![1]!)
 const source = new URL('../scripts/launcher-gallery/', import.meta.url)
 const catalog: { id: string, light?: string[], dark?: string[] }[] = JSON.parse(readFileSync(new URL('catalog.json', source), 'utf8'))
-const menus: { id: string, sha256: string }[] = JSON.parse(readFileSync(new URL('native.json', source), 'utf8'))
+const menus: { id: string, sha256: string, source: string, report: string }[] = JSON.parse(readFileSync(new URL('native.json', source), 'utf8'))
 
 test('the gallery shows the filtered root Actions menu in both appearances', () => {
   const filtered = states.find(state => state.id === 'search-actions-filtered')
@@ -103,4 +103,23 @@ test('the distributed page matches the reusable offline template', () => {
     .replace(/data:image\/svg\+xml;base64,[^"]+/u, 'data:image/svg+xml;base64,APP_ICON')
     .replace(/const updated = '\d{4}-\d\d-\d\d'/u, "const updated = 'REVIEW_DATE'")
   assert.ok(published === template, 'Regenerate the gallery after editing the template')
+})
+
+test('each Mac crop matches the dated capture record and uses only sample data', () => {
+  for (const { id, source, report, sha256 } of menus) {
+    const folder = new URL('../.beads/reports/' + report + '/', import.meta.url)
+    const record = (name: string) => JSON.parse(readFileSync(new URL(name, folder), 'utf8'))
+    const state = states.find(s => s.id === id)
+    assert.equal(state?.captured, report.slice(0, 10))
+    assert.equal(state?.now.native, 'screenshots/mac/' + id + '.png')
+    if (report.endsWith('release-verification')) {
+      const linear = record('installed-linear-samples.json')
+      assert.equal(linear.liveAccountUsed, false)
+      assert.equal(linear.screenshots.imageSha256[source], sha256)
+    } else if (report.endsWith('menu-actions')) {
+      assert.equal(record('result.json').images[source.slice(0,-4)].sha256, sha256)
+    } else {
+      assert.equal(record('manifest.json').sha256[source], sha256)
+    }
+  }
 })

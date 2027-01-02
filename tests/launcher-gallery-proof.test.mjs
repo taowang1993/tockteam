@@ -17,7 +17,7 @@ const verify = (light = {}, dark = {}, overrides = {}, ended = exit) =>
 
 test('a render needs the exact approved state in both appearances', () => {
   verify()
-  for (const delta of [{ mode: 'light', file: 'home-light.png', ...capture('light') }, { text: ' ' },
+  for (const delta of [capture('light'), { text: ' ' },
     { id: 'other' }, { file: '../home-dark.png' }, { title: 'Something Else' }, { error: 'Partial' },
     { preview: true }, { observed: { scheme: 'light', broken: 0, skin: null } },
     { windowState: { ...capture('dark').windowState, route: '/wrong.html' } }]) {
@@ -62,6 +62,13 @@ test('a conflicting image or concurrent edit keeps the original page and assets 
   assert.deepEqual(await readdir(join(dest,'screenshots/current')), [second.split('/').pop()])
   await assert.rejects(publish(result, digest('other'), dest), /changed/i)
   result.files.delete(second)
+  const replaced = 'screenshots/current/replaced-light-' + digest('expected').slice(0,16) + '.png'
+  result.files.set(replaced, digest('expected'))
+  await writeFile(join(output, replaced), 'different')
+  await assert.rejects(publish(result, digest('old'), dest), /changed after review/i)
+  assert.equal(await readFile(previous, 'utf8'), 'old')
+  assert.deepEqual(await readdir(join(dest,'screenshots/current')), [second.split('/').pop()])
+  result.files.delete(replaced)
   await publish(result, digest('old'), dest)
   assert.equal(await readFile(previous, 'utf8'), 'new')
   assert.equal(await readFile(join(dest,file), 'utf8'), 'asset')
