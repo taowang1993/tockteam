@@ -164,10 +164,20 @@ test('the approved collection choices scene flows through its child, Manager, an
       assert.ok(check(), `${label}; recent messages: ${JSON.stringify(f.messages.slice(-3))}`)
     }
     const row = (id: string) => media.querySelector<HTMLElement>(`[data-item-id="${id}"]`)
-    const act = async (title: string) => {
+    const act = async (title: string, itemId?: string) => {
+      if (itemId) {
+        await waitDOM(() => row(itemId) !== null, itemId + ' must be ready')
+        const target = row(itemId)!
+        if (target.getAttribute('aria-selected') !== 'true') target.click()
+        await waitDOM(() => row(itemId)?.getAttribute('aria-selected') === 'true', itemId + ' must be selected')
+      }
+      const selector = itemId
+        ? '[data-slot="action-footer"] button[data-slot="item-primary"][data-user-raycast-action]'
+        : '[aria-label="Extension Actions"] button[data-user-raycast-action]'
       let control: HTMLButtonElement | undefined
       await waitDOM(() => {
-        control = [...document.querySelectorAll<HTMLButtonElement>('button[data-user-raycast-action]')].find(button => button.getAttribute('aria-label') === title && !button.disabled)
+        control = [...document.querySelectorAll<HTMLButtonElement>(selector)].find(button =>
+          button.getAttribute('aria-label') === title && !button.disabled && !button.closest('[hidden], [inert], [aria-hidden="true"]'))
         return control !== undefined
       }, title + ' must be available')
       const after = f.messages.length, eventId = control!.dataset.userRaycastAction
@@ -194,8 +204,7 @@ test('the approved collection choices scene flows through its child, Manager, an
       return Number(match[1])
     }
 
-    await waitDOM(() => row('default-screen') !== null, 'The approved root view must be ready')
-    await act('Open Default List Choices')
+    await act('Open Default List Choices', 'default-screen')
     await waitDOM(() => document.body.textContent?.includes('Selection Acknowledged: europe') === true, 'Default Europe initialization callback must acknowledge')
     assert.equal(callbackCount(), 1, 'The renderer-visible count records the actual initialization callback')
     await choose('Asia')
@@ -209,13 +218,13 @@ test('the approved collection choices scene flows through its child, Manager, an
     assert.equal(accessoryLeaves()?.[1]?.querySelector('time')?.dateTime, '2026-10-18T12:00:00.000Z')
     assert.equal(accessoryLeaves()?.[2]?.textContent, 'Ready')
     assert.equal(accessoryLeaves()?.[3]?.title, 'Built-In Star Icon')
-    await act('Show Accessory Detail')
+    await act('Show Accessory Detail', 'accessory-sample')
     await waitDOM(() => document.querySelector('[aria-label="Selected Item Detail"]')?.textContent?.includes('Accessory Sample') === true, 'The same selected accessory row must show its detail')
     assert.equal(accessoryLeaves()?.length, 4)
     await act('Back to Collections')
     await waitDOM(() => document.body.textContent?.includes('Controlled List Choices') === true, 'Back must return to the mounted parent collection')
 
-    await act('Open Controlled List Choices')
+    await act('Open Controlled List Choices', 'controlled-screen')
     await waitDOM(() => document.body.textContent?.includes('Selected: asia') === true && document.body.textContent?.includes('No Selection or Search Callbacks Yet') === true, 'Controlled selection must start at Asia without a callback')
     const controlledTrigger = document.querySelector<HTMLButtonElement>('button[aria-haspopup="listbox"]')!
     controlledTrigger.click()
@@ -233,7 +242,7 @@ test('the approved collection choices scene flows through its child, Manager, an
     await act('Back to Collections')
     await waitDOM(() => document.body.textContent?.includes('Grid Choices') === true, 'Grid screen must remain reachable from the parent')
 
-    await act('Open Grid Choices')
+    await act('Open Grid Choices', 'grid-screen')
     await waitDOM(() => document.querySelector('button[aria-haspopup="listbox"]')?.textContent?.includes('North America') === true, 'Grid dropdown must expose its default choice')
     assert.equal(document.querySelectorAll('[title="Built-In Star · Literal Tooltip"]').length, 3)
     assert.deepEqual(collectionChoicesGridAccessories(document).map((entry: { id: string; imageHidden: string | null }) => [entry.id, entry.imageHidden]), [
@@ -249,7 +258,7 @@ test('the approved collection choices scene flows through its child, Manager, an
     await f.wait(() => f.manager.childPid === undefined)
     await f.manager.start(f.owner)
     await f.wait(() => f.latest().sessionId !== retiredSession && ['ready', 'patch'].includes(f.latest().type))
-    await act('Open Default List Choices')
+    await act('Open Default List Choices', 'default-screen')
     await waitDOM(() => document.body.textContent?.includes('Selection Acknowledged: asia') === true, 'The stored Asia selection must be restored through the new child')
     assert.equal(callbackCount(), 1, 'The renderer-visible counter measures whether restored selection notified onChange')
     assert.deepEqual(f.effects, [])
