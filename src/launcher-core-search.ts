@@ -205,7 +205,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
   let latestSearchToken: object | undefined
   let activeRescan: Readonly<{ controller: AbortController; token: object }> | undefined
   let initialSearchRescan: Promise<LauncherCoreStatus> | undefined
-  let rescanStatus: LauncherCoreStatus['rescanStatus'] = 'idle'
+  let settledRescanStatus: 'idle' | 'error' = 'idle'
   const excluded = new Set<string>(options.initialExcludedItemIds ?? [])
   const favorites = new Set<string>()
   const aliasMap = (value: readonly LauncherCommandAlias[]): ReadonlyMap<string, string> => {
@@ -251,7 +251,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
   const status = (): LauncherCoreStatus => Object.freeze({
     indexedItemCount: indexedItems.length,
     ...(lastError === undefined ? null : { lastError }),
-    rescanStatus,
+    rescanStatus: activeRescan && !activeRescan.controller.signal.aborted ? 'scanning' : settledRescanStatus,
   })
 
   const isInstalledCommandVisible = (item: LauncherInternalResultItem): boolean => {
@@ -285,7 +285,6 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     else parentSignal?.addEventListener('abort', abortFromParent, { once: true })
     const token = Object.freeze({})
     activeRescan = Object.freeze({ controller, token })
-    rescanStatus = 'scanning'
     try {
       if (controller.signal.aborted) throw controller.signal.reason
       const loaded = await options.loadIndexedItems(controller.signal, preserveSignal)
@@ -299,7 +298,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
       indexLoaded = true
       hasValidatedIndex = true
       lastError = indexedError
-      rescanStatus = indexedError === undefined ? 'idle' : 'error'
+      settledRescanStatus = indexedError === undefined ? 'idle' : 'error'
     } catch (error) {
       if (activeRescan?.token !== token || controller.signal.aborted) return status()
       indexLoaded = true
@@ -310,7 +309,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
         indexGeneration += 1
       }
       lastError = errorMessage(error)
-      rescanStatus = 'error'
+      settledRescanStatus = 'error'
       await options.appendLog?.('ERROR', lastError)
     } finally {
       parentSignal?.removeEventListener('abort', abortFromParent)
@@ -407,7 +406,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
           instantBefore = instant.before
           instantAfter = instant.after
           if (instant.lastError !== undefined) lastError = instant.lastError
-          else if (rescanStatus !== 'error') lastError = undefined
+          else if (settledRescanStatus !== 'error') lastError = undefined
         }
       } catch (error) {
         if (indexGeneration !== searchGeneration) throw new Error('TockLauncher search was superseded')

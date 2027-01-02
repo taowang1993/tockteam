@@ -604,8 +604,36 @@ test('core parent cancellation fences a delayed rescan commit', async () => {
   while (release === undefined) await new Promise<void>(resolve => setImmediate(resolve))
   controller.abort(new Error('owner cleared'))
   release([item('new', 'New')])
-  await pending
-  assert.deepEqual((await core.search('', { ...options, maxSearchResultItems: 50 })).after.map(value => value.id), ['old'])
+  assert.equal((await pending).rescanStatus, 'idle')
+  const result = await core.search('', { ...options, maxSearchResultItems: 50 })
+  assert.equal(result.status.rescanStatus, 'idle')
+  assert.deepEqual(result.after.map(value => value.id), ['old'])
+})
+
+test('only a live scan masks the previous index error when rescans overlap', async () => {
+  const first = Promise.withResolvers<readonly LauncherInternalResultItem[]>()
+  const second = Promise.withResolvers<readonly LauncherInternalResultItem[]>()
+  let scans = 0
+  const core = createLauncherCoreSearch({
+    getIndexedError: () => 'Index unavailable',
+    loadIndexedItems: async () => {
+      scans += 1
+      if (scans === 1) return []
+      return await (scans === 2 ? first : second).promise
+    },
+  })
+  const initial = await core.rescan()
+  assert.equal(initial.rescanStatus, 'error')
+  const older = core.rescan()
+  const controller = new AbortController()
+  const latest = core.rescan(controller.signal)
+  first.resolve([])
+  assert.equal((await older).rescanStatus, 'scanning')
+  controller.abort()
+  second.reject(controller.signal.reason)
+  assert.deepEqual(await latest, initial)
+  assert.deepEqual((await core.search('', options)).status, initial)
+  await core.close()
 })
 
 test('core search rejects slow instant results from a superseded index generation', async () => {
