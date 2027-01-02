@@ -15,14 +15,15 @@ test('the production launcher CSS includes the action panel positioning, size an
   assert.ok(files.has(resolve('src/user-raycast-action-panel.ts')), 'The production CSS scan must include the new renderer module')
   assert.match(css, /max-height:min\(32rem,70vh\)/)
   assert.match(css, /max-width:calc\(100vw - 2rem\)/)
-  assert.match(css, /\.bottom-full\{bottom:100%\}/)
+  assert.ok(files.has(resolve('src/launcher-action-panel.ts')))
+  assert.match(css, /\.launcher-actions-panel\{[^}]*bottom:calc\(100% \+ \.625rem\)/)
   assert.match(css, /\.overflow-y-auto\{overflow-y:auto\}/)
 })
 
 test('closed panels stay visually hidden when the production flex utility is loaded', async t => {
   const css = await buildTailwindCss(resolve('.'), [{ base: resolve('.'), negated: false, pattern: 'src/user-raycast-action-panel.ts' }])
   const f = await actionPanelFixture(t, detail(action('run', 'Run Action')))
-  const style = f.document.createElement('style'); style.textContent = css.match(/\.flex\{[^}]+\}/)?.[0] ?? ''; f.document.head.append(style)
+  const style = f.document.createElement('style'); style.textContent = css.match(/\.launcher-command-menu\.launcher-actions-panel\{[^}]+\}/)?.[0] ?? ''; f.document.head.append(style)
   assert.ok(style.textContent, 'Use the emitted production display rule')
   const dialog = f.document.querySelector<HTMLElement>('[data-slot="action-panel"]')!
   assert.equal(f.dom.window.getComputedStyle(dialog).display, 'none')

@@ -740,6 +740,20 @@
     &:focus { outline: none; border-bottom-color: var(--dsw-alias-brand-text, Highlight); }
   }
 
+  &[data-slot='action-panel'] [role='option'] {
+    display: flex;
+    overflow-wrap: anywhere;
+    & > kbd { flex: none; margin-left: auto; }
+    &[aria-haspopup='listbox']::after {
+      content: '›';
+      margin-left: auto;
+      color: var(--dsw-alias-label-secondary, CanvasText);
+    }
+    & > kbd + kbd, &[aria-haspopup='listbox']:has(kbd)::after { margin-left: 0; }
+  }
+
+  &:has([data-date-action-picker]) { overflow-y: auto; }
+
   & [role='option'][aria-selected='true'] {
     background: color-mix(in srgb, var(--dsw-alias-brand-primary, CanvasText) 7%, var(--dsw-alias-interactive-bg-active, transparent));
   }

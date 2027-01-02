@@ -10,6 +10,8 @@ test('Cmd+K opens current actions with fuzzy title search, sections and all acti
   assert.ok(f.query(), 'The action panel has its own editable search field')
   assert.equal(f.document.activeElement, f.query())
   assert.equal(f.rows().length, 21)
+  assert.ok(f.query().compareDocumentPosition(f.rows()[0]!) & f.dom.window.Node.DOCUMENT_POSITION_FOLLOWING,
+    'The extension filter must appear above the first action')
   assert.equal(f.document.querySelector('[data-slot="action-panel"] h3')?.textContent, 'Files')
   f.search('od19')
   assert.equal(f.rows().length, 1)

@@ -1,4 +1,5 @@
 import fuzzysort from 'fuzzysort'
+import { createActionPanelShell, highlightAction } from './launcher-action-panel.ts'
 import type { UserRaycastFieldNode as Node } from './launcher-user-raycast-fields.ts'
 
 type Scope = Readonly<{ node: Node; formId?: string }>
@@ -54,26 +55,22 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   decorate?: (control: HTMLButtonElement, node: Node) => void
   submenu?: (request: SubmenuRequest, current: () => boolean) => Promise<void>
 }>) {
-  const element = document.createElement('div'), trigger = document.createElement('button'), panel = document.createElement('section')
+  const element = document.createElement('div'), trigger = document.createElement('button')
   const header = document.createElement('div'), back = document.createElement('button'), title = document.createElement('h2')
-  const results = document.createElement('div'), empty = document.createElement('p'), search = document.createElement('input')
   const id = `extension-actions-${++sequence}`
   element.className = 'relative mt-auto flex shrink-0 justify-end'
   trigger.type = 'button'; trigger.textContent = 'Actions'; trigger.setAttribute('aria-label', 'Actions'); trigger.setAttribute('aria-haspopup', 'dialog'); trigger.setAttribute('aria-expanded', 'false'); trigger.setAttribute('aria-controls', id)
   trigger.setAttribute('aria-keyshortcuts', /^win/i.test(document.defaultView?.navigator.platform ?? '') ? 'Control+K' : 'Meta+K')
   trigger.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
   const hint = document.createElement('kbd'); hint.textContent = /^win/i.test(document.defaultView?.navigator.platform ?? '') ? 'Ctrl K' : '⌘ K'; hint.setAttribute('aria-hidden', 'true'); hint.className = 'ml-2 text-xs text-muted-foreground'; trigger.append(hint)
-  panel.id = id; setHidden(panel, true); panel.dataset.slot = 'action-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Extension Actions')
-  panel.className = 'absolute bottom-full right-0 z-20 mb-2 flex max-h-[min(32rem,70vh)] w-80 max-w-[calc(100vw-2rem)] min-w-0 flex-col overflow-auto rounded-lg border border-border bg-overlay text-foreground shadow-lg'
+  const { panel, results, empty, search } = createActionPanelShell(document, id, 'Extension Actions')
+  setHidden(panel, true); panel.dataset.slot = 'action-panel'
+  results.setAttribute('aria-label', 'Available Actions')
   header.className = 'flex min-w-0 items-center gap-2 px-3 pb-1 pt-3'
   back.type = 'button'; back.textContent = 'Back'; back.setAttribute('aria-label', 'Back'); back.className = 'shrink-0 rounded border border-border px-2 py-1 text-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground'; setHidden(back, true)
   title.textContent = 'Actions'; title.className = 'm-0 min-w-0 flex-1 text-xs font-medium text-muted-foreground'
   header.append(back, title)
-  results.id = id+'-results'; results.setAttribute('role', 'listbox'); results.setAttribute('aria-label', 'Available Actions'); results.className = 'min-h-0 overflow-y-auto p-2'
-  empty.textContent = 'No Results'; empty.hidden = true; empty.setAttribute('role', 'status'); empty.className = 'm-0 px-3 py-2 text-center text-sm text-muted-foreground'
-  search.type = 'text'; search.maxLength = 16384; search.placeholder = 'Search Actions…'; search.setAttribute('aria-label', 'Search Actions'); search.setAttribute('role', 'combobox'); search.setAttribute('aria-autocomplete', 'list'); search.setAttribute('aria-controls', results.id); search.setAttribute('aria-expanded', 'true')
-  search.className = 'mx-2 mb-2 min-w-0 shrink-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--dsw-alias-brand-text,CanvasText)]'
-  panel.append(header, results, empty, search); element.append(trigger, panel); setHidden(element, true)
+  panel.prepend(header); element.append(trigger, panel); setHidden(element, true)
 
   let source: Entry[] = [], scopes: readonly Scope[] = [], context = '', generation = 0, routeGeneration = 0
   let opened = false, blocked = false, disposed = false, composing = false
@@ -96,18 +93,8 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
     catch { return Promise.resolve() }
   }
   const select = (key: string): void => {
-    const frame = currentFrame()
-    frame.selected = key
-    for (const control of controls) {
-      const selected = control.dataset.userRaycastEntry === key
-      control.setAttribute('aria-selected', String(selected))
-      control.style.backgroundColor = selected ? 'color-mix(in srgb, var(--dsw-alias-brand-primary, CanvasText) 7%, var(--dsw-alias-interactive-bg-active, transparent))' : ''
-      if (selected) {
-        search.setAttribute('aria-activedescendant', control.id)
-        if (document.activeElement === search) control.scrollIntoView?.({ block: 'nearest' })
-      }
-    }
-    if (!key) search.removeAttribute('aria-activedescendant')
+    currentFrame().selected = key
+    highlightAction(search, controls, controls.find(control => control.dataset.userRaycastEntry === key))
   }
   const close = (restore = true): void => {
     if (!opened) { clearSearchTimer(); routeGeneration++; generation++; return }
@@ -181,7 +168,6 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
           control = options.create(entry.node, current, entry.formId)
         } else {
           control = document.createElement('button'); control.type = 'button'; control.textContent = String(entry.node.props.title ?? 'Submenu')
-          control.className = 'w-full rounded-md border border-border bg-surface px-3 py-2 text-left text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
           control.setAttribute('aria-haspopup', 'listbox'); control.setAttribute('aria-expanded', 'false')
           control.dataset.userRaycastSubmenu = submenuId(entry.node)!
           control.addEventListener('click', () => { if (current() && !blocked) void openSubmenu(entry) })
@@ -190,7 +176,7 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
         const label = String(entry.node.props.title ?? (entry.kind === 'submenu' ? 'Submenu' : 'Run Action'))
         control.id = id+'-entry-'+controls.length; control.dataset.userRaycastEntry = entry.key
         control.setAttribute('role', 'option'); control.setAttribute('aria-label', label); control.tabIndex = -1
-        control.classList.add('w-full', 'justify-start', 'border-0', 'text-left', 'break-words')
+        control.className = 'launcher-command-menu-item disabled:opacity-50'
         control.disabled ||= blocked
         // Return activates a focused button directly. Keep its highlight and accessible selection in sync.
         control.addEventListener('focus', () => {
@@ -206,7 +192,7 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
     const isRoot = !frame.node, hasSearch = isRoot || frame.node?.props.searchable === true || frame.node?.props.filtering === true
     title.textContent = String(frame.node?.props.title ?? 'Actions')
     panel.setAttribute('aria-label', String(frame.node?.props.title ?? 'Extension Actions'))
-    setHidden(back, frames.length <= 1)
+    setHidden(header, isRoot); setHidden(back, isRoot)
     search.maxLength = isRoot ? 256 : 16384; search.placeholder = isRoot ? 'Search Actions…' : 'Search…'
     search.setAttribute('aria-label', isRoot ? 'Search Actions' : `Search ${String(frame.node?.props.title ?? 'Submenu')}`)
     if (!frame.node?.props.searchable) clearSearchTimer()
