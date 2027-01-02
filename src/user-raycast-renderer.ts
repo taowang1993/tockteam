@@ -1103,7 +1103,11 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   }
   actionsMenu = createUserRaycastActionPanel(document, {
     retire: () => closeDatePicker?.(),
-    restoreFocus: () => element.focus(),
+    restoreFocus: target => {
+      const selected = target === 'selection' ? rendered.querySelector<HTMLElement>('[data-item-id][aria-selected="true"]') : undefined
+      if (selected) selected.focus()
+      else element.focus()
+    },
     changed: reconcileArtworkFeedback,
     submenu: enqueueSubmenu,
     decorate: (control, node) => setActionPresentation(control, node.props),
@@ -1115,7 +1119,9 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     },
   })
   if (options.presentation !== 'feedback') element.append(actionsMenu.element)
-  const syncActions = (): void => {
+  let itemActions: Node[] = []
+  const syncActions = (item?: Node): void => {
+    itemActions = []
     const scopes: Array<{ node: Node; formId?: string }> = []
     if (actionRoot && active && !preferences.opened) {
       const projectedForms: Node[] = []; collect(actionRoot, 'raycast-form', projectedForms)
@@ -1124,10 +1130,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         const collections: Node[] = []; collect(actionRoot, 'raycast-list', collections); collect(actionRoot, 'raycast-grid', collections)
         const collection = collections[0]
         if (collection) {
-          const items: Node[] = []; collect(collection, 'raycast-list-item', items); collect(collection, 'raycast-grid-item', items)
-          const item = items.find((node, index) => (node.props.id ?? `legacy-item-${index}`) === selectedItem)
-          if (item) scopes.push({ node: { ...item, children: item.children.filter(child => typeof child === 'string' || child.type !== 'raycast-detail' || collection.type === 'raycast-list' && collection.props.isShowingDetail === true) } })
-          else if (rendered.querySelector('[data-slot="empty-view"]')) for (const node of collection.children) if (typeof node !== 'string' && node.type === 'raycast-empty') scopes.push({ node })
+          if (item) {
+            collect(item, 'raycast-action', itemActions, 'raycast-detail')
+            scopes.push({ node: { ...item, children: item.children.filter(child => typeof child === 'string' || child.type !== 'raycast-detail' || collection.type === 'raycast-list' && collection.props.isShowingDetail === true) } })
+          } else if (rendered.querySelector('[data-slot="empty-view"]')) for (const node of collection.children) if (typeof node !== 'string' && node.type === 'raycast-empty') scopes.push({ node })
           for (const node of collection.children) if (typeof node !== 'string' && node.type === 'raycast-action-panel') scopes.push({ node })
         } else {
           const details: Node[] = []; collect(actionRoot, 'raycast-detail', details)
@@ -1135,7 +1141,10 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         }
       }
     }
-    actionsMenu!.update(scopes, JSON.stringify([active?.sessionId, navigationKey, selectedItem]))
+    const primary = itemActions.find(action => typeof action.props.actionEventId === 'string')
+    actionsMenu!.update(scopes, JSON.stringify([active?.sessionId, navigationKey, selectedItem]), item && {
+      title: String(item.props.title ?? ''), ...(primary && { primary }),
+    })
     actionsMenu!.setBlocked(busy || storageBusy || preferencesBusy || preferences.opened || actionPending || queuedFields >= maxQueuedFields || !active)
   }
   const reorder = (parent: HTMLElement, desired: HTMLElement[]): void => {
@@ -1293,21 +1302,17 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   const captureContentActionFocus = () => {
     const control = document.activeElement as HTMLButtonElement | null
     if (!active || !control?.matches('button[data-user-raycast-action]') || control.disabled || !rendered.contains(control)) return
-    const rowId = control.closest<HTMLElement>('[data-item-id]')?.dataset.itemId
-    const selector = rowId === undefined ? contentActionRegions.find(region => control.closest(region)) : undefined
-    if (rowId === undefined && !selector) return
+    const selector = contentActionRegions.find(region => control.closest(region))
+    if (!selector) return
     const selected = Boolean(control.closest('[aria-label="Selected Item Detail"]'))
     const item = selected ? rendered.querySelector<HTMLElement>('[data-item-id][aria-selected="true"]')?.dataset.itemId : undefined
     if (selected && item === undefined) return
     return { control, sessionId: active.sessionId, extensionId: active.extensionId, screen: navigationKey,
-      selected, item, selector, rowId, selection: selectedItem, action: control.dataset.userRaycastAction }
+      selected, item, selector, action: control.dataset.userRaycastAction }
   }
   const restoreContentActionFocus = (focus: ReturnType<typeof captureContentActionFocus>): void => {
     if (!focus || disposed || focus.control.isConnected || document.activeElement !== document.body || active?.sessionId !== focus.sessionId || active.extensionId !== focus.extensionId || navigationKey !== focus.screen) return
-    if (focus.rowId !== undefined && focus.selection !== selectedItem) return
-    const region = focus.selector
-      ? rendered.querySelector<HTMLElement>(focus.selector)
-      : [...rendered.querySelectorAll<HTMLElement>('[data-item-id]')].find(row => row.dataset.itemId === focus.rowId)
+    const region = rendered.querySelector<HTMLElement>(focus.selector)
     if (!region || Boolean(region.closest('[aria-label="Selected Item Detail"]')) !== focus.selected || region.closest('[hidden]')) return
     if (focus.selected && rendered.querySelector<HTMLElement>('[data-item-id][aria-selected="true"]')?.dataset.itemId !== focus.item) return
     const control = [...region.querySelectorAll<HTMLButtonElement>('button[data-user-raycast-action]')].find(button => button.dataset.userRaycastAction === focus.action)
@@ -1748,7 +1753,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
           if (hasIcon) {
             const icon = document.createElement('div')
             icon.dataset.slot = 'item-icon'; icon.setAttribute('role', 'gridcell')
-            icon.style.width = icon.style.height = '20px'; icon.className = 'flex shrink-0 items-center justify-center text-muted-foreground'
+            icon.style.width = icon.style.height = '24px'; icon.className = 'flex shrink-0 items-center justify-center text-muted-foreground'
             const fail = (): void => {
               icon.dataset.itemIconError = 'true'
               reportArtworkError(itemIconError)
@@ -1832,7 +1837,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             footer.append(icon)
           }
           const name = document.createElement('span'); name.dataset.slot = 'item-title'; if (labels === row) name.setAttribute('role', 'gridcell'); name.className = `min-w-0 break-words text-sm${hasIcon || accessories.length ? ' flex-1' : ''}`; name.textContent = String(item.props.title ?? ''); labels.append(name)
-          if (!isGrid) name.classList.add('basis-40', 'font-medium')
+          if (!isGrid) name.classList.add('basis-40', 'font-medium', 'flex-1')
           if (item.props.subtitle && !detailPane) {
             const subtitle = document.createElement('span')
             if (labels === row) subtitle.setAttribute('role', 'gridcell')
@@ -1843,7 +1848,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
           }
           if (accessories.length) {
             const group = document.createElement('div'), sessionId = active!.sessionId
-            group.dataset.slot = 'item-accessories'; group.setAttribute('role', 'gridcell'); group.className = 'flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2'
+            group.dataset.slot = 'item-accessories'; group.setAttribute('role', 'gridcell'); group.className = 'ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2'
             const fail = (entry: HTMLElement): void => {
               entry.dataset.listAccessoryError = 'true'
               reportArtworkError(listAccessoryError)
@@ -1858,16 +1863,6 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
             }
             row.append(group)
           }
-          const actions: Node[] = []; collect(item, 'raycast-action', actions, 'raycast-detail')
-          const actionCell = document.createElement('div'); actionCell.setAttribute('role', 'gridcell'); actionCell.dataset.slot = 'item-actions'
-          actionCell.className = 'flex min-w-0 max-w-full flex-wrap gap-1.5'
-          if (detailPane) actionCell.classList.add('w-full')
-          if (isGrid) actionCell.classList.add('justify-center', 'pb-2')
-          for (const action of actions.slice(0, 4)) if (typeof action.props.actionEventId === 'string') {
-            const id = action.props.actionEventId, sessionId = active!.sessionId
-            const run = button(String(action.props.title ?? 'Run Action'), id, () => activateAction(action, run, sessionId, undefined, action.props.pickDateType === undefined ? undefined : () => actionCell.isConnected && row.dataset.itemId === selectedItem)); setActionPresentation(run, action.props); run.disabled = actionPending; actionCell.append(run)
-          }
-          if (actionCell.childElementCount) row.append(actionCell)
           list.append(row)
         }
         results.append(list)
@@ -1915,7 +1910,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       }
       if (focused) focusSelection()
       if (actionFocus?.selector !== collectionToolbar) restoreContentActionFocus(actionFocus)
-      syncActions()
+      syncActions(matchedItems[selectedIndex])
       syncAccessoryClock()
       reconcileArtworkFeedback()
       if (selectedItem !== previous) scrollSelection()
@@ -1996,8 +1991,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     } else void bridge.userRaycastClose().then(onClose).catch(error => { setFeedback(String(error).slice(0, 512), 'alert') })
   }
   const invokePrimaryAction = (event: KeyboardEvent): void => {
-    const primary = rendered.querySelector<HTMLButtonElement>(`
-      [data-item-id][aria-selected="true"] button[data-user-raycast-action],
+    const primary = actionsMenu?.primary ?? rendered.querySelector<HTMLButtonElement>(`
       [data-slot="detail-actions"] button[data-user-raycast-action],
       [aria-label="Empty View Actions"] button[data-user-raycast-action],
       [aria-label="Extension Actions"] button[data-user-raycast-action]`)
@@ -2055,11 +2049,23 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
     const physical = event.altKey && /^(Key[A-Z]|Digit[0-9])$/.test(event.code) ? event.code.replace(/^(Key|Digit)/, '').toLowerCase() : undefined
     const formSubmit = formMode && !actionsMenu?.opened && modifiers === primaryModifier && key === 'enter'
     const ownerForm = formSubmit ? target?.closest('form') : undefined
-    let control = [...toasts.element.querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]'), ...(actionsMenu?.opened ? actionsMenu.element : rendered).querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]')].find(control => {
-      const shortcut = actionShortcuts.get(control), row = control.closest<HTMLElement>('[data-item-id]')
-      return shortcut?.modifiers === modifiers && (shortcut.key === key || shortcut.key === physical) && control.isConnected && !control.disabled && !control.closest('[hidden], [inert], [aria-hidden="true"]') && (!row || row.dataset.itemId === selectedItem)
-        && (!ownerForm || !rendered.contains(control) || ownerForm.contains(control))
-    })
+    const matches = (shortcut: ActionShortcut | undefined) =>
+      shortcut?.modifiers === modifiers && (shortcut.key === key || shortcut.key === physical)
+    const matchingButton = (scope: HTMLElement) => [...scope.querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]')].find(control =>
+      matches(actionShortcuts.get(control)) && canFocus(control) && (!ownerForm || !rendered.contains(control) || ownerForm.contains(control)))
+    let control = matchingButton(toasts.element)
+    // Row commands stay in the projection. A shortcut must never require a hidden button per result.
+    const anchor = actionsMenu?.primary
+    if (!control && !actionsMenu?.opened && anchor && canFocus(anchor)) {
+      const action = itemActions.find(node => typeof node.props.actionEventId === 'string' && matches(actionShortcut(node.props.shortcut, windows)))
+      if (action) {
+        event.preventDefault(); event.stopPropagation()
+        const sessionId = active.sessionId
+        void execute(() => activateAction(action, anchor, sessionId, undefined, () => actionsMenu?.primary === anchor))
+        return
+      }
+    }
+    control ??= matchingButton(actionsMenu?.opened ? actionsMenu.panel : rendered)
     const ownerFormId = ownerForm ? [...forms].find(([, form]) => form.element === ownerForm)?.[0] : undefined
     if (!control && actionsMenu?.invokeSubmenuShortcut(event, raw => {
       const shortcut = actionShortcut(raw, windows)

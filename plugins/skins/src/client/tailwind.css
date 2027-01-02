@@ -588,7 +588,7 @@
   &:disabled { opacity: 0.55; }
 }
 
-#launcher-footer kbd, .launcher-result-shortcut kbd {
+#launcher-footer kbd, [data-slot='action-footer'] kbd, .launcher-result-shortcut kbd {
   font-size: 0.6875rem;
   min-width: 1.125rem;
   height: 1.125rem;
@@ -762,19 +762,29 @@
 /* Give dense extension rows the same rhythm as the search results. */
 #launcher-root [data-slot='list-row'] {
   box-sizing: border-box;
+  min-height: 2.625rem;
+  &:focus-visible { outline: 2px solid var(--dsw-alias-brand-text, Highlight); outline-offset: -2px; }
   &[aria-selected='true'] {
     background: color-mix(in srgb, var(--dsw-alias-brand-primary, CanvasText) 7%, var(--dsw-alias-interactive-bg-active, transparent));
   }
   &:hover:not([aria-selected='true']) { background: var(--dsw-alias-interactive-bg-hover, transparent); }
 }
 
-#launcher-root [data-slot='item-actions'] > button {
-  min-height: 1.875rem;
-  max-width: 100%;
-  padding: 0.25rem 0.5rem;
-  overflow-wrap: anywhere;
-  font-size: 0.75rem;
-  line-height: 1rem;
+#launcher-root [data-slot='action-footer'] {
+  gap: 0.25rem;
+
+  & > button {
+    border-radius: 0.5rem;
+    font-family: inherit;
+    &:disabled { opacity: 0.55; }
+  }
+
+  & > [data-slot='item-primary'] {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  & > .launcher-actions-panel { right: 0.625rem; bottom: calc(100% + 0.25rem); }
 }
 
 @utility launcher-date-choice-highlight {

@@ -168,7 +168,7 @@ export async function runCommandVisibilityProof(page, { fixtures, phase, shot, a
   await ordinary(peer).click()
   await ordinary(peer).and(page.locator('[aria-selected="true"]')).waitFor()
   await page.getByRole('button', { name: `Actions for ${peer.title}`, exact: true }).click()
-  await page.getByRole('menuitem', { name: /^Move Favorite Up(?: \(|$)/u }).click()
+  await page.locator('#launcher-actions-menu').getByRole('option', { name: /^Move Favorite Up(?: \(|$)/u }).click()
   await assertPinned(movedOrder)
   assert.deepEqual(settings(file).favorites, movedOrder)
 

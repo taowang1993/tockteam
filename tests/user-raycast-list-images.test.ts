@@ -61,7 +61,7 @@ test('public List item icons use bounded leading artwork and literal tooltips wi
     const row = f.document.querySelector<HTMLElement>('[data-item-id="Image Row"]')!
     const icon = row.querySelector<HTMLElement>('[data-slot="item-icon"]')!
     assert.ok(icon, 'The public List.Item icon must reach the view')
-    assert.equal(icon.style.width, '20px'); assert.equal(icon.style.height, '20px')
+    assert.equal(icon.style.width, '24px'); assert.equal(icon.style.height, '24px')
     const image = icon.querySelector('img')!
     assert.ok(image); assert.equal(image.src, png); assert.equal(image.title, tooltip); assert.equal(image.alt, tooltip)
     assert.equal(image.style.objectFit, 'contain'); assert.equal(image.style.clipPath, 'circle(closest-side)')

@@ -1,4 +1,4 @@
-import { openResultActions } from './launcher-action-panel.ts'
+import { createLauncherShortcut, openResultActions } from './launcher-action-panel.ts'
 import { isLauncherExtensionId, launcherExtensionLabel, launcherProviderAlerts } from './launcher-extension-settings.ts'
 import { launcherFixedText } from './launcher-i18n.ts'
 import { launcherCalculatorCaptions, launcherCalculatorDisplayAnswer } from './launcher-calculator-caption.ts'
@@ -232,26 +232,6 @@ function icon(definition: IconNode): SVGSVGElement {
   svg.setAttribute('aria-hidden', 'true')
   svg.classList.add('size-[18px]', 'shrink-0')
   return svg
-}
-
-function createLauncherShortcut(shortcut: string): HTMLSpanElement {
-  const normalized = shortcut
-    .replace('Cmd', '⌘')
-    .replace('Shift', '⇧')
-    .replace('Alt', '⌥')
-    .replace('Enter', '↵')
-    .replace('Backspace', '⌫')
-    .replace('Delete', 'Del')
-  const wrapper = document.createElement('span')
-  wrapper.className = 'inline-flex shrink-0 items-center gap-px'
-  wrapper.setAttribute('aria-hidden', 'true')
-  for (const part of normalized.split('+')) {
-    const key = document.createElement('kbd')
-    key.className = 'inline-grid box-border h-4 min-w-4 place-items-center rounded-[3px] border border-[color-mix(in_srgb,var(--dsw-alias-label-primary,CanvasText)_12%,var(--dsw-alias-border-l1,CanvasText))] bg-[color-mix(in_srgb,var(--dsw-alias-label-primary,CanvasText)_9%,transparent)] px-[1.5px] font-sans text-[9px] leading-none text-[var(--dsw-alias-label-secondary,CanvasText)] shadow-[0_1px_0_0_var(--dsw-alias-border-l1,CanvasText)]'
-    key.textContent = part
-    wrapper.append(key)
-  }
-  return wrapper
 }
 
 async function bootstrap(): Promise<void> {
@@ -1289,7 +1269,7 @@ async function bootstrap(): Promise<void> {
     openText.textContent = item.commandInput || fallbackResult || setupCommand
       ? item.defaultAction.description
       : item.sourceExtension === 'Calculator' ? messages().copyAnswer : messages().openCommand
-    open.append(openText, createLauncherShortcut('Enter'))
+    open.append(openText, createLauncherShortcut(document, 'Enter'))
     open.addEventListener('pointerdown', event => {
       // Moving focus finalizes marked text and can replace the pressed button before click.
       if (event.button === 0 && composingSearch && document.activeElement === search) event.preventDefault()
@@ -1310,7 +1290,7 @@ async function bootstrap(): Promise<void> {
     toggle.setAttribute('aria-keyshortcuts', `${modifier}+K`)
     const toggleText = document.createElement('span')
     toggleText.textContent = messages().actions
-    toggle.append(toggleText, createLauncherShortcut(`${isMac ? 'Cmd' : 'Ctrl'}+K`))
+    toggle.append(toggleText, createLauncherShortcut(document, `${isMac ? 'Cmd' : 'Ctrl'}+K`))
     toggle.addEventListener('click', () => {
       if (resultControlBlocked(toggle)) return
       toggleActionMenu()
@@ -1353,7 +1333,7 @@ async function bootstrap(): Promise<void> {
       actionText.className = 'min-w-0 truncate font-medium'
       actionText.textContent = action.description
       actionButton.append(icon(actionIcon), actionText)
-      if (ariaShortcut) actionButton.append(createLauncherShortcut(action.keyboardShortcut ?? 'Enter'))
+      if (ariaShortcut) actionButton.append(createLauncherShortcut(document, action.keyboardShortcut ?? 'Enter'))
       actionButton.addEventListener('click', () => {
         if (resultControlBlocked(actionButton)) return
         void invoke(action)
@@ -1462,7 +1442,7 @@ async function bootstrap(): Promise<void> {
         button.append(createResultMarker(item), copy)
       }
       if (!calculator && resultIndex < 9) {
-        const shortcut = createLauncherShortcut(`${isMac ? 'Cmd' : 'Ctrl'}+${resultIndex + 1}`)
+        const shortcut = createLauncherShortcut(document, `${isMac ? 'Cmd' : 'Ctrl'}+${resultIndex + 1}`)
         shortcut.classList.add('launcher-result-shortcut', 'ml-auto')
         button.append(shortcut)
       }

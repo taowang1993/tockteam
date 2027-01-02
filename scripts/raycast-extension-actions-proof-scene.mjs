@@ -110,7 +110,7 @@ async function measurePanel(panel) {
   assert.ok(layout.panel.left >= -1 && layout.panel.top >= -1
     && layout.panel.right <= layout.viewport[0] + 1 && layout.panel.bottom <= layout.viewport[1] + 1)
   assert.ok(layout.clientHeight > 0 && layout.scrollHeight > layout.clientHeight)
-  assert.ok(layout.list.bottom <= layout.search.top + 1 && layout.search.bottom <= layout.panel.bottom + 1)
+  assert.ok(layout.search.top >= layout.panel.top - 1 && layout.search.bottom <= layout.list.top + 1 && layout.list.bottom <= layout.panel.bottom + 1)
   return layout
 }
 

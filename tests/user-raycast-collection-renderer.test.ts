@@ -228,7 +228,8 @@ test('bounded result pages reach later items without lifting projection limits a
     assert.equal(f.document.activeElement, f.document.querySelector('[aria-label="Previous Results"]'), 'Keyboard paging must not drop focus onto the document')
     assert.equal(f.names().length, 16); assert.equal(f.names()[0], 'Row 64')
     assert.equal(f.document.querySelector('[data-user-raycast-action="action-0"]'), null)
-    f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="action-79"]')!.click(); await flush(); assert.equal(f.events.at(-1)?.eventId, 'action-79')
+    f.document.querySelectorAll<HTMLElement>('[data-item-id]')[15]!.click()
+    f.document.querySelector<HTMLButtonElement>('[data-slot="item-primary"][data-user-raycast-action="action-79"]')!.click(); await flush(); assert.equal(f.events.at(-1)?.eventId, 'action-79')
   } finally { f.close() }
 })
 
@@ -304,7 +305,7 @@ test('selected item IDs, clicks and filtered row identity changes report the vis
   const f = await setup(root)
   try {
     const selected = () => f.document.querySelector('[role="row"][aria-selected="true"]')?.getAttribute('data-item-id') ?? null
-    assert.ok(f.document.querySelector('[role="grid"] [role="row"] [role="gridcell"]'), 'Interactive row actions belong in a grid, not inside presentational listbox options')
+    assert.ok(f.document.querySelector('[role="grid"] [role="row"] [role="gridcell"]'), 'Each selectable result exposes its content as grid cells')
     assert.equal(selected(), 'second'); assert.equal(f.events.at(-1)?.kind, 'selectionChanged'); assert.equal(f.events.at(-1)?.value, 'second')
     f.document.querySelector<HTMLElement>('[data-item-id="first"]')!.click(); await flush(); assert.equal(selected(), 'first'); assert.equal(f.events.at(-1)?.value, 'first')
     const search = f.input(); search.focus(); f.search('Second'); await flush(); assert.equal(selected(), 'second'); assert.equal(f.events.at(-1)?.value, 'second'); assert.equal(f.document.activeElement, search)
@@ -417,7 +418,7 @@ test('focused rows keep keyboard focus across selection and owned patches', asyn
 test('selection failures are visible and acknowledged callbacks finish before item actions', async () => {
   let release!: () => void, blocked = false
   const held = new Promise<void>(resolve => { release = resolve })
-  const root = { ...frame([{ ...item('First', { id: 'first' }), children: [{ type: 'raycast-action', props: { title: 'Run', actionEventId: 'run' }, children: [] }] }, item('Second', { id: 'second' })]), props: { searchable: true, selectionEventId: 'selection-0' } }
+  const root = { ...frame([item('First', { id: 'first' }), { ...item('Second', { id: 'second' }), children: [{ type: 'raycast-action', props: { title: 'Run', actionEventId: 'run' }, children: [] }] }]), props: { searchable: true, selectionEventId: 'selection-0' } }
   const f = await setup(root, async event => { if (event.kind === 'selectionChanged' && event.value === 'first') throw Error('Rejected Selection'); if (blocked && event.kind === 'selectionChanged') await held })
   try {
     assert.match(userRaycastUnhiddenAlert(f.document)?.textContent ?? '', /Rejected Selection/)
@@ -532,7 +533,8 @@ for (const grid of [false, true]) test(`${grid ? 'Grid' : 'List'} keeps the focu
   }], {}, grid)
   const f = await setup(tree('loading'))
   try {
-    const control = () => f.document.querySelector<HTMLButtonElement>('[data-user-raycast-action="inspect"]')!
+    f.document.querySelector<HTMLButtonElement>('button[aria-label="Actions"]')!.click()
+    const control = () => f.document.querySelector<HTMLButtonElement>('[data-slot="action-panel"] [data-user-raycast-action="inspect"]')!
     control().focus()
     assert.equal(f.document.activeElement, control())
     f.emit(tree('unavailable')); await flush()
@@ -554,9 +556,9 @@ test('collection updates cannot transfer keyboard focus to a different row actio
   try {
     const action = (id: string) => f.document.querySelector<HTMLButtonElement>(`[data-user-raycast-action="${id}"]`)!
     const selected = () => f.document.querySelector('[data-item-id][aria-selected="true"]')
-    action('two').focus()
+    action('one').focus()
     f.emit(frame([second, first], { selectedItemId: 'A' })); await flush()
-    assert.equal(f.document.activeElement, action('two'), 'focus follows the original button when rows move')
+    assert.equal(f.document.activeElement, action('one'), 'focus follows the selected item when rows move')
     f.emit(frame([first, second], { selectedItemId: 'B' })); await flush()
     assert.equal(f.document.activeElement, selected(), 'a new selection takes precedence over the old action')
     action('two').focus()
@@ -715,7 +717,7 @@ for (const grid of [false, true]) test(`${grid ? 'Grid' : 'List'} keeps collecti
     old.click(); await flush()
     assert.equal(f.events.length, 0)
     f.emit(tree('inspect', true, true)); await flush()
-    const rowAction = f.document.querySelector('[data-item-id] [data-user-raycast-action="inspect"]')
+    const rowAction = f.document.querySelector('[data-slot="item-primary"][data-user-raycast-action="inspect"]')
     assert.ok(rowAction)
     assert.notEqual(f.document.activeElement, rowAction, 'the same handle in a row is a different focus owner')
     f.emit(tree('inspect', true)); await flush()

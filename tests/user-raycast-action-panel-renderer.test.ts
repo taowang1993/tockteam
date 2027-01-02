@@ -29,6 +29,44 @@ test('Cmd+K belongs to the action panel and Return keeps the first Detail action
   assert.equal(f.events.at(-1)?.eventId, 'primary')
 })
 
+for (const grid of [false, true]) test(`${grid ? 'Grid' : 'List'} shows only the selected item’s primary action in the footer and routes secondary shortcuts`, async t => {
+  const item = (id: string) => ({
+    type: grid ? 'raycast-grid-item' : 'raycast-list-item', props: { id, title: id }, children: [panel(
+      action(id + '-open', 'Open Project'), action(id + '-date', 'Set Due Date'),
+      action(id + '-copy', 'Copy Project Link', { shortcut: JSON.stringify({ modifiers: ['cmd', 'shift'], key: 'c' }) }),
+      action(id + '-archive', 'Archive Project', { style: 'destructive' }),
+    )],
+  })
+  const f = await actionPanelFixture(t, { type: grid ? 'raycast-grid' : 'raycast-list', props: {}, children: [item('Atlas'), item('Mercury')] })
+  const primary = () => f.document.querySelector<HTMLButtonElement>('[data-slot="item-primary"]')!
+  assert.equal(f.document.querySelectorAll('[data-item-id] button').length, 0)
+  assert.equal(primary().dataset.userRaycastAction, 'Atlas-open')
+  assert.equal(primary().getAttribute('aria-label'), 'Open Project')
+  assert.match(primary().textContent!, /↵/)
+  const retired = primary()
+  f.document.querySelector<HTMLElement>('[data-item-id="Mercury"]')!.click()
+  assert.equal(primary().dataset.userRaycastAction, 'Mercury-open')
+  retired.click()
+  assert.equal(f.key('c', { metaKey: true, shiftKey: true }, f.view.element).defaultPrevented, true)
+  await flush()
+  assert.deepEqual(f.events.map(event => event.eventId), ['Mercury-copy'])
+  assert.equal(f.document.querySelector('[data-slot="action-panel"]')?.hasAttribute('hidden'), true)
+  primary().click(); await flush()
+  assert.equal(f.events.at(-1)?.eventId, 'Mercury-open')
+  const selected = f.document.querySelector<HTMLElement>('[data-item-id="Mercury"]')!
+  selected.focus()
+  f.open()
+  assert.deepEqual(f.rows().map(row => row.dataset.userRaycastAction), ['Mercury-open', 'Mercury-date', 'Mercury-copy', 'Mercury-archive'])
+  assert.equal(f.rows()[3]!.getAttribute('aria-description'), 'Destructive Action')
+  f.search('date')
+  assert.equal(f.rows().length, 1)
+  f.key('Escape'); f.key('Escape')
+  assert.equal(f.document.activeElement, selected)
+  assert.equal(selected.getAttribute('aria-selected'), 'true')
+  f.key('Enter'); await flush()
+  assert.deepEqual(f.events.map(event => event.eventId), ['Mercury-copy', 'Mercury-open', 'Mercury-open'])
+})
+
 test('the panel reaches later selected-row and global actions but excludes hidden or unselected Detail actions', async t => {
   const item = (id: string) => ({ type: 'raycast-list-item', props: { id, title: id }, children: [panel(...Array.from({ length: 8 }, (_, index) => action(id+'-'+index, 'Row '+id+' '+index))), detail(action('detail-'+id, 'Detail '+id))] })
   const list = { type: 'raycast-list', props: { selectedItemId: 'first', isShowingDetail: false }, children: [item('first'), item('second'), panel(action('global', 'Global Action'))] }

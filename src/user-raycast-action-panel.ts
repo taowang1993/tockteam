@@ -1,5 +1,5 @@
 import fuzzysort from 'fuzzysort'
-import { createActionPanelShell, highlightAction } from './launcher-action-panel.ts'
+import { createActionPanelShell, createLauncherShortcut, highlightAction } from './launcher-action-panel.ts'
 import type { UserRaycastFieldNode as Node } from './launcher-user-raycast-fields.ts'
 
 type Scope = Readonly<{ node: Node; formId?: string }>
@@ -50,7 +50,7 @@ function entries(scopes: readonly Scope[]): Entry[] {
 export function createUserRaycastActionPanel(document: Document, options: Readonly<{
   create: (node: Node, current: () => boolean, formId?: string) => HTMLButtonElement
   retire: () => void
-  restoreFocus: () => void
+  restoreFocus: (target?: 'selection') => void
   changed: () => void
   decorate?: (control: HTMLButtonElement, node: Node) => void
   submenu?: (request: SubmenuRequest, current: () => boolean) => Promise<void>
@@ -58,11 +58,15 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   const element = document.createElement('div'), trigger = document.createElement('button')
   const header = document.createElement('div'), back = document.createElement('button'), title = document.createElement('h2')
   const id = `extension-actions-${++sequence}`
-  element.className = 'relative mt-auto flex shrink-0 justify-end'
+  const selectionName = document.createElement('span')
+  selectionName.className = 'mr-auto min-w-0 truncate'
+  const windows = /^win/i.test(document.defaultView?.navigator.platform ?? '')
+  element.className = 'launcher-command-footer mt-auto -mx-4 -mb-4'
+  element.dataset.slot = 'action-footer'
   trigger.type = 'button'; trigger.textContent = 'Actions'; trigger.setAttribute('aria-label', 'Actions'); trigger.setAttribute('aria-haspopup', 'dialog'); trigger.setAttribute('aria-expanded', 'false'); trigger.setAttribute('aria-controls', id)
-  trigger.setAttribute('aria-keyshortcuts', /^win/i.test(document.defaultView?.navigator.platform ?? '') ? 'Control+K' : 'Meta+K')
-  trigger.className = 'rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-50'
-  const hint = document.createElement('kbd'); hint.textContent = /^win/i.test(document.defaultView?.navigator.platform ?? '') ? 'Ctrl K' : '⌘ K'; hint.setAttribute('aria-hidden', 'true'); hint.className = 'ml-2 text-xs text-muted-foreground'; trigger.append(hint)
+  trigger.setAttribute('aria-keyshortcuts', windows ? 'Control+K' : 'Meta+K')
+  trigger.className = 'launcher-command-footer-action'
+  trigger.append(createLauncherShortcut(document, windows ? 'Ctrl+K' : 'Cmd+K'))
   const { panel, results, empty, search } = createActionPanelShell(document, id, 'Extension Actions')
   setHidden(panel, true); panel.dataset.slot = 'action-panel'
   results.setAttribute('aria-label', 'Available Actions')
@@ -70,12 +74,34 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   back.type = 'button'; back.textContent = 'Back'; back.setAttribute('aria-label', 'Back'); back.className = 'shrink-0 rounded border border-border px-2 py-1 text-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground'; setHidden(back, true)
   title.textContent = 'Actions'; title.className = 'm-0 min-w-0 flex-1 text-xs font-medium text-muted-foreground'
   header.append(back, title)
-  panel.prepend(header); element.append(trigger, panel); setHidden(element, true)
+  panel.prepend(header); element.append(selectionName, trigger, panel); setHidden(element, true)
 
   let source: Entry[] = [], scopes: readonly Scope[] = [], context = '', generation = 0, routeGeneration = 0
   let opened = false, blocked = false, disposed = false, composing = false
   let previousFocus: HTMLElement | undefined, controls: HTMLButtonElement[] = [], searchTimer: ReturnType<typeof setTimeout> | undefined
   let frames: Frame[] = [{ query: '', queryGeneration: 0, selected: '' }]
+  let primary: HTMLButtonElement | undefined
+  const updatePrimary = (action: Node | undefined, sameContext: boolean): void => {
+    const focused = primary && document.activeElement === primary
+    const restore = focused && sameContext && primary?.dataset.userRaycastAction === action?.props.actionEventId
+    primary?.remove()
+    primary = undefined
+    if (action) {
+      const control = options.create(action, () => primary === control && control.isConnected)
+      primary = control
+      control.dataset.slot = 'item-primary'
+      control.className = 'launcher-command-footer-action'
+      const label = document.createElement('span')
+      label.className = 'min-w-0 truncate'
+      label.textContent = String(action.props.title ?? 'Run Action')
+      control.setAttribute('aria-label', label.textContent)
+      const icon = control.querySelector('[data-slot="action-icon"]')
+      control.replaceChildren(...(icon ? [icon] : []), label, createLauncherShortcut(document, 'Enter'))
+      trigger.before(control)
+    }
+    if (restore && primary && !primary.disabled) primary.focus()
+    else if (focused) options.restoreFocus('selection')
+  }
   const currentFrame = (): Frame => frames.at(-1)!
   const frameEntries = (frame: Frame): Entry[] => frame.node
     ? collectEntries(frame.node.children, frame.node, '', frame.formId)
@@ -333,8 +359,12 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   document.addEventListener('pointerdown', outside); document.addEventListener('focusin', outside)
   return {
     element, toggle, close,
-    update(nextScopes: readonly Scope[], key: string) {
+    get primary() { return primary },
+    get panel() { return panel },
+    update(nextScopes: readonly Scope[], key: string, item?: { title: string; primary?: Node }) {
       if (context !== key) close(false)
+      selectionName.textContent = item?.title ?? ''
+      updatePrimary(item?.primary, context === key)
       context = key; scopes = nextScopes; source = entries(nextScopes)
       const onlyFormAction = source.length === 1 && source[0]!.formId !== undefined && source[0]!.kind === 'action'
       setHidden(element, !source.length || onlyFormAction)
@@ -358,6 +388,7 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
     },
     setBlocked(value: boolean) {
       blocked = value; trigger.disabled = value
+      if (primary) primary.disabled = value
       if (value) clearSearchTimer()
       search.readOnly = value
       if (value && controls.some(control => control === document.activeElement)) (search.hidden ? back : search).focus()

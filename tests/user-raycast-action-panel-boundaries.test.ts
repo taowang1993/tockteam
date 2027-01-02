@@ -89,13 +89,13 @@ test('detached action results cannot run after a view revision, selected row cha
   })
   const list = { type: 'raycast-list' as const, props: { isShowingDetail: false }, children: [item('first'), item('second')] }
   f.emit(list)
-  const firstAction = f.document.querySelector<HTMLButtonElement>('[data-item-id="first"] button[data-user-raycast-action]')
+  const firstAction = f.document.querySelector<HTMLButtonElement>('[data-slot="item-primary"][data-user-raycast-action="select-first"]')
   assert.ok(firstAction)
   f.document.querySelector<HTMLElement>('[data-item-id="second"]')!.click(); await flush()
   firstAction.click(); await flush()
   assert.equal(f.events.at(-1)?.eventId, 'new', 'a deselected row action cannot run')
 
-  const screenAction = f.document.querySelector<HTMLButtonElement>('[data-item-id="second"] button[data-user-raycast-action]')!
+  const screenAction = f.document.querySelector<HTMLButtonElement>('[data-slot="item-primary"][data-user-raycast-action="select-second"]')!
   f.emit(detail(action('next-screen', 'Next Screen')), { navigationKey: 1 })
   screenAction.click(); await flush()
   assert.equal(f.events.at(-1)?.eventId, 'new', 'an action from the previous screen cannot run')
