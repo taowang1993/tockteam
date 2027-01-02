@@ -99,12 +99,20 @@ async function review(page, url, expected) {
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.locator('#theme').selectOption('dark')
   await open('changes')
+  await view('pair')
+  check(await count() === expected.changed, 'Changed states in either appearance')
   await view('diff')
-  check(await count() === expected.changed, 'Changed states mismatch')
-  if (expected.changed) {
+  check(await count() === expected.changedDark, 'Unchanged dark screenshots in the comparison')
+  if (expected.changedDark) {
     const first = (await page.locator('article').first().getAttribute('id')).slice(6)
     await capture('comparison-dark', 'changes', first, 'dark', 'diff')
   }
+  await page.locator('#theme').selectOption('light')
+  check(await count() === expected.changedLight, 'Unchanged light screenshots in the comparison')
+  await page.locator('#theme').selectOption('dark')
+  await page.locator('#period').selectOption('earlier')
+  check(await count() === expected.earlierDark, 'Wrong changes for the older period')
+  await page.locator('#period').selectOption('recent')
   await open('all')
   check(await count() === 153, 'December comparison mismatch')
   await page.locator('#period').selectOption('earlier')
@@ -158,6 +166,9 @@ export async function verifyGallery(dir, result) {
   const expected = {
     date, files: files.size, states: states.length,
     added: states.filter(s => !s.before.light).length, changed: states.filter(s => s.changed).length,
+    changedDark: states.filter(s => s.before.dark && s.before.dark !== s.now.dark).length,
+    changedLight: states.filter(s => s.before.light && s.before.light !== s.now.light).length,
+    earlierDark: states.filter(s => s.original.dark && s.original.dark !== s.before.dark).length,
     native: states.filter(s => s.native).length, linear: states.filter(s => s.group === 'Linear').length,
   }
   await mkdir(dir, { mode: 0o700 })
@@ -216,7 +227,7 @@ export async function verifyGallery(dir, result) {
     assert.equal((await live()).length, 0, 'The browser must stop')
   }
   for (const name of proofNames) {
-    if (name === 'comparison-dark' && !expected.changed) continue
+    if (name === 'comparison-dark' && !expected.changedDark) continue
     const buffer = await readFile(join(dir, name + '.png'))
     const hash = digest(buffer)
     assert.deepEqual(checkPNG(buffer, hash, name), [3024,1898])
