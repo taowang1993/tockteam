@@ -20,8 +20,9 @@ async function delayedSearch(alerts?: Pick<LauncherSurfaceSettings, 'locale' | '
   const queries: string[] = []
   const reply = Promise.withResolvers<void>()
   const drain = () => new Promise<void>(resolve => setImmediate(resolve))
+  let syncLocale: (locale: LauncherSurfaceSettings['locale']) => void
   dom.window.tockteamLauncher = {
-    onTheme() {}, onLocale() {}, onTrustedRaycastView() {}, onUserRaycastView() {}, onUserRaycastPreferencesView() {},
+    onTheme() {}, onLocale(listener: typeof syncLocale) { syncLocale = listener }, onTrustedRaycastView() {}, onUserRaycastView() {}, onUserRaycastPreferencesView() {},
     getTheme: async () => ({ mode: 'dark', skinId: null, revision: 0 }),
     getSurfaceSettings: async () => settings,
     recordSearch: async () => settings,
@@ -49,7 +50,7 @@ async function delayedSearch(alerts?: Pick<LauncherSurfaceSettings, 'locale' | '
     await drain()
     assert.equal(document.activeElement, search)
     assert.match(document.querySelector('[aria-selected="true"]')!.textContent!, /Sample Notes/)
-    return { dom, document, search, type, press, actions, queries, reply, drain }
+    return { dom, document, search, type, press, actions, queries, reply, drain, syncLocale: syncLocale! }
   } catch (error) { dom.window.close(); throw error }
 }
 
@@ -212,6 +213,44 @@ test('a click from the old search cannot open or run an action after a new query
     f.document.querySelector<HTMLButtonElement>('#launcher-details button')!.click()
     await f.drain()
     assert.deepEqual(f.actions, ['Atlas'])
+  } finally { f.dom.window.close() }
+})
+
+for (const locale of ['en-US', 'zh-CN'] as const) test(`a language update to ${locale} keeps the filtered action as the Return target`, async () => {
+  const f = await delayedSearch()
+  try {
+    f.press('k', true)
+    const field = f.document.activeElement as HTMLInputElement
+    field.value = 'copy'
+    field.dispatchEvent(new f.dom.window.InputEvent('input', { bubbles: true }))
+    f.syncLocale(locale)
+    const retained = f.document.activeElement === field && field.value === 'copy'
+    f.press('Enter')
+    await f.drain()
+    assert.deepEqual(f.actions, ['copy'], 'Return must never switch from Copy Path to Open')
+    assert.equal(retained, true)
+    assert.equal(f.document.documentElement.lang, locale)
+  } finally { f.dom.window.close() }
+})
+
+test('a language change preserves the current highlight and localizes the next Actions menu', async () => {
+  const f = await delayedSearch()
+  try {
+    f.press('k', true)
+    f.press('ArrowDown')
+    const input = f.document.activeElement
+    const option = () => f.document.querySelector('#launcher-actions-menu [aria-selected="true"]')
+    const highlighted = option()
+    assert.match(highlighted!.textContent!, /Copy Path/)
+    f.syncLocale('zh-CN')
+    assert.equal(f.document.activeElement, input)
+    assert.equal(option(), highlighted)
+    assert.equal(f.document.getElementById('launcher-group-results')!.textContent, '结果')
+    f.press('Escape')
+    assert.equal(f.document.activeElement, f.search)
+    f.press('k', true)
+    assert.equal(f.document.activeElement!.getAttribute('aria-label'), '搜索操作')
+    assert.deepEqual(f.actions, [])
   } finally { f.dom.window.close() }
 })
 

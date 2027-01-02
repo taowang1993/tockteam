@@ -1467,7 +1467,7 @@ async function bootstrap(): Promise<void> {
     results.append(group)
   }
 
-  function renderResults(): void {
+  function renderResults(reason: 'results' | 'locale' = 'results'): void {
     results.replaceChildren()
     const copy = messages()
     let start = 0
@@ -1487,7 +1487,9 @@ async function bootstrap(): Promise<void> {
       } else renderGroup(section.id, name, section.items, start)
       start += section.items.length
     }
-    updateSelection()
+    // Relabel the same rows without replacing a focused Actions filter or its Return target.
+    // The footer picks up the new language when the menu closes.
+    if (reason !== 'locale' || !actionMenuOpen) updateSelection()
   }
 
   async function renderSearch(mode: 'interactive' | 'owned-command' | 'background' | 'input-retry' = 'interactive'): Promise<boolean> {
@@ -1799,11 +1801,12 @@ async function bootstrap(): Promise<void> {
     if (actionMenuOpen && target.closest('#launcher-details') === null) closeActionMenu()
   })
   bridge.onLocale(locale => {
+    if (surfaceSettings.locale === locale) return
     surfaceSettings = Object.freeze({ ...surfaceSettings, locale })
     history = surfaceSettings.historyEnabled ? [...surfaceSettings.history] : []
     applySurfaceSettings()
     renderHistory()
-    renderResults()
+    renderResults('locale')
   })
 
   renderHistory()

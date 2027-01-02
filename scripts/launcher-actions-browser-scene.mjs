@@ -46,8 +46,9 @@ function mount(parseLauncherSurfaceSettings, createElement, icons, mode) {
       { actionId: 'favorite-' + index, description: 'Add to Favorites', keyboardShortcut: 'Cmd+F' },
     ],
   }))
+  let syncLocale
   window.tockteamLauncher = {
-    onTheme() {}, onLocale() {}, onTrustedRaycastView() {}, onUserRaycastPreferencesView() {},
+    onTheme() {}, onLocale(listener) { syncLocale = listener }, onTrustedRaycastView() {}, onUserRaycastPreferencesView() {},
     getTheme: async () => ({ mode, skinId: null, revision: 0 }), getSurfaceSettings: async () => settings,
     search: async query => ({ sections: [{ id: 'projects', name: 'Projects', items }], resultSetId: query || 'initial', status: { indexedItemCount: items.length } }),
     invokeAction: async id => { events.push(id); return { ok: true } },
@@ -62,6 +63,7 @@ function mount(parseLauncherSurfaceSettings, createElement, icons, mode) {
   }
   window.proof = {
     events,
+    setLocale: locale => syncLocale(locale),
     projects() {
       emit({ type: 'launching', mode: 'view', launch })
       emit({ type: 'ready', root: { type: 'root', props: { searchable: true }, children: [projects] } })
@@ -162,8 +164,12 @@ async function verify(page, mode, paths) {
   await capture('root-selection', ['Project Review', 'Project Planner'])
   await page.locator('[aria-controls="launcher-actions-menu"]').click()
   await filter.fill('copy')
+  await page.evaluate(() => window.proof.setLocale('zh-CN'))
+  check(await filter.inputValue() === 'copy' && await filter.evaluate(field => field === document.activeElement), 'Language update replaced the focused filter')
+  check(await page.locator('#launcher-actions-menu [aria-selected="true"]').getAttribute('aria-label') === 'Copy Path (Cmd+C)', 'Language update changed the command')
   await filter.press('Enter')
   await page.waitForFunction(() => window.proof.events.join() === 'copy-1')
+  await page.evaluate(() => window.proof.setLocale('en-US'))
   await page.evaluate(() => window.proof.projects())
   const rows = page.locator('[data-item-id]')
   await rows.first().waitFor()
