@@ -368,13 +368,10 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
       const alias = item.sourceExtension === 'User Extensions' ? commandAliases.get(item.id) : undefined
       return alias === undefined ? item : { ...item, searchAliases: [...(item.searchAliases ?? []), alias] }
     })
-    const availableById = new Map<string, LauncherInternalResultItem>()
-    for (const item of available) if (!availableById.has(item.id)) availableById.set(item.id, item)
     const trimmedSearchTerm = searchTerm.trim()
-    let filtered = trimmedSearchTerm.length > 0
-      ? searchIndexedItems(available, trimmedSearchTerm, searchOptions, ranking, favorites, now())
-      : available.toSorted(alphabetically)
+    let filtered: LauncherInternalResultItem[] = []
     if (trimmedSearchTerm) {
+      filtered = searchIndexedItems(available, trimmedSearchTerm, searchOptions, ranking, favorites, now())
       // Fuzzy scoring discounts aliases even at an exact match. Keep personal nicknames first.
       const aliasTerm = trimmedSearchTerm.toLocaleLowerCase('en-US')
       const isNickname = (item: LauncherInternalResultItem) => commandAliases.get(item.id)?.toLocaleLowerCase('en-US') === aliasTerm
@@ -386,16 +383,8 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
         filtered = [...exact, ...filtered.filter(item => !ids.has(item.id))].slice(0, searchOptions.maxSearchResultItems)
       }
     }
-    const favoriteItems = trimmedSearchTerm.length > 0
-      ? filtered.filter(({ id }) => favorites.has(id))
-      : favoriteOrder
-        .map(id => availableById.get(id))
-        .filter((item): item is LauncherInternalResultItem => item !== undefined)
-    const ordinaryItems = trimmedSearchTerm.length > 0
-      ? filtered
-        .filter(({ id }) => !favorites.has(id))
-        .slice(0, searchOptions.maxSearchResultItems)
-      : []
+    const favoriteItems = filtered.filter(({ id }) => favorites.has(id))
+    const ordinaryItems = filtered.filter(({ id }) => !favorites.has(id))
     let instantBefore: readonly LauncherInternalResultItem[] = []
     let instantAfter: readonly LauncherInternalResultItem[] = []
     if (trimmedSearchTerm.length > 0 && options.searchInstant !== undefined) {
@@ -422,7 +411,7 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
       : []
     let beforeItems = calculation === undefined ? favoriteItems.slice(0, LAUNCHER_MAX_RESULT_ITEMS) : []
     const seen = new Set(beforeItems.map(item => item.id))
-    let afterItems: readonly LauncherInternalResultItem[] = (calculation === undefined
+    const afterItems: readonly LauncherInternalResultItem[] = (calculation === undefined
       ? [...instantBefore, ...ordinaryItems, ...instantAfter]
       : [calculation, ...[...instantAfter, ...filtered, ...indexedFiles].filter(item =>
         (item.sourceExtension === 'FileSearch' && item.id.startsWith('file-search-result:'))
@@ -460,14 +449,18 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
       }
     }
     if (indexGeneration !== searchGeneration) throw new Error('TockLauncher search was superseded')
-    const fallbackIds = new Set(fallbackItems.map(item => item.id))
-    afterItems = Object.freeze([...afterItems, ...fallbackItems])
-    let sections: readonly LauncherCoreSearchSection[]
+    let groups: readonly LauncherCoreSearchSection[]
     if (trimmedSearchTerm.length === 0) {
-      beforeItems = beforeItems.slice(0, Math.min(searchOptions.maxSearchResultItems, LAUNCHER_MAX_RESULT_ITEMS))
+      const availableById = new Map<string, LauncherInternalResultItem>()
+      for (const item of available) if (!availableById.has(item.id)) availableById.set(item.id, item)
+      const limit = Math.min(searchOptions.maxSearchResultItems, LAUNCHER_MAX_RESULT_ITEMS)
+      beforeItems = favoriteOrder
+        .map(id => availableById.get(id))
+        .filter((item): item is LauncherInternalResultItem => item !== undefined)
+        .slice(0, limit)
       const pinnedIds = new Set(beforeItems.map(item => item.id))
       const uniqueAvailable = [...availableById.values()]
-      const remaining = Math.max(0, Math.min(searchOptions.maxSearchResultItems, LAUNCHER_MAX_RESULT_ITEMS) - beforeItems.length)
+      const remaining = Math.max(0, limit - beforeItems.length)
       const recentItems = rankLauncherItems(
         uniqueAvailable.filter(item => !pinnedIds.has(item.id)),
         ranking,
@@ -482,23 +475,18 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
         .toSorted(alphabetically)
       const commandItems = commands.slice(0, Math.max(0, remaining - recentItems.length))
       const applicationItems = applications.slice(0, Math.max(0, remaining - recentItems.length - commandItems.length))
-      afterItems = [...recentItems, ...commandItems, ...applicationItems]
-      sections = [
-        { id: 'pinned' as const, items: beforeItems },
-        { id: 'recent' as const, items: recentItems },
-        { id: 'commands' as const, items: commandItems },
-        { id: 'applications' as const, items: applicationItems },
+      groups = [
+        { id: 'pinned', items: beforeItems },
+        { id: 'recent', items: recentItems },
+        { id: 'commands', items: commandItems },
+        { id: 'applications', items: applicationItems },
       ]
-        .filter(section => section.items.length > 0)
-        .map(section => Object.freeze({ id: section.id, items: Object.freeze([...section.items]) }))
     } else {
-      sections = [
-        { id: 'pinned' as const, items: beforeItems },
-        { id: 'results' as const, items: afterItems.filter(item => !fallbackIds.has(item.id)) },
-        { id: 'fallbacks' as const, items: fallbackItems },
+      groups = [
+        { id: 'pinned', items: beforeItems },
+        { id: 'results', items: afterItems },
+        { id: 'fallbacks', items: fallbackItems },
       ]
-        .filter(section => section.items.length > 0)
-        .map(section => Object.freeze({ id: section.id, items: Object.freeze([...section.items]) }))
     }
     const nextFavoriteMoves = new Map<string, FavoriteMove>()
     const movesById = new Map<string, LauncherInternalAction[]>()
@@ -518,15 +506,17 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
         movesById.set(item.id, moves)
       })
     }
-    const before = Object.freeze(beforeItems.map(item => present(decorate(item, movesById.get(item.id)))))
-    const after = Object.freeze(afterItems.map(item => present(fallbackIds.has(item.id) ? item : decorate(item))))
-    sections = Object.freeze(sections.map(section => Object.freeze({
-      id: section.id,
-      items: Object.freeze(section.items.map(item => present(fallbackIds.has(item.id) ? item : decorate(item, movesById.get(item.id))))),
+    const sections = Object.freeze(groups.filter(group => group.items.length > 0).map(({ id, items }) => Object.freeze({
+      id,
+      items: Object.freeze(items.map(item => present(id === 'fallbacks' ? item : decorate(item, movesById.get(item.id))))),
     })))
+    const before = sections.find(section => section.id === 'pinned')?.items ?? Object.freeze([])
+    const after = Object.freeze(sections.filter(section => section.id !== 'pinned').flatMap(section => section.items))
     if (latestSearchToken === searchToken) {
       knownItemIds.clear()
-      for (const item of [...before, ...after]) if (!fallbackIds.has(item.id)) knownItemIds.add(item.id)
+      for (const section of sections) {
+        if (section.id !== 'fallbacks') for (const item of section.items) knownItemIds.add(item.id)
+      }
       favoriteMoves = nextFavoriteMoves
     }
     return Object.freeze({

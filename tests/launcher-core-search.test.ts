@@ -273,6 +273,22 @@ test('empty search publishes decayed recent items before deduplicated command an
   assert.equal(reset.sections.some(section => section.id === 'recent'), false)
 })
 
+test('opening search skips sorting file names outside the visible sections', async () => {
+  let filenameReads = 0
+  const files = Array.from({ length: 100 }, (_, i) => ({
+    ...item('file-' + i, 'File'),
+    get name() { filenameReads++; return 'File ' + i },
+    sourceExtension: 'SimpleFileSearch',
+  }))
+  const core = createLauncherCoreSearch({
+    loadIndexedItems: async () => [...files, item('last', 'Terminal'), item('first', 'Calculator')],
+  })
+  const result = await core.search('   ', options)
+  assert.deepEqual(result.after.map(entry => entry.id), ['first'])
+  assert.equal(filenameReads, 0)
+  await core.close()
+})
+
 test('empty search publishes ordered pinned, command, and application sections without content flood', async () => {
   const core = createLauncherCoreSearch({
     initialFavoriteItemIds: ['bookmark', 'app'],
