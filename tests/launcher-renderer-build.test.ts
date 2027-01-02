@@ -189,9 +189,10 @@ test('launcher renderer uses the compact Tockbot composition', () => {
   assert.doesNotMatch(launcher, /RefreshCw|\brescan\.|event\.key === 'F5'/u)
   assert.doesNotMatch(html, /id="launcher-root"[^>]+class="[^"]*(?:gap-3|p-5)/u)
   assert.match(launcher, /createLauncherShortcut/u)
-  assert.match(launcher, /key\.className = '[^']*box-border[^']*px-\[1\.5px\]/u)
-  assert.match(launcher, /border-\[color-mix\(in_srgb,var\(--dsw-alias-label-primary,CanvasText\)_12%/u)
-  assert.match(launcher, /shadow-\[0_1px_0_0_var\(--dsw-alias-border-l1/u)
+  const actions = readFileSync(new URL('../src/launcher-action-panel.ts', import.meta.url), 'utf8')
+  assert.match(actions, /key\.className = '[^']*box-border[^']*px-\[1\.5px\]/u)
+  assert.match(actions, /border-\[color-mix\(in_srgb,var\(--dsw-alias-label-primary,CanvasText\)_12%/u)
+  assert.match(actions, /shadow-\[0_1px_0_0_var\(--dsw-alias-border-l1/u)
   assert.match(launcher, /launcher-result-shortcut/u)
   assert.match(launcher, /launcher-footer-selection/u)
   const scrollSurface = String.raw`#launcher-root :where\(\.launcher-command-content, \.launcher-command-list\)`

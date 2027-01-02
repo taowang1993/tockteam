@@ -107,7 +107,12 @@ export async function runCollectionViewportProof(page, { fixtures, phase, shot, 
   const search = page.locator('#launcher-search')
   const collectionSearch = page.getByRole('searchbox', { name: 'Search Extension', exact: true })
   const waitForSelectionProjection = id => page.getByPlaceholder(`Search Collection Rows (Row ${id.slice(4)})`, { exact: true }).waitFor()
+  const itemRow = id => page.locator(`[data-item-id="${id}"]`)
   const row = id => page.locator(`[data-item-id="${id}"][aria-selected="true"]`)
+  const itemActionFooter = () => page.locator('[data-user-raycast="true"] [data-slot="action-footer"]')
+  const itemPrimaryAction = () => itemActionFooter().locator('[data-slot="item-primary"][data-user-raycast-action]')
+  const itemActionsTrigger = () => itemActionFooter().locator('button[aria-label="Actions"][aria-haspopup="dialog"]')
+  const itemActionPanel = () => itemActionFooter().locator('[data-slot="action-panel"]')
   const alert = page.getByRole('alert')
   const checkCollectionState = (state, id, index) => {
     assert.equal(state?.selected, id)
@@ -122,7 +127,22 @@ export async function runCollectionViewportProof(page, { fixtures, phase, shot, 
   }
   const collectionState = async (id, index) => checkCollectionState(await waitFor(() => page.evaluate(readCollectionViewport), state =>
     state?.selected === id && state.page === resultPages[index] && state.top >= state.viewportTop - 1 && state.bottom <= state.viewportBottom + 1, 15000), id, index)
-  const selectAction = (id, title) => row(id).getByRole('button', { name: title, exact: true }).click()
+  const selectAction = async (id, title, viaPanel = false) => {
+    await itemRow(id).waitFor()
+    if (!(await row(id).count())) await itemRow(id).click()
+    await row(id).waitFor()
+    const primary = itemPrimaryAction()
+    if (!viaPanel) {
+      assert.equal(await primary.getAttribute('aria-label'), title)
+      await primary.click()
+      return
+    }
+    await itemActionsTrigger().click()
+    const option = itemActionPanel().getByRole('option', { name: title, exact: true })
+    await option.waitFor()
+    assert.ok(await option.getAttribute('data-user-raycast-action'), 'The selected item action must remain an action control')
+    await option.click()
+  }
 
   phase('collection-viewport-open')
   assert.deepEqual(activeChildren(), [])
@@ -162,7 +182,7 @@ export async function runCollectionViewportProof(page, { fixtures, phase, shot, 
   await waitForSelectionProjection('row-079')
   const changedSeed = await collectionState('row-079', 1)
   assert.ok(changedSeed.scrollTop > 0)
-  await selectAction('row-079', 'Open Detail')
+  await selectAction('row-079', 'Open Detail', true)
   await page.getByRole('heading', { name: 'Collection Row 079', exact: true }).waitFor()
   assert.equal(await collectionSearch.count(), 0)
   assert.deepEqual(activeChildren(), [child])

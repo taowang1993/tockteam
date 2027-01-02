@@ -78,6 +78,27 @@ export async function runCollectionChoicesProof(page, { fixtures, phase, shot, a
   const collectionSearch = page.getByRole('searchbox', { name: 'Search Extension', exact: true })
   const button = name => page.getByRole('button', { name, exact: true })
   const row = id => page.locator(`[data-item-id="${id}"]`)
+  const selectedRow = id => page.locator(`[data-item-id="${id}"][aria-selected="true"]`)
+  const itemActionFooter = () => page.locator('[data-user-raycast="true"] [data-slot="action-footer"]')
+  const itemPrimaryAction = () => itemActionFooter().locator('[data-slot="item-primary"][data-user-raycast-action]')
+  const itemActionsTrigger = () => itemActionFooter().locator('button[aria-label="Actions"][aria-haspopup="dialog"]')
+  const itemActionPanel = () => itemActionFooter().locator('[data-slot="action-panel"]')
+  const invokeItemAction = async (itemId, actionTitle, { viaPanel = false } = {}) => {
+    await row(itemId).waitFor()
+    if (!(await selectedRow(itemId).count())) await row(itemId).click()
+    await selectedRow(itemId).waitFor()
+    const primary = itemPrimaryAction()
+    if (!viaPanel) {
+      assert.equal(await primary.getAttribute('aria-label'), actionTitle)
+      await primary.click()
+      return
+    }
+    await itemActionsTrigger().click()
+    const option = itemActionPanel().getByRole('option', { name: actionTitle, exact: true })
+    await option.waitFor()
+    assert.ok(await option.getAttribute('data-user-raycast-action'), 'The selected item action must remain an action control')
+    await option.click()
+  }
   const rowState = id => row(id).evaluate(element => {
     const title = element.querySelector('[data-slot="item-title"]')
     return {
@@ -133,8 +154,7 @@ export async function runCollectionChoicesProof(page, { fixtures, phase, shot, a
     return menu
   }
   const openRootAction = async (itemId, actionTitle) => {
-    await row(itemId).waitFor()
-    await row(itemId).getByRole('button', { name: actionTitle, exact: true }).click()
+    await invokeItemAction(itemId, actionTitle)
   }
   const returnToCollections = async (beforeCount, child) => {
     await button('Back to Collections').click()
@@ -234,7 +254,7 @@ export async function runCollectionChoicesProof(page, { fixtures, phase, shot, a
   assert.equal(await collectionSearch.inputValue(), '', 'Dropdown search stays separate from the main collection search')
   await listbox('Default Region').waitFor({ state: 'hidden' })
   phase('collection-choices-list-detail')
-  await row('accessory-sample').getByRole('button', { name: 'Show Accessory Detail', exact: true }).click()
+  await invokeItemAction('accessory-sample', 'Show Accessory Detail', { viaPanel: true })
   const detail = page.locator('[aria-label="Selected Item Detail"]')
   await detail.waitFor()
   await page.getByRole('heading', { name: 'Accessory Sample', exact: true }).waitFor()
@@ -243,7 +263,7 @@ export async function runCollectionChoicesProof(page, { fixtures, phase, shot, a
   const detailAccessories = await listAccessories()
   assert.deepEqual(detailAccessories, ordinaryAccessories)
   await shot('packaged-collection-choices-list-detail.png')
-  await row('accessory-sample').getByRole('button', { name: 'Hide Accessory Detail', exact: true }).click()
+  await invokeItemAction('accessory-sample', 'Hide Accessory Detail', { viaPanel: true })
   await detail.waitFor({ state: 'detached' })
 
   const firstBack = await returnToCollections(firstParentCount, child)

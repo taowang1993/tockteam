@@ -121,8 +121,15 @@ function readCollectionState(actionTitle) {
   const selected = [...viewport.querySelectorAll('[data-item-id][aria-selected="true"]')]
   const actionState = viewport.querySelector('[data-item-id="tile-008"] [data-slot="item-title"]')?.textContent ?? null
   if (actionTitle && actionState !== actionTitle) return null
-  const actions = [...viewport.querySelectorAll('[data-item-id="tile-007"] button[data-user-raycast-action]')]
-    .map(button => ({ title: button.textContent, id: button.dataset.userRaycastAction, disabled: button.disabled }))
+  const extension = input.closest('[data-user-raycast="true"]')
+  const actionFooter = extension?.querySelector('[data-slot="action-footer"]')
+  const primary = actionFooter?.querySelector('[data-slot="item-primary"][data-user-raycast-action]')
+  const actionsTrigger = actionFooter?.querySelector('button[aria-label="Actions"][aria-haspopup="dialog"]')
+  const primaryAction = primary ? {
+    title: primary.getAttribute('aria-label') ?? primary.textContent?.trim() ?? '',
+    id: primary.dataset.userRaycastAction,
+    disabled: primary.matches(':disabled') || primary.getAttribute('aria-disabled') === 'true',
+  } : null
   const row = selected[0]
   const bounds = row?.getBoundingClientRect()
   const { top: viewportTop, bottom: viewportBottom } = viewport.getBoundingClientRect()
@@ -133,7 +140,9 @@ function readCollectionState(actionTitle) {
     rows: viewport.querySelectorAll('[data-item-id]').length,
     page: paging?.querySelector('[role="status"]')?.textContent ?? null,
     paging: paging ? [...paging.querySelectorAll('button')].map(button => button.disabled) : null,
-    actionState, actions, searchDisabled: input.disabled,
+    actionState, primaryAction,
+    actionsTriggerDisabled: actionsTrigger ? actionsTrigger.matches(':disabled') || actionsTrigger.getAttribute('aria-disabled') === 'true' : null,
+    searchDisabled: input.disabled,
     top: bounds?.top ?? null, bottom: bounds?.bottom ?? null, viewportTop, viewportBottom,
     scrollTop: viewport.scrollTop, scrollHeight: viewport.scrollHeight, clientHeight: viewport.clientHeight,
     fill: row ? getComputedStyle(row).backgroundColor : null,
@@ -186,8 +195,33 @@ export async function runCollectionGridProof(page, { fixtures, phase, shot, acti
   const search = page.locator('#launcher-search')
   const collectionSearch = page.getByRole('searchbox', { name: 'Search Extension', exact: true })
   const row = id => page.locator(`[data-item-id="${id}"][aria-selected="true"]`)
+  const itemActionFooter = () => page.locator('[data-user-raycast="true"] [data-slot="action-footer"]')
+  const itemPrimaryAction = () => itemActionFooter().locator('[data-slot="item-primary"][data-user-raycast-action]')
+  const itemActionsTrigger = () => itemActionFooter().locator('button[aria-label="Actions"][aria-haspopup="dialog"]')
+  const itemActionPanel = () => itemActionFooter().locator('[data-slot="action-panel"]')
   const button = name => page.getByRole('button', { name, exact: true })
   const read = () => page.evaluate(readCollectionState)
+  const readItemActions = async () => {
+    await itemActionsTrigger().click()
+    const panel = itemActionPanel()
+    const options = panel.locator('[role="option"][data-user-raycast-action]')
+    await options.first().waitFor()
+    const actions = await options.evaluateAll(nodes => nodes.map(option => ({
+      title: option.getAttribute('aria-label') ?? option.textContent?.trim() ?? '',
+      id: option.getAttribute('data-user-raycast-action'),
+      disabled: option.matches(':disabled') || option.getAttribute('aria-disabled') === 'true',
+    })))
+    await page.keyboard.press('Escape')
+    await panel.waitFor({ state: 'hidden' })
+    return actions
+  }
+  const invokeItemAction = async title => {
+    await itemActionsTrigger().click()
+    const option = itemActionPanel().getByRole('option', { name: title, exact: true })
+    await option.waitFor()
+    assert.ok(await option.getAttribute('data-user-raycast-action'), 'The selected item action must remain an action control')
+    await option.click()
+  }
   const stateOnPage = (id, index) => waitFor(read, state =>
     state?.selected.length === 1 && state.selected[0] === id && state.placeholder === placeholder(id)
     && state.page === pages[index] && withinViewport(state), 15000)
@@ -238,9 +272,10 @@ export async function runCollectionGridProof(page, { fixtures, phase, shot, acti
   assert.deepEqual(beforeAction.selected, ['tile-007'])
   assert.equal(beforeAction.placeholder, placeholder('tile-003'), 'Read the previous selection marker while the Grid callback is held')
   assert.ok(withinViewport(beforeAction))
-  assert.deepEqual(beforeAction.actions.map(action => action.title), ['Run Intended', 'Open List'])
-  assert.ok(beforeAction.actions[0].id)
-  await row('tile-007').getByRole('button', { name: 'Run Intended', exact: true }).click()
+  assert.equal(beforeAction.primaryAction?.title, 'Run Intended')
+  const intendedActionId = beforeAction.primaryAction?.id
+  assert.ok(intendedActionId)
+  await itemPrimaryAction().click()
   const actionClickElapsedMs = performance.now() - selectionStartedAt
   assert.ok(actionClickElapsedMs < 650, 'Click the original action before the held selection callback can insert the decoy')
   const runningHandle = await page.waitForFunction(readCollectionState, 'Intended Action Running', { polling: 16, timeout: 5000 })
@@ -248,17 +283,24 @@ export async function runCollectionGridProof(page, { fixtures, phase, shot, acti
   try { running = await runningHandle.jsonValue() } finally { await runningHandle.dispose() }
   assert.deepEqual(running.selected, ['tile-007'])
   assert.equal(running.placeholder, placeholder('tile-007'))
-  assert.deepEqual(running.actions.map(action => action.title), ['Inserted Decoy', 'Run Intended', 'Open List'])
-  assert.equal(running.actions[1].id, beforeAction.actions[0].id)
-  assert.notEqual(running.actions[0].id, running.actions[1].id)
+  assert.equal(running.primaryAction?.title, 'Inserted Decoy')
+  assert.notEqual(running.primaryAction?.id, intendedActionId)
   assert.deepEqual([running.paging, running.searchDisabled], [[true, true], true])
-  assert.ok(running.actions.every(action => action.disabled))
+  assert.equal(running.primaryAction?.disabled, true)
+  assert.equal(running.actionsTriggerDisabled, true, 'Secondary actions stay unavailable while the original action is pending')
   const complete = await waitFor(read, state => state?.actionState === 'Intended Action Complete' && !state.searchDisabled, 10000)
   assert.deepEqual([complete.selected, complete.paging], [['tile-007'], [true, false]])
-  assert.ok(complete.actions.every(action => !action.disabled))
+  assert.equal(complete.primaryAction?.title, 'Inserted Decoy')
+  assert.equal(complete.primaryAction?.disabled, false)
+  assert.equal(complete.actionsTriggerDisabled, false)
+  const completeActions = await readItemActions()
+  assert.deepEqual(completeActions.map(action => action.title), ['Inserted Decoy', 'Run Intended', 'Open List'])
+  assert.equal(completeActions[1].id, intendedActionId)
+  assert.notEqual(completeActions[0].id, completeActions[1].id)
+  assert.ok(completeActions.every(action => !action.disabled))
 
   phase('collection-grid-mounted-list')
-  await row('tile-007').getByRole('button', { name: 'Open List', exact: true }).click()
+  await invokeItemAction('Open List')
   const listRow = page.getByRole('row', { name: 'List Padding Row', exact: true })
   await listRow.waitFor()
   const list = await read()
