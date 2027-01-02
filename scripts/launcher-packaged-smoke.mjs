@@ -1125,6 +1125,10 @@ export async function inspectPackage(outputDir, target, options = {}) {
   const files = listAsarFiles(asar.header).sort()
   const packageText = await readAsarText(asarPath, asar, 'package.json')
   const packedManifest = JSON.parse(packageText)
+  if (options.reviewedMainSha256 !== undefined) {
+    assert.equal(packedManifest.main, 'dist/main.js')
+    assert.equal(sha256(await readAsarBuffer(asarPath, asar, packedManifest.main)), options.reviewedMainSha256, 'Unreviewed Main effect guards')
+  }
   assert.equal(packedManifest.name, contract.identity.packageName)
   assert.equal(packedManifest.productName, contract.identity.productName)
   assert.equal(packedManifest.desktopName, contract.identity.desktopName)

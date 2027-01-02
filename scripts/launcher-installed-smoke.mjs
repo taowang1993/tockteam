@@ -13,6 +13,7 @@ import { promisify } from 'node:util'
 import { build } from 'electron-builder'
 import {
   canonicalPath,
+  currentTarget,
   freePort,
   formatDiagnosticError,
   launchPackaged,
@@ -421,7 +422,7 @@ async function installedFirstUseSession(executable, userData, inventory, options
           bundled: await runBundledTrustedRaycastInstalledSmoke(launcher, userData, { waitFor, clickExactText }, { clickSelector }),
           canIUse: await runCanIUseInstalledSmoke(launcher, userData, { waitFor, clickExactText }, { clickSelector, firstUseOnly: true }),
         }
-      : { proof: await options.proof(launcher) }
+      : { proof: await options.proof(launcher, { launcher: page, workbench, cdp, launched }) }
     const finalGeometry = await geometry()
     assert.deepEqual(finalGeometry, expectedGeometry)
     assert.deepEqual(browserErrors.proof.pageErrors, [])
@@ -686,6 +687,57 @@ async function runPlatformOutcomeSmoke(workbench, launcher, target) {
   })()`)
   assert.equal(terminalAction?.requiresConfirmation, true, 'Windows terminal actions must require elevation confirmation')
   return Object.freeze({ controlPanel: statuses.WindowsControlPanel, destructiveEffects: 'not-invoked', elevation: 'confirmation-required-not-invoked', providerCount: settings.providerStatuses.length, terminal: statuses.TerminalLauncher })
+}
+
+// The caller owns the private installation directory and its outer teardown trap.
+// Do not accept arbitrary app locations, existing profiles, environment overrides or launch flags.
+export async function runInstalledBundledVisual({ id, root: directory, asarSha256, chromium, onStarted }) {
+  assert.equal(process.platform, 'darwin')
+  const visual = await import('./launcher-bundled-visual.mjs')
+  visual.bundledScene(id)
+  assert.equal(await realpath(directory), directory)
+  const parent = dirname(directory)
+  assert.ok(parent.endsWith('.noindex') && [await realpath(tmpdir()), '/private/tmp'].includes(dirname(parent)))
+  for (const path of [parent, directory]) {
+    const info = await stat(path)
+    assert.equal(info.uid, process.getuid())
+    assert.equal(info.mode & 0o077, 0)
+  }
+  const app = join(directory, 'Applications', 'TockTeam Desktop.app')
+  const userData = join(directory, 'profile')
+  const destination = join(directory, 'captures')
+  assert.equal(await realpath(app), app)
+  assert.equal(existsSync(destination), false)
+  const identity = await inspectMacBundle(app)
+  assert.equal(identity.asarPath, join(app, 'Contents/Resources/app.asar'))
+  assert.equal(await hashFile(identity.asarPath), asarSha256)
+  await execFileAsync('/usr/bin/codesign', ['--verify', '--deep', '--strict', app], { timeout: 180_000 })
+  visual.verifyBundledPrograms(app)
+  const inventory = await inspectPackage(app, currentTarget(), { executable: identity.executable, reviewedMainSha256: visual.reviewedMainSha256 })
+  assert.equal(inventory.appPath, identity.asarPath)
+  assert.ok(inventory.assetsVerified && inventory.noticesVerified)
+  const before = await visual.protectedProfileDigest()
+  await mkdir(userData, { mode: 0o700 })
+  await writeFile(join(userData, 'skins.json'), JSON.stringify({ activeId: null, fallbackTheme: 'dark' }), { flag: 'wx', mode: 0o600 })
+  const session = await installedFirstUseSession(identity.executable, userData, inventory, {
+    installRoot: app, chromium,
+    launch: (exe, data, port, args, options) => launchPackaged(exe, data, port, args, {
+      ...options,
+      onSpawn: async child => {
+        await observeOwnedChild(child)
+        assert.equal(child.spawnargs[1], '--use-mock-keychain')
+        assert.ok(child.spawnargs.includes('--user-data-dir=' + userData))
+        await onStarted(child.pid)
+      },
+    }),
+    proof: async (_api, pages) => await visual.runBundledVisual({ ...pages, id, userData, asar: identity.asarPath }),
+  })
+  const { processEvidence } = await closeInstalledSession(session, identity.executable, app)
+  assert.equal(await visual.protectedProfileDigest(), before, 'Live profile changed during the installed check')
+  await visual.publishBundledVisual(session.proof, destination, {
+    ...processEvidence, browser: session.browserProof, focus: session.checkpoints, pid: session.launch.pid,
+    asarSha256, mainSha256: visual.reviewedMainSha256, signature: identity.signature, protectedProfilesUnchanged: true,
+  })
 }
 
 export async function runInstalledFirstUseSmoke(artifact, chromium, { launch = launchPackaged } = {}) {

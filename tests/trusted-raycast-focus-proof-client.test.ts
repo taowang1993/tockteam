@@ -30,13 +30,21 @@ test('Electron harness uses inherited IPC shutdown and read-only bounded residue
   assert.match(harness, /isTrustedRaycastKaomojiSvg\(source, '#fff'\)/u)
   assert.match(harness, /isTrustedRaycastKaomojiSvg\(source, '#000'\)/u)
   assert.doesNotMatch(harness, /isTrustedRaycastKaomojiSvg\(Buffer\.from|isTrustedRaycastKaomojiSvg\(source\)/u)
-  assert.match(harness, /stdio: \['ignore', 'pipe', 'pipe', 'ipc'\]/u)
-  assert.match(harness, /TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE: focusProofNonce/u)
-  assert.match(harness, /createFocusProofClient\(electronChild, focusProofNonce\)/u)
-  assert.match(harness, /shutdownAndWait\(\)[\s\S]*findFocusProofResidue/u)
-  assert.match(harness, /Final Kaomoji evidence already exists/u)
-  assert.match(harness, /publishTrustedRaycastProofExclusive\(evidence, finalEvidence\)/u)
-  assert.doesNotMatch(harness, /process\.kill|stopChildProcess|assertProcessTreeGone|System Events|rm\(finalEvidence|renameSync\(evidence, finalEvidence/u)
+  const installed = await readFile(new URL('../scripts/launcher-installed-smoke.mjs', import.meta.url), 'utf8')
+  const packaged = await readFile(new URL('../scripts/launcher-packaged-smoke.mjs', import.meta.url), 'utf8')
+  const visual = await readFile(new URL('../scripts/launcher-bundled-visual.mjs', import.meta.url), 'utf8')
+  assert.match(installed, /installedFirstUseSession\(identity\.executable, userData, inventory,[\s\S]*runBundledVisual/u)
+  assert.match(installed, /inactiveVisualProof: true[\s\S]*launched\.assertRendererCdp\(\)[\s\S]*connectOverCDP/u)
+  assert.match(installed, /shutdownAndWait\(\)[\s\S]*stopPackagedChild[\s\S]*processEvidence\.cleanup\(\)/u)
+  assert.match(installed, /hasOwnedChildRetired\(child, \{ group: true \}\)[\s\S]*findFocusProofResidue\(/u)
+  assert.match(packaged, /stdio: inactiveVisualProof [^\n]*\['ignore', 'pipe', 'pipe', 'ipc'\]/u)
+  assert.match(packaged, /TOCKTEAM_LAUNCHER_VISUAL_PROOF_NONCE: focusProofNonce,\s*TOCKTEAM_TRUSTED_RAYCAST_DENY_EFFECTS_PROOF: '1'/u)
+  assert.match(packaged, /createFocusProofClient\(child, focusProofNonce,/u)
+  assert.match(packaged, /process\.platform === 'darwin' \? \['--use-mock-keychain'\] : \[\][\s\S]*spawnOwnedChild/u)
+  assert.match(packaged, /sha256\(await readAsarBuffer\(asarPath, asar, packedManifest\.main\)\), options\.reviewedMainSha256/u)
+  assert.match(visual, /readTrustedRaycastBuildIdentity[\s\S]*identity\.childSha256/u)
+  assert.match(visual, /publishTrustedRaycastProofExclusive\(staging, destination\)/u)
+  for (const script of [visual, harness]) assert.doesNotMatch(script, /process\.kill|stopChildProcess|System Events|rm\(destination|renameSync\(staging, destination/u)
 })
 
 test('fresh-profile proofs open bundled commands directly and use current preference controls', async () => {
@@ -56,8 +64,8 @@ test('TTS regression gate cannot substitute historical proof for missing live pl
 
 test('every source extension proof launch isolates macOS Keychain, including restart and toggle', async () => {
   for (const [file, count] of [
-    ['trusted-raycast-can-i-use-electron-proof.mts', 1],
-    ['trusted-raycast-kaomoji-electron-proof.mts', 1],
+    ['trusted-raycast-can-i-use-electron-proof.mts', 0],
+    ['trusted-raycast-kaomoji-electron-proof.mts', 0],
     ['launcher-electron-smoke.mjs', 3],
   ] as const) {
     const source = await readFile(new URL(`../scripts/${file}`, import.meta.url), 'utf8')
