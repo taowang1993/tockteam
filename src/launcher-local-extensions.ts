@@ -7,7 +7,6 @@ import type { LauncherActionRecord, LauncherInternalAction, LauncherInternalResu
 import {
   LAUNCHER_LOCAL_EXTENSION_DEFAULTS,
   LAUNCHER_LOCAL_EXTENSION_IDS,
-  LAUNCHER_PASSWORD_SYMBOLS,
   type LauncherLocalExtensionId,
 } from './launcher-local-extension-config.ts'
 import { isLauncherRendererSettingValue } from './launcher-settings-contract.ts'

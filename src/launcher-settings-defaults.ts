@@ -1,4 +1,4 @@
-import { LAUNCHER_LOCAL_EXTENSION_DEFAULTS, LAUNCHER_PASSWORD_SYMBOLS } from './launcher-local-extension-config.ts'
+import { LAUNCHER_PASSWORD_SYMBOLS } from './launcher-local-extension-config.ts'
 import { LAUNCHER_NETWORK_EXTENSION_DEFAULTS } from './launcher-network-extension-config.ts'
 import { LAUNCHER_DISCOVERY_DEFAULTS, type LauncherDiscoveryPlatform } from './launcher-discovery-extensions.ts'
 import { launcherTerminalDefaults, type LauncherTerminalId } from './launcher-terminal-config.ts'

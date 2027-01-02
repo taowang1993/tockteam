@@ -65,11 +65,6 @@ function isWindowsAbsolute(value: string): boolean {
   return /^[A-Za-z]:[\\/]/u.test(value) || value.startsWith('\\\\')
 }
 
-function pathEqual(left: string, right: string): boolean {
-  const normalize = (value: string) => isWindowsAbsolute(value) ? path.win32.normalize(value).toLocaleLowerCase('en-US') : path.normalize(value)
-  return normalize(left) === normalize(right)
-}
-
 function isRegularExecutable(stats: { isFile(): boolean; isSymbolicLink(): boolean }): boolean {
   return stats.isFile() && !stats.isSymbolicLink()
 }

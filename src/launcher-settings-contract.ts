@@ -2,7 +2,7 @@ import { isLauncherCustomBrowserArgumentTemplate } from './launcher-custom-brows
 import { validateLauncherNetworkTemplate } from './launcher-network-url-policy.ts'
 import { LAUNCHER_COMPOSITION } from './launcher-contract.ts'
 import { LAUNCHER_INTERNAL_SETTING_KEYS, LAUNCHER_RUNTIME_SETTING_KEYS, LAUNCHER_SENSITIVE_SETTING_KEYS, LAUNCHER_MAIN_OWNED_SETTING_KEYS, isLauncherRuntimeSettingKey } from './launcher-setting-keys.ts'
-import { LAUNCHER_TERMINALS, isLauncherTerminalIds, isLauncherTerminalPrefix } from './launcher-terminal-config.ts'
+import { isLauncherTerminalIds, isLauncherTerminalPrefix } from './launcher-terminal-config.ts'
 import { isLauncherWorkflowSettings } from './launcher-workflow-contract.ts'
 import { LAUNCHER_COMMAND_FALLBACK_SETTING, snapshotLauncherCommandFallbacks } from './launcher-command-fallbacks.ts'
 import { LAUNCHER_COMMAND_ALIAS_SETTING, snapshotLauncherCommandAliases } from './launcher-command-aliases.ts'

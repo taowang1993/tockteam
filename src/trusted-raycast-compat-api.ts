@@ -48,7 +48,6 @@ const element = (type: string, props: Record<string, unknown> | null, children: 
 const component = (type: string) => (props: Record<string, unknown>) => element(type, props, React.Children.toArray(props.children as React.ReactNode))
 
 // Search belongs to the view that rendered the List; navigation must not leak the previous handler.
-let searchHandler: ((value: string) => void) | undefined
 let searchable = false
 let renderedCollectionItems = 0
 // Every admitted Kaomoji item owns four finite actions; 64 items keep the whole
@@ -70,7 +69,6 @@ const searchableCollection = (type: 'raycast-grid' | 'raycast-list') => (props: 
   if (process.env.TOCKTEAM_USER_RAYCAST_ID !== undefined && props.selectedItemId !== undefined) userCollectionIdentity(props.selectedItemId)
   renderedCollectionItems = 0
   if (typeof props.onSearchTextChange === 'function') {
-    searchHandler = props.onSearchTextChange as (value: string) => void
     searchable = true
     ;(globalThis as { __trustedRaycastSearch?: ((value: string) => void) | undefined }).__trustedRaycastSearch = props.onSearchTextChange as (value: string) => void
   }
@@ -349,7 +347,6 @@ const pushedFormRoute = (view: unknown): string | undefined => {
   return navigationFormRoutes.includes(route) ? undefined : route
 }
 const renderNavigationTop = (): void => {
-  searchHandler = undefined
   searchable = false
   ;(globalThis as { __trustedRaycastSearch?: ((value: string) => void) | undefined }).__trustedRaycastSearch = undefined
   const stack = process.env.TOCKTEAM_USER_RAYCAST_ID === undefined ? [...navigationStack] : navigationStack.map((view, index) => {

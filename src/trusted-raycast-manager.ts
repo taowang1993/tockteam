@@ -250,7 +250,7 @@ export class TrustedRaycastManager {
         void this.stop(error.message).catch(error => this.options.onError?.(owner, error))
       }
       const readLines = createTrustedRaycastLineReader()
-      let stderrBytes = 0; let diagnostic = ''
+      let stderrBytes = 0
       child.stdout.setEncoding('utf8')
       const data = (chunk: string): void => {
         if (this.session !== session || session.revoked) return
@@ -313,12 +313,6 @@ export class TrustedRaycastManager {
         if (this.session !== session || session.revoked) return
         stderrBytes += chunk.length
         if (stderrBytes > 65536) { fail(new Error('Translate diagnostic output exceeded its bound')); return }
-        diagnostic += chunk.toString()
-        let end: number
-        while ((end = diagnostic.indexOf('\n')) >= 0) {
-          const line = diagnostic.slice(0, end); diagnostic = diagnostic.slice(end + 1)
-          // Diagnostics are bounded, but ordinary service failures use typed view toasts.
-        }
       }
       const inputFailed = (): void => fail(new Error('Translate input channel closed'))
       const failed = (): void => fail(new Error('Translate child failed to start'))

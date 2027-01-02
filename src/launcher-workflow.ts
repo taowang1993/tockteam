@@ -5,7 +5,6 @@ import { launcherActionCompletion, type LauncherActionRecord, type LauncherInter
 import {
   LAUNCHER_WORKFLOW_ID_PATTERN,
   LAUNCHER_WORKFLOW_SETTING_KEY,
-  parseLauncherWorkflows,
   parseLauncherWorkflowsForPlatform,
   type LauncherWorkflow,
   type LauncherWorkflowAction,

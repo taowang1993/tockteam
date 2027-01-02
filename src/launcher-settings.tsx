@@ -121,10 +121,6 @@ declare global {
   }
 }
 
-function settingValue(snapshot: LauncherSettingsSnapshot, key: string, fallback: boolean): boolean {
-  return typeof snapshot.values[key] === 'boolean' ? snapshot.values[key] as boolean : fallback
-}
-
 function sectionId(title: string): string {
   let hash = 0
   for (const character of title) hash = (hash * 31 + character.codePointAt(0)!) >>> 0

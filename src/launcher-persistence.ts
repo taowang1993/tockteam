@@ -22,7 +22,6 @@ import {
   MAX_LAUNCHER_SETTING_VALUE_BYTES,
   normalizeLauncherSearchHistory,
   parseLauncherSettingsRecord,
-  type LauncherSettingsRecord,
   type LauncherSettingsSnapshot,
 } from './launcher-settings-contract.ts'
 import { isLauncherRuntimeSettingKey } from './launcher-setting-keys.ts'

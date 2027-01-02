@@ -1,6 +1,3 @@
-import type { LauncherLocale } from './launcher-contract.ts'
-import type { LauncherThemeProjection, LauncherThemeSource } from './launcher-theme.ts'
-
 export const LAUNCHER_WINDOW_IPC_CHANNELS = Object.freeze({
   dismiss: 'launcher-window:dismiss',
   focusSearch: 'launcher-window:focus-search',

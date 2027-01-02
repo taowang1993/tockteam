@@ -42,7 +42,8 @@ test('Workflow snapshot remount token ignores unrelated settings changes but tra
 test('Workflow settings save gate rejects stale concurrent full-array writes and reopens after failure', async () => {
   const calls: unknown[] = []
   let release!: (value: boolean) => void
-  const gate = createLauncherWorkflowSaveGate(async (_key, value) => {
+  const gate = createLauncherWorkflowSaveGate(async (key, value) => {
+    assert.equal(key, LAUNCHER_WORKFLOW_SETTING_KEY)
     calls.push(value)
     return await new Promise<boolean>(resolve => { release = resolve })
   })
@@ -72,7 +73,8 @@ test('Workflow settings editor is bounded, ordered, accessible, and main-owned',
   assert.match(source, /maxLength=\{128\}/u)
   assert.match(source, /aria-invalid/u)
   assert.match(source, /Confirm Workflow Deletion/u)
-  assert.match(source, /LAUNCHER_WORKFLOW_SETTING_KEY/u)
+  assert.match(source, /createLauncherWorkflowSaveGate\(save\)/u)
+  assert.match(source, /await saveWorkflow\(next\)/u)
   assert.doesNotMatch(source, /node:fs|node:child_process|window\.open|fetch\s*\(/u)
   assert.match(mainSettings, /workflowSnapshotValue/u)
   assert.match(mainSettings, /serializedWorkflow/u)

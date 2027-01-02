@@ -24,10 +24,6 @@ export type LauncherSurfaceSettingsProps = Readonly<{
   snapshot: LauncherSettingsSnapshot
 }>
 
-function stored<T>(snapshot: LauncherSettingsSnapshot, key: string, fallback: T): T {
-  return Object.hasOwn(snapshot.values, key) ? snapshot.values[key] as T : fallback
-}
-
 const LAUNCHER_SETTING_LABELS: Readonly<Record<string, string>> = Object.freeze({
   'extension[ApplicationSearch].includeWindowsStoreApps': 'Include Windows Store Apps',
   'extension[ApplicationSearch].linuxFolders': 'Linux Folders',

@@ -137,7 +137,6 @@ export class TrustedRaycastTrustStore {
   status(): TrustedRaycastDiskTrustState {
     const trust = readTrustFile(this.options.stateFile, this.descriptor)
     const journalPresent = existsSync(this.journalPath())
-    const journal = this.readJournal()
     const approvedIdentity = identityFrom(trust.approvedIdentity, this.descriptor, true)
     const previousIdentity = identityFrom(trust.previousIdentity, this.descriptor, true)
     const current = this.readIdentity(this.currentDir(), true, true) ?? this.readExact(this.currentDir(), approvedIdentity)

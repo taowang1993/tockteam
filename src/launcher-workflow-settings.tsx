@@ -9,9 +9,7 @@ import { Label } from '@tockteam/ui/label'
 import { NativeSelect, NativeSelectOption } from '@tockteam/ui/native-select'
 import type { LauncherSettingsSnapshot } from './launcher-settings-contract.ts'
 import {
-  LAUNCHER_WORKFLOW_SETTING_KEY,
   isLauncherWorkflows,
-  parseLauncherWorkflows,
   initialLauncherWorkflowSettings,
   createLauncherWorkflowSaveGate,
   type LauncherWorkflow,

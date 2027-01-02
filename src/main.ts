@@ -90,7 +90,7 @@ import {
   type Session,
   type WebContents,
 } from 'electron'
-import { createWriteStream, existsSync, lstatSync, mkdirSync, mkdtempSync, realpathSync, rmSync, statSync, writeFileSync, type WriteStream } from 'node:fs'
+import { createWriteStream, existsSync, lstatSync, mkdirSync, realpathSync, statSync, writeFileSync, type WriteStream } from 'node:fs'
 import { lstat, realpath } from 'node:fs/promises'
 import { homedir, tmpdir } from 'node:os'
 import { basename, dirname, extname, join, resolve } from 'node:path'
@@ -251,7 +251,7 @@ import { createLauncherLocalExtensions, resolveLauncherEnabledExtensionIds } fro
 import { LAUNCHER_LOCAL_EXTENSION_DEFAULTS, LAUNCHER_LOCAL_EXTENSION_IDS } from './launcher-local-extension-config.ts'
 import type { LauncherLocalExtensionSettings } from './launcher-local-extension-contract.ts'
 import { isLauncherRendererSettingValue } from './launcher-settings-contract.ts'
-import { LAUNCHER_COMPOSITION, LAUNCHER_HIDE_WINDOW_ON_DEFAULT, normalizeLauncherLocale, type LauncherLocale, type LauncherProviderStatus } from './launcher-contract.ts'
+import { LAUNCHER_COMPOSITION, LAUNCHER_HIDE_WINDOW_ON_DEFAULT, type LauncherLocale, type LauncherProviderStatus } from './launcher-contract.ts'
 import { registerLauncherIpcHandlers, type LauncherSearchIpcRegistration } from './launcher-ipc.ts'
 import { createUserRaycastLauncherSearch, USER_RAYCAST_SEARCH_HANDLER, USER_RAYCAST_FALLBACK_HANDLER, USER_RAYCAST_SEARCH_SOURCE } from './user-raycast-launcher-search.ts'
 import {
@@ -745,7 +745,6 @@ let launcherCore: ReturnType<typeof createLauncherCoreSearch> | undefined
 let launcherProviderInvalidator: ReturnType<typeof createLauncherProviderInvalidator> | undefined
 let launcherInvalidationController = new AbortController()
 let launcherPersistentSetsSync: (() => void) | undefined
-let launcherActions: LauncherActionStore | undefined
 let launcherOwnerReady: Promise<void> = Promise.resolve()
 let launcherOwnerGeneration = 0
 let launcherLocale: LauncherLocale = 'en-US'
@@ -3784,7 +3783,6 @@ function initializeLauncher(): void {
     void userRaycastIconAssets?.synchronize().catch(() => appendLog('desktop', 'Extension icon choices could not be prepared.'))
   }
   launcherPersistentSetsSync()
-  launcherActions = actions
   const launcherGuard = createLauncherIpcGuard({
     launcherSession,
     resolveWindow: sender => launcherWindowRegistry.resolveWindow(sender),

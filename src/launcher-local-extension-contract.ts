@@ -1,4 +1,4 @@
-import { LAUNCHER_LOCAL_EXTENSION_IDS, type LauncherLocalExtensionId } from './launcher-local-extension-config.ts'
+import { LAUNCHER_LOCAL_EXTENSION_IDS } from './launcher-local-extension-config.ts'
 
 export type LauncherUuidFormat = Readonly<{ braces: boolean; hyphens: boolean; quotes: boolean; uppercase: boolean }>
 export type LauncherLocalExtensionSettings = Readonly<{
@@ -11,7 +11,6 @@ export type LauncherLocalExtensionSettings = Readonly<{
   UuidGenerator: Readonly<{ braces: boolean; generatorFormat: LauncherUuidFormat; hyphens: boolean; numberOfUuids: number; quotes: boolean; searchResultFormats: readonly LauncherUuidFormat[]; uppercase: boolean; uuidVersion: 'v4' | 'v6' | 'v7'; validateStrictly: boolean }>
 }>
 
-const ids = new Set(LAUNCHER_LOCAL_EXTENSION_IDS)
 const colorFormats = new Set(['HEX', 'HSL', 'RGB'])
 const uuidVersions = new Set(['v4', 'v6', 'v7'])
 const uuidFormatKeys = ['braces', 'hyphens', 'quotes', 'uppercase'] as const

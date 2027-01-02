@@ -1,6 +1,6 @@
 import { constants } from 'node:fs'
 import { lstat, open, opendir, realpath, rmdir, unlink } from 'node:fs/promises'
-import type { Dir, Dirent } from 'node:fs'
+import type { Dir } from 'node:fs'
 import type { FileHandle } from 'node:fs/promises'
 import path from 'node:path'
 import type { LauncherOsPlatform, LauncherSystemCommand } from './launcher-os-catalog.ts'

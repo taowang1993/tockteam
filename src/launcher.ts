@@ -338,7 +338,6 @@ async function bootstrap(): Promise<void> {
   let userView: ReturnType<typeof createUserRaycastView> | undefined
   let userHudOwner: { extensionId: string; sessionId: string; revision: number; suspended: boolean; popped: boolean; linearSignIn?: 'pending' | 'return' } | undefined
   let activeLocalTool: HTMLElement | undefined
-  let activeLocalToolId: LauncherLocalToolId | undefined
 
   const resultMarkers = () => [
     ...results.querySelectorAll<HTMLElement>('[data-launcher-result-marker]'),
@@ -595,7 +594,6 @@ async function bootstrap(): Promise<void> {
     if (userView) { userView.dispose(); userView = undefined; if (!options.runtimeStopped) void bridge.userRaycastClose().catch(() => undefined) }
     const tool = activeLocalTool
     activeLocalTool = undefined
-    activeLocalToolId = undefined
     tool?.remove()
     for (const element of [searchForm, commandPanel, providerStatuses, results, status, footer]) { element.hidden = false; element.classList.remove('hidden') }
     syncProviderStatuses()
@@ -633,7 +631,6 @@ async function bootstrap(): Promise<void> {
       activeLocalTool?.remove()
       trustedView = createTrustedRaycastView(document, bridge, closeLocalTool, surfaceSettings.locale)
       activeLocalTool = trustedView.element
-      activeLocalToolId = undefined
       hideLauncherControls()
       root.append(trustedView.element)
     }
@@ -645,7 +642,6 @@ async function bootstrap(): Promise<void> {
     userHudOwner = undefined
     userView = createUserRaycastView(document, bridge, closeLocalTool, hostHandoff ? { presentation: 'command' } : {})
     activeLocalTool = userView.element
-    activeLocalToolId = undefined
     hideLauncherControls()
     root.append(userView.element)
     userView.focus()
@@ -672,7 +668,7 @@ async function bootstrap(): Promise<void> {
         owner.suspended = options.popToRootType === 'suspended' && userView !== undefined
         if (!owner.suspended && userView) {
           userView.dispose(); userView = undefined
-          activeLocalTool?.remove(); activeLocalTool = undefined; activeLocalToolId = undefined
+          activeLocalTool?.remove(); activeLocalTool = undefined
           owner.popped = true
           for (const element of [searchForm, commandPanel, providerStatuses, results, status, footer]) { element.hidden = false; element.classList.remove('hidden') }
           syncProviderStatuses()
@@ -732,7 +728,6 @@ async function bootstrap(): Promise<void> {
     try { localSettings = await bridge.getLocalExtensionSettings() } catch { setStatus(messages().fileSearchUnavailable, 'error'); restoreSearchFocus(); return }
     const tool = createLauncherLocalTool({ document, extensionId, locale: surfaceSettings.locale, onClose: closeLocalTool, settings: localSettings })
     activeLocalTool = tool
-    activeLocalToolId = extensionId
     hideLauncherControls()
     root.append(tool)
   }
@@ -743,7 +738,6 @@ async function bootstrap(): Promise<void> {
       searchEngineId: surfaceSettings.searchEngineId,
     } })
     activeLocalTool = tool
-    activeLocalToolId = undefined
     hideLauncherControls()
     root.append(tool)
   }
@@ -754,7 +748,6 @@ async function bootstrap(): Promise<void> {
       searchEngineId: surfaceSettings.searchEngineId,
     } })
     activeLocalTool = tool
-    activeLocalToolId = undefined
     hideLauncherControls()
     root.append(tool)
   }
@@ -762,7 +755,6 @@ async function bootstrap(): Promise<void> {
     const tool = createTrustedRaycastTrustView(document, bridge, closeLocalTool, surfaceSettings.locale)
     trustManagement = tool
     activeLocalTool = tool.element
-    activeLocalToolId = undefined
     hideLauncherControls()
     root.append(tool.element)
     tool.focus()
@@ -789,7 +781,7 @@ async function bootstrap(): Promise<void> {
       closeTrusted()
       openTrustedRaycastTrustView()
     }, surfaceSettings.locale)
-    firstUseView = tool; activeLocalTool = tool.element; activeLocalToolId = undefined
+    firstUseView = tool; activeLocalTool = tool.element
     hideLauncherControls(); root.append(tool.element)
   }
 
@@ -1093,7 +1085,7 @@ async function bootstrap(): Promise<void> {
         const failedView = currentInstalledInvocationView()
         if (failedView && (!userHudOwner || userHudOwner.sessionId === installedInvocationSession)) {
           failedView.dispose(); userView = undefined; userHudOwner = undefined
-          activeLocalTool?.remove(); activeLocalTool = undefined; activeLocalToolId = undefined
+          activeLocalTool?.remove(); activeLocalTool = undefined
           for (const element of [searchForm, commandPanel, providerStatuses, results, status, footer]) { element.hidden = false; element.classList.remove('hidden') }
         }
         commandInputs.failed()

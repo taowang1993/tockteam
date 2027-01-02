@@ -1,5 +1,4 @@
 import { v4 as uuidv4, v6 as uuidv6, v7 as uuidv7 } from 'uuid'
-import { LAUNCHER_LOCAL_EXTENSION_DEFAULTS, type LauncherLocalExtensionId } from './launcher-local-extension-config.ts'
 import type { LauncherLocalExtensionSettings, LauncherUuidFormat } from './launcher-local-extension-contract.ts'
 import type { LauncherLocale } from './launcher-contract.ts'
 import { launcherText } from './launcher-i18n.ts'

@@ -5,7 +5,6 @@ import { LAUNCHER_FILE_SEARCH_ACTION_ID, LAUNCHER_FILE_SEARCH_QUERY_PREFIX, laun
 import { isLauncherRendererSettingValue } from './launcher-settings-contract.ts'
 import type {
   LauncherFileSearchEntry,
-  LauncherFileSearchIdentity,
   LauncherFileSearchPlatform,
   LauncherFileSearchScanners,
   LauncherSimpleFileSearchFolder,
@@ -99,10 +98,6 @@ function isWithinHome(platform: LauncherFileSearchPlatform, homePath: string, ca
   if (!bounded(homePath, 4_096) || !bounded(candidate) || !api.isAbsolute(homePath) || !api.isAbsolute(candidate)) return false
   const relative = api.relative(api.resolve(homePath), api.resolve(candidate))
   return (!strict && relative === '') || (relative !== '' && relative !== '..' && !relative.startsWith(`..${api.sep}`) && !api.isAbsolute(relative))
-}
-
-function sameIdentity(left: LauncherFileSearchIdentity, right: LauncherFileSearchIdentity): boolean {
-  return left.dev === right.dev && left.ino === right.ino
 }
 
 function asFolderSettings(value: unknown): readonly LauncherSimpleFileSearchFolder[] {

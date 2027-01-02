@@ -29,7 +29,7 @@ import { createUserRaycastListAccessory, paintUserRaycastListAccessory } from '.
 import { isUserRaycastGridAccessoryProjection } from './user-raycast-grid-accessory.ts'
 import { decorateUserRaycastDetailMetadataValue, paintUserRaycastDetailMetadataValue } from './user-raycast-detail-metadata-renderer.ts'
 import type { LauncherPreloadBridge } from './launcher-preload-bridge.ts'
-import { isUserRaycastViewMessage, type UserRaycastLaunchInfo, type UserRaycastFieldEvent, type UserRaycastFieldValue, type UserRaycastStatus } from './user-raycast-contract.ts'
+import { isUserRaycastViewMessage, type UserRaycastLaunchInfo, type UserRaycastFieldValue, type UserRaycastStatus } from './user-raycast-contract.ts'
 import type { UserRaycastMessage } from './user-raycast-manager.ts'
 import type { UserRaycastPreferenceRequest } from './user-raycast-preference-contract.ts'
 
