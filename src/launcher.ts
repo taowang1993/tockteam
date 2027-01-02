@@ -1680,6 +1680,8 @@ async function bootstrap(): Promise<void> {
       void bridge.openSettings().catch(() => undefined)
       return
     }
+    // Copy belongs to the selected query text. With just a caret, keep the result's Copy shortcut.
+    if (hasPrimaryModifier(event) && event.key.toLowerCase() === 'c' && search.selectionStart !== search.selectionEnd) return
     const shortcutAction = selectedItem() === undefined ? undefined : [selectedItem()!.defaultAction, ...(selectedItem()!.additionalActions ?? [])]
       .find(action => action.keyboardShortcut !== undefined && launcherShortcutMatches(event, action.keyboardShortcut, surfacePlatform))
     if (shortcutAction !== undefined) {

@@ -10,10 +10,10 @@ import { trustedRaycastCatalog } from '../src/trusted-raycast-catalog.ts'
 const { JSDOM } = createRequire(new URL('../plugins/tocktutor/packages/tockteam-tocktutor-workbench/package.json', import.meta.url))('jsdom')
 const renderer = buildSync({ entryPoints: [fileURLToPath(new URL('../src/launcher.ts', import.meta.url))], bundle: true, format: 'iife', platform: 'browser', write: false }).outputFiles[0]!.text
 
-async function delayedSearch(alerts?: Pick<LauncherSurfaceSettings, 'locale' | 'providerStatuses'>) {
+async function delayedSearch(alerts?: Pick<LauncherSurfaceSettings, 'locale' | 'providerStatuses'>, platform = 'MacIntel') {
   const dom = new JSDOM(readFileSync(new URL('../src/launcher.html', import.meta.url), 'utf8'), { pretendToBeVisual: true, runScripts: 'outside-only' })
   const document = dom.window.document as Document
-  Object.defineProperty(dom.window.navigator, 'platform', { value: 'MacIntel' })
+  Object.defineProperty(dom.window.navigator, 'platform', { value: platform })
   const search = document.querySelector<HTMLInputElement>('#launcher-search')!
   const settings = parseLauncherSurfaceSettings({ fuzziness: 0.5, history: [], historyEnabled: false, historyLimit: 10, maxSearchResultItems: 50, searchEngineId: 'fuzzysort', ...alerts })
   const actions: string[] = []
@@ -31,7 +31,7 @@ async function delayedSearch(alerts?: Pick<LauncherSurfaceSettings, 'locale' | '
       const name = query || 'Sample Notes'
       const item = { id: name, name, description: 'Test Result', sourceExtension: 'Applications',
         defaultAction: { actionId: name, description: 'Open' },
-        additionalActions: [{ actionId: 'copy', description: 'Copy Path', keyboardShortcut: 'Cmd+C' }, { actionId: 'reveal', description: 'Show in Finder' }] }
+        additionalActions: [{ actionId: 'copy', description: 'Copy Path', keyboardShortcut: platform === 'MacIntel' ? 'Cmd+C' : 'Ctrl+C' }, { actionId: 'reveal', description: 'Show in Finder' }] }
       const sections = query === 'Empty' ? [] : [{ id: 'results', items: [item] }]
       return { sections, resultSetId: name, status: { indexedItemCount: sections.length } }
     },
@@ -85,6 +85,28 @@ for (const key of ['Enter', '1']) test(`a changed query requires a fresh press o
     f.press(key, key === '1')
     await f.drain()
     assert.deepEqual(f.actions, ['Atlas'])
+  } finally { f.dom.window.close() }
+})
+
+for (const platform of ['MacIntel', 'Win32', 'Linux x86_64']) test(`Copy prefers selected search text over Copy Path on ${platform}`, async () => {
+  const f = await delayedSearch(undefined, platform)
+  try {
+    const copy = () => f.search.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', {
+      key: 'c', metaKey: platform === 'MacIntel', ctrlKey: platform !== 'MacIntel', bubbles: true, cancelable: true,
+    }))
+    f.type('Atlas')
+    f.reply.resolve()
+    await f.drain()
+    f.search.setSelectionRange(1, 4)
+    const nativeCopy = copy()
+    await f.drain()
+    assert.deepEqual(f.actions, [], 'copying a substring must not run the result action')
+    assert.equal(nativeCopy, true)
+    assert.equal(f.document.activeElement, f.search)
+    f.search.setSelectionRange(3, 3)
+    assert.equal(copy(), false, 'without a selection the result shortcut still works')
+    await f.drain()
+    assert.deepEqual(f.actions, ['copy'])
   } finally { f.dom.window.close() }
 })
 

@@ -42,7 +42,7 @@ function mount(parseLauncherSurfaceSettings, createElement, icons, mode) {
     defaultAction: { actionId: 'open-' + index, description: 'Open Project' },
     additionalActions: [
       { actionId: 'reveal-' + index, description: 'Show in Finder', keyboardShortcut: 'Cmd+O' },
-      { actionId: 'copy-' + index, description: 'Copy Path', keyboardShortcut: 'Cmd+Shift+C' },
+      { actionId: 'copy-' + index, description: 'Copy Path', keyboardShortcut: 'Cmd+C' },
       { actionId: 'favorite-' + index, description: 'Add to Favorites', keyboardShortcut: 'Cmd+F' },
     ],
   }))
@@ -152,6 +152,14 @@ async function verify(page, mode, paths) {
   await filter.press('Escape')
   check(await search.inputValue() === 'project' && await search.evaluate(node => node === document.activeElement), 'Search lost focus or query')
   check(await page.locator('[data-result-id="project-1"][aria-selected="true"]').count() === 1, 'Selection changed')
+  // A synthetic event checks who handles Copy without accessing the system clipboard.
+  const copiedText = await search.evaluate(node => {
+    node.select()
+    const native = node.dispatchEvent(new KeyboardEvent('keydown', { key: 'c', metaKey: true, bubbles: true, cancelable: true }))
+    return native && node === document.activeElement && node.value.slice(node.selectionStart, node.selectionEnd)
+  })
+  check(copiedText === 'project' && await page.evaluate(() => !window.proof.events.length), 'Copy ran a result instead of leaving the selected query to the editor')
+  await capture('root-selection', ['Project Review', 'Project Planner'])
   await page.locator('[aria-controls="launcher-actions-menu"]').click()
   await filter.fill('copy')
   await filter.press('Enter')
@@ -196,7 +204,7 @@ async function verify(page, mode, paths) {
 }
 
 export function launcherActionsScene(evidence, mode) {
-  const paths = Object.fromEntries(['root-actions', 'root-copy', 'projects', 'project-actions', 'project-date', 'grid'].map(key => [key, join(evidence, key + '-' + mode + '.png')]))
+  const paths = Object.fromEntries(['root-actions', 'root-copy', 'root-selection', 'projects', 'project-actions', 'project-date', 'grid'].map(key => [key, join(evidence, key + '-' + mode + '.png')]))
   return {
     files: Object.values(paths).map(path => path.slice(evidence.length + 1)),
     source: "import { parseLauncherSurfaceSettings } from './src/launcher-contract.ts'; import { createElement, Folder, Archive, Calendar, Link, ArrowRight } from 'lucide'; (" +

@@ -133,6 +133,7 @@ The renderer provides:
 
 - one semantic search combobox and grouped `Pinned`, `Recent`, `Commands`, and `Applications` options for an empty query, with typed `Results` except when a calculation shows `Calculator` and optional `Files` groups;
 - Enter, arrows, Home/End, Ctrl/Cmd+number, Ctrl/Cmd+K, Ctrl/Cmd+F, Ctrl/Cmd+Delete, history, and layered Escape behavior;
+- Ctrl/Cmd+C copies selected query text. With only a caret, it runs the highlighted result’s copy shortcut when available.
 - keyboard-navigable additional-action, file-search, and network-tool menus; a root capture guard preserves IME composition defaults before any nested keyboard handler;
 - reopening after hiding disposes the revoked trusted-command view and returns to fresh root results rather than resuming a dead child;
 - finite Base64, Rowland, UUID, file-search, and network tools;
