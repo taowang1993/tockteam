@@ -15,7 +15,7 @@
 
 static const NSUInteger ByteLimit = 65536;
 // App plists may contain large document-type tables; wire messages remain limited to 64 KiB.
-static const NSUInteger PlistByteLimit = 1024 * 1024;
+static const off_t PlistByteLimit = 1024 * 1024;
 static void fail(int code) {
   fputs("Application lookup failed\n", stderr);
   exit(code);
@@ -174,7 +174,7 @@ static NSArray *allApplications(NSArray *roots) {
     __block BOOL failed = NO;
     NSDirectoryEnumerator<NSURL *> *entries = [files enumeratorAtURL:base includingPropertiesForKeys:@[NSURLIsDirectoryKey]
       options:NSDirectoryEnumerationSkipsHiddenFiles | NSDirectoryEnumerationSkipsPackageDescendants
-      errorHandler:^BOOL(NSURL *url, NSError *error) { failed = YES; return NO; }];
+      errorHandler:^BOOL(__unused NSURL *url, __unused NSError *error) { failed = YES; return NO; }];
     if (!entries) fail(4);
     for (NSURL *entry in entries) {
       if (++visits > 20000) fail(3);
