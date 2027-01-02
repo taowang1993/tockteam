@@ -209,6 +209,13 @@ test('The five first-party Linear commands run in the public worker with fake si
     assert.deepEqual(warnings, [])
     provider?.verify(name)
   })
+  // Only the offline fixture can feed a gallery. No account or approval data is exported.
+  const gallery = process.env.TOCKTEAM_LINEAR_GALLERY_FORMS
+  if (gallery) {
+    assert.equal(sdk, undefined)
+    assert.deepEqual(Object.keys(frames), ['create-issue', 'create-project'])
+    writeFileSync(gallery, JSON.stringify(frames), { flag: 'wx', mode: 0o600 })
+  }
   const cli = process.env.TOCKTEAM_LINEAR_BROWSER_CLI
   if (cli) {
     assert.deepEqual(Object.keys(frames), ['create-issue', 'create-project'])
