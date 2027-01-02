@@ -1,0 +1,648 @@
+{
+  "revision": "8abdd63d16ef4244e3e048c3117cd411f21bc67e",
+  "mode": "Offline browser with sample data",
+  "checks": {
+    "renderer and integration": {
+      "tests": 921,
+      "pass": 921,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "packaging contracts": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "confirmation and refresh": {
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "appearances": {
+    "dark": {
+      "browser": "msedge",
+      "bundleSha256": "a3715cbdbe87722cc6d3cfff2544c8d8c0dddef9224c3884d93bc5bfc147894e",
+      "mockKeychain": true,
+      "homePreserved": true,
+      "rootPid": 8002,
+      "cleanup": {
+        "socketRemoved": true,
+        "serverClosed": true,
+        "residue": [],
+        "closeError": null,
+        "observedProcesses": 8
+      },
+      "captures": [
+        {
+          "key": "root-actions",
+          "viewport": [
+            1512,
+            949,
+            2
+          ],
+          "route": "/",
+          "theme": "dark",
+          "skin": null,
+          "shell": {
+            "x": 381,
+            "y": 237,
+            "width": 750,
+            "height": 475
+          },
+          "panel": {
+            "x": 798,
+            "y": 462.5,
+            "width": 320,
+            "height": 201
+          },
+          "overlay": "#1B1B1B",
+          "rows": [],
+          "footer": {
+            "x": 382,
+            "y": 667,
+            "width": 748,
+            "height": 44
+          },
+          "filter": "",
+          "focused": "Search Actions",
+          "choices": [
+            "Open Project",
+            "Show in Finder (Cmd+O)",
+            "Copy Path (Cmd+Shift+C)",
+            "Add to Favorites (Cmd+F)"
+          ],
+          "content": "TockLauncher\nSearch TockTeam\nResults\nP\nProject Planner\nLocal Project\n⌘\n1\nP\nProject Review\nLocal Project\n⌘\n2\nP\nProject Notes\nLocal Project\n⌘\n3\n\n3 indexed destinations\n\nP\nProject Review\nLocal Extensions\nOpen Command\n↵\nActions\n⌘\nK\nOpen Project\n↵\nShow in Finder\n⌘\nO\nCopy Path\n⌘\n⇧\nC\nAdd to Favorites\n⌘\nF",
+          "overflow": 0,
+          "png": {
+            "file": "captures/root-actions-dark.png",
+            "sha256": "485373fb04550f5b60871f9d47926173e4a077cab6ee7c4d02cece1eef5f6212",
+            "size": [
+              3024,
+              1898
+            ]
+          }
+        },
+        {
+          "key": "root-copy",
+          "viewport": [
+            1512,
+            949,
+            2
+          ],
+          "route": "/",
+          "theme": "dark",
+          "skin": null,
+          "shell": {
+            "x": 381,
+            "y": 237,
+            "width": 750,
+            "height": 475
+          },
+          "panel": {
+            "x": 798,
+            "y": 570.5,
+            "width": 320,
+            "height": 93
+          },
+          "overlay": "#1B1B1B",
+          "rows": [],
+          "footer": {
+            "x": 382,
+            "y": 667,
+            "width": 748,
+            "height": 44
+          },
+          "filter": "copy",
+          "focused": "Search Actions",
+          "choices": [
+            "Copy Path (Cmd+Shift+C)"
+          ],
+          "content": "TockLauncher\nSearch TockTeam\nResults\nP\nProject Planner\nLocal Project\n⌘\n1\nP\nProject Review\nLocal Project\n⌘\n2\nP\nProject Notes\nLocal Project\n⌘\n3\n\n3 indexed destinations\n\nP\nProject Review\nLocal Extensions\nOpen Command\n↵\nActions\n⌘\nK\nCopy Path\n⌘\n⇧\nC",
+          "overflow": 0,
+          "png": {
+            "file": "captures/root-copy-dark.png",
+            "sha256": "d5de0bebb473ac6d5633e6a0e2466afdbb1ac1b1d3fd37cb4b1d26a504570629",
+            "size": [
+              3024,
+              1898
+            ]
+          }
+        },
+        {
+          "key": "projects",
+          "viewport": [
+            1512,
+            949,
+            2
+          ],
+          "route": "/",
+          "theme": "dark",
+          "skin": null,
+          "shell": {
+            "x": 381,
+            "y": 237,
+            "width": 750,
+            "height": 475
+          },
+          "panel": null,
+          "overlay": "#1B1B1B",
+          "rows": [
+            42,
+            42,
+            42,
+            42
+          ],
+          "footer": {
+            "x": 382,
+            "y": 667,
+            "width": 748,
+            "height": 44
+          },
+          "focused": null,
+          "choices": [],
+          "selected": "mobile",
+          "content": "TockLauncher\nProject Planner\nBack to Search\n\nActive Projects\nAtlas Launch\nDesign\nDue Dec 19\nMobile Navigation\nEngineering\nDue Dec 22\nResearch Library\nResearch\nDue Jan 08\nUpcoming\nAccessibility Audit\nQuality\nDue Jan 12\nMobile Navigation\nOpen Project\n↵\nActions\n⌘\nK",
+          "overflow": 0,
+          "png": {
+            "file": "captures/projects-dark.png",
+            "sha256": "2b1460141211c101d3893ff94cc908ed6cd7f43f7bf0f42a76b00cd4c06e6dd2",
+            "size": [
+              3024,
+              1898
+            ]
+          }
+        },
+        {
+          "key": "project-actions",
+          "viewport": [
+            1512,
+            949,
+            2
+          ],
+          "route": "/",
+          "theme": "dark",
+          "skin": null,
+          "shell": {
+            "x": 381,
+            "y": 237,
+            "width": 750,
+            "height": 475
+          },
+          "panel": {
+            "x": 800,
+            "y": 463,
+            "width": 320,
+            "height": 201
+          },
+          "overlay": "#1B1B1B",
+          "rows": [
+            42,
+            42,
+            42,
+            42
+          ],
+          "footer": {
+            "x": 382,
+            "y": 667,
+            "width": 748,
+            "height": 44
+          },
+          "filter": "",
+          "focused": "Search Actions",
+          "choices": [
+            "Open Project",
+            "Set Due Date",
+            "Copy Project Link",
+            "Archive Project"
+          ],
+          "selected": "mobile",
+          "content": "TockLauncher\nProject Planner\nBack to Search\n\nActive Projects\nAtlas Launch\nDesign\nDue Dec 19\nMobile Navigation\nEngineering\nDue Dec 22\nResearch Library\nResearch\nDue Jan 08\nUpcoming\nAccessibility Audit\nQuality\nDue Jan 12\nMobile Navigation\nOpen Project\n↵\nActions\n⌘\nK\nOpen Project\n↵\nSet Due Date\n⌘D\nCopy Project Link\n⌘⇧C\nArchive Project",
+          "overflow": 0,
+          "png": {
+            "file": "captures/project-actions-dark.png",
+            "sha256": "83b5ccb083736b1e1317860a4dfb6f9bf8bf0affa32e5e6caf20e3cdba5a1874",
+            "size": [
+              3024,
+              1898
+            ]
+          }
+        },
+        {
+          "key": "project-date",
+          "viewport": [
+            1512,
+            949,
+            2
+          ],
+          "route": "/",
+          "theme": "dark",
+          "skin": null,
+          "shell": {
+            "x": 381,
+            "y": 237,
+            "width": 750,
+            "height": 475
+          },
+          "panel": {
+            "x": 800,
+            "y": 571,
+            "width": 320,
+            "height": 93
+          },
+          "overlay": "#1B1B1B",
+          "rows": [
+            42,
+            42,
+            42,
+            42
+          ],
+          "footer": {
+            "x": 382,
+            "y": 667,
+            "width": 748,
+            "height": 44
+          },
+          "filter": "date",
+          "focused": "Search Actions",
+          "choices": [
+            "Set Due Date"
+          ],
+          "selected": "mobile",
+          "content": "TockLauncher\nProject Planner\nBack to Search\n\nActive Projects\nAtlas Launch\nDesign\nDue Dec 19\nMobile Navigation\nEngineering\nDue Dec 22\nResearch Library\nResearch\nDue Jan 08\nUpcoming\nAccessibility Audit\nQuality\nDue Jan 12\nMobile Navigation\nOpen Project\n↵\nActions\n⌘\nK\nSet Due Date\n⌘D",
+          "overflow": 0,
+          "png": {
+            "file": "captures/project-date-dark.png",
+            "sha256": "b8553579df508fb2188af88e38abeb8ff1b076fae634d2aa851404747d927107",
+            "size": [
+              3024,
+              1898
+            ]
+          }
+        },
+        {
+          "key": "grid",
+          "viewport": [
+            1512,
+            949,
+            2
+          ],
+          "route": "/",
+          "theme": "dark",
+          "skin": null,
+          "shell": {
+            "x": 381,
+            "y": 237,
+            "width": 750,
+            "height": 475
+          },
+          "panel": null,
+          "overlay": "#1B1B1B",
+          "rows": [],
+          "footer": {
+            "x": 382,
+            "y": 667,
+            "width": 748,
+            "height": 44
+          },
+          "focused": null,
+          "choices": [],
+          "selected": "Jade",
+          "content": "TockLauncher\nProject Planner\nBack to Search\n\nAction Complete\n\nIris\nSky\nJade\nAmber\nJade\nCopy Color\n↵\nActions\n⌘\nK",
+          "overflow": 0,
+          "png": {
+            "file": "captures/grid-dark.png",
+            "sha256": "693a31d440421e0343f6d5c525612811dec6090000582bf4bb9e8adb802efcd0",
+            "size": [
+              3024,
+              1898
+            ]
+          }
+        }
+      ],
+      "events": [
+        "copy-1",
+        "mobile-open",
+        "Jade-details"
+      ],
+      "errors": [],
+      "network": []
+    },
+    "light": {
+      "browser": "msedge",
+      "bundleSha256": "9eaa13dffb9802d5dfb97551580a18033ef345a864a43c3a132c8a0f1203699a",
+      "mockKeychain": true,
+      "homePreserved": true,
+      "rootPid": 8056,
+      "cleanup": {
+        "socketRemoved": true,
+        "serverClosed": true,
+        "residue": [],
+        "closeError": null,
+        "observedProcesses": 8
+      },
+      "captures": [
+        {
+          "key": "root-actions",
+          "viewport": [
+            1512,
+            949,
+            2
+          ],
+          "route": "/",
+          "theme": "light",
+          "skin": null,
+          "shell": {
+            "x": 381,
+            "y": 237,
+            "width": 750,
+            "height": 475
+          },
+          "panel": {
+            "x": 798,
+            "y": 462.5,
+            "width": 320,
+            "height": 201
+          },
+          "overlay": "#FFFFFF",
+          "rows": [],
+          "footer": {
+            "x": 382,
+            "y": 667,
+            "width": 748,
+            "height": 44
+          },
+          "filter": "",
+          "focused": "Search Actions",
+          "choices": [
+            "Open Project",
+            "Show in Finder (Cmd+O)",
+            "Copy Path (Cmd+Shift+C)",
+            "Add to Favorites (Cmd+F)"
+          ],
+          "content": "TockLauncher\nSearch TockTeam\nResults\nP\nProject Planner\nLocal Project\n⌘\n1\nP\nProject Review\nLocal Project\n⌘\n2\nP\nProject Notes\nLocal Project\n⌘\n3\n\n3 indexed destinations\n\nP\nProject Review\nLocal Extensions\nOpen Command\n↵\nActions\n⌘\nK\nOpen Project\n↵\nShow in Finder\n⌘\nO\nCopy Path\n⌘\n⇧\nC\nAdd to Favorites\n⌘\nF",
+          "overflow": 0,
+          "png": {
+            "file": "captures/root-actions-light.png",
+            "sha256": "59a1603459e93b5374d0ba7c4c7eb6c0c3f643b580d861b064916756e0b1eda6",
+            "size": [
+              3024,
+              1898
+            ]
+          }
+        },
+        {
+          "key": "root-copy",
+          "viewport": [
+            1512,
+            949,
+            2
+          ],
+          "route": "/",
+          "theme": "light",
+          "skin": null,
+          "shell": {
+            "x": 381,
+            "y": 237,
+            "width": 750,
+            "height": 475
+          },
+          "panel": {
+            "x": 798,
+            "y": 570.5,
+            "width": 320,
+            "height": 93
+          },
+          "overlay": "#FFFFFF",
+          "rows": [],
+          "footer": {
+            "x": 382,
+            "y": 667,
+            "width": 748,
+            "height": 44
+          },
+          "filter": "copy",
+          "focused": "Search Actions",
+          "choices": [
+            "Copy Path (Cmd+Shift+C)"
+          ],
+          "content": "TockLauncher\nSearch TockTeam\nResults\nP\nProject Planner\nLocal Project\n⌘\n1\nP\nProject Review\nLocal Project\n⌘\n2\nP\nProject Notes\nLocal Project\n⌘\n3\n\n3 indexed destinations\n\nP\nProject Review\nLocal Extensions\nOpen Command\n↵\nActions\n⌘\nK\nCopy Path\n⌘\n⇧\nC",
+          "overflow": 0,
+          "png": {
+            "file": "captures/root-copy-light.png",
+            "sha256": "32b7357189ff0e3cfdfec97b8a11c108c3e423191c9cd4b914f21d2f5bdf1a07",
+            "size": [
+              3024,
+              1898
+            ]
+          }
+        },
+        {
+          "key": "projects",
+          "viewport": [
+            1512,
+            949,
+            2
+          ],
+          "route": "/",
+          "theme": "light",
+          "skin": null,
+          "shell": {
+            "x": 381,
+            "y": 237,
+            "width": 750,
+            "height": 475
+          },
+          "panel": null,
+          "overlay": "#FFFFFF",
+          "rows": [
+            42,
+            42,
+            42,
+            42
+          ],
+          "footer": {
+            "x": 382,
+            "y": 667,
+            "width": 748,
+            "height": 44
+          },
+          "focused": null,
+          "choices": [],
+          "selected": "mobile",
+          "content": "TockLauncher\nProject Planner\nBack to Search\n\nActive Projects\nAtlas Launch\nDesign\nDue Dec 19\nMobile Navigation\nEngineering\nDue Dec 22\nResearch Library\nResearch\nDue Jan 08\nUpcoming\nAccessibility Audit\nQuality\nDue Jan 12\nMobile Navigation\nOpen Project\n↵\nActions\n⌘\nK",
+          "overflow": 0,
+          "png": {
+            "file": "captures/projects-light.png",
+            "sha256": "e39b4eaab65d8e19a316673c098d3f65e5aa885684473ef2f14c876af0ab6ce7",
+            "size": [
+              3024,
+              1898
+            ]
+          }
+        },
+        {
+          "key": "project-actions",
+          "viewport": [
+            1512,
+            949,
+            2
+          ],
+          "route": "/",
+          "theme": "light",
+          "skin": null,
+          "shell": {
+            "x": 381,
+            "y": 237,
+            "width": 750,
+            "height": 475
+          },
+          "panel": {
+            "x": 800,
+            "y": 463,
+            "width": 320,
+            "height": 201
+          },
+          "overlay": "#FFFFFF",
+          "rows": [
+            42,
+            42,
+            42,
+            42
+          ],
+          "footer": {
+            "x": 382,
+            "y": 667,
+            "width": 748,
+            "height": 44
+          },
+          "filter": "",
+          "focused": "Search Actions",
+          "choices": [
+            "Open Project",
+            "Set Due Date",
+            "Copy Project Link",
+            "Archive Project"
+          ],
+          "selected": "mobile",
+          "content": "TockLauncher\nProject Planner\nBack to Search\n\nActive Projects\nAtlas Launch\nDesign\nDue Dec 19\nMobile Navigation\nEngineering\nDue Dec 22\nResearch Library\nResearch\nDue Jan 08\nUpcoming\nAccessibility Audit\nQuality\nDue Jan 12\nMobile Navigation\nOpen Project\n↵\nActions\n⌘\nK\nOpen Project\n↵\nSet Due Date\n⌘D\nCopy Project Link\n⌘⇧C\nArchive Project",
+          "overflow": 0,
+          "png": {
+            "file": "captures/project-actions-light.png",
+            "sha256": "686084c92038537efc81a61a4a93d6aadda3d6d6a089f41faba25329613f7395",
+            "size": [
+              3024,
+              1898
+            ]
+          }
+        },
+        {
+          "key": "project-date",
+          "viewport": [
+            1512,
+            949,
+            2
+          ],
+          "route": "/",
+          "theme": "light",
+          "skin": null,
+          "shell": {
+            "x": 381,
+            "y": 237,
+            "width": 750,
+            "height": 475
+          },
+          "panel": {
+            "x": 800,
+            "y": 571,
+            "width": 320,
+            "height": 93
+          },
+          "overlay": "#FFFFFF",
+          "rows": [
+            42,
+            42,
+            42,
+            42
+          ],
+          "footer": {
+            "x": 382,
+            "y": 667,
+            "width": 748,
+            "height": 44
+          },
+          "filter": "date",
+          "focused": "Search Actions",
+          "choices": [
+            "Set Due Date"
+          ],
+          "selected": "mobile",
+          "content": "TockLauncher\nProject Planner\nBack to Search\n\nActive Projects\nAtlas Launch\nDesign\nDue Dec 19\nMobile Navigation\nEngineering\nDue Dec 22\nResearch Library\nResearch\nDue Jan 08\nUpcoming\nAccessibility Audit\nQuality\nDue Jan 12\nMobile Navigation\nOpen Project\n↵\nActions\n⌘\nK\nSet Due Date\n⌘D",
+          "overflow": 0,
+          "png": {
+            "file": "captures/project-date-light.png",
+            "sha256": "e909d7f039662bacde3de291595e2ce1e777b37c18fbeab43623af5299663cea",
+            "size": [
+              3024,
+              1898
+            ]
+          }
+        },
+        {
+          "key": "grid",
+          "viewport": [
+            1512,
+            949,
+            2
+          ],
+          "route": "/",
+          "theme": "light",
+          "skin": null,
+          "shell": {
+            "x": 381,
+            "y": 237,
+            "width": 750,
+            "height": 475
+          },
+          "panel": null,
+          "overlay": "#FFFFFF",
+          "rows": [],
+          "footer": {
+            "x": 382,
+            "y": 667,
+            "width": 748,
+            "height": 44
+          },
+          "focused": null,
+          "choices": [],
+          "selected": "Jade",
+          "content": "TockLauncher\nProject Planner\nBack to Search\n\nAction Complete\n\nIris\nSky\nJade\nAmber\nJade\nCopy Color\n↵\nActions\n⌘\nK",
+          "overflow": 0,
+          "png": {
+            "file": "captures/grid-light.png",
+            "sha256": "1eb51af5b3b8889aa5b4ae8ab5f0bea04dc7b6b8160278044c930d9f827d18f3",
+            "size": [
+              3024,
+              1898
+            ]
+          }
+        }
+      ],
+      "events": [
+        "copy-1",
+        "mobile-open",
+        "Jade-details"
+      ],
+      "errors": [],
+      "network": []
+    }
+  }
+}
