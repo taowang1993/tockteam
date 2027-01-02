@@ -86,9 +86,11 @@ try {
     // Keep the exact launcher document and theme. The framing only simulates the window bounds.
     const launcher = await readFile(join(repo, 'src/launcher.html'), 'utf8')
     const backdrop = mode === 'dark' ? '#111318' : '#e7e9ef'
+    // Keep fixed menus inside the simulated launcher window, as in Desktop.
+    const bounds = selector === '--first-use' ? 'transform:translateZ(0)' : ''
     html = launcher.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/u, '')
       .replace('<link rel="stylesheet" href="./launcher.css" />', () =>
-        `<link rel="icon" href="data:,"><style>${css}</style><style>body.bg-transparent{display:grid;place-items:center;background:${backdrop}}#launcher-root{width:750px;height:475px}</style>`)
+        `<link rel="icon" href="data:,"><style>${css}</style><style>body.bg-transparent{display:grid;place-items:center;background:${backdrop}}#launcher-root{width:750px;height:475px;${bounds}}</style>`)
       .replace('src="./launcher.js"', 'src="/fixture.js"')
   } else {
     const theme = await readFile(join(repo, '.stage/dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js'), 'utf8')

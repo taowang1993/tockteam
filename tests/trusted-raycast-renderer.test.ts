@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { kaomojiSvg } from './fixtures/trusted-raycast-kaomoji.ts'
 import { createTrustedRaycastCanIUsePreferenceForm } from '../src/trusted-raycast-can-i-use-preference-form.ts'
 import { createTrustedRaycastView } from '../src/trusted-raycast-renderer.ts'
 import type { LauncherPreloadBridge } from '../src/launcher-preload-bridge.ts'
@@ -28,7 +29,6 @@ const flush = () => new Promise(resolve => setImmediate(resolve))
 const projection = (revision: number): TrustedRaycastViewMessage => ({ type: revision ? 'patch' : 'ready', extensionId: 'google-translate', sessionId: 's', generation: 'g', revision, root: { type: 'raycast-list', props: { searchEventId: `e${revision}` }, children: [] } })
 const inputOf = (nodes: Element[]): Element => nodes.find(node => node.id === 'trusted-raycast-search')!
 const errorOf = (nodes: Element[]): Element => nodes.find(node => node.getAttribute('role') === 'alert')!
-const kaomojiSvg = (fill: '#000' | '#fff', text: string): string => `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" >\n  <text dominant-baseline="middle" x="45" y="45" text-anchor="middle" fill="${fill}" font-size="8px" text-length="90" length-adjust="spacing">\n    ${[...text].map(value => `&#${value.charCodeAt(0)};`).join('')}\n  </text>\n</svg>`).toString('base64')}`
 
 test('Can I Use discloses visible, matching and total feature counts with its own identity', () => {
   const nodes: Element[] = []

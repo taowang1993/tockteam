@@ -11,7 +11,10 @@ const scripts = new URL('../scripts/', import.meta.url)
 const source = (file: string) => readFileSync(new URL(file, scripts), 'utf8')
 
 for (const [name, factory, files] of [
-  ['first-use-browser', 'firstUseScene', ['built-in-dark.png', 'built-in-light.png', 'extensions-dark.png', 'extensions-light.png']],
+  ['first-use-browser', 'firstUseScene', [
+    'built-in-dark.png', 'built-in-light.png', 'extensions-dark.png', 'extensions-light.png',
+    'kaomoji-actions-dark.png', 'kaomoji-actions-light.png',
+  ]],
   ['preference-keyboard', 'preferenceKeyboardScene', []],
 ] as const) {
   test(`bundled ${name} uses the shared isolated browser without a second launcher`, async () => {
