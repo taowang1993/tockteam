@@ -68,6 +68,10 @@ export async function runKaomojiVisual({ launcher, workbench, userData, capture,
   assert.equal(await searchbox.evaluate(node => node === document.activeElement), true)
   await searchbox.press('Meta+k')
   await menu.waitFor()
+  assert.ok(await first.evaluate(button => {
+    const style = getComputedStyle(button)
+    return document.activeElement === button && style.outlineStyle === 'solid' && parseFloat(style.outlineWidth) >= 2
+  }), 'Command–K after clicking search must visibly highlight the focused action')
   const buttons = menu.locator('button')
   assert.equal(await buttons.count(), 4)
   const counts: number[] = []

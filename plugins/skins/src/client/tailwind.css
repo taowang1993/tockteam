@@ -701,11 +701,11 @@
   text-align: left;
 
   &:hover,
-  &:focus-visible {
+  &:focus {
     background: var(--dsw-alias-interactive-bg-hover, color-mix(in srgb, CanvasText 7%, transparent));
   }
 
-  &:focus-visible {
+  &:focus {
     outline: 2px solid var(--dsw-alias-brand-text, CanvasText);
     outline-offset: -2px;
   }

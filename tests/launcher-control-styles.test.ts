@@ -71,12 +71,17 @@ test('compiled launcher review text and keyboard focus use the readable foregrou
   assert.ok(declarations(firstUse + ' .extension-first-use-eyebrow').includes('color:' + foreground))
   for (const selector of [
     '.launcher-command-control', '.launcher-command-row', '.launcher-command-footer-action',
-    '.launcher-command-menu-item', '.launcher-command-select-item', firstUse + ' .extension-first-use-primary',
+    '.launcher-command-select-item', firstUse + ' .extension-first-use-primary',
   ]) {
     const styles = declarations(selector + ':focus-visible')
     assert.ok(styles.includes('outline:2px solid ' + foreground), selector)
     assert.doesNotMatch(styles, /outline:none/u)
   }
+  // After a click Chromium can move focus on Command–K without matching :focus-visible.
+  const activeAction = declarations('.launcher-command-menu-item:focus')
+  assert.ok(activeAction.includes('outline:2px solid ' + foreground), 'the focused action stays visible after pointer input')
+  assert.ok(activeAction.includes('background:var(--dsw-alias-interactive-bg-hover'))
+  assert.doesNotMatch(activeAction, /outline:none/u)
   const setup = declarations('#launcher-root [data-view=preference-setup] .launcher-command-control:focus-visible')
   assert.ok(setup.includes('border-color:var(--dsw-alias-brand-text,'), 'setup uses a contrasting border for keyboard focus')
   assert.ok(css.includes('outline-color:' + foreground), 'inline utility classes also use the foreground')
