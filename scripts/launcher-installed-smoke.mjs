@@ -692,6 +692,8 @@ async function runPlatformOutcomeSmoke(workbench, launcher, target) {
 // The caller owns the private installation directory and its outer teardown trap.
 // Do not accept arbitrary app locations, existing profiles, environment overrides or launch flags.
 export async function runInstalledBundledVisual({ id, root: directory, asarSha256, chromium, onStarted }) {
+  assert.equal(typeof onStarted, 'function', 'Missing installed process observer')
+  assert.equal(typeof chromium?.connectOverCDP, 'function', 'Missing browser connection')
   assert.equal(process.platform, 'darwin')
   const visual = await import('./launcher-bundled-visual.mjs')
   visual.bundledScene(id)

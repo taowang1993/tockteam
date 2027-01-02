@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -126,6 +127,16 @@ async function inspectFixture({ outputDir, executable }: PackagedFixture): Promi
   const options = { executable, staticOnly: true } as const
   return await inspectPackage(outputDir, { key: 'mac' }, options) as StaticInspection
 }
+
+test('the optional Main pin checks the packaged program before a visual run', async () => {
+  await withPackagedFixture(undefined, async ({ outputDir, executable }) => {
+    const review = (reviewedMainSha256: string) => inspectPackage(outputDir, { key: 'mac' }, {
+      executable, staticOnly: true, reviewedMainSha256,
+    })
+    await assert.rejects(review('0'.repeat(64)), /Unreviewed Main effect guards/)
+    await review(createHash('sha256').update('inert packaged fixture: dist/main.js\n').digest('hex'))
+  })
+})
 
 test('packaged Mac verifier accepts all first-party launcher assets without executing bundled Node', async () => {
   await withPackagedFixture(undefined, async fixture => {

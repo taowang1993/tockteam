@@ -6,9 +6,17 @@ import { join } from 'node:path'
 import { isOwnedFinderArtworkProofLookup, LAUNCHER_COLD_COMMAND_LINK_FIXTURE, LAUNCHER_WARM_COMMAND_LINK_PROOF_FLAG, resolveLauncherProofMode } from '../src/launcher-proof-mode.ts'
 import { parseUserRaycastDeepLink } from '../src/user-raycast-deep-link.ts'
 import { findFocusProofResidue } from '../scripts/trusted-raycast-focus-proof-client.ts'
-import { runInstalledFirstUseSmoke } from '../scripts/launcher-installed-smoke.mjs'
+import { runInstalledBundledVisual, runInstalledFirstUseSmoke } from '../scripts/launcher-installed-smoke.mjs'
 // @ts-expect-error JavaScript harness helper is directly exercised here.
 import { createInstalledBrowserErrorProof, installedPlaywrightPackagePath, shouldRemoveInstalledSmokeRoot } from '../scripts/launcher-installed-smoke.mjs'
+
+test('bundled screenshots need a process observer and a browser connection before inspecting an installation', async () => {
+  const request = { id: 'kaomoji', root: '', asarSha256: 'a'.repeat(64) } as const
+  // JavaScript callers can omit these even though both are required by the declaration.
+  const call = (extra: object) => Reflect.apply(runInstalledBundledVisual, undefined, [{ ...request, ...extra }])
+  await assert.rejects(call({}), /process observer/i)
+  await assert.rejects(call({ onStarted() {} }), /browser connection/i)
+})
 
 test('installed proof resolves Playwright from the package inventory, not the global root', () => {
   assert.equal(installedPlaywrightPackagePath([{ path: '/global/v11', dependencies: { '@playwright/cli': { path: '/global/v11/hash/node_modules/@playwright/cli' } } }]), join('/global/v11/hash/node_modules/@playwright/cli', 'package.json'))

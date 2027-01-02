@@ -48,6 +48,18 @@ export function withInstalledSession<T>(
   cleanup: (session: unknown) => void | Promise<void>,
 ): Promise<T>
 
+type ChromiumConnection = Readonly<{
+  connectOverCDP: (endpoint: string, options: Readonly<{ timeout: number }>) => Promise<unknown>
+}>
+
+export function runInstalledBundledVisual(options: Readonly<{
+  id: 'kaomoji' | 'can-i-use'
+  root: string
+  asarSha256: string
+  chromium: ChromiumConnection
+  onStarted: (pid: number) => void | Promise<void>
+}>): Promise<void>
+
 export function runInstalledFirstUseSmoke(
   artifact: Readonly<{
     inventory: Readonly<{ executable: string }>
@@ -55,7 +67,7 @@ export function runInstalledFirstUseSmoke(
     target: unknown
     userData: string
   }>,
-  chromium: Readonly<{ connectOverCDP: (endpoint: string, options: Readonly<{ timeout: number }>) => Promise<unknown> }>,
+  chromium: ChromiumConnection,
   options?: Readonly<{ launch?: typeof import('./launcher-packaged-smoke.mjs').launchPackaged }>,
 ): Promise<unknown>
 
