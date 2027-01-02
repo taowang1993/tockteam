@@ -120,16 +120,32 @@ export async function checkExtensionSettings(page, route, checkpoint) {
     const top = scroll.scrollTop; scroll.scrollTop = scroll.scrollHeight; const canScroll = scroll.scrollTop > 0; scroll.scrollTop = top;
     return { overflowing: scroll.scrollHeight > scroll.clientHeight, canScroll, layout: { headingX: document.querySelector('[data-extension-heading]').getBoundingClientRect().x, boxes: [document.querySelector('[role="dialog"] > nav'), scroll, settings].map(node => { const { x, width } = node.getBoundingClientRect(); return { x, width, clientWidth: node.clientWidth }; }) } };
   });
+  const setTranslateAdvanced = async expanded => {
+    const details = page.locator('[data-testid="tocklauncher-preferences-google-translate"] details');
+    if (await details.evaluate(node => node.open) !== expanded) await details.locator('summary').click();
+    check(await details.evaluate(node => node.open) === expanded, 'Google Translate Advanced disclosure state');
+  };
+  const openLongTranslate = async () => {
+    await open('google-translate');
+    await page.getByRole('button', { name: 'Save Preferences', exact: true }).waitFor();
+    await setTranslateAdvanced(false);
+    const compact = await contentGeometry();
+    check(!compact.overflowing && !compact.canScroll, 'Google Translate fits with Advanced closed');
+    await setTranslateAdvanced(true);
+    const expanded = await contentGeometry();
+    check(expanded.overflowing && expanded.canScroll, 'Google Translate needs usable vertical scrolling with Advanced open');
+    check(JSON.stringify(expanded.layout) === JSON.stringify(compact.layout), 'expanding Advanced must not shift content');
+    return expanded;
+  };
   const contentLayouts = [];
   for (const mode of ['dark', 'light']) {
     await page.evaluate(mode => window.proof.theme(mode), mode);
-    await open('google-translate'); await page.getByRole('button', { name: 'Save Preferences', exact: true }).waitFor();
-    const translate = await contentGeometry(); check(translate.overflowing && translate.canScroll, 'Google Translate needs usable vertical scrolling');
+    const translate = await openLongTranslate();
     await open('kaomoji-search'); await page.getByRole('combobox', { name: 'Display Mode', exact: true }).waitFor();
     const kaomoji = await contentGeometry(); check(!kaomoji.overflowing && !kaomoji.canScroll, 'Kaomoji Search fits without scrolling');
     check(JSON.stringify(translate.layout) === JSON.stringify(kaomoji.layout), 'switching long/short settings pages must not shift content: ' + JSON.stringify({ mode, translate, kaomoji }));
-    await open('google-translate');
-    const returned = await contentGeometry(); check(JSON.stringify(returned) === JSON.stringify(translate), 'returning to Google Translate keeps geometry and scrolling');
+    const returned = await openLongTranslate();
+    check(JSON.stringify(returned) === JSON.stringify(translate), 'returning to Google Translate keeps geometry and scrolling');
     contentLayouts.push({ mode, translate, kaomoji, returned });
   }
   await page.evaluate(() => window.proof.theme('dark'));
@@ -192,7 +208,7 @@ export async function checkExtensionSettings(page, route, checkpoint) {
   await formats.fill('[]'); await formats.blur(); await waitForHostFunction(page, async () => JSON.stringify((await window.dshDesktop.launcher.settings.getSnapshot()).values['extension[UuidGenerator].searchResultFormats']) === '[]');
   await back(); await open('google-translate'); await page.getByRole('combobox', { name: 'Primary Language', exact: true }).selectOption('zh-CN');
   await waitForHostFunction(page, async () => (await window.dshDesktop.launcher.settings.getExtension('google-translate')).values.lang1 === 'zh-CN');
-  await page.getByText('Advanced', { exact: true }).click(); const proxy = page.getByRole('textbox', { name: 'Proxy Override', exact: true }); await proxy.fill('http://127.0.0.1:58309'); await proxy.blur();
+  await setTranslateAdvanced(true); const proxy = page.getByRole('textbox', { name: 'Proxy Override', exact: true }); await proxy.fill('http://127.0.0.1:58309'); await proxy.blur();
   await waitForHostFunction(page, async () => (await window.dshDesktop.launcher.settings.getExtension('google-translate')).values.proxy === 'http://127.0.0.1:58309');
   await page.getByRole('button', { name: 'Use System Proxy', exact: true }).click(); await waitForHostFunction(page, async () => (await window.dshDesktop.launcher.settings.getExtension('google-translate')).values.proxy === '');
   await page.locator('[data-testid="tocklauncher-preferences-google-translate"] button[data-variant="default"]:enabled').waitFor();
@@ -203,7 +219,7 @@ export async function checkExtensionSettings(page, route, checkpoint) {
   check(await page.getByRole('combobox', { name: 'Primary Language', exact: true }).inputValue() === 'de', 'refresh preserves own edit'); check(await page.getByRole('combobox', { name: 'Secondary Language', exact: true }).inputValue() === 'fr', 'refresh merges external edit');
   await page.getByRole('button', { name: 'Save Preferences', exact: true }).click(); await waitForHostFunction(page, async () => (await window.dshDesktop.launcher.settings.getExtension('google-translate')).values.lang1 === 'de');
   await page.getByRole('status').filter({ hasText: 'Saved. Changes apply the next time you open this extension.' }).waitFor();
-  await page.getByText('Advanced', { exact: true }).click();
+  await setTranslateAdvanced(true);
   await sidebar.getByRole('button', { name: 'Built-In Tools', exact: true }).click(); await sidebarGeometry();
   await page.evaluate(() => { document.querySelector('[data-testid="tocklauncher-settings"]').scrollIntoView({ block: 'start' }); document.querySelector('[role="dialog"] > nav').scrollTop = 0; });
   await page.mouse.move(1450, 20);
