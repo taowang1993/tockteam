@@ -1,5 +1,5 @@
 import fuzzysort from 'fuzzysort'
-import { createActionPanelShell, createLauncherShortcut, highlightAction } from './launcher-action-panel.ts'
+import { createActionPanelShell, createLauncherShortcut, highlightAction, styleLauncherKeycap } from './launcher-action-panel.ts'
 import type { UserRaycastFieldNode as Node } from './launcher-user-raycast-fields.ts'
 
 type Scope = Readonly<{ node: Node; formId?: string }>
@@ -202,6 +202,12 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
         control.setAttribute('role', 'option'); control.setAttribute('aria-label', label); control.tabIndex = -1
         control.className = 'launcher-command-menu-item disabled:opacity-50'
         control.disabled ||= blocked
+        if (!frame.node && primary && control.dataset.userRaycastAction === primary.dataset.userRaycastAction && !control.querySelector('kbd')) {
+          const enter = document.createElement('kbd')
+          enter.textContent = '↵'
+          control.append(enter)
+        }
+        for (const key of control.querySelectorAll('kbd')) styleLauncherKeycap(key)
         // Return activates a focused button directly. Keep its highlight and accessible selection in sync.
         control.addEventListener('focus', () => {
           if (!blocked && current() && currentFrame().selected !== entry.key) select(entry.key)

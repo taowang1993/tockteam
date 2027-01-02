@@ -743,7 +743,7 @@
   &[data-slot='action-panel'] [role='option'] {
     display: flex;
     overflow-wrap: anywhere;
-    & > kbd { flex: none; margin-left: auto; }
+    & > kbd { flex: none; margin-left: auto; padding-inline: 0.25rem; letter-spacing: 0.04em; }
     &[aria-haspopup='listbox']::after {
       content: '›';
       margin-left: auto;
