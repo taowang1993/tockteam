@@ -1120,6 +1120,15 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
   })
   if (options.presentation !== 'feedback') element.append(actionsMenu.element)
   let itemActions: Node[] = []
+  const activateItemAction = (action: Node, anchor: HTMLButtonElement): Promise<void> | void => {
+    if (!active || actionsMenu?.primary !== anchor) return
+    const selection = selectedItem, screen = navigationKey
+    // A selection callback can repaint and reorder commands before runAction drains its queue.
+    // Follow the clicked handle only while the same item still owns it, never its new position.
+    return activateAction(action, anchor, active.sessionId, undefined, () =>
+      selectedItem === selection && navigationKey === screen && Boolean(actionsMenu?.primary?.isConnected)
+        && itemActions.some(current => current.props.actionEventId === action.props.actionEventId && current.props.pickDateType === action.props.pickDateType))
+  }
   const syncActions = (item?: Node): void => {
     itemActions = []
     const scopes: Array<{ node: Node; formId?: string }> = []
@@ -1128,7 +1137,8 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       if (projectedForms.length) for (const [index, node] of projectedForms.entries()) scopes.push({ node, formId: String(node.props.formId ?? `form-${index}`) })
       else {
         const collections: Node[] = []; collect(actionRoot, 'raycast-list', collections); collect(actionRoot, 'raycast-grid', collections)
-        const collection = collections[0]
+        // Older projections put items directly under the root.
+        const collection = collections[0] ?? (item ? actionRoot : undefined)
         if (collection) {
           if (item) {
             collect(item, 'raycast-action', itemActions, 'raycast-detail')
@@ -1141,7 +1151,14 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
         }
       }
     }
-    const primary = itemActions.find(action => typeof action.props.actionEventId === 'string')
+    const first = itemActions.find(action => typeof action.props.actionEventId === 'string')
+    let primary: HTMLButtonElement | undefined
+    if (first) {
+      const control = button(String(first.props.title ?? 'Run Action'), String(first.props.actionEventId), () => activateItemAction(first, control))
+      setActionPresentation(control, first.props)
+      control.disabled = actionPending
+      primary = control
+    }
     actionsMenu!.update(scopes, JSON.stringify([active?.sessionId, navigationKey, selectedItem]), item && {
       title: String(item.props.title ?? ''), ...(primary && { primary }),
     })
@@ -2060,8 +2077,7 @@ export function createUserRaycastView(document: Document, bridge: LauncherPreloa
       const action = itemActions.find(node => typeof node.props.actionEventId === 'string' && matches(actionShortcut(node.props.shortcut, windows)))
       if (action) {
         event.preventDefault(); event.stopPropagation()
-        const sessionId = active.sessionId
-        void execute(() => activateAction(action, anchor, sessionId, undefined, () => actionsMenu?.primary === anchor))
+        void execute(() => activateItemAction(action, anchor))
         return
       }
     }

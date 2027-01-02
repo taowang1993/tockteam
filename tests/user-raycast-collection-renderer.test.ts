@@ -429,6 +429,38 @@ test('selection failures are visible and acknowledged callbacks finish before it
   } finally { release(); f.close() }
 })
 
+for (const keep of [true, false]) test(`Grid retains only a still-owned queued action when a new primary appears (retained: ${keep})`, async () => {
+  const action = (id: string) => ({ type: 'raycast-action', props: { title: id, actionEventId: id }, children: [] })
+  const tree = (update: boolean) => ({
+    ...frame([item('A', { id: 'a' }, true), {
+      ...item('B', { id: 'b' }, true), children: update ? [action('decoy'), ...(keep ? [action('intended')] : [])] : [action('intended')],
+    }], {}, true),
+    props: { searchable: true, selectionEventId: 'selection-0' },
+  })
+  const hold = Promise.withResolvers<void>()
+  const f = await setup(tree(false), async event => { if (event.kind === 'selectionChanged' && event.value === 'b') await hold.promise })
+  try {
+    f.document.querySelector<HTMLElement>('[data-item-id="b"]')!.click()
+    await flush()
+    const original = f.button('intended')
+    original.click()
+    await flush()
+    assert.equal(f.events.some(event => event.kind === 'action'), false)
+    f.emit(tree(true))
+    assert.ok(f.button('decoy'))
+    assert.equal(original.isConnected, false)
+    hold.resolve()
+    await flush()
+    assert.deepEqual(f.events.filter(event => event.kind === 'action').map(event => [event.eventId, event.revision]), keep ? [['intended', 1]] : [])
+    if (keep) {
+      assert.equal(f.button('Actions').disabled, true)
+      assert.equal(f.button('decoy').disabled, true)
+      f.outcome()
+      assert.equal(f.button('Actions').disabled, false)
+    }
+  } finally { hold.resolve(); f.close() }
+})
+
 test('the collection stylesheet preserves the selected fill in the built-in appearance', async () => {
   const { buildTailwindCss } = await import('../scripts/tailwind.mjs'), { fileURLToPath } = await import('node:url')
   const css = await buildTailwindCss(fileURLToPath(new URL('../', import.meta.url)), [{ base: fileURLToPath(new URL('../src', import.meta.url)), pattern: 'user-raycast-renderer.ts', negated: false }])

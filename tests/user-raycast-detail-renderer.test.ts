@@ -181,13 +181,14 @@ test('List displays only the selected row Detail when enabled and retires its ol
   assert.equal(f.document.body.textContent!.includes('Hidden Detail'), false)
 })
 
-for (const isShowingDetail of [false, true]) test(`ordinary rows retain direct actions but never duplicate Detail actions when showing detail is ${isShowingDetail}`, async t => {
+for (const isShowingDetail of [false, true]) test(`the footer follows row actions without duplicating Detail actions when showing detail is ${isShowingDetail}`, async t => {
   const item = (id: string) => node('raycast-list-item', { id, title: id }, [detail(id, {}, [action(`Detail ${id}`, `detail-${id}`)]),
     node('raycast-section', {}, [detail('Nested', {}, [action(`Nested ${id}`, `nested-${id}`)])]), action(`Row ${id}`, `row-${id}`)])
   const f = await setup(t, node('root', {}, [node('raycast-list', { isShowingDetail }, [item('first'), item('second')])]))
-  const rowTitles = () => [...f.document.querySelectorAll('[data-item-id] button')].map(button => button.textContent)
-  assert.deepEqual(rowTitles(), ['Row first', 'Row second'])
-  f.document.querySelector<HTMLButtonElement>('[data-item-id="first"] button')!.click(); await flush()
+  const primary = () => f.document.querySelector<HTMLButtonElement>('[data-slot="item-primary"]')!
+  assert.equal(f.document.querySelector('[data-item-id] button'), null)
+  assert.equal(primary().getAttribute('aria-label'), 'Row first')
+  primary().click(); await flush()
   assert.equal(f.events.at(-1)?.eventId, 'row-first'); f.outcome()
   const pane = f.document.querySelector<HTMLElement>('[aria-label="Selected Item Detail"]')
   if (!isShowingDetail) {
@@ -200,7 +201,7 @@ for (const isShowingDetail of [false, true]) test(`ordinary rows retain direct a
   assert.equal([...f.document.querySelectorAll('button')].some(button => button.textContent === 'Detail second'), false)
   const retired = pane!.querySelector<HTMLButtonElement>('button')!
   f.document.querySelector<HTMLElement>('[data-item-id="second"]')!.click(); await flush()
-  assert.deepEqual(rowTitles(), ['Row first', 'Row second'])
+  assert.equal(primary().getAttribute('aria-label'), 'Row second')
   assert.deepEqual([...pane!.querySelectorAll('button')].map(button => button.textContent), ['Detail second'])
   const before = f.events.length; retired.click(); await flush(); assert.equal(f.events.length, before)
   pane!.querySelector<HTMLButtonElement>('button')!.click(); await flush()
@@ -305,7 +306,8 @@ test('Detail patches preserve focused rows without stealing focus', async t => {
   f.emit(focusTree(true, 'After'))
   assert.equal(row.isConnected, false)
   assert.equal(f.document.activeElement, f.document.querySelector('[data-item-id="first"]'))
-  assert.deepEqual([...f.document.querySelectorAll('[data-item-id] button')].map(b => b.textContent), ['Row first', 'Row second'])
+  assert.equal(f.document.querySelector('[data-item-id] button'), null)
+  assert.equal(f.document.querySelector('[data-slot="item-primary"]')?.getAttribute('aria-label'), 'Row first')
 })
 
 test('Detail patches leave outside focus alone', async t => {

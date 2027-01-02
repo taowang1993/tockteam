@@ -81,20 +81,18 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
   let previousFocus: HTMLElement | undefined, controls: HTMLButtonElement[] = [], searchTimer: ReturnType<typeof setTimeout> | undefined
   let frames: Frame[] = [{ query: '', queryGeneration: 0, selected: '' }]
   let primary: HTMLButtonElement | undefined
-  const updatePrimary = (action: Node | undefined, sameContext: boolean): void => {
+  const updatePrimary = (control: HTMLButtonElement | undefined, sameContext: boolean): void => {
     const focused = primary && document.activeElement === primary
-    const restore = focused && sameContext && primary?.dataset.userRaycastAction === action?.props.actionEventId
+    const restore = focused && sameContext && primary?.dataset.userRaycastAction === control?.dataset.userRaycastAction
     primary?.remove()
-    primary = undefined
-    if (action) {
-      const control = options.create(action, () => primary === control && control.isConnected)
-      primary = control
+    primary = control
+    if (control) {
       control.dataset.slot = 'item-primary'
       control.className = 'launcher-command-footer-action'
       const label = document.createElement('span')
       label.className = 'min-w-0 truncate'
-      label.textContent = String(action.props.title ?? 'Run Action')
-      control.setAttribute('aria-label', label.textContent)
+      label.textContent = control.getAttribute('aria-label') ?? control.textContent
+      control.setAttribute('aria-label', label.textContent ?? '')
       const icon = control.querySelector('[data-slot="action-icon"]')
       control.replaceChildren(...(icon ? [icon] : []), label, createLauncherShortcut(document, 'Enter'))
       trigger.before(control)
@@ -361,7 +359,7 @@ export function createUserRaycastActionPanel(document: Document, options: Readon
     element, toggle, close,
     get primary() { return primary },
     get panel() { return panel },
-    update(nextScopes: readonly Scope[], key: string, item?: { title: string; primary?: Node }) {
+    update(nextScopes: readonly Scope[], key: string, item?: { title: string; primary?: HTMLButtonElement }) {
       if (context !== key) close(false)
       selectionName.textContent = item?.title ?? ''
       updatePrimary(item?.primary, context === key)
