@@ -2,6 +2,22 @@ import assert from 'node:assert/strict'
 import { pngDimensions } from './capture-tocktutor.mjs'
 import { waitForHostFunction } from './user-raycast-proof-waits.mjs'
 
+function assertSettingsFrame(capture) {
+  assert.equal(capture.route, '/settings/tocklauncher/extensions')
+  assert.equal(capture.extensionId, 'google-translate')
+  assert.ok(capture.visible && capture.saved && capture.advancedExpanded)
+  assert.equal(capture.title.trim(), 'Google Translate')
+  assert.deepEqual(capture.viewport, [1512, 949, 2])
+  assert.deepEqual([capture.colorScheme, capture.skin, capture.bodySkin], ['dark', null, null])
+}
+
+export function settingsCapturePixels(capture, screenshot) {
+  assertSettingsFrame(capture)
+  const pixels = pngDimensions(screenshot)
+  assert.deepEqual(pixels, [3024, 1898])
+  return pixels
+}
+
 export async function checkExtensionSettings(page, route, checkpoint) {
   const check = (value, message) => { if (!value) throw Error(message); };
   const cdp = await page.context().newCDPSession(page);
@@ -200,14 +216,9 @@ export async function checkExtensionSettings(page, route, checkpoint) {
   const measure = () => page.evaluate(() => ({ viewport: [innerWidth, innerHeight, devicePixelRatio], visible: document.visibilityState === 'visible', bodySkin: document.body.dataset.tockteamSkin ?? null, title: document.querySelector('[data-extension-heading]').innerText, layout: [...document.querySelectorAll('html, body, [role="dialog"], [role="dialog"] > nav, [data-testid="tocklauncher-settings"]')].map(node => ({ tag: node.tagName, width: node.clientWidth, scrollWidth: node.scrollWidth })), route: location.pathname, extensionId: document.querySelector('[data-testid="tocklauncher-extension-detail"]').dataset.extensionId, mode: 'Guarded Electron with Pinned DSH Settings Shell', advancedExpanded: document.querySelector('[data-testid="tocklauncher-preferences-google-translate"] details').open, saved: document.body.innerText.includes('Saved. Changes apply'), scrollY, colorScheme: document.documentElement.style.colorScheme, skin: document.documentElement.dataset.tockteamSkin ?? null }));
   const capture = await measure()
   assert.equal(page.url(), route)
-  assert.equal(capture.route, '/settings/tocklauncher/extensions')
-  assert.equal(capture.extensionId, 'google-translate')
-  assert.ok(capture.visible && capture.saved && capture.advancedExpanded)
-  assert.equal(capture.title.trim(), 'Google Translate')
-  assert.deepEqual(capture.viewport, [1512, 949, 2])
-  assert.deepEqual([capture.colorScheme, capture.skin, capture.bodySkin], ['dark', null, null])
+  assertSettingsFrame(capture)
   const screenshot = await page.screenshot({ type: 'png', scale: 'device', animations: 'disabled' })
-  assert.deepEqual(pngDimensions(screenshot), [3024, 1898])
+  settingsCapturePixels(capture, screenshot)
   assert.equal(page.url(), route)
   assert.deepEqual(await measure(), capture)
   await checkpoint()

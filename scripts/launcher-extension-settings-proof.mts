@@ -15,8 +15,7 @@ import { loadTrustedRaycastPreferences } from '../src/trusted-raycast-preference
 import { loadKaomojiPreferenceState } from '../src/trusted-raycast-kaomoji-preferences.ts'
 import { loadTrustedRaycastCanIUsePreferences } from '../src/trusted-raycast-can-i-use-preference-store.ts'
 import type { TrustedRaycastViewMessage } from '../src/trusted-raycast-contract.ts'
-import { pngDimensions } from './capture-tocktutor.mjs'
-import { checkExtensionSettings } from './raycast-extension-settings-proof-scene.mjs'
+import { checkExtensionSettings, settingsCapturePixels } from './raycast-extension-settings-proof-scene.mjs'
 import { publishTrustedRaycastProofExclusive } from './trusted-raycast-proof-publication.ts'
 
 if (import.meta.main) {
@@ -225,13 +224,8 @@ export async function publishExtensionSettingsProof(evidence: string, result: Aw
   assert.equal(stopped.stopped, true)
   assert.deepEqual(stopped.remaining, [])
   const { screenshot, ...proof } = result
-  assert.deepEqual(pngDimensions(screenshot), [3024, 1898])
+  const pixels = settingsCapturePixels(proof.capture, screenshot)
   assert.deepEqual(proof.errors, [])
-  assert.equal(proof.capture.route, '/settings/tocklauncher/extensions')
-  assert.deepEqual(proof.capture.viewport, [1512, 949, 2])
-  assert.deepEqual([proof.capture.colorScheme, proof.capture.skin, proof.capture.bodySkin], ['dark', null, null])
-  assert.equal(proof.capture.extensionId, 'google-translate')
-  assert.ok(proof.capture.visible && proof.capture.saved && proof.capture.advancedExpanded)
   const session = 'extension-settings-' + process.pid
   const runtimeProof: Record<string, unknown> = {}
   const repository = await LauncherPersistenceRepository.open({ userDataPath: join(evidence, 'profile'), secureStorageAvailable: false })
@@ -271,7 +265,7 @@ export async function publishExtensionSettingsProof(evidence: string, result: Aw
   try {
     await writeFile(join(staging, 'translate-dark.png'), screenshot, { flag: 'wx', mode: 0o600 })
     const record = {
-      ...proof, runtime: runtimeProof, processTreeStopped: true, pixels: pngDimensions(screenshot),
+      ...proof, runtime: runtimeProof, processTreeStopped: true, pixels,
       sha256: createHash('sha256').update(screenshot).digest('hex'),
     }
     await writeFile(join(staging, 'proof.json'), JSON.stringify(record, null, 2), { flag: 'wx', mode: 0o600 })

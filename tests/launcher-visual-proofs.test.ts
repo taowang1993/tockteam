@@ -126,6 +126,26 @@ test('installed scenes accept only a complete ordered screenshot set from the se
   assert.throws(() => verifyBundledImages('kaomoji', names))
 })
 
+test('Settings validates the same saved Translate view before publication as it captured', async () => {
+  const { settingsCapturePixels } = await import(new URL('raycast-extension-settings-proof-scene.mjs', scripts).href)
+  const frame = {
+    route: '/settings/tocklauncher/extensions', extensionId: 'google-translate', title: 'Google Translate',
+    visible: true, saved: true, advancedExpanded: true, viewport: [1512, 949, 2],
+    colorScheme: 'dark', skin: null, bodySkin: null,
+  }
+  const header = Buffer.alloc(33)
+  header.set(Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex'))
+  header.writeUInt32BE(3024, 16)
+  header.writeUInt32BE(1898, 20)
+  assert.deepEqual(settingsCapturePixels(frame, header), [3024, 1898])
+  for (const change of [
+    { title: 'Can I Use' }, { route: '/settings' }, { saved: false }, { visible: false }, { skin: 'saved' },
+    { advancedExpanded: false }, { extensionId: 'kaomoji-search' }, { viewport: [750, 475, 2] },
+  ]) assert.throws(() => settingsCapturePixels({ ...frame, ...change }, header))
+  header.writeUInt32BE(750, 16)
+  assert.throws(() => settingsCapturePixels(frame, header))
+})
+
 test('Settings uses a guarded, owned Electron endpoint and checks its receipt before using it', async () => {
   const file = 'launcher-extension-settings-proof.mts'
   const driver = source(file)
