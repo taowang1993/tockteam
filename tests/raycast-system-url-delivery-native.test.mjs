@@ -67,20 +67,19 @@ test('native URL delivery fixture remains fully injected and fake-only', {
   timeout: 90_000,
 }, async t => {
   const [clang, sdk] = userRaycastMacToolchain()
-  const root = mkdtempSync(join(tmpdir(), 'tockteam-system-url-fixture.noindex-'))
+  // macOS exposes its private temp directory through the /var alias.
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'tockteam-system-url-fixture.noindex-'))
   chmodSync(root, 0o700)
-  const canonicalRoot = realpathSync(root)
-  assert.equal(canonicalRoot, root, 'private test root must have a canonical path')
   const identity = rootIdentity(root)
-  assert.equal(identity.uid, process.getuid())
-  assert.equal(identity.mode, 0o700)
 
   const binary = join(root, 'system-url-fixture')
   const helperObject = join(root, 'system-url-helper.o')
   const modules = join(root, 'modules')
   const children = []
-  let cleanupErrors = []
+  const cleanupErrors = []
   try {
+    assert.equal(realpathSync(root), root, 'private test root must have a canonical path')
+    assertPrivateRoot(root, identity)
     const clangxx = clang + '++'
     const fixture = join(stage, 'tests/fixtures/raycast-system-url-delivery-native.mm')
     const compiler = spawnOwnedChild(clangxx, [
