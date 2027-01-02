@@ -56,6 +56,40 @@ test('installed scenes reject the wrong renderer, stale UI, unapproved theme or 
   verifyBundledFrame({ ...state, colorScheme: 'light' }, route, 'light')
 })
 
+test('framing a scrolled menu preserves its position through capture and failure', async () => {
+  const { withBundledFrame } = await import(new URL('launcher-bundled-visual.mjs', scripts).href)
+  const style: Record<string, string> = {}
+  const body = {
+    style,
+    hasAttribute: () => Object.keys(style).length > 0,
+    removeAttribute: () => { for (const key of Object.keys(style)) delete style[key] },
+  }
+  const page = { locator: (selector: string) => {
+    assert.equal(selector, 'body')
+    return { evaluate: (run: (element: typeof body) => void) => run(body) }
+  } }
+  let scrollTop = 47
+  let framed = false
+  const cdp = { send: async (method: string) => {
+    // With a fluid body the viewport change makes the entire form fit, resetting scrollTop.
+    if (style.height !== '475px' || style.width !== '750px') scrollTop = 0
+    framed = method === 'Emulation.setDeviceMetricsOverride'
+  } }
+  const shoot = () => {
+    assert.equal(framed, true)
+    assert.equal(scrollTop, 47)
+    assert.equal(style.transform, 'translate(381px, 237px)')
+  }
+  await withBundledFrame(page, cdp, shoot)
+  await assert.rejects(withBundledFrame(page, cdp, () => { shoot(); throw new Error('capture failed') }), /capture failed/)
+  assert.equal(framed, false)
+  assert.equal(scrollTop, 47)
+  assert.deepEqual(style, {})
+  style.color = 'red'
+  await assert.rejects(withBundledFrame(page, cdp, shoot), /Unexpected launcher body style/)
+  assert.deepEqual(style, { color: 'red' })
+})
+
 test('installed scenes accept only a complete ordered screenshot set from the selected command', async () => {
   const { bundledScene, verifyBundledImages } = await import(new URL('launcher-bundled-visual.mjs', scripts).href)
   for (const id of ['toString', '../kaomoji', '', 'all']) assert.throws(() => bundledScene(id))

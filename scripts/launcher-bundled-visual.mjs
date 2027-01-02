@@ -107,6 +107,26 @@ async function frame(page, labels) {
   }, labels)
 }
 
+// Keep the form at its native height across both resizes. A taller scroll region
+// resets scrollTop and separates an open menu from its trigger.
+export async function withBundledFrame(page, cdp, capture) {
+  const body = page.locator('body')
+  await body.evaluate(element => {
+    if (element.hasAttribute('style')) throw new Error('Unexpected launcher body style')
+    Object.assign(element.style, { width: '750px', height: '475px', transform: 'translate(381px, 237px)' })
+  })
+  try {
+    await cdp.send('Emulation.setDeviceMetricsOverride', metrics)
+    return await capture()
+  } finally {
+    try {
+      await cdp.send('Emulation.clearDeviceMetricsOverride')
+    } finally {
+      await body.evaluate(element => element.removeAttribute('style'))
+    }
+  }
+}
+
 export async function runBundledVisual({ id, userData, asar, launcher, workbench, cdp, launched }) {
   const scene = bundledScene(id)
   const route = pathToFileURL(join(asar, 'dist/launcher.html')).href
@@ -122,8 +142,6 @@ export async function runBundledVisual({ id, userData, asar, launcher, workbench
     checkpoints.push(await launched.focus.checkpoint(label))
     await launched.focus.assertClean()
   }
-  const unframe = () => cdp.send('Emulation.clearDeviceMetricsOverride')
-  const compose = () => cdp.send('Emulation.setDeviceMetricsOverride', metrics)
   const checkWindow = async () => {
     const { area, bounds, viewport } = await launcher.evaluate(() => ({
       area: { x: screen.availLeft, y: screen.availTop, width: screen.availWidth, height: screen.availHeight },
@@ -135,7 +153,7 @@ export async function runBundledVisual({ id, userData, asar, launcher, workbench
   }
   await owner()
   await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true })
-  await unframe()
+  await cdp.send('Emulation.clearDeviceMetricsOverride')
   const bounds = await checkWindow()
   // Exercise the real 750×475 window. Center it only for the canonical comparison frame.
   const capture = async (name, required) => {
@@ -146,14 +164,7 @@ export async function runBundledVisual({ id, userData, asar, launcher, workbench
     assert.ok(labels.length && labels.every(value => typeof value === 'string' && value.length))
     await checkpoint('before-' + name.slice(0, -4))
     assert.deepEqual(await checkWindow(), bounds)
-    await compose()
-    let styled = false
-    try {
-      await launcher.evaluate(() => {
-        if (document.body.hasAttribute('style')) throw new Error('Unexpected launcher body style')
-        Object.assign(document.body.style, { width: '750px', height: '475px', transform: 'translate(381px, 237px)' })
-      })
-      styled = true
+    await withBundledFrame(launcher, cdp, async () => {
       const state = await frame(launcher, labels)
       verifyBundledFrame(state, route, theme)
       const bytes = await launcher.screenshot({ type: 'png', animations: 'disabled', scale: 'device' })
@@ -163,17 +174,14 @@ export async function runBundledVisual({ id, userData, asar, launcher, workbench
       assert.deepEqual(pixels, [3024, 1898])
       assert.ok(bytes.length < 8 * 1024 * 1024)
       images.set(name, { bytes, proof: { name, labels, pixels, sha256: digest(bytes), state } })
-    } finally {
-      if (styled) await launcher.evaluate(() => document.body.removeAttribute('style'))
-      await unframe()
-    }
+    })
   }
   const result = await scene.run({ launcher, workbench, userData, capture, checkpoint })
   assert.equal(result.verified, true)
   verifyBundledImages(id, [...images.keys()])
   await workbench.evaluate(() => window.dshDesktop.syncLauncherTheme({ mode: 'dark', skinId: null }))
   await launcher.waitForFunction(() => document.documentElement.style.colorScheme === 'dark')
-  await compose()
+  await cdp.send('Emulation.setDeviceMetricsOverride', metrics)
   await checkpoint('bundled-visual-complete')
   return { id, bounds, images, result, checkpoints }
 }
