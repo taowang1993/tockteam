@@ -161,6 +161,27 @@ test('a rejected Toast show or hide can be retried on the same handle', async ()
   assert.deepEqual(operations, ['show', 'show', 'hide', 'hide'])
 })
 
+test('overlapping failed Toast deliveries restore the last confirmed visibility in either order', async () => {
+  for (const order of [[0, 1], [1, 0]]) {
+    const receipts = [Promise.withResolvers<void>(), Promise.withResolvers<void>()]
+    const operations: string[] = []
+    configure(frame => {
+      operations.push(frame.operation)
+      return receipts[operations.length - 1]?.promise
+    })
+    const toast = new (Toast())({ title: 'Pending' })
+    const failed = assert.rejects(toast.show(), /Not displayed/)
+    toast.title = 'Pending Update'
+    for (const i of order) {
+      receipts[i]!.reject(new Error('Not displayed'))
+      await Promise.resolve()
+    }
+    await failed
+    await toast.show()
+    assert.deepEqual(operations, ['show', 'update', 'show'])
+  }
+})
+
 test('a late Toast rejection cannot undo a newer presentation or dismissal', async () => {
   const first = Promise.withResolvers<void>()
   const frames: Array<ToastState & { onDismiss?: () => void }> = []

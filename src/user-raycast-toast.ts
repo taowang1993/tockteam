@@ -7,6 +7,7 @@ export type ToastOptions = Readonly<{ title: string; message?: string; style?: T
 export type ToastLifecycle = Readonly<{ id: string; operation: 'show' | 'update' | 'hide'; title: string; message: string; style: 'success' | 'failure' | 'animated'; onDismiss: () => void; primaryAction?: Readonly<{ title: string; shortcut?: string; onAction: () => unknown }>; secondaryAction?: Readonly<{ title: string; shortcut?: string; onAction: () => unknown }> }>
 export interface ToastHandle { title: string; message: string | undefined; style: ToastOptions['style']; primaryAction: ToastActionOptions | undefined; secondaryAction: ToastActionOptions | undefined; show(): Promise<void>; hide(): Promise<void> }
 type State = { title: string; message: string | undefined; style: ToastStyle; primaryAction: ToastActionOptions | undefined; secondaryAction: ToastActionOptions | undefined }
+type Publication = { status: 'visible' | 'hidden' | 'rejected' | 'dismissed'; previous: Publication | undefined }
 type Provider = { owner: symbol; legacy: (value: { title: string; message: string; style: ToastLifecycle['style'] }) => void; lifecycle?: ((value: ToastLifecycle) => void | Promise<void>) | undefined }
 const text = (value: unknown, limit: number): value is string => typeof value === 'string' && value.length <= limit && value.isWellFormed()
 const data = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && [Object.prototype, null].includes(Object.getPrototypeOf(value))
@@ -47,8 +48,8 @@ export function createUserRaycastToastApi(provider: () => Provider) {
     readonly #provider: Provider
     readonly #id: string
     #state: State
-    #visible = false
-    #publication: symbol | undefined
+    #publication: Publication | undefined
+    get #visible(): boolean { return this.#publication?.status === 'visible' }
     constructor(options: ToastOptions) {
       this.#state = state(options); this.#provider = provider()
       if (!Number.isSafeInteger(++sequence)) throw new Error('Toast identity is exhausted')
@@ -61,24 +62,27 @@ export function createUserRaycastToastApi(provider: () => Provider) {
       const project = (value: ToastActionOptions | undefined) => value === undefined ? undefined : Object.freeze({ title: value.title,
         ...(value.shortcut === undefined ? {} : { shortcut: JSON.stringify(value.shortcut) }), onAction: () => value.onAction(this) })
       const primaryAction = operation === 'hide' ? undefined : project(next.primaryAction), secondaryAction = operation === 'hide' ? undefined : project(next.secondaryAction)
-      const publication = Symbol(), previous = this.#publication, wasVisible = this.#visible
+      // Setters can publish again before an earlier receipt arrives. Keep only
+      // the pending chain back to the most recent successful delivery.
+      const publication: Publication = { status: operation === 'hide' ? 'hidden' : 'visible', previous: this.#publication }
+      const commit = (): void => { publication.previous = undefined }
       const restore = (): void => {
-        if (this.#publication !== publication) return
-        this.#publication = previous
-        this.#visible = wasVisible
+        if (publication.status === 'dismissed') return
+        publication.status = 'rejected'
+        while (this.#publication?.status === 'rejected') this.#publication = this.#publication.previous
       }
       this.#publication = publication
-      this.#visible = operation !== 'hide'
       try {
         const delivered = this.#provider.lifecycle(Object.freeze({ id: this.#id, operation, title: next.title, message: next.message ?? '', style: next.style.toLowerCase() as ToastLifecycle['style'],
           onDismiss: () => {
-            if (this.#publication !== publication) return
-            this.#publication = undefined
-            this.#visible = false
+            if (publication.status === 'rejected') return
+            publication.status = 'dismissed'
+            commit()
           },
           ...(primaryAction ? {primaryAction} : {}), ...(secondaryAction ? {secondaryAction} : {}) }))
         // Observe rejection even for setters, which cannot return a delivery receipt.
-        void delivered?.catch(restore)
+        if (delivered) void delivered.then(commit, restore)
+        else commit()
         return delivered
       } catch (error) { restore(); throw error }
     }
