@@ -91,6 +91,51 @@ test('network provider uses exact DeepL request and keeps translation action mai
   assert.equal(result.before[0]?.details, undefined)
 })
 
+for (const extension of ['DeeplTranslator', 'WebSearch'] as const) {
+  test(`${extension} discards an in-flight reply after its language changes`, async t => {
+    const deepL = extension === 'DeeplTranslator'
+    const languageKey = deepL ? 'extension[DeeplTranslator].defaultTargetLanguage' : 'extension[WebSearch].locale'
+    let changed = false
+    const provider = createLauncherNetworkExtensions({
+      enabledExtensionIds: () => [extension],
+      getSetting: <T>(key: string, fallback: T): T => changed && key === languageKey
+        ? (deepL ? 'DE' : 'de-CH') as T : settings(key, fallback),
+      fetch: async () => {
+        changed = true
+        return response(JSON.stringify(deepL ? { translations: [{ text: 'Hello' }] } : ['hi', ['hi there']]))
+      },
+      copyText: () => assert.fail('No clipboard access expected'),
+      openExternal: () => assert.fail('No browser access expected'),
+      resolveAddresses: publicResolver,
+    })
+    t.after(() => provider.close())
+    const term = (deepL ? LAUNCHER_DEEPL_QUERY_PREFIX : LAUNCHER_WEB_SEARCH_QUERY_PREFIX) + 'hi'
+    const stale = await provider.searchInstant(term)
+    assert.equal(changed, true)
+    assert.deepEqual([...stale.before, ...stale.after], [])
+    assert.equal(stale.lastError, undefined)
+    const current = await provider.searchInstant(term)
+    assert.ok(current.before.length + current.after.length > 0)
+  })
+}
+
+test('a late error from a disabled provider cannot replace the current status', async t => {
+  let enabled = true
+  const provider = createLauncherNetworkExtensions({
+    enabledExtensionIds: () => enabled ? ['WebSearch'] : [],
+    getSetting: settings,
+    fetch: async () => { enabled = false; throw new Error('Old request failed') },
+    copyText: () => undefined,
+    openExternal: () => undefined,
+    resolveAddresses: publicResolver,
+  })
+  t.after(() => provider.close())
+  const result = await provider.searchInstant(LAUNCHER_WEB_SEARCH_QUERY_PREFIX + 'hi')
+  assert.equal(enabled, false)
+  assert.equal(result.lastError, undefined)
+  assert.equal(provider.getLastError(), undefined)
+})
+
 test('DeepL secrets never enter result, error, or provider callback data', async () => {
   const secret = 'super-secret-key'
   const callbacks: string[] = []

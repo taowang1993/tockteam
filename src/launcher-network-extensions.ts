@@ -68,7 +68,6 @@ const MAX_SUGGESTIONS = 10
 const MAX_TRANSLATIONS = 20
 const MAX_TRANSLATION_TEXT = 10_000
 const MAX_RATE_ENTRIES = 2_048
-const MAX_URL_LENGTH = 4_096
 const MAX_REQUEST_BODY_BYTES = 16 * 1_024
 const MAX_CURRENCY_AMOUNT = 1e15
 const DEFAULT_REQUEST_TIMEOUT_MS = 10_000
@@ -493,8 +492,8 @@ export function createLauncherNetworkExtensions(options: LauncherNetworkOptions)
   const activeWork = new Set<Promise<unknown>>()
   const activeRawOperations = new Set<Promise<unknown>>()
   const activeControllers = new Set<AbortController>()
-  let activeInteractive: Readonly<{ controller: AbortController; generation: number }> | undefined
-  let activeLoad: Readonly<{ controller: AbortController; generation: number }> | undefined
+  let activeInteractive: AbortController | undefined
+  let activeLoad: AbortController | undefined
   let queryGeneration = 0
   let loadGeneration = 0
   let closed = false
@@ -535,7 +534,7 @@ export function createLauncherNetworkExtensions(options: LauncherNetworkOptions)
   }
   const rawOperationBusyError = (): Error => new Error('Network provider is waiting for a previous operation to settle')
   const clearInteractiveActions = (): void => {
-    activeInteractive?.controller.abort(new Error('Network request was superseded'))
+    activeInteractive?.abort(new Error('Network request was superseded'))
     activeInteractive = undefined
     currentActions = new Map()
   }
@@ -607,7 +606,7 @@ export function createLauncherNetworkExtensions(options: LauncherNetworkOptions)
   const loadIndexedItems = async (signal: AbortSignal, preserveSignal?: AbortSignal): Promise<readonly LauncherInternalResultItem[]> => {
     if (closed) throw new Error('TockLauncher network provider is closed')
     if (signal.aborted) throw abortReason(signal, 'Network load canceled')
-    activeLoad?.controller.abort(new Error('Network provider scan superseded'))
+    activeLoad?.abort(new Error('Network provider scan superseded'))
     const generation = ++loadGeneration
     queryGeneration += 1
     clearInteractiveActions()
@@ -618,14 +617,12 @@ export function createLauncherNetworkExtensions(options: LauncherNetworkOptions)
     const rawSettled = await waitForRawOperations()
     ensureCurrentLoad()
     if (!rawSettled) throw rawOperationBusyError()
-    ensureCurrentLoad()
     const controller = new AbortController()
-    activeLoad = Object.freeze({ controller, generation })
+    activeLoad = controller
     activeControllers.add(controller)
     const relayAbort = (): void => { controller.abort(abortReason(signal, 'Network load canceled')) }
     if (signal.aborted) relayAbort()
     else signal.addEventListener('abort', relayAbort, { once: true })
-    ensureCurrentLoad()
     try {
       ensureCurrentLoad()
       rates.clear()
@@ -650,7 +647,7 @@ export function createLauncherNetworkExtensions(options: LauncherNetworkOptions)
     } finally {
       signal.removeEventListener('abort', relayAbort)
       activeControllers.delete(controller)
-      if (activeLoad?.controller === controller) activeLoad = undefined
+      if (activeLoad === controller) activeLoad = undefined
     }
   }
 
@@ -666,7 +663,6 @@ export function createLauncherNetworkExtensions(options: LauncherNetworkOptions)
       body, headers: { Authorization: `DeepL-Auth-Key ${apiKey}`, 'Content-Type': 'application/json' }, method: 'POST',
     }, signal, timeoutMs, { origin: 'https://api-free.deepl.com', pathname: '/v2/translate' }, trackRaw))
     if (!isRecord(data) || !Array.isArray(data.translations)) throw new Error('invalid DeepL response')
-    const digest = settingsDigest('DeeplTranslator')
     const results: LauncherInternalResultItem[] = []
     const entries = data.translations.slice(0, MAX_TRANSLATIONS)
     for (const [index, entry] of entries.entries()) {
@@ -685,10 +681,10 @@ export function createLauncherNetworkExtensions(options: LauncherNetworkOptions)
     signal: AbortSignal,
     nextActions: Map<string, NetworkAction>,
     generation: number,
+    digest: string,
   ): Promise<LauncherInternalResultItem[]> => {
     if (!safeQuery(term)) throw new Error('Web search request exceeds its input limit')
     const web = currentWebSettings(options)
-    const digest = settingsDigest('WebSearch')
     const search = mapWebResult('WebSearch', `Search "${term}"`, web.engine, `Search ${web.engine}`, webSearchUrl(web.engine, term, web.locale), term, web.engine, web.locale, nextActions, generation, digest, `search-${web.engine}`)
     const suggestionUrl = webSuggestionUrl(web.engine, term, web.locale)
     const data = await track(requestJson(options, suggestionUrl.toString(), undefined, signal, timeoutMs, {
@@ -718,26 +714,33 @@ export function createLauncherNetworkExtensions(options: LauncherNetworkOptions)
     clearInteractiveActions()
     if (!await waitForRawOperations() || closed || generation !== queryGeneration) return emptyResult()
     const controller = new AbortController()
-    activeInteractive = Object.freeze({ controller, generation })
+    activeInteractive = controller
     activeControllers.add(controller)
     const nextActions = new Map<string, NetworkAction>()
     const before: LauncherInternalResultItem[] = []
     const after: LauncherInternalResultItem[] = []
-    const ids = enabled()
     const directExtensionId = typeof searchTerm === 'string' && searchTerm.startsWith(LAUNCHER_DEEPL_QUERY_PREFIX)
       ? 'DeeplTranslator' as const
       : typeof searchTerm === 'string' && searchTerm.startsWith(LAUNCHER_WEB_SEARCH_QUERY_PREFIX)
         ? 'WebSearch' as const
         : undefined
     let queryError: string | undefined
+    let requestDigest: string | undefined
+    const current = (): boolean => !closed && activeInteractive === controller
+      && generation === queryGeneration && !controller.signal.aborted
+    const settingsChanged = (): boolean => {
+      if (directExtensionId === undefined || requestDigest === undefined) return false
+      try { return !enabled().has(directExtensionId) || settingsDigest(directExtensionId) !== requestDigest }
+      catch { return true }
+    }
     try {
+      const ids = enabled()
       if (typeof searchTerm !== 'string' || /[\0\r\n]/u.test(searchTerm)) return emptyResult()
       if (directExtensionId !== undefined) {
         const prefix = directExtensionId === 'DeeplTranslator' ? LAUNCHER_DEEPL_QUERY_PREFIX : LAUNCHER_WEB_SEARCH_QUERY_PREFIX
         if (searchTerm.length > prefix.length + LAUNCHER_NETWORK_TOOL_INPUT_LENGTH) return emptyResult()
       } else if (searchTerm.length > 512) return emptyResult()
-      const currencyDigest = settingsDigest('CurrencyConversion')
-      if (ids.has('CurrencyConversion')) before.push(...currencyResult(options, searchTerm, rates, nextActions, generation, currencyDigest))
+      if (ids.has('CurrencyConversion')) before.push(...currencyResult(options, searchTerm, rates, nextActions, generation, settingsDigest('CurrencyConversion')))
       if (ids.has('CustomWebSearch')) {
         const digest = settingsDigest('CustomWebSearch')
         for (const engine of customEngines(options)) {
@@ -753,8 +756,6 @@ export function createLauncherNetworkExtensions(options: LauncherNetworkOptions)
           }
         }
       }
-      const isDeepL = searchTerm.startsWith(LAUNCHER_DEEPL_QUERY_PREFIX)
-      const isWeb = searchTerm.startsWith(LAUNCHER_WEB_SEARCH_QUERY_PREFIX)
       const url = typedBrowserUrl(searchTerm)
       if (url !== undefined) {
         const value = url.toString()
@@ -765,7 +766,7 @@ export function createLauncherNetworkExtensions(options: LauncherNetworkOptions)
           description: url.host, id: 'web-search:open-in-browser', imageKey: 'web-search', name, sourceExtension: 'TockTeam',
         }))
       }
-      if (ids.has('WebSearch') && !isDeepL && !isWeb && url === undefined) {
+      if (ids.has('WebSearch') && directExtensionId === undefined && url === undefined) {
         if (setting(options, 'WebSearch', 'showInstantSearchResult', LAUNCHER_NETWORK_EXTENSION_DEFAULTS.WebSearch.showInstantSearchResult) && searchTerm.trim()) {
           const web = currentWebSettings(options)
           try {
@@ -779,19 +780,19 @@ export function createLauncherNetworkExtensions(options: LauncherNetworkOptions)
           }
         }
       }
-      if (isDeepL || isWeb) {
-        const extensionId = isDeepL ? 'DeeplTranslator' as const : 'WebSearch' as const
-        const term = searchTerm.slice((isDeepL ? LAUNCHER_DEEPL_QUERY_PREFIX : LAUNCHER_WEB_SEARCH_QUERY_PREFIX).length).trim()
+      if (directExtensionId !== undefined) {
+        const extensionId = directExtensionId
+        const term = searchTerm.slice((extensionId === 'DeeplTranslator' ? LAUNCHER_DEEPL_QUERY_PREFIX : LAUNCHER_WEB_SEARCH_QUERY_PREFIX).length).trim()
         if (!ids.has(extensionId) || !safeQuery(term)) return emptyResult()
+        requestDigest = settingsDigest(extensionId)
         const results = extensionId === 'DeeplTranslator'
           ? await translate(term, controller.signal)
-          : await webSuggestions(term, controller.signal, nextActions, generation)
-        if (closed || activeInteractive?.controller !== controller || activeInteractive.generation !== generation || generation !== queryGeneration || controller.signal.aborted) return emptyResult()
+          : await webSuggestions(term, controller.signal, nextActions, generation, requestDigest)
+        if (!current() || settingsChanged()) return emptyResult()
         if (extensionId === 'DeeplTranslator') {
-          const digest = settingsDigest('DeeplTranslator')
           for (const item of results) {
             const value = item.defaultAction.argument
-            nextActions.set(actionKey(extensionId, 'copy', value), Object.freeze({ extensionId, generation, kind: 'copy', settingsDigest: digest, value }))
+            nextActions.set(actionKey(extensionId, 'copy', value), Object.freeze({ extensionId, generation, kind: 'copy', settingsDigest: requestDigest, value }))
           }
           before.push(...results)
           clearError('DeeplTranslator')
@@ -800,18 +801,18 @@ export function createLauncherNetworkExtensions(options: LauncherNetworkOptions)
           clearError('WebSearch')
         }
       }
-      if (closed || activeInteractive?.controller !== controller || activeInteractive.generation !== generation || generation !== queryGeneration || controller.signal.aborted) return emptyResult()
+      if (!current()) return emptyResult()
       // Replace private action state only after the complete current query is accepted.
       currentActions = nextActions
       return Object.freeze({ before: Object.freeze(before), after: Object.freeze(after), ...(queryError === undefined ? null : { lastError: queryError }) })
     } catch (reason) {
-      if (closed || activeInteractive?.controller !== controller || activeInteractive.generation !== generation || generation !== queryGeneration || controller.signal.aborted) return emptyResult()
+      if (!current() || settingsChanged()) return emptyResult()
       if (directExtensionId === undefined) return emptyResult(queryError)
       report(directExtensionId, reason)
       return emptyResult(providerErrorStatus(directExtensionId))
     } finally {
       activeControllers.delete(controller)
-      if (activeInteractive?.controller === controller) activeInteractive = undefined
+      if (activeInteractive === controller) activeInteractive = undefined
     }
   }
 
