@@ -131,7 +131,7 @@ const axisDirections: readonly Point[] = [[1, 0], [-1, 0], [0, 1], [0, -1]]
 const rotateCapRow = (name: string, type: number, outward: Point): Vector => ({
   name, at: [0, 0], outward, width: 2, type, point: false,
   expectedReserveAmounts: type === 0 ? [4, 0, 0] : type === 1 ? [4, 2, 7] : [4, 4, 6],
-  expectedReserveResults: type === 0 ? [true, true, true] : [true, true, true],
+  expectedReserveResults: [true, true, true],
   expectedPlan: type === 0 ? terminalButt : type === 1 ? terminalRoundPlan([0, 0], outward, 1) : terminalSquarePlan([0, 0], outward, 1),
 })
 const terminalAxisVectors: readonly Vector[] = [

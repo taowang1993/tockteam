@@ -193,7 +193,7 @@ test('malformed Detail Label and Tag icon packets never load and valid patches r
     : tag({ text: 'Open Profile', actionEventId: 'action-0', colorLight: '#345678', colorDark: '#abcdef', colorAdjustContrast: false, ...props })
   const invalid: Array<[string, (kind: 'label' | 'tag') => Node]> = [
     ['missing source pair', kind => broken({ iconLight: png }, kind)],
-    ['partial color pair', kind => broken({ ...imageProps(), ...(kind === 'label' ? { colorDark: undefined } : { colorDark: undefined }) }, kind)],
+    ['partial color pair', kind => broken({ ...imageProps(), colorDark: undefined }, kind)],
     ['remote source', kind => broken(imageProps('https://example.invalid/icon.png'), kind)],
     ['unsafe SVG', kind => broken(imageProps(vector('url(https://example.invalid/)')), kind)],
     ['unknown rendering flag', kind => broken({ ...imageProps(), iconRenderingLight: 'stretch', iconRenderingDark: 'stretch' }, kind)],
