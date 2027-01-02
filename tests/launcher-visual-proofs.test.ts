@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import test from 'node:test'
+import { fileURLToPath } from 'node:url'
 
 const scripts = new URL('../scripts/', import.meta.url)
 const source = (file: string) => readFileSync(new URL(file, scripts), 'utf8')
@@ -123,6 +125,23 @@ test('Settings uses a guarded, owned Electron endpoint and checks its receipt be
     { processSnapshot: { ...observed.processSnapshot, rootBirth: 'replacement' } },
     { processSnapshot: { ...observed.processSnapshot, processes: [] } },
   ]) assert.throws(() => assertSettingsOwner(expected, { ...observed, ...change }))
+})
+
+test('obsolete standalone invocations cannot report a successful screenshot run', () => {
+  for (const [script, owner] of [
+    ['trusted-raycast-first-use-browser-proof.mts', '--first-use'],
+    ['trusted-raycast-preference-keyboard-proof.mts', '--preference-keyboard'],
+    ['trusted-raycast-kaomoji-electron-proof.mts', 'runInstalledBundledVisual'],
+    ['trusted-raycast-can-i-use-electron-proof.mts', 'runInstalledBundledVisual'],
+    ['launcher-extension-settings-proof.mts', 'prepareExtensionSettingsProof'],
+  ] as const) {
+    const file = fileURLToPath(new URL(script, scripts))
+    // Deny child processes and filesystem writes even if a launcher is accidentally reintroduced.
+    const run = spawnSync(process.execPath, ['--permission', '--allow-fs-read=*', file], { encoding: 'utf8', timeout: 10_000 })
+    assert.ifError(run.error)
+    assert.equal(run.status, 1, script)
+    assert.ok(run.stderr.includes(owner), run.stderr)
+  }
 })
 
 test('every retired launcher proof delegates teardown to an owner', () => {

@@ -3,6 +3,11 @@ import { readFile } from 'node:fs/promises'
 import { trustedRaycastDataPaths } from '../src/trusted-raycast-paths.ts'
 import type { BundledVisualContext } from './launcher-bundled-visual-types.ts'
 
+if (import.meta.main) {
+  console.error('Use runInstalledBundledVisual in scripts/launcher-installed-smoke.mjs with a verified Mac installation and the can-i-use scene.')
+  process.exitCode = 1
+}
+
 export const screenshots = ['setup-dark.png', 'detail-dark.png', 'detail-light.png', 'empty-light.png'] as const
 
 async function readOptional(path: string): Promise<string | null> {

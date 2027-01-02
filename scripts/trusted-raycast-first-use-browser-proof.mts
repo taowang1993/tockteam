@@ -1,5 +1,10 @@
 import { join } from 'node:path'
 
+if (import.meta.main) {
+  console.error('Run node scripts/user-raycast-submenu-browser-proof.mjs <absolute-path-to-Playwright-CLI> --first-use.')
+  process.exitCode = 1
+}
+
 export function firstUseScene(evidence: string) {
   const files = ['built-in-dark.png', 'built-in-light.png', 'extensions-light.png', 'extensions-dark.png']
   const source = `

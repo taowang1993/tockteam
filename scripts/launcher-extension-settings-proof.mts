@@ -19,6 +19,11 @@ import { pngDimensions } from './capture-tocktutor.mjs'
 import { checkExtensionSettings } from './raycast-extension-settings-proof-scene.mjs'
 import { publishTrustedRaycastProofExclusive } from './trusted-raycast-proof-publication.ts'
 
+if (import.meta.main) {
+  console.error('Use prepareExtensionSettingsProof with the guarded extended display runner.')
+  process.exitCode = 1
+}
+
 const uiRequire = createRequire(new URL('../plugins/ui/package.json', import.meta.url))
 const root = resolve(import.meta.dirname, '..')
 const assetsRoot = join(root, '.stage/dsh-runtime/node_modules/.pnpm/node_modules/@deepseek-ai/dsh-web-frontend/dist/assets')

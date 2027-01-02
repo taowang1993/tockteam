@@ -1,3 +1,8 @@
+if (import.meta.main) {
+  console.error('Run node scripts/user-raycast-submenu-browser-proof.mjs <absolute-path-to-Playwright-CLI> --preference-keyboard.')
+  process.exitCode = 1
+}
+
 export function preferenceKeyboardScene(_evidence: string) {
   const files: string[] = []
   const source = `

@@ -4,6 +4,11 @@ import { isTrustedRaycastKaomojiSvg } from '../src/trusted-raycast-contract.ts'
 import { trustedRaycastDataPaths } from '../src/trusted-raycast-paths.ts'
 import type { BundledVisualContext } from './launcher-bundled-visual-types.ts'
 
+if (import.meta.main) {
+  console.error('Use runInstalledBundledVisual in scripts/launcher-installed-smoke.mjs with a verified Mac installation and the kaomoji scene.')
+  process.exitCode = 1
+}
+
 export const screenshots = [
   'list-dark.png',
   'action-panel-dark.png',
