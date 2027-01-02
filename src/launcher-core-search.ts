@@ -114,9 +114,44 @@ function alphabetically(left: LauncherInternalResultItem, right: LauncherInterna
   return left.name.localeCompare(right.name) || left.id.localeCompare(right.id)
 }
 
-function openingSectionFor(item: LauncherInternalResultItem): 'commands' | 'applications' | undefined {
+type OpeningSectionId = 'commands' | 'applications'
+
+function openingSectionFor(item: LauncherInternalResultItem): OpeningSectionId | undefined {
   if (!Object.hasOwn(LAUNCHER_OPENING_SCREEN_SOURCE_SECTIONS, item.sourceExtension)) return undefined
   return LAUNCHER_OPENING_SCREEN_SOURCE_SECTIONS[item.sourceExtension as keyof typeof LAUNCHER_OPENING_SCREEN_SOURCE_SECTIONS]
+}
+
+function openingSections(
+  items: readonly LauncherInternalResultItem[],
+  favoriteOrder: readonly string[],
+  ranking: readonly LauncherRankingEntry[],
+  limit: number,
+  now: number,
+) {
+  const remaining = new Map<string, LauncherInternalResultItem>()
+  for (const item of items) if (!remaining.has(item.id)) remaining.set(item.id, item)
+  const pinned = favoriteOrder.map(id => remaining.get(id))
+    .filter((item): item is LauncherInternalResultItem => item !== undefined)
+    .slice(0, limit)
+  for (const item of pinned) remaining.delete(item.id)
+
+  const recentLimit = Math.min(LAUNCHER_RECENT_RESULT_LIMIT, limit - pinned.length)
+  const recent = recentLimit > 0 && ranking.length > 0
+    ? rankLauncherItems([...remaining.values()], ranking, now).slice(0, recentLimit)
+    : []
+  for (const item of recent) remaining.delete(item.id)
+
+  const slots = limit - pinned.length - recent.length
+  const buckets: Record<OpeningSectionId, LauncherInternalResultItem[]> = { commands: [], applications: [] }
+  if (slots > 0) {
+    for (const item of remaining.values()) {
+      const section = openingSectionFor(item)
+      if (section) buckets[section].push(item)
+    }
+  }
+  const commands = buckets.commands.sort(alphabetically).slice(0, slots)
+  const applications = slots > commands.length ? buckets.applications.sort(alphabetically).slice(0, slots - commands.length) : []
+  return { pinned, recent, commands, applications }
 }
 
 function searchIndexedItems(
@@ -451,35 +486,14 @@ export function createLauncherCoreSearch(options: LauncherCoreSearchOptions): Re
     if (indexGeneration !== searchGeneration) throw new Error('TockLauncher search was superseded')
     let groups: readonly LauncherCoreSearchSection[]
     if (trimmedSearchTerm.length === 0) {
-      const availableById = new Map<string, LauncherInternalResultItem>()
-      for (const item of available) if (!availableById.has(item.id)) availableById.set(item.id, item)
       const limit = Math.min(searchOptions.maxSearchResultItems, LAUNCHER_MAX_RESULT_ITEMS)
-      beforeItems = favoriteOrder
-        .map(id => availableById.get(id))
-        .filter((item): item is LauncherInternalResultItem => item !== undefined)
-        .slice(0, limit)
-      const pinnedIds = new Set(beforeItems.map(item => item.id))
-      const uniqueAvailable = [...availableById.values()]
-      const remaining = Math.max(0, limit - beforeItems.length)
-      const recentItems = rankLauncherItems(
-        uniqueAvailable.filter(item => !pinnedIds.has(item.id)),
-        ranking,
-        now(),
-      ).slice(0, Math.min(LAUNCHER_RECENT_RESULT_LIMIT, remaining))
-      const recentIds = new Set(recentItems.map(item => item.id))
-      const commands = uniqueAvailable
-        .filter(item => !pinnedIds.has(item.id) && !recentIds.has(item.id) && openingSectionFor(item) === 'commands')
-        .toSorted(alphabetically)
-      const applications = uniqueAvailable
-        .filter(item => !pinnedIds.has(item.id) && !recentIds.has(item.id) && openingSectionFor(item) === 'applications')
-        .toSorted(alphabetically)
-      const commandItems = commands.slice(0, Math.max(0, remaining - recentItems.length))
-      const applicationItems = applications.slice(0, Math.max(0, remaining - recentItems.length - commandItems.length))
+      const opening = openingSections(available, favoriteOrder, ranking, limit, now())
+      beforeItems = opening.pinned
       groups = [
         { id: 'pinned', items: beforeItems },
-        { id: 'recent', items: recentItems },
-        { id: 'commands', items: commandItems },
-        { id: 'applications', items: applicationItems },
+        { id: 'recent', items: opening.recent },
+        { id: 'commands', items: opening.commands },
+        { id: 'applications', items: opening.applications },
       ]
     } else {
       groups = [

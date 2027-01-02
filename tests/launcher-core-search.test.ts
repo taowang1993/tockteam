@@ -289,6 +289,25 @@ test('opening search skips sorting file names outside the visible sections', asy
   await core.close()
 })
 
+test('opening search stops sorting once the earlier groups fill the result limit', async () => {
+  let appReads = 0, commandReads = 0
+  const core = createLauncherCoreSearch({
+    initialFavoriteItemIds: ['pin'],
+    loadIndexedItems: async () => [
+      item('pin', 'Pin'),
+      ...['B', 'A'].map(id => ({ ...item(id, id), get name() { commandReads++; return id } })),
+      ...['Z', 'Y'].map(id => ({ ...item(id, id), sourceExtension: 'ApplicationSearch', get name() { appReads++; return id } })),
+    ],
+  })
+  try {
+    assert.deepEqual((await core.search('', options)).before.map(row => row.id), ['pin'])
+    assert.equal(commandReads, 0)
+    assert.deepEqual((await core.search('', { ...options, maxSearchResultItems: 2 })).after.map(row => row.id), ['A'])
+    assert.equal(appReads, 0)
+    assert.deepEqual((await core.search('', { ...options, maxSearchResultItems: 4 })).after.map(row => row.id), ['A', 'B', 'Y'])
+  } finally { await core.close() }
+})
+
 test('empty search publishes ordered pinned, command, and application sections without content flood', async () => {
   const core = createLauncherCoreSearch({
     initialFavoriteItemIds: ['bookmark', 'app'],
