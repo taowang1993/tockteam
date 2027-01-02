@@ -329,6 +329,72 @@ test('a safety snapshot that cannot be checked never changes raw Cache or report
   assert.ok(lstatSync(snapshot).isFile(), 'The harmless safety copy may remain after a failed check')
 })
 
+test('Cache subscribers can write to the same storage after publication', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'user-raycast-subscriber-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const storage = createUserRaycastStorage(join(root, 'state.json'))
+  const audit = storage.cache('audit')
+  storage.subscribe(key => { if (key) audit.set('changed', key) })
+  storage.set('saved', 'value')
+  assert.equal(audit.get('changed'), 'saved')
+  assert.equal(storage.get('saved'), 'value')
+  assert.deepEqual(readdirSync(root).sort(), ['state.json', 'state.json.local-storage.v1.json'])
+})
+
+test('an unrecognized storage writer is left intact without changing saved values', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'user-raycast-unknown-writer-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const path = join(root, 'state.json')
+  const storage = createUserRaycastStorage(path)
+  await storage.setItem('saved', 1)
+  mkdirSync(path + '.writer')
+  writeFileSync(join(path + '.writer', 'unknown'), 'kept')
+  await assert.rejects(storage.removeItem('saved'), /writer/)
+  assert.equal(await storage.getItem('saved'), 1)
+  assert.equal(readFileSync(join(path + '.writer', 'unknown'), 'utf8'), 'kept')
+  assert.deepEqual(readdirSync(root).sort(), ['state.json.local-storage.v1.json', 'state.json.writer'])
+})
+
+test('concurrent commands preserve both LocalStorage updates across processes', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'user-raycast-concurrent-storage-'))
+  const path = join(root, 'state.json')
+  const storage = createUserRaycastStorage(path)
+  await storage.setItem('kept', true)
+  const child = spawnOwnedChild(process.execPath, ['--input-type=module', '-e', `
+    import fs from 'node:fs'; import { syncBuiltinESMExports } from 'node:module';
+    import { createUserRaycastStorage } from ${JSON.stringify(pathToFileURL(resolve('src/user-raycast-storage.ts')).href)};
+    const path = ${JSON.stringify(path)}, rename = fs.renameSync;
+    fs.renameSync = (source, target) => {
+      if (target === path + '.local-storage.v1.json') {
+        process.stdout.write('ready');
+        const wait = new Int32Array(new SharedArrayBuffer(4));
+        for (let i = 0; i < 1000 && !fs.existsSync(path + '.go'); i++) Atomics.wait(wait, 0, 0, 5);
+        if (!fs.existsSync(path + '.go')) throw Error('Missing concurrent writer');
+        Atomics.wait(wait, 0, 0, 100);
+      }
+      return rename(source, target);
+    };
+    syncBuiltinESMExports();
+    await createUserRaycastStorage(path).setItem('background', 1);
+  `], { detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+  const group = process.platform !== 'win32'
+  t.after(async () => {
+    await stopOwnedChild(child, 250, group)
+    assert.equal(hasOwnedChildRetired(child, { group }), true)
+    rmSync(root, { recursive: true, force: true })
+  })
+  const signal = AbortSignal.timeout(10_000)
+  const done = once(child, 'exit', { signal })
+  void done.catch(() => {})
+  const [ready] = await once(child.stdout, 'data', { signal })
+  assert.equal(String(ready), 'ready')
+  writeFileSync(path + '.go', '')
+  await storage.setItem('foreground', 2)
+  assert.deepEqual(await done, [0, null])
+  assert.deepEqual(await storage.allItems(), { kept: true, background: 1, foreground: 2 })
+  assert.deepEqual(readdirSync(root).sort(), ['state.json.go', 'state.json.local-storage.v1.json'])
+})
+
 for (const phase of ['snapshot', 'Cache'] as const) test(`a real child interrupted before ${phase} publication recovers the exact legacy namespace`, async t => {
   const root = mkdtempSync(join(tmpdir(), 'user-raycast-storage-interrupted-')), path = join(root, 'state.json'), snapshot = `${path}.local-storage.v1.json`, raw = '{ "saved": "false", "number": "0" }\n'
   writeFileSync(path, raw)
@@ -360,6 +426,7 @@ for (const phase of ['snapshot', 'Cache'] as const) test(`a real child interrupt
     assert.ok(readdirSync(root).some(name => name.endsWith('.tmp')), 'A hard kill can leave an unpublished private temporary file; reads never treat it as state')
     cold.cache().clear()
     assert.equal(cold.cache().isEmpty, true)
+    assert.equal(readdirSync(root).some(name => name.includes('.writer')), false)
     assert.deepEqual(await cold.allItems(), { saved: 'false', number: '0' })
   } finally {
     await stopOwnedChild(child, 250, group)

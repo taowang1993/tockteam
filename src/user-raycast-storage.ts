@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { closeSync, fsyncSync, lstatSync, openSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute } from 'node:path'
 import { readBoundedRegularFile } from './trusted-raycast-bounded-file.ts'
+import { withStorageWriter } from './user-raycast-storage-writer.ts'
 
 export type UserRaycastLocalStorageValue = string | number | boolean
 type Subscriber = (key: string | undefined, data: string | undefined) => void
@@ -62,14 +63,11 @@ export function createUserRaycastStorage(path: string) {
     if (typeof key !== 'string' || !key.length || key.length > 128) throw new Error('Invalid extension storage key')
     return key
   }
-  const save = (values: Map<string, string>, namespace: string, previous: Map<string, string>, key?: string, value?: string, notify = true): void => {
-    const data = JSON.stringify(Object.fromEntries(values))
-    if (Buffer.byteLength(data) > 65536 || values.size > 256) throw new Error('Extension storage limit exceeded')
-    // Cache and LocalStorage used to alias: preserve visible strings BEFORE a default Cache mutation.
-    if (!namespace && loadLocal() === undefined) saveLocal(publicValues(previous))
-    write(path, data)
-    if (notify) for (const listener of [...(listeners.get(namespace) ?? [])]) listener(key, value)
-  }
+  const changeLocal = (change: (values: Map<string, UserRaycastLocalStorageValue>) => void): void => withStorageWriter(path, () => {
+    const values = localValues()
+    change(values)
+    saveLocal(values)
+  })
   const hash = (value: string): string => createHash('sha256').update(JSON.stringify(value)).digest('hex')
   const cache = (namespace = '') => {
     if (typeof namespace !== 'string' || namespace.length > 128) throw new Error('Invalid extension cache namespace')
@@ -79,15 +77,35 @@ export function createUserRaycastStorage(path: string) {
     const belongs = (key: string): boolean => prefix ? key.startsWith(prefix) && /^[a-f0-9]{64}$/.test(key.slice(prefix.length)) : key.length <= 128
     const get = (key: string): string | undefined => load().get(encoded(key))
     const has = (key: string): boolean => load().has(encoded(key))
+    const changeCache = <T>(change: (values: Map<string, string>) => T, key?: string, value?: string, notify = true): T => {
+      const result = withStorageWriter(path, () => {
+        const previous = load(), values = new Map(previous)
+        const changed = change(values)
+        const data = JSON.stringify(Object.fromEntries(values))
+        if (Buffer.byteLength(data) > 65536 || values.size > 256) throw new Error('Extension storage limit exceeded')
+        // Cache and LocalStorage used to alias. Preserve visible strings before a default Cache mutation.
+        if (!prefix && loadLocal() === undefined) saveLocal(publicValues(previous))
+        write(path, data)
+        return changed
+      })
+      // Subscribers may write again. Notify only after releasing this writer.
+      if (notify) for (const listener of [...(listeners.get(prefix) ?? [])]) listener(key, value)
+      return result
+    }
     const set = (key: string, value: string): void => {
       const id = encoded(key)
       if (typeof value !== 'string' || Buffer.byteLength(value) > 4096) throw new Error('Invalid extension storage value')
-      const previous = load(), data = new Map(previous); data.set(id, value); save(data, prefix, previous, key, value)
+      changeCache(values => values.set(id, value), key, value)
     }
-    const remove = (key: string): boolean => { const id = encoded(key), previous = load(), data = new Map(previous); const removed = data.delete(id); save(data, prefix, previous, key); return removed }
+    const remove = (key: string): boolean => {
+      const id = encoded(key)
+      return changeCache(values => values.delete(id), key)
+    }
     const clear = (options?: { notifySubscribers: boolean }): void => {
       if (options !== undefined && (!options || typeof options !== 'object' || Array.isArray(options) || typeof options.notifySubscribers !== 'boolean')) throw new Error('Invalid extension Cache clear options')
-      const previous = load(); save(new Map([...previous].filter(([key]) => !belongs(key))), prefix, previous, undefined, undefined, options?.notifySubscribers !== false)
+      changeCache(values => {
+        for (const key of values.keys()) if (belongs(key)) values.delete(key)
+      }, undefined, undefined, options?.notifySubscribers !== false)
     }
     const subscribe = (listener: Subscriber): (() => void) => {
       const current = listeners.get(prefix) ?? new Set<Subscriber>()
@@ -115,9 +133,9 @@ export function createUserRaycastStorage(path: string) {
     setItem: async (key: string, value: UserRaycastLocalStorageValue): Promise<void> => {
       keyOf(key)
       if (!isLocalValue(value) || typeof value === 'string' && Buffer.byteLength(value) > 4096) throw new Error('Invalid extension storage value')
-      const data = localValues(); data.set(key, value); saveLocal(data)
+      changeLocal(values => values.set(key, value))
     },
-    removeItem: async (key: string): Promise<void> => { keyOf(key); const data = localValues(); data.delete(key); saveLocal(data) },
-    clear: async (): Promise<void> => { localValues(); saveLocal(new Map()) },
+    removeItem: async (key: string): Promise<void> => { keyOf(key); changeLocal(values => values.delete(key)) },
+    clear: async (): Promise<void> => changeLocal(values => values.clear()),
   }
 }
