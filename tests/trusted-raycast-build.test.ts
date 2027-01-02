@@ -113,7 +113,24 @@ test('Kaomoji build is descriptor-bound and compiles without loading the candida
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
-test('reviewed rebuilds are byte-identical: fixed work root keeps every emitted file deterministic', async () => {
+test('overlapping extension builds use separate working directories', async () => {
+  const vendor = join(resolve('.'), 'plugins', 'trusted-raycast', 'vendor')
+  const root = mkdtempSync(join(tmpdir(), 'raycast-overlap-'))
+  try {
+    const results = await Promise.allSettled([
+      buildTrustedRaycast(root, join(vendor, 'google-translate.tar')),
+      buildTrustedRaycast(root, join(vendor, 'kaomoji-search.tar'), 'kaomoji-search'),
+    ])
+    for (const result of results) if (result.status === 'rejected') throw result.reason
+    for (const [dir, id] of [['trusted-raycast', 'google-translate'], ['trusted-raycast-kaomoji', 'kaomoji-search']] as const) {
+      const bundle = readFileSync(join(root, dir, 'child.mjs'), 'utf8')
+      assert.equal(bundle.includes('source/src/translate'), id === 'google-translate')
+      assert.deepEqual(readFileSync(join(root, dir, 'artifact.tar')), readFileSync(join(vendor, id + '.tar')))
+    }
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})
+
+test('reviewed rebuilds are byte-identical across working directories', async () => {
   const artifact = process.env.TRUSTED_RAYCAST_ARTIFACT_TAR ?? join(resolve('.'), 'plugins', 'trusted-raycast', 'vendor', 'google-translate.tar')
   const root = mkdtempSync(join(tmpdir(), 'raycast-repro-test-'))
   const digestOf = (dir: string): string => {

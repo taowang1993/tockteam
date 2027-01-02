@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, win32 } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -23,10 +23,8 @@ export async function buildTrustedRaycast(dist, artifact, extensionId = 'google-
   const descriptor = getTrustedRaycastRuntimeDescriptor(extensionId)
   if (!descriptor) throw new Error('Unknown trusted extension build descriptor')
   const bytes = admitTrustedRaycastArtifact(descriptor, artifact)
-  // ponytail: per-process work dir (parallel test files) plus comment normalization keeps rebuilds byte-identical.
-  const work = join(tmpdir(), `tockteam-raycast-build-work-${process.pid}`)
-  rmSync(work, { recursive: true, force: true })
-  mkdirSync(work, { recursive: true })
+  // Builds can overlap in a single process. Each invocation owns only its extraction directory.
+  const work = mkdtempSync(join(tmpdir(), 'tockteam-raycast-build-work-'))
   try {
     const tar = trustedRaycastTarPath()
     if (process.platform === 'win32' && !existsSync(tar)) throw new Error(`Windows bsdtar is missing: ${tar}`)
@@ -53,7 +51,7 @@ export async function buildTrustedRaycast(dist, artifact, extensionId = 'google-
     }, ...(extensionId === 'can-i-use' ? { jsx: 'automatic', plugins: [trustedRaycastCanIUseAliases()] } : {}), logLevel: 'silent' })
     await build({ entryPoints: [join(repository, 'src/trusted-raycast-resolution.ts')], outfile: join(output, 'resolution.mjs'), bundle: true, format: 'esm', platform: 'node', target: 'node24', logLevel: 'silent' })
     // esbuild annotates every bundled file with its path; normalize the build-work prefix so rebuilds are byte-identical.
-    const emitted = readFileSync(join(output, 'child.mjs'), 'utf8').replace(/\/\/ [^\n]*tockteam-raycast-build-work-\d+\//g, '// tockteam-raycast-build-work/')
+    const emitted = readFileSync(join(output, 'child.mjs'), 'utf8').replace(/^\/\/ [^\n]*tockteam-raycast-build-work-[a-zA-Z0-9]+\//gm, '// tockteam-raycast-build-work/')
     writeFileSync(join(output, 'child.mjs'), emitted)
     mkdirSync(output, { recursive: true })
     if (descriptor.extensionId === 'google-translate') copyFileSync(join(source, 'assets', 'google-translate.png'), join(output, 'google-translate.png'))
