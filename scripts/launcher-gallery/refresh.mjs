@@ -53,6 +53,12 @@ async function saveEvidence(dir, verification, result) {
   }
 }
 
+// Check the separate review tool before rendering hundreds of screenshots.
+try {
+  execFileSync('playwright-cli', ['--version'], { cwd: root, stdio: 'ignore', timeout: 10_000 })
+} catch (cause) {
+  throw new Error('Run playwright-cli --version and check your PATH before refreshing the gallery.', { cause })
+}
 const work = await mkdtemp(join(await realpath(tmpdir()), 'launcher-gallery.noindex-'))
 console.log('Isolated workspace', work)
 try {

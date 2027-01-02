@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { test } from 'node:test'
 import { validateScope } from '../scripts/launcher-gallery/build.mjs'
 
@@ -14,6 +15,18 @@ const verify = (light = {}, dark = {}, overrides = {}, ended = exit) =>
   validateScope('main', ['home'], {
     ...profile, rows: [{ ...capture('light'), ...light }, { ...capture('dark'), ...dark }], ...overrides,
   }, ended)
+
+test('a missing browser verifier stops the gallery before creating the capture workspace', () => {
+  // Use an existing file as the temp root so even a broken preflight cannot start a capture.
+  const file = import.meta.filename
+  const result = spawnSync(process.execPath, ['scripts/launcher-gallery/refresh.mjs'], {
+    env: { ...process.env, PATH: '', TMPDIR: file, TEMP: file, TMP: file },
+    encoding: 'utf8', timeout: 10_000,
+  })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /playwright-cli.*PATH/u)
+  assert.doesNotMatch(result.stdout, /Isolated workspace/u)
+})
 
 test('a render needs the exact approved state in both appearances', () => {
   verify()
