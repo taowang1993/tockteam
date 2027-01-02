@@ -10,6 +10,7 @@ import { build, stop } from 'esbuild'
 import { buildTailwindCss } from './tailwind.mjs'
 import { focusProofDescendants, readFocusProofProcessSnapshot } from './trusted-raycast-focus-proof-client.ts'
 import { linearFormScene } from './linear-form-browser-scene.mjs'
+import { launcherActionsScene } from './launcher-actions-browser-scene.mjs'
 
 // Isolated renderer proof, adapted from sidebar-settings-browser-proof.mjs.
 // It has no Desktop bridge, extension code, real clipboard, or account provider.
@@ -52,20 +53,31 @@ try {
   assert.ok(patterns, 'Reuse the production launcher CSS source list')
   const sources = [...patterns.matchAll(/pattern: '([^']+)'/gu)].map(match => ({ base: repo, negated: false, pattern: match[1] }))
   const css = await buildTailwindCss(repo, sources)
-  const theme = await readFile(join(repo, '.stage/dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js'), 'utf8')
-  const sheets = [...theme.matchAll(/^\s*var \w+_css_default = (".*");$/gmu)].map(([, literal]) => JSON.parse(literal))
-  assert.equal(sheets.length, 6)
-  html = `<!doctype html><html style="color-scheme:dark"><head><meta charset="utf-8"><link rel="icon" href="data:,"><style>${sheets.join('\n')}</style><style>${css}</style><style>body{margin:0;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:var(--dsw-font-s-14)}button,input{font:inherit;color:inherit}main{display:flex;flex-direction:column;width:calc(100% - 64px);height:calc(100vh - 64px);margin:32px;min-height:0}</style></head><body data-ds-dark-theme><main></main><script type="module" src="/fixture.js"></script></body></html>`
-  const linear = process.argv[3] === '--linear' ? linearFormScene(evidence) : undefined
-  const bundle = await build({ stdin: { contents: linear?.source ?? "import { mountUserRaycastSubmenuBrowserFixture } from './tests/fixtures/user-raycast-submenu-browser.ts';mountUserRaycastSubmenuBrowserFixture(document);", resolveDir: repo, loader: 'ts' }, bundle: true, format: 'esm', platform: 'browser', write: false })
+  const mode = process.argv[3] === '--actions-light' ? 'light' : process.argv[3] === '--actions' ? 'dark' : undefined
+  if (mode) {
+    // Keep the exact launcher document and theme. The framing only simulates the window bounds.
+    const launcher = await readFile(join(repo, 'src/launcher.html'), 'utf8')
+    const backdrop = mode === 'dark' ? '#111318' : '#e7e9ef'
+    html = launcher.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/u, '')
+      .replace('<link rel="stylesheet" href="./launcher.css" />', () =>
+        `<link rel="icon" href="data:,"><style>${css}</style><style>body.bg-transparent{display:grid;place-items:center;background:${backdrop}}#launcher-root{width:750px;height:475px}</style>`)
+      .replace('src="./launcher.js"', 'src="/fixture.js"')
+  } else {
+    const theme = await readFile(join(repo, '.stage/dsh-runtime/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/client.js'), 'utf8')
+    const sheets = [...theme.matchAll(/^\s*var \w+_css_default = (".*");$/gmu)].map(([, literal]) => JSON.parse(literal))
+    assert.equal(sheets.length, 6)
+    html = `<!doctype html><html style="color-scheme:dark"><head><meta charset="utf-8"><link rel="icon" href="data:,"><style>${sheets.join('\n')}</style><style>${css}</style><style>body{margin:0;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:var(--dsw-font-s-14)}button,input{font:inherit;color:inherit}main{display:flex;flex-direction:column;width:calc(100% - 64px);height:calc(100vh - 64px);margin:32px;min-height:0}</style></head><body data-ds-dark-theme><main></main><script type="module" src="/fixture.js"></script></body></html>`
+  }
+  const scene = mode ? launcherActionsScene(evidence, mode) : process.argv[3] === '--linear' ? linearFormScene(evidence) : undefined
+  const bundle = await build({ stdin: { contents: scene?.source ?? "import { mountUserRaycastSubmenuBrowserFixture } from './tests/fixtures/user-raycast-submenu-browser.ts';mountUserRaycastSubmenuBrowserFixture(document);", resolveDir: repo, loader: 'ts' }, bundle: true, format: 'esm', platform: 'browser', write: false })
   js = bundle.outputFiles[0].contents; stop()
   await writeFile(join(evidence, 'fixture.js'), js)
-  await writeFile(configuration, JSON.stringify({ browser: { browserName: 'chromium', launchOptions: { channel: 'msedge', headless: true, args: ['--use-mock-keychain'] }, contextOptions: { viewport: { width: 1512, height: 949 }, deviceScaleFactor: 2, colorScheme: 'dark' } } }))
+  await writeFile(configuration, JSON.stringify({ browser: { browserName: 'chromium', launchOptions: { channel: 'msedge', headless: true, args: ['--use-mock-keychain'] }, contextOptions: { viewport: { width: 1512, height: 949 }, deviceScaleFactor: 2, colorScheme: mode ?? 'dark' } } }))
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); listening = true
   await cli('open', `http://127.0.0.1:${server.address().port}`, `--config=${configuration}`, `--profile=${profile}`, '--persistent', '--idle-timeout=60000')
   const rows = await observe()
   assert.ok(rows.some(row => row.command.includes(profile) && row.command.includes('--use-mock-keychain')), 'The owned browser uses its isolated profile and mock keychain')
-  const output = await cli('run-code', linear?.check ?? `async page => {
+  const output = await cli('run-code', scene?.check ?? `async page => {
     const check=(value,message)=>{if(!value)throw Error(message)};
     const errors=[];page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
     const network=[];await page.route('**/*',route=>{const url=new URL(route.request().url());if(url.origin===new URL(page.url()).origin)return route.continue();network.push(url.origin);return route.abort()});
@@ -102,7 +114,7 @@ try {
     await page.evaluate(()=>window.proof.dispose());return {facts,result,errors,network,mode:'isolated renderer; no installed or native proof'};
   }`)
   await writeFile(join(evidence, 'result.txt'), output)
-  for (const name of linear?.files ?? ['submenu-root-dark.png', 'submenu-search-dark.png', 'submenu-nested-dark.png', 'submenu-loading-dark.png']) {
+  for (const name of scene?.files ?? ['submenu-root-dark.png', 'submenu-search-dark.png', 'submenu-nested-dark.png', 'submenu-loading-dark.png']) {
     const png = await readFile(join(evidence, name)); assert.equal(png.readUInt32BE(16), 3024); assert.equal(png.readUInt32BE(20), 1898)
   }
   await writeFile(join(evidence, 'artifact.json'), JSON.stringify({ session, rootPid: process.pid, mode: 'isolated renderer', homePreserved: env.HOME === process.env.HOME, browser: 'msedge', mockKeychain: true, bundleSha256: createHash('sha256').update(js).digest('hex') }, null, 2))
@@ -123,7 +135,7 @@ try {
     const current = await stat(socketRoot)
     assert.ok(current.dev === socketIdentity.dev && current.ino === socketIdentity.ino && current.uid === socketIdentity.uid && await realpath(socketRoot) === socketRoot, 'The socket root still has its created identity')
     await rm(socketRoot, { recursive: true }); socketRemoved = true
-    if (process.argv[3] === '--linear') {
+    if (['--linear', '--actions', '--actions-light'].includes(process.argv[3])) {
       for (const path of [profile, env.PWTEST_DAEMON_SESSION_DIR, env.TMPDIR, configuration, join(evidence, 'fixture.js')]) {
         await rm(path, { recursive: true, force: true })
         await assert.rejects(lstat(path), { code: 'ENOENT' })
