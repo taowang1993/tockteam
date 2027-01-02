@@ -281,6 +281,7 @@ export const bundledStates = [
       '[data-view="can-i-use"] button[aria-label="Open in Browser"]',
     ],
     ['can-i-use-setup', 'Can I Use Preferences', 'can-i-use', 'setup', '[data-view="preference-setup"]'],
+    ['can-i-use-brief', 'Brief Mode Options', 'can-i-use', 'setup', '[role="listbox"][aria-label="Brief Mode"] [role="option"]:focus'],
   ].map(([id, title, extensionId, mode, expect]) => ({
     id: 'bundled-' + id,
     title,
@@ -291,6 +292,16 @@ export const bundledStates = [
     },
     async run(ctx) {
       await open(ctx, extensionId, mode)
+      if (id === 'can-i-use-brief') {
+        const trigger = 'button[aria-label="Brief Mode"]'
+        await ctx.click(trigger)
+        const selected = await ctx.wait(this.expect)
+        const box = selected.parentElement.getBoundingClientRect()
+        const rect = document.querySelector(trigger).getBoundingClientRect()
+        const gap = Math.min(Math.abs(box.top - rect.bottom), Math.abs(rect.top - box.bottom))
+        if (selected.innerText !== 'No' || box.top < 0 || box.bottom > innerHeight || gap > 5 ||
+            Math.abs(box.left - rect.left) > 1) throw Error('Brief Mode menu lost its anchor or focus')
+      }
       if (mode === 'menu') {
         const input = await ctx.wait('#trusted-raycast-search')
         input.focus()

@@ -74,6 +74,35 @@ export const searchStates = [
   scene('actions', 'Result Actions', 'code', { results: [code] }, {
     run: ctx => ctx.key('k', { metaKey: true }), expect: actions,
   }),
+  ...[['selection', 'Selected Search Text After Escape'], ['locale', 'Filtered Actions After a Language Change']].map(([key, title]) =>
+    scene(key === 'locale' ? 'keyboard-actions-locale' : 'keyboard-search-selection', title, 'design', {
+      results: [web, { ...code, name: 'Design System Code' }],
+    }, {
+      group: 'Keyboard and VoiceOver',
+      async run(ctx) {
+        await ctx.wait(selected)
+        await ctx.key('ArrowDown')
+        await ctx.wait('[data-result-id="code"][aria-selected="true"]')
+        await ctx.key('k', { metaKey: true })
+        const filter = '#launcher-actions-menu [role="combobox"]'
+        await ctx.fill(filter, 'copy')
+        if (key === 'locale') {
+          ctx.emit('onLocale', 'zh-CN')
+          await ctx.frame()
+          const action = await ctx.wait(actions + '[aria-selected="true"]')
+          if (document.activeElement !== document.querySelector(filter) || document.activeElement.value !== 'copy' ||
+              !action.textContent.includes('Copy Path')) throw Error('Filter lost during language change')
+        } else {
+          await ctx.key('Escape')
+          await ctx.key('Escape')
+          const input = await ctx.wait('#launcher-search:focus')
+          input.select()
+          if (input.value.slice(input.selectionStart, input.selectionEnd) !== 'design' ||
+              document.querySelector(selected)?.dataset.resultId !== 'code') throw Error('Search selection lost after Escape')
+        }
+      },
+      expect: key === 'locale' ? actions : '#launcher-search:focus',
+    })),
   ...[['filtered', 'Filtered Actions', 'copy'], ['empty', 'No Matching Actions', 'unlisted']].map(([id, name, query]) =>
     scene('search-actions-' + id, name, 'code', { results: [code] }, {
       async run(ctx) {
