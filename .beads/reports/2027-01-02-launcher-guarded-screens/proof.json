@@ -1,0 +1,770 @@
+{
+  "issued": "2027-01-02",
+  "source": "3ecbaddbc4ec857d373d786c39b75aedafbc1201",
+  "release": false,
+  "pushed": false,
+  "profile": "Disposable copies and local examples on an extended display",
+  "signed": {
+    "signature": "adhoc",
+    "package": "5fc277b89b110b6ae7bdc826c6c03fabc35619cd2397932922a2e45351524459",
+    "files": 150,
+    "sameOutputs": 208,
+    "clean": true,
+    "main": "37369d692b82744ddd67c47db662800682958405d174e29ce8ea01eecc650d43",
+    "children": 3,
+    "assets": 66,
+    "credits": true,
+    "nodeExecuted": false
+  },
+  "runs": {
+    "actions": {
+      "scene": "actions",
+      "attempt": "attempt1",
+      "retired": true,
+      "focused": 0,
+      "images": {
+        "color-details-native.png": {
+          "sha256": "b76f71df372f761efdc5028946c8e9d2b19f75f14d1a48d29f9efe2b69011968",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "list-light.png": {
+          "sha256": "1346fc1fd8c4710bf1f3ddab1ed20b6bf4815c3c73c62214ef06a6749c7788f6",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "colors-native.png": {
+          "sha256": "48d953ddd831defb6a2e2544c7abe252593eee299d2a78ac558a5f482d3b75c9",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "colors.png": {
+          "sha256": "53815280f9c57faddd679f3467c145d8e0b80a0ea2f4445d091d98a5c6832bc6",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "root-light.png": {
+          "sha256": "d81ff6334085d24e750863b3f01424660c1c8581b3e6519750efb46d42878ce9",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "detail-scope-native.png": {
+          "sha256": "def7dcea31feacd833a2fd9a0c0095d40c1f0e1de4563cce184ba645c1516323",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "projects.png": {
+          "sha256": "82c613303b5ddf1b781f897bd240b2ed7cd2db6ad9d2258e510076cca567f2f9",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "grid-menu-native.png": {
+          "sha256": "677c49a80f5b6285aa5ad6855ab7721a8408180c1c7608f091c72567b2fcaa73",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "peer.png": {
+          "sha256": "59fb0d91353c8d15a3624704a642452943bb3707d59741e78af143011ecedf6a",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "grid-global-native.png": {
+          "sha256": "66d575a1f26badbacb7e99fc86b9c00d84409824ed11a06e1d56f343a725653d",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "root-light-native.png": {
+          "sha256": "6d871761813ab407b579a0f06bb33dfa654e2b4a49e4580b9493434e18263e7b",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "empty.png": {
+          "sha256": "98df4197aebe01b87c107cc34d0431de3289d8d6f14361abef7edfe36126a706",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "grid-menu.png": {
+          "sha256": "518e12f0bf7af7f3188ff5a729d2591abe04d5c1563a19a90c58c7b447be45dc",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "colors-light-native.png": {
+          "sha256": "f64c2a0f95878673ce680f6b491ad7477d5f9219f32fb0b716d4465a462b4726",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "project-actions-light-native.png": {
+          "sha256": "a395516b77da0f8af9e2353edc11bbee706d20693b34d77a9d37f1bd005147e4",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "project-actions-native.png": {
+          "sha256": "efb53cffcf099ccf17bb979e89b27f1a9b83a974aae42dc64e17f8be63fd4b15",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "groups-native.png": {
+          "sha256": "ea066d33ac14362bbc9d82646c4b2271bdd3dd0443984b69ef24e202842a242c",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "project-actions-light.png": {
+          "sha256": "e01e6fed0e9099e42b687c5288ae0c6aae01c90db60c51eae1b7b610d6e7980d",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "filtered.png": {
+          "sha256": "94e7c65ae381df40430150ecd6ddd1776a6029eff119ed3626d82d948e7ac4f7",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "grid-menu-light-native.png": {
+          "sha256": "3881900ee4cddfd677032913aa4bb5e3d42ba05d059d4755fbbca36adf89caac",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "list-light-native.png": {
+          "sha256": "da3fec8ee17884b015a8109f014f04925a0081b2e34f7438ea0d5461033c6731",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "empty-native.png": {
+          "sha256": "40b53b3b324be3990ad0c929423b0a4dfed2ab2c2685db1264ffbb8e34c5ce1c",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "list.png": {
+          "sha256": "7fd3f918352531634ca427dd83949c54be74552f8c15114a9ea1081fa6daad85",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "color-details.png": {
+          "sha256": "662297669eed42f426892ead39aa41dc6294ea1447ce5b87496ee2166096cff3",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "list-native.png": {
+          "sha256": "8a4f3d20c99d51910851f30b9f5d2a9a39718d7d71edf453b55aafd75664fd41",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "grid.png": {
+          "sha256": "495ec7eaad0cb74e30f5b7a2118ff24d2255352a8703a8280ce3c2bc24cdd5d8",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "colors-light.png": {
+          "sha256": "435d8707938e9e6c046360f9c492a011c3ce8372da05598082b509348719002c",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "detail-scope.png": {
+          "sha256": "7ed1202702b9b09350fdc5a41ce01f11f28b65336ccc489f5cfd8eed4052947b",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "filtered-native.png": {
+          "sha256": "80f3ee9bcec407f0a7e9cc9d3f1f98c4308fa632cddd985926dc8955535a4c76",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "grid-global.png": {
+          "sha256": "fe7468a16eae8ebc9f26c2a5ae386a683decb710bac928fd01e79aaaa96434b1",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "root-native.png": {
+          "sha256": "9d06f9b117cd8f9aef4bbfe539dcbd97cb2bbc1d7fc8b40134fef4019b45cb9c",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "projects-native.png": {
+          "sha256": "35d098d8a31ba596e6d4a72a87b8bcfc3d9e8410c80c4e2268d121158d0fa4b9",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "root.png": {
+          "sha256": "333dbaeb2679c02a9abe3f3b77f4ad744122d8a3d5f14a836f0874ca825da1fb",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "peer-native.png": {
+          "sha256": "0ad19ae3adafdf30753b897817efedf41d617e52a3f9620f75fc51a3e0ffea23",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "grid-menu-light.png": {
+          "sha256": "94582964ddec90da20a1c6ddec331444f8cf5b5b4c53f3e17ca6321f4fec25f5",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "project-date-native.png": {
+          "sha256": "b757bbd12dde89a6b330a8b21940eb0e141e3121db3c848d74ce4eb8a7fa583a",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "project-date.png": {
+          "sha256": "332d58e2b16dfddd073d44b8a735a5b7e25f6ad4da81b165e24163eec55ddedb",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "project-actions.png": {
+          "sha256": "1655221660a3e0bde374e3593a4d8265e65491328a35af493aa78da23681ff51",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "root-empty.png": {
+          "sha256": "801c4e29ad3b2818d950ef5c420cdad22b4e0f91c744c769665748d2d877e8b8",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "root-empty-native.png": {
+          "sha256": "f6d92efc38c082206f7017a739c5c3c190658136fb5d07d073aa58b72fdceeca",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "projects-light.png": {
+          "sha256": "50dd9738b9b967ac33f20023eddebd0a39fb090468ac046cabf9998d65caff1f",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "filtered-light-native.png": {
+          "sha256": "353957d4afe12d2ba4e5d7b16762932d195e6c377743ba44e9b25c58f341b5e7",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "projects-light-native.png": {
+          "sha256": "4f7d66401a83cee80e84cfc9300496212c3128253340007bc5d04c92dba30036",
+          "pixels": [
+            1500,
+            950
+          ]
+        },
+        "filtered-light.png": {
+          "sha256": "b3143a4119ee789fbae53936938f6798e5be6cbe9e91b561767417cbed264630",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "grid-native.png": {
+          "sha256": "d21ae2d0e3af672829ba7c37e36467b5ed67a048f1daf4ba39874226de61e34e",
+          "pixels": [
+            1500,
+            950
+          ]
+        }
+      },
+      "receipt": "557c96cec7fb3fe58848d0521d2f191ec666e3d0b095e92ffd5dda3c2470382d",
+      "overlays": {},
+      "copyHandedToEditor": true,
+      "filteredOptionPreserved": true,
+      "childRetired": true,
+      "language": {
+        "filterPreserved": true,
+        "optionPreserved": true,
+        "focusPreserved": true
+      },
+      "queryCopy": {
+        "nativeDefault": true,
+        "selected": "Extension"
+      },
+      "inputs": [
+        "9834973635bfd9e9a4e1fbcba03948ba4318ee86b50c26c1f05817fba50e3826",
+        "fc8de61d081f1a6eaf6821efac33ed165c3206705a675ba191efda63fa579496"
+      ],
+      "signedPackageMatched": true,
+      "checked": "2027-01-02T14:03:06+08:00",
+      "profileRemoved": true
+    },
+    "kaomoji": {
+      "scene": "kaomoji",
+      "attempt": "attempt2",
+      "retired": true,
+      "focused": 0,
+      "images": {
+        "list-light.png": {
+          "sha256": "b282b04c114c89eedd0d09db855cb03c24bb10826c48138887c8cd46a50ed83f",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "preferences-list-paste-dark.png": {
+          "sha256": "eca7b995c00ac87e02872ecc420e8908b4639bafe550e44e3d9d0f1669d2c6f0",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "list-dark.png": {
+          "sha256": "ccd1f9a96e0bc1b6402a35aeaa265ef61d5982a55942d50d124c3a9fb7f6f482",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "empty-dark.png": {
+          "sha256": "72886c03f3e201278507db32297baa436baf28ccd4145c5b9581bd86fee909bd",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "action-panel-dark.png": {
+          "sha256": "15676578af0e8cd10b493745cbf5495c28e685ce8582d53124e5663bfdacb3ee",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "search-outside-initial-dark.png": {
+          "sha256": "802834d7cf36736ada165e6b39fae409b692f2f57490685a020e36e0388068b0",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "preferences-grid-copy-light.png": {
+          "sha256": "739b273125403a5d23eaf701e642c788e034bfe7b0014d7cd130e397441f3e3c",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "grid-light.png": {
+          "sha256": "436b2adf8efb6aa17a1d5ea79120754ec7fdf417d895c23ffc15dc83ce998126",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "grid-dark.png": {
+          "sha256": "dfc9101012f9d240bfbba4a1f440d41d8f99d8395047affd9e41bc254055b0b6",
+          "pixels": [
+            3024,
+            1898
+          ]
+        }
+      },
+      "receipt": "3d350cddb5f24f71828388f27235fcd8bfd971cfac17a703aabada8787eb6f67",
+      "overlays": {},
+      "protectedProfilesUnchanged": true,
+      "noRendererErrors": true,
+      "inactiveCheckpoints": 13,
+      "observed": {
+        "actionOrder": [
+          "Paste in Active App",
+          "Copy to Clipboard",
+          "Pin to Favorites",
+          "Open Extension Preferences"
+        ],
+        "copyAndPasteDeniedWithoutStateMutation": true,
+        "rows": 64,
+        "truncation": "Showing 64 results. Search all 1,822 kaomoji.",
+        "verified": true
+      },
+      "inputs": [
+        "e39a0178cae966009261096b0c0e024f8d6a7ceb2ffbb86ea0a943c5d00c2007",
+        "ed7604fd4bdeac42657f701dea7a51b095346a45900fe968417fcbb3b3856be6"
+      ],
+      "signedPackageMatched": true,
+      "checked": "2027-01-02T14:05:38+08:00",
+      "profileRemoved": true
+    },
+    "can-i-use": {
+      "scene": "can-i-use",
+      "attempt": "attempt3",
+      "retired": true,
+      "focused": 0,
+      "images": {
+        "detail-light.png": {
+          "sha256": "e7cfa5e953d91b589fafeebaa66a567fe28c960b363fa55cd8474cbc703e18cf",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "empty-light.png": {
+          "sha256": "53c2fbe32d6cfa8e99f13dcd6ac21d926c6635155193eceb3ade44862bd6f78f",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "detail-dark.png": {
+          "sha256": "bf94d8e850de7300a10f71349f874f58c189917137ce806dc782ea91639ce53b",
+          "pixels": [
+            3024,
+            1898
+          ]
+        },
+        "setup-dark.png": {
+          "sha256": "c75e06bc04d6d932a86b7f4f29fd9fda1a39199ceb017303fab5646f75aec603",
+          "pixels": [
+            3024,
+            1898
+          ]
+        }
+      },
+      "receipt": "4172e3731ef29ff7f4386790cb096d195174254eecf3a78f5ef2a90c92d064bb",
+      "overlays": {},
+      "protectedProfilesUnchanged": true,
+      "noRendererErrors": true,
+      "inactiveCheckpoints": 10,
+      "observed": {
+        "browserEffectDenied": true,
+        "briefModePersisted": true,
+        "detailRows": 14,
+        "legacyStateUnchanged": true,
+        "verified": true
+      },
+      "inputs": [
+        "e39a0178cae966009261096b0c0e024f8d6a7ceb2ffbb86ea0a943c5d00c2007",
+        "ed7604fd4bdeac42657f701dea7a51b095346a45900fe968417fcbb3b3856be6"
+      ],
+      "signedPackageMatched": true,
+      "checked": "2027-01-02T14:08:09+08:00",
+      "profileRemoved": true
+    }
+  },
+  "settings": {
+    "sample": "Google Translate",
+    "pages": 26,
+    "themes": 8,
+    "skins": 3,
+    "processTreeStopped": true,
+    "processCount": 5,
+    "digest": "decf7f17ef7ed3ece270e5b4e634a3dfcd39a983d79e16a6de5a2bcfcac4b31d",
+    "sha256": "d5962c80dcc23c60d86e0ea6cd4427f200e6b0bd3f57a9dfbe8cbd0d995796ea",
+    "runtime": "Guarded Electron fixture",
+    "sharedLauncherAssets": true,
+    "source": "3ecbaddbc4ec857d373d786c39b75aedafbc1201",
+    "matchedCommit": "e0638c611dc287b0103143ff9e6790f2241ef945",
+    "correction": "a6c949c16e9137c47b1884ed6ba4e2063557c3f4f6883e2f29152bb63a6170b7",
+    "advanced": true,
+    "saved": true,
+    "layouts": [
+      {
+        "mode": "dark",
+        "translate": {
+          "overflowing": true,
+          "canScroll": true,
+          "layout": {
+            "headingX": 304,
+            "boxes": [
+              {
+                "x": 0,
+                "width": 280,
+                "clientWidth": 271
+              },
+              {
+                "x": 280,
+                "width": 1232,
+                "clientWidth": 1224
+              },
+              {
+                "x": 304,
+                "width": 1176,
+                "clientWidth": 1176
+              }
+            ]
+          }
+        },
+        "kaomoji": {
+          "overflowing": false,
+          "canScroll": false,
+          "layout": {
+            "headingX": 304,
+            "boxes": [
+              {
+                "x": 0,
+                "width": 280,
+                "clientWidth": 271
+              },
+              {
+                "x": 280,
+                "width": 1232,
+                "clientWidth": 1224
+              },
+              {
+                "x": 304,
+                "width": 1176,
+                "clientWidth": 1176
+              }
+            ]
+          }
+        },
+        "returned": {
+          "overflowing": true,
+          "canScroll": true,
+          "layout": {
+            "headingX": 304,
+            "boxes": [
+              {
+                "x": 0,
+                "width": 280,
+                "clientWidth": 271
+              },
+              {
+                "x": 280,
+                "width": 1232,
+                "clientWidth": 1224
+              },
+              {
+                "x": 304,
+                "width": 1176,
+                "clientWidth": 1176
+              }
+            ]
+          }
+        }
+      },
+      {
+        "mode": "light",
+        "translate": {
+          "overflowing": true,
+          "canScroll": true,
+          "layout": {
+            "headingX": 304,
+            "boxes": [
+              {
+                "x": 0,
+                "width": 280,
+                "clientWidth": 271
+              },
+              {
+                "x": 280,
+                "width": 1232,
+                "clientWidth": 1224
+              },
+              {
+                "x": 304,
+                "width": 1176,
+                "clientWidth": 1176
+              }
+            ]
+          }
+        },
+        "kaomoji": {
+          "overflowing": false,
+          "canScroll": false,
+          "layout": {
+            "headingX": 304,
+            "boxes": [
+              {
+                "x": 0,
+                "width": 280,
+                "clientWidth": 271
+              },
+              {
+                "x": 280,
+                "width": 1232,
+                "clientWidth": 1224
+              },
+              {
+                "x": 304,
+                "width": 1176,
+                "clientWidth": 1176
+              }
+            ]
+          }
+        },
+        "returned": {
+          "overflowing": true,
+          "canScroll": true,
+          "layout": {
+            "headingX": 304,
+            "boxes": [
+              {
+                "x": 0,
+                "width": 280,
+                "clientWidth": 271
+              },
+              {
+                "x": 280,
+                "width": 1232,
+                "clientWidth": 1224
+              },
+              {
+                "x": 304,
+                "width": 1176,
+                "clientWidth": 1176
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "repeatOpened": false,
+    "repeatBlocked": "Screen locked before launch",
+    "matchedOutputs": 208,
+    "pins": {
+      "runner.cjs": "bc8306519f374e15840dcb9cef9a0cb30b51bb5a73fd9145c338b9890264642a",
+      "guard.cjs": "af8665d9b1c3884518e8842b811e615b43600567f3f8d97477be6811cbac7e43",
+      "bootstrap.cjs": "dc64bfd8f03eed0d738de6d4490845ef4b472e53eea74c0efa442f8532e7e726",
+      "subprocess.cjs": "3091f17e121ad7c9d3b83fbc608721e8c155c3f80802671e5db6b89355030a72",
+      "Electron": "03e1f18f7d123bab134f38686759010e0f4c76d5d185704714696f0304cf059f",
+      "package.json": "a3baffab00aab50d27ccb8d5c9ce13f425b8ce0c7968fd5037d058b9f2597ac5",
+      "launcher-extension-settings-proof.mts": "1e0ceec948275bdb9250f2c8374d23df1dc677f8aadc416266b6ea242540318e",
+      "raycast-extension-settings-proof-scene.mjs": "a6c949c16e9137c47b1884ed6ba4e2063557c3f4f6883e2f29152bb63a6170b7"
+    },
+    "before": "d5b05bbd7bc91ad2c1e4d91b53b141eed593d4d111dd2de66833eac6893bc35b",
+    "testOnlyChange": true,
+    "temporaryRunsClean": true
+  },
+  "changedScripts": {},
+  "captures": {
+    "project-actions.png": "1655221660a3e0bde374e3593a4d8265e65491328a35af493aa78da23681ff51",
+    "project-actions-light.png": "e01e6fed0e9099e42b687c5288ae0c6aae01c90db60c51eae1b7b610d6e7980d",
+    "filtered.png": "94e7c65ae381df40430150ecd6ddd1776a6029eff119ed3626d82d948e7ac4f7",
+    "colors.png": "53815280f9c57faddd679f3467c145d8e0b80a0ea2f4445d091d98a5c6832bc6",
+    "action-panel-dark.png": "15676578af0e8cd10b493745cbf5495c28e685ce8582d53124e5663bfdacb3ee",
+    "search-outside-initial-dark.png": "802834d7cf36736ada165e6b39fae409b692f2f57490685a020e36e0388068b0",
+    "grid-light.png": "436b2adf8efb6aa17a1d5ea79120754ec7fdf417d895c23ffc15dc83ce998126",
+    "detail-dark.png": "bf94d8e850de7300a10f71349f874f58c189917137ce806dc782ea91639ce53b",
+    "detail-light.png": "e7cfa5e953d91b589fafeebaa66a567fe28c960b363fa55cd8474cbc703e18cf",
+    "empty-light.png": "53c2fbe32d6cfa8e99f13dcd6ac21d926c6635155193eceb3ade44862bd6f78f",
+    "translate-dark.png": "d5962c80dcc23c60d86e0ea6cd4427f200e6b0bd3f57a9dfbe8cbd0d995796ea"
+  },
+  "checks": {
+    "suite": {
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/launcher-visual-proofs.test.ts",
+        "tests/trusted-raycast-focus-proof-client.test.ts",
+        "tests/launcher-control-styles.test.ts",
+        "tests/trusted-raycast-renderer.test.ts"
+      ],
+      "exit": 0,
+      "sha256": "39469038c11328f8c0b1c16125bc2da4a7f2b25a4db64c1c1062e05ce7bcee7c"
+    },
+    "strict": {
+      "command": [
+        ".stage/node-runtime/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--ignoreConfig",
+        "--noEmit",
+        "--allowImportingTsExtensions",
+        "--strict",
+        "--module",
+        "nodenext",
+        "--target",
+        "es2024",
+        "--skipLibCheck",
+        "--lib",
+        "es2024,dom,dom.iterable",
+        "--types",
+        "node",
+        "scripts/trusted-raycast-first-use-browser-proof.mts",
+        "scripts/trusted-raycast-preference-keyboard-proof.mts",
+        "scripts/trusted-raycast-kaomoji-electron-proof.mts",
+        "scripts/trusted-raycast-can-i-use-electron-proof.mts",
+        "scripts/launcher-extension-settings-proof.mts"
+      ],
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "verificationInputs": {
+    "guardedDisplay": true,
+    "disposableInstallations": 3,
+    "earlierArchiveMatched": true,
+    "expectedPixels": [
+      3024,
+      1898
+    ],
+    "launcherSize": [
+      750,
+      475
+    ],
+    "commandsUseSamples": true
+  }
+}
