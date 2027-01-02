@@ -1,0 +1,3953 @@
+{
+  "source": "4b68e9fd6ef41d955d5c1da414ba770234adce10",
+  "recordsCommit": "c2d20b5ba21ef9449b399aa8234026400feea636",
+  "github": {
+    "install": {
+      "id": 53225453244,
+      "attempt": 1,
+      "url": "https://github.com/taowang1993/tockteam/actions/runs/53225453244",
+      "source": "4b68e9fd6ef41d955d5c1da414ba770234adce10",
+      "jobs": [
+        {
+          "id": 164825888367,
+          "name": "Linux x64 installed deb and AppImage TockLauncher evidence",
+          "conclusion": "success",
+          "html_url": "https://github.com/taowang1993/tockteam/actions/runs/53225453244/job/164825888367"
+        },
+        {
+          "id": 164825888648,
+          "name": "macOS arm64 installed TockLauncher evidence",
+          "conclusion": "success",
+          "html_url": "https://github.com/taowang1993/tockteam/actions/runs/53225453244/job/164825888648"
+        },
+        {
+          "id": 164825888723,
+          "name": "Windows x64 installed portable archive (tar.gz) TockLauncher evidence",
+          "conclusion": "success",
+          "html_url": "https://github.com/taowang1993/tockteam/actions/runs/53225453244/job/164825888723"
+        }
+      ]
+    },
+    "ci": {
+      "id": 53225416054,
+      "attempt": 1,
+      "url": "https://github.com/taowang1993/tockteam/actions/runs/53225416054",
+      "source": "4b68e9fd6ef41d955d5c1da414ba770234adce10",
+      "jobs": [
+        {
+          "id": 164825774232,
+          "name": "Nix package smoke",
+          "conclusion": "success",
+          "html_url": "https://github.com/taowang1993/tockteam/actions/runs/53225416054/job/164825774232"
+        },
+        {
+          "id": 164825774496,
+          "name": "Runtime smoke",
+          "conclusion": "success",
+          "html_url": "https://github.com/taowang1993/tockteam/actions/runs/53225416054/job/164825774496"
+        },
+        {
+          "id": 164825774520,
+          "name": "Core checks (Windows x64)",
+          "conclusion": "success",
+          "html_url": "https://github.com/taowang1993/tockteam/actions/runs/53225416054/job/164825774520"
+        },
+        {
+          "id": 164825774608,
+          "name": "Core checks (macOS x64)",
+          "conclusion": "success",
+          "html_url": "https://github.com/taowang1993/tockteam/actions/runs/53225416054/job/164825774608"
+        },
+        {
+          "id": 164825774690,
+          "name": "Core checks (macOS arm64)",
+          "conclusion": "success",
+          "html_url": "https://github.com/taowang1993/tockteam/actions/runs/53225416054/job/164825774690"
+        },
+        {
+          "id": 164825774704,
+          "name": "Core checks (Linux x64)",
+          "conclusion": "success",
+          "html_url": "https://github.com/taowang1993/tockteam/actions/runs/53225416054/job/164825774704"
+        }
+      ]
+    },
+    "priorRun": 53140654310,
+    "artifacts": [
+      {
+        "platform": "macOS",
+        "artifact": 18436888005,
+        "zipDigest": "sha256:f17c2d39de4beeb444f71c9ee437166c6c7e519bc9f0b55bae3adf3d137400cc",
+        "size": 9273,
+        "sha256": "baf46229a48e5775ae4944d7f6493f573ade7d3f874a6096a68d3ab762afad25",
+        "count": 12
+      },
+      {
+        "platform": "Windows",
+        "artifact": 18436527228,
+        "zipDigest": "sha256:9d47e6c5c9dfbc5d1b666a444d3fec0c16b20c29788d76f29ce482cb2338e0be",
+        "size": 8387,
+        "sha256": "829cbd2090b622b11fa55a398410973bf7e6e1cdd9af85c13f10050598323e46",
+        "count": 7
+      },
+      {
+        "platform": "Linux",
+        "artifact": 18437270540,
+        "zipDigest": "sha256:217bfcfb0e0d1e34b18ca0bdc479a8bc9ed78a03d575d2e5d228c31fdeb64bee",
+        "size": 14901,
+        "sha256": "67ea2378c5c7fb54d4fda27825bf4779aa24f4dc43e0e256178ec66f346c1707",
+        "count": 8
+      }
+    ],
+    "catalog": "a5e980e4433405a64703f5bf97cb03340e1bb0ffe6fe5f419c6b19f42432453b",
+    "coverage": {
+      "result": {
+        "rows": 27,
+        "platforms": [
+          "macOS",
+          "Windows",
+          "Linux"
+        ],
+        "verified": 27
+      },
+      "freshness": []
+    }
+  },
+  "build": {
+    "platform": "macOS arm64",
+    "inventory": {
+      "version": "0.1.14",
+      "appId": "ai.deepseek.tockteam-desktop",
+      "assets": 66,
+      "assetsVerified": true,
+      "notices": true,
+      "node": "v24.20.0",
+      "signature": "adhoc"
+    },
+    "created": "2027-01-02T09:32:03+08:00",
+    "packagedDist": {
+      "expected": 150,
+      "count": 150,
+      "changed": [
+        "dist/launcher.css",
+        "dist/launcher.js",
+        "dist/splash.html"
+      ],
+      "extra": [],
+      "missing": [],
+      "different": []
+    },
+    "comparedWith": "5e62243fff34e681172159d24f59317a4b59c8b8",
+    "hashes": {
+      "Resources/app.asar": "5f11d4dc5b86e24bc28128c2459e6045e7f14185494da5f157c711efa05ccfcd",
+      "_CodeSignature/CodeResources": "2b2f64eb28360c45578c44089f3ac5f5fbb3f0efe10fbd77b1309b304e3aa9af",
+      "MacOS/TockTeam Desktop": "d1cfaac2b68d13cc15dda010e7cbf9c602a7354620b35899d275674971fdfba9",
+      "Info.plist": "f7459ce6615e4ded33f1259f1b5521e17fa982e6d995c62740f5ccca554be477"
+    },
+    "outputs": 208,
+    "changedOutputHashes": {
+      "dist/launcher.css": "8d9f8ce6dd59daceba58ccd5c4cc8136baa9ef416114e5fa7fbf9ea517a9c468",
+      "dist/launcher.js": "0167854a3483a7cef169676adb0ce789f7ba4416dc2ffaaac02a6a2f36777ec8",
+      "dist/splash.html": "f4cea9985e2da4ad0b8cbae747f784154ed88f5e3a9e2eb5fd96407824c7a407"
+    }
+  },
+  "session": {
+    "started": "2027-01-02T01:38:42.047Z",
+    "ended": "2027-01-02T01:39:50.849Z",
+    "data": "Offline first-party sample",
+    "driver": [
+      {
+        "name": "playwright",
+        "version": "1.67.0-alpha-2026-12-17",
+        "sha256": "79cbf6dc4bc827679a64a9c491dcd5b8237f7eca67c9e33221a26c1285ca79da"
+      },
+      {
+        "name": "playwright-core",
+        "version": "1.67.0-alpha-2026-12-17",
+        "sha256": "f982c45a54c8e75357082173a3249f4ec0ef1cdfcdb4d3cdfbc5928b38095717"
+      }
+    ],
+    "browser": {
+      "driver": "Playwright over Loopback CDP",
+      "initialGeometry": {
+        "width": 1512,
+        "height": 949,
+        "dpr": 2,
+        "colorScheme": "dark",
+        "skin": null
+      },
+      "finalGeometry": {
+        "width": 1512,
+        "height": 949,
+        "dpr": 2,
+        "colorScheme": "dark",
+        "skin": null
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "shutdownPageErrors": [],
+      "shutdownConsoleErrors": [
+        "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING"
+      ]
+    },
+    "errors": [],
+    "geometryBeforeEmulation": {
+      "viewport": [
+        750,
+        475,
+        2
+      ],
+      "window": [
+        1820,
+        149,
+        750,
+        475
+      ],
+      "workArea": [
+        1512,
+        30,
+        1366,
+        994
+      ]
+    },
+    "startupFocused": 0,
+    "endFocused": 0,
+    "root": {
+      "queryRestored": true,
+      "selection": "user-raycast:legacy:show",
+      "focusRestored": true,
+      "escaped": true
+    },
+    "actions": {
+      "groups": {
+        "routine": 21,
+        "submenu": 1
+      },
+      "selectionFill": {
+        "before": [
+          {
+            "selected": true,
+            "fill": "color(srgb 0.626902 0.582305 0.930164 / 0.153882)"
+          },
+          {
+            "selected": false,
+            "fill": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selected": false,
+            "fill": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "after": [
+          {
+            "selected": false,
+            "fill": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selected": true,
+            "fill": "color(srgb 0.626902 0.582305 0.930164 / 0.153882)"
+          },
+          {
+            "selected": false,
+            "fill": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "arrowSelection": true,
+      "noResults": true,
+      "escapeRestoredFocus": true,
+      "fuzzyMatched": true,
+      "retiredOptionDetached": true,
+      "primaryCalls": 3,
+      "peerCalls": 1,
+      "childRetired": true,
+      "scopes": {
+        "listPrimary": 2,
+        "gridPrimary": 2,
+        "gridGlobal": 2,
+        "detailPrimary": 2,
+        "detailDestructiveShortcut": 1,
+        "detailEntryFocus": {
+          "tag": "SECTION",
+          "label": "Raycast-Compatible Extensions",
+          "inCommand": true
+        },
+        "emptyPrimary": 2,
+        "formSubmissions": 2
+      }
+    },
+    "steps": [
+      "Mac bundle verified",
+      "Local sample installed",
+      "Started signed Desktop in inactive mode",
+      "Root Actions",
+      "Verified root",
+      "Verified root-light",
+      "Verified root-empty",
+      "extension-actions-open",
+      "Verified list",
+      "Verified list-light",
+      "Verified groups",
+      "extension-actions-no-results",
+      "Verified empty",
+      "extension-actions-list-primary",
+      "extension-actions-fuzzy-invoke",
+      "Verified filtered",
+      "Verified filtered-light",
+      "extension-actions-current-row",
+      "Verified peer",
+      "extension-actions-grid-scope",
+      "Verified grid",
+      "Verified grid-menu",
+      "Verified grid-menu-light",
+      "Verified grid-global",
+      "extension-actions-detail-scope",
+      "Verified detail-scope",
+      "extension-actions-empty-scope",
+      "extension-actions-form-scope",
+      "project-planner",
+      "Verified projects",
+      "Verified projects-light",
+      "Verified project-actions",
+      "Verified project-actions-light",
+      "Verified project-date",
+      "project-colors",
+      "Verified colors",
+      "Verified colors-light",
+      "Verified color-details",
+      "sample-flow-complete"
+    ],
+    "shutdown": {
+      "observedPids": [
+        17076,
+        17082,
+        17084,
+        17100,
+        17132,
+        17133,
+        17375,
+        17949,
+        17951,
+        18454
+      ],
+      "residuePids": [],
+      "rootPid": 17076
+    },
+    "installations": [
+      {
+        "attempt": 1,
+        "at": "2027-01-02T09:34:12+08:00",
+        "removed": true,
+        "idle": true,
+        "success": false,
+        "remaining": []
+      },
+      {
+        "attempt": 2,
+        "at": "2027-01-02T09:37:02+08:00",
+        "removed": true,
+        "idle": true,
+        "success": false,
+        "remaining": []
+      },
+      {
+        "attempt": 3,
+        "at": "2027-01-02T09:40:01+08:00",
+        "removed": true,
+        "idle": true,
+        "success": true,
+        "remaining": []
+      }
+    ],
+    "buildCleanup": {
+      "at": "2027-01-02T09:40:37+08:00",
+      "idle": true,
+      "removed": true
+    }
+  },
+  "checkpoints": [
+    {
+      "key": "root",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "Extension Actions Proof"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          417,
+          225.5,
+          320,
+          201
+        ],
+        "input": [
+          418,
+          226.5,
+          318,
+          43
+        ],
+        "list": [
+          418,
+          269.5,
+          318,
+          156
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 4,
+        "selectedAction": "Open Command",
+        "selected": "user-raycast:legacy:show",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "9d06f9b117cd8f9aef4bbfe539dcbd97cb2bbc1d7fc8b40134fef4019b45cb9c",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Extension Actions Proof",
+          "Local Extensions"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": [
+          798,
+          462.5,
+          320,
+          201
+        ],
+        "input": [
+          799,
+          463.5,
+          318,
+          43
+        ],
+        "list": [
+          799,
+          506.5,
+          318,
+          156
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 4,
+        "selectedAction": "Open Command",
+        "selected": "user-raycast:legacy:show",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "333dbaeb2679c02a9abe3f3b77f4ad744122d8a3d5f14a836f0874ca825da1fb",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Extension Actions Proof",
+          "Local Extensions"
+        ],
+        "file": "captures/root.png"
+      }
+    },
+    {
+      "key": "root-light",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "light",
+      "visibleLabels": [
+        "Extension Actions Proof"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "light",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          417,
+          225.5,
+          320,
+          201
+        ],
+        "input": [
+          418,
+          226.5,
+          318,
+          43
+        ],
+        "list": [
+          418,
+          269.5,
+          318,
+          156
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 4,
+        "selectedAction": "Open Command",
+        "selected": "user-raycast:legacy:show",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "6d871761813ab407b579a0f06bb33dfa654e2b4a49e4580b9493434e18263e7b",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Extension Actions Proof",
+          "Local Extensions"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "light",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": [
+          798,
+          462.5,
+          320,
+          201
+        ],
+        "input": [
+          799,
+          463.5,
+          318,
+          43
+        ],
+        "list": [
+          799,
+          506.5,
+          318,
+          156
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 4,
+        "selectedAction": "Open Command",
+        "selected": "user-raycast:legacy:show",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "d81ff6334085d24e750863b3f01424660c1c8581b3e6519750efb46d42878ce9",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Extension Actions Proof",
+          "Local Extensions"
+        ],
+        "file": "captures/root-light.png"
+      }
+    },
+    {
+      "key": "root-empty",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "No Results"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          417,
+          325.5,
+          320,
+          101
+        ],
+        "input": [
+          418,
+          326.5,
+          318,
+          43
+        ],
+        "list": [
+          418,
+          369.5,
+          318,
+          12
+        ],
+        "empty": [
+          418,
+          381.5,
+          318,
+          44
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "zzzz nonmatching zzzz",
+        "focusedFilter": true,
+        "options": 0,
+        "selected": "user-raycast:legacy:show",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "f6d92efc38c082206f7017a739c5c3c190658136fb5d07d073aa58b72fdceeca",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Extension Actions Proof",
+          "Local Extensions"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": [
+          798,
+          562.5,
+          320,
+          101
+        ],
+        "input": [
+          799,
+          563.5,
+          318,
+          43
+        ],
+        "list": [
+          799,
+          606.5,
+          318,
+          12
+        ],
+        "empty": [
+          799,
+          618.5,
+          318,
+          44
+        ],
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "zzzz nonmatching zzzz",
+        "focusedFilter": true,
+        "options": 0,
+        "selected": "user-raycast:legacy:show",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "801c4e29ad3b2818d950ef5c420cdad22b4e0f91c744c769665748d2d877e8b8",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Extension Actions Proof",
+          "Local Extensions"
+        ],
+        "file": "captures/root-empty.png"
+      }
+    },
+    {
+      "key": "list",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "Action Catalog",
+        "Routine Action 01",
+        "Peer Catalog"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Extension",
+        "focusedFilter": false,
+        "selected": "primary",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "8a4f3d20c99d51910851f30b9f5d2a9a39718d7d71edf453b55aafd75664fd41",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Action Catalog",
+          "Routine Action 01"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Extension",
+        "focusedFilter": false,
+        "selected": "primary",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "7fd3f918352531634ca427dd83949c54be74552f8c15114a9ea1081fa6daad85",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Action Catalog",
+          "Routine Action 01"
+        ],
+        "file": "captures/list.png"
+      }
+    },
+    {
+      "key": "list-light",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "light",
+      "visibleLabels": [
+        "Action Catalog",
+        "Routine Action 01",
+        "Peer Catalog"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "light",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Extension",
+        "focusedFilter": false,
+        "selected": "primary",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "da3fec8ee17884b015a8109f014f04925a0081b2e34f7438ea0d5461033c6731",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Action Catalog",
+          "Routine Action 01"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "light",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Extension",
+        "focusedFilter": false,
+        "selected": "primary",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "1346fc1fd8c4710bf1f3ddab1ed20b6bf4815c3c73c62214ef06a6749c7788f6",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Action Catalog",
+          "Routine Action 01"
+        ],
+        "file": "captures/list-light.png"
+      }
+    },
+    {
+      "key": "groups",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "Routine Actions",
+        "Routine Action 01"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          419,
+          94.5,
+          320,
+          332.5
+        ],
+        "input": [
+          420,
+          95.5,
+          318,
+          43
+        ],
+        "list": [
+          420,
+          138.5,
+          318,
+          287.5
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 22,
+        "selectedAction": "Routine Action 02",
+        "selected": "primary",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "ea066d33ac14362bbc9d82646c4b2271bdd3dd0443984b69ef24e202842a242c",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Action Catalog",
+          "Routine Action 01"
+        ]
+      }
+    },
+    {
+      "key": "empty",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "No Results"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          419,
+          338,
+          320,
+          89
+        ],
+        "input": [
+          420,
+          339,
+          318,
+          43
+        ],
+        "list": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "empty": [
+          420,
+          382,
+          318,
+          44
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "zzzz nonmatching zzzz",
+        "focusedFilter": true,
+        "options": 0,
+        "selected": "primary",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "40b53b3b324be3990ad0c929423b0a4dfed2ab2c2685db1264ffbb8e34c5ce1c",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Action Catalog",
+          "Routine Action 01"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": [
+          800,
+          575,
+          320,
+          89
+        ],
+        "input": [
+          801,
+          576,
+          318,
+          43
+        ],
+        "list": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "empty": [
+          801,
+          619,
+          318,
+          44
+        ],
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "zzzz nonmatching zzzz",
+        "focusedFilter": true,
+        "options": 0,
+        "selected": "primary",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "98df4197aebe01b87c107cc34d0431de3289d8d6f14361abef7edfe36126a706",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Action Catalog",
+          "Routine Action 01"
+        ],
+        "file": "captures/empty.png"
+      }
+    },
+    {
+      "key": "filtered",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "Needle Beyond Sixteen"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          419,
+          310,
+          320,
+          117
+        ],
+        "input": [
+          420,
+          311,
+          318,
+          43
+        ],
+        "list": [
+          420,
+          354,
+          318,
+          72
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "ndl",
+        "focusedFilter": true,
+        "options": 1,
+        "selectedAction": "Needle Beyond Sixteen",
+        "selected": "primary",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "80f3ee9bcec407f0a7e9cc9d3f1f98c4308fa632cddd985926dc8955535a4c76",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Action Catalog",
+          "Routine Action 01"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": [
+          800,
+          547,
+          320,
+          117
+        ],
+        "input": [
+          801,
+          548,
+          318,
+          43
+        ],
+        "list": [
+          801,
+          591,
+          318,
+          72
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "ndl",
+        "focusedFilter": true,
+        "options": 1,
+        "selectedAction": "Needle Beyond Sixteen",
+        "selected": "primary",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "94e7c65ae381df40430150ecd6ddd1776a6029eff119ed3626d82d948e7ac4f7",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Action Catalog",
+          "Routine Action 01"
+        ],
+        "file": "captures/filtered.png"
+      }
+    },
+    {
+      "key": "filtered-light",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "light",
+      "visibleLabels": [
+        "Needle Beyond Sixteen"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "light",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          419,
+          310,
+          320,
+          117
+        ],
+        "input": [
+          420,
+          311,
+          318,
+          43
+        ],
+        "list": [
+          420,
+          354,
+          318,
+          72
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "ndl",
+        "focusedFilter": true,
+        "options": 1,
+        "selectedAction": "Needle Beyond Sixteen",
+        "selected": "primary",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "353957d4afe12d2ba4e5d7b16762932d195e6c377743ba44e9b25c58f341b5e7",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Action Catalog",
+          "Routine Action 01"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "light",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": [
+          800,
+          547,
+          320,
+          117
+        ],
+        "input": [
+          801,
+          548,
+          318,
+          43
+        ],
+        "list": [
+          801,
+          591,
+          318,
+          72
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "ndl",
+        "focusedFilter": true,
+        "options": 1,
+        "selectedAction": "Needle Beyond Sixteen",
+        "selected": "primary",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "b3143a4119ee789fbae53936938f6798e5be6cbe9e91b561767417cbed264630",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Action Catalog",
+          "Routine Action 01"
+        ],
+        "file": "captures/filtered-light.png"
+      }
+    },
+    {
+      "key": "peer",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "Peer Catalog",
+        "Needle Beyond Sixteen"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          419,
+          310,
+          320,
+          117
+        ],
+        "input": [
+          420,
+          311,
+          318,
+          43
+        ],
+        "list": [
+          420,
+          354,
+          318,
+          72
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 1,
+        "selectedAction": "Needle Beyond Sixteen",
+        "selected": "peer",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "0ad19ae3adafdf30753b897817efedf41d617e52a3f9620f75fc51a3e0ffea23",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Peer Catalog",
+          "Needle Beyond Sixteen"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": [
+          800,
+          547,
+          320,
+          117
+        ],
+        "input": [
+          801,
+          548,
+          318,
+          43
+        ],
+        "list": [
+          801,
+          591,
+          318,
+          72
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 1,
+        "selectedAction": "Needle Beyond Sixteen",
+        "selected": "peer",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "59fb0d91353c8d15a3624704a642452943bb3707d59741e78af143011ecedf6a",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Peer Catalog",
+          "Needle Beyond Sixteen"
+        ],
+        "file": "captures/peer.png"
+      }
+    },
+    {
+      "key": "grid",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "Grid Action Tile",
+        "Grid Global Tile",
+        "Record Grid Primary"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Raycast-Compatible Extensions",
+        "focusedFilter": false,
+        "selected": "grid-current",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "d21ae2d0e3af672829ba7c37e36467b5ed67a048f1daf4ba39874226de61e34e",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Grid Action Tile",
+          "Record Grid Primary"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Raycast-Compatible Extensions",
+        "focusedFilter": false,
+        "selected": "grid-current",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "495ec7eaad0cb74e30f5b7a2118ff24d2255352a8703a8280ce3c2bc24cdd5d8",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Grid Action Tile",
+          "Record Grid Primary"
+        ],
+        "file": "captures/grid.png"
+      }
+    },
+    {
+      "key": "grid-menu",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "Record Grid Primary",
+        "Record Grid Global"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          419,
+          281,
+          320,
+          146
+        ],
+        "input": [
+          420,
+          282,
+          318,
+          43
+        ],
+        "list": [
+          420,
+          325,
+          318,
+          101
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 2,
+        "selectedAction": "Record Grid Primary",
+        "selected": "grid-current",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "677c49a80f5b6285aa5ad6855ab7721a8408180c1c7608f091c72567b2fcaa73",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Grid Action Tile",
+          "Record Grid Primary"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": [
+          800,
+          518,
+          320,
+          146
+        ],
+        "input": [
+          801,
+          519,
+          318,
+          43
+        ],
+        "list": [
+          801,
+          562,
+          318,
+          101
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 2,
+        "selectedAction": "Record Grid Primary",
+        "selected": "grid-current",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "518e12f0bf7af7f3188ff5a729d2591abe04d5c1563a19a90c58c7b447be45dc",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Grid Action Tile",
+          "Record Grid Primary"
+        ],
+        "file": "captures/grid-menu.png"
+      }
+    },
+    {
+      "key": "grid-menu-light",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "light",
+      "visibleLabels": [
+        "Record Grid Primary",
+        "Record Grid Global"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "light",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          419,
+          281,
+          320,
+          146
+        ],
+        "input": [
+          420,
+          282,
+          318,
+          43
+        ],
+        "list": [
+          420,
+          325,
+          318,
+          101
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 2,
+        "selectedAction": "Record Grid Primary",
+        "selected": "grid-current",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "3881900ee4cddfd677032913aa4bb5e3d42ba05d059d4755fbbca36adf89caac",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Grid Action Tile",
+          "Record Grid Primary"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "light",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": [
+          800,
+          518,
+          320,
+          146
+        ],
+        "input": [
+          801,
+          519,
+          318,
+          43
+        ],
+        "list": [
+          801,
+          562,
+          318,
+          101
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 2,
+        "selectedAction": "Record Grid Primary",
+        "selected": "grid-current",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "94582964ddec90da20a1c6ddec331444f8cf5b5b4c53f3e17ca6321f4fec25f5",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Grid Action Tile",
+          "Record Grid Primary"
+        ],
+        "file": "captures/grid-menu-light.png"
+      }
+    },
+    {
+      "key": "grid-global",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "Grid Global Tile",
+        "Actions"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": null,
+        "focusedFilter": false,
+        "selected": "grid-global",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "66d575a1f26badbacb7e99fc86b9c00d84409824ed11a06e1d56f343a725653d",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Grid Global Tile",
+          "Actions"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": null,
+        "focusedFilter": false,
+        "selected": "grid-global",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "fe7468a16eae8ebc9f26c2a5ae386a683decb710bac928fd01e79aaaa96434b1",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Grid Global Tile",
+          "Actions"
+        ],
+        "file": "captures/grid-global.png"
+      }
+    },
+    {
+      "key": "detail-scope",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "Record Detail Primary",
+        "Remove Fixture Entry"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          419,
+          298,
+          320,
+          129
+        ],
+        "input": [
+          420,
+          299,
+          318,
+          43
+        ],
+        "list": [
+          420,
+          342,
+          318,
+          84
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 2,
+        "selectedAction": "Record Detail Primary",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "def7dcea31feacd833a2fd9a0c0095d40c1f0e1de4563cce184ba645c1516323",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Actions",
+          "⌘"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": [
+          800,
+          535,
+          320,
+          129
+        ],
+        "input": [
+          801,
+          536,
+          318,
+          43
+        ],
+        "list": [
+          801,
+          579,
+          318,
+          84
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 2,
+        "selectedAction": "Record Detail Primary",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "7ed1202702b9b09350fdc5a41ce01f11f28b65336ccc489f5cfd8eed4052947b",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Actions",
+          "⌘"
+        ],
+        "file": "captures/detail-scope.png"
+      }
+    },
+    {
+      "key": "projects",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "Atlas Launch",
+        "Mobile Navigation",
+        "Open Project",
+        "Actions",
+        "Due Dec 19",
+        "Accessibility Audit"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": null,
+        "focusedFilter": false,
+        "selected": "mobile",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "35d098d8a31ba596e6d4a72a87b8bcfc3d9e8410c80c4e2268d121158d0fa4b9",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Mobile Navigation",
+          "Open Project"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": null,
+        "focusedFilter": false,
+        "selected": "mobile",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "82c613303b5ddf1b781f897bd240b2ed7cd2db6ad9d2258e510076cca567f2f9",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Mobile Navigation",
+          "Open Project"
+        ],
+        "file": "captures/projects.png"
+      }
+    },
+    {
+      "key": "projects-light",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "light",
+      "visibleLabels": [
+        "Atlas Launch",
+        "Mobile Navigation",
+        "Open Project",
+        "Actions",
+        "Due Dec 19",
+        "Accessibility Audit"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "light",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": null,
+        "focusedFilter": false,
+        "selected": "mobile",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "4f7d66401a83cee80e84cfc9300496212c3128253340007bc5d04c92dba30036",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Mobile Navigation",
+          "Open Project"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "light",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": null,
+        "focusedFilter": false,
+        "selected": "mobile",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "50dd9738b9b967ac33f20023eddebd0a39fb090468ac046cabf9998d65caff1f",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Mobile Navigation",
+          "Open Project"
+        ],
+        "file": "captures/projects-light.png"
+      }
+    },
+    {
+      "key": "project-actions",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "Open Project",
+        "Set Due Date",
+        "Copy Project Link",
+        "Archive Project"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          419,
+          226,
+          320,
+          201
+        ],
+        "input": [
+          420,
+          227,
+          318,
+          43
+        ],
+        "list": [
+          420,
+          270,
+          318,
+          156
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 4,
+        "selectedAction": "Open Project",
+        "selected": "mobile",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "efb53cffcf099ccf17bb979e89b27f1a9b83a974aae42dc64e17f8be63fd4b15",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Mobile Navigation",
+          "Open Project"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": [
+          800,
+          463,
+          320,
+          201
+        ],
+        "input": [
+          801,
+          464,
+          318,
+          43
+        ],
+        "list": [
+          801,
+          507,
+          318,
+          156
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 4,
+        "selectedAction": "Open Project",
+        "selected": "mobile",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "1655221660a3e0bde374e3593a4d8265e65491328a35af493aa78da23681ff51",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Mobile Navigation",
+          "Open Project"
+        ],
+        "file": "captures/project-actions.png"
+      }
+    },
+    {
+      "key": "project-actions-light",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "light",
+      "visibleLabels": [
+        "Open Project",
+        "Set Due Date",
+        "Copy Project Link",
+        "Archive Project"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "light",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          419,
+          226,
+          320,
+          201
+        ],
+        "input": [
+          420,
+          227,
+          318,
+          43
+        ],
+        "list": [
+          420,
+          270,
+          318,
+          156
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 4,
+        "selectedAction": "Open Project",
+        "selected": "mobile",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "a395516b77da0f8af9e2353edc11bbee706d20693b34d77a9d37f1bd005147e4",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Mobile Navigation",
+          "Open Project"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "light",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": [
+          800,
+          463,
+          320,
+          201
+        ],
+        "input": [
+          801,
+          464,
+          318,
+          43
+        ],
+        "list": [
+          801,
+          507,
+          318,
+          156
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "",
+        "focusedFilter": true,
+        "options": 4,
+        "selectedAction": "Open Project",
+        "selected": "mobile",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "e01e6fed0e9099e42b687c5288ae0c6aae01c90db60c51eae1b7b610d6e7980d",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Mobile Navigation",
+          "Open Project"
+        ],
+        "file": "captures/project-actions-light.png"
+      }
+    },
+    {
+      "key": "project-date",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "Set Due Date",
+        "Mobile Navigation"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          419,
+          334,
+          320,
+          93
+        ],
+        "input": [
+          420,
+          335,
+          318,
+          43
+        ],
+        "list": [
+          420,
+          378,
+          318,
+          48
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "date",
+        "focusedFilter": true,
+        "options": 1,
+        "selectedAction": "Set Due Date",
+        "selected": "mobile",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "b757bbd12dde89a6b330a8b21940eb0e141e3121db3c848d74ce4eb8a7fa583a",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Mobile Navigation",
+          "Open Project"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": [
+          800,
+          571,
+          320,
+          93
+        ],
+        "input": [
+          801,
+          572,
+          318,
+          43
+        ],
+        "list": [
+          801,
+          615,
+          318,
+          48
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "date",
+        "focusedFilter": true,
+        "options": 1,
+        "selectedAction": "Set Due Date",
+        "selected": "mobile",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "332d58e2b16dfddd073d44b8a735a5b7e25f6ad4da81b165e24163eec55ddedb",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Mobile Navigation",
+          "Open Project"
+        ],
+        "file": "captures/project-date.png"
+      }
+    },
+    {
+      "key": "colors",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "Iris",
+        "Sky",
+        "Jade",
+        "Amber",
+        "Copy Color"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": null,
+        "focusedFilter": false,
+        "selected": "Jade",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "48d953ddd831defb6a2e2544c7abe252593eee299d2a78ac558a5f482d3b75c9",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Jade",
+          "Copy Color"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": null,
+        "focusedFilter": false,
+        "selected": "Jade",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "53815280f9c57faddd679f3467c145d8e0b80a0ea2f4445d091d98a5c6832bc6",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Jade",
+          "Copy Color"
+        ],
+        "file": "captures/colors.png"
+      }
+    },
+    {
+      "key": "colors-light",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "light",
+      "visibleLabels": [
+        "Iris",
+        "Sky",
+        "Jade",
+        "Amber",
+        "Copy Color"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "light",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": null,
+        "focusedFilter": false,
+        "selected": "Jade",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "f64c2a0f95878673ce680f6b491ad7477d5f9219f32fb0b716d4465a462b4726",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Jade",
+          "Copy Color"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "light",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": null,
+        "input": null,
+        "list": null,
+        "empty": null,
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": null,
+        "focusedFilter": false,
+        "selected": "Jade",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "435d8707938e9e6c046360f9c492a011c3ce8372da05598082b509348719002c",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Jade",
+          "Copy Color"
+        ],
+        "file": "captures/colors-light.png"
+      }
+    },
+    {
+      "key": "color-details",
+      "route": "app.asar/dist/launcher.html",
+      "appearance": "dark",
+      "visibleLabels": [
+        "Jade",
+        "Show Color Details"
+      ],
+      "focusedWindowCount": 0,
+      "native": {
+        "viewport": [
+          750,
+          475,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          30,
+          1366,
+          994
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          0,
+          0,
+          750,
+          475
+        ],
+        "panel": [
+          419,
+          334,
+          320,
+          93
+        ],
+        "input": [
+          420,
+          335,
+          318,
+          43
+        ],
+        "list": [
+          420,
+          378,
+          318,
+          48
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          1,
+          430,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "details",
+        "focusedFilter": true,
+        "options": 1,
+        "selectedAction": "Show Color Details",
+        "selected": "Jade",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "b76f71df372f761efdc5028946c8e9d2b19f75f14d1a48d29f9efe2b69011968",
+        "pixels": [
+          1500,
+          950
+        ],
+        "footerLabels": [
+          "Jade",
+          "Copy Color"
+        ]
+      },
+      "framed": {
+        "viewport": [
+          1512,
+          949,
+          2
+        ],
+        "window": [
+          1820,
+          149,
+          750,
+          475
+        ],
+        "workArea": [
+          1512,
+          0,
+          1366,
+          1024
+        ],
+        "screen": [
+          1366,
+          1024
+        ],
+        "theme": "dark",
+        "skin": null,
+        "skinOnBody": null,
+        "node": "undefined",
+        "visible": "visible",
+        "ready": "true",
+        "root": [
+          381,
+          237,
+          750,
+          475
+        ],
+        "panel": [
+          800,
+          571,
+          320,
+          93
+        ],
+        "input": [
+          801,
+          572,
+          318,
+          43
+        ],
+        "list": [
+          801,
+          615,
+          318,
+          48
+        ],
+        "empty": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "footer": [
+          382,
+          667,
+          748,
+          44
+        ],
+        "focus": "Search Actions",
+        "query": "details",
+        "focusedFilter": true,
+        "options": 1,
+        "selectedAction": "Show Color Details",
+        "selected": "Jade",
+        "rowButtons": 0,
+        "overflow": 0,
+        "sha256": "662297669eed42f426892ead39aa41dc6294ea1447ce5b87496ee2166096cff3",
+        "pixels": [
+          3024,
+          1898
+        ],
+        "footerLabels": [
+          "Jade",
+          "Copy Color"
+        ],
+        "file": "captures/color-details.png"
+      }
+    }
+  ]
+}
