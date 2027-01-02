@@ -147,6 +147,39 @@ test('asynchronous lifecycle failure rejects the requesting Toast operation', as
   await rejected
 })
 
+test('a rejected Toast show or hide can be retried on the same handle', async () => {
+  const operations: string[] = []
+  configure(async frame => {
+    operations.push(frame.operation)
+    if (operations.length % 2 === 1) throw new Error('Presentation rejected')
+  })
+  const toast = new (Toast())({ title: 'Retry' })
+  await assert.rejects(toast.show(), /Presentation rejected/)
+  await toast.show()
+  await assert.rejects(toast.hide(), /Presentation rejected/)
+  await toast.hide()
+  assert.deepEqual(operations, ['show', 'show', 'hide', 'hide'])
+})
+
+test('a late Toast rejection cannot undo a newer presentation or dismissal', async () => {
+  const first = Promise.withResolvers<void>()
+  const frames: Array<ToastState & { onDismiss?: () => void }> = []
+  configure(frame => {
+    frames.push(frame)
+    return frames.length === 1 ? first.promise : undefined
+  })
+  const toast = new (Toast())({ title: 'First' })
+  const rejected = assert.rejects(toast.show(), /Late rejection/)
+  await toast.hide()
+  await toast.show()
+  first.reject(new Error('Late rejection'))
+  await rejected
+  toast.title = 'Still Visible'
+  frames.at(-1)!.onDismiss!()
+  toast.title = 'Hidden'
+  assert.deepEqual(frames.map(frame => frame.operation), ['show', 'hide', 'show', 'update'])
+})
+
 test('a pending Toast operation cannot complete for a replacement compatibility owner', async () => {
   for (const operation of ['show', 'hide'] as const) {
     const receipt = Promise.withResolvers<void>()
