@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
+import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
@@ -56,6 +58,27 @@ test('installed scenes reject the wrong renderer, stale UI, unapproved theme or 
     { colorScheme: 'light' }, { viewport: [1512, 949, 1] }, { root: [0, 0, 750, 475] },
   ]) assert.throws(() => verifyBundledFrame({ ...state, ...change }, route, 'dark'))
   verifyBundledFrame({ ...state, colorScheme: 'light' }, route, 'light')
+})
+
+test('profile comparisons detect changed bytes and refuse redirected parent directories', async t => {
+  const { protectedProfileDigest } = await import(new URL('launcher-bundled-visual.mjs', scripts).href)
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'launcher-profile-proof-')))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const app = join(root, 'TockTeam-Desktop')
+  const profile = join(app, 'dsh/profiles/desktop')
+  await mkdir(profile, { recursive: true })
+  const file = join(profile, 'settings.json')
+  await writeFile(file, 'one')
+  const before = await protectedProfileDigest(root)
+  assert.equal(await protectedProfileDigest(root), before)
+  await writeFile(file, 'two')
+  assert.notEqual(await protectedProfileDigest(root), before)
+
+  const outside = join(root, 'unrelated')
+  await mkdir(outside)
+  await writeFile(join(outside, 'trusted-raycast-state.json'), 'outside the profile')
+  await symlink(outside, join(app, 'launcher'), 'junction')
+  await assert.rejects(protectedProfileDigest(root), /redirected profile path/i)
 })
 
 test('framing a scrolled menu preserves its position through capture and failure', async () => {

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { lstat, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { constants } from 'node:fs'
+import { lstat, mkdir, open, readdir, realpath, rm, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -43,14 +44,17 @@ export function verifyBundledImages(id, names) {
 }
 
 // Compare hashes only. Never copy the user's profile or follow links into other directories.
-export async function protectedProfileDigest() {
+export async function protectedProfileDigest(applicationSupport = join(homedir(), 'Library/Application Support')) {
   const hash = createHash('sha256')
   async function inspect(path) {
     const entry = await lstat(path).catch(error => {
       if (error.code !== 'ENOENT') throw error
     })
     if (!entry) return hash.update('absent')
-    if (entry.isSymbolicLink()) return hash.update('link')
+    if (entry.isSymbolicLink()) return hash.update(`link:${entry.dev}:${entry.ino}:${entry.ctimeMs};`)
+    // lstat alone only checks the last component. An app or launcher directory
+    // can itself be a link to an unrelated tree.
+    assert.ok(await realpath(path) === path, 'Redirected profile path')
     if (entry.isDirectory()) {
       hash.update('[')
       for (const name of (await readdir(path)).sort()) {
@@ -60,10 +64,19 @@ export async function protectedProfileDigest() {
       return hash.update(']')
     }
     assert.ok(entry.isFile())
-    hash.update(digest(await readFile(path)))
+    const file = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
+    try {
+      const actual = await file.stat()
+      assert.ok(actual.isFile() && actual.dev === entry.dev && actual.ino === entry.ino, 'Profile file changed during inspection')
+      const content = createHash('sha256')
+      for await (const chunk of file.createReadStream({ autoClose: false })) content.update(chunk)
+      hash.update(content.digest('hex'))
+    } finally {
+      await file.close()
+    }
   }
   for (const name of ['TockTeam-Desktop-Dev', 'TockTeam-Desktop']) {
-    const root = join(homedir(), 'Library/Application Support', name)
+    const root = join(applicationSupport, name)
     const paths = new Set([join(root, 'dsh/profiles/desktop')])
     for (const [id] of children) {
       const { installRoot, preferencesFile, stateFile, trustFile } = trustedRaycastDataPaths(root, id)
