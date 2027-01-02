@@ -30,7 +30,8 @@ async function delayedSearch(alerts?: Pick<LauncherSurfaceSettings, 'locale' | '
       if (query) await reply.promise
       const name = query || 'Sample Notes'
       const item = { id: name, name, description: 'Test Result', sourceExtension: 'Applications',
-        defaultAction: { actionId: name, description: 'Open' } }
+        defaultAction: { actionId: name, description: 'Open' },
+        additionalActions: [{ actionId: 'copy', description: 'Copy Path', keyboardShortcut: 'Cmd+C' }, { actionId: 'reveal', description: 'Show in Finder' }] }
       const sections = query === 'Empty' ? [] : [{ id: 'results', items: [item] }]
       return { sections, resultSetId: name, status: { indexedItemCount: sections.length } }
     },
@@ -87,13 +88,88 @@ for (const key of ['Enter', '1']) test(`a changed query requires a fresh press o
   } finally { f.dom.window.close() }
 })
 
+test('Actions filters only the current result, keeps focus and runs only the highlighted match', async () => {
+  const f = await delayedSearch()
+  try {
+    f.press('k', true)
+    const panel = f.document.querySelector<HTMLElement>('#launcher-actions-menu')!
+    const field = panel.querySelector<HTMLInputElement>('[role="combobox"]')!
+    assert.ok(field, 'Actions needs a filter')
+    assert.equal(f.document.activeElement, field)
+    assert.equal(field.getAttribute('aria-label'), 'Search Actions')
+    const choices = () => [...panel.querySelectorAll<HTMLButtonElement>('[role="option"]')]
+    const selected = () => panel.querySelector<HTMLButtonElement>('[aria-selected="true"]')
+    const input = (value: string) => {
+      field.value = value
+      field.dispatchEvent(new f.dom.window.InputEvent('input', { bubbles: true }))
+    }
+    assert.ok(field.compareDocumentPosition(choices()[0]!) & f.dom.window.Node.DOCUMENT_POSITION_FOLLOWING)
+    assert.equal(selected(), choices()[0])
+    f.press('End')
+    assert.equal(selected(), choices().at(-1))
+    f.press('ArrowDown')
+    assert.equal(selected(), choices()[0])
+    f.press('ArrowUp')
+    assert.equal(selected(), choices().at(-1))
+    f.press('Home')
+    assert.equal(selected(), choices()[0])
+    const retired = choices()[0]!
+    input('zzz')
+    assert.equal(choices().length, 0)
+    assert.equal(field.hasAttribute('aria-activedescendant'), false)
+    f.press('ArrowDown')
+    f.press('Enter')
+    retired.click()
+    assert.deepEqual(f.actions, [])
+    f.press('Escape')
+    assert.equal(field.value, '')
+    assert.ok(choices().length >= 3)
+    field.dispatchEvent(new f.dom.window.CompositionEvent('compositionstart', { bubbles: true }))
+    input('cpY')
+    f.press('Enter')
+    assert.deepEqual(f.actions, [])
+    field.dispatchEvent(new f.dom.window.CompositionEvent('compositionend', { bubbles: true }))
+    assert.equal(choices().length, 1)
+    assert.match(selected()!.textContent!, /Copy Path/)
+    assert.equal(field.getAttribute('aria-activedescendant'), selected()!.id)
+    assert.equal(f.document.activeElement, field)
+    assert.deepEqual(f.queries, [''])
+    f.press('Enter')
+    await f.drain()
+    assert.deepEqual(f.actions, ['copy'])
+  } finally { f.dom.window.close() }
+})
+
+test('opening Actions by pointer resets its local filter and restores the selected result on close', async () => {
+  const f = await delayedSearch()
+  try {
+    const result = f.search.getAttribute('aria-activedescendant')
+    const open = () => f.document.querySelector<HTMLButtonElement>('[aria-controls="launcher-actions-menu"]')!.click()
+    open()
+    const filter = f.document.activeElement as HTMLInputElement
+    assert.equal(filter.getAttribute('aria-label'), 'Search Actions')
+    filter.value = 'copy'
+    filter.dispatchEvent(new f.dom.window.InputEvent('input', { bubbles: true }))
+    f.press('Escape')
+    assert.equal(filter.value, '')
+    f.press('Escape')
+    assert.equal(f.document.activeElement, f.search)
+    assert.equal(f.search.getAttribute('aria-activedescendant'), result)
+    open()
+    assert.equal((f.document.activeElement as HTMLInputElement).value, '')
+    f.press('Tab')
+    assert.equal(f.document.activeElement, f.search)
+    assert.deepEqual(f.actions, [])
+  } finally { f.dom.window.close() }
+})
+
 test('a click from the old search cannot open or run an action after a new query', async () => {
   const f = await delayedSearch()
   try {
     const row = f.document.querySelector<HTMLButtonElement>('[role="option"]')!
     f.press('k', true)
     const primary = f.document.querySelector<HTMLButtonElement>('#launcher-details button')!
-    const action = f.document.querySelector<HTMLButtonElement>('#launcher-actions-menu [role="menuitem"]')!
+    const action = f.document.querySelector<HTMLButtonElement>('#launcher-actions-menu [role="option"]')!
     const toggle = f.document.querySelector<HTMLButtonElement>('[aria-controls="launcher-actions-menu"]')!
     f.type('Atlas')
     primary.click()
@@ -122,7 +198,7 @@ test('replacing settled text with itself keeps the current action menu and focus
     f.type('Atlas')
     f.press('k', true)
     const active = f.document.activeElement
-    assert.equal(active?.getAttribute('role'), 'menuitem')
+    assert.equal(active?.getAttribute('role'), 'combobox')
     await f.drain()
     assert.equal(f.document.activeElement, active)
     assert.deepEqual(f.queries, ['', 'Atlas', 'Atlas'], 'ordinary same-value input still refreshes')
@@ -151,7 +227,7 @@ for (const outcome of ['Atlas', 'Empty', 'Failure']) test(`Actions cannot retarg
   const f = await delayedSearch()
   try {
     f.press('k', true)
-    assert.equal(f.document.activeElement?.getAttribute('role'), 'menuitem')
+    assert.equal(f.document.activeElement?.getAttribute('role'), 'combobox')
     f.type(outcome)
     assert.equal(f.document.activeElement, f.search, 'focus must leave the invalid menu before its controls disappear')
     assert.equal(f.search.getAttribute('aria-expanded'), 'false')

@@ -1,3 +1,4 @@
+import { openResultActions } from './launcher-action-panel.ts'
 import { isLauncherExtensionId, launcherExtensionLabel, launcherProviderAlerts } from './launcher-extension-settings.ts'
 import { launcherFixedText } from './launcher-i18n.ts'
 import { launcherCalculatorCaptions, launcherCalculatorDisplayAnswer } from './launcher-calculator-caption.ts'
@@ -70,6 +71,7 @@ const FOCUS_SEARCH_EVENT = 'tockteam-launcher-focus-search'
 type LauncherMessages = Readonly<{
   actions: string
   actionsFor: string
+  searchActions: string
   applications: string
   cancel: string
   commands: string
@@ -110,6 +112,7 @@ const LAUNCHER_MESSAGES: Readonly<Record<'en' | 'zh', LauncherMessages>> = Objec
   en: Object.freeze({
     actions: 'Actions',
     actionsFor: 'Actions for',
+    searchActions: 'Search Actions',
     applications: 'Applications',
     cancel: 'Cancel',
     commands: 'Commands',
@@ -148,6 +151,7 @@ const LAUNCHER_MESSAGES: Readonly<Record<'en' | 'zh', LauncherMessages>> = Objec
   zh: Object.freeze({
     actions: '操作',
     actionsFor: '操作：',
+    searchActions: '搜索操作',
     applications: '应用程序',
     cancel: '取消',
     commands: '命令',
@@ -830,6 +834,16 @@ async function bootstrap(): Promise<void> {
     if (focus) restoreSearchFocus()
   }
 
+  const toggleActionMenu = (): void => {
+    if (actionMenuOpen) { closeActionMenu(); return }
+    if (!selectedItem()) return
+    historyOpen = false
+    historyPanel.hidden = true
+    historyToggle.setAttribute('aria-expanded', 'false')
+    actionMenuOpen = true
+    renderDetails()
+  }
+
   const renderHistory = (): void => {
     historyToggle.hidden = !surfaceSettings.historyEnabled
     historyToggle.disabled = invokingWorkflow || !surfaceSettings.historyEnabled
@@ -1290,7 +1304,7 @@ async function bootstrap(): Promise<void> {
     toggle.type = 'button'
     toggle.disabled = workflowInteractionBlocked()
     toggle.setAttribute('aria-label', `${messages().actionsFor} ${displayName}`)
-    toggle.setAttribute('aria-haspopup', 'menu')
+    toggle.setAttribute('aria-haspopup', 'dialog')
     toggle.setAttribute('aria-expanded', String(actionMenuOpen))
     toggle.setAttribute('aria-controls', 'launcher-actions-menu')
     toggle.setAttribute('aria-keyshortcuts', `${modifier}+K`)
@@ -1299,15 +1313,7 @@ async function bootstrap(): Promise<void> {
     toggle.append(toggleText, createLauncherShortcut(`${isMac ? 'Cmd' : 'Ctrl'}+K`))
     toggle.addEventListener('click', () => {
       if (resultControlBlocked(toggle)) return
-      if (!actionMenuOpen) {
-        historyOpen = false
-        historyPanel.hidden = true
-        historyToggle.setAttribute('aria-expanded', 'false')
-      }
-      actionMenuOpen = !actionMenuOpen
-      renderDetails()
-      if (actionMenuOpen) details.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus()
-      else restoreSearchFocus()
+      toggleActionMenu()
     })
 
     const row = document.createElement('div')
@@ -1328,21 +1334,16 @@ async function bootstrap(): Promise<void> {
     details.append(row)
     if (!actionMenuOpen) return
 
-    const menu = document.createElement('div')
-    menu.className = 'launcher-command-menu bottom-[calc(100%+10px)] right-0'
-    menu.id = 'launcher-actions-menu'
-    menu.setAttribute('role', 'menu')
-    menu.setAttribute('aria-label', `${messages().actionsFor} ${displayName}`)
+    const choices: { title: string; button: HTMLButtonElement }[] = []
     const actions = [item.defaultAction, ...(item.additionalActions ?? [])]
     for (const action of actions) {
       const actionButton = document.createElement('button')
       actionButton.className = 'launcher-command-menu-item grid-cols-[18px_minmax(0,1fr)_auto]'
       actionButton.type = 'button'
       actionButton.disabled = workflowInteractionBlocked()
-      actionButton.setAttribute('role', 'menuitem')
       actionButton.setAttribute('aria-label', actionLabel(action))
       actionButton.title = action.description
-      const ariaShortcut = actionAriaShortcut(action, true)
+      const ariaShortcut = actionAriaShortcut(action, action === item.defaultAction)
       if (ariaShortcut !== undefined) actionButton.setAttribute('aria-keyshortcuts', ariaShortcut)
       const description = action.description.toLowerCase()
       const actionIcon = description.includes('favorite')
@@ -1351,46 +1352,27 @@ async function bootstrap(): Promise<void> {
       const actionText = document.createElement('span')
       actionText.className = 'min-w-0 truncate font-medium'
       actionText.textContent = action.description
-      actionButton.append(icon(actionIcon), actionText, createLauncherShortcut(action.keyboardShortcut ?? 'Enter'))
+      actionButton.append(icon(actionIcon), actionText)
+      if (ariaShortcut) actionButton.append(createLauncherShortcut(action.keyboardShortcut ?? 'Enter'))
       actionButton.addEventListener('click', () => {
         if (resultControlBlocked(actionButton)) return
         void invoke(action)
       })
-      menu.append(actionButton)
+      choices.push({ title: action.description, button: actionButton })
     }
-    menu.addEventListener('keydown', event => {
-      const buttons = [...menu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')]
-      const index = buttons.indexOf(document.activeElement as HTMLButtonElement)
-      let next: number | undefined
-      if (event.key === 'ArrowDown') next = (Math.max(index, 0) + 1) % buttons.length
-      else if (event.key === 'ArrowUp') next = (Math.max(index, 0) - 1 + buttons.length) % buttons.length
-      else if (event.key === 'Home') next = 0
-      else if (event.key === 'End') next = buttons.length - 1
-      else if (event.key === 'Escape' || event.key === 'Tab') {
-        event.preventDefault()
-        event.stopPropagation()
-        closeActionMenu()
-        return
-      }
-      if (next !== undefined) {
-        event.preventDefault()
-        buttons[next]?.focus()
-      }
-    })
     const extensionId = isLauncherExtensionId(item.sourceExtension) ? item.sourceExtension
       : setupCommand?.extensionId ?? trustedRaycastCommands.find(command => command.id === item.id)?.extensionId
     if (extensionId) {
       const settingsAction = document.createElement('button')
       settingsAction.type = 'button'
       settingsAction.className = 'launcher-command-menu-item grid-cols-[18px_minmax(0,1fr)]'
-      settingsAction.setAttribute('role', 'menuitem')
       settingsAction.textContent = surfaceSettings.locale === 'zh-CN' ? '扩展设置' : 'Extension Settings'
       settingsAction.prepend(icon(Settings))
       settingsAction.disabled = workflowInteractionBlocked()
       settingsAction.addEventListener('click', () => { if (!resultControlBlocked(settingsAction)) void bridge.openSettings(extensionId).catch(() => undefined) })
-      menu.append(settingsAction)
+      choices.push({ title: settingsAction.textContent, button: settingsAction })
     }
-    details.append(menu)
+    openResultActions(details, `${messages().actionsFor} ${displayName}`, messages(), choices, closeActionMenu)
   }
 
   const renderGroup = (id: string, name: string, items: readonly LauncherPublicResultItem[], start: number): void => {
@@ -1751,14 +1733,7 @@ async function bootstrap(): Promise<void> {
       if (item !== undefined) void invoke(item.defaultAction)
     } else if (hasPrimaryModifier(event) && event.key.toLowerCase() === 'k') {
       event.preventDefault()
-      if (selectedItem() === undefined) return
-      historyOpen = false
-      historyPanel.hidden = true
-      historyToggle.setAttribute('aria-expanded', 'false')
-      actionMenuOpen = !actionMenuOpen
-      renderDetails()
-      if (actionMenuOpen) details.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus()
-      else restoreSearchFocus()
+      toggleActionMenu()
     } else if (hasPrimaryModifier(event) && event.key.toLowerCase() === 'f') {
       const action = selectedItem()?.additionalActions?.find(item => /favorite/u.test(item.description.toLowerCase()))
       if (action !== undefined) {
@@ -1798,14 +1773,7 @@ async function bootstrap(): Promise<void> {
     if (event.target !== search && !workflowInteractionBlocked()) {
       if (hasPrimaryModifier(event) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
-        if (selectedItem() === undefined) return
-        historyOpen = false
-        historyPanel.hidden = true
-        historyToggle.setAttribute('aria-expanded', 'false')
-        actionMenuOpen = !actionMenuOpen
-        renderDetails()
-        if (actionMenuOpen) details.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus()
-        else restoreSearchFocus()
+        toggleActionMenu()
         return
       }
       if (hasPrimaryModifier(event) && event.key.toLowerCase() === 'l') {

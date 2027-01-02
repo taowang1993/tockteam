@@ -90,7 +90,7 @@ for (const layout of ['compact', 'detailed'] as const) {
       ]) {
         row(id!).click()
         document.querySelector<HTMLButtonElement>('[aria-controls="launcher-actions-menu"]')!.click()
-        const action = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')).find(button => button.textContent?.includes(label!))
+        const action = Array.from(document.querySelectorAll<HTMLButtonElement>('#launcher-actions-menu [role="option"]')).find(button => button.textContent?.includes(label!))
         assert.ok(action, 'the existing action menu exposes ' + label)
         action.click(); await drain()
         assert.equal(fixture.getLastAction(), actionId, 'only the opaque chosen action ID reaches the bridge')

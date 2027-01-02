@@ -73,7 +73,7 @@ export async function runBackgroundRefreshProof(page, { fixtures, phase, shot, a
   const settingsRow = command => control(command).locator('xpath=../..')
   const picker = page.getByRole('combobox', { name: 'Installed Extension', exact: true })
   const menu = page.locator('#launcher-actions-menu')
-  const action = name => menu.getByRole('menuitem', { name, exact: true })
+  const action = name => menu.getByRole('option', { name, exact: true })
   const row = command => page.getByRole('option').filter({ has: page.getByText(command.title, { exact: true }) })
   const indicator = (command, name) => row(command).getByRole('img', { name, exact: true })
   const selected = () => page.evaluate(() => window.tockteamLauncher.userRaycastState())

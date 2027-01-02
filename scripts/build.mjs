@@ -153,6 +153,11 @@ const launcherTailwindCss = await buildTailwindCss(root, [
   {
     base: root,
     negated: false,
+    pattern: 'src/launcher-action-panel.ts',
+  },
+  {
+    base: root,
+    negated: false,
     pattern: 'src/user-raycast-action-panel.ts',
   },
   {

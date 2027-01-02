@@ -59,7 +59,7 @@ for (const outcome of ['success', 'failure'] as const) test(`Refresh Now keeps t
     query.value = ''; query.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
     password.value = 'Private Draft'; password.dispatchEvent(new dom.window.Event('input', { bubbles: true }))
     document.querySelector<HTMLButtonElement>('[aria-controls="launcher-actions-menu"]')!.click()
-    const action = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')).find(button => button.textContent?.includes('Refresh Now'))!
+    const action = Array.from(document.querySelectorAll<HTMLButtonElement>('#launcher-actions-menu [role="option"]')).find(button => button.textContent?.includes('Refresh Now'))!
     assert.ok(action); action.click(); await drain()
     assert.equal(calls.length, 1, 'a secondary action does not validate or send the unsaved required form')
     assert.match(calls[0]!.actionId, /^launcher-action:now-/); assert.equal(calls[0]!.input, undefined)
@@ -127,7 +127,7 @@ for (const outcome of ['success', 'failure'] as const) test(`a background refres
       assert.equal(holdNextSearch, false, 'the old query response is in flight')
     } else {
       document.querySelector<HTMLButtonElement>('[aria-controls="launcher-actions-menu"]')!.click()
-      menuItem = document.querySelector<HTMLElement>('#launcher-actions-menu [role="menuitem"]')
+      menuItem = document.querySelector<HTMLElement>('#launcher-actions-menu [role="combobox"]')
       assert.ok(menuItem)
       assert.equal(document.activeElement, menuItem)
     }

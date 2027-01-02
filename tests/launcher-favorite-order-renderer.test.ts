@@ -90,8 +90,8 @@ test('favorite moves dispatch through published actions and retain the selected 
     const search = document.querySelector<HTMLInputElement>('#launcher-search')!
     search.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
     assert.equal(selectedId(), 'b')
-    document.querySelector<HTMLButtonElement>('#launcher-details [aria-haspopup="menu"]')!.click()
-    const moveUp = [...document.querySelectorAll<HTMLButtonElement>('#launcher-actions-menu [role="menuitem"]')]
+    document.querySelector<HTMLButtonElement>('#launcher-details [aria-haspopup="dialog"]')!.click()
+    const moveUp = [...document.querySelectorAll<HTMLButtonElement>('#launcher-actions-menu [role="option"]')]
       .find(button => button.title === 'Move Favorite Up')
     assert.ok(moveUp, 'Move Favorite Up is offered in the actual action menu')
     assert.match(moveUp.getAttribute('aria-label') ?? '', /Move Favorite Up.*Alt\+Cmd\+ArrowUp/u)

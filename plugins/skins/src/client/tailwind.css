@@ -711,6 +711,40 @@
   }
 }
 
+.launcher-command-menu.launcher-actions-panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  right: 0;
+  bottom: calc(100% + 0.625rem);
+  max-width: calc(100vw - 2rem);
+  max-height: min(32rem, 70vh);
+  overflow: hidden;
+  padding: 0;
+  color: var(--dsw-alias-label-primary, CanvasText);
+  text-align: left;
+
+  & > input {
+    box-sizing: border-box;
+    min-width: 0;
+    flex: none;
+    border: 0;
+    border-bottom: 1px solid var(--dsw-alias-border-l1, CanvasText);
+    border-radius: 0;
+    padding: 0.6875rem 1rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    &:focus { outline: none; border-bottom-color: var(--dsw-alias-brand-text, Highlight); }
+  }
+
+  & [role='option'][aria-selected='true'] {
+    background: color-mix(in srgb, var(--dsw-alias-brand-primary, CanvasText) 7%, var(--dsw-alias-interactive-bg-active, transparent));
+  }
+}
+
 /* Give dense extension rows the same rhythm as the search results. */
 #launcher-root [data-slot='list-row'] {
   box-sizing: border-box;

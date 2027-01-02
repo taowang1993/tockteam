@@ -70,7 +70,7 @@ for (const layout of ['compact', 'detailed'] as const) {
       await drain()
       document.querySelector<HTMLButtonElement>('[aria-controls="launcher-actions-menu"]')!.click()
       await drain()
-      const action = document.querySelector<HTMLElement>('[role="menuitem"]')!
+      const action = document.querySelector<HTMLElement>('#launcher-actions-menu [role="option"]')!
       action.focus()
       const result = document.querySelector<HTMLElement>('[data-result-id="command:quit"]')!
       const icon = result.querySelector('img')!
@@ -110,7 +110,7 @@ for (const layout of ['compact', 'detailed'] as const) {
       action.click(); await drain()
       document.querySelector<HTMLButtonElement>('[aria-controls="launcher-actions-menu"]')!.click(); await drain()
       const menuTrigger = document.querySelector<HTMLButtonElement>('[aria-controls="launcher-actions-menu"]')!
-      const menuItem = document.querySelector<HTMLElement>('[role="menuitem"]')!
+      const menuItem = document.querySelector<HTMLElement>('#launcher-actions-menu [role="option"]')!
       menuItem.focus()
       const results = document.querySelector<HTMLElement>('#launcher-results')!
       results.scrollTop = 57

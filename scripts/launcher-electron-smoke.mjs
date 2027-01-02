@@ -1639,15 +1639,15 @@ try {
   )
   const pinnedItemId = await launcherConnection.evaluate('document.querySelector(\'[data-result-id][aria-selected="true"]\')?.getAttribute("data-result-id")')
   assert.equal(typeof pinnedItemId, 'string')
-  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-haspopup="menu"]'), true)
+  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-controls="launcher-actions-menu"]'), true)
   const favoriteActionFacts = await launcherConnection.evaluate(`({
     lang: document.documentElement.lang,
     selected: document.querySelector('[data-result-id][aria-selected="true"]')?.textContent ?? null,
     menu: document.querySelector('#launcher-actions-menu') !== null,
-    labels: [...document.querySelectorAll('#launcher-actions-menu [role="menuitem"]')].map(item => item.getAttribute('aria-label')),
+    labels: [...document.querySelectorAll('#launcher-actions-menu [role="option"]')].map(item => item.getAttribute('aria-label')),
   })`)
   assert.ok(favoriteActionFacts.labels.some(label => label?.startsWith('Add to Favorites')), `favorite action unavailable: ${JSON.stringify(favoriteActionFacts)}`)
-  assert.equal(await launcherConnection.clickSelector('#launcher-actions-menu [role="menuitem"][aria-label^="Add to Favorites"]'), true)
+  assert.equal(await launcherConnection.clickSelector('#launcher-actions-menu [role="option"][aria-label^="Add to Favorites"]'), true)
   await waitFor(
     () => launcherConnection.evaluate('document.querySelector(\'#launcher-actions-menu\') === null && document.activeElement?.id === "launcher-search"'),
     restored => restored === true,
@@ -1695,8 +1695,8 @@ try {
   )
   const excludedItemId = await launcherConnection.evaluate('document.querySelector(\'[data-result-id][aria-selected="true"]\')?.getAttribute("data-result-id")')
   assert.equal(typeof excludedItemId, 'string')
-  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-haspopup="menu"]'), true)
-  assert.equal(await launcherConnection.clickSelector('#launcher-actions-menu [role="menuitem"][aria-label^="Exclude from Search Results"]'), true)
+  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-controls="launcher-actions-menu"]'), true)
+  assert.equal(await launcherConnection.clickSelector('#launcher-actions-menu [role="option"][aria-label^="Exclude from Search Results"]'), true)
   await waitFor(
     () => workbenchConnection.evaluate('(async () => await window.dshDesktop?.launcher?.settings?.getSnapshot())()'),
     snapshot => Array.isArray(snapshot?.values?.['searchEngine.excludedItems']) && snapshot.values['searchEngine.excludedItems'].includes(excludedItemId),
@@ -2389,24 +2389,24 @@ try {
   })()`)
   assert.deepEqual(selectedAfterSearch, { selected: true, styled: true })
 
-  const actionMenuOpened = await launcherConnection.clickSelector('#launcher-details button[aria-haspopup="menu"]')
+  const actionMenuOpened = await launcherConnection.clickSelector('#launcher-details button[aria-controls="launcher-actions-menu"]')
   await waitFor(
-    () => launcherConnection.evaluate(`document.querySelector('#launcher-actions-menu') !== null && document.activeElement?.getAttribute('role') === 'menuitem'`),
+    () => launcherConnection.evaluate(`document.activeElement?.matches('#launcher-actions-menu [role="combobox"]') === true`),
     open => open === true,
   )
   assert.equal(actionMenuOpened, true)
   await launcherConnection.pressKey('End')
-  const actionMenuEnd = await launcherConnection.evaluate('document.activeElement?.getAttribute("role") === "menuitem" && document.activeElement === document.querySelector("#launcher-actions-menu [role=\\"menuitem\\"]:last-of-type")')
+  const actionMenuEnd = await launcherConnection.evaluate(`document.activeElement?.getAttribute('aria-activedescendant') === document.querySelector('#launcher-actions-menu [role="option"]:last-of-type')?.id`)
   assert.equal(actionMenuEnd, true)
   await launcherConnection.pressKey('Home')
-  const actionMenuHome = await launcherConnection.evaluate('document.activeElement === document.querySelector("#launcher-actions-menu [role=\\"menuitem\\"]")')
+  const actionMenuHome = await launcherConnection.evaluate(`document.activeElement?.getAttribute('aria-activedescendant') === document.querySelector('#launcher-actions-menu [role="option"]:first-of-type')?.id`)
   assert.equal(actionMenuHome, true)
   await launcherConnection.pressKey('Tab')
   await waitFor(
     () => launcherConnection.evaluate(`({ menuOpen: document.querySelector('#launcher-actions-menu') !== null, focused: document.activeElement?.id })`),
     state => state.menuOpen === false && state.focused === 'launcher-search',
   )
-  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-haspopup="menu"]'), true)
+  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-controls="launcher-actions-menu"]'), true)
   await launcherConnection.pressKey('Escape')
   await waitFor(
     () => launcherConnection.evaluate(`({
@@ -2416,10 +2416,10 @@ try {
     state => state.menuOpen === false && state.focused === 'launcher-search',
   )
   assert.equal((await workbenchConnection.evaluate('window.dshDesktop?.launcher?.getState()'))?.visible, true)
-  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-haspopup="menu"]'), true)
+  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-controls="launcher-actions-menu"]'), true)
   const actionAriaFacts = await launcherConnection.evaluate(`(() => {
-    const toggle = document.querySelector('#launcher-details button[aria-haspopup="menu"]')
-    const first = document.querySelector('#launcher-actions-menu [role="menuitem"]')
+    const toggle = document.querySelector('#launcher-details button[aria-controls="launcher-actions-menu"]')
+    const first = document.querySelector('#launcher-actions-menu [role="option"]')
     return {
       defaultShortcut: first?.getAttribute('aria-keyshortcuts'),
       toggleShortcut: toggle?.getAttribute('aria-keyshortcuts'),
@@ -2431,7 +2431,7 @@ try {
     () => launcherConnection.evaluate(`({ open: document.querySelector('#launcher-actions-menu') !== null, focused: document.activeElement?.id })`),
     state => state.open === false && state.focused === 'launcher-search',
   )
-  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-haspopup="menu"]'), true)
+  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-controls="launcher-actions-menu"]'), true)
   await launcherConnection.pressKey('l', PRIMARY_MODIFIER)
   await waitFor(
     () => launcherConnection.evaluate(`({ open: document.querySelector('#launcher-actions-menu') !== null, focused: document.activeElement?.id })`),
@@ -2492,12 +2492,12 @@ try {
     await window.dshDesktop?.launcher?.settings?.updateSetting('searchEngine.maxResultLength', 1)
   })()`)
 
-  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-haspopup="menu"]'), true)
+  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-controls="launcher-actions-menu"]'), true)
   assert.equal(await launcherConnection.clickSelector('[data-result-id]'), true)
   const rowFocusRestored = await launcherConnection.evaluate(`(() => document.activeElement?.id === 'launcher-search' && document.querySelector('#launcher-actions-menu') === null)()`)
   assert.equal(rowFocusRestored, true)
 
-  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-haspopup="menu"]'), true)
+  assert.equal(await launcherConnection.clickSelector('#launcher-details button[aria-controls="launcher-actions-menu"]'), true)
   assert.equal(await launcherConnection.clickSelector('#launcher-history-toggle'), true)
   const popupState = await launcherConnection.evaluate(`(() => ({
     historyOpen: document.getElementById('launcher-history')?.hidden === false,

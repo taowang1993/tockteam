@@ -92,7 +92,7 @@ export async function runSearchFallbacksProof(page, { fixtures, phase, shot, act
   const fallback = entry => row('user-raycast-fallback', entry)
   const ordinary = entry => row('user-raycast', entry)
   const menu = page.locator('#launcher-actions-menu')
-  const action = name => menu.getByRole('menuitem', { name, exact: true })
+  const action = name => menu.getByRole('option', { name, exact: true })
   const selected = () => page.evaluate(() => window.tockteamLauncher.userRaycastState())
   const surface = () => page.evaluate(() => window.tockteamLauncher.getSurfaceSettings())
   const assertPeer = async () => {
