@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url'
 import { test } from 'node:test'
 import { hasOwnedChildRetired, spawnOwnedChild, stopOwnedChild } from '../src/user-raycast-process.ts'
 import { createUserRaycastStorage } from '../src/user-raycast-storage.ts'
+import { withStorageWriter } from '../src/user-raycast-storage-writer.ts'
 
 test('legacy Cache read-only views preserve bytes and exact default and named membership without writes', t => {
   const root = mkdtempSync(join(tmpdir(), 'user-raycast-legacy-cache-view-'))
@@ -338,6 +339,25 @@ test('Cache subscribers can write to the same storage after publication', async 
   storage.set('saved', 'value')
   assert.equal(audit.get('changed'), 'saved')
   assert.equal(storage.get('saved'), 'value')
+  assert.deepEqual(readdirSync(root).sort(), ['state.json', 'state.json.local-storage.v1.json'])
+})
+
+test('a busy Cache writer cannot take over a live LocalStorage claim or publish an event', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'user-raycast-live-writer-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const path = join(root, 'state.json'), storage = createUserRaycastStorage(path)
+  await storage.setItem('saved', 1)
+  const events: string[] = []
+  storage.subscribe(key => { if (key) events.push(key) })
+  withStorageWriter(path, () => {
+    assert.throws(() => storage.set('failed', 'value'), /storage is busy/)
+    assert.deepEqual(events, [])
+    assert.equal(storage.has('failed'), false)
+    assert.equal(readdirSync(path + '.writer').length, 1)
+  })
+  storage.set('retry', 'accepted')
+  assert.deepEqual(events, ['retry'])
+  assert.deepEqual(await storage.allItems(), { saved: 1 })
   assert.deepEqual(readdirSync(root).sort(), ['state.json', 'state.json.local-storage.v1.json'])
 })
 
